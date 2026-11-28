@@ -286,13 +286,18 @@
     },
     {
       "california": false,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "blanking Excelsior 4-0 to capture the 2017 Jamaica Hockey Federation (JHF) National League women's title at the Mona Hockey field",
+          "url": "https://www.jamaicaobserver.com/2017/06/02/st-andrew-strikers-blank-excelsior-4-0-to-capture-the-jhf-national-hockey/"
+        }
+      ],
       "match": [
         "excelsior"
       ],
       "name": "Excelsior Hockey Club",
       "norCal": false,
-      "region": null,
+      "region": "Jamaica",
       "siteClub": null,
       "slug": "excelsior-hockey-club"
     },
@@ -1026,13 +1031,18 @@
     },
     {
       "california": false,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Weston Field Hockey",
+          "url": "https://www.westonfl.org/government/parks-and-recreation/sports-leagues"
+        }
+      ],
       "match": [
         "weston"
       ],
-      "name": "Weston",
+      "name": "Weston Field Hockey Club",
       "norCal": false,
-      "region": null,
+      "region": "Weston, Fla.",
       "siteClub": null,
       "slug": "weston"
     },

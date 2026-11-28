@@ -5307,7 +5307,7 @@ club except the adult teams "Stars" and "Stripes".
   the same hometown (in the header line), one-sentence description (at most 25 words, curated or inherited from the
   site club) and "Club website" link (`clubProfile` in components/festival/club-view.ts); a test holds every team
   page to its club page. Each field appears only with a quoted source. Still empty on 2026-11-26: Excelsior and
-  Weston (no source says which club sends the team), Stars and Stripes (no source says who they are), and the
+  Weston (no source says which club sends the team; the owner placed both on 2026-11-28: Jamaica and Weston, Fla.), Stars and Stripes (no source says who they are), and the
   descriptions of Beastie (Maryland, from USA Field Hockey's Club Finder) and FireStyx (Fleetwood, Pa.).
 
 ### 35.3 Routes

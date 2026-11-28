@@ -3984,6 +3984,12 @@ California flag and link to a club on this site cites a page and its words (`evi
   ("likely" NorCal Impact's Wolves: players' recruiting profiles name the team "NorCal Wolves, NorCal Impact"; the
   club's own pages do not mention the festival), and HTC CA U19 (HTC's West Coast page). HTC is two clubs in the
   file: HTC's festival pages offer "HTC – U16" (its East Coast team) and "HTC CA – U19", so only HTC CA is Californian.
+- **Excelsior and Weston, from the owner (2026-11-28).** Excelsior is "a Jamaican field hockey club" (the owner's
+  Instagram link needs a login, so the quote is the Jamaica Observer's 2017 report of its Jamaica Hockey Federation
+  National League final): "Jamaica". Weston is "Weston Field Hockey Club in Weston Florida", now its display name:
+  "Weston, Fla.", citing the City of Weston's sports-leagues page, which lists "Weston Field Hockey" under Field
+  Hockey but refuses automated fetches, so the two words are as search engines index the page. Every festival club
+  now has a location.
 - **No team notes are printed** (owner decision, 2026-11-26): the festival pages show results, not explanations. How a
   team was matched to a club stays in the file's `evidence` and here; `teamNotes` is supported but left empty.
 - **Links to `/clubs/<slug>`** (`siteClub`, checked against `data/field-hockey/clubs.json` at import): sf-hawks,
