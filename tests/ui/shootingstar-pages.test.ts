@@ -113,10 +113,17 @@ describe('every page', () => {
     }
   });
 
-  it('names each game’s site beside its field', () => {
-    expect(schedule).toMatch(/Glover Park Field \d+/);
-    expect(schedule).toMatch(/River City Field \d+/);
-    expect(schedule).not.toMatch(/>Field \d+</);
+  it('names each game’s site: on the row’s note line, so the narrow status slot holds "Field 12" alone', () => {
+    // The status slot is 4.25rem (3.25rem on a 320px phone) and never wraps: "River City Field 12" there overlapped the
+    // team names on a phone. The site goes on the note line, which wraps.
+    const statuses = [...schedule.matchAll(/<div class="sx-game-status"><span>([^<]*)<\/span>/g)].map((x) => x[1]);
+    expect(statuses.length).toBe(FILE.games.length);
+    for (const s of statuses) expect(s).toMatch(/^Field \d+$/);
+    const notes = [...schedule.matchAll(/<div class="sx-game-note">([^<]*)/g)].map((x) => x[1]);
+    expect(notes.length).toBe(FILE.games.length);
+    for (const n of notes) expect(n).toMatch(/ · (Glover Park|River City)( · |$)/);
+    // Inline text (a card's "Next" line, a team's game list) still names the site with the field.
+    expect(stripTags(team)).toMatch(/(Glover Park|River City) Field \d+/);
   });
 });
 

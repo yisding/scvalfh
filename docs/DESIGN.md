@@ -5506,8 +5506,11 @@ Star club names would link both ways ("At Shooting Star Thanksgiving"); none doe
 - **Crossover games.** A pool-stage game between two pools of a division is a row like any other, its note "Pool H v
   Pool L" where a pool game's is its pool, and on a team's list "Crossover, Pool H v Pool L: not in the pool table".
   It is in neither table (as TourneyMachine counts it) and never settles a place; the division's note counts them.
-- **Two sites.** A field prints with its site, "Glover Park Field 22" and "River City Field 3", in every row, card
-  and "Next" line; the place line names both towns.
+- **Two sites.** A field prints with its site, "Glover Park Field 22" and "River City Field 3", in every card, team
+  game list and "Next" line; the place line names both towns. In a game row (schedule, division, hub) the narrow
+  status slot (4.25rem, 3.25rem on a 320px phone, never wrapped) holds "Field 22" alone and the site ends the note
+  line ("U16 · Pool E · P1 · River City"): with the site in the slot it ran into the team names on a phone
+  (2026-11-28).
 - **The event's own rules** (its club packet, DATA-SOURCES §1.16a): 55-minute games (on the division pages, as the
   festival's), 3/1/0 points, and the tiebreak order points, head-to-head, goal difference capped at 8 goals a game,
   goals allowed, goal difference against the next-ranked team repeated down the pool, co-champions. "About these results" quotes it, and the
