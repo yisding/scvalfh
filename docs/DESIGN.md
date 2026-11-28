@@ -5564,3 +5564,13 @@ the festival's (474–477 KB, the same client modules):
 The Worker's gzip line moved from `baseline + 1600 KB` to `baseline + 1900 KB` (scripts/assert-budgets.ts): the two
 bundled event files and the ~400 more paths took ci's measure to 3,054,797 B, 99.7 % of the old line. The new line
 is the repo's rule for it (the measure plus about 10 %, rounded to 100 KB), 91 % used.
+
+### 37.8 Clubs by win rate (2026-11-28)
+
+Owner ask: the clubs list of both events can be ordered A–Z (as written, the default and the no-JS order) or by win
+rate, with an option row above the list (components/festival/ClubSort.tsx, `.sx-seg` with `aria-pressed`, as "Only my
+teams"). Win rate is the club's teams' pool records added up, ties as half a win: (W + ½T) ÷ games played, printed
+beside the record ("4-1-1 in pool games · 75% win rate"). Highest first, then more games played, then A–Z; a club
+with no game played last. Each group is ordered on its own (the festival's California groups stay first). The server
+writes the rows A–Z with each row's win-rate place (`data-win-rank`), so the client only moves rows; nothing goes in
+the URL or in storage.

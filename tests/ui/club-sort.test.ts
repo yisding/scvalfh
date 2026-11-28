@@ -1,0 +1,70 @@
+/**
+ * The clubs list's "Win rate" order (owner ask, 2026-11-28; components/festival/ClubSort.tsx,
+ * club-index-view.ts byWinRate), on both events: (W + ½T) ÷ games played, highest first, then more games, then
+ * A–Z, clubs that have not played last; every row carries its A–Z place and its win-rate place in its group.
+ */
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+
+import FestivalClubsPage from '../../app/festival/clubs/page';
+import StarClubsPage from '../../app/shootingstar/clubs/page';
+import { buildClubIndexView, byWinRate, winRateOf, type ClubRowModel } from '../../components/festival/club-index-view';
+import { festivalModel } from '../../components/festival/festival-model';
+
+const row = (slug: string, w: number, l: number, t: number): ClubRowModel =>
+  ({ slug, name: slug, ...winRateOf({ w, l, t }), winRank: -1 }) as ClubRowModel;
+
+describe('winRateOf', () => {
+  it('counts a tie as half a win, and has no rate before a game', () => {
+    expect(winRateOf({ w: 3, l: 1, t: 0 }).winRate).toBe(0.75);
+    expect(winRateOf({ w: 1, l: 1, t: 2 }).winRate).toBe(0.5);
+    expect(winRateOf({ w: 2, l: 0, t: 1 }).winRateWords).toBe('83% win rate');
+    expect(winRateOf({ w: 0, l: 0, t: 0 })).toEqual({ winRate: null, winRateWords: null, played: 0 });
+  });
+});
+
+describe('byWinRate', () => {
+  it('orders by rate, then more games played, then A–Z, and puts clubs that have not played last', () => {
+    const rows = [row('a-none', 0, 0, 0), row('b-half', 1, 1, 0), row('c-all', 2, 0, 0), row('d-all', 5, 0, 0), row('e-half', 1, 1, 0), row('f-none', 0, 0, 0)];
+    expect(byWinRate(rows).map((r) => r.slug)).toEqual(['d-all', 'c-all', 'b-half', 'e-half', 'a-none', 'f-none']);
+    expect(rows.map((r) => r.winRank)).toEqual([4, 2, 1, 0, 3, 5]);
+    expect(rows.map((r) => r.slug)).toEqual(['a-none', 'b-half', 'c-all', 'd-all', 'e-half', 'f-none']);
+  });
+});
+
+describe.each([
+  ['festival', FestivalClubsPage],
+  ['shootingstar', StarClubsPage],
+] as const)('the %s clubs list', (event, Page) => {
+  const html = renderToStaticMarkup(createElement(Page));
+  const view = buildClubIndexView(festivalModel(event));
+
+  it('offers the A–Z and Win rate orders', () => {
+    expect(html).toContain('aria-label="Order of the clubs"');
+    expect(html).toMatch(/>A–Z<\/button>/);
+    expect(html).toMatch(/>Win rate<\/button>/);
+  });
+
+  it('writes every row A–Z with its A–Z place and its win-rate place, a permutation of its group', () => {
+    const lists = html.split('data-fest-club-list=""').slice(1);
+    expect(lists.length).toBe(view.groups.length);
+    view.groups.forEach((group, g) => {
+      const rows = [...lists[g]!.matchAll(/data-fest-club="([^"]+)" data-az="(\d+)" data-win-rank="(\d+)"/g)].slice(0, group.clubs.length);
+      expect(rows.map((r) => r[1])).toEqual(group.clubs.map((c) => c.slug));
+      expect(rows.map((r) => Number(r[2]))).toEqual(group.clubs.map((_, i) => i));
+      expect(rows.map((r) => Number(r[3])).sort((a, b) => a - b)).toEqual(group.clubs.map((_, i) => i));
+      // In win-rate order the rates never rise, and the clubs that have not played come last.
+      const ordered = [...group.clubs].sort((a, b) => a.winRank - b.winRank);
+      const rates = ordered.map((c) => c.winRate);
+      const played = rates.filter((r): r is number => r !== null);
+      expect(rates.slice(0, played.length).every((r) => r !== null)).toBe(true);
+      for (let i = 1; i < played.length; i++) expect(played[i]!).toBeLessThanOrEqual(played[i - 1]!);
+    });
+  });
+
+  it('prints each played club’s win rate beside its record', () => {
+    const club = view.groups.flatMap((g) => g.clubs).find((c) => c.winRateWords !== null)!;
+    expect(html).toContain(`${club.record} in pool games · ${club.winRateWords}`);
+  });
+});

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import FestivalChrome from '../FestivalChrome';
+import ClubSort from '../ClubSort';
 import { buildClubIndexView } from '../club-index-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import SectionHeader from '../../ui/SectionHeader';
@@ -56,18 +57,27 @@ export function ClubsPage({ event }: { event: FestivalEventId }) {
           </>
         }
       />
+      <ClubSort />
       {view.groups.map((group) => (
         <section key={group.id} aria-labelledby={`clubs-${group.id}`} className="sx-section">
           <SectionHeader id={`clubs-${group.id}`} kicker={group.heading} meta={plural(group.clubs.length, 'club')} />
-          <ul className="m-0 list-none p-0">
-            {group.clubs.map((club) => (
-              <li key={club.slug} className="min-w-0 border-t border-hairline py-2 first:border-t-0">
+          <ul className="m-0 list-none p-0" data-fest-club-list="">
+            {group.clubs.map((club, az) => (
+              <li
+                key={club.slug}
+                className="min-w-0 border-t border-hairline py-2 first:border-t-0"
+                data-fest-club={club.slug}
+                data-az={az}
+                data-win-rank={club.winRank}
+              >
                 <div className="flex flex-wrap items-baseline gap-x-3">
                   <Link href={club.href} prefetch={false} className="sx-action font-semibold whitespace-normal">
                     {club.name}
                   </Link>
                   <span className="text-cell text-ink-2">
-                    {[club.region, club.teamsWord, club.record ? `${club.record} in pool games` : null].filter(Boolean).join(' · ')}
+                    {[club.region, club.teamsWord, club.record ? `${club.record} in pool games` : null, club.winRateWords]
+                      .filter(Boolean)
+                      .join(' · ')}
                   </span>
                 </div>
                 <ul className="m-0 flex list-none flex-wrap gap-x-4 p-0 text-cell">
