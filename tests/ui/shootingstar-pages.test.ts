@@ -17,8 +17,16 @@ import ClubsPage, { generateMetadata as clubsMetadata } from '../../app/shooting
 import ClubPage, { generateMetadata as clubMetadata, generateStaticParams as clubParams } from '../../app/shootingstar/clubs/[club]/page';
 import SchedulePage, { generateMetadata as scheduleMetadata } from '../../app/shootingstar/schedule/page';
 import TeamPage, { generateMetadata as teamMetadata, generateStaticParams as teamParams } from '../../app/shootingstar/teams/[team]/page';
-import { festivalModel, poolTable } from '../../components/festival/festival-model';
-import { FESTIVAL_EVENTS, festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs, getFestival } from '../../lib/festival/festival';
+import { buildFestivalModel, festivalModel, poolTable } from '../../components/festival/festival-model';
+import {
+  FESTIVAL_EVENTS,
+  festivalClubOfTeam,
+  festivalClubs,
+  festivalClubSlugs,
+  festivalDivisionSlugs,
+  festivalTeamSlugs,
+  getFestival,
+} from '../../lib/festival/festival';
 import { stripTags } from './html-text';
 
 const FILE = getFestival('shootingstar');
@@ -243,4 +251,41 @@ describe('the event’s names as published on 2026-11-28', () => {
     expect(new Set(FILE.fields.map((f) => f.number)).size).toBe(FILE.fields.length);
   });
 
+});
+
+describe('head-to-head counts only the two teams’ own games (review, 2026-11-28)', () => {
+  it('A–B 0–0, A–C 1–0, B–C 1–0: A and B share a rank; B’s win over C says nothing of A v B', () => {
+    const f = structuredClone(FILE);
+    const pool = f.divisions.find((d) => d.slug === 'u12')!.pools[0]!;
+    const [a, b, c, ...rest] = pool.teamIds;
+    const rec = (w: number, l: number, t: number, gf: number, ga: number) => ({ w, l, t, pts: 3 * w + t, gf, ga, gd: gf - ga });
+    for (const team of f.teams) {
+      if (team.id === a || team.id === b) team.record = rec(1, 0, 1, 1, 0);
+      else if (team.id === c) team.record = rec(0, 2, 0, 0, 2);
+      else if (rest.includes(team.id)) team.record = rec(0, 0, 0, 0, 0);
+    }
+    for (const g of f.games) {
+      if (g.poolId !== pool.id) continue;
+      const ids = g.sides.map((s) => s.teamId);
+      const score = (x: string, y: string, sx: number, sy: number) => {
+        if (ids.includes(x) && ids.includes(y)) {
+          g.status = 'final';
+          g.score = ids[0] === x ? [sx, sy] : [sy, sx];
+          return true;
+        }
+        return false;
+      };
+      if (!(score(a!, b!, 0, 0) || score(a!, c!, 1, 0) || score(b!, c!, 1, 0))) {
+        g.status = 'scheduled';
+        g.score = null;
+      }
+    }
+    const m = buildFestivalModel(f, { clubs: festivalClubs('shootingstar'), clubOfTeam: festivalClubOfTeam('shootingstar') }, FESTIVAL_EVENTS.shootingstar);
+    const rows = poolTable(m, pool.id).rows;
+    expect(rows.slice(0, 2).map((r) => [r.rank, r.tied])).toEqual([
+      [1, true],
+      [1, true],
+    ]);
+    expect(rows[2]!.tied).toBe(false);
+  });
 });

@@ -76,7 +76,7 @@ export interface FestivalEventInfo {
    * festival-model.ts tieAt): 'usafh', USA Field Hockey's regulations D.2 (points, wins, goal difference, goals for,
    * then head-to-head and a shoot-out the feed lacks); 'shootingstar', the club packet's "Tie breaker criteria"
    * (points, head-to-head, goal difference counting at most 8 goals a game, goals allowed, then the goal difference
-   * against the next team, then co-champions).
+   * against the next team, repeated down the pool, then co-champions).
    */
   tiebreak: 'usafh' | 'shootingstar';
   /** The organizer's rules document, when it has one the pages cite. */
@@ -137,7 +137,8 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
 
 /** The event a value names, or a thrown error: the scripts' --event flag. */
 export function festivalEvent(id: string): FestivalEventInfo {
-  const info = (FESTIVAL_EVENTS as Record<string, FestivalEventInfo | undefined>)[id];
+  // Only the registry's own ids: 'toString' and the like are inherited, not events.
+  const info = (FESTIVAL_EVENT_IDS as readonly string[]).includes(id) ? FESTIVAL_EVENTS[id as FestivalEventId] : undefined;
   if (!info) throw new Error(`unknown event ${id}: expected one of ${FESTIVAL_EVENT_IDS.join(', ')}`);
   return info;
 }

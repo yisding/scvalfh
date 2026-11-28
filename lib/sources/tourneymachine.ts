@@ -381,8 +381,10 @@ export function normalizeFestival(raw: unknown, opts: NormalizeOptions): Festiva
   // With more than one complex every field names its site (field numbers are unique across them; the schema holds
   // that). With one, nothing changes: the file stays as it was.
   const multiSite = complexes.length > 1;
+  // Only the tournament's own complexes (IDComplexes), not any the dictionary happens to hold.
+  const listedComplexes = new Map(tm.IDComplexes.map((id, i) => [id, complexes[i]]));
   const siteOf = (f: { IDComplex?: string; Name: string }): string => {
-    const c = f.IDComplex ? tm.ComplexDictionary[f.IDComplex] : undefined;
+    const c = f.IDComplex ? listedComplexes.get(f.IDComplex) : undefined;
     if (!c) return fail(`field ${f.Name} names no complex of the tournament`);
     const name = c.Name.trim();
     return opts.siteNames?.[name] ?? name;
@@ -481,6 +483,8 @@ export function normalizeFestival(raw: unknown, opts: NormalizeOptions): Festiva
       // game silently missing under a version the next run would then skip.
       if (!tm.GameDictionary[String(gk)]) fail(`game ${gk} is listed by division ${d.key} but is not in GameDictionary`);
       if (divisionOfGame.has(gk)) fail(`game ${gk} is listed by two divisions`);
+      // A game a skipped division also lists would be dropped from this one's schedule without a word: refuse it.
+      if (skippedGames.has(gk)) fail(`game ${gk} is listed by division ${d.key} and by a skipped division`);
       divisionOfGame.set(gk, d.key);
     }
   }

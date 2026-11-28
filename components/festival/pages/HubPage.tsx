@@ -253,7 +253,7 @@ function ShootingStarAbout({
       </p>
       <p className="m-0">
         {hasFinals
-          ? 'Every pool plays its games, then the finals TourneyMachine lists.'
+          ? 'TourneyMachine lists finals for some divisions (each division’s page shows its own); in a division without them, the event recognizes each pool’s winner.'
           : 'There are no finals: TourneyMachine lists only pool-stage games, and the event recognizes each pool’s winner.'}{' '}
         A few divisions also play crossover games between their pools; TourneyMachine counts those in neither pool’s
         table, and so do these pages.
@@ -263,7 +263,7 @@ function ShootingStarAbout({
         {rulesUrl ? <ExternalLink href={rulesUrl}>club packet</ExternalLink> : 'club packet'} gives 3 points for a win, 1
         for a tie and 0 for a loss (a forfeit is a 0–3 loss), and breaks a tie on points by the head-to-head result,
         then goal difference, in which a game counts for at most 8 goals, then goals allowed, then goal difference
-        against the next team; teams still level are co-champions. TourneyMachine’s goal difference already has the
+        against the next-ranked team, repeated team by team down the pool; teams still level are co-champions. TourneyMachine’s goal difference already has the
         8-goal cap, so it can differ from goals for less goals against. Teams level on points, head-to-head, goal
         difference and goals allowed share a rank here (“=1”).
       </p>

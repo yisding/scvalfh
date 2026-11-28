@@ -93,3 +93,26 @@ describe('pnpm fetch-festival --event shootingstar', () => {
     await expect(main(['--event', 'nope'])).rejects.toThrow(/unknown event nope/);
   });
 });
+
+describe('the normalizer refuses what it cannot place (review, 2026-11-28)', () => {
+  it('a field at a complex the tournament does not list', () => {
+    const feed = raw() as { IDComplexes: string[]; FacilityDictionary: Record<string, { IDComplex: string }> };
+    const [first] = Object.values(feed.FacilityDictionary);
+    first.IDComplex = 'hnotlisted';
+    expect(() => normalizeFestival(feed, options)).toThrow(/names no complex of the tournament/);
+  });
+
+  it('a game a skipped division and a kept one both list', () => {
+    const feed = raw() as { DivisionDictionary: Record<string, { IDGames: number[] }> };
+    feed.DivisionDictionary['1'].IDGames.push(feed.DivisionDictionary['20'].IDGames[0]);
+    expect(() => normalizeFestival(feed, options)).toThrow(/and by a skipped division/);
+  });
+});
+
+describe('festivalEvent', () => {
+  it('knows only its own ids, not inherited names', async () => {
+    const { festivalEvent } = await import('../lib/festival/events');
+    expect(festivalEvent('shootingstar').base).toBe('/shootingstar');
+    expect(() => festivalEvent('toString')).toThrow(/unknown event toString/);
+  });
+});

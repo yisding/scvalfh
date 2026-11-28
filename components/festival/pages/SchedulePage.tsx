@@ -30,8 +30,12 @@ export function scheduleMetadata(event: FestivalEventId): Metadata {
   const PAGE_TITLE = `${info.title} schedule`;
   const m = festivalModel(event);
   const view = buildScheduleView(m);
-  const finals = m.file.games.some((g) => g.kind === 'placement') ? 'score and Saturday finals' : 'and score';
-  const field = finals === 'and score' ? 'with site, field and score' : `with field, ${finals}`;
+  // The site only where there is more than one; "Saturday" only for the festival, whose finals are all on its
+  // Saturday (DESIGN §35.1): another event's day is not known from the presence of a placement game.
+  const where = m.file.tournament.venues ? 'site, field' : 'field';
+  const placement = m.file.games.some((g) => g.kind === 'placement');
+  const finals = !placement ? '' : event === 'festival' ? ' and Saturday finals' : ' and finals';
+  const field = `with ${where}${placement ? ', score' : ' and score'}${finals}`;
   const description = `Every game of the ${getFestival(event).tournament.name} by day and time slot, in Eastern and Pacific time, ${field}: ${view.facts}. Show only the teams you follow. Unofficial.`;
   return {
     title: PAGE_TITLE,

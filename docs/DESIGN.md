@@ -5510,7 +5510,7 @@ Star club names would link both ways ("At Shooting Star Thanksgiving"); none doe
   and "Next" line; the place line names both towns.
 - **The event's own rules** (its club packet, DATA-SOURCES §1.16a): 55-minute games (on the division pages, as the
   festival's), 3/1/0 points, and the tiebreak order points, head-to-head, goal difference capped at 8 goals a game,
-  goals allowed, goal difference against the next team, co-champions. "About these results" quotes it, and the
+  goals allowed, goal difference against the next-ranked team repeated down the pool, co-champions. "About these results" quotes it, and the
   division page's note says why GD can differ from GF less GA. A rank is shared ("=1") only between neighbours level
   on points, head-to-head, goal difference and goals allowed (`tieAt` with `tiebreak: 'shootingstar'`; the festival
   keeps §35.5's rule); step 5 is not computed, so a tie it breaks stays shared, never wrongly ordered.

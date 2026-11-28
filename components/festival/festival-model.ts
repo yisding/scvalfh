@@ -334,7 +334,8 @@ function headToHead(m: FestivalModel, a: string, b: string): number {
   for (const g of m.gamesOfPool.get(m.teamById.get(a)!.poolId) ?? []) {
     if (g.status !== 'final' || !g.score) continue;
     const ids = g.sides.map((s) => s.teamId);
-    if (!ids.includes(b)) continue;
+    // Both teams: a pool's games include b's against a third team, which say nothing of a v b.
+    if (!ids.includes(a) || !ids.includes(b)) continue;
     diff += ids[0] === a ? g.score[0] - g.score[1] : g.score[1] - g.score[0];
   }
   return diff;
