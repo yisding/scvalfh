@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-28T06:21:59.305Z",
+  "fetchedAt": "2026-11-28T15:13:23.205Z",
   "fixtures": [
     {
       "claims": {
@@ -24232,7 +24232,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-26T04:00:03",
+              "maxprepsModifiedOn": "2026-11-28T13:58:57",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -24694,7 +24694,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-28T02:29:57",
+              "maxprepsModifiedOn": "2026-11-28T08:29:05",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -26938,7 +26938,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-10-15T16:02:05",
+              "maxprepsModifiedOn": "2026-11-28T14:58:55",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -26951,7 +26951,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/marina-high-school-marina-ca/gamc489b40bf5?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": "@ Marina High School Gym ( UGLY Sweater toy…"
+              "text": "Marina High School"
             }
           },
           "ref": "11c7b6ab-112c-45d8-867d-5752eb3dfa4e"
@@ -27400,7 +27400,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-27T08:29:35",
+              "maxprepsModifiedOn": "2026-11-28T09:02:16",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -28545,6 +28545,72 @@
       "published": [
         {
           "contestId": "ad87771a-e594-4f3f-9e4c-0edba3d9e3f3"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Santa Cruz",
+              "name": "Santa Cruz",
+              "result": null,
+              "score": null,
+              "slug": "santa-cruz",
+              "teamId": "1773c871-ed53-4aae-8f45-9fa13cb9836a"
+            },
+            "contestId": "088d2f6c-7cb2-4311-92bd-b06d9b78fab4",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-19",
+            "dateLocal": "2026-12-19T19:00:00",
+            "dateUtc": "2026-12-20T03:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Marina",
+              "name": "Marina",
+              "result": null,
+              "score": null,
+              "slug": "marina-mariners",
+              "teamId": "a474e593-af4b-4140-92d5-ec9221920834"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-28T14:58:34",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/marina-vs-santa-cruz/12-19-2026/?c=088d2f6c-7cb2-4311-92bd-b06d9b78fab4",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/marina-high-school-marina-ca/gamc489b40bf5?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+            },
+            "venue": {
+              "text": "Marina High School"
+            }
+          },
+          "ref": "088d2f6c-7cb2-4311-92bd-b06d9b78fab4"
+        }
+      },
+      "id": "2026-12-19-santa-cruz-at-marina-mariners",
+      "published": [
+        {
+          "contestId": "088d2f6c-7cb2-4311-92bd-b06d9b78fab4"
         }
       ]
     },
@@ -40296,7 +40362,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-18T20:29:50",
+              "maxprepsModifiedOn": "2026-11-28T12:51:05",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -40309,7 +40375,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Monta Vista High School"
             }
           },
           "ref": "297fd4a6-b12d-4903-a11a-0a8204a830a1"
@@ -40902,8 +40968,8 @@
             },
             "countsFor": null,
             "dateKey": "2027-01-08",
-            "dateLocal": "2027-01-08T19:30:00",
-            "dateUtc": "2027-01-09T03:30:00Z",
+            "dateLocal": "2027-01-08T19:45:00",
+            "dateUtc": "2027-01-09T03:45:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -40923,7 +40989,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-02T19:03:38",
+              "maxprepsModifiedOn": "2026-11-28T12:58:59",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -40936,7 +41002,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Wilcox (Adrian) High School"
             }
           },
           "ref": "4b03ea71-83c3-438c-8d2e-67c3e540ab3d"
@@ -41022,7 +41088,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-02T19:03:39",
+              "maxprepsModifiedOn": "2026-11-28T12:50:48",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -41035,7 +41101,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": "At Los Altos HS"
+              "text": "Los Altos High School-Los Altos"
             }
           },
           "ref": "73e9585e-6cb1-471a-8054-dcf02c1d9b23"
@@ -41286,7 +41352,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-02T19:03:39",
+              "maxprepsModifiedOn": "2026-11-28T12:50:51",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -41299,7 +41365,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Lynbrook HS"
             }
           },
           "ref": "a662b600-dd97-4ae1-b53e-e3812aa3b793"
@@ -41715,7 +41781,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-18T18:00:29",
+              "maxprepsModifiedOn": "2026-11-28T12:50:33",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -42243,7 +42309,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-10-15T14:53:18",
+              "maxprepsModifiedOn": "2026-11-28T12:49:57",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -42256,7 +42322,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/westmont-high-school-san-jose-ca/gam48098ea9e2?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "Westmont High School"
             }
           },
           "ref": "9894a8e8-bcac-4130-b094-316e16a2317f"
@@ -42915,8 +42981,8 @@
             },
             "countsFor": null,
             "dateKey": "2027-01-09",
-            "dateLocal": "2027-01-09T16:00:00",
-            "dateUtc": "2027-01-10T00:00:00Z",
+            "dateLocal": "2027-01-09T17:30:00",
+            "dateUtc": "2027-01-10T01:30:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -42936,7 +43002,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-07-04T19:44:31",
+              "maxprepsModifiedOn": "2026-11-28T12:58:39",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -42946,10 +43012,10 @@
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/carlmont-belmont-vs-sacred-heart-prep-atherton/1-9-2027/?c=ae4a9e8b-36aa-4dd3-848f-b2abcaabdabf",
-              "nfhsStream": null
+              "nfhsStream": "https://www.nfhsnetwork.com/events/sacred-heart-preparatory-atherton-ca/gam50a97dbe49?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "Sacred Heart Prep"
             }
           },
           "ref": "ae4a9e8b-36aa-4dd3-848f-b2abcaabdabf"
@@ -43509,8 +43575,8 @@
             },
             "countsFor": null,
             "dateKey": "2027-01-09",
-            "dateLocal": "2027-01-09T19:30:00",
-            "dateUtc": "2027-01-10T03:30:00Z",
+            "dateLocal": "2027-01-09T19:45:00",
+            "dateUtc": "2027-01-10T03:45:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -43530,7 +43596,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-02T19:04:49",
+              "maxprepsModifiedOn": "2026-11-28T12:58:23",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -43543,7 +43609,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Santa Clara High School"
             }
           },
           "ref": "c2ae648e-1753-46a2-88e4-6d555a021b80"
@@ -44281,7 +44347,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-08-21T08:27:18",
+              "maxprepsModifiedOn": "2026-11-28T12:58:57",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -44294,7 +44360,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Palo Alto High School"
             }
           },
           "ref": "5142e579-e075-4fab-8b6c-6a582b202f41"
@@ -46294,7 +46360,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-09-24T15:01:26",
+              "maxprepsModifiedOn": "2026-11-28T13:29:06",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -46307,7 +46373,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Bellarmine College Prep HS"
             }
           },
           "ref": "c83d3699-85d2-4b52-aac8-cbf575c645a4"
@@ -59949,7 +60015,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-24T21:01:51",
+              "maxprepsModifiedOn": "2026-11-28T08:30:38",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -90194,7 +90260,7 @@
             "site": "home",
             "status": "scheduled",
             "urls": {
-              "goFan": "https://gofan.co/event/7105947?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/7105961?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/half-moon-bay-vs-hillsdale-fighting-knights-san-mateo/2-12-2027/?c=f9806118-254f-4231-af48-5da8adaa05c7",
               "nfhsStream": null
             },
