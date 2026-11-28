@@ -1689,16 +1689,25 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Mount Olive High School",
+          "url": "https://www.raidersfieldhockey.com/custom_pages/86199/locations"
+        },
+        {
+          "quote": "Mount Olive Middle School",
+          "url": "https://www.raidersfieldhockey.com/custom_pages/86199/locations"
+        }
+      ],
       "match": [
         "raiders fh"
       ],
-      "name": "Raiders FH",
+      "name": "Raiders Field Hockey",
       "norCal": false,
-      "region": null,
+      "region": "Flanders, N.J.",
       "siteClub": null,
       "slug": "raiders-fh",
-      "website": null
+      "website": "https://www.raidersfieldhockey.com/"
     },
     {
       "california": false,
