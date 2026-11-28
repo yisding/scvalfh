@@ -177,6 +177,13 @@ const SOURCE_OVERRIDES: Readonly<Record<string, MascotSource & { why: string }>>
     file: 'mascot-sources/wilcox.png',
     why: "MaxPreps' is a small JPEG blown up to 400×294, blurred and blocky; the school's schedule has the same lettered W and bolt, drawn cleanly",
   },
+  'basis-silicon-valley': {
+    // The profile picture of the school's athletics Instagram (@bisv.athletics): the "BISV Athletics · Bobcats"
+    // roundel, cut from a screenshot of the enlarged picture (713×713, outside the circle transparent). Instagram's
+    // image addresses are signed and expire, so the file is kept here. Chosen by the site owner, 2026-11-28.
+    file: 'mascot-sources/basis-silicon-valley.png',
+    why: "the owner's choice: the athletics department's own roundel in place of MaxPreps' bobcat on red",
+  },
 };
 
 /** Every slug the two winter registries hold: an override may name one in a build whose registry does not. */

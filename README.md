@@ -3278,7 +3278,9 @@ screenshot with a frame around it), MacDonald from Santa Clara Unified's site (M
 of an image search; the district's is the condor without the wordmark), and Wilcox from the head of the
 school's own basketball schedule (MaxPreps' is a small JPEG blown up). That schedule is a Google Doc
 with no image address that lasts, so its logo is kept in `scripts/mascot-sources/wilcox.png` and the
-override names the file. Gunn's and Milpitas' are MaxPreps'.
+override names the file. Gunn's and Milpitas' are MaxPreps'. BASIS Independent Silicon Valley's is the owner's
+choice: its athletics department's "BISV Athletics · Bobcats" roundel, the profile picture of @bisv.athletics on
+Instagram, whose image addresses expire, so it is kept in `scripts/mascot-sources/basis-silicon-valley.png`.
 The files are committed, not refreshed by the cron. Run `pnpm fetch-mascots` when a team joins a
 registry (`tests/mascots.test.ts` fails until its tiles exist, for every sport's registry) or a school
 changes its logo:
