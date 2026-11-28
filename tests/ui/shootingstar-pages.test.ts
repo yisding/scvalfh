@@ -297,19 +297,13 @@ describe('head-to-head counts only the two teams’ own games (review, 2026-11-2
   });
 });
 
-describe('a club whose teams have no game at all (College Connection, 2026-11-28)', () => {
-  it('says so on the clubs list instead of leaving the record out, and the team says "No games"', async () => {
-    const cc = FILE.teams.filter((t) => /^College Con/.test(t.name));
-    expect(cc.length).toBe(4);
-    for (const t of cc) expect(FILE.games.some((g) => g.sides.some((s) => s.teamId === t.id))).toBe(false);
-    const row = stripTags(clubs).match(/College Connection[^]*?no games scheduled/);
-    expect(row).not.toBeNull();
-    const page = stripTags(render(await TeamPage(params({ team: cc[0]!.slug }))));
-    expect(page).toContain('No games on the schedule');
-    expect(page).not.toContain('No more games');
-  });
-
-  it('keeps "No more games" for a team whose games are all played', () => {
-    expect(stripTags(clubs)).not.toMatch(/AlleyCats[^·]*· [^·]*· no games scheduled/);
+describe('College Connection, whose entries play no game, is left out (2026-11-28)', () => {
+  it('has no team, club or pool place, and every remaining team plays', () => {
+    expect(FILE.teams.some((t) => /^College Con/.test(t.name))).toBe(false);
+    expect(stripTags(clubs)).not.toContain('College Connection');
+    const playing = new Set(FILE.games.flatMap((g) => g.sides.map((s) => s.teamId)));
+    for (const t of FILE.teams) expect(playing.has(t.id), t.name).toBe(true);
+    const pooled = FILE.divisions.flatMap((d) => d.pools.flatMap((p) => p.teamIds));
+    expect(pooled.length).toBe(FILE.teams.length);
   });
 });

@@ -4022,8 +4022,9 @@ two, 338 of 730 games final):
 - **"College Connection" entries with no games.** Four teams named for the organizer's brand ("College Conenction
   U12", "College Connection U14", "U19", "U19 2") sit in exactly the four pools that have crossover games (U12 Pool A,
   U14 7v7 Pool B, U19 Pools H and L), and no game names any of them (their `IDGames` are empty, their records 0-0-0):
-  placeholders whose games TourneyMachine scheduled as crossovers. They are kept as TourneyMachine lists them; the
-  clubs list says "no games scheduled" and the team page "No games on the schedule" (2026-11-28).
+  placeholders whose games TourneyMachine scheduled as crossovers (or entries that withdrew: the feed cannot say).
+  They are left out with their pool places (`dropTeamsWithoutGames`, owner decision 2026-11-28), as is the club;
+  a team no game names is never left out of a pool that feeds a placement game, whose places are positions.
 - **No placement games.** Every game is a pool game or a crossover; nothing is fed from pool places.
 - **The rules, from the organizer.** Performance Sport Events' event page (it answers a browser User-Agent) links its
   club packet, https://performancesportevents.com/wp-content/uploads/2026/10/SSTG26-Club-Packet.pdf (read
@@ -4040,7 +4041,7 @@ two, 338 of 730 games final):
 - **Records lag a little.** TourneyMachine's team records were seen a few minutes behind its game scores (four U14
   teams 0-0-0 after a final game); the next read catches up.
 
-**Clubs (`data/field-hockey/shootingstar-clubs.json`), by hand on 2026-11-28.** 98 clubs, every one of the 296 teams
+**Clubs (`data/field-hockey/shootingstar-clubs.json`), by hand on 2026-11-28.** 97 clubs, every one of the 292 teams
 matched to one (no automatic club), with the same rules and schema as `festival-clubs.json`: a hometown, website or
 description only with a quoted source, a description of at most 25 words from the club's own site. Researched in two
 halves and each quote checked against a fetched copy of its page (two Mayhem quotes from mainlinefieldhockey.com, which

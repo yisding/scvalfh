@@ -178,6 +178,7 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
     infoUrl: args.event.infoUrl,
     skipDivisions: args.event.skipDivisions,
     crossoverGames: args.event.crossoverGames,
+    dropTeamsWithoutGames: args.event.dropTeamsWithoutGames,
     defaultFormat: args.event.defaultFormat,
     siteNames: args.event.siteNames,
   });

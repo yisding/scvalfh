@@ -285,30 +285,6 @@
     },
     {
       "california": false,
-      "description": "Brand of Performance Sport Events, the Shooting Star organizer, that runs College Connection recruiting showcases hosted at colleges.",
-      "evidence": [
-        {
-          "quote": "Hosted at different colleges throughout the country, College Connection Showcases are where the best compete.",
-          "url": "https://performancesportevents.com/"
-        },
-        {
-          "quote": "College Connection, Shooting Star, & Elite Field Hockey.",
-          "url": "https://performancesportevents.com/"
-        }
-      ],
-      "match": [
-        "college connection",
-        "college conenction"
-      ],
-      "name": "College Connection",
-      "norCal": false,
-      "region": null,
-      "siteClub": null,
-      "slug": "college-connection",
-      "website": "https://performancesportevents.com/"
-    },
-    {
-      "california": false,
       "description": "Offers field hockey programs for players ages 5 to 55-plus in Denver and Boulder, including youth teams and adult leagues.",
       "evidence": [
         {
