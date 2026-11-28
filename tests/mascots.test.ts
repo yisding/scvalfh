@@ -51,7 +51,7 @@ const STEMS = [
     ...PSAL_BASKETBALL_SEEDS.map((s) => s.slug),
     ...SCVAL_VOLLEYBALL_SEEDS.map((s) => s.slug),
     ...BVAL_VOLLEYBALL_SEEDS.map((s) => s.slug),
-    // The VAL's middle schools: tiles of their initials (scripts/build-initials-tiles.ts), no source giving a logo.
+    // The VAL's middle schools: their school sites' logos (SOURCE_OVERRIDES in scripts/fetch-mascots.ts).
     ...VAL_SOCCER_SEEDS.map((s) => s.slug),
     ...Object.values(JV_OUTSIDE_TEAMS).map((t) => t.mascot),
   ]),

@@ -1741,6 +1741,11 @@ How it differs from the high school builds:
   build, under the anchors the other pages link to.
 - **Ids of our own**: a school's id is `val-<slug>`; Cupertino and Sunnyvale Middle School are `cupertino-ms` and
   `sunnyvale-ms`. The league publishes no school colors, so every badge has one neutral pair.
+- **Mascot tiles from the schools' own sites**: the league publishes no logos and MaxPreps carries none of these
+  schools, so each tile is the logo on the school's own site (`SOURCE_OVERRIDES` in scripts/fetch-mascots.ts, read
+  2026-11-28; `SCVAL_SPORT=val-soccer pnpm fetch-mascots --only <slug>`). Sunnyvale Middle School's is the Spartan
+  helmet cropped from its "sms spartans" lockup; Lawson's site has only a 191×74 "Lawson Lightning" wordmark. Until
+  then the tiles were the schools' initials (`scripts/build-initials-tiles.ts`, removed with its last school).
 
 The offline corpus is `tests/fixtures/corpus/val-soccer-2026-11-21/`, and the parser's fixtures are three captured
 pages under `tests/fixtures/teamsideline/`. `update-data-val-soccer.yml` refreshes the data twice a day from Nov 21 to

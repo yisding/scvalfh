@@ -64,6 +64,7 @@ import { SCCAL_SOCCER_SEEDS } from '../lib/registry/soccer/sccal';
 import { SCVAL_SOCCER_SEEDS } from '../lib/registry/soccer/scval';
 import { WBAL_SOCCER_SEEDS } from '../lib/registry/soccer/wbal';
 import { WCAL_SOCCER_SEEDS } from '../lib/registry/soccer/wcal';
+import { VAL_SOCCER_SEEDS } from '../lib/registry/val-soccer/val';
 import { MASCOT_FILE_SIZES } from '../lib/schools/mascots';
 import { CHROME_USER_AGENT, HttpClient } from '../lib/sources/http';
 import { TEAMS } from '../lib/teams';
@@ -85,9 +86,16 @@ const SBLIVE = 'https://assets.scorebooklive.com/uploads/production';
 /**
  * Where one school's logo is read from: an address, or a file under scripts/ for a logo with no lasting address.
  * `background` (hex) is the colour the logo is flattened onto in place of white, for a logo drawn in white for a
- * coloured page (Monterey Bay Academy's): on white it would vanish.
+ * coloured page (Monterey Bay Academy's): on white it would vanish. `crop` (source pixels) cuts the mark out of a
+ * wider lockup first (Sunnyvale Middle School's Spartan helmet, out of its "sms spartans" wordmark).
  */
-type MascotSource = ({ url: string; file?: undefined } | { file: string; url?: undefined }) & { background?: string };
+type MascotSource = ({ url: string; file?: undefined } | { file: string; url?: undefined }) & {
+  background?: string;
+  crop?: { left: number; top: number; width: number; height: number };
+};
+
+/** Cupertino Union's and Sunnyvale's school sites' image CDN (f_auto serves a WebP or PNG for this Accept). */
+const FINALSITE = 'https://resources.finalsite.net/images/f_auto,q_auto';
 
 /**
  * Schools drawn from another source than MaxPreps, by slug. Only for a MaxPreps mascot that does
@@ -200,11 +208,60 @@ const SOURCE_OVERRIDES: Readonly<Record<string, MascotSource & { why: string }>>
     background: '#003349',
     why: "MaxPreps has no mascot for Monterey Bay Academy and si.com no logo (its tile was the initials MBA); the owner's choice, 2026-11-28",
   },
+  // ----- The VAL's middle schools (lib/registry/val-soccer/val.ts) -----
+  // MaxPreps carries none of them and the VAL publishes no logos, so each is the logo on the school's own site
+  // (read 2026-11-28; until then their tiles were their initials). The owner's request, 2026-11-28.
+  blach: {
+    url: 'https://files.smartsites.parentsquare.com/9657/header_logo_img_vcd18u6qptgncpnpoep.png',
+    why: "the school site's header logo, the Blach falcon (450×300)",
+  },
+  egan: {
+    url: 'https://files.smartsites.parentsquare.com/9659/header_logo_img_quecfv0ejoqh7lfdbna.png',
+    why: "the school site's header logo, the Egan viking (900×900)",
+  },
+  columbia: {
+    url: `${FINALSITE}/v1745931908/sesdorg/ph3qd0yadwmq6zqtzta9/ColumbiaMiddlePrimaryLogoImage.jpg`,
+    why: "the school site's primary logo, the Columbia bulldog over its name (360×350)",
+  },
+  'sunnyvale-ms': {
+    url: `${FINALSITE}/v1745954329/sesdorg/zatfgjcac3k3wxnyrj0i/SunnyvaleMiddlePrimaryLogoImage.png`,
+    crop: { left: 0, top: 0, width: 282, height: 290 },
+    why: "the Spartan helmet of the school site's primary logo (1015×290, the helmet beside \"sms spartans\")",
+  },
+  crittenden: {
+    url: 'https://cdnsm5-ss12.sharpschool.com/UserFiles/Servers/Server_13544126/Image/logo/crittendenLogo1.jpg',
+    why: "the school site's header logo, the Crittenden panther (1369×648)",
+  },
+  graham: {
+    url: 'https://cdnsm5-ss12.sharpschool.com/UserFiles/Servers/Server_8768019/Templates/assets/graham_logo_jun_11.png',
+    why: "the school site's header logo, the Graham bear (620×601)",
+  },
+  'cupertino-ms': {
+    url: `${FINALSITE}/v1642772373/cusdk8org/ec9swbijrnf63ldva0gb/BearPridePaw.png`,
+    why: "the school site's header logo, the \"Bear Pride CMS\" paw (3085×2807)",
+  },
+  hyde: {
+    url: `${FINALSITE}/v1642706664/cusdk8org/feak67gtwqtghjimfx9s/HYDE_LIONS_2019.png`,
+    why: "the school site's header logo, the Hyde lion (600×538)",
+  },
+  kennedy: {
+    url: `${FINALSITE}/v1675194157/cusdk8org/rjaeyvvkghcxybrfz8uc/KennedyMiddleSchool.png`,
+    why: "the school site's header logo, the Kennedy cougar paw (2250×2250)",
+  },
+  lawson: {
+    url: `${FINALSITE}/v1642772373/cusdk8org/pvhiefai1tw2ujmuaitp/lawson.jpg`,
+    why: "the school site's header logo, the \"Lawson Lightning\" wordmark (191×74, the only copy the site has)",
+  },
+  miller: {
+    url: `${FINALSITE}/v1655413514/cusdk8org/myac7k9yffes5dotqzr4/miller_logo_2022.png`,
+    why: "the school site's header logo, the Miller mustang roundel (1020×1020)",
+  },
 };
 
-/** Every slug the two winter registries hold: an override may name one in a build whose registry does not. */
+/** Every slug the winter registries and the VAL's hold: an override may name one in a build whose registry does not. */
 const WINTER_SLUGS: ReadonlySet<string> = new Set(
   [
+    ...VAL_SOCCER_SEEDS,
     ...SCVAL_SOCCER_SEEDS, ...SCVAL_BASKETBALL_SEEDS, ...BVAL_SOCCER_SEEDS, ...BVAL_BASKETBALL_SEEDS,
     ...WCAL_SOCCER_SEEDS, ...WBAL_SOCCER_SEEDS, ...PAL_SOCCER_SEEDS, ...SCCAL_SOCCER_SEEDS, ...WCAL_BASKETBALL_SEEDS,
     ...PCAL_SOCCER_SEEDS, ...PSAL_SOCCER_SEEDS, ...PCAL_BASKETBALL_SEEDS, ...PSAL_BASKETBALL_SEEDS,
@@ -351,13 +408,14 @@ async function centredBlock(img: Buffer, edge: { r: number; g: number; b: number
 }
 
 /** One source image (a MaxPreps gif or an override) → the square WebP tiles, in MASCOT_FILE_SIZES order. */
-async function mascotTiles(source: Uint8Array, background = '#ffffff'): Promise<Buffer[]> {
+async function mascotTiles(source: Uint8Array, { background = '#ffffff', crop }: Pick<MascotSource, 'background' | 'crop'>): Promise<Buffer[]> {
   // First frame only, flattened onto white (a few gifs carry a transparent index, an override PNG
   // may be transparent throughout) or the override's background, then that margin cut, as its own pass:
   // chained, sharp trims first, and a transparent margin is never cut (Chartwell's sat 9px high).
   // Lossless PNG between the passes. An SVG is rasterized at 4× its 72dpi size (sharp ignores `density`
   // for a raster), so even a small viewBox resizes down to 128px.
-  const flattened = await sharp(source, { animated: false, density: 288 }).flatten({ background }).png().toBuffer();
+  const cropped = crop ? await sharp(source, { animated: false, density: 288 }).extract(crop).png().toBuffer() : source;
+  const flattened = await sharp(cropped, { animated: false, density: 288 }).flatten({ background }).png().toBuffer();
   let flat: Buffer = await sharp(flattened).trim({ background, threshold: 24 }).png().toBuffer();
   // A logo on an override's colour is inset on that colour, as one on white is: drawn to the edge, a round seal
   // runs into the tile's border.
@@ -422,8 +480,8 @@ export async function main(argv: readonly string[]): Promise<number> {
   // Every team is tried, and every failure named, before any tile is written: a run fails whole.
   const settled = await Promise.allSettled(
     teams.map(async (team) => {
-      const { url, file, background } = team.source;
-      if (file !== undefined) return { team, tiles: await mascotTiles(readFileSync(path.join(SCRIPTS_DIR, file)), background) };
+      const { url, file } = team.source;
+      if (file !== undefined) return { team, tiles: await mascotTiles(readFileSync(path.join(SCRIPTS_DIR, file)), team.source) };
       const res = await fetchWithRetry(() => (url.startsWith(SBLIVE) ? sblive : http).bytes(url, 'image/gif,image/png,image/webp,image/*'))
         .catch((e: unknown) => {
           throw new Error(`${team.slug}: ${url}: ${e instanceof Error ? e.message : String(e)}`);
@@ -431,7 +489,7 @@ export async function main(argv: readonly string[]): Promise<number> {
       if (!res.contentType?.startsWith('image/')) {
         throw new Error(`${team.slug}: ${res.url} answered ${res.contentType ?? 'no content type'}`);
       }
-      return { team, tiles: await mascotTiles(res.body, background) };
+      return { team, tiles: await mascotTiles(res.body, team.source) };
     }),
   );
   const failures = settled.flatMap((r) => (r.status === 'rejected' ? [r.reason instanceof Error ? r.reason.message : String(r.reason)] : []));
