@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0",
-  "contentHash": "f86cb1a3a41a5ce30ec071cdaf57236ca65b18390aea3ef4c29edba47825bbd7",
+  "contentHash": "ead94c65a564e11e1cdc0fc4559d371605b7ed83e80bddbb2d953b17f1eb5a92",
   "counts": {
     "byLeague": {
       "bval": {
@@ -77,11 +77,11 @@
   "crossCheck": {
     "agreements": 8,
     "backfilled": 2,
-    "compared": 80,
+    "compared": 81,
     "conflicts": 0,
     "sbliveOnlyScored": 6
   },
-  "fetchedAt": "2026-11-28T05:37:20.995Z",
+  "fetchedAt": "2026-11-28T14:36:35.197Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -163,7 +163,7 @@
   "requests": {
     "maxpreps": 158,
     "official": 5,
-    "sblive": 41
+    "sblive": 42
   },
   "sources": [
     {
@@ -1187,6 +1187,11 @@
       "status": "ok"
     },
     {
+      "label": "sblive scoreboard 2026-11-28",
+      "rowCount": 4,
+      "status": "ok"
+    },
+    {
       "label": "sblive ace-charter games",
       "rowCount": 2,
       "status": "ok"
@@ -1218,7 +1223,7 @@
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 33,
+      "rowCount": 34,
       "status": "ok"
     },
     {
@@ -1252,7 +1257,7 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-11-27",
+  "today": "2026-11-28",
   "warnings": 41,
   "window": {
     "firstGame": "2026-11-12T00:00:00",
