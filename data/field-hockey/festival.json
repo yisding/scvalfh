@@ -331,7 +331,7 @@
       "slug": "adult"
     }
   ],
-  "fetchedAt": "2026-11-28T16:14:24.946Z",
+  "fetchedAt": "2026-11-28T16:21:45.329Z",
   "fields": [
     {
       "id": "h20261030120711072516a028aa69c46",
@@ -9086,7 +9086,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/28/2026 4:11:02 PM",
+  "sourceVersion": "v6_11/28/2026 4:16:45 PM",
   "teams": [
     {
       "divisionKey": 3,
