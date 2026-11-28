@@ -14,7 +14,8 @@ export interface ClubRowModel {
   href: string;
   name: string;
   /**
-   * 'San Francisco' (this site's club region) for a California club, else the curated hometown ('Madison, Conn.').
+   * 'San Francisco' (this site's club region) for a California club, else the curated hometown ('Madison, Conn.')
+   * or none.
    * This site's club pages are California's, so their region never names a club from elsewhere: HTC's East Coast
    * team shares /clubs/htc (San Diego) with HTC CA but plays out of Connecticut.
    */
@@ -55,7 +56,7 @@ export function clubRow(m: FestivalModel, club: FestivalClub, site: SiteClubLook
     slug: club.slug,
     href: clubHref(club.slug),
     name: club.name,
-    region: club.california ? (info?.regionLabel ?? club.region) : (club.region ?? info?.regionLabel ?? null),
+    region: club.california ? (info?.regionLabel ?? club.region) : club.region,
     teams: club.teamIds.map((id) => teamRef(m, id)),
     teamsWord: plural(club.teamIds.length, 'team'),
     record: total.w + total.l + total.t > 0 ? recordString(total) : null,

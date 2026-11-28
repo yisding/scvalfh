@@ -288,6 +288,24 @@ describe('club and team pages', () => {
     expect(text.indexOf('Southern California')).toBeLessThan(text.indexOf('Every other club'));
   });
 
+  it('/festival/clubs gives HTC its own hometown and links the two HTC clubs from each other’s rows', () => {
+    // A row runs from its club link to the next row's: the club links are the only bold ones.
+    const row = (slug: string, name: string) => {
+      const start = clubs.indexOf(`font-semibold whitespace-normal" href="/festival/clubs/${slug}">${name}</a>`);
+      expect(start, slug).toBeGreaterThan(-1);
+      const next = clubs.indexOf('font-semibold', start + 1);
+      return clubs.slice(start, next === -1 ? undefined : next);
+    };
+    const htcRow = row('htc', 'HTC');
+    expect(stripTags(htcRow)).toContain('Madison, Conn.');
+    expect(stripTags(htcRow)).not.toContain('San Diego');
+    expect(htcRow).toContain('href="/festival/clubs/htc-ca"');
+    expect(stripTags(htcRow).replace(/\s+/g, ' ')).toContain('Also from HTC: HTC CA (U19)');
+    const caRow = row('htc-ca', 'HTC CA');
+    expect(caRow).toContain('href="/festival/clubs/htc"');
+    expect(stripTags(caRow).replace(/\s+/g, ' ')).toContain('Also from HTC: HTC (U16)');
+  });
+
   it('a team page marks its own row in the pool table, lights its division tab and has a Follow control', () => {
     expect(team).toContain('class="relative sx-self"');
     expect(team).toMatch(/<a class="sx-tab" aria-current="true" href="\/festival\/u16">/);
