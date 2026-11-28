@@ -13,7 +13,8 @@ import { HAS_FESTIVAL } from '../../../lib/sports/current';
 /**
  * /festival/clubs — every club with a team at the National Hockey Festival (DESIGN §35): California's first
  * (Northern, then Southern, by this site's club region), then every other club A–Z. Each row: the club (its
- * festival page), its region where known, its teams by division, and their pool records added up. A club is
+ * festival page), its region where known, its teams by division, their pool records added up, and the other
+ * festival clubs that are the same club on this site (HTC's East Coast team and HTC CA link each other). A club is
  * USA Field Hockey's participating-clubs name, matched to TourneyMachine's team names by hand
  * (data/field-hockey/festival-clubs.json); a team no curated club matches gets a club named from the team.
  *
@@ -77,6 +78,20 @@ export default function FestivalClubsPage() {
                     </li>
                   ))}
                 </ul>
+                {club.site && club.siblings.length > 0 ? (
+                  <p className="m-0 text-cell text-ink-2">
+                    Also from {club.site.name}:{' '}
+                    {club.siblings.map((s, i) => (
+                      <span key={s.slug}>
+                        {i > 0 ? ', ' : null}
+                        <Link href={s.href} prefetch={false} className="sx-action text-cell">
+                          {s.name}
+                        </Link>{' '}
+                        ({s.divisions})
+                      </span>
+                    ))}
+                  </p>
+                ) : null}
               </li>
             ))}
           </ul>
