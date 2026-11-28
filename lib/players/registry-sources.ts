@@ -320,8 +320,8 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
       skipped.push(`${sport} jv-rosters-school-sites ${team.slug} is for ${team.season}, the rosters for ${season}: left out`);
       continue;
     }
-    // A name rows of one list share under two different numbers (Cupertino basketball's two Ethans, #15 and #22,
-    // first names only) is two people the name cannot tell apart: it identifies nobody, as player-index.json
+    // A name rows of one list share under two different numbers (two players a first-names-only list calls Ethan,
+    // #15 and #22) is two people the name cannot tell apart: it identifies nobody, as player-index.json
     // leaves such a name out. The same row written twice (Point Loma field hockey's Chloe Zakaria, no number on
     // either) is one player, and stays.
     const numbers = new Map<string, Set<string>>();

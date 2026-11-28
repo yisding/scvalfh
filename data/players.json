@@ -38,12 +38,12 @@
     "classOfConflicts": 268,
     "multiSeason": 1209,
     "multiSport": 87,
-    "nameOnly": 704,
-    "observations": 16228,
-    "players": 7978,
+    "nameOnly": 701,
+    "observations": 16227,
+    "players": 7975,
     "review": 73,
-    "stintConflicts": 166,
-    "stints": 9898,
+    "stintConflicts": 167,
+    "stints": 9895,
     "withCareer": 7274
   },
   "notes": [
@@ -7153,6 +7153,47 @@
           "season": "25-26",
           "sport": "basketball",
           "team": "macdonald"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p044a583832",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "austin",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ],
+      "name": "Austin",
+      "names": [
+        "Austin"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "20",
+          "level": "jv",
+          "name": "Austin",
+          "observations": [
+            {
+              "jersey": "20",
+              "name": "Austin",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "cupertino"
         }
       ]
     },
@@ -14840,6 +14881,47 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p09418ed97d",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "jeremy",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ],
+      "name": "Jeremy",
+      "names": [
+        "Jeremy"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "30",
+          "level": "jv",
+          "name": "Jeremy",
+          "observations": [
+            {
+              "jersey": "30",
+              "name": "Jeremy",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -16742,47 +16824,6 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "saratoga"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p0ab37a5c4f",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "krish",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ],
-      "name": "Krish",
-      "names": [
-        "Krish"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "33",
-          "level": "jv",
-          "name": "Krish",
-          "observations": [
-            {
-              "jersey": "33",
-              "name": "Krish",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "cupertino"
         }
       ]
     },
@@ -35081,6 +35122,47 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p1476b9b8b9",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "vik",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ],
+      "name": "Vik",
+      "names": [
+        "Vik"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "4",
+          "level": "jv",
+          "name": "Vik",
+          "observations": [
+            {
+              "jersey": "4",
+              "name": "Vik",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p147f0348b2",
       "identifiers": [
         {
@@ -39967,7 +40049,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "1",
+              "other": "2",
+              "src": "school-jv-roster"
+            }
+          ],
           "grade": null,
           "height": null,
           "jersey": "1",
@@ -39982,6 +40071,11 @@
                 "G"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "Nevan Molina",
+              "src": "school-jv-roster"
             }
           ],
           "positions": [
@@ -72734,12 +72828,12 @@
           "conflicts": [],
           "grade": null,
           "height": null,
-          "jersey": "0",
+          "jersey": "3",
           "level": "jv",
           "name": "Caleb",
           "observations": [
             {
-              "jersey": "0",
+              "jersey": "3",
               "name": "Caleb",
               "src": "school-jv-roster"
             }
@@ -94644,6 +94738,47 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p37184fd2d4",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sanjay",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ],
+      "name": "Sanjay",
+      "names": [
+        "Sanjay"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "11",
+          "level": "jv",
+          "name": "Sanjay",
+          "observations": [
+            {
+              "jersey": "11",
+              "name": "Sanjay",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -110705,47 +110840,6 @@
     },
     {
       "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p3f54504a0a",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "arnav",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ],
-      "name": "Arnav",
-      "names": [
-        "Arnav"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "34",
-          "level": "jv",
-          "name": "Arnav",
-          "observations": [
-            {
-              "jersey": "34",
-              "name": "Arnav",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -114259,6 +114353,47 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "chico"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p417d38d279",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "abeer",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ],
+      "name": "Abeer",
+      "names": [
+        "Abeer"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "23",
+          "level": "jv",
+          "name": "Abeer",
+          "observations": [
+            {
+              "jersey": "23",
+              "name": "Abeer",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "cupertino"
         }
       ]
     },
@@ -129181,6 +129316,47 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "wilcox"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p492d962e74",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "siddi",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ],
+      "name": "Siddi",
+      "names": [
+        "Siddi"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "31",
+          "level": "jv",
+          "name": "Siddi",
+          "observations": [
+            {
+              "jersey": "31",
+              "name": "Siddi",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "cupertino"
         }
       ]
     },
@@ -191927,47 +192103,6 @@
     },
     {
       "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p6cc100770d",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "kaydan",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ],
-      "name": "Kaydan",
-      "names": [
-        "Kaydan"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "20",
-          "level": "jv",
-          "name": "Kaydan",
-          "observations": [
-            {
-              "jersey": "20",
-              "name": "Kaydan",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -239936,47 +240071,6 @@
     },
     {
       "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p88f4488898",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "dylan",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ],
-      "name": "Dylan",
-      "names": [
-        "Dylan"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "24",
-          "level": "jv",
-          "name": "Dylan",
-          "observations": [
-            {
-              "jersey": "24",
-              "name": "Dylan",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -241151,47 +241245,6 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "poway"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p897bb6181e",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "chris",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ],
-      "name": "Chris",
-      "names": [
-        "Chris"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "1",
-          "level": "jv",
-          "name": "Chris",
-          "observations": [
-            {
-              "jersey": "1",
-              "name": "Chris",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "cupertino"
         }
       ]
     },
@@ -252676,47 +252729,6 @@
     },
     {
       "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p8fd9122df4",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "neil",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ],
-      "name": "Neil",
-      "names": [
-        "Neil"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "32",
-          "level": "jv",
-          "name": "Neil",
-          "observations": [
-            {
-              "jersey": "32",
-              "name": "Neil",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -263618,47 +263630,6 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "kehillah"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p9606e1be83",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "sidd",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ],
-      "name": "Sidd",
-      "names": [
-        "Sidd"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "2",
-          "level": "jv",
-          "name": "Sidd",
-          "observations": [
-            {
-              "jersey": "2",
-              "name": "Sidd",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "cupertino"
         }
       ]
     },
@@ -283292,47 +283263,6 @@
     },
     {
       "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pa281fab153",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "nate",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ],
-      "name": "Nate",
-      "names": [
-        "Nate"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "3",
-          "level": "jv",
-          "name": "Nate",
-          "observations": [
-            {
-              "jersey": "3",
-              "name": "Nate",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -292516,47 +292446,6 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "st-ignatius"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pa7c8247382",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "jt",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ],
-      "name": "JT",
-      "names": [
-        "JT"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "12",
-          "level": "jv",
-          "name": "JT",
-          "observations": [
-            {
-              "jersey": "12",
-              "name": "JT",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "cupertino"
         }
       ]
     },
@@ -302895,6 +302784,47 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pad2a0a1211",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "yatharth",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ],
+      "name": "Yatharth",
+      "names": [
+        "Yatharth"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "12",
+          "level": "jv",
+          "name": "Yatharth",
+          "observations": [
+            {
+              "jersey": "12",
+              "name": "Yatharth",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -308262,47 +308192,6 @@
       ]
     },
     {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pb0ac9306c8",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "jordan",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ],
-      "name": "Jordan",
-      "names": [
-        "Jordan"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "23",
-          "level": "jv",
-          "name": "Jordan",
-          "observations": [
-            {
-              "jersey": "23",
-              "name": "Jordan",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ]
-    },
-    {
       "aliases": [
         {
           "kind": "nickname",
@@ -310540,47 +310429,6 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "silver-creek"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pb219caf15c",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "ben",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ],
-      "name": "Ben",
-      "names": [
-        "Ben"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "4",
-          "level": "jv",
-          "name": "Ben",
-          "observations": [
-            {
-              "jersey": "4",
-              "name": "Ben",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "cupertino"
         }
       ]
     },
@@ -321777,6 +321625,47 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb9d71318fe",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sahan",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ],
+      "name": "Sahan",
+      "names": [
+        "Sahan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "13",
+          "level": "jv",
+          "name": "Sahan",
+          "observations": [
+            {
+              "jersey": "13",
+              "name": "Sahan",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -323992,47 +323881,6 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "willow-glen"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pbad43c1ed7",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "ashwin",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ],
-      "name": "Ashwin",
-      "names": [
-        "Ashwin"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "21",
-          "level": "jv",
-          "name": "Ashwin",
-          "observations": [
-            {
-              "jersey": "21",
-              "name": "Ashwin",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "cupertino"
         }
       ]
     },
@@ -352712,6 +352560,47 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pcbfdc31ba4",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "aiden",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ],
+      "name": "Aiden",
+      "names": [
+        "Aiden"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "22",
+          "level": "jv",
+          "name": "Aiden",
+          "observations": [
+            {
+              "jersey": "22",
+              "name": "Aiden",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -379864,14 +379753,14 @@
       "identifiers": [
         {
           "kind": "name",
-          "name": "harry",
+          "name": "harryyuejishen",
           "sport": "basketball",
           "team": "cupertino"
         }
       ],
-      "name": "Harry",
+      "name": "Harry (Yueji) Shen",
       "names": [
-        "Harry"
+        "Harry (Yueji) Shen"
       ],
       "stints": [
         {
@@ -379881,10 +379770,10 @@
           "height": null,
           "jersey": null,
           "level": "jv",
-          "name": "Harry",
+          "name": "Harry (Yueji) Shen",
           "observations": [
             {
-              "name": "Harry",
+              "name": "Harry (Yueji) Shen",
               "src": "school-jv-roster"
             }
           ],
@@ -395792,6 +395681,11 @@
                 "C"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "Michael Cutsail",
+              "src": "school-jv-roster"
             }
           ],
           "positions": [
@@ -405387,47 +405281,6 @@
       ]
     },
     {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pecb3acc5a6",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "blain",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ],
-      "name": "Blain",
-      "names": [
-        "Blain"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "5",
-          "level": "jv",
-          "name": "Blain",
-          "observations": [
-            {
-              "jersey": "5",
-              "name": "Blain",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ]
-    },
-    {
       "aliases": [
         {
           "kind": "variant",
@@ -405871,6 +405724,47 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "san-lorenzo-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "ped15ec120d",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kingsley",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ],
+      "name": "Kingsley",
+      "names": [
+        "Kingsley"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "14",
+          "level": "jv",
+          "name": "Kingsley",
+          "observations": [
+            {
+              "jersey": "14",
+              "name": "Kingsley",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "cupertino"
         }
       ]
     },
@@ -427755,6 +427649,47 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pfa986d9065",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "evan",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ],
+      "name": "Evan",
+      "names": [
+        "Evan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "5",
+          "level": "jv",
+          "name": "Evan",
+          "observations": [
+            {
+              "jersey": "5",
+              "name": "Evan",
+              "src": "school-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "cupertino"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -436820,47 +436755,6 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "university-sf"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pff95aef943",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "kyle",
-          "sport": "basketball",
-          "team": "cupertino"
-        }
-      ],
-      "name": "Kyle",
-      "names": [
-        "Kyle"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": "10",
-          "level": "jv",
-          "name": "Kyle",
-          "observations": [
-            {
-              "jersey": "10",
-              "name": "Kyle",
-              "src": "school-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "cupertino"
         }
       ]
     },
