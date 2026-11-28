@@ -46,8 +46,8 @@
             "h202610301320197688f62308cab0d4a",
             "h20261030132019768f6d4c394a2814f",
             "h202610301320197685e26f66155d740",
-            "h2026103013201976979f08e001d8a4c",
             "h20261030132019769cb4e75e30d7d4e",
+            "h2026103013201976979f08e001d8a4c",
             "h2026103013201976929f6a5b7ced442"
           ]
         },
@@ -211,8 +211,8 @@
           "teamIds": [
             "h202610301437422129d38ded796084f",
             "h20261030143742212ee97d052b6204f",
-            "h20261030143742212c1deb3cd8d0a4b",
             "h20261030143742212f37676d7566445",
+            "h20261030143742212c1deb3cd8d0a4b",
             "h2026103014374221254b2ab07eb5044",
             "h20261030143742212c5abb28c836548"
           ]
@@ -331,7 +331,7 @@
       "slug": "adult"
     }
   ],
-  "fetchedAt": "2026-11-28T17:48:56.475Z",
+  "fetchedAt": "2026-11-28T18:15:56.547Z",
   "fields": [
     {
       "id": "h20261030120711072516a028aa69c46",
@@ -8297,7 +8297,10 @@
       "layout": null,
       "number": "P72",
       "poolId": "h20261030143742212c426d0f56f0545",
-      "score": null,
+      "score": [
+        0,
+        1
+      ],
       "sides": [
         {
           "label": "New Heights U16 Blue",
@@ -8312,7 +8315,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -8323,7 +8326,10 @@
       "layout": null,
       "number": "P68",
       "poolId": "h20261030143742211ec937e88f57d4b",
-      "score": null,
+      "score": [
+        3,
+        0
+      ],
       "sides": [
         {
           "label": "AGH U16 1",
@@ -8338,7 +8344,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -8349,7 +8355,10 @@
       "layout": null,
       "number": "P67",
       "poolId": "h20261030143742211ec937e88f57d4b",
-      "score": null,
+      "score": [
+        0,
+        3
+      ],
       "sides": [
         {
           "label": "IFHCK Spirit",
@@ -8364,7 +8373,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -8375,7 +8384,10 @@
       "layout": null,
       "number": "P69",
       "poolId": "h20261030143742211ec937e88f57d4b",
-      "score": null,
+      "score": [
+        1,
+        3
+      ],
       "sides": [
         {
           "label": "U16 Gateway Red Stars",
@@ -8390,7 +8402,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -8453,7 +8465,10 @@
       "layout": null,
       "number": "P70",
       "poolId": "h20261030143742212c426d0f56f0545",
-      "score": null,
+      "score": [
+        2,
+        0
+      ],
       "sides": [
         {
           "label": "Charlotte Ambush U16",
@@ -8468,7 +8483,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 5,
@@ -8479,7 +8494,10 @@
       "layout": null,
       "number": "P37",
       "poolId": "h20261030132019768d81d0268463949",
-      "score": null,
+      "score": [
+        0,
+        0
+      ],
       "sides": [
         {
           "label": "U12 Gateway Red Stripes",
@@ -8494,7 +8512,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 5,
@@ -8505,7 +8523,10 @@
       "layout": null,
       "number": "P38",
       "poolId": "h20261030132019768d81d0268463949",
-      "score": null,
+      "score": [
+        0,
+        3
+      ],
       "sides": [
         {
           "label": "Beastie U12 Black",
@@ -8520,7 +8541,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 5,
@@ -8531,7 +8552,10 @@
       "layout": null,
       "number": "P36",
       "poolId": "h20261030132019768d81d0268463949",
-      "score": null,
+      "score": [
+        7,
+        1
+      ],
       "sides": [
         {
           "label": "Mid-Jersey Knights FHC",
@@ -8546,7 +8570,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 14,
@@ -8560,7 +8584,10 @@
       },
       "number": "B2",
       "poolId": null,
-      "score": null,
+      "score": [
+        2,
+        1
+      ],
       "sides": [
         {
           "label": "[3] Pinnacle White",
@@ -8581,7 +8608,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -9125,7 +9152,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/28/2026 5:40:11 PM",
+  "sourceVersion": "cached_11/28/2026 6:14:00 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -9245,10 +9272,10 @@
       "name": "Beastie U12 Black",
       "poolId": "h20261030132019768d81d0268463949",
       "record": {
-        "ga": 20,
-        "gd": -13,
+        "ga": 23,
+        "gd": -16,
         "gf": 7,
-        "l": 3,
+        "l": 4,
         "pts": 1,
         "t": 1,
         "w": 0
@@ -9329,8 +9356,8 @@
         "gd": 5,
         "gf": 13,
         "l": 1,
-        "pts": 9,
-        "t": 0,
+        "pts": 10,
+        "t": 1,
         "w": 3
       },
       "slug": "u12-gateway-red-stripes"
@@ -9373,10 +9400,10 @@
       "name": "IFHCK Thunder",
       "poolId": "h20261030132019768d81d0268463949",
       "record": {
-        "ga": 17,
-        "gd": -8,
-        "gf": 9,
-        "l": 2,
+        "ga": 24,
+        "gd": -14,
+        "gf": 10,
+        "l": 3,
         "pts": 2,
         "t": 2,
         "w": 0
@@ -9405,13 +9432,13 @@
       "name": "Mid-Jersey Knights FHC",
       "poolId": "h20261030132019768d81d0268463949",
       "record": {
-        "ga": 2,
-        "gd": 22,
-        "gf": 24,
+        "ga": 3,
+        "gd": 28,
+        "gf": 31,
         "l": 0,
-        "pts": 12,
+        "pts": 15,
         "t": 0,
-        "w": 4
+        "w": 5
       },
       "slug": "u12-mid-jersey-knights-fhc"
     },
@@ -9422,12 +9449,12 @@
       "poolId": "h20261030132019768d81d0268463949",
       "record": {
         "ga": 14,
-        "gd": -10,
-        "gf": 4,
+        "gd": -7,
+        "gf": 7,
         "l": 3,
-        "pts": 1,
+        "pts": 4,
         "t": 1,
-        "w": 0
+        "w": 1
       },
       "slug": "u12-new-heights-gold"
     },
@@ -9457,8 +9484,8 @@
         "gd": 4,
         "gf": 13,
         "l": 1,
-        "pts": 9,
-        "t": 0,
+        "pts": 10,
+        "t": 1,
         "w": 3
       },
       "slug": "u12-windy-city-blast"
@@ -9982,12 +10009,12 @@
       "poolId": "h20261030143742211ec937e88f57d4b",
       "record": {
         "ga": 3,
-        "gd": 8,
-        "gf": 11,
+        "gd": 11,
+        "gf": 14,
         "l": 1,
-        "pts": 9,
+        "pts": 12,
         "t": 0,
-        "w": 3
+        "w": 4
       },
       "slug": "u16-agh-1"
     },
@@ -10013,10 +10040,10 @@
       "name": "AGH U16 3",
       "poolId": "h20261030143742212c426d0f56f0545",
       "record": {
-        "ga": 5,
-        "gd": 2,
+        "ga": 7,
+        "gd": 0,
         "gf": 7,
-        "l": 1,
+        "l": 2,
         "pts": 7,
         "t": 1,
         "w": 2
@@ -10046,12 +10073,12 @@
       "poolId": "h20261030143742212c426d0f56f0545",
       "record": {
         "ga": 3,
-        "gd": 8,
-        "gf": 11,
+        "gd": 10,
+        "gf": 13,
         "l": 1,
-        "pts": 9,
+        "pts": 12,
         "t": 0,
-        "w": 3
+        "w": 4
       },
       "slug": "u16-charlotte-ambush"
     },
@@ -10093,10 +10120,10 @@
       "name": "U16 Gateway Red Stars",
       "poolId": "h20261030143742211ec937e88f57d4b",
       "record": {
-        "ga": 11,
-        "gd": -3,
-        "gf": 8,
-        "l": 2,
+        "ga": 14,
+        "gd": -5,
+        "gf": 9,
+        "l": 3,
         "pts": 4,
         "t": 1,
         "w": 1
@@ -10110,12 +10137,12 @@
       "poolId": "h20261030143742212c426d0f56f0545",
       "record": {
         "ga": 6,
-        "gd": 1,
-        "gf": 7,
+        "gd": 2,
+        "gf": 8,
         "l": 2,
-        "pts": 4,
+        "pts": 7,
         "t": 1,
-        "w": 1
+        "w": 2
       },
       "slug": "u16-gateway-red-stripes"
     },
@@ -10173,10 +10200,10 @@
       "name": "IFHCK Spirit",
       "poolId": "h20261030143742211ec937e88f57d4b",
       "record": {
-        "ga": 15,
-        "gd": -14,
+        "ga": 18,
+        "gd": -17,
         "gf": 1,
-        "l": 4,
+        "l": 5,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -10237,10 +10264,10 @@
       "name": "New Heights U16 Blue",
       "poolId": "h20261030143742212c426d0f56f0545",
       "record": {
-        "ga": 15,
-        "gd": -14,
+        "ga": 16,
+        "gd": -15,
         "gf": 1,
-        "l": 3,
+        "l": 4,
         "pts": 1,
         "t": 1,
         "w": 0
@@ -10301,10 +10328,10 @@
       "name": "Pinnacle Sky",
       "poolId": "h20261030143742211ec937e88f57d4b",
       "record": {
-        "ga": 7,
-        "gd": -1,
+        "ga": 10,
+        "gd": -4,
         "gf": 6,
-        "l": 2,
+        "l": 3,
         "pts": 4,
         "t": 1,
         "w": 1
@@ -10382,12 +10409,12 @@
       "poolId": "h20261030143742211ec937e88f57d4b",
       "record": {
         "ga": 1,
-        "gd": 9,
-        "gf": 10,
+        "gd": 12,
+        "gf": 13,
         "l": 0,
-        "pts": 12,
+        "pts": 15,
         "t": 0,
-        "w": 4
+        "w": 5
       },
       "slug": "u16-texas-pride-red"
     },
@@ -10413,13 +10440,13 @@
       "name": "Windy City Flame",
       "poolId": "h20261030143742211ec937e88f57d4b",
       "record": {
-        "ga": 2,
-        "gd": 1,
-        "gf": 3,
+        "ga": 3,
+        "gd": 3,
+        "gf": 6,
         "l": 2,
-        "pts": 6,
+        "pts": 9,
         "t": 0,
-        "w": 2
+        "w": 3
       },
       "slug": "u16-windy-city-flame"
     },
