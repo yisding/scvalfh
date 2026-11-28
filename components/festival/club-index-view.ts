@@ -1,6 +1,7 @@
 import type { FestivalClub } from '../../lib/festival/festival';
 import { plural, recordString } from '../../lib/format';
 import { clubHref, festivalModel, teamRef, type FestivalModel, type TeamRef } from './festival-model';
+import { siblingClubs, type ClubSiblingModel } from './club-view';
 import { siteClubInfo, type SiteClubLookup } from './site-clubs';
 
 /**
@@ -12,7 +13,12 @@ export interface ClubRowModel {
   slug: string;
   href: string;
   name: string;
-  /** 'San Francisco' (this site's club region), or the curated region. */
+  /**
+   * 'San Francisco' (this site's club region) for a California club, else the curated hometown ('Madison, Conn.')
+   * or none.
+   * This site's club pages are California's, so their region never names a club from elsewhere: HTC's East Coast
+   * team shares /clubs/htc (San Diego) with HTC CA but plays out of Connecticut.
+   */
   region: string | null;
   teams: TeamRef[];
   /** '3 teams'. */
@@ -20,6 +26,8 @@ export interface ClubRowModel {
   /** The teams' pool records added up: '7-3-1'; null before any of them has played. */
   record: string | null;
   site: { name: string; href: string } | null;
+  /** The other festival clubs that are the same club on this site (HTC and HTC CA), each row linking the other. */
+  siblings: ClubSiblingModel[];
 }
 
 export interface ClubIndexGroupModel {
@@ -48,11 +56,12 @@ export function clubRow(m: FestivalModel, club: FestivalClub, site: SiteClubLook
     slug: club.slug,
     href: clubHref(club.slug, m.base),
     name: club.name,
-    region: info?.regionLabel ?? club.region,
+    region: club.california ? (info?.regionLabel ?? club.region) : club.region,
     teams: club.teamIds.map((id) => teamRef(m, id)),
     teamsWord: plural(club.teamIds.length, 'team'),
     record: total.w + total.l + total.t > 0 ? recordString(total) : null,
     site: info ? { name: info.name, href: info.href } : null,
+    siblings: info ? siblingClubs(m, club) : [],
   };
 }
 

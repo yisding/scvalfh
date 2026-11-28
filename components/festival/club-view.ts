@@ -34,6 +34,14 @@ export interface ClubTeamSectionModel {
   path: PlacementPathModel;
 }
 
+export interface ClubSiblingModel {
+  slug: string;
+  name: string;
+  href: string;
+  /** 'U19', 'U12, U14 11v11 and U16'. */
+  divisions: string;
+}
+
 export interface ClubViewModel {
   slug: string;
   name: string;
@@ -51,7 +59,7 @@ export interface ClubViewModel {
    * U16 team and its California U19 team as two clubs, "HTC" and "HTC CA", and so does festival-clubs.json). Each
    * page links the other, California first, with the divisions so a reader can tell them apart.
    */
-  siblings: { slug: string; name: string; href: string; divisions: string }[];
+  siblings: ClubSiblingModel[];
   /** '7 teams', 'U12, U14 11v11, U16 and U19'. */
   meta: string[];
   teams: ClubTeamSectionModel[];
@@ -84,21 +92,29 @@ export function clubProfile(club: FestivalClub, info: SiteClubInfo | null): Club
   };
 }
 
+/** The divisions of a club's teams, in team order, each once: ['U12', 'U16']. */
+function divisionsOf(m: FestivalModel, teamIds: readonly string[]): string[] {
+  return [...new Set(teamIds.map((id) => m.divisionByKey.get(m.teamById.get(id)!.divisionKey)!.short))];
+}
+
+/**
+ * The other festival clubs that are the same club on this site (HTC and HTC CA), California first, each with its
+ * divisions so a reader can tell them apart. Shared by a club's page and its /festival/clubs row.
+ */
+export function siblingClubs(m: FestivalModel, club: FestivalClub): ClubSiblingModel[] {
+  if (!club.siteClub) return [];
+  return m.clubs
+    .filter((c) => c.slug !== club.slug && c.siteClub === club.siteClub)
+    .sort((a, b) => Number(b.california) - Number(a.california))
+    .map((c) => ({ slug: c.slug, name: c.name, href: clubHref(c.slug, m.base), divisions: listWords(divisionsOf(m, c.teamIds)) }));
+}
+
 export function buildClubView(slug: string, m: FestivalModel = festivalModel(), site: SiteClubLookup = siteClubInfo): ClubViewModel | null {
   const club = m.clubBySlug.get(slug);
   if (!club) return null;
   const info = club.siteClub ? site(club.siteClub) : null;
   const ids = new Set(club.teamIds);
-  const divisionsOf = (teamIds: readonly string[]) => [
-    ...new Set(teamIds.map((id) => m.divisionByKey.get(m.teamById.get(id)!.divisionKey)!.short)),
-  ];
-  const divisions = divisionsOf(club.teamIds);
-  const siblings = club.siteClub
-    ? m.clubs
-        .filter((c) => c.slug !== slug && c.siteClub === club.siteClub)
-        .sort((a, b) => Number(b.california) - Number(a.california))
-        .map((c) => ({ slug: c.slug, name: c.name, href: clubHref(c.slug, m.base), divisions: listWords(divisionsOf(c.teamIds)) }))
-    : [];
+  const divisions = divisionsOf(m, club.teamIds);
   // A game between two of the club's teams appears once, read from the side TourneyMachine lists first. Sides as
   // they resolve (playingTeamIds), so a placement game a final pool table settled is the club's before
   // TourneyMachine fills it in, with its score and chip.
@@ -112,7 +128,7 @@ export function buildClubView(slug: string, m: FestivalModel = festivalModel(), 
     california: club.california,
     curated: club.curated,
     site: info ? { name: info.name, href: info.href } : null,
-    siblings: info ? siblings : [],
+    siblings: info ? siblingClubs(m, club) : [],
     meta: [plural(club.teamIds.length, 'team'), listWords(divisions)],
     teams: club.teamIds.map((id) => {
       const team = m.teamById.get(id)!;
