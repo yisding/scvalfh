@@ -3985,6 +3985,12 @@ California flag and link to a club on this site cites a page and its words (`evi
   ("likely" NorCal Impact's Wolves: players' recruiting profiles name the team "NorCal Wolves, NorCal Impact"; the
   club's own pages do not mention the festival), and HTC CA U19 (HTC's West Coast page). HTC is two clubs in the
   file: HTC's festival pages offer "HTC – U16" (its East Coast team) and "HTC CA – U19", so only HTC CA is Californian.
+- **Excelsior and Weston, from the owner (2026-11-28).** Excelsior is "a Jamaican field hockey club" (the owner's
+  Instagram link needs a login, so the quote is the Jamaica Observer's 2017 report of its Jamaica Hockey Federation
+  National League final): "Jamaica". Weston is "Weston Field Hockey Club in Weston Florida", now its display name:
+  "Weston, Fla.", citing the City of Weston's sports-leagues page, which lists "Weston Field Hockey" under Field
+  Hockey but refuses automated fetches, so the two words are as search engines index the page. Every festival club
+  now has a location.
 - **No team notes are printed** (owner decision, 2026-11-26): the festival pages show results, not explanations. How a
   team was matched to a club stays in the file's `evidence` and here; `teamNotes` is supported but left empty.
 - **Links to `/clubs/<slug>`** (`siteClub`, checked against `data/field-hockey/clubs.json` at import): sf-hawks,
@@ -4069,9 +4075,15 @@ Empower (Delaware, the 2021 NIT list); ADK ("New York", its New York/New England
 article refused every fetch, so its words are not quoted); Rise Up and Rise (Virginia, Region 8 South league, Rise
 taken as Rise Up's league code); Elite H (Connecticut, CT Elite's "U16 Elite HC"); Sharks Select (Delaware, as
 Delaware Sharks' second U14 team, a grouping no page states). Allegiance is Providence, R.I., from its own site (the owner pointed to it: "Our main practice site is at the
-beautiful Moses Brown School, located in Providence, Rhode Island"). 90 of the 97 clubs now have one. Still empty: Ignite (two
-clubs here use it as a team nickname), SFH, BSC Gryphons, Ascend, Raiders FH, Shore Sticks and Speedy Beast Dragons
-(no lead). Elevate's quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is
+beautiful Moses Brown School, located in Providence, Rhode Island"). Shore Sticks is Worton, Md. (owner; its site: "a Recreational Youth Field
+Hockey League in Kent Country Maryland", first practices "at Worton Park"). The lone "Ignite" U19 team is its own club,
+Ignite of Prince George, Va. (owner: first "probably Relentless", then, since Relentless's Ignite teams are U8-U12,
+"probably a separate club based in Prince George, VA. Let's keep it separate"). No page names the club: its quote is
+the indexed title of Prince George County's girls' travel field hockey listing, which shows a program there, not
+this club. Ascend is Ascend FHC of Charlottesville, Va. (owner; its site: "Ascend FHC | Charlottesville, VA"). Raiders FH is Raiders Field Hockey of Flanders, N.J. (owner; its locations page names its practice sites,
+"Mount Olive High School" and "Mount Olive Middle School", in Mount Olive Township). BSC Gryphons is Gryphons Field Hockey Club of Berwyn, Pa. (owner: the club says it is based in Berwyn; its
+Instagram, "Gryphons Field Hockey Club (@gryphons_fhc)", is its website; BSC is the Berwyn Sports Club, the turf
+facility in The Spoke's report). 97 clubs, 95 with a location. Still empty: SFH and Speedy Beast Dragons (no lead). Elevate's quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is
 gone; its hometown comes from its practice site. Groupings that are judgement, not a
 source: "Alpha - Empower" and "Breakaway Recruit - Empower" as Empower, apart from "Alpha U16 1"; the "(PA)" Next
 Level teams as Next Level FHC of Lancaster, Pa., apart from the other Next Level teams (both play U16); "Saints Blue"

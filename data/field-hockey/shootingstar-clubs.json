@@ -146,16 +146,25 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Home | Ascend FHC | Charlottesville, VA",
+          "url": "https://www.ascendfhc.com/"
+        },
+        {
+          "quote": "Charlottesville, Virginia",
+          "url": "https://www.ascendfhc.com/"
+        }
+      ],
       "match": [
         "ascend"
       ],
-      "name": "Ascend",
+      "name": "Ascend FHC",
       "norCal": false,
-      "region": null,
+      "region": "Charlottesville, Va.",
       "siteClub": null,
       "slug": "ascend",
-      "website": null
+      "website": "https://www.ascendfhc.com/"
     },
     {
       "california": false,
@@ -268,16 +277,25 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Gryphons Field Hockey Club (@gryphons_fhc)",
+          "url": "https://www.instagram.com/gryphons_fhc/"
+        },
+        {
+          "quote": "As the sounds of field hockey sticks clashing and cleats scything the turf field wash across the Berwyn Sports Club, this new facility is taking the local sports community by storm",
+          "url": "https://spoke.news/19858/sports/new-nonprofit-sports-club-supports-field-hockey-team"
+        }
+      ],
       "match": [
         "bsc gryphons"
       ],
       "name": "BSC Gryphons",
       "norCal": false,
-      "region": null,
+      "region": "Berwyn, Pa.",
       "siteClub": null,
       "slug": "bsc-gryphons",
-      "website": null
+      "website": "https://www.instagram.com/gryphons_fhc/"
     },
     {
       "california": false,
@@ -961,13 +979,18 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "2025 Girls Fall Travel Field Hockey (Grades 2 - 7)",
+          "url": "https://www.activekids.com/prince-george-va/hockey/field-hockey-classes/girls-fall-travel-field-hockey-grades-2-7-2025"
+        }
+      ],
       "match": [
         "ignite"
       ],
       "name": "Ignite",
       "norCal": false,
-      "region": null,
+      "region": "Prince George, Va.",
       "siteClub": null,
       "slug": "ignite",
       "website": null
@@ -1694,16 +1717,25 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Mount Olive High School",
+          "url": "https://www.raidersfieldhockey.com/custom_pages/86199/locations"
+        },
+        {
+          "quote": "Mount Olive Middle School",
+          "url": "https://www.raidersfieldhockey.com/custom_pages/86199/locations"
+        }
+      ],
       "match": [
         "raiders fh"
       ],
-      "name": "Raiders FH",
+      "name": "Raiders Field Hockey",
       "norCal": false,
-      "region": null,
+      "region": "Flanders, N.J.",
       "siteClub": null,
       "slug": "raiders-fh",
-      "website": null
+      "website": "https://www.raidersfieldhockey.com/"
     },
     {
       "california": false,
@@ -1966,16 +1998,25 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Shore Sticks field hockey is a Recreational Youth Field Hockey League in Kent Country Maryland.",
+          "url": "https://shoresticksfieldhockey.wordpress.com/"
+        },
+        {
+          "quote": "First practices will be held on Wednesday, August 28th at 5:15 pm at Worton Park.",
+          "url": "https://shoresticksfieldhockey.wordpress.com/about/"
+        }
+      ],
       "match": [
         "shore sticks"
       ],
       "name": "Shore Sticks",
       "norCal": false,
-      "region": null,
+      "region": "Worton, Md.",
       "siteClub": null,
       "slug": "shore-sticks",
-      "website": null
+      "website": "https://shoresticksfieldhockey.wordpress.com/"
     },
     {
       "california": false,
