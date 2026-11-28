@@ -1450,7 +1450,7 @@ The soccer, basketball and volleyball builds read their own files (`data/soccer/
 `data/volleyball/`), researched on 2026-11-14 under the same rule for that build's program: the girls
 soccer, boys basketball or girls volleyball program's own account, or one the school's boys and girls
 teams share (its note says so), never the other gender's alone. Coverage: **66 of the 123 soccer
-teams, 26 of the 133 basketball teams and 24 of the 60 volleyball teams** (2026-11-27, after a second round over
+teams, 26 of the 133 basketball teams and 24 of the 60 volleyball teams** (2026-11-28, after a second round on 2026-11-27 over
 the teams the registries had gained and every team then without a record; Instagram showed most profiles that day
 only behind its login page, so those records were kept unopened, at the owner's direction, on the page or search
 result each note names. A third soccer round requested likely handles as profile pages in a headless browser and
