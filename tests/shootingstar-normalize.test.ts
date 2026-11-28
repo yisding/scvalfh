@@ -96,7 +96,13 @@ describe('pnpm fetch-festival --event shootingstar', () => {
 
 describe('the normalizer refuses what it cannot place (review, 2026-11-28)', () => {
   it('a field at a complex the tournament does not list', () => {
-    const feed = raw() as { IDComplexes: string[]; FacilityDictionary: Record<string, { IDComplex: string }> };
+    const feed = raw() as {
+      IDComplexes: string[];
+      ComplexDictionary: Record<string, unknown>;
+      FacilityDictionary: Record<string, { IDComplex: string }>;
+    };
+    // In the dictionary, so only the IDComplexes check can refuse it (the old lookup accepted it).
+    feed.ComplexDictionary.hnotlisted = { ...(feed.ComplexDictionary[feed.IDComplexes[0]!] as object), IDComplex: 'hnotlisted', Name: 'Elsewhere Park' };
     const [first] = Object.values(feed.FacilityDictionary);
     first.IDComplex = 'hnotlisted';
     expect(() => normalizeFestival(feed, options)).toThrow(/names no complex of the tournament/);
