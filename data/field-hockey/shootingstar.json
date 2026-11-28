@@ -537,9 +537,9 @@
           "name": "Pool H",
           "teamIds": [
             "h2026102117073081111e2caed207f4f",
-            "h20261021170730811bd4e8984e7ea4e",
-            "h2026102117073081172af3ca434674c",
             "h2026102117073081147cd3197229447",
+            "h2026102117073081172af3ca434674c",
+            "h20261021170730811bd4e8984e7ea4e",
             "h20261021170730811d1f3c936ca1f46"
           ]
         },
@@ -635,7 +635,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-11-28T20:13:55.759Z",
+  "fetchedAt": "2026-11-28T20:21:12.508Z",
   "fields": [
     {
       "id": "h202610202041312748b800b0814094d",
@@ -14086,7 +14086,10 @@
       "layout": null,
       "number": "P120",
       "poolId": "h202610211707308118c7b8084f85b43",
-      "score": null,
+      "score": [
+        3,
+        0
+      ],
       "sides": [
         {
           "label": "AlleyCats U19",
@@ -14101,7 +14104,7 @@
       ],
       "start": "2026-11-28T14:00:00",
       "startUtc": "2026-11-28T19:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 40,
@@ -21183,7 +21186,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/28/2026 8:04:50 PM",
+  "sourceVersion": "v6_11/28/2026 8:14:07 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -24456,12 +24459,12 @@
       "poolId": "h202610211707308118c7b8084f85b43",
       "record": {
         "ga": 2,
-        "gd": -2,
-        "gf": 0,
+        "gd": 1,
+        "gf": 3,
         "l": 1,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u19-alleycats"
     },
@@ -25703,10 +25706,10 @@
       "name": "Typhoon Elite FHC U19",
       "poolId": "h202610211707308118c7b8084f85b43",
       "record": {
-        "ga": 12,
-        "gd": -9,
+        "ga": 15,
+        "gd": -12,
         "gf": 2,
-        "l": 2,
+        "l": 3,
         "pts": 0,
         "t": 0,
         "w": 0
