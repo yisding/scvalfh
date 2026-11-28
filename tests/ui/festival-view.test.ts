@@ -523,6 +523,17 @@ describe('clubs and California', () => {
     expect(view.groups[2].clubs.map((c) => c.slug)).toContain('htc');
   });
 
+  it('/festival/clubs gives HTC’s East Coast team its own hometown, not this site’s San Diego, and links the two HTC clubs', () => {
+    const rows = buildClubIndexView(M, site).groups.flatMap((g) => g.clubs);
+    const htc = rows.find((c) => c.slug === 'htc')!;
+    const ca = rows.find((c) => c.slug === 'htc-ca')!;
+    expect(htc.region).toBe('Madison, Conn.');
+    expect(ca.region).toBe('San Diego');
+    expect(htc.siblings).toEqual([{ slug: 'htc-ca', name: 'HTC CA', href: '/festival/clubs/htc-ca', divisions: 'U19' }]);
+    expect(ca.siblings).toEqual([{ slug: 'htc', name: 'HTC', href: '/festival/clubs/htc', divisions: 'U16' }]);
+    expect(rows.find((c) => c.slug === 'gateway')!.siblings).toEqual([]);
+  });
+
   it('a club page merges every game of its teams once, by day and slot, and has a section per team', () => {
     for (const club of M.clubs) {
       const view = buildClubView(club.slug, M, site)!;
