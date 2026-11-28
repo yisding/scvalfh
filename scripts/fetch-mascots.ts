@@ -9,8 +9,6 @@
  *   pnpm fetch-mascots                 every team
  *   pnpm fetch-mascots --only <slug>   one team (repeatable)
  *   pnpm fetch-mascots --dry-run       fetch and process, write nothing
- *   pnpm fetch-mascots --candidates    draw each held school's candidate logo (HELD_TILES) as a 128px preview
- *                                      beside it in scripts/mascot-candidates/, and nothing else
  *
  * The teams are this build's registry: a school only the soccer and basketball registries hold (Gunn, Mountain
  * View, MacDonald, Milpitas, Wilcox, the fourteen BVAL schools field hockey does not have, the fourteen WCAL
@@ -74,7 +72,7 @@ import type { Team } from '../lib/types';
 import { runCliIfMain } from './cli';
 import { IS_FIELD_HOCKEY } from '../lib/sports/current';
 
-const USAGE = 'Usage: pnpm fetch-mascots [--only <slug>]... [--dry-run] | --candidates';
+const USAGE = 'Usage: pnpm fetch-mascots [--only <slug>]... [--dry-run]';
 
 const SCRIPTS_DIR = import.meta.dirname;
 const MASCOT_DIR = path.resolve(SCRIPTS_DIR, '..', 'public', 'mascots');
@@ -260,25 +258,6 @@ const SOURCE_OVERRIDES: Readonly<Record<string, MascotSource & { why: string }>>
   },
 };
 
-/**
- * Schools whose committed tiles are kept while a candidate logo waits on the owner's choice: no run writes their
- * tiles, `--only` included. The candidate is a file under scripts/ (`--candidates` draws its preview). To switch a
- * school, delete its entry and run `pnpm fetch-mascots --only <slug>` (or give it a SOURCE_OVERRIDES entry naming
- * the candidate file); to keep the current tile, delete the entry and give the school an override that reproduces it.
- */
-const HELD_TILES: Readonly<Record<string, { candidate: string; why: string }>> = {
-  'el-capitan': {
-    // MaxPreps' mascot as served on 2026-11-28 (1024×1024 gif): a stacked black "EC" outlined in gold.
-    candidate: 'mascot-candidates/el-capitan.gif',
-    why: "MaxPreps' mascot is a new design (a stacked black and gold EC) since the tile's orange EC with the bucking-horse rider",
-  },
-  poway: {
-    // MaxPreps' mascot as served on 2026-11-28 (1024×1024 gif): a green shield, "POWAY" over a Titan helmet.
-    candidate: 'mascot-candidates/poway.gif',
-    why: "MaxPreps' mascot is a new design (a green shield with POWAY over a Titan helmet) since the tile's green block P",
-  },
-};
-
 /** Every slug the winter registries and the VAL's hold: an override may name one in a build whose registry does not. */
 const WINTER_SLUGS: ReadonlySet<string> = new Set(
   [
@@ -302,16 +281,14 @@ function mascotSource(team: Pick<Team, 'id' | 'slug'>): MascotSource {
 interface Args {
   only: string[];
   dryRun: boolean;
-  candidates: boolean;
   help: boolean;
 }
 
 function parseArgs(argv: readonly string[]): Args {
-  const args: Args = { only: [], dryRun: false, candidates: false, help: false };
+  const args: Args = { only: [], dryRun: false, help: false };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--dry-run') args.dryRun = true;
-    else if (a === '--candidates') args.candidates = true;
     else if (a === '--help' || a === '-h') args.help = true;
     else if (a === '--only' && argv[i + 1]) args.only.push(argv[(i += 1)]);
     else throw new Error(`unknown argument ${a}\n${USAGE}`);
@@ -483,16 +460,6 @@ export async function main(argv: readonly string[]): Promise<number> {
     console.log(USAGE);
     return 0;
   }
-  if (args.candidates) {
-    const at = MASCOT_FILE_SIZES.indexOf(128);
-    for (const [slug, { candidate }] of Object.entries(HELD_TILES)) {
-      const tiles = await mascotTiles(readFileSync(path.join(SCRIPTS_DIR, candidate)), {});
-      const out = path.join(SCRIPTS_DIR, path.dirname(candidate), `${slug}-128.webp`);
-      writeFileSync(out, tiles[at]);
-      console.log(`${slug.padEnd(24)} candidate preview: ${path.relative(process.cwd(), out)}`);
-    }
-    return 0;
-  }
   // Every registry team, then each JV slot team (York), which has no MaxPreps mascot of its own: its tiles
   // are drawn from the logo lib/jv/jv-teams.ts names.
   const targets: ReadonlyArray<{ slug: string; source: MascotSource }> = [
@@ -501,16 +468,10 @@ export async function main(argv: readonly string[]): Promise<number> {
   ];
   // The overrides name every sport's schools. A field hockey build checks each is one of its own or a winter
   // registry's; a soccer or basketball build checks only the slugs it was given.
-  const overrides = IS_FIELD_HOCKEY
-    ? [...Object.keys(SOURCE_OVERRIDES), ...Object.keys(HELD_TILES)].filter((s) => !WINTER_SLUGS.has(s))
-    : [];
+  const overrides = IS_FIELD_HOCKEY ? Object.keys(SOURCE_OVERRIDES).filter((s) => !WINTER_SLUGS.has(s)) : [];
   const unknown = [...args.only, ...overrides].filter((s) => !targets.some((t) => t.slug === s));
   if (unknown.length > 0) throw new Error(`not a registry slug or JV slot team: ${unknown.join(', ')}`);
-  const asked = args.only.length > 0 ? targets.filter((t) => args.only.includes(t.slug)) : targets;
-  for (const t of asked.filter((t) => HELD_TILES[t.slug])) {
-    console.log(`${t.slug.padEnd(24)} held: committed tiles kept (${HELD_TILES[t.slug].why}); candidate in scripts/${HELD_TILES[t.slug].candidate}`);
-  }
-  const teams = asked.filter((t) => !HELD_TILES[t.slug]);
+  const teams = args.only.length > 0 ? targets.filter((t) => args.only.includes(t.slug)) : targets;
 
   const onLog = (line: string) => console.log(`  ${line}`);
   const http = new HttpClient({ onLog });
