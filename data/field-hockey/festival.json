@@ -257,8 +257,8 @@
           "teamIds": [
             "h20261030145612519d872555e88ad4d",
             "h202610301456125199e5ea022475a40",
-            "h20261030145612519e86f5f64a7c348",
             "h20261030145612519ee5a5197e3cc47",
+            "h20261030145612519e86f5f64a7c348",
             "h2026103014561251987ae02b5464b4e",
             "h20261030145612519d10d7910c32445"
           ]
@@ -331,7 +331,7 @@
       "slug": "adult"
     }
   ],
-  "fetchedAt": "2026-11-28T00:33:28.957Z",
+  "fetchedAt": "2026-11-28T14:13:36.394Z",
   "fields": [
     {
       "id": "h20261030120711072516a028aa69c46",
@@ -1246,8 +1246,8 @@
       "number": "P13",
       "poolId": "h20261030143742212cee947bea4144b",
       "score": [
-        4,
-        3
+        5,
+        2
       ],
       "sides": [
         {
@@ -6729,28 +6729,31 @@
       },
       "number": "B3",
       "poolId": null,
-      "score": null,
+      "score": [
+        4,
+        0
+      ],
       "sides": [
         {
-          "label": "Pool T 3rd Place",
+          "label": "[3] New York H.C.",
           "source": {
             "place": 3,
             "poolId": "h2026103014561251974cac564dd6548"
           },
-          "teamId": null
+          "teamId": "h202610301456125197c8d3f82607646"
         },
         {
-          "label": "Pool U 3rd Place",
+          "label": "[3] Bluegrass Sky",
           "source": {
             "place": 3,
             "poolId": "h202610301456125201d41472535f742"
           },
-          "teamId": null
+          "teamId": "h2026103014561252089f5647d192443"
         }
       ],
       "start": "2026-11-28T08:00:00",
       "startUtc": "2026-11-28T13:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -6790,28 +6793,31 @@
       },
       "number": "B10",
       "poolId": null,
-      "score": null,
+      "score": [
+        3,
+        1
+      ],
       "sides": [
         {
-          "label": "Pool T 5th Place",
+          "label": "[5] Peak FH U19",
           "source": {
             "place": 5,
             "poolId": "h2026103014561251974cac564dd6548"
           },
-          "teamId": null
+          "teamId": "h20261030145612519037a33f55d6d41"
         },
         {
-          "label": "Pool U 5th Place",
+          "label": "[5] Cowtown Field Hockey Club U19",
           "source": {
             "place": 5,
             "poolId": "h202610301456125201d41472535f742"
           },
-          "teamId": null
+          "teamId": "h202610301456125208ee9501a79e44c"
         }
       ],
       "start": "2026-11-28T08:00:00",
       "startUtc": "2026-11-28T13:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -6825,28 +6831,31 @@
       },
       "number": "B2",
       "poolId": null,
-      "score": null,
+      "score": [
+        1,
+        0
+      ],
       "sides": [
         {
-          "label": "Pool T 4th Place",
+          "label": "[4] Pinnacle Graphite",
           "source": {
             "place": 4,
             "poolId": "h2026103014561251974cac564dd6548"
           },
-          "teamId": null
+          "teamId": "h2026103014561251988e5f3ac687149"
         },
         {
-          "label": "Pool U 4th Place",
+          "label": "[4] Frontier Inferno",
           "source": {
             "place": 4,
             "poolId": "h202610301456125201d41472535f742"
           },
-          "teamId": null
+          "teamId": "h20261030145612520e610e3b4eecc4e"
         }
       ],
       "start": "2026-11-28T08:00:00",
       "startUtc": "2026-11-28T13:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -6857,7 +6866,10 @@
       "layout": null,
       "number": "P65",
       "poolId": "h20261030143742211e134fa4f819a45",
-      "score": null,
+      "score": [
+        0,
+        0
+      ],
       "sides": [
         {
           "label": "AGH U16 2",
@@ -6872,7 +6884,7 @@
       ],
       "start": "2026-11-28T08:00:00",
       "startUtc": "2026-11-28T13:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -6886,28 +6898,31 @@
       },
       "number": "B5",
       "poolId": null,
-      "score": null,
+      "score": [
+        0,
+        1
+      ],
       "sides": [
         {
-          "label": "Pool T 1st Place",
+          "label": "[1] Windy City Storm",
           "source": {
             "place": 1,
             "poolId": "h2026103014561251974cac564dd6548"
           },
-          "teamId": null
+          "teamId": "h202610301456125196983dd2ed40c4a"
         },
         {
-          "label": "Pool U 1st Place",
+          "label": "[1] Legacy Academy",
           "source": {
             "place": 1,
             "poolId": "h202610301456125201d41472535f742"
           },
-          "teamId": null
+          "teamId": "h20261030145612520654f4e52d0684f"
         }
       ],
       "start": "2026-11-28T08:00:00",
       "startUtc": "2026-11-28T13:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -6944,7 +6959,10 @@
       "layout": null,
       "number": "P65",
       "poolId": "h2026103014561251985cb1d0280774d",
-      "score": null,
+      "score": [
+        0,
+        0
+      ],
       "sides": [
         {
           "label": "HTC CA U19",
@@ -6959,7 +6977,7 @@
       ],
       "start": "2026-11-28T08:00:00",
       "startUtc": "2026-11-28T13:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 5,
@@ -6973,28 +6991,31 @@
       },
       "number": "B3",
       "poolId": null,
-      "score": null,
+      "score": [
+        2,
+        3
+      ],
       "sides": [
         {
-          "label": "Pool D 4th Place",
+          "label": "[4] Atlanta FHC U12",
           "source": {
             "place": 4,
             "poolId": "h202610301320197690b6defb70ea94c"
           },
-          "teamId": null
+          "teamId": "h2026103013201976939fa2f147c584d"
         },
         {
-          "label": "Pool D 5th Place",
+          "label": "[5] Wizards U12",
           "source": {
             "place": 5,
             "poolId": "h202610301320197690b6defb70ea94c"
           },
-          "teamId": null
+          "teamId": "h202610301320197697f731fc5d9724c"
         }
       ],
       "start": "2026-11-28T08:00:00",
       "startUtc": "2026-11-28T13:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 5,
@@ -7005,7 +7026,10 @@
       "layout": null,
       "number": "P33",
       "poolId": "h202610301320197684a409fbf141e42",
-      "score": null,
+      "score": [
+        0,
+        1
+      ],
       "sides": [
         {
           "label": "AGH U12",
@@ -7020,7 +7044,7 @@
       ],
       "start": "2026-11-28T08:00:00",
       "startUtc": "2026-11-28T13:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 5,
@@ -7031,7 +7055,10 @@
       "layout": null,
       "number": "P35",
       "poolId": "h202610301320197684a409fbf141e42",
-      "score": null,
+      "score": [
+        0,
+        2
+      ],
       "sides": [
         {
           "label": "Key Biscayne Field Hockey U12",
@@ -7046,7 +7073,7 @@
       ],
       "start": "2026-11-28T08:00:00",
       "startUtc": "2026-11-28T13:00:00Z",
-      "status": "scheduled"
+      "status": "live"
     },
     {
       "divisionKey": 5,
@@ -7089,20 +7116,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool R 1st Place",
+          "label": "[1] New Heights U19 Red",
           "source": {
             "place": 1,
             "poolId": "h20261030145612519720077ba142f45"
           },
-          "teamId": null
+          "teamId": "h20261030145612519ece041cf70304f"
         },
         {
-          "label": "Pool S 1st Place",
+          "label": "[1] Spirit of USA U19",
           "source": {
             "place": 1,
             "poolId": "h20261030145612519cfe5cd6fc46141"
           },
-          "teamId": null
+          "teamId": "h202610301456125192bd4c66ed2ca4d"
         }
       ],
       "start": "2026-11-28T09:00:00",
@@ -7124,20 +7151,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool R 2nd Place",
+          "label": "[2] FireStyx",
           "source": {
             "place": 2,
             "poolId": "h20261030145612519720077ba142f45"
           },
-          "teamId": null
+          "teamId": "h2026103014561251952ca38fa627244"
         },
         {
-          "label": "Pool S 2nd Place",
+          "label": "[2] FHL",
           "source": {
             "place": 2,
             "poolId": "h20261030145612519cfe5cd6fc46141"
           },
-          "teamId": null
+          "teamId": "h2026103014561251971edf915335943"
         }
       ],
       "start": "2026-11-28T09:00:00",
@@ -7185,20 +7212,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool R 3rd Place",
+          "label": "[3] Pinnacle Black",
           "source": {
             "place": 3,
             "poolId": "h20261030145612519720077ba142f45"
           },
-          "teamId": null
+          "teamId": "h20261030145612519c2d583e9d5e448"
         },
         {
-          "label": "Pool S 3rd Place",
+          "label": "[3] Charlotte Ambush U19",
           "source": {
             "place": 3,
             "poolId": "h20261030145612519cfe5cd6fc46141"
           },
-          "teamId": null
+          "teamId": "h2026103014561251926c73356c1fb40"
         }
       ],
       "start": "2026-11-28T09:00:00",
@@ -7220,20 +7247,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool R 4th Place",
+          "label": "[4] Red Lions",
           "source": {
             "place": 4,
             "poolId": "h20261030145612519720077ba142f45"
           },
-          "teamId": null
+          "teamId": "h202610301456125196c079aa9173c4c"
         },
         {
-          "label": "Pool S 4th Place",
+          "label": "[4] U19 Gateway White",
           "source": {
             "place": 4,
             "poolId": "h20261030145612519cfe5cd6fc46141"
           },
-          "teamId": null
+          "teamId": "h202610301456125191724895cb21743"
         }
       ],
       "start": "2026-11-28T09:00:00",
@@ -7281,20 +7308,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool R 5th Place",
+          "label": "[5] Williamsville Stampede U19",
           "source": {
             "place": 5,
             "poolId": "h20261030145612519720077ba142f45"
           },
-          "teamId": null
+          "teamId": "h202610301456125196a54b0453bc14b"
         },
         {
-          "label": "Pool S 5th Place",
+          "label": "[5] Atlanta FHC U19",
           "source": {
             "place": 5,
             "poolId": "h20261030145612519cfe5cd6fc46141"
           },
-          "teamId": null
+          "teamId": "h20261030145612519817d217000204d"
         }
       ],
       "start": "2026-11-28T09:00:00",
@@ -7368,20 +7395,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool A 4th Place",
+          "label": "[4] Atlanta FHC U10",
           "source": {
             "place": 4,
             "poolId": "h20261030122724032d9ced45cf8fb47"
           },
-          "teamId": null
+          "teamId": "h20261030122724032829b3947a6f64a"
         },
         {
-          "label": "Pool A 5th Place",
+          "label": "[5] Weston U10",
           "source": {
             "place": 5,
             "poolId": "h20261030122724032d9ced45cf8fb47"
           },
-          "teamId": null
+          "teamId": "h20261030122724032361483ff3fe548"
         }
       ],
       "start": "2026-11-28T09:00:00",
@@ -7455,20 +7482,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool T 2nd Place",
+          "label": "[2] Blue Star U19",
           "source": {
             "place": 2,
             "poolId": "h2026103014561251974cac564dd6548"
           },
-          "teamId": null
+          "teamId": "h20261030145612519cb0cd3c26d7342"
         },
         {
-          "label": "Pool U 2nd Place",
+          "label": "[2] AIM Athletes U19",
           "source": {
             "place": 2,
             "poolId": "h202610301456125201d41472535f742"
           },
-          "teamId": null
+          "teamId": "h20261030145612520c30a9eed54d443"
         }
       ],
       "start": "2026-11-28T10:00:00",
@@ -7750,20 +7777,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool F 4th Place",
+          "label": "[4] Meerkats Field Hockey",
           "source": {
             "place": 4,
             "poolId": "h202610301324352352ae11bf67cca49"
           },
-          "teamId": null
+          "teamId": "h2026103013243523538a46dd8bbce4b"
         },
         {
-          "label": "Pool F 5th Place",
+          "label": "[5] Cowtown Field Hockey Club U14",
           "source": {
             "place": 5,
             "poolId": "h202610301324352352ae11bf67cca49"
           },
-          "teamId": null
+          "teamId": "h2026103013243523535d0e5a149694d"
         }
       ],
       "start": "2026-11-28T10:00:00",
@@ -7993,20 +8020,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool D 1st Place",
+          "label": "[1] Dynasty Black",
           "source": {
             "place": 1,
             "poolId": "h202610301320197690b6defb70ea94c"
           },
-          "teamId": null
+          "teamId": "h202610301320197692eaa6e55212041"
         },
         {
-          "label": "Pool D 2nd Place",
+          "label": "[2] U12 Gateway Red Spirit",
           "source": {
             "place": 2,
             "poolId": "h202610301320197690b6defb70ea94c"
           },
-          "teamId": null
+          "teamId": "h20261030132019769e8368333aaa547"
         }
       ],
       "start": "2026-11-28T11:00:00",
@@ -8028,20 +8055,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool D 3rd Place",
+          "label": "[3] Doral U12",
           "source": {
             "place": 3,
             "poolId": "h202610301320197690b6defb70ea94c"
           },
-          "teamId": null
+          "teamId": "h20261030132019769345d68bb71e241"
         },
         {
-          "label": "Pool D 4th Place",
+          "label": "[4] Atlanta FHC U12",
           "source": {
             "place": 4,
             "poolId": "h202610301320197690b6defb70ea94c"
           },
-          "teamId": null
+          "teamId": "h2026103013201976939fa2f147c584d"
         }
       ],
       "start": "2026-11-28T11:00:00",
@@ -8063,20 +8090,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool F 1st Place",
+          "label": "[1] Key Biscayne Field Hockey U14",
           "source": {
             "place": 1,
             "poolId": "h202610301324352352ae11bf67cca49"
           },
-          "teamId": null
+          "teamId": "h20261030132435235998a8a9046e340"
         },
         {
-          "label": "Pool F 2nd Place",
+          "label": "[2] Blue Star Warriors",
           "source": {
             "place": 2,
             "poolId": "h202610301324352352ae11bf67cca49"
           },
-          "teamId": null
+          "teamId": "h20261030132435235fbb2c29c980a4f"
         }
       ],
       "start": "2026-11-28T11:00:00",
@@ -8098,20 +8125,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool A 3rd Place",
+          "label": "[3] U10 Gateway Red Stripes",
           "source": {
             "place": 3,
             "poolId": "h20261030122724032d9ced45cf8fb47"
           },
-          "teamId": null
+          "teamId": "h202610301227240328a6c30ea906c4b"
         },
         {
-          "label": "Pool A 4th Place",
+          "label": "[4] Atlanta FHC U10",
           "source": {
             "place": 4,
             "poolId": "h20261030122724032d9ced45cf8fb47"
           },
-          "teamId": null
+          "teamId": "h20261030122724032829b3947a6f64a"
         }
       ],
       "start": "2026-11-28T11:00:00",
@@ -8419,20 +8446,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool F 3rd Place",
+          "label": "[3] Pinnacle White",
           "source": {
             "place": 3,
             "poolId": "h202610301324352352ae11bf67cca49"
           },
-          "teamId": null
+          "teamId": "h2026103013243523541cd8619bb894d"
         },
         {
-          "label": "Pool F 4th Place",
+          "label": "[4] Meerkats Field Hockey",
           "source": {
             "place": 4,
             "poolId": "h202610301324352352ae11bf67cca49"
           },
-          "teamId": null
+          "teamId": "h2026103013243523538a46dd8bbce4b"
         }
       ],
       "start": "2026-11-28T12:00:00",
@@ -8707,20 +8734,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool A 1st Place",
+          "label": "[1] U10 Gateway Red Stars",
           "source": {
             "place": 1,
             "poolId": "h20261030122724032d9ced45cf8fb47"
           },
-          "teamId": null
+          "teamId": "h20261030122724032629e65be1ac745"
         },
         {
-          "label": "Pool A 2nd Place",
+          "label": "[2] Key Biscayne Field Hockey U10 White",
           "source": {
             "place": 2,
             "poolId": "h20261030122724032d9ced45cf8fb47"
           },
-          "teamId": null
+          "teamId": "h202610301227240321609fc64e2ca47"
         }
       ],
       "start": "2026-11-28T13:00:00",
@@ -8981,7 +9008,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/28/2026 12:17:56 AM",
+  "sourceVersion": "v6_11/28/2026 2:11:49 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -9069,10 +9096,10 @@
       "name": "AGH U12",
       "poolId": "h202610301320197684a409fbf141e42",
       "record": {
-        "ga": 6,
-        "gd": 5,
+        "ga": 7,
+        "gd": 4,
         "gf": 11,
-        "l": 1,
+        "l": 2,
         "pts": 7,
         "t": 1,
         "w": 2
@@ -9214,12 +9241,12 @@
       "poolId": "h202610301320197684a409fbf141e42",
       "record": {
         "ga": 7,
-        "gd": 15,
-        "gf": 22,
+        "gd": 16,
+        "gf": 23,
         "l": 1,
-        "pts": 9,
+        "pts": 12,
         "t": 0,
-        "w": 3
+        "w": 4
       },
       "slug": "u12-ifhck-storm"
     },
@@ -9857,8 +9884,8 @@
         "gd": -1,
         "gf": 5,
         "l": 2,
-        "pts": 4,
-        "t": 1,
+        "pts": 5,
+        "t": 2,
         "w": 1
       },
       "slug": "u16-agh-2"
@@ -9885,9 +9912,9 @@
       "name": "AIM Athletes",
       "poolId": "h20261030143742212cee947bea4144b",
       "record": {
-        "ga": 12,
-        "gd": -4,
-        "gf": 8,
+        "ga": 13,
+        "gd": -6,
+        "gf": 7,
         "l": 3,
         "pts": 3,
         "t": 0,
@@ -9997,9 +10024,9 @@
       "name": "HTC",
       "poolId": "h20261030143742212cee947bea4144b",
       "record": {
-        "ga": 5,
-        "gd": 2,
-        "gf": 7,
+        "ga": 4,
+        "gd": 4,
+        "gf": 8,
         "l": 1,
         "pts": 9,
         "t": 0,
@@ -10177,8 +10204,8 @@
         "gd": -3,
         "gf": 3,
         "l": 2,
-        "pts": 4,
-        "t": 1,
+        "pts": 5,
+        "t": 2,
         "w": 1
       },
       "slug": "u16-rob-short-academy"
@@ -10465,8 +10492,8 @@
         "gd": -1,
         "gf": 4,
         "l": 1,
-        "pts": 5,
-        "t": 2,
+        "pts": 6,
+        "t": 3,
         "w": 1
       },
       "slug": "u19-florida-united"
@@ -10529,8 +10556,8 @@
         "gd": -9,
         "gf": 3,
         "l": 3,
-        "pts": 1,
-        "t": 1,
+        "pts": 2,
+        "t": 2,
         "w": 0
       },
       "slug": "u19-htc-ca"
