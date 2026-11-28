@@ -184,6 +184,11 @@ const SOURCE_OVERRIDES: Readonly<Record<string, MascotSource & { why: string }>>
     file: 'mascot-sources/basis-silicon-valley.png',
     why: "the owner's choice: the athletics department's own roundel in place of MaxPreps' bobcat on red",
   },
+  chartwell: {
+    // The school site's "Chartwell Athletics · 1983" roundel (213×247; f_auto serves a WebP for this Accept).
+    url: 'https://resources.finalsite.net/images/f_auto,q_auto/v1635278287/chartwell/npglios0xs4kgqbkdnyh/Asset3.png',
+    why: "MaxPreps has no mascot for Chartwell and si.com no logo (its tile was the initials CW); the owner's choice, 2026-11-28",
+  },
 };
 
 /** Every slug the two winter registries hold: an override may name one in a build whose registry does not. */

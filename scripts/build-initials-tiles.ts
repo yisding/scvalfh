@@ -26,11 +26,11 @@ const NEUTRAL = '5B6670';
 
 /**
  * Winter-registry schools with no logo anywhere we read (checked 2026-11-25): MaxPreps' schedule rows carry no
- * `mascotUrl` for them, so `pnpm fetch-mascots` has nothing to fetch, and their si.com teams carry no image.
+ * `mascotUrl` for them, so `pnpm fetch-mascots` has nothing to fetch, and their si.com teams carry no image. (Chartwell
+ * was one until 2026-11-28; its tiles are now its school site's logo, a `SOURCE_OVERRIDES` entry in fetch-mascots.)
  */
 const NO_LOGO_SCHOOLS: ReadonlyArray<{ slug: string; letters: string }> = [
   { slug: 'monterey-bay-academy', letters: 'MBA' }, // the PCAL (soccer, basketball)
-  { slug: 'chartwell', letters: 'CW' }, // the PCAL (basketball)
 ];
 
 /** The tile as SVG: a square of the school's color with its letters centered, sized for `px`. */
