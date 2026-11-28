@@ -3281,7 +3281,7 @@ link), `pcsgirlssoccer` is the "Pacers", `liveoak.girlssoccer` Louisiana's, `loh
 Left out because nothing places them: `fremont.girls.soccer`, `liveoakgirlssoccer`,
 `vc.girlssoccer`, `nmcgirlssoccer`, `northsalinas_soccer` (no gender named),
 `pvhs.girlssoccer` (the owner has since placed `liveoakgirlssoccer` and rejected the other five: below). Also left out: `sanmateogirlssoccer` and `ndbsoccer`, which say they are not affiliated
-with the school, although they link San Mateo's MaxPreps page and name Notre Dame Belmont.
+with the school, although they link San Mateo's MaxPreps page and name Notre Dame Belmont (the owner has since kept both: below).
 
 The owner then placed seven of those left out, kept on the owner's word: Fremont `fremontgirls_soccer`, Silver
 Creek `silvercreekgirlssoccer`, Oak Grove `oghs.girlssoccer` and Monterey `montereygirlssoccer` (all CCS), The
@@ -3292,7 +3292,8 @@ Mountain View `mvgirlsvarsitysoccer`, Palo Alto `palygirls.soccer`, Milpitas `mh
 not affiliated with the school; kept on the owner's word) and Monta Vista `mvgirlsoccer` ("official account for
 Monta Vista Girl Soccer!"), which the guessing round had found but filed under Mountain View and never opened.
 MacDonald's followed, `condors_girlsoccer` ("Run by girls soccer team managers. Go condors!"): 64 of 123,
-every SCVAL soccer team.
+every SCVAL soccer team. On 2026-11-28 the owner kept San Mateo's `sanmateogirlssoccer` and Notre Dame Belmont's
+`ndbsoccer`, as with the other team accounts whose bios say the school does not run them: 66 of 123.
 
 The owner also gave the six SCVAL volleyball accounts the rounds had not found: Los Altos `losaltosvolleyball`,
 Fremont `fremont.girlsvb`, Lynbrook `lynbrook.volleyball`, MacDonald `condorgirlsvb` ("Unofficial … Not affiliated
@@ -3306,7 +3307,7 @@ school's, `northsalinas_soccer` the boys', and `vchs_girlssoccer` and `nmcgirlss
 **Rejected profiles.** From this round on, a profile checked and turned down is kept in the file's `rejected`
 list (handle, the team it was checked for, why, the day), so a later round need not check it again. It is
 never linked, and a handle cannot be both a record and rejected (invariant 5 of `lib/social/instagram.ts`).
-Soccer's list holds 58: this round's, and the earlier soccer rounds' named above. The other builds'
+Soccer's list holds 56: this round's, and the earlier soccer rounds' named above. The other builds'
 files have none yet.
 
 ### 1.11 VOLLEYBALL RECRUITING — profiles, clubs and commitments (`data/volleyball/*.json`)

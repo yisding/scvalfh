@@ -5,7 +5,7 @@
     "Links, not sources: no fact on the site is read from an account (README \"Instagram accounts\", DATA-SOURCES §1.10).",
     "A team’s account is its girls soccer program’s own, or one the school’s boys and girls soccer teams share (its note says so); never a boys-only account, the school’s or the athletics department’s account for every sport, a booster club’s, a club team’s or a player’s.",
     "A profile whose name and bio do not say which school it is (several schools here share a name with one elsewhere) is left out unless a page of the school’s links it, the profile links the school’s own page, or the site’s owner confirms it (its note then says it rests on the owner’s word).",
-    "No record means no account we could find and check on the day, not that there is none: 64 of the 123 teams have one (2026-11-27).",
+    "No record means no account we could find and check on the day, not that there is none: 66 of the 123 teams have one (2026-11-28).",
     "Profiles checked and turned down are kept in `rejected`, with why, so a later round need not check them again; they are never linked."
   ],
   "teams": [
@@ -314,6 +314,14 @@
       "checkedOn": "2026-11-27"
     },
     {
+      "slug": "notre-dame-belmont",
+      "level": "varsity",
+      "handle": "ndbsoccer",
+      "foundAt": null,
+      "note": "Found by the handle-guessing round on 2026-11-27 and first turned down for its bio; kept by the site’s owner’s decision on 2026-11-28. Profile read: \"NDB Soccer\", bio \"not affiliated with Notre Dame Belmont\", \"WBAL Champs 17-18, 19-20, 21-22\", \"CCS Champs 2019\": a team account the school does not run.",
+      "checkedOn": "2026-11-27"
+    },
+    {
       "slug": "harker",
       "level": "varsity",
       "handle": "harkergirlssoccer",
@@ -367,6 +375,14 @@
       "handle": "hmbgirlssoccer",
       "foundAt": null,
       "note": "Found by requesting likely handles (the school’s name or initials with girlssoccer and the like) as public profile pages in Chromium on 2026-11-27. Profile opened: \"HMBHS Girls Soccer Team\". No other Half Moon Bay High School.",
+      "checkedOn": "2026-11-27"
+    },
+    {
+      "slug": "san-mateo",
+      "level": "varsity",
+      "handle": "sanmateogirlssoccer",
+      "foundAt": null,
+      "note": "Found by the handle-guessing round on 2026-11-27 and first turned down for its bio; kept by the site’s owner’s decision on 2026-11-28. Profile read: \"SMHS Girls’ Varsity Soccer\", bio \"(account not affiliated with SMHS)\", linking San Mateo’s MaxPreps page: a team account the school does not run.",
       "checkedOn": "2026-11-27"
     },
     {
@@ -729,12 +745,6 @@
       "checkedOn": "2026-11-27"
     },
     {
-      "handle": "ndbsoccer",
-      "slug": "notre-dame-belmont",
-      "why": "Says it is not affiliated with Notre Dame Belmont.",
-      "checkedOn": "2026-11-27"
-    },
-    {
       "handle": "ecpgirlssoccer",
       "slug": "eastside",
       "why": "A Los Angeles school’s (owner, 2026-11-27).",
@@ -774,12 +784,6 @@
       "handle": "jhs.girlssoccer",
       "slug": "jefferson",
       "why": "Does not say which school.",
-      "checkedOn": "2026-11-27"
-    },
-    {
-      "handle": "sanmateogirlssoccer",
-      "slug": "san-mateo",
-      "why": "Says it is not affiliated with SMHS.",
       "checkedOn": "2026-11-27"
     },
     {
