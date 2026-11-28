@@ -287,8 +287,8 @@
           "name": "Pool C",
           "teamIds": [
             "h20261021170730807ea76bff9592744",
-            "h2026102117073080736d945f525f847",
             "h202610211707308076cd4df08a2b848",
+            "h2026102117073080736d945f525f847",
             "h20261021170730807d18d295e22a341",
             "h202610211707308072ea1278a557b4d",
             "h2026102117073080754b4e08e546e48"
@@ -635,7 +635,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-11-28T17:21:05.343Z",
+  "fetchedAt": "2026-11-28T17:58:08.618Z",
   "fields": [
     {
       "id": "h202610202041312748b800b0814094d",
@@ -12027,7 +12027,10 @@
       "layout": null,
       "number": "P72",
       "poolId": "h20261021170730804b5d290bf66f941",
-      "score": null,
+      "score": [
+        2,
+        5
+      ],
       "sides": [
         {
           "label": "Pa Revs U12",
@@ -12042,7 +12045,7 @@
       ],
       "start": "2026-11-28T11:00:00",
       "startUtc": "2026-11-28T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 3,
@@ -12455,7 +12458,10 @@
       "layout": null,
       "number": "P147",
       "poolId": "h20261021170730807727e051b063643",
-      "score": null,
+      "score": [
+        1,
+        2
+      ],
       "sides": [
         {
           "label": "Focus Pink",
@@ -12470,7 +12476,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -20949,7 +20955,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/28/2026 5:12:53 PM",
+  "sourceVersion": "v6_11/28/2026 5:57:59 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -21133,13 +21139,13 @@
       "name": "Hammers Blue U12",
       "poolId": "h20261021170730804b5d290bf66f941",
       "record": {
-        "ga": 2,
-        "gd": 24,
-        "gf": 44,
+        "ga": 4,
+        "gd": 27,
+        "gf": 49,
         "l": 0,
-        "pts": 9,
+        "pts": 12,
         "t": 0,
-        "w": 3
+        "w": 4
       },
       "slug": "u12-hammers-blue"
     },
@@ -21245,10 +21251,10 @@
       "name": "Pa Revs U12",
       "poolId": "h20261021170730804b5d290bf66f941",
       "record": {
-        "ga": 1,
-        "gd": 18,
-        "gf": 25,
-        "l": 0,
+        "ga": 6,
+        "gd": 15,
+        "gf": 27,
+        "l": 1,
         "pts": 9,
         "t": 0,
         "w": 3
@@ -23053,10 +23059,10 @@
       "name": "Focus Pink",
       "poolId": "h20261021170730807727e051b063643",
       "record": {
-        "ga": 6,
-        "gd": -1,
-        "gf": 5,
-        "l": 2,
+        "ga": 8,
+        "gd": -2,
+        "gf": 6,
+        "l": 3,
         "pts": 3,
         "t": 0,
         "w": 1
@@ -23469,13 +23475,13 @@
       "name": "NJ GRIT U16 RUBY",
       "poolId": "h20261021170730807727e051b063643",
       "record": {
-        "ga": 3,
-        "gd": 1,
-        "gf": 4,
+        "ga": 4,
+        "gd": 2,
+        "gf": 6,
         "l": 1,
-        "pts": 6,
+        "pts": 9,
         "t": 0,
-        "w": 2
+        "w": 3
       },
       "slug": "u16-nj-grit-ruby"
     },
