@@ -48,7 +48,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import sharp, { type Sharp } from 'sharp';
+import sharp, { type Color, type Sharp } from 'sharp';
 
 import { JV_OUTSIDE_TEAMS } from '../lib/jv/jv-teams';
 import { BVAL_BASKETBALL_SEEDS } from '../lib/registry/basketball/bval';
@@ -82,8 +82,12 @@ const INSET = 0.08;
 
 const SBLIVE = 'https://assets.scorebooklive.com/uploads/production';
 
-/** Where one school's logo is read from: an address, or a file under scripts/ for a logo with no lasting address. */
-type MascotSource = { url: string; file?: undefined } | { file: string; url?: undefined };
+/**
+ * Where one school's logo is read from: an address, or a file under scripts/ for a logo with no lasting address.
+ * `background` (hex) is the colour the logo is flattened onto in place of white, for a logo drawn in white for a
+ * coloured page (Monterey Bay Academy's): on white it would vanish.
+ */
+type MascotSource = ({ url: string; file?: undefined } | { file: string; url?: undefined }) & { background?: string };
 
 /**
  * Schools drawn from another source than MaxPreps, by slug. Only for a MaxPreps mascot that does
@@ -189,6 +193,13 @@ const SOURCE_OVERRIDES: Readonly<Record<string, MascotSource & { why: string }>>
     url: 'https://resources.finalsite.net/images/f_auto,q_auto/v1635278287/chartwell/npglios0xs4kgqbkdnyh/Asset3.png',
     why: "MaxPreps has no mascot for Chartwell and si.com no logo (its tile was the initials CW); the owner's choice, 2026-11-28",
   },
+  'monterey-bay-academy': {
+    // The school site's footer seal (an SVG drawn all in white), on the navy the site sets it on: its header and
+    // footer background, the theme's --color-1 rgb(0, 51, 73) (montereybayacademy.org/shared/main.css, read 2026-11-28).
+    url: 'https://www.montereybayacademy.org/pics/footer_logo.svg',
+    background: '#003349',
+    why: "MaxPreps has no mascot for Monterey Bay Academy and si.com no logo (its tile was the initials MBA); the owner's choice, 2026-11-28",
+  },
 };
 
 /** Every slug the two winter registries hold: an override may name one in a build whose registry does not. */
@@ -232,7 +243,7 @@ interface Framing {
   /** Inset the art by INSET (false: draw it to the tile's edge). */
   pad: boolean;
   /** What fills the tile around the art. */
-  background: { r: number; g: number; b: number; alpha: number };
+  background: Color;
 }
 
 /**
@@ -272,14 +283,17 @@ async function framing(img: Sharp): Promise<Framing> {
 }
 
 /** One source image (a MaxPreps gif or an override) → the square WebP tiles, in MASCOT_FILE_SIZES order. */
-async function mascotTiles(source: Uint8Array): Promise<Buffer[]> {
+async function mascotTiles(source: Uint8Array, background = '#ffffff'): Promise<Buffer[]> {
   // First frame only, flattened onto white (a few gifs carry a transparent index, an override PNG
-  // may be transparent throughout), white margin cut.
-  const flat = await sharp(source, { animated: false })
-    .flatten({ background: WHITE })
-    .trim({ background: '#ffffff', threshold: 24 })
+  // may be transparent throughout) or the override's background, that margin cut. An SVG is rasterized
+  // at 4× its 72dpi size (sharp ignores `density` for a raster), so even a small viewBox resizes down to 128px.
+  const flat = await sharp(source, { animated: false, density: 288 })
+    .flatten({ background })
+    .trim({ background, threshold: 24 })
     .toBuffer();
-  const frame = await framing(sharp(flat));
+  // A logo on an override's colour is inset on that colour, as one on white is: drawn to the edge, a round seal
+  // runs into the tile's border.
+  const frame = background === '#ffffff' ? await framing(sharp(flat)) : { pad: true, background };
   return Promise.all(
     MASCOT_FILE_SIZES.map((size) => {
       const pad = frame.pad ? Math.round(size * INSET) : 0;
@@ -323,12 +337,13 @@ export async function main(argv: readonly string[]): Promise<number> {
   const results = await Promise.all(
     teams.map(async (team) => {
       const { url, file } = team.source;
-      if (file !== undefined) return { team, tiles: await mascotTiles(readFileSync(path.join(SCRIPTS_DIR, file))) };
+      const { background } = team.source;
+      if (file !== undefined) return { team, tiles: await mascotTiles(readFileSync(path.join(SCRIPTS_DIR, file)), background) };
       const res = await (url.startsWith(SBLIVE) ? sblive : http).bytes(url, 'image/gif,image/png,image/webp,image/*');
       if (!res.contentType?.startsWith('image/')) {
         throw new Error(`${team.slug}: ${res.url} answered ${res.contentType ?? 'no content type'}`);
       }
-      return { team, tiles: await mascotTiles(res.body) };
+      return { team, tiles: await mascotTiles(res.body, background) };
     }),
   );
 

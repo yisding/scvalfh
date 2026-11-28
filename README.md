@@ -3281,7 +3281,9 @@ with no image address that lasts, so its logo is kept in `scripts/mascot-sources
 override names the file. Gunn's and Milpitas' are MaxPreps'. BASIS Independent Silicon Valley's is the owner's
 choice: its athletics department's "BISV Athletics · Bobcats" roundel, the profile picture of @bisv.athletics on
 Instagram, whose image addresses expire, so it is kept in `scripts/mascot-sources/basis-silicon-valley.png`.
-Chartwell's, which MaxPreps and si.com have no logo for, is the athletics roundel on the school's own site.
+Chartwell's and Monterey Bay Academy's, which MaxPreps and si.com have no logo for, are from the schools' own sites:
+Chartwell's athletics roundel, and Monterey Bay Academy's seal, an all-white SVG the override draws on the site's
+navy (`#003349`, its `background`).
 The files are committed, not refreshed by the cron. Run `pnpm fetch-mascots` when a team joins a
 registry (`tests/mascots.test.ts` fails until its tiles exist, for every sport's registry) or a school
 changes its logo:
