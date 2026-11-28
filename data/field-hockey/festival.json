@@ -331,7 +331,7 @@
       "slug": "adult"
     }
   ],
-  "fetchedAt": "2026-11-28T16:21:45.329Z",
+  "fetchedAt": "2026-11-28T16:58:23.782Z",
   "fields": [
     {
       "id": "h20261030120711072516a028aa69c46",
@@ -7675,7 +7675,10 @@
       "layout": null,
       "number": "P47",
       "poolId": "h20261030145612519806df1577ccf4d",
-      "score": null,
+      "score": [
+        1,
+        0
+      ],
       "sides": [
         {
           "label": "IFHCK Warriors",
@@ -7690,7 +7693,7 @@
       ],
       "start": "2026-11-28T10:00:00",
       "startUtc": "2026-11-28T15:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -8594,12 +8597,12 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool I 2nd Place",
+          "label": "[2] New Heights U14 Pink",
           "source": {
             "place": 2,
             "poolId": "h202610301353111307c4901375e3b48"
           },
-          "teamId": null
+          "teamId": "h20261030135311130659ea976622a45"
         },
         {
           "label": "Pool J 2nd Place",
@@ -8629,12 +8632,12 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool I 3rd Place",
+          "label": "[3] AGH U14 2",
           "source": {
             "place": 3,
             "poolId": "h202610301353111307c4901375e3b48"
           },
-          "teamId": null
+          "teamId": "h20261030135311130c543993a9e2c49"
         },
         {
           "label": "Pool J 3rd Place",
@@ -8664,12 +8667,12 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool I 4th Place",
+          "label": "[4] Lonestar U14 Orange",
           "source": {
             "place": 4,
             "poolId": "h202610301353111307c4901375e3b48"
           },
-          "teamId": null
+          "teamId": "h2026103013531113017b43ddd835144"
         },
         {
           "label": "Pool J 4th Place",
@@ -8725,12 +8728,12 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool I 5th Place",
+          "label": "[5] Windy City Blaze",
           "source": {
             "place": 5,
             "poolId": "h202610301353111307c4901375e3b48"
           },
-          "teamId": null
+          "teamId": "h2026103013531113037306406b2b94a"
         },
         {
           "label": "Pool J 5th Place",
@@ -8995,12 +8998,12 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool I 1st Place",
+          "label": "[1] U14 Gateway Red Stripes",
           "source": {
             "place": 1,
             "poolId": "h202610301353111307c4901375e3b48"
           },
-          "teamId": null
+          "teamId": "h202610301353111303a361285130944"
         },
         {
           "label": "Pool J 1st Place",
@@ -9086,7 +9089,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/28/2026 4:16:45 PM",
+  "sourceVersion": "v6_11/28/2026 4:45:15 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -10647,12 +10650,12 @@
       "poolId": "h20261030145612519806df1577ccf4d",
       "record": {
         "ga": 8,
-        "gd": -2,
-        "gf": 6,
+        "gd": -1,
+        "gf": 7,
         "l": 1,
-        "pts": 6,
+        "pts": 9,
         "t": 0,
-        "w": 2
+        "w": 3
       },
       "slug": "u19-ifhck-warriors"
     },
@@ -10838,10 +10841,10 @@
       "name": "Texas Pride Red",
       "poolId": "h20261030145612519806df1577ccf4d",
       "record": {
-        "ga": 3,
-        "gd": 4,
+        "ga": 4,
+        "gd": 3,
         "gf": 7,
-        "l": 0,
+        "l": 1,
         "pts": 9,
         "t": 0,
         "w": 3
