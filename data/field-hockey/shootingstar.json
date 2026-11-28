@@ -21,8 +21,8 @@
           "id": "h202610211707308049cae3520430443",
           "name": "Pool B",
           "teamIds": [
-            "h20261021170730804a55d244b67f742",
             "h202610211707308045e51d320878545",
+            "h20261021170730804a55d244b67f742",
             "h202610211707308041a41df12d71d4f",
             "h2026102117073080445735b77cb7d41",
             "h202610211707308047156457c325a43",
@@ -33,12 +33,12 @@
           "id": "h2026102117073080403d883a2ad704d",
           "name": "Pool C",
           "teamIds": [
+            "h20261021170730804e511086c6d5241",
             "h2026102117073080424857a28ddb343",
             "h202610211707308043881f05efd274f",
-            "h20261021170730804e511086c6d5241",
             "h20261021170730804d3f7bdc3cf604a",
-            "h202610211707308047b3659ff0fb246",
             "h2026102117073080460e39a56bed14b",
+            "h202610211707308047b3659ff0fb246",
             "h2026102117073080444f30bb51f9f4c",
             "h20261021170730804fc511f6223bb4b"
           ]
@@ -131,8 +131,8 @@
           "teamIds": [
             "h2026102117073080560045fcb012946",
             "h20261021170730805a9ab7588c16f4b",
-            "h20261021170730805bed54d2b41b649",
             "h2026102117073080537877c95d4da4e",
+            "h20261021170730805bed54d2b41b649",
             "h202611242255292045f89f1ba6ad842",
             "h20261125004656761777ac7bf247d4b",
             "h202610211707308053e87576354df4d"
@@ -178,12 +178,12 @@
           "id": "h20261021170730806e64bbdc44cc145",
           "name": "Pool B",
           "teamIds": [
-            "h202610211707308069e0284ffc8cc4a",
             "h20261021170730806a8b1df7c62574f",
+            "h202610211707308069e0284ffc8cc4a",
             "h20261021170730806f531b663a2f246",
+            "h2026102117073080676701c85d03341",
             "h202610211707308062b91ee71ce624a",
-            "h20261021170730806b14196ea902344",
-            "h2026102117073080676701c85d03341"
+            "h20261021170730806b14196ea902344"
           ]
         },
         {
@@ -191,8 +191,8 @@
           "name": "Pool C",
           "teamIds": [
             "h202610211707308060d9f781f4e6c49",
-            "h20261021170730806fdbaaec005944d",
             "h20261021170730806192f66e8fbce4e",
+            "h20261021170730806fdbaaec005944d",
             "h202610211707308061b065bc2e1044e",
             "h202610211707308065a35813308744e",
             "h2026102117073080605fbde77c0ca44"
@@ -263,9 +263,9 @@
           "name": "Pool A",
           "teamIds": [
             "h2026102117073080713c9acb1946840",
+            "h202610211707308079f5360271a2c4e",
             "h2026102117073080787a4b537091841",
             "h2026102117073080742c787f78a9d46",
-            "h202610211707308079f5360271a2c4e",
             "h202610211707308078b830ed12d3445",
             "h20261021170730807aeba47d7f4184e"
           ]
@@ -289,8 +289,8 @@
             "h20261021170730807ea76bff9592744",
             "h202610211707308076cd4df08a2b848",
             "h2026102117073080736d945f525f847",
-            "h20261021170730807d18d295e22a341",
             "h202610211707308072ea1278a557b4d",
+            "h20261021170730807d18d295e22a341",
             "h2026102117073080754b4e08e546e48"
           ]
         },
@@ -322,10 +322,10 @@
           "id": "h202610211707308083be5b65ce4a048",
           "name": "Pool F",
           "teamIds": [
+            "h202610211707308084e566a60f51246",
             "h202610211707308087fbc8a03f8c045",
             "h202610211707308088ee226e2338844",
             "h202610211707308081f43aa9927c149",
-            "h202610211707308084e566a60f51246",
             "h2026102117073080812ea6baae4d740",
             "h20261021170730808844d9caade134b"
           ]
@@ -348,8 +348,8 @@
           "teamIds": [
             "h202610211707308089279a6f298ac43",
             "h202610211707308080c6b63258b264d",
-            "h2026102117073080847d45b12041448",
             "h20261021170730808cf2abbd2550b44",
+            "h2026102117073080847d45b12041448",
             "h20261021170730808688ee64af2e048",
             "h202610211707308081616440ed9ab46"
           ]
@@ -635,7 +635,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-11-28T17:58:08.618Z",
+  "fetchedAt": "2026-11-28T18:32:07.012Z",
   "fields": [
     {
       "id": "h202610202041312748b800b0814094d",
@@ -6112,7 +6112,7 @@
       "number": "P25",
       "poolId": "h202610211707308112a7371235f0f4a",
       "score": [
-        3,
+        4,
         1
       ],
       "sides": [
@@ -12172,7 +12172,10 @@
       "layout": null,
       "number": "P166",
       "poolId": "h2026102117073080916a9c9f272db41",
-      "score": null,
+      "score": [
+        1,
+        0
+      ],
       "sides": [
         {
           "label": "Falcon FHC - U16",
@@ -12187,7 +12190,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -12198,7 +12201,10 @@
       "layout": null,
       "number": "P167",
       "poolId": "h2026102117073080916a9c9f272db41",
-      "score": null,
+      "score": [
+        2,
+        2
+      ],
       "sides": [
         {
           "label": "Raiders FH U16",
@@ -12213,7 +12219,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -12224,7 +12230,10 @@
       "layout": null,
       "number": "P168",
       "poolId": "h2026102117073080916a9c9f272db41",
-      "score": null,
+      "score": [
+        3,
+        0
+      ],
       "sides": [
         {
           "label": "Summit U16",
@@ -12239,7 +12248,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -12250,7 +12259,10 @@
       "layout": null,
       "number": "P154",
       "poolId": "h202610211707308080c8e26b24d3b43",
-      "score": null,
+      "score": [
+        5,
+        0
+      ],
       "sides": [
         {
           "label": "Patriot U16 1",
@@ -12265,7 +12277,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -12276,7 +12288,10 @@
       "layout": null,
       "number": "P155",
       "poolId": "h202610211707308080c8e26b24d3b43",
-      "score": null,
+      "score": [
+        0,
+        4
+      ],
       "sides": [
         {
           "label": "Elite H U16",
@@ -12291,7 +12306,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -12302,7 +12317,10 @@
       "layout": null,
       "number": "P156",
       "poolId": "h202610211707308080c8e26b24d3b43",
-      "score": null,
+      "score": [
+        0,
+        6
+      ],
       "sides": [
         {
           "label": "AVA Magic U16 Purple",
@@ -12317,7 +12335,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -12328,7 +12346,10 @@
       "layout": null,
       "number": "P162",
       "poolId": "h202610211707308083be5b65ce4a048",
-      "score": null,
+      "score": [
+        3,
+        2
+      ],
       "sides": [
         {
           "label": "UPRISE FHC U16",
@@ -12343,7 +12364,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -12354,7 +12375,10 @@
       "layout": null,
       "number": "P149",
       "poolId": "h2026102117073080795907e27dc1745",
-      "score": null,
+      "score": [
+        4,
+        2
+      ],
       "sides": [
         {
           "label": "MAYHEM U16 Black",
@@ -12369,7 +12393,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -12380,7 +12404,10 @@
       "layout": null,
       "number": "P150",
       "poolId": "h2026102117073080795907e27dc1745",
-      "score": null,
+      "score": [
+        4,
+        0
+      ],
       "sides": [
         {
           "label": "WC Eagles U16 1",
@@ -12395,7 +12422,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -12406,7 +12433,10 @@
       "layout": null,
       "number": "P145",
       "poolId": "h20261021170730807727e051b063643",
-      "score": null,
+      "score": [
+        2,
+        2
+      ],
       "sides": [
         {
           "label": "PA United U16",
@@ -12421,7 +12451,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -12432,7 +12462,10 @@
       "layout": null,
       "number": "P146",
       "poolId": "h20261021170730807727e051b063643",
-      "score": null,
+      "score": [
+        0,
+        2
+      ],
       "sides": [
         {
           "label": "Total Dutch Light Blue",
@@ -12447,7 +12480,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -12487,7 +12520,10 @@
       "layout": null,
       "number": "P151",
       "poolId": "h20261021170730808045d004906fe43",
-      "score": null,
+      "score": [
+        0,
+        5
+      ],
       "sides": [
         {
           "label": "South Jersey Edge U16",
@@ -12502,7 +12538,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -12513,7 +12549,10 @@
       "layout": null,
       "number": "P157",
       "poolId": "h202610211707308083a18b9493e0c42",
-      "score": null,
+      "score": [
+        2,
+        0
+      ],
       "sides": [
         {
           "label": "Relentless U16 Flame",
@@ -12528,7 +12567,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -12539,7 +12578,10 @@
       "layout": null,
       "number": "P158",
       "poolId": "h202610211707308083a18b9493e0c42",
-      "score": null,
+      "score": [
+        1,
+        1
+      ],
       "sides": [
         {
           "label": "Maryland Legacy U16",
@@ -12554,7 +12596,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -12565,7 +12607,10 @@
       "layout": null,
       "number": "P180",
       "poolId": "h2026102117073080982f80a512a2841",
-      "score": null,
+      "score": [
+        1,
+        1
+      ],
       "sides": [
         {
           "label": "Centercourt FHC U16 1",
@@ -12580,7 +12625,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 10,
@@ -12591,7 +12636,10 @@
       "layout": null,
       "number": "P79",
       "poolId": "h202610211707308069f132c0e5cbb4c",
-      "score": null,
+      "score": [
+        0,
+        1
+      ],
       "sides": [
         {
           "label": "Warhawks U14 Black",
@@ -12606,7 +12654,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 10,
@@ -12617,7 +12665,10 @@
       "layout": null,
       "number": "P77",
       "poolId": "h202610211707308069f132c0e5cbb4c",
-      "score": null,
+      "score": [
+        2,
+        0
+      ],
       "sides": [
         {
           "label": "Patriot U14 1",
@@ -12632,7 +12683,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 10,
@@ -12643,7 +12694,10 @@
       "layout": null,
       "number": "P83",
       "poolId": "h20261021170730806e64bbdc44cc145",
-      "score": null,
+      "score": [
+        1,
+        3
+      ],
       "sides": [
         {
           "label": "KROSSFIRE 14",
@@ -12658,7 +12712,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 10,
@@ -12669,7 +12723,10 @@
       "layout": null,
       "number": "P84",
       "poolId": "h20261021170730806e64bbdc44cc145",
-      "score": null,
+      "score": [
+        2,
+        1
+      ],
       "sides": [
         {
           "label": "FDL U14 Tornado",
@@ -12684,7 +12741,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 3,
@@ -12695,7 +12752,10 @@
       "layout": null,
       "number": "P68",
       "poolId": "h202610211707308049cae3520430443",
-      "score": null,
+      "score": [
+        3,
+        1
+      ],
       "sides": [
         {
           "label": "Warhawks U12 Black",
@@ -12710,7 +12770,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 3,
@@ -12721,7 +12781,10 @@
       "layout": null,
       "number": "P69",
       "poolId": "h202610211707308049cae3520430443",
-      "score": null,
+      "score": [
+        4,
+        1
+      ],
       "sides": [
         {
           "label": "Princeton FHC U12 Black",
@@ -12736,7 +12799,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 3,
@@ -12747,7 +12810,10 @@
       "layout": null,
       "number": "P70",
       "poolId": "h202610211707308049cae3520430443",
-      "score": null,
+      "score": [
+        3,
+        3
+      ],
       "sides": [
         {
           "label": "STYX 12",
@@ -12762,7 +12828,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 3,
@@ -12773,7 +12839,10 @@
       "layout": null,
       "number": "P63",
       "poolId": "h2026102117073080403d883a2ad704d",
-      "score": null,
+      "score": [
+        10,
+        1
+      ],
       "sides": [
         {
           "label": "Freedom HKY Black U12",
@@ -12788,7 +12857,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 3,
@@ -12799,7 +12868,10 @@
       "layout": null,
       "number": "P64",
       "poolId": "h2026102117073080403d883a2ad704d",
-      "score": null,
+      "score": [
+        0,
+        3
+      ],
       "sides": [
         {
           "label": "BULL CITY U12",
@@ -12814,7 +12886,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 20,
@@ -12825,7 +12897,10 @@
       "layout": null,
       "number": "P32",
       "poolId": "h202610211707308057e04829bec3e4a",
-      "score": null,
+      "score": [
+        0,
+        5
+      ],
       "sides": [
         {
           "label": "Maryland Legacy U14",
@@ -12840,7 +12915,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 24,
@@ -20955,7 +21030,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/28/2026 5:57:59 PM",
+  "sourceVersion": "v6_11/28/2026 6:25:17 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -21027,10 +21102,10 @@
       "name": "BULL CITY U12",
       "poolId": "h2026102117073080403d883a2ad704d",
       "record": {
-        "ga": 10,
-        "gd": -10,
+        "ga": 13,
+        "gd": -13,
         "gf": 0,
-        "l": 3,
+        "l": 4,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -21091,13 +21166,13 @@
       "name": "Freedom HKY Black U12",
       "poolId": "h2026102117073080403d883a2ad704d",
       "record": {
-        "ga": 3,
-        "gd": 2,
-        "gf": 5,
+        "ga": 4,
+        "gd": 10,
+        "gf": 15,
         "l": 0,
-        "pts": 7,
+        "pts": 10,
         "t": 1,
-        "w": 2
+        "w": 3
       },
       "slug": "u12-freedom-hky-black"
     },
@@ -21187,10 +21262,10 @@
       "name": "MAYHEM U12 Rage",
       "poolId": "h202610211707308049cae3520430443",
       "record": {
-        "ga": 4,
-        "gd": 11,
-        "gf": 17,
-        "l": 1,
+        "ga": 7,
+        "gd": 9,
+        "gf": 18,
+        "l": 2,
         "pts": 6,
         "t": 0,
         "w": 2
@@ -21219,10 +21294,10 @@
       "name": "NJ GRIT U12 Opal",
       "poolId": "h202610211707308049cae3520430443",
       "record": {
-        "ga": 24,
-        "gd": -22,
-        "gf": 0,
-        "l": 3,
+        "ga": 28,
+        "gd": -25,
+        "gf": 1,
+        "l": 4,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -21299,13 +21374,13 @@
       "name": "Princeton FHC U12 Black",
       "poolId": "h202610211707308049cae3520430443",
       "record": {
-        "ga": 17,
-        "gd": -13,
-        "gf": 4,
+        "ga": 18,
+        "gd": -10,
+        "gf": 8,
         "l": 3,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u12-princeton-fhc-black"
     },
@@ -21427,12 +21502,12 @@
       "name": "STYX 12",
       "poolId": "h202610211707308049cae3520430443",
       "record": {
-        "ga": 6,
+        "ga": 9,
         "gd": 7,
-        "gf": 13,
+        "gf": 16,
         "l": 1,
-        "pts": 6,
-        "t": 0,
+        "pts": 7,
+        "t": 1,
         "w": 2
       },
       "slug": "u12-styx-12"
@@ -21444,12 +21519,12 @@
       "poolId": "h2026102117073080403d883a2ad704d",
       "record": {
         "ga": 8,
-        "gd": 1,
-        "gf": 9,
+        "gd": 4,
+        "gf": 12,
         "l": 2,
-        "pts": 3,
+        "pts": 6,
         "t": 0,
-        "w": 1
+        "w": 2
       },
       "slug": "u12-tcoyo-hockey"
     },
@@ -21475,13 +21550,13 @@
       "name": "Warhawks U12 Black",
       "poolId": "h202610211707308049cae3520430443",
       "record": {
-        "ga": 10,
-        "gd": 3,
-        "gf": 13,
+        "ga": 11,
+        "gd": 5,
+        "gf": 16,
         "l": 0,
-        "pts": 7,
+        "pts": 10,
         "t": 1,
-        "w": 2
+        "w": 3
       },
       "slug": "u12-warhawks-black"
     },
@@ -21507,12 +21582,12 @@
       "name": "Washington Wolves U12",
       "poolId": "h202610211707308049cae3520430443",
       "record": {
-        "ga": 7,
+        "ga": 10,
         "gd": 14,
-        "gf": 21,
+        "gf": 24,
         "l": 0,
-        "pts": 7,
-        "t": 1,
+        "pts": 8,
+        "t": 2,
         "w": 2
       },
       "slug": "u12-washington-wolves"
@@ -21571,10 +21646,10 @@
       "name": "X-Calibur FHC U12",
       "poolId": "h2026102117073080403d883a2ad704d",
       "record": {
-        "ga": 20,
-        "gd": -18,
-        "gf": 2,
-        "l": 3,
+        "ga": 30,
+        "gd": -26,
+        "gf": 3,
+        "l": 4,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -21747,10 +21822,10 @@
       "name": "Maryland Legacy U14",
       "poolId": "h202610211707308057e04829bec3e4a",
       "record": {
-        "ga": 12,
-        "gd": -11,
+        "ga": 17,
+        "gd": -16,
         "gf": 0,
-        "l": 2,
+        "l": 3,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -21796,12 +21871,12 @@
       "poolId": "h202610211707308057e04829bec3e4a",
       "record": {
         "ga": 9,
-        "gd": -7,
-        "gf": 2,
+        "gd": -2,
+        "gf": 7,
         "l": 1,
-        "pts": 1,
+        "pts": 4,
         "t": 1,
-        "w": 0
+        "w": 1
       },
       "slug": "u14-7v7-omega-blue"
     },
@@ -22099,10 +22174,10 @@
       "name": "CPFH Lilac",
       "poolId": "h202610211707308069f132c0e5cbb4c",
       "record": {
-        "ga": 9,
-        "gd": -9,
+        "ga": 11,
+        "gd": -11,
         "gf": 0,
-        "l": 3,
+        "l": 4,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -22163,13 +22238,13 @@
       "name": "FDL U14 Tornado",
       "poolId": "h20261021170730806e64bbdc44cc145",
       "record": {
-        "ga": 3,
-        "gd": 5,
-        "gf": 8,
+        "ga": 4,
+        "gd": 6,
+        "gf": 10,
         "l": 0,
-        "pts": 7,
+        "pts": 10,
         "t": 1,
-        "w": 2
+        "w": 3
       },
       "slug": "u14-11v11-fdl-tornado"
     },
@@ -22307,10 +22382,10 @@
       "name": "Horizon U14 Orange",
       "poolId": "h20261021170730806e64bbdc44cc145",
       "record": {
-        "ga": 1,
-        "gd": 3,
-        "gf": 4,
-        "l": 0,
+        "ga": 3,
+        "gd": 2,
+        "gf": 5,
+        "l": 1,
         "pts": 5,
         "t": 2,
         "w": 1
@@ -22323,10 +22398,10 @@
       "name": "KROSSFIRE 14",
       "poolId": "h20261021170730806e64bbdc44cc145",
       "record": {
-        "ga": 8,
-        "gd": -3,
-        "gf": 5,
-        "l": 2,
+        "ga": 11,
+        "gd": -5,
+        "gf": 6,
+        "l": 3,
         "pts": 3,
         "t": 0,
         "w": 1
@@ -22451,13 +22526,13 @@
       "name": "NJGRIT U14 Diamond",
       "poolId": "h20261021170730806e64bbdc44cc145",
       "record": {
-        "ga": 5,
-        "gd": -3,
-        "gf": 2,
+        "ga": 6,
+        "gd": -1,
+        "gf": 5,
         "l": 2,
-        "pts": 1,
+        "pts": 4,
         "t": 1,
-        "w": 0
+        "w": 1
       },
       "slug": "u14-11v11-njgrit-diamond"
     },
@@ -22516,12 +22591,12 @@
       "poolId": "h202610211707308069f132c0e5cbb4c",
       "record": {
         "ga": 8,
-        "gd": -8,
-        "gf": 0,
+        "gd": -6,
+        "gf": 2,
         "l": 3,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u14-11v11-patriot-1"
     },
@@ -22643,10 +22718,10 @@
       "name": "Warhawks U14 Black",
       "poolId": "h202610211707308069f132c0e5cbb4c",
       "record": {
-        "ga": 2,
-        "gd": 2,
+        "ga": 3,
+        "gd": 1,
         "gf": 4,
-        "l": 0,
+        "l": 1,
         "pts": 7,
         "t": 1,
         "w": 2
@@ -22692,12 +22767,12 @@
       "poolId": "h202610211707308069f132c0e5cbb4c",
       "record": {
         "ga": 2,
-        "gd": 5,
-        "gf": 7,
+        "gd": 6,
+        "gf": 8,
         "l": 1,
-        "pts": 6,
+        "pts": 9,
         "t": 0,
-        "w": 2
+        "w": 3
       },
       "slug": "u14-11v11-wc-eagles-2"
     },
@@ -22724,12 +22799,12 @@
       "poolId": "h20261021170730807727e051b063643",
       "record": {
         "ga": 5,
-        "gd": -3,
-        "gf": 2,
+        "gd": -1,
+        "gf": 4,
         "l": 2,
-        "pts": 3,
+        "pts": 6,
         "t": 0,
-        "w": 1
+        "w": 2
       },
       "slug": "u16-adk"
     },
@@ -22755,10 +22830,10 @@
       "name": "AlleyCats U16",
       "poolId": "h202610211707308083be5b65ce4a048",
       "record": {
-        "ga": 3,
-        "gd": 6,
-        "gf": 9,
-        "l": 1,
+        "ga": 6,
+        "gd": 5,
+        "gf": 11,
+        "l": 2,
         "pts": 6,
         "t": 0,
         "w": 2
@@ -22787,10 +22862,10 @@
       "name": "AVA Magic U16 Purple",
       "poolId": "h202610211707308080c8e26b24d3b43",
       "record": {
-        "ga": 8,
-        "gd": -7,
+        "ga": 14,
+        "gd": -13,
         "gf": 1,
-        "l": 2,
+        "l": 3,
         "pts": 1,
         "t": 1,
         "w": 0
@@ -22803,10 +22878,10 @@
       "name": "Blue Lions FHC U16",
       "poolId": "h2026102117073080916a9c9f272db41",
       "record": {
-        "ga": 1,
-        "gd": -1,
+        "ga": 4,
+        "gd": -4,
         "gf": 0,
-        "l": 1,
+        "l": 2,
         "pts": 2,
         "t": 2,
         "w": 0
@@ -22819,12 +22894,12 @@
       "name": "BRAVE FHC U16",
       "poolId": "h2026102117073080916a9c9f272db41",
       "record": {
-        "ga": 1,
+        "ga": 3,
         "gd": 3,
-        "gf": 4,
+        "gf": 6,
         "l": 1,
-        "pts": 6,
-        "t": 0,
+        "pts": 7,
+        "t": 1,
         "w": 2
       },
       "slug": "u16-brave-fhc"
@@ -22851,12 +22926,12 @@
       "name": "Centercourt FHC U16 1",
       "poolId": "h2026102117073080982f80a512a2841",
       "record": {
-        "ga": 0,
+        "ga": 1,
         "gd": 7,
-        "gf": 7,
+        "gf": 8,
         "l": 0,
-        "pts": 7,
-        "t": 1,
+        "pts": 8,
+        "t": 2,
         "w": 2
       },
       "slug": "u16-centercourt-fhc-1"
@@ -22899,10 +22974,10 @@
       "name": "CT Elite U16",
       "poolId": "h2026102117073080795907e27dc1745",
       "record": {
-        "ga": 8,
-        "gd": -8,
+        "ga": 12,
+        "gd": -12,
         "gf": 0,
-        "l": 3,
+        "l": 4,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -22979,10 +23054,10 @@
       "name": "Elite H U16",
       "poolId": "h202610211707308080c8e26b24d3b43",
       "record": {
-        "ga": 10,
-        "gd": -9,
+        "ga": 14,
+        "gd": -13,
         "gf": 1,
-        "l": 2,
+        "l": 3,
         "pts": 3,
         "t": 0,
         "w": 1
@@ -22996,12 +23071,12 @@
       "poolId": "h2026102117073080916a9c9f272db41",
       "record": {
         "ga": 3,
-        "gd": 2,
-        "gf": 5,
+        "gd": 3,
+        "gf": 6,
         "l": 0,
-        "pts": 7,
+        "pts": 10,
         "t": 1,
-        "w": 2
+        "w": 3
       },
       "slug": "u16-falcon-fhc"
     },
@@ -23108,12 +23183,12 @@
       "poolId": "h202610211707308080c8e26b24d3b43",
       "record": {
         "ga": 1,
-        "gd": 4,
-        "gf": 5,
+        "gd": 8,
+        "gf": 9,
         "l": 0,
-        "pts": 5,
+        "pts": 8,
         "t": 2,
-        "w": 1
+        "w": 2
       },
       "slug": "u16-h2o"
     },
@@ -23155,10 +23230,10 @@
       "name": "High Styx U16",
       "poolId": "h202610211707308080c8e26b24d3b43",
       "record": {
-        "ga": 6,
-        "gd": -4,
+        "ga": 11,
+        "gd": -9,
         "gf": 2,
-        "l": 2,
+        "l": 3,
         "pts": 3,
         "t": 0,
         "w": 1
@@ -23251,12 +23326,12 @@
       "name": "Maryland Legacy U16",
       "poolId": "h202610211707308083a18b9493e0c42",
       "record": {
-        "ga": 5,
+        "ga": 6,
         "gd": 2,
-        "gf": 7,
+        "gf": 8,
         "l": 1,
-        "pts": 6,
-        "t": 0,
+        "pts": 7,
+        "t": 1,
         "w": 2
       },
       "slug": "u16-maryland-legacy"
@@ -23267,13 +23342,13 @@
       "name": "MAYHEM U16 Black",
       "poolId": "h2026102117073080795907e27dc1745",
       "record": {
-        "ga": 5,
-        "gd": 0,
-        "gf": 5,
+        "ga": 7,
+        "gd": 2,
+        "gf": 9,
         "l": 2,
-        "pts": 3,
+        "pts": 6,
         "t": 0,
-        "w": 1
+        "w": 2
       },
       "slug": "u16-mayhem-black"
     },
@@ -23283,12 +23358,12 @@
       "name": "MAYHEM U16 White",
       "poolId": "h2026102117073080982f80a512a2841",
       "record": {
-        "ga": 1,
+        "ga": 2,
         "gd": 0,
-        "gf": 1,
+        "gf": 2,
         "l": 1,
-        "pts": 4,
-        "t": 1,
+        "pts": 5,
+        "t": 2,
         "w": 1
       },
       "slug": "u16-mayhem-white"
@@ -23347,10 +23422,10 @@
       "name": "NEE GOLD U16",
       "poolId": "h2026102117073080795907e27dc1745",
       "record": {
-        "ga": 9,
-        "gd": -5,
-        "gf": 4,
-        "l": 2,
+        "ga": 13,
+        "gd": -7,
+        "gf": 6,
+        "l": 3,
         "pts": 3,
         "t": 0,
         "w": 1
@@ -23395,10 +23470,10 @@
       "name": "NEE U16 WHITE",
       "poolId": "h2026102117073080916a9c9f272db41",
       "record": {
-        "ga": 8,
-        "gd": -8,
+        "ga": 9,
+        "gd": -9,
         "gf": 0,
-        "l": 3,
+        "l": 4,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -23523,12 +23598,12 @@
       "name": "PA United U16",
       "poolId": "h20261021170730807727e051b063643",
       "record": {
-        "ga": 4,
+        "ga": 6,
         "gd": 5,
-        "gf": 9,
+        "gf": 11,
         "l": 0,
-        "pts": 9,
-        "t": 0,
+        "pts": 10,
+        "t": 1,
         "w": 3
       },
       "slug": "u16-pa-united"
@@ -23540,12 +23615,12 @@
       "poolId": "h202610211707308080c8e26b24d3b43",
       "record": {
         "ga": 2,
-        "gd": 11,
-        "gf": 13,
+        "gd": 16,
+        "gf": 18,
         "l": 1,
-        "pts": 6,
+        "pts": 9,
         "t": 0,
-        "w": 2
+        "w": 3
       },
       "slug": "u16-patriot-1"
     },
@@ -23555,12 +23630,12 @@
       "name": "Patriot U16 2",
       "poolId": "h202610211707308083a18b9493e0c42",
       "record": {
-        "ga": 7,
+        "ga": 8,
         "gd": -6,
-        "gf": 1,
+        "gf": 2,
         "l": 3,
-        "pts": 0,
-        "t": 0,
+        "pts": 1,
+        "t": 1,
         "w": 0
       },
       "slug": "u16-patriot-2"
@@ -23668,12 +23743,12 @@
       "poolId": "h202610211707308080c8e26b24d3b43",
       "record": {
         "ga": 1,
-        "gd": 5,
-        "gf": 6,
+        "gd": 11,
+        "gf": 12,
         "l": 0,
-        "pts": 7,
+        "pts": 10,
         "t": 1,
-        "w": 2
+        "w": 3
       },
       "slug": "u16-princeton-fhc-black"
     },
@@ -23699,12 +23774,12 @@
       "name": "Raiders FH U16",
       "poolId": "h2026102117073080916a9c9f272db41",
       "record": {
-        "ga": 2,
+        "ga": 4,
         "gd": 1,
-        "gf": 3,
+        "gf": 5,
         "l": 1,
-        "pts": 4,
-        "t": 1,
+        "pts": 5,
+        "t": 2,
         "w": 1
       },
       "slug": "u16-raiders-fh"
@@ -23748,12 +23823,12 @@
       "poolId": "h202610211707308083a18b9493e0c42",
       "record": {
         "ga": 7,
-        "gd": -4,
-        "gf": 3,
+        "gd": -2,
+        "gf": 5,
         "l": 3,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u16-relentless-flame"
     },
@@ -23827,12 +23902,12 @@
       "name": "Shore Byrds U16",
       "poolId": "h20261021170730807727e051b063643",
       "record": {
-        "ga": 2,
+        "ga": 4,
         "gd": 6,
-        "gf": 8,
+        "gf": 10,
         "l": 1,
-        "pts": 6,
-        "t": 0,
+        "pts": 7,
+        "t": 1,
         "w": 2
       },
       "slug": "u16-shore-byrds"
@@ -23843,10 +23918,10 @@
       "name": "South Jersey Edge U16",
       "poolId": "h20261021170730808045d004906fe43",
       "record": {
-        "ga": 4,
-        "gd": 0,
+        "ga": 9,
+        "gd": -5,
         "gf": 4,
-        "l": 1,
+        "l": 2,
         "pts": 4,
         "t": 1,
         "w": 1
@@ -23892,12 +23967,12 @@
       "poolId": "h2026102117073080916a9c9f272db41",
       "record": {
         "ga": 3,
-        "gd": 3,
-        "gf": 6,
+        "gd": 6,
+        "gf": 9,
         "l": 1,
-        "pts": 6,
+        "pts": 9,
         "t": 0,
-        "w": 2
+        "w": 3
       },
       "slug": "u16-summit"
     },
@@ -23955,10 +24030,10 @@
       "name": "Total Dutch Light Blue",
       "poolId": "h20261021170730807727e051b063643",
       "record": {
-        "ga": 10,
-        "gd": -8,
+        "ga": 12,
+        "gd": -10,
         "gf": 2,
-        "l": 3,
+        "l": 4,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -23987,13 +24062,13 @@
       "name": "UPRISE FHC U16",
       "poolId": "h202610211707308083be5b65ce4a048",
       "record": {
-        "ga": 1,
-        "gd": 4,
-        "gf": 5,
+        "ga": 3,
+        "gd": 5,
+        "gf": 8,
         "l": 1,
-        "pts": 4,
+        "pts": 7,
         "t": 1,
-        "w": 1
+        "w": 2
       },
       "slug": "u16-uprise-fhc"
     },
@@ -24052,12 +24127,12 @@
       "poolId": "h2026102117073080795907e27dc1745",
       "record": {
         "ga": 2,
-        "gd": 16,
-        "gf": 18,
+        "gd": 20,
+        "gf": 22,
         "l": 0,
-        "pts": 9,
+        "pts": 12,
         "t": 0,
-        "w": 3
+        "w": 4
       },
       "slug": "u16-wc-eagles-1"
     },
@@ -24084,12 +24159,12 @@
       "poolId": "h20261021170730808045d004906fe43",
       "record": {
         "ga": 3,
-        "gd": 12,
-        "gf": 15,
+        "gd": 17,
+        "gf": 20,
         "l": 0,
-        "pts": 7,
+        "pts": 10,
         "t": 1,
-        "w": 2
+        "w": 3
       },
       "slug": "u16-wc-eagles-3"
     },
@@ -24099,10 +24174,10 @@
       "name": "WC Eagles U16 4",
       "poolId": "h202610211707308083a18b9493e0c42",
       "record": {
-        "ga": 3,
-        "gd": 6,
+        "ga": 5,
+        "gd": 4,
         "gf": 9,
-        "l": 0,
+        "l": 1,
         "pts": 9,
         "t": 0,
         "w": 3
@@ -24723,8 +24798,8 @@
       "name": "Marojoka Green",
       "poolId": "h202610211707308112a7371235f0f4a",
       "record": {
-        "ga": 5,
-        "gd": -1,
+        "ga": 6,
+        "gd": -2,
         "gf": 4,
         "l": 1,
         "pts": 3,
@@ -24964,8 +25039,8 @@
       "poolId": "h202610211707308112a7371235f0f4a",
       "record": {
         "ga": 3,
-        "gd": 0,
-        "gf": 3,
+        "gd": 1,
+        "gf": 4,
         "l": 1,
         "pts": 3,
         "t": 0,
