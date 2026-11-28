@@ -4067,8 +4067,8 @@ Thanksgiving Tournament"); Falcon FHC (Township of Washington, N.J., on its New 
 Empower (Delaware, the 2021 NIT list); ADK ("New York", its New York/New England league and its name; a Round Lake
 article refused every fetch, so its words are not quoted); Rise Up and Rise (Virginia, Region 8 South league, Rise
 taken as Rise Up's league code); Elite H (Connecticut, CT Elite's "U16 Elite HC"); Sharks Select (Delaware, as
-Delaware Sharks' second U14 team, a grouping no page states). 89 of the 97 clubs now have one. Still empty:
-Allegiance (Rhode Island only in a search summary of one player's profile, which could not be checked), Ignite (two
+Delaware Sharks' second U14 team, a grouping no page states). Allegiance is Providence, R.I., from its own site (the owner pointed to it: "Our main practice site is at the
+beautiful Moses Brown School, located in Providence, Rhode Island"). 90 of the 97 clubs now have one. Still empty: Ignite (two
 clubs here use it as a team nickname), SFH, BSC Gryphons, Ascend, Raiders FH, Shore Sticks and Speedy Beast Dragons
 (no lead). Elevate's quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is
 gone; its hometown comes from its practice site. Groupings that are judgement, not a

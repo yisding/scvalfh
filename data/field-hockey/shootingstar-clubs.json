@@ -77,16 +77,25 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Our main practice site is at the beautiful Moses Brown School, located in Providence, Rhode Island",
+          "url": "https://www.allegiancefieldhockey.com/maintenance"
+        },
+        {
+          "quote": "2022 R1-4: U16 Northeast/New York JPOL Pool A Allegiance FH 6 - 1",
+          "url": "https://jph.altiusrt.com/matches/7001"
+        }
+      ],
       "match": [
         "allegiance"
       ],
       "name": "Allegiance",
       "norCal": false,
-      "region": null,
+      "region": "Providence, R.I.",
       "siteClub": null,
       "slug": "allegiance",
-      "website": null
+      "website": "https://www.allegiancefieldhockey.com/"
     },
     {
       "california": false,
