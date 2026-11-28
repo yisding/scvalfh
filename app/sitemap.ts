@@ -86,6 +86,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const freshmanStamp = freshmanFetchedAt === null ? null : new Date(freshmanFetchedAt);
   const festivalStamp = new Date(getFestival().fetchedAt);
   const festivalClubsStamp = new Date(Math.max(festivalStamp.getTime(), Date.parse(getFestivalClubsFile().checkedOn)));
+  const starStamp = new Date(getFestival('shootingstar').fetchedAt);
+  const starClubsStamp = new Date(Math.max(starStamp.getTime(), Date.parse(getFestivalClubsFile('shootingstar').checkedOn)));
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: url('/'), lastModified, changeFrequency: 'daily', priority: 1 },
@@ -244,9 +246,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ]
     : [];
 
+  // Shooting Star Thanksgiving (DESIGN §37): the same family under /shootingstar.
+  const shootingStarRoutes: MetadataRoute.Sitemap = HAS_FESTIVAL
+    ? [
+        { url: url('/shootingstar'), lastModified: starStamp, changeFrequency: 'hourly' as const, priority: 0.6 },
+        { url: url('/shootingstar/schedule'), lastModified: starStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
+        { url: url('/shootingstar/clubs'), lastModified: starClubsStamp, changeFrequency: 'hourly' as const, priority: 0.5 },
+        ...festivalDivisionSlugs('shootingstar').map((division) => ({
+          url: url(`/shootingstar/${division}`),
+          lastModified: starStamp,
+          changeFrequency: 'hourly' as const,
+          priority: 0.5,
+        })),
+        ...festivalClubSlugs('shootingstar').map((club) => ({
+          url: url(`/shootingstar/clubs/${club}`),
+          lastModified: starClubsStamp,
+          changeFrequency: 'hourly' as const,
+          priority: 0.4,
+        })),
+        ...festivalTeamSlugs('shootingstar').map((team) => ({
+          url: url(`/shootingstar/teams/${team}`),
+          lastModified: starStamp,
+          changeFrequency: 'hourly' as const,
+          priority: 0.4,
+        })),
+      ]
+    : [];
+
   return [
     ...staticRoutes,
     ...festivalRoutes,
+    ...shootingStarRoutes,
     ...leagueRoutes,
     ...tournamentRoutes,
     ...teamRoutes,

@@ -170,7 +170,8 @@ facts=$(node_modules/.bin/tsx -e '
   const clubs = JSON.parse(fs.readFileSync("data/field-hockey/clubs.json", "utf8")).clubs;
   console.log([s.games.length, new Set(s.games.map((g) => g.dateKey)).size, s.teams.length, s.season.leagues.length,
     s.season.leagues.filter((l) => l.postseasonKind === "league-tournament").length, clubs.length,
-    ...(HAS_FESTIVAL ? [festivalDivisionSlugs().length, festivalClubSlugs().length, festivalTeamSlugs().length] : [0, 0, 0])].join(" "));
+    ...(HAS_FESTIVAL ? [festivalDivisionSlugs().length, festivalClubSlugs().length, festivalTeamSlugs().length] : [0, 0, 0]),
+    ...(HAS_FESTIVAL ? [festivalDivisionSlugs("shootingstar").length, festivalClubSlugs("shootingstar").length, festivalTeamSlugs("shootingstar").length] : [0, 0, 0])].join(" "));
   console.log(s.season.leagues.filter((l) => l.postseasonKind === "league-tournament").map((l) => l.id).join(" "));
   const old = new Map<string, string>();
   for (const g of s.games) {
@@ -179,7 +180,8 @@ facts=$(node_modules/.bin/tsx -e '
   }
   for (const g of s.games) old.delete(g.slug!);
   for (const [segment, slug] of old) console.log(segment + " " + slug);')
-read -r n_games n_dates n_teams n_leagues n_tournaments n_clubs n_fest_divisions n_fest_clubs n_fest_teams <<< "$(sed -n 1p <<< "$facts")"
+read -r n_games n_dates n_teams n_leagues n_tournaments n_clubs n_fest_divisions n_fest_clubs n_fest_teams \
+  n_star_divisions n_star_clubs n_star_teams <<< "$(sed -n 1p <<< "$facts")"
 aliases=$(sed -n '3,$p' <<< "$facts")
 
 # Every page the sitemap lists: the fixed routes (plus a few per-league pages by name), and each
@@ -205,6 +207,14 @@ if [ "$n_fest_divisions" != 0 ]; then
 elif grep -qE '^/festival(/|$)' <<< "$paths"; then
   fail /sitemap.xml "lists a /festival page in a build without the festival"
 fi
+# Shooting Star Thanksgiving's (DESIGN §37), the same way.
+if [ "$n_star_divisions" != 0 ]; then
+  for path in /shootingstar /shootingstar/schedule /shootingstar/clubs; do
+    grep -qxF "$path" <<< "$paths" || fail /sitemap.xml "does not list $path"
+  done
+elif grep -qE '^/shootingstar(/|$)' <<< "$paths"; then
+  fail /sitemap.xml "lists a /shootingstar page in a build without it"
+fi
 families=''
 for family in "game:$n_games" "scores:$n_dates" "teams:$n_teams" "standings:$n_leagues" "schedule:$n_leagues" \
   "playoffs:$n_tournaments" "clubs:$n_clubs"; do
@@ -216,6 +226,11 @@ done
 for family in "festival:$n_fest_divisions" "festival/clubs:$n_fest_clubs" "festival/teams:$n_fest_teams"; do
   n=$(grep -E "^/${family%:*}/[^/]+$" <<< "$paths" | grep -cvxE '/festival/(schedule|clubs)' || true)
   [ "$n" = "${family#*:}" ] || fail /sitemap.xml "lists $n /${family%:*}/ pages, expected ${family#*:} (from data/field-hockey/festival.json)"
+  families+=" $n /${family%:*}/"
+done
+for family in "shootingstar:$n_star_divisions" "shootingstar/clubs:$n_star_clubs" "shootingstar/teams:$n_star_teams"; do
+  n=$(grep -E "^/${family%:*}/[^/]+$" <<< "$paths" | grep -cvxE '/shootingstar/(schedule|clubs)' || true)
+  [ "$n" = "${family#*:}" ] || fail /sitemap.xml "lists $n /${family%:*}/ pages, expected ${family#*:} (from data/field-hockey/shootingstar.json)"
   families+=" $n /${family%:*}/"
 done
 listed_aliases=$(grep -xFf <(sed -n 's#^\([^ ]*\) .*#/game/\1#p' <<< "$aliases") <<< "$paths" || true)
@@ -349,7 +364,7 @@ if [ -z "$font" ]; then fail / "no /_next/static font in the HTML"; else expect 
 for path in /no-such-page /game/not-a-real-id /scores/1999-01-01 /teams/nope /history/2024-25 /favicon.ico \
   /standings/nope /schedule/nope /playoffs/nope /playoffs/scval /playoffs/eal /playoffs/sunset /playoffs/city \
   /playoffs/independents /playoffs/ccs /playoffs/socal /game/sblive-0 /clubs/nope \
-  /festival/nope /festival/clubs/nope /festival/teams/nope \
+  /festival/nope /festival/clubs/nope /festival/teams/nope /shootingstar/nope /shootingstar/clubs/nope /shootingstar/teams/nope \
   /game/00000000-0000-4000-8000-000000000000 /game/cifsds-nobody-at-nowhere /game/1999-01-01-nobody-at-nowhere; do
   expect "$path" 404 text/html "$nostore"
   grep -qF '>Page not found</h1>' "$tmp/b" || fail "$path" "not the root not-found page"

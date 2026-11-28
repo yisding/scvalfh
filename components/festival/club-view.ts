@@ -106,7 +106,7 @@ export function siblingClubs(m: FestivalModel, club: FestivalClub): ClubSiblingM
   return m.clubs
     .filter((c) => c.slug !== club.slug && c.siteClub === club.siteClub)
     .sort((a, b) => Number(b.california) - Number(a.california))
-    .map((c) => ({ slug: c.slug, name: c.name, href: clubHref(c.slug), divisions: listWords(divisionsOf(m, c.teamIds)) }));
+    .map((c) => ({ slug: c.slug, name: c.name, href: clubHref(c.slug, m.base), divisions: listWords(divisionsOf(m, c.teamIds)) }));
 }
 
 export function buildClubView(slug: string, m: FestivalModel = festivalModel(), site: SiteClubLookup = siteClubInfo): ClubViewModel | null {

@@ -1,10 +1,13 @@
 #!/usr/bin/env tsx
 /**
- * Read the 2026 National Hockey Festival from TourneyMachine into data/field-hockey/festival.json (/festival,
- * DESIGN §35; DATA-SOURCES §1.16): divisions, pools, standings, every game with its field, time and score, and the
- * Saturday placement games with the pool places that feed them.
+ * Read a tournament of lib/festival/events.ts from TourneyMachine into data/field-hockey/<event>.json: the 2026
+ * National Hockey Festival (festival.json, /festival, DESIGN §35; DATA-SOURCES §1.16) by default, Shooting Star
+ * Thanksgiving 2026 with `--event shootingstar` (shootingstar.json, /shootingstar, DESIGN §37; DATA-SOURCES §1.16a):
+ * divisions, pools, standings, every game with its field, time and score, and the placement games with the pool
+ * places that feed them.
  *
  *   pnpm fetch-festival                       check, and read the feed when it changed
+ *   pnpm fetch-festival --event shootingstar  the same for Shooting Star Thanksgiving
  *   pnpm fetch-festival --force               read the feed even when its version is the committed one
  *   pnpm fetch-festival --dry-run             fetch and report, write nothing
  *   pnpm fetch-festival --out <path>          write somewhere else
@@ -33,11 +36,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { parseFetchedAtFlag } from '../lib/cli-flags';
+import { festivalEvent, type FestivalEventInfo } from '../lib/festival/events';
 import { FestivalFileSchema, festivalContentKey, type FestivalFile } from '../lib/festival/festival-schema';
 import { HttpClient } from '../lib/sources/http';
 import { IS_FIELD_HOCKEY, SPORT_ID } from '../lib/sports/current';
 import {
-  FESTIVAL_TOURNAMENT_ID,
   cachedCopyVersion,
   feedIsCurrent,
   festivalCounts,
@@ -50,9 +53,10 @@ import { runCliIfMain } from './cli';
 import { prepareCapture, saveCapture, validateAssembled, writeIfChanged } from './lib/team-file';
 
 const USAGE =
-  'Usage: pnpm fetch-festival [--force] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <dir>]';
+  'Usage: pnpm fetch-festival [--event festival|shootingstar] [--force] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <dir>]';
 
 interface Args {
+  event: FestivalEventInfo;
   out: string;
   force: boolean;
   dryRun: boolean;
@@ -64,7 +68,8 @@ interface Args {
 /** The command line (see USAGE). */
 function parseArgs(argv: readonly string[]): Args {
   const args: Args = {
-    out: path.resolve(import.meta.dirname, '..', 'data', 'field-hockey', 'festival.json'),
+    event: festivalEvent('festival'),
+    out: '',
     force: false,
     dryRun: false,
     fetchedAt: null,
@@ -78,7 +83,8 @@ function parseArgs(argv: readonly string[]): Args {
       if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value\n${USAGE}`);
       return v;
     };
-    if (flag === '--out') args.out = path.resolve(value());
+    if (flag === '--event') args.event = festivalEvent(value());
+    else if (flag === '--out') args.out = path.resolve(value());
     else if (flag === '--force') args.force = true;
     else if (flag === '--dry-run') args.dryRun = true;
     else if (flag === '--fetched-at') args.fetchedAt = parseFetchedAtFlag(value());
@@ -86,6 +92,7 @@ function parseArgs(argv: readonly string[]): Args {
     else if (flag === '--help') args.help = true;
     else throw new Error(`unknown flag ${flag}\n${USAGE}`);
   }
+  if (!args.out) args.out = path.resolve(import.meta.dirname, '..', 'data', 'field-hockey', `${args.event.dataName}.json`);
   return args;
 }
 
@@ -133,7 +140,8 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
     },
   });
 
-  const check = await http.text(lastUpdatedUrl(FESTIVAL_TOURNAMENT_ID), 'application/json');
+  const id = args.event.tournamentId;
+  const check = await http.text(lastUpdatedUrl(id), 'application/json');
   if (capture) saveCapture(capture, 'last-updated.json', check.body);
   const version = parseLastUpdated(check.body);
   if (!args.force && previous !== null && previous.sourceVersion === version) {
@@ -142,7 +150,7 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
   }
   console.log(`fetch-festival: upstream version ${version}${previous ? ` (committed: ${previous.sourceVersion})` : ''}`);
 
-  const url = tournamentResultsUrl(FESTIVAL_TOURNAMENT_ID);
+  const url = tournamentResultsUrl(id);
   const feed = await http.text(url, 'application/json');
   if (capture) saveCapture(capture, 'tournament-results.json', feed.body);
   const made = lastModified.get(url) ?? null;
@@ -167,6 +175,11 @@ export async function main(argv: readonly string[], fetchImpl: typeof fetch = gl
   const file = normalizeFestival(JSON.parse(feed.body) as unknown, {
     fetchedAt: args.fetchedAt ?? new Date().toISOString(),
     sourceVersion: current ? version : (cachedCopyVersion(made) ?? previous?.sourceVersion ?? 'unverified'),
+    infoUrl: args.event.infoUrl,
+    skipDivisions: args.event.skipDivisions,
+    crossoverGames: args.event.crossoverGames,
+    defaultFormat: args.event.defaultFormat,
+    siteNames: args.event.siteNames,
   });
   const validated = validateAssembled(FestivalFileSchema, file);
   if (validated === null) return 1;

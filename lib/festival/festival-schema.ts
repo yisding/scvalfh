@@ -15,7 +15,9 @@
  *   4. a pool's teamIds are exactly the teams whose poolId is that pool
  *   5. a game's startUtc is its start at utcOffset, and its day is inside the tournament's dates
  *   6. a pool game names its pool and two teams of it, and has no source; a placement game has no pool, a source on
- *      both sides (a pool of its division and a place that pool has), and a layout
+ *      both sides (a pool of its division and a place that pool has), and a layout; a crossover game (Shooting
+ *      Star's: two teams of different pools of one division, played in the pool stage and counted in neither table)
+ *      has no pool, no source and no layout, and names two teams of different pools
  *   7. score is null exactly when the status is 'scheduled'
  *   8. games are in (startUtc, field number, key) order
  */
@@ -61,15 +63,24 @@ export const FestivalTournamentSchema = z.object({
   timeZone: z.literal('America/New_York'),
   /** The venue's offset from UTC on every game day: '-05:00' (EST all three days). */
   utcOffset: z.string().regex(/^[+-]\d{2}:\d{2}$/, 'expected ±HH:MM'),
+  /** The first complex TourneyMachine lists: the venue, when there is one. */
   venue: FestivalVenueSchema,
+  /**
+   * Every complex, in TourneyMachine's order, when the event is played at more than one (Shooting Star: Glover Park,
+   * Glen Allen, and River City, Midlothian); absent with one, so a one-venue file is unchanged.
+   */
+  venues: z.array(FestivalVenueSchema).min(2).optional(),
   /** TourneyMachine's public results page. */
   resultsUrl: httpsUrl,
-  /** USA Field Hockey's event page. */
+  /** The organizer's event page (USA Field Hockey's, Performance Sport Events'). */
   infoUrl: httpsUrl,
 });
 
-/** A field at the venue: 'Field 7', number 7. */
-export const FestivalFieldSchema = z.object({ id: text, name: text, number: int.min(1) });
+/**
+ * A field at the venue: 'Field 7', number 7. `site` is its complex as the pages print it ('Glover Park'), only when the
+ * event has more than one complex (field numbers are still unique across them).
+ */
+export const FestivalFieldSchema = z.object({ id: text, name: text, number: int.min(1), site: text.optional() });
 
 /**
  * A pool: TourneyMachine's hex IDPool, 'Pool K', and its teams in TourneyMachine's order: the pool's rank, except that
@@ -134,7 +145,11 @@ export const FestivalGameSchema = z.object({
   number: text,
   divisionKey: int,
   poolId: text.nullable(),
-  kind: z.enum(['pool', 'placement']),
+  /**
+   * 'pool': two teams of one pool. 'placement': fed from pool places. 'crossover': two named teams of different
+   * pools of the division, in the pool stage; TourneyMachine leaves it out of both pools' records.
+   */
+  kind: z.enum(['pool', 'placement', 'crossover']),
   start: localTime,
   startUtc: utcTime,
   fieldId: text,
@@ -255,6 +270,15 @@ function checkFestivalFile(f: z.infer<typeof FestivalFileObject>, ctx: Ctx): voi
         else if (pool && !pool.teamIds.includes(s.teamId)) issue(ctx, at('sides', k, 'teamId'), `${s.teamId} is not in pool ${g.poolId}`);
       });
       if (g.layout !== null) issue(ctx, at('layout'), 'a pool game has no bracket layout');
+    } else if (g.kind === 'crossover') {
+      if (g.poolId !== null) issue(ctx, at('poolId'), 'a crossover game has no pool');
+      if (g.layout !== null) issue(ctx, at('layout'), 'a crossover game has no bracket layout');
+      g.sides.forEach((s, k) => {
+        if (s.source !== null) issue(ctx, at('sides', k, 'source'), 'a crossover game side has no source');
+        if (s.teamId === null) issue(ctx, at('sides', k, 'teamId'), 'a crossover game side names its team');
+      });
+      const [a, b] = g.sides.map((s) => (s.teamId === null ? undefined : teams.get(s.teamId)?.poolId));
+      if (a !== undefined && a === b) issue(ctx, at('sides'), 'a crossover game is between two pools');
     } else {
       if (g.poolId !== null) issue(ctx, at('poolId'), 'a placement game has no pool');
       if (g.layout === null) issue(ctx, at('layout'), 'a placement game has a bracket layout');

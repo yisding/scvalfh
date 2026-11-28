@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { plural } from '../../lib/format';
+import type { FollowEventId } from './follow-script';
 import { useFestivalFollows } from './use-festival-follows';
 
 /**
@@ -12,8 +13,8 @@ import { useFestivalFollows } from './use-festival-follows';
  * option-row face, `.sx-seg`), a polite live count, and nothing in the URL (DESIGN decision 7: pages stay
  * static). Followed teams come from the same list the Follow buttons write.
  */
-export function MyTeamsFilter() {
-  const { follows, ready, available } = useFestivalFollows();
+export function MyTeamsFilter({ event = 'festival' }: { event?: FollowEventId } = {}) {
+  const { follows, ready, available } = useFestivalFollows(event);
   const [mine, setMine] = useState(false);
   const countRef = useRef<HTMLParagraphElement>(null);
   const active = mine && ready && follows.length > 0;

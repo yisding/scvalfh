@@ -54,7 +54,7 @@ export function clubRow(m: FestivalModel, club: FestivalClub, site: SiteClubLook
   }
   return {
     slug: club.slug,
-    href: clubHref(club.slug),
+    href: clubHref(club.slug, m.base),
     name: club.name,
     region: club.california ? (info?.regionLabel ?? club.region) : club.region,
     teams: club.teamIds.map((id) => teamRef(m, id)),

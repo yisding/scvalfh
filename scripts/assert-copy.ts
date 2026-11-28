@@ -8,7 +8,8 @@
  *    builds' PCAL has a Gabilan division of its own). The only allowed trace of the MaxPreps table name is the
  *    lowercase slug inside a MaxPreps URL (`…/pacific-coast--gabilan/…`), so every maxpreps.com URL
  *    is removed first and then no "gabilan" in any case may remain;
- *  - no /eliminat/i;
+ *  - no /eliminat/i, outside the tournaments' own team and club names (Shooting Star's "SOMD Eliminators", its pages'
+ *    words and its slugs: a club's name, not this site's copy; EVENT_NAMES, DESIGN §37);
  *  - no division label on a single-division league ("PCAL Division", "MCAL Division",
  *    "Marin County Division", "EAL Division").
  * Inside the `<main>` element only (the site-wide footer, Attribution, is outside it and exempt) of
@@ -92,6 +93,7 @@ import { profileLabel } from '../components/teams/roster-view';
 import { SPORT_WORDS } from '../components/commits/commit-view';
 import { getCommitsFile } from '../lib/players/commits';
 import { getSnapshot } from '../lib/data';
+import { FESTIVAL_EVENT_IDS, festivalClubs, getFestival } from '../lib/festival/festival';
 import { gameSentence } from '../components/history/bracket-view';
 import { getHistoryBrackets, getHistoryLeagues, getHistoryTournaments, type HistoryBracketDivision } from '../lib/history/history';
 import { getPlayerStats } from '../lib/players/player-stats';
@@ -221,6 +223,20 @@ const PROPER_NOUNS: string[] = [
   ...[...new Set(commitsFile.commitments.filter((c) => c.sport !== SPORT.id).map((c) => SPORT_WORDS[c.sport]))],
 ];
 
+/**
+ * The tournaments' team and club names (and slugs, and a club website's host) that hold "eliminat" (lib/festival/events.ts:
+ * Shooting Star's "SOMD Eliminators U12", club "SOMD Eliminators", /shootingstar/teams/u12-somd-eliminators,
+ * somdeliminators.sportngin.com): proper nouns TourneyMachine and the club print, cut from a page before the /eliminat/i check, so only this site's own words are held to it.
+ * Longest first, so a team name goes before its club's shorter one.
+ */
+const EVENT_NAMES: string[] = FESTIVAL_EVENT_IDS.flatMap((event) => [
+  ...getFestival(event).teams.flatMap((t) => [t.name, t.slug]),
+  ...festivalClubs(event).flatMap((c) => [c.name, c.slug, ...(c.website ? [c.website.replace(/^https:\/\//, '')] : [])]),
+])
+  .filter((n) => /eliminat/i.test(n))
+  .sort((a, b) => b.length - a.length);
+const withoutEventNames = (html: string): string => EVENT_NAMES.reduce((h, n) => h.split(n).join(''), html);
+
 /** True in a build where Gabilan is a division of the league's own (the winter builds' PCAL). */
 const GABILAN_IS_A_DIVISION = ALL_DIVISIONS.some((d) => d.label === 'Gabilan');
 
@@ -233,7 +249,7 @@ for (const file of files) {
     const withoutMaxprepsUrls = html.replace(/https?:(?:\/|\\\/){2}(?:www\.)?maxpreps\.com[^\s"'<>\\]*/g, '');
     forbid(file, withoutMaxprepsUrls, /gabilan/i, '"gabilan" outside a MaxPreps URL');
   }
-  forbid(file, html, /eliminat/i, 'contains "eliminat…"');
+  forbid(file, withoutEventNames(html), /eliminat/i, 'contains "eliminat…"');
   forbid(
     file,
     html,

@@ -1,0 +1,291 @@
+/**
+ * The /shootingstar pages (app/shootingstar/**, DESIGN §37), rendered on the committed data: the same pages as
+ * /festival's (components/festival/pages/*), with the event's own params, metadata, links, follow hooks and copy.
+ * What the festival has and Shooting Star does not (finals, California teams, a stated game length) is absent, and
+ * what it has and the festival does not (two sites, crossover games) is said.
+ */
+
+import type { Metadata } from 'next';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+
+import StarLayout from '../../app/shootingstar/layout';
+import HubPage, { generateMetadata as hubMetadata } from '../../app/shootingstar/page';
+import DivisionPage, { generateMetadata as divisionMetadata, generateStaticParams as divisionParams } from '../../app/shootingstar/[division]/page';
+import ClubsPage, { generateMetadata as clubsMetadata } from '../../app/shootingstar/clubs/page';
+import ClubPage, { generateMetadata as clubMetadata, generateStaticParams as clubParams } from '../../app/shootingstar/clubs/[club]/page';
+import SchedulePage, { generateMetadata as scheduleMetadata } from '../../app/shootingstar/schedule/page';
+import TeamPage, { generateMetadata as teamMetadata, generateStaticParams as teamParams } from '../../app/shootingstar/teams/[team]/page';
+import { buildFestivalModel, festivalModel, poolTable } from '../../components/festival/festival-model';
+import {
+  FESTIVAL_EVENTS,
+  festivalClubOfTeam,
+  festivalClubs,
+  festivalClubSlugs,
+  festivalDivisionSlugs,
+  festivalTeamSlugs,
+  getFestival,
+} from '../../lib/festival/festival';
+import { stripTags } from './html-text';
+
+const FILE = getFestival('shootingstar');
+const params = <T extends Record<string, string>>(p: T) => ({ params: Promise.resolve(p) }) as never;
+const render = (node: React.ReactElement) => renderToStaticMarkup(node);
+
+const crossover = FILE.games.find((g) => g.kind === 'crossover')!;
+const crossTeam = FILE.teams.find((t) => t.id === crossover.sides[0].teamId)!;
+const crossDivision = FILE.divisions.find((d) => d.key === crossover.divisionKey)!;
+
+const hub = render(createElement(HubPage));
+const schedule = render(createElement(SchedulePage));
+const clubs = render(createElement(ClubsPage));
+const division = render(await DivisionPage(params({ division: crossDivision.slug })));
+const club = render(await ClubPage(params({ club: 'relentless' })));
+const team = render(await TeamPage(params({ team: crossTeam.slug })));
+const PAGES = { hub, schedule, clubs, division, club, team };
+
+describe('params', () => {
+  it('prerenders every division, club and team of the event, and nothing else', () => {
+    expect(divisionParams().map((p) => p.division)).toEqual(festivalDivisionSlugs('shootingstar'));
+    expect(divisionParams().map((p) => p.division)).toEqual(['u12', 'u14-coed', 'u14-7v7', 'u14-11v11', 'u16', 'u19']);
+    expect(clubParams().map((p) => p.club)).toEqual(festivalClubSlugs('shootingstar'));
+    expect(teamParams().map((p) => p.team)).toEqual(festivalTeamSlugs('shootingstar'));
+    expect(teamParams().length).toBe(FILE.teams.length);
+  });
+});
+
+describe('metadata', () => {
+  const all: Array<[string, Promise<Metadata> | Metadata]> = [
+    ['/shootingstar', hubMetadata()],
+    ['/shootingstar/schedule', scheduleMetadata()],
+    ['/shootingstar/clubs', clubsMetadata()],
+    [`/shootingstar/${crossDivision.slug}`, divisionMetadata(params({ division: crossDivision.slug }))],
+    ['/shootingstar/clubs/relentless', clubMetadata(params({ club: 'relentless' }))],
+    [`/shootingstar/teams/${crossTeam.slug}`, teamMetadata(params({ team: crossTeam.slug }))],
+  ];
+
+  it('every page: its title, an "Unofficial." description, its own canonical, and the root OG card', async () => {
+    for (const [path, pending] of all) {
+      const meta = await pending;
+      expect(meta.title, path).toBeTruthy();
+      expect(String(meta.title), path).not.toContain('National Hockey Festival');
+      expect(String(meta.description), path).toMatch(/Unofficial\.$/);
+      expect(String(meta.description), path).not.toMatch(/finals|California/);
+      expect(meta.alternates?.canonical, path).toBe(path);
+      expect(meta.openGraph?.url, path).toBe(path);
+      expect(meta.openGraph?.images, path).toBeTruthy();
+    }
+    expect((await all[0][1]).title).toBe('Shooting Star Thanksgiving');
+  });
+
+  it('an unknown param gets a not-found title, not a throw', async () => {
+    expect((await divisionMetadata(params({ division: 'nope' }))).title).toBe('Division not found');
+    expect((await clubMetadata(params({ club: 'nope' }))).title).toBe('Club not found');
+    expect((await teamMetadata(params({ team: 'nope' }))).title).toBe('Team not found');
+  });
+});
+
+describe('every page', () => {
+  it('links only within /shootingstar among the event pages, never to /festival', () => {
+    for (const [name, html] of Object.entries(PAGES)) {
+      expect(html, name).not.toMatch(/href="\/festival/);
+      expect(html, name).toMatch(/href="\/shootingstar\/schedule"/);
+    }
+  });
+
+  it('never "eliminat…" but in a team’s or club’s own name, never "undefined" or "NaN"', () => {
+    for (const [name, html] of Object.entries(PAGES)) {
+      const text = stripTags(html).replace(/SOMD Eliminators|somd-eliminators/g, '');
+      expect(text, name).not.toMatch(/eliminat/i);
+      expect(text, name).not.toMatch(/\bundefined\b|\bNaN\b/);
+    }
+  });
+
+  it('claims no finals or shoot-outs, and names no team a champion', () => {
+    for (const [name, html] of Object.entries(PAGES)) {
+      const text = stripTags(html);
+      expect(text, name).not.toMatch(/Saturday final|shoot-out/i);
+      // The club packet's "co-champions" is the hub's About text only, never a team's line.
+      if (name !== 'hub') expect(text, name).not.toMatch(/champion/i);
+      expect(html, name).not.toContain('id="bracket"');
+      expect(html, name).not.toContain('id="placement"');
+    }
+  });
+
+  it('names each game’s site beside its field', () => {
+    expect(schedule).toMatch(/Glover Park Field \d+/);
+    expect(schedule).toMatch(/River City Field \d+/);
+    expect(schedule).not.toMatch(/>Field \d+</);
+  });
+});
+
+describe('the hub', () => {
+  it('ships a hidden "Your teams" card for every team, keyed off the event’s own <html> stamp', () => {
+    expect(hub.match(/data-fest-card="/g)?.length).toBe(FILE.teams.length);
+    expect(hub).toContain('html[data-star-follow] [data-fest-empty]{display:none!important}');
+    expect(hub).not.toContain('[data-fest-follow');
+  });
+
+  it('has no California section (no California club is there), and says where and when', () => {
+    expect(hub).not.toContain('id="california"');
+    expect(stripTags(hub)).toContain('Glen Allen and Midlothian, Va.');
+    expect(stripTags(hub)).toContain('Nov 27–29');
+    expect(stripTags(hub)).toContain('Performance Sport Events’ site');
+  });
+});
+
+describe('crossover games', () => {
+  it('are named by their two pools on the schedule and the division page, and said to count in no table', () => {
+    const pools = crossover.sides.map((s) => {
+      const t = FILE.teams.find((x) => x.id === s.teamId)!;
+      return FILE.divisions.flatMap((d) => d.pools).find((p) => p.id === t.poolId)!.name;
+    });
+    expect(schedule).toContain(`${pools[0]} v ${pools[1]}`);
+    expect(stripTags(division)).toMatch(/crossover games?, (each )?between two of its pools, counts? in neither pool’s table/);
+    expect(pools.every((p) => p.startsWith('Pool '))).toBe(true);
+    expect(stripTags(team)).toContain(`Crossover, ${pools[0]} v ${pools[1]}: not in the pool table`);
+  });
+});
+
+describe('the layout', () => {
+  it('ships the follow stylesheet keyed off data-star-follow', () => {
+    const html = render(createElement(StarLayout, { children: createElement('main') } as never));
+    expect(html).toContain('[data-star-follow~=');
+    expect(html).not.toContain('[data-fest-follow');
+  });
+});
+
+/**
+ * What the copy says of the event, held against the data here (ci) and not in tests/shootingstar-file.test.ts (which
+ * every refresh runs): a Sunday final, a forfeit's points or a repeat pairing must not stop the scores updating, but
+ * should fail ci so the copy is fixed.
+ */
+describe('the event as the copy describes it', () => {
+  const raw = FILE;
+  it('has no placement game: "every game is a pool game"', () => {
+    expect(raw.games.every((g) => g.kind !== 'placement')).toBe(true);
+  });
+
+  it('counts crossover games in no pool record: a team has played no more pool games than its pool gives it', () => {
+    const size = new Map(raw.divisions.flatMap((d) => d.pools.map((p) => [p.id, p.teamIds.length] as const)));
+    for (const t of raw.teams) {
+      const r = t.record;
+      expect(r.w + r.l + r.t, t.name).toBeLessThanOrEqual(size.get(t.poolId)! - 1);
+      expect(r.pts, t.name).toBe(3 * r.w + r.t);
+    }
+  });
+
+});
+
+describe('the event’s rules, from its club packet (DESIGN §37.3)', () => {
+  it('prints the 55-minute games and quotes the packet’s tiebreak order and 8-goal cap', () => {
+    expect(stripTags(division)).toContain('55-minute games');
+    const text = stripTags(hub);
+    expect(text).toContain('club packet');
+    expect(text).toContain('a game counts for at most 8 goals');
+    expect(hub).toContain('href="https://performancesportevents.com/wp-content/uploads/2026/10/SSTG26-Club-Packet.pdf"');
+  });
+
+  it('never shares a rank between neighbours a head-to-head result separates', () => {
+    const m = festivalModel('shootingstar');
+    for (const d of FILE.divisions) {
+      for (const p of d.pools) {
+        const rows = poolTable(m, p.id).rows;
+        rows.forEach((row, i) => {
+          const next = rows[i + 1];
+          if (!next || !row.tied || row.rank !== next.rank) return;
+          const met = FILE.games.filter(
+            (g) => g.kind === 'pool' && g.status === 'final' && g.sides.every((s) => s.teamId === row.team.id || s.teamId === next.team.id),
+          );
+          const diff = met.reduce((n, g) => n + (g.sides[0].teamId === row.team.id ? g.score![0] - g.score![1] : g.score![1] - g.score![0]), 0);
+          expect(diff, `${row.team.name} v ${next.team.name}`).toBe(0);
+          expect([row.pts, row.gd, row.ga]).toEqual([next.pts, next.gd, next.ga]);
+        });
+      }
+    }
+  });
+});
+
+/**
+ * The names the pages print (ci only): the refresh's own tests hold the structure, so a name the organizer corrects
+ * mid-weekend ("Rivercity Sports Complex" → "River City Sportsplex") fails ci here instead of stopping the scores.
+ */
+describe('the event’s names as published on 2026-11-28', () => {
+  const EVENT = FESTIVAL_EVENTS.shootingstar;
+  it('is Shooting Star Thanksgiving 2026, Nov 27–29, at Glover Park and River City, on Eastern Standard Time', () => {
+    const t = FILE.tournament;
+    expect([t.id, t.name, t.startDate, t.endDate, t.timeZone, t.utcOffset]).toEqual([
+      EVENT.tournamentId,
+      'Shooting Star Thanksgiving 2026',
+      '2026-11-27',
+      '2026-11-29',
+      'America/New_York',
+      '-05:00',
+    ]);
+    expect(t.venues?.map((v) => [v.name, v.city, v.state])).toEqual([
+      ['Glover Park', 'Glen Allen', 'VA'],
+      ['Rivercity Sports Complex', 'Midlothian', 'VA'],
+    ]);
+    expect(t.venue).toEqual(t.venues![0]);
+    expect(t.infoUrl).toBe(EVENT.infoUrl);
+    expect(t.resultsUrl).toBe(`https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=${EVENT.tournamentId}`);
+  });
+
+  it('has the six team divisions in display order, and not the goalie and shooter showcase', () => {
+    expect(FILE.divisions.map((d) => [d.slug, d.short, d.format])).toEqual([
+      ['u12', 'U12', '7v7'],
+      ['u14-coed', 'U14 Co-Ed', '7v7'],
+      ['u14-7v7', 'U14 7v7', '7v7'],
+      ['u14-11v11', 'U14 11v11', '11v11'],
+      ['u16', 'U16', '11v11'],
+      ['u19', 'U19', '11v11'],
+    ]);
+    expect(FILE.divisions.map((d) => d.name)).not.toContain('GK/Shooter Showcase');
+    expect(FILE.teams.some((t) => /showcase/i.test(t.name))).toBe(false);
+  });
+
+  it('names every field’s site, one of the two, with the field numbers unique across them', () => {
+    const sites = new Set(Object.values(EVENT.siteNames));
+    for (const f of FILE.fields) expect(sites.has(f.site!), f.name).toBe(true);
+    expect(new Set(FILE.fields.map((f) => f.number)).size).toBe(FILE.fields.length);
+  });
+
+});
+
+describe('head-to-head counts only the two teams’ own games (review, 2026-11-28)', () => {
+  it('A–B 0–0, A–C 1–0, B–C 1–0: A and B share a rank; B’s win over C says nothing of A v B', () => {
+    const f = structuredClone(FILE);
+    const pool = f.divisions.find((d) => d.slug === 'u12')!.pools[0]!;
+    const [a, b, c, ...rest] = pool.teamIds;
+    const rec = (w: number, l: number, t: number, gf: number, ga: number) => ({ w, l, t, pts: 3 * w + t, gf, ga, gd: gf - ga });
+    for (const team of f.teams) {
+      if (team.id === a || team.id === b) team.record = rec(1, 0, 1, 1, 0);
+      else if (team.id === c) team.record = rec(0, 2, 0, 0, 2);
+      else if (rest.includes(team.id)) team.record = rec(0, 0, 0, 0, 0);
+    }
+    for (const g of f.games) {
+      if (g.poolId !== pool.id) continue;
+      const ids = g.sides.map((s) => s.teamId);
+      const score = (x: string, y: string, sx: number, sy: number) => {
+        if (ids.includes(x) && ids.includes(y)) {
+          g.status = 'final';
+          g.score = ids[0] === x ? [sx, sy] : [sy, sx];
+          return true;
+        }
+        return false;
+      };
+      if (!(score(a!, b!, 0, 0) || score(a!, c!, 1, 0) || score(b!, c!, 1, 0))) {
+        g.status = 'scheduled';
+        g.score = null;
+      }
+    }
+    const m = buildFestivalModel(f, { clubs: festivalClubs('shootingstar'), clubOfTeam: festivalClubOfTeam('shootingstar') }, FESTIVAL_EVENTS.shootingstar);
+    const rows = poolTable(m, pool.id).rows;
+    expect(rows.slice(0, 2).map((r) => [r.rank, r.tied])).toEqual([
+      [1, true],
+      [1, true],
+    ]);
+    expect(rows[2]!.tied).toBe(false);
+  });
+});

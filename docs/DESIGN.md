@@ -5460,3 +5460,104 @@ draws it only when there is a commitment and `/clubs` only when there is a club 
 otherwise). A one-region build draws nothing (`SINGLE_REGION`). The footer and the More sheet keep
 their text button. This supersedes §33's "the footer and the More sheet carry it" for these four pages;
 everything else in §1-§35 still stands.
+
+## 37. Shooting Star Thanksgiving amendment (2026-11-28)
+
+Owner ask, 2026-11-28: "Create a site for the Shooting Star field hockey tournament under ncfh.net/shootingstar. Do
+the same things we did for the Festival tournament." Performance Sport Events' Shooting Star Thanksgiving 2026 is
+played Nov 27–29 at two sites about 30 minutes apart, Glover Park (Glen Allen, Va.) and River City Sportsplex
+(Midlothian, Va.): 296 teams in six divisions, 730 games on 26 fields, results on TourneyMachine. It was on its
+second day when this was built. §35 holds for it whole, with one family of pages under `/shootingstar`, except where
+this section says otherwise.
+
+### 37.1 One code path, two events
+
+- **The events.** `lib/festival/events.ts` lists each event's facts: URL base, titles, TourneyMachine id, the
+  organizer's page and rules document, data file names, refresh workflow and commit prefix, the game length it states
+  (55 minutes for both) and its tiebreak (`tiebreak`: USA Field Hockey's, or Shooting Star's club packet), and the feed's quirks
+  (`skipDivisions`, `crossoverGames`, `defaultFormat`, `siteNames`). Every loader getter, view builder and page takes
+  the event (`festival` by default, so every §35 call is unchanged).
+- **The pages.** The six page bodies live in `components/festival/pages/` and take the event; `app/festival/**` and
+  `app/shootingstar/**` are thin route files around them, and both layouts render
+  `components/festival/pages/EventLayout.tsx`. A §35 page's markup and copy are unchanged; Shooting Star's differ only
+  where its data or its sources do (§37.3).
+- **The data.** `data/field-hockey/shootingstar.json` (the same schema, `lib/festival/festival-schema.ts`, with three
+  optional additions: a field's `site`, the tournament's `venues` and the `crossover` game kind) and
+  `data/field-hockey/shootingstar-clubs.json` (the clubs schema unchanged). docs/DATA-SOURCES.md §1.16a.
+
+### 37.2 Routes and surfacing
+
+The same six routes as §35.3 under `/shootingstar` (`/shootingstar`, `/shootingstar/schedule`, `/shootingstar/clubs`,
+`/shootingstar/clubs/[club]`, `/shootingstar/teams/[team]`, `/shootingstar/[division]`; divisions `u12`, `u14-coed`,
+`u14-7v7`, `u14-11v11`, `u16`, `u19`), prerendered, on the root OG card, in the sitemap, gated on `HAS_FESTIVAL`,
+and in the same registries (prerender expectations, smoke, axe, budgets). A "Shooting Star" row after "Festival" in
+the More sheet (its tab lit on these pages), a home section head ("Shooting Star Thanksgiving", "Glen Allen and
+Midlothian, Va. · Nov 27–29", "Results and pool tables") in the same window rule as §35.3, below the festival's,
+with its own over-stamp (`<html data-star-over>`, hiding `[data-star-notice]`). A site club whose slug a Shooting
+Star club names would link both ways ("At Shooting Star Thanksgiving"); none does today. The phone chrome rule of
+§35.3 holds.
+
+### 37.3 What the pages say differently
+
+- **No finals.** TourneyMachine lists no placement game, so no Finals section, placement path or "Saturday final"
+  line is drawn, and the metadata says "pool tables", not "finals". A division says "No finals in this division:
+  each pool's winner is recognized", the club packet's words ("Each Pool winner will be recognized by the Shooting
+  Star staff").
+- **Crossover games.** A pool-stage game between two pools of a division is a row like any other, its note "Pool H v
+  Pool L" where a pool game's is its pool, and on a team's list "Crossover, Pool H v Pool L: not in the pool table".
+  It is in neither table (as TourneyMachine counts it) and never settles a place; the division's note counts them.
+- **Two sites.** A field prints with its site, "Glover Park Field 22" and "River City Field 3", in every row, card
+  and "Next" line; the place line names both towns.
+- **The event's own rules** (its club packet, DATA-SOURCES §1.16a): 55-minute games (on the division pages, as the
+  festival's), 3/1/0 points, and the tiebreak order points, head-to-head, goal difference capped at 8 goals a game,
+  goals allowed, goal difference against the next-ranked team repeated down the pool, co-champions. "About these results" quotes it, and the
+  division page's note says why GD can differ from GF less GA. A rank is shared ("=1") only between neighbours level
+  on points, head-to-head, goal difference and goals allowed (`tieAt` with `tiebreak: 'shootingstar'`; the festival
+  keeps §35.5's rule); step 5 is not computed, so a tie it breaks stays shared, never wrongly ordered.
+- **No California teams** are at the event, so the hub has no California section and the club index no California
+  groups; the code is the §35 code and draws them as soon as a curated club is flagged.
+
+### 37.4 Following and freshness
+
+Shooting Star keeps its own follow list: storage key `scvalfh.shootingStarTeams`, `<html data-star-follow>`, restamp
+global `__sxStar` (components/festival/follow-script.ts `FOLLOW_CONFIG`), stamped by the same root head script after
+the festival's. Separate because both events have `u16-…` slugs and each event's stale-slug cleanup would otherwise
+drop the other's follows. The head script is one ES5 loop over both events' configs (`festivalHeadScript`), 779 B on
+2026-11-28 against 1,190 B for two copies; tests/ui/festival-follow.test.ts runs it as the layout ships it, with a
+cap of 896 B. It is the sixth stored thing (§10.12), field hockey's alone. The freshness poll asks
+`/shootingstar/clubs` for Shooting Star pages.
+
+### 37.5 Refresh
+
+`.github/workflows/update-data-shootingstar.yml` is §35.6's job for this event: its own concurrency group, window
+Nov 27–29 Eastern, `pnpm fetch-festival --event shootingstar`, the festival tests plus
+`tests/shootingstar-file.test.ts`, the drift check against `pnpm festival-crons --event shootingstar`, commits
+"data: refresh shootingstar …", which deploy-cloudflare.yml accepts beside the festival's. Cron lines derived from
+the slots as first published (frozen: `tests/fixtures/shootingstar/slots-2026.json`). It fires only once on `main`.
+
+### 37.6 The copy gate
+
+The event has a club called "SOMD Eliminators". Its team and club names and slugs are proper nouns, so
+`scripts/assert-copy.ts` cuts exactly those strings (`EVENT_NAMES`, every event team or club name or slug holding
+"eliminat") before its /eliminat/i check; this site's own words are still held to it.
+
+### 37.7 Gates and budgets
+
+The prerender gates expect `shootingstar.html`, `shootingstar/schedule.html`, `shootingstar/clubs.html` and one page
+per division, club and team (6, 98 and 296 on 2026-11-28); another sport's build skips the six routes. Budgets, by
+§35.8's rule against the `schedule` baseline (120,444 B), from the committed file (338 of 730 games final) with 5%
+more for the end state; the first-load JS of the five dynamic and hub routes is held to `standings` + 24 KB like
+the festival's (474–477 KB, the same client modules):
+
+| Page (HTML gzip) | Measured | Limit (multiplier) |
+|---|---|---|
+| `/shootingstar` | 91,545 | 108,400 (0.9 ×) |
+| `/shootingstar/schedule` | 122,563 | 144,533 (1.2 ×) |
+| `/shootingstar/clubs` | 43,660 | 60,222 (0.5 ×) |
+| Largest division (U19) | 66,621 | 84,311 (0.7 ×) |
+| Largest club (NorthEast Elite) | 45,397 | 60,222 (0.5 ×) |
+| Largest team | 27,644 | 36,133 (0.3 ×) |
+
+The Worker's gzip line moved from `baseline + 1600 KB` to `baseline + 1900 KB` (scripts/assert-budgets.ts): the two
+bundled event files and the ~400 more paths took ci's measure to 3,054,797 B, 99.7 % of the old line. The new line
+is the repo's rule for it (the measure plus about 10 %, rounded to 100 KB), 91 % used.

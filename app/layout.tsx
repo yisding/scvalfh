@@ -117,7 +117,12 @@ const PREFS_SCRIPT = buildPrefsScript({
 });
 const SCOPE_CSS = buildLeagueScopeCss(LEAGUE_IDS);
 /** The festival head script, with the instant the home page's notice comes down baked in (field hockey only). */
-const FEST_HEAD_SCRIPT = HAS_FESTIVAL ? festivalHeadScript(festivalNoticeCloses(getFestival().tournament)) : '';
+const FEST_HEAD_SCRIPT = HAS_FESTIVAL
+  ? festivalHeadScript(festivalNoticeCloses(getFestival().tournament), [
+      // Shooting Star Thanksgiving's follows (data-star-follow) and its notice's over-stamp (DESIGN §37).
+      { event: 'shootingstar', closesMs: festivalNoticeCloses(getFestival('shootingstar').tournament) },
+    ])
+  : '';
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   const snapshotAt = getFetchedAt();

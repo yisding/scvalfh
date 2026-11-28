@@ -23,6 +23,9 @@
  * | `/festival`, `/festival/schedule`, `/festival/clubs` HTML gzip (field hockey) | ≤ 0.5 ×, 0.6 ×, 0.3 × baseline `schedule` |
  * | largest `/festival/<division>`, `/festival/clubs/<club>`, `/festival/teams/<team>` HTML gzip | ≤ 0.4 ×, 0.4 ×, 0.3 × baseline `schedule` |
  * | first-load JS of `/festival`, `/festival/schedule`, `/festival/[division]`, `/festival/clubs/[club]`, `/festival/teams/[team]` | ≤ baseline `standings` + 24 KB |
+ * | `/shootingstar`, `/shootingstar/schedule`, `/shootingstar/clubs` HTML gzip (field hockey) | ≤ 0.9 ×, 1.2 ×, 0.5 × baseline `schedule` |
+ * | largest `/shootingstar/<division>`, `/shootingstar/clubs/<club>`, `/shootingstar/teams/<team>` HTML gzip | ≤ 0.7 ×, 0.5 ×, 0.3 × baseline `schedule` |
+ * | first-load JS of the same five `/shootingstar` routes | ≤ baseline `standings` + 24 KB |
  * | Worker gzip (`build:cloudflare`)                               | ≤ baseline + 1600 KB               |
  *
  * THE SOUTHERN CALIFORNIA AMENDMENT (DESIGN §24), measured 2026-10-06. The 99-team, nine-league
@@ -240,16 +243,26 @@ if (!workerOnly) {
     check('/festival HTML gzip', gz(file('festival.html')), 0.5 * sched, '0.5 × schedule');
     check('/festival/schedule HTML gzip', gz(file('festival/schedule.html')), 0.6 * sched, '0.6 × schedule');
     check('/festival/clubs HTML gzip', gz(file('festival/clubs.html')), 0.3 * sched, '0.3 × schedule');
+    // Shooting Star Thanksgiving (DESIGN §37): 730 games and 296 hidden follow cards, so about twice the festival's.
+    // Set on 2026-11-28 by the same rule from the committed file (338 of 730 games final), with 5% more for the end
+    // state the festival's schedule page showed (a score on every row): hub 91,545 B, schedule 122,563, clubs
+    // 43,660, largest division (U19) 66,621, club (NorthEast Elite) 45,397, team 27,644.
+    check('/shootingstar HTML gzip', gz(file('shootingstar.html')), 0.9 * sched, '0.9 × schedule');
+    check('/shootingstar/schedule HTML gzip', gz(file('shootingstar/schedule.html')), 1.2 * sched, '1.2 × schedule');
+    check('/shootingstar/clubs HTML gzip', gz(file('shootingstar/clubs.html')), 0.5 * sched, '0.5 × schedule');
     // The largest page of each family, by name. festival/schedule.html and festival/clubs.html share the
     // division pages' folder and are not division pages.
     for (const [family, what, times] of [
       ['festival', 'division', 0.4],
       ['festival/clubs', 'club', 0.4],
       ['festival/teams', 'team', 0.3],
+      ['shootingstar', 'division', 0.7],
+      ['shootingstar/clubs', 'club', 0.5],
+      ['shootingstar/teams', 'team', 0.3],
     ] as const) {
       const dir = path.join(APP, family);
       const pages = existsSync(dir)
-        ? readdirSync(dir).filter((f) => f.endsWith('.html') && !(family === 'festival' && (f === 'schedule.html' || f === 'clubs.html')))
+        ? readdirSync(dir).filter((f) => f.endsWith('.html') && !((family === 'festival' || family === 'shootingstar') && (f === 'schedule.html' || f === 'clubs.html')))
         : [];
       if (pages.length === 0) {
         failures.push(`${dir} has no prerendered ${what} pages — run \`pnpm build\` first`);
@@ -294,7 +307,18 @@ if (!workerOnly) {
       // modules (DESIGN §35), mounted under app/festival alone: no data or zod may reach them
       // (tests/ui/client-boundary.test.ts), so these routes sit with the other `standings`-sized pages.
       ...(HAS_FESTIVAL
-        ? ['/festival', '/festival/schedule', '/festival/[division]', '/festival/clubs/[club]', '/festival/teams/[team]'].map(
+        ? [
+            '/festival',
+            '/festival/schedule',
+            '/festival/[division]',
+            '/festival/clubs/[club]',
+            '/festival/teams/[team]',
+            '/shootingstar',
+            '/shootingstar/schedule',
+            '/shootingstar/[division]',
+            '/shootingstar/clubs/[club]',
+            '/shootingstar/teams/[team]',
+          ].map(
             (route): [string, BaselineName] => [route, 'standings'],
           )
         : []),
@@ -324,7 +348,15 @@ if (existsSync(WORKER_BUNDLE)) {
   if (baseline.workerGzip == null) {
     rows.push(`info Worker gzip ${fmt(total)} over ${count} files (no baseline: reported only)`);
   } else {
-    // baseline + 1600 KB since 2026-11-14 (it was + 1300 KB; owner decision). Three more builds were added
+    // baseline + 1900 KB since 2026-11-28 (it was + 1600 KB; DESIGN §37.7). Shooting Star Thanksgiving's pages
+    // (/shootingstar) bundle its two data files (shootingstar.json, about 640 KB raw, and its clubs file) and about
+    // 400 more prerendered paths: ci's cloudflare job measured 3,054,797 B (2983.2 KB) on the PR, against 2,989,466 B
+    // (2919.4 KB) on main the same morning, 99.7 % of the old 3,064,051 B line. The new allowance is the measured
+    // bytes plus about 10 %, rounded to 100 KB, the rule of every move below: baseline + 1900 KB = 3,371,251 B
+    // (91 % used). Keeping the event files out of the Worker (every page is prerendered) would take the growth back
+    // out; it is not done yet.
+    //
+    // baseline + 1600 KB from 2026-11-14 (it was + 1300 KB; owner decision). Three more builds were added
     // after 2026-10-24 (soccer, basketball, volleyball), and every sport's Worker bundles every sport's league
     // configs and registries, since lib/leagues.ts and lib/teams.ts import them all. Main measured 2,755,624 B
     // over 269 files on 2026-11-14 (99.96 % of the old 2,756,851 B line), and the WCAL and WBAL volleyball
@@ -357,7 +389,7 @@ if (existsSync(WORKER_BUNDLE)) {
     // limits/, read 2026-10-06) is 64 MiB UNCOMPRESSED on both the Free and the Paid plan, and the
     // page says there is no compressed size limit (gzip is shown for reference only), so this line is
     // our own guard against bundle growth, not the platform's: 8.0 MiB raw is 13 % of 64 MiB.
-    check(`Worker gzip (${count} files)`, total, baseline.workerGzip + 1600 * KB, 'baseline + 1600 KB');
+    check(`Worker gzip (${count} files)`, total, baseline.workerGzip + 1900 * KB, 'baseline + 1900 KB');
   }
 } else if (workerOnly) {
   failures.push(`${WORKER_BUNDLE} missing — run \`pnpm build:cloudflare\` first`);

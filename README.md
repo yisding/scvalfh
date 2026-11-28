@@ -193,6 +193,7 @@ Per-league pages show their own region's league chips.
 | `/festival/clubs/[club]` | One festival club (one page per club): its teams with their records and pool places, "Follow all", one schedule of every team's games merged by time (what a parent juggling fields needs), then one section per team with its games, pool table and Saturday placement paths; a club this site has a page for links `/clubs/<slug>`, which links back |
 | `/festival/teams/[team]` | One festival team (one page per team, `/festival/teams/u16-san-francisco-hawks`): record, points, pool place, next game, its games with results, its pool table and its placement path; Follow |
 | `/festival/[division]` | One festival division (`u10`, `u12`, `u14-coed`, `u14-7v7`, `u14-11v11`, `u16`, `u19`, `adult`): its pool tables, its placement bracket as the feed lays it out, and its schedule |
+| `/shootingstar` (and `/shootingstar/schedule`, `/shootingstar/clubs`, `/shootingstar/clubs/[club]`, `/shootingstar/teams/[team]`, `/shootingstar/[division]`) | Shooting Star Thanksgiving 2026 (Performance Sport Events, Nov 27–29, Glen Allen and Midlothian, Va.), the same pages as `/festival` from TourneyMachine (`data/field-hockey/shootingstar.json`, DESIGN §37): pool play only, each game's site beside its field, crossover games between pools marked; its own followed teams. Field hockey only |
 | `/commits` | "Who here has committed to play in college, and where?" The players on the tracked varsity rosters (all 102 teams' have been swept) a public page says have committed to (or signed with) a college team, in field hockey or any other sport, split NorCal/SoCal by the region toggle, each region by class year (`#norcal-class-2027`), each with the college, the sport, its level and the pages it rests on, then that region's colleges (`#norcal-colleges`); then how a commitment is matched (`#how-matched`). A team page's roster links each committed player's row |
 | `/recruiting` | "Who here has a recruiting profile, a club or a college commitment?" Every school's recruiting data on one page, under the NorCal/SoCal switcher: region → league (`#scval`, …) → school (`#<team slug>`), each listed player with the commitment line, club line and recruiting-profile links their team page's roster shows (the same rows and words), then how the page is built (`#how-matched`). Only schools with a listed player appear: a school with none is not named or counted. Every team roster with a listed player links its school's block |
 | `/playoffs` | "Playoffs", one block per region, each opening with "Where every league stands" (`#board-norcal`, `#board-socal`: one row per postseason with what it is and its next dated item, linking its section) and "This week in the postseason" (`#this-week-norcal`, `#this-week-socal`: the region's postseason games and dated events from two days back to a week ahead, at most 12 rows, each linking its game page or block). Every league has a section of the same shape (DESIGN §32). `#norcal`: the CCS intro and `#bracket` under it (one path per proven CCS division, "CCS Division 1" and "CCS Division 2", from the games MaxPreps lists, with seeds and pairing cards from `data/field-hockey/ccs-bracket-2026.json`; before seeding, one sentence), then `#scval #bval #pcal` (each league's crossover and play-in cards first, `#<league>-pairings`, with their results, then its division tables), the at-large berths, the key dates with each round's site in the CCS calendar's words, `#mcal` (the tournament's next round or champion, linking `/playoffs/mcal`) and `#eal` (the Super Regional's dates, the top-six rule, the listed site and streams, the Guidelines and the results by day as MaxPreps posts them; no bracket). `#socal`: the San Diego Section playoffs (the qualification rule, the round dates (`#sds-round-dates`) and links to the Section's brackets sheet, the officials' calendar and the Section's field hockey page; `#sds-bracket`, the Section's published brackets with MaxPreps' results, from `data/field-hockey/sds-brackets-2026.json`; never a projected place or a seed word), with `#city`, `#north-county` and `#metro` cards giving each team's playoff division (I or II), and a `#sunset` card (with the Tournament of Champions, `#toc`, the postseason for both the Sunset and the LA independents) and an `#independents` card pointing to it |
@@ -210,8 +211,8 @@ on every `/standings` page. After hydration Scores, Teams and Playoffs follow th
 looking at or have chosen (Teams to that league's tables, `/teams#<league>`). `/clubs` is in
 neither: it is linked from `/teams`, from the Roster section of every team page and from `/about`.
 `/club-calendar` is not in the nav either: it is linked from `/clubs` and from every club page with an event.
-`/festival` is a row of the phone bar's More sheet, and the home page points to it around the event's dates; each
-festival club this site has a club page for is linked from that page (field hockey only).
+`/festival` and `/shootingstar` are rows of the phone bar's More sheet, and the home page points to each around its
+event's dates; each festival club this site has a club page for is linked from that page (field hockey only).
 Nor is `/commits`: it is linked from `/teams`, from `/about` and from the roster of every team page
 with a committed player. Nor is `/recruiting`: it is linked from `/teams`, `/clubs`, `/commits` and the roster of every
 team page with a listed player. The `/clubs`, `/clubs/[slug]`, `/commits` and `/recruiting` rows hold for every high
@@ -354,6 +355,15 @@ concurrency group, `update-data-festival`, so it never waits behind the other re
 with `force` runs outside the dates and reads the whole feed whatever its version. Schedules run only from the
 default branch.
 
+
+### The Shooting Star refresh
+
+`.github/workflows/update-data-shootingstar.yml` does the same for `/shootingstar` (Shooting Star Thanksgiving 2026,
+Nov 27-29, Glen Allen and Midlothian, Va.): `pnpm fetch-festival --event shootingstar` writes
+`data/field-hockey/shootingstar.json`, the festival's tests plus `tests/shootingstar-file.test.ts` run on it, and it
+commits `data: refresh shootingstar <day> · <finals> of <games> games final` only on a content change, in its own
+concurrency group. Its crons are `pnpm festival-crons --event shootingstar` over the slots as first published
+(`tests/fixtures/shootingstar/slots-2026.json`). Like every scheduled workflow it runs only from `main` (DESIGN §37).
 ### Self-hosting the cron
 
 If you're not using GitHub Actions, run the same commands (`fetch-player-stats` and `fetch-jv` are

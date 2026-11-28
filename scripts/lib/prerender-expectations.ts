@@ -46,10 +46,23 @@ const ALL_FIXED_PAGES = [
   'festival',
   'festival/schedule',
   'festival/clubs',
+  'shootingstar',
+  'shootingstar/schedule',
+  'shootingstar/clubs',
 ] as const;
 
-/** The National Hockey Festival's fixed pages (DESIGN §35): field hockey's build only (HAS_FESTIVAL). */
-const FESTIVAL_PAGES: readonly string[] = ['festival', 'festival/schedule', 'festival/clubs'];
+/**
+ * The National Hockey Festival's and Shooting Star Thanksgiving's fixed pages (DESIGN §35, §37): field hockey's build
+ * only (HAS_FESTIVAL).
+ */
+const FESTIVAL_PAGES: readonly string[] = [
+  'festival',
+  'festival/schedule',
+  'festival/clubs',
+  'shootingstar',
+  'shootingstar/schedule',
+  'shootingstar/clubs',
+];
 
 /**
  * The fixed pages this build prerenders: a route this sport's build does not have (lib/sports/current.ts
@@ -80,6 +93,17 @@ export const SKIPPED_ROUTES: readonly string[] = [
   ...(HAS_FESTIVAL
     ? []
     : ['/festival', '/festival/schedule', '/festival/clubs', '/festival/clubs/:club', '/festival/teams/:team', '/festival/:division']),
+  // Shooting Star Thanksgiving (DESIGN §37), the same family under /shootingstar.
+  ...(HAS_FESTIVAL
+    ? []
+    : [
+        '/shootingstar',
+        '/shootingstar/schedule',
+        '/shootingstar/clubs',
+        '/shootingstar/clubs/:club',
+        '/shootingstar/teams/:team',
+        '/shootingstar/:division',
+      ]),
   ...(TOURNAMENT_LEAGUE_IDS.length > 0 ? [] : ['/playoffs/:league']),
   // The freshman level (girls soccer and boys basketball): any other build renders the hub as a 404 and has no params.
   ...(hasFreshmanLevel() ? [] : ['/freshman', '/freshman/:league', '/freshman/game/:id']),
@@ -113,6 +137,10 @@ export interface ExpectedFamilies {
   festivalClubs: readonly string[];
   /** The /festival/teams/[team] family: every festival team. */
   festivalTeams: readonly string[];
+  /** The /shootingstar families (DESIGN §37): Shooting Star Thanksgiving's divisions, clubs and teams; none elsewhere. */
+  starDivisions: readonly string[];
+  starClubs: readonly string[];
+  starTeams: readonly string[];
 }
 
 /** The items of `a` not in `b`. */
@@ -181,6 +209,9 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
     festivalDivisions: HAS_FESTIVAL ? festivalDivisionSlugs() : [],
     festivalClubs: HAS_FESTIVAL ? festivalClubSlugs() : [],
     festivalTeams: HAS_FESTIVAL ? festivalTeamSlugs() : [],
+    starDivisions: HAS_FESTIVAL ? festivalDivisionSlugs('shootingstar') : [],
+    starClubs: HAS_FESTIVAL ? festivalClubSlugs('shootingstar') : [],
+    starTeams: HAS_FESTIVAL ? festivalTeamSlugs('shootingstar') : [],
   };
 }
 
@@ -266,6 +297,10 @@ export function makeFamilyChecker(
     family('festival', expected.festivalDivisions, { og: false });
     family('festival/clubs', expected.festivalClubs, { og: false });
     family('festival/teams', expected.festivalTeams, { og: false });
+    // Shooting Star Thanksgiving (DESIGN §37): the same three families under shootingstar/.
+    family('shootingstar', expected.starDivisions, { og: false });
+    family('shootingstar/clubs', expected.starClubs, { og: false });
+    family('shootingstar/teams', expected.starTeams, { og: false });
   }
 
   return { pagesIn, membersOf, cardsIn, family, allFamilies, counts };

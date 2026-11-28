@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 import { plural } from '../../lib/format';
-import { FEST_FOLLOW_MAX } from './follow-script';
+import { FEST_FOLLOW_MAX, type FollowEventId } from './follow-script';
 import { useFestivalFollows } from './use-festival-follows';
 
 /**
@@ -15,11 +15,13 @@ export interface FollowClubButtonProps {
   slugs: readonly string[];
   /** 'Windy City'. */
   name: string;
+  /** Which event's list (the festival's by default). */
+  event?: FollowEventId;
   className?: string;
 }
 
-export function FollowClubButton({ slugs, name, className }: FollowClubButtonProps) {
-  const { follows, ready, available, set } = useFestivalFollows();
+export function FollowClubButton({ slugs, name, event = 'festival', className }: FollowClubButtonProps) {
+  const { follows, ready, available, set } = useFestivalFollows(event);
   // A write the browser refused (storage that reads but will not save): said beside the control, which keeps its state.
   const [failed, setFailed] = useState(false);
   const save = (on: boolean) => setFailed(!set(slugs, on));

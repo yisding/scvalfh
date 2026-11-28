@@ -19,3 +19,13 @@ double round robin of three teams), one pool feeding three placement games where
 and B3 starts before B2 (U14 7v7), and four pools feeding ten crossovers in two bracket columns (U14
 11v11). 15:11 and 15:18 differ only by every team's `Color`, which TourneyMachine re-randomizes on each
 request; no result in these divisions changed between them. By 15:35 ten of their 69 games were final.
+
+## Shooting Star Thanksgiving 2026 (2026-11-28)
+
+- `shootingstar-results-2026-11-28T1523Z.json`: `TournamentResults.aspx?IDTournament=h20261020204131274ce70eb3d24cd40&nofile=true`
+  read at 15:23 UTC on the event's second day (DATA-SOURCES §1.16a), the input of
+  `tests/shootingstar-normalize.test.ts`. Trimmed the same way to four of its seven divisions: the GK/Shooter Showcase
+  (1, which the normalizer leaves out), U14 7v7 Co-Ed (18), U14 7v7 Girls (20; three pools, with crossover games
+  between them) and U16 (24, whose name gives no format), the last cut to its first pool and that pool's games.
+  Every kept record is as received; both complexes and all 26 fields are untouched, each field's `IDGames` and
+  each team's `IDGames` keep only the kept games. 38 teams, 88 games, 3 of them crossovers; ~94 KB.

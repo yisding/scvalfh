@@ -16,7 +16,7 @@ import { pollFreshness } from './freshness-poll';
  * The line sits in a polite live region, so the news is announced once. Without JS there is nothing: the
  * freshness stamp beside it says how old the scores are.
  */
-export function FestivalFreshness({ complete, stamp }: { complete: boolean; stamp: string }) {
+export function FestivalFreshness({ complete, stamp, url }: { complete: boolean; stamp: string; url?: string }) {
   const [changed, setChanged] = useState(false);
 
   useEffect(() => {
@@ -24,6 +24,7 @@ export function FestivalFreshness({ complete, stamp }: { complete: boolean; stam
     return pollFreshness({
       stamp,
       complete,
+      url,
       onChange: () => setChanged(true),
       env: {
         fetch: (url, init) => fetch(url, init),
@@ -36,7 +37,7 @@ export function FestivalFreshness({ complete, stamp }: { complete: boolean; stam
         clearInterval: (id) => window.clearInterval(id as number),
       },
     });
-  }, [complete, stamp]);
+  }, [complete, stamp, url]);
 
   return (
     <p role="status" aria-live="polite" className={changed ? 'm-0 text-meta font-semibold text-ink' : 'sr-only'}>

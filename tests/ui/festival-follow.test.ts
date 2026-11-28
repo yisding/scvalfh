@@ -15,8 +15,8 @@ import {
   FEST_FOLLOW_KEY,
   FEST_FOLLOW_MAX,
   FEST_FOLLOW_RESTAMP,
-  FEST_FOLLOW_SCRIPT,
   FEST_OVER_ATTR,
+  FOLLOW_CONFIG,
   festivalHeadScript,
   parseFollows,
 } from '../../components/festival/follow-script';
@@ -34,13 +34,23 @@ class FakeHtml {
   }
 }
 
-/** The script the root layout ships: the follow stamp and the notice's close instant from the committed file. */
+/**
+ * The script the root layout ships (app/layout.tsx), built the same way: the festival's follow stamp and notice
+ * close, then Shooting Star Thanksgiving's (DESIGN §37), from the committed files.
+ */
 const CLOSES = festivalNoticeCloses(getFestival().tournament);
-const HEAD_SCRIPT = festivalHeadScript(CLOSES);
+const STAR_CLOSES = festivalNoticeCloses(getFestival('shootingstar').tournament);
+const HEAD_SCRIPT = festivalHeadScript(CLOSES, [{ event: 'shootingstar', closesMs: STAR_CLOSES }]);
+const STAR = FOLLOW_CONFIG.shootingstar;
 
-function run(stored: string | null | 'throws', script = HEAD_SCRIPT, now = Date.parse('2026-11-26T15:00:00Z')) {
+function run(
+  stored: string | null | 'throws',
+  script = HEAD_SCRIPT,
+  now = Date.parse('2026-11-26T15:00:00Z'),
+  extra: Record<string, string> = {},
+) {
   const html = new FakeHtml();
-  const store: Record<string, string> = stored !== null && stored !== 'throws' ? { [FEST_FOLLOW_KEY]: stored } : {};
+  const store: Record<string, string> = { ...(stored !== null && stored !== 'throws' ? { [FEST_FOLLOW_KEY]: stored } : {}), ...extra };
   const listeners: Array<(e: { key: string | null }) => void> = [];
   const localStorage = {
     getItem(k: string) {
@@ -63,12 +73,44 @@ function run(stored: string | null | 'throws', script = HEAD_SCRIPT, now = Date.
 }
 
 describe('the head script', () => {
-  // Measured 489 B on 2026-11-26, and 591 B with the notice's close stamp (festivalHeadScript); the line is still
-  // the first measure × 1.12 rounded up to 128 B. It runs on every page of the field hockey site, before first
-  // paint, so it stays small: no slug list, no known-slug check (the client's).
-  it('stays within 640 B, as the layout ships it', () => {
-    expect(Buffer.byteLength(HEAD_SCRIPT, 'utf8')).toBeLessThanOrEqual(640);
-    expect(HEAD_SCRIPT.startsWith(FEST_FOLLOW_SCRIPT)).toBe(true);
+  // Measured 489 B on 2026-11-26, and 591 B with the notice's close stamp (festivalHeadScript). With Shooting
+  // Star's list (DESIGN §37) it is one loop over both events' configs, 779 B on 2026-11-28 (two copies would have
+  // been 1,190 B); the line is that measure × 1.12 rounded up to 128 B. It runs on every page of the field hockey
+  // site, before first paint, so it stays small: no slug list, no known-slug check (the client's).
+  it('stays within 896 B, as the layout ships it', () => {
+    expect(Buffer.byteLength(HEAD_SCRIPT, 'utf8')).toBeLessThanOrEqual(896);
+  });
+
+  it('stamps Shooting Star’s follows on its own attribute, never the festival’s, and the reverse', () => {
+    const star = run(null, HEAD_SCRIPT, Date.parse('2026-11-28T15:00:00Z'), { [STAR.key]: 'u16-relentless-blaze u12-hammers-blue' });
+    expect(star.html.attrs.get(STAR.attr)).toBe('u16-relentless-blaze u12-hammers-blue');
+    expect(star.html.attrs.has(FEST_FOLLOW_ATTR)).toBe(false);
+    const fest = run('u16-agh-1');
+    expect(fest.html.attrs.get(FEST_FOLLOW_ATTR)).toBe('u16-agh-1');
+    expect(fest.html.attrs.has(STAR.attr)).toBe(false);
+    const both = run('u16-agh-1', HEAD_SCRIPT, Date.parse('2026-11-28T15:00:00Z'), { [STAR.key]: 'u19-strikers BAD' });
+    expect([both.html.attrs.get(FEST_FOLLOW_ATTR), both.html.attrs.get(STAR.attr)]).toEqual(['u16-agh-1', 'u19-strikers']);
+  });
+
+  it('leaves each event a restamp of its own, and restamps only the list a storage event names', () => {
+    const r = run('u16-agh-1', HEAD_SCRIPT, Date.parse('2026-11-28T15:00:00Z'), { [STAR.key]: 'u19-strikers' });
+    expect(typeof r.context[FEST_FOLLOW_RESTAMP]).toBe('function');
+    expect(typeof r.context[STAR.restamp]).toBe('function');
+    r.store[STAR.key] = 'u12-viper';
+    r.store[FEST_FOLLOW_KEY] = 'u10-weston';
+    for (const fn of r.listeners) fn({ key: STAR.key });
+    expect(r.html.attrs.get(STAR.attr)).toBe('u12-viper');
+    expect(r.html.attrs.get(FEST_FOLLOW_ATTR)).toBe('u16-agh-1');
+    (r.context[STAR.restamp] as () => void)();
+    for (const fn of r.listeners) fn({ key: null });
+    expect(r.html.attrs.get(FEST_FOLLOW_ATTR)).toBe('u10-weston');
+  });
+
+  it('stamps data-star-over once the reader’s clock reaches Shooting Star’s notice close, and only then', () => {
+    expect(STAR_CLOSES).toBe(Date.parse('2026-12-03T05:00:00Z'));
+    expect(run(null, HEAD_SCRIPT, STAR_CLOSES - 1).html.attrs.has(STAR.overAttr)).toBe(false);
+    expect(run(null, HEAD_SCRIPT, STAR_CLOSES).html.attrs.get(STAR.overAttr)).toBe('');
+    expect(run(null, HEAD_SCRIPT, STAR_CLOSES - 1).html.attrs.get(FEST_OVER_ATTR)).toBe('');
   });
 
   it('has nothing that could close the <script>', () => {
@@ -90,7 +132,9 @@ describe('the head script', () => {
     expect(css).toContain(`html[${FEST_OVER_ATTR}] [data-festival-notice] { display: none; }`);
     const layout = readFileSync(path.join(REPO, 'app', 'layout.tsx'), 'utf8');
     expect(layout).toContain('{HAS_FESTIVAL ? <script dangerouslySetInnerHTML={{ __html: FEST_HEAD_SCRIPT }} /> : null}');
-    expect(layout).toContain('const FEST_HEAD_SCRIPT = HAS_FESTIVAL ? festivalHeadScript(festivalNoticeCloses(getFestival().tournament)) : \'\';');
+    expect(layout).toContain('const FEST_HEAD_SCRIPT = HAS_FESTIVAL\n  ? festivalHeadScript(festivalNoticeCloses(getFestival().tournament), [');
+    expect(layout).toContain("{ event: 'shootingstar', closesMs: festivalNoticeCloses(getFestival('shootingstar').tournament) },");
+    expect(css).toContain('html[data-star-over] [data-star-notice] { display: none; }');
   });
 
   it('stamps the stored slugs on <html>, cleaned the way the client parses them', () => {

@@ -1,4 +1,4 @@
-import { FEST_FOLLOW_ATTR } from './follow-script';
+import { FOLLOW_CONFIG, type FollowEventId } from './follow-script';
 
 /**
  * The followed teams, the CSS half (DESIGN §35; the pattern of components/prefs/league-scope-css.ts). The head
@@ -31,12 +31,15 @@ export interface FestivalFollowCssOptions {
   marks?: boolean;
   /** The "Your teams" cards and their empty state: the hub's own sheet (no other page carries them). */
   cards?: boolean;
+  /** Which event's `<html>` attribute the rules key off (the festival's by default). */
+  event?: FollowEventId;
 }
 
 export function buildFestivalFollowCss(slugs: readonly string[], opts: FestivalFollowCssOptions = {}): string {
   for (const slug of slugs) {
     if (!IDENT.test(slug)) throw new Error(`follow-css: "${slug}" is not a CSS identifier`);
   }
+  const FEST_FOLLOW_ATTR = FOLLOW_CONFIG[opts.event ?? 'festival'].attr;
   const on = (slug: string, hook: string) => `[${FEST_FOLLOW_ATTR}~=${slug}] [${hook}=${slug}]`;
   const rules: string[] = [];
   if (opts.marks ?? true) {

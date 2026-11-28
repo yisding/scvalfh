@@ -342,6 +342,28 @@ describe('the soccer recruiting pages (data/soccer/{clubs,rosters-enrichment}.js
     expect(fails).toEqual([]);
   });
 
+  it('has no Shooting Star Thanksgiving either: its pages are skipped and none is expected (DESIGN §37)', () => {
+    expect(m.expectations.FIXED_PAGES.filter((p) => p === 'shootingstar' || p.startsWith('shootingstar/'))).toEqual([]);
+    expect(m.expectations.SKIPPED_ROUTES).toEqual(
+      expect.arrayContaining([
+        '/shootingstar',
+        '/shootingstar/schedule',
+        '/shootingstar/clubs',
+        '/shootingstar/clubs/:club',
+        '/shootingstar/teams/:team',
+        '/shootingstar/:division',
+      ]),
+    );
+    const fails: string[] = [];
+    const checker = m.expectations.makeFamilyChecker(['shootingstar/schedule.html', 'shootingstar/clubs.html'], {
+      cardSuffix: '/opengraph-image.body',
+      fail: (msg) => fails.push(msg),
+    });
+    checker.family('shootingstar', [], { og: false });
+    checker.family('shootingstar/clubs', [], { og: false });
+    expect(fails).toEqual([]);
+  });
+
   it('loads the clubs through the validating loader: every tie joins its row (varsity, or the JV list) of a club in the file', () => {
     const file = m.clubs.getClubsFile();
     expect(file.season).toBe(m.rosters.getRosters().season);

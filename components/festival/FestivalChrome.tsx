@@ -2,7 +2,10 @@ import Link from 'next/link';
 
 import PageHeader from '../layout/PageHeader';
 import ExternalLink from '../ui/ExternalLink';
+import type { FestivalEventId } from '../../lib/festival/festival';
 import FestivalFreshness from './FestivalFreshness';
+import { festivalModel } from './festival-model';
+import { freshnessUrl } from './freshness-poll';
 import { buildChrome } from './hub-view';
 
 /**
@@ -21,14 +24,17 @@ export interface FestivalChromeProps {
   exact?: boolean;
   /** Under the header: a page's own controls (the Follow button). */
   children?: React.ReactNode;
+  /** The event the page is of (the festival by default). */
+  event?: FestivalEventId;
 }
 
-export function FestivalChrome({ title, meta, current, exact = true, children }: FestivalChromeProps) {
-  const chrome = buildChrome();
+export function FestivalChrome({ title, meta, current, exact = true, children, event = 'festival' }: FestivalChromeProps) {
+  const m = festivalModel(event);
+  const chrome = buildChrome(m);
   return (
     <>
       <PageHeader title={title} meta={meta}>
-        <nav aria-label="Festival" className="sx-print-hide">
+        <nav aria-label={m.event.navLabel} className="sx-print-hide">
           <ul className="sx-tabs">
             {chrome.tabs.map((tab) => (
               <li key={tab.id}>
@@ -55,7 +61,7 @@ export function FestivalChrome({ title, meta, current, exact = true, children }:
             TourneyMachine
           </ExternalLink>
         </p>
-        <FestivalFreshness complete={chrome.complete} stamp={chrome.resultsStamp} />
+        <FestivalFreshness complete={chrome.complete} stamp={chrome.resultsStamp} url={freshnessUrl(m.base)} />
       </div>
       {children}
     </>

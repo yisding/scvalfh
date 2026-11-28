@@ -27,12 +27,16 @@
 
 import { z } from 'zod';
 
+import { FESTIVAL_EVENTS } from '../festival/events';
 import { displayTeamName, slugify, uniqueSlug, withoutAgeTokens } from '../festival/festival-names';
 import { localToUtc, type FestivalDivision, type FestivalFile, type FestivalGame } from '../festival/festival-schema';
 
-/** The 2026 National Hockey Festival: TourneyMachine's tournament id and USA Field Hockey's event page. */
-export const FESTIVAL_TOURNAMENT_ID = 'h20260601141424398b290c0851f3e4c';
-export const FESTIVAL_INFO_URL = 'https://www.usafieldhockey.com/events/2026/november/26/festival';
+/**
+ * The 2026 National Hockey Festival: TourneyMachine's tournament id and USA Field Hockey's event page. Every event's
+ * are in lib/festival/events.ts (Shooting Star Thanksgiving's too); these name the festival's, the default.
+ */
+export const FESTIVAL_TOURNAMENT_ID = FESTIVAL_EVENTS.festival.tournamentId;
+export const FESTIVAL_INFO_URL = FESTIVAL_EVENTS.festival.infoUrl;
 
 /** The venue's zone: the feed's times carry none (Paradise Coast Sports Complex, Naples, Fla.). */
 export const FESTIVAL_TIME_ZONE = 'America/New_York';
@@ -82,7 +86,7 @@ const TmTeamSchema = z.looseObject({
   ScoreDifferentialPool: z.number().int(),
 });
 
-const TmFacilitySchema = z.looseObject({ IDFacility: z.string().min(1), Name: z.string().min(1) });
+const TmFacilitySchema = z.looseObject({ IDFacility: z.string().min(1), Name: z.string().min(1), IDComplex: z.string().optional() });
 
 const TmComplexSchema = z.looseObject({
   Name: z.string(),
@@ -232,10 +236,13 @@ interface DivisionFacts {
   coed: boolean;
 }
 
-function divisionFacts(key: number, name: string): DivisionFacts {
+function divisionFacts(key: number, name: string, defaultFormat: DivisionFacts['format'] | null = null): DivisionFacts {
   const age = /\bu-?(\d+)\b/i.exec(name);
-  const format = /\b(\d+)\s*v\s*(\d+)\b/i.exec(name);
-  if (!format || !['11v11', '7v7'].includes(`${format[1]}v${format[2]}`)) {
+  const named = /\b(\d+)\s*v\s*(\d+)\b/i.exec(name);
+  // A division whose name gives no format takes the event's stated one (Shooting Star's "U16 Team Division": the
+  // organizer lists "U19 11v11, U16 11v11, U14 11v11"); a name that gives another format still fails.
+  const format = named ? `${named[1]}v${named[2]}` : defaultFormat;
+  if (format === null || !['11v11', '7v7'].includes(format)) {
     throw new Error(`tourneymachine: division ${key} (${name}) names no 11v11 or 7v7 format`);
   }
   if (!age && !/\badult/i.test(name)) throw new Error(`tourneymachine: division ${key} (${name}) names no age group`);
@@ -243,7 +250,7 @@ function divisionFacts(key: number, name: string): DivisionFacts {
     key,
     name,
     age: age ? Number(age[1]) : null,
-    format: `${format[1]}v${format[2]}` as DivisionFacts['format'],
+    format: format as DivisionFacts['format'],
     coed: /\bco-?ed\b/i.test(name),
   };
 }
@@ -263,8 +270,11 @@ function byDivisionOrder(a: DivisionFacts, b: DivisionFacts): number {
  * has one division, 'u14-coed' / 'U14 Co-Ed', 'u14-7v7' / 'U14 7v7' and 'u14-11v11' / 'U14 11v11' when it has
  * several, 'adult' / 'Adult'. Returned in display order.
  */
-export function divisionLabels(divisions: ReadonlyArray<{ key: number; name: string }>): Array<DivisionFacts & { slug: string; short: string }> {
-  const facts = divisions.map((d) => divisionFacts(d.key, d.name)).sort(byDivisionOrder);
+export function divisionLabels(
+  divisions: ReadonlyArray<{ key: number; name: string }>,
+  defaultFormat: DivisionFacts['format'] | null = null,
+): Array<DivisionFacts & { slug: string; short: string }> {
+  const facts = divisions.map((d) => divisionFacts(d.key, d.name, defaultFormat)).sort(byDivisionOrder);
   const perAge = new Map<number | null, number>();
   for (const d of facts) perAge.set(d.age, (perAge.get(d.age) ?? 0) + 1);
   const taken = new Set<string>();
@@ -279,6 +289,15 @@ export function divisionLabels(divisions: ReadonlyArray<{ key: number; name: str
       short: shared ? `${shortBase} ${q.label}` : shortBase,
     };
   });
+}
+
+/**
+ * A pool's name as the pages print it: the feed's own ('Pool K'), with a bare letter or two given its word
+ * (Shooting Star names its pools 'A' to 'P': 'A' → 'Pool A'), so every row, heading and crossover note reads alike.
+ */
+export function poolName(name: string): string {
+  const n = name.trim();
+  return /^[A-Z]{1,2}\d?$/.test(n) ? `Pool ${n}` : n;
 }
 
 /** Numbers in a name compared as numbers: 'Field 2' before 'Field 10'. */
@@ -324,8 +343,16 @@ export interface NormalizeOptions {
   fetchedAt: string;
   /** TournamentResultsLastUpdated's value when it was read. */
   sourceVersion: string;
-  /** USA Field Hockey's event page (FESTIVAL_INFO_URL). */
+  /** The organizer's event page (FESTIVAL_INFO_URL by default). */
   infoUrl?: string;
+  /** Division names left out whole, with their teams, pools and games (lib/festival/events.ts skipDivisions). */
+  skipDivisions?: readonly RegExp[];
+  /** Read a game between two pools of a division as a crossover game (lib/festival/events.ts crossoverGames). */
+  crossoverGames?: boolean;
+  /** The format of a division whose name gives none (lib/festival/events.ts defaultFormat). */
+  defaultFormat?: '11v11' | '7v7' | null;
+  /** A complex's name as printed beside its fields, when there is more than one (lib/festival/events.ts siteNames). */
+  siteNames?: Readonly<Record<string, string>>;
 }
 
 /**
@@ -340,15 +367,46 @@ export function normalizeFestival(raw: unknown, opts: NormalizeOptions): Festiva
     throw new Error(`tourneymachine: ${message}`);
   };
 
-  const complex = tm.ComplexDictionary[tm.IDComplexes[0]] ?? fail(`complex ${tm.IDComplexes[0]} is not in ComplexDictionary`);
+  const complexes = tm.IDComplexes.map((id) => tm.ComplexDictionary[id] ?? fail(`complex ${id} is not in ComplexDictionary`));
+  const complex = complexes[0];
+  const venueOf = (c: (typeof complexes)[number]) => ({
+    name: c.Name.trim(),
+    address: c.Address.trim(),
+    city: c.City.trim(),
+    state: c.State.trim(),
+    zip: c.Zip.trim(),
+    lat: c.Lat,
+    lng: c.Long,
+  });
+  // With more than one complex every field names its site (field numbers are unique across them; the schema holds
+  // that). With one, nothing changes: the file stays as it was.
+  const multiSite = complexes.length > 1;
+  // Only the tournament's own complexes (IDComplexes), not any the dictionary happens to hold.
+  const listedComplexes = new Map(tm.IDComplexes.map((id, i) => [id, complexes[i]]));
+  const siteOf = (f: { IDComplex?: string; Name: string }): string => {
+    const c = f.IDComplex ? listedComplexes.get(f.IDComplex) : undefined;
+    if (!c) return fail(`field ${f.Name} names no complex of the tournament`);
+    const name = c.Name.trim();
+    return opts.siteNames?.[name] ?? name;
+  };
 
   const fields = Object.values(tm.FacilityDictionary)
-    .map((f) => ({ id: f.IDFacility, name: f.Name.trim(), number: fieldNumber(f.Name) ?? fail(`field ${f.Name} has no number`) }))
+    .map((f) => ({
+      id: f.IDFacility,
+      name: f.Name.trim(),
+      number: fieldNumber(f.Name) ?? fail(`field ${f.Name} has no number`),
+      ...(multiSite ? { site: siteOf(f) } : {}),
+    }))
     .sort((a, b) => a.number - b.number || naturalCompare(a.name, b.name));
   const fieldById = new Map(fields.map((f) => [f.id, f]));
 
   const divisionOf = (key: number) => tm.DivisionDictionary[String(key)] ?? fail(`division ${key} is not in DivisionDictionary`);
-  const labels = divisionLabels(tm.IDDivisions.map((key) => ({ key, name: divisionOf(key).Name.trim() })));
+  // A skipped division (not a team competition: Shooting Star's goalie and shooter showcase) is left out whole.
+  const skip = opts.skipDivisions ?? [];
+  const skippedKeys = new Set(tm.IDDivisions.filter((key) => skip.some((re) => re.test(divisionOf(key).Name.trim()))));
+  const keptKeys = tm.IDDivisions.filter((key) => !skippedKeys.has(key));
+  const skippedGames = new Set([...skippedKeys].flatMap((key) => divisionOf(key).IDGames));
+  const labels = divisionLabels(keptKeys.map((key) => ({ key, name: divisionOf(key).Name.trim() })), opts.defaultFormat ?? null);
   const slugOf = new Map(labels.map((d) => [d.key, d.slug]));
 
   // Pools by integer key and by the hex IDPool the bracket sources use; each team's pool from pool membership
@@ -365,7 +423,7 @@ export function normalizeFestival(raw: unknown, opts: NormalizeOptions): Festiva
         if (poolOfTeam.has(teamId)) fail(`team ${teamId} is in two pools`);
         poolOfTeam.set(teamId, p.IDPool);
       }
-      const pool = { id: p.IDPool, divisionKey: d.key, name: p.Name.trim(), teamIds: [...p.IDTeams] };
+      const pool = { id: p.IDPool, divisionKey: d.key, name: poolName(p.Name), teamIds: [...p.IDTeams] };
       poolByHex.set(p.IDPool, pool);
       return pool;
     }).sort((a, b) => naturalCompare(a.name, b.name));
@@ -384,6 +442,7 @@ export function normalizeFestival(raw: unknown, opts: NormalizeOptions): Festiva
   // Team slugs: division slug + the name without age tokens; a collision takes -2, -3 … in team id order.
   const takenSlugs = new Set<string>();
   const teams = Object.entries(tm.TeamDictionary)
+    .filter(([, t]) => !skippedKeys.has(t.IDDivision))
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([id, t]) => {
       const divisionSlug = slugOf.get(t.IDDivision) ?? fail(`team ${t.Name} names division ${t.IDDivision}, which is not in IDDivisions`);
@@ -424,6 +483,8 @@ export function normalizeFestival(raw: unknown, opts: NormalizeOptions): Festiva
       // game silently missing under a version the next run would then skip.
       if (!tm.GameDictionary[String(gk)]) fail(`game ${gk} is listed by division ${d.key} but is not in GameDictionary`);
       if (divisionOfGame.has(gk)) fail(`game ${gk} is listed by two divisions`);
+      // A game a skipped division also lists would be dropped from this one's schedule without a word: refuse it.
+      if (skippedGames.has(gk)) fail(`game ${gk} is listed by division ${d.key} and by a skipped division`);
       divisionOfGame.set(gk, d.key);
     }
   }
@@ -431,11 +492,13 @@ export function normalizeFestival(raw: unknown, opts: NormalizeOptions): Festiva
   const startDate = tmDate(tm.StartDate);
   const utcOffset = zoneOffset(`${startDate}T12:00:00`, FESTIVAL_TIME_ZONE);
 
-  const entries = Object.entries(tm.GameDictionary).map(([k, g]) => {
-    const key = Number(k);
-    if (!Number.isInteger(key)) fail(`game key ${k} is not an integer`);
-    return { key, g };
-  });
+  const entries = Object.entries(tm.GameDictionary)
+    .map(([k, g]) => {
+      const key = Number(k);
+      if (!Number.isInteger(key)) fail(`game key ${k} is not an integer`);
+      return { key, g };
+    })
+    .filter((e) => !skippedGames.has(e.key));
   const layouts = new Map<number, Map<number, { column: number; row: number }>>();
   for (const d of labels) {
     const placement = entries.filter((e) => e.g.BR && divisionOfGame.get(e.key) === d.key);
@@ -464,7 +527,25 @@ export function normalizeFestival(raw: unknown, opts: NormalizeOptions): Festiva
     if (!g.BR) {
       const [a, b] = [team(g.IDT1), team(g.IDT2)];
       const poolId = a && b ? poolOfTeam.get(a) : undefined;
-      if (!a || !b || !poolId || poolOfTeam.get(b) !== poolId) fail(`${where} is not between two teams of one pool`);
+      const otherPool = b ? poolOfTeam.get(b) : undefined;
+      // A pool-stage game between teams of two pools of one division (Shooting Star, 2026-11-27: 13 of them, where
+      // pools of six and eight leave a team a game short); TourneyMachine counts it in neither pool's record.
+      if (opts.crossoverGames && a && b && poolId && otherPool && otherPool !== poolId) {
+        if (poolByHex.get(poolId)!.divisionKey !== divisionKey || poolByHex.get(otherPool)!.divisionKey !== divisionKey) {
+          fail(`${where} is between pools of another division`);
+        }
+        return {
+          ...common,
+          poolId: null,
+          kind: 'crossover' as const,
+          sides: [
+            { teamId: a, label: displayTeamName(g.T1), source: null },
+            { teamId: b, label: displayTeamName(g.T2), source: null },
+          ] as FestivalGame['sides'],
+          layout: null,
+        };
+      }
+      if (!a || !b || !poolId || otherPool !== poolId) fail(`${where} is not between two teams of one pool`);
       return {
         ...common,
         poolId: poolId!,
@@ -508,15 +589,8 @@ export function normalizeFestival(raw: unknown, opts: NormalizeOptions): Festiva
       endDate: tmDate(tm.EndDate),
       timeZone: FESTIVAL_TIME_ZONE,
       utcOffset,
-      venue: {
-        name: complex.Name.trim(),
-        address: complex.Address.trim(),
-        city: complex.City.trim(),
-        state: complex.State.trim(),
-        zip: complex.Zip.trim(),
-        lat: complex.Lat,
-        lng: complex.Long,
-      },
+      venue: venueOf(complex),
+      ...(multiSite ? { venues: complexes.map(venueOf) } : {}),
       resultsUrl: publicResultsUrl(tm.IDTournament),
       infoUrl: opts.infoUrl ?? FESTIVAL_INFO_URL,
     },
