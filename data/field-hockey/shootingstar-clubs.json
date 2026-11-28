@@ -146,16 +146,25 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Home | Ascend FHC | Charlottesville, VA",
+          "url": "https://www.ascendfhc.com/"
+        },
+        {
+          "quote": "Charlottesville, Virginia",
+          "url": "https://www.ascendfhc.com/"
+        }
+      ],
       "match": [
         "ascend"
       ],
-      "name": "Ascend",
+      "name": "Ascend FHC",
       "norCal": false,
-      "region": null,
+      "region": "Charlottesville, Va.",
       "siteClub": null,
       "slug": "ascend",
-      "website": null
+      "website": "https://www.ascendfhc.com/"
     },
     {
       "california": false,
