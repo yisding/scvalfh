@@ -4,13 +4,18 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "2017 New York/New England Region 1-4: U16 Round Robin Syracuse FHC 1 - 2 Official ' ADK",
+          "url": "https://jph.altiusrt.com/matches/2793"
+        }
+      ],
       "match": [
         "adk"
       ],
       "name": "ADK",
       "norCal": false,
-      "region": null,
+      "region": "New York",
       "siteClub": null,
       "slug": "adk",
       "website": null
@@ -18,13 +23,26 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Aim St. Louis, Mo. 10",
+          "url": "https://usafieldhockey.com/events/2024/june/22/ncc/qualified-teams"
+        },
+        {
+          "quote": "Aim St. Louis, Mo. 10",
+          "url": "https://www.usafieldhockey.com/events/2025/June/24/ncc/qualified-teams"
+        },
+        {
+          "quote": "Aim Blue Aim Field Hockey MO",
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        }
+      ],
       "match": [
         "aim"
       ],
       "name": "Aim",
       "norCal": false,
-      "region": null,
+      "region": "St. Louis, Mo.",
       "siteClub": null,
       "slug": "aim",
       "website": null
@@ -32,13 +50,26 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Today, five established youth clubs, Albion Field Hockey Club, Cowtown Field Hockey Club, Lonestar FHC, Oklahoma Field Hockey Club, and Texas Pride, continue to expand opportunities for athletes across the region.",
+          "url": "https://www.usafieldhockey.com/news/2026/july/31/the-growth-of-field-hockey-in-the-hinterlands-of-texas-oklahoma"
+        },
+        {
+          "quote": "she plays a key role with Albion Field Hockey Club, a new extension of the long-established Albion Hurricanes Football Club.",
+          "url": "https://www.vype.com/amp/forging-the-future-harrell-alvarez-takes-the-helm-of-houston-christian-field-hockey-2676658401"
+        },
+        {
+          "quote": "Albion Field Hockey Club",
+          "url": "https://www.usafieldhockey.com/news/2026/july/31/the-growth-of-field-hockey-in-the-hinterlands-of-texas-oklahoma"
+        }
+      ],
       "match": [
         "albion fhc"
       ],
       "name": "Albion FHC",
       "norCal": false,
-      "region": null,
+      "region": "Texas",
       "siteClub": null,
       "slug": "albion-fhc",
       "website": null
@@ -428,6 +459,14 @@
         {
           "quote": "DMV Prime Field Hockey Club provides experienced, comprehensive recruiting support for all players interested in competing at the collegiate level.",
           "url": "https://dmvprimefh.com/"
+        },
+        {
+          "quote": "DMV PRIME FIELD HOCKEY U19 / U16 / U14 / U12 / U10 / U8",
+          "url": "https://dmvprimefh.com/"
+        },
+        {
+          "quote": "DMV Prime Field Hockey Club provides experienced, comprehensive recruiting support",
+          "url": "https://dmvprimefh.com/"
         }
       ],
       "match": [
@@ -435,7 +474,7 @@
       ],
       "name": "DMV Prime Field Hockey",
       "norCal": false,
-      "region": null,
+      "region": "D.C., Maryland and Virginia",
       "siteClub": null,
       "slug": "dmv-prime",
       "website": "https://dmvprimefh.com/"
@@ -502,13 +541,18 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "U16 Elite HC CT Elite Hockey Club CT",
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        }
+      ],
       "match": [
         "elite h"
       ],
       "name": "Elite H",
       "norCal": false,
-      "region": null,
+      "region": "Connecticut",
       "siteClub": null,
       "slug": "elite-h",
       "website": null
@@ -516,31 +560,57 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Empower Blue Empower Field Hockey Academy DE",
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        },
+        {
+          "quote": "Empower Australia Empower Field Hockey Academy DE",
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        },
+        {
+          "quote": "ALPHA v EMPWR",
+          "url": "https://jph.altiusrt.com/matches/8390"
+        }
+      ],
       "match": [
         "alpha - empower",
         "breakaway recruit - empower"
       ],
       "name": "Empower",
       "norCal": false,
-      "region": null,
+      "region": "Delaware",
       "siteClub": null,
       "slug": "empower-field-hockey",
-      "website": null
+      "website": "https://empowerfieldhockey.com/"
     },
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Falcon FHC (Ages 10-19) 988 Curtis Place Township of Washington, NJ 07676",
+          "url": "https://clifton.macaronikid.com/directory/6793f1f0dd97c569e374c422/falcon-fhc-%28ages-10-19%29"
+        },
+        {
+          "quote": "Started in 2018, Falcon Athletics is a New Jersey based company focused on quality field hockey equipment, clinics, & leagues.",
+          "url": "https://falconathleticsfieldhockey.sportngin.com/"
+        },
+        {
+          "quote": "2022 R1-4: U16 Northeast/New York JPOL Pool B Hudson Valley 1 - 1 Official ' Falcon FHC",
+          "url": "https://jph.altiusrt.com/matches/7007"
+        }
+      ],
       "match": [
         "falcon fhc"
       ],
       "name": "Falcon FHC",
       "norCal": false,
-      "region": null,
+      "region": "Township of Washington, N.J.",
       "siteClub": null,
       "slug": "falcon-fhc",
-      "website": null
+      "website": "https://falconathleticsfieldhockey.sportngin.com/"
     },
     {
       "california": false,
@@ -657,6 +727,22 @@
         {
           "quote": "she wanted to provide opportunities for young girls to play field hockey year-round and grow and develop the field hockey talent in Harford County.",
           "url": "https://www.h2ofieldhockey.com/"
+        },
+        {
+          "quote": "grow and develop the field hockey talent in Harford County.",
+          "url": "https://www.h2ofieldhockey.com/"
+        },
+        {
+          "quote": "H2O Middletown, Del. 7",
+          "url": "https://www.usafieldhockey.com/events/2025/June/24/ncc/qualified-teams"
+        },
+        {
+          "quote": "H2O Middletown, Del. 7",
+          "url": "https://usafieldhockey.com/events/2024/june/22/ncc/qualified-teams"
+        },
+        {
+          "quote": "Shooting Stars, and Disney Showcase championships",
+          "url": "https://www.h2ofieldhockey.com/"
         }
       ],
       "match": [
@@ -665,7 +751,7 @@
       ],
       "name": "H2O Field Hockey",
       "norCal": false,
-      "region": null,
+      "region": "Harford County, Md., and Middletown, Del.",
       "siteClub": null,
       "slug": "h2o-field-hockey",
       "website": "https://www.h2ofieldhockey.com/"
@@ -1663,13 +1749,22 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "2025 Region 8: South U16 JPOL U16s Rise Up FHC 4 - 0 Official ' Relentless FHC",
+          "url": "https://jph.altiusrt.com/matches/10338"
+        },
+        {
+          "quote": "RISE v RFHC",
+          "url": "https://jph.altiusrt.com/matches/10338"
+        }
+      ],
       "match": [
         "rise"
       ],
       "name": "Rise",
       "norCal": false,
-      "region": null,
+      "region": "Virginia",
       "siteClub": null,
       "slug": "rise",
       "website": null
@@ -1677,13 +1772,22 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "2025 Region 8: South U16 JPOL U16s Rise Up FHC 4 - 0 Official ' Relentless FHC",
+          "url": "https://jph.altiusrt.com/matches/10338"
+        },
+        {
+          "quote": "2026 Region 8: South U16 JPOL U16 Womens JPH - Outdoor 25 Apr 2026 13:00 RISE v RFHC16",
+          "url": "https://jph.altiusrt.com/matches/10338"
+        }
+      ],
       "match": [
         "rise up"
       ],
       "name": "Rise Up FHC",
       "norCal": false,
-      "region": null,
+      "region": "Virginia",
       "siteClub": null,
       "slug": "rise-up-fhc",
       "website": null
@@ -1695,6 +1799,14 @@
         {
           "quote": "Rye Field Hockey Academy Rye Academy Black",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2016/february/19/national-indoor-tournament/u14-national-indoor-tournament/copy-of-teams.html"
+        },
+        {
+          "quote": "2024 Region 1-4: Northeast/ New York U16 JPOL Friendly Rye Academy 6 - 1 Official ' Hudson Valley",
+          "url": "https://jph.altiusrt.com/matches/9519"
+        },
+        {
+          "quote": "Pool E: Rye",
+          "url": "https://maxfh.longstreth.com/?p=23370"
         }
       ],
       "match": [
@@ -1702,7 +1814,7 @@
       ],
       "name": "Rye Field Hockey Academy",
       "norCal": false,
-      "region": null,
+      "region": "Rye, N.Y.",
       "siteClub": null,
       "slug": "rye-fha",
       "website": null
@@ -1782,13 +1894,22 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Mailing Address: Delaware Sharks PO BOX 224 Montchanin DE 19710",
+          "url": "https://www.delawaresharks.com/contact-us"
+        },
+        {
+          "quote": "U10 Boys Win State Championship",
+          "url": "https://www.delawaresharks.com/"
+        }
+      ],
       "match": [
         "sharks select"
       ],
       "name": "Sharks Select",
       "norCal": false,
-      "region": null,
+      "region": "Delaware",
       "siteClub": null,
       "slug": "sharks-select",
       "website": null
@@ -2016,13 +2137,26 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Strikers Stow, Mass. 3",
+          "url": "https://usafieldhockey.com/events/2024/june/22/ncc/qualified-teams"
+        },
+        {
+          "quote": "Pool H: Souderton Strikers",
+          "url": "https://maxfh.longstreth.com/?p=23370"
+        },
+        {
+          "quote": "Pool K: Strikers",
+          "url": "https://maxfh.longstreth.com/?p=23370"
+        }
+      ],
       "match": [
         "strikers"
       ],
       "name": "Strikers",
       "norCal": false,
-      "region": null,
+      "region": "Stow, Mass.",
       "siteClub": null,
       "slug": "strikers",
       "website": null
@@ -2030,13 +2164,22 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Maine Styx Field Hockey- Videos Quick Facts Teams",
+          "url": "https://nfhca.sportsrecruits.com/organization/MaineStyxFieldHockey"
+        },
+        {
+          "quote": "14 Competition Team",
+          "url": "https://nfhca.sportsrecruits.com/organization/MaineStyxFieldHockey"
+        }
+      ],
       "match": [
         "styx"
       ],
       "name": "STYX",
       "norCal": false,
-      "region": null,
+      "region": "Maine",
       "siteClub": null,
       "slug": "styx",
       "website": null
@@ -2044,13 +2187,22 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "The complex hosts multiple club programs including NH Tomahawks, One Dream Basketball, Summit Field Hockey, Dynasty Youth Football",
+          "url": "https://myclubscout.com/club/nh-sportsplex"
+        },
+        {
+          "quote": "Summit U16 Summit Field Hockey NH",
+          "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        }
+      ],
       "match": [
         "summit"
       ],
       "name": "Summit",
       "norCal": false,
-      "region": null,
+      "region": "Bedford, N.H.",
       "siteClub": null,
       "slug": "summit",
       "website": null
@@ -2375,17 +2527,34 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Practices will be held at Energy Athletics in Worcester between 1-4 pm on Saturdays or in Ashland Wednesday evenings.",
+          "url": "https://wcunitedfh.com/"
+        },
+        {
+          "quote": "Worcester County United Field Hockey",
+          "url": "https://wcunitedfh.com/"
+        },
+        {
+          "quote": "November 27th, 28th, 29th Shooting Stars Thanksgiving Tournament (Turf)",
+          "url": "https://wcunitedfh.com/"
+        },
+        {
+          "quote": "*WCUFHA will roster multiple U10-U19 Indoor Court Teams and U8-U19 Indoor Turf Teams.",
+          "url": "https://wcunitedfh.com/"
+        }
+      ],
       "match": [
         "wcufha",
         "wcu"
       ],
       "name": "WCUFHA",
       "norCal": false,
-      "region": null,
+      "region": "Worcester County, Mass.",
       "siteClub": null,
       "slug": "wcufha",
-      "website": null
+      "website": "https://wcunitedfh.com/"
     },
     {
       "california": false,

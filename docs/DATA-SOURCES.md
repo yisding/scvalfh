@@ -4057,11 +4057,20 @@ Hockey's National Club Championship qualified-team pages ("City & State") and it
 (a state per club), with a 2019 MAX Field Hockey list of Shooting Star Thanksgiving pool winners tying Seacoast,
 Saints, Alpha and Washington Wolves to this event. A state where the town sources disagree (Saints: Henrico, Chesapeake,
 Norfolk; Typhoon Elite: Fredericksburg, Hampton Roads). Next Level's Blue and Grey teams are Next Level MD of
-Kensington, Md.; its Blue, Maize and U19 "(PA)" teams the Lancaster club. 73 of the 97 clubs now have one. Still empty:
-H2O (Harford County, Md. on its site, Middletown, Del. at USA Field Hockey), Empower (joint teams, no place stated),
-names two clubs share with nothing tying either to this event (AIM, Strikers, STYX, Summit, Rye FHA, Albion), Falcon
-FHC (identity), ADK (its source refused every fetch), DMV Prime (no place stated), and clubs whose name alone is all
-there is. Elevate's quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is
+Kensington, Md.; its Blue, Maize and U19 "(PA)" teams the Lancaster club. A second relaxed pass placed 16 more: a place both sources give
+(H2O "Harford County, Md., and Middletown, Del.": its site and USA Field Hockey disagree); the name (DMV Prime "D.C.,
+Maryland and Virginia"; STYX, from "Maine Styx Field Hockey"); a name two clubs share, settled by the likelier
+(AIM is Aim of St. Louis, since AIM Athletes of Newtown plays the National Hockey Festival that weekend; bare
+"Strikers" is Strikers of Stow, Mass., since Souderton enters as "Souderton Strikers"; Rye FHA is Rye, N.Y., by its
+New York league; Summit is Summit Field Hockey of Bedford, N.H.); WCUFHA (its own site lists "Shooting Stars
+Thanksgiving Tournament"); Falcon FHC (Township of Washington, N.J., on its New York league record); Albion (Texas);
+Empower (Delaware, the 2021 NIT list); ADK ("New York", its New York/New England league and its name; a Round Lake
+article refused every fetch, so its words are not quoted); Rise Up and Rise (Virginia, Region 8 South league, Rise
+taken as Rise Up's league code); Elite H (Connecticut, CT Elite's "U16 Elite HC"); Sharks Select (Delaware, as
+Delaware Sharks' second U14 team, a grouping no page states). 89 of the 97 clubs now have one. Still empty:
+Allegiance (Rhode Island only in a search summary of one player's profile, which could not be checked), Ignite (two
+clubs here use it as a team nickname), SFH, BSC Gryphons, Ascend, Raiders FH, Shore Sticks and Speedy Beast Dragons
+(no lead). Elevate's quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is
 gone; its hometown comes from its practice site. Groupings that are judgement, not a
 source: "Alpha - Empower" and "Breakaway Recruit - Empower" as Empower, apart from "Alpha U16 1"; the "(PA)" Next
 Level teams as Next Level FHC of Lancaster, Pa., apart from the other Next Level teams (both play U16); "Saints Blue"
