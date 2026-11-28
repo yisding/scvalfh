@@ -36,6 +36,8 @@ export interface ClubRowModel {
   played: number;
   /** The row's place in its group in the win-rate order (0-based); the A–Z place is its place in `clubs`. */
   winRank: number;
+  /** The row's place in its group in the team-count order (0-based): most teams first, then A–Z. */
+  teamsRank: number;
   site: { name: string; href: string } | null;
   /** The other festival clubs that are the same club on this site (HTC and HTC CA), each row linking the other. */
   siblings: ClubSiblingModel[];
@@ -74,6 +76,7 @@ export function clubRow(m: FestivalModel, club: FestivalClub, site: SiteClubLook
     record: total.w + total.l + total.t > 0 ? recordString(total) : null,
     ...winRateOf(total),
     winRank: 0,
+    teamsRank: 0,
     site: info ? { name: info.name, href: info.href } : null,
     siblings: info ? siblingClubs(m, club) : [],
   };
@@ -104,6 +107,19 @@ export function byWinRate(rows: ClubRowModel[]): ClubRowModel[] {
   return ordered;
 }
 
+/**
+ * Each row's place in the team-count order of its group: most teams first, then A–Z (the input's order). Sets
+ * `teamsRank` and returns the rows in that order (the input is left A–Z).
+ */
+export function byTeams(rows: ClubRowModel[]): ClubRowModel[] {
+  const ordered = rows
+    .map((row, az) => ({ row, az }))
+    .sort((a, b) => b.row.teams.length - a.row.teams.length || a.az - b.az)
+    .map((e) => e.row);
+  ordered.forEach((row, i) => (row.teamsRank = i));
+  return ordered;
+}
+
 export function buildClubIndexView(m: FestivalModel = festivalModel(), site: SiteClubLookup = siteClubInfo): ClubIndexViewModel {
   const norcal: ClubRowModel[] = [];
   const socal: ClubRowModel[] = [];
@@ -121,6 +137,9 @@ export function buildClubIndexView(m: FestivalModel = festivalModel(), site: Sit
     { id: 'socal' as const, heading: 'Southern California', clubs: socal },
     { id: 'all' as const, heading: norcal.length + socal.length > 0 ? 'Every other club' : 'Every club', clubs: rest },
   ].filter((g) => g.clubs.length > 0);
-  for (const g of groups) byWinRate(g.clubs);
+  for (const g of groups) {
+    byWinRate(g.clubs);
+    byTeams(g.clubs);
+  }
   return { groups, clubs: m.clubs.length, teams: m.file.teams.length };
 }

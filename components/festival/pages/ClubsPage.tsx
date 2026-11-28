@@ -69,6 +69,7 @@ export function ClubsPage({ event }: { event: FestivalEventId }) {
                 data-fest-club={club.slug}
                 data-az={az}
                 data-win-rank={club.winRank}
+                data-teams-rank={club.teamsRank}
               >
                 <div className="flex flex-wrap items-baseline gap-x-3">
                   <Link href={club.href} prefetch={false} className="sx-action font-semibold whitespace-normal">

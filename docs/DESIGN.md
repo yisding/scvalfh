@@ -5571,6 +5571,7 @@ Owner ask: the clubs list of both events can be ordered A–Z (as written, the d
 rate, with an option row above the list (components/festival/ClubSort.tsx, `.sx-seg` with `aria-pressed`, as "Only my
 teams"). Win rate is the club's teams' pool records added up, ties as half a win: (W + ½T) ÷ games played, printed
 beside the record ("4-1-1 in pool games · 75% win rate"). Highest first, then more games played, then A–Z; a club
-with no game played last. Each group is ordered on its own (the festival's California groups stay first). The server
-writes the rows A–Z with each row's win-rate place (`data-win-rank`), so the client only moves rows; nothing goes in
-the URL or in storage.
+with no game played last. Each group is ordered on its own (the festival's California groups stay first). A third
+option, "Teams" (owner ask, same day), puts the clubs with most teams first, then A–Z. The server writes the rows
+A–Z with each row's win-rate and team-count places (`data-win-rank`, `data-teams-rank`), so the client only moves
+rows; nothing goes in the URL or in storage.
