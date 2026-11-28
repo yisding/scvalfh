@@ -198,10 +198,10 @@
           "name": "Pool M",
           "teamIds": [
             "h20261030143742211c58286bf58cc47",
-            "h202610301437422118fd47143b23d43",
-            "h2026103014374221209296f4e95024a",
             "h20261030143742211e6b874a3b6594e",
             "h20261030143742211aea4663c315b40",
+            "h202610301437422118fd47143b23d43",
+            "h2026103014374221209296f4e95024a",
             "h20261030143742211fdeddb98b98947"
           ]
         },
@@ -331,7 +331,7 @@
       "slug": "adult"
     }
   ],
-  "fetchedAt": "2026-11-28T18:38:39.552Z",
+  "fetchedAt": "2026-11-28T19:11:44.014Z",
   "fields": [
     {
       "id": "h20261030120711072516a028aa69c46",
@@ -8628,7 +8628,10 @@
       },
       "number": "B1",
       "poolId": null,
-      "score": null,
+      "score": [
+        3,
+        0
+      ],
       "sides": [
         {
           "label": "[1] Texas Pride Red",
@@ -8649,7 +8652,7 @@
       ],
       "start": "2026-11-28T13:00:00",
       "startUtc": "2026-11-28T18:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -8663,7 +8666,10 @@
       },
       "number": "B4",
       "poolId": null,
-      "score": null,
+      "score": [
+        2,
+        1
+      ],
       "sides": [
         {
           "label": "[2] New Heights U14 Pink",
@@ -8684,7 +8690,7 @@
       ],
       "start": "2026-11-28T13:00:00",
       "startUtc": "2026-11-28T18:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -8698,7 +8704,10 @@
       },
       "number": "B3",
       "poolId": null,
-      "score": null,
+      "score": [
+        1,
+        0
+      ],
       "sides": [
         {
           "label": "[3] AGH U14 2",
@@ -8719,7 +8728,7 @@
       ],
       "start": "2026-11-28T13:00:00",
       "startUtc": "2026-11-28T18:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -8733,7 +8742,10 @@
       },
       "number": "B2",
       "poolId": null,
-      "score": null,
+      "score": [
+        0,
+        1
+      ],
       "sides": [
         {
           "label": "[4] Lonestar U14 Orange",
@@ -8754,7 +8766,7 @@
       ],
       "start": "2026-11-28T13:00:00",
       "startUtc": "2026-11-28T18:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -8765,7 +8777,10 @@
       "layout": null,
       "number": "P31",
       "poolId": "h20261030143742211796f627a781e47",
-      "score": null,
+      "score": [
+        1,
+        1
+      ],
       "sides": [
         {
           "label": "FHL",
@@ -8780,7 +8795,7 @@
       ],
       "start": "2026-11-28T13:00:00",
       "startUtc": "2026-11-28T18:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -8794,7 +8809,10 @@
       },
       "number": "B10",
       "poolId": null,
-      "score": null,
+      "score": [
+        0,
+        0
+      ],
       "sides": [
         {
           "label": "[5] Windy City Blaze",
@@ -8815,7 +8833,7 @@
       ],
       "start": "2026-11-28T13:00:00",
       "startUtc": "2026-11-28T18:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -8826,7 +8844,10 @@
       "layout": null,
       "number": "P33",
       "poolId": "h20261030143742211796f627a781e47",
-      "score": null,
+      "score": [
+        2,
+        3
+      ],
       "sides": [
         {
           "label": "Lonestar U16 Orange",
@@ -8841,7 +8862,7 @@
       ],
       "start": "2026-11-28T13:00:00",
       "startUtc": "2026-11-28T18:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -8852,7 +8873,10 @@
       "layout": null,
       "number": "P32",
       "poolId": "h20261030143742211796f627a781e47",
-      "score": null,
+      "score": [
+        1,
+        6
+      ],
       "sides": [
         {
           "label": "NorCal Wolves U16",
@@ -8867,7 +8891,7 @@
       ],
       "start": "2026-11-28T13:00:00",
       "startUtc": "2026-11-28T18:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 3,
@@ -8881,7 +8905,10 @@
       },
       "number": "B1",
       "poolId": null,
-      "score": null,
+      "score": [
+        5,
+        0
+      ],
       "sides": [
         {
           "label": "[1] U10 Gateway Red Stars",
@@ -8902,7 +8929,7 @@
       ],
       "start": "2026-11-28T13:00:00",
       "startUtc": "2026-11-28T18:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -9158,7 +9185,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/28/2026 6:14:32 PM",
+  "sourceVersion": "v6_11/28/2026 7:09:41 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -10094,12 +10121,12 @@
       "name": "FHL",
       "poolId": "h20261030143742211796f627a781e47",
       "record": {
-        "ga": 2,
+        "ga": 3,
         "gd": 1,
-        "gf": 3,
+        "gf": 4,
         "l": 1,
-        "pts": 5,
-        "t": 2,
+        "pts": 6,
+        "t": 3,
         "w": 1
       },
       "slug": "u16-fhl"
@@ -10190,13 +10217,13 @@
       "name": "IFHCK Phoenix",
       "poolId": "h20261030143742211796f627a781e47",
       "record": {
-        "ga": 3,
-        "gd": -1,
-        "gf": 2,
+        "ga": 4,
+        "gd": 4,
+        "gf": 8,
         "l": 2,
-        "pts": 4,
+        "pts": 7,
         "t": 1,
-        "w": 1
+        "w": 2
       },
       "slug": "u16-ifhck-phoenix"
     },
@@ -10238,10 +10265,10 @@
       "name": "Lonestar U16 Orange",
       "poolId": "h20261030143742211796f627a781e47",
       "record": {
-        "ga": 1,
-        "gd": 1,
-        "gf": 2,
-        "l": 1,
+        "ga": 4,
+        "gd": 0,
+        "gf": 4,
+        "l": 2,
         "pts": 7,
         "t": 1,
         "w": 2
@@ -10302,10 +10329,10 @@
       "name": "NorCal Wolves U16",
       "poolId": "h20261030143742211796f627a781e47",
       "record": {
-        "ga": 6,
-        "gd": -5,
-        "gf": 1,
-        "l": 3,
+        "ga": 12,
+        "gd": -10,
+        "gf": 2,
+        "l": 4,
         "pts": 3,
         "t": 0,
         "w": 1
@@ -10382,12 +10409,12 @@
       "name": "Spirit of USA",
       "poolId": "h20261030143742211796f627a781e47",
       "record": {
-        "ga": 2,
+        "ga": 3,
         "gd": 4,
-        "gf": 6,
+        "gf": 7,
         "l": 1,
-        "pts": 9,
-        "t": 0,
+        "pts": 10,
+        "t": 1,
         "w": 3
       },
       "slug": "u16-spirit-of-usa"
@@ -10462,13 +10489,13 @@
       "name": "Windy City Inferno",
       "poolId": "h20261030143742211796f627a781e47",
       "record": {
-        "ga": 2,
-        "gd": 0,
-        "gf": 2,
+        "ga": 4,
+        "gd": 1,
+        "gf": 5,
         "l": 1,
-        "pts": 5,
+        "pts": 8,
         "t": 2,
-        "w": 1
+        "w": 2
       },
       "slug": "u16-windy-city-inferno"
     },
