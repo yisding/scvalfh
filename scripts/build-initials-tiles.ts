@@ -51,7 +51,17 @@ export async function main(): Promise<number> {
   ];
   for (const seed of schools) {
     for (const px of MASCOT_FILE_SIZES) {
-      const webp = await sharp(Buffer.from(tileSvg(seed.letters, seed.fill, px)))
+      // The letters re-centred by what they draw: `text-anchor` centres their advance widths, which left HY, LA
+      // and BL about 2px right of centre at 128px.
+      const background = `#${seed.fill}`;
+      const { data: letters, info } = await sharp(Buffer.from(tileSvg(seed.letters, seed.fill, px)))
+        .trim({ background, threshold: 10 })
+        .png()
+        .toBuffer({ resolveWithObject: true });
+      const left = Math.floor((px - info.width) / 2);
+      const top = Math.floor((px - info.height) / 2);
+      const webp = await sharp(letters)
+        .extend({ left, top, right: px - info.width - left, bottom: px - info.height - top, background })
         .webp({ quality: 90, effort: 6 })
         .toBuffer();
       writeFileSync(path.join(out, mascotFile(seed.slug, px)), webp);
