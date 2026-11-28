@@ -22,6 +22,9 @@ export const FEST_STAMP_ATTR = 'data-fest-stamp';
 /** The page polled: the club index, small (about 27 KB gzip) and the same on every deploy of the event. */
 export const FRESHNESS_URL = '/festival/clubs';
 
+/** An event's polled page: its club index, under its base ('/shootingstar/clubs'). */
+export const freshnessUrl = (base: string): string => `${base}/clubs`;
+
 /** Every 3 minutes while the tab is visible. */
 export const FRESHNESS_EVERY_MS = 3 * 60_000;
 
@@ -54,8 +57,16 @@ export interface FreshnessEnv {
  * Start polling for `stamp`; `onChange` runs once, when a newer stamp is seen. Returns the stop function. Nothing
  * starts when `stamp` is empty or the event is `complete`.
  */
-export function pollFreshness(opts: { stamp: string; complete: boolean; onChange: () => void; env: FreshnessEnv }): () => void {
+export function pollFreshness(opts: {
+  stamp: string;
+  complete: boolean;
+  onChange: () => void;
+  env: FreshnessEnv;
+  /** The page polled: the event's club index (FRESHNESS_URL, the festival's, by default; freshnessUrl). */
+  url?: string;
+}): () => void {
   const { stamp, complete, onChange, env } = opts;
+  const url = opts.url ?? FRESHNESS_URL;
   if (complete || !stamp) return () => {};
   let timer: unknown = null;
   let stopped = false;
@@ -71,7 +82,7 @@ export function pollFreshness(opts: { stamp: string; complete: boolean; onChange
   };
   const check = async () => {
     try {
-      const res = await env.fetch(FRESHNESS_URL, { cache: 'no-store' });
+      const res = await env.fetch(url, { cache: 'no-store' });
       if (!res.ok || stopped) return;
       const verdict = freshnessVerdict(stamp, await res.text());
       if (stopped || verdict === 'same') return;

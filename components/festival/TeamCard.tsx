@@ -43,10 +43,10 @@ export function TeamCard({
             </span>
           </span>
         </Heading>
-        <FollowButton slug={team.slug} name={`${team.name} (${team.divisionShort})`} />
+        <FollowButton slug={team.slug} name={`${team.name} (${team.divisionShort})`} event={team.event} />
       </div>
       <p className="m-0 text-cell text-ink-2">
-        <Link href={`/festival/${team.divisionSlug}`} prefetch={false} className="sx-link">
+        <Link href={team.divisionHref} prefetch={false} className="sx-link">
           {team.divisionShort}
         </Link>{' '}
         · {team.poolName}

@@ -32,6 +32,41 @@ export const FEST_FOLLOW_MAX = 40;
 /** The global the script leaves behind, so a same-tab write can restamp `<html>` with the script's own code. */
 export const FEST_FOLLOW_RESTAMP = '__sxFest';
 
+/**
+ * Each event's follow list (lib/festival/events.ts; DESIGN §37): its own storage key, `<html>` attribute, restamp
+ * global and over-stamp, so a team slug of one event (both have 'u16-…' slugs) never marks a team of the other, and
+ * each event's stale-slug cleanup (FestivalFollowSync) never drops the other's follows. The festival's are the
+ * constants above, unchanged.
+ */
+export type FollowEventId = 'festival' | 'shootingstar';
+
+export interface FollowConfig {
+  key: string;
+  attr: string;
+  restamp: string;
+  /** Stamped once the reader's clock passes the home notice's window. */
+  overAttr: string;
+  /** The home notice's own hook, hidden under `overAttr` (app/globals.css). */
+  noticeAttr: string;
+}
+
+export const FOLLOW_CONFIG: Readonly<Record<FollowEventId, FollowConfig>> = {
+  festival: {
+    key: FEST_FOLLOW_KEY,
+    attr: FEST_FOLLOW_ATTR,
+    restamp: FEST_FOLLOW_RESTAMP,
+    overAttr: 'data-fest-over',
+    noticeAttr: 'data-festival-notice',
+  },
+  shootingstar: {
+    key: 'scvalfh.shootingStarTeams',
+    attr: 'data-star-follow',
+    restamp: '__sxStar',
+    overAttr: 'data-star-over',
+    noticeAttr: 'data-star-notice',
+  },
+};
+
 /** A festival team slug (lib/festival/festival-schema.ts slugId). */
 const SLUG = /^[a-z0-9-]+$/;
 
@@ -54,13 +89,18 @@ export function parseFollows(value: string | null | undefined): string[] {
  * `window.__sxFest` for the hook's same-tab writes, and restamps on another tab's `storage` event. No `<`
  * anywhere in it (comparisons are written `>`), so nothing in it can ever read as a closing tag.
  */
-export const FEST_FOLLOW_SCRIPT =
-  `(function(){function s(){try{var h=document.documentElement,v=localStorage.getItem('${FEST_FOLLOW_KEY}'),` +
-  `a=v?v.split(' '):[],o=[];for(var i=0;a.length>i&&${FEST_FOLLOW_MAX}>o.length;i++)` +
-  `if(/^[a-z0-9-]+$/.test(a[i])&&o.indexOf(a[i])==-1)o.push(a[i]);` +
-  `if(o.length)h.setAttribute('${FEST_FOLLOW_ATTR}',o.join(' '));else h.removeAttribute('${FEST_FOLLOW_ATTR}')}catch(e){}}` +
-  `s();try{window.${FEST_FOLLOW_RESTAMP}=s;window.addEventListener('storage',function(e){` +
-  `if(e.key===null||e.key==='${FEST_FOLLOW_KEY}')s()})}catch(e){}})();`;
+export function followScriptFor(c: Pick<FollowConfig, 'key' | 'attr' | 'restamp'>): string {
+  return (
+    `(function(){function s(){try{var h=document.documentElement,v=localStorage.getItem('${c.key}'),` +
+    `a=v?v.split(' '):[],o=[];for(var i=0;a.length>i&&${FEST_FOLLOW_MAX}>o.length;i++)` +
+    `if(/^[a-z0-9-]+$/.test(a[i])&&o.indexOf(a[i])==-1)o.push(a[i]);` +
+    `if(o.length)h.setAttribute('${c.attr}',o.join(' '));else h.removeAttribute('${c.attr}')}catch(e){}}` +
+    `s();try{window.${c.restamp}=s;window.addEventListener('storage',function(e){` +
+    `if(e.key===null||e.key==='${c.key}')s()})}catch(e){}})();`
+  );
+}
+
+export const FEST_FOLLOW_SCRIPT = followScriptFor({ key: FEST_FOLLOW_KEY, attr: FEST_FOLLOW_ATTR, restamp: FEST_FOLLOW_RESTAMP });
 
 /** The `<html>` attribute stamped once the home page's festival notice is past its window (FestivalNotice.tsx). */
 export const FEST_OVER_ATTR = 'data-fest-over';
@@ -73,7 +113,12 @@ export const FEST_OVER_ATTR = 'data-fest-over';
  * push; app/globals.css hides `[data-festival-notice]` under the stamp. A whole number, so nothing but digits is
  * interpolated; `>=` and no `<`, like the rest.
  */
-export function festivalHeadScript(closesMs: number): string {
-  if (!Number.isSafeInteger(closesMs)) throw new Error(`follow-script: ${closesMs} is not an instant in ms`);
-  return `${FEST_FOLLOW_SCRIPT}try{Date.now()>=${closesMs}&&document.documentElement.setAttribute('${FEST_OVER_ATTR}','')}catch(e){}`;
+export function festivalHeadScript(closesMs: number, others: ReadonlyArray<{ event: FollowEventId; closesMs: number }> = []): string {
+  const over = (ms: number, attr: string) => {
+    if (!Number.isSafeInteger(ms)) throw new Error(`follow-script: ${ms} is not an instant in ms`);
+    return `try{Date.now()>=${ms}&&document.documentElement.setAttribute('${attr}','')}catch(e){}`;
+  };
+  // Every other event's follow stamp and over-stamp after the festival's (Shooting Star's: DESIGN §37).
+  const rest = others.map((o) => `${followScriptFor(FOLLOW_CONFIG[o.event])}${over(o.closesMs, FOLLOW_CONFIG[o.event].overAttr)}`).join('');
+  return `${FEST_FOLLOW_SCRIPT}${over(closesMs, FEST_OVER_ATTR)}${rest}`;
 }

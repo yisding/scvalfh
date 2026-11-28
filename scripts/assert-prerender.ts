@@ -142,7 +142,10 @@ console.log(
     `clubs ${pagesIn('clubs').length}/${clubSlugs.length}; ` +
     `festival ${membersOf('festival', expected.festivalDivisions).length}/${expected.festivalDivisions.length} divisions, ` +
     `${pagesIn('festival/clubs').length}/${expected.festivalClubs.length} clubs, ` +
-    `${pagesIn('festival/teams').length}/${expected.festivalTeams.length} teams`,
+    `${pagesIn('festival/teams').length}/${expected.festivalTeams.length} teams; ` +
+    `shootingstar ${membersOf('shootingstar', expected.starDivisions).length}/${expected.starDivisions.length} divisions, ` +
+    `${pagesIn('shootingstar/clubs').length}/${expected.starClubs.length} clubs, ` +
+    `${pagesIn('shootingstar/teams').length}/${expected.starTeams.length} teams`,
 );
 if (problems.length) {
   for (const p of problems) console.error(`FAIL ${p}`);

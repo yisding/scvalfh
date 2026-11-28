@@ -1,0 +1,152 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+
+import FestivalChrome from '../FestivalChrome';
+import FestivalGameList from '../FestivalGameList';
+import FestivalPoolTable from '../FestivalPoolTable';
+import PlacementBracket from '../PlacementBracket';
+import { buildDivisionView } from '../division-view';
+import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
+import ExternalLink from '../../ui/ExternalLink';
+import SectionHeader from '../../ui/SectionHeader';
+import { plural } from '../../words/plural';
+import { FESTIVAL_EVENTS, festivalDivisionSlugs, getFestival, type FestivalEventId } from '../../../lib/festival/festival';
+import { HAS_FESTIVAL } from '../../../lib/sports/current';
+import { festivalModel } from '../festival-model';
+
+/**
+ * Shared by every event (DESIGN §37): app/festival/[division]/page.tsx and its /shootingstar twin render this with their
+ * event; what follows describes the festival's, and Shooting Star's differs only where its data does (no finals,
+ * two sites, no California teams) or where its organizer states less (no game length, no tiebreak order).
+ *
+ * /festival/[division] — one division of the National Hockey Festival (DESIGN §35): its pools in TourneyMachine's
+ * order, its Saturday placement games laid out as TourneyMachine draws them, and every game by day and time slot.
+ *
+ * One static page per division of data/field-hockey/festival.json; the static siblings (schedule, clubs, teams)
+ * take precedence, and the schema refuses those words as division slugs. Another sport's build has no params and
+ * `dynamicParams = false` makes every segment a 404.
+ *
+ * Heading outline: h1 (the division's feed name) → h2 Pools (→ h3 per pool strip) → h2 Finals (→ h3 per
+ * column) → h2 Schedule (→ h3 per day → slot strips). Takes the root OG card.
+ */
+
+export function divisionStaticParams(event: FestivalEventId): { division: string }[] {
+  return HAS_FESTIVAL ? festivalDivisionSlugs(event).map((division) => ({ division })) : [];
+}
+
+export function divisionMetadata(event: FestivalEventId, division: string): Metadata {
+  const view = HAS_FESTIVAL ? buildDivisionView(division, festivalModel(event)) : null;
+  // No notFound() here: the page itself 404s (the club page's pattern).
+  if (!view) return { title: 'Division not found' };
+  const info = FESTIVAL_EVENTS[event];
+  const title = `${view.name} at the ${info.short}`;
+  const description = `${view.name} at the ${getFestival(event).tournament.name}: ${plural(view.teams, 'team')} in ${plural(view.pools.length, 'pool')}, pool tables, ${view.bracket ? 'finals, ' : ''}and every game by time slot, ${view.finals} of ${plural(view.games, 'game')} final. Unofficial.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `${info.base}/${division}` },
+    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title, description, url: `${info.base}/${division}` },
+  };
+}
+
+export function DivisionPage({ event, division }: { event: FestivalEventId; division: string }) {
+  const m = festivalModel(event);
+  const view = HAS_FESTIVAL ? buildDivisionView(division, m) : null;
+  if (!view) notFound();
+
+  return (
+    <div className="pb-section-lg">
+      <FestivalChrome
+        event={event}
+        title={view.name}
+        current={view.slug}
+        meta={view.facts.map((fact) => (
+          <span key={fact}>{fact}</span>
+        ))}
+      />
+      <nav aria-label="On this page" className="sx-print-hide">
+        <ul className="sx-linkrow">
+          <li>
+            <a href="#pools" className="sx-action">
+              Pools
+            </a>
+          </li>
+          {view.bracket ? (
+            <li>
+              <a href="#bracket" className="sx-action">
+                Finals
+              </a>
+            </li>
+          ) : null}
+          <li>
+            <a href="#schedule" className="sx-action">
+              Schedule
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <section aria-labelledby="pools" className="sx-section">
+        <SectionHeader id="pools" kicker="Pools" meta={plural(view.pools.length, 'pool')} />
+        {view.poolsOnlyNote ? <p className="mt-0 mb-4 max-w-prose text-body text-ink-2">{view.poolsOnlyNote}</p> : null}
+        {view.pools.map((pool) => (
+          <div key={pool.id} className="mt-4">
+            <SectionHeader strip id={pool.anchor} kicker={pool.name} meta={pool.status} />
+            <FestivalPoolTable pool={pool} />
+          </div>
+        ))}
+        {event === 'festival' ? (
+          <p className="sx-note">
+            In TourneyMachine’s order: points (3 for a win, 1 for a tie), then wins, goal difference, goals for and the
+            head-to-head result. Teams level on the first four share a rank (“=1”): TourneyMachine lists them
+            alphabetically.{' '}
+            <Link href={`${m.base}#about`} prefetch={false} className="sx-link">
+              How ties are broken
+            </Link>
+          </p>
+        ) : (
+          <p className="sx-note">
+            In TourneyMachine’s order, with 3 points for a win and 1 for a tie. Teams level on points, wins, goal
+            difference and goals for share a rank (“=1”): TourneyMachine lists them alphabetically.{' '}
+            <Link href={`${m.base}#about`} prefetch={false} className="sx-link">
+              About these results
+            </Link>
+          </p>
+        )}
+      </section>
+
+      {view.bracket ? (
+        <section aria-labelledby="bracket" className="sx-section">
+          <SectionHeader id="bracket" kicker="Finals" meta={plural(view.bracket.reduce((n, c) => n + c.games.length, 0), 'game')} />
+          {view.finalsSummary ? <p className="mt-0 mb-4 max-w-prose text-body text-ink-2">{view.finalsSummary}</p> : null}
+          <PlacementBracket columns={view.bracket} label={`${view.short} finals`} />
+          {view.bracketUrl ? (
+            <p className="sx-note">
+              The same games on{' '}
+              <ExternalLink href={view.bracketUrl} arrow={false}>
+                TourneyMachine’s bracket page
+              </ExternalLink>
+              .
+            </p>
+          ) : null}
+        </section>
+      ) : null}
+
+      <section aria-labelledby="schedule" className="sx-section">
+        <SectionHeader id="schedule" kicker="Schedule" meta={`${plural(view.games, 'game')} · times ET`} />
+        {view.days.map((day) => (
+          <div key={day.key} id={day.id} className="mt-4">
+            <h3 className="m-0 mb-2 text-lead text-ink">{day.label}</h3>
+            {day.slots.map((slot) => (
+              <div key={slot.id} className="mt-3">
+                <SectionHeader strip as="h4" kicker={slot.clocks} meta={plural(slot.rows.length, 'game')} />
+                <FestivalGameList games={slot.rows} />
+              </div>
+            ))}
+          </div>
+        ))}
+      </section>
+    </div>
+  );
+}

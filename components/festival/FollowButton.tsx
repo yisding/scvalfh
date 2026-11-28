@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { FEST_FOLLOW_MAX } from './follow-script';
+import { FEST_FOLLOW_MAX, type FollowEventId } from './follow-script';
 import { useFestivalFollows } from './use-festival-follows';
 
 /**
@@ -19,11 +19,13 @@ export interface FollowButtonProps {
   slug: string;
   /** 'San Francisco Hawks U16 (U16)': the team, as the button's accessible name ends. */
   name: string;
+  /** Which event's list (the festival's by default). */
+  event?: FollowEventId;
   className?: string;
 }
 
-export function FollowButton({ slug, name, className }: FollowButtonProps) {
-  const { follows, ready, available, full, set } = useFestivalFollows();
+export function FollowButton({ slug, name, event = 'festival', className }: FollowButtonProps) {
+  const { follows, ready, available, full, set } = useFestivalFollows(event);
   // A write the browser refused (storage that reads but will not save): said beside the control, which keeps its state.
   const [failed, setFailed] = useState(false);
   const save = (on: boolean) => setFailed(!set([slug], on));

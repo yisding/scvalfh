@@ -41,7 +41,7 @@ export function buildTeamView(slug: string, m: FestivalModel = festivalModel(), 
   return {
     card: teamCard(m, team.id),
     divisionName: division.name,
-    divisionHref: divisionHref(division.slug),
+    divisionHref: divisionHref(division.slug, m.base),
     games: teamGames(m, team.id),
     pool: poolTable(m, team.poolId, [team.id]),
     path: placementPath(m, team.id),

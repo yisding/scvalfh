@@ -1,9 +1,12 @@
 import {
+  FESTIVAL_EVENTS,
   festivalClubOfTeam,
   festivalClubs,
   festivalSlots,
   getFestival,
   type FestivalClub,
+  type FestivalEventId,
+  type FestivalEventInfo,
   type FestivalDivision,
   type FestivalField,
   type FestivalFile,
@@ -30,6 +33,10 @@ import { clockET, dayKeyET, dayLabelET, slotHeading, bothClocks, weekdayET, when
 // ---------------------------------------------------------------- the index
 
 export interface FestivalModel {
+  /** The event (lib/festival/events.ts): its URL base, names and refresh facts. */
+  event: FestivalEventInfo;
+  /** The event's URL base, '/festival' or '/shootingstar': every href the views build starts with it. */
+  base: string;
   file: FestivalFile;
   divisionByKey: ReadonlyMap<number, FestivalDivision>;
   divisionBySlug: ReadonlyMap<string, FestivalDivision>;
@@ -65,7 +72,11 @@ function push<K, V>(map: Map<K, V[]>, key: K, value: V): void {
   else map.set(key, [value]);
 }
 
-export function buildFestivalModel(file: FestivalFile, clubs: ResolvedClubsInput): FestivalModel {
+export function buildFestivalModel(
+  file: FestivalFile,
+  clubs: ResolvedClubsInput,
+  event: FestivalEventInfo = FESTIVAL_EVENTS.festival,
+): FestivalModel {
   const divisionOfPool = new Map<string, FestivalDivision>();
   const poolById = new Map<string, FestivalPool>();
   for (const d of file.divisions) {
@@ -82,6 +93,8 @@ export function buildFestivalModel(file: FestivalFile, clubs: ResolvedClubsInput
     if (g.kind === 'placement') push(placementOfDivision, g.divisionKey, g);
   }
   const m: FestivalModel = {
+    event,
+    base: event.base,
     file,
     divisionByKey: new Map(file.divisions.map((d) => [d.key, d])),
     divisionBySlug: new Map(file.divisions.map((d) => [d.slug, d])),
@@ -105,30 +118,39 @@ export function buildFestivalModel(file: FestivalFile, clubs: ResolvedClubsInput
   return m;
 }
 
-let committed: FestivalModel | null = null;
+const committed = new Map<FestivalEventId, FestivalModel>();
 
-/** The model of the committed files, built once. */
-export function festivalModel(): FestivalModel {
-  committed ??= buildFestivalModel(getFestival(), { clubs: festivalClubs(), clubOfTeam: festivalClubOfTeam() });
-  return committed;
+/** The model of an event's committed files (the festival's by default), built once per event. */
+export function festivalModel(event: FestivalEventId = 'festival'): FestivalModel {
+  let m = committed.get(event);
+  if (!m) {
+    m = buildFestivalModel(getFestival(event), { clubs: festivalClubs(event), clubOfTeam: festivalClubOfTeam(event) }, FESTIVAL_EVENTS[event]);
+    committed.set(event, m);
+  }
+  return m;
 }
 
 // ---------------------------------------------------------------- hrefs and refs
 
 export const FESTIVAL_HREF = '/festival';
-export const divisionHref = (slug: string) => `/festival/${slug}`;
-export const teamHref = (slug: string) => `/festival/teams/${slug}`;
-export const clubHref = (slug: string) => `/festival/clubs/${slug}`;
+/** An event's pages, under its base (FESTIVAL_HREF by default; FestivalModel.base). */
+export const divisionHref = (slug: string, base: string = FESTIVAL_HREF) => `${base}/${slug}`;
+export const teamHref = (slug: string, base: string = FESTIVAL_HREF) => `${base}/teams/${slug}`;
+export const clubHref = (slug: string, base: string = FESTIVAL_HREF) => `${base}/clubs/${slug}`;
 /** A placement game's anchor on its division page: 'game-b3' (game numbers are unique within a division). */
 export const gameAnchor = (number: string) => `game-${number.toLowerCase()}`;
 
 /** A team as every page names it. */
 export interface TeamRef {
+  /** The event the team plays at: its Follow control writes that event's list. */
+  event: FestivalEventId;
   id: string;
   slug: string;
   name: string;
   href: string;
   divisionSlug: string;
+  /** The division's page. */
+  divisionHref: string;
   /** 'U19', 'U14 Co-Ed'. */
   divisionShort: string;
   poolName: string;
@@ -144,21 +166,26 @@ export function teamRef(m: FestivalModel, teamId: string): TeamRef {
   const clubSlug = m.clubOfTeam.get(team.id)!;
   const club = m.clubBySlug.get(clubSlug)!;
   return {
+    event: m.event.id,
     id: team.id,
     slug: team.slug,
     name: team.name,
-    href: teamHref(team.slug),
+    href: teamHref(team.slug, m.base),
     divisionSlug: division.slug,
+    divisionHref: divisionHref(division.slug, m.base),
     divisionShort: division.short,
     poolName: m.poolById.get(team.poolId)!.name,
     clubSlug,
     clubName: club.name,
-    clubHref: clubHref(clubSlug),
+    clubHref: clubHref(clubSlug, m.base),
   };
 }
 
+/** 'Field 7'; 'Glover Park Field 22' when the event has more than one complex (the field's `site`). */
 export function fieldName(m: FestivalModel, fieldId: string): string {
-  return m.fieldById.get(fieldId)?.name ?? 'Field to be announced';
+  const field = m.fieldById.get(fieldId);
+  if (!field) return 'Field to be announced';
+  return field.site ? `${field.site} ${field.name}` : field.name;
 }
 
 // ---------------------------------------------------------------- pools
@@ -427,7 +454,7 @@ export interface GameRowModel {
   field: string;
   divisionSlug: string;
   divisionShort: string;
-  /** 'Pool K', or null for a placement game. */
+  /** 'Pool K', or null for a placement or crossover game. */
   poolName: string | null;
   sides: [SideModel, SideModel];
   /** 'Final', 'Live', or '' for a game not started (the slot heading carries its time). */
@@ -440,13 +467,27 @@ export interface GameRowModel {
   bracketHref: string | null;
 }
 
+/**
+ * A crossover game's pools, its first side's first: 'Pool H v Pool L' (Shooting Star's pool-stage games between two
+ * pools of a division, which count in neither table).
+ */
+export function crossoverLabel(m: FestivalModel, game: FestivalGame): string {
+  return game.sides.map((s) => m.poolById.get(m.teamById.get(s.teamId!)!.poolId)!.name).join(' v ');
+}
+
+/** What a game row says it is beside its division: its pool, its crossover pools, or its final. */
+function stageLabel(m: FestivalModel, game: FestivalGame, poolName: string | null): string {
+  if (poolName) return poolName;
+  return game.kind === 'crossover' ? crossoverLabel(m, game) : finalLabel(game);
+}
+
 export function gameRow(m: FestivalModel, game: FestivalGame): GameRowModel {
   const division = m.divisionByKey.get(game.divisionKey)!;
   const sides = sidesOf(m, game);
   const poolName = game.poolId ? m.poolById.get(game.poolId)!.name : null;
   const note = [
     division.short,
-    poolName ?? finalLabel(game),
+    stageLabel(m, game, poolName),
     game.number,
     isShootoutTie(game) ? SHOOTOUT_WORDS : null,
     game.exhibition ? 'Exhibition' : null,
@@ -468,7 +509,7 @@ export function gameRow(m: FestivalModel, game: FestivalGame): GameRowModel {
     statusWords: game.status === 'final' ? 'Final' : game.status === 'live' ? 'Live' : '',
     note,
     teamSlugs: gameTeamSlugs(sides),
-    bracketHref: game.kind === 'placement' ? `${divisionHref(division.slug)}#${gameAnchor(game.number)}` : null,
+    bracketHref: game.kind === 'placement' ? `${divisionHref(division.slug, m.base)}#${gameAnchor(game.number)}` : null,
   };
 }
 
@@ -590,6 +631,7 @@ export function teamGame(m: FestivalModel, game: FestivalGame, teamId: string): 
   const note = [
     game.status === 'live' ? 'Live' : null,
     game.kind === 'placement' ? `${finalLabel(game)} · ${game.number}` : null,
+    game.kind === 'crossover' ? `Crossover, ${crossoverLabel(m, game)}: not in the pool table` : null,
     isShootoutTie(game) ? SHOOTOUT_WORDS : null,
     game.exhibition ? 'Exhibition' : null,
   ]
@@ -610,7 +652,7 @@ export function teamGame(m: FestivalModel, game: FestivalGame, teamId: string): 
     chip,
     score: game.score && game.status !== 'scheduled' ? `${game.score[i]}${EN_DASH}${game.score[1 - i]}` : null,
     note: note || null,
-    bracketHref: game.kind === 'placement' ? `${divisionHref(division.slug)}#${gameAnchor(game.number)}` : null,
+    bracketHref: game.kind === 'placement' ? `${divisionHref(division.slug, m.base)}#${gameAnchor(game.number)}` : null,
   };
 }
 
@@ -657,7 +699,7 @@ export function placementGame(m: FestivalModel, game: FestivalGame): PlacementGa
     key: game.key,
     number: game.number,
     anchor: gameAnchor(game.number),
-    href: `${divisionHref(division.slug)}#${gameAnchor(game.number)}`,
+    href: `${divisionHref(division.slug, m.base)}#${gameAnchor(game.number)}`,
     status: game.status,
     when: whenET(game.startUtc),
     field: fieldName(m, game.fieldId),
@@ -765,7 +807,7 @@ export function placementPath(m: FestivalModel, teamId: string): PlacementPathMo
       push(byPlace, side.source.place, {
         number: g.number,
         label: finalLabel(g),
-        href: `${divisionHref(division.slug)}#${gameAnchor(g.number)}`,
+        href: `${divisionHref(division.slug, m.base)}#${gameAnchor(g.number)}`,
         when: whenET(g.startUtc),
         field: fieldName(m, g.fieldId),
         // In a one-pool division both sides can draw on the team's own pool, and the slot it would play is one it
@@ -791,7 +833,7 @@ export function placementPath(m: FestivalModel, teamId: string): PlacementPathMo
         const nowWords = !current ? null : place.tied ? `Tied for ${ordinal(place.first)} now.` : `Now ${ordinal(p)}.`;
         return { place: p, placeWord: ordinal(p), current, nowWords, games };
       }),
-    bracketHref: `${divisionHref(division.slug)}#bracket`,
+    bracketHref: `${divisionHref(division.slug, m.base)}#bracket`,
   };
 }
 

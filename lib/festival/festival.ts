@@ -1,7 +1,9 @@
 /**
- * The read API for the 2026 National Hockey Festival (/festival, DESIGN §35): data/field-hockey/festival.json (the
- * TourneyMachine feed, normalized by scripts/fetch-festival.ts) and data/field-hockey/festival-clubs.json (which club
- * each team plays for, researched by hand).
+ * The read API for the tournaments of lib/festival/events.ts (DESIGN §35, §37): for each event,
+ * data/field-hockey/<event>.json (the TourneyMachine feed, normalized by scripts/fetch-festival.ts) and
+ * data/field-hockey/<event>-clubs.json (which club each team plays for, researched by hand). The 2026 National
+ * Hockey Festival (/festival) is `festival`, every getter's default; Shooting Star Thanksgiving 2026
+ * (/shootingstar) is `shootingstar`.
  *
  * Both files are imported so the build bundles them (a Worker has no project filesystem) and validated once at
  * module scope: the schemas first, then the one join they cannot see, every curated club's `siteClub` against
@@ -17,9 +19,12 @@
 
 import bundled from '../../data/field-hockey/festival.json';
 import bundledClubs from '../../data/field-hockey/festival-clubs.json';
+import bundledShootingStar from '../../data/field-hockey/shootingstar.json';
+import bundledShootingStarClubs from '../../data/field-hockey/shootingstar-clubs.json';
 import { validateData } from '../data-file';
 import { getClub } from '../players/clubs';
 import { IS_FIELD_HOCKEY } from '../sports/current';
+import { FESTIVAL_EVENTS, type FestivalEventId } from './events';
 import { FestivalClubsFileSchema, type FestivalClubsFile } from './festival-clubs-schema';
 import { automaticClubName, clubMatchText, displayTeamName, matchesPrefix, slugify, uniqueSlug } from './festival-names';
 import { FestivalFileSchema, type FestivalFile, type FestivalGame } from './festival-schema';
@@ -40,12 +45,14 @@ export type {
   FestivalVenue,
 } from './festival-schema';
 export type { FestivalClubEvidence, FestivalClubsFile, FestivalCuratedClub } from './festival-clubs-schema';
+export { FESTIVAL_EVENTS, FESTIVAL_EVENT_IDS, type FestivalEventId, type FestivalEventInfo } from './events';
 
 /**
- * A game's length: 55 minutes for both formats (11v11: two 25-minute halves and a 5-minute half time, regs §E;
- * 7v7: four 12-minute quarters). USA Field Hockey: "The format is 55-minute games".
+ * The festival's game length: 55 minutes for both formats (11v11: two 25-minute halves and a 5-minute half time,
+ * regs §E; 7v7: four 12-minute quarters). USA Field Hockey: "The format is 55-minute games". Each event's is
+ * lib/festival/events.ts `statedGameMinutes` (printed) and `scheduleGameMinutes` (the refresh schedule).
  */
-export const FESTIVAL_GAME_MINUTES = 55;
+export const FESTIVAL_GAME_MINUTES = FESTIVAL_EVENTS.festival.scheduleGameMinutes;
 
 /** Parse `raw` against the festival contract (lib/festival/festival-schema.ts). Tests call it on files built in memory. */
 export function loadFestival(raw: unknown): FestivalFile {
@@ -91,17 +98,23 @@ const EMPTY: FestivalFile = {
 
 const EMPTY_CLUBS: FestivalClubsFile = { checkedOn: '1970-01-01', sources: [], clubs: [] };
 
-const file: FestivalFile = IS_FIELD_HOCKEY ? loadFestival(bundled) : EMPTY;
-const clubsFile: FestivalClubsFile = IS_FIELD_HOCKEY ? loadFestivalClubs(bundledClubs) : EMPTY_CLUBS;
+const FILES: Readonly<Record<FestivalEventId, FestivalFile>> = {
+  festival: IS_FIELD_HOCKEY ? loadFestival(bundled) : EMPTY,
+  shootingstar: IS_FIELD_HOCKEY ? loadFestival(bundledShootingStar) : EMPTY,
+};
+const CLUBS_FILES: Readonly<Record<FestivalEventId, FestivalClubsFile>> = {
+  festival: IS_FIELD_HOCKEY ? loadFestivalClubs(bundledClubs) : EMPTY_CLUBS,
+  shootingstar: IS_FIELD_HOCKEY ? loadFestivalClubs(bundledShootingStarClubs) : EMPTY_CLUBS,
+};
 
-/** The whole festival file. */
-export function getFestival(): FestivalFile {
-  return file;
+/** The whole file of an event (the festival's by default). */
+export function getFestival(event: FestivalEventId = 'festival'): FestivalFile {
+  return FILES[event];
 }
 
-/** The whole curated clubs file (its sources and checkedOn as well as the clubs). */
-export function getFestivalClubsFile(): FestivalClubsFile {
-  return clubsFile;
+/** An event's whole curated clubs file (its sources and checkedOn as well as the clubs). */
+export function getFestivalClubsFile(event: FestivalEventId = 'festival'): FestivalClubsFile {
+  return CLUBS_FILES[event];
 }
 
 // ---------------------------------------------------------------- clubs
@@ -212,33 +225,36 @@ export function resolveFestivalClubs(festival: FestivalFile, clubs: FestivalClub
   };
 }
 
-const RESOLVED = resolveFestivalClubs(file, clubsFile);
+const RESOLVED: Readonly<Record<FestivalEventId, ResolvedFestivalClubs>> = {
+  festival: resolveFestivalClubs(FILES.festival, CLUBS_FILES.festival),
+  shootingstar: resolveFestivalClubs(FILES.shootingstar, CLUBS_FILES.shootingstar),
+};
 
-/** Every club with a team at the festival, A–Z. */
-export function festivalClubs(): readonly FestivalClub[] {
-  return RESOLVED.clubs;
+/** Every club with a team at the event, A–Z. */
+export function festivalClubs(event: FestivalEventId = 'festival'): readonly FestivalClub[] {
+  return RESOLVED[event].clubs;
 }
 
-/** team id → club slug, for every team. */
-export function festivalClubOfTeam(): ReadonlyMap<string, string> {
-  return RESOLVED.clubOfTeam;
+/** team id → club slug, for every team of the event. */
+export function festivalClubOfTeam(event: FestivalEventId = 'festival'): ReadonlyMap<string, string> {
+  return RESOLVED[event].clubOfTeam;
 }
 
 // ---------------------------------------------------------------- route params
 
-/** /festival/[division] params, in display order. */
-export function festivalDivisionSlugs(): string[] {
-  return file.divisions.map((d) => d.slug);
+/** <base>/[division] params, in display order. */
+export function festivalDivisionSlugs(event: FestivalEventId = 'festival'): string[] {
+  return FILES[event].divisions.map((d) => d.slug);
 }
 
-/** /festival/clubs/[club] params, A–Z. */
-export function festivalClubSlugs(): string[] {
-  return RESOLVED.clubs.map((c) => c.slug);
+/** <base>/clubs/[club] params, A–Z. */
+export function festivalClubSlugs(event: FestivalEventId = 'festival'): string[] {
+  return RESOLVED[event].clubs.map((c) => c.slug);
 }
 
-/** /festival/teams/[team] params, in the file's order. */
-export function festivalTeamSlugs(): string[] {
-  return file.teams.map((t) => t.slug);
+/** <base>/teams/[team] params, in the file's order. */
+export function festivalTeamSlugs(event: FestivalEventId = 'festival'): string[] {
+  return FILES[event].teams.map((t) => t.slug);
 }
 
 // ---------------------------------------------------------------- slots
@@ -248,7 +264,7 @@ export interface FestivalSlot {
   /** Venue wall clock: '2026-11-26T08:00:00'. */
   start: string;
   startUtc: string;
-  /** startUtc + FESTIVAL_GAME_MINUTES. */
+  /** startUtc + the event's scheduleGameMinutes (FESTIVAL_GAME_MINUTES by default). */
   endUtc: string;
   games: number;
 }
@@ -275,13 +291,16 @@ export function festivalResultsStamp(file: Pick<FestivalFile, 'games' | 'divisio
 }
 
 /** The distinct start times, in order, each with when its games end and how many there are. */
-export function festivalSlots(festival: { games: readonly Pick<FestivalGame, 'start' | 'startUtc'>[] }): FestivalSlot[] {
+export function festivalSlots(
+  festival: { games: readonly Pick<FestivalGame, 'start' | 'startUtc'>[] },
+  gameMinutes: number = FESTIVAL_GAME_MINUTES,
+): FestivalSlot[] {
   const slots = new Map<string, FestivalSlot>();
   for (const g of festival.games) {
     const slot = slots.get(g.startUtc);
     if (slot) slot.games += 1;
     else {
-      const endUtc = new Date(Date.parse(g.startUtc) + FESTIVAL_GAME_MINUTES * 60_000).toISOString().replace('.000Z', 'Z');
+      const endUtc = new Date(Date.parse(g.startUtc) + gameMinutes * 60_000).toISOString().replace('.000Z', 'Z');
       slots.set(g.startUtc, { start: g.start, startUtc: g.startUtc, endUtc, games: 1 });
     }
   }

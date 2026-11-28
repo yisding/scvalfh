@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 
 import { UNAVAILABLE, readStored } from '../prefs/local-store';
-import { FEST_FOLLOW_KEY, parseFollows } from './follow-script';
+import { FOLLOW_CONFIG, parseFollows, type FollowEventId } from './follow-script';
 import { useFestivalFollows, writeFollows } from './use-festival-follows';
 
 /**
@@ -12,16 +12,16 @@ import { useFestivalFollows, writeFollows } from './use-festival-follows';
  * the festival layout, which passes the slugs: the head script cannot carry them (it runs on every page of the
  * site). Renders nothing.
  */
-export function FestivalFollowSync({ knownSlugs }: { knownSlugs: readonly string[] }) {
-  const { follows, ready, available } = useFestivalFollows();
+export function FestivalFollowSync({ knownSlugs, event = 'festival' }: { knownSlugs: readonly string[]; event?: FollowEventId }) {
+  const { follows, ready, available } = useFestivalFollows(event);
   const stale = ready && available && follows.some((s) => !knownSlugs.includes(s));
   // Writing to localStorage is the external-system sync an effect is for; no React state is set here.
   useEffect(() => {
     if (!stale) return;
-    const stored = readStored(FEST_FOLLOW_KEY);
+    const stored = readStored(FOLLOW_CONFIG[event].key);
     if (stored === UNAVAILABLE) return;
-    writeFollows(parseFollows(stored).filter((s) => knownSlugs.includes(s)));
-  }, [stale, knownSlugs]);
+    writeFollows(parseFollows(stored).filter((s) => knownSlugs.includes(s)), event);
+  }, [stale, knownSlugs, event]);
   return null;
 }
 

@@ -3,7 +3,7 @@
 import { useCallback } from 'react';
 
 import { UNAVAILABLE, notifyStore, readStored, useIsHydrated, useStoredValue, writeStored } from '../prefs/local-store';
-import { FEST_FOLLOW_ATTR, FEST_FOLLOW_KEY, FEST_FOLLOW_MAX, FEST_FOLLOW_RESTAMP, parseFollows } from './follow-script';
+import { FEST_FOLLOW_MAX, FOLLOW_CONFIG, parseFollows, type FollowEventId } from './follow-script';
 
 /**
  * The followed festival teams (DESIGN §35), the client half: read through the site's one storage layer
@@ -24,44 +24,47 @@ export interface FestivalFollows {
   set: (slugs: readonly string[], on: boolean) => boolean;
 }
 
-function stamp(list: readonly string[]): void {
+function stamp(list: readonly string[], event: FollowEventId): void {
+  const { attr, restamp: restampName } = FOLLOW_CONFIG[event];
   try {
-    const restamp = (window as unknown as Record<string, unknown>)[FEST_FOLLOW_RESTAMP];
+    const restamp = (window as unknown as Record<string, unknown>)[restampName];
     if (typeof restamp === 'function') {
       (restamp as () => void)();
       return;
     }
     const html = document.documentElement;
-    if (list.length > 0) html.setAttribute(FEST_FOLLOW_ATTR, list.join(' '));
-    else html.removeAttribute(FEST_FOLLOW_ATTR);
+    if (list.length > 0) html.setAttribute(attr, list.join(' '));
+    else html.removeAttribute(attr);
   } catch {
     /* no DOM */
   }
 }
 
 /** Write the list (the work behind `set`, and the stale-slug cleanup): storage, then `<html>`, then subscribers. */
-export function writeFollows(list: readonly string[]): boolean {
-  if (!writeStored(FEST_FOLLOW_KEY, list.length > 0 ? list.join(' ') : null)) return false;
-  stamp(list);
+export function writeFollows(list: readonly string[], event: FollowEventId = 'festival'): boolean {
+  if (!writeStored(FOLLOW_CONFIG[event].key, list.length > 0 ? list.join(' ') : null)) return false;
+  stamp(list, event);
   // writeStored notified before the stamp; notify again so subscribers read the new attribute.
   notifyStore();
   return true;
 }
 
-export function useFestivalFollows(): FestivalFollows {
+/** The followed teams of one event (the festival's by default; each event keeps its own list, follow-script.ts). */
+export function useFestivalFollows(event: FollowEventId = 'festival'): FestivalFollows {
   const ready = useIsHydrated();
-  const raw = useStoredValue(FEST_FOLLOW_KEY);
+  const key = FOLLOW_CONFIG[event].key;
+  const raw = useStoredValue(key);
   const available = raw !== UNAVAILABLE;
   const follows = available ? parseFollows(raw) : [];
 
   const set = useCallback((slugs: readonly string[], on: boolean) => {
-    const stored = readStored(FEST_FOLLOW_KEY);
+    const stored = readStored(key);
     if (stored === UNAVAILABLE) return false;
     const current = parseFollows(stored);
     const next = on ? [...current, ...slugs.filter((s) => !current.includes(s))] : current.filter((s) => !slugs.includes(s));
     if (next.length > FEST_FOLLOW_MAX) return false;
-    return writeFollows(next);
-  }, []);
+    return writeFollows(next, event);
+  }, [key, event]);
 
   return { follows, ready, available, full: follows.length >= FEST_FOLLOW_MAX, set };
 }

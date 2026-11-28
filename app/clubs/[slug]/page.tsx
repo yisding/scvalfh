@@ -13,7 +13,7 @@ import ExternalLink from '../../../components/ui/ExternalLink';
 import { plural } from '../../../components/words/plural';
 import RecruitingTabs from '../../../components/recruiting/RecruitingTabs';
 import SectionHeader from '../../../components/ui/SectionHeader';
-import { festivalClubs } from '../../../lib/festival/festival';
+import { FESTIVAL_EVENTS, festivalClubs } from '../../../lib/festival/festival';
 import { clubDisplayName, getClub, getClubAffiliations, getClubJvAffiliations, getClubSlugs } from '../../../lib/players/clubs';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
 import { getClubInstagram, instagramUrl } from '../../../lib/social/instagram';
@@ -96,6 +96,20 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
         .filter((c) => c.siteClub === slug)
         .sort((a, b) => Number(b.california) - Number(a.california))
     : [];
+  // The same for Shooting Star Thanksgiving (data/field-hockey/shootingstar-clubs.json, DESIGN §37), after them.
+  const shootingStar = HAS_FESTIVAL ? festivalClubs('shootingstar').filter((c) => c.siteClub === slug) : [];
+  const eventLinks = [
+    ...festival.map((club) => ({
+      key: `festival-${club.slug}`,
+      href: `${FESTIVAL_EVENTS.festival.base}/clubs/${club.slug}`,
+      label: festival.length > 1 ? `${club.name} at the National Hockey Festival` : 'At the National Hockey Festival',
+    })),
+    ...shootingStar.map((club) => ({
+      key: `shootingstar-${club.slug}`,
+      href: `${FESTIVAL_EVENTS.shootingstar.base}/clubs/${club.slug}`,
+      label: shootingStar.length > 1 ? `${club.name} at Shooting Star Thanksgiving` : 'At Shooting Star Thanksgiving',
+    })),
+  ];
 
   return (
     <div className="pb-section-lg">
@@ -117,7 +131,7 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
       </PageHeader>
 
       <p className="mt-4 mb-0 max-w-prose text-body text-ink-2">{view.description}</p>
-      {view.website || instagram || festival.length > 0 ? (
+      {view.website || instagram || eventLinks.length > 0 ? (
         <ul className="sx-linkrow">
           {view.website ? (
             <li>
@@ -134,10 +148,10 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
               </ExternalLink>
             </li>
           ) : null}
-          {festival.map((club) => (
-            <li key={club.slug}>
-              <Link href={`/festival/clubs/${club.slug}`} prefetch={false} className="sx-action whitespace-normal">
-                {festival.length > 1 ? `${club.name} at the National Hockey Festival` : 'At the National Hockey Festival'}
+          {eventLinks.map((link) => (
+            <li key={link.key}>
+              <Link href={link.href} prefetch={false} className="sx-action whitespace-normal">
+                {link.label}
               </Link>
             </li>
           ))}

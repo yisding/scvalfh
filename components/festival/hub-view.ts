@@ -102,8 +102,21 @@ export function eventDates(start: string, end: string): string {
   return sm === em ? `${MONTHS[sm - 1]} ${sd}–${ed}` : `${MONTHS[sm - 1]} ${sd}–${MONTHS[em - 1]} ${ed}`;
 }
 
-/** 'Fla.' for the feed's 'FL': the site's AP state style. Only the venue's state is ever needed. */
-const AP_STATE: Record<string, string> = { FL: 'Fla.', CA: 'Calif.' };
+/** 'Fla.' for the feed's 'FL': the site's AP state style. Only the venues' states are ever needed. */
+const AP_STATE: Record<string, string> = { FL: 'Fla.', CA: 'Calif.', VA: 'Va.' };
+
+/**
+ * Where the event is played: 'Naples, Fla.'; with more than one complex their towns, one state named once
+ * ('Glen Allen and Midlothian, Va.').
+ */
+export function eventPlace(tournament: FestivalModel['file']['tournament']): string {
+  const venues = tournament.venues ?? [tournament.venue];
+  const state = (s: string) => AP_STATE[s] ?? s;
+  const states = [...new Set(venues.map((v) => v.state))];
+  const towns = [...new Set(venues.map((v) => v.city))];
+  if (states.length === 1) return `${towns.join(' and ')}, ${state(states[0]!)}`;
+  return venues.map((v) => `${v.city}, ${state(v.state)}`).join(' and ');
+}
 
 function daysBetween(a: string, b: string): number {
   return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
@@ -131,7 +144,7 @@ export function divisionRows(m: FestivalModel): DivisionRowModel[] {
     const finals = finalsOf(games);
     return {
       slug: d.slug,
-      href: divisionHref(d.slug),
+      href: divisionHref(d.slug, m.base),
       short: d.short,
       name: d.name,
       format: d.format,
@@ -163,7 +176,7 @@ function californiaClub(m: FestivalModel, club: FestivalClub, info: ReturnType<S
   return {
     slug: club.slug,
     name: club.name,
-    href: clubHref(club.slug),
+    href: clubHref(club.slug, m.base),
     region: info?.regionLabel ?? club.region,
     site: info ? { name: info.name, href: info.href } : null,
     teams: club.teamIds.map((id) => teamCard(m, id)),
@@ -184,8 +197,8 @@ export function buildHubView(m: FestivalModel = festivalModel(), site: SiteClubL
   };
   return {
     name: tournament.name,
-    place: `${tournament.venue.city}, ${AP_STATE[tournament.venue.state] ?? tournament.venue.state}`,
-    venue: tournament.venue.name,
+    place: eventPlace(tournament),
+    venue: (tournament.venues ?? [tournament.venue]).map((v) => v.name).join(' and '),
     dates: eventDates(tournament.startDate, tournament.endDate),
     status: text,
     complete,
@@ -198,7 +211,7 @@ export function buildHubView(m: FestivalModel = festivalModel(), site: SiteClubL
     latest: slotOf(latest),
     next: slotOf(next),
     divisions: divisionRows(m),
-    clubs: m.clubs.map((c) => ({ slug: c.slug, href: clubHref(c.slug), name: c.name, teams: c.teamIds.length })),
+    clubs: m.clubs.map((c) => ({ slug: c.slug, href: clubHref(c.slug, m.base), name: c.name, teams: c.teamIds.length })),
     teams: teams.length,
     games: games.length,
     finals: finalsOf(games),
@@ -224,7 +237,7 @@ export function buildChrome(m: FestivalModel = festivalModel()): FestivalChromeM
   const { tournament, fetchedAt } = m.file;
   return {
     name: tournament.name,
-    place: `${tournament.venue.city}, ${AP_STATE[tournament.venue.state] ?? tournament.venue.state}`,
+    place: eventPlace(tournament),
     dates: eventDates(tournament.startDate, tournament.endDate),
     stamp: stampWords(fetchedAt),
     fetchedAt,
@@ -232,10 +245,10 @@ export function buildChrome(m: FestivalModel = festivalModel()): FestivalChromeM
     resultsUrl: tournament.resultsUrl,
     complete: statusLine(m).complete,
     tabs: [
-      { id: 'overview', href: '/festival', label: 'Overview' },
-      { id: 'schedule', href: '/festival/schedule', label: 'Schedule' },
-      ...m.file.divisions.map((d) => ({ id: d.slug, href: divisionHref(d.slug), label: d.short })),
-      { id: 'clubs', href: '/festival/clubs', label: 'Clubs' },
+      { id: 'overview', href: m.base, label: 'Overview' },
+      { id: 'schedule', href: `${m.base}/schedule`, label: 'Schedule' },
+      ...m.file.divisions.map((d) => ({ id: d.slug, href: divisionHref(d.slug, m.base), label: d.short })),
+      { id: 'clubs', href: `${m.base}/clubs`, label: 'Clubs' },
     ],
   };
 }

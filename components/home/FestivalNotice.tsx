@@ -1,6 +1,7 @@
 import { BUILD_INSTANT } from '../layout/build-instant';
 import { SectionHeader } from '../ui/SectionHeader';
-import { getFestival, type FestivalTournament } from '../../lib/festival/festival';
+import { FESTIVAL_EVENTS, getFestival, type FestivalEventId, type FestivalTournament } from '../../lib/festival/festival';
+import { FOLLOW_CONFIG } from '../festival/follow-script';
 import { monthDay } from '../../lib/format';
 import { HAS_FESTIVAL } from '../../lib/sports/current';
 
@@ -30,7 +31,7 @@ export const NOTICE_DAYS_AFTER = 3;
 const DAY_MS = 86_400_000;
 
 /** AP state abbreviations for the venue line ("Naples, Fla."); a state not listed prints as the feed gives it. */
-const AP_STATE: Readonly<Record<string, string>> = { FL: 'Fla.' };
+const AP_STATE: Readonly<Record<string, string>> = { FL: 'Fla.', VA: 'Va.' };
 
 /**
  * Whether `instant` (ISO UTC) falls inside the notice's window: from the venue's midnight NOTICE_DAYS_BEFORE days
@@ -57,22 +58,38 @@ export function festivalDates(startDate: string, endDate: string): string {
   return start.split(' ')[0] === end.split(' ')[0] ? `${start}–${end.split(' ')[1]}` : `${start}–${end}`;
 }
 
-/** "Naples, Fla. · Nov 26–28" */
-export function festivalNoticeMeta(tournament: Pick<FestivalTournament, 'startDate' | 'endDate' | 'venue'>): string {
-  const { city, state } = tournament.venue;
-  return `${city}, ${AP_STATE[state] ?? state} · ${festivalDates(tournament.startDate, tournament.endDate)}`;
+/**
+ * "Naples, Fla. · Nov 26–28"; with more than one complex their towns, one state named once ("Glen Allen and
+ * Midlothian, Va. · Nov 27–29").
+ */
+export function festivalNoticeMeta(tournament: Pick<FestivalTournament, 'startDate' | 'endDate' | 'venue' | 'venues'>): string {
+  const venues = tournament.venues ?? [tournament.venue];
+  const states = [...new Set(venues.map((v) => v.state))];
+  const place =
+    states.length === 1
+      ? `${[...new Set(venues.map((v) => v.city))].join(' and ')}, ${AP_STATE[states[0]!] ?? states[0]}`
+      : venues.map((v) => `${v.city}, ${AP_STATE[v.state] ?? v.state}`).join(' and ');
+  return `${place} · ${festivalDates(tournament.startDate, tournament.endDate)}`;
 }
 
-export function FestivalNotice({ now = BUILD_INSTANT }: { now?: string }) {
+/**
+ * One event's notice (the festival's by default). Shooting Star Thanksgiving's (DESIGN §37) has its own hook,
+ * `data-star-notice`, hidden under its own over-stamp, `<html data-star-over>`, and says "Results and pool tables":
+ * it has no finals. The festival's keeps the first-section spacing; a second notice below it takes the usual.
+ */
+export function FestivalNotice({ now = BUILD_INSTANT, event = 'festival' }: { now?: string; event?: FestivalEventId }) {
   if (!HAS_FESTIVAL) return null;
-  const { tournament } = getFestival();
+  const { tournament, games } = getFestival(event);
   if (!festivalNoticeShown(now, tournament)) return null;
+  const info = FESTIVAL_EVENTS[event];
+  const hook = { [FOLLOW_CONFIG[event].noticeAttr]: '' };
+  const finals = games.some((g) => g.kind === 'placement');
   return (
-    <section className="sx-section" data-first="" data-festival-notice="">
+    <section className="sx-section" data-first={event === 'festival' ? '' : undefined} {...hook}>
       <SectionHeader
-        kicker="National Hockey Festival"
+        kicker={info.title}
         meta={festivalNoticeMeta(tournament)}
-        action={{ href: '/festival', label: 'Results and brackets' }}
+        action={{ href: info.base, label: finals ? 'Results and brackets' : 'Results and pool tables' }}
       />
     </section>
   );

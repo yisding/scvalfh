@@ -16,10 +16,18 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { localDateKey } from '../lib/format';
-import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs, getFestival, type FestivalSlot } from '../lib/festival/festival';
+import {
+  FESTIVAL_EVENTS,
+  festivalClubSlugs,
+  festivalDivisionSlugs,
+  festivalTeamSlugs,
+  getFestival,
+  type FestivalEventId,
+  type FestivalSlot,
+} from '../lib/festival/festival';
 import { festivalCrons } from '../lib/festival/festival-crons';
 import { withFixtureGames } from '../lib/results/fixture-games';
-import { FESTIVAL_TOURNAMENT_ID, lastUpdatedUrl } from '../lib/sources/tourneymachine';
+import { lastUpdatedUrl } from '../lib/sources/tourneymachine';
 
 import { getClubSlugs } from '../lib/players/clubs';
 import { getJvGameSlugs } from '../lib/jv/jv';
@@ -39,14 +47,18 @@ const updateVolleyball = read('update-data-volleyball.yml');
 const updateValSoccer = read('update-data-val-soccer.yml');
 /** The National Hockey Festival's results (field hockey's build, data/field-hockey/festival.json), Nov 26-28 2026. */
 const updateFestival = read('update-data-festival.yml');
+/** Shooting Star Thanksgiving's results (field hockey's build, data/field-hockey/shootingstar.json), Nov 27-29 2026. */
+const updateShootingStar = read('update-data-shootingstar.yml');
 const deploy = read('deploy-cloudflare.yml');
-const updates = [update, updateSoccer, updateBasketball, updateVolleyball, updateValSoccer, updateFestival];
+const updates = [update, updateSoccer, updateBasketball, updateVolleyball, updateValSoccer, updateFestival, updateShootingStar];
 
 /**
  * The festival's game slots as TourneyMachine first published them (festivalSlots of data/field-hockey/festival.json on
  * 2026-11-26), frozen: the workflow's crons are held to the derivation over these, never over the live file.
  */
 const FROZEN_SLOTS: FestivalSlot[] = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'festival', 'slots-2026.json'), 'utf8'));
+/** Shooting Star's slots as first published (2026-11-28), frozen the same way. */
+const FROZEN_STAR_SLOTS: FestivalSlot[] = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'shootingstar', 'slots-2026.json'), 'utf8'));
 
 /** The player registry's files (scripts/refresh-player-registry.sh --files), which a refresh stages as `$registry`. */
 const registryFiles = execFileSync('bash', ['scripts/refresh-player-registry.sh', '--files'], { encoding: 'utf8' }).trim().split(/\s+/);
@@ -97,6 +109,7 @@ describe('the update-data commit and the deploy gate', () => {
       'data/field-hockey/jv.json',
       'data/field-hockey/player-index.json',
       'data/field-hockey/player-stats.json',
+      'data/field-hockey/shootingstar.json',
       'data/field-hockey/snapshot.json',
       'data/field-hockey/snapshot.meta.json',
       'data/players.json',
@@ -450,11 +463,13 @@ describe('the soccer refresh', () => {
   });
 
   it('never runs beside the field hockey refresh: one concurrency group, never cancelled', () => {
-    // The festival refresh alone has its own group (its header says why); only it writes festival.json.
-    for (const u of updates.filter((u) => u !== updateFestival)) {
+    // The festival's and Shooting Star's refreshes alone have their own groups (their headers say why); only each
+    // writes its event's file.
+    for (const u of updates.filter((u) => u !== updateFestival && u !== updateShootingStar)) {
       expect(u).toMatch(/^concurrency:\n {2}group: update-data\n {2}cancel-in-progress: false$/m);
     }
     expect(updateFestival).toMatch(/^concurrency:\n {2}group: update-data-festival\n {2}cancel-in-progress: false$/m);
+    expect(updateShootingStar).toMatch(/^concurrency:\n {2}group: update-data-shootingstar\n {2}cancel-in-progress: false$/m);
   });
 
   it('commits and restores only data/soccer/ files, and the player registry its rosters rebuild', () => {
@@ -763,9 +778,67 @@ describe('the field hockey refresh stops at the season window, before it install
  * run their own shell here, with a `date`, `curl`, `gh` and `pnpm` that print what a case needs (jq is the runner's
  * own).
  */
-describe('the festival refresh', () => {
+interface RefreshSuite {
+  label: string;
+  event: FestivalEventId;
+  yml: string;
+  frozen: FestivalSlot[];
+  slots: number;
+  gateStep: string;
+  fetchStep: string;
+  fetchArgs: string;
+  file: string;
+  commit: string;
+  cronsCmd: string;
+  warnName: string;
+  testFiles: string[];
+  /** Days inside, and the first days outside, the window. */
+  inside: string[];
+  outside: string[];
+}
+
+const REFRESH_SUITES: RefreshSuite[] = [
+  {
+    label: 'the festival refresh',
+    event: 'festival',
+    yml: updateFestival,
+    frozen: FROZEN_SLOTS,
+    slots: 27,
+    gateStep: 'Festival window',
+    fetchStep: 'Fetch the festival',
+    fetchArgs: 'args=()',
+    file: 'data/field-hockey/festival.json',
+    commit: 'git commit -m "data: refresh festival ${DAY} · ${SUMMARY}"',
+    cronsCmd: 'pnpm -s festival-crons |',
+    warnName: "the festival's",
+    testFiles: ['tests/festival-file.test.ts', 'tests/tourneymachine.test.ts', 'tests/festival-clubs.test.ts'],
+    inside: ['2026-11-26', '2026-11-28'],
+    outside: ['2026-11-25', '2026-11-29', '2027-11-26'],
+  },
+  {
+    label: 'the Shooting Star refresh',
+    event: 'shootingstar',
+    yml: updateShootingStar,
+    frozen: FROZEN_STAR_SLOTS,
+    slots: 30,
+    gateStep: 'Tournament window',
+    fetchStep: 'Fetch the tournament',
+    fetchArgs: 'args=(--event shootingstar)',
+    file: 'data/field-hockey/shootingstar.json',
+    commit: 'git commit -m "data: refresh shootingstar ${DAY} · ${SUMMARY}"',
+    cronsCmd: 'pnpm -s festival-crons --event shootingstar |',
+    warnName: "Shooting Star's",
+    testFiles: ['tests/festival-file.test.ts', 'tests/tourneymachine.test.ts', 'tests/festival-clubs.test.ts', 'tests/shootingstar-file.test.ts'],
+    inside: ['2026-11-27', '2026-11-29'],
+    outside: ['2026-11-26', '2026-11-30', '2027-11-27'],
+  },
+];
+
+describe.each(REFRESH_SUITES)('$label', (suite) => {
+  const updateFestival = suite.yml;
+  const FROZEN_SLOTS = suite.frozen;
   const windowJob = updateFestival.slice(updateFestival.indexOf('\n  window:\n'), updateFestival.indexOf('\n  refresh:\n'));
-  const gate = stepBody(updateFestival, 'Festival window');
+  const gate = stepBody(updateFestival, suite.gateStep);
   const check = stepBody(updateFestival, 'Upstream change check');
 
   /** Fake commands in a scratch PATH directory: name → the script's body. */
@@ -826,7 +899,7 @@ describe('the festival refresh', () => {
         GH_FAIL: opts.committed === null ? '1' : '',
         GH_BODY: opts.committed ?? '',
         FORCE: opts.force ?? '',
-        LAST_UPDATED_URL: lastUpdatedUrl(FESTIVAL_TOURNAMENT_ID),
+        LAST_UPDATED_URL: lastUpdatedUrl(FESTIVAL_EVENTS[suite.event].tournamentId),
         GITHUB_SERVER_URL: 'https://github.com',
         GITHUB_REPOSITORY: 'owner/repo',
         GITHUB_REF_NAME: 'main',
@@ -847,8 +920,8 @@ describe('the festival refresh', () => {
   });
 
   it('keeps the frozen slots a slot list of the festival’s three days', () => {
-    expect(FROZEN_SLOTS.length).toBe(27);
-    const { startDate, endDate } = getFestival().tournament;
+    expect(FROZEN_SLOTS.length).toBe(suite.slots);
+    const { startDate, endDate } = getFestival(suite.event).tournament;
     for (const slot of FROZEN_SLOTS) {
       expect(slot.start.slice(0, 10) >= startDate && slot.start.slice(0, 10) <= endDate, slot.start).toBe(true);
       expect(Date.parse(slot.endUtc) - Date.parse(slot.startUtc)).toBe(55 * 60_000);
@@ -872,7 +945,7 @@ describe('the festival refresh', () => {
 
     it('runs after the tests and before the commit, and can never fail the job', () => {
       expect(step).toContain('continue-on-error: true');
-      expect(step).toContain('pnpm -s festival-crons');
+      expect(step).toContain(suite.cronsCmd);
       const at = (name: string) => updateFestival.indexOf(`- name: ${name}\n`);
       expect(at('Test')).toBeLessThan(at('Schedule drift check'));
       expect(at('Schedule drift check')).toBeLessThan(at('Commit the data that changed'));
@@ -887,41 +960,38 @@ describe('the festival refresh', () => {
     it('warns, with the lines to paste, when a slot moved', () => {
       const moved = [...lines.slice(0, -1), "    - cron: '40 22 28 11 *'"];
       const out = runDrift(moved);
-      expect(out).toMatch(/^::warning::the festival's slots moved: paste these under schedule:/m);
+      expect(out).toContain(`::warning::${suite.warnName} slots moved: paste these under schedule:`);
       expect(out).toContain("- cron: '40 22 28 11 *'");
     });
 
     it('warns, and still succeeds, when the lines cannot be derived', () => {
-      expect(runDrift(null)).toContain("::warning::could not derive the festival's cron lines");
+      expect(runDrift(null)).toContain(`::warning::could not derive ${suite.warnName} cron lines`);
     });
   });
 
   it('carries the festival’s own dates, by the Eastern day', () => {
-    const { startDate, endDate } = getFestival().tournament;
+    const { startDate, endDate } = getFestival(suite.event).tournament;
     expect(gate).toContain(`FEST_START: '${startDate}'`);
     expect(gate).toContain(`FEST_END: '${endDate}'`);
     expect(gate).toContain('TZ=America/New_York date +%F');
   });
 
   it('runs on the festival’s three days and not the day before or after, unless forced', () => {
-    expect(runGate('2026-11-25')).toBe('in_window=false');
-    expect(runGate('2026-11-26')).toBe('in_window=true');
-    expect(runGate('2026-11-28')).toBe('in_window=true');
-    expect(runGate('2026-11-29')).toBe('in_window=false');
-    expect(runGate('2027-11-26')).toBe('in_window=false');
+    for (const day of suite.inside) expect(runGate(day), day).toBe('in_window=true');
+    for (const day of suite.outside) expect(runGate(day), day).toBe('in_window=false');
     expect(runGate('2026-12-05', '1')).toBe('in_window=true');
     expect(gate).toContain("FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '' }}");
     expect(gate.slice(gate.indexOf('run: |'))).not.toContain('inputs.');
   });
 
   it('reads TourneyMachine’s version stamp from the endpoint the fetch script reads, with a descriptive User-Agent', () => {
-    expect(check).toContain(`LAST_UPDATED_URL: ${lastUpdatedUrl(FESTIVAL_TOURNAMENT_ID)}\n`);
+    expect(check).toContain(`LAST_UPDATED_URL: ${lastUpdatedUrl(FESTIVAL_EVENTS[suite.event].tournamentId)}\n`);
     const r = runCheck({ upstream: STAMP_BODY, committed: JSON.stringify({ sourceVersion: STAMP }) });
     const curl = r.calls.find((c) => c.startsWith('curl '));
-    expect(curl).toContain(lastUpdatedUrl(FESTIVAL_TOURNAMENT_ID));
+    expect(curl).toContain(lastUpdatedUrl(FESTIVAL_EVENTS[suite.event].tournamentId));
     expect(curl).toMatch(/-A scvalfh\/1\.0 \(.*unofficial fan site; \+https:\/\/github\.com\/owner\/repo;/);
     const gh = r.calls.find((c) => c.startsWith('gh '));
-    expect(gh).toContain('repos/owner/repo/contents/data/field-hockey/festival.json?ref=main');
+    expect(gh).toContain(`repos/owner/repo/contents/${suite.file}?ref=main`);
     expect(check).toContain('GH_TOKEN: ${{ github.token }}');
   });
 
@@ -967,7 +1037,8 @@ describe('the festival refresh', () => {
   });
 
   it('fetches with the manual force passed through env, never interpolated', () => {
-    const step = stepBody(updateFestival, 'Fetch the festival');
+    const step = stepBody(updateFestival, suite.fetchStep);
+    expect(step).toContain(suite.fetchArgs);
     expect(step).toContain('pnpm fetch-festival "${args[@]}"');
     expect(step).toContain('[ -n "$FORCE" ] && args+=(--force)');
     expect(step.slice(step.indexOf('run: |'))).not.toContain('inputs.');
@@ -975,16 +1046,16 @@ describe('the festival refresh', () => {
 
   it('tests the festival data files it just wrote, with test files that exist', () => {
     const files = [...stepBody(updateFestival, 'Test').matchAll(/tests\/[\w.-]+\.test\.ts/g)].map((m) => m[0]);
-    expect(files).toEqual(['tests/festival-file.test.ts', 'tests/tourneymachine.test.ts', 'tests/festival-clubs.test.ts']);
+    expect(files).toEqual(suite.testFiles);
     for (const f of files) expect(existsSync(path.join(REPO, f)), f).toBe(true);
   });
 
-  it('commits and reads only data/field-hockey/festival.json, as the gate expects', () => {
+  it('commits and reads only its event’s file, as the gate expects', () => {
     const paths = [...updateFestival.matchAll(/\bdata\/[\w./-]+\.json/g)].map((m) => m[0]);
     expect(paths.length).toBeGreaterThan(0);
-    for (const p of paths) expect(p, p).toBe('data/field-hockey/festival.json');
+    for (const p of paths) expect(p, p).toBe(suite.file);
     const commit = stepBody(updateFestival, 'Commit the data that changed');
-    expect(commit).toContain('git commit -m "data: refresh festival ${DAY} · ${SUMMARY}"');
+    expect(commit).toContain(suite.commit);
     expect(commit).toContain('process.stdout.write(`${finals} of ${f.games.length} games final`)');
   });
 

@@ -5460,3 +5460,79 @@ draws it only when there is a commitment and `/clubs` only when there is a club 
 otherwise). A one-region build draws nothing (`SINGLE_REGION`). The footer and the More sheet keep
 their text button. This supersedes §33's "the footer and the More sheet carry it" for these four pages;
 everything else in §1-§35 still stands.
+
+## 37. Shooting Star Thanksgiving amendment (2026-11-28)
+
+Owner ask, 2026-11-28: "Create a site for the Shooting Star field hockey tournament under ncfh.net/shootingstar. Do
+the same things we did for the Festival tournament." Performance Sport Events' Shooting Star Thanksgiving 2026 is
+played Nov 27–29 at two sites 20 to 30 minutes apart, Glover Park (Glen Allen, Va.) and River City Sportsplex
+(Midlothian, Va.): 296 teams in six divisions, 730 games on 26 fields, results on TourneyMachine. It was on its
+second day when this was built. §35 holds for it whole, with one family of pages under `/shootingstar`, except where
+this section says otherwise.
+
+### 37.1 One code path, two events
+
+- **The events.** `lib/festival/events.ts` lists each event's facts: URL base, titles, TourneyMachine id, the
+  organizer's page, data file names, refresh workflow and commit prefix, the game length it states (the festival's
+  55 minutes; Shooting Star's none) and the one the refresh schedule assumes (55 for both), and the feed's quirks
+  (`skipDivisions`, `crossoverGames`, `defaultFormat`, `siteNames`). Every loader getter, view builder and page takes
+  the event (`festival` by default, so every §35 call is unchanged).
+- **The pages.** The six page bodies live in `components/festival/pages/` and take the event; `app/festival/**` and
+  `app/shootingstar/**` are thin route files around them, and both layouts render
+  `components/festival/pages/EventLayout.tsx`. A §35 page's markup and copy are unchanged; Shooting Star's differ only
+  where its data or its sources do (§37.3).
+- **The data.** `data/field-hockey/shootingstar.json` (the same schema, `lib/festival/festival-schema.ts`, with three
+  optional additions: a field's `site`, the tournament's `venues` and the `crossover` game kind) and
+  `data/field-hockey/shootingstar-clubs.json` (the clubs schema unchanged). docs/DATA-SOURCES.md §1.16a.
+
+### 37.2 Routes and surfacing
+
+The same six routes as §35.3 under `/shootingstar` (`/shootingstar`, `/shootingstar/schedule`, `/shootingstar/clubs`,
+`/shootingstar/clubs/[club]`, `/shootingstar/teams/[team]`, `/shootingstar/[division]`; divisions `u12`, `u14-coed`,
+`u14-7v7`, `u14-11v11`, `u16`, `u19`), prerendered, on the root OG card, in the sitemap, gated on `HAS_FESTIVAL`,
+and in the same registries (prerender expectations, smoke, axe, budgets). A "Shooting Star" row after "Festival" in
+the More sheet (its tab lit on these pages), a home section head ("Shooting Star Thanksgiving", "Glen Allen and
+Midlothian, Va. · Nov 27–29", "Results and pool tables") in the same window rule as §35.3, below the festival's,
+with its own over-stamp (`<html data-star-over>`, hiding `[data-star-notice]`). A site club whose slug a Shooting
+Star club names would link both ways ("At Shooting Star Thanksgiving"); none does today. The phone chrome rule of
+§35.3 holds.
+
+### 37.3 What the pages say differently
+
+- **No finals.** TourneyMachine lists no placement game, so no Finals section, placement path or "Saturday final"
+  line is drawn, and the metadata says "pool tables", not "finals". A division with no finals says "No finals: every
+  game is a pool game, and the pool tables are TourneyMachine's": no pool champion is named, since no source says how
+  the event decides one.
+- **Crossover games.** A pool-stage game between two pools of a division is a row like any other, its note "Pool H v
+  Pool L" where a pool game's is its pool, and on a team's list "Crossover, Pool H v Pool L: not in the pool table".
+  It is in neither table (as TourneyMachine counts it) and never settles a place; the division's note counts them.
+- **Two sites.** A field prints with its site, "Glover Park Field 22" and "River City Field 3", in every row, card
+  and "Next" line; the place line names both towns.
+- **Rules stated only where sourced.** Points 3/1/0 (read off the feed itself). No game length, tiebreak order or
+  shoot-out is stated; a tie on every figure the feed carries is still shown shared ("=1"), the §35.5 rule, since the
+  feed carries nothing that separates such teams. "About these results" says so, and that the refresh is six checks
+  an hour.
+- **No California teams** are at the event, so the hub has no California section and the club index no California
+  groups; the code is the §35 code and draws them as soon as a curated club is flagged.
+
+### 37.4 Following and freshness
+
+Shooting Star keeps its own follow list: storage key `scvalfh.shootingStarTeams`, `<html data-star-follow>`, restamp
+global `__sxStar` (components/festival/follow-script.ts `FOLLOW_CONFIG`), stamped by the same root head script after
+the festival's. Separate because both events have `u16-…` slugs and each event's stale-slug cleanup would otherwise
+drop the other's follows. It is the sixth stored thing (§10.12), field hockey's alone. The freshness poll asks
+`/shootingstar/clubs` for Shooting Star pages.
+
+### 37.5 Refresh
+
+`.github/workflows/update-data-shootingstar.yml` is §35.6's job for this event: its own concurrency group, window
+Nov 27–29 Eastern, `pnpm fetch-festival --event shootingstar`, the festival tests plus
+`tests/shootingstar-file.test.ts`, the drift check against `pnpm festival-crons --event shootingstar`, commits
+"data: refresh shootingstar …", which deploy-cloudflare.yml accepts beside the festival's. Cron lines derived from
+the slots as first published (frozen: `tests/fixtures/shootingstar/slots-2026.json`). It fires only once on `main`.
+
+### 37.6 The copy gate
+
+The event has a club called "SOMD Eliminators". Its team and club names and slugs are proper nouns, so
+`scripts/assert-copy.ts` cuts exactly those strings (`EVENT_NAMES`, every event team or club name or slug holding
+"eliminat") before its /eliminat/i check; this site's own words are still held to it.

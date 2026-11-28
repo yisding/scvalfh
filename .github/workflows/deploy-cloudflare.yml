@@ -16,7 +16,7 @@
 # `push` workflow, so a `push` trigger here would never see a data refresh. Instead this follows
 # the workflows that put commits on main, ci (a green run on main, never a pull_request run) and
 # the refreshes, update-data, update-data-soccer, update-data-basketball, update-data-volleyball,
-# update-data-val-soccer and update-data-festival (a green run), and every run deploys main's tip as it is when the
+# update-data-val-soccer, update-data-festival and update-data-shootingstar (a green run), and every run deploys main's tip as it is when the
 # run starts.
 #
 # What may ship. The code that ships must have passed ci on main; update-data's data commits only
@@ -25,10 +25,11 @@
 # commits (by the bot, one parent, "data: refresh snapshot ...", "data: refresh player stats ...",
 # "data: refresh JV games ...", update-data-soccer.yml's "data: refresh soccer ...",
 # update-data-basketball.yml's "data: refresh basketball ...", update-data-volleyball.yml's "data: refresh volleyball ...",
-# update-data-val-soccer.yml's "data: refresh val-soccer ..." or update-data-festival.yml's "data: refresh festival ...") to the newest
+# update-data-val-soccer.yml's "data: refresh val-soccer ...", update-data-festival.yml's "data: refresh festival ..." or
+# update-data-shootingstar.yml's "data: refresh shootingstar ...") to the newest
 # other commit, the one whose code ships, requires a successful ci run on main for exactly that commit,
-# and requires that nothing but those data files (the four of data/field-hockey/ and its festival.json, the National Hockey
-# Festival's results; the same four plus the two roster
+# and requires that nothing but those data files (the four of data/field-hockey/ and its festival.json and
+# shootingstar.json, the National Hockey Festival's and Shooting Star Thanksgiving's results; the same four plus the two roster
 # files of data/soccer/, data/basketball/ and data/volleyball/, and the player registry a roster refresh rebuilds:
 # data/players.json, which no site reads, and each sport's player-index.json, which the pages find a row's person by;
 # never a hand-curated file filed by person) changed above it. A soccer or basketball data commit changes at most this Worker's
@@ -74,7 +75,7 @@ name: deploy-cloudflare
 
 on:
   workflow_run:
-    workflows: [ci, update-data, update-data-soccer, update-data-basketball, update-data-volleyball, update-data-val-soccer, update-data-festival]
+    workflows: [ci, update-data, update-data-soccer, update-data-basketball, update-data-volleyball, update-data-val-soccer, update-data-festival, update-data-shootingstar]
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -226,7 +227,7 @@ jobs:
           fi
           # base: the newest commit at or below main's tip that is not an update-data data commit
           # (update-data.yml and the update-data-*.yml refreshes' "Commit the data that changed": by the bot, one
-          # parent, one of those eight message prefixes). Its code is the code that ships; the data commits above it only replace
+          # parent, one of those nine message prefixes). Its code is the code that ships; the data commits above it only replace
           # the data, which update-data ran the suite on before it pushed (ci never runs on them:
           # they are pushed with GITHUB_TOKEN). tests/workflows.test.ts holds the messages and the
           # file list below to what update-data.yml commits.
@@ -241,16 +242,17 @@ jobs:
                   or (.commit.message | startswith("data: refresh basketball"))
                   or (.commit.message | startswith("data: refresh volleyball"))
                   or (.commit.message | startswith("data: refresh val-soccer"))
-                  or (.commit.message | startswith("data: refresh festival")))
+                  or (.commit.message | startswith("data: refresh festival"))
+                  or (.commit.message | startswith("data: refresh shootingstar")))
                 and (.parents | length) == 1) | not) | .sha) // ""')
             [ -z "$base" ] || break
           done
           [ -n "$base" ] || refuse "main ($tip) sits on more than 500 data commits; deploy by hand after checking it."
-          # Between base and the tip only the data files (field hockey's four and its festival.json; soccer's, basketball's and volleyball's six each, the roster files included, and soccer's and basketball's freshman.json; and the player registry a roster refresh rebuilds: scripts/refresh-player-registry.sh --files) may change, so the tree that ships is
+          # Between base and the tip only the data files (field hockey's four and its festival.json and shootingstar.json; soccer's, basketball's and volleyball's six each, the roster files included, and soccer's and basketball's freshman.json; and the player registry a roster refresh rebuilds: scripts/refresh-player-registry.sh --files) may change, so the tree that ships is
           # base's tree with newer data.
           others=$(gh api "repos/$GITHUB_REPOSITORY/compare/$base...$tip" --jq '
             if .status == "identical" or .status == "ahead"
-            then [.files[]?.filename] - ["data/field-hockey/snapshot.json", "data/field-hockey/snapshot.meta.json", "data/field-hockey/claims.json", "data/field-hockey/player-stats.json", "data/field-hockey/jv.json", "data/field-hockey/festival.json", "data/soccer/snapshot.json", "data/soccer/snapshot.meta.json", "data/soccer/claims.json", "data/soccer/player-stats.json", "data/soccer/jv.json", "data/soccer/freshman.json", "data/soccer/rosters.json", "data/soccer/jv-rosters.json", "data/basketball/snapshot.json", "data/basketball/snapshot.meta.json", "data/basketball/claims.json", "data/basketball/player-stats.json", "data/basketball/jv.json", "data/basketball/freshman.json", "data/basketball/rosters.json", "data/basketball/jv-rosters.json", "data/volleyball/snapshot.json", "data/volleyball/snapshot.meta.json", "data/volleyball/claims.json", "data/volleyball/player-stats.json", "data/volleyball/jv.json", "data/volleyball/rosters.json", "data/volleyball/jv-rosters.json", "data/val-soccer/snapshot.json", "data/val-soccer/snapshot.meta.json", "data/val-soccer/claims.json", "data/val-soccer/jv.json", "data/players.json", "data/field-hockey/player-index.json", "data/soccer/player-index.json", "data/basketball/player-index.json", "data/volleyball/player-index.json", "data/val-soccer/player-index.json"] | join(" ")
+            then [.files[]?.filename] - ["data/field-hockey/snapshot.json", "data/field-hockey/snapshot.meta.json", "data/field-hockey/claims.json", "data/field-hockey/player-stats.json", "data/field-hockey/jv.json", "data/field-hockey/festival.json", "data/field-hockey/shootingstar.json", "data/soccer/snapshot.json", "data/soccer/snapshot.meta.json", "data/soccer/claims.json", "data/soccer/player-stats.json", "data/soccer/jv.json", "data/soccer/freshman.json", "data/soccer/rosters.json", "data/soccer/jv-rosters.json", "data/basketball/snapshot.json", "data/basketball/snapshot.meta.json", "data/basketball/claims.json", "data/basketball/player-stats.json", "data/basketball/jv.json", "data/basketball/freshman.json", "data/basketball/rosters.json", "data/basketball/jv-rosters.json", "data/volleyball/snapshot.json", "data/volleyball/snapshot.meta.json", "data/volleyball/claims.json", "data/volleyball/player-stats.json", "data/volleyball/jv.json", "data/volleyball/rosters.json", "data/volleyball/jv-rosters.json", "data/val-soccer/snapshot.json", "data/val-soccer/snapshot.meta.json", "data/val-soccer/claims.json", "data/val-soccer/jv.json", "data/players.json", "data/field-hockey/player-index.json", "data/soccer/player-index.json", "data/basketball/player-index.json", "data/volleyball/player-index.json", "data/val-soccer/player-index.json"] | join(" ")
             else "(main is \(.status), not ahead)" end' 2>/dev/null || echo '(the compare failed)')
           [ -z "$others" ] || refuse "main ($tip) changes more than the data above $base: $others"
           # And base must have passed ci on main: a successful ci run for that exact commit, other

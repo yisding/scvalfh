@@ -90,7 +90,9 @@ describe('the head script', () => {
     expect(css).toContain(`html[${FEST_OVER_ATTR}] [data-festival-notice] { display: none; }`);
     const layout = readFileSync(path.join(REPO, 'app', 'layout.tsx'), 'utf8');
     expect(layout).toContain('{HAS_FESTIVAL ? <script dangerouslySetInnerHTML={{ __html: FEST_HEAD_SCRIPT }} /> : null}');
-    expect(layout).toContain('const FEST_HEAD_SCRIPT = HAS_FESTIVAL ? festivalHeadScript(festivalNoticeCloses(getFestival().tournament)) : \'\';');
+    expect(layout).toContain('const FEST_HEAD_SCRIPT = HAS_FESTIVAL\n  ? festivalHeadScript(festivalNoticeCloses(getFestival().tournament), [');
+    expect(layout).toContain("{ event: 'shootingstar', closesMs: festivalNoticeCloses(getFestival('shootingstar').tournament) },");
+    expect(css).toContain('html[data-star-over] [data-star-notice] { display: none; }');
   });
 
   it('stamps the stored slugs on <html>, cleaned the way the client parses them', () => {

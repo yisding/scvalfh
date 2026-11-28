@@ -1,4 +1,3 @@
-import { FESTIVAL_GAME_MINUTES } from '../../lib/festival/festival';
 import { listWords, plural } from '../../lib/format';
 import {
   bracketColumns,
@@ -58,7 +57,8 @@ export function buildDivisionView(slug: string, m: FestivalModel = festivalModel
     short: division.short,
     format: division.format,
     facts: [
-      `${division.format} · ${FESTIVAL_GAME_MINUTES}-minute games`,
+      // The game length only where the organizer states one (lib/festival/events.ts statedGameMinutes).
+      m.event.statedGameMinutes ? `${division.format} · ${m.event.statedGameMinutes}-minute games` : division.format,
       plural(teams, 'team'),
       plural(division.pools.length, 'pool'),
       // TourneyMachine schedules no placement games for a division whose pools of six give every team its five
@@ -72,13 +72,25 @@ export function buildDivisionView(slug: string, m: FestivalModel = festivalModel
     pools: division.pools.map((p) => poolTable(m, p.id)),
     bracket: columns.length > 0 ? columns : null,
     finalsSummary: columns.length > 0 ? finalsSummary(columns, division.pools.map((p) => p.name)) : null,
-    poolsOnlyNote:
-      columns.length > 0
-        ? null
-        : `No finals in this division: ${division.pools.length === 1 ? 'the pool’s table winner is its champion' : 'each pool’s table winner is its champion'}.`,
+    poolsOnlyNote: columns.length > 0 ? null : poolsOnlyNote(m, division.pools.length, games),
     bracketUrl: division.bracketUrl,
     days: byDayAndSlot(games, (g) => gameRow(m, g)),
   };
+}
+
+/**
+ * A division with no placement games, in words. The festival's: its table winners are pool champions (USA Field
+ * Hockey's Pool Champion medals, DESIGN §35.1). Shooting Star's: every game is a pool game, and no source says how
+ * its pools are decided beyond the table, so nothing more is claimed (DESIGN §37). Crossover games, where a division
+ * has them, are said to count in neither table.
+ */
+function poolsOnlyNote(m: FestivalModel, pools: number, games: readonly { kind: string }[]): string {
+  const crossovers = games.filter((g) => g.kind === 'crossover').length;
+  const cross = crossovers > 0 ? ` ${crossovers === 1 ? 'Its one crossover game, between two pools,' : `Its ${crossovers} crossover games, between two pools,`} ${crossovers === 1 ? 'counts' : 'count'} in neither table.` : '';
+  if (m.event.id === 'festival') {
+    return `No finals in this division: ${pools === 1 ? 'the pool’s table winner is its champion' : 'each pool’s table winner is its champion'}.${cross}`;
+  }
+  return `No finals: every game is a pool game, and ${pools === 1 ? 'the pool table is' : 'the pool tables are'} TourneyMachine’s.${cross}`;
 }
 
 /**

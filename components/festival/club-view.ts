@@ -97,7 +97,7 @@ export function buildClubView(slug: string, m: FestivalModel = festivalModel(), 
     ? m.clubs
         .filter((c) => c.slug !== slug && c.siteClub === club.siteClub)
         .sort((a, b) => Number(b.california) - Number(a.california))
-        .map((c) => ({ slug: c.slug, name: c.name, href: clubHref(c.slug), divisions: listWords(divisionsOf(c.teamIds)) }))
+        .map((c) => ({ slug: c.slug, name: c.name, href: clubHref(c.slug, m.base), divisions: listWords(divisionsOf(c.teamIds)) }))
     : [];
   // A game between two of the club's teams appears once, read from the side TourneyMachine lists first. Sides as
   // they resolve (playingTeamIds), so a placement game a final pool table settled is the club's before

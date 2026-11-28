@@ -77,7 +77,7 @@ export const MORE_LINKS: readonly MoreMenuLink[] = [
   { href: '/leaders', label: NAV_LABELS.leaders },
   { href: '/jv', label: NAV_LABELS.jv },
   { href: '/history/2025-26', label: NAV_LABELS.history },
-  ...(HAS_FESTIVAL ? [{ href: '/festival', label: 'Festival' }] : []),
+  ...(HAS_FESTIVAL ? [{ href: '/festival', label: 'Festival' }, { href: '/shootingstar', label: 'Shooting Star' }] : []),
   { href: '/about', label: NAV_LABELS.about },
   { href: DATA_CORRECTIONS_URL, label: NAV_LABELS.report, external: true },
 ];

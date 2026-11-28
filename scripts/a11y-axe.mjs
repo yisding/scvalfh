@@ -159,6 +159,10 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? [
   '/festival',
   '/festival/schedule',
   '/festival/clubs',
+  // Shooting Star Thanksgiving (DESIGN §37): the same three, under /shootingstar.
+  '/shootingstar',
+  '/shootingstar/schedule',
+  '/shootingstar/clubs',
 ];
 
 function load() {
@@ -243,6 +247,9 @@ async function sampleDynamicRoutes() {
     locs.find((p) => /^\/festival\/[^/]+$/.test(p) && p !== '/festival/schedule' && p !== '/festival/clubs'),
     first('/festival/clubs/'),
     first('/festival/teams/'),
+    locs.find((p) => /^\/shootingstar\/[^/]+$/.test(p) && p !== '/shootingstar/schedule' && p !== '/shootingstar/clubs'),
+    first('/shootingstar/clubs/'),
+    first('/shootingstar/teams/'),
   ];
   return [first('/game/'), first('/jv/game/'), first('/scores/'), first('/teams/'), backfilled, first('/clubs/'), firstEmptyClub, ...freshman, ...festival]
     .filter((p, i, all) => p && !ROUTES.includes(p) && all.indexOf(p) === i);

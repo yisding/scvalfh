@@ -3991,6 +3991,54 @@ California flag and link to a club on this site cites a page and its words (`evi
   are not linked: New Heights (not Pacific Heights), Windy City (not D-City), Lonestar "Orange" (not OC Field Hockey
   Club), Mid-Jersey Knights (not San Marcos Knights), Red Lions Hockey Club (not the Lions Hockey Club of Fremont).
 
+### 1.16a SHOOTING STAR THANKSGIVING — TourneyMachine's public feed (`data/field-hockey/shootingstar.json`, `data/field-hockey/shootingstar-clubs.json`)
+
+Performance Sport Events' (College Connection's) Shooting Star Thanksgiving 2026 (Fri Nov 27 to Sun Nov 29, Glover
+Park, Glen Allen, and River City Sportsplex, Midlothian, Va.; `/shootingstar`, DESIGN §37) posts its schedule, pool
+tables and results on TourneyMachine, tournament `h20261020204131274ce70eb3d24cd40` (found 2026-11-28 through FDL
+FHC's Shooting Star 2026 page, which links it). The same two endpoints as §1.16, read by the same script with
+`--event shootingstar` (`scripts/fetch-festival.ts`, the event's facts in `lib/festival/events.ts`); everything §1.16
+says of the version stamp, the cached copies and the content key holds. What differs, as decoded on 2026-11-28 (day
+two, 338 of 730 games final):
+
+- **Size.** About 675 KB raw (300 teams, 738 games, 48 pools, 26 fields), so the committed file is about 640 KB.
+- **Two complexes.** `IDComplexes` lists Glover Park (fields 17-26) and "Rivercity Sports Complex" (fields 1-16);
+  each facility names its `IDComplex`. Field numbers are unique across both, so the file keeps one field list and
+  gives each field a `site` ('Glover Park', 'River City': `siteNames`); the tournament keeps every complex as
+  `venues`. A one-complex file (the festival's) carries neither, so it is unchanged.
+- **A division that is not a competition.** "GK/Shooter Showcase" (four entries such as "Friday Goalie Showcase",
+  eight games with no scores) is the event's goalie and shooter session; it is left out whole, with its teams, pool
+  and games (`skipDivisions`).
+- **Divisions named without a format.** "U16 Team Division" and "U19 Team Division" name no 11v11 or 7v7; the
+  organizer's page lists "U19, U16, and U14 11v11", so they take 11v11 (`defaultFormat`). The others name theirs:
+  U12 7v7 Co-Ed, U14 7v7 Co-Ed, U14 7v7 Girls, U14 11v11. Slugs: `u12`, `u14-coed`, `u14-7v7`, `u14-11v11`, `u16`, `u19`.
+- **Crossover games.** 13 pool-stage games (`BR` false) are between teams of two pools of one division, where pools
+  of six and eight leave a team a game short (U12 Pool A v Pool F, U19 Pool H v Pool L…). TourneyMachine counts them
+  in neither pool's record (AlleyCats U19's 4–0 win over Pittsburgh Venom is in neither's `WinsPool` or
+  `ScoreForPool`; 16 teams' records differ from their games once these are counted), so the file keeps them as
+  `kind: 'crossover'` with both teams and no pool (`crossoverGames`). The festival's feed has none, and there such a
+  game still fails the refresh.
+- **No placement games.** Every game is a pool game or a crossover; nothing is fed from pool places.
+- **Points.** 3 for a win, 1 for a tie, 0 for a loss: every team's `PointsPool` is 3 × wins + ties (65 teams have a
+  tie). No source read states the event's game length, tiebreak order or how a pool is decided: Performance Sport
+  Events' site refuses automated reads, and its rules document could not be fetched. The pages state none of them.
+
+**Clubs (`data/field-hockey/shootingstar-clubs.json`), by hand on 2026-11-28.** 98 clubs, every one of the 296 teams
+matched to one (no automatic club), with the same rules and schema as `festival-clubs.json`: a hometown, website or
+description only with a quoted source, a description of at most 25 words from the club's own site. Researched in two
+halves and each quote checked against a fetched copy of its page (two Mayhem quotes from mainlinefieldhockey.com, which
+rate-limited the check, were read once). Kept empty on purpose: the profiles of clubs matched on the team name alone,
+with no page tying the team to the club (ADK, Aim, Ascend, Elite H, Falcon FHC, Hartford Havoc, Hudson Valley,
+Krossfire, Peninsula, Prestige, Seacoast, ST Storm, True Grit, Viper), and the hometowns read only from where a club
+trains (Bull City, H2O, Hammers) or a site that names two towns (Colorado Bears). Groupings that are judgement, not a
+source: "Alpha - Empower" and "Breakaway Recruit - Empower" as Empower, apart from "Alpha U16 1"; the "(PA)" Next
+Level teams as Next Level FHC of Lancaster, Pa., apart from the other Next Level teams (both play U16); "Saints Blue"
+and "Saints Gold" with "Saints"; "WCU U12 1" with WCUFHA; "STYX" apart from High Styx. No club is a California club,
+and none is a club of `data/field-hockey/clubs.json`.
+
+**Budget.** `.github/workflows/update-data-shootingstar.yml`, six checks an hour after each slot (DESIGN §37): the
+30-byte version check each time, the ~675 KB feed only when it moved.
+
 ### 1.17 CLUB ROSTERS IN THE OTHER SPORTS — kept copies (`data/{volleyball,basketball,field-hockey}/club-rosters.json`)
 
 Probed 2026-11-27, one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round (README,

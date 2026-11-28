@@ -18,8 +18,8 @@ import { TEAMS } from '../lib/teams';
  *
  * The one thing this page adds is the first-visit block, "Find your team", which the view prints at
  * the top of its main column; the scope stylesheet shows it only while no league is remembered. Above it, in field
- * hockey's build and only around the event's dates, a section head pointing to the National Hockey Festival's
- * results (components/home/FestivalNotice.tsx, DESIGN §35.8).
+ * hockey's build and only around each event's dates, a section head pointing to the National Hockey Festival's
+ * results and one to Shooting Star Thanksgiving's (components/home/FestivalNotice.tsx, DESIGN §35.8, §37).
  *
  * Imports are relative, never `@/` (README, "Local development"): tests/ui/home-view.test.ts renders
  * this page with `react-dom/server` under Vitest, which has no path alias.
@@ -45,6 +45,7 @@ export default function Home() {
         before={
           <>
             <FestivalNotice />
+            <FestivalNotice event="shootingstar" />
             <FindYourTeam index={getTeamSearchIndex()} />
           </>
         }
