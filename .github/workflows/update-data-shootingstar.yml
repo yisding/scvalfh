@@ -173,6 +173,23 @@ jobs:
       - name: Test
         run: pnpm exec vitest run tests/festival-file.test.ts tests/tourneymachine.test.ts tests/festival-clubs.test.ts tests/shootingstar-file.test.ts
 
+      # Non-blocking: what the pages' copy says of the event (no finals, 3/1/0 points, the names they print) still
+      # holds for the file just fetched (tests/ui/shootingstar-pages.test.ts, the two describes ci alone would
+      # otherwise check: a data commit runs no ci). A warning on the run, never a failure: the scores still commit,
+      # and the fix is to the copy.
+      - name: Copy check
+        continue-on-error: true
+        run: |
+          set +e -uo pipefail
+          if pnpm exec vitest run tests/ui/shootingstar-pages.test.ts -t "the event as the copy describes it|the event’s names as published" > copy-check.log 2>&1; then
+            echo "the pages' copy still holds for this read"
+          else
+            echo "::warning::the Shooting Star pages' copy no longer matches the data (finals, points or names changed): see tests/ui/shootingstar-pages.test.ts"
+            tail -40 copy-check.log
+          fi
+          rm -f copy-check.log
+          exit 0
+
       # Non-blocking: TourneyMachine moved or added a slot when the cron lines the fetched file derives differ from
       # this file's. A warning on the run, never a failure (the scores still commit); the fix is to paste the lines
       # it prints under `schedule:`. The suite checks the derivation on frozen slots only (see the header).

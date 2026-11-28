@@ -42,42 +42,26 @@ describe('data/field-hockey/shootingstar.json', () => {
     expect(festivalTeamSlugs('shootingstar')).toEqual(raw.teams.map((t) => t.slug));
   });
 
-  it('is Shooting Star Thanksgiving 2026, Nov 27–29, at Glover Park and River City, on Eastern Standard Time', () => {
+  it('is the tournament of lib/festival/events.ts, Nov 27–29, at two complexes, on Eastern Standard Time', () => {
+    // Structure only: the organizer can rename the event or a complex mid-weekend, and that must not stop the refresh
+    // (the names as the pages print them are held in tests/ui/shootingstar-pages.test.ts, which ci runs).
     const t = raw.tournament;
-    expect([t.id, t.name, t.startDate, t.endDate, t.timeZone, t.utcOffset]).toEqual([
-      EVENT.tournamentId,
-      'Shooting Star Thanksgiving 2026',
-      '2026-11-27',
-      '2026-11-29',
-      'America/New_York',
-      '-05:00',
-    ]);
-    expect(t.venues?.map((v) => [v.name, v.city, v.state])).toEqual([
-      ['Glover Park', 'Glen Allen', 'VA'],
-      ['Rivercity Sports Complex', 'Midlothian', 'VA'],
-    ]);
+    expect([t.id, t.startDate, t.endDate, t.timeZone, t.utcOffset]).toEqual([EVENT.tournamentId, '2026-11-27', '2026-11-29', 'America/New_York', '-05:00']);
+    expect(t.venues?.length).toBe(2);
     expect(t.venue).toEqual(t.venues![0]);
     expect(t.infoUrl).toBe(EVENT.infoUrl);
-    expect(t.resultsUrl).toBe(`https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=${EVENT.tournamentId}`);
   });
 
-  it('has the six team divisions in display order, and not the goalie and shooter showcase', () => {
-    expect(raw.divisions.map((d) => [d.slug, d.short, d.format])).toEqual([
-      ['u12', 'U12', '7v7'],
-      ['u14-coed', 'U14 Co-Ed', '7v7'],
-      ['u14-7v7', 'U14 7v7', '7v7'],
-      ['u14-11v11', 'U14 11v11', '11v11'],
-      ['u16', 'U16', '11v11'],
-      ['u19', 'U19', '11v11'],
-    ]);
-    expect(raw.divisions.map((d) => d.name)).not.toContain('GK/Shooter Showcase');
-    expect(raw.teams.some((t) => /showcase/i.test(t.name))).toBe(false);
-  });
-
-  it('names every field’s site, one of the two, with the field numbers unique across them', () => {
-    const sites = new Set(Object.values(EVENT.siteNames));
-    for (const f of raw.fields) expect(sites.has(f.site!), f.name).toBe(true);
+  it('names every field’s site, one per complex, with the field numbers unique across them', () => {
+    const sites = new Set(raw.fields.map((f) => f.site));
+    expect(sites.size).toBe(2);
+    for (const f of raw.fields) expect(f.site, f.name).toBeTruthy();
     expect(new Set(raw.fields.map((f) => f.number)).size).toBe(raw.fields.length);
+  });
+
+  it('leaves the goalie and shooter showcase out', () => {
+    expect(raw.divisions.some((d) => /showcase/i.test(d.name))).toBe(false);
+    expect(raw.teams.some((t) => /showcase/i.test(t.name))).toBe(false);
   });
 
   it('plays every crossover game between two pools of one division', () => {

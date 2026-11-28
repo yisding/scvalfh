@@ -260,6 +260,8 @@ const dynamicRoutes = await sampleDynamicRoutes();
 const routes = [...ROUTES, ...dynamicRoutes];
 /** The team of the festival follow run: the first /festival/teams/ page in the sitemap (none outside field hockey). */
 const FEST_TEAM = dynamicRoutes.find((p) => p.startsWith('/festival/teams/'))?.slice('/festival/teams/'.length) ?? null;
+/** Shooting Star Thanksgiving's (DESIGN §37): the first /shootingstar/teams/ page, followed on its own list. */
+const STAR_TEAM = dynamicRoutes.find((p) => p.startsWith('/shootingstar/teams/'))?.slice('/shootingstar/teams/'.length) ?? null;
 const browser = await chromium.launch({ args: ['--no-sandbox'] });
 let serious = 0;
 let checked = 0;
@@ -483,6 +485,33 @@ for (const theme of ['light', 'dark']) {
           }
           if (got.card === null) failRun(label, `no [data-fest-card="${FEST_TEAM}"] card on /festival`, log);
           else if (!got.card) failRun(label, `the [data-fest-card="${FEST_TEAM}"] card stays hidden`, log);
+          await check(page, label, log);
+          await page.close();
+        }
+        await ctx.close();
+      } });
+    }
+
+    // /shootingstar with one followed team (DESIGN §37), on its own list and attribute: the head script stamps html[data-fest-follow] before paint and
+    // the festival layout's generated CSS reveals that team's "Your teams" card, so axe sees the card, not the empty state.
+    if (STAR_TEAM) {
+      const label = `/shootingstar (shootingStarTeams=${STAR_TEAM}) ${tag}`;
+      jobs.push({ label, run: async (log) => {
+        const ctx = await newContext({ theme, width, storage: { 'scvalfh.shootingStarTeams': STAR_TEAM } });
+        const page = await open(ctx, '/shootingstar', log);
+        if (page) {
+          const got = await page.evaluate((slug) => {
+            const card = document.querySelector(`[data-fest-card="${slug}"]`);
+            return {
+              stamp: document.documentElement.getAttribute('data-star-follow'),
+              card: card ? card.getClientRects().length > 0 : null,
+            };
+          }, STAR_TEAM);
+          if (!(got.stamp ?? '').split(' ').includes(STAR_TEAM)) {
+            failRun(label, `stamped data-star-follow=${got.stamp}, expected it to hold ${STAR_TEAM}`, log);
+          }
+          if (got.card === null) failRun(label, `no [data-fest-card="${STAR_TEAM}"] card on /shootingstar`, log);
+          else if (!got.card) failRun(label, `the [data-fest-card="${STAR_TEAM}"] card stays hidden`, log);
           await check(page, label, log);
           await page.close();
         }

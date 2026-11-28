@@ -18,7 +18,7 @@ import ClubPage, { generateMetadata as clubMetadata, generateStaticParams as clu
 import SchedulePage, { generateMetadata as scheduleMetadata } from '../../app/shootingstar/schedule/page';
 import TeamPage, { generateMetadata as teamMetadata, generateStaticParams as teamParams } from '../../app/shootingstar/teams/[team]/page';
 import { festivalModel, poolTable } from '../../components/festival/festival-model';
-import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs, getFestival } from '../../lib/festival/festival';
+import { FESTIVAL_EVENTS, festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs, getFestival } from '../../lib/festival/festival';
 import { stripTags } from './html-text';
 
 const FILE = getFestival('shootingstar');
@@ -197,4 +197,50 @@ describe('the event’s rules, from its club packet (DESIGN §37.3)', () => {
       }
     }
   });
+});
+
+/**
+ * The names the pages print (ci only): the refresh's own tests hold the structure, so a name the organizer corrects
+ * mid-weekend ("Rivercity Sports Complex" → "River City Sportsplex") fails ci here instead of stopping the scores.
+ */
+describe('the event’s names as published on 2026-11-28', () => {
+  const EVENT = FESTIVAL_EVENTS.shootingstar;
+  it('is Shooting Star Thanksgiving 2026, Nov 27–29, at Glover Park and River City, on Eastern Standard Time', () => {
+    const t = FILE.tournament;
+    expect([t.id, t.name, t.startDate, t.endDate, t.timeZone, t.utcOffset]).toEqual([
+      EVENT.tournamentId,
+      'Shooting Star Thanksgiving 2026',
+      '2026-11-27',
+      '2026-11-29',
+      'America/New_York',
+      '-05:00',
+    ]);
+    expect(t.venues?.map((v) => [v.name, v.city, v.state])).toEqual([
+      ['Glover Park', 'Glen Allen', 'VA'],
+      ['Rivercity Sports Complex', 'Midlothian', 'VA'],
+    ]);
+    expect(t.venue).toEqual(t.venues![0]);
+    expect(t.infoUrl).toBe(EVENT.infoUrl);
+    expect(t.resultsUrl).toBe(`https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=${EVENT.tournamentId}`);
+  });
+
+  it('has the six team divisions in display order, and not the goalie and shooter showcase', () => {
+    expect(FILE.divisions.map((d) => [d.slug, d.short, d.format])).toEqual([
+      ['u12', 'U12', '7v7'],
+      ['u14-coed', 'U14 Co-Ed', '7v7'],
+      ['u14-7v7', 'U14 7v7', '7v7'],
+      ['u14-11v11', 'U14 11v11', '11v11'],
+      ['u16', 'U16', '11v11'],
+      ['u19', 'U19', '11v11'],
+    ]);
+    expect(FILE.divisions.map((d) => d.name)).not.toContain('GK/Shooter Showcase');
+    expect(FILE.teams.some((t) => /showcase/i.test(t.name))).toBe(false);
+  });
+
+  it('names every field’s site, one of the two, with the field numbers unique across them', () => {
+    const sites = new Set(Object.values(EVENT.siteNames));
+    for (const f of FILE.fields) expect(sites.has(f.site!), f.name).toBe(true);
+    expect(new Set(FILE.fields.map((f) => f.number)).size).toBe(FILE.fields.length);
+  });
+
 });

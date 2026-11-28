@@ -348,7 +348,15 @@ if (existsSync(WORKER_BUNDLE)) {
   if (baseline.workerGzip == null) {
     rows.push(`info Worker gzip ${fmt(total)} over ${count} files (no baseline: reported only)`);
   } else {
-    // baseline + 1600 KB since 2026-11-14 (it was + 1300 KB; owner decision). Three more builds were added
+    // baseline + 1900 KB since 2026-11-28 (it was + 1600 KB; DESIGN §37.7). Shooting Star Thanksgiving's pages
+    // (/shootingstar) bundle its two data files (shootingstar.json, about 640 KB raw, and its clubs file) and about
+    // 400 more prerendered paths: ci's cloudflare job measured 3,054,797 B (2983.2 KB) on the PR, against 2,989,466 B
+    // (2919.4 KB) on main the same morning, 99.7 % of the old 3,064,051 B line. The new allowance is the measured
+    // bytes plus about 10 %, rounded to 100 KB, the rule of every move below: baseline + 1900 KB = 3,371,251 B
+    // (91 % used). Keeping the event files out of the Worker (every page is prerendered) would take the growth back
+    // out; it is not done yet.
+    //
+    // baseline + 1600 KB from 2026-11-14 (it was + 1300 KB; owner decision). Three more builds were added
     // after 2026-10-24 (soccer, basketball, volleyball), and every sport's Worker bundles every sport's league
     // configs and registries, since lib/leagues.ts and lib/teams.ts import them all. Main measured 2,755,624 B
     // over 269 files on 2026-11-14 (99.96 % of the old 2,756,851 B line), and the WCAL and WBAL volleyball
@@ -381,7 +389,7 @@ if (existsSync(WORKER_BUNDLE)) {
     // limits/, read 2026-10-06) is 64 MiB UNCOMPRESSED on both the Free and the Paid plan, and the
     // page says there is no compressed size limit (gzip is shown for reference only), so this line is
     // our own guard against bundle growth, not the platform's: 8.0 MiB raw is 13 % of 64 MiB.
-    check(`Worker gzip (${count} files)`, total, baseline.workerGzip + 1600 * KB, 'baseline + 1600 KB');
+    check(`Worker gzip (${count} files)`, total, baseline.workerGzip + 1900 * KB, 'baseline + 1900 KB');
   }
 } else if (workerOnly) {
   failures.push(`${WORKER_BUNDLE} missing — run \`pnpm build:cloudflare\` first`);

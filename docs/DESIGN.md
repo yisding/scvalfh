@@ -5522,7 +5522,9 @@ Star club names would link both ways ("At Shooting Star Thanksgiving"); none doe
 Shooting Star keeps its own follow list: storage key `scvalfh.shootingStarTeams`, `<html data-star-follow>`, restamp
 global `__sxStar` (components/festival/follow-script.ts `FOLLOW_CONFIG`), stamped by the same root head script after
 the festival's. Separate because both events have `u16-…` slugs and each event's stale-slug cleanup would otherwise
-drop the other's follows. It is the sixth stored thing (§10.12), field hockey's alone. The freshness poll asks
+drop the other's follows. The head script is one ES5 loop over both events' configs (`festivalHeadScript`), 779 B on
+2026-11-28 against 1,190 B for two copies; tests/ui/festival-follow.test.ts runs it as the layout ships it, with a
+cap of 896 B. It is the sixth stored thing (§10.12), field hockey's alone. The freshness poll asks
 `/shootingstar/clubs` for Shooting Star pages.
 
 ### 37.5 Refresh
@@ -5555,3 +5557,7 @@ the festival's (474–477 KB, the same client modules):
 | Largest division (U19) | 66,621 | 84,311 (0.7 ×) |
 | Largest club (NorthEast Elite) | 45,397 | 60,222 (0.5 ×) |
 | Largest team | 27,644 | 36,133 (0.3 ×) |
+
+The Worker's gzip line moved from `baseline + 1600 KB` to `baseline + 1900 KB` (scripts/assert-budgets.ts): the two
+bundled event files and the ~400 more paths took ci's measure to 3,054,797 B, 99.7 % of the old line. The new line
+is the repo's rule for it (the measure plus about 10 %, rounded to 100 KB), 91 % used.

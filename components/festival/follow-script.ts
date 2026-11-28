@@ -114,11 +114,21 @@ export const FEST_OVER_ATTR = 'data-fest-over';
  * interpolated; `>=` and no `<`, like the rest.
  */
 export function festivalHeadScript(closesMs: number, others: ReadonlyArray<{ event: FollowEventId; closesMs: number }> = []): string {
-  const over = (ms: number, attr: string) => {
+  // One loop over every event's config (the festival's first, then Shooting Star's: DESIGN §37), not a copy of
+  // FEST_FOLLOW_SCRIPT per event: the same stamp, restamp global, `storage` listener and over-stamp, each event on
+  // its own key and attributes. Every value is a constant of FOLLOW_CONFIG or a whole number checked here.
+  const rows = [{ event: 'festival' as FollowEventId, closesMs }, ...others].map(({ event, closesMs: ms }) => {
     if (!Number.isSafeInteger(ms)) throw new Error(`follow-script: ${ms} is not an instant in ms`);
-    return `try{Date.now()>=${ms}&&document.documentElement.setAttribute('${attr}','')}catch(e){}`;
-  };
-  // Every other event's follow stamp and over-stamp after the festival's (Shooting Star's: DESIGN §37).
-  const rest = others.map((o) => `${followScriptFor(FOLLOW_CONFIG[o.event])}${over(o.closesMs, FOLLOW_CONFIG[o.event].overAttr)}`).join('');
-  return `${FEST_FOLLOW_SCRIPT}${over(closesMs, FEST_OVER_ATTR)}${rest}`;
+    const c = FOLLOW_CONFIG[event];
+    return `['${c.key}','${c.attr}','${c.restamp}',${ms},'${c.overAttr}']`;
+  });
+  return (
+    `(function(){var d=document.documentElement,C=[${rows.join(',')}];` +
+    `function s(c){try{var v=localStorage.getItem(c[0]),a=v?v.split(' '):[],o=[];` +
+    `for(var i=0;a.length>i&&${FEST_FOLLOW_MAX}>o.length;i++)if(/^[a-z0-9-]+$/.test(a[i])&&o.indexOf(a[i])==-1)o.push(a[i]);` +
+    `if(o.length)d.setAttribute(c[1],o.join(' '));else d.removeAttribute(c[1])}catch(e){}}` +
+    `function f(c){s(c);try{window[c[2]]=function(){s(c)}}catch(e){}try{Date.now()>=c[3]&&d.setAttribute(c[4],'')}catch(e){}}` +
+    `for(var j=0;C.length>j;j++)f(C[j]);` +
+    `try{window.addEventListener('storage',function(e){for(var j=0;C.length>j;j++)if(e.key===null||e.key===C[j][0])s(C[j])})}catch(e){}})();`
+  );
 }

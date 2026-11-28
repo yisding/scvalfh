@@ -559,6 +559,20 @@ describe('the volleyball recruiting research (data/volleyball/{clubs,commits,ros
     );
   });
 
+  it('has no Shooting Star Thanksgiving either: its pages are skipped and none is expected (DESIGN §37)', () => {
+    expect(m.expectations.FIXED_PAGES.filter((p) => p === 'shootingstar' || p.startsWith('shootingstar/'))).toEqual([]);
+    expect(m.expectations.SKIPPED_ROUTES).toEqual(
+      expect.arrayContaining([
+        '/shootingstar',
+        '/shootingstar/schedule',
+        '/shootingstar/clubs',
+        '/shootingstar/clubs/:club',
+        '/shootingstar/teams/:team',
+        '/shootingstar/:division',
+      ]),
+    );
+  });
+
   it('loads the clubs through the validating loader: every tie joins a varsity row of a club in the file', () => {
     const file = m.clubs.getClubsFile();
     expect(file.season).toBe('26-27');
