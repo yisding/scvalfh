@@ -3299,6 +3299,11 @@ Instagram, whose image addresses expire, so it is kept in `scripts/mascot-source
 Chartwell's and Monterey Bay Academy's, which MaxPreps and si.com have no logo for, are from the schools' own sites:
 Chartwell's athletics roundel, and Monterey Bay Academy's seal, an all-white SVG the override draws on the site's
 navy (`#003349`, its `background`).
+Two schools' tiles are held (`HELD_TILES` in the script): MaxPreps has replaced El Capitan's and Poway's mascots
+with new designs (a stacked black-and-gold "EC"; a green shield with "POWAY" over a Titan helmet), and until the owner
+chooses, no run rewrites their tiles. The new designs are kept as candidates in `scripts/mascot-candidates/`, with
+128px previews drawn by `pnpm fetch-mascots --candidates`. To switch a school, delete its entry and run
+`pnpm fetch-mascots --only <slug>`.
 The files are committed, not refreshed by the cron. Run `pnpm fetch-mascots` when a team joins a
 registry (`tests/mascots.test.ts` fails until its tiles exist, for every sport's registry) or a school
 changes its logo:
