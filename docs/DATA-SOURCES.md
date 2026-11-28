@@ -4041,7 +4041,7 @@ two, 338 of 730 games final):
 - **Records lag a little.** TourneyMachine's team records were seen a few minutes behind its game scores (four U14
   teams 0-0-0 after a final game); the next read catches up.
 
-**Clubs (`data/field-hockey/shootingstar-clubs.json`), by hand on 2026-11-28.** 97 clubs, every one of the 292 teams
+**Clubs (`data/field-hockey/shootingstar-clubs.json`), by hand on 2026-11-28.** 96 clubs, every one of the 292 teams
 matched to one (no automatic club), with the same rules and schema as `festival-clubs.json`: a hometown, website or
 description only with a quoted source, a description of at most 25 words from the club's own site. Researched in two
 halves and each quote checked against a fetched copy of its page (two Mayhem quotes from mainlinefieldhockey.com, which
@@ -4068,13 +4068,14 @@ Empower (Delaware, the 2021 NIT list); ADK ("New York", its New York/New England
 article refused every fetch, so its words are not quoted); Rise Up and Rise (Virginia, Region 8 South league, Rise
 taken as Rise Up's league code); Elite H (Connecticut, CT Elite's "U16 Elite HC"); Sharks Select (Delaware, as
 Delaware Sharks' second U14 team, a grouping no page states). Allegiance is Providence, R.I., from its own site (the owner pointed to it: "Our main practice site is at the
-beautiful Moses Brown School, located in Providence, Rhode Island"). 90 of the 97 clubs now have one. Still empty: Ignite (two
-clubs here use it as a team nickname), SFH, BSC Gryphons, Ascend, Raiders FH, Shore Sticks and Speedy Beast Dragons
-(no lead). Elevate's quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is
+beautiful Moses Brown School, located in Providence, Rhode Island"). Shore Sticks is Worton, Md. (owner; its site: "a Recreational Youth Field
+Hockey League in Kent Country Maryland", first practices "at Worton Park"). The lone "Ignite" U19 team is Relentless's
+(owner: "Ignite is probably Relentless"; Relentless's site lists its Ignite teams), so the Ignite club is gone: 96
+clubs, 91 with a location. Still empty: SFH, BSC Gryphons, Ascend, Raiders FH and Speedy Beast Dragons (no lead). Elevate's quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is
 gone; its hometown comes from its practice site. Groupings that are judgement, not a
 source: "Alpha - Empower" and "Breakaway Recruit - Empower" as Empower, apart from "Alpha U16 1"; the "(PA)" Next
 Level teams as Next Level FHC of Lancaster, Pa., apart from the other Next Level teams (both play U16); "Saints Blue"
-and "Saints Gold" with "Saints"; "WCU U12 1" with WCUFHA; "STYX" apart from High Styx. No club is a California club,
+and "Saints Gold" with "Saints"; "Ignite" (U19) with Relentless, by the owner; "WCU U12 1" with WCUFHA; "STYX" apart from High Styx. No club is a California club,
 and none is a club of `data/field-hockey/clubs.json`.
 
 **Budget.** `.github/workflows/update-data-shootingstar.yml`, six checks an hour after each slot (DESIGN §37): the

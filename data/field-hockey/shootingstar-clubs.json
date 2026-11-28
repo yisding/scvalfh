@@ -960,20 +960,6 @@
     },
     {
       "california": false,
-      "description": null,
-      "evidence": [],
-      "match": [
-        "ignite"
-      ],
-      "name": "Ignite",
-      "norCal": false,
-      "region": null,
-      "siteClub": null,
-      "slug": "ignite",
-      "website": null
-    },
-    {
-      "california": false,
       "description": "Year-round program for middle and high school players offering leagues, camps, clinics and semi-private lessons.",
       "evidence": [
         {
@@ -1746,7 +1732,8 @@
         }
       ],
       "match": [
-        "relentless"
+        "relentless",
+        "ignite"
       ],
       "name": "Relentless Field Hockey",
       "norCal": false,
@@ -1966,16 +1953,25 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Shore Sticks field hockey is a Recreational Youth Field Hockey League in Kent Country Maryland.",
+          "url": "https://shoresticksfieldhockey.wordpress.com/"
+        },
+        {
+          "quote": "First practices will be held on Wednesday, August 28th at 5:15 pm at Worton Park.",
+          "url": "https://shoresticksfieldhockey.wordpress.com/about/"
+        }
+      ],
       "match": [
         "shore sticks"
       ],
       "name": "Shore Sticks",
       "norCal": false,
-      "region": null,
+      "region": "Worton, Md.",
       "siteClub": null,
       "slug": "shore-sticks",
-      "website": null
+      "website": "https://shoresticksfieldhockey.wordpress.com/"
     },
     {
       "california": false,
