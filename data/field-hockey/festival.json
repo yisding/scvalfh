@@ -331,7 +331,7 @@
       "slug": "adult"
     }
   ],
-  "fetchedAt": "2026-11-28T17:28:43.396Z",
+  "fetchedAt": "2026-11-28T17:48:56.475Z",
   "fields": [
     {
       "id": "h20261030120711072516a028aa69c46",
@@ -2928,7 +2928,7 @@
       "number": "P25",
       "poolId": "h20261030143742212c426d0f56f0545",
       "score": [
-        1,
+        4,
         0
       ],
       "sides": [
@@ -9125,7 +9125,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/28/2026 5:27:16 PM",
+  "sourceVersion": "v6_11/28/2026 5:40:11 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -10014,8 +10014,8 @@
       "poolId": "h20261030143742212c426d0f56f0545",
       "record": {
         "ga": 5,
-        "gd": -1,
-        "gf": 4,
+        "gd": 2,
+        "gf": 7,
         "l": 1,
         "pts": 7,
         "t": 1,
@@ -10237,8 +10237,8 @@
       "name": "New Heights U16 Blue",
       "poolId": "h20261030143742212c426d0f56f0545",
       "record": {
-        "ga": 12,
-        "gd": -11,
+        "ga": 15,
+        "gd": -14,
         "gf": 1,
         "l": 3,
         "pts": 1,
