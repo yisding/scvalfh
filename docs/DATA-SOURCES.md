@@ -4052,12 +4052,12 @@ trains counts as its hometown when it names one town (BRAVE, Bull City, Hammers,
 and others; "training-site" in the research notes). A third pass (owner ask, 2026-11-28: "every club" should
 have a location; "more than one hometown for clubs that need more than one. Or a region is also acceptable") allows
 several towns (Colorado Bears "Denver and Boulder, Colo.", Krossfire "Pitman and Woodbury, N.J."), a region (Ocean
-County, South Jersey, Hampton Roads) or a bare state. 25 more, from a club's own address or training sites, USA Field
+County, South Jersey, Hampton Roads) or a bare state. 24 more, from a club's own address or training sites, USA Field
 Hockey's National Club Championship qualified-team pages ("City & State") and its 2021 NIT qualifier assignments
 (a state per club), with a 2019 MAX Field Hockey list of Shooting Star Thanksgiving pool winners tying Seacoast,
 Saints, Alpha and Washington Wolves to this event. A state where the town sources disagree (Saints: Henrico, Chesapeake,
 Norfolk; Typhoon Elite: Fredericksburg, Hampton Roads). Next Level's Blue and Grey teams are Next Level MD of
-Kensington, Md.; its Blue, Maize and U19 "(PA)" teams the Lancaster club. 73 of the 97 clubs now have one. Still empty:
+Kensington, Md.; its Blue, Maize and U19 "(PA)" teams the Lancaster club. 72 of the 97 clubs now have one. Still empty: Oklahoma Field Hockey Club (a USA Field Hockey article names it among five Texas and Oklahoma youth clubs, without saying which state it is in),
 H2O (Harford County, Md. on its site, Middletown, Del. at USA Field Hockey), Empower (joint teams, no place stated),
 names two clubs share with nothing tying either to this event (AIM, Strikers, STYX, Summit, Rye FHA, Albion), Falcon
 FHC (identity), ADK (its source refused every fetch), DMV Prime (no place stated), and clubs whose name alone is all
