@@ -133,7 +133,7 @@ export function getFestivalClubsFile(event: FestivalEventId = 'festival'): Festi
 export interface FestivalClub {
   slug: string;
   name: string;
-  /** Its hometown: 'Fremont, Calif.'. */
+  /** Where it is from: a town ('Fremont, Calif.'), several ('Denver and Boulder, Colo.'), a region ('South Jersey') or a state. */
   region: string | null;
   /** Its own website. */
   website: string | null;
