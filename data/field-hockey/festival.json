@@ -331,7 +331,7 @@
       "slug": "adult"
     }
   ],
-  "fetchedAt": "2026-11-28T20:21:35.786Z",
+  "fetchedAt": "2026-11-28T22:15:13.004Z",
   "fields": [
     {
       "id": "h20261030120711072516a028aa69c46",
@@ -9110,8 +9110,8 @@
       "number": "B5",
       "poolId": null,
       "score": [
-        4,
-        0
+        0,
+        4
       ],
       "sides": [
         {
@@ -9212,7 +9212,7 @@
       "status": "final"
     }
   ],
-  "sourceVersion": "v6_11/28/2026 8:16:21 PM",
+  "sourceVersion": "v6_11/28/2026 10:04:37 PM",
   "teams": [
     {
       "divisionKey": 3,
