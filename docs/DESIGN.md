@@ -5507,8 +5507,11 @@ Star club names would link both ways ("At Shooting Star Thanksgiving"); none doe
 - **Crossover games.** A pool-stage game between two pools of a division is a row like any other, its note "Pool H v
   Pool L" where a pool game's is its pool, and on a team's list "Crossover, Pool H v Pool L: not in the pool table".
   It is in neither table (as TourneyMachine counts it) and never settles a place; the division's note counts them.
-- **Two sites.** A field prints with its site, "Glover Park Field 22" and "River City Field 3", in every row, card
-  and "Next" line; the place line names both towns.
+- **Two sites.** A field prints with its site, "Glover Park Field 22" and "River City Field 3", in every card, team
+  game list and "Next" line; the place line names both towns. In a game row (schedule, division, hub) the narrow
+  status slot (4.25rem, 3.25rem on a 320px phone, never wrapped) holds "Field 22" alone and the site goes on the note
+  line ("U16 · Pool E · P1 · River City", "Exhibition" after it where it applies): with the site in the slot it ran into the team names on a phone
+  (2026-11-28).
 - **The event's own rules** (its club packet, DATA-SOURCES §1.16a): 55-minute games (on the division pages, as the
   festival's), 3/1/0 points, and the tiebreak order points, head-to-head, goal difference capped at 8 goals a game,
   goals allowed, goal difference against the next-ranked team repeated down the pool, co-champions. "About these results" quotes it, and the
@@ -5562,3 +5565,14 @@ the festival's (474–477 KB, the same client modules):
 The Worker's gzip line moved from `baseline + 1600 KB` to `baseline + 1900 KB` (scripts/assert-budgets.ts): the two
 bundled event files and the ~400 more paths took ci's measure to 3,054,797 B, 99.7 % of the old line. The new line
 is the repo's rule for it (the measure plus about 10 %, rounded to 100 KB), 91 % used.
+
+### 37.8 Clubs by win rate (2026-11-28)
+
+Owner ask: the clubs list of both events can be ordered A–Z (as written, the default and the no-JS order) or by win
+rate, with an option row above the list (components/festival/ClubSort.tsx, `.sx-seg` with `aria-pressed`, as "Only my
+teams"). Win rate is the club's teams' pool records added up, ties as half a win: (W + ½T) ÷ games played, printed
+beside the record ("4-1-1 in pool games · 75% win rate"). Highest first, then more games played, then A–Z; a club
+with no game played last. Each group is ordered on its own (the festival's California groups stay first). A third
+option, "Teams" (owner ask, same day), puts the clubs with most teams first, then A–Z. The server writes the rows
+A–Z with each row's win-rate and team-count places (`data-win-rank`, `data-teams-rank`), so the client only moves
+rows; nothing goes in the URL or in storage.

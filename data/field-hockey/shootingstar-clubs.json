@@ -134,6 +134,14 @@
         {
           "quote": "Shooting Star Thanksgiving",
           "url": "https://www.bluelionsfhc.com/"
+        },
+        {
+          "quote": "Nittany Valley Sports Centre is a year-round sports and recreation facility located in State College, Pa.",
+          "url": "https://www.lockhaven.com/news/community/2026/02/nittany-valley-sports-to-open-clubhouse-family-fun-centre"
+        },
+        {
+          "quote": "The Blue Lions Field Hockey Club is the local club, operating out of the Nittany Valley Sports Centre.",
+          "url": "https://www.statecollege.com/centre-county-gazette/growing-blue-lions-field-hockey-club-looking-to-the-future"
         }
       ],
       "match": [
@@ -141,7 +149,7 @@
       ],
       "name": "Blue Lions Field Hockey Club",
       "norCal": false,
-      "region": null,
+      "region": "State College, Pa.",
       "siteClub": null,
       "slug": "blue-lions-fhc",
       "website": "https://www.bluelionsfhc.com/"
@@ -188,6 +196,10 @@
         {
           "quote": "In 2022 we started with a small camp, which grew into a summer league. In 2025 we went all in, launching a highly competitive, year-round club",
           "url": "https://bravefhc.com/about-us/"
+        },
+        {
+          "quote": "BRAVE FHC was founded by owner Sara Myers, a 2025 inductee into the Luzerne County Sports Hall of Fame and one of northeast Pennsylvania’s most accomplished field hockey coaches.",
+          "url": "https://bravefhc.com/about-us/"
         }
       ],
       "match": [
@@ -195,7 +207,7 @@
       ],
       "name": "BRAVE Field Hockey Club",
       "norCal": false,
-      "region": null,
+      "region": "Wilkes-Barre, Pa.",
       "siteClub": null,
       "slug": "brave-fhc",
       "website": "https://bravefhc.com/"
@@ -225,6 +237,10 @@
         {
           "quote": "Bull City Field Hockey aims to grow and elevate the sport of field hockey in the state of North Carolina.",
           "url": "https://bullcityfieldhockey.com/"
+        },
+        {
+          "quote": "Indoor Training Site: Brodie Gym, 20 Brodie Gym Dr. Durham, NC 27708",
+          "url": "https://bullcityfieldhockey.com/location/"
         }
       ],
       "match": [
@@ -232,7 +248,7 @@
       ],
       "name": "Bull City Field Hockey",
       "norCal": false,
-      "region": null,
+      "region": "Durham, N.C.",
       "siteClub": null,
       "slug": "bull-city-field-hockey",
       "website": "https://bullcityfieldhockey.com/"
@@ -244,6 +260,18 @@
         {
           "quote": "Centercourt Field Hockey offers club teams, training programs, indoor and outdoor leagues, events and camps for all ages and ability levels.",
           "url": "https://centercourtacademy.com/sports/field-hockey/"
+        },
+        {
+          "quote": "Our high performance teams are based out of Mt. Olive, while our regional teams and pathways are trained out of Morristown, Marlboro and Montclair.",
+          "url": "https://centercourtacademy.com/sports/field-hockey/club-teams/elite-club/"
+        },
+        {
+          "quote": "Fall training consists of 8 guaranteed weekly training sessions (possibly 9) leading up to Shooting Star Thanksgiving Tournament, and will take place from September through November at our Mt. Olive location",
+          "url": "https://centercourtacademy.com/sports/field-hockey/club-teams/elite-club/"
+        },
+        {
+          "quote": "Mt. Olive, NJ 07836",
+          "url": "https://centercourtacademy.com/sports/field-hockey/club-teams/elite-club/"
         }
       ],
       "match": [
@@ -251,7 +279,7 @@
       ],
       "name": "Centercourt Field Hockey",
       "norCal": false,
-      "region": null,
+      "region": "Mount Olive, N.J.",
       "siteClub": null,
       "slug": "centercourt-field-hockey",
       "website": "https://centercourtacademy.com/sports/field-hockey/"
@@ -282,30 +310,6 @@
       "siteClub": null,
       "slug": "central-penn-field-hockey",
       "website": "https://centralpennfh.com/"
-    },
-    {
-      "california": false,
-      "description": "Brand of Performance Sport Events, the Shooting Star organizer, that runs College Connection recruiting showcases hosted at colleges.",
-      "evidence": [
-        {
-          "quote": "Hosted at different colleges throughout the country, College Connection Showcases are where the best compete.",
-          "url": "https://performancesportevents.com/"
-        },
-        {
-          "quote": "College Connection, Shooting Star, & Elite Field Hockey.",
-          "url": "https://performancesportevents.com/"
-        }
-      ],
-      "match": [
-        "college connection",
-        "college conenction"
-      ],
-      "name": "College Connection",
-      "norCal": false,
-      "region": null,
-      "siteClub": null,
-      "slug": "college-connection",
-      "website": "https://performancesportevents.com/"
     },
     {
       "california": false,
@@ -341,6 +345,14 @@
         {
           "quote": "All of our locations are conveniently located in the heart of Fairfield County and offer premier training environments.",
           "url": "https://ctelitefieldhockey.com/locations/"
+        },
+        {
+          "quote": "CT Elite's strong partnership with King School allows access to premier turf on a regular consistent basis. This allows our teams to practice together and collectively improve their skills.",
+          "url": "https://ctelitefieldhockey.com/locations/"
+        },
+        {
+          "quote": "King School | 1450 Newfield Ave | Stamford, CT 06905",
+          "url": "https://www.kingschoolct.org/"
         }
       ],
       "match": [
@@ -348,7 +360,7 @@
       ],
       "name": "CT Elite Field Hockey",
       "norCal": false,
-      "region": null,
+      "region": "Stamford, Conn.",
       "siteClub": null,
       "slug": "ct-elite",
       "website": "https://ctelitefieldhockey.com/"
@@ -426,8 +438,12 @@
           "url": "https://www.elevatefieldhockey.com/"
         },
         {
-          "quote": "Location: River City Sportsplex, Midlothian, VA (U16, U19), Glover Park (U14)",
+          "quote": "Practice Locations: Shooters Indoor Sportsplex November / December, St. Mark's Church (Lucks Lane) on Thursdays and Shooters on Saturdays in January / February",
           "url": "https://www.elevatefieldhockey.com/"
+        },
+        {
+          "quote": "6140 Brad McNeer Pkwy, Midlothian, VA, 23112",
+          "url": "https://www.mapquest.com/us/virginia/shooters-indoor-sportsplex-21784832"
         }
       ],
       "match": [
@@ -436,7 +452,7 @@
       ],
       "name": "Elevate Field Hockey",
       "norCal": false,
-      "region": null,
+      "region": "Midlothian, Va.",
       "siteClub": null,
       "slug": "elevate-field-hockey",
       "website": "https://www.elevatefieldhockey.com/"
@@ -617,7 +633,7 @@
       ],
       "name": "Hammers Field Hockey",
       "norCal": false,
-      "region": null,
+      "region": "Leesburg, Va.",
       "siteClub": null,
       "slug": "hammers-field-hockey",
       "website": "https://hammersfh.org/"
@@ -625,16 +641,33 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Location: Farmington, Connecticut",
+          "url": "https://nfhca.sportsrecruits.com/organization/hartford_havoc_field_hockey_club"
+        },
+        {
+          "quote": "HAVOC FIELD HOCKEY CLUB",
+          "url": "https://hartfordhavocfhc.com/"
+        },
+        {
+          "quote": "hartfordhavocfhc.com/",
+          "url": "https://nfhca.sportsrecruits.com/organization/hartford_havoc_field_hockey_club"
+        },
+        {
+          "quote": "Hartford Havoc Field Hockey Club",
+          "url": "https://hartfordhavocfhc.com/"
+        }
+      ],
       "match": [
         "hartford havoc"
       ],
       "name": "Hartford Havoc",
       "norCal": false,
-      "region": null,
+      "region": "Farmington, Conn.",
       "siteClub": null,
       "slug": "hartford-havoc",
-      "website": null
+      "website": "https://hartfordhavocfhc.com/"
     },
     {
       "california": false,
@@ -647,6 +680,14 @@
         {
           "quote": "We are very excited to announce a brand-new opportunity for athletes in and around Berks County — the Sunday Spring Outdoor League,",
           "url": "https://www.highstyx.com/"
+        },
+        {
+          "quote": "High Styx Field Hockey 199 Scull Hill Loop Bernville, PA 19506",
+          "url": "https://nyaa.teamsnapsites.com/?p=1007"
+        },
+        {
+          "quote": "High Styx's mission is to provide year-round field hockey training for the serious student athlete.",
+          "url": "https://nyaa.teamsnapsites.com/?p=1007"
         }
       ],
       "match": [
@@ -654,7 +695,7 @@
       ],
       "name": "High Styx Field Hockey",
       "norCal": false,
-      "region": null,
+      "region": "Bernville, Pa.",
       "siteClub": null,
       "slug": "high-styx",
       "website": "https://www.highstyx.com/"
@@ -670,6 +711,10 @@
         {
           "quote": "Shooting Star Practice Schedule",
           "url": "https://highvoltagefieldhockey.org/"
+        },
+        {
+          "quote": "In 1999, Coach Woodie founded High Voltage Field Hockey as a premier Festival team, and was the driving force in bringing the team to Fredericksburg and helping create a year-round, elite, travel field hockey club.",
+          "url": "https://highvoltagefieldhockey.org/about-high-voltage/president-robin-woodie"
         }
       ],
       "match": [
@@ -677,7 +722,7 @@
       ],
       "name": "High Voltage Field Hockey Club",
       "norCal": false,
-      "region": null,
+      "region": "Fredericksburg, Va.",
       "siteClub": null,
       "slug": "high-voltage",
       "website": "https://highvoltagefieldhockey.org/"
@@ -786,7 +831,24 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "614 Lambs Rd, Pitman, NJ 08071",
+          "url": "https://sites.google.com/view/krossfirefhc/tournament-faq/training-locations"
+        },
+        {
+          "quote": "Welcome to Krossfire FHC, where passion for field hockey meets unparalleled dedication to high-level training and collegiate recruitment.",
+          "url": "https://www.krossfirefhc.org/"
+        },
+        {
+          "quote": "Scroll and find the Krossfire team(s) and click the + sign to the right of the team(s)",
+          "url": "https://sites.google.com/view/krossfirefhc/tournament-faq"
+        },
+        {
+          "quote": "Shooting Stars U16/U19 11v11",
+          "url": "https://sites.google.com/view/krossfirefhc/tournament-faq"
+        }
+      ],
       "match": [
         "krossfire"
       ],
@@ -795,7 +857,7 @@
       "region": null,
       "siteClub": null,
       "slug": "krossfire",
-      "website": null
+      "website": "https://www.krossfirefhc.org/"
     },
     {
       "california": false,
@@ -989,6 +1051,14 @@
         {
           "quote": "Shooting Star Thanksgiving Tournament 2026 - Fall 2026",
           "url": "https://njstarz.com/"
+        },
+        {
+          "quote": "Get in Touch njstarzfh@gmail.com 908-310-6297 Township of Washington, NJ 07882, USA",
+          "url": "https://njstarz.com/content/2/About-Us"
+        },
+        {
+          "quote": "Program registration includes multiple weeknight practices held at Warren Hills Regional High School (dates TBA).",
+          "url": "https://njstarz.com/"
         }
       ],
       "match": [
@@ -996,7 +1066,7 @@
       ],
       "name": "NJ Starz Field Hockey Academy",
       "norCal": false,
-      "region": null,
+      "region": "Township of Washington, N.J.",
       "siteClub": null,
       "slug": "nj-starz",
       "website": "https://njstarz.com/"
@@ -1045,16 +1115,33 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "PRACTICE LOCATIONS All practices are held at Nex Level Sports, Flemington",
+          "url": "https://omegafieldhockeyclub.com/2026-2027-indoor-winter-season/"
+        },
+        {
+          "quote": "LOCATION: Nex Level Arena – 426 Case Blvd, Flemington, NJ 08822",
+          "url": "https://omegafieldhockeyclub.com/2026-2027-indoor-winter-season/"
+        },
+        {
+          "quote": "U16 and U19 Blue Teams will compete in League Play at United Sports.",
+          "url": "https://omegafieldhockeyclub.com/2026-2027-indoor-winter-season/"
+        },
+        {
+          "quote": "Welcome to Omega Field Hockey Club",
+          "url": "https://omegafieldhockeyclub.com/"
+        }
+      ],
       "match": [
         "omega blue"
       ],
       "name": "Omega Blue",
       "norCal": false,
-      "region": null,
+      "region": "Flemington, N.J.",
       "siteClub": null,
       "slug": "omega-blue",
-      "website": null
+      "website": "https://omegafieldhockeyclub.com/"
     },
     {
       "california": false,
@@ -1098,6 +1185,14 @@
         {
           "quote": "Our U14, U16 and U19 Team participated in the RCC Tournament and Shooting Star Tournaments the past three years",
           "url": "https://paunitedfh.com"
+        },
+        {
+          "quote": "Practices will be held at our very own, PA United Sports Facility (202 Piper Circle Annville, PA 17003).",
+          "url": "https://www.paunitedfh.com/winter"
+        },
+        {
+          "quote": "Practices will be held at our indoor turf facility, PA United Sports (202 Piper Circle Annville, PA 17003).",
+          "url": "https://www.paunitedfh.com/summer"
         }
       ],
       "match": [
@@ -1105,7 +1200,7 @@
       ],
       "name": "PA United",
       "norCal": false,
-      "region": null,
+      "region": "Annville, Pa.",
       "siteClub": null,
       "slug": "pa-united",
       "website": "https://paunitedfh.com"
@@ -1268,16 +1363,29 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Based in Stafford, Virginia, we provide elite field hockey training for athletes across Stafford,",
+          "url": "https://www.prestigefieldhockey.com/"
+        },
+        {
+          "quote": "Premier Field Hockey Club in Stafford, Fredericksburg, Spotsylvania, and King George, VA",
+          "url": "https://www.prestigefieldhockey.com/"
+        },
+        {
+          "quote": "Thanksgiving Shooting Star Tournament",
+          "url": "https://www.prestigefieldhockey.com/"
+        }
+      ],
       "match": [
         "prestige"
       ],
       "name": "Prestige",
       "norCal": false,
-      "region": null,
+      "region": "Stafford, Va.",
       "siteClub": null,
       "slug": "prestige",
-      "website": null
+      "website": "https://www.prestigefieldhockey.com/"
     },
     {
       "california": false,
@@ -1541,6 +1649,14 @@
         {
           "quote": "The Southern Maryland Eliminators Field Hockey Club was started over 17 years ago to help grow the sport with young athletes in our tri-county area.",
           "url": "https://somdeliminators.sportngin.com/"
+        },
+        {
+          "quote": "Address Primary Practice/Game Location for Rec Program and Spring practices: Lancaster Park 21550 Willows Road Lexington Park, MD 20653",
+          "url": "https://somdeliminators.com/contact-us/"
+        },
+        {
+          "quote": "We are a nonprofit field hockey club dedicated to growing the game across Southern Maryland",
+          "url": "https://somdeliminators.com/"
         }
       ],
       "match": [
@@ -1548,7 +1664,7 @@
       ],
       "name": "SOMD Eliminators",
       "norCal": false,
-      "region": null,
+      "region": "Lexington Park, Md.",
       "siteClub": null,
       "slug": "somd-eliminators",
       "website": "https://somdeliminators.sportngin.com"
@@ -1636,16 +1752,29 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "VESTAL PRACTICE LOCATION 434 SportsPlex 1900 Vestal Parkway West Vestal, NY 13850",
+          "url": "https://sites.google.com/view/southerntierstormfieldhockey"
+        },
+        {
+          "quote": "contact Coaches at STStormfieldhockey@gmail.com",
+          "url": "https://sites.google.com/view/southerntierstormfieldhockey/about"
+        },
+        {
+          "quote": "winning gold medals at Shooting Stars",
+          "url": "https://sites.google.com/view/southerntierstormfieldhockey/about"
+        }
+      ],
       "match": [
         "st storm"
       ],
       "name": "ST Storm",
       "norCal": false,
-      "region": null,
+      "region": "Vestal, N.Y.",
       "siteClub": null,
       "slug": "st-storm",
-      "website": null
+      "website": "https://sites.google.com/view/southerntierstormfieldhockey"
     },
     {
       "california": false,
@@ -1708,6 +1837,10 @@
         {
           "quote": "Nov. 27 - 29 (Thanksgiving): Shooting Star National Tournament | Midlothian, VA (CONFIRMED)",
           "url": "https://www.surfandsandfieldhockey.com/copy-of-26-27-elite-team-u16-u19-1"
+        },
+        {
+          "quote": "Capelli Sport Complex 1659 Wayside Rd. Tinton Falls, NJ 07712 Sycamore Recreation Complex 977 Sycamore Ave, Tinton Falls, NJ 07724",
+          "url": "https://www.surfandsandfieldhockey.com"
         }
       ],
       "match": [
@@ -1715,7 +1848,7 @@
       ],
       "name": "Surf & Sand Field Hockey",
       "norCal": false,
-      "region": null,
+      "region": "Tinton Falls, N.J.",
       "siteClub": null,
       "slug": "surf-and-sand",
       "website": "https://www.surfandsandfieldhockey.com"
@@ -1792,16 +1925,33 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Sunday team training sessions at Starland SportsPlex – Hanover",
+          "url": "https://truegritfieldhockey.leagueapps.com/tournaments/5114393-u14u16u19-indoor-team-tryouts"
+        },
+        {
+          "quote": "Starland SportsPlex 637 Washington St, Hanover",
+          "url": "https://truegritfieldhockey.leagueapps.com/tournaments/5114393-u14u16u19-indoor-team-tryouts"
+        },
+        {
+          "quote": "the first regional field hockey club based on the South Shore",
+          "url": "https://truegritfieldhockey.leagueapps.com/pages/abouttruegrit"
+        },
+        {
+          "quote": "Nov ’26: Shooting Star Thanksgiving (11/27-11/29) Richmond, VA",
+          "url": "https://truegritfieldhockey.leagueapps.com/events/5111597-fall-26-u16u19-training"
+        }
+      ],
       "match": [
         "true grit"
       ],
       "name": "True Grit",
       "norCal": false,
-      "region": null,
+      "region": "Hanover, Mass.",
       "siteClub": null,
       "slug": "true-grit",
-      "website": null
+      "website": "https://truegritfieldhockey.leagueapps.com/"
     },
     {
       "california": false,

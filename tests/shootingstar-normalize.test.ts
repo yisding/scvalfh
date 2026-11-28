@@ -26,6 +26,7 @@ const options = {
   infoUrl: EVENT.infoUrl,
   skipDivisions: EVENT.skipDivisions,
   crossoverGames: EVENT.crossoverGames,
+  dropTeamsWithoutGames: EVENT.dropTeamsWithoutGames,
   defaultFormat: EVENT.defaultFormat,
   siteNames: EVENT.siteNames,
 };
@@ -54,6 +55,16 @@ describe('normalizeFestival with Shooting Star’s options', () => {
   it('reads games between two pools of a division as crossovers, and gives bare pool letters their word', () => {
     expect(file.games.filter((g) => g.kind === 'crossover').length).toBe(3);
     expect(file.divisions.flatMap((d) => d.pools.map((p) => p.name)).every((n) => n.startsWith('Pool '))).toBe(true);
+  });
+
+  it('leaves out a team no game names (College Connection U14), with its pool place', () => {
+    expect(file.teams.some((t) => /^College Con/.test(t.name))).toBe(false);
+    const kept = normalizeFestival(raw(), { ...options, dropTeamsWithoutGames: false });
+    const cc = kept.teams.find((t) => t.name === 'College Connection U14')!;
+    expect(cc).toBeDefined();
+    const pool = (f: typeof file) => f.divisions.flatMap((d) => d.pools).find((p) => p.id === cc.poolId)!;
+    expect(pool(file).teamIds).toEqual(pool(kept).teamIds.filter((id) => id !== cc.id));
+    expect(file.teams.length).toBe(kept.teams.length - 1);
   });
 
   it('refuses the same feed without the event’s options, as the festival would', () => {

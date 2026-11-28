@@ -113,10 +113,27 @@ describe('every page', () => {
     }
   });
 
-  it('names each game’s site beside its field', () => {
-    expect(schedule).toMatch(/Glover Park Field \d+/);
-    expect(schedule).toMatch(/River City Field \d+/);
-    expect(schedule).not.toMatch(/>Field \d+</);
+  it('names each game’s site: on the row’s note line, so the narrow status slot holds "Field 12" alone', () => {
+    // The status slot is 4.25rem (3.25rem on a 320px phone) and never wraps: "River City Field 12" there overlapped the
+    // team names on a phone. The site goes on the note line, which wraps.
+    const statuses = [...schedule.matchAll(/<div class="sx-game-status"><span>([^<]*)<\/span>/g)].map((x) => x[1]);
+    expect(statuses.length).toBe(FILE.games.length);
+    for (const s of statuses) expect(s).toMatch(/^Field \d+$/);
+    // Each row's note names ITS game's site: the schedule lists the games in the file's order.
+    const notes = [...schedule.matchAll(/<div class="sx-game-note">([^<]*)/g)].map((x) => x[1]!);
+    expect(notes.length).toBe(FILE.games.length);
+    const siteOf = new Map(FILE.fields.map((f) => [f.id, f.site!]));
+    FILE.games.forEach((g, i) => {
+      expect(notes[i]!.split(' · '), `${g.number} ${notes[i]}`).toContain(siteOf.get(g.fieldId));
+    });
+    // A team's game list (wrapping text) keeps the full label on every row, with its own game's site.
+    const teamFields = [...team.matchAll(/<span class="sx-logrow-note">([^<]*)<\/span>/g)].map((x) => x[1]!);
+    const teamGames = FILE.games.filter((g) => g.sides.some((sd) => sd.teamId === crossTeam.id));
+    expect(teamFields.length).toBe(teamGames.length);
+    teamGames.forEach((g, i) => {
+      const field = FILE.fields.find((f) => f.id === g.fieldId)!;
+      expect(teamFields[i]).toBe(`${field.site} ${field.name}`);
+    });
   });
 });
 
@@ -287,5 +304,16 @@ describe('head-to-head counts only the two teams’ own games (review, 2026-11-2
       [1, true],
     ]);
     expect(rows[2]!.tied).toBe(false);
+  });
+});
+
+describe('College Connection, whose entries play no game, is left out (2026-11-28)', () => {
+  it('has no team, club or pool place, and every remaining team plays', () => {
+    expect(FILE.teams.some((t) => /^College Con/.test(t.name))).toBe(false);
+    expect(stripTags(clubs)).not.toContain('College Connection');
+    const playing = new Set(FILE.games.flatMap((g) => g.sides.map((s) => s.teamId)));
+    for (const t of FILE.teams) expect(playing.has(t.id), t.name).toBe(true);
+    const pooled = FILE.divisions.flatMap((d) => d.pools.flatMap((p) => p.teamIds));
+    expect(pooled.length).toBe(FILE.teams.length);
   });
 });

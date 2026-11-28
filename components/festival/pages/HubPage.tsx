@@ -247,7 +247,7 @@ function ShootingStarAbout({
         Scores and pool tables come from the event’s results on <ExternalLink href={resultsUrl}>TourneyMachine</ExternalLink>,
         where the tournament posts them; the event itself is on{' '}
         <ExternalLink href={infoUrl}>Performance Sport Events’ site</ExternalLink>. Games are played at two sites, Glover
-        Park in Glen Allen and River City in Midlothian, so every game names its site beside its field. Times are the
+        Park in Glen Allen and River City in Midlothian, so every game names its site: on the line under it in a schedule, beside the field elsewhere. Times are the
         venue’s, Eastern (ET), with Pacific (PT) beside each time slot. Games last 55 minutes: two 25-minute halves
         at 11v11, four 12-minute quarters at 7v7.
       </p>

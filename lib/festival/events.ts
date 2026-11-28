@@ -62,6 +62,12 @@ export interface FestivalEventInfo {
    */
   crossoverGames: boolean;
   /**
+   * Leave out a team that no game in the feed names (never one whose pool feeds a placement game). Shooting Star's
+   * four "College Connection" entries (2026-11-28) sit in the four pools whose missing games became crossovers and play
+   * nothing; shown, they read as a club with four teams and no record. False for the festival.
+   */
+  dropTeamsWithoutGames: boolean;
+  /**
    * The format of a division whose name gives none ("U16 Team Division"): the organizer's page lists "U19 11v11, U16
    * 11v11, U14 11v11, U14 7v7 Girls, U12 7v7 CO-ED", so 11v11. Null for an event whose every division names its format (an unnamed one fails the refresh).
    */
@@ -105,6 +111,7 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     rulesUrl: null,
     skipDivisions: [],
     crossoverGames: false,
+    dropTeamsWithoutGames: false,
     defaultFormat: null,
     siteNames: {},
     noticeMeta: 'Naples, Fla. · Nov 26–28',
@@ -129,6 +136,7 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     // Matched, not compared: a renamed or second showcase session must not fail a live weekend's refresh.
     skipDivisions: [/showcase/i],
     crossoverGames: true,
+    dropTeamsWithoutGames: true,
     defaultFormat: '11v11',
     siteNames: { 'Glover Park': 'Glover Park', 'Rivercity Sports Complex': 'River City' },
     noticeMeta: 'Glen Allen and Midlothian, Va. · Nov 27–29',

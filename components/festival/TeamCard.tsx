@@ -81,7 +81,9 @@ export function TeamCard({
             <dd className="m-0 min-w-0 text-ink-2">
               {card.placementAhead
                 ? `A ${team.event === 'festival' ? 'Saturday ' : ''}final, set by its place in the pool`
-                : 'No more games on the schedule'}
+                : card.last
+                  ? 'No more games on the schedule'
+                  : 'No games on the schedule'}
             </dd>
           </>
         )}

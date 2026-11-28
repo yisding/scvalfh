@@ -4019,6 +4019,12 @@ two, 338 of 730 games final):
   `ScoreForPool`; 16 teams' records differ from their games once these are counted), so the file keeps them as
   `kind: 'crossover'` with both teams and no pool (`crossoverGames`). The festival's feed has none, and there such a
   game still fails the refresh.
+- **"College Connection" entries with no games.** Four teams named for the organizer's brand ("College Conenction
+  U12", "College Connection U14", "U19", "U19 2") sit in exactly the four pools that have crossover games (U12 Pool A,
+  U14 7v7 Pool B, U19 Pools H and L), and no game names any of them (their `IDGames` are empty, their records 0-0-0):
+  placeholders whose games TourneyMachine scheduled as crossovers (or entries that withdrew: the feed cannot say).
+  They are left out with their pool places (`dropTeamsWithoutGames`, owner decision 2026-11-28), as is the club;
+  a team no game names is never left out of a pool that feeds a placement game, whose places are positions.
 - **No placement games.** Every game is a pool game or a crossover; nothing is fed from pool places.
 - **The rules, from the organizer.** Performance Sport Events' event page (it answers a browser User-Agent) links its
   club packet, https://performancesportevents.com/wp-content/uploads/2026/10/SSTG26-Club-Packet.pdf (read
@@ -4035,15 +4041,19 @@ two, 338 of 730 games final):
 - **Records lag a little.** TourneyMachine's team records were seen a few minutes behind its game scores (four U14
   teams 0-0-0 after a final game); the next read catches up.
 
-**Clubs (`data/field-hockey/shootingstar-clubs.json`), by hand on 2026-11-28.** 98 clubs, every one of the 296 teams
+**Clubs (`data/field-hockey/shootingstar-clubs.json`), by hand on 2026-11-28.** 97 clubs, every one of the 292 teams
 matched to one (no automatic club), with the same rules and schema as `festival-clubs.json`: a hometown, website or
 description only with a quoted source, a description of at most 25 words from the club's own site. Researched in two
 halves and each quote checked against a fetched copy of its page (two Mayhem quotes from mainlinefieldhockey.com, which
-rate-limited the check, were read once). Kept empty on purpose: the profiles of clubs matched on the team name alone,
-with no page tying the team to the club (ADK, Aim, Ascend, Elite H, Empower — the "Alpha - Empower" and "Breakaway
-Recruit - Empower" teams; Empower's own page names neither —, Falcon FHC, Hartford Havoc, Hudson Valley, Krossfire,
-Peninsula, Prestige, Seacoast, ST Storm, True Grit, Viper), the hometowns read only from where a club trains (BRAVE,
-Bull City, H2O, Hammers) or a site that names two towns (Colorado Bears), and Saints' 2019-only Chesapeake listing. Groupings that are judgement, not a
+rate-limited the check, were read once). Hometowns and websites were researched again on 2026-11-28 (owner ask: many clubs showed none): 18 more hometowns
+and 6 more club sites, each with a verbatim quote, and for a club known by its team name alone a page tying it to these
+teams (a club page listing Shooting Star Thanksgiving, or matching team names). A club's own page naming where it
+trains counts as its hometown when it names one town (BRAVE, Bull City, Hammers, Omega, Southern Tier Storm, True Grit
+and others; "training-site" in the research notes). 48 of the 97 clubs now have one. Still empty on purpose: Krossfire's
+hometown (two equal training towns; its site is kept), Falcon FHC, Seacoast and Empower (nothing ties the club found to
+this event), Colorado Bears (Denver and Boulder named alike), and clubs whose name alone is all there is. Elevate's
+quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is gone; its hometown
+comes from its practice site. Groupings that are judgement, not a
 source: "Alpha - Empower" and "Breakaway Recruit - Empower" as Empower, apart from "Alpha U16 1"; the "(PA)" Next
 Level teams as Next Level FHC of Lancaster, Pa., apart from the other Next Level teams (both play U16); "Saints Blue"
 and "Saints Gold" with "Saints"; "WCU U12 1" with WCUFHA; "STYX" apart from High Styx. No club is a California club,

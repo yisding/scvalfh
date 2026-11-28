@@ -109,7 +109,9 @@ export function TeamPage({ event, team }: { event: FestivalEventId; team: string
             ? `${card.next.when}, ${card.next.field} v ${opponentWords(card.next.opponent)}`
             : card.placementAhead
               ? `A ${event === 'festival' ? 'Saturday ' : ''}final, set by its place in the pool (below)`
-              : 'No more games on the schedule'}
+              : card.last
+                ? 'No more games on the schedule'
+                : 'No games on the schedule'}
         </dd>
       </dl>
       {card.note ? <p className="sx-note">{card.note}</p> : null}

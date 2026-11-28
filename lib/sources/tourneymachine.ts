@@ -347,6 +347,8 @@ export interface NormalizeOptions {
   infoUrl?: string;
   /** Division names left out whole, with their teams, pools and games (lib/festival/events.ts skipDivisions). */
   skipDivisions?: readonly RegExp[];
+  /** Leave out a team no game names (lib/festival/events.ts dropTeamsWithoutGames). */
+  dropTeamsWithoutGames?: boolean;
   /** Read a game between two pools of a division as a crossover game (lib/festival/events.ts crossoverGames). */
   crossoverGames?: boolean;
   /** The format of a division whose name gives none (lib/festival/events.ts defaultFormat). */
@@ -579,6 +581,19 @@ export function normalizeFestival(raw: unknown, opts: NormalizeOptions): Festiva
       a.startUtc.localeCompare(b.startUtc) || fieldById.get(a.fieldId)!.number - fieldById.get(b.fieldId)!.number || a.key - b.key,
   );
 
+  // A team no game names (Shooting Star's four "College Connection" entries: in the pools whose missing games became
+  // crossovers, never in a game) is left out with its pool place, when the event asks. Never one whose pool feeds a
+  // placement game: there the places are positions, and taking a team out would move every place below it.
+  let keptTeams = teams;
+  let keptDivisions = divisions;
+  if (opts.dropTeamsWithoutGames) {
+    const named = new Set(games.flatMap((g) => g.sides.map((s) => s.teamId).filter((id): id is string => id !== null)));
+    const feeding = new Set(games.flatMap((g) => g.sides.map((s) => s.source?.poolId).filter((id): id is string => !!id)));
+    const dropped = new Set(teams.filter((t) => !named.has(t.id) && !feeding.has(t.poolId)).map((t) => t.id));
+    keptTeams = teams.filter((t) => !dropped.has(t.id));
+    keptDivisions = divisions.map((d) => ({ ...d, pools: d.pools.map((p) => ({ ...p, teamIds: p.teamIds.filter((id) => !dropped.has(id)) })) }));
+  }
+
   return {
     fetchedAt: opts.fetchedAt,
     sourceVersion: opts.sourceVersion,
@@ -595,8 +610,8 @@ export function normalizeFestival(raw: unknown, opts: NormalizeOptions): Festiva
       infoUrl: opts.infoUrl ?? FESTIVAL_INFO_URL,
     },
     fields,
-    divisions,
-    teams,
+    divisions: keptDivisions,
+    teams: keptTeams,
     games,
   };
 }

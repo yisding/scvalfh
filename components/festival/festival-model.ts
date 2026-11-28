@@ -480,7 +480,7 @@ export interface GameRowModel {
   startUtc: string;
   /** '8:00 AM' (ET). */
   time: string;
-  /** 'Field 7'. */
+  /** 'Field 7', without the site (in a two-site event the site is in `note`). */
   field: string;
   divisionSlug: string;
   divisionShort: string;
@@ -489,7 +489,7 @@ export interface GameRowModel {
   sides: [SideModel, SideModel];
   /** 'Final', 'Live', or '' for a game not started (the slot heading carries its time). */
   statusWords: string;
-  /** 'U16 · Pool K · P9', with 'Tied — shoot-out' or 'Exhibition' appended. */
+  /** 'U16 · Pool K · P9' ('… · River City' at a two-site event), with 'Tied — shoot-out' or 'Exhibition' appended. */
   note: string;
   /** The teams in it, for `data-fest-game`. */
   teamSlugs: string[];
@@ -515,10 +515,14 @@ export function gameRow(m: FestivalModel, game: FestivalGame): GameRowModel {
   const division = m.divisionByKey.get(game.divisionKey)!;
   const sides = sidesOf(m, game);
   const poolName = game.poolId ? m.poolById.get(game.poolId)!.name : null;
+  const field = m.fieldById.get(game.fieldId);
   const note = [
     division.short,
     stageLabel(m, game, poolName),
     game.number,
+    // The site rides on the note line: the status slot is 4.25rem (3.25rem on a 320px phone) and does not wrap, so
+    // "River City Field 12" there ran into the team names on a phone. "Field 12" alone fits, as the festival's do.
+    field?.site ?? null,
     isShootoutTie(game) ? SHOOTOUT_WORDS : null,
     game.exhibition ? 'Exhibition' : null,
   ]
@@ -531,7 +535,7 @@ export function gameRow(m: FestivalModel, game: FestivalGame): GameRowModel {
     status: game.status,
     startUtc: game.startUtc,
     time: clockET(game.startUtc),
-    field: fieldName(m, game.fieldId),
+    field: field?.name ?? fieldName(m, game.fieldId),
     divisionSlug: division.slug,
     divisionShort: division.short,
     poolName,
