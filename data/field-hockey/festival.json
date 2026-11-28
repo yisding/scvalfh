@@ -119,8 +119,8 @@
           "id": "h2026103013531113063c50bf97be041",
           "name": "Pool G",
           "teamIds": [
-            "h2026103013531113051ed335ea2b841",
             "h202610301353111301f3db3819a2944",
+            "h2026103013531113051ed335ea2b841",
             "h202610301353111308ac0ac3d7f6843",
             "h202610301353111306004b99fbd7942",
             "h20261030135311130ff5133c0b6cc48"
@@ -153,8 +153,8 @@
           "name": "Pool J",
           "teamIds": [
             "h20261030135311130aeca15716a6c4a",
-            "h2026103013531113155eb8ecb980a48",
             "h2026103013531113141bd1004dd7a42",
+            "h2026103013531113155eb8ecb980a48",
             "h2026103013531113063fbe510496f48",
             "h20261030135311130b6ff6def43c94d"
           ]
@@ -213,8 +213,8 @@
             "h20261030143742212ee97d052b6204f",
             "h20261030143742212c1deb3cd8d0a4b",
             "h20261030143742212f37676d7566445",
-            "h20261030143742212c5abb28c836548",
-            "h2026103014374221254b2ab07eb5044"
+            "h2026103014374221254b2ab07eb5044",
+            "h20261030143742212c5abb28c836548"
           ]
         },
         {
@@ -246,8 +246,8 @@
             "h20261030145612519010d6b3f931e49",
             "h202610301456125195bb32427a3dd48",
             "h202610301456125192cbb80b7e72145",
-            "h2026103014561251948a4d021ede841",
             "h20261030145612519f3902ae9ad664c",
+            "h2026103014561251948a4d021ede841",
             "h20261030145612519c4d1586c903945"
           ]
         },
@@ -331,7 +331,7 @@
       "slug": "adult"
     }
   ],
-  "fetchedAt": "2026-11-28T16:58:23.782Z",
+  "fetchedAt": "2026-11-28T17:28:43.396Z",
   "fields": [
     {
       "id": "h20261030120711072516a028aa69c46",
@@ -7887,7 +7887,10 @@
       "layout": null,
       "number": "P36",
       "poolId": "h2026103013531113068ea57cc231240",
-      "score": null,
+      "score": [
+        0,
+        4
+      ],
       "sides": [
         {
           "label": "IFHCK Ice",
@@ -7902,7 +7905,7 @@
       ],
       "start": "2026-11-28T11:00:00",
       "startUtc": "2026-11-28T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -7913,7 +7916,10 @@
       "layout": null,
       "number": "P71",
       "poolId": "h20261030143742212c426d0f56f0545",
-      "score": null,
+      "score": [
+        0,
+        7
+      ],
       "sides": [
         {
           "label": "Pinnacle Blue",
@@ -7928,7 +7934,7 @@
       ],
       "start": "2026-11-28T11:00:00",
       "startUtc": "2026-11-28T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -7939,7 +7945,10 @@
       "layout": null,
       "number": "P18",
       "poolId": "h2026103013531113063c50bf97be041",
-      "score": null,
+      "score": [
+        2,
+        1
+      ],
       "sides": [
         {
           "label": "IFHCK Fire",
@@ -7954,7 +7963,7 @@
       ],
       "start": "2026-11-28T11:00:00",
       "startUtc": "2026-11-28T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -7965,7 +7974,10 @@
       "layout": null,
       "number": "P13",
       "poolId": "h2026103013531113069042a8868d941",
-      "score": null,
+      "score": [
+        1,
+        1
+      ],
       "sides": [
         {
           "label": "Pinnacle Ivory",
@@ -7980,7 +7992,7 @@
       ],
       "start": "2026-11-28T11:00:00",
       "startUtc": "2026-11-28T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -7991,7 +8003,10 @@
       "layout": null,
       "number": "P14",
       "poolId": "h2026103013531113069042a8868d941",
-      "score": null,
+      "score": [
+        0,
+        5
+      ],
       "sides": [
         {
           "label": "Wizards U14",
@@ -8006,7 +8021,7 @@
       ],
       "start": "2026-11-28T11:00:00",
       "startUtc": "2026-11-28T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -8017,7 +8032,10 @@
       "layout": null,
       "number": "P35",
       "poolId": "h2026103013531113068ea57cc231240",
-      "score": null,
+      "score": [
+        5,
+        0
+      ],
       "sides": [
         {
           "label": "Charlotte Ambush U14",
@@ -8032,7 +8050,7 @@
       ],
       "start": "2026-11-28T11:00:00",
       "startUtc": "2026-11-28T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -8043,7 +8061,10 @@
       "layout": null,
       "number": "P48",
       "poolId": "h20261030145612519806df1577ccf4d",
-      "score": null,
+      "score": [
+        2,
+        0
+      ],
       "sides": [
         {
           "label": "Wizards U19",
@@ -8058,7 +8079,7 @@
       ],
       "start": "2026-11-28T11:00:00",
       "startUtc": "2026-11-28T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -8069,7 +8090,10 @@
       "layout": null,
       "number": "P26",
       "poolId": "h2026103013531113063c50bf97be041",
-      "score": null,
+      "score": [
+        2,
+        1
+      ],
       "sides": [
         {
           "label": "Texas Pride Red",
@@ -8084,7 +8108,7 @@
       ],
       "start": "2026-11-28T11:00:00",
       "startUtc": "2026-11-28T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 5,
@@ -8098,7 +8122,10 @@
       },
       "number": "B1",
       "poolId": null,
-      "score": null,
+      "score": [
+        2,
+        0
+      ],
       "sides": [
         {
           "label": "[1] Dynasty Black",
@@ -8119,7 +8146,7 @@
       ],
       "start": "2026-11-28T11:00:00",
       "startUtc": "2026-11-28T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 5,
@@ -8133,7 +8160,10 @@
       },
       "number": "B2",
       "poolId": null,
-      "score": null,
+      "score": [
+        4,
+        2
+      ],
       "sides": [
         {
           "label": "[3] Doral U12",
@@ -8154,7 +8184,7 @@
       ],
       "start": "2026-11-28T11:00:00",
       "startUtc": "2026-11-28T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 14,
@@ -8168,7 +8198,10 @@
       },
       "number": "B1",
       "poolId": null,
-      "score": null,
+      "score": [
+        6,
+        0
+      ],
       "sides": [
         {
           "label": "[1] Key Biscayne Field Hockey U14",
@@ -8189,7 +8222,7 @@
       ],
       "start": "2026-11-28T11:00:00",
       "startUtc": "2026-11-28T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 3,
@@ -8203,7 +8236,10 @@
       },
       "number": "B2",
       "poolId": null,
-      "score": null,
+      "score": [
+        1,
+        1
+      ],
       "sides": [
         {
           "label": "[3] U10 Gateway Red Stripes",
@@ -8224,7 +8260,7 @@
       ],
       "start": "2026-11-28T11:00:00",
       "startUtc": "2026-11-28T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -8562,20 +8598,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool G 1st Place",
+          "label": "[1] Texas Pride Red",
           "source": {
             "place": 1,
             "poolId": "h2026103013531113063c50bf97be041"
           },
-          "teamId": null
+          "teamId": "h202610301353111301f3db3819a2944"
         },
         {
-          "label": "Pool H 1st Place",
+          "label": "[1] Polar Bears U14",
           "source": {
             "place": 1,
             "poolId": "h2026103013531113069042a8868d941"
           },
-          "teamId": null
+          "teamId": "h2026103013531113054c85d2bec0a41"
         }
       ],
       "start": "2026-11-28T13:00:00",
@@ -8605,12 +8641,12 @@
           "teamId": "h20261030135311130659ea976622a45"
         },
         {
-          "label": "Pool J 2nd Place",
+          "label": "[2] Charlotte Ambush U14",
           "source": {
             "place": 2,
             "poolId": "h2026103013531113068ea57cc231240"
           },
-          "teamId": null
+          "teamId": "h2026103013531113141bd1004dd7a42"
         }
       ],
       "start": "2026-11-28T13:00:00",
@@ -8640,12 +8676,12 @@
           "teamId": "h20261030135311130c543993a9e2c49"
         },
         {
-          "label": "Pool J 3rd Place",
+          "label": "[3] IFHCK Ice",
           "source": {
             "place": 3,
             "poolId": "h2026103013531113068ea57cc231240"
           },
-          "teamId": null
+          "teamId": "h2026103013531113155eb8ecb980a48"
         }
       ],
       "start": "2026-11-28T13:00:00",
@@ -8675,12 +8711,12 @@
           "teamId": "h2026103013531113017b43ddd835144"
         },
         {
-          "label": "Pool J 4th Place",
+          "label": "[4] Spirit of USA",
           "source": {
             "place": 4,
             "poolId": "h2026103013531113068ea57cc231240"
           },
-          "teamId": null
+          "teamId": "h2026103013531113063fbe510496f48"
         }
       ],
       "start": "2026-11-28T13:00:00",
@@ -8736,12 +8772,12 @@
           "teamId": "h2026103013531113037306406b2b94a"
         },
         {
-          "label": "Pool J 5th Place",
+          "label": "[5] U14 Gateway White",
           "source": {
             "place": 5,
             "poolId": "h2026103013531113068ea57cc231240"
           },
-          "teamId": null
+          "teamId": "h20261030135311130b6ff6def43c94d"
         }
       ],
       "start": "2026-11-28T13:00:00",
@@ -8850,20 +8886,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool G 5th Place",
+          "label": "[5] Cape Ann FHC Black",
           "source": {
             "place": 5,
             "poolId": "h2026103013531113063c50bf97be041"
           },
-          "teamId": null
+          "teamId": "h20261030135311130ff5133c0b6cc48"
         },
         {
-          "label": "Pool H 5th Place",
+          "label": "[5] Wizards U14",
           "source": {
             "place": 5,
             "poolId": "h2026103013531113069042a8868d941"
           },
-          "teamId": null
+          "teamId": "h202610301353111305b924fa1cdc641"
         }
       ],
       "start": "2026-11-28T14:00:00",
@@ -8911,20 +8947,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool G 4th Place",
+          "label": "[4] IFHCK Fire",
           "source": {
             "place": 4,
             "poolId": "h2026103013531113063c50bf97be041"
           },
-          "teamId": null
+          "teamId": "h202610301353111306004b99fbd7942"
         },
         {
-          "label": "Pool H 4th Place",
+          "label": "[4] Florida United Red",
           "source": {
             "place": 4,
             "poolId": "h2026103013531113069042a8868d941"
           },
-          "teamId": null
+          "teamId": "h20261030135311130a8b83fd5abe246"
         }
       ],
       "start": "2026-11-28T14:00:00",
@@ -9006,12 +9042,12 @@
           "teamId": "h202610301353111303a361285130944"
         },
         {
-          "label": "Pool J 1st Place",
+          "label": "[1] Texas Pride White",
           "source": {
             "place": 1,
             "poolId": "h2026103013531113068ea57cc231240"
           },
-          "teamId": null
+          "teamId": "h20261030135311130aeca15716a6c4a"
         }
       ],
       "start": "2026-11-28T14:00:00",
@@ -9033,20 +9069,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool G 2nd Place",
+          "label": "[2] AGH U14 1",
           "source": {
             "place": 2,
             "poolId": "h2026103013531113063c50bf97be041"
           },
-          "teamId": null
+          "teamId": "h2026103013531113051ed335ea2b841"
         },
         {
-          "label": "Pool H 2nd Place",
+          "label": "[2] Pinnacle Ivory",
           "source": {
             "place": 2,
             "poolId": "h2026103013531113069042a8868d941"
           },
-          "teamId": null
+          "teamId": "h2026103013531113087597e6c08394f"
         }
       ],
       "start": "2026-11-28T14:00:00",
@@ -9068,20 +9104,20 @@
       "score": null,
       "sides": [
         {
-          "label": "Pool G 3rd Place",
+          "label": "[3] U14 Gateway Red Stars",
           "source": {
             "place": 3,
             "poolId": "h2026103013531113063c50bf97be041"
           },
-          "teamId": null
+          "teamId": "h202610301353111308ac0ac3d7f6843"
         },
         {
-          "label": "Pool H 3rd Place",
+          "label": "[3] Windy City Spark",
           "source": {
             "place": 3,
             "poolId": "h2026103013531113069042a8868d941"
           },
-          "teamId": null
+          "teamId": "h20261030135311130957eb62120a84f"
         }
       ],
       "start": "2026-11-28T14:00:00",
@@ -9089,7 +9125,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/28/2026 4:45:15 PM",
+  "sourceVersion": "v6_11/28/2026 5:27:16 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -9625,10 +9661,10 @@
       "name": "AGH U14 1",
       "poolId": "h2026103013531113063c50bf97be041",
       "record": {
-        "ga": 1,
-        "gd": 19,
-        "gf": 20,
-        "l": 0,
+        "ga": 3,
+        "gd": 18,
+        "gf": 21,
+        "l": 1,
         "pts": 9,
         "t": 0,
         "w": 3
@@ -9657,10 +9693,10 @@
       "name": "Cape Ann FHC Black",
       "poolId": "h2026103013531113063c50bf97be041",
       "record": {
-        "ga": 16,
-        "gd": -16,
-        "gf": 0,
-        "l": 3,
+        "ga": 18,
+        "gd": -17,
+        "gf": 1,
+        "l": 4,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -9674,12 +9710,12 @@
       "poolId": "h2026103013531113068ea57cc231240",
       "record": {
         "ga": 4,
-        "gd": -1,
-        "gf": 3,
+        "gd": 4,
+        "gf": 8,
         "l": 1,
-        "pts": 4,
+        "pts": 7,
         "t": 1,
-        "w": 1
+        "w": 2
       },
       "slug": "u14-11v11-charlotte-ambush"
     },
@@ -9690,12 +9726,12 @@
       "poolId": "h2026103013531113069042a8868d941",
       "record": {
         "ga": 8,
-        "gd": -7,
-        "gf": 1,
+        "gd": -2,
+        "gf": 6,
         "l": 3,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u14-11v11-florida-united-red"
     },
@@ -9737,10 +9773,10 @@
       "name": "U14 Gateway White",
       "poolId": "h2026103013531113068ea57cc231240",
       "record": {
-        "ga": 19,
-        "gd": -19,
+        "ga": 24,
+        "gd": -24,
         "gf": 0,
-        "l": 3,
+        "l": 4,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -9753,13 +9789,13 @@
       "name": "IFHCK Fire",
       "poolId": "h2026103013531113063c50bf97be041",
       "record": {
-        "ga": 16,
-        "gd": -15,
-        "gf": 1,
+        "ga": 17,
+        "gd": -14,
+        "gf": 3,
         "l": 3,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u14-11v11-ifhck-fire"
     },
@@ -9769,10 +9805,10 @@
       "name": "IFHCK Ice",
       "poolId": "h2026103013531113068ea57cc231240",
       "record": {
-        "ga": 0,
-        "gd": 5,
+        "ga": 4,
+        "gd": 1,
         "gf": 5,
-        "l": 0,
+        "l": 1,
         "pts": 7,
         "t": 1,
         "w": 2
@@ -9817,12 +9853,12 @@
       "name": "Pinnacle Ivory",
       "poolId": "h2026103013531113069042a8868d941",
       "record": {
-        "ga": 2,
+        "ga": 3,
         "gd": 8,
-        "gf": 10,
+        "gf": 11,
         "l": 0,
-        "pts": 7,
-        "t": 1,
+        "pts": 8,
+        "t": 2,
         "w": 2
       },
       "slug": "u14-11v11-pinnacle-ivory"
@@ -9865,13 +9901,13 @@
       "name": "Texas Pride Red",
       "poolId": "h2026103013531113063c50bf97be041",
       "record": {
-        "ga": 1,
-        "gd": 12,
-        "gf": 13,
+        "ga": 2,
+        "gd": 13,
+        "gf": 15,
         "l": 0,
-        "pts": 9,
+        "pts": 12,
         "t": 0,
-        "w": 3
+        "w": 4
       },
       "slug": "u14-11v11-texas-pride-red"
     },
@@ -9882,12 +9918,12 @@
       "poolId": "h2026103013531113068ea57cc231240",
       "record": {
         "ga": 2,
-        "gd": 17,
-        "gf": 19,
+        "gd": 21,
+        "gf": 23,
         "l": 0,
-        "pts": 9,
+        "pts": 12,
         "t": 0,
-        "w": 3
+        "w": 4
       },
       "slug": "u14-11v11-texas-pride-white"
     },
@@ -9913,12 +9949,12 @@
       "name": "Windy City Spark",
       "poolId": "h2026103013531113069042a8868d941",
       "record": {
-        "ga": 2,
+        "ga": 3,
         "gd": 7,
-        "gf": 9,
+        "gf": 10,
         "l": 1,
-        "pts": 6,
-        "t": 0,
+        "pts": 7,
+        "t": 1,
         "w": 2
       },
       "slug": "u14-11v11-windy-city-spark"
@@ -9929,10 +9965,10 @@
       "name": "Wizards U14",
       "poolId": "h2026103013531113069042a8868d941",
       "record": {
-        "ga": 19,
-        "gd": -19,
+        "ga": 24,
+        "gd": -24,
         "gf": 0,
-        "l": 3,
+        "l": 4,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -10042,12 +10078,12 @@
       "poolId": "h20261030143742212c426d0f56f0545",
       "record": {
         "ga": 1,
-        "gd": 13,
-        "gf": 14,
+        "gd": 20,
+        "gf": 21,
         "l": 0,
-        "pts": 12,
+        "pts": 15,
         "t": 0,
-        "w": 4
+        "w": 5
       },
       "slug": "u16-florida-united"
     },
@@ -10249,10 +10285,10 @@
       "name": "Pinnacle Blue",
       "poolId": "h20261030143742212c426d0f56f0545",
       "record": {
-        "ga": 12,
-        "gd": -10,
+        "ga": 19,
+        "gd": -17,
         "gf": 2,
-        "l": 3,
+        "l": 4,
         "pts": 1,
         "t": 1,
         "w": 0
@@ -10809,10 +10845,10 @@
       "name": "San Francisco Hawks U19",
       "poolId": "h20261030145612519806df1577ccf4d",
       "record": {
-        "ga": 6,
-        "gd": -2,
+        "ga": 8,
+        "gd": -4,
         "gf": 4,
-        "l": 2,
+        "l": 3,
         "pts": 3,
         "t": 0,
         "w": 1
@@ -10906,12 +10942,12 @@
       "poolId": "h20261030145612519806df1577ccf4d",
       "record": {
         "ga": 7,
-        "gd": -4,
-        "gf": 3,
+        "gd": -2,
+        "gf": 5,
         "l": 3,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u19-wizards"
     },
