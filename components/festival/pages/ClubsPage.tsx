@@ -67,7 +67,7 @@ export function ClubsPage({ event }: { event: FestivalEventId }) {
                     {club.name}
                   </Link>
                   <span className="text-cell text-ink-2">
-                    {[club.region, club.teamsWord, club.record ? `${club.record} in pool games` : null].filter(Boolean).join(' · ')}
+                    {[club.region, club.teamsWord, club.record ? `${club.record} in pool games` : club.scheduleWords].filter(Boolean).join(' · ')}
                   </span>
                 </div>
                 <ul className="m-0 flex list-none flex-wrap gap-x-4 p-0 text-cell">

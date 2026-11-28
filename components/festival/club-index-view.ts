@@ -25,6 +25,12 @@ export interface ClubRowModel {
   teamsWord: string;
   /** The teams' pool records added up: '7-3-1'; null before any of them has played. */
   record: string | null;
+  /**
+   * 'no games scheduled' when the feed lists no game at all for any of the club's teams, so the row says why it has
+   * no record. Shooting Star's "College Connection" entries (2026-11-28): one in each of the four pools whose missing
+   * games TourneyMachine scheduled as crossover games instead, none of them in a game.
+   */
+  scheduleWords: string | null;
   site: { name: string; href: string } | null;
   /** The other festival clubs that are the same club on this site (HTC and HTC CA), each row linking the other. */
   siblings: ClubSiblingModel[];
@@ -60,6 +66,7 @@ export function clubRow(m: FestivalModel, club: FestivalClub, site: SiteClubLook
     teams: club.teamIds.map((id) => teamRef(m, id)),
     teamsWord: plural(club.teamIds.length, 'team'),
     record: total.w + total.l + total.t > 0 ? recordString(total) : null,
+    scheduleWords: club.teamIds.every((id) => (m.gamesOfTeam.get(id) ?? []).length === 0) ? 'no games scheduled' : null,
     site: info ? { name: info.name, href: info.href } : null,
     siblings: info ? siblingClubs(m, club) : [],
   };

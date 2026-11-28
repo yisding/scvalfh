@@ -4019,6 +4019,11 @@ two, 338 of 730 games final):
   `ScoreForPool`; 16 teams' records differ from their games once these are counted), so the file keeps them as
   `kind: 'crossover'` with both teams and no pool (`crossoverGames`). The festival's feed has none, and there such a
   game still fails the refresh.
+- **"College Connection" entries with no games.** Four teams named for the organizer's brand ("College Conenction
+  U12", "College Connection U14", "U19", "U19 2") sit in exactly the four pools that have crossover games (U12 Pool A,
+  U14 7v7 Pool B, U19 Pools H and L), and no game names any of them (their `IDGames` are empty, their records 0-0-0):
+  placeholders whose games TourneyMachine scheduled as crossovers. They are kept as TourneyMachine lists them; the
+  clubs list says "no games scheduled" and the team page "No games on the schedule" (2026-11-28).
 - **No placement games.** Every game is a pool game or a crossover; nothing is fed from pool places.
 - **The rules, from the organizer.** Performance Sport Events' event page (it answers a browser User-Agent) links its
   club packet, https://performancesportevents.com/wp-content/uploads/2026/10/SSTG26-Club-Packet.pdf (read
