@@ -303,12 +303,41 @@ function recordKey(m: FestivalModel, teamId: string): string {
  */
 export function tieAt(m: FestivalModel, pool: FestivalPool, place: number): { tied: boolean; first: number; last: number } {
   const ids = pool.teamIds;
-  const key = recordKey(m, ids[place - 1]);
   let first = place;
   let last = place;
-  while (first > 1 && recordKey(m, ids[first - 2]) === key) first--;
-  while (last < ids.length && recordKey(m, ids[last]) === key) last++;
+  while (first > 1 && level(m, ids[first - 2], ids[first - 1])) first--;
+  while (last < ids.length && level(m, ids[last - 1], ids[last])) last++;
   return { tied: last > first, first, last };
+}
+
+/**
+ * Whether two neighbours in TourneyMachine's order are level on what the event's tiebreak lets the feed decide
+ * (FestivalEventInfo.tiebreak). The festival's (regs D.2): points, wins, goal difference and goals for. Shooting Star's
+ * (its club packet): points, then the head-to-head result, then goal difference (TourneyMachine's `gd`, which already
+ * counts at most 8 goals a game, as the packet says), then goals allowed; its fifth step, the goal difference against
+ * the next team, is not decided here, so teams it would separate stay shared ("=1"), never a wrong order.
+ */
+function level(m: FestivalModel, a: string, b: string): boolean {
+  if (m.event.tiebreak === 'usafh') return recordKey(m, a) === recordKey(m, b);
+  const [ra, rb] = [m.teamById.get(a)!.record, m.teamById.get(b)!.record];
+  if (ra.pts !== rb.pts || ra.gd !== rb.gd || ra.ga !== rb.ga) return false;
+  return headToHead(m, a, b) === 0;
+}
+
+/**
+ * Goals for `a` less goals for `b` over their final pool games against each other (0 when they have not met). Pool
+ * games only: they are what the table counts (a crossover counts in neither), and gamesOfPool is indexed before
+ * gamesOfTeam, which a placement side's tieAt can be asked for while it is still being built.
+ */
+function headToHead(m: FestivalModel, a: string, b: string): number {
+  let diff = 0;
+  for (const g of m.gamesOfPool.get(m.teamById.get(a)!.poolId) ?? []) {
+    if (g.status !== 'final' || !g.score) continue;
+    const ids = g.sides.map((s) => s.teamId);
+    if (!ids.includes(b)) continue;
+    diff += ids[0] === a ? g.score[0] - g.score[1] : g.score[1] - g.score[0];
+  }
+  return diff;
 }
 
 /** A team's place in its pool ('2nd of 6', 'tied for 1st of 6'), once the pool has a result. */

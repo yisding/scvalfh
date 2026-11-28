@@ -40,7 +40,8 @@ export interface FestivalEventInfo {
   commitPrefix: string;
   /**
    * A game's length as the organizer states it, printed on the division pages; null when no source states one.
-   * The National Hockey Festival: "The format is 55-minute games".
+   * The National Hockey Festival: "The format is 55-minute games". Shooting Star's club packet: "55 minute games
+   * (2 x 25 min halves)" (11v11) and "55 minute games (4 x 12 min quarters)" (7v7).
    */
   statedGameMinutes: number | null;
   /**
@@ -61,8 +62,8 @@ export interface FestivalEventInfo {
    */
   crossoverGames: boolean;
   /**
-   * The format of a division whose name gives none ("U16 Team Division"): the organizer's page lists "U19, U16, and
-   * U14 11v11", so 11v11. Null for an event whose every division names its format (an unnamed one fails the refresh).
+   * The format of a division whose name gives none ("U16 Team Division"): the organizer's page lists "U19 11v11, U16
+   * 11v11, U14 11v11, U14 7v7 Girls, U12 7v7 CO-ED", so 11v11. Null for an event whose every division names its format (an unnamed one fails the refresh).
    */
   defaultFormat: '11v11' | '7v7' | null;
   /**
@@ -70,6 +71,16 @@ export interface FestivalEventInfo {
    * Complex' → 'River City'): the feed's own name otherwise. Unused with one complex (no field names a site).
    */
   siteNames: Readonly<Record<string, string>>;
+  /**
+   * How a pool table's level teams are told apart where the pages decide what is still tied (components/festival/
+   * festival-model.ts tieAt): 'usafh', USA Field Hockey's regulations D.2 (points, wins, goal difference, goals for,
+   * then head-to-head and a shoot-out the feed lacks); 'shootingstar', the club packet's "Tie breaker criteria"
+   * (points, head-to-head, goal difference counting at most 8 goals a game, goals allowed, then the goal difference
+   * against the next team, then co-champions).
+   */
+  tiebreak: 'usafh' | 'shootingstar';
+  /** The organizer's rules document, when it has one the pages cite. */
+  rulesUrl: string | null;
   /** The home page notice's kicker meta: 'Naples, Fla. · Nov 26–28'. */
   noticeMeta: string;
 }
@@ -90,6 +101,8 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     commitPrefix: 'data: refresh festival',
     statedGameMinutes: 55,
     scheduleGameMinutes: 55,
+    tiebreak: 'usafh',
+    rulesUrl: null,
     skipDivisions: [],
     crossoverGames: false,
     defaultFormat: null,
@@ -109,8 +122,10 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     dataName: 'shootingstar',
     workflow: 'update-data-shootingstar.yml',
     commitPrefix: 'data: refresh shootingstar',
-    statedGameMinutes: null,
+    statedGameMinutes: 55,
     scheduleGameMinutes: 55,
+    tiebreak: 'shootingstar',
+    rulesUrl: 'https://performancesportevents.com/wp-content/uploads/2026/10/SSTG26-Club-Packet.pdf',
     // Matched, not compared: a renamed or second showcase session must not fail a live weekend's refresh.
     skipDivisions: [/showcase/i],
     crossoverGames: true,

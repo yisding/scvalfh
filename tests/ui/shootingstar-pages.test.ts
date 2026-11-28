@@ -17,6 +17,7 @@ import ClubsPage, { generateMetadata as clubsMetadata } from '../../app/shooting
 import ClubPage, { generateMetadata as clubMetadata, generateStaticParams as clubParams } from '../../app/shootingstar/clubs/[club]/page';
 import SchedulePage, { generateMetadata as scheduleMetadata } from '../../app/shootingstar/schedule/page';
 import TeamPage, { generateMetadata as teamMetadata, generateStaticParams as teamParams } from '../../app/shootingstar/teams/[team]/page';
+import { festivalModel, poolTable } from '../../components/festival/festival-model';
 import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs, getFestival } from '../../lib/festival/festival';
 import { stripTags } from './html-text';
 
@@ -93,10 +94,12 @@ describe('every page', () => {
     }
   });
 
-  it('claims no finals, no stated game length, no pool champion', () => {
+  it('claims no finals or shoot-outs, and names no team a champion', () => {
     for (const [name, html] of Object.entries(PAGES)) {
       const text = stripTags(html);
-      expect(text, name).not.toMatch(/-minute games|Saturday final|champion|shoot-out/i);
+      expect(text, name).not.toMatch(/Saturday final|shoot-out/i);
+      // The club packet's "co-champions" is the hub's About text only, never a team's line.
+      if (name !== 'hub') expect(text, name).not.toMatch(/champion/i);
       expect(html, name).not.toContain('id="bracket"');
       expect(html, name).not.toContain('id="placement"');
     }
@@ -131,7 +134,8 @@ describe('crossover games', () => {
       return FILE.divisions.flatMap((d) => d.pools).find((p) => p.id === t.poolId)!.name;
     });
     expect(schedule).toContain(`${pools[0]} v ${pools[1]}`);
-    expect(stripTags(division)).toMatch(/crossover games?, between two pools, counts? in neither table/);
+    expect(stripTags(division)).toMatch(/crossover games?, (each )?between two of its pools, counts? in neither pool’s table/);
+    expect(pools.every((p) => p.startsWith('Pool '))).toBe(true);
     expect(stripTags(team)).toContain(`Crossover, ${pools[0]} v ${pools[1]}: not in the pool table`);
   });
 });
@@ -164,4 +168,33 @@ describe('the event as the copy describes it', () => {
     }
   });
 
+});
+
+describe('the event’s rules, from its club packet (DESIGN §37.3)', () => {
+  it('prints the 55-minute games and quotes the packet’s tiebreak order and 8-goal cap', () => {
+    expect(stripTags(division)).toContain('55-minute games');
+    const text = stripTags(hub);
+    expect(text).toContain('club packet');
+    expect(text).toContain('a game counts for at most 8 goals');
+    expect(hub).toContain('href="https://performancesportevents.com/wp-content/uploads/2026/10/SSTG26-Club-Packet.pdf"');
+  });
+
+  it('never shares a rank between neighbours a head-to-head result separates', () => {
+    const m = festivalModel('shootingstar');
+    for (const d of FILE.divisions) {
+      for (const p of d.pools) {
+        const rows = poolTable(m, p.id).rows;
+        rows.forEach((row, i) => {
+          const next = rows[i + 1];
+          if (!next || !row.tied || row.rank !== next.rank) return;
+          const met = FILE.games.filter(
+            (g) => g.kind === 'pool' && g.status === 'final' && g.sides.every((s) => s.teamId === row.team.id || s.teamId === next.team.id),
+          );
+          const diff = met.reduce((n, g) => n + (g.sides[0].teamId === row.team.id ? g.score![0] - g.score![1] : g.score![1] - g.score![0]), 0);
+          expect(diff, `${row.team.name} v ${next.team.name}`).toBe(0);
+          expect([row.pts, row.gd, row.ga]).toEqual([next.pts, next.gd, next.ga]);
+        });
+      }
+    }
+  });
 });

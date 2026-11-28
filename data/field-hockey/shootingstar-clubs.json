@@ -171,7 +171,7 @@
     },
     {
       "california": false,
-      "description": "Northeastern Pennsylvania club, founded in 2022, offering year-round training and travel teams for female athletes.",
+      "description": "Northeastern Pennsylvania club that began as a 2022 camp and became a year-round club in 2025, with travel teams for female athletes.",
       "evidence": [
         {
           "quote": "BRAVE FHC has our own training facility located at 275 Johnson Street Wilkes Barre.",
@@ -184,6 +184,10 @@
         {
           "quote": "BRAVE FHC provides year round opportunities for athletes to grow, compete and connect.",
           "url": "https://bravefhc.com/"
+        },
+        {
+          "quote": "In 2022 we started with a small camp, which grew into a summer league. In 2025 we went all in, launching a highly competitive, year-round club",
+          "url": "https://bravefhc.com/about-us/"
         }
       ],
       "match": [
@@ -191,7 +195,7 @@
       ],
       "name": "BRAVE Field Hockey Club",
       "norCal": false,
-      "region": "Wilkes-Barre, Pa.",
+      "region": null,
       "siteClub": null,
       "slug": "brave-fhc",
       "website": "https://bravefhc.com/"
@@ -212,7 +216,7 @@
     },
     {
       "california": false,
-      "description": "Durham club working to grow field hockey in North Carolina through seasonal club programs, clinics and recruiting services.",
+      "description": "Club working to grow field hockey in North Carolina through seasonal club programs, clinics and recruiting services.",
       "evidence": [
         {
           "quote": "Outdoor Training Site: Williams Field at Jack Katz Stadium, 30 Brodie Gym Dr. Durham, NC 27708",
@@ -453,27 +457,18 @@
     },
     {
       "california": false,
-      "description": "Uses field hockey to develop youth, with development programs for ages 6-12 and competitive programs for ages 10-19.",
-      "evidence": [
-        {
-          "quote": "Using field hockey as a tool to develop and empower youth on the field and beyond.",
-          "url": "https://empowerfieldhockey.com/"
-        },
-        {
-          "quote": "We offer development programs for youth ages 6-12, and competitive programs for ages 10-19.",
-          "url": "https://empowerfieldhockey.com/"
-        }
-      ],
+      "description": null,
+      "evidence": [],
       "match": [
         "alpha - empower",
         "breakaway recruit - empower"
       ],
-      "name": "Empower Field Hockey",
+      "name": "Empower",
       "norCal": false,
       "region": null,
       "siteClub": null,
       "slug": "empower-field-hockey",
-      "website": "https://empowerfieldhockey.com/"
+      "website": null
     },
     {
       "california": false,
@@ -602,7 +597,7 @@
     },
     {
       "california": false,
-      "description": "Northern Virginia organization offering girls travel teams from U8 to U19, rec leagues and skills training.",
+      "description": "Organization training in Leesburg, Va., offering girls travel teams from U8 to U19, rec leagues and skills training.",
       "evidence": [
         {
           "quote": "All of our outdoor training is held at Philip A. Bolen Park in Leesburg, Virginia while all of our indoor training is held at Dulles Sportsplex in Sterling, Virginia.",
@@ -1305,7 +1300,7 @@
           "url": "https://www.princetonfhc.com/what-we-do"
         },
         {
-          "quote": "Central New Jersey's Premier Youth Field Hockey Club.",
+          "quote": "Central New Jersey's Premier Youth Field Hockey Program",
           "url": "https://www.princetonfhc.com"
         }
       ],
@@ -1424,18 +1419,13 @@
     {
       "california": false,
       "description": null,
-      "evidence": [
-        {
-          "quote": "Saints FHC Chesapeake, Va. 8",
-          "url": "https://archive.teamusa.com/usa-field-hockey/events/2019/july/08/ncc/qualified-teams.html"
-        }
-      ],
+      "evidence": [],
       "match": [
         "saints"
       ],
       "name": "Saints FHC",
       "norCal": false,
-      "region": "Chesapeake, Va.",
+      "region": null,
       "siteClub": null,
       "slug": "saints-fhc",
       "website": null

@@ -18,7 +18,7 @@ import { festivalModel } from '../festival-model';
 /**
  * Shared by every event (DESIGN §37): app/festival/[division]/page.tsx and its /shootingstar twin render this with their
  * event; what follows describes the festival's, and Shooting Star's differs only where its data does (no finals,
- * two sites, no California teams) or where its organizer states less (no game length, no tiebreak order).
+ * two sites, no California teams) or its rules do (its club packet's tiebreak order and 8-goal difference cap).
  *
  * /festival/[division] — one division of the National Hockey Festival (DESIGN §35): its pools in TourneyMachine's
  * order, its Saturday placement games laid out as TourneyMachine draws them, and every game by day and time slot.
@@ -107,10 +107,11 @@ export function DivisionPage({ event, division }: { event: FestivalEventId; divi
           </p>
         ) : (
           <p className="sx-note">
-            In TourneyMachine’s order, with 3 points for a win and 1 for a tie. Teams level on points, wins, goal
-            difference and goals for share a rank (“=1”): TourneyMachine lists them alphabetically.{' '}
+            In TourneyMachine’s order: points (3 for a win, 1 for a tie), then the head-to-head result, goal difference
+            and goals allowed. Goal difference counts at most 8 goals a game, the event’s rule, so it can differ from
+            GF less GA. Teams level on all four share a rank (“=1”).{' '}
             <Link href={`${m.base}#about`} prefetch={false} className="sx-link">
-              About these results
+              How ties are broken
             </Link>
           </p>
         )}

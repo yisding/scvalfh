@@ -18,7 +18,7 @@ import { festivalModel } from '../festival-model';
 /**
  * Shared by every event (DESIGN §37): app/festival/page.tsx and its /shootingstar twin render this with their
  * event; what follows describes the festival's, and Shooting Star's differs only where its data does (no finals,
- * two sites, no California teams) or where its organizer states less (no game length, no tiebreak order).
+ * two sites, no California teams) or its rules do (its club packet's tiebreak order and 8-goal difference cap).
  *
  * /festival — "How are our teams doing at the National Hockey Festival?" (DESIGN §35).
  *
@@ -205,14 +205,15 @@ export function HubPage({ event }: { event: FestivalEventId }) {
               not settled until the event staff fill it in.
             </p>
             <p>
-              While games are on, this page is checked for new scores three times an hour (about 10, 30 and 50 minutes
-              after each hour’s games end), and a new result appears here a few minutes after the check that finds it.
+              While games are on, this page is checked for new scores six times an hour (every 10 minutes from about 10
+              minutes after each hour’s games end), and a new result appears here a few minutes after the check that
+              finds it.
               Scores at the fields are often entered late. These results are unofficial: TourneyMachine and the event
               staff are the ones to trust.
             </p>
             </>
           ) : (
-            <ShootingStarAbout resultsUrl={view.resultsUrl} infoUrl={view.infoUrl} hasFinals={hasFinals} />
+            <ShootingStarAbout resultsUrl={view.resultsUrl} infoUrl={view.infoUrl} rulesUrl={m.event.rulesUrl} hasFinals={hasFinals} />
           )}
           <p className="mb-0">
             See a wrong score or a team under the wrong club?{' '}
@@ -225,11 +226,21 @@ export function HubPage({ event }: { event: FestivalEventId }) {
 }
 
 /**
- * Shooting Star Thanksgiving's "About these results" (DESIGN §37): where the results come from and what the pages do
- * with them, and nothing about the event's rules that no source states (no game length, no tiebreak order, no
- * champion: Performance Sport Events' page states none of them, and its rules document could not be read).
+ * Shooting Star Thanksgiving's "About these results" (DESIGN §37): where the results come from, the event's own rules
+ * as its club packet states them (FestivalEventInfo.rulesUrl: game length, points, the tiebreak order and its
+ * goal-difference cap, pool winners), and what the pages do with them.
  */
-function ShootingStarAbout({ resultsUrl, infoUrl, hasFinals }: { resultsUrl: string; infoUrl: string; hasFinals: boolean }) {
+function ShootingStarAbout({
+  resultsUrl,
+  infoUrl,
+  rulesUrl,
+  hasFinals,
+}: {
+  resultsUrl: string;
+  infoUrl: string;
+  rulesUrl: string | null;
+  hasFinals: boolean;
+}) {
   return (
     <>
       <p className="m-0">
@@ -237,19 +248,24 @@ function ShootingStarAbout({ resultsUrl, infoUrl, hasFinals }: { resultsUrl: str
         where the tournament posts them; the event itself is on{' '}
         <ExternalLink href={infoUrl}>Performance Sport Events’ site</ExternalLink>. Games are played at two sites, Glover
         Park in Glen Allen and River City in Midlothian, so every game names its site beside its field. Times are the
-        venue’s, Eastern (ET), with Pacific (PT) beside each time slot.
+        venue’s, Eastern (ET), with Pacific (PT) beside each time slot. Games last 55 minutes: two 25-minute halves
+        at 11v11, four 12-minute quarters at 7v7.
       </p>
       <p className="m-0">
         {hasFinals
           ? 'Every pool plays its games, then the finals TourneyMachine lists.'
-          : 'Every game is a pool game: TourneyMachine lists no finals.'}{' '}
-        A few divisions also play crossover games between two of their pools; TourneyMachine counts those in neither
-        pool’s table, and so do these pages.
+          : 'There are no finals: TourneyMachine lists only pool-stage games, and the event recognizes each pool’s winner.'}{' '}
+        A few divisions also play crossover games between their pools; TourneyMachine counts those in neither pool’s
+        table, and so do these pages.
       </p>
       <p>
-        Pool tables are in TourneyMachine’s order, with 3 points for a win and 1 for a tie. Teams level on points, wins,
-        goal difference and goals for share a rank here (“=1”): TourneyMachine lists them alphabetically, and its feed
-        carries nothing that separates them.
+        Pool tables are in TourneyMachine’s order. The event’s{' '}
+        {rulesUrl ? <ExternalLink href={rulesUrl}>club packet</ExternalLink> : 'club packet'} gives 3 points for a win, 1
+        for a tie and 0 for a loss (a forfeit is a 0–3 loss), and breaks a tie on points by the head-to-head result,
+        then goal difference, in which a game counts for at most 8 goals, then goals allowed, then goal difference
+        against the next team; teams still level are co-champions. TourneyMachine’s goal difference already has the
+        8-goal cap, so it can differ from goals for less goals against. Teams level on points, head-to-head, goal
+        difference and goals allowed share a rank here (“=1”).
       </p>
       <p>
         While games are on, this page is checked for new scores six times an hour (every 10 minutes from about 10

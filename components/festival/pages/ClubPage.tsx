@@ -20,7 +20,7 @@ import { festivalModel } from '../festival-model';
 /**
  * Shared by every event (DESIGN §37): app/festival/clubs/[club]/page.tsx and its /shootingstar twin render this with their
  * event; what follows describes the festival's, and Shooting Star's differs only where its data does (no finals,
- * two sites, no California teams) or where its organizer states less (no game length, no tiebreak order).
+ * two sites, no California teams) or its rules do (its club packet's tiebreak order and 8-goal difference cap).
  *
  * /festival/clubs/[club] — one club at the National Hockey Festival (DESIGN §35): what a parent juggling several
  * teams on twelve fields needs. A Follow-all control, a summary of every team (pool, record, place, next game or

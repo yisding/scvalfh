@@ -10,8 +10,9 @@
 # for the Festival"); its header explains every choice, and only what differs is said here.
 #
 # Schedule (lib/festival/festival-crons.ts, the festival's rule). Games start on the hour (Fri and Sat 8 AM-7 PM ET,
-# Sun 8 AM-1 PM: TourneyMachine's slots). No source states Shooting Star's game length, so a slot is taken to end
-# at :55 as the festival's does (lib/festival/events.ts scheduleGameMinutes), and six runs follow it, 12 to 62
+# Sun 8 AM-1 PM: TourneyMachine's slots). Games last 55 minutes (the club packet: "55 minute games (2 x 25 min
+# halves)", "55 minute games (4 x 12 min quarters)"), so a slot ends at :55 as the festival's does
+# (lib/festival/events.ts scheduleGameMinutes), and six runs follow it, 12 to 62
 # minutes after, :07, :17, :27, :37, :47 and :57 past the next hour; one catch-up a day follows its last slot by
 # 2 h 15 min. Cron fields are UTC and Virginia is on EST (UTC-5) all three days, so the Friday and Saturday evening
 # runs (00:07-01:57 UTC) and the 10:10 PM ET catch-ups fall on the next UTC day. The lines below are exactly what
@@ -23,7 +24,7 @@
 # Scheduled workflows run only from the default branch: none of this fires until this file is on main. The Friday
 # lines have passed by then; they stay, so the lines are the derivation whole.
 #
-# Load, as the festival's: a ~30-byte version check per run, and the ~640 KB feed only when the version moved.
+# Load, as the festival's: a ~30-byte version check per run, and the ~675 KB feed only when the version moved.
 #
 # The window: FEST_START … FEST_END (Nov 27-29), by the Eastern date. A manual run with `force` skips both the window
 # and the change check.
@@ -132,7 +133,7 @@ jobs:
     needs: window
     if: needs.window.outputs.in_window == 'true' && needs.window.outputs.changed != 'false'
     runs-on: ubuntu-latest
-    # One ~640 KB read, the install and four test files: a few minutes on a slow day.
+    # One ~675 KB read, the install and four test files: a few minutes on a slow day.
     timeout-minutes: 10
 
     steps:

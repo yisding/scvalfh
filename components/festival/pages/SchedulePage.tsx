@@ -15,7 +15,7 @@ import { festivalModel } from '../festival-model';
 /**
  * Shared by every event (DESIGN §37): app/festival/schedule/page.tsx and its /shootingstar twin render this with their
  * event; what follows describes the festival's, and Shooting Star's differs only where its data does (no finals,
- * two sites, no California teams) or where its organizer states less (no game length, no tiebreak order).
+ * two sites, no California teams) or its rules do (its club packet's tiebreak order and 8-goal difference cap).
  *
  * /festival/schedule — every game of the National Hockey Festival by day and time slot (DESIGN §35), with the
  * day jump links and the client "Only my teams" filter (components/festival/MyTeamsFilter.tsx), which hides the

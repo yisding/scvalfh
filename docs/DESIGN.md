@@ -5465,7 +5465,7 @@ everything else in §1-§35 still stands.
 
 Owner ask, 2026-11-28: "Create a site for the Shooting Star field hockey tournament under ncfh.net/shootingstar. Do
 the same things we did for the Festival tournament." Performance Sport Events' Shooting Star Thanksgiving 2026 is
-played Nov 27–29 at two sites 20 to 30 minutes apart, Glover Park (Glen Allen, Va.) and River City Sportsplex
+played Nov 27–29 at two sites about 30 minutes apart, Glover Park (Glen Allen, Va.) and River City Sportsplex
 (Midlothian, Va.): 296 teams in six divisions, 730 games on 26 fields, results on TourneyMachine. It was on its
 second day when this was built. §35 holds for it whole, with one family of pages under `/shootingstar`, except where
 this section says otherwise.
@@ -5473,8 +5473,8 @@ this section says otherwise.
 ### 37.1 One code path, two events
 
 - **The events.** `lib/festival/events.ts` lists each event's facts: URL base, titles, TourneyMachine id, the
-  organizer's page, data file names, refresh workflow and commit prefix, the game length it states (the festival's
-  55 minutes; Shooting Star's none) and the one the refresh schedule assumes (55 for both), and the feed's quirks
+  organizer's page and rules document, data file names, refresh workflow and commit prefix, the game length it states
+  (55 minutes for both) and its tiebreak (`tiebreak`: USA Field Hockey's, or Shooting Star's club packet), and the feed's quirks
   (`skipDivisions`, `crossoverGames`, `defaultFormat`, `siteNames`). Every loader getter, view builder and page takes
   the event (`festival` by default, so every §35 call is unchanged).
 - **The pages.** The six page bodies live in `components/festival/pages/` and take the event; `app/festival/**` and
@@ -5500,18 +5500,20 @@ Star club names would link both ways ("At Shooting Star Thanksgiving"); none doe
 ### 37.3 What the pages say differently
 
 - **No finals.** TourneyMachine lists no placement game, so no Finals section, placement path or "Saturday final"
-  line is drawn, and the metadata says "pool tables", not "finals". A division with no finals says "No finals: every
-  game is a pool game, and the pool tables are TourneyMachine's": no pool champion is named, since no source says how
-  the event decides one.
+  line is drawn, and the metadata says "pool tables", not "finals". A division says "No finals in this division:
+  each pool's winner is recognized", the club packet's words ("Each Pool winner will be recognized by the Shooting
+  Star staff").
 - **Crossover games.** A pool-stage game between two pools of a division is a row like any other, its note "Pool H v
   Pool L" where a pool game's is its pool, and on a team's list "Crossover, Pool H v Pool L: not in the pool table".
   It is in neither table (as TourneyMachine counts it) and never settles a place; the division's note counts them.
 - **Two sites.** A field prints with its site, "Glover Park Field 22" and "River City Field 3", in every row, card
   and "Next" line; the place line names both towns.
-- **Rules stated only where sourced.** Points 3/1/0 (read off the feed itself). No game length, tiebreak order or
-  shoot-out is stated; a tie on every figure the feed carries is still shown shared ("=1"), the §35.5 rule, since the
-  feed carries nothing that separates such teams. "About these results" says so, and that the refresh is six checks
-  an hour.
+- **The event's own rules** (its club packet, DATA-SOURCES §1.16a): 55-minute games (on the division pages, as the
+  festival's), 3/1/0 points, and the tiebreak order points, head-to-head, goal difference capped at 8 goals a game,
+  goals allowed, goal difference against the next team, co-champions. "About these results" quotes it, and the
+  division page's note says why GD can differ from GF less GA. A rank is shared ("=1") only between neighbours level
+  on points, head-to-head, goal difference and goals allowed (`tieAt` with `tiebreak: 'shootingstar'`; the festival
+  keeps §35.5's rule); step 5 is not computed, so a tie it breaks stays shared, never wrongly ordered.
 - **No California teams** are at the event, so the hub has no California section and the club index no California
   groups; the code is the §35 code and draws them as soon as a curated club is flagged.
 

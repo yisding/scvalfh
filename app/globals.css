@@ -638,6 +638,7 @@
   html[data-fest-over] [data-festival-notice] { display: none; }
   /* Shooting Star Thanksgiving's notice, under its own stamp (DESIGN §37). */
   html[data-star-over] [data-star-notice] { display: none; }
+  html[data-fest-over] [data-star-notice] { margin-top: 1.25rem; }
   .sx-kicker { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.75rem; margin: 0 0 0.5rem; padding: 0; border: 0; font-size: 1rem; }
   .sx-kicker > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.75rem; min-width: 0; }
   .sx-kicker > .sx-action { margin-left: auto; }

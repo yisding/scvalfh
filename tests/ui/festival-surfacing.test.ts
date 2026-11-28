@@ -81,7 +81,9 @@ describe('the /clubs/<slug> link to the club’s festival page', () => {
 describe('the privacy copy on /about', () => {
   it('counts the followed festival teams among what the browser stores', () => {
     const text = textOf(renderToStaticMarkup(createElement(PrivacySection))).replace(/\s+/g, ' ');
-    expect(text).toContain('This site stores exactly five things, all only in your browser:');
-    expect(text).toContain('the region you chose (Northern or Southern California), and the National Hockey Festival teams you follow.');
+    expect(text).toContain('This site stores exactly six things, all only in your browser:');
+    expect(text).toContain(
+      'the region you chose (Northern or Southern California), the National Hockey Festival teams you follow, and the Shooting Star Thanksgiving teams you follow.',
+    );
   });
 });

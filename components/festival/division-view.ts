@@ -80,17 +80,22 @@ export function buildDivisionView(slug: string, m: FestivalModel = festivalModel
 
 /**
  * A division with no placement games, in words. The festival's: its table winners are pool champions (USA Field
- * Hockey's Pool Champion medals, DESIGN §35.1). Shooting Star's: every game is a pool game, and no source says how
- * its pools are decided beyond the table, so nothing more is claimed (DESIGN §37). Crossover games, where a division
- * has them, are said to count in neither table.
+ * Hockey's Pool Champion medals, DESIGN §35.1). Shooting Star's: no finals, and its club packet says "Each Pool winner
+ * will be recognized by the Shooting Star staff" (DESIGN §37). Crossover games, where a division has them, are said
+ * to count in neither table.
  */
 function poolsOnlyNote(m: FestivalModel, pools: number, games: readonly { kind: string }[]): string {
   const crossovers = games.filter((g) => g.kind === 'crossover').length;
-  const cross = crossovers > 0 ? ` ${crossovers === 1 ? 'Its one crossover game, between two pools,' : `Its ${crossovers} crossover games, between two pools,`} ${crossovers === 1 ? 'counts' : 'count'} in neither table.` : '';
+  const cross =
+    crossovers === 0
+      ? ''
+      : crossovers === 1
+        ? ' Its one crossover game, between two of its pools, counts in neither pool’s table.'
+        : ` Its ${crossovers} crossover games, each between two of its pools, count in neither pool’s table.`;
   if (m.event.id === 'festival') {
     return `No finals in this division: ${pools === 1 ? 'the pool’s table winner is its champion' : 'each pool’s table winner is its champion'}.${cross}`;
   }
-  return `No finals: every game is a pool game, and ${pools === 1 ? 'the pool table is' : 'the pool tables are'} TourneyMachine’s.${cross}`;
+  return `No finals in this division: ${pools === 1 ? 'the pool’s winner is recognized' : 'each pool’s winner is recognized'}.${cross}`;
 }
 
 /**

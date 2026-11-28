@@ -4011,7 +4011,7 @@ two, 338 of 730 games final):
   and games (`skipDivisions`, any division whose name matches /showcase/i, so a renamed or second session never
   fails the refresh).
 - **Divisions named without a format.** "U16 Team Division" and "U19 Team Division" name no 11v11 or 7v7; the
-  organizer's page lists "U19, U16, and U14 11v11", so they take 11v11 (`defaultFormat`). The others name theirs:
+  organizer's page lists "5 Divisions: U19 11v11, U16 11v11, U14 11v11, U14 7v7 Girls, U12 7v7 CO-ED", so they take 11v11 (`defaultFormat`). The others name theirs:
   U12 7v7 Co-Ed, U14 7v7 Co-Ed, U14 7v7 Girls, U14 11v11. Slugs: `u12`, `u14-coed`, `u14-7v7`, `u14-11v11`, `u16`, `u19`.
 - **Crossover games.** 13 pool-stage games (`BR` false) are between teams of two pools of one division, where pools
   of six and eight leave a team a game short (U12 Pool A v Pool F, U19 Pool H v Pool L…). TourneyMachine counts them
@@ -4020,18 +4020,30 @@ two, 338 of 730 games final):
   `kind: 'crossover'` with both teams and no pool (`crossoverGames`). The festival's feed has none, and there such a
   game still fails the refresh.
 - **No placement games.** Every game is a pool game or a crossover; nothing is fed from pool places.
-- **Points.** 3 for a win, 1 for a tie, 0 for a loss: every team's `PointsPool` is 3 × wins + ties (65 teams have a
-  tie). No source read states the event's game length, tiebreak order or how a pool is decided: Performance Sport
-  Events' site refuses automated reads, and its rules document could not be fetched. The pages state none of them.
+- **The rules, from the organizer.** Performance Sport Events' event page (it answers a browser User-Agent) links its
+  club packet, https://performancesportevents.com/wp-content/uploads/2026/10/SSTG26-Club-Packet.pdf (read
+  2026-11-28): "55 minute games (2 x 25 min halves)" at 11v11 and "55 minute games (4 x 12 min quarters)" at 7v7;
+  "Points awarded: 3 = Win 1= Tie 0 = Loss", a forfeit "a 0 -3 loss"; "Tie breaker criteria for placing if
+  necessary: 1) Total Points 2) Head-to-head 3) Goal differential … No more than an 8 goals difference will count
+  towards differential 4) Goals Allowed 5) … higher goal differential versus the next highest ranked team … 6) If
+  still tied – CO-Champions"; and "Each Pool winner will be recognized by the Shooting Star staff." The feed agrees:
+  every `PointsPool` is 3 × wins + ties, TourneyMachine's `ScoreDifferentialPool` is the capped figure (30 teams' differs
+  from goals for less against: Hammers Blue U12's +24 against a raw +42), and its pool order applies head-to-head
+  (Hymax U14 above TCOYO Hockey U14, goal difference −1 v +9, having beaten them 3–2) and goals allowed. So the pages
+  share a rank only for neighbours level on points, head-to-head, goal difference and goals allowed
+  (`tiebreak: 'shootingstar'`); step 5 is not computed, so a tie it would break stays shown shared.
+- **Records lag a little.** TourneyMachine's team records were seen a few minutes behind its game scores (four U14
+  teams 0-0-0 after a final game); the next read catches up.
 
 **Clubs (`data/field-hockey/shootingstar-clubs.json`), by hand on 2026-11-28.** 98 clubs, every one of the 296 teams
 matched to one (no automatic club), with the same rules and schema as `festival-clubs.json`: a hometown, website or
 description only with a quoted source, a description of at most 25 words from the club's own site. Researched in two
 halves and each quote checked against a fetched copy of its page (two Mayhem quotes from mainlinefieldhockey.com, which
 rate-limited the check, were read once). Kept empty on purpose: the profiles of clubs matched on the team name alone,
-with no page tying the team to the club (ADK, Aim, Ascend, Elite H, Falcon FHC, Hartford Havoc, Hudson Valley,
-Krossfire, Peninsula, Prestige, Seacoast, ST Storm, True Grit, Viper), and the hometowns read only from where a club
-trains (Bull City, H2O, Hammers) or a site that names two towns (Colorado Bears). Groupings that are judgement, not a
+with no page tying the team to the club (ADK, Aim, Ascend, Elite H, Empower — the "Alpha - Empower" and "Breakaway
+Recruit - Empower" teams; Empower's own page names neither —, Falcon FHC, Hartford Havoc, Hudson Valley, Krossfire,
+Peninsula, Prestige, Seacoast, ST Storm, True Grit, Viper), the hometowns read only from where a club trains (BRAVE,
+Bull City, H2O, Hammers) or a site that names two towns (Colorado Bears), and Saints' 2019-only Chesapeake listing. Groupings that are judgement, not a
 source: "Alpha - Empower" and "Breakaway Recruit - Empower" as Empower, apart from "Alpha U16 1"; the "(PA)" Next
 Level teams as Next Level FHC of Lancaster, Pa., apart from the other Next Level teams (both play U16); "Saints Blue"
 and "Saints Gold" with "Saints"; "WCU U12 1" with WCUFHA; "STYX" apart from High Styx. No club is a California club,

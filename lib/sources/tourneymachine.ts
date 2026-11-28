@@ -240,7 +240,7 @@ function divisionFacts(key: number, name: string, defaultFormat: DivisionFacts['
   const age = /\bu-?(\d+)\b/i.exec(name);
   const named = /\b(\d+)\s*v\s*(\d+)\b/i.exec(name);
   // A division whose name gives no format takes the event's stated one (Shooting Star's "U16 Team Division": the
-  // organizer lists "U19, U16, and U14 11v11"); a name that gives another format still fails.
+  // organizer lists "U19 11v11, U16 11v11, U14 11v11"); a name that gives another format still fails.
   const format = named ? `${named[1]}v${named[2]}` : defaultFormat;
   if (format === null || !['11v11', '7v7'].includes(format)) {
     throw new Error(`tourneymachine: division ${key} (${name}) names no 11v11 or 7v7 format`);
@@ -289,6 +289,15 @@ export function divisionLabels(
       short: shared ? `${shortBase} ${q.label}` : shortBase,
     };
   });
+}
+
+/**
+ * A pool's name as the pages print it: the feed's own ('Pool K'), with a bare letter or two given its word
+ * (Shooting Star names its pools 'A' to 'P': 'A' → 'Pool A'), so every row, heading and crossover note reads alike.
+ */
+export function poolName(name: string): string {
+  const n = name.trim();
+  return /^[A-Z]{1,2}\d?$/.test(n) ? `Pool ${n}` : n;
 }
 
 /** Numbers in a name compared as numbers: 'Field 2' before 'Field 10'. */
@@ -412,7 +421,7 @@ export function normalizeFestival(raw: unknown, opts: NormalizeOptions): Festiva
         if (poolOfTeam.has(teamId)) fail(`team ${teamId} is in two pools`);
         poolOfTeam.set(teamId, p.IDPool);
       }
-      const pool = { id: p.IDPool, divisionKey: d.key, name: p.Name.trim(), teamIds: [...p.IDTeams] };
+      const pool = { id: p.IDPool, divisionKey: d.key, name: poolName(p.Name), teamIds: [...p.IDTeams] };
       poolByHex.set(p.IDPool, pool);
       return pool;
     }).sort((a, b) => naturalCompare(a.name, b.name));

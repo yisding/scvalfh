@@ -15,10 +15,10 @@ export function PrivacySection() {
       <SectionHeader kicker="Privacy &amp; accessibility" />
       <div className="sx-prose">
         <p>
-          This site stores exactly {HAS_FESTIVAL ? 'five' : 'four'} things, all only in your browser: a theme choice, a
+          This site stores exactly {HAS_FESTIVAL ? 'six' : 'four'} things, all only in your browser: a theme choice, a
           pinned team, the league you chose to see on the home page, {HAS_FESTIVAL ? '' : 'and '}the region you chose
           (Northern or Southern California{IS_FIELD_HOCKEY ? '' : `; this ${SPORT.noun} site covers Northern California only`})
-          {HAS_FESTIVAL ? ', and the National Hockey Festival teams you follow' : ''}. None of it is ever sent anywhere
+          {HAS_FESTIVAL ? ', the National Hockey Festival teams you follow, and the Shooting Star Thanksgiving teams you follow' : ''}. None of it is ever sent anywhere
           &mdash; there are no accounts, no analytics, no tracking cookies and no requests to other sites from any page. School
           colors come from MaxPreps&rsquo; data, never an image copied from another site, and the
           fonts ship with the site.
