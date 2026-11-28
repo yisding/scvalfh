@@ -119,11 +119,21 @@ describe('every page', () => {
     const statuses = [...schedule.matchAll(/<div class="sx-game-status"><span>([^<]*)<\/span>/g)].map((x) => x[1]);
     expect(statuses.length).toBe(FILE.games.length);
     for (const s of statuses) expect(s).toMatch(/^Field \d+$/);
-    const notes = [...schedule.matchAll(/<div class="sx-game-note">([^<]*)/g)].map((x) => x[1]);
+    // Each row's note names ITS game's site: the schedule lists the games in the file's order.
+    const notes = [...schedule.matchAll(/<div class="sx-game-note">([^<]*)/g)].map((x) => x[1]!);
     expect(notes.length).toBe(FILE.games.length);
-    for (const n of notes) expect(n).toMatch(/ · (Glover Park|River City)( · |$)/);
-    // Inline text (a card's "Next" line, a team's game list) still names the site with the field.
-    expect(stripTags(team)).toMatch(/(Glover Park|River City) Field \d+/);
+    const siteOf = new Map(FILE.fields.map((f) => [f.id, f.site!]));
+    FILE.games.forEach((g, i) => {
+      expect(notes[i]!.split(' · '), `${g.number} ${notes[i]}`).toContain(siteOf.get(g.fieldId));
+    });
+    // A team's game list (wrapping text) keeps the full label on every row, with its own game's site.
+    const teamFields = [...team.matchAll(/<span class="sx-logrow-note">([^<]*)<\/span>/g)].map((x) => x[1]!);
+    const teamGames = FILE.games.filter((g) => g.sides.some((sd) => sd.teamId === crossTeam.id));
+    expect(teamFields.length).toBe(teamGames.length);
+    teamGames.forEach((g, i) => {
+      const field = FILE.fields.find((f) => f.id === g.fieldId)!;
+      expect(teamFields[i]).toBe(`${field.site} ${field.name}`);
+    });
   });
 });
 
