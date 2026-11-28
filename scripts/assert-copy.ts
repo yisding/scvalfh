@@ -179,9 +179,32 @@ const builtFromClubs = (file: string) =>
   file === 'recruiting.html' ||
   file === 'about.html';
 const clubSourceUrls = [...new Set([...clubsFile.affiliations, ...clubsFile.listedAffiliations].flatMap((a) => a.sources.map((s) => s.url)))];
-/** The clubs file's source documents a page links (an href is HTML-escaped: `&` is `&amp;`). */
-const citedBy = (html: string) =>
-  new Set(clubSourceUrls.filter((url) => html.includes(`"${url}"`) || html.includes(`"${url.replace(/&/g, '&amp;')}"`)));
+/**
+ * Every `"http…"` string of a page, quotes stripped: what `html.includes(`"${url}"`)` finds, for a URL that
+ * starts with http and holds no `"` (every source URL), read in one pass rather than one search per URL.
+ */
+function quotedUrls(html: string): Set<string> {
+  const urls = new Set<string>();
+  for (let at = html.indexOf('"http'); at !== -1; at = html.indexOf('"http', at + 1)) {
+    const end = html.indexOf('"', at + 1);
+    if (end === -1) break;
+    urls.add(html.slice(at + 1, end));
+  }
+  return urls;
+}
+/**
+ * The source URLs of `urls` a page links (an href is HTML-escaped: `&` is `&amp;`). A URL quotedUrls can read (it
+ * starts with a lower-case "http" and holds no `"`) is looked up in its set; any other ("HTTPS://…") is searched
+ * for in the page as written, so every URL is matched exactly as `html.includes(`"${url}"`)` would.
+ */
+const linked = (urls: readonly string[], html: string, quoted: ReadonlySet<string>) =>
+  new Set(
+    urls.filter((url) =>
+      [url, url.replace(/&/g, '&amp;')].some((form) => (/^http[^"]*$/.test(form) ? quoted.has(form) : html.includes(`"${form}"`))),
+    ),
+  );
+/** The clubs file's source documents a page links. */
+const citedBy = (html: string, quoted: ReadonlySet<string>) => linked(clubSourceUrls, html, quoted);
 
 const commitsFile = getCommitsFile();
 /** The pages whose code reads lib/players/commits.ts: app/commits, the roster of app/teams/[slug], app/recruiting, app/about. */
@@ -189,8 +212,7 @@ const builtFromCommits = (file: string) =>
   file === 'commits.html' || file.startsWith('teams/') || file === 'recruiting.html' || file === 'about.html';
 const commitSourceUrls = [...new Set(commitsFile.commitments.flatMap((c) => c.sources.map((s) => s.url)))];
 /** The commits file's source documents a page links, as `citedBy` finds the clubs file's. */
-const commitCitedBy = (html: string) =>
-  new Set(commitSourceUrls.filter((url) => html.includes(`"${url}"`) || html.includes(`"${url.replace(/&/g, '&amp;')}"`)));
+const commitCitedBy = (html: string, quoted: ReadonlySet<string>) => linked(commitSourceUrls, html, quoted);
 
 /** The pages and blocks NO_TIES_SPORT_CLAIMS is not applied to yet (see the loop below). */
 const NO_TIES_SKIPPED_FILES: ReadonlySet<string> = new Set<string>([]);
@@ -260,12 +282,13 @@ for (const file of files) {
     const i = html.indexOf(label);
     if (i >= 0) fail(file, `single-division league labelled as a division ("${label}") — “…${around(html, i)}…”`);
   }
-  const printsItself = builtFromClubs(file) ? undefined : citedBy(html);
+  const quoted = builtFromClubs(file) && builtFromCommits(file) ? new Set<string>() : quotedUrls(html);
+  const printsItself = builtFromClubs(file) ? undefined : citedBy(html, quoted);
   const restatedLines = file === 'history/2025-26.html' ? ARCHIVE_LINES : undefined;
   for (const leak of affiliationLeaks(html, clubsFile, { printsItself, publicTerms: PUBLIC_TERMS, restatedLines })) {
     fail(file, `shows what data/field-hockey/clubs.json never renders: ${leak}`);
   }
-  const printsCommitSource = builtFromCommits(file) ? undefined : commitCitedBy(html);
+  const printsCommitSource = builtFromCommits(file) ? undefined : commitCitedBy(html, quoted);
   for (const leak of commitmentLeaks(html, commitsFile, {
     printsItself: printsCommitSource,
     publicTerms: PUBLIC_TERMS,

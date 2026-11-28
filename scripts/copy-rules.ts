@@ -467,6 +467,13 @@ export interface ArchiveLine {
 
 const LEAK_ENTITIES: Readonly<Record<string, string>> = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' };
 
+/** The last page squashed, kept: assert-copy runs affiliationLeaks and commitmentLeaks on each page in turn. */
+let lastPage: { text: string; squashed: string } | undefined;
+function squashPage(text: string): string {
+  if (lastPage?.text !== text) lastPage = { text, squashed: squash(text) };
+  return lastPage.squashed;
+}
+
 /**
  * Lower-case letters and digits only, after decoding what can hide them: tags, HTML entities
  * (`&amp;`, `&#x27;`, `&rsquo;`) and the JSON escapes of an inline RSC payload (`&`, `\"`).
@@ -505,7 +512,7 @@ export function affiliationLeaks(
   { printsItself, publicTerms = [], restatedLines = [] }: LeakOptions = {},
 ): string[] {
   return leaks(
-    squash(text),
+    squashPage(text),
     // A listed player's ties (the memberships lib/players/clubs.ts serves as listedAffiliations) are held to the same rule.
     [...file.affiliations, ...(file.listedAffiliations ?? [])].map((a) => ({ who: `${a.teamSlug} / ${a.fullName} (${a.club})`, basis: a.basis, sources: a.sources })),
     printsItself,
@@ -537,7 +544,7 @@ export function commitmentLeaks(
   { printsItself, publicTerms = [], restatedLines = [] }: LeakOptions = {},
 ): string[] {
   return leaks(
-    squash(text),
+    squashPage(text),
     file.commitments.map((c) => ({ who: `${c.teamSlug} / ${c.fullName} (${c.college})`, basis: c.basis, sources: c.sources })),
     printsItself,
     publicTerms,
@@ -559,13 +566,19 @@ function leaks(
   restatedLines: ReadonlyArray<ArchiveLine>,
 ): string[] {
   const found: string[] = [];
+  const occurrences = chunkOccurrences(page, chunkIndex(records));
+  /** Whether `text` (squashed) is on the page: a text of LEAK_CHUNK or more starts where its first chunk is found. */
+  const onPage = (text: string) =>
+    text.length < LEAK_CHUNK
+      ? page.includes(text)
+      : (occurrences.get(text.slice(0, LEAK_CHUNK)) ?? []).some((at) => page.startsWith(text, at));
   for (const r of records) {
-    if (page.includes(squashed(r.basis))) found.push(`${r.who}: its basis`);
+    if (onPage(squashed(r.basis))) found.push(`${r.who}: its basis`);
     for (const s of r.sources) {
       if (printsItself?.has(s.url)) continue;
       const hit = s.quote
         .split('…')
-        .some((fragment) => !restates(squashed(fragment), restatedLines) && sharesRun(page, squashed(fragment), publicTerms));
+        .some((fragment) => !restates(squashed(fragment), restatedLines) && sharesRun(page, squashed(fragment), publicTerms, occurrences));
       if (hit) found.push(`${r.who}: the quote from ${s.url}`);
     }
   }
@@ -634,17 +647,24 @@ function privateCounts(fragment: string, publicTerms: readonly string[]): Int32A
  * Whether `page` shows `fragment` (squashed): the whole of it, at least LEAK_MIN_FRAGMENT long; or a
  * run of it at least that long, from anywhere in it, with LEAK_MIN_PRIVATE letters and digits that no
  * public term covers. Any run that long contains one of the fragment's aligned chunks of half that
- * length (rounded up), so only those chunks are searched for, and each place one is found is extended
- * both ways along the fragment to measure the shared run. That keeps assert-copy's scan of every page
- * near one search per chunk.
+ * length (rounded up), so only those chunks are looked for, and each place one is found is extended
+ * both ways along the fragment to measure the shared run. Where every chunk is found is read from
+ * `occurrences` (chunkOccurrences: one pass over the page for all the records' chunks), not searched
+ * for chunk by chunk: assert-copy checks some 2,000 chunks against each of thousands of pages. A
+ * whole fragment on the page starts with an occurrence of its first chunk.
  */
-function sharesRun(page: string, fragment: string, publicTerms: readonly string[]): boolean {
+function sharesRun(
+  page: string,
+  fragment: string,
+  publicTerms: readonly string[],
+  occurrences: ReadonlyMap<string, readonly number[]>,
+): boolean {
   if (fragment.length < LEAK_MIN_FRAGMENT) return false;
-  if (page.includes(fragment)) return true;
-  const size = Math.ceil(LEAK_MIN_FRAGMENT / 2);
+  const size = LEAK_CHUNK;
+  if ((occurrences.get(fragment.slice(0, size)) ?? []).some((at) => page.startsWith(fragment, at))) return true;
   for (let start = 0; start + size <= fragment.length; start += size) {
     const chunk = fragment.slice(start, start + size);
-    for (let at = page.indexOf(chunk); at !== -1; at = page.indexOf(chunk, at + 1)) {
+    for (const at of occurrences.get(chunk) ?? []) {
       let before = 0;
       while (before < start && before < at && page[at - before - 1] === fragment[start - before - 1]) before++;
       let after = size;
@@ -657,6 +677,83 @@ function sharesRun(page: string, fragment: string, publicTerms: readonly string[
     }
   }
   return false;
+}
+
+/** The length of the aligned chunks sharesRun looks for: any shared run of LEAK_MIN_FRAGMENT holds one. */
+const LEAK_CHUNK = Math.ceil(LEAK_MIN_FRAGMENT / 2);
+
+/**
+ * A polynomial hash of LEAK_CHUNK characters, mod 2^32, that slides one character at a time:
+ * h(s) = Σ s[i]·BASE^(LEAK_CHUNK-1-i). A matching hash is only a candidate; every match is then
+ * compared character for character, so a collision costs a comparison and never a false hit.
+ */
+const CHUNK_BASE = 257;
+const CHUNK_TOP = (() => {
+  let p = 1;
+  for (let i = 1; i < LEAK_CHUNK; i++) p = Math.imul(p, CHUNK_BASE);
+  return p;
+})();
+function chunkHash(text: string, from: number): number {
+  let h = 0;
+  for (let i = from; i < from + LEAK_CHUNK; i++) h = (Math.imul(h, CHUNK_BASE) + text.charCodeAt(i)) | 0;
+  return h;
+}
+
+/** The low bits of a hash that the prefilter of chunkOccurrences reads: most page positions stop there. */
+const CHUNK_FILTER_BITS = 16;
+
+/** Every aligned chunk of the records' quote fragments and the first chunk of each basis, by hash, with a bit table of the hashes' low bits. */
+interface ChunkIndex {
+  byHash: Map<number, string[]>;
+  filter: Uint8Array;
+}
+
+/** Kept per records list and per quote: assert-copy checks every built page against the same records. */
+const CHUNK_INDEXES = new Map<string, ChunkIndex>();
+function chunkIndex(records: ReadonlyArray<{ basis: string; sources: ReadonlyArray<{ quote: string }> }>): ChunkIndex {
+  const fragments = records.flatMap((r) => r.sources.flatMap((s) => s.quote.split('…').map(squashed)));
+  const bases = records.map((r) => squashed(r.basis));
+  const key = `${fragments.join('\u0000')}\u0001${bases.join('\u0000')}`;
+  let index = CHUNK_INDEXES.get(key);
+  if (index) return index;
+  index = { byHash: new Map(), filter: new Uint8Array(1 << CHUNK_FILTER_BITS) };
+  // A basis shorter than a chunk is searched for directly (leaks, onPage).
+  for (const text of [...fragments.filter((f) => f.length >= LEAK_MIN_FRAGMENT), ...bases]) {
+    for (let start = 0; start + LEAK_CHUNK <= text.length; start += LEAK_CHUNK) {
+      const chunk = text.slice(start, start + LEAK_CHUNK);
+      const h = chunkHash(chunk, 0);
+      const same = index.byHash.get(h);
+      if (!same) index.byHash.set(h, [chunk]);
+      else if (!same.includes(chunk)) same.push(chunk);
+      index.filter[h & ((1 << CHUNK_FILTER_BITS) - 1)] = 1;
+    }
+  }
+  CHUNK_INDEXES.set(key, index);
+  return index;
+}
+
+/**
+ * Every place on `page` each indexed chunk starts, in page order, overlaps included: what
+ * `page.indexOf(chunk, at + 1)` would list chunk by chunk, found in one pass over the page.
+ */
+function chunkOccurrences(page: string, index: ChunkIndex): Map<string, number[]> {
+  const found = new Map<string, number[]>();
+  if (page.length < LEAK_CHUNK || index.byHash.size === 0) return found;
+  const mask = (1 << CHUNK_FILTER_BITS) - 1;
+  let h = chunkHash(page, 0);
+  for (let at = 0; ; at++) {
+    if (index.filter[h & mask]) {
+      for (const chunk of index.byHash.get(h) ?? []) {
+        if (!page.startsWith(chunk, at)) continue;
+        const list = found.get(chunk);
+        if (list) list.push(at);
+        else found.set(chunk, [at]);
+      }
+    }
+    if (at + LEAK_CHUNK >= page.length) break;
+    h = (Math.imul(h - Math.imul(page.charCodeAt(at), CHUNK_TOP), CHUNK_BASE) + page.charCodeAt(at + LEAK_CHUNK)) | 0;
+  }
+  return found;
 }
 
 /** A page's `<main>…</main>` element (one per page; the smoke test asserts it exists), '' when absent. */

@@ -1,5 +1,8 @@
-# The build gate: the four checks every change has to pass, plus the accessibility pass that
-# DESIGN §10.9 asks for and that a headless browser is needed to run.
+# The build gate: the checks every change has to pass, plus the accessibility pass that
+# DESIGN §10.9 asks for and that a headless browser is needed to run. The gates job runs the
+# source checks (typecheck, lint, the test suite, roster drift); the a11y job makes the field hockey
+# `next build` and runs the build assertions on it (every route static, the weight budgets, copy
+# honesty) before it serves it.
 #
 # This is deliberately separate from update-data.yml, which refreshes data/field-hockey/snapshot.json on a
 # schedule and runs only `pnpm test` on the snapshot it just wrote. That job must stay narrow — it
@@ -8,22 +11,31 @@
 # The a11y job runs axe-core against the real production build over one page of every route
 # family (and the per-league pages), in both themes, and fails on a serious or critical violation. It is the automatable
 # part of §10.9; the grayscale and forced-colors comparisons in (b) and (c) are still done by eye.
-# It makes its own `next build` rather than waiting for gates' (about 4½ minutes): the same commit,
-# snapshot and SCVAL_BUILD_AT pin render the same pages gates asserts on, and the axe pass, the
-# longest step of the workflow, runs beside gates instead of after them.
+# The build is made once, there: gates never builds, so the two run side by side. Every `next build` here
+# skips Next's own type check (SCVAL_SKIP_BUILD_TYPECHECK, next.config.ts), which gates' Typecheck runs
+# once over the whole tree.
+#
+# On a pull request the axe pass runs once, against the vinext server (the vinext job). That is the
+# same vinext prerender the Worker serves (`pnpm build:cloudflare` prerenders in Node first and ships
+# those pages), and the axe pass is the longest step of the workflow, so running it three times on
+# every push to a pull request mostly re-checked the same markup. A push to main, which is what
+# deploy-cloudflare.yml waits for, and a manual run still put all three servers through it, so an
+# accessibility failure specific to `next start` or workerd still keeps that commit from deploying.
+# Everything else runs on every event.
 #
 # The vinext job builds the same app with vinext (Vite) instead of Next and serves it with
 # `vinext start`, the second toolchain package.json carries alongside Next. It proves what the
 # Next build proves — every route prerendered at build time — and then that the server answers
 # like `next start` does: status codes, content types, the next.config headers() cache rule,
-# immutable precompressed assets, the root not-found, ETags. Then it runs the same axe pass. It
-# runs beside `gates`, not after it, so a vinext regression is reported even when Next is red too.
+# immutable precompressed assets, the root not-found, ETags. Then it runs the same axe pass (the
+# only one on a pull request). It runs beside the others, not after them, so a vinext regression is
+# reported even when Next is red too.
 #
 # The cloudflare job does the same for the third deploy, vinext's Cloudflare Workers target: it
 # validates the deploy setup with a dry run (no credentials needed), builds the Worker, checks
 # that every prerendered route was packaged into its Static Assets upload, and runs the Worker
-# locally in workerd (`vite preview`) for the smoke and axe passes. The upload itself is
-# deploy-cloudflare.yml's job, and needs the account's secrets. The soccer and basketball jobs also
+# locally in workerd (`vite preview`) for the smoke and (outside a pull request) axe passes. The upload
+# itself is deploy-cloudflare.yml's job, and needs the account's secrets. The other sports' jobs also
 # build their sport's Worker and check it is packaged under its own name (one Worker per sport).
 #
 # All three servers — `next start` in a11y, `vinext start` in vinext, workerd in cloudflare — are
@@ -33,14 +45,16 @@
 # scripts/assert-vinext-prerender.ts is the prerender check both vinext builds share;
 # scripts/assert-prerender.ts is the `next build` one. scripts/a11y-axe.mjs also runs `/` once per
 # remembered league and with a pin, /teams with a query typed, a keyboard focus probe, and prints
-# the home-page fold measurements.
+# the home-page fold measurements. The smoke fetches its thousands of URLs one shard per core and the
+# axe pass its pages one per core, so both scale with the runner rather than the page count.
 #
 # scripts/stage-gate-d.sh (`pnpm gate:d`) runs this whole job list on one machine, against all three
 # servers in turn.
 #
 # The soccer job builds the girls soccer site (SCVAL_SPORT=soccer; docs/MULTI-SPORT.md), the second
-# build of this code, with Next and with vinext, and runs the same build assertions on it: every route
-# prerendered, the weight budgets, copy honesty. The typecheck, lint and test suite are sport-independent
+# build of this code, with Next and as its Cloudflare Worker, and runs the same build assertions on them:
+# every route prerendered (the Worker's prerender is vinext's: there is no separate vinext Node build of
+# a sport but field hockey), the weight budgets, copy honesty. The typecheck, lint and test suite are sport-independent
 # (tests/soccer.test.ts loads the soccer configuration), so gates runs them once. The smoke and axe
 # passes are not run on soccer yet: scripts/smoke-server.sh and scripts/a11y-axe.mjs name field hockey's
 # leagues, regions and pages.
@@ -129,12 +143,37 @@ jobs:
             pnpm -s roster-drift --all --github
           fi
 
+  # The field hockey `next build`, its three build assertions, then the server: the smoke and, outside a pull
+  # request, the axe pass. One build serves all of them (it used to be made twice, here and in gates).
+  a11y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      # pnpm BEFORE setup-node (see the gates job).
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       # SCVAL_BUILD_AT pins the instant the "stale snapshot" warning is measured against
       # (components/layout/build-instant.ts), so two builds of one commit are byte-identical.
+      # SCVAL_SKIP_BUILD_TYPECHECK skips next build's own type check (next.config.ts): gates' Typecheck covers it.
       - name: Build
         run: pnpm build
         env:
           SCVAL_BUILD_AT: ${{ github.event.repository.updated_at }}
+          SCVAL_SKIP_BUILD_TYPECHECK: '1'
 
       # Every route is prerendered from the snapshot, so a dynamic route here means something
       # lost its generateStaticParams — the site would start rendering on demand. The counts are
@@ -164,40 +203,12 @@ jobs:
       - name: Assert copy honesty in the built pages
         run: pnpm assert:copy
 
-  a11y:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-
-    steps:
-      - name: Check out
-        uses: actions/checkout@v7
-
-      # pnpm BEFORE setup-node: `cache: pnpm` resolves the store path by running pnpm, and the
-      # corepack shims installed for the runner's default Node are not guaranteed to still be on
-      # PATH once setup-node switches to the .nvmrc Node. action-setup reads packageManager from
-      # package.json, so the pnpm version is still pinned by the repo.
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      # The build gates asserts on, made again here (pinned the same way) so this job need not wait.
-      - name: Build
-        run: pnpm build
-        env:
-          SCVAL_BUILD_AT: ${{ github.event.repository.updated_at }}
-
       # Not repo dependencies: axe and a browser are needed by CI, not by the site, and the
       # BUILD-BRIEF's no-new-dependency rule is about what ships. The action installs them in a
       # directory of their own and points NODE_PATH at it (see .github/actions/install-axe).
+      # Not on a pull request, which runs the axe pass on the vinext server alone (see the top).
       - name: Install axe-core and Chromium
+        if: github.event_name != 'pull_request'
         uses: ./.github/actions/install-axe
 
       - name: Start the production server
@@ -216,6 +227,7 @@ jobs:
         run: bash scripts/smoke-server.sh http://127.0.0.1:3117 next
 
       - name: axe (serious and critical only)
+        if: github.event_name != 'pull_request'
         run: node scripts/a11y-axe.mjs
 
   vinext:
@@ -372,7 +384,9 @@ jobs:
 
       # Installed outside the checkout, as in the a11y job: here a reshaped node_modules could swap
       # the patched vinext or @vinext/cloudflare for a stock one (see .github/actions/install-axe).
+      # Not on a pull request, which runs the axe pass on the vinext server alone (see the top).
       - name: Install axe-core and Chromium
+        if: github.event_name != 'pull_request'
         uses: ./.github/actions/install-axe
 
       # The built Worker in workerd, the runtime Cloudflare runs it on, through the Cloudflare Vite
@@ -399,6 +413,7 @@ jobs:
         run: bash scripts/smoke-server.sh http://127.0.0.1:3119 workers
 
       - name: axe (serious and critical only)
+        if: github.event_name != 'pull_request'
         run: node scripts/a11y-axe.mjs
         env:
           SCVAL_BASE_URL: http://127.0.0.1:3119
@@ -428,12 +443,14 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       # data/soccer/snapshot.json, pinned as the field hockey builds are.
+      # Its type check is gates' (next.config.ts SCVAL_SKIP_BUILD_TYPECHECK).
       - name: Build
         run: pnpm build
         env:
           SCVAL_BUILD_AT: ${{ github.event.repository.updated_at }}
+          SCVAL_SKIP_BUILD_TYPECHECK: '1'
 
-      # The same three assertions as gates, on the soccer build: each reads data/soccer/ through
+      # The same three assertions as the a11y job, on the soccer build: each reads data/soccer/ through
       # lib/sports/current.ts DATA_DIR. It has the recruiting pages (HAS_RECRUITING: /clubs, /clubs/<slug>,
       # /commits, /recruiting; since 2026-11-21, read sensibly with an empty data/soccer/clubs.json too); the routes
       # only field hockey has (HAS_CLUB_CALENDAR, the draft) are expected to be absent.
@@ -446,18 +463,13 @@ jobs:
       - name: Assert copy honesty in the built pages
         run: pnpm assert:copy
 
-      - name: Build with vinext
-        run: pnpm build:vinext
-        env:
-          SCVAL_BUILD_AT: ${{ github.event.repository.updated_at }}
-
-      - name: Assert every route is prerendered (vinext)
-        run: pnpm exec tsx scripts/assert-vinext-prerender.ts
-
       # This sport's Cloudflare Worker (deploy-cloudflare.yml deploys one per sport): built as the
       # cloudflare job builds field hockey's, and checked for every route packaged and for its own
       # Worker name (cloudflare.config.ts WORKER_NAMES), since a second sport uploaded under field
-      # hockey's name would replace that site.
+      # hockey's name would replace that site. It is this sport's vinext build too: the Worker build
+      # prerenders every route in Node first, and `--cloudflare` runs the whole prerender check on it
+      # before the packaging checks, so a separate `pnpm build:vinext` here would check nothing more.
+      # (The Node target's own build mode is the vinext job's, on field hockey; no other sport ships it.)
       - name: Build the Worker
         run: pnpm build:cloudflare
         env:
@@ -496,12 +508,14 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       # data/val-soccer/snapshot.json, pinned as the field hockey builds are.
+      # Its type check is gates' (next.config.ts SCVAL_SKIP_BUILD_TYPECHECK).
       - name: Build
         run: pnpm build
         env:
           SCVAL_BUILD_AT: ${{ github.event.repository.updated_at }}
+          SCVAL_SKIP_BUILD_TYPECHECK: '1'
 
-      # The same three assertions as gates, on the VAL's middle school build: each reads data/val-soccer/ through
+      # The same three assertions as the a11y job, on the VAL's middle school build: each reads data/val-soccer/ through
       # lib/sports/current.ts DATA_DIR. Its pipeline reads the league's own site (lib/pipeline/primary.ts), so the
       # snapshot is the one committed, never fetched here.
       - name: Assert every route is static
@@ -513,18 +527,13 @@ jobs:
       - name: Assert copy honesty in the built pages
         run: pnpm assert:copy
 
-      - name: Build with vinext
-        run: pnpm build:vinext
-        env:
-          SCVAL_BUILD_AT: ${{ github.event.repository.updated_at }}
-
-      - name: Assert every route is prerendered (vinext)
-        run: pnpm exec tsx scripts/assert-vinext-prerender.ts
-
       # This sport's Cloudflare Worker (deploy-cloudflare.yml deploys one per sport): built as the
       # cloudflare job builds field hockey's, and checked for every route packaged and for its own
       # Worker name (cloudflare.config.ts WORKER_NAMES), since a second sport uploaded under field
-      # hockey's name would replace that site.
+      # hockey's name would replace that site. It is this sport's vinext build too: the Worker build
+      # prerenders every route in Node first, and `--cloudflare` runs the whole prerender check on it
+      # before the packaging checks, so a separate `pnpm build:vinext` here would check nothing more.
+      # (The Node target's own build mode is the vinext job's, on field hockey; no other sport ships it.)
       - name: Build the Worker
         run: pnpm build:cloudflare
         env:
@@ -563,12 +572,14 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       # data/basketball/snapshot.json, pinned as the field hockey builds are.
+      # Its type check is gates' (next.config.ts SCVAL_SKIP_BUILD_TYPECHECK).
       - name: Build
         run: pnpm build
         env:
           SCVAL_BUILD_AT: ${{ github.event.repository.updated_at }}
+          SCVAL_SKIP_BUILD_TYPECHECK: '1'
 
-      # The same three assertions as gates, on the basketball build: each reads data/basketball/ through
+      # The same three assertions as the a11y job, on the basketball build: each reads data/basketball/ through
       # lib/sports/current.ts DATA_DIR. It has the recruiting pages (HAS_RECRUITING: /clubs, /clubs/<slug>,
       # /commits, /recruiting; since 2026-11-21, read sensibly with an empty data/basketball/clubs.json too); the routes
       # only field hockey has (HAS_CLUB_CALENDAR, the draft) are expected to be absent.
@@ -581,18 +592,13 @@ jobs:
       - name: Assert copy honesty in the built pages
         run: pnpm assert:copy
 
-      - name: Build with vinext
-        run: pnpm build:vinext
-        env:
-          SCVAL_BUILD_AT: ${{ github.event.repository.updated_at }}
-
-      - name: Assert every route is prerendered (vinext)
-        run: pnpm exec tsx scripts/assert-vinext-prerender.ts
-
       # This sport's Cloudflare Worker (deploy-cloudflare.yml deploys one per sport): built as the
       # cloudflare job builds field hockey's, and checked for every route packaged and for its own
       # Worker name (cloudflare.config.ts WORKER_NAMES), since a second sport uploaded under field
-      # hockey's name would replace that site.
+      # hockey's name would replace that site. It is this sport's vinext build too: the Worker build
+      # prerenders every route in Node first, and `--cloudflare` runs the whole prerender check on it
+      # before the packaging checks, so a separate `pnpm build:vinext` here would check nothing more.
+      # (The Node target's own build mode is the vinext job's, on field hockey; no other sport ships it.)
       - name: Build the Worker
         run: pnpm build:cloudflare
         env:
@@ -631,12 +637,14 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       # data/volleyball/snapshot.json, pinned as the field hockey builds are.
+      # Its type check is gates' (next.config.ts SCVAL_SKIP_BUILD_TYPECHECK).
       - name: Build
         run: pnpm build
         env:
           SCVAL_BUILD_AT: ${{ github.event.repository.updated_at }}
+          SCVAL_SKIP_BUILD_TYPECHECK: '1'
 
-      # The same three assertions as gates, on the volleyball build: each reads data/volleyball/ through
+      # The same three assertions as the a11y job, on the volleyball build: each reads data/volleyball/ through
       # lib/sports/current.ts DATA_DIR. It has the recruiting pages (HAS_RECRUITING: /clubs, /clubs/<slug>,
       # /commits, /recruiting); the routes only field hockey has (HAS_CLUB_CALENDAR, the draft) are expected to be absent.
       - name: Assert every route is static
@@ -648,18 +656,13 @@ jobs:
       - name: Assert copy honesty in the built pages
         run: pnpm assert:copy
 
-      - name: Build with vinext
-        run: pnpm build:vinext
-        env:
-          SCVAL_BUILD_AT: ${{ github.event.repository.updated_at }}
-
-      - name: Assert every route is prerendered (vinext)
-        run: pnpm exec tsx scripts/assert-vinext-prerender.ts
-
       # This sport's Cloudflare Worker (deploy-cloudflare.yml deploys one per sport): built as the
       # cloudflare job builds field hockey's, and checked for every route packaged and for its own
       # Worker name (cloudflare.config.ts WORKER_NAMES), since a second sport uploaded under field
-      # hockey's name would replace that site.
+      # hockey's name would replace that site. It is this sport's vinext build too: the Worker build
+      # prerenders every route in Node first, and `--cloudflare` runs the whole prerender check on it
+      # before the packaging checks, so a separate `pnpm build:vinext` here would check nothing more.
+      # (The Node target's own build mode is the vinext job's, on field hockey; no other sport ships it.)
       - name: Build the Worker
         run: pnpm build:cloudflare
         env:
