@@ -222,8 +222,8 @@
           "name": "Pool O",
           "teamIds": [
             "h20261030143742212c4bbe9746f534e",
-            "h20261030143742212c1ca562044094b",
             "h202610301437422125c9f4257e7f746",
+            "h20261030143742212c1ca562044094b",
             "h20261030143742212fe4ba5ea44be4b",
             "h202610301437422121bee041f2d864d",
             "h20261030143742212eb5d1c65d9714d"
@@ -331,7 +331,7 @@
       "slug": "adult"
     }
   ],
-  "fetchedAt": "2026-11-28T18:15:56.547Z",
+  "fetchedAt": "2026-11-28T18:38:39.552Z",
   "fields": [
     {
       "id": "h20261030120711072516a028aa69c46",
@@ -8413,7 +8413,10 @@
       "layout": null,
       "number": "P75",
       "poolId": "h20261030143742212cee947bea4144b",
-      "score": null,
+      "score": [
+        4,
+        2
+      ],
       "sides": [
         {
           "label": "Legacy Academy",
@@ -8428,7 +8431,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -8439,7 +8442,10 @@
       "layout": null,
       "number": "P74",
       "poolId": "h20261030143742212cee947bea4144b",
-      "score": null,
+      "score": [
+        0,
+        0
+      ],
       "sides": [
         {
           "label": "HTC",
@@ -8454,7 +8460,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -9152,7 +9158,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "cached_11/28/2026 6:14:00 PM",
+  "sourceVersion": "v6_11/28/2026 6:14:32 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -10172,8 +10178,8 @@
         "gd": 4,
         "gf": 8,
         "l": 1,
-        "pts": 9,
-        "t": 0,
+        "pts": 10,
+        "t": 1,
         "w": 3
       },
       "slug": "u16-htc"
@@ -10216,13 +10222,13 @@
       "name": "Legacy Academy",
       "poolId": "h20261030143742212cee947bea4144b",
       "record": {
-        "ga": 5,
-        "gd": 4,
-        "gf": 9,
+        "ga": 7,
+        "gd": 6,
+        "gf": 13,
         "l": 2,
-        "pts": 6,
+        "pts": 9,
         "t": 0,
-        "w": 2
+        "w": 3
       },
       "slug": "u16-legacy-academy"
     },
@@ -10280,10 +10286,10 @@
       "name": "New York Elite U16",
       "poolId": "h20261030143742212cee947bea4144b",
       "record": {
-        "ga": 7,
-        "gd": 0,
-        "gf": 7,
-        "l": 2,
+        "ga": 11,
+        "gd": -2,
+        "gf": 9,
+        "l": 3,
         "pts": 4,
         "t": 1,
         "w": 1
@@ -10396,8 +10402,8 @@
         "gd": 3,
         "gf": 6,
         "l": 0,
-        "pts": 8,
-        "t": 2,
+        "pts": 9,
+        "t": 3,
         "w": 2
       },
       "slug": "u16-texas-pride-blue"
