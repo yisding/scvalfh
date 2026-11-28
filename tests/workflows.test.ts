@@ -1104,7 +1104,7 @@ describe('assert:prerender on a .next that has served traffic', () => {
       mkdirSync(path.dirname(path.join(app, rel)), { recursive: true });
       writeFileSync(path.join(app, rel), body);
     };
-    for (const p of ['index', 'about', 'standings', 'schedule', 'playoffs', 'teams', 'leaders', 'history/2025-26', 'clubs', 'club-calendar', 'commits', 'recruiting', 'jv', 'draft/awards', 'festival', 'festival/schedule', 'festival/clubs']) {
+    for (const p of ['index', 'about', 'standings', 'schedule', 'playoffs', 'teams', 'leaders', 'history/2025-26', 'clubs', 'club-calendar', 'commits', 'recruiting', 'jv', 'draft/awards', 'festival', 'festival/schedule', 'festival/clubs', 'shootingstar', 'shootingstar/schedule', 'shootingstar/clubs']) {
       put(`${p}.html`);
     }
     put('opengraph-image.body');
@@ -1139,6 +1139,9 @@ describe('assert:prerender on a .next that has served traffic', () => {
     for (const division of festivalDivisionSlugs()) put(`festival/${division}.html`);
     for (const club of festivalClubSlugs()) put(`festival/clubs/${club}.html`);
     for (const team of festivalTeamSlugs()) put(`festival/teams/${team}.html`);
+    for (const division of festivalDivisionSlugs('shootingstar')) put(`shootingstar/${division}.html`);
+    for (const club of festivalClubSlugs('shootingstar')) put(`shootingstar/clubs/${club}.html`);
+    for (const team of festivalTeamSlugs('shootingstar')) put(`shootingstar/teams/${team}.html`);
     for (const [rel, body] of Object.entries(extra)) put(rel, body);
     return root;
   }

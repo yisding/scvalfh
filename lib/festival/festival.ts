@@ -98,13 +98,23 @@ const EMPTY: FestivalFile = {
 
 const EMPTY_CLUBS: FestivalClubsFile = { checkedOn: '1970-01-01', sources: [], clubs: [] };
 
+/** An event's file, validated, in field hockey's build; the empty festival in any other. */
+function bundledFile(raw: unknown): FestivalFile {
+  return IS_FIELD_HOCKEY ? loadFestival(raw) : EMPTY;
+}
+
+/** An event's clubs file, validated against data/field-hockey/clubs.json, in field hockey's build only. */
+function bundledClubsFile(raw: unknown): FestivalClubsFile {
+  return IS_FIELD_HOCKEY ? loadFestivalClubs(raw) : EMPTY_CLUBS;
+}
+
 const FILES: Readonly<Record<FestivalEventId, FestivalFile>> = {
-  festival: IS_FIELD_HOCKEY ? loadFestival(bundled) : EMPTY,
-  shootingstar: IS_FIELD_HOCKEY ? loadFestival(bundledShootingStar) : EMPTY,
+  festival: bundledFile(bundled),
+  shootingstar: bundledFile(bundledShootingStar),
 };
 const CLUBS_FILES: Readonly<Record<FestivalEventId, FestivalClubsFile>> = {
-  festival: IS_FIELD_HOCKEY ? loadFestivalClubs(bundledClubs) : EMPTY_CLUBS,
-  shootingstar: IS_FIELD_HOCKEY ? loadFestivalClubs(bundledShootingStarClubs) : EMPTY_CLUBS,
+  festival: bundledClubsFile(bundledClubs),
+  shootingstar: bundledClubsFile(bundledShootingStarClubs),
 };
 
 /** The whole file of an event (the festival's by default). */
