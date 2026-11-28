@@ -143,3 +143,25 @@ describe('the layout', () => {
     expect(html).not.toContain('[data-fest-follow');
   });
 });
+
+/**
+ * What the copy says of the event, held against the data here (ci) and not in tests/shootingstar-file.test.ts (which
+ * every refresh runs): a Sunday final, a forfeit's points or a repeat pairing must not stop the scores updating, but
+ * should fail ci so the copy is fixed.
+ */
+describe('the event as the copy describes it', () => {
+  const raw = FILE;
+  it('has no placement game: "every game is a pool game"', () => {
+    expect(raw.games.every((g) => g.kind !== 'placement')).toBe(true);
+  });
+
+  it('counts crossover games in no pool record: a team has played no more pool games than its pool gives it', () => {
+    const size = new Map(raw.divisions.flatMap((d) => d.pools.map((p) => [p.id, p.teamIds.length] as const)));
+    for (const t of raw.teams) {
+      const r = t.record;
+      expect(r.w + r.l + r.t, t.name).toBeLessThanOrEqual(size.get(t.poolId)! - 1);
+      expect(r.pts, t.name).toBe(3 * r.w + r.t);
+    }
+  });
+
+});

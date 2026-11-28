@@ -5,7 +5,9 @@
  * format) hold, and a bad one is refused.
  *
  * The refresh job (.github/workflows/update-data-shootingstar.yml) runs this file before it commits a new read, so
- * nothing here may depend on how far the event has got.
+ * nothing here may depend on how far the event has got, nor on how the organizer runs it (Sunday finals, a forfeit's
+ * points, a repeat pairing): those facts, which the page copy relies on, are held in tests/ui/shootingstar-pages.test.ts,
+ * which ci runs and the refresh does not.
  */
 
 import { readFileSync } from 'node:fs';
@@ -78,23 +80,13 @@ describe('data/field-hockey/shootingstar.json', () => {
     expect(new Set(raw.fields.map((f) => f.number)).size).toBe(raw.fields.length);
   });
 
-  it('plays every pool game inside a pool and every crossover game between two pools of one division', () => {
-    expect(raw.games.every((g) => g.kind !== 'placement')).toBe(true);
+  it('plays every crossover game between two pools of one division', () => {
     for (const g of raw.games.filter((x) => x.kind === 'crossover')) {
       const [a, b] = g.sides.map((s) => teams.get(s.teamId!)!);
       expect(a.divisionKey).toBe(g.divisionKey);
       expect(b.divisionKey).toBe(g.divisionKey);
       expect(a.poolId).not.toBe(b.poolId);
       expect(g.poolId).toBeNull();
-    }
-  });
-
-  it('counts crossover games in no pool record: a team has played no more pool games than its pool gives it', () => {
-    const size = new Map(raw.divisions.flatMap((d) => d.pools.map((p) => [p.id, p.teamIds.length] as const)));
-    for (const t of raw.teams) {
-      const r = t.record;
-      expect(r.w + r.l + r.t, t.name).toBeLessThanOrEqual(size.get(t.poolId)! - 1);
-      expect(r.pts, t.name).toBe(3 * r.w + r.t);
     }
   });
 

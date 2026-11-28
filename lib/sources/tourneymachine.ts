@@ -337,7 +337,7 @@ export interface NormalizeOptions {
   /** The organizer's event page (FESTIVAL_INFO_URL by default). */
   infoUrl?: string;
   /** Division names left out whole, with their teams, pools and games (lib/festival/events.ts skipDivisions). */
-  skipDivisions?: readonly string[];
+  skipDivisions?: readonly RegExp[];
   /** Read a game between two pools of a division as a crossover game (lib/festival/events.ts crossoverGames). */
   crossoverGames?: boolean;
   /** The format of a division whose name gives none (lib/festival/events.ts defaultFormat). */
@@ -391,8 +391,8 @@ export function normalizeFestival(raw: unknown, opts: NormalizeOptions): Festiva
 
   const divisionOf = (key: number) => tm.DivisionDictionary[String(key)] ?? fail(`division ${key} is not in DivisionDictionary`);
   // A skipped division (not a team competition: Shooting Star's goalie and shooter showcase) is left out whole.
-  const skip = new Set((opts.skipDivisions ?? []).map((n) => n.trim()));
-  const skippedKeys = new Set(tm.IDDivisions.filter((key) => skip.has(divisionOf(key).Name.trim())));
+  const skip = opts.skipDivisions ?? [];
+  const skippedKeys = new Set(tm.IDDivisions.filter((key) => skip.some((re) => re.test(divisionOf(key).Name.trim()))));
   const keptKeys = tm.IDDivisions.filter((key) => !skippedKeys.has(key));
   const skippedGames = new Set([...skippedKeys].flatMap((key) => divisionOf(key).IDGames));
   const labels = divisionLabels(keptKeys.map((key) => ({ key, name: divisionOf(key).Name.trim() })), opts.defaultFormat ?? null);

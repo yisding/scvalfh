@@ -53,7 +53,7 @@ export interface FestivalEventInfo {
    * and games): Shooting Star's "GK/Shooter Showcase", a goalie and shooter session between four entries named
    * "Friday Goalie Showcase" and the like, with no scores.
    */
-  skipDivisions: readonly string[];
+  skipDivisions: readonly RegExp[];
   /**
    * Whether a pool-stage game between teams of two pools of one division is read as a crossover game (Shooting
    * Star's 13: TourneyMachine counts them in neither pool's record). False for the festival, which has none: there
@@ -111,7 +111,8 @@ export const FESTIVAL_EVENTS: Readonly<Record<FestivalEventId, FestivalEventInfo
     commitPrefix: 'data: refresh shootingstar',
     statedGameMinutes: null,
     scheduleGameMinutes: 55,
-    skipDivisions: ['GK/Shooter Showcase'],
+    // Matched, not compared: a renamed or second showcase session must not fail a live weekend's refresh.
+    skipDivisions: [/showcase/i],
     crossoverGames: true,
     defaultFormat: '11v11',
     siteNames: { 'Glover Park': 'Glover Park', 'Rivercity Sports Complex': 'River City' },

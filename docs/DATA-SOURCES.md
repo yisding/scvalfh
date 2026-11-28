@@ -4008,7 +4008,8 @@ two, 338 of 730 games final):
   `venues`. A one-complex file (the festival's) carries neither, so it is unchanged.
 - **A division that is not a competition.** "GK/Shooter Showcase" (four entries such as "Friday Goalie Showcase",
   eight games with no scores) is the event's goalie and shooter session; it is left out whole, with its teams, pool
-  and games (`skipDivisions`).
+  and games (`skipDivisions`, any division whose name matches /showcase/i, so a renamed or second session never
+  fails the refresh).
 - **Divisions named without a format.** "U16 Team Division" and "U19 Team Division" name no 11v11 or 7v7; the
   organizer's page lists "U19, U16, and U14 11v11", so they take 11v11 (`defaultFormat`). The others name theirs:
   U12 7v7 Co-Ed, U14 7v7 Co-Ed, U14 7v7 Girls, U14 11v11. Slugs: `u12`, `u14-coed`, `u14-7v7`, `u14-11v11`, `u16`, `u19`.
