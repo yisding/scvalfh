@@ -7,7 +7,7 @@
     "notOnMaxPreps": 2
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · PCAL +0 · MCAL +0 · EAL +0 · Sunset +0 · City +0 · North +0 · Metro +0 · LA +0",
-  "contentHash": "f23b59e4893bf4ce19d7ca7274ee6cc22e84a6b803eb56dff9a935ca9c7015cc",
+  "contentHash": "a5372ff9462be1f65d7d9b50fa56cd19faaadb339a702e48d9439d18549d83da",
   "counts": {
     "byLeague": {
       "bval": {
@@ -89,13 +89,13 @@
     "teams": 102
   },
   "crossCheck": {
-    "agreements": 101,
+    "agreements": 93,
     "backfilled": 3,
-    "compared": 125,
+    "compared": 118,
     "conflicts": 2,
     "sbliveOnlyScored": 6
   },
-  "fetchedAt": "2026-11-21T13:13:55.276Z",
+  "fetchedAt": "2026-11-28T21:27:06.554Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -193,7 +193,7 @@
   "requests": {
     "maxpreps": 131,
     "official": 8,
-    "sblive": 12
+    "sblive": 9
   },
   "sources": [
     {
@@ -912,21 +912,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive scoreboard 2026-11-07",
-      "rowCount": 4,
-      "status": "ok"
-    },
-    {
-      "label": "sblive scoreboard 2026-11-10",
-      "rowCount": 2,
-      "status": "ok"
-    },
-    {
-      "label": "sblive scoreboard 2026-11-11",
-      "rowCount": 3,
-      "status": "ok"
-    },
-    {
       "label": "sblive scoreboard 2026-11-14",
       "rowCount": 2,
       "status": "ok"
@@ -968,7 +953,7 @@
     },
     {
       "label": "sblive santa-catalina games",
-      "rowCount": 11,
+      "rowCount": 12,
       "status": "ok"
     },
     {
@@ -1037,7 +1022,7 @@
       "status": "ok"
     }
   ],
-  "today": "2026-11-21",
+  "today": "2026-11-28",
   "warnings": 40,
   "window": {
     "firstGame": "2026-08-13T19:00:00",
