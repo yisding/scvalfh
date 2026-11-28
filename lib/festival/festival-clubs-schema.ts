@@ -38,7 +38,7 @@ export const FestivalCuratedClubSchema = z.object({
   name: text,
   /** Lower-case prefixes tried at a word boundary against a team name without its leading age token. */
   match: z.array(text).min(1),
-  /** Where the club is from, only with evidence: 'San Francisco, Calif.'. */
+  /** Where the club is from, only with evidence: a town ('San Francisco, Calif.'), several ('Denver and Boulder, Colo.'), a region ('South Jersey') or a state. */
   region: text.nullable(),
   california: z.boolean(),
   norCal: z.boolean(),
