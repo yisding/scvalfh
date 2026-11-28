@@ -978,6 +978,25 @@
     },
     {
       "california": false,
+      "description": null,
+      "evidence": [
+        {
+          "quote": "2025 Girls Fall Travel Field Hockey (Grades 2 - 7)",
+          "url": "https://www.activekids.com/prince-george-va/hockey/field-hockey-classes/girls-fall-travel-field-hockey-grades-2-7-2025"
+        }
+      ],
+      "match": [
+        "ignite"
+      ],
+      "name": "Ignite",
+      "norCal": false,
+      "region": "Prince George, Va.",
+      "siteClub": null,
+      "slug": "ignite",
+      "website": null
+    },
+    {
+      "california": false,
       "description": "Year-round program for middle and high school players offering leagues, camps, clinics and semi-private lessons.",
       "evidence": [
         {
@@ -1759,8 +1778,7 @@
         }
       ],
       "match": [
-        "relentless",
-        "ignite"
+        "relentless"
       ],
       "name": "Relentless Field Hockey",
       "norCal": false,

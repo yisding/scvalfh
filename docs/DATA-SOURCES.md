@@ -4047,7 +4047,7 @@ two, 338 of 730 games final):
 - **Records lag a little.** TourneyMachine's team records were seen a few minutes behind its game scores (four U14
   teams 0-0-0 after a final game); the next read catches up.
 
-**Clubs (`data/field-hockey/shootingstar-clubs.json`), by hand on 2026-11-28.** 96 clubs, every one of the 292 teams
+**Clubs (`data/field-hockey/shootingstar-clubs.json`), by hand on 2026-11-28.** 97 clubs, every one of the 292 teams
 matched to one (no automatic club), with the same rules and schema as `festival-clubs.json`: a hometown, website or
 description only with a quoted source, a description of at most 25 words from the club's own site. Researched in two
 halves and each quote checked against a fetched copy of its page (two Mayhem quotes from mainlinefieldhockey.com, which
@@ -4075,17 +4075,18 @@ article refused every fetch, so its words are not quoted); Rise Up and Rise (Vir
 taken as Rise Up's league code); Elite H (Connecticut, CT Elite's "U16 Elite HC"); Sharks Select (Delaware, as
 Delaware Sharks' second U14 team, a grouping no page states). Allegiance is Providence, R.I., from its own site (the owner pointed to it: "Our main practice site is at the
 beautiful Moses Brown School, located in Providence, Rhode Island"). Shore Sticks is Worton, Md. (owner; its site: "a Recreational Youth Field
-Hockey League in Kent Country Maryland", first practices "at Worton Park"). The lone "Ignite" U19 team is Relentless's
-(owner: "Ignite is probably Relentless"; Relentless's site lists its Ignite teams), so the Ignite club is gone: 96
-clubs. Ascend is Ascend FHC of Charlottesville, Va. (owner; its site: "Ascend FHC | Charlottesville, VA"): 92 with a
-location. Raiders FH is Raiders Field Hockey of Flanders, N.J. (owner; its locations page names its practice sites,
-"Mount Olive High School" and "Mount Olive Middle School", in Mount Olive Township): BSC Gryphons is Gryphons Field Hockey Club of Berwyn, Pa. (owner: the club says it is based in Berwyn; its
+Hockey League in Kent Country Maryland", first practices "at Worton Park"). The lone "Ignite" U19 team is its own club,
+Ignite of Prince George, Va. (owner: first "probably Relentless", then, since Relentless's Ignite teams are U8-U12,
+"probably a separate club based in Prince George, VA. Let's keep it separate"). No page names the club: its quote is
+the indexed title of Prince George County's girls' travel field hockey listing, which shows a program there, not
+this club. Ascend is Ascend FHC of Charlottesville, Va. (owner; its site: "Ascend FHC | Charlottesville, VA"). Raiders FH is Raiders Field Hockey of Flanders, N.J. (owner; its locations page names its practice sites,
+"Mount Olive High School" and "Mount Olive Middle School", in Mount Olive Township). BSC Gryphons is Gryphons Field Hockey Club of Berwyn, Pa. (owner: the club says it is based in Berwyn; its
 Instagram, "Gryphons Field Hockey Club (@gryphons_fhc)", is its website; BSC is the Berwyn Sports Club, the turf
-facility in The Spoke's report): 94 with a location. Still empty: SFH and Speedy Beast Dragons (no lead). Elevate's quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is
+facility in The Spoke's report). 97 clubs, 95 with a location. Still empty: SFH and Speedy Beast Dragons (no lead). Elevate's quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is
 gone; its hometown comes from its practice site. Groupings that are judgement, not a
 source: "Alpha - Empower" and "Breakaway Recruit - Empower" as Empower, apart from "Alpha U16 1"; the "(PA)" Next
 Level teams as Next Level FHC of Lancaster, Pa., apart from the other Next Level teams (both play U16); "Saints Blue"
-and "Saints Gold" with "Saints"; "Ignite" (U19) with Relentless, by the owner; "WCU U12 1" with WCUFHA; "STYX" apart from High Styx. No club is a California club,
+and "Saints Gold" with "Saints"; "WCU U12 1" with WCUFHA; "STYX" apart from High Styx. No club is a California club,
 and none is a club of `data/field-hockey/clubs.json`.
 
 **Budget.** `.github/workflows/update-data-shootingstar.yml`, six checks an hour after each slot (DESIGN §37): the
