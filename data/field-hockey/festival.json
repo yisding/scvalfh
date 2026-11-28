@@ -35,8 +35,8 @@
             "h2026103013201976814a9f7f3f5fd4f",
             "h20261030132019768e00980267efa47",
             "h20261030132019768a9f420ac607a40",
-            "h202610301320197689405677cf59c48",
-            "h2026103013201976822637894945844"
+            "h2026103013201976822637894945844",
+            "h202610301320197689405677cf59c48"
           ]
         },
         {
@@ -257,8 +257,8 @@
           "teamIds": [
             "h20261030145612519d872555e88ad4d",
             "h202610301456125199e5ea022475a40",
-            "h20261030145612519ee5a5197e3cc47",
             "h20261030145612519e86f5f64a7c348",
+            "h20261030145612519ee5a5197e3cc47",
             "h2026103014561251987ae02b5464b4e",
             "h20261030145612519d10d7910c32445"
           ]
@@ -331,7 +331,7 @@
       "slug": "adult"
     }
   ],
-  "fetchedAt": "2026-11-28T14:13:36.394Z",
+  "fetchedAt": "2026-11-28T14:49:14.523Z",
   "fields": [
     {
       "id": "h20261030120711072516a028aa69c46",
@@ -6764,7 +6764,10 @@
       "layout": null,
       "number": "P64",
       "poolId": "h2026103014561251985cb1d0280774d",
-      "score": null,
+      "score": [
+        4,
+        0
+      ],
       "sides": [
         {
           "label": "U19 Gateway Red",
@@ -6779,7 +6782,7 @@
       ],
       "start": "2026-11-28T08:00:00",
       "startUtc": "2026-11-28T13:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -6933,7 +6936,10 @@
       "layout": null,
       "number": "P66",
       "poolId": "h2026103014561251985cb1d0280774d",
-      "score": null,
+      "score": [
+        2,
+        1
+      ],
       "sides": [
         {
           "label": "Rob Short Academy U19",
@@ -6948,7 +6954,7 @@
       ],
       "start": "2026-11-28T08:00:00",
       "startUtc": "2026-11-28T13:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -7073,7 +7079,7 @@
       ],
       "start": "2026-11-28T08:00:00",
       "startUtc": "2026-11-28T13:00:00Z",
-      "status": "live"
+      "status": "final"
     },
     {
       "divisionKey": 5,
@@ -7084,7 +7090,10 @@
       "layout": null,
       "number": "P34",
       "poolId": "h202610301320197684a409fbf141e42",
-      "score": null,
+      "score": [
+        0,
+        7
+      ],
       "sides": [
         {
           "label": "Weston U12",
@@ -7099,7 +7108,7 @@
       ],
       "start": "2026-11-28T08:00:00",
       "startUtc": "2026-11-28T13:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -9008,7 +9017,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/28/2026 2:11:49 PM",
+  "sourceVersion": "v6_11/28/2026 2:35:06 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -9193,12 +9202,12 @@
       "poolId": "h202610301320197684a409fbf141e42",
       "record": {
         "ga": 5,
-        "gd": 21,
-        "gf": 26,
+        "gd": 28,
+        "gf": 33,
         "l": 0,
-        "pts": 12,
+        "pts": 15,
         "t": 0,
-        "w": 4
+        "w": 5
       },
       "slug": "u12-gateway-red-stars"
     },
@@ -9225,12 +9234,12 @@
       "poolId": "h202610301320197684a409fbf141e42",
       "record": {
         "ga": 31,
-        "gd": -28,
-        "gf": 3,
+        "gd": -26,
+        "gf": 5,
         "l": 4,
-        "pts": 0,
+        "pts": 3,
         "t": 0,
-        "w": 0
+        "w": 1
       },
       "slug": "u12-hayward-hawks"
     },
@@ -9272,10 +9281,10 @@
       "name": "Key Biscayne Field Hockey U12",
       "poolId": "h202610301320197684a409fbf141e42",
       "record": {
-        "ga": 14,
-        "gd": -11,
+        "ga": 16,
+        "gd": -13,
         "gf": 3,
-        "l": 3,
+        "l": 4,
         "pts": 1,
         "t": 1,
         "w": 0
@@ -9320,10 +9329,10 @@
       "name": "Weston U12",
       "poolId": "h202610301320197684a409fbf141e42",
       "record": {
-        "ga": 8,
-        "gd": -2,
+        "ga": 15,
+        "gd": -9,
         "gf": 6,
-        "l": 1,
+        "l": 2,
         "pts": 5,
         "t": 2,
         "w": 1
@@ -10521,12 +10530,12 @@
       "poolId": "h2026103014561251985cb1d0280774d",
       "record": {
         "ga": 1,
-        "gd": 11,
-        "gf": 12,
+        "gd": 15,
+        "gf": 16,
         "l": 0,
-        "pts": 10,
+        "pts": 13,
         "t": 1,
-        "w": 3
+        "w": 4
       },
       "slug": "u19-gateway-red"
     },
@@ -10600,10 +10609,10 @@
       "name": "Lonestar U19 Orange",
       "poolId": "h2026103014561251985cb1d0280774d",
       "record": {
-        "ga": 2,
-        "gd": 5,
-        "gf": 7,
-        "l": 0,
+        "ga": 4,
+        "gd": 4,
+        "gf": 8,
+        "l": 1,
         "pts": 8,
         "t": 2,
         "w": 2
@@ -10712,13 +10721,13 @@
       "name": "Rob Short Academy U19",
       "poolId": "h2026103014561251985cb1d0280774d",
       "record": {
-        "ga": 6,
-        "gd": -1,
-        "gf": 5,
+        "ga": 7,
+        "gd": 0,
+        "gf": 7,
         "l": 1,
-        "pts": 5,
+        "pts": 8,
         "t": 2,
-        "w": 1
+        "w": 2
       },
       "slug": "u19-rob-short-academy"
     },
@@ -10840,10 +10849,10 @@
       "name": "Wizards U19 Black",
       "poolId": "h2026103014561251985cb1d0280774d",
       "record": {
-        "ga": 10,
-        "gd": -5,
+        "ga": 14,
+        "gd": -9,
         "gf": 5,
-        "l": 3,
+        "l": 4,
         "pts": 3,
         "t": 0,
         "w": 1
