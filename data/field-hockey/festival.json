@@ -331,7 +331,7 @@
       "slug": "adult"
     }
   ],
-  "fetchedAt": "2026-11-28T14:49:14.523Z",
+  "fetchedAt": "2026-11-28T15:12:40.598Z",
   "fields": [
     {
       "id": "h20261030120711072516a028aa69c46",
@@ -7122,7 +7122,10 @@
       },
       "number": "B1",
       "poolId": null,
-      "score": null,
+      "score": [
+        2,
+        1
+      ],
       "sides": [
         {
           "label": "[1] New Heights U19 Red",
@@ -7143,7 +7146,7 @@
       ],
       "start": "2026-11-28T09:00:00",
       "startUtc": "2026-11-28T14:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -7157,7 +7160,10 @@
       },
       "number": "B8",
       "poolId": null,
-      "score": null,
+      "score": [
+        1,
+        1
+      ],
       "sides": [
         {
           "label": "[2] FireStyx",
@@ -7178,7 +7184,7 @@
       ],
       "start": "2026-11-28T09:00:00",
       "startUtc": "2026-11-28T14:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -7189,7 +7195,10 @@
       "layout": null,
       "number": "P64",
       "poolId": "h20261030143742211e134fa4f819a45",
-      "score": null,
+      "score": [
+        5,
+        0
+      ],
       "sides": [
         {
           "label": "Wizards U16",
@@ -7204,7 +7213,7 @@
       ],
       "start": "2026-11-28T09:00:00",
       "startUtc": "2026-11-28T14:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -7218,7 +7227,10 @@
       },
       "number": "B7",
       "poolId": null,
-      "score": null,
+      "score": [
+        4,
+        0
+      ],
       "sides": [
         {
           "label": "[3] Pinnacle Black",
@@ -7239,7 +7251,7 @@
       ],
       "start": "2026-11-28T09:00:00",
       "startUtc": "2026-11-28T14:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -7346,7 +7358,10 @@
       "layout": null,
       "number": "P66",
       "poolId": "h20261030143742211e134fa4f819a45",
-      "score": null,
+      "score": [
+        0,
+        4
+      ],
       "sides": [
         {
           "label": "Texas Pride White",
@@ -7361,7 +7376,7 @@
       ],
       "start": "2026-11-28T09:00:00",
       "startUtc": "2026-11-28T14:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 5,
@@ -7372,7 +7387,10 @@
       "layout": null,
       "number": "P29",
       "poolId": "h20261030132019768d81d0268463949",
-      "score": null,
+      "score": [
+        0,
+        4
+      ],
       "sides": [
         {
           "label": "New Heights U12 Gold",
@@ -7387,7 +7405,7 @@
       ],
       "start": "2026-11-28T09:00:00",
       "startUtc": "2026-11-28T14:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 3,
@@ -7401,7 +7419,10 @@
       },
       "number": "B3",
       "poolId": null,
-      "score": null,
+      "score": [
+        1,
+        0
+      ],
       "sides": [
         {
           "label": "[4] Atlanta FHC U10",
@@ -7422,7 +7443,7 @@
       ],
       "start": "2026-11-28T09:00:00",
       "startUtc": "2026-11-28T14:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 5,
@@ -7433,7 +7454,10 @@
       "layout": null,
       "number": "P28",
       "poolId": "h20261030132019768d81d0268463949",
-      "score": null,
+      "score": [
+        1,
+        4
+      ],
       "sides": [
         {
           "label": "IFHCK Thunder",
@@ -7448,7 +7472,7 @@
       ],
       "start": "2026-11-28T09:00:00",
       "startUtc": "2026-11-28T14:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 5,
@@ -7459,7 +7483,10 @@
       "layout": null,
       "number": "P30",
       "poolId": "h20261030132019768d81d0268463949",
-      "score": null,
+      "score": [
+        1,
+        3
+      ],
       "sides": [
         {
           "label": "Beastie U12 Black",
@@ -7474,7 +7501,7 @@
       ],
       "start": "2026-11-28T09:00:00",
       "startUtc": "2026-11-28T14:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -9017,7 +9044,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/28/2026 2:35:06 PM",
+  "sourceVersion": "cached_11/28/2026 3:10:46 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -9137,10 +9164,10 @@
       "name": "Beastie U12 Black",
       "poolId": "h20261030132019768d81d0268463949",
       "record": {
-        "ga": 17,
-        "gd": -11,
-        "gf": 6,
-        "l": 2,
+        "ga": 20,
+        "gd": -13,
+        "gf": 7,
+        "l": 3,
         "pts": 1,
         "t": 1,
         "w": 0
@@ -9217,13 +9244,13 @@
       "name": "U12 Gateway Red Stripes",
       "poolId": "h20261030132019768d81d0268463949",
       "record": {
-        "ga": 7,
-        "gd": 3,
-        "gf": 10,
+        "ga": 8,
+        "gd": 5,
+        "gf": 13,
         "l": 1,
-        "pts": 6,
+        "pts": 9,
         "t": 0,
-        "w": 2
+        "w": 3
       },
       "slug": "u12-gateway-red-stripes"
     },
@@ -9265,10 +9292,10 @@
       "name": "IFHCK Thunder",
       "poolId": "h20261030132019768d81d0268463949",
       "record": {
-        "ga": 13,
-        "gd": -5,
-        "gf": 8,
-        "l": 1,
+        "ga": 17,
+        "gd": -8,
+        "gf": 9,
+        "l": 2,
         "pts": 2,
         "t": 2,
         "w": 0
@@ -9298,12 +9325,12 @@
       "poolId": "h20261030132019768d81d0268463949",
       "record": {
         "ga": 2,
-        "gd": 18,
-        "gf": 20,
+        "gd": 22,
+        "gf": 24,
         "l": 0,
-        "pts": 9,
+        "pts": 12,
         "t": 0,
-        "w": 3
+        "w": 4
       },
       "slug": "u12-mid-jersey-knights-fhc"
     },
@@ -9313,10 +9340,10 @@
       "name": "New Heights U12 Gold",
       "poolId": "h20261030132019768d81d0268463949",
       "record": {
-        "ga": 10,
-        "gd": -6,
+        "ga": 14,
+        "gd": -10,
         "gf": 4,
-        "l": 2,
+        "l": 3,
         "pts": 1,
         "t": 1,
         "w": 0
@@ -9345,13 +9372,13 @@
       "name": "Windy City Blast",
       "poolId": "h20261030132019768d81d0268463949",
       "record": {
-        "ga": 8,
-        "gd": 1,
-        "gf": 9,
+        "ga": 9,
+        "gd": 4,
+        "gf": 13,
         "l": 1,
-        "pts": 6,
+        "pts": 9,
         "t": 0,
-        "w": 2
+        "w": 3
       },
       "slug": "u12-windy-city-blast"
     },
@@ -10114,12 +10141,12 @@
       "poolId": "h20261030143742211e134fa4f819a45",
       "record": {
         "ga": 2,
-        "gd": 12,
-        "gf": 14,
+        "gd": 16,
+        "gf": 18,
         "l": 0,
-        "pts": 10,
+        "pts": 13,
         "t": 1,
-        "w": 3
+        "w": 4
       },
       "slug": "u16-new-heights-black"
     },
@@ -10225,10 +10252,10 @@
       "name": "San Francisco Hawks U16",
       "poolId": "h20261030143742211e134fa4f819a45",
       "record": {
-        "ga": 15,
-        "gd": -13,
+        "ga": 20,
+        "gd": -18,
         "gf": 2,
-        "l": 4,
+        "l": 5,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -10289,10 +10316,10 @@
       "name": "Texas Pride White",
       "poolId": "h20261030143742211e134fa4f819a45",
       "record": {
-        "ga": 2,
-        "gd": 4,
+        "ga": 6,
+        "gd": 0,
         "gf": 6,
-        "l": 0,
+        "l": 1,
         "pts": 10,
         "t": 1,
         "w": 3
@@ -10338,12 +10365,12 @@
       "poolId": "h20261030143742211e134fa4f819a45",
       "record": {
         "ga": 3,
-        "gd": 1,
-        "gf": 4,
+        "gd": 6,
+        "gf": 9,
         "l": 2,
-        "pts": 6,
+        "pts": 9,
         "t": 0,
-        "w": 2
+        "w": 3
       },
       "slug": "u16-wizards"
     },
