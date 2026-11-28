@@ -277,16 +277,25 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Gryphons Field Hockey Club (@gryphons_fhc)",
+          "url": "https://www.instagram.com/gryphons_fhc/"
+        },
+        {
+          "quote": "As the sounds of field hockey sticks clashing and cleats scything the turf field wash across the Berwyn Sports Club, this new facility is taking the local sports community by storm",
+          "url": "https://spoke.news/19858/sports/new-nonprofit-sports-club-supports-field-hockey-team"
+        }
+      ],
       "match": [
         "bsc gryphons"
       ],
       "name": "BSC Gryphons",
       "norCal": false,
-      "region": null,
+      "region": "Berwyn, Pa.",
       "siteClub": null,
       "slug": "bsc-gryphons",
-      "website": null
+      "website": "https://www.instagram.com/gryphons_fhc/"
     },
     {
       "california": false,

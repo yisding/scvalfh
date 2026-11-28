@@ -4079,9 +4079,9 @@ Hockey League in Kent Country Maryland", first practices "at Worton Park"). The 
 (owner: "Ignite is probably Relentless"; Relentless's site lists its Ignite teams), so the Ignite club is gone: 96
 clubs. Ascend is Ascend FHC of Charlottesville, Va. (owner; its site: "Ascend FHC | Charlottesville, VA"): 92 with a
 location. Raiders FH is Raiders Field Hockey of Flanders, N.J. (owner; its locations page names its practice sites,
-"Mount Olive High School" and "Mount Olive Middle School", in Mount Olive Township): 93 with a location. Still empty:
-SFH, BSC Gryphons (the owner suggested a Swiss club; no search found a club of that name) and Speedy Beast Dragons
-(no lead). Elevate's quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is
+"Mount Olive High School" and "Mount Olive Middle School", in Mount Olive Township): BSC Gryphons is Gryphons Field Hockey Club of Berwyn, Pa. (owner: the club says it is based in Berwyn; its
+Instagram, "Gryphons Field Hockey Club (@gryphons_fhc)", is its website; BSC is the Berwyn Sports Club, the turf
+facility in The Spoke's report): 94 with a location. Still empty: SFH and Speedy Beast Dragons (no lead). Elevate's quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is
 gone; its hometown comes from its practice site. Groupings that are judgement, not a
 source: "Alpha - Empower" and "Breakaway Recruit - Empower" as Empower, apart from "Alpha U16 1"; the "(PA)" Next
 Level teams as Next Level FHC of Lancaster, Pa., apart from the other Next Level teams (both play U16); "Saints Blue"
