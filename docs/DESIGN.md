@@ -5536,3 +5536,20 @@ the slots as first published (frozen: `tests/fixtures/shootingstar/slots-2026.js
 The event has a club called "SOMD Eliminators". Its team and club names and slugs are proper nouns, so
 `scripts/assert-copy.ts` cuts exactly those strings (`EVENT_NAMES`, every event team or club name or slug holding
 "eliminat") before its /eliminat/i check; this site's own words are still held to it.
+
+### 37.7 Gates and budgets
+
+The prerender gates expect `shootingstar.html`, `shootingstar/schedule.html`, `shootingstar/clubs.html` and one page
+per division, club and team (6, 98 and 296 on 2026-11-28); another sport's build skips the six routes. Budgets, by
+§35.8's rule against the `schedule` baseline (120,444 B), from the committed file (338 of 730 games final) with 5%
+more for the end state; the first-load JS of the five dynamic and hub routes is held to `standings` + 24 KB like
+the festival's (474–477 KB, the same client modules):
+
+| Page (HTML gzip) | Measured | Limit (multiplier) |
+|---|---|---|
+| `/shootingstar` | 91,545 | 108,400 (0.9 ×) |
+| `/shootingstar/schedule` | 122,563 | 144,533 (1.2 ×) |
+| `/shootingstar/clubs` | 43,660 | 60,222 (0.5 ×) |
+| Largest division (U19) | 66,621 | 84,311 (0.7 ×) |
+| Largest club (NorthEast Elite) | 45,397 | 60,222 (0.5 ×) |
+| Largest team | 27,644 | 36,133 (0.3 ×) |
