@@ -224,9 +224,9 @@
             "h20261030143742212c4bbe9746f534e",
             "h202610301437422125c9f4257e7f746",
             "h20261030143742212c1ca562044094b",
+            "h20261030143742212eb5d1c65d9714d",
             "h20261030143742212fe4ba5ea44be4b",
-            "h202610301437422121bee041f2d864d",
-            "h20261030143742212eb5d1c65d9714d"
+            "h202610301437422121bee041f2d864d"
           ]
         }
       ],
@@ -244,8 +244,8 @@
           "name": "Pool P",
           "teamIds": [
             "h20261030145612519010d6b3f931e49",
-            "h202610301456125195bb32427a3dd48",
             "h202610301456125192cbb80b7e72145",
+            "h202610301456125195bb32427a3dd48",
             "h20261030145612519f3902ae9ad664c",
             "h2026103014561251948a4d021ede841",
             "h20261030145612519c4d1586c903945"
@@ -331,7 +331,7 @@
       "slug": "adult"
     }
   ],
-  "fetchedAt": "2026-11-28T19:29:05.912Z",
+  "fetchedAt": "2026-11-28T20:21:35.786Z",
   "fields": [
     {
       "id": "h20261030120711072516a028aa69c46",
@@ -8271,7 +8271,10 @@
       "layout": null,
       "number": "P73",
       "poolId": "h20261030143742212cee947bea4144b",
-      "score": null,
+      "score": [
+        0,
+        3
+      ],
       "sides": [
         {
           "label": "U16 Gateway White",
@@ -8286,7 +8289,7 @@
       ],
       "start": "2026-11-28T12:00:00",
       "startUtc": "2026-11-28T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 16,
@@ -8943,7 +8946,10 @@
       },
       "number": "B9",
       "poolId": null,
-      "score": null,
+      "score": [
+        5,
+        0
+      ],
       "sides": [
         {
           "label": "[5] Cape Ann FHC Black",
@@ -8964,7 +8970,7 @@
       ],
       "start": "2026-11-28T14:00:00",
       "startUtc": "2026-11-28T19:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -8975,7 +8981,10 @@
       "layout": null,
       "number": "P61",
       "poolId": "h20261030145612519806df1577ccf4d",
-      "score": null,
+      "score": [
+        0,
+        2
+      ],
       "sides": [
         {
           "label": "San Francisco Hawks U19",
@@ -8990,7 +8999,7 @@
       ],
       "start": "2026-11-28T14:00:00",
       "startUtc": "2026-11-28T19:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -9004,7 +9013,10 @@
       },
       "number": "B6",
       "poolId": null,
-      "score": null,
+      "score": [
+        4,
+        1
+      ],
       "sides": [
         {
           "label": "[4] IFHCK Fire",
@@ -9025,7 +9037,7 @@
       ],
       "start": "2026-11-28T14:00:00",
       "startUtc": "2026-11-28T19:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -9036,7 +9048,10 @@
       "layout": null,
       "number": "P63",
       "poolId": "h20261030145612519806df1577ccf4d",
-      "score": null,
+      "score": [
+        0,
+        4
+      ],
       "sides": [
         {
           "label": "AGH U19",
@@ -9051,7 +9066,7 @@
       ],
       "start": "2026-11-28T14:00:00",
       "startUtc": "2026-11-28T19:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 22,
@@ -9062,7 +9077,10 @@
       "layout": null,
       "number": "P62",
       "poolId": "h20261030145612519806df1577ccf4d",
-      "score": null,
+      "score": [
+        2,
+        0
+      ],
       "sides": [
         {
           "label": "Windy City Fire",
@@ -9077,7 +9095,7 @@
       ],
       "start": "2026-11-28T14:00:00",
       "startUtc": "2026-11-28T19:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -9091,7 +9109,10 @@
       },
       "number": "B5",
       "poolId": null,
-      "score": null,
+      "score": [
+        4,
+        0
+      ],
       "sides": [
         {
           "label": "[1] U14 Gateway Red Stripes",
@@ -9112,7 +9133,7 @@
       ],
       "start": "2026-11-28T14:00:00",
       "startUtc": "2026-11-28T19:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -9126,7 +9147,10 @@
       },
       "number": "B8",
       "poolId": null,
-      "score": null,
+      "score": [
+        8,
+        0
+      ],
       "sides": [
         {
           "label": "[2] AGH U14 1",
@@ -9147,7 +9171,7 @@
       ],
       "start": "2026-11-28T14:00:00",
       "startUtc": "2026-11-28T19:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 9,
@@ -9161,7 +9185,10 @@
       },
       "number": "B7",
       "poolId": null,
-      "score": null,
+      "score": [
+        2,
+        0
+      ],
       "sides": [
         {
           "label": "[3] U14 Gateway Red Stars",
@@ -9182,10 +9209,10 @@
       ],
       "start": "2026-11-28T14:00:00",
       "startUtc": "2026-11-28T19:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     }
   ],
-  "sourceVersion": "v6_11/28/2026 7:13:23 PM",
+  "sourceVersion": "v6_11/28/2026 8:16:21 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -10090,12 +10117,12 @@
       "poolId": "h20261030143742212cee947bea4144b",
       "record": {
         "ga": 13,
-        "gd": -6,
-        "gf": 7,
+        "gd": -3,
+        "gf": 10,
         "l": 3,
-        "pts": 3,
+        "pts": 6,
         "t": 0,
-        "w": 1
+        "w": 2
       },
       "slug": "u16-aim-athletes"
     },
@@ -10185,10 +10212,10 @@
       "name": "U16 Gateway White",
       "poolId": "h20261030143742212cee947bea4144b",
       "record": {
-        "ga": 11,
-        "gd": -5,
+        "ga": 14,
+        "gd": -8,
         "gf": 6,
-        "l": 2,
+        "l": 3,
         "pts": 4,
         "t": 1,
         "w": 1
@@ -10521,10 +10548,10 @@
       "name": "AGH U19",
       "poolId": "h20261030145612519806df1577ccf4d",
       "record": {
-        "ga": 11,
-        "gd": -9,
+        "ga": 15,
+        "gd": -13,
         "gf": 2,
-        "l": 4,
+        "l": 5,
         "pts": 0,
         "t": 0,
         "w": 0
@@ -10746,12 +10773,12 @@
       "poolId": "h20261030145612519806df1577ccf4d",
       "record": {
         "ga": 8,
-        "gd": -1,
-        "gf": 7,
+        "gd": 1,
+        "gf": 9,
         "l": 1,
-        "pts": 9,
+        "pts": 12,
         "t": 0,
-        "w": 3
+        "w": 4
       },
       "slug": "u19-ifhck-warriors"
     },
@@ -10905,10 +10932,10 @@
       "name": "San Francisco Hawks U19",
       "poolId": "h20261030145612519806df1577ccf4d",
       "record": {
-        "ga": 8,
-        "gd": -4,
+        "ga": 10,
+        "gd": -6,
         "gf": 4,
-        "l": 3,
+        "l": 4,
         "pts": 3,
         "t": 0,
         "w": 1
@@ -10937,10 +10964,10 @@
       "name": "Texas Pride Red",
       "poolId": "h20261030145612519806df1577ccf4d",
       "record": {
-        "ga": 4,
-        "gd": 3,
+        "ga": 6,
+        "gd": 1,
         "gf": 7,
-        "l": 1,
+        "l": 2,
         "pts": 9,
         "t": 0,
         "w": 3
@@ -10970,12 +10997,12 @@
       "poolId": "h20261030145612519806df1577ccf4d",
       "record": {
         "ga": 2,
-        "gd": 13,
-        "gf": 15,
+        "gd": 15,
+        "gf": 17,
         "l": 0,
-        "pts": 12,
+        "pts": 15,
         "t": 0,
-        "w": 4
+        "w": 5
       },
       "slug": "u19-windy-city-fire"
     },
@@ -11002,12 +11029,12 @@
       "poolId": "h20261030145612519806df1577ccf4d",
       "record": {
         "ga": 7,
-        "gd": -2,
-        "gf": 5,
+        "gd": 2,
+        "gf": 9,
         "l": 3,
-        "pts": 3,
+        "pts": 6,
         "t": 0,
-        "w": 1
+        "w": 2
       },
       "slug": "u19-wizards"
     },
