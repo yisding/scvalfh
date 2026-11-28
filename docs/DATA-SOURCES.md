@@ -4049,11 +4049,29 @@ rate-limited the check, were read once). Hometowns and websites were researched 
 and 6 more club sites, each with a verbatim quote, and for a club known by its team name alone a page tying it to these
 teams (a club page listing Shooting Star Thanksgiving, or matching team names). A club's own page naming where it
 trains counts as its hometown when it names one town (BRAVE, Bull City, Hammers, Omega, Southern Tier Storm, True Grit
-and others; "training-site" in the research notes). 48 of the 97 clubs now have one. Still empty on purpose: Krossfire's
-hometown (two equal training towns; its site is kept), Falcon FHC, Seacoast and Empower (nothing ties the club found to
-this event), Colorado Bears (Denver and Boulder named alike), and clubs whose name alone is all there is. Elevate's
-quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is gone; its hometown
-comes from its practice site. Groupings that are judgement, not a
+and others; "training-site" in the research notes). A third pass (owner ask, 2026-11-28: "every club" should
+have a location; "more than one hometown for clubs that need more than one. Or a region is also acceptable") allows
+several towns (Colorado Bears "Denver and Boulder, Colo.", Krossfire "Pitman and Woodbury, N.J."), a region (Ocean
+County, South Jersey, Hampton Roads) or a bare state, and lowers the bar to the likeliest answer (owner, 2026-11-28: "Oklahoma Field Hockey Club is clearly in Oklahoma. Let's relax the proof standard"): a place in the club's own name counts (Oklahoma Field Hockey Club, "Oklahoma"). 25 more, from a club's own address or training sites, USA Field
+Hockey's National Club Championship qualified-team pages ("City & State") and its 2021 NIT qualifier assignments
+(a state per club), with a 2019 MAX Field Hockey list of Shooting Star Thanksgiving pool winners tying Seacoast,
+Saints, Alpha and Washington Wolves to this event. A state where the town sources disagree (Saints: Henrico, Chesapeake,
+Norfolk; Typhoon Elite: Fredericksburg, Hampton Roads). Next Level's Blue and Grey teams are Next Level MD of
+Kensington, Md.; its Blue, Maize and U19 "(PA)" teams the Lancaster club. A second relaxed pass placed 16 more: a place both sources give
+(H2O "Harford County, Md., and Middletown, Del.": its site and USA Field Hockey disagree); the name (DMV Prime "D.C.,
+Maryland and Virginia"; STYX, from "Maine Styx Field Hockey"); a name two clubs share, settled by the likelier
+(AIM is Aim of St. Louis, since AIM Athletes of Newtown plays the National Hockey Festival that weekend; bare
+"Strikers" is Strikers of Stow, Mass., since Souderton enters as "Souderton Strikers"; Rye FHA is Rye, N.Y., by its
+New York league; Summit is Summit Field Hockey of Bedford, N.H.); WCUFHA (its own site lists "Shooting Stars
+Thanksgiving Tournament"); Falcon FHC (Township of Washington, N.J., on its New York league record); Albion (Texas);
+Empower (Delaware, the 2021 NIT list); ADK ("New York", its New York/New England league and its name; a Round Lake
+article refused every fetch, so its words are not quoted); Rise Up and Rise (Virginia, Region 8 South league, Rise
+taken as Rise Up's league code); Elite H (Connecticut, CT Elite's "U16 Elite HC"); Sharks Select (Delaware, as
+Delaware Sharks' second U14 team, a grouping no page states). Allegiance is Providence, R.I., from its own site (the owner pointed to it: "Our main practice site is at the
+beautiful Moses Brown School, located in Providence, Rhode Island"). 90 of the 97 clubs now have one. Still empty: Ignite (two
+clubs here use it as a team nickname), SFH, BSC Gryphons, Ascend, Raiders FH, Shore Sticks and Speedy Beast Dragons
+(no lead). Elevate's quote "Location: River City Sportsplex, Midlothian, VA …" was the tournament's own venues and is
+gone; its hometown comes from its practice site. Groupings that are judgement, not a
 source: "Alpha - Empower" and "Breakaway Recruit - Empower" as Empower, apart from "Alpha U16 1"; the "(PA)" Next
 Level teams as Next Level FHC of Lancaster, Pa., apart from the other Next Level teams (both play U16); "Saints Blue"
 and "Saints Gold" with "Saints"; "WCU U12 1" with WCUFHA; "STYX" apart from High Styx. No club is a California club,
