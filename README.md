@@ -1751,6 +1751,11 @@ How it differs from the high school builds:
   build, under the anchors the other pages link to.
 - **Ids of our own**: a school's id is `val-<slug>`; Cupertino and Sunnyvale Middle School are `cupertino-ms` and
   `sunnyvale-ms`. The league publishes no school colors, so every badge has one neutral pair.
+- **Mascot tiles from the schools' own sites**: the league publishes no logos and MaxPreps carries none of these
+  schools, so each tile is the logo on the school's own site (`SOURCE_OVERRIDES` in scripts/fetch-mascots.ts, read
+  2026-11-28; `SCVAL_SPORT=val-soccer pnpm fetch-mascots --only <slug>`). Sunnyvale Middle School's is the Spartan
+  helmet cropped from its "sms spartans" lockup; Lawson's site has only a 191×74 "Lawson Lightning" wordmark. Until
+  then the tiles were the schools' initials (`scripts/build-initials-tiles.ts`, removed with its last school).
 
 The offline corpus is `tests/fixtures/corpus/val-soccer-2026-11-21/`, and the parser's fixtures are three captured
 pages under `tests/fixtures/teamsideline/`. `update-data-val-soccer.yml` refreshes the data twice a day from Nov 21 to
@@ -3288,7 +3293,12 @@ screenshot with a frame around it), MacDonald from Santa Clara Unified's site (M
 of an image search; the district's is the condor without the wordmark), and Wilcox from the head of the
 school's own basketball schedule (MaxPreps' is a small JPEG blown up). That schedule is a Google Doc
 with no image address that lasts, so its logo is kept in `scripts/mascot-sources/wilcox.png` and the
-override names the file. Gunn's and Milpitas' are MaxPreps'.
+override names the file. Gunn's and Milpitas' are MaxPreps'. BASIS Independent Silicon Valley's is the owner's
+choice: its athletics department's "BISV Athletics · Bobcats" roundel, the profile picture of @bisv.athletics on
+Instagram, whose image addresses expire, so it is kept in `scripts/mascot-sources/basis-silicon-valley.png`.
+Chartwell's and Monterey Bay Academy's, which MaxPreps and si.com have no logo for, are from the schools' own sites:
+Chartwell's athletics roundel, and Monterey Bay Academy's seal, an all-white SVG the override draws on the site's
+navy (`#003349`, its `background`).
 The files are committed, not refreshed by the cron. Run `pnpm fetch-mascots` when a team joins a
 registry (`tests/mascots.test.ts` fails until its tiles exist, for every sport's registry) or a school
 changes its logo:

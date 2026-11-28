@@ -2550,7 +2550,8 @@ mark at all: Los Altos and Valley Christian are both 2-1-1, separated by 9 goals
 > `schoolMascotUrl`, derived from the team's MaxPreps id, fetched at native size: with a size query
 > MaxPreps crops a non-square logo to fill the square), trims the white margin, insets the art
 > clear of the rounded corners (a full-bleed logo is drawn to the edge, and one on a solid colour
-> block fills the tile with that colour), and commits a square WebP per school for every tile
+> block fills the tile with that colour, padded so the art sits in the middle; amended 2026-11-28,
+> when the art of a transparent logo or an uneven block was found up to 9px off centre), and commits a square WebP per school for every tile
 > size at 1× and 2× to `public/mascots/` (§7.1). That answers each objection below: nothing is
 > hotlinked and no page makes a third-party request; every tile is the same size and inset; the
 > requests are same-origin, under 1 KB on average for a row tile and lazy below the fold; and each logo sits on its own
