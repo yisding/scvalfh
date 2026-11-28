@@ -136,6 +136,38 @@ png() {
   [ "$size" = "${2}x${3}" ] || fail "$1" "PNG is $size, expected ${2}x${3}"
 }
 
+# sharded FUNCTION — runs FUNCTION once per non-empty line of stdin, the line's words as its arguments. Each
+# check is a curl and a dozen small greps and awks, and there are thousands (every page of the sitemap, every old
+# game URL), so the lines are split into SMOKE_JOBS contiguous shards run side by side (one per core by default;
+# SMOKE_JOBS=1 runs them one by one), each shard with scratch files of its own. A shard's output is printed whole,
+# in input order, once every shard has finished, so the report reads as a one-at-a-time run's would; a FAIL line
+# in it fails the run, as does a shard that dies (set -e), naming itself.
+sharded() {
+  local fn=$1 lines n per i status shards
+  lines=$(grep . || true)
+  n=$(grep -c . <<< "$lines" || true)
+  shards=${SMOKE_JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)}
+  [[ "$shards" =~ ^[1-9][0-9]*$ ]] || shards=4
+  per=$(( (n + shards - 1) / shards ))
+  [ "$per" -gt 0 ] || return 0
+  local pids=()
+  for ((i = 0; i < shards; i++)); do
+    mkdir -p "$tmp/shard-$i"
+    (
+      tmp="$tmp/shard-$i"
+      sed -n "$((i * per + 1)),$(((i + 1) * per))p" <<< "$lines" | while read -r -a args; do "$fn" "${args[@]}"; done
+    ) > "$tmp/shard-$i.out" 2>&1 &
+    pids+=("$!")
+  done
+  for ((i = 0; i < shards; i++)); do
+    status=0
+    wait "${pids[$i]}" || status=$?
+    cat "$tmp/shard-$i.out"
+    ! grep -q '^FAIL ' "$tmp/shard-$i.out" || failed=1
+    [ "$status" = 0 ] || fail "$fn" "shard $((i + 1)) of $shards exited with status $status"
+  done
+}
+
 expect / 200 text/html "$public"
 # What every page and 404 below must agree with: the origin SITE_URL gives canonical URLs, og:image
 # and the sitemap (/ is canonically the bare origin), the full og:image URL of the root (a 404 is
@@ -236,7 +268,7 @@ done
 listed_aliases=$(grep -xFf <(sed -n 's#^\([^ ]*\) .*#/game/\1#p' <<< "$aliases") <<< "$paths" || true)
 [ -z "$listed_aliases" ] || fail /sitemap.xml "lists a redirected game alias: $(sed -n 1p <<< "$listed_aliases")"
 quiet=1
-while read -r path; do [ -z "$path" ] || page "$path"; done <<< "$paths"
+sharded page <<< "$paths"
 quiet=0
 echo "200 every page in /sitemap.xml ($(grep -c . <<< "$paths"):$families)"
 
@@ -247,10 +279,9 @@ echo "200 every page in /sitemap.xml ($(grep -c . <<< "$paths"):$families)"
 # One hop, or two in the one case lib/game-aliases.ts legacyGameTarget describes: an `official-` id whose first
 # answer is that segment without its prefix, itself an alias of the same game (a game at a neutral site). That
 # alias has its own row here, which must go straight to the slug, so no chain is longer and none can loop.
-n_redirects=0
-quiet=1
-while read -r from to; do
-  [ -n "$from" ] || continue
+# redirect FROM TO — /game/FROM and its OG image answer a 308 to the game's slug TO (or its one allowed second hop).
+redirect() {
+  local from=$1 to=$2 suffix hop ok
   grep -qxF "/game/$to" <<< "$paths" || fail "/game/$from" "its game's page /game/$to is not in the sitemap"
   for suffix in '' /opengraph-image; do
     expect "/game/$from$suffix" 308 '' ''
@@ -263,8 +294,10 @@ while read -r from to; do
     fi
     [ "$ok" = 1 ] || fail "/game/$from$suffix" "location '$(header location)', expected /game/$to$suffix"
   done
-  n_redirects=$((n_redirects + 1))
-done <<< "$aliases"
+}
+n_redirects=$(grep -c . <<< "$aliases" || true)
+quiet=1
+sharded redirect <<< "$aliases"
 quiet=0
 echo "308 every old game URL and its OG image ($n_redirects)"
 # A query string survives the redirect, and an id that never was a game here is the 404 it always was.

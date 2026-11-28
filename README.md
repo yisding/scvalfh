@@ -1657,19 +1657,23 @@ tests import pages, view builders and route modules directly (tests/ui/home-view
 `app/page.tsx` with `react-dom/server`), so a module that resolves only through `@/` fails the
 moment a test reaches it.
 
-`.github/workflows/ci.yml` runs on every push to `main` and every PR: typecheck, lint, test, build,
-and an assertion that every route family actually prerendered (no route should ever fall back to
+`.github/workflows/ci.yml` runs on every push to `main` and every PR. The `gates` job runs typecheck, lint,
+test and the roster-drift check; the `a11y` job, beside it, makes the one field hockey `next build` (skipping
+Next's own type check, which `gates` runs: `SCVAL_SKIP_BUILD_TYPECHECK`, `next.config.ts`) and asserts that every
+route family actually prerendered (no route should ever fall back to
 dynamic rendering — `generateStaticParams` covers every `/game/[id]`, `/scores/[date]` and
 `/teams/[slug]`, the per-league `/standings/[league]`, `/schedule/[league]` and
 `/playoffs/[league]` pages, and `/clubs/[slug]`, with exact counts read from the snapshot, the
 league config and `data/field-hockey/clubs.json`), then
-checks the page-weight and first-load JS budgets and a copy-honesty scan of the built HTML. A second
-job, beside it, makes the same pinned build, starts `next start` on it, holds it to the response
-contract with `scripts/smoke-server.sh` (see "vinext" under "Deploy notes") and runs `axe-core`
-against it (`scripts/a11y-axe.mjs`, one page per core at a time) across every route family, both
-themes, both a phone and a desktop viewport, failing on any serious/critical accessibility
+checks the page-weight and first-load JS budgets and a copy-honesty scan of the built HTML. Then it
+starts `next start` on that build, holds it to the response contract with `scripts/smoke-server.sh`
+(see "vinext" under "Deploy notes"; its thousands of URLs are fetched one shard per core) and runs
+`axe-core` against it (`scripts/a11y-axe.mjs`, one page per core at a time) across every route family,
+both themes, both a phone and a desktop viewport, failing on any serious/critical accessibility
 violation. Two more jobs, one per vinext target, run beside them (not after `gates`, so a vinext
-regression shows even when Next is red).
+regression shows even when Next is red). On a pull request the axe pass runs once, against the
+`vinext start` server, which serves the same vinext prerender the Worker ships; a push to `main` (what
+the deploy waits for) and a manual run put all three servers through it.
 `vinext` builds with `pnpm build:vinext`; `cloudflare` first validates the deploy setup with
 `vinext-cloudflare deploy --env cloudflare --dry-run`, which needs no credentials, then builds with
 `pnpm build:cloudflare` and a non-localhost `SITE_URL`. Each asserts with
@@ -1682,7 +1686,9 @@ every one of them is packaged into the static-assets cache and every file its in
 that `_headers` is there, and that nothing else ships: no precompressed copy, and nothing at the
 top level of the upload but `_headers`, `_next/` and `_vinext/` unless `.assetsignore` keeps it
 out. Then each starts its server (`vinext start`, or the Worker in workerd through `vite preview`)
-and runs the same `scripts/smoke-server.sh` and axe passes against it. Uploading the Worker is
+and runs the same `scripts/smoke-server.sh` and axe passes against it (the Worker's axe pass outside a pull
+request only). The other sports' jobs build each sport with Next and as its Worker, whose prerender is
+vinext's, so they make no separate `pnpm build:vinext`. Uploading the Worker is
 `.github/workflows/deploy-cloudflare.yml`'s job (see "Cloudflare Workers").
 
 ### Girls soccer
