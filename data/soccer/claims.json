@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-28T14:36:35.197Z",
+  "fetchedAt": "2026-11-29T05:37:42.130Z",
   "fixtures": [
     {
       "claims": {
@@ -130,131 +130,6 @@
       "published": [
         {
           "contestId": "42e7faec-b3ac-4076-9fd3-0a1f9dbbdee0"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Campbell",
-              "name": "Westmont",
-              "result": null,
-              "score": null,
-              "slug": "westmont",
-              "teamId": "1959d651-408f-4764-94a5-144cea89c499"
-            },
-            "contestId": "61a0c155-ede7-462f-8f7d-685be3d077fc",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-11-18",
-            "dateLocal": "2026-11-18T17:30:00",
-            "dateUtc": "2026-11-19T01:30:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "Los Altos",
-              "name": "Los Altos",
-              "result": null,
-              "score": null,
-              "slug": "los-altos",
-              "teamId": "0279f2de-d5ce-484d-b210-2286ded42058"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-11-19T03:02:09",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "score-pending",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/los-altos-vs-westmont-campbell/11-18-2026/?c=61a0c155-ede7-462f-8f7d-685be3d077fc",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/los-altos-high-school-los-altos-ca/gam0df85dab9c?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
-            },
-            "venue": {
-              "text": "Los Altos High School-Los Altos"
-            }
-          },
-          "ref": "61a0c155-ede7-462f-8f7d-685be3d077fc"
-        },
-        "sblive": [
-          {
-            "fill": {
-              "contestId": "61a0c155-ede7-462f-8f7d-685be3d077fc",
-              "published": {
-                "away": {
-                  "result": "L",
-                  "score": 1
-                },
-                "backfill": {
-                  "maxpreps": null,
-                  "note": "MaxPreps lists this game without a score, so the score is si.com’s.",
-                  "rule": "score-pending",
-                  "sbliveGameId": "6831628"
-                },
-                "decider": "REG",
-                "forfeitBy": null,
-                "home": {
-                  "result": "W",
-                  "score": 6
-                },
-                "isForfeit": false,
-                "isOt": false,
-                "otPeriods": 0,
-                "sbliveUrl": "https://www.si.com/high-school/stats/california/girls-soccer/games/6831628-westmont-vs-los-altos"
-              },
-              "rule": "score-pending"
-            },
-            "ref": "6831628",
-            "row": {
-              "dateIso": "2026-11-18T17:30:00.000-08:00",
-              "dateKey": "2026-11-18",
-              "gameTypeLabel": "Scrimmage",
-              "isFinal": true,
-              "isScored": true,
-              "origin": "team-games",
-              "sbliveGameId": "6831628",
-              "sides": [
-                {
-                  "name": "Los Altos",
-                  "sbliveSchoolId": null,
-                  "sbliveTeamId": "366649",
-                  "score": 6,
-                  "slug": "los-altos",
-                  "via": "team-id"
-                },
-                {
-                  "name": "Westmont",
-                  "sbliveSchoolId": "10199",
-                  "sbliveTeamId": "363452",
-                  "score": 1,
-                  "slug": "westmont",
-                  "via": "team-id"
-                }
-              ],
-              "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6831628-westmont-vs-los-altos"
-            }
-          }
-        ]
-      },
-      "id": "2026-11-18-westmont-at-los-altos",
-      "published": [
-        {
-          "contestId": "61a0c155-ede7-462f-8f7d-685be3d077fc"
         }
       ]
     },
@@ -1333,8 +1208,8 @@
             "away": {
               "city": "Watsonville",
               "name": "Watsonville",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 3,
               "slug": "watsonville",
               "teamId": "78ab1d8a-38ee-4c32-a9a5-ea05afd088a4"
             },
@@ -1347,13 +1222,13 @@
             "dateKey": "2026-11-28",
             "dateLocal": "2026-11-28T12:00:00",
             "dateUtc": "2026-11-28T20:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Salinas",
               "name": "North Salinas",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "north-salinas",
               "teamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34"
             },
@@ -1366,13 +1241,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-23T22:30:05",
+              "maxprepsModifiedOn": "2026-11-28T22:40:13",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "scheduled",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/north-salinas-vs-watsonville/11-28-2026/?c=53c2ee18-cd64-46fd-8c83-90227b74824e",
@@ -1432,7 +1307,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-05T22:27:10",
+              "maxprepsModifiedOn": "2026-11-29T04:58:41",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -1445,7 +1320,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/north-monterey-county-high-school-castroville-ca/gam50024acfe2?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "North Monterey County High School"
             }
           },
           "ref": "4188acd0-14ae-478a-8efb-028c7e4b8c4f"
@@ -1828,7 +1703,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-24T18:27:34",
+              "maxprepsModifiedOn": "2026-11-29T04:29:25",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -15421,7 +15296,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-27T03:58:52",
+              "maxprepsModifiedOn": "2026-11-29T01:29:17",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -16830,72 +16705,6 @@
       "published": [
         {
           "contestId": "3d9b90d0-c3de-483e-b13f-f4f7709b3465"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Soquel",
-              "name": "Soquel",
-              "result": null,
-              "score": null,
-              "slug": "soquel",
-              "teamId": "a8cc3305-2fa6-4e76-91ea-5bea8583505a"
-            },
-            "contestId": "711988d0-27a7-4c60-8d91-ae36b4fc019f",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-12-12",
-            "dateLocal": "2026-12-12T10:00:00",
-            "dateUtc": "2026-12-12T18:00:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "Atherton",
-              "name": "Sacred Heart Prep",
-              "result": null,
-              "score": null,
-              "slug": "sacred-heart-prep",
-              "teamId": "27d82a51-2b44-492e-b2cf-114730027de3"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-11-22T15:59:31",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "scheduled",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/sacred-heart-prep-atherton-vs-soquel/12-12-2026/?c=711988d0-27a7-4c60-8d91-ae36b4fc019f",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/sacred-heart-preparatory-atherton-ca/gama420a327da?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
-            },
-            "venue": {
-              "text": "Sacred Heart Prep"
-            }
-          },
-          "ref": "711988d0-27a7-4c60-8d91-ae36b4fc019f"
-        }
-      },
-      "id": "2026-12-12-soquel-at-sacred-heart-prep",
-      "published": [
-        {
-          "contestId": "711988d0-27a7-4c60-8d91-ae36b4fc019f"
         }
       ]
     },
@@ -28776,6 +28585,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "Monterey",
+              "name": "Santa Catalina",
+              "result": null,
+              "score": null,
+              "slug": "santa-catalina",
+              "teamId": "c3f83b47-6bab-4e25-ba49-9c3ffda74be8"
+            },
+            "contestId": "a5569925-ab68-4608-ae10-9f617880c7de",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-08",
+            "dateLocal": "2027-01-08T15:30:00",
+            "dateUtc": "2027-01-08T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Pebble Beach",
+              "name": "Stevenson",
+              "result": null,
+              "score": null,
+              "slug": "stevenson",
+              "teamId": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-28T13:23:10",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/santa-catalina-monterey-vs-stevenson-pebble-beach/1-8-2027/?c=a5569925-ab68-4608-ae10-9f617880c7de",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "a5569925-ab68-4608-ae10-9f617880c7de"
+        }
+      },
+      "id": "2027-01-08-santa-catalina-at-stevenson",
+      "published": [
+        {
+          "contestId": "a5569925-ab68-4608-ae10-9f617880c7de"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Santa Clara",
               "name": "Santa Clara",
               "result": null,
@@ -32401,8 +32276,8 @@
             },
             "contestId": "b165c148-a307-4bb9-aff0-27ea96ec7555",
             "contestTypes": {
-              "away": 1,
-              "home": 1
+              "away": 0,
+              "home": 0
             },
             "countsFor": null,
             "dateKey": "2027-01-12",
@@ -32420,14 +32295,14 @@
             },
             "isDateTba": false,
             "isForfeit": false,
-            "isLeague": false,
+            "isLeague": true,
             "isOt": false,
             "isTimeTba": false,
             "leagueDivision": "mt-hamilton",
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-25T16:29:56",
+              "maxprepsModifiedOn": "2026-11-28T23:04:05",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -32476,7 +32351,6 @@
               "source": "bval-docx"
             }
           },
-          "leagueFlagNote": "the official BVAL schedule has this as a league game on 2027-01-12; MaxPreps flags it non-league",
           "ref": "mt-hamilton:2027-01-12:willow-glen@branham"
         }
       },
@@ -33161,6 +33035,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "Pebble Beach",
+              "name": "Stevenson",
+              "result": null,
+              "score": null,
+              "slug": "stevenson",
+              "teamId": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4"
+            },
+            "contestId": "1e252dfb-4e47-41f6-9a3f-b8e7db1a7874",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-13",
+            "dateLocal": "2027-01-13T15:30:00",
+            "dateUtc": "2027-01-13T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Watsonville",
+              "name": "Pajaro Valley",
+              "result": null,
+              "score": null,
+              "slug": "pajaro-valley",
+              "teamId": "42da7c92-54e6-4c5a-9bd7-c62a5ff40f8d"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "mission",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-28T13:24:18",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/pajaro-valley-watsonville-vs-stevenson-pebble-beach/1-13-2027/?c=1e252dfb-4e47-41f6-9a3f-b8e7db1a7874",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/pajaro-valley-high-school-watsonville-ca/gam28c565b717?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "1e252dfb-4e47-41f6-9a3f-b8e7db1a7874"
+        }
+      },
+      "id": "2027-01-13-stevenson-at-pajaro-valley",
+      "published": [
+        {
+          "contestId": "1e252dfb-4e47-41f6-9a3f-b8e7db1a7874"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "San Jose",
               "name": "Andrew Hill",
               "result": null,
@@ -33790,8 +33730,8 @@
             },
             "contestId": "5e48586c-4dfa-4077-bcc0-60aace5de1f7",
             "contestTypes": {
-              "away": 1,
-              "home": 1
+              "away": 0,
+              "home": 0
             },
             "countsFor": null,
             "dateKey": "2027-01-14",
@@ -33809,14 +33749,14 @@
             },
             "isDateTba": false,
             "isForfeit": false,
-            "isLeague": false,
+            "isLeague": true,
             "isOt": false,
             "isTimeTba": false,
             "leagueDivision": "mt-hamilton",
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-25T16:29:29",
+              "maxprepsModifiedOn": "2026-11-28T23:04:15",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -33865,7 +33805,6 @@
               "source": "bval-docx"
             }
           },
-          "leagueFlagNote": "the official BVAL schedule has this as a league game on 2027-01-14; MaxPreps flags it non-league",
           "ref": "mt-hamilton:2027-01-14:gilroy@branham"
         }
       },
@@ -36254,7 +36193,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-28T03:59:45",
+              "maxprepsModifiedOn": "2026-11-29T01:00:08",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -36880,6 +36819,72 @@
       "published": [
         {
           "contestId": "693f916d-5406-4421-9c65-4566c599fde5"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Pebble Beach",
+              "name": "Stevenson",
+              "result": null,
+              "score": null,
+              "slug": "stevenson",
+              "teamId": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4"
+            },
+            "contestId": "75ad6f3a-3dc1-4303-ad2b-5604043c0372",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-15",
+            "dateLocal": "2027-01-15T17:45:00",
+            "dateUtc": "2027-01-16T01:45:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Watsonville",
+              "name": "Monte Vista Christian",
+              "result": null,
+              "score": null,
+              "slug": "monte-vista-christian",
+              "teamId": "617febb3-8e69-4ba1-b05b-fd886614be21"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "mission",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-28T13:25:24",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": "https://gofan.co/event/7074974?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/monte-vista-christian-watsonville-vs-stevenson-pebble-beach/1-15-2027/?c=75ad6f3a-3dc1-4303-ad2b-5604043c0372",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "75ad6f3a-3dc1-4303-ad2b-5604043c0372"
+        }
+      },
+      "id": "2027-01-15-stevenson-at-monte-vista-christian",
+      "published": [
+        {
+          "contestId": "75ad6f3a-3dc1-4303-ad2b-5604043c0372"
         }
       ]
     },
@@ -38043,6 +38048,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "Carmel",
+              "name": "Carmel",
+              "result": null,
+              "score": null,
+              "slug": "carmel",
+              "teamId": "91994f1e-57af-4fda-9fe0-45c923078af6"
+            },
+            "contestId": "9a9c9d8c-0471-41ec-8909-266f3ca2b837",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-19",
+            "dateLocal": "2027-01-19T15:30:00",
+            "dateUtc": "2027-01-19T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Pebble Beach",
+              "name": "Stevenson",
+              "result": null,
+              "score": null,
+              "slug": "stevenson",
+              "teamId": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "mission",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-28T13:26:13",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/carmel-vs-stevenson-pebble-beach/1-19-2027/?c=9a9c9d8c-0471-41ec-8909-266f3ca2b837",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "9a9c9d8c-0471-41ec-8909-266f3ca2b837"
+        }
+      },
+      "id": "2027-01-19-carmel-at-stevenson",
+      "published": [
+        {
+          "contestId": "9a9c9d8c-0471-41ec-8909-266f3ca2b837"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Cupertino",
               "name": "Cupertino",
               "result": null,
@@ -39129,7 +39200,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-27T20:29:27",
+              "maxprepsModifiedOn": "2026-11-28T22:59:31",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -39850,8 +39921,8 @@
             },
             "countsFor": null,
             "dateKey": "2027-01-19",
-            "dateLocal": "2027-01-19T19:00:00",
-            "dateUtc": "2027-01-20T03:00:00Z",
+            "dateLocal": "2027-01-19T18:00:00",
+            "dateUtc": "2027-01-20T02:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -39871,7 +39942,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-09-12T01:21:27",
+              "maxprepsModifiedOn": "2026-11-29T02:00:00",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -39884,7 +39955,7 @@
               "nfhsStream": null
             },
             "venue": {
-              "text": null
+              "text": "Wilcox (Adrian) High School"
             }
           },
           "ref": "7c88a1d8-493d-4aa1-8664-74ebd562a37e"
@@ -45621,7 +45692,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-18T17:52:25",
+              "maxprepsModifiedOn": "2026-11-29T02:29:26",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -45712,7 +45783,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-18T17:58:32",
+              "maxprepsModifiedOn": "2026-11-28T20:29:56",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -46651,7 +46722,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-28T00:01:47",
+              "maxprepsModifiedOn": "2026-11-28T20:59:46",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -47096,7 +47167,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-24T22:59:45",
+              "maxprepsModifiedOn": "2026-11-29T01:59:50",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -59178,6 +59249,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "Watsonville",
+              "name": "Pajaro Valley",
+              "result": null,
+              "score": null,
+              "slug": "pajaro-valley",
+              "teamId": "42da7c92-54e6-4c5a-9bd7-c62a5ff40f8d"
+            },
+            "contestId": "e048bb7b-d04c-44d3-a47f-0186f57c6fbe",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-04",
+            "dateLocal": "2027-02-04T15:30:00",
+            "dateUtc": "2027-02-04T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Pebble Beach",
+              "name": "Stevenson",
+              "result": null,
+              "score": null,
+              "slug": "stevenson",
+              "teamId": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "mission",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-28T13:29:47",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/pajaro-valley-watsonville-vs-stevenson-pebble-beach/2-4-2027/?c=e048bb7b-d04c-44d3-a47f-0186f57c6fbe",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "e048bb7b-d04c-44d3-a47f-0186f57c6fbe"
+        }
+      },
+      "id": "2027-02-04-pajaro-valley-at-stevenson",
+      "published": [
+        {
+          "contestId": "e048bb7b-d04c-44d3-a47f-0186f57c6fbe"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "San Jose",
               "name": "Pioneer",
               "result": null,
@@ -61910,6 +62047,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "Watsonville",
+              "name": "Monte Vista Christian",
+              "result": null,
+              "score": null,
+              "slug": "monte-vista-christian",
+              "teamId": "617febb3-8e69-4ba1-b05b-fd886614be21"
+            },
+            "contestId": "4a8ac55c-65ae-4a42-ad17-9a58965430a6",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-08",
+            "dateLocal": "2027-02-08T15:30:00",
+            "dateUtc": "2027-02-08T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Pebble Beach",
+              "name": "Stevenson",
+              "result": null,
+              "score": null,
+              "slug": "stevenson",
+              "teamId": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "mission",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-28T13:30:40",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/monte-vista-christian-watsonville-vs-stevenson-pebble-beach/2-8-2027/?c=4a8ac55c-65ae-4a42-ad17-9a58965430a6",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "4a8ac55c-65ae-4a42-ad17-9a58965430a6"
+        }
+      },
+      "id": "2027-02-08-monte-vista-christian-at-stevenson",
+      "published": [
+        {
+          "contestId": "4a8ac55c-65ae-4a42-ad17-9a58965430a6"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Monterey",
               "name": "Monterey",
               "result": null,
@@ -63517,7 +63720,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-27T18:59:50",
+              "maxprepsModifiedOn": "2026-11-28T21:59:46",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -64234,7 +64437,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-28T03:30:25",
+              "maxprepsModifiedOn": "2026-11-29T00:29:55",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -65652,6 +65855,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "Pebble Beach",
+              "name": "Stevenson",
+              "result": null,
+              "score": null,
+              "slug": "stevenson",
+              "teamId": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4"
+            },
+            "contestId": "5d906f83-7903-473f-8005-ff161840130e",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-10",
+            "dateLocal": "2027-02-10T17:45:00",
+            "dateUtc": "2027-02-11T01:45:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Carmel",
+              "name": "Carmel",
+              "result": null,
+              "score": null,
+              "slug": "carmel",
+              "teamId": "91994f1e-57af-4fda-9fe0-45c923078af6"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "mission",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-28T13:31:13",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/carmel-vs-stevenson-pebble-beach/2-10-2027/?c=5d906f83-7903-473f-8005-ff161840130e",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "5d906f83-7903-473f-8005-ff161840130e"
+        }
+      },
+      "id": "2027-02-10-stevenson-at-carmel",
+      "published": [
+        {
+          "contestId": "5d906f83-7903-473f-8005-ff161840130e"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "San Jose",
               "name": "Thomas More",
               "result": null,
@@ -66511,11 +66780,11 @@
             "id": "mt-hamilton:2027-02-11:leigh@branham",
             "jv": {
               "dateKey": "2027-02-11",
-              "time": "17:00"
+              "time": "16:00"
             },
             "league": "bval",
             "source": "bval-docx",
-            "time": "19:00"
+            "time": "18:45"
           },
           "lastMatch": {
             "contestId": "ca2437d8-8925-4faf-aa2e-f88f152c980a",
@@ -66524,7 +66793,7 @@
               "fixtureId": "mt-hamilton:2027-02-11:leigh@branham",
               "jv": {
                 "dateKey": "2027-02-11",
-                "time": "17:00"
+                "time": "16:00"
               },
               "pass": "same-date",
               "scheduledDate": "2027-02-11",

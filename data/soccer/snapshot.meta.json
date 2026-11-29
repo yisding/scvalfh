@@ -7,13 +7,13 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0",
-  "contentHash": "ead94c65a564e11e1cdc0fc4559d371605b7ed83e80bddbb2d953b17f1eb5a92",
+  "contentHash": "e1c4b1850910c0c220c170593f17e4752dca77d8c1e54e3e2c49ece8bae12c41",
   "counts": {
     "byLeague": {
       "bval": {
-        "backfilled": 2,
-        "finals": 5,
-        "games": 257,
+        "backfilled": 1,
+        "finals": 4,
+        "games": 256,
         "leagueGames": 181,
         "teams": 26
       },
@@ -26,9 +26,9 @@
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 4,
-        "games": 201,
-        "leagueGames": 96,
+        "finals": 5,
+        "games": 208,
+        "leagueGames": 102,
         "teams": 27
       },
       "psal": {
@@ -41,21 +41,21 @@
       "sccal": {
         "backfilled": 0,
         "finals": 0,
-        "games": 75,
+        "games": 74,
         "leagueGames": 29,
         "teams": 6
       },
       "scval": {
-        "backfilled": 1,
-        "finals": 2,
-        "games": 159,
+        "backfilled": 0,
+        "finals": 1,
+        "games": 158,
         "leagueGames": 89,
         "teams": 15
       },
       "wbal": {
         "backfilled": 0,
         "finals": 2,
-        "games": 106,
+        "games": 105,
         "leagueGames": 38,
         "teams": 13
       },
@@ -68,20 +68,20 @@
       }
     },
     "finals": 13,
-    "games": 945,
-    "leagueGames": 637,
-    "mismatches": 4,
+    "games": 950,
+    "leagueGames": 643,
+    "mismatches": 2,
     "pending": 5,
     "teams": 123
   },
   "crossCheck": {
     "agreements": 8,
-    "backfilled": 2,
-    "compared": 81,
+    "backfilled": 1,
+    "compared": 64,
     "conflicts": 0,
     "sbliveOnlyScored": 6
   },
-  "fetchedAt": "2026-11-28T14:36:35.197Z",
+  "fetchedAt": "2026-11-29T05:37:42.130Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -98,10 +98,8 @@
       "finalsDelta": 0,
       "id": "bval",
       "missingPast": 0,
-      "reasons": [
-        "BVAL revised the Mt. Hamilton schedule after our copy (revised 10/27/26); official dates may be out of date."
-      ],
-      "state": "partial"
+      "reasons": [],
+      "state": "fresh"
     },
     {
       "backfilled": 0,
@@ -163,7 +161,7 @@
   "requests": {
     "maxpreps": 158,
     "official": 5,
-    "sblive": 42
+    "sblive": 41
   },
   "sources": [
     {
@@ -454,7 +452,7 @@
     {
       "label": "BVAL · Mt. Hamilton official schedule revision check",
       "rowCount": null,
-      "status": "stale"
+      "status": "ok"
     },
     {
       "label": "BVAL · Santa Teresa official schedule (bundled copy)",
@@ -823,7 +821,7 @@
     },
     {
       "label": "carmel schedule",
-      "rowCount": 15,
+      "rowCount": 17,
       "status": "ok"
     },
     {
@@ -833,12 +831,12 @@
     },
     {
       "label": "monte-vista-christian schedule",
-      "rowCount": 13,
+      "rowCount": 15,
       "status": "ok"
     },
     {
       "label": "pajaro-valley schedule",
-      "rowCount": 8,
+      "rowCount": 10,
       "status": "ok"
     },
     {
@@ -848,7 +846,7 @@
     },
     {
       "label": "stevenson schedule",
-      "rowCount": 13,
+      "rowCount": 20,
       "status": "ok"
     },
     {
@@ -903,7 +901,7 @@
     },
     {
       "label": "santa-catalina schedule",
-      "rowCount": 7,
+      "rowCount": 8,
       "status": "ok"
     },
     {
@@ -958,7 +956,7 @@
     },
     {
       "label": "oceana schedule",
-      "rowCount": 19,
+      "rowCount": 20,
       "status": "ok"
     },
     {
@@ -1007,11 +1005,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive 3758-bval-hamilton scoreboard 2026-11-18",
-      "rowCount": 0,
-      "status": "ok"
-    },
-    {
       "label": "sblive 3758-bval-hamilton scoreboard 2026-11-19",
       "rowCount": 1,
       "status": "ok"
@@ -1023,11 +1016,6 @@
     },
     {
       "label": "sblive 3758-bval-hamilton scoreboard 2026-11-23",
-      "rowCount": 0,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 3759-bval-santa-teresa scoreboard 2026-11-18",
       "rowCount": 0,
       "status": "ok"
     },
@@ -1082,6 +1070,11 @@
       "status": "ok"
     },
     {
+      "label": "sblive 3893-pcal-cypress scoreboard 2026-11-18",
+      "rowCount": 0,
+      "status": "ok"
+    },
+    {
       "label": "sblive 3893-pcal-cypress scoreboard 2026-11-20",
       "rowCount": 0,
       "status": "ok"
@@ -1089,6 +1082,11 @@
     {
       "label": "sblive 3893-pcal-cypress scoreboard 2026-11-24",
       "rowCount": 0,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 3894-pcal-gabilan scoreboard 2026-11-18",
+      "rowCount": 1,
       "status": "ok"
     },
     {
@@ -1102,12 +1100,22 @@
       "status": "ok"
     },
     {
+      "label": "sblive 3895-pcal-mission scoreboard 2026-11-18",
+      "rowCount": 0,
+      "status": "ok"
+    },
+    {
       "label": "sblive 3895-pcal-mission scoreboard 2026-11-20",
       "rowCount": 0,
       "status": "ok"
     },
     {
       "label": "sblive 3895-pcal-mission scoreboard 2026-11-24",
+      "rowCount": 0,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 3896-pcal-santa-lucia scoreboard 2026-11-18",
       "rowCount": 0,
       "status": "ok"
     },
@@ -1122,17 +1130,7 @@
       "status": "ok"
     },
     {
-      "label": "sblive 3912-scval-de-anza scoreboard 2026-11-18",
-      "rowCount": 0,
-      "status": "ok"
-    },
-    {
       "label": "sblive 3912-scval-de-anza scoreboard 2026-11-20",
-      "rowCount": 0,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 3913-scval-el-camino scoreboard 2026-11-18",
       "rowCount": 0,
       "status": "ok"
     },
@@ -1183,7 +1181,7 @@
     },
     {
       "label": "sblive scoreboard 2026-11-25",
-      "rowCount": 8,
+      "rowCount": 7,
       "status": "ok"
     },
     {
@@ -1212,11 +1210,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive los-altos games",
-      "rowCount": 22,
-      "status": "ok"
-    },
-    {
       "label": "cifsshome.org Central Coast Section field hockey",
       "rowCount": 3,
       "status": "ok"
@@ -1238,7 +1231,7 @@
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 337,
+      "rowCount": 336,
       "status": "ok"
     },
     {
@@ -1258,7 +1251,7 @@
     }
   ],
   "today": "2026-11-28",
-  "warnings": 41,
+  "warnings": 38,
   "window": {
     "firstGame": "2026-11-12T00:00:00",
     "lastGame": "2027-02-17T18:30:00",
