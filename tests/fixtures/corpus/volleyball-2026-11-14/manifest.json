@@ -89,6 +89,7 @@
     "maxpreps/standings/skyline": "maxpreps/standings/skyline.json",
     "maxpreps/standings/wcal": "maxpreps/standings/wcal.json",
     "maxpreps/standings/west-valley": "maxpreps/standings/west-valley.json",
+    "maxpreps/tournament-divisions/9929854c-7b21-4e27-a15c-387acee0c6ed": "maxpreps/tournament-divisions/9929854c-7b21-4e27-a15c-387acee0c6ed.html",
     "maxpreps/tournament/03154bfd-27dc-46b2-ae38-ebc9c4311de6": "maxpreps/tournament/03154bfd-27dc-46b2-ae38-ebc9c4311de6.html",
     "maxpreps/tournament/867b698e-aeb1-4c4f-8813-ee7a53bec55e": "maxpreps/tournament/867b698e-aeb1-4c4f-8813-ee7a53bec55e.html",
     "maxpreps/tournament/aaa29471-f0c9-44b4-bd2c-ea7fb36e636a": "maxpreps/tournament/aaa29471-f0c9-44b4-bd2c-ea7fb36e636a.html",
@@ -193,6 +194,7 @@
     "official/revision/el-camino": "2026-11-14T16:12:56.243Z",
     "official/revision/mt-hamilton": "2026-11-14T16:12:56.243Z",
     "official/revision/santa-teresa": "2026-11-14T16:12:56.243Z",
-    "official/revision/west-valley": "2026-11-14T16:12:56.243Z"
+    "official/revision/west-valley": "2026-11-14T16:12:56.243Z",
+    "maxpreps/tournament-divisions/9929854c-7b21-4e27-a15c-387acee0c6ed": "2026-11-14T16:12:56.243Z"
   }
 }

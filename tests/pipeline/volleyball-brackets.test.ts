@@ -1,7 +1,7 @@
 /**
  * Step 09's published brackets (lib/pipeline/steps/secondary.ts stepBrackets) on the volleyball corpus
  * (tests/fixtures/corpus/volleyball-2026-11-14): the CCS divisions from the tournament page the bracket poll reads,
- * the CIF State divisions our teams play in from the pages their games name, and the previous snapshot's copy of
+ * every CIF State division (the pages our games name, then the championship's division list), and the previous snapshot's copy of
  * any bracket a run could not read. A volleyball build (requireCcs().ccsDivisions is empty), so this file sets the switch
  * before importing anything that reads it.
  */
@@ -30,12 +30,15 @@ beforeAll(async () => {
 }, 120_000);
 
 describe('the published brackets', () => {
-  it('reads every CCS division and the CIF State divisions our teams play in, and the snapshot validates', () => {
+  it('reads every CCS division and every CIF State division the championship lists, and the snapshot validates', () => {
     expect(names(first)).toEqual(ALL);
     expect(schema.PlayoffsSchema.safeParse(first.playoffs).success).toBe(true);
+    // The division list (MaxPreps' select page, linked from the first CIF page read) names seven divisions; the two no
+    // game of ours names, Division IV and NorCal Division VI, are requested too (not in this corpus: skipped).
     expect(first.sources.filter((s) => s.kind === 'tournament-bracket').map((s) => [s.label, s.status, s.rowCount])).toEqual([
       ['cif bracket Division I', 'ok', 31], ['cif bracket Division II', 'ok', 31], ['cif bracket Division III', 'ok', 31],
-      ['cif bracket Division V', 'ok', 31], ['cif bracket Open Division', 'ok', 15],
+      ['cif bracket Division IV', 'skipped', undefined], ['cif bracket Division V', 'ok', 31],
+      ['cif bracket NorCal Division VI', 'skipped', undefined], ['cif bracket Open Division', 'ok', 15], ['cif divisions', 'ok', 7],
     ]);
   });
 
