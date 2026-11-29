@@ -1,0 +1,675 @@
+{
+  "builtBy": "Hand-run research, 2026-11-29: a script over Hudl's public GraphQL endpoint for every registry team's school, then each linked page opened in a headless browser; see notes and docs/DATA-SOURCES.md §1.12a.",
+  "capturedAt": "2026-11-29",
+  "notes": [
+    "One record per registry team whose school has a varsity girls field hockey team on Hudl's fan site (fan.hudl.com) that has been used for the 2025 season or since; `url` is that team's page as Hudl's own `teamHeader.teamProfileUrl` gives it. The team page's Elsewhere row links it (\"Hudl\").",
+    "Schools were found with Hudl's public GraphQL endpoint (hudl.com/api/public/graphql/query; queries fanSearch, school{teamHeaders} and teamHeader, taken from the fan.hudl.com bundle), one request about every half second: the school by its name, \"<name> High School\" and \"<name> School\", kept where Hudl's name and city are the registry's, else chosen by hand (`note` says how where it is not plain). Its teams were then filtered to the sport, gender and level: Hudl's `teamLevel` VARSITY, not hidden, not a test team, not a JV, freshman or other squad by its name (a field hockey team Hudl labels COED counts: Hudl files several girls' field hockey teams that way). Where a school has two such teams, the one in use (with a current roster; of two empty ones, the newer) is linked.",
+    "A Hudl team whose page has not been used since before 2025 (its current season is 2024 or earlier) is not linked: a page with no schedule, livestream or roster since then is no help to a reader. It is listed in `unmatched` with the year.",
+    "Every linked page was opened in a browser on 2026-11-29 and showed the team. The page is a link, not a source: nothing on the site is read from it, and its roster can be last season's carried over (Hudl copies a team's roster into the next season).",
+    "`unmatched` lists every other team, with the reason: the school is not on Hudl's fan search under its name, it has no such team there, or the team's page is unused since before 2025. Not finding a school is not a claim that it is not on Hudl."
+  ],
+  "teams": [
+    {
+      "slug": "st-ignatius",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/5969/st-ignatius-prep/team/409165/girls-varsity-field-hockey",
+      "hudlOrganizationId": "5969",
+      "hudlTeamId": "409165",
+      "hudlOrganization": "St. Ignatius College Prep",
+      "hudlTeam": "Women's Field Hockey Varsity",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "saint-francis",
+      "url": "https://fan.hudl.com/usa/ca/mountain-view/organization/6279/saint-francis-high-school/team/26559/girls-varsity-field-hockey",
+      "hudlOrganizationId": "6279",
+      "hudlTeamId": "26559",
+      "hudlOrganization": "Saint Francis High School",
+      "hudlTeam": "Girls Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "los-altos",
+      "url": "https://fan.hudl.com/usa/ca/los-altos/organization/13258/los-altos-high-school/team/297235/girls-varsity-field-hockey",
+      "hudlOrganizationId": "13258",
+      "hudlTeamId": "297235",
+      "hudlOrganization": "Los Altos High School",
+      "hudlTeam": "Girls Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "valley-christian",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/23454/valley-christian-high-school/team/511661/girls-varsity-field-hockey",
+      "hudlOrganizationId": "23454",
+      "hudlTeamId": "511661",
+      "hudlOrganization": "Valley Christian High School",
+      "hudlTeam": "Girls Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "fremont",
+      "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/19028/fremont-high-school/team/971691/girls-varsity-field-hockey",
+      "hudlOrganizationId": "19028",
+      "hudlTeamId": "971691",
+      "hudlOrganization": "Fremont High School",
+      "hudlTeam": "Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mitty",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/6121/archbishop-mitty-high-school/team/419765/girls-varsity-field-hockey",
+      "hudlOrganizationId": "6121",
+      "hudlTeamId": "419765",
+      "hudlOrganization": "Archbishop Mitty High School",
+      "hudlTeam": "Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "santa-clara",
+      "url": "https://fan.hudl.com/usa/ca/santa-clara/organization/14183/santa-clara-high-school/team/675154/girls-varsity-field-hockey",
+      "hudlOrganizationId": "14183",
+      "hudlTeamId": "675154",
+      "hudlOrganization": "Santa Clara High School",
+      "hudlTeam": "Womens Varsity FieldHockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "branham",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/12443/branham-high-school/team/546386/girls-varsity-field-hockey",
+      "hudlOrganizationId": "12443",
+      "hudlTeamId": "546386",
+      "hudlOrganization": "Branham High School",
+      "hudlTeam": "Womens Varsity FieldHockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "gilroy",
+      "url": "https://fan.hudl.com/usa/ca/gilroy/organization/6179/gilroy-high-school/team/831228/coed-varsity-field-hockey",
+      "hudlOrganizationId": "6179",
+      "hudlTeamId": "831228",
+      "hudlOrganization": "Gilroy High School",
+      "hudlTeam": "Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "willow-glen",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/25366/willow-glen-high-school/team/963847/girls-varsity-field-hockey",
+      "hudlOrganizationId": "25366",
+      "hudlTeamId": "963847",
+      "hudlOrganization": "Willow Glen High School",
+      "hudlTeam": "Girls Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sobrato",
+      "url": "https://fan.hudl.com/usa/ca/morgan-hill/organization/13781/sobrato-high-school/team/953230/girls-varsity-field-hockey",
+      "hudlOrganizationId": "13781",
+      "hudlTeamId": "953230",
+      "hudlOrganization": "Ann Sobrato High School",
+      "hudlTeam": "Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "carmel",
+      "url": "https://fan.hudl.com/usa/ca/carmel-by-the-sea/organization/14479/carmel-high-school/team/907760/girls-varsity-field-hockey",
+      "hudlOrganizationId": "14479",
+      "hudlTeamId": "907760",
+      "hudlOrganization": "Carmel High School",
+      "hudlTeam": "Varsity Field Hockey",
+      "note": "Hudl files the school under Carmel-by-the-Sea.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "archie-williams",
+      "url": "https://fan.hudl.com/usa/ca/san-anselmo/organization/21775/archie-williams-high-school/team/901651/girls-varsity-field-hockey",
+      "hudlOrganizationId": "21775",
+      "hudlTeamId": "901651",
+      "hudlOrganization": "Archie Williams High School",
+      "hudlTeam": "Varsity Girls Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "berkeley",
+      "url": "https://fan.hudl.com/usa/ca/berkeley/organization/22185/berkeley-high-school/team/581993/girls-varsity-field-hockey",
+      "hudlOrganizationId": "22185",
+      "hudlTeamId": "581993",
+      "hudlOrganization": "Berkeley High School",
+      "hudlTeam": "Girls Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "university-sf",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/132078/san-francisco-univer-high-school/team/653835/girls-varsity-field-hockey",
+      "hudlOrganizationId": "132078",
+      "hudlTeamId": "653835",
+      "hudlOrganization": "San Francisco University High School",
+      "hudlTeam": "Girls Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "bella-vista",
+      "url": "https://fan.hudl.com/usa/ca/fair-oaks/organization/7850/bella-vista-high-school/team/912047/girls-varsity-field-hockey",
+      "hudlOrganizationId": "7850",
+      "hudlTeamId": "912047",
+      "hudlOrganization": "Bella Vista High School",
+      "hudlTeam": "Girls Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "chico",
+      "url": "https://fan.hudl.com/usa/ca/chico/organization/6602/chico-high-school/team/694691/girls-varsity-field-hockey",
+      "hudlOrganizationId": "6602",
+      "hudlTeamId": "694691",
+      "hudlOrganization": "Chico High School",
+      "hudlTeam": "Girls Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "corning",
+      "url": "https://fan.hudl.com/usa/ca/corning/organization/11040/corning-high-school/team/875719/girls-varsity-field-hockey",
+      "hudlOrganizationId": "11040",
+      "hudlTeamId": "875719",
+      "hudlOrganization": "Corning High School",
+      "hudlTeam": "Field Hockey - Varsity",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pleasant-valley",
+      "url": "https://fan.hudl.com/usa/ca/chico/organization/8904/pleasant-valley-high-school/team/244269/girls-varsity-field-hockey",
+      "hudlOrganizationId": "8904",
+      "hudlTeamId": "244269",
+      "hudlOrganization": "Pleasant Valley High School",
+      "hudlTeam": "Girls' Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "great-oak",
+      "url": "https://fan.hudl.com/usa/ca/temecula/organization/4844/great-oak-high-school/team/915531/girls-varsity-field-hockey",
+      "hudlOrganizationId": "4844",
+      "hudlTeamId": "915531",
+      "hudlOrganization": "Great Oak High School",
+      "hudlTeam": "Girls Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "newport-harbor",
+      "url": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey",
+      "hudlOrganizationId": "1358",
+      "hudlTeamId": "756723",
+      "hudlOrganization": "Newport Harbor High School",
+      "hudlTeam": "Womens Varsity FieldHockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "bishops",
+      "url": "https://fan.hudl.com/usa/ca/la-jolla/organization/12247/bishops-school-high-school/team/622266/girls-varsity-field-hockey",
+      "hudlOrganizationId": "12247",
+      "hudlTeamId": "622266",
+      "hudlOrganization": "The Bishops School",
+      "hudlTeam": "Girls' Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "clairemont",
+      "url": "https://fan.hudl.com/usa/ca/san-diego/organization/6344/clairemont-high-school/team/790652/girls-varsity-field-hockey",
+      "hudlOrganizationId": "6344",
+      "hudlTeamId": "790652",
+      "hudlOrganization": "Clairemont High School",
+      "hudlTeam": "Womens Varsity FieldHockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "la-jolla-country-day",
+      "url": "https://fan.hudl.com/usa/ca/la-jolla/organization/18590/la-jolla-country-day-high-school/team/404335/girls-varsity-field-hockey",
+      "hudlOrganizationId": "18590",
+      "hudlTeamId": "404335",
+      "hudlOrganization": "La Jolla Country Day School",
+      "hudlTeam": "Girls' Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "university-city",
+      "url": "https://fan.hudl.com/usa/ca/san-diego/organization/22559/university-city-high-school/team/827311/girls-varsity-field-hockey",
+      "hudlOrganizationId": "22559",
+      "hudlTeamId": "827311",
+      "hudlOrganization": "University City High School",
+      "hudlTeam": "Womens Varsity FieldHockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "canyon-crest-academy",
+      "url": "https://fan.hudl.com/usa/ca/san-diego/organization/66423/canyon-crest-academy/team/902246/coed-varsity-field-hockey",
+      "hudlOrganizationId": "66423",
+      "hudlTeamId": "902246",
+      "hudlOrganization": "Canyon Crest Academy High School",
+      "hudlTeam": "Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "la-costa-canyon",
+      "url": "https://fan.hudl.com/usa/ca/carlsbad/organization/3137/la-costa-canyon-high-school/team/904632/girls-varsity-field-hockey",
+      "hudlOrganizationId": "3137",
+      "hudlTeamId": "904632",
+      "hudlOrganization": "La Costa Canyon High School",
+      "hudlTeam": "Girls Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mt-carmel",
+      "url": "https://fan.hudl.com/usa/ca/san-diego/organization/4195/mt-carmel-high-school/team/733773/girls-varsity-field-hockey",
+      "hudlOrganizationId": "4195",
+      "hudlTeamId": "733773",
+      "hudlOrganization": "Mt. Carmel High School",
+      "hudlTeam": "Womens Varsity FieldHockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "torrey-pines",
+      "url": "https://fan.hudl.com/usa/ca/san-diego/organization/135/torrey-pines-high-school/team/883990/girls-varsity-field-hockey",
+      "hudlOrganizationId": "135",
+      "hudlTeamId": "883990",
+      "hudlOrganization": "Torrey Pines High School",
+      "hudlTeam": "Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "san-dieguito-academy",
+      "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey",
+      "hudlOrganizationId": "129576",
+      "hudlTeamId": "911424",
+      "hudlOrganization": "San Dieguito Academy High School",
+      "hudlTeam": "Varsity Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "valley-center",
+      "url": "https://fan.hudl.com/usa/ca/valley-center/organization/8753/valley-center-high-school/team/760978/girls-varsity-field-hockey",
+      "hudlOrganizationId": "8753",
+      "hudlTeamId": "760978",
+      "hudlOrganization": "Valley Center High School",
+      "hudlTeam": "Womens Varsity FieldHockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "escondido",
+      "url": "https://fan.hudl.com/usa/ca/escondido/organization/7556/escondido-high-school/team/667860/girls-varsity-field-hockey",
+      "hudlOrganizationId": "7556",
+      "hudlTeamId": "667860",
+      "hudlOrganization": "Escondido High School",
+      "hudlTeam": "Girls Field Hockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "vista",
+      "url": "https://fan.hudl.com/usa/ca/vista/organization/8799/vista-high-school/team/630906/girls-varsity-field-hockey",
+      "hudlOrganizationId": "8799",
+      "hudlTeamId": "630906",
+      "hudlOrganization": "Vista High School",
+      "hudlTeam": "Womens Varsity FieldHockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "el-capitan",
+      "url": "https://fan.hudl.com/usa/ca/lakeside/organization/7089/el-capitan-high-school/team/780953/coed-varsity-field-hockey",
+      "hudlOrganizationId": "7089",
+      "hudlTeamId": "780953",
+      "hudlOrganization": "El Capitan High School",
+      "hudlTeam": "Coed Varsity FieldHockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "bonita",
+      "url": "https://fan.hudl.com/usa/ca/la-verne/organization/6547/bonita-high-school/team/603971/girls-varsity-field-hockey",
+      "hudlOrganizationId": "6547",
+      "hudlTeamId": "603971",
+      "hudlOrganization": "Bonita High School",
+      "hudlTeam": "Womens Varsity FieldHockey",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "harvard-westlake",
+      "url": "https://fan.hudl.com/usa/ca/los-angeles/organization/1633/harvard-westlake-high-school/team/280763/girls-varsity-field-hockey",
+      "hudlOrganizationId": "1633",
+      "hudlTeamId": "280763",
+      "hudlOrganization": "Harvard-Westlake School",
+      "hudlTeam": "Field Hockey -  Varsity",
+      "note": "Hudl files the school under Los Angeles.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "thousand-oaks",
+      "url": "https://fan.hudl.com/usa/ca/thousand-oaks/organization/1127/thousand-oaks-high-school/team/941943/girls-varsity-field-hockey",
+      "hudlOrganizationId": "1127",
+      "hudlTeamId": "941943",
+      "hudlOrganization": "Thousand Oaks High School",
+      "hudlTeam": "Varsity Girls Field Hockey",
+      "checkedOn": "2026-11-29"
+    }
+  ],
+  "unmatched": [
+    {
+      "slug": "cupertino",
+      "why": "On Hudl (Cupertino High School, organization 21091), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "homestead",
+      "why": "On Hudl (Homestead High School, organization 12659), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "los-gatos",
+      "why": "On Hudl (Los Gatos High School, organization 28837), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "palo-alto",
+      "why": "Hudl’s Palo Alto High School has a varsity field hockey team (“Womens Varsity FieldHockey”, team 546627), but its page has not been used since 2022.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "presentation",
+      "why": "On Hudl (Presentation High School, organization 129910), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "saratoga",
+      "why": "Hudl’s Saratoga High School has a varsity field hockey team (“Womens Varsity FieldHockey”, team 777233), but its page has not been used since 2023.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "lynbrook",
+      "why": "Hudl’s Lynbrook High School has a varsity field hockey team (“Girls Varsity Field Hockey”, team 629878), but its page has not been used since 2021.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "monta-vista",
+      "why": "Hudl’s Monta Vista High School has a varsity field hockey team (“Varsity Field Hockey”, team 687953), but its page has not been used since 2022.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "christopher",
+      "why": "Hudl’s Christopher High School has a varsity field hockey team (“Girls Varsity Field Hockey”, team 689134), but its page has not been used since 2023.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "leigh",
+      "why": "Hudl’s Leigh High School has a varsity field hockey team (“Womens Varsity FieldHockey”, team 546852), but its page has not been used since 2020.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "leland",
+      "why": "Hudl’s Leland High School has a varsity field hockey team (“Womens Varsity FieldHockey”, team 705365), but its page has not been used since 2022.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "del-mar",
+      "why": "On Hudl (Del Mar High School, organization 40160), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "live-oak",
+      "why": "On Hudl (Live Oak High School, organization 18667), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "prospect",
+      "why": "On Hudl (Prospect High School, organization 19052), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "silver-creek",
+      "why": "Hudl’s Silver Creek High School has a varsity field hockey team (“Girls Field Hockey”, team 844250), but its page has not been used since 2023.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "westmont",
+      "why": "On Hudl (Westmont High School, organization 12764), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "greenfield",
+      "why": "Hudl’s Greenfield High School has a varsity field hockey team (“Womens Varsity FieldHockey”, team 546687), but its page has not been used since 2020.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "hollister",
+      "why": "On Hudl (Hollister High School, organization 11310), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "monterey",
+      "why": "Hudl’s Monterey High School has a varsity field hockey team (“Womens Varsity FieldHockey”, team 607424), but its page has not been used since 2020.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "salinas",
+      "why": "On Hudl (Salinas High School, organization 10398), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "santa-catalina",
+      "why": "On Hudl (Santa Catalina, organization 170261), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "stevenson",
+      "why": "On Hudl (Stevenson School, organization 7674), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "redwood",
+      "why": "On Hudl (Redwood High School, organization 1981), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "tamalpais",
+      "why": "Hudl’s Tamalpais High School has a varsity field hockey team (“Girls' Varsity Field Hockey”, team 693226), but its page has not been used since 2023.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "lick-wilmerding",
+      "why": "On Hudl (Lick-Wilmerding High School, organization 50565), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "marin-catholic",
+      "why": "Hudl’s Marin Catholic High School has a varsity field hockey team (“Field Hockey - Varsity”, team 435942), but its page has not been used since 2023.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "convent-sacred-heart",
+      "why": "Hudl’s Convent & Stuart Hall has a varsity field hockey team (“Womens - Field Hockey”, team 722904), but its page has not been used since 2022.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "marin-academy",
+      "why": "On Hudl (Marin Academy, organization 124841), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "davis",
+      "why": "Hudl’s Davis High School has a varsity field hockey team (“Girls Field Hockey”, team 852602), but its page has not been used since 2024.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "lassen",
+      "why": "On Hudl (Lassen High School, organization 8533), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "chaparral",
+      "why": "On Hudl (Chaparral High School, organization 5544), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "edison",
+      "why": "On Hudl (Edison High School, organization 1086), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "fountain-valley",
+      "why": "On Hudl (Fountain Valley High School, organization 10333), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "huntington-beach",
+      "why": "Hudl’s Huntington Beach High School has a varsity field hockey team (“Field Hockey”, team 386342), but its page has not been used since 2019.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "marina",
+      "why": "Hudl’s Marina High School has a varsity field hockey team (“Girls Varsity Field Hockey”, team 644367), but its page has not been used since 2021.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "temecula-valley",
+      "why": "On Hudl (Temecula Valley High School, organization 27498), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "canyon-hills",
+      "why": "Hudl’s Canyon Hills High School has a varsity field hockey team (“Varsity Womens Field Hockey”, team 814200), but its page has not been used since 2023.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "cathedral-catholic",
+      "why": "Hudl’s Cathedral Catholic High School has a varsity field hockey team (“Womens Varsity FieldHockey”, team 757022), but its page has not been used since 2024.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "la-jolla",
+      "why": "Hudl’s La Jolla High School has a varsity field hockey team (“Womens Varsity FieldHockey”, team 691733), but its page has not been used since 2022.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mission-bay",
+      "why": "Hudl’s Mission Bay High School has a varsity field hockey team (“Girls' Varsity Field Hockey”, team 356070), but its page has not been used since 2024.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "scripps-ranch",
+      "why": "Hudl’s Scripps Ranch High School has a varsity field hockey team (“Womens Varsity FieldHockey”, team 827285), but its page has not been used since 2023.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mira-mesa",
+      "why": "Hudl’s Mira Mesa High School has a varsity field hockey team (“Womens Varsity FieldHockey”, team 827440), but its page has not been used since 2023.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "patrick-henry",
+      "why": "Hudl’s Patrick Henry High School has a varsity field hockey team (“Varsity Girls Field Hockey”, team 564730), but its page has not been used since 2020.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "point-loma",
+      "why": "Hudl’s Point Loma High School has a varsity field hockey team (“Womens Varsity FieldHockey”, team 827513), but its page has not been used since 2023.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "rancho-bernardo",
+      "why": "Hudl’s Rancho Bernardo High School has a varsity field hockey team (“Girls Varsity Field Hockey”, team 552039), but its page has not been used since 2020.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "san-marcos",
+      "why": "On Hudl (San Marcos High School, organization 10248), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "del-norte",
+      "why": "Hudl’s Del Norte High School has a varsity field hockey team (“Girls' Varsity Field Hockey”, team 247564), but its page has not been used since 2023.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "fallbrook",
+      "why": "On Hudl (Fallbrook High School, organization 2820), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mission-vista",
+      "why": "Hudl’s Mission Vista High School has a varsity field hockey team (“Coed Varsity Field Hockey”, team 720299), but its page has not been used since 2022.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "poway",
+      "why": "On Hudl (Poway High School, organization 8387), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "rancho-buena-vista",
+      "why": "Hudl’s Rancho Buena Vista High School has a varsity field hockey team (“Girls Varsity FieldHockey”, team 714073), but its page has not been used since 2024.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mission-hills",
+      "why": "On Hudl (Mission Hills High School, organization 2272), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sage-creek",
+      "why": "On Hudl (Sage Creek High School, organization 133570), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "san-pasqual",
+      "why": "Hudl’s San Pasqual High School has a varsity field hockey team (“Girls' Varsity Field Hockey”, team 240200), but its page has not been used since 2023.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "westview",
+      "why": "On Hudl (Westview High School, organization 5203), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "bonita-vista",
+      "why": "Hudl’s Bonita Vista High School has a varsity field hockey team (“Womens Varsity FieldHockey”, team 645082), but its page has not been used since 2024.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "eastlake",
+      "why": "Hudl’s Eastlake High School has a varsity field hockey team (“Womens Varsity FieldHockey”, team 758192), but its page has not been used since 2023.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "helix",
+      "why": "Hudl’s Helix High School has a varsity field hockey team (“Field Hockey”, team 404609), but its page has not been used since 2018.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "olympian",
+      "why": "Hudl’s Olympian High School has a varsity field hockey team (“Coed Varsity FieldHockey”, team 779197), but its page has not been used since 2024.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "otay-ranch",
+      "why": "Hudl’s Otay Ranch High School has a varsity field hockey team (“Coed Varsity FieldHockey”, team 776359), but its page has not been used since 2023.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "granite-hills",
+      "why": "On Hudl (Granite Hills High School, organization 22387), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "hilltop",
+      "why": "Hudl’s Hilltop High School has a varsity field hockey team (“Field Hockey (Coed)”, team 722521), but its page has not been used since 2022.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "southwest",
+      "why": "Hudl’s Southwest High School has a varsity field hockey team (“Womens Varsity FieldHockey”, team 781175), but its page has not been used since 2023.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "chaminade",
+      "why": "Hudl’s Chaminade College Preparatory has a varsity field hockey team (“Girls' Varsity Field Hockey”, team 276480), but its page has not been used since 2022.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "glendora",
+      "why": "On Hudl (Glendora High School, organization 5913), but with no varsity field hockey team.",
+      "checkedOn": "2026-11-29"
+    }
+  ]
+}
