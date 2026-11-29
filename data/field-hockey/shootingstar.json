@@ -464,9 +464,9 @@
           "id": "h2026102117073081053952199c52641",
           "name": "Pool B",
           "teamIds": [
+            "h202610211707308103722a733a61640",
             "h20261021170730810921aee0a039d43",
             "h2026102117073081010397881092749",
-            "h202610211707308103722a733a61640",
             "h20261021170730810d919f73413d243",
             "h20261021170730810ed8185d3700d4c",
             "h202610211707308109a10d52e73ff4b"
@@ -561,8 +561,8 @@
           "teamIds": [
             "h2026102117073081153434bd417d345",
             "h20261021170730811670bf68fb19f4d",
-            "h20261021170730811b355055841cc40",
             "h20261021170730811f4eb83024d044f",
+            "h20261021170730811b355055841cc40",
             "h20261021170730811502b6a1b71844e",
             "h20261021170730811b6f3fe562d2b42",
             "h202610211707308115d631ca48f7e46",
@@ -635,7 +635,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-11-29T17:28:34.370Z",
+  "fetchedAt": "2026-11-29T17:58:38.496Z",
   "fields": [
     {
       "id": "h202610202041312748b800b0814094d",
@@ -20886,7 +20886,10 @@
       "layout": null,
       "number": "P195",
       "poolId": "h2026102117073081053952199c52641",
-      "score": null,
+      "score": [
+        2,
+        0
+      ],
       "sides": [
         {
           "label": "NJ GRIT U19 SAPPHIRE",
@@ -20901,7 +20904,7 @@
       ],
       "start": "2026-11-29T12:00:00",
       "startUtc": "2026-11-29T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 40,
@@ -21146,7 +21149,10 @@
       "layout": null,
       "number": "P213",
       "poolId": "h202610211707308112a7371235f0f4a",
-      "score": null,
+      "score": [
+        2,
+        1
+      ],
       "sides": [
         {
           "label": "Philly Hockey Club U19",
@@ -21161,7 +21167,7 @@
       ],
       "start": "2026-11-29T12:00:00",
       "startUtc": "2026-11-29T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 10,
@@ -21250,7 +21256,10 @@
       "layout": null,
       "number": "P96",
       "poolId": "h202610211707308067046ce5da81744",
-      "score": null,
+      "score": [
+        2,
+        3
+      ],
       "sides": [
         {
           "label": "Hartford Havoc Blue",
@@ -21265,7 +21274,7 @@
       ],
       "start": "2026-11-29T12:00:00",
       "startUtc": "2026-11-29T17:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 3,
@@ -21840,7 +21849,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/29/2026 5:25:44 PM",
+  "sourceVersion": "cached_11/29/2026 5:57:46 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -23160,10 +23169,10 @@
       "name": "Hartford Havoc Blue",
       "poolId": "h202610211707308067046ce5da81744",
       "record": {
-        "ga": 1,
-        "gd": 12,
-        "gf": 13,
-        "l": 0,
+        "ga": 4,
+        "gd": 11,
+        "gf": 15,
+        "l": 1,
         "pts": 10,
         "t": 1,
         "w": 3
@@ -23256,13 +23265,13 @@
       "name": "MAYHEM U14 Yellow",
       "poolId": "h202610211707308067046ce5da81744",
       "record": {
-        "ga": 2,
-        "gd": 13,
-        "gf": 15,
+        "ga": 4,
+        "gd": 14,
+        "gf": 18,
         "l": 0,
-        "pts": 12,
+        "pts": 15,
         "t": 0,
-        "w": 4
+        "w": 5
       },
       "slug": "u14-11v11-mayhem-yellow"
     },
@@ -25272,10 +25281,10 @@
       "name": "Colorado Bears GOLD",
       "poolId": "h2026102117073081053952199c52641",
       "record": {
-        "ga": 8,
-        "gd": -2,
+        "ga": 10,
+        "gd": -4,
         "gf": 6,
-        "l": 2,
+        "l": 3,
         "pts": 4,
         "t": 1,
         "w": 1
@@ -25769,12 +25778,12 @@
       "poolId": "h2026102117073081053952199c52641",
       "record": {
         "ga": 4,
-        "gd": 2,
-        "gf": 6,
+        "gd": 4,
+        "gf": 8,
         "l": 1,
-        "pts": 7,
+        "pts": 10,
         "t": 1,
-        "w": 2
+        "w": 3
       },
       "slug": "u19-nj-grit-sapphire"
     },
@@ -25912,13 +25921,13 @@
       "name": "Philly Hockey Club U19",
       "poolId": "h202610211707308112a7371235f0f4a",
       "record": {
-        "ga": 5,
-        "gd": -1,
-        "gf": 4,
+        "ga": 6,
+        "gd": 0,
+        "gf": 6,
         "l": 1,
-        "pts": 5,
+        "pts": 8,
         "t": 2,
-        "w": 1
+        "w": 2
       },
       "slug": "u19-philly-hockey-club"
     },
@@ -26136,10 +26145,10 @@
       "name": "Saints Blue U19",
       "poolId": "h202610211707308112a7371235f0f4a",
       "record": {
-        "ga": 6,
-        "gd": -2,
-        "gf": 4,
-        "l": 2,
+        "ga": 8,
+        "gd": -3,
+        "gf": 5,
+        "l": 3,
         "pts": 4,
         "t": 1,
         "w": 1
