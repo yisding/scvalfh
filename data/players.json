@@ -379753,14 +379753,14 @@
       "identifiers": [
         {
           "kind": "name",
-          "name": "harryyuejishen",
+          "name": "harry",
           "sport": "basketball",
           "team": "cupertino"
         }
       ],
-      "name": "Harry (Yueji) Shen",
+      "name": "Harry",
       "names": [
-        "Harry (Yueji) Shen"
+        "Harry"
       ],
       "stints": [
         {
@@ -379770,10 +379770,10 @@
           "height": null,
           "jersey": null,
           "level": "jv",
-          "name": "Harry (Yueji) Shen",
+          "name": "Harry",
           "observations": [
             {
-              "name": "Harry (Yueji) Shen",
+              "name": "Harry",
               "src": "school-jv-roster"
             }
           ],
