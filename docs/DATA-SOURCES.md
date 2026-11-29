@@ -3171,6 +3171,19 @@ description, a calendar feed's markup or a tab the script does not open). What e
   Rippers' spring page lists it). Stanford's shop had nothing for 2027, Cal's 6v6 page still says
   "March 2027" only, and no page gave a date for the Bay Area Hawks Cup, Queens of the Turf or
   Thunderstruck. Web searches found no other 2027 Northern California tournament.
+- **Last season for clubs with no 2026-27 schedule (2026-11-29)**: every Northern California club with
+  no dated event in the 2026-27 season was crawled in Chromium for the tournaments its own pages list.
+  NorCal Impact's tournaments page (`norcalimpactfh.weebly.com/tournaments.html`) has a "Spring 2026
+  Tournaments" list: the Cal 6v6 (Mar 6-8), the Stanford Spring 6s (Apr 4-5), the UC Davis 7v7 and the
+  Infinity Spring Fling (both "TBD", with links to older editions), the Regional Club Championship
+  (listed as Chula Vista; it was at Stanford, May 1-3, where USA Field Hockey's Region 11 results page
+  has Impact third in U-16 and U-19), Cal Cup (already listed) and, left out as before, the Winter
+  Escape showcase and the Lions 7v7 (no date). Chico Hotshots' TeamLinkt schedule (Spring 2026) has
+  the Cal Berkeley 6v6 on Mar 7-8. The 2026 editions take their dates from the NCFHA calendar's event
+  pages (the quotes are their meta descriptions) and add Fly FHC (its 2026 spring list) and Roseville
+  FHC (its UC Davis 7v7 page, Apr 26). Pac Heights, Performance FH (an FAQ promising tournament info
+  "once posted"), Hayward Hawks (a Playbook registration page), Stryker (stops in 2022) and Lions (2024
+  only) list no tournaments of their own, so they still have none.
 - **Not found**: a site of their own for the NorCal Sharks (Facebook only) or East Bay Field Hockey;
   dates or a host for Hockey Gobble; any NorCal indoor league.
 
