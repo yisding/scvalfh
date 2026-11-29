@@ -115,6 +115,11 @@
       "players": [],
       "slug": "palo-alto",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Palo Alto High School girls varsity soccer team (team 46581) has a 2026-27 roster, but it is last season’s list, not a current one: 22 of its 23 players are class of 2026 or earlier and none is class of 2030. The school’s 2026-27 roster page lists nobody yet (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "found",
         "checkedOn": "2026-11-28",
@@ -197,6 +202,11 @@
       "players": [],
       "slug": "fremont",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Fremont High School girls varsity soccer team (team 921245) has a 2026-27 roster, but it is last season’s list, not a current one: all 15 of its names are on MaxPreps’ 2025-26 roster, one of them a 2025-26 senior. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -211,6 +221,11 @@
       "players": [],
       "slug": "lynbrook",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Lynbrook High School girls varsity soccer team (team 629869) has a 2026-27 roster, but it is last season’s list, not a current one: its 23 names and jersey numbers are exactly MaxPreps’ 2025-26 roster (last updated Feb 16, 2026), one of them a 2025-26 senior, and it gives no class years. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -225,6 +240,11 @@
       "players": [],
       "slug": "macdonald",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Kathleen MacDonald High School girls varsity soccer team (team 848903) has a 2026-27 roster, but it is last season’s list, not a current one: four of its 14 players are class of 2026 or earlier and none is class of 2030. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -334,6 +354,11 @@
       "players": [],
       "slug": "gilroy",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Gilroy High School girls varsity soccer team (team 820252) has a 2026-27 roster, but it is last season’s list, not a current one: seven of its 33 players are class of 2026 or earlier and none is class of 2030; three 2025-26 seniors on MaxPreps’ 2025-26 stat sheet are on it. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -348,6 +373,11 @@
       "players": [],
       "slug": "leigh",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Leigh High School girls varsity soccer team (team 546865) lists nobody for 2026-27. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -381,6 +411,11 @@
       "players": [],
       "slug": "piedmont-hills",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Piedmont Hills High School girls varsity soccer team (team 926857) has no 2026-27 season, and its 2025-26 roster is empty. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -414,6 +449,11 @@
       "players": [],
       "slug": "westmont",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Westmont High School (organization 12764) has no girls varsity soccer team. The school’s 2026-27 roster page lists nobody yet (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "found",
         "checkedOn": "2026-11-28",
@@ -450,6 +490,11 @@
       "players": [],
       "slug": "christopher",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Christopher High School girls varsity soccer team (team 718676) has a 2026-27 roster, but it is last season’s list, not a current one: six of its 17 players are class of 2026 or earlier and none is class of 2030; seven of its 17 names are on MaxPreps’ 2025-26 roster, three of them 2025-26 seniors. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -479,6 +524,11 @@
       "players": [],
       "slug": "lincoln",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Lincoln High School girls varsity soccer team (team 963714) lists nobody for 2026-27. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -508,6 +558,11 @@
       "players": [],
       "slug": "oak-grove",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Oak Grove High School girls varsity soccer team (team 896582) has no 2026-27 season, and its 2025-26 roster is empty. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -522,6 +577,11 @@
       "players": [],
       "slug": "santa-teresa",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Santa Teresa High School (organization 13086) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -611,6 +671,11 @@
       "players": [],
       "slug": "del-mar",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Del Mar High School (organization 40160) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -625,6 +690,11 @@
       "players": [],
       "slug": "gunderson",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Gunderson High School (organization 31089) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -654,6 +724,11 @@
       "players": [],
       "slug": "james-lick",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl has no school under James Lick’s name (searched 2026-11-29). The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -668,6 +743,11 @@
       "players": [],
       "slug": "mt-pleasant",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Mt. Pleasant High School girls varsity soccer team (team 896426) has no 2026-27 season, and its 2025-26 roster is empty. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -716,6 +796,11 @@
       "players": [],
       "slug": "san-jose",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s San Jose High School (organization 41346) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -730,6 +815,11 @@
       "players": [],
       "slug": "yerba-buena",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Yerba Buena High School girls varsity soccer team (team 902056) has no 2026-27 season, and its 2025-26 roster is empty. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -760,6 +850,11 @@
       "players": [],
       "slug": "riordan",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Archbishop Riordan High School girls varsity soccer team (team 543764) has a 2026-27 roster, but it is last season’s list, not a current one: 19 of its 24 players are class of 2026 or earlier and none is class of 2030. The school’s own roster page shows only 2025-26 (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "found",
         "checkedOn": "2026-11-28",
@@ -924,6 +1019,11 @@
       "players": [],
       "slug": "saint-francis",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Saint Francis High School girls varsity soccer team (team 26547) has a 2026-27 roster, but it is last season’s list, not a current one: five of its 27 players are class of 2026 or earlier and none is class of 2030. The school’s own roster page shows only 2025-26 (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "found",
         "checkedOn": "2026-11-28",
@@ -942,6 +1042,11 @@
       "players": [],
       "slug": "st-ignatius",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s St. Ignatius College Prep girls varsity soccer team (team 162967) has a 2026-27 roster, but it is last season’s list, not a current one: 19 of its 40 players are class of 2026 or earlier and none is class of 2030. The school’s own roster page shows only 2025-26 (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "found",
         "checkedOn": "2026-11-28",
@@ -979,6 +1084,11 @@
       "players": [],
       "slug": "castilleja",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Castilleja School girls varsity soccer team (team 645216) has a 2026-27 roster, but it is last season’s list, not a current one: three of its 18 players are class of 2026 or earlier and none is class of 2030; 16 of its 18 names are on MaxPreps’ 2025-26 roster, three of them 2025-26 seniors. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -993,6 +1103,11 @@
       "players": [],
       "slug": "crystal-springs",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Crystal Springs Uplands School girls varsity soccer team (team 352533) has a 2026-27 roster, but it is last season’s list, not a current one: two of its 23 players are class of 2026 or earlier and none is class of 2030. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1007,6 +1122,11 @@
       "players": [],
       "slug": "kings-academy",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s The King’s Academy High School girls varsity soccer team (team 544164) has a 2026-27 roster, but it is last season’s list, not a current one: eight of its 18 players are class of 2026 or earlier and none is class of 2030. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1021,6 +1141,11 @@
       "players": [],
       "slug": "menlo",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Menlo School girls varsity soccer team (team 979689) lists nobody for 2026-27. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1035,6 +1160,11 @@
       "players": [],
       "slug": "notre-dame-belmont",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Notre Dame High School girls varsity soccer team (team 263884) has a 2026-27 roster, but it is last season’s list, not a current one: nine of its 16 players are class of 2026 or earlier and none is class of 2030. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1049,6 +1179,11 @@
       "players": [],
       "slug": "presentation",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Presentation High School (organization 129910) has no girls varsity soccer team. The school’s own roster page shows only 2025-26 (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "found",
         "checkedOn": "2026-11-28",
@@ -1067,6 +1202,11 @@
       "players": [],
       "slug": "sacred-heart-prep",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Sacred Heart Prep girls varsity soccer team (team 276768) has a 2026-27 roster, but it is last season’s list, not a current one: 19 of its 23 players are class of 2026 or earlier and none is class of 2030. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1081,6 +1221,11 @@
       "players": [],
       "slug": "eastside",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Eastside College Prep (organization 84684) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1095,6 +1240,11 @@
       "players": [],
       "slug": "harker",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s The Harker School girls varsity soccer team (team 397036) has a 2026-27 roster, but it is last season’s list, not a current one: 16 of its 27 players are class of 2026 or earlier and none is class of 2030. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1139,6 +1289,11 @@
       "players": [],
       "slug": "pinewood",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Pinewood High School (organization 82919) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1153,6 +1308,11 @@
       "players": [],
       "slug": "priory",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Woodside Priory School (organization 126862) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1167,6 +1327,11 @@
       "players": [],
       "slug": "aragon",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Aragon High School girls varsity soccer team (team 179144) has a 2026-27 roster, but it is last season’s list, not a current one: four of its 20 players are class of 2026 or earlier and none is class of 2030. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1181,6 +1346,11 @@
       "players": [],
       "slug": "burlingame",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Burlingame High School girls varsity soccer team (team 181318) has a 2026-27 roster, but it is last season’s list, not a current one: its one player is class of 2026. The school’s 2026-27 roster page lists nobody yet (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "found",
         "checkedOn": "2026-11-28",
@@ -1378,6 +1548,11 @@
       "players": [],
       "slug": "sequoia",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Sequoia High School girls varsity soccer team (team 295116) has a 2026-27 roster, but it is last season’s list, not a current one: five of its 19 players are class of 2026 or earlier and none is class of 2030. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1392,6 +1567,11 @@
       "players": [],
       "slug": "woodside",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Woodside High School girls varsity soccer team (team 302508) has a 2026-27 roster, but it is last season’s list, not a current one: 10 of its 15 players are class of 2026 or earlier and none is class of 2030; 12 of its 15 names are on MaxPreps’ 2025-26 roster, nine of them 2025-26 seniors. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1425,6 +1605,11 @@
       "players": [],
       "slug": "el-camino-ssf",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s El Camino High School (organization 52410) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1454,6 +1639,11 @@
       "players": [],
       "slug": "jefferson",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Jefferson High School girls varsity soccer team (team 962515) lists nobody for 2026-27. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1505,6 +1695,11 @@
       "players": [],
       "slug": "south-san-francisco",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s South San Francisco High School (organization 15440) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1519,6 +1714,11 @@
       "players": [],
       "slug": "terra-nova",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Terra Nova High School (organization 28437) has no girls varsity soccer team. The school’s 2026-27 roster page lists nobody yet (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "found",
         "checkedOn": "2026-11-28",
@@ -1537,6 +1737,11 @@
       "players": [],
       "slug": "westmoor",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl has no school under Westmoor’s name (searched 2026-11-29). The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1551,6 +1756,11 @@
       "players": [],
       "slug": "aptos",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Aptos High School girls varsity soccer team (team 969058) lists nobody for 2026-27. The school’s 2026-27 roster page lists nobody yet (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "found",
         "checkedOn": "2026-11-28",
@@ -1569,6 +1779,11 @@
       "players": [],
       "slug": "harbor",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Harbor High School girls varsity soccer team (team 970227) lists nobody for 2026-27. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1583,6 +1798,12 @@
       "players": [],
       "slug": "san-lorenzo-valley",
       "sources": [],
+      "otherRosters": {
+        "status": "partial",
+        "checkedOn": "2026-11-29",
+        "source": "https://fan.hudl.com/usa/ca/felton/organization/18678/san-lorenzo-valley-high-school/team/645841/womens-varsity-soccer/roster",
+        "summary": "Hudl’s 2026-27 roster for the team (“Season 2026-2027”) lists only 12 players so far: Kamari Beach, Dahlia Cardenas, Mariah Chubb, Scarlet Costa, Samantha Lyons, Mollie Morrasy, Lily Phillips, Kendyl Richardson, Natalia Rocha, Geraldine Rodriguez Espinoza, Danielle Stiles and Sequoia Wright. MaxPreps lists nobody."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1597,6 +1818,11 @@
       "players": [],
       "slug": "santa-cruz",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Santa Cruz High School girls varsity soccer team (team 967565) lists nobody for 2026-27. The school’s own roster page shows only 2025-26 (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "found",
         "checkedOn": "2026-11-28",
@@ -1769,6 +1995,11 @@
       "players": [],
       "slug": "hollister",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Hollister High School (organization 11310) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1783,6 +2014,11 @@
       "players": [],
       "slug": "monterey",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Monterey High School girls varsity soccer team (team 607422) lists nobody for 2026-27. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1797,6 +2033,11 @@
       "players": [],
       "slug": "pacific-collegiate",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl has no school under Pacific Collegiate’s name (searched 2026-11-29). The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1843,6 +2084,11 @@
       "players": [],
       "slug": "watsonville",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Watsonville High School girls varsity soccer team (team 749526) lists nobody for 2026-27. The school’s 2026-27 roster page lists nobody yet (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "found",
         "checkedOn": "2026-11-28",
@@ -1861,6 +2107,11 @@
       "players": [],
       "slug": "alisal",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Alisal High School (organization 12583) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1875,6 +2126,11 @@
       "players": [],
       "slug": "carmel",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Carmel High School girls varsity soccer team (team 907767) has no 2026-27 season, and its 2025-26 roster is empty. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1903,6 +2159,11 @@
       "players": [],
       "slug": "monte-vista-christian",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Monte Vista Christian High School girls varsity soccer team (team 299251) has a 2026-27 roster, but it is last season’s list, not a current one: five of its 22 players are class of 2026 or earlier and none is class of 2030. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1917,6 +2178,11 @@
       "players": [],
       "slug": "pajaro-valley",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Pajaro Valley High School (organization 18835) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1945,6 +2211,11 @@
       "players": [],
       "slug": "stevenson",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Stevenson School girls varsity soccer team (team 284840) has a 2026-27 roster, but it is last season’s list, not a current one: four of its 17 players are class of 2026 or earlier and none is class of 2030. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1959,6 +2230,11 @@
       "players": [],
       "slug": "greenfield",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Greenfield High School girls varsity soccer team (team 546691) lists nobody for 2026-27. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -1973,6 +2249,11 @@
       "players": [],
       "slug": "king-city",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s King City High School girls varsity soccer team (team 620442) has a 2026-27 roster, but it is last season’s list, not a current one: four of its 20 players are class of 2026 or earlier and none is class of 2030. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2001,6 +2282,11 @@
       "players": [],
       "slug": "north-salinas",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s North Salinas High School (organization 3780) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2033,6 +2319,11 @@
       "players": [],
       "slug": "seaside",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Seaside High School girls varsity soccer team (team 629019) has a 2026-27 roster, but it is last season’s list, not a current one: five of its 17 players are class of 2026 or earlier and none is class of 2030. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2047,6 +2338,11 @@
       "players": [],
       "slug": "anzar",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl has no school under Anzar’s name (searched 2026-11-29). The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2061,6 +2357,11 @@
       "players": [],
       "slug": "marina-mariners",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Marina High School girls varsity soccer team (team 927409) has no 2026-27 season, and its 2025-26 roster is empty. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2075,6 +2376,11 @@
       "players": [],
       "slug": "monterey-bay-academy",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl has no school under Monterey Bay Academy’s name (searched 2026-11-29). The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2103,6 +2409,11 @@
       "players": [],
       "slug": "santa-catalina",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Santa Catalina (organization 170261) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2131,6 +2442,11 @@
       "players": [],
       "slug": "york",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl has no school under York’s name (searched 2026-11-29). The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2159,6 +2475,11 @@
       "players": [],
       "slug": "design-tech",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Design Tech High School (organization 183279) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2187,6 +2508,11 @@
       "players": [],
       "slug": "latino-college-prep",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl has no school under Latino College Preparatory Academy’s name (searched 2026-11-29). The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2201,6 +2527,11 @@
       "players": [],
       "slug": "oceana",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Oceana High School (organization 129858) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2215,6 +2546,11 @@
       "players": [],
       "slug": "nueva",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s The Nueva School (organization 132066) has no girls varsity soccer team. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2229,6 +2565,11 @@
       "players": [],
       "slug": "thomas-more",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl’s Thomas More High School girls varsity soccer team (team 901874) has no 2026-27 season, and its 2025-26 roster is empty. The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2243,6 +2584,11 @@
       "players": [],
       "slug": "ace-charter",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl has no school under ACE Charter’s name (searched 2026-11-29). The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2257,6 +2603,11 @@
       "players": [],
       "slug": "cindy-avitia",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl has no school under Cindy Avitia’s name (searched 2026-11-29). The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2271,6 +2622,11 @@
       "players": [],
       "slug": "kipp-esperanza",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl has no school under KIPP Esperanza’s name (searched 2026-11-29). The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2285,6 +2641,11 @@
       "players": [],
       "slug": "kipp-navigate",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl has no school under KIPP Navigate College Prep’s name (searched 2026-11-29). The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2299,6 +2660,11 @@
       "players": [],
       "slug": "summit-prep",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl has no school under Summit Preparatory’s name (searched 2026-11-29). The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
@@ -2327,6 +2693,11 @@
       "players": [],
       "slug": "summit-tahoma",
       "sources": [],
+      "otherRosters": {
+        "status": "none",
+        "checkedOn": "2026-11-29",
+        "note": "Hudl has no school under Summit Tahoma’s name (searched 2026-11-29). The school publishes no varsity roster (schoolRoster, 2026-11-28)."
+      },
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",
