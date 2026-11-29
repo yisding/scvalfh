@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0",
-  "contentHash": "e1c4b1850910c0c220c170593f17e4752dca77d8c1e54e3e2c49ece8bae12c41",
+  "contentHash": "9dea736f997e13128eef4ac9bad71c60eedf4198c237518f01ed6fa4d0478a4a",
   "counts": {
     "byLeague": {
       "bval": {
@@ -75,13 +75,13 @@
     "teams": 123
   },
   "crossCheck": {
-    "agreements": 8,
+    "agreements": 9,
     "backfilled": 1,
     "compared": 64,
     "conflicts": 0,
     "sbliveOnlyScored": 6
   },
-  "fetchedAt": "2026-11-29T05:37:42.130Z",
+  "fetchedAt": "2026-11-29T14:36:43.688Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -1250,7 +1250,7 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-11-28",
+  "today": "2026-11-29",
   "warnings": 38,
   "window": {
     "firstGame": "2026-11-12T00:00:00",

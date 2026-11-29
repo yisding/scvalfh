@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-29T05:37:42.130Z",
+  "fetchedAt": "2026-11-29T14:36:43.688Z",
   "fixtures": [
     {
       "claims": {
@@ -2099,7 +2099,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-25T20:59:18",
+              "maxprepsModifiedOn": "2026-11-29T08:29:36",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -2429,7 +2429,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-20T09:12:17",
+              "maxprepsModifiedOn": "2026-11-29T08:29:09",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -2442,7 +2442,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/soledad-high-school-soledad-ca/gama3d8120d6d?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "Soledad High School"
             }
           },
           "ref": "db15aa92-4c96-4e07-ac81-a61d9f9ab53f"
@@ -3947,7 +3947,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-26T10:30:18",
+              "maxprepsModifiedOn": "2026-11-29T08:29:34",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -7676,7 +7676,7 @@
             "site": "home",
             "status": "scheduled",
             "urls": {
-              "goFan": null,
+              "goFan": "https://gofan.co/event/7091683?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/santa-clara-vs-sequoia-redwood-city/12-4-2026/?c=5d8a7d62-e379-4612-995b-f9e6f283f787",
               "nfhsStream": "https://www.nfhsnetwork.com/events/sequoia-high-school-redwood-city-ca/gam597bbe3380?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
@@ -8329,7 +8329,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-25T15:28:17",
+              "maxprepsModifiedOn": "2026-11-29T08:28:44",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -9781,7 +9781,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-27T01:28:27",
+              "maxprepsModifiedOn": "2026-11-29T08:29:35",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -44824,7 +44824,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-27T19:59:21",
+              "maxprepsModifiedOn": "2026-11-29T08:28:49",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
