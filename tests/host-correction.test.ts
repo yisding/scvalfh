@@ -65,6 +65,20 @@ describe('applyHostCorrection', () => {
     expect(applyHostCorrection(listed, {})).toBe(listed);
     expect(applyHostCorrection(listed, { [FINAL]: { home: 'marin-catholic', source: 'x', url: null } })).toBe(listed);
   });
+
+  it('drops a stored host conflict the correction settles, and keeps one it does not', () => {
+    const stamp = { scheduledDate: '2026-10-30', division: 'mcal', source: 'mcal-pdf', pass: 'same-date-swapped' } as const;
+    const conflicted = (fixtureId: string): Game => ({
+      ...listed,
+      official: { ...stamp, fixtureId } as unknown as NonNullable<Game['official']>,
+      provenance: { ...listed.provenance, hostConflict: 'the official schedule has Redwood hosting; MaxPreps has Tamalpais' },
+    });
+    const settled = applyHostCorrection(conflicted('mcal:2026-10-30:tamalpais@redwood'), overrides);
+    expect(settled.provenance.hostConflict).toBeUndefined();
+    expect(settled.provenance.hostCorrection?.maxprepsHome).toBe('tamalpais');
+    const unsettled = applyHostCorrection(conflicted('mcal:2026-10-30:redwood@tamalpais'), overrides);
+    expect(unsettled.provenance.hostConflict).toBeDefined();
+  });
 });
 
 describe('the ledger’s hosts, against the committed snapshot', () => {

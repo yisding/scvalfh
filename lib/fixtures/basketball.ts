@@ -1,6 +1,6 @@
 /**
  * Basketball's fixture ledger (lib/fixtures/shape.ts): the preseason schedule audit of 2026-11-13 (MaxPreps rows
- * that cannot be games) and the games the owner has reported.
+ * that cannot be games), the games the owner has reported, and a host Cupertino's own schedule settles.
  */
 
 import type { FixtureLedger } from './shape';
@@ -52,6 +52,20 @@ export const BASKETBALL_LEDGER: FixtureLedger = {
         jv: { dateKey: '2026-11-24', time: '17:30' },
         source: 'Cupertino High School’s 2026-2027 Boys Basketball Schedule (updated Nov 11, 2026): Santa Teresa at CHS on Tue Nov 24, JV 5:30 PM, varsity 7 PM; MaxPreps does not list the game',
         url: 'https://chs.fuhsd.org/uploaded/Athletics_26-27/Basketball_boys_26.pdf',
+      },
+    },
+    // Cupertino's Feb 10 league game against Monta Vista is at Monta Vista: the SCVAL's El Camino schedule has
+    // "CUPERTINO @ MONTA VISTA" that day, and Cupertino's own schedule (the printable 2026-2027 Boys Basketball
+    // Schedule on chs.fuhsd.org, re-issued Nov 19, 2026, read 2026-11-29) has "Wednesday 10-Feb | Monta Vista High
+    // School | MVHS | 5:30/7:00". MaxPreps' varsity row has Cupertino hosting; its JV row (fd6e0ca4) has Monta Vista.
+    {
+      dateKey: '2027-02-10',
+      home: 'monta-vista',
+      away: 'cupertino',
+      sources: { maxpreps: '7338a824-7035-4f63-b99e-964ba3b07ea3' },
+      host: {
+        source: 'At Monta Vista (MVHS), per Cupertino High School’s 2026-2027 Boys Basketball Schedule and the SCVAL El Camino schedule; MaxPreps lists Cupertino as the host',
+        url: 'https://chs.fuhsd.org/uploaded/Athletics_26-27/BB_Sched.pdf',
       },
     },
   ],

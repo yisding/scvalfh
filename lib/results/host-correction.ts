@@ -78,9 +78,17 @@ export function applyHostCorrection(game: Game, overrides: HostCorrections = LED
   const o = overrides[game.contestId];
   if (!o || game.home.slug === o.home || game.away.slug !== o.home || !game.home.slug) return game;
   const swapped = swapSides(game);
+  // A stored game matched to its league fixture before the correction was recorded carries the matcher's
+  // `hostConflict`; once the corrected host is the fixture's (`division:date:away@home`), there is no conflict left.
+  // In the pipeline the correction comes before the match, so a fresh game has no such note.
+  const { hostConflict, ...provenance } = swapped.provenance;
+  const settled = hostConflict !== undefined && game.official?.fixtureId.endsWith(`:${swapped.away.slug}@${swapped.home.slug}`);
   return {
     ...swapped,
-    provenance: { ...swapped.provenance, hostCorrection: { maxprepsHome: game.home.slug, source: o.source, url: o.url } },
+    provenance: {
+      ...(settled ? provenance : swapped.provenance),
+      hostCorrection: { maxprepsHome: game.home.slug, source: o.source, url: o.url },
+    },
   };
 }
 
