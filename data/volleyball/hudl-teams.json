@@ -237,15 +237,6 @@
       "checkedOn": "2026-11-29"
     },
     {
-      "slug": "independence",
-      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/37306/independence-high-school/team/896600/girls-varsity-volleyball",
-      "hudlOrganizationId": "37306",
-      "hudlTeamId": "896600",
-      "hudlOrganization": "Independence High School",
-      "hudlTeam": "Womens Varsity Soccer",
-      "checkedOn": "2026-11-29"
-    },
-    {
       "slug": "mt-pleasant",
       "url": "https://fan.hudl.com/usa/ca/san-jose/organization/53050/mt-pleasantsc-high-school/team/896429/girls-varsity-volleyball",
       "hudlOrganizationId": "53050",
@@ -499,6 +490,11 @@
     {
       "slug": "notre-dame-san-jose",
       "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "independence",
+      "why": "Hudl’s Independence High School (organization 37306) files a girls varsity volleyball team (team 896600, “girls-varsity-volleyball” in its address), but the page is titled “Womens Varsity Soccer”, so it is not linked: a reader would land on a page that says soccer.",
       "checkedOn": "2026-11-29"
     }
   ]

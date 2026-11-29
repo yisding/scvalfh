@@ -1484,8 +1484,8 @@ keeps them; a record whose game has left the snapshot is ignored (`tests/hudl-st
 `data/val-soccer/`) holds each team's own page on Hudl's fan site, where its school has one: the varsity team of the
 build's sport (girls field hockey, girls soccer, boys basketball, girls volleyball). The team page's Elsewhere row links
 it as "Hudl", after MaxPreps and SI.com. Found on 2026-11-29 through Hudl's public GraphQL endpoint for every
-registry team's school (docs/DATA-SOURCES.md §1.12a): 245 of the 429 teams are linked (field hockey 37 of 102, girls
-soccer 78 of 123, boys basketball 84 of 133, girls volleyball 46 of 60, the VAL none of 11). A team whose Hudl page
+registry team's school (docs/DATA-SOURCES.md §1.12a): 244 of the 429 teams are linked (field hockey 37 of 102, girls
+soccer 78 of 123, boys basketball 84 of 133, girls volleyball 45 of 60, the VAL none of 11). A team whose Hudl page
 has not been used since before 2025 is not linked. Each team not linked is in the file's `unmatched` list with the
 reason: its school is not on Hudl under its name, it has no such team there, or the page is unused. The page is a
 link, not a source: nothing on the site is read from it, and its roster can be last season's carried over. The file is

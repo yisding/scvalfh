@@ -3576,7 +3576,8 @@ introspection is refused), about two requests a second, no 403 or 429.
 - **Unused pages.** A team whose current season is 2024 or earlier is not linked (37 field hockey teams, none in the other sports: Hudl's
   field hockey pages are mostly left over from earlier seasons).
 - **The link** is the team's `teamProfileUrl`, `https://fan.hudl.com/usa/<state>/<city>/organization/<id>/<org>/team/<id>/<team>`;
-  each was opened in a headless browser on 2026-11-29 and showed the team.
+  each was opened in a headless browser on 2026-11-29 and showed the team. One is left unlinked for its title:
+  Independence's girls volleyball team on Hudl is titled "Womens Varsity Soccer".
 
 `lib/streams/hudl-teams.ts` validates the file at import; the Elsewhere row (`components/teams/TeamElsewhere.tsx`)
 links it. Hudl's rosters carry over between seasons (a "2026-2027" roster can be last season's, as Lynbrook's girls
