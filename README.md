@@ -2992,7 +2992,9 @@ finals between registry teams in 2025-26 (114 with SCVAL alone) and 335 girls so
   `data/<sport>/official/bval-2026.json`: 144 boys basketball fixtures and 202 girls soccer ones, each with its
   varsity time and JV game from the document's game times or the game's own note ("4p/615p", "V 5p/JV 7p"). Soccer's
   Gunderson has no JV team, so its games have no JV game, nor has boys basketball's James Lick since the West Valley
-  schedule's revision of 11/16/26 (re-read 2026-11-21; it changed nothing else). `tests/bval-winter-fixtures.test.ts` holds both bundles
+  schedule's revision of 11/16/26 (re-read 2026-11-21; it changed nothing else). BVAL re-issued the girls soccer Mt. Hamilton
+  schedule without changing its "10/27/26" revision date: Leigh at Branham on Feb 11 is now JV 4:00 and varsity
+  6:45 ("4p/645p"; re-read 2026-11-29, nothing else changed). `tests/bval-winter-fixtures.test.ts` holds both bundles
   to their texts.
 - **Last season**: BVAL publishes its standings as Google Sheets on bval.org/standings/. The owner gave the
   2025-26 girls soccer, boys basketball and girls volleyball sheets on 2026-11-16, and /history/2025-26 shows them

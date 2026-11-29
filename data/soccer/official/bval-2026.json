@@ -2,9 +2,9 @@
   "schema": "scvalfh-official-fixtures/1",
   "league": "bval",
   "source": "bval-docx",
-  "transcribedOn": "2026-11-13",
+  "transcribedOn": "2026-11-29",
   "documents": [
-    {"division":"mt-hamilton","url":"https://drive.google.com/uc?export=download&id=1S22661CC2U9OcxRWoxzVW6ixLYax7d7y","sha256":"5c662a352b2893905f27884e7a763dc0adca93888b5332e3391ca8502932414f","revisionMarker":"Revised 10/27/26"},
+    {"division":"mt-hamilton","url":"https://drive.google.com/uc?export=download&id=1S22661CC2U9OcxRWoxzVW6ixLYax7d7y","sha256":"b43a7eb96c5112630c592e5ae738a4988a3257567d41cfa765492b661207dada","revisionMarker":"Revised 10/27/26"},
     {"division":"santa-teresa","url":"https://drive.google.com/uc?export=download&id=11FQiuy8k21XBz93b1lzKuCRjIp9gZrek","sha256":"270d47692b8eb72215c8a327fa66d8f23c684c79c0aec83cc69fcf4e4971b9ca","revisionMarker":"Revised 10/30/26"},
     {"division":"west-valley","url":"https://drive.google.com/uc?export=download&id=1QruwyPY6OQadMYlc2sbnDCgiqONZMyqI","sha256":"4f0c1c3fd4ef2a4117e680d1e9d0eef7de69db4ef6adb6dae5709a9244ea0849","revisionMarker":"Revised 11/5/26"}
   ],
@@ -58,7 +58,7 @@
     {"id":"mt-hamilton:2027-02-09:piedmont-hills@willow-glen","division":"mt-hamilton","date":"2027-02-09","originalDate":null,"time":"19:00","away":"piedmont-hills","home":"willow-glen","awayName":"Piedmont Hills","homeName":"Willow Glen","jv":{"date":"2027-02-09","time":"17:00"}},
     {"id":"mt-hamilton:2027-02-09:westmont@pioneer","division":"mt-hamilton","date":"2027-02-09","originalDate":null,"time":"19:00","away":"westmont","home":"pioneer","awayName":"Westmont","homeName":"Pioneer","jv":{"date":"2027-02-09","time":"17:00"}},
     {"id":"mt-hamilton:2027-02-11:gilroy@piedmont-hills","division":"mt-hamilton","date":"2027-02-11","originalDate":null,"time":"19:00","away":"gilroy","home":"piedmont-hills","awayName":"Gilroy","homeName":"Piedmont Hills","jv":{"date":"2027-02-11","time":"17:00"}},
-    {"id":"mt-hamilton:2027-02-11:leigh@branham","division":"mt-hamilton","date":"2027-02-11","originalDate":null,"time":"19:00","away":"leigh","home":"branham","awayName":"Leigh","homeName":"Branham","jv":{"date":"2027-02-11","time":"17:00"}},
+    {"id":"mt-hamilton:2027-02-11:leigh@branham","division":"mt-hamilton","date":"2027-02-11","originalDate":null,"time":"18:45","away":"leigh","home":"branham","awayName":"Leigh","homeName":"Branham","jv":{"date":"2027-02-11","time":"16:00"}},
     {"id":"mt-hamilton:2027-02-11:westmont@leland","division":"mt-hamilton","date":"2027-02-11","originalDate":null,"time":"19:00","away":"westmont","home":"leland","awayName":"Westmont","homeName":"Leland","jv":{"date":"2027-02-11","time":"17:00"}},
     {"id":"mt-hamilton:2027-02-11:willow-glen@pioneer","division":"mt-hamilton","date":"2027-02-11","originalDate":null,"time":"19:00","away":"willow-glen","home":"pioneer","awayName":"Willow Glen","homeName":"Pioneer","jv":{"date":"2027-02-11","time":"17:00"}},
     {"id":"mt-hamilton:2027-02-16:branham@piedmont-hills","division":"mt-hamilton","date":"2027-02-16","originalDate":null,"time":"19:00","away":"branham","home":"piedmont-hills","awayName":"Branham","homeName":"Piedmont Hills","jv":{"date":"2027-02-16","time":"17:00"}},
