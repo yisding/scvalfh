@@ -18,6 +18,7 @@ import TeamOtherSports from '../../../components/teams/TeamOtherSports';
 import TeamPlayerStats from '../../../components/teams/TeamPlayerStats';
 import TeamPlayoffLine from '../../../components/teams/TeamPlayoffLine';
 import TeamRoster from '../../../components/teams/TeamRoster';
+import TeamSchool from '../../../components/teams/TeamSchool';
 import TeamSplits from '../../../components/teams/TeamSplits';
 import TeamUnbeaten from '../../../components/teams/TeamUnbeaten';
 import { buildPlayerStatsView } from '../../../components/teams/player-stats-view';
@@ -61,8 +62,9 @@ import { FRESHMAN_LEVEL, SECOND_LEVEL } from '../../../components/words/level-wo
  *    official schedule under their own strip), JV games, Player stats, Roster, JV roster;
  *  - rail (beside the main column from 768px, after it below): the division's standings with this
  *    team's row bold, Last 5 games (form, streak, home and away records), the postseason picture,
- *    the opponents not beaten yet (only when there is one), the Elo rating (`#elo`), the school's pages on
- *    the other sport sites (`#other-sports`, only when another site covers it), Elsewhere.
+ *    the opponents not beaten yet (only when there is one), the Elo rating (`#elo`), the school's street
+ *    address with a Map link (`#school`), the school's pages on the other sport sites (`#other-sports`,
+ *    only when another site covers it), Elsewhere.
  *
  * A team with no results still gets this whole page: the header without figures, the schedule, the
  * official-schedule fixtures and every empty line (DESIGN §8).
@@ -247,6 +249,8 @@ export default async function TeamPage({ params }: PageProps<'/teams/[slug]'>) {
           <TeamUnbeaten view={view} />
 
           <TeamElo elo={view.elo} />
+
+          <TeamSchool team={team} />
 
           <TeamOtherSports team={team} />
 
