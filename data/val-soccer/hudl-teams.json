@@ -1,0 +1,70 @@
+{
+  "builtBy": "Hand-run research, 2026-11-29: a script over Hudl's public GraphQL endpoint for every registry team's school, then each linked page opened in a headless browser; see notes and docs/DATA-SOURCES.md §1.12a.",
+  "capturedAt": "2026-11-29",
+  "notes": [
+    "One record per registry team whose school has a varsity girls soccer team on Hudl's fan site (fan.hudl.com) that has been used for the 2025 season or since; `url` is that team's page as Hudl's own `teamHeader.teamProfileUrl` gives it. The team page's Elsewhere row links it (\"Hudl\").",
+    "Schools were found with Hudl's public GraphQL endpoint (hudl.com/api/public/graphql/query; queries fanSearch, school{teamHeaders} and teamHeader, taken from the fan.hudl.com bundle), one request about every half second: the school by its name, \"<name> High School\" and \"<name> School\", kept where Hudl's name and city are the registry's, else chosen by hand (`note` says how where it is not plain). Its teams were then filtered to the sport, gender and level: Hudl's `teamLevel` VARSITY, not hidden, not a test team, not a JV, freshman or other squad by its name. Where a school has two such teams, the one in use (with a current roster; of two empty ones, the newer) is linked.",
+    "A Hudl team whose page has not been used since before 2025 (its current season is 2024 or earlier) is not linked: a page with no schedule, livestream or roster since then is no help to a reader. It is listed in `unmatched` with the year.",
+    "Every linked page was opened in a browser on 2026-11-29 and showed the team. The page is a link, not a source: nothing on the site is read from it, and its roster can be last season's carried over (Hudl copies a team's roster into the next season).",
+    "`unmatched` lists every other team, with the reason: the school is not on Hudl's fan search under its name, it has no such team there, or the team's page is unused since before 2025. Not finding a school is not a claim that it is not on Hudl.",
+    "No VAL middle school is on Hudl's fan search (searched by name and by \"<name> Middle School\")."
+  ],
+  "teams": [],
+  "unmatched": [
+    {
+      "slug": "blach",
+      "why": "Not found on Hudl: its fan search has no school by this name in Los Altos (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "columbia",
+      "why": "Not found on Hudl: its fan search has no school by this name in Sunnyvale (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "crittenden",
+      "why": "Not found on Hudl: its fan search has no school by this name in Mountain View (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "cupertino-ms",
+      "why": "Not found on Hudl: its fan search has no school by this name in Sunnyvale (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "egan",
+      "why": "Not found on Hudl: its fan search has no school by this name in Los Altos (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "graham",
+      "why": "Not found on Hudl: its fan search has no school by this name in Mountain View (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "hyde",
+      "why": "Not found on Hudl: its fan search has no school by this name in Cupertino (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "kennedy",
+      "why": "Not found on Hudl: its fan search has no school by this name in Cupertino (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "lawson",
+      "why": "Not found on Hudl: its fan search has no school by this name in Cupertino (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "miller",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sunnyvale-ms",
+      "why": "Not found on Hudl: its fan search has no school by this name in Sunnyvale (or nearby).",
+      "checkedOn": "2026-11-29"
+    }
+  ]
+}

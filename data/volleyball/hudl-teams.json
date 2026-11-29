@@ -1,0 +1,505 @@
+{
+  "builtBy": "Hand-run research, 2026-11-29: a script over Hudl's public GraphQL endpoint for every registry team's school, then each linked page opened in a headless browser; see notes and docs/DATA-SOURCES.md §1.12a.",
+  "capturedAt": "2026-11-29",
+  "notes": [
+    "One record per registry team whose school has a varsity girls volleyball team on Hudl's fan site (fan.hudl.com) that has been used for the 2025 season or since; `url` is that team's page as Hudl's own `teamHeader.teamProfileUrl` gives it. The team page's Elsewhere row links it (\"Hudl\").",
+    "Schools were found with Hudl's public GraphQL endpoint (hudl.com/api/public/graphql/query; queries fanSearch, school{teamHeaders} and teamHeader, taken from the fan.hudl.com bundle), one request about every half second: the school by its name, \"<name> High School\" and \"<name> School\", kept where Hudl's name and city are the registry's, else chosen by hand (`note` says how where it is not plain). Its teams were then filtered to the sport, gender and level: Hudl's `teamLevel` VARSITY, not hidden, not a test team, not a JV, freshman or other squad by its name. Where a school has two such teams, the one in use (with a current roster; of two empty ones, the newer) is linked.",
+    "A Hudl team whose page has not been used since before 2025 (its current season is 2024 or earlier) is not linked: a page with no schedule, livestream or roster since then is no help to a reader. It is listed in `unmatched` with the year.",
+    "Every linked page was opened in a browser on 2026-11-29 and showed the team. The page is a link, not a source: nothing on the site is read from it, and its roster can be last season's carried over (Hudl copies a team's roster into the next season).",
+    "`unmatched` lists every other team, with the reason: the school is not on Hudl's fan search under its name, it has no such team there, or the team's page is unused since before 2025. Not finding a school is not a claim that it is not on Hudl."
+  ],
+  "teams": [
+    {
+      "slug": "los-altos",
+      "url": "https://fan.hudl.com/usa/ca/los-altos/organization/13258/los-altos-high-school/team/297230/girls-varsity-volleyball",
+      "hudlOrganizationId": "13258",
+      "hudlTeamId": "297230",
+      "hudlOrganization": "Los Altos High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "los-gatos",
+      "url": "https://fan.hudl.com/usa/ca/los-gatos/organization/28837/los-gatos-high-school/team/586687/girls-varsity-volleyball",
+      "hudlOrganizationId": "28837",
+      "hudlTeamId": "586687",
+      "hudlOrganization": "Los Gatos High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "monta-vista",
+      "url": "https://fan.hudl.com/usa/ca/cupertino/organization/12909/monta-vista-high-school/team/631970/girls-varsity-volleyball",
+      "hudlOrganizationId": "12909",
+      "hudlTeamId": "631970",
+      "hudlOrganization": "Monta Vista High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "palo-alto",
+      "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/4744/palo-alto-high-school/team/546632/girls-varsity-volleyball",
+      "hudlOrganizationId": "4744",
+      "hudlTeamId": "546632",
+      "hudlOrganization": "Palo Alto High School",
+      "hudlTeam": "Girls Volleyball - Varsity",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "fremont",
+      "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/19028/fremont-high-school/team/921253/girls-varsity-volleyball",
+      "hudlOrganizationId": "19028",
+      "hudlTeamId": "921253",
+      "hudlOrganization": "Fremont High School",
+      "hudlTeam": "Varsity Girls Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "gunn",
+      "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/12437/gunn-high-school/team/231806/girls-varsity-volleyball",
+      "hudlOrganizationId": "12437",
+      "hudlTeamId": "231806",
+      "hudlOrganization": "Gunn High School",
+      "hudlTeam": "Girls' Varsity Volleyball - 2026",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "lynbrook",
+      "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/15481/lynbrook-high-school/team/629867/girls-varsity-volleyball",
+      "hudlOrganizationId": "15481",
+      "hudlTeamId": "629867",
+      "hudlOrganization": "Lynbrook High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "note": "Hudl files the school under Sunnyvale.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "macdonald",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/171532/kathleen-macdonald-h-high-school/team/892835/girls-varsity-volleyball",
+      "hudlOrganizationId": "171532",
+      "hudlTeamId": "892835",
+      "hudlOrganization": "Kathleen MacDonald High School",
+      "hudlTeam": "Womens Varsity Volleyball",
+      "note": "Hudl names the school “Kathleen MacDonald High School”.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mountain-view",
+      "url": "https://fan.hudl.com/usa/ca/mountain-view/organization/30013/mountain-view-high-school/team/286337/girls-varsity-volleyball",
+      "hudlOrganizationId": "30013",
+      "hudlTeamId": "286337",
+      "hudlOrganization": "Mountain View High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "santa-clara",
+      "url": "https://fan.hudl.com/usa/ca/santa-clara/organization/14183/santa-clara-high-school/team/374819/girls-varsity-volleyball",
+      "hudlOrganizationId": "14183",
+      "hudlTeamId": "374819",
+      "hudlOrganization": "Santa Clara High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "saratoga",
+      "url": "https://fan.hudl.com/usa/ca/saratoga/organization/6349/saratoga-high-school/team/777228/girls-varsity-volleyball",
+      "hudlOrganizationId": "6349",
+      "hudlTeamId": "777228",
+      "hudlOrganization": "Saratoga High School",
+      "hudlTeam": "Womens Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "wilcox",
+      "url": "https://fan.hudl.com/usa/ca/santa-clara/organization/13581/wilcox-high-school/team/350607/girls-varsity-volleyball",
+      "hudlOrganizationId": "13581",
+      "hudlTeamId": "350607",
+      "hudlOrganization": "Wilcox High School",
+      "hudlTeam": "Girls' Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "evergreen-valley",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/17430/evergreen-valley-high-school/team/896612/girls-varsity-volleyball",
+      "hudlOrganizationId": "17430",
+      "hudlTeamId": "896612",
+      "hudlOrganization": "Evergreen Valley High School",
+      "hudlTeam": "Womens Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "leigh",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/19582/leigh-high-school/team/546863/girls-varsity-volleyball",
+      "hudlOrganizationId": "19582",
+      "hudlTeamId": "546863",
+      "hudlOrganization": "Leigh High School",
+      "hudlTeam": "Womens Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "leland",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/11739/leland-high-school/team/693000/girls-varsity-volleyball",
+      "hudlOrganizationId": "11739",
+      "hudlTeamId": "693000",
+      "hudlOrganization": "Leland High School",
+      "hudlTeam": "Leland Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pioneer",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/15857/pioneer-high-school/team/284567/girls-varsity-volleyball",
+      "hudlOrganizationId": "15857",
+      "hudlTeamId": "284567",
+      "hudlOrganization": "Pioneer High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "westmont",
+      "url": "https://fan.hudl.com/usa/ca/campbell/organization/12764/westmont-high-school/team/691293/girls-varsity-volleyball",
+      "hudlOrganizationId": "12764",
+      "hudlTeamId": "691293",
+      "hudlOrganization": "Westmont High School",
+      "hudlTeam": "Womens Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "christopher",
+      "url": "https://fan.hudl.com/usa/ca/gilroy/organization/11942/christopher-high-school/team/841514/girls-varsity-volleyball",
+      "hudlOrganizationId": "11942",
+      "hudlTeamId": "841514",
+      "hudlOrganization": "Christopher High School",
+      "hudlTeam": "Womens Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "gilroy",
+      "url": "https://fan.hudl.com/usa/ca/gilroy/organization/6179/gilroy-high-school/team/820247/girls-varsity-volleyball",
+      "hudlOrganizationId": "6179",
+      "hudlTeamId": "820247",
+      "hudlOrganization": "Gilroy High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "piedmont-hills",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/11934/piedmont-hills-high-school/team/926503/girls-varsity-volleyball",
+      "hudlOrganizationId": "11934",
+      "hudlTeamId": "926503",
+      "hudlOrganization": "Piedmont Hills High School",
+      "hudlTeam": "Women's Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "silver-creek",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/20690/silver-creek-high-school/team/844246/girls-varsity-volleyball",
+      "hudlOrganizationId": "20690",
+      "hudlTeamId": "844246",
+      "hudlOrganization": "Silver Creek High School",
+      "hudlTeam": "Girls Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sobrato",
+      "url": "https://fan.hudl.com/usa/ca/morgan-hill/organization/13781/sobrato-high-school/team/684611/girls-varsity-volleyball",
+      "hudlOrganizationId": "13781",
+      "hudlTeamId": "684611",
+      "hudlOrganization": "Ann Sobrato High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "live-oak",
+      "url": "https://fan.hudl.com/usa/ca/morgan-hill/organization/18667/live-oak-high-school/team/608542/girls-varsity-volleyball",
+      "hudlOrganizationId": "18667",
+      "hudlTeamId": "608542",
+      "hudlOrganization": "Live Oak High School",
+      "hudlTeam": "Womens Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "willow-glen",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/25366/willow-glen-high-school/team/963682/girls-varsity-volleyball",
+      "hudlOrganizationId": "25366",
+      "hudlTeamId": "963682",
+      "hudlOrganization": "Willow Glen High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "andrew-hill",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/64698/andrew-hillsch-high-school/team/895476/girls-varsity-volleyball",
+      "hudlOrganizationId": "64698",
+      "hudlTeamId": "895476",
+      "hudlOrganization": "Andrew Hill High School",
+      "hudlTeam": "Womens Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "independence",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/37306/independence-high-school/team/896600/girls-varsity-volleyball",
+      "hudlOrganizationId": "37306",
+      "hudlTeamId": "896600",
+      "hudlOrganization": "Independence High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mt-pleasant",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/53050/mt-pleasantsc-high-school/team/896429/girls-varsity-volleyball",
+      "hudlOrganizationId": "53050",
+      "hudlTeamId": "896429",
+      "hudlOrganization": "Mt. Pleasant High School",
+      "hudlTeam": "Womens Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "oak-grove",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/13575/oak-grove-high-school/team/896584/girls-varsity-volleyball",
+      "hudlOrganizationId": "13575",
+      "hudlTeamId": "896584",
+      "hudlOrganization": "Oak Grove High School",
+      "hudlTeam": "Womens Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "overfelt",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/15189/overfelt-high-school/team/886009/girls-varsity-volleyball",
+      "hudlOrganizationId": "15189",
+      "hudlTeamId": "886009",
+      "hudlOrganization": "Overfelt High School",
+      "hudlTeam": "Varsity Womens Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "yerba-buena",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/39420/yerba-buena-high-school/team/902058/girls-varsity-volleyball",
+      "hudlOrganizationId": "39420",
+      "hudlTeamId": "902058",
+      "hudlOrganization": "Yerba Buena High School",
+      "hudlTeam": "Womens Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mitty",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/6121/archbishop-mitty-high-school/team/402416/girls-varsity-volleyball",
+      "hudlOrganizationId": "6121",
+      "hudlTeamId": "402416",
+      "hudlOrganization": "Archbishop Mitty High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "riordan",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/5919/archbishop-riordan-high-school/team/543763/girls-varsity-volleyball",
+      "hudlOrganizationId": "5919",
+      "hudlTeamId": "543763",
+      "hudlOrganization": "Archbishop Riordan High School",
+      "hudlTeam": "Girls' Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sacred-heart-cathedral",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/6604/shc-high-school/team/546404/girls-varsity-volleyball",
+      "hudlOrganizationId": "6604",
+      "hudlTeamId": "546404",
+      "hudlOrganization": "Sacred Heart Cathedral High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "saint-francis",
+      "url": "https://fan.hudl.com/usa/ca/mountain-view/organization/6279/saint-francis-high-school/team/142487/girls-varsity-volleyball",
+      "hudlOrganizationId": "6279",
+      "hudlTeamId": "142487",
+      "hudlOrganization": "Saint Francis High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "st-ignatius",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/5969/st-ignatius-prep/team/395844/girls-varsity-volleyball",
+      "hudlOrganizationId": "5969",
+      "hudlTeamId": "395844",
+      "hudlOrganization": "St. Ignatius College Prep",
+      "hudlTeam": "Women's Volleyball Varsity",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "valley-christian",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/23454/valley-christian-high-school/team/49714/girls-varsity-volleyball",
+      "hudlOrganizationId": "23454",
+      "hudlTeamId": "49714",
+      "hudlOrganization": "Valley Christian High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "harker",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/23812/the-harker-school-high-school/team/397034/girls-varsity-volleyball",
+      "hudlOrganizationId": "23812",
+      "hudlTeamId": "397034",
+      "hudlOrganization": "The Harker School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "kings-academy",
+      "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/355778/girls-varsity-volleyball",
+      "hudlOrganizationId": "6022",
+      "hudlTeamId": "355778",
+      "hudlOrganization": "The King's Academy High School",
+      "hudlTeam": "Girls' Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "menlo",
+      "url": "https://fan.hudl.com/usa/ca/atherton/organization/11516/menlo-school-high-school/team/432551/girls-varsity-volleyball",
+      "hudlOrganizationId": "11516",
+      "hudlTeamId": "432551",
+      "hudlOrganization": "Menlo School",
+      "hudlTeam": "Menlo Varsity '26",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mercy-burlingame",
+      "url": "https://fan.hudl.com/usa/ca/burlingame/organization/164137/mercy-high-school/team/689716/girls-varsity-volleyball",
+      "hudlOrganizationId": "164137",
+      "hudlTeamId": "689716",
+      "hudlOrganization": "Mercy High School",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "note": "Hudl names the school “Mercy High School”, Burlingame.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "notre-dame-belmont",
+      "url": "https://fan.hudl.com/usa/ca/belmont/organization/66863/notre-damescho-high-school/team/831530/girls-varsity-volleyball",
+      "hudlOrganizationId": "66863",
+      "hudlTeamId": "831530",
+      "hudlOrganization": "Notre Dame High School",
+      "hudlTeam": "Varsity Volleyball",
+      "note": "Hudl names the school “Notre Dame High School”, Belmont.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sacred-heart-prep",
+      "url": "https://fan.hudl.com/usa/ca/atherton/organization/8231/sacred-heart-prep/team/276770/girls-varsity-volleyball",
+      "hudlOrganizationId": "8231",
+      "hudlTeamId": "276770",
+      "hudlOrganization": "Sacred Heart Prep",
+      "hudlTeam": "Girls Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "castilleja",
+      "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645215/girls-varsity-volleyball",
+      "hudlOrganizationId": "116165",
+      "hudlTeamId": "645215",
+      "hudlOrganization": "Castilleja School",
+      "hudlTeam": "Womens Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "crystal-springs",
+      "url": "https://fan.hudl.com/usa/ca/hillsborough/organization/18015/crystal-springs-upla-high-school/team/352531/girls-varsity-volleyball",
+      "hudlOrganizationId": "18015",
+      "hudlTeamId": "352531",
+      "hudlOrganization": "Crystal Springs Uplands School",
+      "hudlTeam": "Girls' Varsity Volleyball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pinewood",
+      "url": "https://fan.hudl.com/usa/ca/los-altos/organization/82919/pinewood-high-school/team/959624/girls-varsity-volleyball",
+      "hudlOrganizationId": "82919",
+      "hudlTeamId": "959624",
+      "hudlOrganization": "Pinewood High School",
+      "hudlTeam": "Girls' Varsity Volleyball",
+      "note": "Hudl files the school under Los Altos.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "priory",
+      "url": "https://fan.hudl.com/usa/ca/portola-valley/organization/126862/woodside-priory-scho-high-school/team/900558/girls-varsity-volleyball",
+      "hudlOrganizationId": "126862",
+      "hudlTeamId": "900558",
+      "hudlOrganization": "Woodside Priory School",
+      "hudlTeam": "Varsity Volleyball",
+      "note": "Hudl names the school “Woodside Priory School”.",
+      "checkedOn": "2026-11-29"
+    }
+  ],
+  "unmatched": [
+    {
+      "slug": "cupertino",
+      "why": "On Hudl (Cupertino High School, organization 21091), but with no varsity girls volleyball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "homestead",
+      "why": "On Hudl (Homestead High School, organization 12659), but with no varsity girls volleyball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "milpitas",
+      "why": "On Hudl (Milpitas High School, organization 16031), but with no varsity girls volleyball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "branham",
+      "why": "On Hudl (Branham High School, organization 12443), but with no varsity girls volleyball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "santa-teresa",
+      "why": "On Hudl (Santa Teresa High School, organization 13086), but with no varsity girls volleyball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "del-mar",
+      "why": "On Hudl (Del Mar High School, organization 40160), but with no varsity girls volleyball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "gunderson",
+      "why": "On Hudl (Gunderson High School, organization 31089), but with no varsity girls volleyball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "lincoln",
+      "why": "On Hudl (Lincoln High School, organization 16680), but with no varsity girls volleyball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "prospect",
+      "why": "On Hudl (Prospect High School, organization 19052), but with no varsity girls volleyball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "james-lick",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "san-jose",
+      "why": "On Hudl (San Jose High School, organization 41346), but with no varsity girls volleyball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "presentation",
+      "why": "On Hudl (Presentation High School, organization 129910), but with no varsity girls volleyball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "eastside",
+      "why": "On Hudl (Eastside College Prep, organization 84684), but with no varsity girls volleyball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "notre-dame-san-jose",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    }
+  ]
+}

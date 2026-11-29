@@ -1,0 +1,1023 @@
+{
+  "builtBy": "Hand-run research, 2026-11-29: a script over Hudl's public GraphQL endpoint for every registry team's school, then each linked page opened in a headless browser; see notes and docs/DATA-SOURCES.md §1.12a.",
+  "capturedAt": "2026-11-29",
+  "notes": [
+    "One record per registry team whose school has a varsity boys basketball team on Hudl's fan site (fan.hudl.com) that has been used for the 2025 season or since; `url` is that team's page as Hudl's own `teamHeader.teamProfileUrl` gives it. The team page's Elsewhere row links it (\"Hudl\").",
+    "Schools were found with Hudl's public GraphQL endpoint (hudl.com/api/public/graphql/query; queries fanSearch, school{teamHeaders} and teamHeader, taken from the fan.hudl.com bundle), one request about every half second: the school by its name, \"<name> High School\" and \"<name> School\", kept where Hudl's name and city are the registry's, else chosen by hand (`note` says how where it is not plain). Its teams were then filtered to the sport, gender and level: Hudl's `teamLevel` VARSITY, not hidden, not a test team, not a JV, freshman or other squad by its name. Where a school has two such teams, the one in use (with a current roster; of two empty ones, the newer) is linked.",
+    "A Hudl team whose page has not been used since before 2025 (its current season is 2024 or earlier) is not linked: a page with no schedule, livestream or roster since then is no help to a reader. It is listed in `unmatched` with the year.",
+    "Every linked page was opened in a browser on 2026-11-29 and showed the team. The page is a link, not a source: nothing on the site is read from it, and its roster can be last season's carried over (Hudl copies a team's roster into the next season).",
+    "`unmatched` lists every other team, with the reason: the school is not on Hudl's fan search under its name, it has no such team there, or the team's page is unused since before 2025. Not finding a school is not a claim that it is not on Hudl."
+  ],
+  "teams": [
+    {
+      "slug": "gunn",
+      "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/12437/gunn-high-school/team/231804/boys-varsity-basketball",
+      "hudlOrganizationId": "12437",
+      "hudlTeamId": "231804",
+      "hudlOrganization": "Gunn High School",
+      "hudlTeam": "Varsity Boys Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "los-gatos",
+      "url": "https://fan.hudl.com/usa/ca/los-gatos/organization/28837/los-gatos-high-school/team/80118/boys-varsity-basketball",
+      "hudlOrganizationId": "28837",
+      "hudlTeamId": "80118",
+      "hudlOrganization": "Los Gatos High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "lynbrook",
+      "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/15481/lynbrook-high-school/team/84983/boys-varsity-basketball",
+      "hudlOrganizationId": "15481",
+      "hudlTeamId": "84983",
+      "hudlOrganization": "Lynbrook High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "note": "Hudl files the school under Sunnyvale.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "milpitas",
+      "url": "https://fan.hudl.com/usa/ca/milpitas/organization/16031/milpitas-high-school/team/203155/boys-varsity-basketball",
+      "hudlOrganizationId": "16031",
+      "hudlTeamId": "203155",
+      "hudlOrganization": "Milpitas High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mountain-view",
+      "url": "https://fan.hudl.com/usa/ca/mountain-view/organization/30013/mountain-view-high-school/team/180914/boys-varsity-basketball",
+      "hudlOrganizationId": "30013",
+      "hudlTeamId": "180914",
+      "hudlOrganization": "Mountain View High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "palo-alto",
+      "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/4744/palo-alto-high-school/team/47414/boys-varsity-basketball",
+      "hudlOrganizationId": "4744",
+      "hudlTeamId": "47414",
+      "hudlOrganization": "Palo Alto High School",
+      "hudlTeam": "Boy's Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "fremont",
+      "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/19028/fremont-high-school/team/863611/boys-varsity-basketball",
+      "hudlOrganizationId": "19028",
+      "hudlTeamId": "863611",
+      "hudlOrganization": "Fremont High School",
+      "hudlTeam": "Varsity Boys Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "los-altos",
+      "url": "https://fan.hudl.com/usa/ca/los-altos/organization/13258/los-altos-high-school/team/153467/boys-varsity-basketball",
+      "hudlOrganizationId": "13258",
+      "hudlTeamId": "153467",
+      "hudlOrganization": "Los Altos High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "macdonald",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/171532/kathleen-macdonald-h-high-school/team/694316/boys-varsity-basketball",
+      "hudlOrganizationId": "171532",
+      "hudlTeamId": "694316",
+      "hudlOrganization": "Kathleen MacDonald High School",
+      "hudlTeam": "Mens Varsity Basketball",
+      "note": "Hudl names the school “Kathleen MacDonald High School”.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "santa-clara",
+      "url": "https://fan.hudl.com/usa/ca/santa-clara/organization/14183/santa-clara-high-school/team/374811/boys-varsity-basketball",
+      "hudlOrganizationId": "14183",
+      "hudlTeamId": "374811",
+      "hudlOrganization": "Santa Clara High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "saratoga",
+      "url": "https://fan.hudl.com/usa/ca/saratoga/organization/6349/saratoga-high-school/team/278136/boys-varsity-basketball",
+      "hudlOrganizationId": "6349",
+      "hudlTeamId": "278136",
+      "hudlOrganization": "Saratoga High School",
+      "hudlTeam": "Saratoga Varsity Boys Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "wilcox",
+      "url": "https://fan.hudl.com/usa/ca/santa-clara/organization/13581/wilcox-high-school/team/529554/boys-varsity-basketball",
+      "hudlOrganizationId": "13581",
+      "hudlTeamId": "529554",
+      "hudlOrganization": "Wilcox High School",
+      "hudlTeam": "Wilcox Chargers Boys Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "christopher",
+      "url": "https://fan.hudl.com/usa/ca/gilroy/organization/11942/christopher-high-school/team/284199/boys-varsity-basketball",
+      "hudlOrganizationId": "11942",
+      "hudlTeamId": "284199",
+      "hudlOrganization": "Christopher High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "evergreen-valley",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/17430/evergreen-valley-high-school/team/896607/boys-varsity-basketball",
+      "hudlOrganizationId": "17430",
+      "hudlTeamId": "896607",
+      "hudlOrganization": "Evergreen Valley High School",
+      "hudlTeam": "Mens Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "leigh",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/19582/leigh-high-school/team/104956/boys-varsity-basketball",
+      "hudlOrganizationId": "19582",
+      "hudlTeamId": "104956",
+      "hudlOrganization": "Leigh High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pioneer",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/15857/pioneer-high-school/team/145361/boys-varsity-basketball",
+      "hudlOrganizationId": "15857",
+      "hudlTeamId": "145361",
+      "hudlOrganization": "Pioneer High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "westmont",
+      "url": "https://fan.hudl.com/usa/ca/campbell/organization/12764/westmont-high-school/team/255557/boys-varsity-basketball",
+      "hudlOrganizationId": "12764",
+      "hudlTeamId": "255557",
+      "hudlOrganization": "Westmont High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "willow-glen",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/25366/willow-glen-high-school/team/291944/boys-varsity-basketball",
+      "hudlOrganizationId": "25366",
+      "hudlTeamId": "291944",
+      "hudlOrganization": "Willow Glen High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "branham",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/12443/branham-high-school/team/140294/boys-varsity-basketball",
+      "hudlOrganizationId": "12443",
+      "hudlTeamId": "140294",
+      "hudlOrganization": "Branham High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "independence",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/37306/independence-high-school/team/161143/boys-varsity-basketball",
+      "hudlOrganizationId": "37306",
+      "hudlTeamId": "161143",
+      "hudlOrganization": "Independence High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "leland",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/11739/leland-high-school/team/364385/boys-varsity-basketball",
+      "hudlOrganizationId": "11739",
+      "hudlTeamId": "364385",
+      "hudlOrganization": "Leland High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "live-oak",
+      "url": "https://fan.hudl.com/usa/ca/morgan-hill/organization/18667/live-oak-high-school/team/368475/boys-varsity-basketball",
+      "hudlOrganizationId": "18667",
+      "hudlTeamId": "368475",
+      "hudlOrganization": "Live Oak High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "silver-creek",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/20690/silver-creek-high-school/team/844254/boys-varsity-basketball",
+      "hudlOrganizationId": "20690",
+      "hudlTeamId": "844254",
+      "hudlOrganization": "Silver Creek High School",
+      "hudlTeam": "Boys Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sobrato",
+      "url": "https://fan.hudl.com/usa/ca/morgan-hill/organization/13781/sobrato-high-school/team/372519/boys-varsity-basketball",
+      "hudlOrganizationId": "13781",
+      "hudlTeamId": "372519",
+      "hudlOrganization": "Ann Sobrato High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "lincoln",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/16680/lincoln-high-school/team/764013/boys-varsity-basketball",
+      "hudlOrganizationId": "16680",
+      "hudlTeamId": "764013",
+      "hudlOrganization": "Lincoln High School",
+      "hudlTeam": "Boys Basketball",
+      "note": "Abraham Lincoln High School, San Jose (Hudl: “Lincoln High School”, San Jose).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "oak-grove",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/13575/oak-grove-high-school/team/896579/boys-varsity-basketball",
+      "hudlOrganizationId": "13575",
+      "hudlTeamId": "896579",
+      "hudlOrganization": "Oak Grove High School",
+      "hudlTeam": "Mens Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "overfelt",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/15189/overfelt-high-school/team/886003/boys-varsity-basketball",
+      "hudlOrganizationId": "15189",
+      "hudlTeamId": "886003",
+      "hudlOrganization": "Overfelt High School",
+      "hudlTeam": "Varsity Mens Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "piedmont-hills",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/11934/piedmont-hills-high-school/team/926501/boys-varsity-basketball",
+      "hudlOrganizationId": "11934",
+      "hudlTeamId": "926501",
+      "hudlOrganization": "Piedmont Hills High School",
+      "hudlTeam": "Men's Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "andrew-hill",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/64698/andrew-hillsch-high-school/team/895486/boys-varsity-basketball",
+      "hudlOrganizationId": "64698",
+      "hudlTeamId": "895486",
+      "hudlOrganization": "Andrew Hill High School",
+      "hudlTeam": "Mens Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mt-pleasant",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/53050/mt-pleasantsc-high-school/team/896423/boys-varsity-basketball",
+      "hudlOrganizationId": "53050",
+      "hudlTeamId": "896423",
+      "hudlOrganization": "Mt. Pleasant High School",
+      "hudlTeam": "Mens Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "yerba-buena",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/39420/yerba-buena-high-school/team/902053/boys-varsity-basketball",
+      "hudlOrganizationId": "39420",
+      "hudlTeamId": "902053",
+      "hudlOrganization": "Yerba Buena High School",
+      "hudlTeam": "Mens Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mitty",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/6121/archbishop-mitty-high-school/team/351394/boys-varsity-basketball",
+      "hudlOrganizationId": "6121",
+      "hudlTeamId": "351394",
+      "hudlOrganization": "Archbishop Mitty High School",
+      "hudlTeam": "Varsity Boys Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "riordan",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/5919/archbishop-riordan-high-school/team/154843/boys-varsity-basketball",
+      "hudlOrganizationId": "5919",
+      "hudlTeamId": "154843",
+      "hudlOrganization": "Archbishop Riordan High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "bellarmine",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/15081/bellarmine-high-school/team/279183/boys-varsity-basketball",
+      "hudlOrganizationId": "15081",
+      "hudlTeamId": "279183",
+      "hudlOrganization": "Bellarmine College Prep",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "serra",
+      "url": "https://fan.hudl.com/usa/ca/san-mateo/organization/9195/junipero-serra-high-school/team/67649/boys-varsity-basketball",
+      "hudlOrganizationId": "9195",
+      "hudlTeamId": "67649",
+      "hudlOrganization": "Junipero Serra High School",
+      "hudlTeam": "Padres Basketball Varsity",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sacred-heart-cathedral",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/6604/shc-high-school/team/126668/boys-varsity-basketball",
+      "hudlOrganizationId": "6604",
+      "hudlTeamId": "126668",
+      "hudlOrganization": "Sacred Heart Cathedral High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "saint-francis",
+      "url": "https://fan.hudl.com/usa/ca/mountain-view/organization/6279/saint-francis-high-school/team/26055/boys-varsity-basketball",
+      "hudlOrganizationId": "6279",
+      "hudlTeamId": "26055",
+      "hudlOrganization": "Saint Francis High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "st-ignatius",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/5969/st-ignatius-prep/team/40394/boys-varsity-basketball",
+      "hudlOrganizationId": "5969",
+      "hudlTeamId": "40394",
+      "hudlOrganization": "St. Ignatius College Prep",
+      "hudlTeam": "Men's Basketball Varsity",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "valley-christian",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/23454/valley-christian-high-school/team/49712/boys-varsity-basketball",
+      "hudlOrganizationId": "23454",
+      "hudlTeamId": "49712",
+      "hudlOrganization": "Valley Christian High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "crystal-springs",
+      "url": "https://fan.hudl.com/usa/ca/hillsborough/organization/18015/crystal-springs-upla-high-school/team/130734/boys-varsity-basketball",
+      "hudlOrganizationId": "18015",
+      "hudlTeamId": "130734",
+      "hudlOrganization": "Crystal Springs Uplands School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "eastside",
+      "url": "https://fan.hudl.com/usa/ca/east-palo-alto/organization/84684/eastside-college-pre-high-school/team/290997/boys-varsity-basketball",
+      "hudlOrganizationId": "84684",
+      "hudlTeamId": "290997",
+      "hudlOrganization": "Eastside College Prep",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "harker",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/23812/the-harker-school-high-school/team/397031/boys-varsity-basketball",
+      "hudlOrganizationId": "23812",
+      "hudlTeamId": "397031",
+      "hudlOrganization": "The Harker School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "kings-academy",
+      "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/131221/boys-varsity-basketball",
+      "hudlOrganizationId": "6022",
+      "hudlTeamId": "131221",
+      "hudlOrganization": "The King's Academy High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "menlo",
+      "url": "https://fan.hudl.com/usa/ca/atherton/organization/11516/menlo-school-high-school/team/450817/boys-varsity-basketball",
+      "hudlOrganizationId": "11516",
+      "hudlTeamId": "450817",
+      "hudlOrganization": "Menlo School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pinewood",
+      "url": "https://fan.hudl.com/usa/ca/los-altos/organization/82919/pinewood-high-school/team/423643/boys-varsity-basketball",
+      "hudlOrganizationId": "82919",
+      "hudlTeamId": "423643",
+      "hudlOrganization": "Pinewood High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "note": "Hudl files the school under Los Altos.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "priory",
+      "url": "https://fan.hudl.com/usa/ca/portola-valley/organization/126862/woodside-priory-scho-high-school/team/437590/boys-varsity-basketball",
+      "hudlOrganizationId": "126862",
+      "hudlTeamId": "437590",
+      "hudlOrganization": "Woodside Priory School",
+      "hudlTeam": "Priory Varsity Basketball",
+      "note": "Hudl names the school “Woodside Priory School”.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sacred-heart-prep",
+      "url": "https://fan.hudl.com/usa/ca/atherton/organization/8231/sacred-heart-prep/team/276764/boys-varsity-basketball",
+      "hudlOrganizationId": "8231",
+      "hudlTeamId": "276764",
+      "hudlOrganization": "Sacred Heart Prep",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "aragon",
+      "url": "https://fan.hudl.com/usa/ca/san-mateo/organization/5330/aragon-high-school/team/136773/boys-varsity-basketball",
+      "hudlOrganizationId": "5330",
+      "hudlTeamId": "136773",
+      "hudlOrganization": "Aragon High School",
+      "hudlTeam": "Boys' Varsity Basketball - New",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "burlingame",
+      "url": "https://fan.hudl.com/usa/ca/burlingame/organization/4185/burlingame-high-school/team/212867/boys-varsity-basketball",
+      "hudlOrganizationId": "4185",
+      "hudlTeamId": "212867",
+      "hudlOrganization": "Burlingame High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "carlmont",
+      "url": "https://fan.hudl.com/usa/ca/belmont/organization/2515/carlmont-high-school/team/156800/boys-varsity-basketball",
+      "hudlOrganizationId": "2515",
+      "hudlTeamId": "156800",
+      "hudlOrganization": "Carlmont High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "half-moon-bay",
+      "url": "https://fan.hudl.com/usa/ca/half-moon-bay/organization/6730/half-moon-bay-high-school/team/423047/boys-varsity-basketball",
+      "hudlOrganizationId": "6730",
+      "hudlTeamId": "423047",
+      "hudlOrganization": "Half Moon Bay High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "hillsdale",
+      "url": "https://fan.hudl.com/usa/ca/san-mateo/organization/447/hillsdale-high-school/team/7848/boys-varsity-basketball",
+      "hudlOrganizationId": "447",
+      "hudlTeamId": "7848",
+      "hudlOrganization": "Hillsdale High School",
+      "hudlTeam": "Men's Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "menlo-atherton",
+      "url": "https://fan.hudl.com/usa/ca/atherton/organization/5052/menlo-atherton-high-school/team/254565/boys-varsity-basketball",
+      "hudlOrganizationId": "5052",
+      "hudlTeamId": "254565",
+      "hudlOrganization": "Menlo-Atherton High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sequoia",
+      "url": "https://fan.hudl.com/usa/ca/redwood-city/organization/9259/sequoia-high-school/team/295121/boys-varsity-basketball",
+      "hudlOrganizationId": "9259",
+      "hudlTeamId": "295121",
+      "hudlOrganization": "Sequoia High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "woodside",
+      "url": "https://fan.hudl.com/usa/ca/woodside/organization/9511/woodside-high-school/team/219846/boys-varsity-basketball",
+      "hudlOrganizationId": "9511",
+      "hudlTeamId": "219846",
+      "hudlOrganization": "Woodside High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mills",
+      "url": "https://fan.hudl.com/usa/ca/millbrae/organization/13232/mills-high-school/team/631025/boys-varsity-basketball",
+      "hudlOrganizationId": "13232",
+      "hudlTeamId": "631025",
+      "hudlOrganization": "Mills High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "san-mateo",
+      "url": "https://fan.hudl.com/usa/ca/san-mateo/organization/1080/san-mateo-high-school/team/26411/boys-varsity-basketball",
+      "hudlOrganizationId": "1080",
+      "hudlTeamId": "26411",
+      "hudlOrganization": "San Mateo High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "south-san-francisco",
+      "url": "https://fan.hudl.com/usa/ca/south-san-francisco/organization/15440/south-san-francisco-high-school/team/789446/boys-varsity-basketball",
+      "hudlOrganizationId": "15440",
+      "hudlTeamId": "789446",
+      "hudlOrganization": "South San Francisco High School",
+      "hudlTeam": "Men's Varsity Basketball Team",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "terra-nova",
+      "url": "https://fan.hudl.com/usa/ca/pacifica/organization/28437/terra-nova-high-school/team/906554/boys-varsity-basketball",
+      "hudlOrganizationId": "28437",
+      "hudlTeamId": "906554",
+      "hudlOrganization": "Terra Nova High School",
+      "hudlTeam": "Mens Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "aptos",
+      "url": "https://fan.hudl.com/usa/ca/aptos/organization/5853/aptos-high-school/team/176380/boys-varsity-basketball",
+      "hudlOrganizationId": "5853",
+      "hudlTeamId": "176380",
+      "hudlOrganization": "Aptos High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "harbor",
+      "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/881077/boys-varsity-basketball",
+      "hudlOrganizationId": "19306",
+      "hudlTeamId": "881077",
+      "hudlOrganization": "Harbor High School",
+      "hudlTeam": "Mens Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "san-lorenzo-valley",
+      "url": "https://fan.hudl.com/usa/ca/felton/organization/18678/san-lorenzo-valley-high-school/team/645836/boys-varsity-basketball",
+      "hudlOrganizationId": "18678",
+      "hudlTeamId": "645836",
+      "hudlOrganization": "San Lorenzo Valley High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "santa-cruz",
+      "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/252807/boys-varsity-basketball",
+      "hudlOrganizationId": "52097",
+      "hudlTeamId": "252807",
+      "hudlOrganization": "Santa Cruz High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "scotts-valley",
+      "url": "https://fan.hudl.com/usa/ca/scotts-valley/organization/26150/scotts-valley-high-school/team/186099/boys-varsity-basketball",
+      "hudlOrganizationId": "26150",
+      "hudlTeamId": "186099",
+      "hudlOrganization": "Scotts Valley High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "soquel",
+      "url": "https://fan.hudl.com/usa/ca/soquel/organization/15199/soquel-high-school/team/135316/boys-varsity-basketball",
+      "hudlOrganizationId": "15199",
+      "hudlTeamId": "135316",
+      "hudlOrganization": "Soquel High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "carmel",
+      "url": "https://fan.hudl.com/usa/ca/carmel-by-the-sea/organization/14479/carmel-high-school/team/235037/boys-varsity-basketball",
+      "hudlOrganizationId": "14479",
+      "hudlTeamId": "235037",
+      "hudlOrganization": "Carmel High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "note": "Hudl files the school under Carmel-by-the-Sea.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "hollister",
+      "url": "https://fan.hudl.com/usa/ca/hollister/organization/11310/san-benito-high-school/team/582527/boys-varsity-basketball",
+      "hudlOrganizationId": "11310",
+      "hudlTeamId": "582527",
+      "hudlOrganization": "Hollister High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "monterey",
+      "url": "https://fan.hudl.com/usa/ca/monterey/organization/20519/monterey-high-school/team/282282/boys-varsity-basketball",
+      "hudlOrganizationId": "20519",
+      "hudlTeamId": "282282",
+      "hudlOrganization": "Monterey High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pacific-grove",
+      "url": "https://fan.hudl.com/usa/ca/pacific-grove/organization/12926/pacific-grove-high-school/team/82303/boys-varsity-basketball",
+      "hudlOrganizationId": "12926",
+      "hudlTeamId": "82303",
+      "hudlOrganization": "Pacific Grove High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "palma",
+      "url": "https://fan.hudl.com/usa/ca/salinas/organization/3018/palma-high-school/team/9867/boys-varsity-basketball",
+      "hudlOrganizationId": "3018",
+      "hudlTeamId": "9867",
+      "hudlOrganization": "Palma High School",
+      "hudlTeam": "Palma Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "salinas",
+      "url": "https://fan.hudl.com/usa/ca/salinas/organization/10398/salinas-high-school/team/225905/boys-varsity-basketball",
+      "hudlOrganizationId": "10398",
+      "hudlTeamId": "225905",
+      "hudlOrganization": "Salinas High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "alisal",
+      "url": "https://fan.hudl.com/usa/ca/salinas/organization/12583/alisal-high-school/team/287373/boys-varsity-basketball",
+      "hudlOrganizationId": "12583",
+      "hudlTeamId": "287373",
+      "hudlOrganization": "Alisal High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "monte-vista-christian",
+      "url": "https://fan.hudl.com/usa/ca/watsonville/organization/11717/monte-vista-high-school/team/285136/boys-varsity-basketball",
+      "hudlOrganizationId": "11717",
+      "hudlTeamId": "285136",
+      "hudlOrganization": "Monte Vista Christian High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "north-salinas",
+      "url": "https://fan.hudl.com/usa/ca/salinas/organization/3780/north-salinas-high-school/team/145621/boys-varsity-basketball",
+      "hudlOrganizationId": "3780",
+      "hudlTeamId": "145621",
+      "hudlOrganization": "North Salinas High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "soledad",
+      "url": "https://fan.hudl.com/usa/ca/soledad/organization/19921/soledad-high-school/team/624047/boys-varsity-basketball",
+      "hudlOrganizationId": "19921",
+      "hudlTeamId": "624047",
+      "hudlOrganization": "Soledad High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "st-francis-watsonville",
+      "url": "https://fan.hudl.com/usa/ca/watsonville/organization/19048/st-francis-high-school/team/235909/boys-varsity-basketball",
+      "hudlOrganizationId": "19048",
+      "hudlTeamId": "235909",
+      "hudlOrganization": "St. Francis High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "watsonville",
+      "url": "https://fan.hudl.com/usa/ca/watsonville/organization/9088/watsonville-high-school/team/275753/boys-varsity-basketball",
+      "hudlOrganizationId": "9088",
+      "hudlTeamId": "275753",
+      "hudlOrganization": "Watsonville High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "greenfield",
+      "url": "https://fan.hudl.com/usa/ca/greenfield/organization/12928/greenfield-high-school/team/371224/boys-varsity-basketball",
+      "hudlOrganizationId": "12928",
+      "hudlTeamId": "371224",
+      "hudlOrganization": "Greenfield High School",
+      "hudlTeam": "Boys Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "king-city",
+      "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/23988/boys-varsity-basketball",
+      "hudlOrganizationId": "10477",
+      "hudlTeamId": "23988",
+      "hudlOrganization": "King City High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "seaside",
+      "url": "https://fan.hudl.com/usa/ca/seaside/organization/10745/seaside-high-school/team/629018/boys-varsity-basketball",
+      "hudlOrganizationId": "10745",
+      "hudlTeamId": "629018",
+      "hudlOrganization": "Seaside High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "stevenson",
+      "url": "https://fan.hudl.com/usa/ca/pebble-beach/organization/7674/stevenson-high-school/team/284830/boys-varsity-basketball",
+      "hudlOrganizationId": "7674",
+      "hudlTeamId": "284830",
+      "hudlOrganization": "Stevenson School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "trinity-christian",
+      "url": "https://fan.hudl.com/usa/ca/monterey/organization/47872/trinity-christian-hi-high-school/team/346211/boys-varsity-basketball",
+      "hudlOrganizationId": "47872",
+      "hudlTeamId": "346211",
+      "hudlOrganization": "Trinity Christian High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "thomas-more",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/87526/thomas-moresch-high-school/team/297050/boys-varsity-basketball",
+      "hudlOrganizationId": "87526",
+      "hudlTeamId": "297050",
+      "hudlOrganization": "Thomas More High School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "stratford",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/167772/stratford-preparator/team/650284/boys-varsity-basketball",
+      "hudlOrganizationId": "167772",
+      "hudlTeamId": "650284",
+      "hudlOrganization": "Stratford Preparatory School",
+      "hudlTeam": "Boys Varsity Basketball",
+      "note": "Hudl names the school “Stratford Preparatory School” and files it under San Jose.",
+      "checkedOn": "2026-11-29"
+    }
+  ],
+  "unmatched": [
+    {
+      "slug": "homestead",
+      "why": "On Hudl (Homestead High School, organization 12659), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "cupertino",
+      "why": "On Hudl (Cupertino High School, organization 21091), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "monta-vista",
+      "why": "On Hudl (Monta Vista High School, organization 12909), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "santa-teresa",
+      "why": "On Hudl (Santa Teresa High School, organization 13086), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "gilroy",
+      "why": "On Hudl (Gilroy High School, organization 6179), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "prospect",
+      "why": "On Hudl (Prospect High School, organization 19052), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "del-mar",
+      "why": "On Hudl (Del Mar High School, organization 40160), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "gunderson",
+      "why": "On Hudl (Gunderson High School, organization 31089), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "james-lick",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "san-jose",
+      "why": "On Hudl (San Jose High School, organization 41346), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "capuchino",
+      "why": "On Hudl (Capuchino High School, organization 14508), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "el-camino-ssf",
+      "why": "On Hudl (El Camino High School, organization 52410), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "jefferson",
+      "why": "On Hudl (Jefferson High School, organization 31267), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "westmoor",
+      "why": "Not found on Hudl: its fan search has no school by this name in Daly City (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "oakwood",
+      "why": "On Hudl (Oakwood High School, organization 79598), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "marina-mariners",
+      "why": "On Hudl (Marina High School, organization 20104), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "rancho-san-juan",
+      "why": "On Hudl (Rancho San Juan High School, organization 127214), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "everett-alvarez",
+      "why": "On Hudl (Alvarez High School, organization 14047), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "gonzales",
+      "why": "On Hudl (Gonzales High School, organization 14681), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "north-monterey-county",
+      "why": "On Hudl (North Monterey County High School, organization 12596), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pajaro-valley",
+      "why": "On Hudl (Pajaro Valley High School, organization 18835), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "anzar",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Juan Bautista (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "monterey-bay-academy",
+      "why": "Not found on Hudl: its fan search has no school by this name in La Selva Beach (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pacific-collegiate",
+      "why": "Not found on Hudl: its fan search has no school by this name in Santa Cruz (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "york",
+      "why": "Not found on Hudl: its fan search has no school by this name in Monterey (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "ceiba",
+      "why": "Not found on Hudl: its fan search has no school by this name in Watsonville (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "chartwell",
+      "why": "Not found on Hudl: its fan search has no school by this name in Seaside (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "kirby",
+      "why": "Not found on Hudl: its fan search has no school by this name in Santa Cruz (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "design-tech",
+      "why": "On Hudl (Design Tech High School, organization 183279), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "oceana",
+      "why": "On Hudl (Oceana High School, organization 129858), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "summit-shasta",
+      "why": "Not found on Hudl: its fan search has no school by this name in Daly City (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "basis-silicon-valley",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "university-prep",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "cristo-rey-san-jose",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "kipp-san-jose",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "nueva",
+      "why": "On Hudl (The Nueva School, organization 132066), but with no varsity boys basketball team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mountain-view-academy",
+      "why": "Not found on Hudl: its fan search has no school by this name in Mountain View (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "north-valley-baptist",
+      "why": "Not found on Hudl: its fan search has no school by this name in Santa Clara (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "kehillah",
+      "why": "Not found on Hudl: its fan search has no school by this name in Palo Alto (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "kipp-esperanza",
+      "why": "Not found on Hudl: its fan search has no school by this name in Palo Alto (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "summit-prep",
+      "why": "Not found on Hudl: its fan search has no school by this name in Redwood City (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pacific-bay-christian",
+      "why": "Not found on Hudl: its fan search has no school by this name in Pacifica (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pescadero",
+      "why": "Not found on Hudl: its fan search has no school by this name in Pescadero (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sf-christian",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Francisco (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "cindy-avitia",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "kipp-navigate",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "summit-tahoma",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "east-palo-alto-academy",
+      "why": "Not found on Hudl: its fan search has no school by this name in East Palo Alto (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mid-peninsula",
+      "why": "Not found on Hudl: its fan search has no school by this name in Menlo Park (or nearby).",
+      "checkedOn": "2026-11-29"
+    }
+  ]
+}

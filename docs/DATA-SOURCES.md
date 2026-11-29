@@ -3552,6 +3552,36 @@ The file is research, written by a script run by hand (its `builtBy`); the data 
 `lib/streams/hudl-streams.ts` validates it at import and lays each link on its game's `urls.hudl` where the site
 reads the snapshot (`lib/data.ts`), so a data refresh keeps the links and the stored snapshot stays MaxPreps'.
 
+### 1.12a HUDL TEAM PAGES — each team's page on Hudl's fan site (`data/<sport>/hudl-teams.json`)
+
+A link, not a source: nothing is read from the page. Researched on 2026-11-29 for every team of the five builds
+(429 teams, 220 schools) through Hudl's public GraphQL endpoint (`hudl.com/api/public/graphql/query`, the endpoint
+of §1.1j; queries `fanSearch`, `school{teamHeaders}` and `teamHeader`, taken from the fan.hudl.com bundle since
+introspection is refused), about two requests a second, no 403 or 429.
+
+- **Schools.** `fanSearch` (type ORGANIZATION; it requires `organizationClassificationIds`, `resultStartIndex` and
+  `resultSize`) under the registry name, "<name> High School" and "<name> School", California results only. 164
+  schools matched on name and city alone; 15 were chosen by hand where Hudl spells the name or the city differently
+  (Lynbrook under Sunnyvale, "Kathleen MacDonald High School", "Convent & Stuart Hall", "Woodside Priory School",
+  Harvard-Westlake under Los Angeles, …; each record's `note` says so). 41 schools are not on the fan search under
+  their name: the six PSAL charter schools and the other KIPP and Summit schools, James Lick, Westmoor, Notre Dame
+  San Jose, Pacific Collegiate, Anzar, Monterey Bay Academy, York, several small basketball schools and every VAL
+  middle school.
+- **Teams.** A school's `teamHeaders` give each team's sport, gender, level and current season; the team linked is
+  the varsity team of the build's sport and gender, not hidden and not a test team, and not a JV, freshman or other
+  squad by its name. Hudl labels several girls' field hockey teams COED; those count. Two hand choices: Half Moon
+  Bay's "Girls Varsity/JV Soccer" and The King's Academy's "Boys Varsity Basketball", filed at level OTHER. Of two
+  varsity teams, the one with a current roster is linked (MacDonald, Notre Dame Belmont, Pacific Grove, Willow
+  Glen; Thousand Oaks' two field hockey teams are both empty, and the newer is linked).
+- **Unused pages.** A team whose current season is 2024 or earlier is not linked (37 field hockey teams, none in the other sports: Hudl's
+  field hockey pages are mostly left over from earlier seasons).
+- **The link** is the team's `teamProfileUrl`, `https://fan.hudl.com/usa/<state>/<city>/organization/<id>/<org>/team/<id>/<team>`;
+  each was opened in a headless browser on 2026-11-29 and showed the team.
+
+`lib/streams/hudl-teams.ts` validates the file at import; the Elsewhere row (`components/teams/TeamElsewhere.tsx`)
+links it. Hudl's rosters carry over between seasons (a "2026-2027" roster can be last season's, as Lynbrook's girls
+soccer one was), which is one more reason the page is only linked.
+
 ### 1.13 LAST SEASON'S COMMITMENTS — soccer and basketball (`data/<sport>/prior-commits.json`)
 
 Research by hand on 2026-11-18, for the 2025-26 varsity juniors and sophomores of the soccer and basketball

@@ -1,0 +1,948 @@
+{
+  "builtBy": "Hand-run research, 2026-11-29: a script over Hudl's public GraphQL endpoint for every registry team's school, then each linked page opened in a headless browser; see notes and docs/DATA-SOURCES.md §1.12a.",
+  "capturedAt": "2026-11-29",
+  "notes": [
+    "One record per registry team whose school has a varsity girls soccer team on Hudl's fan site (fan.hudl.com) that has been used for the 2025 season or since; `url` is that team's page as Hudl's own `teamHeader.teamProfileUrl` gives it. The team page's Elsewhere row links it (\"Hudl\").",
+    "Schools were found with Hudl's public GraphQL endpoint (hudl.com/api/public/graphql/query; queries fanSearch, school{teamHeaders} and teamHeader, taken from the fan.hudl.com bundle), one request about every half second: the school by its name, \"<name> High School\" and \"<name> School\", kept where Hudl's name and city are the registry's, else chosen by hand (`note` says how where it is not plain). Its teams were then filtered to the sport, gender and level: Hudl's `teamLevel` VARSITY, not hidden, not a test team, not a JV, freshman or other squad by its name. Where a school has two such teams, the one in use (with a current roster; of two empty ones, the newer) is linked.",
+    "A Hudl team whose page has not been used since before 2025 (its current season is 2024 or earlier) is not linked: a page with no schedule, livestream or roster since then is no help to a reader. It is listed in `unmatched` with the year.",
+    "Every linked page was opened in a browser on 2026-11-29 and showed the team. The page is a link, not a source: nothing on the site is read from it, and its roster can be last season's carried over (Hudl copies a team's roster into the next season).",
+    "`unmatched` lists every other team, with the reason: the school is not on Hudl's fan search under its name, it has no such team there, or the team's page is unused since before 2025. Not finding a school is not a claim that it is not on Hudl."
+  ],
+  "teams": [
+    {
+      "slug": "gunn",
+      "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/12437/gunn-high-school/team/875814/girls-varsity-soccer",
+      "hudlOrganizationId": "12437",
+      "hudlTeamId": "875814",
+      "hudlOrganization": "Gunn High School",
+      "hudlTeam": "2026 Girls Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "los-altos",
+      "url": "https://fan.hudl.com/usa/ca/los-altos/organization/13258/los-altos-high-school/team/297236/girls-varsity-soccer",
+      "hudlOrganizationId": "13258",
+      "hudlTeamId": "297236",
+      "hudlOrganization": "Los Altos High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "los-gatos",
+      "url": "https://fan.hudl.com/usa/ca/los-gatos/organization/28837/los-gatos-high-school/team/80122/girls-varsity-soccer",
+      "hudlOrganizationId": "28837",
+      "hudlTeamId": "80122",
+      "hudlOrganization": "Los Gatos High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mountain-view",
+      "url": "https://fan.hudl.com/usa/ca/mountain-view/organization/30013/mountain-view-high-school/team/425659/girls-varsity-soccer",
+      "hudlOrganizationId": "30013",
+      "hudlTeamId": "425659",
+      "hudlOrganization": "Mountain View High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "palo-alto",
+      "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/4744/palo-alto-high-school/team/46581/girls-varsity-soccer",
+      "hudlOrganizationId": "4744",
+      "hudlTeamId": "46581",
+      "hudlOrganization": "Palo Alto High School",
+      "hudlTeam": "Paly Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "santa-clara",
+      "url": "https://fan.hudl.com/usa/ca/santa-clara/organization/14183/santa-clara-high-school/team/374812/girls-varsity-soccer",
+      "hudlOrganizationId": "14183",
+      "hudlTeamId": "374812",
+      "hudlOrganization": "Santa Clara High School",
+      "hudlTeam": "Soccer - Girls Varsity",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "fremont",
+      "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/19028/fremont-high-school/team/921245/girls-varsity-soccer",
+      "hudlOrganizationId": "19028",
+      "hudlTeamId": "921245",
+      "hudlOrganization": "Fremont High School",
+      "hudlTeam": "Varsity Girls Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "lynbrook",
+      "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/15481/lynbrook-high-school/team/629869/girls-varsity-soccer",
+      "hudlOrganizationId": "15481",
+      "hudlTeamId": "629869",
+      "hudlOrganization": "Lynbrook High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "note": "Hudl files the school under Sunnyvale.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "macdonald",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/171532/kathleen-macdonald-h-high-school/team/848903/girls-varsity-soccer",
+      "hudlOrganizationId": "171532",
+      "hudlTeamId": "848903",
+      "hudlOrganization": "Kathleen MacDonald High School",
+      "hudlTeam": "Women's Varsity Soccer",
+      "note": "Hudl names the school “Kathleen MacDonald High School”.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "monta-vista",
+      "url": "https://fan.hudl.com/usa/ca/cupertino/organization/12909/monta-vista-high-school/team/426747/girls-varsity-soccer",
+      "hudlOrganizationId": "12909",
+      "hudlTeamId": "426747",
+      "hudlOrganization": "Monta Vista High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "saratoga",
+      "url": "https://fan.hudl.com/usa/ca/saratoga/organization/6349/saratoga-high-school/team/777230/girls-varsity-soccer",
+      "hudlOrganizationId": "6349",
+      "hudlTeamId": "777230",
+      "hudlOrganization": "Saratoga High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "wilcox",
+      "url": "https://fan.hudl.com/usa/ca/santa-clara/organization/13581/wilcox-high-school/team/529558/girls-varsity-soccer",
+      "hudlOrganizationId": "13581",
+      "hudlTeamId": "529558",
+      "hudlOrganization": "Wilcox High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "branham",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/12443/branham-high-school/team/546375/girls-varsity-soccer",
+      "hudlOrganizationId": "12443",
+      "hudlTeamId": "546375",
+      "hudlOrganization": "Branham High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "gilroy",
+      "url": "https://fan.hudl.com/usa/ca/gilroy/organization/6179/gilroy-high-school/team/820252/girls-varsity-soccer",
+      "hudlOrganizationId": "6179",
+      "hudlTeamId": "820252",
+      "hudlOrganization": "Gilroy High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "leigh",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/19582/leigh-high-school/team/546865/girls-varsity-soccer",
+      "hudlOrganizationId": "19582",
+      "hudlTeamId": "546865",
+      "hudlOrganization": "Leigh High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "leland",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/11739/leland-high-school/team/705354/girls-varsity-soccer",
+      "hudlOrganizationId": "11739",
+      "hudlTeamId": "705354",
+      "hudlOrganization": "Leland High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "piedmont-hills",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/11934/piedmont-hills-high-school/team/926857/girls-varsity-soccer",
+      "hudlOrganizationId": "11934",
+      "hudlTeamId": "926857",
+      "hudlOrganization": "Piedmont Hills High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pioneer",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/15857/pioneer-high-school/team/615805/girls-varsity-soccer",
+      "hudlOrganizationId": "15857",
+      "hudlTeamId": "615805",
+      "hudlOrganization": "Pioneer High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "willow-glen",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/25366/willow-glen-high-school/team/963674/girls-varsity-soccer",
+      "hudlOrganizationId": "25366",
+      "hudlTeamId": "963674",
+      "hudlOrganization": "Willow Glen High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "christopher",
+      "url": "https://fan.hudl.com/usa/ca/gilroy/organization/11942/christopher-high-school/team/718676/girls-varsity-soccer",
+      "hudlOrganizationId": "11942",
+      "hudlTeamId": "718676",
+      "hudlOrganization": "Christopher High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "evergreen-valley",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/17430/evergreen-valley-high-school/team/896611/girls-varsity-soccer",
+      "hudlOrganizationId": "17430",
+      "hudlTeamId": "896611",
+      "hudlOrganization": "Evergreen Valley High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "lincoln",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/16680/lincoln-high-school/team/963714/girls-varsity-soccer",
+      "hudlOrganizationId": "16680",
+      "hudlTeamId": "963714",
+      "hudlOrganization": "Lincoln High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "note": "Abraham Lincoln High School, San Jose (Hudl: “Lincoln High School”, San Jose).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "live-oak",
+      "url": "https://fan.hudl.com/usa/ca/morgan-hill/organization/18667/live-oak-high-school/team/608544/girls-varsity-soccer",
+      "hudlOrganizationId": "18667",
+      "hudlTeamId": "608544",
+      "hudlOrganization": "Live Oak High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "oak-grove",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/13575/oak-grove-high-school/team/896582/girls-varsity-soccer",
+      "hudlOrganizationId": "13575",
+      "hudlTeamId": "896582",
+      "hudlOrganization": "Oak Grove High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "silver-creek",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/20690/silver-creek-high-school/team/844248/girls-varsity-soccer",
+      "hudlOrganizationId": "20690",
+      "hudlTeamId": "844248",
+      "hudlOrganization": "Silver Creek High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sobrato",
+      "url": "https://fan.hudl.com/usa/ca/morgan-hill/organization/13781/sobrato-high-school/team/855033/girls-varsity-soccer",
+      "hudlOrganizationId": "13781",
+      "hudlTeamId": "855033",
+      "hudlOrganization": "Ann Sobrato High School",
+      "hudlTeam": "Girls Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "andrew-hill",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/64698/andrew-hillsch-high-school/team/895479/girls-varsity-soccer",
+      "hudlOrganizationId": "64698",
+      "hudlTeamId": "895479",
+      "hudlOrganization": "Andrew Hill High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "independence",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/37306/independence-high-school/team/896598/girls-varsity-soccer",
+      "hudlOrganizationId": "37306",
+      "hudlTeamId": "896598",
+      "hudlOrganization": "Independence High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mt-pleasant",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/53050/mt-pleasantsc-high-school/team/896426/girls-varsity-soccer",
+      "hudlOrganizationId": "53050",
+      "hudlTeamId": "896426",
+      "hudlOrganization": "Mt. Pleasant High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "overfelt",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/15189/overfelt-high-school/team/830342/girls-varsity-soccer",
+      "hudlOrganizationId": "15189",
+      "hudlTeamId": "830342",
+      "hudlOrganization": "Overfelt High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "yerba-buena",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/39420/yerba-buena-high-school/team/902056/girls-varsity-soccer",
+      "hudlOrganizationId": "39420",
+      "hudlTeamId": "902056",
+      "hudlOrganization": "Yerba Buena High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mitty",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/6121/archbishop-mitty-high-school/team/402420/girls-varsity-soccer",
+      "hudlOrganizationId": "6121",
+      "hudlTeamId": "402420",
+      "hudlOrganization": "Archbishop Mitty High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "riordan",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/5919/archbishop-riordan-high-school/team/543764/girls-varsity-soccer",
+      "hudlOrganizationId": "5919",
+      "hudlTeamId": "543764",
+      "hudlOrganization": "Archbishop Riordan High School",
+      "hudlTeam": "Girls' Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sacred-heart-cathedral",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/6604/shc-high-school/team/378418/girls-varsity-soccer",
+      "hudlOrganizationId": "6604",
+      "hudlTeamId": "378418",
+      "hudlOrganization": "Sacred Heart Cathedral High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "saint-francis",
+      "url": "https://fan.hudl.com/usa/ca/mountain-view/organization/6279/saint-francis-high-school/team/26547/girls-varsity-soccer",
+      "hudlOrganizationId": "6279",
+      "hudlTeamId": "26547",
+      "hudlOrganization": "Saint Francis High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "st-ignatius",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/5969/st-ignatius-prep/team/162967/girls-varsity-soccer",
+      "hudlOrganizationId": "5969",
+      "hudlTeamId": "162967",
+      "hudlOrganization": "St. Ignatius College Prep",
+      "hudlTeam": "Women's Soccer Varsity",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "valley-christian",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/23454/valley-christian-high-school/team/49716/girls-varsity-soccer",
+      "hudlOrganizationId": "23454",
+      "hudlTeamId": "49716",
+      "hudlOrganization": "Valley Christian High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "castilleja",
+      "url": "https://fan.hudl.com/usa/ca/palo-alto/organization/116165/castilleja-school-high-school/team/645216/girls-varsity-soccer",
+      "hudlOrganizationId": "116165",
+      "hudlTeamId": "645216",
+      "hudlOrganization": "Castilleja School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "crystal-springs",
+      "url": "https://fan.hudl.com/usa/ca/hillsborough/organization/18015/crystal-springs-upla-high-school/team/352533/girls-varsity-soccer",
+      "hudlOrganizationId": "18015",
+      "hudlTeamId": "352533",
+      "hudlOrganization": "Crystal Springs Uplands School",
+      "hudlTeam": "Girls' Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "kings-academy",
+      "url": "https://fan.hudl.com/usa/ca/sunnyvale/organization/6022/the-kings-academy-h/team/544164/girls-varsity-soccer",
+      "hudlOrganizationId": "6022",
+      "hudlTeamId": "544164",
+      "hudlOrganization": "The King's Academy High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "menlo",
+      "url": "https://fan.hudl.com/usa/ca/atherton/organization/11516/menlo-school-high-school/team/979689/girls-varsity-soccer",
+      "hudlOrganizationId": "11516",
+      "hudlTeamId": "979689",
+      "hudlOrganization": "Menlo School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "notre-dame-belmont",
+      "url": "https://fan.hudl.com/usa/ca/belmont/organization/66863/notre-damescho-high-school/team/263884/girls-varsity-soccer",
+      "hudlOrganizationId": "66863",
+      "hudlTeamId": "263884",
+      "hudlOrganization": "Notre Dame High School",
+      "hudlTeam": "Girls' Varsity Soccer",
+      "note": "Hudl names the school “Notre Dame High School”, Belmont.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sacred-heart-prep",
+      "url": "https://fan.hudl.com/usa/ca/atherton/organization/8231/sacred-heart-prep/team/276768/girls-varsity-soccer",
+      "hudlOrganizationId": "8231",
+      "hudlTeamId": "276768",
+      "hudlOrganization": "Sacred Heart Prep",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "harker",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/23812/the-harker-school-high-school/team/397036/girls-varsity-soccer",
+      "hudlOrganizationId": "23812",
+      "hudlTeamId": "397036",
+      "hudlOrganization": "The Harker School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mercy-burlingame",
+      "url": "https://fan.hudl.com/usa/ca/burlingame/organization/164137/mercy-high-school/team/919954/girls-varsity-soccer",
+      "hudlOrganizationId": "164137",
+      "hudlTeamId": "919954",
+      "hudlOrganization": "Mercy High School",
+      "hudlTeam": "Varsity Soccer",
+      "note": "Hudl names the school “Mercy High School”, Burlingame.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "aragon",
+      "url": "https://fan.hudl.com/usa/ca/san-mateo/organization/5330/aragon-high-school/team/179144/girls-varsity-soccer",
+      "hudlOrganizationId": "5330",
+      "hudlTeamId": "179144",
+      "hudlOrganization": "Aragon High School",
+      "hudlTeam": "Girls' Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "burlingame",
+      "url": "https://fan.hudl.com/usa/ca/burlingame/organization/4185/burlingame-high-school/team/181318/girls-varsity-soccer",
+      "hudlOrganizationId": "4185",
+      "hudlTeamId": "181318",
+      "hudlOrganization": "Burlingame High School",
+      "hudlTeam": "Girls' Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "carlmont",
+      "url": "https://fan.hudl.com/usa/ca/belmont/organization/2515/carlmont-high-school/team/126359/girls-varsity-soccer",
+      "hudlOrganizationId": "2515",
+      "hudlTeamId": "126359",
+      "hudlOrganization": "Carlmont High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "hillsdale",
+      "url": "https://fan.hudl.com/usa/ca/san-mateo/organization/447/hillsdale-high-school/team/590627/girls-varsity-soccer",
+      "hudlOrganizationId": "447",
+      "hudlTeamId": "590627",
+      "hudlOrganization": "Hillsdale High School",
+      "hudlTeam": "Varsity Girls Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "menlo-atherton",
+      "url": "https://fan.hudl.com/usa/ca/atherton/organization/5052/menlo-atherton-high-school/team/66823/girls-varsity-soccer",
+      "hudlOrganizationId": "5052",
+      "hudlTeamId": "66823",
+      "hudlOrganization": "Menlo-Atherton High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "sequoia",
+      "url": "https://fan.hudl.com/usa/ca/redwood-city/organization/9259/sequoia-high-school/team/295116/girls-varsity-soccer",
+      "hudlOrganizationId": "9259",
+      "hudlTeamId": "295116",
+      "hudlOrganization": "Sequoia High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "woodside",
+      "url": "https://fan.hudl.com/usa/ca/woodside/organization/9511/woodside-high-school/team/302508/girls-varsity-soccer",
+      "hudlOrganizationId": "9511",
+      "hudlTeamId": "302508",
+      "hudlOrganization": "Woodside High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "capuchino",
+      "url": "https://fan.hudl.com/usa/ca/san-bruno/organization/14508/capuchino-high-school/team/645017/girls-varsity-soccer",
+      "hudlOrganizationId": "14508",
+      "hudlTeamId": "645017",
+      "hudlOrganization": "Capuchino High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "half-moon-bay",
+      "url": "https://fan.hudl.com/usa/ca/half-moon-bay/organization/6730/half-moon-bay-high-school/team/307416/girls-varsity-soccer",
+      "hudlOrganizationId": "6730",
+      "hudlTeamId": "307416",
+      "hudlOrganization": "Half Moon Bay High School",
+      "hudlTeam": "Girls Varsity/JV Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "jefferson",
+      "url": "https://fan.hudl.com/usa/ca/daly-city/organization/31267/jefferson-high-school/team/962515/girls-varsity-soccer",
+      "hudlOrganizationId": "31267",
+      "hudlTeamId": "962515",
+      "hudlOrganization": "Jefferson High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "mills",
+      "url": "https://fan.hudl.com/usa/ca/millbrae/organization/13232/mills-high-school/team/923453/girls-varsity-soccer",
+      "hudlOrganizationId": "13232",
+      "hudlTeamId": "923453",
+      "hudlOrganization": "Mills High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "san-mateo",
+      "url": "https://fan.hudl.com/usa/ca/san-mateo/organization/1080/san-mateo-high-school/team/553426/girls-varsity-soccer",
+      "hudlOrganizationId": "1080",
+      "hudlTeamId": "553426",
+      "hudlOrganization": "San Mateo High School",
+      "hudlTeam": "Girl's Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "aptos",
+      "url": "https://fan.hudl.com/usa/ca/aptos/organization/5853/aptos-high-school/team/969058/girls-varsity-soccer",
+      "hudlOrganizationId": "5853",
+      "hudlTeamId": "969058",
+      "hudlOrganization": "Aptos High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "harbor",
+      "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/19306/harbor-high-school/team/970227/girls-varsity-soccer",
+      "hudlOrganizationId": "19306",
+      "hudlTeamId": "970227",
+      "hudlOrganization": "Harbor High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "san-lorenzo-valley",
+      "url": "https://fan.hudl.com/usa/ca/felton/organization/18678/san-lorenzo-valley-high-school/team/645841/girls-varsity-soccer",
+      "hudlOrganizationId": "18678",
+      "hudlTeamId": "645841",
+      "hudlOrganization": "San Lorenzo Valley High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "santa-cruz",
+      "url": "https://fan.hudl.com/usa/ca/santa-cruz/organization/52097/santa-cruzscho-high-school/team/967565/girls-varsity-soccer",
+      "hudlOrganizationId": "52097",
+      "hudlTeamId": "967565",
+      "hudlOrganization": "Santa Cruz High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "scotts-valley",
+      "url": "https://fan.hudl.com/usa/ca/scotts-valley/organization/26150/scotts-valley-high-school/team/942973/girls-varsity-soccer",
+      "hudlOrganizationId": "26150",
+      "hudlTeamId": "942973",
+      "hudlOrganization": "Scotts Valley High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "soquel",
+      "url": "https://fan.hudl.com/usa/ca/soquel/organization/15199/soquel-high-school/team/653894/girls-varsity-soccer",
+      "hudlOrganizationId": "15199",
+      "hudlTeamId": "653894",
+      "hudlOrganization": "Soquel High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "monterey",
+      "url": "https://fan.hudl.com/usa/ca/monterey/organization/20519/monterey-high-school/team/607422/girls-varsity-soccer",
+      "hudlOrganizationId": "20519",
+      "hudlTeamId": "607422",
+      "hudlOrganization": "Monterey High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "salinas",
+      "url": "https://fan.hudl.com/usa/ca/salinas/organization/10398/salinas-high-school/team/785645/girls-varsity-soccer",
+      "hudlOrganizationId": "10398",
+      "hudlTeamId": "785645",
+      "hudlOrganization": "Salinas High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "watsonville",
+      "url": "https://fan.hudl.com/usa/ca/watsonville/organization/9088/watsonville-high-school/team/749526/girls-varsity-soccer",
+      "hudlOrganizationId": "9088",
+      "hudlTeamId": "749526",
+      "hudlOrganization": "Watsonville High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "carmel",
+      "url": "https://fan.hudl.com/usa/ca/carmel-by-the-sea/organization/14479/carmel-high-school/team/907767/girls-varsity-soccer",
+      "hudlOrganizationId": "14479",
+      "hudlTeamId": "907767",
+      "hudlOrganization": "Carmel High School",
+      "hudlTeam": "Womens' Varsity Soccer",
+      "note": "Hudl files the school under Carmel-by-the-Sea.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "monte-vista-christian",
+      "url": "https://fan.hudl.com/usa/ca/watsonville/organization/11717/monte-vista-high-school/team/299251/girls-varsity-soccer",
+      "hudlOrganizationId": "11717",
+      "hudlTeamId": "299251",
+      "hudlOrganization": "Monte Vista Christian High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "soledad",
+      "url": "https://fan.hudl.com/usa/ca/soledad/organization/19921/soledad-high-school/team/719118/girls-varsity-soccer",
+      "hudlOrganizationId": "19921",
+      "hudlTeamId": "719118",
+      "hudlOrganization": "Soledad High School",
+      "hudlTeam": "Womens - Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "stevenson",
+      "url": "https://fan.hudl.com/usa/ca/pebble-beach/organization/7674/stevenson-high-school/team/284840/girls-varsity-soccer",
+      "hudlOrganizationId": "7674",
+      "hudlTeamId": "284840",
+      "hudlOrganization": "Stevenson School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "greenfield",
+      "url": "https://fan.hudl.com/usa/ca/greenfield/organization/12928/greenfield-high-school/team/546691/girls-varsity-soccer",
+      "hudlOrganizationId": "12928",
+      "hudlTeamId": "546691",
+      "hudlOrganization": "Greenfield High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "king-city",
+      "url": "https://fan.hudl.com/usa/ca/king-city/organization/10477/king-city-high-school/team/620442/girls-varsity-soccer",
+      "hudlOrganizationId": "10477",
+      "hudlTeamId": "620442",
+      "hudlOrganization": "King City High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "palma",
+      "url": "https://fan.hudl.com/usa/ca/salinas/organization/3018/palma-high-school/team/816108/girls-varsity-soccer",
+      "hudlOrganizationId": "3018",
+      "hudlTeamId": "816108",
+      "hudlOrganization": "Palma High School",
+      "hudlTeam": "Girls Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "seaside",
+      "url": "https://fan.hudl.com/usa/ca/seaside/organization/10745/seaside-high-school/team/629019/girls-varsity-soccer",
+      "hudlOrganizationId": "10745",
+      "hudlTeamId": "629019",
+      "hudlOrganization": "Seaside High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "marina-mariners",
+      "url": "https://fan.hudl.com/usa/ca/marina/organization/20104/marina-high-school/team/927409/girls-varsity-soccer",
+      "hudlOrganizationId": "20104",
+      "hudlTeamId": "927409",
+      "hudlOrganization": "Marina High School",
+      "hudlTeam": "Varsity Girls Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pacific-grove",
+      "url": "https://fan.hudl.com/usa/ca/pacific-grove/organization/12926/pacific-grove-high-school/team/82307/girls-varsity-soccer",
+      "hudlOrganizationId": "12926",
+      "hudlTeamId": "82307",
+      "hudlOrganization": "Pacific Grove High School",
+      "hudlTeam": "Girls Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "st-francis-watsonville",
+      "url": "https://fan.hudl.com/usa/ca/watsonville/organization/19048/st-francis-high-school/team/811301/girls-varsity-soccer",
+      "hudlOrganizationId": "19048",
+      "hudlTeamId": "811301",
+      "hudlOrganization": "St. Francis High School",
+      "hudlTeam": "Girls Soccer",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "thomas-more",
+      "url": "https://fan.hudl.com/usa/ca/san-jose/organization/87526/thomas-moresch-high-school/team/901874/girls-varsity-soccer",
+      "hudlOrganizationId": "87526",
+      "hudlTeamId": "901874",
+      "hudlOrganization": "Thomas More High School",
+      "hudlTeam": "Womens Varsity Soccer",
+      "checkedOn": "2026-11-29"
+    }
+  ],
+  "unmatched": [
+    {
+      "slug": "homestead",
+      "why": "On Hudl (Homestead High School, organization 12659), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "cupertino",
+      "why": "On Hudl (Cupertino High School, organization 21091), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "milpitas",
+      "why": "On Hudl (Milpitas High School, organization 16031), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "westmont",
+      "why": "On Hudl (Westmont High School, organization 12764), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "santa-teresa",
+      "why": "On Hudl (Santa Teresa High School, organization 13086), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "del-mar",
+      "why": "On Hudl (Del Mar High School, organization 40160), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "gunderson",
+      "why": "On Hudl (Gunderson High School, organization 31089), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "james-lick",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "prospect",
+      "why": "On Hudl (Prospect High School, organization 19052), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "san-jose",
+      "why": "On Hudl (San Jose High School, organization 41346), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "presentation",
+      "why": "On Hudl (Presentation High School, organization 129910), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "eastside",
+      "why": "On Hudl (Eastside College Prep, organization 84684), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "notre-dame-san-jose",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pinewood",
+      "why": "On Hudl (Pinewood High School, organization 82919), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "priory",
+      "why": "On Hudl (Woodside Priory School, organization 126862), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "el-camino-ssf",
+      "why": "On Hudl (El Camino High School, organization 52410), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "south-san-francisco",
+      "why": "On Hudl (South San Francisco High School, organization 15440), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "terra-nova",
+      "why": "On Hudl (Terra Nova High School, organization 28437), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "westmoor",
+      "why": "Not found on Hudl: its fan search has no school by this name in Daly City (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "everett-alvarez",
+      "why": "On Hudl (Alvarez High School, organization 14047), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "hollister",
+      "why": "On Hudl (Hollister High School, organization 11310), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pacific-collegiate",
+      "why": "Not found on Hudl: its fan search has no school by this name in Santa Cruz (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "rancho-san-juan",
+      "why": "On Hudl (Rancho San Juan High School, organization 127214), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "alisal",
+      "why": "On Hudl (Alisal High School, organization 12583), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "gonzales",
+      "why": "On Hudl (Gonzales High School, organization 14681), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "pajaro-valley",
+      "why": "On Hudl (Pajaro Valley High School, organization 18835), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "north-monterey-county",
+      "why": "On Hudl (North Monterey County High School, organization 12596), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "north-salinas",
+      "why": "On Hudl (North Salinas High School, organization 3780), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "anzar",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Juan Bautista (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "monterey-bay-academy",
+      "why": "Not found on Hudl: its fan search has no school by this name in La Selva Beach (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "santa-catalina",
+      "why": "On Hudl (Santa Catalina, organization 170261), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "york",
+      "why": "Not found on Hudl: its fan search has no school by this name in Monterey (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "cristo-rey-san-jose",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "design-tech",
+      "why": "On Hudl (Design Tech High School, organization 183279), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "kipp-san-jose",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "latino-college-prep",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "oceana",
+      "why": "On Hudl (Oceana High School, organization 129858), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "nueva",
+      "why": "On Hudl (The Nueva School, organization 132066), but with no varsity girls soccer team.",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "ace-charter",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "cindy-avitia",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "kipp-esperanza",
+      "why": "Not found on Hudl: its fan search has no school by this name in Palo Alto (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "kipp-navigate",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "summit-prep",
+      "why": "Not found on Hudl: its fan search has no school by this name in Redwood City (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "summit-shasta",
+      "why": "Not found on Hudl: its fan search has no school by this name in Daly City (or nearby).",
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "summit-tahoma",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-11-29"
+    }
+  ]
+}
