@@ -52,7 +52,8 @@ const LISTS = [
   { circuit: 'uaa', age: 16, list: '/uaa/u16/teams', name: 'Under Armour Association 16U' },
   { circuit: 'uaa', age: 17, list: '/uaa/u17/teams', name: 'Under Armour Association 17U' },
 ];
-const PAGE = new RegExp(`^${SITE.replace(/\./g, '\\.')}/(eybl|uaa|3ssb)/`);
+/** A kept team of this source: its page is one of the site's circuit pages. */
+const PAGE = /^https:\/\/www\.circuitstats\.com\/(eybl|uaa|3ssb)\//;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function getHtml(url) {
@@ -90,9 +91,12 @@ export function parseTeamList(html) {
   }));
 }
 
-/** A team page's players, as its box table lists them (the pinned Team Avg row has no player link). */
+/**
+ * A team page's players, as its box table lists them (the pinned Team Avg row has no player link). A link's text is
+ * the name alone: a link holding markup is not read.
+ */
 export function parseTeamPage(html) {
-  return [...html.matchAll(/<a class="player-link" href="\/player\/[^"]+">(.*?)<\/a>/gs)].map((m) => unescapeHtml(m[1].replace(/<[^>]+>/g, '')));
+  return [...html.matchAll(/<a class="player-link" href="\/player\/[^"]+">([^<]*)<\/a>/g)].map((m) => unescapeHtml(m[1]));
 }
 
 /**
