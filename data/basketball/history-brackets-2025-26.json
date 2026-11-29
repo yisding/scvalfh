@@ -9,7 +9,8 @@
       "Read whole from MaxPreps' tournament pages on 2026-11-16 by lib/sources/maxpreps-tournament.ts, one division page at a time (/tournament/<tournament>/<bracket>/….htm; the site answered 403 to faster reads). The pages were found from last season's team schedules: each bracket game's tournamentCanonicalUrl under the prior sportSeasonId. Each bracket's `url` is the page MaxPreps names canonical.",
       "CCS: the 2026 CIF Central Coast Section Boys' Basketball Championships (California) (tournament 819dbb60-dfe1-4d4b-abca-4518c5b1e16e), Divisions I-V. Its Open Division was pool play ('Open Division - Pool Play' on the tournament's list page), not a bracket: its games are in `roundRobins`.",
       "CIF State: the 2026 CIF State Boys Basketball Championships (tournament 0d854d9c-3fac-4f95-a1af-d96c049a1ece), the two divisions a team of ours played in: II and III.",
-      "CCS Open Division (`roundRobins`, added 2026-11-29): a round robin, not a bracket ('Open Division - Pool Play' on the tournament's list page): two pools of four, three games each on Feb 20, 23 and 25, then the pool winners' final on Feb 27 (Riordan 73, St. Ignatius 51). Its 13 games are last season's team feeds' (data/basketball/prior-season.json), every school a registry team, and match MaxPreps' pool play page game for game (read 2026-11-29: its 'Pool A' is Riordan's, 'Pool B' St. Ignatius's; its other six slots are 'Round Will Not Be Played')."
+      "CCS Open Division (`roundRobins`, added 2026-11-29): a round robin, not a bracket ('Open Division - Pool Play' on the tournament's list page): two pools of four, three games each on Feb 20, 23 and 25, then the pool winners' final on Feb 27 (Riordan 73, St. Ignatius 51). Its 13 games are last season's team feeds' (data/basketball/prior-season.json), every school a registry team, and match MaxPreps' pool play page game for game (read 2026-11-29: its 'Pool A' is Riordan's, 'Pool B' St. Ignatius's; its other six slots are 'Round Will Not Be Played').",
+      "CIF State, added 2026-11-29: Open Division, Division I, Division IV, Division V, NorCal Division VI, the divisions no team of ours played in, found from the championship's division list (MaxPreps' /tournament/select.aspx?ssid=<sport season>&tournamentid=<tournament>) and read the same way; every division's NorCal regional is drawn."
     ],
     "brackets": [
       {
@@ -2597,6 +2598,1266 @@
       },
       {
         "event": "cif",
+        "url": "https://www.maxpreps.com/tournament/nE2FDaw_lU-hr9lsBJoezg/plVIVKPwkEGv1Lecub0qEQ/basketball-25-26/2026-cif-state-boys-basketball-championships-open-division.htm",
+        "tournament": "2026 CIF State Boys Basketball Championships",
+        "bracketId": "544855a6-f0a3-4190-afd4-b79cb9bd2a11",
+        "name": "Open Division",
+        "matchups": [
+          {
+            "id": "a8d5100a-3a18-419c-b97e-d87307ff0b83",
+            "round": "Round I",
+            "roundDate": "2026-03-04",
+            "next": "e782c913-d2a5-42ff-9b08-c1164e4c12af",
+            "contestId": null,
+            "dateLocal": null,
+            "bye": true,
+            "winner": null,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "ea81d3e5-b4ae-4673-afda-207b10865ffe",
+                "name": "Archbishop Riordan",
+                "seed": 1,
+                "score": null,
+                "from": null
+              },
+              {
+                "teamId": null,
+                "name": null,
+                "seed": null,
+                "score": null,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "5d9bb106-b925-4206-b366-064bae5868f1",
+            "round": "Round I",
+            "roundDate": "2026-03-04",
+            "next": "e782c913-d2a5-42ff-9b08-c1164e4c12af",
+            "contestId": "cf36ae96-ef89-478f-80c2-675d9744c5ad",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b566cde1-4658-49fa-a47a-7d5b52e28767",
+                "name": "Modesto Christian",
+                "seed": 4,
+                "score": 71,
+                "from": null
+              },
+              {
+                "teamId": "c510b298-3a73-4bcf-8855-96c998d8e26e",
+                "name": "De La Salle",
+                "seed": 5,
+                "score": 59,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "43267f1a-e54b-49ec-a6ad-e2cec4fa6943",
+            "round": "Round I",
+            "roundDate": "2026-03-04",
+            "next": "91990241-5426-428a-b5bb-df7487607aa8",
+            "contestId": "284bb105-2bf7-4b52-88ad-aac857554b54",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "1dc4836b-4daf-4573-b525-27b474bd5366",
+                "name": "St. Ignatius College Preparatory",
+                "seed": 3,
+                "score": 72,
+                "from": null
+              },
+              {
+                "teamId": "05174087-fd6c-473c-a19f-079f950530be",
+                "name": "Sheldon",
+                "seed": 6,
+                "score": 54,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "2a8e33f1-d816-430e-9e7d-862cc3c26339",
+            "round": "Round I",
+            "roundDate": "2026-03-04",
+            "next": "91990241-5426-428a-b5bb-df7487607aa8",
+            "contestId": null,
+            "dateLocal": null,
+            "bye": true,
+            "winner": null,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "1f5a3ce2-ec4c-4b93-a015-818959106032",
+                "name": "Salesian College Preparatory",
+                "seed": 2,
+                "score": null,
+                "from": null
+              },
+              {
+                "teamId": null,
+                "name": null,
+                "seed": null,
+                "score": null,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "2557f651-8d3e-4d1d-9f23-f52a684e2bf7",
+            "round": "Round I",
+            "roundDate": "2026-03-04",
+            "next": "8af1e15e-487a-4ca1-9b8f-1bb0568b75dc",
+            "contestId": null,
+            "dateLocal": null,
+            "bye": true,
+            "winner": null,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "3e6d32d9-9a21-4391-aba1-d59804bf82e6",
+                "name": "Sierra Canyon",
+                "seed": 1,
+                "score": null,
+                "from": null
+              },
+              {
+                "teamId": null,
+                "name": null,
+                "seed": null,
+                "score": null,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "889ff523-9a45-4cb4-9a67-a3a389ed15e8",
+            "round": "Round I",
+            "roundDate": "2026-03-04",
+            "next": "8af1e15e-487a-4ca1-9b8f-1bb0568b75dc",
+            "contestId": "0edceac0-e8ba-429d-875e-1184460138a8",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "64933a7c-b8f1-4d59-96f6-c22658ba76e3",
+                "name": "Redondo Union",
+                "seed": 4,
+                "score": 71,
+                "from": null
+              },
+              {
+                "teamId": "ff429903-681b-4ad1-abd7-356a7492395e",
+                "name": "Santa Margarita",
+                "seed": 5,
+                "score": 75,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "8e270439-2a92-4ab2-b40a-75fd2f7e3403",
+            "round": "Round I",
+            "roundDate": "2026-03-04",
+            "next": "404c3d5e-69e3-4060-ade9-744e3cda9439",
+            "contestId": "9319c949-c80b-485b-ab1f-b3f0b2ac53cd",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "d627010f-8cc6-4595-9671-4456885d7143",
+                "name": "St. Joseph",
+                "seed": 3,
+                "score": 67,
+                "from": null
+              },
+              {
+                "teamId": "7f79a046-d5c4-465f-b1c4-41fe50ed8ea8",
+                "name": "Notre Dame (SO)",
+                "seed": 6,
+                "score": 60,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "dc6c562b-98c2-4c45-a591-af964473da30",
+            "round": "Round I",
+            "roundDate": "2026-03-04",
+            "next": "404c3d5e-69e3-4060-ade9-744e3cda9439",
+            "contestId": null,
+            "dateLocal": null,
+            "bye": true,
+            "winner": null,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "9dc04c54-8c9d-4b30-a1d2-fcc167363342",
+                "name": "Harvard-Westlake",
+                "seed": 2,
+                "score": null,
+                "from": null
+              },
+              {
+                "teamId": null,
+                "name": null,
+                "seed": null,
+                "score": null,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "e782c913-d2a5-42ff-9b08-c1164e4c12af",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "2b382f3e-571f-4371-8cfa-799b5d7f1455",
+            "contestId": "39cef469-f627-4942-91d9-6e233402f922",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "ea81d3e5-b4ae-4673-afda-207b10865ffe",
+                "name": "Archbishop Riordan",
+                "seed": 1,
+                "score": 86,
+                "from": "a8d5100a-3a18-419c-b97e-d87307ff0b83"
+              },
+              {
+                "teamId": "b566cde1-4658-49fa-a47a-7d5b52e28767",
+                "name": "Modesto Christian",
+                "seed": 4,
+                "score": 60,
+                "from": "5d9bb106-b925-4206-b366-064bae5868f1"
+              }
+            ]
+          },
+          {
+            "id": "91990241-5426-428a-b5bb-df7487607aa8",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "2b382f3e-571f-4371-8cfa-799b5d7f1455",
+            "contestId": "8781848d-308b-45c8-a254-a07d667ead8d",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "1dc4836b-4daf-4573-b525-27b474bd5366",
+                "name": "St. Ignatius College Preparatory",
+                "seed": 3,
+                "score": 41,
+                "from": "43267f1a-e54b-49ec-a6ad-e2cec4fa6943"
+              },
+              {
+                "teamId": "1f5a3ce2-ec4c-4b93-a015-818959106032",
+                "name": "Salesian College Preparatory",
+                "seed": 2,
+                "score": 61,
+                "from": "2a8e33f1-d816-430e-9e7d-862cc3c26339"
+              }
+            ]
+          },
+          {
+            "id": "8af1e15e-487a-4ca1-9b8f-1bb0568b75dc",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "bce7a38c-3db5-47f7-b8a8-84532697927e",
+            "contestId": "922843f0-3d7c-4c87-a7db-6dfdf9012420",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "3e6d32d9-9a21-4391-aba1-d59804bf82e6",
+                "name": "Sierra Canyon",
+                "seed": 1,
+                "score": 72,
+                "from": "2557f651-8d3e-4d1d-9f23-f52a684e2bf7"
+              },
+              {
+                "teamId": "ff429903-681b-4ad1-abd7-356a7492395e",
+                "name": "Santa Margarita",
+                "seed": 5,
+                "score": 60,
+                "from": "889ff523-9a45-4cb4-9a67-a3a389ed15e8"
+              }
+            ]
+          },
+          {
+            "id": "404c3d5e-69e3-4060-ade9-744e3cda9439",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "bce7a38c-3db5-47f7-b8a8-84532697927e",
+            "contestId": "8f07224d-612a-4b53-881f-8d502e4e946b",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "d627010f-8cc6-4595-9671-4456885d7143",
+                "name": "St. Joseph",
+                "seed": 3,
+                "score": 52,
+                "from": "8e270439-2a92-4ab2-b40a-75fd2f7e3403"
+              },
+              {
+                "teamId": "9dc04c54-8c9d-4b30-a1d2-fcc167363342",
+                "name": "Harvard-Westlake",
+                "seed": 2,
+                "score": 56,
+                "from": "dc6c562b-98c2-4c45-a591-af964473da30"
+              }
+            ]
+          },
+          {
+            "id": "2b382f3e-571f-4371-8cfa-799b5d7f1455",
+            "round": "Regional Finals",
+            "roundDate": "2026-03-10",
+            "next": "d95f134e-02f0-40cf-b77e-78e283389eff",
+            "contestId": "e8fd556b-d6a8-430f-a4b6-0855b9d4d007",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "ea81d3e5-b4ae-4673-afda-207b10865ffe",
+                "name": "Archbishop Riordan",
+                "seed": 1,
+                "score": 54,
+                "from": "e782c913-d2a5-42ff-9b08-c1164e4c12af"
+              },
+              {
+                "teamId": "1f5a3ce2-ec4c-4b93-a015-818959106032",
+                "name": "Salesian College Preparatory",
+                "seed": 2,
+                "score": 59,
+                "from": "91990241-5426-428a-b5bb-df7487607aa8"
+              }
+            ]
+          },
+          {
+            "id": "bce7a38c-3db5-47f7-b8a8-84532697927e",
+            "round": "Regional Finals",
+            "roundDate": "2026-03-10",
+            "next": "d95f134e-02f0-40cf-b77e-78e283389eff",
+            "contestId": "c287775f-bbce-4534-80d5-954d09620f28",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "3e6d32d9-9a21-4391-aba1-d59804bf82e6",
+                "name": "Sierra Canyon",
+                "seed": 1,
+                "score": 63,
+                "from": "8af1e15e-487a-4ca1-9b8f-1bb0568b75dc"
+              },
+              {
+                "teamId": "9dc04c54-8c9d-4b30-a1d2-fcc167363342",
+                "name": "Harvard-Westlake",
+                "seed": 2,
+                "score": 57,
+                "from": "404c3d5e-69e3-4060-ade9-744e3cda9439"
+              }
+            ]
+          },
+          {
+            "id": "d95f134e-02f0-40cf-b77e-78e283389eff",
+            "round": "State Final",
+            "roundDate": "2026-03-14",
+            "next": null,
+            "contestId": "edb00b36-fb70-41c2-8349-d3638b7da049",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": "Golden 1 Center",
+            "sides": [
+              {
+                "teamId": "1f5a3ce2-ec4c-4b93-a015-818959106032",
+                "name": "Salesian College Preparatory",
+                "seed": 2,
+                "score": 70,
+                "from": "2b382f3e-571f-4371-8cfa-799b5d7f1455"
+              },
+              {
+                "teamId": "3e6d32d9-9a21-4391-aba1-d59804bf82e6",
+                "name": "Sierra Canyon",
+                "seed": 1,
+                "score": 78,
+                "from": "bce7a38c-3db5-47f7-b8a8-84532697927e"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event": "cif",
+        "url": "https://www.maxpreps.com/tournament/nE2FDaw_lU-hr9lsBJoezg/jAmp7HwAVUePIPkzc8cz3g/basketball-25-26/2026-cif-state-boys-basketball-championships-division-i.htm",
+        "tournament": "2026 CIF State Boys Basketball Championships",
+        "bracketId": "eca9098c-007c-4755-8f20-f93373c733de",
+        "name": "Division I",
+        "matchups": [
+          {
+            "id": "3a2ecfb6-d89e-4059-bdbd-d63ecf0d7876",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "aa4794fb-4fa4-4345-801a-9fe9fe10d69b",
+            "contestId": "7c58a3dd-4fb8-44f9-8b9d-43799f750ade",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "54ef2b21-237c-4544-804f-af1d8e056c2b",
+                "name": "Buchanan",
+                "seed": 1,
+                "score": 54,
+                "from": null
+              },
+              {
+                "teamId": "543a7e87-551a-43ed-9fd2-c0f085cf1865",
+                "name": "Jesuit",
+                "seed": 16,
+                "score": 60,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "7a2fd3e0-5bfa-4d68-89f8-bad143b1d14b",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "aa4794fb-4fa4-4345-801a-9fe9fe10d69b",
+            "contestId": "f49735ef-a15a-4601-95ab-d39704e87edc",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "69e24861-fa93-42a2-acb5-be60e01ee555",
+                "name": "Marin Catholic",
+                "seed": 8,
+                "score": 73,
+                "from": null
+              },
+              {
+                "teamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9",
+                "name": "King's Academy",
+                "seed": 9,
+                "score": 85,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "1f7797f0-fb55-41c8-9c19-1b90f73d3652",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "cb2fa967-3309-49c4-a224-047fdf5a137d",
+            "contestId": "bdd947b5-1775-4e1a-a40c-190a8aecfdbf",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "6846297a-f90b-4f26-8677-446dc97366c5",
+                "name": "Clovis North",
+                "seed": 5,
+                "score": 86,
+                "from": null
+              },
+              {
+                "teamId": "f8a146fc-198e-4220-b0fc-ee145a8a81d9",
+                "name": "Bishop O'Dowd",
+                "seed": 12,
+                "score": 77,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "866826e5-4752-4dff-81b4-844c4228ccbb",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "cb2fa967-3309-49c4-a224-047fdf5a137d",
+            "contestId": "575c3b75-5cfc-4008-ae3e-e1d2cc16f102",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "0f63870a-34f3-4d5b-9dbf-653c8410f969",
+                "name": "Archbishop Mitty",
+                "seed": 4,
+                "score": 32,
+                "from": null
+              },
+              {
+                "teamId": "c25a8336-8066-4164-9445-4e3ded50a5b0",
+                "name": "Oakland",
+                "seed": 13,
+                "score": 52,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "0d11ef16-7358-488e-80be-6ef08da8b809",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "1ea7a765-0b90-4a62-8627-241808c4f2fe",
+            "contestId": "8466c19e-eace-4fc4-aaa7-e053f4cbe820",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "f609f271-97c9-4af9-bda1-b4250bb3f146",
+                "name": "Folsom",
+                "seed": 3,
+                "score": 68,
+                "from": null
+              },
+              {
+                "teamId": "032ce3ae-f13d-47f2-ad35-57d995127648",
+                "name": "Bellarmine College Prep",
+                "seed": 14,
+                "score": 64,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "603fb2ee-75e7-4bfb-af3e-2598bc542b87",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "1ea7a765-0b90-4a62-8627-241808c4f2fe",
+            "contestId": "149884d7-d096-4939-81d4-468395522c73",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "4c6846da-edc9-43d5-b9df-cad98741ed79",
+                "name": "Franklin",
+                "seed": 6,
+                "score": 81,
+                "from": null
+              },
+              {
+                "teamId": "5b58f716-3fd8-44ef-b206-028c3e4c63cf",
+                "name": "Moreau Catholic",
+                "seed": 11,
+                "score": 77,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "55be1ce5-7fd3-473a-a411-c756bc52c405",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "4c7a7139-6141-4a48-91da-ba65ec98eac7",
+            "contestId": "54fa7e32-4b49-4e82-853e-cfe4b1c8933a",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "69ec8170-4f0d-48c3-b988-84ff3c3f3cee",
+                "name": "Dougherty Valley",
+                "seed": 7,
+                "score": 84,
+                "from": null
+              },
+              {
+                "teamId": "7ad46ffb-301c-48ab-bac5-e1e6db92d503",
+                "name": "Destiny Christian Academy",
+                "seed": 10,
+                "score": 58,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "cf7056ca-7c2f-4988-92ff-9394960d774c",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "4c7a7139-6141-4a48-91da-ba65ec98eac7",
+            "contestId": "18fa6b2e-b5f0-4109-84ec-f5e3c5e1cc7b",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b9d6983f-f628-43e1-90c0-f7ee32f9eb09",
+                "name": "Clayton Valley Charter",
+                "seed": 2,
+                "score": 55,
+                "from": null
+              },
+              {
+                "teamId": "d2b6f54f-01fb-4a08-97af-81edacfd2956",
+                "name": "Lincoln",
+                "seed": 15,
+                "score": 42,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "aa4794fb-4fa4-4345-801a-9fe9fe10d69b",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "2606c36f-d41c-4a03-8129-91927f05fcff",
+            "contestId": "f1d6e42c-626f-4912-b30a-7306cabc2e47",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "543a7e87-551a-43ed-9fd2-c0f085cf1865",
+                "name": "Jesuit",
+                "seed": 16,
+                "score": 49,
+                "from": "3a2ecfb6-d89e-4059-bdbd-d63ecf0d7876"
+              },
+              {
+                "teamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9",
+                "name": "King's Academy",
+                "seed": 9,
+                "score": 60,
+                "from": "7a2fd3e0-5bfa-4d68-89f8-bad143b1d14b"
+              }
+            ]
+          },
+          {
+            "id": "cb2fa967-3309-49c4-a224-047fdf5a137d",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "2606c36f-d41c-4a03-8129-91927f05fcff",
+            "contestId": "e0ee5813-36c4-4bba-b7a1-debda9ebe9b0",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "6846297a-f90b-4f26-8677-446dc97366c5",
+                "name": "Clovis North",
+                "seed": 5,
+                "score": 75,
+                "from": "1f7797f0-fb55-41c8-9c19-1b90f73d3652"
+              },
+              {
+                "teamId": "c25a8336-8066-4164-9445-4e3ded50a5b0",
+                "name": "Oakland",
+                "seed": 13,
+                "score": 77,
+                "from": "866826e5-4752-4dff-81b4-844c4228ccbb"
+              }
+            ]
+          },
+          {
+            "id": "1ea7a765-0b90-4a62-8627-241808c4f2fe",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "a95ccc07-ba89-47b7-8140-6c1dd34c860e",
+            "contestId": "1fbbb5cd-c7db-4448-988a-892c9f2c581f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "f609f271-97c9-4af9-bda1-b4250bb3f146",
+                "name": "Folsom",
+                "seed": 3,
+                "score": 63,
+                "from": "0d11ef16-7358-488e-80be-6ef08da8b809"
+              },
+              {
+                "teamId": "4c6846da-edc9-43d5-b9df-cad98741ed79",
+                "name": "Franklin",
+                "seed": 6,
+                "score": 61,
+                "from": "603fb2ee-75e7-4bfb-af3e-2598bc542b87"
+              }
+            ]
+          },
+          {
+            "id": "4c7a7139-6141-4a48-91da-ba65ec98eac7",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "a95ccc07-ba89-47b7-8140-6c1dd34c860e",
+            "contestId": "0d681f3c-4390-446e-8ccb-fc80b4a2c695",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "69ec8170-4f0d-48c3-b988-84ff3c3f3cee",
+                "name": "Dougherty Valley",
+                "seed": 7,
+                "score": 59,
+                "from": "55be1ce5-7fd3-473a-a411-c756bc52c405"
+              },
+              {
+                "teamId": "b9d6983f-f628-43e1-90c0-f7ee32f9eb09",
+                "name": "Clayton Valley Charter",
+                "seed": 2,
+                "score": 55,
+                "from": "cf7056ca-7c2f-4988-92ff-9394960d774c"
+              }
+            ]
+          },
+          {
+            "id": "2606c36f-d41c-4a03-8129-91927f05fcff",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "937933f2-621d-4dcf-96ac-beb15f7b78f3",
+            "contestId": "aa29aaf1-51cd-4daa-9322-9abf28f7d457",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9",
+                "name": "King's Academy",
+                "seed": 9,
+                "score": 82,
+                "from": "aa4794fb-4fa4-4345-801a-9fe9fe10d69b"
+              },
+              {
+                "teamId": "c25a8336-8066-4164-9445-4e3ded50a5b0",
+                "name": "Oakland",
+                "seed": 13,
+                "score": 59,
+                "from": "cb2fa967-3309-49c4-a224-047fdf5a137d"
+              }
+            ]
+          },
+          {
+            "id": "a95ccc07-ba89-47b7-8140-6c1dd34c860e",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "937933f2-621d-4dcf-96ac-beb15f7b78f3",
+            "contestId": "00e1d4f6-bfe4-4063-b179-b5cf003b5b13",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "f609f271-97c9-4af9-bda1-b4250bb3f146",
+                "name": "Folsom",
+                "seed": 3,
+                "score": 86,
+                "from": "1ea7a765-0b90-4a62-8627-241808c4f2fe"
+              },
+              {
+                "teamId": "69ec8170-4f0d-48c3-b988-84ff3c3f3cee",
+                "name": "Dougherty Valley",
+                "seed": 7,
+                "score": 61,
+                "from": "4c7a7139-6141-4a48-91da-ba65ec98eac7"
+              }
+            ]
+          },
+          {
+            "id": "7f66194a-85f7-4099-87f9-61938c828497",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "d1db6828-d7a0-4d5e-9d35-b2044ca1937e",
+            "contestId": "218b0561-d5d7-40d6-bb90-9ff388b92599",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "f9adea13-f951-4743-a79c-b8d824e4d231",
+                "name": "La Mirada",
+                "seed": 1,
+                "score": 79,
+                "from": null
+              },
+              {
+                "teamId": "2b6b45d3-4465-4750-ba48-a273b674e37c",
+                "name": "Mater Dei",
+                "seed": 16,
+                "score": 88,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "412ead17-563c-4463-a9cf-3543d70caeda",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "d1db6828-d7a0-4d5e-9d35-b2044ca1937e",
+            "contestId": "780e59b8-de16-4466-83fa-c9bb52d7a557",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "a1400c13-d454-4e1a-ad83-ac657aa6f6f5",
+                "name": "Francis Parker",
+                "seed": 8,
+                "score": 59,
+                "from": null
+              },
+              {
+                "teamId": "a3a4b4d3-bce3-47b1-a57b-30226feba5e1",
+                "name": "JSerra Catholic",
+                "seed": 9,
+                "score": 60,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "84c53d0d-b503-4d31-b7c8-3cc778388d15",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "8c4a8743-c5f3-42d2-97c5-139e5efa991f",
+            "contestId": "d99d0b96-a625-424e-9ef7-8b88115e893c",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "398cc486-5500-4bd2-833d-8784b1349abe",
+                "name": "Victory Christian Academy",
+                "seed": 5,
+                "score": 71,
+                "from": null
+              },
+              {
+                "teamId": "5f1c0e07-76f6-465f-aa0f-9c0e7563223d",
+                "name": "Rancho Christian",
+                "seed": 12,
+                "score": 65,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "6fcb6319-ea51-4ed9-9e86-5b7d3d21d2c5",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "8c4a8743-c5f3-42d2-97c5-139e5efa991f",
+            "contestId": "fc39db88-6bb7-4ba9-83b2-2b59e7ed8eb4",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "229cf8e5-737c-418e-8f4e-f3ac3d566af4",
+                "name": "St. John Bosco",
+                "seed": 4,
+                "score": 65,
+                "from": null
+              },
+              {
+                "teamId": "ff3dcd2f-cdea-46e6-accf-fd929c0a4374",
+                "name": "San Marcos",
+                "seed": 13,
+                "score": 55,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "996dabb0-6a5c-4243-860e-d6e30480ef24",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "06d9ce0f-b42e-4bba-a04f-41ab927b3d68",
+            "contestId": "6fb8effe-8398-4287-af91-8ed852a6d8a2",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "2a9aa423-f97b-4c1c-911b-3f6b7a8cd275",
+                "name": "Crespi",
+                "seed": 3,
+                "score": 83,
+                "from": null
+              },
+              {
+                "teamId": "cf0faea7-1b19-4faa-aff3-250a6b29461a",
+                "name": "Bishop Amat",
+                "seed": 14,
+                "score": 66,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "161416d2-bb2f-4466-afb4-7071d5cf9ab0",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "06d9ce0f-b42e-4bba-a04f-41ab927b3d68",
+            "contestId": "cc741b1d-93de-4fe1-a891-fa33766f553f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "cd10d5d6-9664-409c-94b3-b79aeec15913",
+                "name": "Damien",
+                "seed": 6,
+                "score": 84,
+                "from": null
+              },
+              {
+                "teamId": "1fd761ce-5626-444a-88d8-9f5e602ba80f",
+                "name": "Inglewood",
+                "seed": 11,
+                "score": 65,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "d7c05a84-9e77-478b-91d1-d2b8bb86e945",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "299c54b7-ecf6-4f6a-b55e-e35ef1e8d3c9",
+            "contestId": "c8e90ae5-2123-4168-a808-9d6513714fd1",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "6a4bb546-7266-4859-81e0-936887fa3c98",
+                "name": "Crean Lutheran",
+                "seed": 7,
+                "score": 68,
+                "from": null
+              },
+              {
+                "teamId": "351e2ce0-7021-4bc9-9b29-665923a9b21b",
+                "name": "Santa Fe Christian",
+                "seed": 10,
+                "score": 56,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "016932eb-8e22-4694-a25f-e274cddbf2f0",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "299c54b7-ecf6-4f6a-b55e-e35ef1e8d3c9",
+            "contestId": "b5a3a4ad-ba66-4d50-89d5-c5fcac45096f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b700374b-e564-4aee-a01b-f5d363d642b9",
+                "name": "Centennial",
+                "seed": 2,
+                "score": 42,
+                "from": null
+              },
+              {
+                "teamId": "53cb3e4a-73af-4ecc-a291-38be5d698b67",
+                "name": "Hesperia",
+                "seed": 15,
+                "score": 41,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "d1db6828-d7a0-4d5e-9d35-b2044ca1937e",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "2c5a43fb-4c32-4f73-9aa0-5f60b51e8253",
+            "contestId": "3eb0a19d-97d8-4881-adb3-4297f770421a",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "2b6b45d3-4465-4750-ba48-a273b674e37c",
+                "name": "Mater Dei",
+                "seed": 16,
+                "score": 64,
+                "from": "7f66194a-85f7-4099-87f9-61938c828497"
+              },
+              {
+                "teamId": "a3a4b4d3-bce3-47b1-a57b-30226feba5e1",
+                "name": "JSerra Catholic",
+                "seed": 9,
+                "score": 60,
+                "from": "412ead17-563c-4463-a9cf-3543d70caeda"
+              }
+            ]
+          },
+          {
+            "id": "8c4a8743-c5f3-42d2-97c5-139e5efa991f",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "2c5a43fb-4c32-4f73-9aa0-5f60b51e8253",
+            "contestId": "847ab077-a9b6-459e-94ee-1e4d56df9c64",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "398cc486-5500-4bd2-833d-8784b1349abe",
+                "name": "Victory Christian Academy",
+                "seed": 5,
+                "score": 51,
+                "from": "84c53d0d-b503-4d31-b7c8-3cc778388d15"
+              },
+              {
+                "teamId": "229cf8e5-737c-418e-8f4e-f3ac3d566af4",
+                "name": "St. John Bosco",
+                "seed": 4,
+                "score": 78,
+                "from": "6fcb6319-ea51-4ed9-9e86-5b7d3d21d2c5"
+              }
+            ]
+          },
+          {
+            "id": "06d9ce0f-b42e-4bba-a04f-41ab927b3d68",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "ef71bb89-fc21-4f5a-963d-bcc52025e832",
+            "contestId": "13f873c4-0491-4724-bfe4-2ca59c8b8c5a",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "2a9aa423-f97b-4c1c-911b-3f6b7a8cd275",
+                "name": "Crespi",
+                "seed": 3,
+                "score": 55,
+                "from": "996dabb0-6a5c-4243-860e-d6e30480ef24"
+              },
+              {
+                "teamId": "cd10d5d6-9664-409c-94b3-b79aeec15913",
+                "name": "Damien",
+                "seed": 6,
+                "score": 59,
+                "from": "161416d2-bb2f-4466-afb4-7071d5cf9ab0"
+              }
+            ]
+          },
+          {
+            "id": "299c54b7-ecf6-4f6a-b55e-e35ef1e8d3c9",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "ef71bb89-fc21-4f5a-963d-bcc52025e832",
+            "contestId": "c58db6ce-7fe1-4d21-a276-11776657405a",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "6a4bb546-7266-4859-81e0-936887fa3c98",
+                "name": "Crean Lutheran",
+                "seed": 7,
+                "score": 71,
+                "from": "d7c05a84-9e77-478b-91d1-d2b8bb86e945"
+              },
+              {
+                "teamId": "b700374b-e564-4aee-a01b-f5d363d642b9",
+                "name": "Centennial",
+                "seed": 2,
+                "score": 66,
+                "from": "016932eb-8e22-4694-a25f-e274cddbf2f0"
+              }
+            ]
+          },
+          {
+            "id": "2c5a43fb-4c32-4f73-9aa0-5f60b51e8253",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "8ff5ce40-cb4a-4f10-bd39-1e50a87444cb",
+            "contestId": "7883684d-a184-4d03-8db8-ebe95eb0c7a0",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "2b6b45d3-4465-4750-ba48-a273b674e37c",
+                "name": "Mater Dei",
+                "seed": 16,
+                "score": 71,
+                "from": "d1db6828-d7a0-4d5e-9d35-b2044ca1937e"
+              },
+              {
+                "teamId": "229cf8e5-737c-418e-8f4e-f3ac3d566af4",
+                "name": "St. John Bosco",
+                "seed": 4,
+                "score": 75,
+                "from": "8c4a8743-c5f3-42d2-97c5-139e5efa991f"
+              }
+            ]
+          },
+          {
+            "id": "ef71bb89-fc21-4f5a-963d-bcc52025e832",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "8ff5ce40-cb4a-4f10-bd39-1e50a87444cb",
+            "contestId": "2a2a1aaf-a169-45e1-a1eb-d0166fbdaea9",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "cd10d5d6-9664-409c-94b3-b79aeec15913",
+                "name": "Damien",
+                "seed": 6,
+                "score": 49,
+                "from": "06d9ce0f-b42e-4bba-a04f-41ab927b3d68"
+              },
+              {
+                "teamId": "6a4bb546-7266-4859-81e0-936887fa3c98",
+                "name": "Crean Lutheran",
+                "seed": 7,
+                "score": 44,
+                "from": "299c54b7-ecf6-4f6a-b55e-e35ef1e8d3c9"
+              }
+            ]
+          },
+          {
+            "id": "937933f2-621d-4dcf-96ac-beb15f7b78f3",
+            "round": "Regional Finals",
+            "roundDate": "2026-03-10",
+            "next": "73c28039-548c-4b13-9203-2a933ee8b684",
+            "contestId": "487899cd-6305-4dbb-965a-318f6b41cb26",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9",
+                "name": "King's Academy",
+                "seed": 9,
+                "score": 68,
+                "from": "2606c36f-d41c-4a03-8129-91927f05fcff"
+              },
+              {
+                "teamId": "f609f271-97c9-4af9-bda1-b4250bb3f146",
+                "name": "Folsom",
+                "seed": 3,
+                "score": 78,
+                "from": "a95ccc07-ba89-47b7-8140-6c1dd34c860e"
+              }
+            ]
+          },
+          {
+            "id": "8ff5ce40-cb4a-4f10-bd39-1e50a87444cb",
+            "round": "Regional Finals",
+            "roundDate": "2026-03-10",
+            "next": "73c28039-548c-4b13-9203-2a933ee8b684",
+            "contestId": "869400a1-2b97-4c2f-914d-b6dc1f59a84b",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "229cf8e5-737c-418e-8f4e-f3ac3d566af4",
+                "name": "St. John Bosco",
+                "seed": 4,
+                "score": 41,
+                "from": "2c5a43fb-4c32-4f73-9aa0-5f60b51e8253"
+              },
+              {
+                "teamId": "cd10d5d6-9664-409c-94b3-b79aeec15913",
+                "name": "Damien",
+                "seed": 6,
+                "score": 48,
+                "from": "ef71bb89-fc21-4f5a-963d-bcc52025e832"
+              }
+            ]
+          },
+          {
+            "id": "73c28039-548c-4b13-9203-2a933ee8b684",
+            "round": "State Final",
+            "roundDate": "2026-03-13",
+            "next": null,
+            "contestId": "a4ad73d3-3277-4f91-99e7-5ec3bab2535a",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": "Golden 1 Center",
+            "sides": [
+              {
+                "teamId": "f609f271-97c9-4af9-bda1-b4250bb3f146",
+                "name": "Folsom",
+                "seed": 3,
+                "score": 55,
+                "from": "937933f2-621d-4dcf-96ac-beb15f7b78f3"
+              },
+              {
+                "teamId": "cd10d5d6-9664-409c-94b3-b79aeec15913",
+                "name": "Damien",
+                "seed": 6,
+                "score": 58,
+                "from": "8ff5ce40-cb4a-4f10-bd39-1e50a87444cb"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event": "cif",
         "url": "https://www.maxpreps.com/tournament/nE2FDaw_lU-hr9lsBJoezg/-Qa-iGS-zEe7bgo4i2GL9g/basketball-25-26/2026-cif-state-boys-basketball-championships-division-ii.htm",
         "tournament": "2026 CIF State Boys Basketball Championships",
         "bracketId": "88be06f9-be64-47cc-bb6e-0a388b618bf6",
@@ -4282,6 +5543,1896 @@
                 "seed": 3,
                 "score": 64,
                 "from": "15ff7189-6a33-4183-b938-ff9a6611660c"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event": "cif",
+        "url": "https://www.maxpreps.com/tournament/nE2FDaw_lU-hr9lsBJoezg/r_QJ8tHgik-ERApDetX8Hw/basketball-25-26/2026-cif-state-boys-basketball-championships-division-iv.htm",
+        "tournament": "2026 CIF State Boys Basketball Championships",
+        "bracketId": "f209f4af-e0d1-4f8a-8444-0a437ad5fc1f",
+        "name": "Division IV",
+        "matchups": [
+          {
+            "id": "2fb8e2c2-f389-4adc-abc5-299a33e0143e",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "e63e4789-6d89-4de6-9591-e63b4db2560d",
+            "contestId": "df4f7243-1a60-4dba-ad82-aef94e2fa2f3",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "041ef7b7-089b-4e7d-9c9c-9ff1f833f829",
+                "name": "Chico",
+                "seed": 1,
+                "score": 66,
+                "from": null
+              },
+              {
+                "teamId": "280e003a-95fc-4ac2-a10b-a3773afe79ac",
+                "name": "Colfax",
+                "seed": 16,
+                "score": 60,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "278a3487-4d9d-4b65-9bff-1a5bb6e6b47f",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "e63e4789-6d89-4de6-9591-e63b4db2560d",
+            "contestId": "26dda489-f06f-472f-955a-c31552165ed7",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "02a9ef68-8fa7-40a7-be84-bf6c54cf9e15",
+                "name": "Marysville",
+                "seed": 8,
+                "score": 80,
+                "from": null
+              },
+              {
+                "teamId": "fe1a574e-0d22-4d7b-9f57-62056d7914f5",
+                "name": "Foothill",
+                "seed": 9,
+                "score": 66,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "85073120-288c-424f-ad57-3036972e00fb",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "30f25f42-315e-4fa9-adb4-9f10c84c2615",
+            "contestId": "eab9c3df-0c0e-4452-9e8d-ad4c29de97c2",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "700a8b1d-c836-44f0-9b24-c255c186d926",
+                "name": "Half Moon Bay",
+                "seed": 5,
+                "score": 64,
+                "from": null
+              },
+              {
+                "teamId": "cb1b553b-d2e4-487d-bd22-876660416421",
+                "name": "University Prep",
+                "seed": 12,
+                "score": 61,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "dacd5966-5c03-4cbc-885f-f1c397355339",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "30f25f42-315e-4fa9-adb4-9f10c84c2615",
+            "contestId": "7b337be6-996c-4d0c-8859-cced09b27cce",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557",
+                "name": "Lincoln",
+                "seed": 4,
+                "score": 60,
+                "from": null
+              },
+              {
+                "teamId": "923b5fde-fbdb-45a6-92fc-3ebfbfbefb22",
+                "name": "Sanger West",
+                "seed": 13,
+                "score": 71,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "7b2affe6-09b0-4344-aa19-bd9259d11a02",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "76ae97de-b8f0-471d-a643-afd9a66033b7",
+            "contestId": "94ac7783-decc-4e8c-992a-fbc96850c63a",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "f793d505-3fe9-41d5-9721-6b472d1c2b02",
+                "name": "Enterprise",
+                "seed": 3,
+                "score": 47,
+                "from": null
+              },
+              {
+                "teamId": "c926ffa3-30c6-428e-a294-a9ab8321e826",
+                "name": "Bret Harte",
+                "seed": 14,
+                "score": 57,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "3bba3a4d-d318-489a-ba0c-a22a99ebb7d0",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "76ae97de-b8f0-471d-a643-afd9a66033b7",
+            "contestId": "bc98a010-2328-4adb-9802-cc4ad03f7ca7",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "1806a4eb-3371-4e7c-a755-835229bc515e",
+                "name": "Sacred Heart Cathedral Preparatory",
+                "seed": 6,
+                "score": 48,
+                "from": null
+              },
+              {
+                "teamId": "e7e9de5f-0d5a-4d23-9e65-def42bf5ebbc",
+                "name": "Burlingame",
+                "seed": 11,
+                "score": 55,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "17eebb4d-00bc-47e4-94fd-477548bbdaad",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "dbf83c96-8745-4981-966d-90fa6fd0b29d",
+            "contestId": "4f9ccf0b-6381-4a78-91e8-91ab333fda8f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "91cb128e-d7fd-47b8-9bec-fac127142855",
+                "name": "McLane",
+                "seed": 7,
+                "score": 39,
+                "from": null
+              },
+              {
+                "teamId": "a8cc3305-2fa6-4e76-91ea-5bea8583505a",
+                "name": "Soquel",
+                "seed": 10,
+                "score": 44,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "b1bb24d5-ece2-453d-9d85-9a6c01f20255",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "dbf83c96-8745-4981-966d-90fa6fd0b29d",
+            "contestId": "1f2c99d5-cbb9-4b5d-9fbb-7f738b643a31",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "27d82a51-2b44-492e-b2cf-114730027de3",
+                "name": "Sacred Heart Prep",
+                "seed": 2,
+                "score": 67,
+                "from": null
+              },
+              {
+                "teamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172",
+                "name": "Lowell",
+                "seed": 15,
+                "score": 63,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "e63e4789-6d89-4de6-9591-e63b4db2560d",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "a9175c76-bcf6-4a92-980b-c382cd6876d0",
+            "contestId": "52980a24-023c-425a-b6ae-9a8e45ff2402",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "041ef7b7-089b-4e7d-9c9c-9ff1f833f829",
+                "name": "Chico",
+                "seed": 1,
+                "score": 58,
+                "from": "2fb8e2c2-f389-4adc-abc5-299a33e0143e"
+              },
+              {
+                "teamId": "02a9ef68-8fa7-40a7-be84-bf6c54cf9e15",
+                "name": "Marysville",
+                "seed": 8,
+                "score": 65,
+                "from": "278a3487-4d9d-4b65-9bff-1a5bb6e6b47f"
+              }
+            ]
+          },
+          {
+            "id": "30f25f42-315e-4fa9-adb4-9f10c84c2615",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "a9175c76-bcf6-4a92-980b-c382cd6876d0",
+            "contestId": "30026608-2d86-42a8-8ac0-3cd00a54914f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "700a8b1d-c836-44f0-9b24-c255c186d926",
+                "name": "Half Moon Bay",
+                "seed": 5,
+                "score": 56,
+                "from": "85073120-288c-424f-ad57-3036972e00fb"
+              },
+              {
+                "teamId": "923b5fde-fbdb-45a6-92fc-3ebfbfbefb22",
+                "name": "Sanger West",
+                "seed": 13,
+                "score": 54,
+                "from": "dacd5966-5c03-4cbc-885f-f1c397355339"
+              }
+            ]
+          },
+          {
+            "id": "76ae97de-b8f0-471d-a643-afd9a66033b7",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "d77cc03e-a8fc-4c72-91d1-fe13401ede40",
+            "contestId": "cdf28ce5-2bf9-4cd9-8f77-7fc2fc92e5b6",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "c926ffa3-30c6-428e-a294-a9ab8321e826",
+                "name": "Bret Harte",
+                "seed": 14,
+                "score": 38,
+                "from": "7b2affe6-09b0-4344-aa19-bd9259d11a02"
+              },
+              {
+                "teamId": "e7e9de5f-0d5a-4d23-9e65-def42bf5ebbc",
+                "name": "Burlingame",
+                "seed": 11,
+                "score": 52,
+                "from": "3bba3a4d-d318-489a-ba0c-a22a99ebb7d0"
+              }
+            ]
+          },
+          {
+            "id": "dbf83c96-8745-4981-966d-90fa6fd0b29d",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "d77cc03e-a8fc-4c72-91d1-fe13401ede40",
+            "contestId": "78842d9c-146c-4b74-9a66-226dff0a2e54",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "a8cc3305-2fa6-4e76-91ea-5bea8583505a",
+                "name": "Soquel",
+                "seed": 10,
+                "score": 48,
+                "from": "17eebb4d-00bc-47e4-94fd-477548bbdaad"
+              },
+              {
+                "teamId": "27d82a51-2b44-492e-b2cf-114730027de3",
+                "name": "Sacred Heart Prep",
+                "seed": 2,
+                "score": 59,
+                "from": "b1bb24d5-ece2-453d-9d85-9a6c01f20255"
+              }
+            ]
+          },
+          {
+            "id": "a9175c76-bcf6-4a92-980b-c382cd6876d0",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "f78466b5-1766-45ed-adc6-cd70facc5836",
+            "contestId": "053ab63b-44d3-4987-8386-82704535fb82",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "02a9ef68-8fa7-40a7-be84-bf6c54cf9e15",
+                "name": "Marysville",
+                "seed": 8,
+                "score": 51,
+                "from": "e63e4789-6d89-4de6-9591-e63b4db2560d"
+              },
+              {
+                "teamId": "700a8b1d-c836-44f0-9b24-c255c186d926",
+                "name": "Half Moon Bay",
+                "seed": 5,
+                "score": 68,
+                "from": "30f25f42-315e-4fa9-adb4-9f10c84c2615"
+              }
+            ]
+          },
+          {
+            "id": "d77cc03e-a8fc-4c72-91d1-fe13401ede40",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "f78466b5-1766-45ed-adc6-cd70facc5836",
+            "contestId": "06149012-0328-4249-bb2b-b6f74f0cf43e",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "e7e9de5f-0d5a-4d23-9e65-def42bf5ebbc",
+                "name": "Burlingame",
+                "seed": 11,
+                "score": 54,
+                "from": "76ae97de-b8f0-471d-a643-afd9a66033b7"
+              },
+              {
+                "teamId": "27d82a51-2b44-492e-b2cf-114730027de3",
+                "name": "Sacred Heart Prep",
+                "seed": 2,
+                "score": 60,
+                "from": "dbf83c96-8745-4981-966d-90fa6fd0b29d"
+              }
+            ]
+          },
+          {
+            "id": "ba4185a1-3ea6-457f-8280-fa6bf9ef3e99",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "75b0004a-c73d-43dd-8634-757a27916546",
+            "contestId": "0091183d-55ee-43ec-8313-401e2337203f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "0089faad-de1d-4fb2-9887-9b94a7d7bbad",
+                "name": "Tulare Union",
+                "seed": 1,
+                "score": 60,
+                "from": null
+              },
+              {
+                "teamId": "ef2f76b3-82bf-4f56-afa1-8323df22a2bd",
+                "name": "Salesian",
+                "seed": 16,
+                "score": 51,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "dee7c8fb-65d3-4a83-a458-5e4433e68982",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "75b0004a-c73d-43dd-8634-757a27916546",
+            "contestId": "95865013-9ee0-4c65-811b-b4768f9ce83f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "3a69fc97-fdd3-46c1-813f-4252530da278",
+                "name": "Valencia",
+                "seed": 8,
+                "score": 67,
+                "from": null
+              },
+              {
+                "teamId": "9b33cc3d-0504-466f-a3b8-91f5123dfc75",
+                "name": "Ramona",
+                "seed": 9,
+                "score": 62,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "1d9571b2-5688-45fd-994a-004ec059c9af",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "e337b1b8-dcc8-452b-9533-d85a5c4c198c",
+            "contestId": "07f5fba6-f067-41a1-9993-113dbf94750f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "be91941f-cffe-4891-8de1-7652ae9d89b3",
+                "name": "Laguna Hills",
+                "seed": 5,
+                "score": 79,
+                "from": null
+              },
+              {
+                "teamId": "3f780249-6d3c-4179-b88c-a0d085851bf3",
+                "name": "Vasquez",
+                "seed": 12,
+                "score": 93,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "21e54d60-00ba-46d3-9731-ba6990c0bf2f",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "e337b1b8-dcc8-452b-9533-d85a5c4c198c",
+            "contestId": "c21b5c90-1390-4d2e-93ef-d094bde532b6",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "efca3a35-79ab-47d1-904f-b01c5a1c5758",
+                "name": "Central Valley Christian",
+                "seed": 4,
+                "score": 39,
+                "from": null
+              },
+              {
+                "teamId": "8524cb4a-b5ee-409e-88f6-40de479c0b7b",
+                "name": "Moreno Valley",
+                "seed": 13,
+                "score": 41,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "840cc090-12c1-4b31-a1a2-4481e0f8afe3",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "93f6e461-dc41-4a72-b948-6a8afdfd30f6",
+            "contestId": "c7140f92-a35d-4e77-9d59-9263e3812707",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "684b3413-6189-4268-8532-111afb3a24d7",
+                "name": "San Juan Hills",
+                "seed": 3,
+                "score": 64,
+                "from": null
+              },
+              {
+                "teamId": "5e0e6bfe-cf2e-4050-96b3-cb4dbe7d2655",
+                "name": "Pacific Ridge",
+                "seed": 14,
+                "score": 57,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "dca6fb36-8d51-4274-a17e-d3032005e5d9",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "93f6e461-dc41-4a72-b948-6a8afdfd30f6",
+            "contestId": "b89764d0-6fec-4ac8-8b94-872841a46505",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "322eaa3a-448f-4aaa-acf9-24bee7888f6b",
+                "name": "Ramona",
+                "seed": 6,
+                "score": 50,
+                "from": null
+              },
+              {
+                "teamId": "cb134f17-80c0-44ef-9e36-1e3dc29c2fdc",
+                "name": "Venice",
+                "seed": 11,
+                "score": 61,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "1f991415-723d-43d3-80b5-77ab7af25694",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "e84a35d4-9985-4b39-b974-5ef90c2eb4e7",
+            "contestId": "65a2f2b5-cc94-4e8b-94d3-5fc7e3e398ef",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "298c4785-f891-44e1-bcd2-66d03a3374b7",
+                "name": "Army-Navy",
+                "seed": 7,
+                "score": 57,
+                "from": null
+              },
+              {
+                "teamId": "d9a652ea-c41e-478e-a2ce-934c2c8a8b34",
+                "name": "Chatsworth",
+                "seed": 10,
+                "score": 48,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "0ad42698-2403-4b2d-9ab5-032131a2f89c",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "e84a35d4-9985-4b39-b974-5ef90c2eb4e7",
+            "contestId": "38336e2b-f07e-43d6-adf5-d5ed0b716272",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "1fd5ff77-0482-4f19-a9c2-e03a6ef04ce8",
+                "name": "Granada Hills Charter",
+                "seed": 2,
+                "score": 55,
+                "from": null
+              },
+              {
+                "teamId": "72544e43-a5ef-4174-86a4-173178a1db95",
+                "name": "Rialto",
+                "seed": 15,
+                "score": 52,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "75b0004a-c73d-43dd-8634-757a27916546",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "1a0bcba5-fe8d-49c0-9891-178394839b30",
+            "contestId": "4ef8b3c3-c29e-4f9d-9f64-531cdcb13e2e",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "0089faad-de1d-4fb2-9887-9b94a7d7bbad",
+                "name": "Tulare Union",
+                "seed": 1,
+                "score": 71,
+                "from": "ba4185a1-3ea6-457f-8280-fa6bf9ef3e99"
+              },
+              {
+                "teamId": "3a69fc97-fdd3-46c1-813f-4252530da278",
+                "name": "Valencia",
+                "seed": 8,
+                "score": 53,
+                "from": "dee7c8fb-65d3-4a83-a458-5e4433e68982"
+              }
+            ]
+          },
+          {
+            "id": "e337b1b8-dcc8-452b-9533-d85a5c4c198c",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "1a0bcba5-fe8d-49c0-9891-178394839b30",
+            "contestId": "8ea08ea1-e612-4b9c-83c7-0f3536244c44",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "3f780249-6d3c-4179-b88c-a0d085851bf3",
+                "name": "Vasquez",
+                "seed": 12,
+                "score": 49,
+                "from": "1d9571b2-5688-45fd-994a-004ec059c9af"
+              },
+              {
+                "teamId": "8524cb4a-b5ee-409e-88f6-40de479c0b7b",
+                "name": "Moreno Valley",
+                "seed": 13,
+                "score": 47,
+                "from": "21e54d60-00ba-46d3-9731-ba6990c0bf2f"
+              }
+            ]
+          },
+          {
+            "id": "93f6e461-dc41-4a72-b948-6a8afdfd30f6",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "62a23e33-93d8-45fc-803a-81df4c6d6202",
+            "contestId": "6cc0758c-87f0-4f64-a853-1b3e41a92e22",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "684b3413-6189-4268-8532-111afb3a24d7",
+                "name": "San Juan Hills",
+                "seed": 3,
+                "score": 77,
+                "from": "840cc090-12c1-4b31-a1a2-4481e0f8afe3"
+              },
+              {
+                "teamId": "cb134f17-80c0-44ef-9e36-1e3dc29c2fdc",
+                "name": "Venice",
+                "seed": 11,
+                "score": 56,
+                "from": "dca6fb36-8d51-4274-a17e-d3032005e5d9"
+              }
+            ]
+          },
+          {
+            "id": "e84a35d4-9985-4b39-b974-5ef90c2eb4e7",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "62a23e33-93d8-45fc-803a-81df4c6d6202",
+            "contestId": "0681f893-c781-412c-82ed-6f3e92f192f8",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "298c4785-f891-44e1-bcd2-66d03a3374b7",
+                "name": "Army-Navy",
+                "seed": 7,
+                "score": 43,
+                "from": "1f991415-723d-43d3-80b5-77ab7af25694"
+              },
+              {
+                "teamId": "1fd5ff77-0482-4f19-a9c2-e03a6ef04ce8",
+                "name": "Granada Hills Charter",
+                "seed": 2,
+                "score": 57,
+                "from": "0ad42698-2403-4b2d-9ab5-032131a2f89c"
+              }
+            ]
+          },
+          {
+            "id": "1a0bcba5-fe8d-49c0-9891-178394839b30",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "88184de0-5320-446b-8cbb-b67eb3d1c17c",
+            "contestId": "ffa26e19-a931-48da-9da5-8ee4d08a639b",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "0089faad-de1d-4fb2-9887-9b94a7d7bbad",
+                "name": "Tulare Union",
+                "seed": 1,
+                "score": 73,
+                "from": "75b0004a-c73d-43dd-8634-757a27916546"
+              },
+              {
+                "teamId": "3f780249-6d3c-4179-b88c-a0d085851bf3",
+                "name": "Vasquez",
+                "seed": 12,
+                "score": 70,
+                "from": "e337b1b8-dcc8-452b-9533-d85a5c4c198c"
+              }
+            ]
+          },
+          {
+            "id": "62a23e33-93d8-45fc-803a-81df4c6d6202",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "88184de0-5320-446b-8cbb-b67eb3d1c17c",
+            "contestId": "4fcf1387-651c-4e1c-8fab-838d2a73451c",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "684b3413-6189-4268-8532-111afb3a24d7",
+                "name": "San Juan Hills",
+                "seed": 3,
+                "score": 66,
+                "from": "93f6e461-dc41-4a72-b948-6a8afdfd30f6"
+              },
+              {
+                "teamId": "1fd5ff77-0482-4f19-a9c2-e03a6ef04ce8",
+                "name": "Granada Hills Charter",
+                "seed": 2,
+                "score": 61,
+                "from": "e84a35d4-9985-4b39-b974-5ef90c2eb4e7"
+              }
+            ]
+          },
+          {
+            "id": "f78466b5-1766-45ed-adc6-cd70facc5836",
+            "round": "Regional Finals",
+            "roundDate": "2026-03-10",
+            "next": "f6ce7f63-8972-4995-a0b6-f091af00fa01",
+            "contestId": "09829d62-4ef7-42da-b18a-99d40883b23e",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "700a8b1d-c836-44f0-9b24-c255c186d926",
+                "name": "Half Moon Bay",
+                "seed": 5,
+                "score": 51,
+                "from": "a9175c76-bcf6-4a92-980b-c382cd6876d0"
+              },
+              {
+                "teamId": "27d82a51-2b44-492e-b2cf-114730027de3",
+                "name": "Sacred Heart Prep",
+                "seed": 2,
+                "score": 53,
+                "from": "d77cc03e-a8fc-4c72-91d1-fe13401ede40"
+              }
+            ]
+          },
+          {
+            "id": "88184de0-5320-446b-8cbb-b67eb3d1c17c",
+            "round": "Regional Finals",
+            "roundDate": "2026-03-10",
+            "next": "f6ce7f63-8972-4995-a0b6-f091af00fa01",
+            "contestId": "58cdd711-f152-4cfa-8321-d9e2261975c2",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "0089faad-de1d-4fb2-9887-9b94a7d7bbad",
+                "name": "Tulare Union",
+                "seed": 1,
+                "score": 66,
+                "from": "1a0bcba5-fe8d-49c0-9891-178394839b30"
+              },
+              {
+                "teamId": "684b3413-6189-4268-8532-111afb3a24d7",
+                "name": "San Juan Hills",
+                "seed": 3,
+                "score": 74,
+                "from": "62a23e33-93d8-45fc-803a-81df4c6d6202"
+              }
+            ]
+          },
+          {
+            "id": "f6ce7f63-8972-4995-a0b6-f091af00fa01",
+            "round": "State Final",
+            "roundDate": "2026-03-14",
+            "next": null,
+            "contestId": "79f5eb45-b756-45bf-bc45-5ec0816b89a7",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": "Golden 1 Center",
+            "sides": [
+              {
+                "teamId": "27d82a51-2b44-492e-b2cf-114730027de3",
+                "name": "Sacred Heart Prep",
+                "seed": 2,
+                "score": 47,
+                "from": "f78466b5-1766-45ed-adc6-cd70facc5836"
+              },
+              {
+                "teamId": "684b3413-6189-4268-8532-111afb3a24d7",
+                "name": "San Juan Hills",
+                "seed": 3,
+                "score": 45,
+                "from": "88184de0-5320-446b-8cbb-b67eb3d1c17c"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event": "cif",
+        "url": "https://www.maxpreps.com/tournament/nE2FDaw_lU-hr9lsBJoezg/Dfo_DELE6UKUW0Vep_QegQ/basketball-25-26/2026-cif-state-boys-basketball-championships-division-v.htm",
+        "tournament": "2026 CIF State Boys Basketball Championships",
+        "bracketId": "0c3ffa0d-c442-42e9-945b-455ea7f41e81",
+        "name": "Division V",
+        "matchups": [
+          {
+            "id": "909ba299-7d34-4e77-8d91-9e805113a13a",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "5b9b8dbc-208d-4a16-a49c-68c98cbc4e4c",
+            "contestId": null,
+            "dateLocal": null,
+            "bye": true,
+            "winner": null,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "312b4df9-c378-4ba7-8733-d4d40d8ecad4",
+                "name": "Mission San Jose",
+                "seed": 1,
+                "score": null,
+                "from": null
+              },
+              {
+                "teamId": null,
+                "name": null,
+                "seed": null,
+                "score": null,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "24ff6995-3166-4764-99f6-0904bec29279",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "5b9b8dbc-208d-4a16-a49c-68c98cbc4e4c",
+            "contestId": "f0bea188-99ae-4f67-85d4-07002c366a07",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "c736927a-4a4c-489e-89c0-e99c76dba71b",
+                "name": "Oroville",
+                "seed": 8,
+                "score": 67,
+                "from": null
+              },
+              {
+                "teamId": "0bc7d75c-9c4f-493f-ad2e-7a87edaa725d",
+                "name": "Drew",
+                "seed": 9,
+                "score": 51,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "d2856094-c4b8-43bd-9e8b-68e262d4780c",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "91fbfc60-db53-41c5-b294-112c47a2f255",
+            "contestId": "c10747d6-ce11-4ec6-8e77-7a0448c6a8ea",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "a20a7bfb-1245-4623-a808-d19e4f126ce7",
+                "name": "Eureka",
+                "seed": 5,
+                "score": 75,
+                "from": null
+              },
+              {
+                "teamId": "ff6c4d6a-3e20-492a-9b75-d1daa38d4d20",
+                "name": "Fortune Early College",
+                "seed": 12,
+                "score": 67,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "8999027f-54ad-40d9-9389-57772d6d3b7d",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "91fbfc60-db53-41c5-b294-112c47a2f255",
+            "contestId": "5fc09519-745a-4922-b616-846a54db4578",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "5bf832b9-d7e7-4ece-be77-f801e5b6f1d4",
+                "name": "Argonaut",
+                "seed": 4,
+                "score": 53,
+                "from": null
+              },
+              {
+                "teamId": "def22824-b759-41b8-a782-d17781e62a1b",
+                "name": "Weed",
+                "seed": 13,
+                "score": 55,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "75a0f46f-556d-4e97-99a6-0ee5d44146a4",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "59e2d53b-92ee-4011-ba94-07898541eb71",
+            "contestId": "f697851b-2aa2-405e-94ae-cbbfa3e682e4",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "a5eb7a23-ec6a-4184-802a-b1a087f97c1a",
+                "name": "San Marin",
+                "seed": 3,
+                "score": 69,
+                "from": null
+              },
+              {
+                "teamId": "77e06e0b-b80e-4996-871d-d29b1f0cd362",
+                "name": "Trinity",
+                "seed": 14,
+                "score": 55,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "d0bb9e9e-c705-4871-8e4e-cdb2d18c2477",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "59e2d53b-92ee-4011-ba94-07898541eb71",
+            "contestId": "32bf1a5e-0efd-4e82-8c38-f35587308ef3",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "8aaff4bf-7be2-4945-bfc1-98feaedb6ae6",
+                "name": "Woodland Christian",
+                "seed": 6,
+                "score": 63,
+                "from": null
+              },
+              {
+                "teamId": "de4e97d8-897e-48ee-9ab4-3136d717dc15",
+                "name": "Orland",
+                "seed": 11,
+                "score": 45,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "872b4c59-524e-41a6-98e9-ab86d0dcedeb",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "c91094db-e7eb-41a7-94a8-e58029852c24",
+            "contestId": "cfecc5bc-0f72-4b93-a3e7-995876f90bbd",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b65f2bb9-f2be-4c6c-8d6a-4e5124351523",
+                "name": "Sonoma Academy",
+                "seed": 7,
+                "score": 65,
+                "from": null
+              },
+              {
+                "teamId": "d7cb8734-cfd5-4076-9573-bcc2547511fa",
+                "name": "Gridley",
+                "seed": 10,
+                "score": 60,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "f8d7d0b6-1e77-49b7-aabe-d47c0d3f79ea",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "c91094db-e7eb-41a7-94a8-e58029852c24",
+            "contestId": "dc0e5136-c91c-4367-81af-0c0454577663",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "3ed10994-ad13-48de-a0bf-8ddb12dd120c",
+                "name": "Rancho Cotate",
+                "seed": 2,
+                "score": 50,
+                "from": null
+              },
+              {
+                "teamId": "9ee91bb3-4a38-4432-9d60-b91aacf8bc3c",
+                "name": "Mt. Shasta",
+                "seed": 15,
+                "score": 47,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "5b9b8dbc-208d-4a16-a49c-68c98cbc4e4c",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "1968e879-7ac5-407c-a84c-eed96b65bba5",
+            "contestId": "ebad3aa4-36b8-4936-988c-e0387b2902db",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "312b4df9-c378-4ba7-8733-d4d40d8ecad4",
+                "name": "Mission San Jose",
+                "seed": 1,
+                "score": 56,
+                "from": "909ba299-7d34-4e77-8d91-9e805113a13a"
+              },
+              {
+                "teamId": "c736927a-4a4c-489e-89c0-e99c76dba71b",
+                "name": "Oroville",
+                "seed": 8,
+                "score": 46,
+                "from": "24ff6995-3166-4764-99f6-0904bec29279"
+              }
+            ]
+          },
+          {
+            "id": "91fbfc60-db53-41c5-b294-112c47a2f255",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "1968e879-7ac5-407c-a84c-eed96b65bba5",
+            "contestId": "e22fd85a-f82e-4032-a341-d8d5471a7797",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "a20a7bfb-1245-4623-a808-d19e4f126ce7",
+                "name": "Eureka",
+                "seed": 5,
+                "score": 52,
+                "from": "d2856094-c4b8-43bd-9e8b-68e262d4780c"
+              },
+              {
+                "teamId": "def22824-b759-41b8-a782-d17781e62a1b",
+                "name": "Weed",
+                "seed": 13,
+                "score": 59,
+                "from": "8999027f-54ad-40d9-9389-57772d6d3b7d"
+              }
+            ]
+          },
+          {
+            "id": "59e2d53b-92ee-4011-ba94-07898541eb71",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "1cbb9f30-de40-4b0c-91af-50a78d3e40a9",
+            "contestId": "7992e01e-068e-495b-ad43-b6655cf9400e",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "a5eb7a23-ec6a-4184-802a-b1a087f97c1a",
+                "name": "San Marin",
+                "seed": 3,
+                "score": 69,
+                "from": "75a0f46f-556d-4e97-99a6-0ee5d44146a4"
+              },
+              {
+                "teamId": "8aaff4bf-7be2-4945-bfc1-98feaedb6ae6",
+                "name": "Woodland Christian",
+                "seed": 6,
+                "score": 30,
+                "from": "d0bb9e9e-c705-4871-8e4e-cdb2d18c2477"
+              }
+            ]
+          },
+          {
+            "id": "c91094db-e7eb-41a7-94a8-e58029852c24",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "1cbb9f30-de40-4b0c-91af-50a78d3e40a9",
+            "contestId": "e21ed335-c924-4fdb-a9da-404b86c3c65a",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b65f2bb9-f2be-4c6c-8d6a-4e5124351523",
+                "name": "Sonoma Academy",
+                "seed": 7,
+                "score": 42,
+                "from": "872b4c59-524e-41a6-98e9-ab86d0dcedeb"
+              },
+              {
+                "teamId": "3ed10994-ad13-48de-a0bf-8ddb12dd120c",
+                "name": "Rancho Cotate",
+                "seed": 2,
+                "score": 44,
+                "from": "f8d7d0b6-1e77-49b7-aabe-d47c0d3f79ea"
+              }
+            ]
+          },
+          {
+            "id": "1968e879-7ac5-407c-a84c-eed96b65bba5",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "bda5374c-c53d-4d44-865f-70c413465f5d",
+            "contestId": "ac90748d-8dc9-42bc-8e8f-a8f4c833202a",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "312b4df9-c378-4ba7-8733-d4d40d8ecad4",
+                "name": "Mission San Jose",
+                "seed": 1,
+                "score": 62,
+                "from": "5b9b8dbc-208d-4a16-a49c-68c98cbc4e4c"
+              },
+              {
+                "teamId": "def22824-b759-41b8-a782-d17781e62a1b",
+                "name": "Weed",
+                "seed": 13,
+                "score": 58,
+                "from": "91fbfc60-db53-41c5-b294-112c47a2f255"
+              }
+            ]
+          },
+          {
+            "id": "1cbb9f30-de40-4b0c-91af-50a78d3e40a9",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "bda5374c-c53d-4d44-865f-70c413465f5d",
+            "contestId": "9149c1cd-1712-4930-a908-0c11337d8277",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "a5eb7a23-ec6a-4184-802a-b1a087f97c1a",
+                "name": "San Marin",
+                "seed": 3,
+                "score": 54,
+                "from": "59e2d53b-92ee-4011-ba94-07898541eb71"
+              },
+              {
+                "teamId": "3ed10994-ad13-48de-a0bf-8ddb12dd120c",
+                "name": "Rancho Cotate",
+                "seed": 2,
+                "score": 47,
+                "from": "c91094db-e7eb-41a7-94a8-e58029852c24"
+              }
+            ]
+          },
+          {
+            "id": "85750a0a-185f-4e0b-9145-db86f2580106",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "18d52ac1-ac08-4142-a961-554a5ceb8f9d",
+            "contestId": null,
+            "dateLocal": null,
+            "bye": true,
+            "winner": null,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "51c32cb1-aec6-4b9f-bc37-78fe619ed925",
+                "name": "Coalinga",
+                "seed": 1,
+                "score": null,
+                "from": null
+              },
+              {
+                "teamId": null,
+                "name": null,
+                "seed": null,
+                "score": null,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "42a86c65-b892-4039-87e5-199c394fe67b",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "18d52ac1-ac08-4142-a961-554a5ceb8f9d",
+            "contestId": "fba03a77-c7fa-4728-b5a9-0ed432304a49",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "21407586-c699-40c2-a950-7c33681ef125",
+                "name": "Colton",
+                "seed": 8,
+                "score": 47,
+                "from": null
+              },
+              {
+                "teamId": "5cd0943b-2161-48b9-b8a1-e22e8021709c",
+                "name": "Verdugo Hills",
+                "seed": 9,
+                "score": 52,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "23335536-55be-490f-a387-70201e118ee4",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "f5e1f9dc-2deb-431c-8aeb-649eb53919e5",
+            "contestId": "ea222265-4157-4955-a4c6-b42f533b25ee",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "a2f59660-f908-4a6b-925a-96375f37b84a",
+                "name": "Orosi",
+                "seed": 5,
+                "score": 59,
+                "from": null
+              },
+              {
+                "teamId": "b7bdde6c-fd9d-48a4-a4f8-4760e633e83a",
+                "name": "Redlands Adventist Academy",
+                "seed": 12,
+                "score": 35,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "b6820158-0341-4073-820b-d6ebf1412da6",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "f5e1f9dc-2deb-431c-8aeb-649eb53919e5",
+            "contestId": "be913275-12c9-4eb8-8edc-d794d733a6a9",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "2fbf5d6d-0ff0-4404-a0ec-a473b674dbcd",
+                "name": "Rowland",
+                "seed": 4,
+                "score": 78,
+                "from": null
+              },
+              {
+                "teamId": "975e1ad0-0cb6-4fa2-9b10-010cc64445f8",
+                "name": "Pacific",
+                "seed": 13,
+                "score": 48,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "a3de7bd5-c5b4-4cbd-b6ae-3c86ff86cb5e",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "bc003d71-7a04-47bd-9c99-cdc3204b0a1e",
+            "contestId": "aca3bd45-55a7-446e-bd3a-20fad17e0a74",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "9559b2b2-4391-43bf-9b32-785a49d2005b",
+                "name": "Canyon",
+                "seed": 3,
+                "score": 83,
+                "from": null
+              },
+              {
+                "teamId": "ca077088-dd99-455b-8ee6-bf8eeb205482",
+                "name": "Franklin",
+                "seed": 14,
+                "score": 66,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "4964e590-4fba-43ab-b645-ef42c21d4525",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "bc003d71-7a04-47bd-9c99-cdc3204b0a1e",
+            "contestId": "60e58574-0303-4f88-91c0-4a1057489f71",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "c61e59ba-af73-4a50-8086-5412459972a6",
+                "name": "Victor Valley",
+                "seed": 6,
+                "score": 72,
+                "from": null
+              },
+              {
+                "teamId": "1efeb7f0-d06a-468f-b656-0a98bcee3bf1",
+                "name": "Edgewood",
+                "seed": 11,
+                "score": 55,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "1972814d-2801-4abc-8180-ed577c9473e4",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "bbece424-6374-4b19-9e59-5687e1342c9e",
+            "contestId": "c2a3ddfc-fc12-42cc-8787-558afc81f33b",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "3a168f62-d1e9-4364-b3a2-1ac89b24ca97",
+                "name": "Preuss UCSD",
+                "seed": 7,
+                "score": 53,
+                "from": null
+              },
+              {
+                "teamId": "000472c2-dee8-4be6-bcdd-c0ff8a4582aa",
+                "name": "South El Monte",
+                "seed": 10,
+                "score": 48,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "71c4df81-72be-48ca-be2b-dd1a10ec4739",
+            "round": "Round I",
+            "roundDate": "2026-03-03",
+            "next": "bbece424-6374-4b19-9e59-5687e1342c9e",
+            "contestId": "aae4172a-9db8-471b-b5c4-a12dc38e4f99",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "9fa535b2-64c5-4f5c-b2d6-6c080ed3a45f",
+                "name": "Sylmar",
+                "seed": 2,
+                "score": 104,
+                "from": null
+              },
+              {
+                "teamId": "83d08e0a-411d-4546-9d7f-0002ee22a3f3",
+                "name": "Canoga Park",
+                "seed": 15,
+                "score": 65,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "18d52ac1-ac08-4142-a961-554a5ceb8f9d",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "2f4de9c4-447d-4cec-802f-131467aee62f",
+            "contestId": "76855278-0405-43d1-96d3-fd9993257692",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "51c32cb1-aec6-4b9f-bc37-78fe619ed925",
+                "name": "Coalinga",
+                "seed": 1,
+                "score": 55,
+                "from": "85750a0a-185f-4e0b-9145-db86f2580106"
+              },
+              {
+                "teamId": "5cd0943b-2161-48b9-b8a1-e22e8021709c",
+                "name": "Verdugo Hills",
+                "seed": 9,
+                "score": 33,
+                "from": "42a86c65-b892-4039-87e5-199c394fe67b"
+              }
+            ]
+          },
+          {
+            "id": "f5e1f9dc-2deb-431c-8aeb-649eb53919e5",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "2f4de9c4-447d-4cec-802f-131467aee62f",
+            "contestId": "4a9367e3-d1bc-4776-b134-5e3105381df8",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "a2f59660-f908-4a6b-925a-96375f37b84a",
+                "name": "Orosi",
+                "seed": 5,
+                "score": 40,
+                "from": "23335536-55be-490f-a387-70201e118ee4"
+              },
+              {
+                "teamId": "2fbf5d6d-0ff0-4404-a0ec-a473b674dbcd",
+                "name": "Rowland",
+                "seed": 4,
+                "score": 41,
+                "from": "b6820158-0341-4073-820b-d6ebf1412da6"
+              }
+            ]
+          },
+          {
+            "id": "bc003d71-7a04-47bd-9c99-cdc3204b0a1e",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "7424b9b2-4770-4109-9359-1cfcaeafeb26",
+            "contestId": "1fd66468-4e23-45bb-aad0-db7ac5c4fc26",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "9559b2b2-4391-43bf-9b32-785a49d2005b",
+                "name": "Canyon",
+                "seed": 3,
+                "score": 67,
+                "from": "a3de7bd5-c5b4-4cbd-b6ae-3c86ff86cb5e"
+              },
+              {
+                "teamId": "c61e59ba-af73-4a50-8086-5412459972a6",
+                "name": "Victor Valley",
+                "seed": 6,
+                "score": 56,
+                "from": "4964e590-4fba-43ab-b645-ef42c21d4525"
+              }
+            ]
+          },
+          {
+            "id": "bbece424-6374-4b19-9e59-5687e1342c9e",
+            "round": "Round II",
+            "roundDate": "2026-03-05",
+            "next": "7424b9b2-4770-4109-9359-1cfcaeafeb26",
+            "contestId": "128d4697-3c63-45e5-8799-c57243c2df89",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "3a168f62-d1e9-4364-b3a2-1ac89b24ca97",
+                "name": "Preuss UCSD",
+                "seed": 7,
+                "score": 76,
+                "from": "1972814d-2801-4abc-8180-ed577c9473e4"
+              },
+              {
+                "teamId": "9fa535b2-64c5-4f5c-b2d6-6c080ed3a45f",
+                "name": "Sylmar",
+                "seed": 2,
+                "score": 99,
+                "from": "71c4df81-72be-48ca-be2b-dd1a10ec4739"
+              }
+            ]
+          },
+          {
+            "id": "2f4de9c4-447d-4cec-802f-131467aee62f",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "2ff388a9-652c-4d5d-9724-ee2a9ebe7efd",
+            "contestId": "3dba118f-f231-475c-a3ff-ac132b0a3462",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "51c32cb1-aec6-4b9f-bc37-78fe619ed925",
+                "name": "Coalinga",
+                "seed": 1,
+                "score": 58,
+                "from": "18d52ac1-ac08-4142-a961-554a5ceb8f9d"
+              },
+              {
+                "teamId": "2fbf5d6d-0ff0-4404-a0ec-a473b674dbcd",
+                "name": "Rowland",
+                "seed": 4,
+                "score": 50,
+                "from": "f5e1f9dc-2deb-431c-8aeb-649eb53919e5"
+              }
+            ]
+          },
+          {
+            "id": "7424b9b2-4770-4109-9359-1cfcaeafeb26",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "2ff388a9-652c-4d5d-9724-ee2a9ebe7efd",
+            "contestId": "72fb1f86-7b74-49bf-aa29-f538ad49e1a4",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "9559b2b2-4391-43bf-9b32-785a49d2005b",
+                "name": "Canyon",
+                "seed": 3,
+                "score": 94,
+                "from": "bc003d71-7a04-47bd-9c99-cdc3204b0a1e"
+              },
+              {
+                "teamId": "9fa535b2-64c5-4f5c-b2d6-6c080ed3a45f",
+                "name": "Sylmar",
+                "seed": 2,
+                "score": 102,
+                "from": "bbece424-6374-4b19-9e59-5687e1342c9e"
+              }
+            ]
+          },
+          {
+            "id": "bda5374c-c53d-4d44-865f-70c413465f5d",
+            "round": "Regional Finals",
+            "roundDate": "2026-03-10",
+            "next": "4b20f194-611e-48e6-b1b0-6af388775d11",
+            "contestId": "c1dc7638-f8e5-47ef-99b8-d94020d2a323",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "312b4df9-c378-4ba7-8733-d4d40d8ecad4",
+                "name": "Mission San Jose",
+                "seed": 1,
+                "score": 46,
+                "from": "1968e879-7ac5-407c-a84c-eed96b65bba5"
+              },
+              {
+                "teamId": "a5eb7a23-ec6a-4184-802a-b1a087f97c1a",
+                "name": "San Marin",
+                "seed": 3,
+                "score": 56,
+                "from": "1cbb9f30-de40-4b0c-91af-50a78d3e40a9"
+              }
+            ]
+          },
+          {
+            "id": "2ff388a9-652c-4d5d-9724-ee2a9ebe7efd",
+            "round": "Regional Finals",
+            "roundDate": "2026-03-10",
+            "next": "4b20f194-611e-48e6-b1b0-6af388775d11",
+            "contestId": "df59e765-e2cb-47fb-95fa-30bf0d6a4460",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "51c32cb1-aec6-4b9f-bc37-78fe619ed925",
+                "name": "Coalinga",
+                "seed": 1,
+                "score": 58,
+                "from": "2f4de9c4-447d-4cec-802f-131467aee62f"
+              },
+              {
+                "teamId": "9fa535b2-64c5-4f5c-b2d6-6c080ed3a45f",
+                "name": "Sylmar",
+                "seed": 2,
+                "score": 66,
+                "from": "7424b9b2-4770-4109-9359-1cfcaeafeb26"
+              }
+            ]
+          },
+          {
+            "id": "4b20f194-611e-48e6-b1b0-6af388775d11",
+            "round": "State Final",
+            "roundDate": "2026-03-13",
+            "next": null,
+            "contestId": "4e6c780d-1c35-4160-8390-00deb697b901",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": "Golden 1 Center",
+            "sides": [
+              {
+                "teamId": "a5eb7a23-ec6a-4184-802a-b1a087f97c1a",
+                "name": "San Marin",
+                "seed": 3,
+                "score": 89,
+                "from": "bda5374c-c53d-4d44-865f-70c413465f5d"
+              },
+              {
+                "teamId": "9fa535b2-64c5-4f5c-b2d6-6c080ed3a45f",
+                "name": "Sylmar",
+                "seed": 2,
+                "score": 64,
+                "from": "2ff388a9-652c-4d5d-9724-ee2a9ebe7efd"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event": "cif",
+        "url": "https://www.maxpreps.com/tournament/nE2FDaw_lU-hr9lsBJoezg/d0mHc_97rUq-5OXfrcdjGQ/basketball-25-26/2026-cif-state-boys-basketball-championships-norcal-division-vi.htm",
+        "tournament": "2026 CIF State Boys Basketball Championships",
+        "bracketId": "73874977-7bff-4aad-bee4-e5dfadc76319",
+        "name": "NorCal Division VI",
+        "matchups": [
+          {
+            "id": "07851983-cf00-4eb3-9561-40487d184b96",
+            "round": "Round I",
+            "roundDate": "2026-03-04",
+            "next": "4616ebf4-0fc0-40c2-a0da-8425c0b0cb7e",
+            "contestId": "7dd59b9e-4f7c-45f7-9d22-9a857885a3be",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "c64c23df-fbc5-47dd-b027-bf77193582d5",
+                "name": "Redding Christian",
+                "seed": 1,
+                "score": 57,
+                "from": null
+              },
+              {
+                "teamId": "cfe23f64-573e-48e8-a78c-f29fb579b44a",
+                "name": "Averroes",
+                "seed": 8,
+                "score": 32,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "007f2647-ff00-40ff-b6f7-8c7e3ec9e4e9",
+            "round": "Round I",
+            "roundDate": "2026-03-04",
+            "next": "4616ebf4-0fc0-40c2-a0da-8425c0b0cb7e",
+            "contestId": "e5903397-c43b-4d96-8e0a-4dbf88ad6bb6",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "24323d9b-18e5-45b9-a1d0-e9c0a509fd3d",
+                "name": "Mendocino",
+                "seed": 4,
+                "score": 55,
+                "from": null
+              },
+              {
+                "teamId": "ef15bf16-bab6-4641-9a53-464c1a0000c8",
+                "name": "Sacramento Adventist",
+                "seed": 5,
+                "score": 48,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "07eb9e3e-9803-4a30-8bc3-a53d74ce1c8d",
+            "round": "Round I",
+            "roundDate": "2026-03-04",
+            "next": "e9f7f104-1aa2-4d2e-a3f8-aa7e16f4246e",
+            "contestId": "cd864f4f-7751-40ec-8217-3c08d1dfee04",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "959422d6-fb18-4b81-9054-b8643007e82b",
+                "name": "Victory Christian",
+                "seed": 3,
+                "score": 74,
+                "from": null
+              },
+              {
+                "teamId": "ecd0dfb9-a1b2-4228-9129-f2e05e9ec393",
+                "name": "San Francisco Waldorf",
+                "seed": 6,
+                "score": 66,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "5cea17f5-748b-4fe0-8f46-9e925746a006",
+            "round": "Round I",
+            "roundDate": "2026-03-04",
+            "next": "e9f7f104-1aa2-4d2e-a3f8-aa7e16f4246e",
+            "contestId": "a09caab3-5bb0-47a9-a861-7708cd6e477f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "dded260b-fa2a-4b38-9219-96908d751fba",
+                "name": "St. Vincent de Paul",
+                "seed": 2,
+                "score": 64,
+                "from": null
+              },
+              {
+                "teamId": "8c349c15-91ac-4966-b5e9-6034cf5e6434",
+                "name": "Biggs",
+                "seed": 7,
+                "score": 52,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "4616ebf4-0fc0-40c2-a0da-8425c0b0cb7e",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "fa3259ce-4832-4c58-be87-27cd15f96da9",
+            "contestId": "a85d8890-f59e-4bfd-b5e0-270ab5f20f08",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "c64c23df-fbc5-47dd-b027-bf77193582d5",
+                "name": "Redding Christian",
+                "seed": 1,
+                "score": 40,
+                "from": "07851983-cf00-4eb3-9561-40487d184b96"
+              },
+              {
+                "teamId": "24323d9b-18e5-45b9-a1d0-e9c0a509fd3d",
+                "name": "Mendocino",
+                "seed": 4,
+                "score": 25,
+                "from": "007f2647-ff00-40ff-b6f7-8c7e3ec9e4e9"
+              }
+            ]
+          },
+          {
+            "id": "e9f7f104-1aa2-4d2e-a3f8-aa7e16f4246e",
+            "round": "Regional Semifinals",
+            "roundDate": "2026-03-07",
+            "next": "fa3259ce-4832-4c58-be87-27cd15f96da9",
+            "contestId": "18741a3e-9720-4c3f-b67f-377407e69d04",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "959422d6-fb18-4b81-9054-b8643007e82b",
+                "name": "Victory Christian",
+                "seed": 3,
+                "score": 59,
+                "from": "07eb9e3e-9803-4a30-8bc3-a53d74ce1c8d"
+              },
+              {
+                "teamId": "dded260b-fa2a-4b38-9219-96908d751fba",
+                "name": "St. Vincent de Paul",
+                "seed": 2,
+                "score": 73,
+                "from": "5cea17f5-748b-4fe0-8f46-9e925746a006"
+              }
+            ]
+          },
+          {
+            "id": "fa3259ce-4832-4c58-be87-27cd15f96da9",
+            "round": "Regional Final",
+            "roundDate": "2026-03-10",
+            "next": null,
+            "contestId": "a2fc8e88-4c17-4344-96ea-f2e8a0b95d49",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "c64c23df-fbc5-47dd-b027-bf77193582d5",
+                "name": "Redding Christian",
+                "seed": 1,
+                "score": 74,
+                "from": "4616ebf4-0fc0-40c2-a0da-8425c0b0cb7e"
+              },
+              {
+                "teamId": "dded260b-fa2a-4b38-9219-96908d751fba",
+                "name": "St. Vincent de Paul",
+                "seed": 2,
+                "score": 37,
+                "from": "e9f7f104-1aa2-4d2e-a3f8-aa7e16f4246e"
               }
             ]
           }
