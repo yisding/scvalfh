@@ -50,6 +50,11 @@ describe('last season’s Open Division', () => {
     const early = view.roundRobinView({ event: 'ccs', name: 'Open Division', url: null, games: input(games.filter((g) => g.date <= '2026-02-23')) });
     expect(early?.final).toBeNull();
     expect(early?.pools).toHaveLength(2);
+    // Part of the schedule only (the first day, then Bellarmine v Serra): the game joining two groups is a pool game.
+    const partial = games.filter((g) => g.date === '2026-02-20' || g.contestId === '14b5e399-a856-4912-80af-fae8a652294e');
+    const v = view.roundRobinView({ event: 'ccs', name: 'Open Division', url: null, games: input(partial) });
+    expect(v?.final).toBeNull();
+    expect(v?.pools.flatMap((p) => p.games).map((g) => g.key)).toContain('14b5e399-a856-4912-80af-fae8a652294e');
     const one = view.roundRobinView({ event: 'ccs', name: 'Open Division', url: null, games: input(games.filter((g) => g.date < '2026-02-27' && [g.home.teamId, g.away.teamId].includes(RIORDAN))) });
     expect(one?.pools.map((p) => p.name)).toEqual([null]);
     expect(view.roundRobinView({ event: 'ccs', name: 'Open Division', url: null, games: [] })).toBeNull();

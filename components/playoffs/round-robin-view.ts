@@ -17,8 +17,10 @@ import type { ContestId, Game } from '../../lib/types';
  * 'Pool B' in the alphabetical order of their first team (the feeds carry no pool name); one pool has no name.
  *
  * THE FINAL is the pool winners' game, which MaxPreps lists with the pool games (2025-26: Riordan 73, St. Ignatius
- * 51, Fri Feb 27): a game of the latest day that joins two pools the earlier games keep apart. A game of the latest
- * day inside one pool is a pool game, so a round robin still being played has no final.
+ * 51, Fri Feb 27): a game of the latest day that joins two pools the earlier games keep apart, each of them a
+ * complete round robin (every pair of its teams met once). A game of the latest day inside one pool is a pool game,
+ * and so is one joining two groups that are not yet whole pools (a feed that lists only part of the schedule), so a
+ * round robin still being played has no final.
  *
  * THE TABLE is each team's record in its pool's games, ordered by wins, then fewer losses, then point difference,
  * then name. It is not the CCS's own order (its tiebreaks are its bylaws', not transcribed here), so the page says
@@ -192,10 +194,15 @@ export function roundRobinView(input: {
   const last = input.games.reduce((max, g) => (g.date > max ? g.date : max), '');
   const earlier = poolsOf(input.games.filter((g) => g.date < last));
   const poolOf = (side: RoundRobinGameInput['home']) => earlier.findIndex((pool) => pool.some((g) => sideKey(g.home) === sideKey(side) || sideKey(g.away) === sideKey(side)));
+  const whole = (pool: readonly RoundRobinGameInput[]) => {
+    const teams = new Set(pool.flatMap((g) => [sideKey(g.home), sideKey(g.away)]));
+    const pairs = new Set(pool.map((g) => [sideKey(g.home), sideKey(g.away)].sort().join('|')));
+    return teams.size >= 3 && pairs.size === (teams.size * (teams.size - 1)) / 2;
+  };
   const finals = input.games.filter((g) => {
     if (g.date !== last || earlier.length < 2) return false;
     const [a, b] = [poolOf(g.home), poolOf(g.away)];
-    return a !== -1 && b !== -1 && a !== b;
+    return a !== -1 && b !== -1 && a !== b && whole(earlier[a]) && whole(earlier[b]);
   });
   const finalGame = finals.length === 1 ? finals[0] : null;
   const poolGames = finalGame ? input.games.filter((g) => g !== finalGame) : input.games;
