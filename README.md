@@ -1188,8 +1188,14 @@ over). Re-checked on 2026-11-29 (`capturedAt` moved to that day), which added li
 page, the UC Davis 11v11's own tournament page, the 2027 4Goals Challenge's registration page (which
 gives the year, so its dates are now `confirmed`), Cal Cup's notice that the tournament is on hold while
 it looks for a venue, and Cal's Tiny Tourney, a 6v6 play day for U8 to U12 teams at Berkeley with no
-2027 date posted. Coverage on 2026-11-29: **35 events** (none under way, 14 coming up, 12 with no dates
-posted, 9 already over) and **6 places where fixtures are posted** (the Stick Together community calendar and its feed,
+2027 date posted. The same day the 2026 editions of the Cal 6s, Stanford 6s, UC Davis 7s and Region 11
+Regional Club Championship were added as earlier entries, read from the 2026 schedules of the clubs that
+have no 2026-27 schedule of their own (NorCal Impact's tournaments page and Chico Hotshots' TeamLinkt
+schedule; Fly FHC's and Roseville FHC's pages list some of them too), so that a club page shows last
+season's tournaments when nothing newer is posted. Lightning's and Infinity's spring 2026 lists were
+added the same way, with two more earlier entries from Lightning's calendar: the Rippers' spring play
+day (Mar 8) and the 2026 Bay Area Hawks Cup (Apr 18). Coverage on 2026-11-29: **41 events** (none
+under way, 14 coming up, 12 with no dates posted, 15 already over) and **6 places where fixtures are posted** (the Stick Together community calendar and its feed,
 SF Hawks' tournament list, the NCFHA calendar, USA Field Hockey's events calendar and future dates, and
 Cal Cup's standings). What is left out, and why, is in the file's `notes`. To refresh it, re-read the
 pages its `sources` and `resources` cite (the SF Hawks list and the Stick Together calendar find most

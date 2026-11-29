@@ -3171,6 +3171,30 @@ description, a calendar feed's markup or a tab the script does not open). What e
   Rippers' spring page lists it). Stanford's shop had nothing for 2027, Cal's 6v6 page still says
   "March 2027" only, and no page gave a date for the Bay Area Hawks Cup, Queens of the Turf or
   Thunderstruck. Web searches found no other 2027 Northern California tournament.
+- **Last season for clubs with no 2026-27 schedule (2026-11-29)**: every Northern California club with
+  no dated event in the 2026-27 season was crawled in Chromium for the tournaments its own pages list.
+  NorCal Impact's tournaments page (`norcalimpactfh.weebly.com/tournaments.html`) has a "Spring 2026
+  Tournaments" list: the Cal 6v6 (Mar 6-8), the Stanford Spring 6s (Apr 4-5), the UC Davis 7v7 and the
+  Infinity Spring Fling (both "TBD", with links to older editions), the Regional Club Championship
+  (listed as Chula Vista; it was at Stanford, May 1-3, where USA Field Hockey's Region 11 results page
+  has Impact third in U-16 and U-19), Cal Cup (already listed) and, left out as before, the Winter
+  Escape showcase and the Lions 7v7 (no date). Chico Hotshots' TeamLinkt schedule (Spring 2026) has
+  the Cal Berkeley 6v6 on Mar 7-8. The 2026 editions take their dates from the NCFHA calendar's event
+  pages (the quotes are their meta descriptions) and add Fly FHC (its 2026 spring list) and Roseville
+  FHC (its UC Davis 7v7 page, Apr 26). Fly's 2026 spring list is tagged in full but for its "USA FH
+  Regional Club Championships - late March thru June": the Region 11 tournament's TourneyMachine page
+  (`IDTournament=h20260413180622454b337ed1588a948`, U16 and U19 only) has no Fly team, and no U-14
+  results were posted. Lightning's SportsEngine calendar, read month by month for January to June
+  2026 (`/event/change_month_list/4354431?month=<m>&year=2026`, a script fragment parsed for its
+  events), gives the Cal 6v6 (Mar 6-8), a Rippers play day (Mar 8, Redwood HS), the Stanford 6s (Apr
+  4-5), the Bay Area Hawks Cup (Apr 18), the UC Davis 7v7 (Apr 25-26) and Cal Cup; each cited by its
+  event page (`/event/show/<id>`). Its "Stanford Tournament: U19G" on Wed Jan 21, 2026 (all day, no
+  other source) is left out. Infinity has no dated 2026 calendar (its Playpass lists only the Spring
+  Fling); its tournaments page (`/programs-1`) lists the Stanford 6v6, Cal 6v6 and UC Davis 7v7, and
+  it is tagged on those three 2026 editions as it already was on Cal Cup. It is in USA Field Hockey's
+  Region 11 U-19 results, but its own pages do not list the RCC. Pac Heights, Performance FH (an FAQ promising tournament info
+  "once posted"), Hayward Hawks (a Playbook registration page), Stryker (stops in 2022) and Lions (2024
+  only) list no tournaments of their own, so they still have none.
 - **Not found**: a site of their own for the NorCal Sharks (Facebook only) or East Bay Field Hockey;
   dates or a host for Hockey Gobble; any NorCal indoor league.
 
