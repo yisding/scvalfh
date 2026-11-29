@@ -1,32 +1,32 @@
 {
   "cifssCrossCheck": {
-    "agreements": 6,
+    "agreements": 7,
     "cifssOnlyScored": 0,
-    "compared": 6,
+    "compared": 7,
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0",
-  "contentHash": "7b5ff01ff3fe91092b5c47698d4bf599d25fbb1e40ce3a8fa03ae49b084c48f3",
+  "contentHash": "72d4989a1e14301958eb5e76057b777cb819550d23bc3aebed758b184766c936",
   "counts": {
     "byLeague": {
       "bval": {
         "backfilled": 0,
-        "finals": 15,
-        "games": 296,
+        "finals": 19,
+        "games": 297,
         "leagueGames": 131,
         "teams": 26
       },
       "pal": {
         "backfilled": 0,
-        "finals": 7,
-        "games": 224,
+        "finals": 8,
+        "games": 225,
         "leagueGames": 110,
         "teams": 16
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 10,
+        "finals": 13,
         "games": 280,
         "leagueGames": 136,
         "teams": 31
@@ -34,20 +34,20 @@
       "psal": {
         "backfilled": 0,
         "finals": 7,
-        "games": 267,
+        "games": 268,
         "leagueGames": 103,
         "teams": 23
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 4,
+        "finals": 5,
         "games": 78,
         "leagueGames": 25,
         "teams": 6
       },
       "scval": {
         "backfilled": 0,
-        "finals": 7,
+        "finals": 9,
         "games": 197,
         "leagueGames": 96,
         "teams": 15
@@ -61,27 +61,27 @@
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 3,
+        "finals": 5,
         "games": 108,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 37,
-    "games": 1314,
+    "finals": 47,
+    "games": 1317,
     "leagueGames": 697,
-    "mismatches": 4,
-    "pending": 9,
+    "mismatches": 2,
+    "pending": 18,
     "teams": 133
   },
   "crossCheck": {
-    "agreements": 8,
+    "agreements": 18,
     "backfilled": 0,
-    "compared": 107,
+    "compared": 108,
     "conflicts": 0,
-    "sbliveOnlyScored": 2
+    "sbliveOnlyScored": 11
   },
-  "fetchedAt": "2026-11-28T15:13:23.205Z",
+  "fetchedAt": "2026-11-29T06:22:23.770Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -431,7 +431,7 @@
     },
     {
       "label": "gunderson schedule",
-      "rowCount": 19,
+      "rowCount": 20,
       "status": "ok"
     },
     {
@@ -661,7 +661,7 @@
     },
     {
       "label": "el-camino-ssf schedule",
-      "rowCount": 26,
+      "rowCount": 27,
       "status": "ok"
     },
     {
@@ -1021,7 +1021,7 @@
     },
     {
       "label": "north-valley-baptist schedule",
-      "rowCount": 17,
+      "rowCount": 18,
       "status": "ok"
     },
     {
@@ -1081,7 +1081,7 @@
     },
     {
       "label": "stratford schedule",
-      "rowCount": 16,
+      "rowCount": 17,
       "status": "ok"
     },
     {
@@ -1106,6 +1106,11 @@
     },
     {
       "label": "sblive 2259-pcal-cypress scoreboard 2026-11-28",
+      "rowCount": 1,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2260-pcal-gabilan scoreboard 2026-11-25",
       "rowCount": 1,
       "status": "ok"
     },
@@ -1196,11 +1201,6 @@
     },
     {
       "label": "sblive 2326-wbal scoreboard 2026-11-25",
-      "rowCount": 1,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2326-wbal scoreboard 2026-11-28",
       "rowCount": 1,
       "status": "ok"
     },
@@ -1331,7 +1331,7 @@
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1077,
+      "rowCount": 1079,
       "status": "ok"
     },
     {
