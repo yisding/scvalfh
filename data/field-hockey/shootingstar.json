@@ -635,7 +635,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-11-29T16:22:36.623Z",
+  "fetchedAt": "2026-11-29T16:58:56.234Z",
   "fields": [
     {
       "id": "h202610202041312748b800b0814094d",
@@ -20080,7 +20080,10 @@
       "layout": null,
       "number": "P204",
       "poolId": "h20261021170730810f4182a2ac0354c",
-      "score": null,
+      "score": [
+        1,
+        3
+      ],
       "sides": [
         {
           "label": "Krossfire U19",
@@ -20095,7 +20098,7 @@
       ],
       "start": "2026-11-29T11:00:00",
       "startUtc": "2026-11-29T16:00:00Z",
-      "status": "scheduled"
+      "status": "final"
     },
     {
       "divisionKey": 40,
@@ -21762,7 +21765,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/29/2026 4:04:54 PM",
+  "sourceVersion": "cached_11/29/2026 4:57:01 PM",
   "teams": [
     {
       "divisionKey": 3,
@@ -25370,13 +25373,13 @@
       "name": "H20 U19",
       "poolId": "h20261021170730810f4182a2ac0354c",
       "record": {
-        "ga": 3,
-        "gd": 9,
-        "gf": 12,
+        "ga": 4,
+        "gd": 11,
+        "gf": 15,
         "l": 0,
-        "pts": 12,
+        "pts": 15,
         "t": 0,
-        "w": 4
+        "w": 5
       },
       "slug": "u19-h20"
     },
@@ -25514,10 +25517,10 @@
       "name": "Krossfire U19",
       "poolId": "h20261021170730810f4182a2ac0354c",
       "record": {
-        "ga": 5,
-        "gd": 1,
-        "gf": 6,
-        "l": 1,
+        "ga": 8,
+        "gd": -1,
+        "gf": 7,
+        "l": 2,
         "pts": 5,
         "t": 2,
         "w": 1
