@@ -26,6 +26,7 @@ import {
 import type { ClubAffiliation, ClubsFile, ClubsView } from '../lib/players/clubs-schema';
 import { nameKey } from '../lib/players/name-compare';
 import { recaseName } from '../lib/sources/person-name';
+import { circuitClassYears, isPlaceholder, parseTeamList, parseTeamPage, splitName } from '../scripts/fetch-club-rosters-circuitstats.mjs';
 import { ageGroupClassYears } from '../scripts/fetch-club-rosters-ncva.mjs';
 
 const json = (rel: string): unknown => JSON.parse(readFileSync(rel, 'utf8'));
@@ -52,7 +53,7 @@ function clubsOf(sport: string): Pick<ClubsView, 'season' | 'clubs' | 'affiliati
 
 const SPORTS = [
   { sport: 'volleyball', sources: ['tm2'] },
-  { sport: 'basketball', sources: ['passport'] },
+  { sport: 'basketball', sources: ['passport', 'circuitstats'] },
   { sport: 'field-hockey', sources: ['sportsrecruits', 'club-site'] },
 ] as const;
 
@@ -216,6 +217,60 @@ describe('the league-roster rule, as the other sports use it', () => {
     expect(at('https://sfyouthfieldhockey.com/current-players/')).toBe('club-site');
     expect(at('https://tm2sign.com/api/public/scheduler-teams/245850/roster')).toBe('tm2');
     expect(at('https://rankings.gotsport.com/teams/145734/roster')).toBe('gotsport');
+    expect(at('https://www.circuitstats.com/eybl/u15/team/oakland-soldiers')).toBe('circuitstats');
+    expect(at('https://www.circuitstats.com/uaa/u15/session2/team/canada-elite-west')).toBe('circuitstats');
+  });
+
+  const circuit = (slug: string, classYears: number[] | undefined, names: Array<[string, string]>): ClubRostersFile['teams'][number] => ({
+    league: 'circuitstats-eybl-u16',
+    division: '16U',
+    teamId: slug,
+    teamName: `${slug} EYBL 16U`,
+    clubId: slug,
+    clubName: slug,
+    url: `https://www.circuitstats.com/eybl/u16/team/${slug}`,
+    classYears,
+    hidden: 0,
+    tooYoung: 0,
+    players: names.map(([firstName, lastName]) => ({ firstName, lastName, gradYear: null, position: null, playerType: null })),
+  });
+  const circuitFile = (teams: ClubRostersFile['teams']): ClubRostersFile => ({
+    ...withTeams(teams),
+    leagues: [{ id: 'circuitstats-eybl-u16', name: 'Nike EYBL 16U', url: 'https://www.circuitstats.com/eybl/u16/teams', clubSeason: '2025-26' }],
+    clubSlugs: { 'circuitstats-near-club': 'near' },
+  });
+
+  it('reads a grade-based circuit age group as its class and the one below it (2026 17U: 2027 and 2028)', () => {
+    expect(circuitClassYears(17, 2026)).toEqual([2027, 2028]);
+    expect(circuitClassYears(16, 2026)).toEqual([2028, 2029]);
+    expect(circuitClassYears(15, 2026)).toEqual([2029, 2030]);
+  });
+
+  it('compares a Circuit Stats row on its age group\'s classes, keyed by the team\'s slug, and refuses one without them', () => {
+    const file = circuitFile([circuit('near-club', [2028, 2029], [['Ann', 'Lee'], ['Bea', 'Ray']])]);
+    expect(ClubRostersFileSchema.safeParse(file).success).toBe(true);
+    expect(clubKey(file.teams[0])).toBe('circuitstats-near-club');
+    expect(teamTier(file.teams[0])).toBe('class-year');
+    expect(outcomes(file, [row('Ann Lee', 2029), row('Bea Ray', 2027)])).toEqual(['Ann Lee: match (new) near', 'Bea Ray: class-year-differs near']);
+    const t = file.teams[0];
+    expect(ClubRostersFileSchema.safeParse(circuitFile([{ ...t, classYears: undefined }])).success).toBe(false);
+    expect(ClubRostersFileSchema.safeParse(circuitFile([{ ...t, players: [{ ...t.players[0], gradYear: 2028 }] }])).success).toBe(false);
+  });
+
+  it('reads Circuit Stats\' team lists and team pages', () => {
+    const list =
+      '<a class="t-card" href="/eybl/u15/team/oakland-soldiers"><div class="t-rank">#8 &nbsp;14W–5L</div><div class="t-name">Oakland Soldiers</div><div class="t-meta">8 players</div></a>' +
+      '<a class="t-card" href="/eybl/u15/team/st-marys"><div class="t-rank">#9</div><div class="t-name">St. Mary&#8217;s</div><div class="t-meta">1 players</div></a>';
+    expect(parseTeamList(list)).toEqual([
+      { path: '/eybl/u15/team/oakland-soldiers', slug: 'oakland-soldiers', name: 'Oakland Soldiers' },
+      { path: '/eybl/u15/team/st-marys', slug: 'st-marys', name: 'St. Mary’s' },
+    ]);
+    const page =
+      '<tbody><tr><td class="sc"><a class="player-link" href="/player/judah-van-ewijk-eybl-u15">Judah Van Ewijk</a></td><td>13</td></tr>' +
+      '<tr><td class="sc"><a class="player-link" href="/player/place-place-eybl-u16">place place</a></td></tr><tr><td>Team Avg</td></tr></tbody>';
+    expect(parseTeamPage(page)).toEqual(['Judah Van Ewijk', 'place place']);
+    expect(parseTeamPage(page).filter((n) => !isPlaceholder(n))).toEqual(['Judah Van Ewijk']);
+    expect(splitName('Judah Van Ewijk')).toEqual({ firstName: 'Judah', lastName: 'Van Ewijk' });
   });
 
   it('refuses a TM2Sign roster without its age group\'s classes, or with a class year on a row', () => {
