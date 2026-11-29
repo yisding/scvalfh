@@ -3184,7 +3184,15 @@ description, a calendar feed's markup or a tab the script does not open). What e
   FHC (its UC Davis 7v7 page, Apr 26). Fly's 2026 spring list is tagged in full but for its "USA FH
   Regional Club Championships - late March thru June": the Region 11 tournament's TourneyMachine page
   (`IDTournament=h20260413180622454b337ed1588a948`, U16 and U19 only) has no Fly team, and no U-14
-  results were posted. Pac Heights, Performance FH (an FAQ promising tournament info
+  results were posted. Lightning's SportsEngine calendar, read month by month for January to June
+  2026 (`/event/change_month_list/4354431?month=<m>&year=2026`, a script fragment parsed for its
+  events), gives the Cal 6v6 (Mar 6-8), a Rippers play day (Mar 8, Redwood HS), the Stanford 6s (Apr
+  4-5), the Bay Area Hawks Cup (Apr 18), the UC Davis 7v7 (Apr 25-26) and Cal Cup; each cited by its
+  event page (`/event/show/<id>`). Its "Stanford Tournament: U19G" on Wed Jan 21, 2026 (all day, no
+  other source) is left out. Infinity has no dated 2026 calendar (its Playpass lists only the Spring
+  Fling); its tournaments page (`/programs-1`) lists the Stanford 6v6, Cal 6v6 and UC Davis 7v7, and
+  it is tagged on those three 2026 editions as it already was on Cal Cup. It is in USA Field Hockey's
+  Region 11 U-19 results, but its own pages do not list the RCC. Pac Heights, Performance FH (an FAQ promising tournament info
   "once posted"), Hayward Hawks (a Playbook registration page), Stryker (stops in 2022) and Lions (2024
   only) list no tournaments of their own, so they still have none.
 - **Not found**: a site of their own for the NorCal Sharks (Facebook only) or East Bay Field Hockey;

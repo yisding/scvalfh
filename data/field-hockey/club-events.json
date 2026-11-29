@@ -6,7 +6,7 @@
     "A club is in an event’s `clubs` only when that club’s own page says it enters or entered it; team names on another club’s schedule do not count.",
     "Dates are the organizer’s when it posts them. When only a club’s page gives them the event is `tentative`, and the summary says whose dates they are. An event that recurs but has no posted dates is `expected`, with no dates, and `lastHeld` gives the last edition.",
     "Social media is never a source. Events posted only there (Fog City pickup, NorCal Sharks) are left out; the USA Gold Cup and the Bay Area Hawks Cup are cited from the Stick Together community calendar, which lists them.",
-    "Left out: Hockey Gobble (no host or date on any page), the Lions Hockey Championship (its site shows only the 2024 edition), Stryker’s events (its site stops in 2022), out-of-state club trips no national body runs (the Pumpkin Classic, the Winter Escape showcase), the National Indoor Festivals and the U-8 to U-12 National Indoor Tournament (no Northern California club lists them). The spring 2026 tournaments whose 2027 editions are listed were left out until 2026-11-29, when the 2026 Cal 6s, Stanford 6s, UC Davis 7s and Region 11 Regional Club Championship were added as earlier entries, so that a club with no 2026-27 schedule of its own (NorCal Impact, Chico Hotshots) shows the tournaments its own pages list for last season; each names the clubs whose own pages list that edition. Fly FHC’s 2026 spring list (UC Berkeley 6v6, Stanford 6s, UC Davis 7v7, Infinity 7v7, Cal Cup) is tagged in full except its “USA FH Regional Club Championships - late March thru June”: Fly is not among the teams of the Region 11 U16 and U19 tournament on TourneyMachine, and no U-14 results were posted, so it is not in `rcc-region-11-2026`."
+    "Left out: Hockey Gobble (no host or date on any page), the Lions Hockey Championship (its site shows only the 2024 edition), Stryker’s events (its site stops in 2022), out-of-state club trips no national body runs (the Pumpkin Classic, the Winter Escape showcase), the National Indoor Festivals and the U-8 to U-12 National Indoor Tournament (no Northern California club lists them). The spring 2026 tournaments whose 2027 editions are listed were left out until 2026-11-29, when the 2026 Cal 6s, Stanford 6s, UC Davis 7s and Region 11 Regional Club Championship were added as earlier entries, so that a club with no 2026-27 schedule of its own (NorCal Impact, Chico Hotshots) shows the tournaments its own pages list for last season; each names the clubs whose own pages list that edition. Fly FHC’s 2026 spring list (UC Berkeley 6v6, Stanford 6s, UC Davis 7v7, Infinity 7v7, Cal Cup) is tagged in full except its “USA FH Regional Club Championships - late March thru June”: Fly is not among the teams of the Region 11 U16 and U19 tournament on TourneyMachine, and no U-14 results were posted, so it is not in `rcc-region-11-2026`. Lightning’s SportsEngine calendar (Jan-May 2026) gives the Cal 6v6, the Rippers play day (Mar 8), the Stanford 6s, the Bay Area Hawks Cup (Apr 18), the UC Davis 7v7 and Cal Cup; its one-day “Stanford Tournament: U19G” on Wed Jan 21, 2026 has no other source and is left out. Infinity has no dated 2026 calendar; its tournaments page lists the Stanford 6v6, Cal 6v6 and UC Davis 7v7 (as it does Cal Cup), so it is in those three 2026 editions. Infinity is in USA Field Hockey’s Region 11 U-19 results too, but its own pages do not list the RCC, so it is not in `rcc-region-11-2026`."
   ],
   "resources": [
     {
@@ -1431,7 +1431,9 @@
       "clubs": [
         "fly-fhc",
         "norcal-impact",
-        "chico-hotshots"
+        "chico-hotshots",
+        "lightning",
+        "infinity"
       ],
       "kind": "tournament",
       "level": "open",
@@ -1469,6 +1471,59 @@
           "url": "https://leagues.teamlinkt.com/chicohotshotsfieldhockey/Schedule",
           "what": "Chico Hotshots spring 2026 schedule",
           "quote": "Sat Mar 7, 2026 8:00 AM - 1:00 PM Cal Berkeley 6v6 (Tournament)"
+        },
+        {
+          "url": "https://www.lightningfieldhockey.org/event/show/584654578",
+          "what": "Lightning calendar, 2026 Cal 6v6",
+          "quote": "Berkley U14G and U16G (6V6) All Day, March 7th, 2026"
+        },
+        {
+          "url": "https://www.infinitysportsclub.org/programs-1",
+          "what": "Infinity tournaments page",
+          "quote": "Cal Berkeley 6v6"
+        }
+      ],
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "id": "rippers-spring-play-day-2026",
+      "name": "Rippers spring play day 2026",
+      "organizer": "Golden Gate Rippers",
+      "hostClub": "golden-gate-rippers",
+      "clubs": [
+        "lightning"
+      ],
+      "kind": "play-day",
+      "level": "youth",
+      "divisions": null,
+      "dateStatus": "confirmed",
+      "start": "2026-03-08",
+      "end": null,
+      "sessions": [],
+      "expectedWhen": null,
+      "lastHeld": null,
+      "venue": "Ghilotti Field, Redwood High School",
+      "place": "Larkspur, CA",
+      "inNorCal": true,
+      "summary": "Last spring’s play day, dated by Lightning’s calendar; the Rippers’ spring page lists a “Rippers Spring Tiny Tournament” without a date.",
+      "url": "https://www.goldengaterippers.com/content/field-hockey/spring-season",
+      "fixturesUrl": null,
+      "registrationUrl": null,
+      "sources": [
+        {
+          "url": "https://www.lightningfieldhockey.org/event/show/584654580",
+          "what": "Lightning calendar, the Rippers play day",
+          "quote": "Golden Gate Rippers Play Day 8:30am PDT - 12:30pm PDT March 8th, 2026"
+        },
+        {
+          "url": "https://www.lightningfieldhockey.org/event/show/584654580",
+          "what": "Lightning calendar, the play day’s field",
+          "quote": "Redwood High School - Ghilotti Field"
+        },
+        {
+          "url": "https://www.goldengaterippers.com/content/field-hockey/spring-season",
+          "what": "Golden Gate Rippers spring season",
+          "quote": "Rippers Spring Tiny Tournament"
         }
       ],
       "checkedOn": "2026-11-29"
@@ -1480,7 +1535,9 @@
       "hostClub": null,
       "clubs": [
         "fly-fhc",
-        "norcal-impact"
+        "norcal-impact",
+        "lightning",
+        "infinity"
       ],
       "kind": "tournament",
       "level": "open",
@@ -1513,6 +1570,54 @@
           "url": "https://norcalimpactfh.weebly.com/tournaments.html",
           "what": "NorCal Impact tournaments page, spring 2026",
           "quote": "April 4-5: Stanford Spring 6s, Stanford University Field Hockey turf, Stanford, CA"
+        },
+        {
+          "url": "https://www.lightningfieldhockey.org/event/show/584646036",
+          "what": "Lightning calendar, 2026 Stanford 6s",
+          "quote": "Stanford Tournament: U12 Coed ; U14 Co-ed and U16 G All Day, April 4th, 2026"
+        },
+        {
+          "url": "https://www.infinitysportsclub.org/programs-1",
+          "what": "Infinity tournaments page",
+          "quote": "Stanford University 6v6"
+        }
+      ],
+      "checkedOn": "2026-11-29"
+    },
+    {
+      "id": "bay-area-hawks-cup-2026",
+      "name": "Bay Area Hawks Cup 2026",
+      "organizer": "Hayward Hawks",
+      "hostClub": "hayward-hawks",
+      "clubs": [
+        "lightning"
+      ],
+      "kind": "tournament",
+      "level": "youth",
+      "divisions": "U8, U10, U12, U14 co-ed",
+      "dateStatus": "confirmed",
+      "start": "2026-04-18",
+      "end": null,
+      "sessions": [],
+      "expectedWhen": null,
+      "lastHeld": null,
+      "venue": "41825 Blacow Road",
+      "place": "Fremont, CA",
+      "inNorCal": true,
+      "summary": "Last spring’s edition, an afternoon youth tournament; Lightning’s calendar lists it for its teams.",
+      "url": "https://www.sticktogetherfh.com/calendar/",
+      "fixturesUrl": null,
+      "registrationUrl": null,
+      "sources": [
+        {
+          "url": "https://calendar.google.com/calendar/ical/c_c46463938ab9ffe44a59f4b5c122a7e605712c79c74238f507140eae61a053e1%40group.calendar.google.com/public/basic.ics",
+          "what": "Stick Together calendar feed",
+          "quote": "The Hayward Hawks host the Bay Area Hawks Cup on Saturday, April 18 (12:30-7 PM) in Fremont. This is a youth tournament for U8, U10, U12, and U14 co-ed teams."
+        },
+        {
+          "url": "https://www.lightningfieldhockey.org/event/show/585643351",
+          "what": "Lightning calendar, the 2026 Bay Area Hawks Cup",
+          "quote": "Bay Area Hawks Cup 12:30pm PDT - 7:00pm PDT April 18th, 2026 Field Hockey Tournament(U8,10,12)"
         }
       ],
       "checkedOn": "2026-11-29"
@@ -1525,7 +1630,9 @@
       "clubs": [
         "fly-fhc",
         "norcal-impact",
-        "roseville-fhc"
+        "roseville-fhc",
+        "lightning",
+        "infinity"
       ],
       "kind": "tournament",
       "level": "youth",
@@ -1568,6 +1675,16 @@
           "url": "https://rosevillefhc.org/ucd_2026",
           "what": "Roseville FHC tournament page, its date",
           "quote": "Date: April 26, 2026"
+        },
+        {
+          "url": "https://www.lightningfieldhockey.org/event/show/584965068",
+          "what": "Lightning calendar, 2026 UC Davis 7v7",
+          "quote": "UC DAVIS TOURNAMENT : U14G,U19 (7V7) 7:00am PDT - 7:00pm PDT April 25th, 2026"
+        },
+        {
+          "url": "https://www.infinitysportsclub.org/programs-1",
+          "what": "Infinity tournaments page",
+          "quote": "UC Davis 7v7"
         }
       ],
       "checkedOn": "2026-11-29"
