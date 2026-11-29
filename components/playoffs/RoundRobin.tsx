@@ -90,7 +90,7 @@ export default function RoundRobin({ view }: { view: RoundRobinView }) {
           )}
         </p>
       ) : null}
-      <p className="sx-note">Pools ordered by record, then point difference; the CCS breaks ties by its own rules.</p>
+      <p className="sx-note">Pools ordered by record, then point difference; the CCS’s own tiebreaks decide its places.</p>
     </section>
   );
 }
