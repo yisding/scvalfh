@@ -3181,7 +3181,10 @@ description, a calendar feed's markup or a tab the script does not open). What e
   Escape showcase and the Lions 7v7 (no date). Chico Hotshots' TeamLinkt schedule (Spring 2026) has
   the Cal Berkeley 6v6 on Mar 7-8. The 2026 editions take their dates from the NCFHA calendar's event
   pages (the quotes are their meta descriptions) and add Fly FHC (its 2026 spring list) and Roseville
-  FHC (its UC Davis 7v7 page, Apr 26). Pac Heights, Performance FH (an FAQ promising tournament info
+  FHC (its UC Davis 7v7 page, Apr 26). Fly's 2026 spring list is tagged in full but for its "USA FH
+  Regional Club Championships - late March thru June": the Region 11 tournament's TourneyMachine page
+  (`IDTournament=h20260413180622454b337ed1588a948`, U16 and U19 only) has no Fly team, and no U-14
+  results were posted. Pac Heights, Performance FH (an FAQ promising tournament info
   "once posted"), Hayward Hawks (a Playbook registration page), Stryker (stops in 2022) and Lions (2024
   only) list no tournaments of their own, so they still have none.
 - **Not found**: a site of their own for the NorCal Sharks (Facebook only) or East Bay Field Hockey;
