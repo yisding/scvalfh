@@ -337,7 +337,10 @@ function bracketView(
   let levels = levelsFrom(last, byId);
   let regional = false;
   let halfOnly = false;
-  if (bracket.event === 'cif') {
+  if (bracket.event === 'cif' && /\bNorCal\b/i.test(bracket.name)) {
+    // A regional with no state final ('NorCal Division VI'): its last game is the regional final.
+    regional = true;
+  } else if (bracket.event === 'cif') {
     const halves = last.sides.map((s) => (s.from === null ? undefined : byId.get(s.from)));
     if (halves[0] !== undefined && halves[1] !== undefined) {
       const known = halves.filter((h): h is TournamentBracketMatchup => h !== undefined && holdsAny(levelsFrom(h, byId).flat(), norcal));
@@ -345,8 +348,6 @@ function bracketView(
       levels = [[last], ...levelsFrom(half, byId)];
       regional = true;
       halfOnly = true;
-    } else if (/\bNorCal\b/i.test(bracket.name)) {
-      regional = true;
     }
   }
   const id = `${bracket.event}-${slugOf(bracket.name)}`;

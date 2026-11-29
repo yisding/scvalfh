@@ -110,6 +110,28 @@ describe('which brackets are drawn', () => {
     expect(teamsOf(known, 'cif-division-iv')).toEqual(teamsOf(drawn, 'cif-division-iii'));
   });
 
+  it('draws a NorCal-only division whole: its last game is the regional final, not a state final', () => {
+    // Division III's NorCal half alone: eight teams, quarterfinals to the regional final.
+    const whole = cifIII();
+    const byId = new Map(whole.matchups.map((m) => [m.id, m]));
+    const final = whole.matchups.find((m) => m.next === null);
+    const norcalFinal = final?.sides[0].from ? byId.get(final.sides[0].from) : undefined;
+    if (!norcalFinal) throw new Error('Division III has a NorCal regional final');
+    const keep = new Set<string>();
+    const walk = (id: string | null) => {
+      if (id === null || keep.has(id)) return;
+      keep.add(id);
+      byId.get(id)?.sides.forEach((s) => walk(s.from));
+    };
+    walk(norcalFinal.id);
+    const regional = {
+      ...stranger(whole, 'NorCal Division VI'),
+      matchups: stranger(whole, 'NorCal Division VI').matchups.filter((m) => keep.has(m.id)).map((m) => (m.id === norcalFinal.id ? { ...m, next: null } : m)),
+    };
+    const v = view.tournamentBracketsView([regional], [], TODAY);
+    expect(v.brackets.map((b) => [b.id, b.meta, b.rounds.map((r) => r.ties.length)])).toEqual([['cif-norcal-division-vi', 'NorCal regional, 16 teams', [8, 4, 2, 1]]]);
+  });
+
   it('leaves out a SoCal-only division and draws a NorCal-only one whole', () => {
     const v = view.tournamentBracketsView(
       [stranger(cifIII(), 'SoCal Division VI'), { ...stranger(cifIII(), 'NorCal Division VI'), bracketId: 'ffffffff-ffff-4fff-8fff-ffffffffffff' }],
