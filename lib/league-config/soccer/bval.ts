@@ -53,7 +53,7 @@ export const BVAL_SOCCER_LEAGUE: LeagueConfig = {
       official: {
         source: 'bval-docx', mode: 'bundled', bundledFile: BUNDLE,
         scheduleUrl: doc(MH), revisionCheckUrl: download(MH),
-        bundledSha256: '5c662a352b2893905f27884e7a763dc0adca93888b5332e3391ca8502932414f',
+        bundledSha256: 'b43a7eb96c5112630c592e5ae738a4988a3257567d41cfa765492b661207dada',
         revisedOn: '10/27/26',
       },
       // MaxPreps keeps Gilroy's and Willow Glen's girls soccer teams in no league (read 2026-11-13).

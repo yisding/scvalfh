@@ -63,7 +63,7 @@ export interface WinterSource {
 
 interface WinterSport {
   out: string;
-  /** The day the documents were read, where it is not TRANSCRIBED_ON (volleyball: 2026-11-14; basketball: 2026-11-21). */
+  /** The day the documents were read, where it is not TRANSCRIBED_ON (volleyball: 2026-11-14; basketball: 2026-11-21; soccer: 2026-11-29). */
   transcribedOn?: string;
   /** The document's GAME TIMES line, 24h. */
   defaults: { varsity: string; jv: string };
@@ -86,10 +86,12 @@ export const WINTER: Readonly<Record<'basketball' | 'soccer' | 'volleyball', Win
   },
   soccer: {
     out: 'data/soccer/official/bval-2026.json',
+    // All three documents were read again on 2026-11-29, when Mt. Hamilton's re-issued 10/27/26 schedule was transcribed.
+    transcribedOn: '2026-11-29',
     // "GAME TIMES: JV – 5:00pm; VARSITY – 7:00pm (unless stated below)"
     defaults: { varsity: '19:00', jv: '17:00' },
     sources: [
-      { division: 'mt-hamilton', file: 'bval-soccer-girls-mt-hamilton-2026.txt', sha256: '5c662a352b2893905f27884e7a763dc0adca93888b5332e3391ca8502932414f' },
+      { division: 'mt-hamilton', file: 'bval-soccer-girls-mt-hamilton-2026.txt', sha256: 'b43a7eb96c5112630c592e5ae738a4988a3257567d41cfa765492b661207dada' },
       { division: 'santa-teresa', file: 'bval-soccer-girls-santa-teresa-2026.txt', sha256: '270d47692b8eb72215c8a327fa66d8f23c684c79c0aec83cc69fcf4e4971b9ca' },
       { division: 'west-valley', file: 'bval-soccer-girls-west-valley-2026.txt', sha256: '4f0c1c3fd4ef2a4117e680d1e9d0eef7de69db4ef6adb6dae5709a9244ea0849' },
     ],
