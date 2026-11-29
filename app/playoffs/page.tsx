@@ -259,7 +259,8 @@ export default function PlayoffsPage() {
   // A division played as a round robin (basketball's Open Division): its pool games, as tables, not a bracket.
   const roundRobins = ccsRoundRobins(playoffs.games, bracketUrl);
   const seeded = paths.length > 0 || drawsPublished || roundRobins.length > 0;
-  const pending = seeded ? pendingRounds(playoffs, paths) : [];
+  // Rounds with no game posted, said of the by-round paths only (a round-robin-only layout has none to miss).
+  const pending = seeded && paths.length > 0 ? pendingRounds(playoffs, paths) : [];
   // Every path's division is proven (the feed's bracket name or the seed file): the footnote can say how CCS
   // numbers them. A division the MaxPreps page has posted that no game or seed has reached yet is named below —
   // only while no unproven path is drawn, since an unproven path may hold that division's games.

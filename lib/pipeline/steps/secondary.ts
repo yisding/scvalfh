@@ -287,7 +287,8 @@ const SOCAL_ONLY_RE = /\bSoCal\b/i;
 
 /**
  * One CIF State division's page, read whole into `cif` (or its previous copy kept, and named in `carried`). The page's
- * body when it was read, for the link to the championship's division list; null when it was not.
+ * body whenever it was fetched, parsed or not, for the link to the championship's division list; null when it was not
+ * fetched.
  */
 async function readCifBracket(
   ctx: PipelineContext,
@@ -327,7 +328,8 @@ async function readCifBracket(
       ctx.warn(`cif bracket ${target.name}: not read (${reason})`);
       ctx.source({ ...base, status: 'error', httpStatus: res.httpStatus, error: `bracket not read: ${reason}` });
       keep('not read');
-      return null;
+      // The page still links the championship's division list: the other divisions are read all the same.
+      return res.body;
     }
     cif.push({ event: 'cif', url: target.url, ...found });
     ctx.source({ ...base, status: 'ok', httpStatus: res.httpStatus, rowCount: found.matchups.length });

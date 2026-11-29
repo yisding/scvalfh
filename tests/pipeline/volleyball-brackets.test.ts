@@ -55,6 +55,18 @@ describe('the published brackets', () => {
     expect(run.result?.logLines).toContain('  brackets carried from the previous snapshot: CIF Division II');
   }, 120_000);
 
+  it('reads the division list from a CIF page whose bracket does not parse', async () => {
+    // Every CIF page our games name, reduced to its link to the division list: no bracket parses, the list is read.
+    const link = '<a href="/tournament/select.aspx?ssid=9f2e0dd1-c299-4f3e-8e0e-744d108b6db7&amp;tournamentid=9929854c-7b21-4e27-a15c-387acee0c6ed">Brackets</a>';
+    const ids = ['03154bfd-27dc-46b2-ae38-ebc9c4311de6', '867b698e-aeb1-4c4f-8813-ee7a53bec55e', 'aaa29471-f0c9-44b4-bd2c-ea7fb36e636a', 'cc4e6cc2-b002-46c5-bcd6-767e314cb33f', 'f16579ea-d6ea-422e-97f9-fd758faf1069'];
+    const variant = support.writeTempVariant(
+      Object.fromEntries(ids.map((id) => [`maxpreps/tournament/${id}`, { rel: `maxpreps/tournament/${id}.html`, body: `<html>${link}</html>` }])),
+    );
+    const { snapshot } = await support.snapshotOf({ corpus: CORPUS, variants: [variant] });
+    expect(snapshot.sources.find((s) => s.label === 'cif divisions')).toMatchObject({ status: 'ok', rowCount: 7 });
+    expect(snapshot.sources.find((s) => s.label === 'cif bracket Division IV')?.status).toBe('skipped');
+  }, 120_000);
+
   it('keeps every CCS division when the tournament page is not the bracket page', async () => {
     const variant = support.writeTempVariant({ 'ccs/bracket': { rel: 'ccs/bracket.html', body: `<html>${'Access denied. '.repeat(200)}</html>` } });
     const { snapshot } = await support.snapshotOf({ corpus: CORPUS, variants: [variant], previous: first });
