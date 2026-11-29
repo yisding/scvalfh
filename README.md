@@ -522,15 +522,6 @@ written, which the team page shows under its own note and link in place of the e
 Marina's athletics site and Newport Harbor's team site since 2026-11-26, and since 2026-11-28 Serra's boys basketball
 and Sacred Heart Cathedral's, Hillsdale's and Scotts Valley's girls soccer; Overfelt basketball's four names are
 `partial`); a team without it says "we have not checked other public sources" rather than claim there are none.
-On 2026-11-29 the 74 girls soccer teams still without a list were looked up on Hudl (the public GraphQL endpoint of
-DATA-SOURCES §1.11: each school, its girls varsity soccer team, the 2026 and 2025 season rosters), with the
-2026-11-28 school-site check beside it. Hudl rosters carry over between seasons, so a "Season 2026-2027" list was kept
-only if no player on it had already graduated. Of the 61 schools on Hudl, 24 have names on a 2026-27 roster, and 23 of those are
-last season's list: class-of-2026 players and no class of 2030, 2025-26 seniors on MaxPreps' 2025-26 roster, or, at
-Lynbrook, exactly MaxPreps' 2025-26 roster, number for number. The other 37 have no team or an empty one, and 13 schools
-are not on Hudl. All 73 teams are `none`, each note saying which case applies. San Lorenzo Valley's Hudl list is current
-(classes of 2027 to 2030, none of last season's seniors) but has only 12 players while eleven eligible 2025-26 players
-are missing, so it is `partial`, its names in the summary.
 Separately, every team of the four recruiting builds records where its school publishes its own varsity roster
 (`schoolRoster`, owner decision 2026-11-28, swept that day): the page's URL, the season it shows (an older season
 or none is kept and said), whether it lists anyone yet (`listsPlayers`), or `none` with what was looked at. Of 418
