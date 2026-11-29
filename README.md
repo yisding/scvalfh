@@ -1183,7 +1183,13 @@ and a "usually" line; and every club slug in `data/field-hockey/clubs.json`. A b
 build.
 
 Coverage on 2026-11-13: **34 events** (1 under way, 16 coming up, 11 with no dates posted, 6 already
-over) and **6 places where fixtures are posted** (the Stick Together community calendar and its feed,
+over). Re-checked on 2026-11-29 (`capturedAt` moved to that day), which added links and one event: the
+2026 National Hockey Festival's schedule and results (TourneyMachine), the Region 11 Nexus registration
+page, the UC Davis 11v11's own tournament page, the 2027 4Goals Challenge's registration page (which
+gives the year, so its dates are now `confirmed`), Cal Cup's notice that the tournament is on hold while
+it looks for a venue, and Cal's Tiny Tourney, a 6v6 play day for U8 to U12 teams at Berkeley with no
+2027 date posted. Coverage on 2026-11-29: **35 events** (none under way, 14 coming up, 12 with no dates
+posted, 9 already over) and **6 places where fixtures are posted** (the Stick Together community calendar and its feed,
 SF Hawks' tournament list, the NCFHA calendar, USA Field Hockey's events calendar and future dates, and
 Cal Cup's standings). What is left out, and why, is in the file's `notes`. To refresh it, re-read the
 pages its `sources` and `resources` cite (the SF Hawks list and the Stick Together calendar find most

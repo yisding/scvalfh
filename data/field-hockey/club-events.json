@@ -1,6 +1,6 @@
 {
-  "builtBy": "By hand on 2026-11-13: the Northern California field hockey associations’ calendars, USA Field Hockey’s events pages, the tournaments’ own pages and the event and schedule pages of the 15 Northern California clubs in data/clubs.json, each read that day; spot-checked against the pages afterwards.",
-  "capturedAt": "2026-11-13",
+  "builtBy": "By hand on 2026-11-13: the Northern California field hockey associations’ calendars, USA Field Hockey’s events pages, the tournaments’ own pages and the event and schedule pages of the 15 Northern California clubs in data/clubs.json, each read that day; spot-checked against the pages afterwards. Re-checked by hand on 2026-11-29 (the SF Hawks list, the Stick Together calendar and feed, the NCFHA calendar, USA Field Hockey’s events pages, the Cal Cup, Cal, UC Davis and 4Goals tournament pages and the clubs’ tournament pages), adding the links and the event below that the re-check found.",
+  "capturedAt": "2026-11-29",
   "notes": [
     "Scope: tournaments, play days, leagues, pickup sessions and national events that Northern California club teams or players take part in, from the 2026-27 club season (with the fall 2026 events as earlier entries), plus Cal Cup, held in Ventura County, which Northern California clubs travel to. National events out of state are listed only when a Northern California club’s own page lists them, or when they are the qualifying path from the West (the National Club Championship).",
     "A club is in an event’s `clubs` only when that club’s own page says it enters or entered it; team names on another club’s schedule do not count.",
@@ -13,10 +13,10 @@
       "id": "stick-together-calendar",
       "name": "NorCal field hockey community calendar",
       "organizer": "Stick Together",
-      "what": "A shared calendar of Northern California tournaments, leagues, play days and camps, kept with the site’s news of the clubs. On Nov 13, 2026 it ran to mid-December 2026.",
+      "what": "A shared calendar of Northern California tournaments, leagues, play days and camps, kept with the site’s news of the clubs. On Nov 29, 2026 it ran to mid-December 2026.",
       "url": "https://www.sticktogetherfh.com/calendar/",
       "calendarFeedUrl": "https://calendar.google.com/calendar/ical/c_c46463938ab9ffe44a59f4b5c122a7e605712c79c74238f507140eae61a053e1%40group.calendar.google.com/public/basic.ics",
-      "checkedOn": "2026-11-13"
+      "checkedOn": "2026-11-29"
     },
     {
       "id": "sf-hawks-tournaments",
@@ -25,16 +25,16 @@
       "what": "The fullest dated list of the 2026-27 club season we found: the local play days, the Berkeley, Stanford and Davis tournaments, Cal Cup and the national events, by age group.",
       "url": "https://sfyouthfieldhockey.com/tournaments/",
       "calendarFeedUrl": null,
-      "checkedOn": "2026-11-13"
+      "checkedOn": "2026-11-29"
     },
     {
       "id": "ncfha-calendar",
       "name": "NCFHA community calendar",
       "organizer": "Northern California Field Hockey Association",
-      "what": "The association’s calendar of tournaments, leagues and clinics, each with a link to add it to your own calendar. Nothing upcoming was posted on Nov 13, 2026.",
+      "what": "The association’s calendar of tournaments, leagues and clinics, each with a link to add it to your own calendar. Nothing upcoming was posted on Nov 29, 2026.",
       "url": "https://www.ncfha.org/events",
       "calendarFeedUrl": null,
-      "checkedOn": "2026-11-13"
+      "checkedOn": "2026-11-29"
     },
     {
       "id": "usafh-events",
@@ -43,7 +43,7 @@
       "what": "The national events (festival, indoor qualifiers and tournaments, showcases), each with its schedule once published.",
       "url": "https://www.usafieldhockey.com/events-calendar",
       "calendarFeedUrl": null,
-      "checkedOn": "2026-11-13"
+      "checkedOn": "2026-11-29"
     },
     {
       "id": "usafh-future-dates",
@@ -52,16 +52,16 @@
       "what": "Dates of national events and selection camps for the next seasons, including the National Club Championship and the Region 11 Nexus camp.",
       "url": "https://www.usafieldhockey.com/events-beyond-calendar",
       "calendarFeedUrl": null,
-      "checkedOn": "2026-11-13"
+      "checkedOn": "2026-11-29"
     },
     {
       "id": "cal-cup-standings",
       "name": "Cal Cup standings",
       "organizer": "California Cup",
-      "what": "Results by division of the Memorial Day weekend tournament, each linking its pool’s games (the 2026 tournament on Nov 13, 2026).",
+      "what": "Results by division of the Memorial Day weekend tournament, each linking its pool’s games (the 2026 tournament on Nov 29, 2026).",
       "url": "https://www.calcup.com/standings",
       "calendarFeedUrl": null,
-      "checkedOn": "2026-11-13"
+      "checkedOn": "2026-11-29"
     }
   ],
   "events": [
@@ -169,7 +169,7 @@
       "inNorCal": false,
       "summary": "The Thanksgiving weekend national tournament; SF Hawks list their U16 and U19 girls.",
       "url": "https://www.usafieldhockey.com/events/2026/november/26/festival",
-      "fixturesUrl": null,
+      "fixturesUrl": "https://tourneymachine.com/Public/Results/Tournament.aspx?IDTournament=h20260601141424398b290c0851f3e4c",
       "registrationUrl": null,
       "sources": [
         {
@@ -181,9 +181,14 @@
           "url": "https://sfyouthfieldhockey.com/tournaments/",
           "what": "SF Hawks tournament list",
           "quote": "DATES: Thursday, November 26 – Saturday, November 28 from 7:30am-5:30pm"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/events/2026/november/26/festival",
+          "what": "USA Field Hockey National Hockey Festival page, its Schedule & Results link (TourneyMachine)",
+          "quote": "Schedule & Results"
         }
       ],
-      "checkedOn": "2026-11-13"
+      "checkedOn": "2026-11-29"
     },
     {
       "id": "roseville-winter-pickup-2026-27",
@@ -301,7 +306,7 @@
       "kind": "tournament",
       "level": "open",
       "divisions": "U-14 and adults (Saturday); U-16 and U-19 (Sunday); 7v7",
-      "dateStatus": "tentative",
+      "dateStatus": "confirmed",
       "start": "2027-01-30",
       "end": "2027-01-31",
       "sessions": [],
@@ -310,18 +315,28 @@
       "venue": "Chula Vista Elite Athlete Training Center",
       "place": "Chula Vista, CA",
       "inNorCal": false,
-      "summary": "The page gives Sat Jan 30 and Sun Jan 31 without a year; those days fall on a weekend in 2027.",
+      "summary": "The tournament page gives Sat Jan 30 and Sun Jan 31 without a year, and its registration page is for the 2027 tournament; teams enter, or players one by one, placed on a team.",
       "url": "https://www.4goals.net/tournament-ca",
       "fixturesUrl": null,
-      "registrationUrl": null,
+      "registrationUrl": "https://4goals.leagueapps.com/tournaments/5186215-2027-4goals-challenge-tournament",
       "sources": [
         {
           "url": "https://www.4goals.net/tournament-ca",
           "what": "4Goals tournament page",
           "quote": "Sat. Jan 30 10:30 - 5pm        U-14's and Adults Sun.  Jan 31 9:00am - 5:00.    U-16 and U-19 FEE $695 per team"
+        },
+        {
+          "url": "https://4goals.leagueapps.com/tournaments/5186215-2027-4goals-challenge-tournament",
+          "what": "4Goals tournament registration",
+          "quote": "2027 4Goals Challenge Tournament"
+        },
+        {
+          "url": "https://www.4goals.net/tournament-ca",
+          "what": "4Goals tournament page, entries",
+          "quote": "You may register as an individual and we will place you on a team."
         }
       ],
-      "checkedOn": "2026-11-13"
+      "checkedOn": "2026-11-29"
     },
     {
       "id": "uc-davis-11v11-2027",
@@ -343,8 +358,8 @@
       "venue": "Aggie Field Hockey Facility, UC Davis",
       "place": "Davis, CA",
       "inNorCal": true,
-      "summary": "Team registration was sold out on Nov 13, 2026; places for individual players on house teams were still listed.",
-      "url": "https://ucdavisfieldhockeycamps.totalcamps.com/shop/EVENT",
+      "summary": "Each team is guaranteed two 50-minute games a day. Team registration was still sold out on Nov 29, 2026; places for individual players on house teams were listed.",
+      "url": "https://ucdavisfieldhockeycamps.totalcamps.com/shop/product/677251",
       "fixturesUrl": null,
       "registrationUrl": null,
       "sources": [
@@ -357,9 +372,14 @@
           "url": "https://sfyouthfieldhockey.com/winter-teams/",
           "what": "SF Hawks winter teams",
           "quote": "February 6-7 – UC Davis Tournament for U16 & U19 teams"
+        },
+        {
+          "url": "https://ucdavisfieldhockeycamps.totalcamps.com/shop/product/677251",
+          "what": "UC Davis 11v11 tournament page and registration",
+          "quote": "Each team guaranteed two 50-minute matches per day on our water-based astro turf!"
         }
       ],
-      "checkedOn": "2026-11-13"
+      "checkedOn": "2026-11-29"
     },
     {
       "id": "nit-u14-2027",
@@ -493,18 +513,28 @@
       "venue": "Stanford University",
       "place": "Stanford, CA",
       "inNorCal": true,
-      "summary": "Training weekends for players who register one by one, not as club teams; weekend 1 is at Stanford, and weekends 2 (UC Davis) and 3 (Cal Berkeley) are not dated yet.",
+      "summary": "Training weekends for players who register one by one, not as club teams: registration opens Jan 6, 2027 for players from 2025 or 2026 and Jan 20 for new players. Weekend 1 is at Stanford, and weekends 2 (UC Davis) and 3 (Cal Berkeley) are not dated yet.",
       "url": "https://www.usafieldhockey.com/nexus/region-11-schedule",
       "fixturesUrl": null,
-      "registrationUrl": null,
+      "registrationUrl": "https://www.usafieldhockey.com/nexus/registration",
       "sources": [
         {
           "url": "https://www.usafieldhockey.com/nexus/region-11-schedule",
           "what": "USA Field Hockey Region 11 Nexus schedule",
           "quote": "Site: Northern California Players please arrive 30 minutes prior to your session for check in. Weekend 1: February 27 & 28 Location: Stanford University"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/nexus/region-11-schedule",
+          "what": "USA Field Hockey Region 11 Nexus schedule, registration dates",
+          "quote": "January 6, 2027: Registration opens exclusively for Nexus players who have participated in 2025 or 2026"
+        },
+        {
+          "url": "https://www.usafieldhockey.com/nexus/registration",
+          "what": "USA Field Hockey Nexus registration",
+          "quote": "Registration for new players will open January 20, 2027 and stay open until sites reach capacity."
         }
       ],
-      "checkedOn": "2026-11-13"
+      "checkedOn": "2026-11-29"
     },
     {
       "id": "cal-6s-2027",
@@ -657,7 +687,7 @@
       "venue": "Moorpark College and nearby fields (2026)",
       "place": "Moorpark, CA",
       "inNorCal": false,
-      "summary": "California’s Memorial Day weekend tournament, in Ventura County. The dates are SF Hawks’: calcup.com still showed 2026 on Nov 13, 2026. In 2026 the super divisions began on the Friday and the rest on the Saturday.",
+      "summary": "California’s Memorial Day weekend tournament, in Ventura County. On Nov 29, 2026 calcup.com said the tournament is on hold while its organizers secure a place to play; the dates are SF Hawks’. In 2026 the super divisions began on the Friday and the rest on the Saturday.",
       "url": "https://www.calcup.com/",
       "fixturesUrl": "https://www.calcup.com/standings",
       "registrationUrl": null,
@@ -676,9 +706,14 @@
           "url": "https://www.infinitysportsclub.org/programs-1",
           "what": "Infinity programs page",
           "quote": "CalCup (Moorpark) 11v11"
+        },
+        {
+          "url": "https://www.calcup.com/",
+          "what": "Cal Cup home page, its latest news",
+          "quote": "With regret FIELD HOCKEY FEDERATION CALIFORNIA CUP is on HOLD! The Field Hockey Federation is in the process of ensuring a location to play HOCKEY in the area."
         }
       ],
-      "checkedOn": "2026-11-13"
+      "checkedOn": "2026-11-29"
     },
     {
       "id": "ncc-2027",
@@ -764,6 +799,49 @@
         }
       ],
       "checkedOn": "2026-11-13"
+    },
+    {
+      "id": "cal-tiny-tourney",
+      "name": "Tiny Tourney",
+      "organizer": "California Field Hockey Camps",
+      "hostClub": null,
+      "clubs": [
+        "golden-gate-rippers"
+      ],
+      "kind": "play-day",
+      "level": "youth",
+      "divisions": "U8, U10 and U12, boys and girls; 6v6",
+      "dateStatus": "expected",
+      "start": null,
+      "end": null,
+      "sessions": [],
+      "expectedWhen": "spring (the Rippers list it among their spring tournaments)",
+      "lastHeld": null,
+      "venue": "Underhill Field, UC Berkeley",
+      "place": "Berkeley, CA",
+      "inNorCal": true,
+      "summary": "Cal’s 6v6 play day for the youngest players: team entries only, at most six teams in each age group, no goalkeeper needed and umpires provided. No 2027 date was posted on Nov 29, 2026.",
+      "url": "https://www.californiafieldhockeycamp.com/tiny-tourney.html",
+      "fixturesUrl": null,
+      "registrationUrl": null,
+      "sources": [
+        {
+          "url": "https://www.californiafieldhockeycamp.com/tiny-tourney.html",
+          "what": "California Field Hockey Camps Tiny Tourney page",
+          "quote": "Ages: U12, U10 & U8 Boys & Girls All abilities welcome 6 v 6 format"
+        },
+        {
+          "url": "https://www.californiafieldhockeycamp.com/tiny-tourney.html",
+          "what": "California Field Hockey Camps Tiny Tourney page, entries",
+          "quote": "Each age group will be limited to 6 teams."
+        },
+        {
+          "url": "https://www.goldengaterippers.com/content/field-hockey/spring-season",
+          "what": "Golden Gate Rippers spring season",
+          "quote": "Cal Berkeley Tiny Tournament"
+        }
+      ],
+      "checkedOn": "2026-11-29"
     },
     {
       "id": "bay-area-hawks-cup",

@@ -3157,6 +3157,20 @@ description, a calendar feed's markup or a tab the script does not open). What e
   standings); San Jose Khalsa's events page and tournament app (no schedule or results posted for
   the 2026 Khalsa Cup by 2026-11-13); the Rippers' season pages. Pac Heights, Performance FH, Stryker
   (stops in 2022), Hayward Hawks, Lions (stops in 2024) and Chico Hotshots had little or nothing dated.
+- **Re-check of 2026-11-29**: the SF Hawks list, the Stick Together calendar, feed and posts (no new
+  post since Nov 5; the feed still ends in mid-December 2026), the NCFHA calendar (still nothing
+  upcoming), USA Field Hockey's event pages, Cal Cup, Cal's camp pages, UC Davis's and Stanford's
+  TotalCamps shops, 4Goals and the clubs' tournament pages, rendered in Chromium where they need a
+  script. Added: the 2026 Festival's TourneyMachine schedule and results (its page's "Schedule &
+  Results" link); the Nexus registration page (returning players Jan 6, 2027, new players Jan 20);
+  the UC Davis 11v11's product page (`/shop/product/677251`; team entries still sold out); the 4Goals
+  LeagueApps registration page, titled "2027 4Goals Challenge Tournament", which settles the year;
+  Cal Cup's home-page notice that the tournament is on hold while the Federation secures a venue
+  (calcup.com's own registration ran through EventConnect in 2026; its 2027 dates stay SF Hawks');
+  and Cal's Tiny Tourney (`californiafieldhockeycamp.com/tiny-tourney.html`, no date posted; the
+  Rippers' spring page lists it). Stanford's shop had nothing for 2027, Cal's 6v6 page still says
+  "March 2027" only, and no page gave a date for the Bay Area Hawks Cup, Queens of the Turf or
+  Thunderstruck. Web searches found no other 2027 Northern California tournament.
 - **Not found**: a site of their own for the NorCal Sharks (Facebook only) or East Bay Field Hockey;
   dates or a host for Hockey Gobble; any NorCal indoor league.
 
