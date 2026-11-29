@@ -2697,6 +2697,7 @@ event-wide public source of club rosters in each sport (DATA-SOURCES §1.17).
 ```bash
 pnpm fetch-club-rosters:volleyball      # data/volleyball/club-rosters.json (TM2Sign's public API; about 25 minutes)
 pnpm fetch-club-rosters:basketball      # data/basketball/club-rosters.json (The Passport's public API; about 30 minutes)
+pnpm fetch-club-rosters:basketball-circuitstats  # adds the EYBL and UAA teams to it (Circuit Stats; about 15 seconds)
 pnpm fetch-club-rosters:field-hockey    # data/field-hockey/club-rosters.json (the clubs' own pages; about a minute)
 pnpm compare-club-rosters:volleyball    # …:basketball, …:field-hockey: what pnpm compare-club-rosters is for soccer
 ```
@@ -2722,12 +2723,24 @@ fills; basketball in the spring) and compare again after a school's roster chang
   of the Game, and its public JSON API (`api.the-passport.com/api/…`) gives each team's roster at an event with each
   player's class year. Read: the boys 14U-17U teams of every Passport event held in Northern California from March
   2026 to the day (25 events, 19 of the spring and summer and 6 of the fall), and, of the adidas 3SSB sessions, the teams of programs `clubs.json` has a record
-  for; each team once, at the latest event it played. Out of reach: Nike's EYBL (a script behind a Vercel checkpoint),
-  Puma's Pro16, and the Exposure Events tournaments (MADE Hoops' NorCal events among them), whose rosters are not
+  for; each team once, at the latest event it played. Nike's EYBL (a script behind a Vercel checkpoint on its own
+  site) comes from Circuit Stats instead (next item). Out of reach: Puma's Pro16, and the Exposure Events tournaments (MADE Hoops' NorCal events among them), whose rosters are not
   public. A Passport roster names no school, but each player's own Passport record (`players/by-player-number/<n>`)
   gives a hometown and often a self-reported school, and its team history the programs played for: basketball's ties
   were decided on it (below), which twice turned up a different player of the same name and class (Cupertino's
   Michael Wong is a Dougherty Valley player in San Ramon; Milpitas' Deren Cayabyab lives in Elk Grove).
+- **Boys basketball: Circuit Stats, the EYBL and UAA (3 teams, 37 players; added 2026-11-29).** Circuit Stats
+  (`www.circuitstats.com`) keeps box-score stats for the Nike EYBL, Under Armour Association and adidas 3SSB Platinum
+  circuits' 15U-17U teams, on public HTML pages its robots.txt allows. `pnpm fetch-club-rosters:basketball-circuitstats`
+  reads the EYBL and UAA team lists and the teams whose name is a program `clubs.json` has a record for: Oakland
+  Soldiers' EYBL 15U, 16U and 17U of the 2026 season (the 2025-26 club season); no UAA team is one of them. It adds
+  them to `data/basketball/club-rosters.json`, replacing only its own teams, and `pnpm fetch-club-rosters:basketball`
+  carries them over in turn. A team page lists the players with a box score, by name only (no class year, school or
+  id), so a team carries the classes its age group admits (`classYears`): the circuits' age groups are by grade (the
+  2026 17U is the class of 2027), and the class below is admitted for a player playing up (on The Passport's 2025-26
+  rosters, 23% of 17U rows are a 2028 and 22% of 16U rows a 2029). 3SSB is not read: The Passport has those rosters
+  with each player's class year. On 2026-11-29 no Oakland Soldiers player shared a name with a tracked high school row,
+  so nothing was linked.
 - **Field hockey: the clubs' own pages (12 rosters, 145 players).** No league or event publishes California club
   rosters (TourneyMachine's festival feed carries no athletes, Cal Cup's Playbook pages give results only,
   SportsRecruits' event rosters need a college coach's login, the SoCal Field Hockey Federation's roster data answers

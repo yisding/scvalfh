@@ -4140,7 +4140,7 @@ and none is a club of `data/field-hockey/clubs.json`.
 
 ### 1.17 CLUB ROSTERS IN THE OTHER SPORTS — kept copies (`data/{volleyball,basketball,field-hockey}/club-rosters.json`)
 
-Probed 2026-11-27, one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round (README,
+Probed 2026-11-27 (Circuit Stats 2026-11-29), one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round (README,
 "Club rosters in the other sports"). What was looked for: a league- or event-wide public source of club team rosters,
 as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
 
@@ -4179,7 +4179,20 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   2026, the 2025-26 club season in The Passport's numbering, and 6 of the fall, 2026-27). Out of reach: **Exposure Events** (about 292 NorCal events; every event probed has
   `showRosters: false`, its roster call returns `{"Results":null}` and its API needs a signed key; MADE Hoops' NorCal
   events run there), **Nike EYBL** (`nikeeyb.com` draws its teams with a script behind a Vercel Security Checkpoint,
-  429), **MADE Hoops**' player finder (no team), HoopSeen (no California events); Puma's Pro16 and UA Next not read.
+  429; its rosters are read from Circuit Stats instead, below), **MADE Hoops**' player finder (no team), HoopSeen (no
+  California events); Puma's Pro16 and UA Next not read.
+- **Circuit Stats** (basketball; `pnpm fetch-club-rosters:basketball-circuitstats`; probed and read 2026-11-29).
+  `www.circuitstats.com` keeps box-score stats for the EYBL, UAA and 3SSB Platinum circuits' 15U-17U teams of the
+  2026 season (2,945 players). Its pages are server-rendered HTML and its robots.txt allows all crawlers:
+  `/<eybl|uaa|3ssb>/<u15|u16|u17>/teams` (UAA 15U also `/uaa/u15/session2/teams`) lists a circuit's teams as cards
+  (`t-card`: page, name, record, player count), `/<circuit>/<age>/team/<slug>` a team's box table (a `player-link` per
+  player: name, games and stat line) and `/player/<slug>` a player's stat line and ranks. No class year, school,
+  hometown, jersey or player id anywhere; the leaders, comparisons and exports are behind a paid gate, the team and
+  player pages are not. A team lists only the players with a box score, and one row may be a placeholder ("place
+  place", Oakland Soldiers' 16U: counted as hidden). 175 team names across the 9 lists; the Northern California ones:
+  Oakland Soldiers (EYBL 15U, 16U, 17U: 37 named players), Team Lillard (3SSB 17U, on The Passport already with class
+  years), NorCal Prep Academy (3SSB 16U, no record in clubs.json) and a one-player "Sacramento Kings" (3SSB 15U). Read:
+  the EYBL and UAA lists and the teams of programs with a record, 10 requests.
 - **Field hockey** (`pnpm fetch-club-rosters:field-hockey`). No event-wide source: TourneyMachine's festival feed sets
   `ShowTeamRosters` but every `RosterSettings.*PubliclyVisible` flag is false and `AthleteDictionary` is empty (118
   teams, no athletes), and its 2026 NCC and Junior NXC tournaments now redirect to a 404; Cal Cup's Playbook pages

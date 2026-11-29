@@ -1,11 +1,12 @@
 {
  "builtBy": "pnpm fetch-club-rosters:basketball (scripts/fetch-club-rosters-passport.mjs): the public boys club team rosters of the Northern California events on The Passport (G365, The Stage, Breakthrough, Strictly Hoops, For the Love of the Game) and of the programs clubs.json has a record for at the adidas 3SSB sessions. clubSlugs is kept by hand and carried over.",
- "fetchedAt": "2026-11-27T05:27:14.470Z",
+ "fetchedAt": "2026-11-29T15:10:15.960Z",
  "season": "26-27",
  "notes": [
   "A kept copy of the public boys club basketball team rosters on The Passport, so a high school roster can be compared with them (pnpm compare-club-rosters:basketball). Never rendered: it names players who are on no tracked roster.",
   "A Passport roster gives each player's name, positions, height and class year, and no school. A team is read at the latest event it played (its roster as it stood then); the events are listed in leagues[], each with the club season it is for (the spring and summer 2026 events are the 2025-26 club season, the fall events the 2026-27 season).",
-  "Kept per player: name, positions, class year. Not kept: jerseys, heights, photos, ids, coaches, and players outside the classes of 2027-2030 (counted in tooYoung). Read 2026-11-27."
+  "Kept per player: name, positions, class year. Not kept: jerseys, heights, photos, ids, coaches, and players outside the classes of 2027-2030 (counted in tooYoung). Read 2026-11-27.",
+  "Circuit Stats (pnpm fetch-club-rosters:basketball-circuitstats, scripts/fetch-club-rosters-circuitstats.mjs, read 2026-11-29): the EYBL and UAA teams of programs clubs.json has a record for, each with the players who recorded a box score in the 2026 circuit season (the 2025-26 club season). A name only; a team carries the classes its grade-based age group admits and the class below it (classYears)."
  ],
  "leagues": [
   {
@@ -182,9 +183,28 @@
    "eventId": 11474,
    "url": "https://api.the-passport.com/api/events/11474",
    "clubSeason": "2026-27"
+  },
+  {
+   "id": "circuitstats-eybl-u15",
+   "name": "Nike EYBL 15U (Circuit Stats, 2026 season)",
+   "url": "https://www.circuitstats.com/eybl/u15/teams",
+   "clubSeason": "2025-26"
+  },
+  {
+   "id": "circuitstats-eybl-u16",
+   "name": "Nike EYBL 16U (Circuit Stats, 2026 season)",
+   "url": "https://www.circuitstats.com/eybl/u16/teams",
+   "clubSeason": "2025-26"
+  },
+  {
+   "id": "circuitstats-eybl-u17",
+   "name": "Nike EYBL 17U (Circuit Stats, 2026 season)",
+   "url": "https://www.circuitstats.com/eybl/u17/teams",
+   "clubSeason": "2025-26"
   }
  ],
  "clubSlugs": {
+  "circuitstats-oakland-soldiers": "oakland-soldiers",
   "passport-10932": "bay-city-basketball",
   "passport-11754": "lakeshow",
   "passport-11986": "north-bay-basketball-academy",
@@ -226,9 +246,9 @@
   "passport-18238": "ronin-basketball"
  },
  "counts": {
-  "teams": 667,
-  "players": 5685,
-  "hidden": 0,
+  "teams": 670,
+  "players": 5722,
+  "hidden": 1,
   "tooYoung": 1238,
   "emptyTeams": 83
  },
@@ -48615,6 +48635,316 @@
    "hidden": 0,
    "tooYoung": 0,
    "players": []
+  },
+  {
+   "league": "circuitstats-eybl-u15",
+   "division": "15U",
+   "teamId": "oakland-soldiers",
+   "teamName": "Oakland Soldiers EYBL 15U",
+   "clubId": "oakland-soldiers",
+   "clubName": "Oakland Soldiers",
+   "url": "https://www.circuitstats.com/eybl/u15/team/oakland-soldiers",
+   "classYears": [
+    2029,
+    2030
+   ],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Quali",
+     "lastName": "Giran",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Phillip",
+     "lastName": "Reed",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "William",
+     "lastName": "Phillips",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Judah",
+     "lastName": "Van Ewijk",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Braylon",
+     "lastName": "Sherwood",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Brevynn",
+     "lastName": "Johnson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Egypt",
+     "lastName": "Dean",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Roman",
+     "lastName": "Felix",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "circuitstats-eybl-u16",
+   "division": "16U",
+   "teamId": "oakland-soldiers",
+   "teamName": "Oakland Soldiers EYBL 16U",
+   "clubId": "oakland-soldiers",
+   "clubName": "Oakland Soldiers",
+   "url": "https://www.circuitstats.com/eybl/u16/team/oakland-soldiers",
+   "classYears": [
+    2028,
+    2029
+   ],
+   "hidden": 1,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Mateen",
+     "lastName": "Cleaves Jr",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lleyton",
+     "lastName": "Leonard",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kingston",
+     "lastName": "Montague",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jayden",
+     "lastName": "Cecil",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ethaniel",
+     "lastName": "Hill",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jaydon",
+     "lastName": "Hayes",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Justin",
+     "lastName": "Kimbrough",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Guer",
+     "lastName": "Bar",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Wieu",
+     "lastName": "Atuer",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Miles",
+     "lastName": "Cooper",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "circuitstats-eybl-u17",
+   "division": "17U",
+   "teamId": "oakland-soldiers",
+   "teamName": "Oakland Soldiers EYBL 17U",
+   "clubId": "oakland-soldiers",
+   "clubName": "Oakland Soldiers",
+   "url": "https://www.circuitstats.com/eybl/u17/team/oakland-soldiers",
+   "classYears": [
+    2027,
+    2028
+   ],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Malachi",
+     "lastName": "Jordan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jacob",
+     "lastName": "Williford",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Trevor",
+     "lastName": "Dickson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Olujimi",
+     "lastName": "Popoola",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jason",
+     "lastName": "Gardner Jr.",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elijah",
+     "lastName": "Popoola",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jalen",
+     "lastName": "White",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ean",
+     "lastName": "Britt",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "DeMarco",
+     "lastName": "Hunter",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Temidayo",
+     "lastName": "Olafisoye",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Donovan",
+     "lastName": "Mikel",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Nathalio",
+     "lastName": "Gray Jr.",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Brooklyn",
+     "lastName": "Ross",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Augustus",
+     "lastName": "Sugarman",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kendyn",
+     "lastName": "Grant",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Garry",
+     "lastName": "Hill-Thomas Jr.",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Isaiah",
+     "lastName": "Akwue",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "James",
+     "lastName": "Wright",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jaxon",
+     "lastName": "Price",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
   }
  ]
 }

@@ -47,7 +47,8 @@
  * a name only: a team is compared on the classes its USA Volleyball age group admits, `classYears`) and
  * data/field-hockey/club-rosters.json (the few California clubs' own roster pages: SportsRecruits team
  * pages, which give a class year, and club sites) and data/basketball/club-rosters.json (The Passport's boys
- * event rosters: G365, 3SSB, The Stage and others, each row with a class year). Where a file holds two club seasons (the NCVA's 2026
+ * event rosters: G365, 3SSB, The Stage and others, each row with a class year; and Circuit Stats' EYBL and UAA
+ * team pages, a name only, compared on the classes the age group admits). Where a file holds two club seasons (the NCVA's 2026
  * and 2027 leagues, `clubSeason`), the agreeing rows of the latest season are compared and the older
  * season's set aside, so a player who changed clubs is matched to the one she plays for now. Which clubs
  * are near enough (rule 5) is the sport's (`ClubRosterCompareOptions.isLocal`).
@@ -99,6 +100,8 @@ const GOTSPORT_TEAM = /^https:\/\/rankings\.gotsport\.com\/teams\/\d+\/roster$/;
 const HUDL_TEAM = /^https:\/\/fan\.hudl\.com\/[a-z0-9/-]+\/team\/\d+\/[a-z0-9-]+\/roster$/;
 const PASSPORT_TEAM = /^https:\/\/api\.the-passport\.com\/api\/events\/\d+\/teams\/\d+\/roster$/;
 const TM2_TEAM = /^https:\/\/tm2sign\.com\/api\/public\/scheduler-teams\/\d+\/roster$/;
+/** A Circuit Stats team page: the players with a box score for a circuit's (EYBL's, UAA's, 3SSB's) age-group team. */
+const CIRCUITSTATS_TEAM = /^https:\/\/www\.circuitstats\.com\/(eybl|uaa|3ssb)\/u1[5-7]\/(session2\/)?team\/[a-z0-9-]+$/;
 const SPORTSRECRUITS_TEAM = /^https:\/\/[a-z]+\.sportsrecruits\.com\/organization\/[A-Za-z0-9_-]+(\/[a-z0-9_-]+|\/embed\/\?type=players&teamid=all)$/;
 /**
  * A team's public roster: its Athlete One team page, its GotSport Rankings roster page, its Hudl roster page, its
@@ -110,7 +113,7 @@ const teamUrl = z.string().regex(/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\//, 'expecte
  * Where a kept team's roster was read: the source decides its tier and its club key. Any page none of the
  * patterns names is a club's own (`club-site`).
  */
-export type RosterSource = 'athleteone' | 'gotsport' | 'hudl' | 'tm2' | 'passport' | 'sportsrecruits' | 'club-site';
+export type RosterSource = 'athleteone' | 'gotsport' | 'hudl' | 'tm2' | 'passport' | 'circuitstats' | 'sportsrecruits' | 'club-site';
 export const rosterSource = (team: Pick<ClubRosterTeam, 'url'>): RosterSource =>
   ATHLETEONE_TEAM.test(team.url)
     ? 'athleteone'
@@ -122,11 +125,13 @@ export const rosterSource = (team: Pick<ClubRosterTeam, 'url'>): RosterSource =>
           ? 'tm2'
           : PASSPORT_TEAM.test(team.url)
             ? 'passport'
+          : CIRCUITSTATS_TEAM.test(team.url)
+            ? 'circuitstats'
           : SPORTSRECRUITS_TEAM.test(team.url)
             ? 'sportsrecruits'
             : 'club-site';
 /** A soccer source's page must be one of its own patterns: a kept page on a host none names is a club's own. */
-const NAMED_HOSTS = /^https:\/\/(app\.athleteone\.com|rankings\.gotsport\.com|fan\.hudl\.com|tm2sign\.com|api\.the-passport\.com|[a-z]+\.sportsrecruits\.com)\//;
+const NAMED_HOSTS = /^https:\/\/(app\.athleteone\.com|rankings\.gotsport\.com|fan\.hudl\.com|tm2sign\.com|api\.the-passport\.com|www\.circuitstats\.com|[a-z]+\.sportsrecruits\.com)\//;
 
 export const ClubRosterPlayerSchema = z
   .object({
@@ -145,7 +150,8 @@ export const ClubRosterTeamSchema = z
     league: slugId,
     /** The age group, as the league names it: "GU17" (on a Hudl team, the GA age group it plays in). */
     division: text,
-    teamId: z.number().int(),
+    /** The source's team id; on Circuit Stats, which numbers no team, the team's slug ("oakland-soldiers"). */
+    teamId: z.union([z.number().int(), text]),
     teamName: text,
     /** The source's club id; on TM2Sign, a club site or SportsRecruits, its club name or host as the source writes it. */
     clubId: z.union([z.number().int(), text]),
@@ -161,7 +167,8 @@ export const ClubRosterTeamSchema = z
     /**
      * The classes the team's age group admits, on a roster that gives no class year and whose age group is
      * not a birth year (a TM2Sign volleyball team: USA Volleyball's July 1 age definition, README "Girls
-     * volleyball: club rosters"); its rows are compared on these.
+     * volleyball: club rosters"; a Circuit Stats basketball team: its circuit's grade-based age group and the
+     * class below it, README "Club rosters in the other sports"); its rows are compared on these.
      */
     classYears: z.array(z.number().int().min(2020).max(2040)).min(1).optional(),
     /**
@@ -190,7 +197,8 @@ export const ClubRostersFileSchema = z
           .object({
             id: slugId,
             name: text,
-            eventId: z.number().int(),
+            /** The source's event number; absent where the source numbers none (Circuit Stats). */
+            eventId: z.number().int().optional(),
             url: leagueUrl,
             /**
              * The club season the league's rosters are for ("2025-26"), where a file holds more than one: the
@@ -203,10 +211,10 @@ export const ClubRostersFileSchema = z
       .min(1),
     /**
      * A league club (clubKey: Athlete One's club id, or "gotsport-" and GotSport's, or "hudl-" and Hudl's
-     * organization id, or "passport-" and The Passport's program number, or "tm2-", "sportsrecruits-" or "club-site-" and the club's name or host as the source
+     * organization id, or "passport-" and The Passport's program number, or "tm2-", "circuitstats-", "sportsrecruits-" or "club-site-" and the club's name, slug or host as the source
      * writes it) → the club's slug in clubs.json. Hand-kept; a club with no entry is never linked.
      */
-    clubSlugs: z.record(z.string().regex(/^((gotsport-|hudl-)?\d+|(tm2|passport|sportsrecruits|club-site)-.+)$/), slugId),
+    clubSlugs: z.record(z.string().regex(/^((gotsport-|hudl-)?\d+|(tm2|passport|circuitstats|sportsrecruits|club-site)-.+)$/), slugId),
     counts: z
       .object({ teams: z.number().int(), players: z.number().int(), hidden: z.number().int(), tooYoung: z.number().int(), emptyTeams: z.number().int() })
       .strict(),
@@ -229,11 +237,12 @@ export const ClubRostersFileSchema = z
       if ((source === 'gotsport' || source === 'hudl') !== (t.birthYears !== undefined) && source !== 'sportsrecruits' && source !== 'club-site') {
         ctx.addIssue({ code: 'custom', path: ['teams', i, 'birthYears'], message: 'a GotSport or Hudl roster, and only one, gives the team\'s birth years' });
       }
-      if ((source === 'tm2') !== (t.classYears !== undefined)) {
-        ctx.addIssue({ code: 'custom', path: ['teams', i, 'classYears'], message: 'a TM2Sign roster, and only one, gives the classes its age group admits' });
+      const byAgeGroup = source === 'tm2' || source === 'circuitstats';
+      if (byAgeGroup !== (t.classYears !== undefined)) {
+        ctx.addIssue({ code: 'custom', path: ['teams', i, 'classYears'], message: 'a TM2Sign or Circuit Stats roster, and only one, gives the classes its age group admits' });
       }
-      if (source === 'tm2' && t.players.some((p) => p.gradYear !== null)) {
-        ctx.addIssue({ code: 'custom', path: ['teams', i, 'players'], message: 'a TM2Sign roster gives no class year' });
+      if (byAgeGroup && t.players.some((p) => p.gradYear !== null)) {
+        ctx.addIssue({ code: 'custom', path: ['teams', i, 'players'], message: 'a TM2Sign or Circuit Stats roster gives no class year' });
       }
       if (source === 'gotsport' && t.players.some((p) => p.gradYear !== null)) {
         ctx.addIssue({ code: 'custom', path: ['teams', i, 'players'], message: 'a team compared on its birth years keeps no class year' });

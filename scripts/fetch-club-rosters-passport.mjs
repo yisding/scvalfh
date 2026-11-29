@@ -14,13 +14,14 @@
  * Roseville) from March 2026 on, and, of the adidas 3SSB boys sessions (national), the teams of the programs
  * data/basketball/clubs.json has a record for. A team plays several events with one team number: it is read once,
  * at the latest event it played. Not read: girls events (Hype Her Hoops, the 3SSB Girls), high school
- * (JV/Varsity) divisions, 13U and younger, EYBL, Puma and the Exposure Events tournaments (their rosters are not
- * public).
+ * (JV/Varsity) divisions, 13U and younger, Puma and the Exposure Events tournaments (their rosters are not
+ * public), and EYBL (not on The Passport: scripts/fetch-club-rosters-circuitstats.mjs reads it from Circuit Stats).
  *
  * Kept per team: the event it was read at (`league`), division, name, program and the roster's API address; per
  * player: name, positions and class year. Not kept: jerseys, heights, photos, player ids, coaches, and players
  * outside the classes of 2027-2030 (counted in `tooYoung`). `clubSlugs` (a Passport program number → the club's
- * slug in clubs.json) is hand-kept and carried over. The file is never rendered.
+ * slug in clubs.json) is hand-kept and carried over, and so are the file's Circuit Stats teams, leagues and note
+ * (the EYBL and UAA rosters, `pnpm fetch-club-rosters:basketball-circuitstats`). The file is never rendered.
  *
  *   pnpm fetch-club-rosters:basketball             rewrite data/basketball/club-rosters.json
  *   pnpm fetch-club-rosters:basketball --dry-run   fetch and count, write nothing
@@ -146,23 +147,33 @@ async function main() {
     });
     if (read % 50 === 0) console.log(`${read}/${latest.size} rosters read`);
   }
+  // The Circuit Stats part of the file (scripts/fetch-club-rosters-circuitstats.mjs) is its own fetch's: carried over,
+  // with clubSlugs, from the file as it is now (re-read after the network reads, written with nothing awaited in
+  // between), so a Circuit Stats fetch or a clubSlugs edit made during this half-hour run is kept.
+  const current = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : previous;
+  const circuit = (current?.teams ?? []).filter((t) => t.url.startsWith('https://www.circuitstats.com/'));
+  teams.push(...circuit);
   const used = new Set(teams.map((t) => t.league));
   const file = {
     builtBy:
-      'pnpm fetch-club-rosters:basketball (scripts/fetch-club-rosters-passport.mjs): the public boys club team rosters of the Northern California events on The Passport (G365, The Stage, Breakthrough, Strictly Hoops, For the Love of the Game) and of the programs clubs.json has a record for at the adidas 3SSB sessions. clubSlugs is kept by hand and carried over.',
+      'pnpm fetch-club-rosters:basketball (scripts/fetch-club-rosters-passport.mjs): the public boys club team rosters of the Northern California events on The Passport (G365, The Stage, Breakthrough, Strictly Hoops, For the Love of the Game) and of the programs clubs.json has a record for at the adidas 3SSB sessions; with the EYBL and UAA teams of those programs from Circuit Stats (pnpm fetch-club-rosters:basketball-circuitstats, scripts/fetch-club-rosters-circuitstats.mjs), which this fetch carries over. clubSlugs is kept by hand and carried over.',
     fetchedAt: new Date().toISOString(),
     season: SEASON,
     notes: [
       'A kept copy of the public boys club basketball team rosters on The Passport, so a high school roster can be compared with them (pnpm compare-club-rosters:basketball). Never rendered: it names players who are on no tracked roster.',
       'A Passport roster gives each player\'s name, positions, height and class year, and no school. A team is read at the latest event it played (its roster as it stood then); the events are listed in leagues[], each with the club season it is for (the spring and summer 2026 events are the 2025-26 club season, the fall events the 2026-27 season).',
       `Kept per player: name, positions, class year. Not kept: jerseys, heights, photos, ids, coaches, and players outside the classes of ${FIRST_CLASS}-${LAST_CLASS} (counted in tooYoung). Read ${today}.`,
+      ...(current?.notes ?? []).filter((n) => n.startsWith('Circuit Stats ')),
     ],
-    leagues: leagues.filter((l) => used.has(l.id)).map((l) => ({ id: l.id, name: l.name, eventId: l.eventId, url: l.url, clubSeason: l.clubSeason })),
-    clubSlugs: previous?.clubSlugs ?? {},
+    leagues: [
+      ...leagues.filter((l) => used.has(l.id)).map((l) => ({ id: l.id, name: l.name, eventId: l.eventId, url: l.url, clubSeason: l.clubSeason })),
+      ...(current?.leagues ?? []).filter((l) => l.id.startsWith('circuitstats-') && used.has(l.id)),
+    ],
+    clubSlugs: current?.clubSlugs ?? {},
     counts: {
       teams: teams.length,
       players: teams.reduce((n, t) => n + t.players.length, 0),
-      hidden: 0,
+      hidden: teams.reduce((n, t) => n + t.hidden, 0),
       tooYoung: teams.reduce((n, t) => n + t.tooYoung, 0),
       emptyTeams: teams.filter((t) => t.players.length === 0).length,
     },
