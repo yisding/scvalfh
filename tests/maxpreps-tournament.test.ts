@@ -100,6 +100,12 @@ describe('a page with nothing to read', () => {
     expect(page.problems).toEqual(['Division 1: not published', 'Division 2: not published']);
   });
 
+  it('skips a pool play block (a round robin is no tree: its games come from the team feeds)', () => {
+    const page = parseTournamentBrackets(readFileSync(path.join(REPO, 'tests/fixtures/maxpreps/tournament-2026-ccs-basketball-open-pool-play.html'), 'utf8'));
+    expect(page.brackets).toEqual([]);
+    expect(page.problems).toEqual(['Open Division - Pool Play: pool play']);
+  });
+
   it('reports a page with no bracket block (a WAF body, another page)', () => {
     expect(parseTournamentBrackets('<html><body>Access denied</body></html>')).toEqual({
       tournament: '', brackets: [], problems: ['no <li id="bracket_…"> block on the page'],

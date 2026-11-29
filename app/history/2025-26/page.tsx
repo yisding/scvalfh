@@ -104,7 +104,7 @@ export default function HistoryPage() {
           <TournamentBracketBlock key={t.id} bracket={t.bracket} leagues={t.leagues} season={SEASON} />
         ))}
         {PUBLISHED_EVENTS.map((e) => (
-          <PublishedBracketsBlock key={e.event} event={e.event} brackets={e.brackets} readOn={PUBLISHED_READ_ON!} norcalSchools={PUBLISHED_NORCAL_SCHOOLS} />
+          <PublishedBracketsBlock key={e.event} event={e.event} brackets={e.brackets} roundRobins={e.roundRobins} readOn={PUBLISHED_READ_ON!} norcalSchools={PUBLISHED_NORCAL_SCHOOLS} />
         ))}
         {HISTORY_LEAGUES.map(({ id, entry }) =>
           entry.status === 'available' ? (

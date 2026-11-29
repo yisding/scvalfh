@@ -148,6 +148,12 @@ export function parseTournamentBrackets(html: string): TournamentPageBrackets {
       out.problems.push(`${label}: not published`);
       continue;
     }
+    // A division played as a round robin ('Open Division - Pool Play': boys basketball's CCS Open Division) is no
+    // tree; its games are read from the team feeds (components/playoffs/round-robin-view.ts).
+    if (/\bpool\s*play\b/i.test(name)) {
+      out.problems.push(`${label}: pool play`);
+      continue;
+    }
     const matchups: TournamentBracketMatchup[] = [];
     let failed: string | null = null;
     for (const round of splitAt(block, /<div class="round"/g)) {

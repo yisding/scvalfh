@@ -993,7 +993,7 @@
        line with the cells it joins. */
     .sx-bracket { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; grid-template-rows: auto 1fr auto; column-gap: 2.5rem; }
     /* One column the width of the round: a cell fills it (so the 1.25rem connectors on either side meet across the
-       2.5rem gap) and a long school name is cut with an ellipsis instead of widening the cell over the next round.
+       2.5rem gap) and a long school name wraps (below) instead of widening the cell over the next round.
        `justify-content: normal` undoes the phone rule's space-around, which a grid reads as "size the column to
        its content and center it". */
     .sx-round, .sx-round[data-current] { display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); justify-content: normal; gap: 0; }
@@ -1004,6 +1004,11 @@
     .sx-tie-pair::after { content: ""; position: absolute; left: 100%; top: 25%; bottom: 25%; width: 1.25rem; border: 1px solid var(--sx-border-strong); border-left: 0; pointer-events: none; }
     .sx-round + .sx-round > .sx-round-ties .sx-tie::before { content: ""; position: absolute; right: 100%; top: 50%; width: 1.25rem; border-top: 1px solid var(--sx-border-strong); pointer-events: none; }
     .sx-round-tabs { display: none; }
+    /* A long school name wraps onto a second line instead of being cut: five rounds side by side leave a cell about
+       12rem, and the brackets print every school by MaxPreps' name, "Salesian College Preparatory" (2026-11-29). Two
+       lines of 1.125rem fit the line's 2.5rem, so every cell keeps one height and the connectors stay true; a name
+       longer still ends in an ellipsis. */
+    .sx-tie-line > .sx-game-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.125rem; white-space: normal; overflow-wrap: break-word; }
   }
 
   /* ── Footer: the same navy band as the header ─────────────────────────────── */

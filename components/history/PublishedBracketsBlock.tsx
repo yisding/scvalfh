@@ -1,7 +1,9 @@
 import SectionHeader from '../ui/SectionHeader';
+import RoundRobin from '../playoffs/RoundRobin';
+import type { RoundRobinView } from '../playoffs/round-robin-view';
 import TournamentBrackets from '../playoffs/TournamentBrackets';
 import { tournamentBracketsView } from '../playoffs/tournament-brackets-view';
-import { getTeamById } from '../../lib/teams';
+import { getTeamById, getTeamBySlug } from '../../lib/teams';
 import type { TournamentBracket } from '../../lib/types';
 
 import ChampionRow from './ChampionRow';
@@ -21,12 +23,15 @@ import { publishedChampion } from './published-bracket-view';
 export default function PublishedBracketsBlock({
   event,
   brackets,
+  roundRobins = [],
   readOn,
   norcalSchools,
 }: {
   event: TournamentBracket['event'];
   /** This event's brackets, in page order. */
   brackets: readonly TournamentBracket[];
+  /** This event's divisions played as a round robin (basketball's CCS Open Division), drawn before the brackets. */
+  roundRobins?: readonly RoundRobinView[];
   /** The day the pages were read (YYYY-MM-DD). */
   readOn: string;
   /** Northern California schools (last season's CCS brackets'): which CIF regional is NorCal's. */
@@ -41,6 +46,17 @@ export default function PublishedBracketsBlock({
       <SectionHeader id={`${event}-heading`} kicker={kicker} meta={title ?? undefined} />
       {event === 'ccs' ? (
         <ul className="sx-list max-w-188">
+          {roundRobins.map((r) =>
+            r.final?.champion ? (
+              <ChampionRow
+                key={r.id}
+                team={r.final.champion.slug ? getTeamBySlug(r.final.champion.slug) : undefined}
+                name={r.final.champion.name}
+                label={`${r.name.replace(/^CCS /, '')} champion`}
+                detail={r.final.champion.detail}
+              />
+            ) : null,
+          )}
           {brackets.map((b) => {
             const champ = publishedChampion(b);
             if (!champ) return null;
@@ -56,6 +72,9 @@ export default function PublishedBracketsBlock({
           })}
         </ul>
       ) : null}
+      {roundRobins.map((view) => (
+        <RoundRobin key={view.id} view={view} />
+      ))}
       <TournamentBrackets id={`${event}-brackets`} navLabel={`${event === 'ccs' ? 'CCS' : 'CIF State'} brackets`} view={view} readOn={readOn} />
     </section>
   );

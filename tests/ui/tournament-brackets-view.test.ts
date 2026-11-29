@@ -266,5 +266,6 @@ describe('roundName', () => {
       'First round', 'First round', 'Quarterfinals', 'Quarterfinals', 'Semifinals', 'Final', 'Regional final', 'State final', 'Consolation',
     ]);
     expect(view.roundName('Regional Finals', 2)).toBe('Regional finals');
+    expect(view.roundName('Regional Semifinals', 2)).toBe('Regional semifinals');
   });
 });

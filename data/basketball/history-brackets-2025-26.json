@@ -7,8 +7,9 @@
     "retrievedOn": "2026-11-16",
     "notes": [
       "Read whole from MaxPreps' tournament pages on 2026-11-16 by lib/sources/maxpreps-tournament.ts, one division page at a time (/tournament/<tournament>/<bracket>/….htm; the site answered 403 to faster reads). The pages were found from last season's team schedules: each bracket game's tournamentCanonicalUrl under the prior sportSeasonId. Each bracket's `url` is the page MaxPreps names canonical.",
-      "CCS: the 2026 CIF Central Coast Section Boys' Basketball Championships (California) (tournament 819dbb60-dfe1-4d4b-abca-4518c5b1e16e), Divisions I-V. Its Open Division was pool play ('Open Division - Pool Play' on the tournament's list page), not a bracket, and is not in this file.",
-      "CIF State: the 2026 CIF State Boys Basketball Championships (tournament 0d854d9c-3fac-4f95-a1af-d96c049a1ece), the two divisions a team of ours played in: II and III."
+      "CCS: the 2026 CIF Central Coast Section Boys' Basketball Championships (California) (tournament 819dbb60-dfe1-4d4b-abca-4518c5b1e16e), Divisions I-V. Its Open Division was pool play ('Open Division - Pool Play' on the tournament's list page), not a bracket: its games are in `roundRobins`.",
+      "CIF State: the 2026 CIF State Boys Basketball Championships (tournament 0d854d9c-3fac-4f95-a1af-d96c049a1ece), the two divisions a team of ours played in: II and III.",
+      "CCS Open Division (`roundRobins`, added 2026-11-29): a round robin, not a bracket ('Open Division - Pool Play' on the tournament's list page): two pools of four, three games each on Feb 20, 23 and 25, then the pool winners' final on Feb 27 (Riordan 73, St. Ignatius 51). Its 13 games are last season's team feeds' (data/basketball/prior-season.json), every school a registry team, and match MaxPreps' pool play page game for game (read 2026-11-29: its 'Pool A' is Riordan's, 'Pool B' St. Ignatius's; its other six slots are 'Round Will Not Be Played')."
     ],
     "brackets": [
       {
@@ -4283,6 +4284,198 @@
                 "from": "15ff7189-6a33-4183-b938-ff9a6611660c"
               }
             ]
+          }
+        ]
+      }
+    ],
+    "roundRobins": [
+      {
+        "event": "ccs",
+        "name": "Open Division",
+        "tournament": "2026 CIF Central Coast Section Boys' Basketball Championships (California)",
+        "url": "https://www.maxpreps.com/tournament/YLudgeHfS02rykUYxbHhbg/unoAPjYWsUionxaykjg4QQ/basketball-25-26/2026-cif-central-coast-section-boys-basketball-championships-(california)-open-division--pool-play.htm",
+        "games": [
+          {
+            "contestId": "1aa5f5e3-4e97-47e0-993f-b9b1aa095c6a",
+            "date": "2026-02-20",
+            "home": {
+              "teamId": "032ce3ae-f13d-47f2-ad35-57d995127648",
+              "name": "Bellarmine College Prep",
+              "score": 35
+            },
+            "away": {
+              "teamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9",
+              "name": "The King’s Academy",
+              "score": 46
+            }
+          },
+          {
+            "contestId": "6c80cab1-0340-45f7-a2c5-62d0b3d31b40",
+            "date": "2026-02-20",
+            "home": {
+              "teamId": "1dc4836b-4daf-4573-b525-27b474bd5366",
+              "name": "St. Ignatius",
+              "score": 76
+            },
+            "away": {
+              "teamId": "1a39c6b4-e457-463a-9cfc-8dc568876c5a",
+              "name": "Menlo-Atherton",
+              "score": 60
+            }
+          },
+          {
+            "contestId": "ca776672-2072-4fcc-b77f-180ee5ddea40",
+            "date": "2026-02-20",
+            "home": {
+              "teamId": "0f63870a-34f3-4d5b-9dbf-653c8410f969",
+              "name": "Archbishop Mitty",
+              "score": 66
+            },
+            "away": {
+              "teamId": "8a8c04d2-5606-44cf-9993-34db55474240",
+              "name": "Valley Christian",
+              "score": 36
+            }
+          },
+          {
+            "contestId": "df88086b-372b-4256-85b4-1a1e4c758440",
+            "date": "2026-02-20",
+            "home": {
+              "teamId": "ea81d3e5-b4ae-4673-afda-207b10865ffe",
+              "name": "Archbishop Riordan",
+              "score": 80
+            },
+            "away": {
+              "teamId": "16e16363-66d8-45af-b777-7820b3256850",
+              "name": "Junípero Serra",
+              "score": 61
+            }
+          },
+          {
+            "contestId": "14b5e399-a856-4912-80af-fae8a652294e",
+            "date": "2026-02-23",
+            "home": {
+              "teamId": "032ce3ae-f13d-47f2-ad35-57d995127648",
+              "name": "Bellarmine College Prep",
+              "score": 59
+            },
+            "away": {
+              "teamId": "16e16363-66d8-45af-b777-7820b3256850",
+              "name": "Junípero Serra",
+              "score": 52
+            }
+          },
+          {
+            "contestId": "38f152fa-3900-497a-a942-8a3a5bb6faf0",
+            "date": "2026-02-23",
+            "home": {
+              "teamId": "1dc4836b-4daf-4573-b525-27b474bd5366",
+              "name": "St. Ignatius",
+              "score": 64
+            },
+            "away": {
+              "teamId": "8a8c04d2-5606-44cf-9993-34db55474240",
+              "name": "Valley Christian",
+              "score": 42
+            }
+          },
+          {
+            "contestId": "57704d0c-8fb3-4f6b-991d-eb5d233b9772",
+            "date": "2026-02-23",
+            "home": {
+              "teamId": "ea81d3e5-b4ae-4673-afda-207b10865ffe",
+              "name": "Archbishop Riordan",
+              "score": 77
+            },
+            "away": {
+              "teamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9",
+              "name": "The King’s Academy",
+              "score": 46
+            }
+          },
+          {
+            "contestId": "c8131e2a-c2f4-499d-961a-c75d57f3b216",
+            "date": "2026-02-23",
+            "home": {
+              "teamId": "0f63870a-34f3-4d5b-9dbf-653c8410f969",
+              "name": "Archbishop Mitty",
+              "score": 47
+            },
+            "away": {
+              "teamId": "1a39c6b4-e457-463a-9cfc-8dc568876c5a",
+              "name": "Menlo-Atherton",
+              "score": 45
+            }
+          },
+          {
+            "contestId": "14a27ae5-0401-4b46-bd33-2c57d6beb21c",
+            "date": "2026-02-25",
+            "home": {
+              "teamId": "8a8c04d2-5606-44cf-9993-34db55474240",
+              "name": "Valley Christian",
+              "score": 62
+            },
+            "away": {
+              "teamId": "1a39c6b4-e457-463a-9cfc-8dc568876c5a",
+              "name": "Menlo-Atherton",
+              "score": 67
+            }
+          },
+          {
+            "contestId": "48c72411-8142-4209-bc19-1b630e3c102d",
+            "date": "2026-02-25",
+            "home": {
+              "teamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9",
+              "name": "The King’s Academy",
+              "score": 60
+            },
+            "away": {
+              "teamId": "16e16363-66d8-45af-b777-7820b3256850",
+              "name": "Junípero Serra",
+              "score": 36
+            }
+          },
+          {
+            "contestId": "b80b8fb3-a37e-4521-a7e5-a12c6d89e44f",
+            "date": "2026-02-25",
+            "home": {
+              "teamId": "ea81d3e5-b4ae-4673-afda-207b10865ffe",
+              "name": "Archbishop Riordan",
+              "score": 68
+            },
+            "away": {
+              "teamId": "032ce3ae-f13d-47f2-ad35-57d995127648",
+              "name": "Bellarmine College Prep",
+              "score": 45
+            }
+          },
+          {
+            "contestId": "e084ae22-5451-41a0-99ac-d55e08422436",
+            "date": "2026-02-25",
+            "home": {
+              "teamId": "1dc4836b-4daf-4573-b525-27b474bd5366",
+              "name": "St. Ignatius",
+              "score": 65
+            },
+            "away": {
+              "teamId": "0f63870a-34f3-4d5b-9dbf-653c8410f969",
+              "name": "Archbishop Mitty",
+              "score": 56
+            }
+          },
+          {
+            "contestId": "3a002554-fc9a-489e-900d-83b1995270e2",
+            "date": "2026-02-27",
+            "home": {
+              "teamId": "1dc4836b-4daf-4573-b525-27b474bd5366",
+              "name": "St. Ignatius",
+              "score": 51
+            },
+            "away": {
+              "teamId": "ea81d3e5-b4ae-4673-afda-207b10865ffe",
+              "name": "Archbishop Riordan",
+              "score": 73
+            }
           }
         ]
       }

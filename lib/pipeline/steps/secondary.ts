@@ -406,7 +406,7 @@ async function stepBrackets(
     const kept = previousCcs.filter((b) => !read.some((r) => r.bracketId === b.bracketId));
     out.push(...[...read, ...carry(kept)].sort((a, b) => divisionRank(a.name) - divisionRank(b.name) || a.name.localeCompare(b.name)));
     carried.push(...kept.map((b) => `CCS ${b.name}`));
-    for (const problem of page.problems.filter((p) => !/: not published$/.test(p))) ctx.warn(`ccs brackets: ${problem}`);
+    for (const problem of page.problems.filter((p) => !/: (not published|pool play)$/.test(p))) ctx.warn(`ccs brackets: ${problem}`);
     ctx.log(`  ccs brackets: ${read.length} read whole (${read.map((b) => `${b.name} ${b.matchups.length}`).join(' · ') || 'none published'})`);
   }
 

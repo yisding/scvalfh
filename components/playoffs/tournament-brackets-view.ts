@@ -4,6 +4,8 @@ import { getTeamById } from '../../lib/teams';
 import { winningSide } from '../../lib/postseason/game-winner';
 import type { CcsPlayoffs, ContestId, Game, TournamentBracket, TournamentBracketMatchup, TournamentBracketSide } from '../../lib/types';
 
+import { isPoolGame } from './round-robin-view';
+
 /**
  * The published brackets of `playoffs.brackets` (lib/types.ts TournamentBracket: MaxPreps' tournament pages read
  * whole by lib/sources/maxpreps-tournament.ts) as the rounds the site's one drawer draws (components/playoffs/
@@ -118,6 +120,7 @@ export function roundName(raw: string, games: number): string {
   if (/^(2nd|second)\s+round$/i.test(name) || /^round\s+(ii|2|two)$/i.test(name)) return 'Second round';
   if (/^quarter\s*-?\s*finals?$/i.test(name)) return 'Quarterfinals';
   if (/^semi\s*-?\s*finals?$/i.test(name)) return 'Semifinals';
+  if (/^regional\s+semi\s*-?\s*finals?$/i.test(name)) return 'Regional semifinals';
   if (/^regional\s+finals?$/i.test(name)) return games === 1 ? 'Regional final' : 'Regional finals';
   if (/^state\s+finals?$/i.test(name)) return 'State final';
   if (/^(finals?|championship)$/i.test(name)) return 'Final';
@@ -190,11 +193,12 @@ function resolve(m: TournamentBracketMatchup, game: Game | undefined): Tournamen
 /**
  * The CCS bracket games (`playoffs.games`) that no stored bracket holds: all of them where there are no brackets
  * (field hockey), none once every division was read. The by-round paths draw these, so a game is never lost
- * because its division's page was not read.
+ * because its division's page was not read. A pool game of a round-robin division (basketball's Open Division) is
+ * not one of them: components/playoffs/round-robin-view.ts `ccsRoundRobins` draws those.
  */
 export function uncoveredBracketGames(playoffs: Pick<CcsPlayoffs, 'games' | 'brackets'>): Game[] {
   const covered = new Set((playoffs.brackets ?? []).flatMap((b) => b.matchups.map((m) => m.contestId)));
-  return playoffs.games.filter((g) => !covered.has(g.contestId));
+  return playoffs.games.filter((g) => !covered.has(g.contestId) && !isPoolGame(g));
 }
 
 function line(

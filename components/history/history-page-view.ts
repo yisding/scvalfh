@@ -20,6 +20,7 @@ import {
   getUnavailableHistoryLeagues,
   historyGroupsSentence,
 } from '../../lib/history/history';
+import { roundRobinView } from '../playoffs/round-robin-view';
 import { ccsSchoolIds } from '../playoffs/tournament-brackets-view';
 import { TOC } from '../../lib/league-config/sections';
 import { getLeague, getSection, isIndependentLeague } from '../../lib/leagues';
@@ -36,8 +37,21 @@ export const TOURNAMENTS = getHistoryTournaments();
 const PUBLISHED = getHistoryPublishedBrackets();
 export const PUBLISHED_READ_ON = PUBLISHED?.retrievedOn ?? null;
 export const PUBLISHED_EVENTS = (['ccs', 'cif'] as const)
-  .map((event) => ({ event, brackets: (PUBLISHED?.brackets ?? []).filter((b) => b.event === event) }))
-  .filter((e) => e.brackets.length > 0);
+  .map((event) => ({
+    event,
+    brackets: (PUBLISHED?.brackets ?? []).filter((b) => b.event === event),
+    // A division played as a round robin (basketball's Open Division), drawn in its event's block before the brackets.
+    roundRobins: (PUBLISHED?.roundRobins ?? []).filter((r) => r.event === event).flatMap((r) => {
+      const view = roundRobinView({
+        event: r.event,
+        name: r.name,
+        url: r.url,
+        games: r.games.map((g) => ({ ...g, winner: g.home.score > g.away.score ? ('home' as const) : ('away' as const), href: null })),
+      });
+      return view ? [view] : [];
+    }),
+  }))
+  .filter((e) => e.brackets.length > 0 || e.roundRobins.length > 0);
 /** Every school of last season's CCS brackets: how the CIF block tells the NorCal regional from the SoCal one. */
 export const PUBLISHED_NORCAL_SCHOOLS: readonly string[] = [...ccsSchoolIds(PUBLISHED?.brackets)];
 /**

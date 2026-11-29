@@ -3288,6 +3288,16 @@ base64), then every other division's page, a bracket not yet posted being skippe
 its previous copy. The 2026 volleyball snapshot's CIF State Division IV and NorCal Division VI were read the same
 way on 2026-11-29 and added to `data/volleyball/snapshot.json` by hand (no volleyball refresh runs after the season).
 
+Boys basketball's CCS Open Division is a round robin, not a bracket: two pools of four, three games each, then the
+pool winners' final (MaxPreps: 'Open Division - Pool Play', a block the bracket parser skips as `pool play`).
+`components/playoffs/round-robin-view.ts` draws it (`RoundRobin.tsx`, `#ccs-open-division-round-robin`): each pool
+a table of records, ordered by record then point difference (the CCS's own tiebreaks are its bylaws'), and its
+games, then the final, found as the latest day's game joining two pools. This season its games come from the team
+feeds (a CCS game whose MaxPreps bracket name says pool play; `uncoveredBracketGames` leaves them to it, and their
+"Bracket" link reads 'CCS round robin'); last season's 13 are `roundRobins` in
+`data/basketball/history-brackets-2025-26.json`, and the archive names the Open Division's champion with the other
+divisions'.
+
 Last season's results seed the Elo rating (see "How Elo ratings are computed"), and unlike its
 standings they are on MaxPreps: the schedule read takes a season id, and each team's
 `team-context/v1` lists every season it has played. Once the new season is in
