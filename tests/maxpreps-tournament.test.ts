@@ -8,7 +8,14 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { isTournamentPageUrl, parseTournamentBrackets } from '../lib/sources/maxpreps-tournament';
+import {
+  guidFromShortId,
+  isTournamentPageUrl,
+  parseTournamentBrackets,
+  parseTournamentDivisions,
+  tournamentDivisionsRef,
+  tournamentDivisionsUrl,
+} from '../lib/sources/maxpreps-tournament';
 
 import { REPO } from './helpers';
 
@@ -107,5 +114,39 @@ describe('isTournamentPageUrl', () => {
     expect(isTournamentPageUrl('http://www.maxpreps.com/tournament/x/y.htm')).toBe(false);
     expect(isTournamentPageUrl('https://example.com/tournament/x/y.htm')).toBe(false);
     expect(isTournamentPageUrl('https://www.maxpreps.com/tournament/x/y.htm?next=https://example.com')).toBe(false);
+  });
+});
+
+describe('a championship’s list of divisions (the select page)', () => {
+  const html = readFileSync(path.join(REPO, 'tests/fixtures/maxpreps/tournament-select-2025-cif-volleyball.html'), 'utf8');
+
+  it('names every division with its bracket id and page, in page order', () => {
+    const divisions = parseTournamentDivisions(html);
+    expect(divisions.map((d) => d.name)).toEqual([
+      'Open Division', 'Division I', 'Division II', 'Division III', 'Division IV', 'Division V', 'NorCal Division VI',
+    ]);
+    // The Open Division's id, as its own page carries it (data/volleyball/history-brackets-2025-26.json).
+    expect(divisions[0]).toEqual({
+      name: 'Open Division',
+      bracketId: 'de719975-a695-4994-a196-e2e19937ea0f',
+      url: 'https://www.maxpreps.com/tournament/NJjUw2Vcnk6B-CupF_lYJA/dZlx3pWmlEmhluLhmTfqDw/volleyball-25/2025-cif-state-girls-volleyball-championships-open-division.htm',
+    });
+    for (const d of divisions) expect(isTournamentPageUrl(d.url), d.name).toBe(true);
+    expect(parseTournamentDivisions('<html><body>Access denied</body></html>')).toEqual([]);
+  });
+
+  it('is found from any division’s page, and its URL is built from two GUIDs only', () => {
+    const ref = tournamentDivisionsRef(read(`maxpreps/tournament/${CIF_DIVISION_II}.html`));
+    expect(ref).toEqual({ tournamentId: guidFromShortId('TIUpmSF7J06hXDh6zuDG7Q'), sportSeasonId: '9f2e0dd1-c299-4f3e-8e0e-744d108b6db7' });
+    expect(tournamentDivisionsRef('<html></html>')).toBeNull();
+    expect(tournamentDivisionsUrl({ tournamentId: 'c3d49834-5c65-4e9e-81f8-2ba917f95824', sportSeasonId: '758b6b67-5a8f-4d36-adbf-8a9d3ee48f81' })).toBe(
+      'https://www.maxpreps.com/tournament/select.aspx?ssid=758b6b67-5a8f-4d36-adbf-8a9d3ee48f81&tournamentid=c3d49834-5c65-4e9e-81f8-2ba917f95824',
+    );
+    expect(() => tournamentDivisionsUrl({ tournamentId: 'x&y', sportSeasonId: '758b6b67-5a8f-4d36-adbf-8a9d3ee48f81' })).toThrow();
+  });
+
+  it('reads a MaxPreps short id as the GUID it encodes', () => {
+    expect(guidFromShortId('NJjUw2Vcnk6B-CupF_lYJA')).toBe('c3d49834-5c65-4e9e-81f8-2ba917f95824');
+    expect(guidFromShortId('too-short')).toBeNull();
   });
 });

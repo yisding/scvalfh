@@ -16,7 +16,7 @@ import { CCS_ICAL_URL } from '../sources/ccs';
 import { CIFSS_SEASON_FROM, cifssListingUrl } from '../sources/cifss';
 import type { HttpClient } from '../sources/http';
 import { maxprepsLeagueMetaUrl, maxprepsScheduleUrl, maxprepsStandingsUrl, type MaxPrepsClient } from '../sources/maxpreps';
-import { isTournamentPageUrl } from '../sources/maxpreps-tournament';
+import { isTournamentPageUrl, tournamentDivisionsUrl } from '../sources/maxpreps-tournament';
 import { sbliveLeagueScoresUrl, sbliveScoresUrl } from '../sources/sblive';
 import { SCVAL_STANDINGS_INDEX, scvalScheduleUrl } from '../sources/scval-pdf';
 import { VNN_SITE_IDS, vnnIcsUrl } from '../sources/vnn-ics';
@@ -222,6 +222,13 @@ export const RESOURCES: { [K in ResourceKind]: ResourceSpec<KeyOf<K>> } = {
       if (!isTournamentPageUrl(key.url)) throw new Error(`${ERR}: ${key.url} is not a MaxPreps tournament page`);
       return key.url;
     },
+    fetch: (c, url) => httpText(c.http, url),
+  },
+  'tournament-divisions': {
+    host: 'other',
+    ext: '.html',
+    // Built from two GUIDs a tournament page of ours links (lib/sources/maxpreps-tournament.ts tournamentDivisionsRef).
+    url: (key) => tournamentDivisionsUrl(key),
     fetch: (c, url) => httpText(c.http, url),
   },
   'cifss-scores': {

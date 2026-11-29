@@ -10,16 +10,19 @@ import type { CcsPlayoffs, ContestId, Game, TournamentBracket, TournamentBracket
  * Bracket.tsx), one bracket per division (2026-11-14). Pure, so tests/ui/tournament-brackets-view.test.ts reads
  * every word it prints.
  *
- * WHICH BRACKETS. A division with a team of ours in it: the site covers its leagues' schools, and other teams
- * appear only as opponents. The CIF State divisions come first (the later stage, and the one still being played
- * once it exists), then the CCS divisions, each in division order. A CCS division with none of our teams is named
- * in `ccsOthers`, for one sentence that sends the reader to the official bracket.
+ * WHICH BRACKETS. Every division the pages give (2026-11-29, owner decision: "all CCS divisions and NorCal State
+ * brackets"), whether or not a team of ours is in it. The CIF State divisions come first (the later stage, and the
+ * one still being played once it exists), then the CCS divisions, each in division order. A CIF bracket only for
+ * Southern California (MaxPreps names it 'SoCal Division …') is not drawn: the site covers Northern California.
  *
  * THE TREE. A bracket is its matchups joined by `next` and each side's `from`; nothing is read off a round's
  * position on the page. The rounds are the levels of the tree walked back from the last game, each level in
  * the order its games feed the next, so the connectors the drawer draws are true. A CIF State bracket is two
- * regionals and a state final: only the regional our teams are in is drawn (sixteen teams, not thirty-two), then
- * the state final. When both regionals hold a team of ours the whole tree is drawn.
+ * regionals and a state final: only the NorCal regional is drawn (sixteen teams, not thirty-two), then the state
+ * final. The NorCal half is the one holding a Northern California school the view knows (a team of ours, or a
+ * school of a CCS bracket: `norcalSchools` and the CCS brackets passed in); with none, the half the state final's
+ * upper side comes from, which is where MaxPreps' pages put the NorCal regional (every CIF bracket read through
+ * 2026-11-29). A bracket that is one regional and no state final (MaxPreps' 'NorCal Division VI') is drawn whole.
  *
  * A BYE is no cell: its team is listed under the round it skips ("Byes: Salinas (1), …"), as the San Diego
  * brackets list theirs.
@@ -92,8 +95,6 @@ export interface TournamentBracketView {
 export interface TournamentBracketsView {
   /** CIF State divisions first, then the CCS divisions. */
   brackets: TournamentBracketView[];
-  /** The CCS divisions on the page that hold none of our teams: 'Division 4', 'Division 5'. */
-  ccsOthers: string[];
 }
 
 const EVENT_NAME: Record<TournamentBracket['event'], { full: string; short: string; link: string }> = {
@@ -127,8 +128,11 @@ function isOurs(side: TournamentBracketSide): boolean {
   return side.teamId !== null && getTeamById(side.teamId) !== undefined;
 }
 
-function holdsOurs(matchups: readonly TournamentBracketMatchup[]): boolean {
-  return matchups.some((m) => m.sides.some(isOurs));
+/** A CIF bracket for Southern California alone ('SoCal Division VI'): not this site's region. */
+const SOCAL_ONLY_RE = /\bSoCal\b/i;
+
+function holdsAny(matchups: readonly TournamentBracketMatchup[], norcal: ReadonlySet<string>): boolean {
+  return matchups.some((m) => m.sides.some((s) => isOurs(s) || (s.teamId !== null && norcal.has(s.teamId))));
 }
 
 /** The matchups of the tree under `root`, level by level from `root` back to the opening round. */
@@ -304,6 +308,7 @@ function bracketView(
   games: ReadonlyMap<ContestId, Game>,
   today: string,
   regionWord: string,
+  norcal: ReadonlySet<string>,
 ): TournamentBracketView | null {
   const byId = new Map(bracket.matchups.map((m) => [m.id, m]));
   const lastId = bracket.matchups.find((m) => m.next === null)?.id;
@@ -322,16 +327,21 @@ function bracketView(
     });
   }
   const last = lastId === undefined ? undefined : byId.get(lastId);
-  if (!last || !holdsOurs(bracket.matchups)) return null;
+  if (!last || (bracket.event === 'cif' && SOCAL_ONLY_RE.test(bracket.name))) return null;
 
-  // A CIF State bracket: the regional our teams are in, then the state final. Else the whole tree.
+  // A CIF State bracket: the NorCal regional, then the state final. A regional with no state final is drawn whole.
   let levels = levelsFrom(last, byId);
   let regional = false;
+  let halfOnly = false;
   if (bracket.event === 'cif') {
     const halves = last.sides.map((s) => (s.from === null ? undefined : byId.get(s.from)));
-    const ours = halves.filter((h): h is TournamentBracketMatchup => h !== undefined && holdsOurs(levelsFrom(h, byId).flat()));
-    if (halves.every((h) => h !== undefined) && ours.length === 1) {
-      levels = [[last], ...levelsFrom(ours[0], byId)];
+    if (halves[0] !== undefined && halves[1] !== undefined) {
+      const known = halves.filter((h): h is TournamentBracketMatchup => h !== undefined && holdsAny(levelsFrom(h, byId).flat(), norcal));
+      const half = known.length === 1 ? known[0] : halves[0];
+      levels = [[last], ...levelsFrom(half, byId)];
+      regional = true;
+      halfOnly = true;
+    } else if (/\bNorCal\b/i.test(bracket.name)) {
       regional = true;
     }
   }
@@ -353,7 +363,7 @@ function bracketView(
     .filter((round) => round.ties.length > 0);
 
   const opening = levels[levels.length - 1];
-  const drawn = regional ? levels.slice(1).flat() : [...byId.values()];
+  const drawn = halfOnly ? levels.slice(1).flat() : [...byId.values()];
   const teams = new Set(drawn.flatMap((m) => m.sides.map((s) => s.teamId)).filter((t) => t !== null)).size;
   const count = opening.length > 0 && teams > 0 ? `${teams} teams` : '';
   const names = EVENT_NAME[bracket.event];
@@ -368,22 +378,34 @@ function bracketView(
   };
 }
 
+/** Every school of the CCS brackets: Northern California schools, whether or not they are ours. */
+export function ccsSchoolIds(brackets: readonly TournamentBracket[] | undefined): Set<string> {
+  return new Set(
+    (brackets ?? [])
+      .filter((b) => b.event === 'ccs')
+      .flatMap((b) => b.matchups.flatMap((m) => m.sides.map((s) => s.teamId)))
+      .filter((id): id is string => id !== null),
+  );
+}
+
 /**
- * Every bracket to draw, and the CCS divisions left to the official page. `games` are the snapshot's (a cell
- * whose contest is among them links to its game page); `today` is getToday(), never Date.now(); `regionWord`
- * names the regional our teams play in ('NorCal').
+ * Every bracket to draw. `games` are the snapshot's (a cell whose contest is among them links to its game page);
+ * `today` is getToday(), never Date.now(); `regionWord` names the regional drawn ('NorCal'); `norcalSchools` are
+ * Northern California schools beyond ours and the CCS brackets passed in (the archive draws its CIF block apart
+ * from its CCS block, so it passes the CCS schools here).
  */
 export function tournamentBracketsView(
   brackets: readonly TournamentBracket[] | undefined,
   games: readonly Game[],
   today: string,
   regionWord = 'NorCal',
+  norcalSchools: Iterable<string> = [],
 ): TournamentBracketsView {
   const byContest = new Map(games.map((g) => [g.contestId, g]));
-  const views = (brackets ?? []).map((b) => ({ bracket: b, view: bracketView(b, byContest, today, regionWord) }));
-  const drawn = views.flatMap((v) => (v.view ? [v.view] : []));
-  return {
-    brackets: [...drawn.filter((v) => v.event === 'cif'), ...drawn.filter((v) => v.event === 'ccs')],
-    ccsOthers: views.filter((v) => v.view === null && v.bracket.event === 'ccs').map((v) => v.bracket.name),
-  };
+  const norcal = new Set([...ccsSchoolIds(brackets), ...norcalSchools]);
+  const drawn = (brackets ?? []).flatMap((b) => {
+    const view = bracketView(b, byContest, today, regionWord, norcal);
+    return view ? [view] : [];
+  });
+  return { brackets: [...drawn.filter((v) => v.event === 'cif'), ...drawn.filter((v) => v.event === 'ccs')] };
 }

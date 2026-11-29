@@ -42,8 +42,8 @@ the BVAL's 26 (Mt. Hamilton 6, Santa Teresa 6, Almaden Valley 6, West Valley 8),
 (Foothill 7, Skyline 6; both leagues added 2026-11-14, see "WCAL and WBAL in the volleyball build"), 60 teams, fall 2026, from the data
 under `data/volleyball/`, with a match's score read as its sets won, tables ordered on the league record and
 player stats per set. Its /playoffs draws one bracket per division, read whole from MaxPreps' tournament pages
-(`playoffs.brackets`): the CIF State divisions an SCVAL or BVAL team plays in (the NorCal regional, then the
-state final), then the CCS's Open Division and Divisions 1-3. It has field hockey's recruiting pages too (/clubs,
+(`playoffs.brackets`): every CIF State division (its NorCal regional, then the state final), then every CCS
+division, the Open Division and Divisions 1-5 (see "Every CCS division and NorCal regional"). It has field hockey's recruiting pages too (/clubs,
 /commits, /recruiting), from research of 2026-11-13 and 2026-11-14 (commitments again on 2026-11-22). See "Girls volleyball" and "Girls volleyball: recruiting"
 under "Local development" and docs/MULTI-SPORT.md.
 
@@ -199,7 +199,7 @@ Per-league pages show their own region's league chips.
 | `/playoffs` | "Playoffs", one block per region, each opening with "Where every league stands" (`#board-norcal`, `#board-socal`: one row per postseason with what it is and its next dated item, linking its section) and "This week in the postseason" (`#this-week-norcal`, `#this-week-socal`: the region's postseason games and dated events from two days back to a week ahead, at most 12 rows, each linking its game page or block). Every league has a section of the same shape (DESIGN §32). `#norcal`: the CCS intro and `#bracket` under it (one path per proven CCS division, "CCS Division 1" and "CCS Division 2", from the games MaxPreps lists, with seeds and pairing cards from `data/field-hockey/ccs-bracket-2026.json`; before seeding, one sentence), then `#scval #bval #pcal` (each league's crossover and play-in cards first, `#<league>-pairings`, with their results, then its division tables), the at-large berths, the key dates with each round's site in the CCS calendar's words, `#mcal` (the tournament's next round or champion, linking `/playoffs/mcal`) and `#eal` (the Super Regional's dates, the top-six rule, the listed site and streams, the Guidelines and the results by day as MaxPreps posts them; no bracket). `#socal`: the San Diego Section playoffs (the qualification rule, the round dates (`#sds-round-dates`) and links to the Section's brackets sheet, the officials' calendar and the Section's field hockey page; `#sds-bracket`, the Section's published brackets with MaxPreps' results, from `data/field-hockey/sds-brackets-2026.json`; never a projected place or a seed word), with `#city`, `#north-county` and `#metro` cards giving each team's playoff division (I or II), and a `#sunset` card (with the Tournament of Champions, `#toc`, the postseason for both the Sunset and the LA independents) and an `#independents` card pointing to it |
 | `/playoffs/[league]` | League tournaments: `/playoffs/mcal` is the MCAL six-team tournament (the only league that has a bracket; `/playoffs/eal`, `/playoffs/sunset`, `/playoffs/city` and `/playoffs/independents` are 404s). Once it is under way it reads the results, the bracket before the seeds: a `#headline` block ("Next" with the next round, "3 Redwood at 1 Tamalpais", or "Champion"), each seed's outcome in the Status column, the winner of each decided game marked, the final's venue, Directions link and admission, and the same headline in its title and OG card |
 | `/leaders` | Season leaders per region (`#schools`, `#players` for NorCal; `#schools-socal`, `#players-socal` for SoCal; and one anchor per board, suffixed the same way): the schools with the best overall and league records, the most goals per game (raw and Elo-adjusted, `#adjusted-goals`) and fewest allowed, the most clean sheets and, last, the highest Elo rating (top 10, `#elo-rating` / `#elo-rating-socal`; one rating scale across all nine leagues and the five independents, who are on every SoCal board, league record included), from every final in the snapshot; then the players with the most points (raw and Elo-adjusted, `#adjusted-points`), assists, saves and clean sheets, from the coaches' MaxPreps stats (top 10, opening to 25) |
-| `/history/2025-26` | Opens on the postseason, before any league. Field hockey: the 2025 CCS bracket (`#ccs`, NorCal: each division's champion, then `#ccs-division-1` and `#ccs-division-2`), the San Diego Section's (`#sds`, SoCal) and the 2025 Tournament of Champions (`#toc`, SoCal, laid out as `/playoffs` lays out the 2026 event: its dates in the heading, `#toc-bracket` with the third-place game as a card under the final, unseeded; the Sunset and LA cards link it). Then the prior-season final standings by league (`#scval #bval #pcal #mcal #eal #sunset #city #north-county #metro #independents`): SCVAL (official PDFs, 15 teams) and BVAL (official sheet, 12 teams) as record-only tables plus all-league awards; the other seven leagues shown as unavailable, with the reason, and the independents' card saying they had no league table in 2025-26 either. (The soccer, basketball and volleyball builds: the 2025-26 CCS championship, `#ccs` (every division's champion, then each division with a team of ours, drawn as `/playoffs` draws the current season's, the others named once), and the CIF State divisions our teams played in, `#cif`, both read whole from MaxPreps' tournament pages into `data/<sport>/history-brackets-2025-26.json` `published`; then SCVAL's two divisions, `#de-anza #el-camino`, varsity and JV final standings and the all-league teams; in the soccer and volleyball builds the WCAL's (`#wcal`) and the WBAL's (`#foothill #skyline`) likewise, from their own documents; and BVAL marked unavailable.) |
+| `/history/2025-26` | Opens on the postseason, before any league. Field hockey: the 2025 CCS bracket (`#ccs`, NorCal: each division's champion, then `#ccs-division-1` and `#ccs-division-2`), the San Diego Section's (`#sds`, SoCal) and the 2025 Tournament of Champions (`#toc`, SoCal, laid out as `/playoffs` lays out the 2026 event: its dates in the heading, `#toc-bracket` with the third-place game as a card under the final, unseeded; the Sunset and LA cards link it). Then the prior-season final standings by league (`#scval #bval #pcal #mcal #eal #sunset #city #north-county #metro #independents`): SCVAL (official PDFs, 15 teams) and BVAL (official sheet, 12 teams) as record-only tables plus all-league awards; the other seven leagues shown as unavailable, with the reason, and the independents' card saying they had no league table in 2025-26 either. (The soccer, basketball and volleyball builds: the 2025-26 CCS championship, `#ccs` (every division's champion, then every division's bracket, drawn as `/playoffs` draws the current season's), and every CIF State division's NorCal regional and state final, `#cif`, both read whole from MaxPreps' tournament pages into `data/<sport>/history-brackets-2025-26.json` `published`; then SCVAL's two divisions, `#de-anza #el-camino`, varsity and JV final standings and the all-league teams; in the soccer and volleyball builds the WCAL's (`#wcal`) and the WBAL's (`#foothill #skyline`) likewise, from their own documents; and BVAL marked unavailable.) |
 | `/about` | Per-league rules (`#rules-scval`, … `#rules-metro`), per-league health (`#health`), sources, the cross-checks (MaxPreps' tables, si.com scores and cifsshome.org scores, `#cross-check`), every si.com backfill (`#backfills`), how JV games are sourced and shown (`#jv`) and every dropped contest (`#dropped`) |
 
 Every prerendered game, date, team and league page also has a generated `opengraph-image` route
@@ -1886,7 +1886,7 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
   run logs the difference.
 - **CIF State**: the regional and state rounds after the section finals (Nov 10-21) are listed as postseason
   games of another championship (`postseason.kind: 'other'`, labelled "CIF State"; `lib/classify.ts` rule 1d),
-  never as CCS games, and are not drawn as a bracket.
+  never as CCS games; /playoffs draws each division's NorCal regional from MaxPreps' pages (`playoffs.brackets`).
 - **Ratings**: the margin is in sets, capped at 3, and a set of expected margin is 150 Elo points by rule of
   thumb (`provisionalNote` says so on the Elo board). No Elo-adjusted boards (`adjustedScoring: null`).
 - **Player stats**: `Sport.stats.model: 'volleyball'`. A player's one line (13 keys: sets played, kills, attack
@@ -3258,18 +3258,35 @@ downloaded for them, and `tests/history-other-sports.test.ts` rebuilds both arch
 ### Last season's CCS and CIF State brackets in the soccer, basketball and volleyball builds
 
 `data/<sport>/history-brackets-2025-26.json` holds `published` (added 2026-11-16): the 2025-26 CCS championship,
-every division, and the CIF State divisions a team of ours played in, read whole from MaxPreps' tournament pages
+every division, and every CIF State division (added 2026-11-29: the ones no team of ours played in too), read whole from MaxPreps' tournament pages
 by the parser `/playoffs` reads the current season's with (`lib/sources/maxpreps-tournament.ts`), in its shape
 (`lib/types.ts` TournamentBracket), and validated by `PublishedBracketsSchema` (`lib/history/history-brackets-schema.ts`:
 one tree per division, every game decided, every winner going on). The pages were found from last season's team
-schedules (each bracket game's `tournamentCanonicalUrl` under the prior `sportSeasonId`) and read one division at
-a time; the file's `notes` list each page. /history/2025-26 opens on them (`#ccs`: every division's champion, then
-the divisions that hold a team of ours, drawn by `components/playoffs/TournamentBrackets.tsx`, the others named
-once; `#cif`: the regional our teams played in and the state final), so last season's bracket reads as this
+schedules (each bracket game's `tournamentCanonicalUrl` under the prior `sportSeasonId`), the other CIF State divisions
+from the championship's division list (MaxPreps' select page), and read one division at a time; the file's `notes`
+list each page. /history/2025-26 opens on them (`#ccs`: every division's champion, then every division's bracket,
+drawn by `components/playoffs/TournamentBrackets.tsx`; `#cif`: each division's NorCal regional and the state final),
+so last season's bracket reads as this
 season's does. Every school is in it, ours or not: a side is keyed by MaxPreps' school id and the registry names
 ours. The 2025 girls volleyball pages print no round headers, so each round's name comes from its place in the
 tree and its day from the games' own dates in last season's schedules (or, where no team of ours played that
 round, the same round's day in the other divisions); the `notes` say which. Nothing refreshes the file.
+
+### Every CCS division and NorCal regional
+
+Owner decision, 2026-11-29: the postseason pages of the soccer, basketball and volleyball builds, this season's
+(/playoffs) and last season's (/history/2025-26), draw every CCS division and every CIF State division's NorCal
+regional, whether or not a team of ours is in it (field hockey and the VAL are unchanged).
+`components/playoffs/tournament-brackets-view.ts` draws every bracket it is given: a CIF State bracket as its
+NorCal regional and the state final, the NorCal half being the one holding a team of ours or a school of a CCS
+bracket (else the half MaxPreps' page puts first, which is the NorCal one on every page read so far); a NorCal-only
+bracket ('NorCal Division VI') whole; a SoCal-only one not at all. Step 09 finds the divisions: from the first CIF
+State page our games name, it reads the championship's division list (`tournament-divisions`, MaxPreps'
+`/tournament/select.aspx?ssid=<sport season>&tournamentid=<tournament>`, corpus path
+`maxpreps/tournament-divisions/<tournament id>`; each row's link carries the bracket's id, a GUID in URL-safe
+base64), then every other division's page, a bracket not yet posted being skipped and a bracket not read keeping
+its previous copy. The 2026 volleyball snapshot's CIF State Division IV and NorCal Division VI were read the same
+way on 2026-11-29 and added to `data/volleyball/snapshot.json` by hand (no volleyball refresh runs after the season).
 
 Last season's results seed the Elo rating (see "How Elo ratings are computed"), and unlike its
 standings they are on MaxPreps: the schedule read takes a season id, and each team's

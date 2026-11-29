@@ -273,7 +273,7 @@ const publishedBracket = z
 
 /**
  * `published` in the soccer, basketball and volleyball builds' data/<sport>/history-brackets-2025-26.json: the
- * 2025-26 CCS divisions (every one, ours or not) and the CIF State divisions a team of ours played in, read whole
+ * 2025-26 CCS divisions (every one, ours or not) and every CIF State division with a NorCal regional, read whole
  * from MaxPreps' tournament pages once the season was over. Nothing refreshes it.
  */
 export const PublishedBracketsSchema = z.object({

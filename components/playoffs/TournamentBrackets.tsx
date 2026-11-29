@@ -1,4 +1,4 @@
-import { listWords, shortDate } from '../../lib/format';
+import { shortDate } from '../../lib/format';
 import ExternalLink from '../ui/ExternalLink';
 import MissingValue from '../ui/MissingValue';
 import SectionHeader from '../ui/SectionHeader';
@@ -9,12 +9,12 @@ import type { TournamentBracketView, TournamentBracketsView, TournamentTie, Tour
 /**
  * The published brackets on /playoffs, one section per division (`#cif-division-iii`, `#ccs-open-division`,
  * `#ccs-division-1`, the anchors a game's "Bracket" link lands in: components/playoffs/bracket-link.ts), for a
- * championship MaxPreps publishes whole (volleyball: the CCS's Open Division and Divisions 1-5, and the CIF State
- * divisions a team of ours plays in). components/playoffs/tournament-brackets-view.ts decides what is drawn and
- * every word; this file only hands it to the site's one drawer (Bracket.tsx).
+ * championship MaxPreps publishes whole (volleyball: the CCS's Open Division and Divisions 1-5, and the NorCal
+ * regional and state final of every CIF State division). components/playoffs/tournament-brackets-view.ts decides
+ * what is drawn and every word; this file only hands it to the site's one drawer (Bracket.tsx).
  *
- * Above the first bracket, a jump to each (seven brackets are several screens). Under the last, the CCS
- * divisions that hold none of our teams, named once, and where the brackets come from. A server component.
+ * Above the first bracket, a jump to each (a dozen brackets are many screens). Under the last, where the brackets
+ * come from. A server component.
  */
 export interface TournamentBracketsProps {
   view: TournamentBracketsView;
@@ -24,8 +24,6 @@ export interface TournamentBracketsProps {
   navLabel?: string;
   /** The snapshot's day (YYYY-MM-DD): "as MaxPreps had them on …". */
   readOn: string;
-  /** The names of the leagues this build covers, for the sentence about the other divisions: 'SCVAL or BVAL'. */
-  leagueWords: string;
   /** CCS games no bracket holds, drawn by round under the brackets (app/playoffs/page.tsx); usually nothing. */
   extra?: React.ReactNode;
   /** The link row under the brackets (the official bracket, Scores). */
@@ -75,8 +73,8 @@ export function tournamentRounds(bracket: TournamentBracketView): BracketRoundMo
   }));
 }
 
-export function TournamentBrackets({ view, id = 'bracket', navLabel = 'Brackets', readOn, leagueWords, extra, children }: TournamentBracketsProps) {
-  const { brackets, ccsOthers } = view;
+export function TournamentBrackets({ view, id = 'bracket', navLabel = 'Brackets', readOn, extra, children }: TournamentBracketsProps) {
+  const { brackets } = view;
   if (brackets.length === 0) return null;
   // One source link per event: its first bracket's page.
   const sources = brackets.filter((b, i) => brackets.findIndex((x) => x.event === b.event) === i);
@@ -104,11 +102,6 @@ export function TournamentBrackets({ view, id = 'bracket', navLabel = 'Brackets'
         </section>
       ))}
       {extra}
-      {ccsOthers.length > 0 ? (
-        <p className="sx-note">
-          {`CCS ${listWords(ccsOthers)} ${ccsOthers.length === 1 ? 'has' : 'have'} no ${leagueWords} team, so ${ccsOthers.length === 1 ? 'it is' : 'they are'} not drawn here; the official bracket has ${ccsOthers.length === 1 ? 'it' : 'them'}.`}
-        </p>
-      ) : null}
       <p className="sx-note">
         {`Brackets, seeds and results as MaxPreps had them on ${shortDate(readOn)}.`}{' '}
         {sources.map((b, i) => (

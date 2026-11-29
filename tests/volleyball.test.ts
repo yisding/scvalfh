@@ -308,21 +308,20 @@ describe('the bundled volleyball data', () => {
   });
 
   // Whatever the day's data is (update-data-volleyball.yml runs this file on what it fetched): the published
-  // brackets are whole, every one drawn holds a team of ours, and every bracket game of ours has its card.
-  it('holds the published brackets whole, and draws one per division our teams are in', () => {
+  // brackets are whole, every one is drawn (a SoCal-only CIF division aside), and every bracket game of ours has its card.
+  it('holds the published brackets whole, and draws one per division', () => {
     const snapshot = m.data.getSnapshot();
     const brackets = snapshot.playoffs!.brackets ?? [];
     expect(brackets.length).toBeGreaterThan(0);
     expect(new Set(brackets.map((b) => b.bracketId)).size).toBe(brackets.length);
     const drawn = m.bracketsView.tournamentBracketsView(brackets, snapshot.games, m.data.getToday());
     expect(new Set(drawn.brackets.map((b) => b.id)).size).toBe(drawn.brackets.length);
-    // CIF State first, then the CCS; a division left undrawn is a CCS one, named for the note.
+    // CIF State first, then the CCS; every division drawn, ours in it or not (2026-11-29).
     const events = drawn.brackets.map((b) => b.event);
     expect(events).toEqual([...events].sort((a, b) => (a === b ? 0 : a === 'cif' ? -1 : 1)));
-    expect(drawn.brackets.length + drawn.ccsOthers.length).toBe(brackets.length);
+    expect(drawn.brackets.length).toBe(brackets.filter((b) => !(b.event === 'cif' && /\bSoCal\b/i.test(b.name))).length);
     for (const b of drawn.brackets) {
       const slugs = b.rounds.flatMap((r) => r.ties.flatMap((t) => t.lines.map((l) => l.slug))).filter((slug) => slug !== null);
-      expect(slugs.length, b.name).toBeGreaterThan(0);
       for (const slug of slugs) expect(m.teams.getTeamBySlug(slug), `${b.name} ${slug}`).toBeDefined();
       // A round's games feed the next two to one, once the opening round's byes are set aside.
       b.rounds.slice(1, -1).forEach((r, i) => {

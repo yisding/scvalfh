@@ -34,8 +34,10 @@ export type ResourceKey =
   | { kind: 'vnn-ics'; team: TeamSlug }
   | { kind: 'ccs-ical' }
   | { kind: 'ccs-bracket' }
-  /** One division's page of a MaxPreps tournament a team of ours plays in (the CIF State championships): `url` is the game feed's `bracket.url`. */
+  /** One division's page of a MaxPreps tournament (the CIF State championships): `url` is a game feed's `bracket.url`, or the division list's link. */
   | { kind: 'tournament-bracket'; bracketId: string; url: string }
+  /** A MaxPreps tournament's list of divisions (its select page): how every CIF State division is found from one. */
+  | { kind: 'tournament-divisions'; tournamentId: string; sportSeasonId: string }
   /** One page of a Section's cifsshome.org listing, season start through `through` (YYYY-MM-DD). */
   | { kind: 'cifss-scores'; section: CifssSectionKey; page: number; through: string }
   /** One tab of the San Diego Section's bracket sheet, as CSV (a division id of data/field-hockey/sds-brackets-2026.json). */
@@ -51,7 +53,8 @@ export type ResourceKey =
  * 'maxpreps/schedule/<slug>', 'scval/pdf-text/<division>', 'scval/standings-index',
  * 'official/revision/<division>', 'official/changes/<league>', 'sblive/scores/<date>', 'sblive/team-games/<slug>',
  * 'sblive/league-scores/<league slug>/<date>',
- * 'vnn/<slug>', 'ccs/ical', 'ccs/bracket', 'maxpreps/tournament/<bracket id>', 'cifss/<section>/<page>', 'sds/bracket-sheet/<division>',
+ * 'vnn/<slug>', 'ccs/ical', 'ccs/bracket', 'maxpreps/tournament/<bracket id>',
+ * 'maxpreps/tournament-divisions/<tournament id>', 'cifss/<section>/<page>', 'sds/bracket-sheet/<division>',
  * 'teamsideline/schedule/<level>'
  */
 export function resourcePath(key: ResourceKey): string {
@@ -86,6 +89,8 @@ export function resourcePath(key: ResourceKey): string {
       return 'ccs/bracket';
     case 'tournament-bracket':
       return `maxpreps/tournament/${key.bracketId}`;
+    case 'tournament-divisions':
+      return `maxpreps/tournament-divisions/${key.tournamentId}`;
     case 'cifss-scores':
       return `cifss/${key.section}/${key.page}`;
     case 'sds-bracket-sheet':

@@ -20,9 +20,10 @@
  *
  *  - The published brackets, whole (lib/sources/maxpreps-tournament.ts), for a championship whose divisions this
  *    site does not name itself (CCS.ccsDivisions empty: volleyball's Open Division and Divisions 1-5): every CCS
- *    division from the tournament page the bracket poll just read, then one page per CIF State division a team of
- *    ours plays in (the `bracket.url` of its games). PER BRACKET carry-forward: a bracket whose page was not read
- *    or did not parse this run keeps the previous snapshot's copy.
+ *    division from the tournament page the bracket poll just read, then one page per CIF State division: the pages
+ *    our games name (their `bracket.url`), and every other division of the championship from the division list
+ *    those pages link (MaxPreps' select page; a SoCal-only division is not read). PER BRACKET carry-forward: a
+ *    bracket whose page was not read or did not parse this run keeps the previous snapshot's copy.
  *
  *  - The San Diego Section's bracket sheet (steps/sds-sheet.ts): the playoff results MaxPreps lacks, PER TAB
  *    carry-forward.
@@ -35,7 +36,14 @@ import { CIF_STATE_RE } from '../../classify';
 import { CCS, requireCcs } from '../../league-config/sections';
 import { getLeague } from '../../leagues';
 import { CCS_ICAL_URL, ccsPollingOpen, confirmKeyDates, parseCcsIcal, readTournamentPage } from '../../sources/ccs';
-import { isTournamentPageUrl, parseTournamentBrackets } from '../../sources/maxpreps-tournament';
+import {
+  isTournamentPageUrl,
+  parseTournamentBrackets,
+  parseTournamentDivisions,
+  tournamentDivisionsRef,
+  tournamentDivisionsUrl,
+  type TournamentDivisionLink,
+} from '../../sources/maxpreps-tournament';
 import { vnnPublishedFrom } from '../../claims/sources/vnn';
 import { VNN_SITE_IDS, applyVnnStageDecision, decideVnn, decideVnnCarry, parseVnnIcs, type VnnEvent, type VnnStageDecision } from '../../sources/vnn-ics';
 import { getTeamBySlug } from '../../teams';
@@ -274,10 +282,102 @@ function divisionRank(name: string): number {
   return [...word].reduce((sum, ch, i) => sum + (roman[ch] < (roman[word[i + 1]] ?? 0) ? -roman[ch] : roman[ch]), 0);
 }
 
+/** A CIF State bracket for Southern California alone ('SoCal Division VI'): never requested. */
+const SOCAL_ONLY_RE = /\bSoCal\b/i;
+
+/**
+ * One CIF State division's page, read whole into `cif` (or its previous copy kept, and named in `carried`). The page's
+ * body when it was read, for the link to the championship's division list; null when it was not.
+ */
+async function readCifBracket(
+  ctx: PipelineContext,
+  bracketId: string,
+  target: { url: string; name: string },
+  previous: readonly TournamentBracket[],
+  cif: TournamentBracket[],
+  carried: string[],
+): Promise<string | null> {
+  const base = {
+    id: 'maxpreps-html' as const,
+    kind: 'tournament-bracket' as const,
+    label: `cif bracket ${target.name}`,
+    url: target.url,
+    fetchedAt: ctx.fetchedAt,
+  };
+  const before = previous.find((b) => b.event === 'cif' && b.bracketId === bracketId);
+  const keep = (why: string) => {
+    if (before) {
+      cif.push(structuredClone(before));
+      carried.push(`CIF ${before.name}`);
+    }
+    ctx.log(`  cif bracket ${target.name}: ${why}${before ? ' — carried from the previous snapshot' : ''}`);
+  };
+  try {
+    const res = await ctx.transport.get({ kind: 'tournament-bracket', bracketId, url: target.url });
+    const page = parseTournamentBrackets(res.body);
+    const found = page.brackets.find((b) => b.bracketId === bracketId);
+    if (!found) {
+      const reason = page.problems.join('; ') || 'the bracket is not on the page';
+      // A division the list names whose bracket MaxPreps has not posted yet is no failure.
+      if (page.problems.some((p) => /: not published$/.test(p))) {
+        ctx.source({ ...base, status: 'skipped', httpStatus: res.httpStatus, error: 'not published yet' });
+        keep('not published yet');
+        return res.body;
+      }
+      ctx.warn(`cif bracket ${target.name}: not read (${reason})`);
+      ctx.source({ ...base, status: 'error', httpStatus: res.httpStatus, error: `bracket not read: ${reason}` });
+      keep('not read');
+      return null;
+    }
+    cif.push({ event: 'cif', url: target.url, ...found });
+    ctx.source({ ...base, status: 'ok', httpStatus: res.httpStatus, rowCount: found.matchups.length });
+    ctx.log(`  cif bracket ${found.name}: ${found.matchups.length} matchups`);
+    return res.body;
+  } catch (err) {
+    const failed = classifyFetchError(err);
+    if (failed.status === 'error') ctx.warn(`cif bracket ${target.name} failed: ${failed.error}`);
+    ctx.source({ ...base, ...failed });
+    keep(failed.status === 'skipped' ? 'not in corpus' : 'page failed');
+    return null;
+  }
+}
+
+/** The divisions of a CIF State championship, from MaxPreps' select page; [] when it was not read. */
+async function readCifDivisions(
+  ctx: PipelineContext,
+  ref: { tournamentId: string; sportSeasonId: string },
+): Promise<TournamentDivisionLink[]> {
+  const base = {
+    id: 'maxpreps-html' as const,
+    kind: 'tournament-bracket' as const,
+    label: 'cif divisions',
+    url: tournamentDivisionsUrl(ref),
+    fetchedAt: ctx.fetchedAt,
+  };
+  try {
+    const res = await ctx.transport.get({ kind: 'tournament-divisions', ...ref });
+    const divisions = parseTournamentDivisions(res.body);
+    if (divisions.length === 0) {
+      ctx.warn('cif divisions: the list names no division');
+      ctx.source({ ...base, status: 'error', httpStatus: res.httpStatus, error: 'the list names no division' });
+      return [];
+    }
+    ctx.source({ ...base, status: 'ok', httpStatus: res.httpStatus, rowCount: divisions.length });
+    ctx.log(`  cif divisions: ${divisions.map((d) => d.name).join(' · ')}`);
+    return divisions;
+  } catch (err) {
+    const failed = classifyFetchError(err);
+    if (failed.status === 'error') ctx.warn(`cif divisions failed: ${failed.error}`);
+    ctx.source({ ...base, ...failed });
+    ctx.log(`  cif divisions: ${failed.status === 'skipped' ? 'not in corpus' : 'list failed'}`);
+    return [];
+  }
+}
+
 /**
  * The published brackets, whole (lib/types.ts CcsPlayoffs.brackets): the CCS divisions from `ccsPage` (the
- * tournament page stepCcs read and recognised; null = not read), then each CIF State division a team of ours plays
- * in, one page each. A bracket not read this run is the previous snapshot's. Only where this site names no CCS
+ * tournament page stepCcs read and recognised; null = not read), then every CIF State division of a championship a
+ * team of ours plays in, one page each. A bracket not read this run is the previous snapshot's. Only where this site names no CCS
  * division of its own (CCS.ccsDivisions empty); elsewhere undefined, and nothing is requested.
  */
 async function stepBrackets(
@@ -310,7 +410,9 @@ async function stepBrackets(
     ctx.log(`  ccs brackets: ${read.length} read whole (${read.map((b) => `${b.name} ${b.matchups.length}`).join(' · ') || 'none published'})`);
   }
 
-  // 2. The CIF State divisions a team of ours plays in: the pages its games' bracket fields name.
+  // 2. Every CIF State division but a SoCal-only one: the pages our games' bracket fields name, then every other
+  //    division of the same championship, from the division list each page read links (2026-11-29, owner decision:
+  //    every NorCal regional is drawn, not only the ones our teams play in).
   const targets = new Map<string, { url: string; name: string }>();
   for (const g of games) {
     const b = g.bracket;
@@ -319,42 +421,25 @@ async function stepBrackets(
     if (!targets.has(b.bracketId)) targets.set(b.bracketId, { url: b.url, name: b.name ?? b.bracketId });
   }
   const cif: TournamentBracket[] = [];
-  for (const [bracketId, target] of targets) {
-    const base = {
-      id: 'maxpreps-html' as const,
-      kind: 'tournament-bracket' as const,
-      label: `cif bracket ${target.name}`,
-      url: target.url,
-      fetchedAt: ctx.fetchedAt,
-    };
-    const before = previous.find((b) => b.event === 'cif' && b.bracketId === bracketId);
-    const keep = (why: string) => {
-      if (before) {
-        cif.push(structuredClone(before));
-        carried.push(`CIF ${before.name}`);
-      }
-      ctx.log(`  cif bracket ${target.name}: ${why}${before ? ' — carried from the previous snapshot' : ''}`);
-    };
-    try {
-      const res = await ctx.transport.get({ kind: 'tournament-bracket', bracketId, url: target.url });
-      const page = parseTournamentBrackets(res.body);
-      const found = page.brackets.find((b) => b.bracketId === bracketId);
-      if (!found) {
-        const reason = page.problems.join('; ') || 'the bracket is not on the page';
-        ctx.warn(`cif bracket ${target.name}: not read (${reason})`);
-        ctx.source({ ...base, status: 'error', httpStatus: res.httpStatus, error: `bracket not read: ${reason}` });
-        keep('not read');
-        continue;
-      }
-      cif.push({ event: 'cif', url: target.url, ...found });
-      ctx.source({ ...base, status: 'ok', httpStatus: res.httpStatus, rowCount: found.matchups.length });
-      ctx.log(`  cif bracket ${found.name}: ${found.matchups.length} matchups`);
-    } catch (err) {
-      const failed = classifyFetchError(err);
-      if (failed.status === 'error') ctx.warn(`cif bracket ${target.name} failed: ${failed.error}`);
-      ctx.source({ ...base, ...failed });
-      keep(failed.status === 'skipped' ? 'not in corpus' : 'page failed');
+  const listed = new Set<string>();
+  const queue = [...targets];
+  for (let next = queue.shift(); next !== undefined; next = queue.shift()) {
+    const [bracketId, target] = next;
+    const page = await readCifBracket(ctx, bracketId, target, previous, cif, carried);
+    const ref = page === null ? null : tournamentDivisionsRef(page);
+    if (ref === null || listed.has(ref.tournamentId)) continue;
+    listed.add(ref.tournamentId);
+    for (const d of await readCifDivisions(ctx, ref)) {
+      if (SOCAL_ONLY_RE.test(d.name) || targets.has(d.bracketId)) continue;
+      targets.set(d.bracketId, { url: d.url, name: d.name });
+      queue.push([d.bracketId, { url: d.url, name: d.name }]);
     }
+  }
+  // A division read before that this run did not reach (the division list failed, or no game of ours names the
+  // championship yet) keeps its previous copy.
+  for (const before of previous.filter((b) => b.event === 'cif' && !targets.has(b.bracketId) && !SOCAL_ONLY_RE.test(b.name))) {
+    cif.push(structuredClone(before));
+    carried.push(`CIF ${before.name}`);
   }
   out.push(...cif.sort((a, b) => divisionRank(a.name) - divisionRank(b.name) || a.name.localeCompare(b.name)));
   if (carried.length > 0) ctx.log(`  brackets carried from the previous snapshot: ${carried.join(', ')}`);

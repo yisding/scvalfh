@@ -181,3 +181,66 @@ export function parseTournamentBrackets(html: string): TournamentPageBrackets {
   }
   return out;
 }
+
+/**
+ * A tournament's list of divisions (2026-11-29): MaxPreps' select page, `/tournament/select.aspx?ssid=<sport
+ * season>&tournamentid=<tournament>`, one table row per bracket, each linking that bracket's own page
+ * (captured: tests/fixtures/maxpreps/tournament-select-2025-cif-volleyball.html, the 2025 CIF State Girls
+ * Volleyball Championships: Open, I-V and NorCal Division VI):
+ *
+ *   <td class="bracket first"><a href="/tournament/<tournament>/<bracket>/volleyball-25/…-division-iv.htm" >Division IV</a></td>
+ *
+ * The two path segments are the tournament's and the bracket's ids, each a .NET GUID's bytes in URL-safe base64,
+ * so a division's bracket id is known before its page is read (its corpus path). Every bracket page links this
+ * one (`tournamentDivisionsRef`), so one CIF State page of ours finds every division of the championship.
+ */
+export interface TournamentDivisionLink {
+  /** 'Division IV', 'NorCal Division VI'. */
+  name: string;
+  /** The bracket id the page's own `<li id="bracket_<GUID>">` carries. */
+  bracketId: string;
+  /** The division's page, absolute. */
+  url: string;
+}
+
+const GUID_PART = '[0-9a-f-]{36}';
+
+/** 'dZlx3pWmlEmhluLhmTfqDw' → 'de719975-a695-4994-a196-e2e19937ea0f': a .NET GUID (little-endian first three fields). */
+export function guidFromShortId(short: string): string | null {
+  if (!/^[A-Za-z0-9_-]{22}$/.test(short)) return null;
+  const bytes = [...atob(short.replace(/-/g, '+').replace(/_/g, '/') + '==')].map((c) => c.charCodeAt(0));
+  if (bytes.length !== 16) return null;
+  const hex = (from: number, to: number, reverse: boolean) => {
+    const part = bytes.slice(from, to);
+    return (reverse ? part.reverse() : part).map((b) => b.toString(16).padStart(2, '0')).join('');
+  };
+  return [hex(0, 4, true), hex(4, 6, true), hex(6, 8, true), hex(8, 10, false), hex(10, 16, false)].join('-');
+}
+
+/** The select page of a tournament: the only URL the pipeline requests for a division list. */
+export function tournamentDivisionsUrl(ref: { tournamentId: string; sportSeasonId: string }): string {
+  if (!GUID_RE.test(ref.tournamentId) || !GUID_RE.test(ref.sportSeasonId)) throw new Error('a tournament or sport season id is not a GUID');
+  return `https://www.maxpreps.com/tournament/select.aspx?ssid=${ref.sportSeasonId}&tournamentid=${ref.tournamentId}`;
+}
+
+/** The tournament and sport season a bracket page belongs to, from its link to the division list; null when it has none. */
+export function tournamentDivisionsRef(html: string): { tournamentId: string; sportSeasonId: string } | null {
+  const m = new RegExp(`/tournament/select\\.aspx\\?ssid=(${GUID_PART})&(?:amp;)?tournamentid=(${GUID_PART})`, 'i').exec(html);
+  const sportSeasonId = guidOrNull(m?.[1]);
+  const tournamentId = guidOrNull(m?.[2]);
+  return sportSeasonId && tournamentId ? { tournamentId, sportSeasonId } : null;
+}
+
+/** Every division the select page lists, in page order; [] when it lists none (an error page, a changed layout). */
+export function parseTournamentDivisions(html: string): TournamentDivisionLink[] {
+  const out: TournamentDivisionLink[] = [];
+  const row = /<td class="bracket\b[^"]*"\s*>\s*<a href="(\/tournament\/[A-Za-z0-9_-]{22}\/([A-Za-z0-9_-]{22})\/[^"]+\.htm)"\s*>([\s\S]*?)<\/a>/g;
+  for (const m of html.matchAll(row)) {
+    const bracketId = guidFromShortId(m[2]);
+    const name = textOf(m[3]);
+    const url = `https://www.maxpreps.com${decode(m[1])}`;
+    if (bracketId === null || !name || !isTournamentPageUrl(url) || out.some((d) => d.bracketId === bracketId)) continue;
+    out.push({ name, bracketId, url });
+  }
+  return out;
+}

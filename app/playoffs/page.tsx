@@ -73,8 +73,8 @@ import { SPORT } from '../../lib/sports/current';
  *
  * NorCal (`<div id="norcal" data-region-scope>`), in order:
  *  0. Where MaxPreps publishes the championship whole (`playoffs.brackets`: volleyball), the brackets themselves, one
- *     section per division with every team in it (components/playoffs/TournamentBrackets.tsx): the CIF State
- *     divisions a team of ours plays in (`#cif-division-iii`), then the CCS divisions that hold one
+ *     section per division with every team in it (components/playoffs/TournamentBrackets.tsx): every CIF State
+ *     division's NorCal regional and state final (`#cif-division-iii`), then every CCS division
  *     (`#ccs-open-division`, `#ccs-division-1`). They take the place of item 1.
  *  1. The CCS bracket (`#bracket`), one section per division (`#ccs-division-1`, `#ccs-division-2`, the anchors
  *     its games link to: components/playoffs/bracket-link.ts), each drawn by the site's one bracket drawer
@@ -248,7 +248,7 @@ export default function PlayoffsPage() {
   // hockey), none once every division was read whole, and a division's games when its page could not be read.
   const paths = buildBrackets({ ...playoffs, games: uncoveredBracketGames(playoffs) }, getCcsSeeds());
   // A championship MaxPreps publishes whole (volleyball): one bracket per division, every team in it, in place
-  // of the by-round paths, with the CIF State divisions our teams play in ahead of the CCS's.
+  // of the by-round paths, with the CIF State divisions' NorCal regionals ahead of the CCS's divisions.
   const published = tournamentBracketsView(playoffs.brackets, games, today);
   const drawsPublished = published.brackets.length > 0;
   const seeded = paths.length > 0 || drawsPublished;
@@ -317,7 +317,6 @@ export default function PlayoffsPage() {
           <TournamentBrackets
             view={published}
             readOn={today}
-            leagueWords={listWords(ccsLeagues.map((l) => l.shortName), 'or')}
             extra={
               paths.length > 0 ? (
                 <>
