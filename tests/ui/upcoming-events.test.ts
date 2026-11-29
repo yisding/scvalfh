@@ -97,6 +97,10 @@ describe('the pages', () => {
     expect(winter).not.toContain('id="hours"');
   });
 
+  it('never prints a doubled period after a state abbreviation', () => {
+    for (const html of [winter, sunshine]) expect(stripTags(html)).not.toContain('..');
+  });
+
   it('link the organizer, the sources and last year’s results', () => {
     expect(winter).toContain(`href="${UPCOMING_EVENTS.winterescape.infoUrl}"`);
     expect(sunshine).toContain(`href="${UPCOMING_EVENTS.sunshine.infoUrl}"`);

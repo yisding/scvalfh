@@ -83,7 +83,7 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
             and <Link href="/shootingstar" prefetch={false} className="sx-action">Shooting Star Thanksgiving</Link>.
           </p>
           <p className="m-0">
-            Played at the {e.venue}, {e.place}. Run by {e.organizer}; the event is on{' '}
+            Played at the {e.venue} in {e.place}, and run by {e.organizer}; the event is on{' '}
             <ExternalLink href={e.infoUrl}>{e.infoLabel}</ExternalLink>.
           </p>
           {e.lastEdition ? (
