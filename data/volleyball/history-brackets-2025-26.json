@@ -10,7 +10,8 @@
       "CCS: the 2025 Central Coast Section Girls Volleyball Championship (tournament 40f73ee4-310f-4dc6-907c-2988ad5ac922), the Open Division and Divisions 1-5, every division whether or not a team of ours played in it.",
       "CIF State: the 2025 CIF State Girls Volleyball Championships (tournament c3d49834-5c65-4e9e-81f8-2ba917f95824), the four divisions a team of ours played in: Open, I, II and III.",
       "The 2025 CCS pages print no round headers (no round-name, no start-date), so each round's name is its depth in the tree (Final, Semi Finals, Quarter Finals, 1st Round) and its day the most common date of its games in last season's team schedules. Three rounds held no game of ours and take the same round's day in the other CCS divisions: Division 4's Final (2025-11-08), Division 5's 1st Round (2025-11-01) and Division 5's Final (2025-11-08).",
-      "The CIF State pages print their own round headers."
+      "The CIF State pages print their own round headers.",
+      "CIF State, added 2026-11-29: Division IV, Division V, NorCal Division VI, the divisions no team of ours played in, found from the championship's division list (MaxPreps' /tournament/select.aspx?ssid=<sport season>&tournamentid=<tournament>) and read the same way; every division's NorCal regional is drawn."
     ],
     "brackets": [
       {
@@ -5228,6 +5229,1896 @@
                 "seed": 1,
                 "score": 3,
                 "from": "c7296602-d88a-4e3a-9591-210229519149"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event": "cif",
+        "url": "https://www.maxpreps.com/tournament/NJjUw2Vcnk6B-CupF_lYJA/8U0RsQb7g0KI1hH5KBQGOA/volleyball-25/2025-cif-state-girls-volleyball-championships-division-iv.htm",
+        "tournament": "2025 CIF State Girls Volleyball Championships",
+        "bracketId": "b1114df1-fb06-4283-88d6-11f928140638",
+        "name": "Division IV",
+        "matchups": [
+          {
+            "id": "2d294c32-2859-4962-9fc3-49f05e0ad718",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "69697771-f65c-4395-9cd9-5813c698a285",
+            "contestId": null,
+            "dateLocal": null,
+            "bye": true,
+            "winner": null,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "33f6ddc6-d95f-4534-b600-6aec25fac907",
+                "name": "Ripon Christian",
+                "seed": 1,
+                "score": null,
+                "from": null
+              },
+              {
+                "teamId": null,
+                "name": null,
+                "seed": null,
+                "score": null,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "c3a568fc-769a-4b37-aa2c-93ee27438452",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "69697771-f65c-4395-9cd9-5813c698a285",
+            "contestId": "00a1623d-fde0-4145-b832-0d0916eb1c6d",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "43d7f2f4-7f98-4b23-aa4b-7b4cdc405fc5",
+                "name": "West Valley",
+                "seed": 8,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "bc645887-e6fa-4017-bc99-24f8baa38fd1",
+                "name": "Roseville",
+                "seed": 9,
+                "score": 2,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "1da3cc84-13da-45ec-b273-dfb4aa47e74b",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "01b0dc17-1e0f-42e8-bf97-e55510963a53",
+            "contestId": "1a3cc58a-ffd5-4af4-bada-2a4df4d35b25",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "f0378a8c-c57d-4759-a27b-d53843f786a5",
+                "name": "Harbor",
+                "seed": 5,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "68af725e-283c-462d-b753-b425b3afda9a",
+                "name": "East Nicolaus",
+                "seed": 12,
+                "score": 1,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "f6a458a5-f1a2-4a0b-b1ea-9b6042fb7373",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "01b0dc17-1e0f-42e8-bf97-e55510963a53",
+            "contestId": "a31b4483-d156-4df0-833e-68694f33865b",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "1773c871-ed53-4aae-8f45-9fa13cb9836a",
+                "name": "Santa Cruz",
+                "seed": 4,
+                "score": 2,
+                "from": null
+              },
+              {
+                "teamId": "4913614a-77d4-4dac-b777-8e34d6e4fcc5",
+                "name": "Durham",
+                "seed": 13,
+                "score": 3,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "f5caabb9-fab8-4123-a164-2e46fad83847",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "bb868922-dd5a-43e0-bcf9-2a131946578d",
+            "contestId": "696866ee-8323-49b1-9203-447024457785",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b3a4baa7-3218-40ab-9346-3e2294342581",
+                "name": "Immanuel",
+                "seed": 3,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "40197fc7-ef0a-4fa8-b60b-94f165d66619",
+                "name": "Urban",
+                "seed": 14,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "fdd01589-9853-4c7d-85be-911ff3548de3",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "bb868922-dd5a-43e0-bcf9-2a131946578d",
+            "contestId": "df2d8ddd-9bc3-453a-8cd9-f2b4e2c285a2",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "de4e97d8-897e-48ee-9ab4-3136d717dc15",
+                "name": "Orland",
+                "seed": 6,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "05de9787-3f9c-4cd2-8026-0b658e736206",
+                "name": "Miramonte",
+                "seed": 11,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "10e114af-ba11-4e81-a481-7657cf5cd800",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "6cb04aec-7c55-421f-bc24-1f38f7ba7afc",
+            "contestId": "f8c56920-7da8-48d9-a090-79157a81991e",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "71f8a5a3-7d91-4b95-9d41-3b0fbdcf1d82",
+                "name": "Summit Shasta",
+                "seed": 7,
+                "score": 1,
+                "from": null
+              },
+              {
+                "teamId": "cb1b553b-d2e4-487d-bd22-876660416421",
+                "name": "University Prep",
+                "seed": 10,
+                "score": 3,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "4b8e8352-6813-4d17-baa9-509b414199d0",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "6cb04aec-7c55-421f-bc24-1f38f7ba7afc",
+            "contestId": "04f1fbd8-39d1-4702-a0ac-1b39586ba825",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b39be8a6-fe1b-40f9-956d-8a14ff28299d",
+                "name": "Bear River",
+                "seed": 2,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "d15d09d0-f8a6-463e-86d4-d998dbee7751",
+                "name": "Convent of the Sacred Heart",
+                "seed": 15,
+                "score": 1,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "69697771-f65c-4395-9cd9-5813c698a285",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "f2a8ac8c-698a-4d0a-a4aa-30bf17b6ff82",
+            "contestId": "3a02c231-dff9-47d9-ba29-4347d43121a3",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "33f6ddc6-d95f-4534-b600-6aec25fac907",
+                "name": "Ripon Christian",
+                "seed": 1,
+                "score": 3,
+                "from": "2d294c32-2859-4962-9fc3-49f05e0ad718"
+              },
+              {
+                "teamId": "43d7f2f4-7f98-4b23-aa4b-7b4cdc405fc5",
+                "name": "West Valley",
+                "seed": 8,
+                "score": 1,
+                "from": "c3a568fc-769a-4b37-aa2c-93ee27438452"
+              }
+            ]
+          },
+          {
+            "id": "01b0dc17-1e0f-42e8-bf97-e55510963a53",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "f2a8ac8c-698a-4d0a-a4aa-30bf17b6ff82",
+            "contestId": "2fb09c1c-595f-4d9b-a1b0-13af8ae0be7a",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "f0378a8c-c57d-4759-a27b-d53843f786a5",
+                "name": "Harbor",
+                "seed": 5,
+                "score": 3,
+                "from": "1da3cc84-13da-45ec-b273-dfb4aa47e74b"
+              },
+              {
+                "teamId": "4913614a-77d4-4dac-b777-8e34d6e4fcc5",
+                "name": "Durham",
+                "seed": 13,
+                "score": 2,
+                "from": "f6a458a5-f1a2-4a0b-b1ea-9b6042fb7373"
+              }
+            ]
+          },
+          {
+            "id": "bb868922-dd5a-43e0-bcf9-2a131946578d",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "5eb44043-2399-4526-80c2-3013528250ca",
+            "contestId": "82e466f0-4d96-4403-9618-5a3b9fe47290",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b3a4baa7-3218-40ab-9346-3e2294342581",
+                "name": "Immanuel",
+                "seed": 3,
+                "score": 3,
+                "from": "f5caabb9-fab8-4123-a164-2e46fad83847"
+              },
+              {
+                "teamId": "de4e97d8-897e-48ee-9ab4-3136d717dc15",
+                "name": "Orland",
+                "seed": 6,
+                "score": 1,
+                "from": "fdd01589-9853-4c7d-85be-911ff3548de3"
+              }
+            ]
+          },
+          {
+            "id": "6cb04aec-7c55-421f-bc24-1f38f7ba7afc",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "5eb44043-2399-4526-80c2-3013528250ca",
+            "contestId": "676b276d-a747-4aaf-b441-67c387e77391",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "cb1b553b-d2e4-487d-bd22-876660416421",
+                "name": "University Prep",
+                "seed": 10,
+                "score": 0,
+                "from": "10e114af-ba11-4e81-a481-7657cf5cd800"
+              },
+              {
+                "teamId": "b39be8a6-fe1b-40f9-956d-8a14ff28299d",
+                "name": "Bear River",
+                "seed": 2,
+                "score": 3,
+                "from": "4b8e8352-6813-4d17-baa9-509b414199d0"
+              }
+            ]
+          },
+          {
+            "id": "f2a8ac8c-698a-4d0a-a4aa-30bf17b6ff82",
+            "round": "Regional Semifinals",
+            "roundDate": "2025-11-15",
+            "next": "0dc4ff0e-b2a7-47a9-b405-e20736627695",
+            "contestId": "7f3b1a1e-8d9d-4a33-8aae-3e9066b62de5",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "33f6ddc6-d95f-4534-b600-6aec25fac907",
+                "name": "Ripon Christian",
+                "seed": 1,
+                "score": 3,
+                "from": "69697771-f65c-4395-9cd9-5813c698a285"
+              },
+              {
+                "teamId": "f0378a8c-c57d-4759-a27b-d53843f786a5",
+                "name": "Harbor",
+                "seed": 5,
+                "score": 2,
+                "from": "01b0dc17-1e0f-42e8-bf97-e55510963a53"
+              }
+            ]
+          },
+          {
+            "id": "5eb44043-2399-4526-80c2-3013528250ca",
+            "round": "Regional Semifinals",
+            "roundDate": "2025-11-15",
+            "next": "0dc4ff0e-b2a7-47a9-b405-e20736627695",
+            "contestId": "1f118ab6-dce6-41df-86d4-76def54855ea",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b3a4baa7-3218-40ab-9346-3e2294342581",
+                "name": "Immanuel",
+                "seed": 3,
+                "score": 3,
+                "from": "bb868922-dd5a-43e0-bcf9-2a131946578d"
+              },
+              {
+                "teamId": "b39be8a6-fe1b-40f9-956d-8a14ff28299d",
+                "name": "Bear River",
+                "seed": 2,
+                "score": 0,
+                "from": "6cb04aec-7c55-421f-bc24-1f38f7ba7afc"
+              }
+            ]
+          },
+          {
+            "id": "790a19cf-5a25-4cd7-b7f4-0c74061da4f3",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "08e99702-4558-4a0d-83f9-1eb2318b2168",
+            "contestId": null,
+            "dateLocal": null,
+            "bye": true,
+            "winner": null,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "8deefa29-1f29-448b-a77e-b9b7973cd529",
+                "name": "Nipomo",
+                "seed": 1,
+                "score": null,
+                "from": null
+              },
+              {
+                "teamId": null,
+                "name": null,
+                "seed": null,
+                "score": null,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "dde9be45-4acd-4684-a9b2-814bde900978",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "08e99702-4558-4a0d-83f9-1eb2318b2168",
+            "contestId": "027eb788-578e-43f5-8373-8861cc706a96",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "98b9a13c-f2d3-493c-bb25-fa7e3ce8b8e6",
+                "name": "Grant",
+                "seed": 8,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "ff2e7f38-57cf-48ae-aecd-5e741c21b5b4",
+                "name": "El Camino",
+                "seed": 9,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "09870f64-538b-436b-9a32-00e7ced25444",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "ab349c40-a2a2-47df-8baa-cd97a22282d8",
+            "contestId": "7fda7ff1-e4b3-4df6-813a-c036605407e2",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "d9a652ea-c41e-478e-a2ce-934c2c8a8b34",
+                "name": "Chatsworth",
+                "seed": 5,
+                "score": 2,
+                "from": null
+              },
+              {
+                "teamId": "f4878985-7b95-46a2-8dfa-6c72a6d0f3d0",
+                "name": "Capistrano Valley Christian",
+                "seed": 12,
+                "score": 3,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "e21eeac3-d9eb-437e-a403-74d5b7612790",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "ab349c40-a2a2-47df-8baa-cd97a22282d8",
+            "contestId": "6f65f295-cd25-4782-aa32-d0379f23a9f9",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "0465e8ea-3eb0-4619-a74a-183e70c697e2",
+                "name": "Olympian",
+                "seed": 4,
+                "score": 2,
+                "from": null
+              },
+              {
+                "teamId": "cf83de7f-19b7-45e2-8322-c87f6cc502ca",
+                "name": "West Valley",
+                "seed": 13,
+                "score": 3,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "540b009b-5ae2-4ad1-9c6c-8533aac68d7d",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "9785798d-665b-4e2c-8c11-888eac98ea4b",
+            "contestId": "d79884a6-cf00-43fe-b610-35f508bbe67f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "1fd5ff77-0482-4f19-a9c2-e03a6ef04ce8",
+                "name": "Granada Hills Charter",
+                "seed": 3,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "cd5ac360-2d2b-4e43-a986-cc463b1a0664",
+                "name": "Cate",
+                "seed": 14,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "8810c0a6-f742-47a8-8cf7-59f4a3d0fd4e",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "9785798d-665b-4e2c-8c11-888eac98ea4b",
+            "contestId": "b1541550-5c3b-4670-ac6f-0ad9238296cf",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "46d969b5-3c31-4194-9bd1-ed1aa72b4f01",
+                "name": "University",
+                "seed": 6,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "c28d7b20-4e4d-456d-a944-e9f223d56e84",
+                "name": "Pacifica",
+                "seed": 11,
+                "score": 1,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "261a1ce4-2d02-4996-baac-c2d54e2895b2",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "92fc84d7-c4f1-429b-a4db-1a94a7516fc9",
+            "contestId": "283b15ce-d9da-4564-b8f7-4c3b27c6b7a0",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "51c5d764-a987-4289-ba3a-69bbcfd2e2a2",
+                "name": "Kennedy",
+                "seed": 7,
+                "score": 2,
+                "from": null
+              },
+              {
+                "teamId": "f4d9a324-f3c9-472d-88d5-0cb1e4c2944d",
+                "name": "Rock Academy",
+                "seed": 10,
+                "score": 3,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "3616404e-12ba-4e91-9599-5bcd201a08b8",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "92fc84d7-c4f1-429b-a4db-1a94a7516fc9",
+            "contestId": "311b9730-477e-4143-8be9-152930fbfe95",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "3b145161-b95b-4845-a3da-bccec3fda24e",
+                "name": "Mammoth",
+                "seed": 2,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "01e8bcef-817d-4fa9-801d-24d466fc1df4",
+                "name": "California Academy of Math & Science",
+                "seed": 15,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "08e99702-4558-4a0d-83f9-1eb2318b2168",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "b3787a80-0168-49a4-9dec-a163d4576a5a",
+            "contestId": "cea480f5-2e94-4aa2-b833-5a251c0a6c05",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "8deefa29-1f29-448b-a77e-b9b7973cd529",
+                "name": "Nipomo",
+                "seed": 1,
+                "score": 3,
+                "from": "790a19cf-5a25-4cd7-b7f4-0c74061da4f3"
+              },
+              {
+                "teamId": "98b9a13c-f2d3-493c-bb25-fa7e3ce8b8e6",
+                "name": "Grant",
+                "seed": 8,
+                "score": 1,
+                "from": "dde9be45-4acd-4684-a9b2-814bde900978"
+              }
+            ]
+          },
+          {
+            "id": "ab349c40-a2a2-47df-8baa-cd97a22282d8",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "b3787a80-0168-49a4-9dec-a163d4576a5a",
+            "contestId": "d2b16b54-86a0-4c98-b248-c313f396aea6",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "f4878985-7b95-46a2-8dfa-6c72a6d0f3d0",
+                "name": "Capistrano Valley Christian",
+                "seed": 12,
+                "score": 3,
+                "from": "09870f64-538b-436b-9a32-00e7ced25444"
+              },
+              {
+                "teamId": "cf83de7f-19b7-45e2-8322-c87f6cc502ca",
+                "name": "West Valley",
+                "seed": 13,
+                "score": 0,
+                "from": "e21eeac3-d9eb-437e-a403-74d5b7612790"
+              }
+            ]
+          },
+          {
+            "id": "9785798d-665b-4e2c-8c11-888eac98ea4b",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "1376002f-bb93-47d1-93fa-0e347265b0b9",
+            "contestId": "b417d29b-14de-40f9-84d6-f5c6a911b434",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "1fd5ff77-0482-4f19-a9c2-e03a6ef04ce8",
+                "name": "Granada Hills Charter",
+                "seed": 3,
+                "score": 3,
+                "from": "540b009b-5ae2-4ad1-9c6c-8533aac68d7d"
+              },
+              {
+                "teamId": "46d969b5-3c31-4194-9bd1-ed1aa72b4f01",
+                "name": "University",
+                "seed": 6,
+                "score": 0,
+                "from": "8810c0a6-f742-47a8-8cf7-59f4a3d0fd4e"
+              }
+            ]
+          },
+          {
+            "id": "92fc84d7-c4f1-429b-a4db-1a94a7516fc9",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "1376002f-bb93-47d1-93fa-0e347265b0b9",
+            "contestId": "f99f72cf-a607-4145-ab37-37af5399c210",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "f4d9a324-f3c9-472d-88d5-0cb1e4c2944d",
+                "name": "Rock Academy",
+                "seed": 10,
+                "score": 0,
+                "from": "261a1ce4-2d02-4996-baac-c2d54e2895b2"
+              },
+              {
+                "teamId": "3b145161-b95b-4845-a3da-bccec3fda24e",
+                "name": "Mammoth",
+                "seed": 2,
+                "score": 3,
+                "from": "3616404e-12ba-4e91-9599-5bcd201a08b8"
+              }
+            ]
+          },
+          {
+            "id": "b3787a80-0168-49a4-9dec-a163d4576a5a",
+            "round": "Regional Semifinals",
+            "roundDate": "2025-11-15",
+            "next": "44f5b781-0681-48cd-aaef-64ca103de0f3",
+            "contestId": "74a9c0a1-4ef7-49cf-a5be-2620ef011f0a",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "8deefa29-1f29-448b-a77e-b9b7973cd529",
+                "name": "Nipomo",
+                "seed": 1,
+                "score": 0,
+                "from": "08e99702-4558-4a0d-83f9-1eb2318b2168"
+              },
+              {
+                "teamId": "f4878985-7b95-46a2-8dfa-6c72a6d0f3d0",
+                "name": "Capistrano Valley Christian",
+                "seed": 12,
+                "score": 3,
+                "from": "ab349c40-a2a2-47df-8baa-cd97a22282d8"
+              }
+            ]
+          },
+          {
+            "id": "1376002f-bb93-47d1-93fa-0e347265b0b9",
+            "round": "Regional Semifinals",
+            "roundDate": "2025-11-15",
+            "next": "44f5b781-0681-48cd-aaef-64ca103de0f3",
+            "contestId": "549bd753-d05f-4f98-bff3-14ac005ad82a",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "1fd5ff77-0482-4f19-a9c2-e03a6ef04ce8",
+                "name": "Granada Hills Charter",
+                "seed": 3,
+                "score": 2,
+                "from": "9785798d-665b-4e2c-8c11-888eac98ea4b"
+              },
+              {
+                "teamId": "3b145161-b95b-4845-a3da-bccec3fda24e",
+                "name": "Mammoth",
+                "seed": 2,
+                "score": 3,
+                "from": "92fc84d7-c4f1-429b-a4db-1a94a7516fc9"
+              }
+            ]
+          },
+          {
+            "id": "0dc4ff0e-b2a7-47a9-b405-e20736627695",
+            "round": "Regional Finals",
+            "roundDate": "2025-11-18",
+            "next": "21d30a09-2a4d-4d55-b0f1-6d093393f202",
+            "contestId": "2daf8a4a-752a-43de-bf6f-45f00bf36694",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "33f6ddc6-d95f-4534-b600-6aec25fac907",
+                "name": "Ripon Christian",
+                "seed": 1,
+                "score": 2,
+                "from": "f2a8ac8c-698a-4d0a-a4aa-30bf17b6ff82"
+              },
+              {
+                "teamId": "b3a4baa7-3218-40ab-9346-3e2294342581",
+                "name": "Immanuel",
+                "seed": 3,
+                "score": 3,
+                "from": "5eb44043-2399-4526-80c2-3013528250ca"
+              }
+            ]
+          },
+          {
+            "id": "44f5b781-0681-48cd-aaef-64ca103de0f3",
+            "round": "Regional Finals",
+            "roundDate": "2025-11-18",
+            "next": "21d30a09-2a4d-4d55-b0f1-6d093393f202",
+            "contestId": "af4bd14a-b341-4b45-a391-e87b6c6793bf",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "f4878985-7b95-46a2-8dfa-6c72a6d0f3d0",
+                "name": "Capistrano Valley Christian",
+                "seed": 12,
+                "score": 3,
+                "from": "b3787a80-0168-49a4-9dec-a163d4576a5a"
+              },
+              {
+                "teamId": "3b145161-b95b-4845-a3da-bccec3fda24e",
+                "name": "Mammoth",
+                "seed": 2,
+                "score": 0,
+                "from": "1376002f-bb93-47d1-93fa-0e347265b0b9"
+              }
+            ]
+          },
+          {
+            "id": "21d30a09-2a4d-4d55-b0f1-6d093393f202",
+            "round": "State Final",
+            "roundDate": "2025-11-22",
+            "next": null,
+            "contestId": "7b978ebb-61e1-41a7-aac2-3f229e20ed2a",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b3a4baa7-3218-40ab-9346-3e2294342581",
+                "name": "Immanuel",
+                "seed": 3,
+                "score": 3,
+                "from": "0dc4ff0e-b2a7-47a9-b405-e20736627695"
+              },
+              {
+                "teamId": "f4878985-7b95-46a2-8dfa-6c72a6d0f3d0",
+                "name": "Capistrano Valley Christian",
+                "seed": 12,
+                "score": 0,
+                "from": "44f5b781-0681-48cd-aaef-64ca103de0f3"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event": "cif",
+        "url": "https://www.maxpreps.com/tournament/NJjUw2Vcnk6B-CupF_lYJA/hiVtcQ6Q_EObQXRmTJ2BpA/volleyball-25/2025-cif-state-girls-volleyball-championships-division-v.htm",
+        "tournament": "2025 CIF State Girls Volleyball Championships",
+        "bracketId": "716d2586-900e-43fc-9b41-74664c9d81a4",
+        "name": "Division V",
+        "matchups": [
+          {
+            "id": "08e7ba92-4f5b-45a5-8171-8b26abe94bbb",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "9b247568-9408-4df8-93e8-84287288fee4",
+            "contestId": null,
+            "dateLocal": null,
+            "bye": true,
+            "winner": null,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b131236b-76db-48d3-ad28-5b5d94697d73",
+                "name": "Sutter",
+                "seed": 1,
+                "score": null,
+                "from": null
+              },
+              {
+                "teamId": null,
+                "name": null,
+                "seed": null,
+                "score": null,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "fd68a777-5cf3-4145-b76d-e9d9491de24b",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "9b247568-9408-4df8-93e8-84287288fee4",
+            "contestId": "c5687d16-28c5-4253-9f66-b7382de4e46a",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "c1726dec-f453-4ba1-bd05-7112db2b5d4b",
+                "name": "Quincy",
+                "seed": 8,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "280e003a-95fc-4ac2-a10b-a3773afe79ac",
+                "name": "Colfax",
+                "seed": 9,
+                "score": 2,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "8c33ec9e-5b9e-4289-95ec-aa6d3682e351",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "5adf25dc-ba41-49a4-a2c3-0b14aedb687e",
+            "contestId": "cc28b628-73f8-401b-91d5-8e4c2c5b170f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "fcea74f2-f0cb-4917-823f-3f72037a2560",
+                "name": "West Campus",
+                "seed": 5,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "4dc62968-210a-475d-a125-22eaaf368288",
+                "name": "Gateway",
+                "seed": 12,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "1edb970c-d69f-45c8-8684-b572c2ec2e34",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "5adf25dc-ba41-49a4-a2c3-0b14aedb687e",
+            "contestId": "ffef1486-abd6-4c36-97bd-c5f0d14b84f6",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "fa293e55-0924-421c-a0ed-2f3f80a3ef3b",
+                "name": "Colusa",
+                "seed": 4,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "302b55d4-87d8-4494-b133-d81b2bb7ed4f",
+                "name": "International",
+                "seed": 13,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "447067d8-1fb4-4154-8c49-5010cdc5c5d2",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "609f71ec-47fe-4524-8980-97623f6f554c",
+            "contestId": "a6e2ee62-3ee0-4d32-84bd-9f95096f4fa2",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "f63375ac-1c00-423f-85c2-4acddeda6441",
+                "name": "Escalon",
+                "seed": 3,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "07bf1588-d19d-480f-8474-87307734fa75",
+                "name": "Wonderful College Prep Academy",
+                "seed": 14,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "0904a101-d7dc-4267-a802-a54ec03912fc",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "609f71ec-47fe-4524-8980-97623f6f554c",
+            "contestId": "6e4649ff-6010-4e3d-ab94-cb009fe51f7c",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "effa2b48-25c5-4fb7-941e-737cddf56056",
+                "name": "Kelseyville",
+                "seed": 6,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "2feca5f9-8e01-4026-b630-bb7d5da661c5",
+                "name": "KIPP King",
+                "seed": 11,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "14c35201-3781-4017-a9f9-30a143e0d097",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "557a66a0-e127-4252-8cea-6c172e179ece",
+            "contestId": "b64c614a-ce9b-4500-b801-633818d82a05",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "84efa0b6-81c1-4c6b-9546-f538cc132645",
+                "name": "Palma",
+                "seed": 7,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "c35eb9a1-800f-405d-956f-852dbefe5ec8",
+                "name": "Oakland Tech",
+                "seed": 10,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "5ceafc6b-7693-4da7-a1db-c30ebfc4a513",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "557a66a0-e127-4252-8cea-6c172e179ece",
+            "contestId": "9ee8ea2b-cdca-4594-8c3c-5d1283ee6b08",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "754acbee-9400-40f3-a702-bb685937c321",
+                "name": "Hilmar",
+                "seed": 2,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "3a8af79f-dad3-45e7-afaa-7979afe69de3",
+                "name": "Encinal",
+                "seed": 15,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "9b247568-9408-4df8-93e8-84287288fee4",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "162ba3b3-a636-4e8c-87bd-1a79bc7f0ac4",
+            "contestId": "623fec5f-1bc6-44ef-86c4-6ba27d2da8a6",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b131236b-76db-48d3-ad28-5b5d94697d73",
+                "name": "Sutter",
+                "seed": 1,
+                "score": 3,
+                "from": "08e7ba92-4f5b-45a5-8171-8b26abe94bbb"
+              },
+              {
+                "teamId": "c1726dec-f453-4ba1-bd05-7112db2b5d4b",
+                "name": "Quincy",
+                "seed": 8,
+                "score": 1,
+                "from": "fd68a777-5cf3-4145-b76d-e9d9491de24b"
+              }
+            ]
+          },
+          {
+            "id": "5adf25dc-ba41-49a4-a2c3-0b14aedb687e",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "162ba3b3-a636-4e8c-87bd-1a79bc7f0ac4",
+            "contestId": "12a49e39-4d99-48b2-9b69-c6e33b8d0e43",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "fcea74f2-f0cb-4917-823f-3f72037a2560",
+                "name": "West Campus",
+                "seed": 5,
+                "score": 0,
+                "from": "8c33ec9e-5b9e-4289-95ec-aa6d3682e351"
+              },
+              {
+                "teamId": "fa293e55-0924-421c-a0ed-2f3f80a3ef3b",
+                "name": "Colusa",
+                "seed": 4,
+                "score": 3,
+                "from": "1edb970c-d69f-45c8-8684-b572c2ec2e34"
+              }
+            ]
+          },
+          {
+            "id": "609f71ec-47fe-4524-8980-97623f6f554c",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "f23f423b-cc00-4648-a8c5-09c117362c80",
+            "contestId": "7c0506c9-7dce-4cf5-b35a-c19e2c07519b",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "f63375ac-1c00-423f-85c2-4acddeda6441",
+                "name": "Escalon",
+                "seed": 3,
+                "score": 3,
+                "from": "447067d8-1fb4-4154-8c49-5010cdc5c5d2"
+              },
+              {
+                "teamId": "effa2b48-25c5-4fb7-941e-737cddf56056",
+                "name": "Kelseyville",
+                "seed": 6,
+                "score": 2,
+                "from": "0904a101-d7dc-4267-a802-a54ec03912fc"
+              }
+            ]
+          },
+          {
+            "id": "557a66a0-e127-4252-8cea-6c172e179ece",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "f23f423b-cc00-4648-a8c5-09c117362c80",
+            "contestId": "31a94bbf-8d6a-4e39-a348-a7ccb40403ff",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "84efa0b6-81c1-4c6b-9546-f538cc132645",
+                "name": "Palma",
+                "seed": 7,
+                "score": 0,
+                "from": "14c35201-3781-4017-a9f9-30a143e0d097"
+              },
+              {
+                "teamId": "754acbee-9400-40f3-a702-bb685937c321",
+                "name": "Hilmar",
+                "seed": 2,
+                "score": 3,
+                "from": "5ceafc6b-7693-4da7-a1db-c30ebfc4a513"
+              }
+            ]
+          },
+          {
+            "id": "162ba3b3-a636-4e8c-87bd-1a79bc7f0ac4",
+            "round": "Regional Semifinals",
+            "roundDate": "2025-11-15",
+            "next": "e266053b-e703-458f-a0c9-23d4c7d8b4cc",
+            "contestId": "71a24866-bef9-4bea-ab3d-d76932377c70",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b131236b-76db-48d3-ad28-5b5d94697d73",
+                "name": "Sutter",
+                "seed": 1,
+                "score": 2,
+                "from": "9b247568-9408-4df8-93e8-84287288fee4"
+              },
+              {
+                "teamId": "fa293e55-0924-421c-a0ed-2f3f80a3ef3b",
+                "name": "Colusa",
+                "seed": 4,
+                "score": 3,
+                "from": "5adf25dc-ba41-49a4-a2c3-0b14aedb687e"
+              }
+            ]
+          },
+          {
+            "id": "f23f423b-cc00-4648-a8c5-09c117362c80",
+            "round": "Regional Semifinals",
+            "roundDate": "2025-11-15",
+            "next": "e266053b-e703-458f-a0c9-23d4c7d8b4cc",
+            "contestId": "fbc61918-d4da-4509-b232-5f73339b22c1",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "f63375ac-1c00-423f-85c2-4acddeda6441",
+                "name": "Escalon",
+                "seed": 3,
+                "score": 1,
+                "from": "609f71ec-47fe-4524-8980-97623f6f554c"
+              },
+              {
+                "teamId": "754acbee-9400-40f3-a702-bb685937c321",
+                "name": "Hilmar",
+                "seed": 2,
+                "score": 3,
+                "from": "557a66a0-e127-4252-8cea-6c172e179ece"
+              }
+            ]
+          },
+          {
+            "id": "633aa4f4-82e8-4ff4-aac6-c31adc5b2705",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "cb714fd9-96d1-4f13-8ac3-c7be40dccf53",
+            "contestId": null,
+            "dateLocal": null,
+            "bye": true,
+            "winner": null,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "d45454f4-2e12-4586-90ba-591a37d14e44",
+                "name": "East Valley",
+                "seed": 1,
+                "score": null,
+                "from": null
+              },
+              {
+                "teamId": null,
+                "name": null,
+                "seed": null,
+                "score": null,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "a2d1af6a-84d2-4319-8df2-e4d221acd10e",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "cb714fd9-96d1-4f13-8ac3-c7be40dccf53",
+            "contestId": "985fc159-3129-4df2-b68f-5777fbfa4890",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "50636f25-c1d7-4e68-90f8-b7ea16cbd1af",
+                "name": "Panorama",
+                "seed": 8,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "f3fa43cb-747b-4ced-936a-37a3b7d937b3",
+                "name": "Loma Linda Academy",
+                "seed": 9,
+                "score": 1,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "c51b94c9-6a62-48b8-bcd0-07c616347e01",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "64f0c91f-8db4-4338-ad9a-eec4a82016da",
+            "contestId": "32e99fef-968e-4982-9210-ede4bb2ad359",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "3d27be7e-d54c-45bc-933b-b8ae54ceecf3",
+                "name": "Artesia",
+                "seed": 5,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "e3226151-c9aa-4fbf-b85c-3b1f819d08fd",
+                "name": "South East",
+                "seed": 12,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "e5e8ad02-85e8-4ad8-9968-f4bdfa67d131",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "64f0c91f-8db4-4338-ad9a-eec4a82016da",
+            "contestId": "f34c5861-5e75-4f72-aced-7818784acc3b",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "4b60197c-701a-4994-8b96-54cbcc937b45",
+                "name": "Elsinore",
+                "seed": 4,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "f2f29df9-6bcf-4c85-a9f2-bbda52ac7f92",
+                "name": "Legacy",
+                "seed": 13,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "cbe30a37-bc41-4a91-9993-29b6a970335c",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "441ed7b6-6b78-45a6-8037-dd16b025da9c",
+            "contestId": "0b849076-17cc-40a8-936c-43624ee4c9a3",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "fc113315-d282-4221-972e-9277303e6a14",
+                "name": "O'Farrell Charter",
+                "seed": 3,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "8524cb4a-b5ee-409e-88f6-40de479c0b7b",
+                "name": "Moreno Valley",
+                "seed": 14,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "3298adb7-2a8c-4fd9-8f12-4b10e0edb553",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "441ed7b6-6b78-45a6-8037-dd16b025da9c",
+            "contestId": "11162dd1-5286-4690-8bb9-3b184444c53f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "1dd222c8-5e90-4f68-a17b-acd0d7d82ed1",
+                "name": "Schurr",
+                "seed": 6,
+                "score": 2,
+                "from": null
+              },
+              {
+                "teamId": "7f3e5287-261a-4e49-97e3-c1f097865343",
+                "name": "Nogales",
+                "seed": 11,
+                "score": 3,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "cec3b3d2-9b32-4b00-a8d6-8f66e1ef4e58",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "0f7b5ddb-2d3b-44df-8f78-1baffb2d5bc6",
+            "contestId": "31e58a6f-0344-4006-9445-f0d9bd36f77f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "47443feb-f876-424d-bd6b-e8d6469b1b2e",
+                "name": "Foothill Tech",
+                "seed": 7,
+                "score": 2,
+                "from": null
+              },
+              {
+                "teamId": "000472c2-dee8-4be6-bcdd-c0ff8a4582aa",
+                "name": "South El Monte",
+                "seed": 10,
+                "score": 3,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "92426851-0f77-4f5b-ab22-ace6fb7abcd0",
+            "round": "Round I",
+            "roundDate": "2025-11-11",
+            "next": "0f7b5ddb-2d3b-44df-8f78-1baffb2d5bc6",
+            "contestId": "bfc74985-ef12-4ce7-b012-5c673d78d452",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "494bf68f-157f-4cfa-af68-a897b6b940b4",
+                "name": "Morro Bay",
+                "seed": 2,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "f48cc102-4c9a-43ac-bdcd-23d0b1940238",
+                "name": "Anaheim",
+                "seed": 15,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "cb714fd9-96d1-4f13-8ac3-c7be40dccf53",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "74680866-4439-4433-ba0f-9839f2755161",
+            "contestId": "6390a298-2eaf-4fef-8bfb-89d8b1d238c2",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "d45454f4-2e12-4586-90ba-591a37d14e44",
+                "name": "East Valley",
+                "seed": 1,
+                "score": 2,
+                "from": "633aa4f4-82e8-4ff4-aac6-c31adc5b2705"
+              },
+              {
+                "teamId": "50636f25-c1d7-4e68-90f8-b7ea16cbd1af",
+                "name": "Panorama",
+                "seed": 8,
+                "score": 3,
+                "from": "a2d1af6a-84d2-4319-8df2-e4d221acd10e"
+              }
+            ]
+          },
+          {
+            "id": "64f0c91f-8db4-4338-ad9a-eec4a82016da",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "74680866-4439-4433-ba0f-9839f2755161",
+            "contestId": "947ab4dc-8d67-4b99-ba52-49d785c5e15f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "3d27be7e-d54c-45bc-933b-b8ae54ceecf3",
+                "name": "Artesia",
+                "seed": 5,
+                "score": 1,
+                "from": "c51b94c9-6a62-48b8-bcd0-07c616347e01"
+              },
+              {
+                "teamId": "4b60197c-701a-4994-8b96-54cbcc937b45",
+                "name": "Elsinore",
+                "seed": 4,
+                "score": 3,
+                "from": "e5e8ad02-85e8-4ad8-9968-f4bdfa67d131"
+              }
+            ]
+          },
+          {
+            "id": "441ed7b6-6b78-45a6-8037-dd16b025da9c",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "ca496d25-e4f5-4acc-8dcc-e4383095b86f",
+            "contestId": "2fc0d977-3a96-49d2-b4d5-d15627c3bc8e",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "fc113315-d282-4221-972e-9277303e6a14",
+                "name": "O'Farrell Charter",
+                "seed": 3,
+                "score": 2,
+                "from": "cbe30a37-bc41-4a91-9993-29b6a970335c"
+              },
+              {
+                "teamId": "7f3e5287-261a-4e49-97e3-c1f097865343",
+                "name": "Nogales",
+                "seed": 11,
+                "score": 3,
+                "from": "3298adb7-2a8c-4fd9-8f12-4b10e0edb553"
+              }
+            ]
+          },
+          {
+            "id": "0f7b5ddb-2d3b-44df-8f78-1baffb2d5bc6",
+            "round": "Round II",
+            "roundDate": "2025-11-13",
+            "next": "ca496d25-e4f5-4acc-8dcc-e4383095b86f",
+            "contestId": "a56d6ef6-0c6f-48c7-baf4-83a90cd86bb8",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "000472c2-dee8-4be6-bcdd-c0ff8a4582aa",
+                "name": "South El Monte",
+                "seed": 10,
+                "score": 0,
+                "from": "cec3b3d2-9b32-4b00-a8d6-8f66e1ef4e58"
+              },
+              {
+                "teamId": "494bf68f-157f-4cfa-af68-a897b6b940b4",
+                "name": "Morro Bay",
+                "seed": 2,
+                "score": 3,
+                "from": "92426851-0f77-4f5b-ab22-ace6fb7abcd0"
+              }
+            ]
+          },
+          {
+            "id": "74680866-4439-4433-ba0f-9839f2755161",
+            "round": "Regional Semifinals",
+            "roundDate": "2025-11-15",
+            "next": "4b134349-344d-49f2-ac0c-ce12545edcaa",
+            "contestId": "3b2940a9-0c6f-4126-9395-84d2f540d9d5",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "50636f25-c1d7-4e68-90f8-b7ea16cbd1af",
+                "name": "Panorama",
+                "seed": 8,
+                "score": 1,
+                "from": "cb714fd9-96d1-4f13-8ac3-c7be40dccf53"
+              },
+              {
+                "teamId": "4b60197c-701a-4994-8b96-54cbcc937b45",
+                "name": "Elsinore",
+                "seed": 4,
+                "score": 3,
+                "from": "64f0c91f-8db4-4338-ad9a-eec4a82016da"
+              }
+            ]
+          },
+          {
+            "id": "ca496d25-e4f5-4acc-8dcc-e4383095b86f",
+            "round": "Regional Semifinals",
+            "roundDate": "2025-11-15",
+            "next": "4b134349-344d-49f2-ac0c-ce12545edcaa",
+            "contestId": "4d0cf8fd-1f35-487b-9cce-7e133d619ddf",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "7f3e5287-261a-4e49-97e3-c1f097865343",
+                "name": "Nogales",
+                "seed": 11,
+                "score": 0,
+                "from": "441ed7b6-6b78-45a6-8037-dd16b025da9c"
+              },
+              {
+                "teamId": "494bf68f-157f-4cfa-af68-a897b6b940b4",
+                "name": "Morro Bay",
+                "seed": 2,
+                "score": 3,
+                "from": "0f7b5ddb-2d3b-44df-8f78-1baffb2d5bc6"
+              }
+            ]
+          },
+          {
+            "id": "e266053b-e703-458f-a0c9-23d4c7d8b4cc",
+            "round": "Regional Finals",
+            "roundDate": "2025-11-18",
+            "next": "885fa1b3-3cd5-4a04-a57c-44096802f4bf",
+            "contestId": "3d15112f-56df-4464-a718-75f5b74ac40f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "fa293e55-0924-421c-a0ed-2f3f80a3ef3b",
+                "name": "Colusa",
+                "seed": 4,
+                "score": 1,
+                "from": "162ba3b3-a636-4e8c-87bd-1a79bc7f0ac4"
+              },
+              {
+                "teamId": "754acbee-9400-40f3-a702-bb685937c321",
+                "name": "Hilmar",
+                "seed": 2,
+                "score": 3,
+                "from": "f23f423b-cc00-4648-a8c5-09c117362c80"
+              }
+            ]
+          },
+          {
+            "id": "4b134349-344d-49f2-ac0c-ce12545edcaa",
+            "round": "Regional Finals",
+            "roundDate": "2025-11-18",
+            "next": "885fa1b3-3cd5-4a04-a57c-44096802f4bf",
+            "contestId": "c4163529-c094-415f-8df5-d57d2e3610d3",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "4b60197c-701a-4994-8b96-54cbcc937b45",
+                "name": "Elsinore",
+                "seed": 4,
+                "score": 3,
+                "from": "74680866-4439-4433-ba0f-9839f2755161"
+              },
+              {
+                "teamId": "494bf68f-157f-4cfa-af68-a897b6b940b4",
+                "name": "Morro Bay",
+                "seed": 2,
+                "score": 0,
+                "from": "ca496d25-e4f5-4acc-8dcc-e4383095b86f"
+              }
+            ]
+          },
+          {
+            "id": "885fa1b3-3cd5-4a04-a57c-44096802f4bf",
+            "round": "State Final",
+            "roundDate": "2025-11-21",
+            "next": null,
+            "contestId": "4f823c51-1878-498b-be1b-21502038090f",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "754acbee-9400-40f3-a702-bb685937c321",
+                "name": "Hilmar",
+                "seed": 2,
+                "score": 3,
+                "from": "e266053b-e703-458f-a0c9-23d4c7d8b4cc"
+              },
+              {
+                "teamId": "4b60197c-701a-4994-8b96-54cbcc937b45",
+                "name": "Elsinore",
+                "seed": 4,
+                "score": 0,
+                "from": "4b134349-344d-49f2-ac0c-ce12545edcaa"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "event": "cif",
+        "url": "https://www.maxpreps.com/tournament/NJjUw2Vcnk6B-CupF_lYJA/l5G6kPrr6EeomUNgWr5dVg/volleyball-25/2025-cif-state-girls-volleyball-championships-norcal-division-vi.htm",
+        "tournament": "2025 CIF State Girls Volleyball Championships",
+        "bracketId": "90ba9197-ebfa-47e8-a899-43605abe5d56",
+        "name": "NorCal Division VI",
+        "matchups": [
+          {
+            "id": "3a47ca08-d947-4bc4-a112-abdaa3d3ec63",
+            "round": "Round I",
+            "roundDate": "2025-11-12",
+            "next": "926a52f3-7579-41a9-8ea9-1624fa350b1f",
+            "contestId": "26d49b53-6c59-43b2-aab9-c2834216a5ef",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b0564b60-97fb-480e-a8c8-3a334dde8f74",
+                "name": "Big Valley Christian",
+                "seed": 1,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "02596a4e-35c0-4bdd-b56e-8a8a06a20376",
+                "name": "Laytonville",
+                "seed": 8,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "721fe66a-c27f-4c10-be38-3050b9d62335",
+            "round": "Round I",
+            "roundDate": "2025-11-12",
+            "next": "926a52f3-7579-41a9-8ea9-1624fa350b1f",
+            "contestId": "3a2b8953-9a5c-4e11-863b-e38d19e5eef0",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "761e132b-64d7-4efc-85c9-3b133be26859",
+                "name": "Etna",
+                "seed": 4,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "ecd0dfb9-a1b2-4228-9129-f2e05e9ec393",
+                "name": "San Francisco Waldorf",
+                "seed": 5,
+                "score": 1,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "6dae87bd-9495-446f-9ba5-7adc51712014",
+            "round": "Round I",
+            "roundDate": "2025-11-12",
+            "next": "b05a8021-d928-4ad9-95fa-14122186e17c",
+            "contestId": "35e142c4-fd50-415e-aa21-74e3780f8c84",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "dded260b-fa2a-4b38-9219-96908d751fba",
+                "name": "St. Vincent de Paul",
+                "seed": 3,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "c64c23df-fbc5-47dd-b027-bf77193582d5",
+                "name": "Redding Christian",
+                "seed": 6,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "4f599043-c0ae-467a-86e9-79c83a0318a9",
+            "round": "Round I",
+            "roundDate": "2025-11-12",
+            "next": "b05a8021-d928-4ad9-95fa-14122186e17c",
+            "contestId": "5dae7ee5-0dfe-4162-a85b-e3c2561a0282",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "dd0859d7-f061-401a-92f9-3eed1ba75872",
+                "name": "Faith Christian",
+                "seed": 2,
+                "score": 3,
+                "from": null
+              },
+              {
+                "teamId": "b0419ed1-6eb2-4e4c-894e-6bd188082264",
+                "name": "Anderson Valley",
+                "seed": 7,
+                "score": 0,
+                "from": null
+              }
+            ]
+          },
+          {
+            "id": "926a52f3-7579-41a9-8ea9-1624fa350b1f",
+            "round": "Regional Semifinals",
+            "roundDate": "2025-11-15",
+            "next": "11159208-36f2-4047-a247-9119fcb05f16",
+            "contestId": "57f2c6f6-aacf-41cf-9e14-c71ec45f50de",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b0564b60-97fb-480e-a8c8-3a334dde8f74",
+                "name": "Big Valley Christian",
+                "seed": 1,
+                "score": 3,
+                "from": "3a47ca08-d947-4bc4-a112-abdaa3d3ec63"
+              },
+              {
+                "teamId": "761e132b-64d7-4efc-85c9-3b133be26859",
+                "name": "Etna",
+                "seed": 4,
+                "score": 0,
+                "from": "721fe66a-c27f-4c10-be38-3050b9d62335"
+              }
+            ]
+          },
+          {
+            "id": "b05a8021-d928-4ad9-95fa-14122186e17c",
+            "round": "Regional Semifinals",
+            "roundDate": "2025-11-15",
+            "next": "11159208-36f2-4047-a247-9119fcb05f16",
+            "contestId": "daf7d483-8b82-4386-909b-ee1de4ef5892",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 1,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "dded260b-fa2a-4b38-9219-96908d751fba",
+                "name": "St. Vincent de Paul",
+                "seed": 3,
+                "score": 0,
+                "from": "6dae87bd-9495-446f-9ba5-7adc51712014"
+              },
+              {
+                "teamId": "dd0859d7-f061-401a-92f9-3eed1ba75872",
+                "name": "Faith Christian",
+                "seed": 2,
+                "score": 3,
+                "from": "4f599043-c0ae-467a-86e9-79c83a0318a9"
+              }
+            ]
+          },
+          {
+            "id": "11159208-36f2-4047-a247-9119fcb05f16",
+            "round": "Regional Final",
+            "roundDate": "2025-11-18",
+            "next": null,
+            "contestId": "9d307935-b7a6-4f31-83d2-871e0e76c579",
+            "dateLocal": null,
+            "bye": false,
+            "winner": 0,
+            "site": null,
+            "sides": [
+              {
+                "teamId": "b0564b60-97fb-480e-a8c8-3a334dde8f74",
+                "name": "Big Valley Christian",
+                "seed": 1,
+                "score": 3,
+                "from": "926a52f3-7579-41a9-8ea9-1624fa350b1f"
+              },
+              {
+                "teamId": "dd0859d7-f061-401a-92f9-3eed1ba75872",
+                "name": "Faith Christian",
+                "seed": 2,
+                "score": 0,
+                "from": "b05a8021-d928-4ad9-95fa-14122186e17c"
               }
             ]
           }
