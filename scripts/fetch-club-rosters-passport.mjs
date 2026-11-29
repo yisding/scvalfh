@@ -147,8 +147,11 @@ async function main() {
     });
     if (read % 50 === 0) console.log(`${read}/${latest.size} rosters read`);
   }
-  // The Circuit Stats part of the file (scripts/fetch-club-rosters-circuitstats.mjs) is its own fetch's: carried over.
-  const circuit = (previous?.teams ?? []).filter((t) => t.url.startsWith('https://www.circuitstats.com/'));
+  // The Circuit Stats part of the file (scripts/fetch-club-rosters-circuitstats.mjs) is its own fetch's: carried over,
+  // with clubSlugs, from the file as it is now (re-read after the network reads, written with nothing awaited in
+  // between), so a Circuit Stats fetch or a clubSlugs edit made during this half-hour run is kept.
+  const current = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : previous;
+  const circuit = (current?.teams ?? []).filter((t) => t.url.startsWith('https://www.circuitstats.com/'));
   teams.push(...circuit);
   const used = new Set(teams.map((t) => t.league));
   const file = {
@@ -160,13 +163,13 @@ async function main() {
       'A kept copy of the public boys club basketball team rosters on The Passport, so a high school roster can be compared with them (pnpm compare-club-rosters:basketball). Never rendered: it names players who are on no tracked roster.',
       'A Passport roster gives each player\'s name, positions, height and class year, and no school. A team is read at the latest event it played (its roster as it stood then); the events are listed in leagues[], each with the club season it is for (the spring and summer 2026 events are the 2025-26 club season, the fall events the 2026-27 season).',
       `Kept per player: name, positions, class year. Not kept: jerseys, heights, photos, ids, coaches, and players outside the classes of ${FIRST_CLASS}-${LAST_CLASS} (counted in tooYoung). Read ${today}.`,
-      ...(previous?.notes ?? []).filter((n) => n.startsWith('Circuit Stats ')),
+      ...(current?.notes ?? []).filter((n) => n.startsWith('Circuit Stats ')),
     ],
     leagues: [
       ...leagues.filter((l) => used.has(l.id)).map((l) => ({ id: l.id, name: l.name, eventId: l.eventId, url: l.url, clubSeason: l.clubSeason })),
-      ...(previous?.leagues ?? []).filter((l) => l.id.startsWith('circuitstats-') && used.has(l.id)),
+      ...(current?.leagues ?? []).filter((l) => l.id.startsWith('circuitstats-') && used.has(l.id)),
     ],
-    clubSlugs: previous?.clubSlugs ?? {},
+    clubSlugs: current?.clubSlugs ?? {},
     counts: {
       teams: teams.length,
       players: teams.reduce((n, t) => n + t.players.length, 0),

@@ -265,8 +265,11 @@ describe('the league-roster rule, as the other sports use it', () => {
       { path: '/eybl/u15/team/oakland-soldiers', slug: 'oakland-soldiers', name: 'Oakland Soldiers' },
       { path: '/eybl/u15/team/st-marys', slug: 'st-marys', name: 'St. Mary’s' },
     ]);
+    expect(() => parseTeamList('<html><body>Something went wrong</body></html>')).toThrow();
+    expect(() => parseTeamPage('<html><body>Something went wrong</body></html>')).toThrow();
+    expect(parseTeamPage('<table class="box-table"><tbody><tr><td>Team Avg</td></tr></tbody></table>')).toEqual([]);
     const page =
-      '<tbody><tr><td class="sc"><a class="player-link" href="/player/judah-van-ewijk-eybl-u15">Judah Van Ewijk</a></td><td>13</td></tr>' +
+      '<table class="box-table"><tbody><tr><td class="sc"><a class="player-link" href="/player/judah-van-ewijk-eybl-u15">Judah Van Ewijk</a></td><td>13</td></tr>' +
       '<tr><td class="sc"><a class="player-link" href="/player/place-place-eybl-u16">place place</a></td></tr><tr><td>Team Avg</td></tr></tbody>';
     expect(parseTeamPage(page)).toEqual(['Judah Van Ewijk', 'place place']);
     expect(parseTeamPage(page).filter((n) => !isPlaceholder(n))).toEqual(['Judah Van Ewijk']);

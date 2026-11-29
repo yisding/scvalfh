@@ -82,8 +82,12 @@ export const unescapeHtml = (s) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-/** A team list's teams: each card's page and name. */
+/**
+ * A team list's teams: each card's page and name. A page without the list's cards (an error page served as 200) is
+ * refused, so a failed read never replaces the kept teams.
+ */
 export function parseTeamList(html) {
+  if (!html.includes('class="t-card"')) throw new Error('not a Circuit Stats team list: no team cards');
   return [...html.matchAll(/<a class="t-card" href="([^"]+)">.*?<div class="t-name">(.*?)<\/div>/gs)].map((m) => ({
     path: m[1],
     slug: m[1].split('/').at(-1),
@@ -93,9 +97,11 @@ export function parseTeamList(html) {
 
 /**
  * A team page's players, as its box table lists them (the pinned Team Avg row has no player link). A link's text is
- * the name alone: a link holding markup is not read.
+ * the name alone: a link holding markup is not read. A page without the box table is refused, as above; a table with
+ * no player rows is an empty roster.
  */
 export function parseTeamPage(html) {
+  if (!html.includes('class="box-table')) throw new Error('not a Circuit Stats team page: no box table');
   return [...html.matchAll(/<a class="player-link" href="\/player\/[^"]+">([^<]*)<\/a>/g)].map((m) => unescapeHtml(m[1]));
 }
 
@@ -123,7 +129,6 @@ export const isPlaceholder = (name) => !/[A-Z]/.test(name);
 const fold = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 async function main() {
-  const file = JSON.parse(readFileSync(OUT, 'utf8'));
   const clubs = JSON.parse(readFileSync(path.join(ROOT, 'data', 'basketball', 'clubs.json'), 'utf8')).clubs;
   const clubNames = clubs.flatMap((c) => [c.name, c.shortName, ...c.aliases]).filter(Boolean).map(fold);
   const isKnownProgram = (name) => clubNames.some((n) => fold(name) === n || fold(name).startsWith(`${n} `));
@@ -158,6 +163,9 @@ async function main() {
     leagues.push({ id, name: `${l.name} (Circuit Stats, ${CIRCUIT_SEASON} season)`, url: `${SITE}${l.list}`, clubSeason });
   }
 
+  // Read the file only now, after the network reads, and write it straight after with nothing awaited in between: a
+  // Passport fetch that wrote while this one was reading is kept (scripts/fetch-club-rosters-passport.mjs does the same).
+  const file = JSON.parse(readFileSync(OUT, 'utf8'));
   const isOurs = (t) => PAGE.test(t.url);
   const used = new Set(teams.map((t) => t.league));
   const note = `Circuit Stats (pnpm fetch-club-rosters:basketball-circuitstats, scripts/fetch-club-rosters-circuitstats.mjs, read ${new Date().toISOString().slice(0, 10)}): the EYBL and UAA teams of programs clubs.json has a record for, each with the players who recorded a box score in the ${CIRCUIT_SEASON} circuit season (the ${clubSeason} club season). A name only; a team carries the classes its grade-based age group admits and the class below it (classYears).`;
