@@ -1,7 +1,7 @@
 {
   "cifssCrossCheck": null,
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0",
-  "contentHash": "ee3ce3564d2109cdbd6ed53636f16bc663f32eaee279c108d174ec0b9b3dbfcc",
+  "contentHash": "a17796e04b3541355d9b0b48a8ca1a189359bb770ef1a5c25ca420aeb7ce3b08",
   "counts": {
     "byLeague": {
       "bval": {
@@ -41,7 +41,7 @@
     "teams": 60
   },
   "crossCheck": null,
-  "fetchedAt": "2026-11-27T15:06:33.500Z",
+  "fetchedAt": "2026-11-28T21:48:06.303Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -579,7 +579,7 @@
       "status": "ok"
     }
   ],
-  "today": "2026-11-27",
+  "today": "2026-11-28",
   "warnings": 17,
   "window": {
     "firstGame": "2026-08-21T19:00:00",
