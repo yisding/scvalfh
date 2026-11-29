@@ -247,6 +247,14 @@ if [ "$n_star_divisions" != 0 ]; then
 elif grep -qE '^/shootingstar(/|$)' <<< "$paths"; then
   fail /sitemap.xml "lists a /shootingstar page in a build without it"
 fi
+# The January 2027 events' pre-event pages (DESIGN §38), in the same build.
+if [ "$n_fest_divisions" != 0 ]; then
+  for path in /winterescape /sunshine; do
+    grep -qxF "$path" <<< "$paths" || fail /sitemap.xml "does not list $path"
+  done
+elif grep -qE '^/(winterescape|sunshine)$' <<< "$paths"; then
+  fail /sitemap.xml "lists a pre-event page in a build without the festival"
+fi
 families=''
 for family in "game:$n_games" "scores:$n_dates" "teams:$n_teams" "standings:$n_leagues" "schedule:$n_leagues" \
   "playoffs:$n_tournaments" "clubs:$n_clubs"; do

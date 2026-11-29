@@ -35,6 +35,7 @@ import {
   getFestival,
   getFestivalClubsFile,
 } from '../lib/festival/festival';
+import { UPCOMING_EVENT_IDS, UPCOMING_EVENTS } from '../lib/festival/upcoming-events';
 import { HAS_CLUB_CALENDAR, HAS_FESTIVAL, HAS_RECRUITING } from '../lib/sports/current';
 
 /**
@@ -273,10 +274,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ]
     : [];
 
+  // The January 2027 events before their schedules are out (DESIGN §38): one page each, stamped with the day its
+  // facts were last read.
+  const upcomingRoutes: MetadataRoute.Sitemap = HAS_FESTIVAL
+    ? UPCOMING_EVENT_IDS.map((id) => ({
+        url: url(UPCOMING_EVENTS[id].base),
+        lastModified: new Date(UPCOMING_EVENTS[id].checkedOn),
+        changeFrequency: 'weekly' as const,
+        priority: 0.5,
+      }))
+    : [];
+
   return [
     ...staticRoutes,
     ...festivalRoutes,
     ...shootingStarRoutes,
+    ...upcomingRoutes,
     ...leagueRoutes,
     ...tournamentRoutes,
     ...teamRoutes,

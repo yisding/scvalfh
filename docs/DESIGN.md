@@ -5576,3 +5576,50 @@ with no game played last. Each group is ordered on its own (the festival's Calif
 option, "Teams" (owner ask, same day), puts the clubs with most teams first, then A–Z. The server writes the rows
 A–Z with each row's win-rate and team-count places (`data-win-rank`, `data-teams-rank`), so the client only moves
 rows; nothing goes in the URL or in storage.
+
+## 38. Winter Escape and Sunshine Showcase, before their schedules (2026-11-29)
+
+Owner ask, 2026-11-29: "Add pages for the Winter Escape and the Sunshine Showcase tournaments like the other two."
+The NFHCA Winter Escape Showcase (Jan 15–17, 2027, Boombah Sports Complex, Sanford, Fla.; the NFHCA with Performance
+Sport Events, who run Shooting Star) and USA Field Hockey's Sunshine Showcase (Jan 22–24, 2027, ESPN Wide World of
+Sports Complex, Kissimmee, Fla.) both post their schedules on TourneyMachine, and neither had on 2026-11-29
+(DATA-SOURCES §1.16b). §35's pages are built from the feed's teams, pools and games, so there is nothing yet for them
+to show. Owner decision, same day: ship a pre-event page for each now, and build the §35 family when the schedule is out.
+
+### 38.1 One page each
+
+- **The events.** `lib/festival/upcoming-events.ts` lists each event's facts: URL base, title, organizer and its page,
+  dates, venue and town, the divisions as the organizer lists them, the format (games guaranteed and the like), game
+  hours where posted, where the schedule will appear, last year's TourneyMachine results where the id is known, the
+  club-calendar entry (data/field-hockey/club-events.json) where there is one, and `sources`, each with a verbatim
+  quote that backs what is printed. Pure and import-free, like `lib/festival/events.ts`.
+- **The page.** `/winterescape` and `/sunshine`, thin route files around
+  `components/festival/pages/UpcomingEventPage.tsx`. Its status line comes first and says "Schedule not posted yet."
+  The sections follow, each an h2: Schedule (where it will appear and what this page will then carry, the venue and
+  organizer, last year's results), Divisions, Format, Game hours (Sunshine only; Eastern, as posted), Northern
+  California clubs (the club calendar's entrants, linked to their /clubs pages: SF Hawks for Sunshine; none for Winter
+  Escape, which the calendar leaves out as an out-of-state club trip) and About this page (each source and its quote,
+  the day checked). There are no tabs, freshness line, follow list or layout: those are the feed's. The site's chrome stays,
+  because the §35.3 phone rule hides the tab bar only where the event's own tabs replace it.
+- **Surfacing.** More sheet rows "Winter Escape" and "Sunshine Showcase" after "Shooting Star" (More tab lit on
+  them), the sitemap (stamped with `checkedOn`, weekly), the prerender expectations' fixed pages, smoke's sitemap check
+  and the axe route list; another sport's build skips both routes (`HAS_FESTIVAL`). No home notice: §35.3's window
+  opens a week before the first day, and the notice is the feed's.
+- **Tests.** tests/ui/upcoming-events.test.ts: the registry's dates, links and quotes (the printed dates and
+  divisions are in the quotes), the club-calendar join, the pages' status-first order and facts, no game, pool or tab
+  markup, metadata, More sheet, sitemap and prerender expectations; the soccer, volleyball and basketball tests hold
+  the routes skipped there.
+
+### 38.2 Copy
+
+Facts only as the organizer states them, in the site's style ("Sanford, Fla.", "Jan 15–17, 2027", "8 AM – 10 PM
+ET"); Sunshine's divisions verbatim ("U-14 Girls (11v11)"). Nothing about game length or tiebreaks: neither 2027 page
+states them yet (Sunshine's regulation links are placeholders), and last year's documents are not this year's.
+
+### 38.3 When a schedule is posted
+
+The event joins `lib/festival/events.ts` as Shooting Star did (§37.1): its TourneyMachine id and quirks (read the
+feed first, as DATA-SOURCES §1.16a did), `data/field-hockey/<event>.json` and `<event>-clubs.json`, its follow config
+(components/festival/follow-script.ts), layout, the five other route files, the refresh workflow and its frozen
+slots, and the gates' registries (prerender, smoke, axe, budgets, copy). Its `/base` page then renders `HubPage` in
+place of `UpcomingEventPage`, so the URL stays, and its entry here goes.

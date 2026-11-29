@@ -49,6 +49,8 @@ const ALL_FIXED_PAGES = [
   'shootingstar',
   'shootingstar/schedule',
   'shootingstar/clubs',
+  'winterescape',
+  'sunshine',
 ] as const;
 
 /**
@@ -62,6 +64,9 @@ const FESTIVAL_PAGES: readonly string[] = [
   'shootingstar',
   'shootingstar/schedule',
   'shootingstar/clubs',
+  // The January 2027 events before their schedules are out (DESIGN §38): one page each.
+  'winterescape',
+  'sunshine',
 ];
 
 /**
@@ -104,6 +109,8 @@ export const SKIPPED_ROUTES: readonly string[] = [
         '/shootingstar/teams/:team',
         '/shootingstar/:division',
       ]),
+  // The January 2027 events' pre-event pages (DESIGN §38).
+  ...(HAS_FESTIVAL ? [] : ['/winterescape', '/sunshine']),
   ...(TOURNAMENT_LEAGUE_IDS.length > 0 ? [] : ['/playoffs/:league']),
   // The freshman level (girls soccer and boys basketball): any other build renders the hub as a 404 and has no params.
   ...(hasFreshmanLevel() ? [] : ['/freshman', '/freshman/:league', '/freshman/game/:id']),

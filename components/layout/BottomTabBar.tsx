@@ -77,7 +77,15 @@ export const MORE_LINKS: readonly MoreMenuLink[] = [
   { href: '/leaders', label: NAV_LABELS.leaders },
   { href: '/jv', label: NAV_LABELS.jv },
   { href: '/history/2025-26', label: NAV_LABELS.history },
-  ...(HAS_FESTIVAL ? [{ href: '/festival', label: 'Festival' }, { href: '/shootingstar', label: 'Shooting Star' }] : []),
+  ...(HAS_FESTIVAL
+    ? [
+        { href: '/festival', label: 'Festival' },
+        { href: '/shootingstar', label: 'Shooting Star' },
+        // The January 2027 events, before their schedules are out (DESIGN §38).
+        { href: '/winterescape', label: 'Winter Escape' },
+        { href: '/sunshine', label: 'Sunshine Showcase' },
+      ]
+    : []),
   { href: '/about', label: NAV_LABELS.about },
   { href: DATA_CORRECTIONS_URL, label: NAV_LABELS.report, external: true },
 ];

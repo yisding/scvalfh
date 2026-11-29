@@ -163,6 +163,9 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? [
   '/shootingstar',
   '/shootingstar/schedule',
   '/shootingstar/clubs',
+  // The January 2027 events' pre-event pages (DESIGN §38).
+  '/winterescape',
+  '/sunshine',
 ];
 
 function load() {

@@ -4162,6 +4162,37 @@ and none is a club of `data/field-hockey/clubs.json`.
 **Budget.** `.github/workflows/update-data-shootingstar.yml`, six checks an hour after each slot (DESIGN §37): the
 30-byte version check each time, the ~675 KB feed only when it moved.
 
+### 1.16b WINTER ESCAPE AND SUNSHINE SHOWCASE — the organizers' pages, before the schedules (`lib/festival/upcoming-events.ts`)
+
+The two January 2027 events of `/winterescape` and `/sunshine` (DESIGN §38), read 2026-11-29. Each fact the pages print
+is quoted in the registry's `sources`.
+
+- **NFHCA Winter Escape Showcase.** https://nfhca.org/events/winter-escape-showcase/: "JANUARY 15 – 17, 2027 |
+  SANFORD, FL", "Five guaranteed games. 11v11 games for 2027-2030 grads. Each team has option to roster maximum of
+  four 2031 grad athletes. 7v7 games for U10-U14 division (new!). Two teams per club may participate per division.",
+  the Boombah Sports Complex, and Performance Sports Events as the NFHCA's "host alliance partner" (Performance Sport
+  Events' own event page answers curl with a Cloudflare challenge). Performance Sport Events' 2026 college coach packet
+  said "The schedule will be posted on our App: NFHCA Winter Escape Showcase in Tourney Machine". No 2027 TourneyMachine
+  tournament is linked anywhere we looked (the NFHCA page, the organizer's, several club pages). Earlier editions'
+  ids, for reference: 2025 `h202412151542386269632aafbbac140` (131 entries, Boombah fields A1–A4 and B1–B5); the 2026
+  id was not found.
+- **Sunshine Showcase.** https://www.usafieldhockey.com/events/2027/january/22/sunshine-showcase: the dates ("Friday,
+  January 22 through Sunday, January 24, 2027"), the venue (ESPN Wide World of Sports, Kissimmee, Fla.), the seven
+  divisions, "guaranteed five (5) games with a maximum of six (6) games" and the game hours by day. Its Schedule, Map
+  and Teams tabs and its regulation links are placeholders, and its schedule button has an empty URL. The 2026 page's
+  "See Schedule" button opens TourneyMachine tournament `h20251229200950641bc9c6703bae040` (the page's "Last year's
+  games" link); the 2025 schedule was announced on Jan 3, 2025 for a Jan 24 start.
+- **Northern California clubs.** Sunshine's are data/field-hockey/club-events.json's `sunshine-showcase-2027` entrants
+  (SF Hawks, from its winter-teams page); that file leaves the Winter Escape out (an out-of-state club trip no national
+  body runs), so its page lists none.
+- **TourneyMachine after an event.** `TournamentResults.aspx?…&nofile=true` answered a 302 to an error page on
+  2026-11-29 for every finished tournament tried (Winter Escape 2025, Sunshine 2025 and 2026, and the National Hockey
+  Festival of Nov 26–28), while Shooting Star, still under way, answered 200; `TournamentResultsLastUpdated.aspx` still
+  answers for all of them, and the public HTML pages still work. So the full feed has to be read while an event is on,
+  which the refresh workflows' windows already do.
+
+When an event's schedule is posted it is read as §1.16a was, and gets its own section.
+
 ### 1.17 CLUB ROSTERS IN THE OTHER SPORTS — kept copies (`data/{volleyball,basketball,field-hockey}/club-rosters.json`)
 
 Probed 2026-11-27 (Circuit Stats 2026-11-29), one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round (README,
