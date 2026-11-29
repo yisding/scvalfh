@@ -7,6 +7,8 @@
  * target: the hidden twin never scrolls, so the CCS links land on the division):
  *   - a CCS game: its division's path, `#ccs-division-1` (app/playoffs/page.tsx; `#bracket-1` while a path's
  *     division is unproven), 'CCS bracket';
+ *   - a pool game of a CCS division played as a round robin (basketball's Open Division): its section,
+ *     `#ccs-open-division-round-robin` (components/playoffs/RoundRobin.tsx), 'CCS round robin';
  *   - a game of a championship MaxPreps publishes whole (volleyball's CCS divisions and the CIF State divisions our
  *     teams play in): its own card, `#ccs-division-1-<matchup>` / `#cif-division-iii-<matchup>`
  *     (components/playoffs/TournamentBrackets.tsx), 'CCS bracket' / 'CIF State bracket';
@@ -36,6 +38,7 @@ import { getTeamBySlug } from '../../lib/teams';
 import type { ContestId, Game } from '../../lib/types';
 
 import { buildBrackets } from './bracket-model';
+import { ccsRoundRobins } from './round-robin-view';
 import { bracketLinkLabel, tournamentBracketsView, uncoveredBracketGames } from './tournament-brackets-view';
 
 export interface BracketLink {
@@ -73,6 +76,12 @@ function buildIndex(): Map<ContestId, BracketLink> {
             });
           }
         }
+      }
+    }
+    // A division played as a round robin (basketball's Open Division): its section, where its pool tables are.
+    for (const view of ccsRoundRobins(playoffs.games, playoffs.bracketUrl)) {
+      for (const g of [...view.pools.flatMap((pool) => pool.games), ...(view.final ? [view.final] : [])]) {
+        out.set(g.key, { href: `/playoffs#${view.id}`, label: 'CCS round robin', division: view.name });
       }
     }
     // A championship MaxPreps publishes whole (volleyball): the game's own card in its division's bracket, which

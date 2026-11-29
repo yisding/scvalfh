@@ -12,8 +12,8 @@ import {
   BRACKET_WORDS,
   GROUPS_SENTENCE,
   HISTORY_LEAGUES,
-  LEAGUE_WORDS,
   PUBLISHED_EVENTS,
+  PUBLISHED_NORCAL_SCHOOLS,
   PUBLISHED_READ_ON,
   SEASON,
   TOURNAMENTS,
@@ -51,8 +51,8 @@ import { SPORT, SPORT_SEASON } from '../../../lib/sports/current';
  *
  * The soccer, basketball and volleyball builds: their archive (data/<sport>/history-2025-26.json) is SCVAL's two
  * divisions from its standings and all-league PDFs, the other leagues marked unavailable, and it too opens on the
- * postseason: the 2025-26 CCS championship (`#ccs`, every division's champion, then the brackets that hold a team of
- * ours) and the CIF State divisions our teams played in (`#cif`), read whole from MaxPreps' tournament pages
+ * postseason: the 2025-26 CCS championship (`#ccs`, every division's champion, then every division's bracket) and
+ * every CIF State division's NorCal regional and state final (`#cif`), read whole from MaxPreps' tournament pages
  * (data/<sport>/history-brackets-2025-26.json `published`) and drawn as /playoffs draws the current season's. A
  * one-league archive draws no league row (a row of one tab goes nowhere).
  *
@@ -104,7 +104,7 @@ export default function HistoryPage() {
           <TournamentBracketBlock key={t.id} bracket={t.bracket} leagues={t.leagues} season={SEASON} />
         ))}
         {PUBLISHED_EVENTS.map((e) => (
-          <PublishedBracketsBlock key={e.event} event={e.event} brackets={e.brackets} readOn={PUBLISHED_READ_ON!} leagueWords={LEAGUE_WORDS} />
+          <PublishedBracketsBlock key={e.event} event={e.event} brackets={e.brackets} roundRobins={e.roundRobins} readOn={PUBLISHED_READ_ON!} norcalSchools={PUBLISHED_NORCAL_SCHOOLS} />
         ))}
         {HISTORY_LEAGUES.map(({ id, entry }) =>
           entry.status === 'available' ? (

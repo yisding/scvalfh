@@ -873,8 +873,8 @@ export interface TournamentBracketMatchup {
 /**
  * One published bracket of a MaxPreps tournament page, whole: every matchup in page order, joined into a tree by
  * `next` and each side's `from`. `event` says whose it is: 'ccs' = a division of the CCS championship
- * (CCS.bracketUrl), 'cif' = a division of the CIF State championships that a team of ours plays in (found from the
- * `bracket.url` of its games).
+ * (CCS.bracketUrl), 'cif' = a division of the CIF State championships (found from the `bracket.url` of our games,
+ * and the championship's division list those pages link).
  */
 export interface TournamentBracket {
   event: 'ccs' | 'cif';
@@ -916,7 +916,7 @@ export interface CcsPlayoffs {
   /**
    * The published brackets read whole from MaxPreps' tournament pages (lib/pipeline/steps/secondary.ts), for a
    * championship whose divisions this site does not name itself (CCS.ccsDivisions empty: volleyball's Open Division
-   * and Divisions 1-5): the CCS divisions in page order, then the CIF State divisions a team of ours plays in.
+   * and Divisions 1-5): the CCS divisions in page order, then every CIF State division but a SoCal-only one.
    * Carried from the previous snapshot, bracket by bracket, when a page was not read. Absent when none was ever read.
    */
   brackets?: TournamentBracket[];

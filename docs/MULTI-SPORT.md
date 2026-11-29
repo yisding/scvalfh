@@ -343,10 +343,11 @@ with its season already played, so the postseason code ran on real results the d
   tournament page the bracket poll already reads, and one page per CIF State division a team of ours plays in
   (the `bracket.url` of its games; resource `tournament-bracket`, corpus path `maxpreps/tournament/<bracket id>`),
   as `playoffs.brackets`, each bracket carried from the previous snapshot when its page was not read. /playoffs
-  draws one bracket per division with a team of ours in it (`components/playoffs/tournament-brackets-view.ts`,
-  `TournamentBrackets.tsx`): the CIF State divisions first, each as the NorCal regional and the state final, then
-  the CCS's Open Division and Divisions 1-3; Divisions 4 and 5 hold no SCVAL or BVAL team and are named in one
-  line. A game's "Bracket" link lands on its own card, a CIF State game's included (`bracket-link.ts`). Basketball
+  draws one bracket per division (`components/playoffs/tournament-brackets-view.ts`, `TournamentBrackets.tsx`):
+  the CIF State divisions first, each as the NorCal regional and the state final, then the CCS's Open Division and
+  Divisions 1-5. Since 2026-11-29 every division is drawn, ours in it or not, and step 09 reads every CIF State
+  division from the championship's division list (resource `tournament-divisions`; README "Every CCS division and
+  NorCal regional"). A game's "Bracket" link lands on its own card, a CIF State game's included (`bracket-link.ts`). Basketball
   and soccer take the same path once MaxPreps publishes their brackets.
 - **Stats.** The parser's column maps, the team tables, the box score and the player boards have a volleyball
   branch each, built on basketball's one-line-per-player model with rates per set played.

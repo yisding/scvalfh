@@ -51,7 +51,7 @@ const bracket = (id: string) => {
 };
 
 describe('which brackets are drawn', () => {
-  it('draws the divisions a team of ours is in, the CIF State ones first, and names the rest', () => {
+  it('draws every division, the CIF State ones first', () => {
     expect(drawn.brackets.map((b) => [b.id, b.name, b.nav, b.meta])).toEqual([
       ['cif-division-i', 'CIF State Division I', 'CIF Division I', 'NorCal regional, 15 teams'],
       ['cif-division-ii', 'CIF State Division II', 'CIF Division II', 'NorCal regional, 16 teams'],
@@ -63,12 +63,82 @@ describe('which brackets are drawn', () => {
       ['ccs-division-4', 'CCS Division 4', 'CCS Division 4', '10 teams'],
       ['ccs-division-5', 'CCS Division 5', 'CCS Division 5', '10 teams'],
     ]);
-    // With the WCAL and the WBAL in the registry (2026-11-14) every CCS division holds a team of ours.
-    expect(drawn.ccsOthers).toEqual([]);
   });
 
   it('draws nothing from no brackets', () => {
-    expect(view.tournamentBracketsView(undefined, [], TODAY)).toEqual({ brackets: [], ccsOthers: [] });
+    expect(view.tournamentBracketsView(undefined, [], TODAY)).toEqual({ brackets: [] });
+  });
+
+  // A division none of our teams plays in (2026-11-29: every CCS division and every NorCal regional is drawn). The
+  // registry decides "ours", so these brackets keep their shape and give every school an id the registry lacks.
+  const stranger = (b: TournamentBracket, name: string, swap = false): TournamentBracket => {
+    const ids = new Map<string, string>();
+    const fake = (id: string | null) => {
+      if (id === null) return null;
+      if (!ids.has(id)) ids.set(id, `00000000-0000-4000-8000-${String(ids.size + 1).padStart(12, '0')}`);
+      return ids.get(id) as string;
+    };
+    const matchups = b.matchups.map((m) => {
+      const sides = m.sides.map((s) => ({ ...s, teamId: fake(s.teamId) })) as typeof m.sides;
+      return { ...m, sides: swap && m.next === null ? ([sides[1], sides[0]] as typeof m.sides) : sides };
+    });
+    return { ...b, name, bracketId: `${b.bracketId.slice(0, 30)}ffffff`, matchups };
+  };
+  const cifIII = () => {
+    const found = brackets.find((b) => b.event === 'cif' && b.name === 'Division III');
+    if (!found) throw new Error('no CIF Division III');
+    return found;
+  };
+  const teamsOf = (v: TournamentBracketsView, id: string) =>
+    new Set(v.brackets.find((b) => b.id === id)?.rounds[0].ties.flatMap((t) => t.lines.map((l) => l.name)));
+
+  it('draws a CIF division with none of ours: the half MaxPreps puts first, the NorCal regional', () => {
+    const other = view.tournamentBracketsView([stranger(cifIII(), 'Division IV')], [], TODAY);
+    expect(other.brackets.map((b) => [b.id, b.meta])).toEqual([['cif-division-iv', 'NorCal regional, 16 teams']]);
+    // The same NorCal half as Division III's own, whose first round holds Los Altos.
+    expect(teamsOf(other, 'cif-division-iv')).toEqual(teamsOf(drawn, 'cif-division-iii'));
+  });
+
+  it('finds the NorCal half by a school it knows, wherever the page puts it', () => {
+    const swapped = stranger(cifIII(), 'Division IV', true);
+    // Page order alone now draws the other half.
+    expect(teamsOf(view.tournamentBracketsView([swapped], [], TODAY), 'cif-division-iv')).not.toEqual(teamsOf(drawn, 'cif-division-iii'));
+    // A Northern California school it knows (a CCS bracket's, or one passed in) puts it right.
+    const losAltos = swapped.matchups.flatMap((m) => m.sides).find((side) => side.name === 'Los Altos')?.teamId;
+    if (!losAltos) throw new Error('Los Altos is in Division III');
+    const known = view.tournamentBracketsView([swapped], [], TODAY, 'NorCal', [losAltos]);
+    expect(teamsOf(known, 'cif-division-iv')).toEqual(teamsOf(drawn, 'cif-division-iii'));
+  });
+
+  it('draws a NorCal-only division whole: its last game is the regional final, not a state final', () => {
+    // Division III's NorCal half alone: eight teams, quarterfinals to the regional final.
+    const whole = cifIII();
+    const byId = new Map(whole.matchups.map((m) => [m.id, m]));
+    const final = whole.matchups.find((m) => m.next === null);
+    const norcalFinal = final?.sides[0].from ? byId.get(final.sides[0].from) : undefined;
+    if (!norcalFinal) throw new Error('Division III has a NorCal regional final');
+    const keep = new Set<string>();
+    const walk = (id: string | null) => {
+      if (id === null || keep.has(id)) return;
+      keep.add(id);
+      byId.get(id)?.sides.forEach((s) => walk(s.from));
+    };
+    walk(norcalFinal.id);
+    const regional = {
+      ...stranger(whole, 'NorCal Division VI'),
+      matchups: stranger(whole, 'NorCal Division VI').matchups.filter((m) => keep.has(m.id)).map((m) => (m.id === norcalFinal.id ? { ...m, next: null } : m)),
+    };
+    const v = view.tournamentBracketsView([regional], [], TODAY);
+    expect(v.brackets.map((b) => [b.id, b.meta, b.rounds.map((r) => r.ties.length)])).toEqual([['cif-norcal-division-vi', 'NorCal regional, 16 teams', [8, 4, 2, 1]]]);
+  });
+
+  it('leaves out a SoCal-only division and draws a NorCal-only one whole', () => {
+    const v = view.tournamentBracketsView(
+      [stranger(cifIII(), 'SoCal Division VI'), { ...stranger(cifIII(), 'NorCal Division VI'), bracketId: 'ffffffff-ffff-4fff-8fff-ffffffffffff' }],
+      [],
+      TODAY,
+    );
+    expect(v.brackets.map((b) => [b.id, b.name, b.nav])).toEqual([['cif-norcal-division-vi', 'CIF State NorCal Division VI', 'CIF NorCal Division VI']]);
   });
 });
 
@@ -218,5 +288,6 @@ describe('roundName', () => {
       'First round', 'First round', 'Quarterfinals', 'Quarterfinals', 'Semifinals', 'Final', 'Regional final', 'State final', 'Consolation',
     ]);
     expect(view.roundName('Regional Finals', 2)).toBe('Regional finals');
+    expect(view.roundName('Regional Semifinals', 2)).toBe('Regional semifinals');
   });
 });

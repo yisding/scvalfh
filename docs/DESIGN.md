@@ -4423,9 +4423,9 @@ SoCal), and `#toc` is laid out as /playoffs lays out the 2026 event: the dates b
 the bracket as `#toc-bracket` with the third-place game as a card under the final (a "Third place" column on a
 wide screen, shown with the final's tab on a phone), the line saying what the bracket is drawn from, the note,
 and the two Chronicle articles as a link row. It keeps the champion card the section blocks open with. The
-soccer, basketball and volleyball archives open on `#ccs` (every division's champion as a row, then the
-divisions with a team of ours drawn by the /playoffs view) and `#cif` (the CIF State regional our teams played
-in and the state final), from MaxPreps' pages read whole (DATA-SOURCES "2025-26 CCS and CIF State brackets").
+soccer, basketball and volleyball archives open on `#ccs` (every division's champion as a row, then every
+division drawn by the /playoffs view) and `#cif` (every CIF State division's NorCal regional and the state final;
+2026-11-29), from MaxPreps' pages read whole (DATA-SOURCES "2025-26 CCS and CIF State brackets").
 On /playoffs the Tournament of Champions' note no longer repeats whose postseason it is, and a live CCS card
 spells out how a final was decided ("Shootout", "Overtime") as every other bracket on the site does, where it
 printed the score chip's tag ("SO").

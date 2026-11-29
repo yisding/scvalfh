@@ -271,9 +271,32 @@ const publishedBracket = z
     'a winner does not go on to the next game',
   );
 
+/** One side of a round robin's game: a school by MaxPreps' id (the registry names ours) and name, and its score. */
+const roundRobinSide = z.object({ teamId: guid, name: z.string().min(1), score: z.number().int().min(0) });
+
+/**
+ * A CCS division played as a round robin, not a bracket (2026-11-29: boys basketball's Open Division, 'Open
+ * Division - Pool Play' on MaxPreps): its pool games, drawn by components/playoffs/round-robin-view.ts as /playoffs
+ * draws the current season's. Every game was played and decided (no level score), and no pair met twice.
+ */
+const publishedRoundRobin = z
+  .object({
+    event: z.literal('ccs'),
+    /** 'Open Division'. */
+    name: z.string().min(1),
+    tournament: z.string(),
+    url: z.string().url(),
+    games: z
+      .array(z.object({ contestId: guid, date: dateKey, home: roundRobinSide, away: roundRobinSide }).strict())
+      .min(1),
+  })
+  .strict()
+  .refine((r) => r.games.every((g) => g.home.score !== g.away.score && g.home.teamId !== g.away.teamId), 'a game is level or a school plays itself')
+  .refine((r) => new Set(r.games.map((g) => [g.home.teamId, g.away.teamId].sort().join())).size === r.games.length, 'a pair meets twice');
+
 /**
  * `published` in the soccer, basketball and volleyball builds' data/<sport>/history-brackets-2025-26.json: the
- * 2025-26 CCS divisions (every one, ours or not) and the CIF State divisions a team of ours played in, read whole
+ * 2025-26 CCS divisions (every one, ours or not) and every CIF State division with a NorCal regional, read whole
  * from MaxPreps' tournament pages once the season was over. Nothing refreshes it.
  */
 export const PublishedBracketsSchema = z.object({
@@ -282,6 +305,8 @@ export const PublishedBracketsSchema = z.object({
   /** Provenance a maintainer needs; not printed. */
   notes: z.array(z.string().min(1)),
   brackets: z.array(publishedBracket).min(1),
+  /** The divisions played as a round robin (basketball's Open Division); absent where there are none. */
+  roundRobins: z.array(publishedRoundRobin).optional(),
 });
 
 /** The other builds' file: no section or tournament the field hockey archive transcribes, and the brackets read whole. */

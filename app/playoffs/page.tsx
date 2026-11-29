@@ -15,6 +15,8 @@ import PlayoffBracket from '../../components/playoffs/PlayoffBracket';
 import PlayoffProjection from '../../components/playoffs/PlayoffProjection';
 import SectionPlayoffs from '../../components/playoffs/SectionPlayoffs';
 import TournamentBracket from '../../components/playoffs/TournamentBracket';
+import RoundRobin from '../../components/playoffs/RoundRobin';
+import { ccsRoundRobins } from '../../components/playoffs/round-robin-view';
 import TournamentBrackets from '../../components/playoffs/TournamentBrackets';
 import { tournamentBracketsView, uncoveredBracketGames } from '../../components/playoffs/tournament-brackets-view';
 import UnbracketedResults from '../../components/playoffs/UnbracketedResults';
@@ -73,9 +75,11 @@ import { SPORT } from '../../lib/sports/current';
  *
  * NorCal (`<div id="norcal" data-region-scope>`), in order:
  *  0. Where MaxPreps publishes the championship whole (`playoffs.brackets`: volleyball), the brackets themselves, one
- *     section per division with every team in it (components/playoffs/TournamentBrackets.tsx): the CIF State
- *     divisions a team of ours plays in (`#cif-division-iii`), then the CCS divisions that hold one
- *     (`#ccs-open-division`, `#ccs-division-1`). They take the place of item 1.
+ *     section per division with every team in it (components/playoffs/TournamentBrackets.tsx): every CIF State
+ *     division's NorCal regional and state final (`#cif-division-iii`), then every CCS division
+ *     (`#ccs-open-division`, `#ccs-division-1`). They take the place of item 1. A division played as a round robin
+ *     (basketball's Open Division: its MaxPreps bracket is 'Open Division - Pool Play') is its pools' tables and
+ *     games instead (components/playoffs/RoundRobin.tsx, `#ccs-open-division-round-robin`), with either layout.
  *  1. The CCS bracket (`#bracket`), one section per division (`#ccs-division-1`, `#ccs-division-2`, the anchors
  *     its games link to: components/playoffs/bracket-link.ts), each drawn by the site's one bracket drawer
  *     (components/playoffs/Bracket.tsx). `seeded` is "the model has a path to draw" — a bracket game in
@@ -135,7 +139,8 @@ export async function generateMetadata(): Promise<Metadata> {
   // The same test the page uses: a path to draw, from the bracket games or the seed file (never the page flag alone).
   const seeded =
     buildBrackets({ ...playoffs, games: uncoveredBracketGames(playoffs) }, getCcsSeeds()).length > 0 ||
-    tournamentBracketsView(playoffs.brackets, getGames(), getToday()).brackets.length > 0;
+    tournamentBracketsView(playoffs.brackets, getGames(), getToday()).brackets.length > 0 ||
+    ccsRoundRobins(playoffs.games, playoffs.bracketUrl).length > 0;
   const shares = field.byLeague.map((l) => `${l.shortName} ${l.auto}`).join(', ');
   // A round some divisions play later (soccer) reads as its first to its last day.
   const semis = ccsRoundDays(keyDates, 'semifinals', shortDate);
@@ -248,11 +253,14 @@ export default function PlayoffsPage() {
   // hockey), none once every division was read whole, and a division's games when its page could not be read.
   const paths = buildBrackets({ ...playoffs, games: uncoveredBracketGames(playoffs) }, getCcsSeeds());
   // A championship MaxPreps publishes whole (volleyball): one bracket per division, every team in it, in place
-  // of the by-round paths, with the CIF State divisions our teams play in ahead of the CCS's.
+  // of the by-round paths, with the CIF State divisions' NorCal regionals ahead of the CCS's divisions.
   const published = tournamentBracketsView(playoffs.brackets, games, today);
   const drawsPublished = published.brackets.length > 0;
-  const seeded = paths.length > 0 || drawsPublished;
-  const pending = seeded ? pendingRounds(playoffs, paths) : [];
+  // A division played as a round robin (basketball's Open Division): its pool games, as tables, not a bracket.
+  const roundRobins = ccsRoundRobins(playoffs.games, bracketUrl);
+  const seeded = paths.length > 0 || drawsPublished || roundRobins.length > 0;
+  // Rounds with no game posted, said of the by-round paths only (a round-robin-only layout has none to miss).
+  const pending = seeded && paths.length > 0 ? pendingRounds(playoffs, paths) : [];
   // Every path's division is proven (the feed's bracket name or the seed file): the footnote can say how CCS
   // numbers them. A division the MaxPreps page has posted that no game or seed has reached yet is named below —
   // only while no unproven path is drawn, since an unproven path may hold that division's games.
@@ -317,17 +325,21 @@ export default function PlayoffsPage() {
           <TournamentBrackets
             view={published}
             readOn={today}
-            leagueWords={listWords(ccsLeagues.map((l) => l.shortName), 'or')}
             extra={
-              paths.length > 0 ? (
+              roundRobins.length > 0 || paths.length > 0 ? (
                 <>
+                  {roundRobins.map((view) => (
+                    <RoundRobin key={view.id} view={view} />
+                  ))}
                   {paths.map((path) => (
                     <section key={path.id} id={path.id} aria-labelledby={`${path.id}-heading`} className="sx-section sx-target min-w-0">
                       <SectionHeader id={`${path.id}-heading`} kicker={path.name === 'CCS bracket' ? 'Other CCS games' : path.name} />
                       <PlayoffBracket path={path} />
                     </section>
                   ))}
-                  <p className="sx-note">MaxPreps’ bracket for these CCS games could not be read whole, so they are grouped by round.</p>
+                  {paths.length > 0 ? (
+                    <p className="sx-note">MaxPreps’ bracket for these CCS games could not be read whole, so they are grouped by round.</p>
+                  ) : null}
                 </>
               ) : null
             }
@@ -349,6 +361,9 @@ export default function PlayoffsPage() {
                 ))}
               </nav>
             ) : null}
+            {roundRobins.map((view) => (
+              <RoundRobin key={view.id} view={view} />
+            ))}
             {paths.map((path, index) => (
               <section
                 key={path.id}
@@ -369,7 +384,7 @@ export default function PlayoffsPage() {
             {postedUnseen.map((name) => (
               <p key={name} className="sx-note">{`CCS has posted CCS ${name}; its games appear here after the next update.`}</p>
             ))}
-            <p className="sx-note">
+            {paths.length > 0 ? <p className="sx-note">
               {/* How CCS numbers the two divisions (config requireCcs().ccsDivisions: each 1-8, the second the committee's
                   9-16) once every path's division is proven; else the honest grouping sentence of 2026-10-06. */}
               {divisionsKnown && overall
@@ -379,7 +394,7 @@ export default function PlayoffsPage() {
                     // basketball's and volleyball's Open Division and Divisions 1-5).
                     'CCS plays this championship in several divisions, each with its own bracket. The games above are every division’s, grouped by round and not by division; the official bracket shows each division’s own.'
                 : `The CCS field is two eight-team divisions, ${listWords(ccsDivisionLabels(playoffs))}. Our data does not say which division a game belongs to, so the games above are grouped by round and, where the bracket splits into independent paths, by path.`}
-            </p>
+            </p> : null}
             <p className="sx-linkrow">
               {officialBracket}
               <Link href="/schedule" prefetch={false} className="sx-action">

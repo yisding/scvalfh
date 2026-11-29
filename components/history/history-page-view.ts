@@ -20,8 +20,10 @@ import {
   getUnavailableHistoryLeagues,
   historyGroupsSentence,
 } from '../../lib/history/history';
+import { roundRobinView } from '../playoffs/round-robin-view';
+import { ccsSchoolIds } from '../playoffs/tournament-brackets-view';
 import { TOC } from '../../lib/league-config/sections';
-import { LEAGUE_IDS, getLeague, getSection, isIndependentLeague } from '../../lib/leagues';
+import { getLeague, getSection, isIndependentLeague } from '../../lib/leagues';
 import type { LeagueId } from '../../lib/types';
 
 export const SEASON = getHistorySeason();
@@ -30,15 +32,28 @@ export const BRACKETS = getHistoryBrackets();
 export const TOURNAMENTS = getHistoryTournaments();
 /**
  * The soccer, basketball and volleyball builds' 2025-26 brackets, read whole from MaxPreps, by event: the CCS's
- * divisions, then the CIF State divisions a team of ours played in. Empty in field hockey (BRACKETS instead).
+ * divisions, then every CIF State division with a NorCal regional. Empty in field hockey (BRACKETS instead).
  */
 const PUBLISHED = getHistoryPublishedBrackets();
 export const PUBLISHED_READ_ON = PUBLISHED?.retrievedOn ?? null;
 export const PUBLISHED_EVENTS = (['ccs', 'cif'] as const)
-  .map((event) => ({ event, brackets: (PUBLISHED?.brackets ?? []).filter((b) => b.event === event) }))
-  .filter((e) => e.brackets.length > 0);
-/** 'SCVAL, BVAL, WCAL or WBAL': the leagues whose teams the published brackets draw. */
-export const LEAGUE_WORDS = listWords(LEAGUE_IDS.map((id) => getLeague(id).shortName), 'or');
+  .map((event) => ({
+    event,
+    brackets: (PUBLISHED?.brackets ?? []).filter((b) => b.event === event),
+    // A division played as a round robin (basketball's Open Division), drawn in its event's block before the brackets.
+    roundRobins: (PUBLISHED?.roundRobins ?? []).filter((r) => r.event === event).flatMap((r) => {
+      const view = roundRobinView({
+        event: r.event,
+        name: r.name,
+        url: r.url,
+        games: r.games.map((g) => ({ ...g, winner: g.home.score > g.away.score ? ('home' as const) : ('away' as const), href: null })),
+      });
+      return view ? [view] : [];
+    }),
+  }))
+  .filter((e) => e.brackets.length > 0 || e.roundRobins.length > 0);
+/** Every school of last season's CCS brackets: how the CIF block tells the NorCal regional from the SoCal one. */
+export const PUBLISHED_NORCAL_SCHOOLS: readonly string[] = [...ccsSchoolIds(PUBLISHED?.brackets)];
 /**
  * "the CCS and San Diego Section playoff brackets and the Tournament of Champions": the brackets the page
  * shows, the sections' and the tournaments' (field hockey), or the CCS's and the CIF State's read whole (the other
@@ -48,7 +63,7 @@ export const BRACKET_WORDS: string | null =
   [
     ...(BRACKETS.length > 0 ? [`the ${listWords(BRACKETS.map((b) => getSection(b.id).briefLabel))} playoff brackets`] : []),
     ...TOURNAMENTS.map(() => `the ${TOC.name}`),
-    ...PUBLISHED_EVENTS.map((e) => (e.event === 'ccs' ? 'the CCS playoff brackets' : 'the CIF State brackets our teams played in')),
+    ...PUBLISHED_EVENTS.map((e) => (e.event === 'ccs' ? 'the CCS playoff brackets' : 'the CIF State NorCal brackets')),
   ].join(' and ') || null;
 export const AVAILABLE = getAvailableHistoryLeagues();
 const UNAVAILABLE = getUnavailableHistoryLeagues();
