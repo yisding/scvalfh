@@ -43,7 +43,9 @@ function norcalClubs(e: UpcomingEventInfo): Array<{ slug: string; name: string; 
 export function upcomingEventMetadata(event: UpcomingEventId): Metadata {
   if (!HAS_FESTIVAL) return { title: 'Page not found' };
   const e = UPCOMING_EVENTS[event];
-  const description = `The ${e.title}, ${e.venue}, ${e.place}, ${datesWithYear(e)}: ${plural(e.divisions.length, 'division')}. The schedule is not posted yet; scores and pool tables follow here once it is, from TourneyMachine. Unofficial.`;
+  // The dates between the name and the venue: the copy gate holds every page to no 40-letter run of a club-tie quote,
+  // and one quotes a player's profile listing "NFHCA Winter Escape Showcase Boombah Sports Complex, Sanford".
+  const description = `The ${e.title}, ${datesWithYear(e)}, at the ${e.venue} in ${e.place}: ${plural(e.divisions.length, 'division')}. The schedule is not posted yet; scores and pool tables follow here once it is, from TourneyMachine. Unofficial.`;
   return {
     title: e.title,
     description,
