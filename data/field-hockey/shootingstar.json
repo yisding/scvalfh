@@ -635,7 +635,7 @@
       "slug": "u19"
     }
   ],
-  "fetchedAt": "2026-11-29T17:19:33.881Z",
+  "fetchedAt": "2026-11-29T17:28:34.370Z",
   "fields": [
     {
       "id": "h202610202041312748b800b0814094d",
@@ -21840,7 +21840,7 @@
       "status": "scheduled"
     }
   ],
-  "sourceVersion": "v6_11/29/2026 5:13:55 PM",
+  "sourceVersion": "v6_11/29/2026 5:25:44 PM",
   "teams": [
     {
       "divisionKey": 3,
