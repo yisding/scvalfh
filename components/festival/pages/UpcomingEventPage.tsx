@@ -1,0 +1,172 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+
+import { eventDates } from '../hub-view';
+import PageHeader from '../../layout/PageHeader';
+import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
+import ExternalLink from '../../ui/ExternalLink';
+import SectionHeader from '../../ui/SectionHeader';
+import { plural } from '../../words/plural';
+import { UPCOMING_EVENTS, type UpcomingEventId, type UpcomingEventInfo } from '../../../lib/festival/upcoming-events';
+import { getClubEvents } from '../../../lib/players/club-events';
+import { getClub } from '../../../lib/players/clubs';
+import { HAS_FESTIVAL } from '../../../lib/sports/current';
+
+/**
+ * The page of a tournament whose schedule is not out yet (DESIGN §38): /winterescape and /sunshine, rendered by
+ * their thin route files with their event. One page, not the family of six: there are no teams, pools or games to
+ * show until TourneyMachine has them. It says so first, then what the organizer has posted (dates, place,
+ * divisions, the format, game hours), the Northern California clubs entered where data/field-hockey/club-events.json
+ * names any, where the schedule will appear, and the sources, each quoted.
+ *
+ * Heading outline: h1 → h2 Schedule → h2 Divisions → h2 Format → h2 Game hours (when posted) → h2 Northern
+ * California clubs (when any) → h2 About this page. Field hockey's alone: another sport's build renders a 404.
+ * Takes the root OG card.
+ */
+
+/** '2027-01-15'…'2027-01-17' → 'Jan 15–17, 2027' (one year: both events are in January). */
+function datesWithYear(e: UpcomingEventInfo): string {
+  return `${eventDates(e.startDate, e.endDate)}, ${e.startDate.slice(0, 4)}`;
+}
+
+/** The Northern California clubs data/field-hockey/club-events.json says enter the event, A–Z, with their pages. */
+function norcalClubs(e: UpcomingEventInfo): Array<{ slug: string; name: string; href: string }> {
+  if (e.clubEventId === null) return [];
+  const entry = getClubEvents().find((c) => c.id === e.clubEventId);
+  if (!entry) return [];
+  return entry.clubs
+    .map((slug) => ({ slug, name: getClub(slug)?.name ?? slug, href: `/clubs/${slug}` }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function upcomingEventMetadata(event: UpcomingEventId): Metadata {
+  if (!HAS_FESTIVAL) return { title: 'Page not found' };
+  const e = UPCOMING_EVENTS[event];
+  const description = `The ${e.title}, ${e.venue}, ${e.place}, ${datesWithYear(e)}: ${plural(e.divisions.length, 'division')}. The schedule is not posted yet; scores and pool tables follow here once it is, from TourneyMachine. Unofficial.`;
+  return {
+    title: e.title,
+    description,
+    alternates: { canonical: e.base },
+    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title: e.title, description, url: e.base },
+  };
+}
+
+export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
+  if (!HAS_FESTIVAL) notFound();
+  const e = UPCOMING_EVENTS[event];
+  const clubs = norcalClubs(e);
+
+  return (
+    <div className="pb-section-lg">
+      <PageHeader
+        title={e.title}
+        meta={
+          <>
+            <span>{e.place}</span>
+            <span>{datesWithYear(e)}</span>
+          </>
+        }
+      />
+      <p className="mt-3 mb-0 text-body font-semibold text-ink" data-upcoming-status="">
+        Schedule not posted yet.
+      </p>
+
+      <section aria-labelledby="schedule" className="sx-section">
+        <SectionHeader id="schedule" kicker="Schedule" />
+        <div className="flex max-w-prose flex-col gap-3 text-body text-ink-2">
+          <p className="m-0">
+            {e.scheduleNote} Once it is, this page will carry the schedule, pool tables and scores, with Follow for your
+            teams, as it does for the <Link href="/festival" prefetch={false} className="sx-action">National Hockey Festival</Link>{' '}
+            and <Link href="/shootingstar" prefetch={false} className="sx-action">Shooting Star Thanksgiving</Link>.
+          </p>
+          <p className="m-0">
+            Played at the {e.venue}, {e.place}. Run by {e.organizer}; the event is on{' '}
+            <ExternalLink href={e.infoUrl}>{e.infoLabel}</ExternalLink>.
+          </p>
+          {e.lastEdition ? (
+            <p className="m-0">
+              Last year’s games: <ExternalLink href={e.lastEdition.url}>{e.lastEdition.label}</ExternalLink>, on
+              TourneyMachine.
+            </p>
+          ) : null}
+        </div>
+      </section>
+
+      <section aria-labelledby="divisions" className="sx-section">
+        <SectionHeader id="divisions" kicker="Divisions" meta={plural(e.divisions.length, 'division')} />
+        <ul className="m-0 list-none p-0">
+          {e.divisions.map((d) => (
+            <li key={d} className="border-t border-hairline py-2 text-body text-ink first:border-t-0">
+              {d}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="format" className="sx-section">
+        <SectionHeader id="format" kicker="Format" />
+        <ul className="m-0 flex max-w-prose list-disc flex-col gap-1 pl-5 text-body text-ink-2">
+          {e.format.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+      </section>
+
+      {e.hours.length > 0 ? (
+        <section aria-labelledby="hours" className="sx-section">
+          <SectionHeader id="hours" kicker="Game hours" meta="Eastern" />
+          <ul className="m-0 list-none p-0">
+            {e.hours.map((h) => (
+              <li key={h.day} className="flex flex-wrap gap-x-3 border-t border-hairline py-2 text-body first:border-t-0">
+                <span className="font-semibold text-ink">{h.day}</span>
+                <span className="text-ink-2">{h.hours}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {clubs.length > 0 ? (
+        <section aria-labelledby="norcal" className="sx-section">
+          <SectionHeader
+            id="norcal"
+            kicker="Northern California clubs"
+            meta={plural(clubs.length, 'club')}
+            action={{ href: '/club-calendar', label: 'Club calendar' }}
+          />
+          <p className="mt-0 max-w-prose text-cell text-ink-2">Clubs whose own pages say they are entered.</p>
+          <ul className="m-0 flex list-none flex-wrap gap-x-5 p-0">
+            {clubs.map((c) => (
+              <li key={c.slug}>
+                <Link href={c.href} prefetch={false} className="sx-action">
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <section aria-labelledby="about" className="sx-section">
+        <SectionHeader id="about" kicker="About this page" meta={`Checked ${eventDates(e.checkedOn, e.checkedOn)}, ${e.checkedOn.slice(0, 4)}`} />
+        <div className="flex max-w-prose flex-col gap-3 text-body text-ink-2">
+          <p className="m-0">
+            The event’s facts above are the organizers’ own, from these pages{clubs.length > 0 ? '; the clubs are from the club calendar, which cites each club’s page' : ''}:
+          </p>
+          <ul className="m-0 flex list-none flex-col gap-3 p-0">
+            {e.sources.map((s) => (
+              <li key={`${s.url} ${s.quote}`}>
+                <ExternalLink href={s.url}>{s.what}</ExternalLink>
+                <blockquote className="m-0 mt-1 border-l-2 border-hairline pl-3 text-cell">“{s.quote}”</blockquote>
+              </li>
+            ))}
+          </ul>
+          <p className="mb-0">
+            See something out of date? <ExternalLink href={DATA_CORRECTIONS_URL}>Report it</ExternalLink>.
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}

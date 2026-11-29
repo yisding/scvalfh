@@ -572,6 +572,11 @@ describe('the volleyball recruiting research (data/volleyball/{clubs,commits,ros
     );
   });
 
+  it('has no Winter Escape or Sunshine Showcase page either (DESIGN §38)', () => {
+    expect(m.expectations.FIXED_PAGES.filter((p) => p === 'winterescape' || p === 'sunshine')).toEqual([]);
+    expect(m.expectations.SKIPPED_ROUTES).toEqual(expect.arrayContaining(['/winterescape', '/sunshine']));
+  });
+
   it('loads the clubs through the validating loader: every tie joins a varsity row of a club in the file', () => {
     const file = m.clubs.getClubsFile();
     expect(file.season).toBe('26-27');
