@@ -1,5 +1,7 @@
 /**
- * data/<sport>/hudl-teams.json (lib/streams/hudl-teams.ts): the committed files load and keep every invariant, the team
+ * data/<sport>/hudl-teams.json (lib/streams/hudl-teams.ts): the committed files load and keep every invariant, each in its
+ * own build (SCVAL_SPORT stubbed, modules reset, as tests/volleyball.test.ts does) and each covering every team of that
+ * build's registry, the team
  * page's Elsewhere row links a team's Hudl page where the file has one, and a bad file — built in memory from the real
  * one, never written to disk — is refused at load with a message naming the list, the slug and what is wrong.
  */
@@ -9,7 +11,7 @@ import path from 'node:path';
 
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { TeamElsewhere } from '../components/teams/TeamElsewhere';
 import {
@@ -61,6 +63,29 @@ describe('data/field-hockey/hudl-teams.json', () => {
       expect(HudlTeamsFileSchema.safeParse(f).success, sport).toBe(true);
     }
   });
+});
+
+describe('every build’s file, loaded in its own build', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  // The loader checks only the records a file has, so a team added to a registry later loads unsearched (its page has
+  // no Hudl link) rather than failing the build; the committed files, though, were researched for every team.
+  it.each(['field-hockey', 'soccer', 'basketball', 'volleyball', 'val-soccer'])(
+    '%s: keeps every invariant against that registry and lists each of its teams once, linked or unmatched',
+    async (sport) => {
+      vi.stubEnv('SCVAL_SPORT', sport);
+      vi.resetModules();
+      const { TEAMS } = await import('../lib/teams');
+      const hudl = await import('../lib/streams/hudl-teams');
+      const file = hudl.getHudlTeamsFile();
+      const listed = [...file.teams, ...file.unmatched].map((t) => t.slug).sort();
+      expect(listed).toEqual(TEAMS.map((t) => t.slug).sort());
+      for (const t of file.teams) expect(hudl.getTeamHudl(t.slug)?.url, t.slug).toBe(t.url);
+    },
+  );
 });
 
 describe('the team page’s Elsewhere row', () => {
