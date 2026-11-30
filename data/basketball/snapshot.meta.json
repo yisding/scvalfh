@@ -1,33 +1,33 @@
 {
   "cifssCrossCheck": {
-    "agreements": 9,
+    "agreements": 10,
     "cifssOnlyScored": 0,
-    "compared": 9,
+    "compared": 10,
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0",
-  "contentHash": "82dc6e4c380572a16de0da8700ce8ebce7f64ac03232f0c4cfd272ec0aeaff93",
+  "contentHash": "1a9cbbdc7f83414258032ff8aff9de49acbfcc46d396c347610a0c8c47ab16b8",
   "counts": {
     "byLeague": {
       "bval": {
         "backfilled": 0,
-        "finals": 21,
-        "games": 297,
+        "finals": 22,
+        "games": 300,
         "leagueGames": 131,
         "teams": 26
       },
       "pal": {
         "backfilled": 0,
-        "finals": 8,
+        "finals": 10,
         "games": 225,
         "leagueGames": 110,
         "teams": 16
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 14,
-        "games": 280,
+        "finals": 15,
+        "games": 281,
         "leagueGames": 136,
         "teams": 31
       },
@@ -47,41 +47,41 @@
       },
       "scval": {
         "backfilled": 0,
-        "finals": 9,
+        "finals": 11,
         "games": 197,
         "leagueGames": 96,
         "teams": 15
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 3,
+        "finals": 4,
         "games": 119,
         "leagueGames": 40,
         "teams": 8
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 6,
-        "games": 108,
+        "finals": 7,
+        "games": 109,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 50,
-    "games": 1317,
+    "finals": 54,
+    "games": 1321,
     "leagueGames": 697,
-    "mismatches": 3,
-    "pending": 15,
+    "mismatches": 2,
+    "pending": 12,
     "teams": 133
   },
   "crossCheck": {
-    "agreements": 20,
+    "agreements": 25,
     "backfilled": 0,
-    "compared": 109,
+    "compared": 129,
     "conflicts": 0,
-    "sbliveOnlyScored": 4
+    "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-11-29T15:13:09.079Z",
+  "fetchedAt": "2026-11-30T06:33:33.935Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -161,7 +161,7 @@
   "requests": {
     "maxpreps": 172,
     "official": 6,
-    "sblive": 45
+    "sblive": 46
   },
   "sources": [
     {
@@ -341,7 +341,7 @@
     },
     {
       "label": "pioneer schedule",
-      "rowCount": 28,
+      "rowCount": 29,
       "status": "ok"
     },
     {
@@ -396,7 +396,7 @@
     },
     {
       "label": "lincoln schedule",
-      "rowCount": 26,
+      "rowCount": 27,
       "status": "ok"
     },
     {
@@ -411,7 +411,7 @@
     },
     {
       "label": "piedmont-hills schedule",
-      "rowCount": 26,
+      "rowCount": 27,
       "status": "ok"
     },
     {
@@ -421,7 +421,7 @@
     },
     {
       "label": "andrew-hill schedule",
-      "rowCount": 18,
+      "rowCount": 19,
       "status": "ok"
     },
     {
@@ -511,7 +511,7 @@
     },
     {
       "label": "riordan schedule",
-      "rowCount": 27,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -686,7 +686,7 @@
     },
     {
       "label": "terra-nova schedule",
-      "rowCount": 27,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -876,7 +876,7 @@
     },
     {
       "label": "pajaro-valley schedule",
-      "rowCount": 7,
+      "rowCount": 8,
       "status": "ok"
     },
     {
@@ -1305,6 +1305,11 @@
       "status": "ok"
     },
     {
+      "label": "sblive piedmont-hills games",
+      "rowCount": 25,
+      "status": "ok"
+    },
+    {
       "label": "sblive prospect games",
       "rowCount": 15,
       "status": "ok"
@@ -1331,12 +1336,12 @@
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1080,
+      "rowCount": 1084,
       "status": "ok"
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 208,
+      "rowCount": 209,
       "status": "ok"
     },
     {
