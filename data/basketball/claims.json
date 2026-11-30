@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-30T06:33:33.935Z",
+  "fetchedAt": "2026-11-30T15:15:16.349Z",
   "fixtures": [
     {
       "claims": {
@@ -2417,7 +2417,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-30T04:33:06",
+              "maxprepsModifiedOn": "2026-11-30T08:02:12",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -3377,7 +3377,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-29T05:00:40",
+              "maxprepsModifiedOn": "2026-11-30T09:22:22",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -5489,7 +5489,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-30T04:02:35",
+              "maxprepsModifiedOn": "2026-11-30T10:28:36",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -9193,7 +9193,7 @@
             "site": "home",
             "status": "scheduled",
             "urls": {
-              "goFan": null,
+              "goFan": "https://gofan.co/event/7112215?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/armijo-fairfield-vs-gonzales/12-3-2026/?c=b06b092c-a372-4c1b-8c0c-ad1d89139dad",
               "nfhsStream": null
             },
@@ -26872,7 +26872,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-02T18:47:21",
+              "maxprepsModifiedOn": "2026-11-30T08:32:13",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -26885,7 +26885,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/palma-high-school-salinas-ca/gam424b779916?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "Palma HS"
             }
           },
           "ref": "0e588f98-ea53-4ba7-9123-c3f7858246dd"
@@ -77598,6 +77598,62 @@
     },
     {
       "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Jose",
+              "name": "Branham",
+              "result": null,
+              "score": null,
+              "slug": "branham",
+              "teamId": "c81780c9-d396-45a1-a7f9-0aae05905a97"
+            },
+            "contestId": "a85d2cad-9128-4a73-b06a-01abd7108d13",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-03",
+            "dateLocal": "2027-02-03T19:00:00",
+            "dateUtc": "2027-02-04T03:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Jose",
+              "name": "Silver Creek",
+              "result": null,
+              "score": null,
+              "slug": "silver-creek",
+              "teamId": "30d65e43-1478-45b5-90de-fd69689344f8"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "santa-teresa",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-30T00:31:26",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/branham-san-jose-vs-silver-creek-san-jose/2-3-2027/?c=a85d2cad-9128-4a73-b06a-01abd7108d13",
+              "nfhsStream": "https://www.nfhsnetwork.com/events/silver-creek-high-school-san-jose-ca/gam8e2cdf59c4?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+            },
+            "venue": {
+              "text": "Silver Creek High School"
+            }
+          },
+          "ref": "a85d2cad-9128-4a73-b06a-01abd7108d13"
+        },
         "official": {
           "fixture": {
             "awayName": "Branham",
@@ -77615,10 +77671,29 @@
             "source": "bval-docx",
             "time": "19:00"
           },
+          "lastMatch": {
+            "contestId": "a85d2cad-9128-4a73-b06a-01abd7108d13",
+            "stamp": {
+              "division": "santa-teresa",
+              "fixtureId": "santa-teresa:2027-02-03:branham@silver-creek",
+              "jv": {
+                "dateKey": "2027-02-03",
+                "time": "17:30"
+              },
+              "pass": "same-date",
+              "scheduledDate": "2027-02-03",
+              "source": "bval-docx"
+            }
+          },
           "ref": "santa-teresa:2027-02-03:branham@silver-creek"
         }
       },
-      "id": "2027-02-03-branham-at-silver-creek"
+      "id": "2027-02-03-branham-at-silver-creek~2",
+      "published": [
+        {
+          "contestId": "a85d2cad-9128-4a73-b06a-01abd7108d13"
+        }
+      ]
     },
     {
       "claims": {
@@ -90722,7 +90797,7 @@
             "site": "home",
             "status": "scheduled",
             "urls": {
-              "goFan": "https://gofan.co/event/7105947?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
+              "goFan": "https://gofan.co/event/7105961?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/half-moon-bay-vs-hillsdale-fighting-knights-san-mateo/2-12-2027/?c=f9806118-254f-4231-af48-5da8adaa05c7",
               "nfhsStream": null
             },

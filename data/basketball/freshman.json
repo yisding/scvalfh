@@ -2,12 +2,12 @@
   "counts": {
     "errors": 0,
     "finals": 20,
-    "games": 477,
+    "games": 479,
     "sbliveRows": 0,
     "teams": 133,
     "teamsWithGames": 75
   },
-  "fetchedAt": "2026-11-30T06:45:05.519Z",
+  "fetchedAt": "2026-11-30T15:26:51.064Z",
   "games": [
     {
       "away": {
@@ -46,7 +46,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-11T09:55:13",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -100,7 +100,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-11T09:54:31",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -154,7 +154,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T14:34:59",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -208,7 +208,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T12:48:00",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -262,7 +262,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T14:59:24",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -316,7 +316,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T07:26:53",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -370,7 +370,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-23T05:40:47",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -424,7 +424,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T13:14:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -478,7 +478,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-23T16:19:31",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -532,7 +532,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T12:08:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -586,7 +586,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-22T11:54:40",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -640,7 +640,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T03:30:18",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -694,7 +694,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T12:12:46",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -748,7 +748,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T13:30:50",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -802,7 +802,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T02:25:42",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -856,7 +856,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T02:41:06",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -910,7 +910,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T02:25:42",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -964,7 +964,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T15:49:36",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1018,7 +1018,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T14:28:46",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1072,7 +1072,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T11:44:50",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1126,7 +1126,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-26T11:39:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1180,7 +1180,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-26T02:33:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1234,7 +1234,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T06:00:13",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1288,7 +1288,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-26T02:33:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1342,7 +1342,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T02:30:50",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1396,7 +1396,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T07:47:15",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1450,7 +1450,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T16:34:12",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1504,7 +1504,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T12:58:28",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1558,7 +1558,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T16:34:12",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1612,7 +1612,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T21:24:11",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1666,7 +1666,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-23T08:18:40",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1720,7 +1720,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T16:34:12",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1774,7 +1774,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-23T08:18:34",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1828,7 +1828,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T16:34:12",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1882,7 +1882,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T16:34:12",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1936,7 +1936,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T16:23:13",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -1990,7 +1990,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T16:34:12",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2044,7 +2044,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T00:46:27",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2098,7 +2098,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-27T17:28:49",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2152,7 +2152,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T13:27:46",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2206,8 +2206,8 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
-        "maxprepsModifiedOn": "2026-11-26T05:25:50",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
+        "maxprepsModifiedOn": "2026-11-30T13:31:18",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
       },
@@ -2260,7 +2260,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-14T23:15:32",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2314,7 +2314,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-01T19:38:18",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2368,7 +2368,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T19:38:39",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2422,7 +2422,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T18:56:53",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2476,7 +2476,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T10:56:50",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2530,7 +2530,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-12T05:03:26",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2584,7 +2584,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T11:12:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2638,7 +2638,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-26T01:02:48",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2692,7 +2692,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T16:49:01",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2746,7 +2746,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T16:48:57",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2800,8 +2800,8 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
-        "maxprepsModifiedOn": "2026-11-25T12:54:33",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
+        "maxprepsModifiedOn": "2026-11-30T12:51:46",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
       },
@@ -2854,7 +2854,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-30T02:08:15",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2908,7 +2908,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T16:48:49",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -2962,7 +2962,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T16:49:21",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3016,7 +3016,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T11:54:22",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3070,7 +3070,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-21T02:08:19",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3124,7 +3124,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-19T23:00:14",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3178,7 +3178,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T12:46:59",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3232,7 +3232,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T13:43:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3286,7 +3286,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-16T21:07:14",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3340,7 +3340,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-21T12:32:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3394,7 +3394,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T15:29:44",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3448,7 +3448,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T22:48:58",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3502,7 +3502,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-08T03:35:33",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3556,7 +3556,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-23T12:31:07",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3610,7 +3610,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T09:03:26",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3664,7 +3664,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T07:15:03",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3718,7 +3718,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T12:13:25",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3772,7 +3772,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T14:09:18",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3787,6 +3787,60 @@
       },
       "venue": {
         "text": "Sacred Heart Prep"
+      }
+    },
+    {
+      "away": {
+        "city": "San Mateo",
+        "name": "San Mateo",
+        "result": null,
+        "score": null,
+        "slug": "san-mateo",
+        "teamId": "55853f70-2545-4bfe-a107-4142093e929a"
+      },
+      "contestId": "7816f22f-bccb-4583-8e0d-1cb70169d709",
+      "contestTypes": {
+        "away": 1,
+        "home": 1
+      },
+      "countsFor": null,
+      "dateKey": "2026-12-03",
+      "dateLocal": "2026-12-03T16:00:00",
+      "dateUtc": "2026-12-04T00:00:00Z",
+      "decider": null,
+      "forfeitBy": null,
+      "home": {
+        "city": "Belmont",
+        "name": "Carlmont",
+        "result": null,
+        "score": null,
+        "slug": "carlmont",
+        "teamId": "74939af2-b0e3-417e-8e46-2222fbb6d0eb"
+      },
+      "isDateTba": false,
+      "isForfeit": false,
+      "isLeague": false,
+      "isOt": false,
+      "isTimeTba": false,
+      "leagueDivision": null,
+      "otPeriods": 0,
+      "postseason": null,
+      "provenance": {
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
+        "maxprepsModifiedOn": "2026-11-30T03:35:30",
+        "schedule": "maxpreps-api",
+        "scores": "maxpreps-api"
+      },
+      "shootout": null,
+      "site": "home",
+      "status": "scheduled",
+      "urls": {
+        "goFan": null,
+        "maxpreps": "https://www.maxpreps.com/ca/basketball/game/carlmont-belmont-vs-san-mateo/freshman/12-3-2026/?c=7816f22f-bccb-4583-8e0d-1cb70169d709",
+        "nfhsStream": "https://www.nfhsnetwork.com/events/carlmont-high-school-belmont-ca/gam131abdba51?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+      },
+      "venue": {
+        "text": "Carlmont High School"
       }
     },
     {
@@ -3826,7 +3880,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T21:49:17",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3880,7 +3934,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-17T12:45:52",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3934,7 +3988,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-02T16:18:58",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -3988,7 +4042,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T04:02:54",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4042,7 +4096,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-30T06:05:26",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4096,7 +4150,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-23T04:51:00",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4150,7 +4204,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-21T12:03:02",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4204,7 +4258,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-28T13:01:09",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4258,7 +4312,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T13:31:44",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4312,7 +4366,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T06:09:33",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4366,7 +4420,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-21T17:05:31",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4420,7 +4474,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T17:32:20",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4474,7 +4528,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-22T13:47:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4528,7 +4582,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-23T21:33:21",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4582,7 +4636,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T17:32:21",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4636,7 +4690,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T11:45:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4690,7 +4744,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-16T21:07:33",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4744,7 +4798,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T20:47:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4798,7 +4852,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T17:32:22",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4852,7 +4906,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-19T23:01:09",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4906,7 +4960,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-03T12:09:52",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4960,7 +5014,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T13:32:18",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5014,7 +5068,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T09:58:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5068,7 +5122,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-28T13:01:45",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5122,7 +5176,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T07:35:59",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5176,7 +5230,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T05:17:26",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5230,7 +5284,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-15T01:39:36",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5284,7 +5338,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T15:31:38",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5338,7 +5392,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T12:49:01",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5392,7 +5446,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T01:20:30",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5446,7 +5500,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T19:51:27",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5500,7 +5554,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T12:14:15",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5554,7 +5608,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-30T05:50:58",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5608,7 +5662,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T14:38:20",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5662,7 +5716,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T06:20:25",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5716,7 +5770,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-27T17:29:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5770,7 +5824,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:58:25",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5824,7 +5878,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T11:58:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5878,7 +5932,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T08:30:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5932,7 +5986,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-08T01:43:20",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -5986,7 +6040,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T11:18:40",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6040,7 +6094,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-29T00:36:24",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6094,7 +6148,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T05:02:21",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6148,7 +6202,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-14T23:16:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6202,7 +6256,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T11:58:28",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6256,7 +6310,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-27T14:19:24",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6310,7 +6364,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T23:28:53",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6364,7 +6418,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-16T21:08:52",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6418,7 +6472,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:40:11",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6472,7 +6526,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T14:52:11",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6526,7 +6580,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-10T20:53:07",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6580,7 +6634,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T14:06:13",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6634,7 +6688,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T13:11:09",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6688,7 +6742,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T11:19:11",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6742,7 +6796,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T01:31:32",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6796,7 +6850,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T13:33:04",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6850,7 +6904,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T12:51:19",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6904,7 +6958,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T08:34:43",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -6958,7 +7012,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T01:35:46",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7012,7 +7066,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T23:30:13",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7066,7 +7120,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-22T10:35:21",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7120,7 +7174,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-23T11:17:26",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7174,7 +7228,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T05:29:14",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7228,7 +7282,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T13:33:17",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7282,7 +7336,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T05:02:53",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7336,7 +7390,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-26T13:17:52",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7390,7 +7444,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T09:40:21",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7444,7 +7498,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-22T08:18:31",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7498,7 +7552,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-11T20:39:48",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7513,6 +7567,60 @@
       },
       "venue": {
         "text": null
+      }
+    },
+    {
+      "away": {
+        "city": "Pacifica",
+        "name": "Terra Nova",
+        "result": null,
+        "score": null,
+        "slug": "terra-nova",
+        "teamId": "1a9eb7d4-e018-4d80-9059-2c5b6e13ec34"
+      },
+      "contestId": "8eb215e3-268b-445f-b9e4-bad6ea0ba1b8",
+      "contestTypes": {
+        "away": 0,
+        "home": 0
+      },
+      "countsFor": null,
+      "dateKey": "2026-12-17",
+      "dateLocal": "2026-12-17T16:30:00",
+      "dateUtc": "2026-12-18T00:30:00Z",
+      "decider": null,
+      "forfeitBy": null,
+      "home": {
+        "city": "Belmont",
+        "name": "Carlmont",
+        "result": null,
+        "score": null,
+        "slug": "carlmont",
+        "teamId": "74939af2-b0e3-417e-8e46-2222fbb6d0eb"
+      },
+      "isDateTba": false,
+      "isForfeit": false,
+      "isLeague": true,
+      "isOt": false,
+      "isTimeTba": false,
+      "leagueDivision": null,
+      "otPeriods": 0,
+      "postseason": null,
+      "provenance": {
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
+        "maxprepsModifiedOn": "2026-11-30T05:54:09",
+        "schedule": "maxpreps-api",
+        "scores": "maxpreps-api"
+      },
+      "shootout": null,
+      "site": "home",
+      "status": "scheduled",
+      "urls": {
+        "goFan": null,
+        "maxpreps": "https://www.maxpreps.com/ca/basketball/game/carlmont-belmont-vs-terra-nova-pacifica/freshman/12-17-2026/?c=8eb215e3-268b-445f-b9e4-bad6ea0ba1b8",
+        "nfhsStream": "https://www.nfhsnetwork.com/events/carlmont-high-school-belmont-ca/gam5e309cf8d9?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
+      },
+      "venue": {
+        "text": "Carlmont High School"
       }
     },
     {
@@ -7552,7 +7660,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-21T18:27:16",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7606,7 +7714,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T23:30:48",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7660,7 +7768,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T11:14:17",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7714,7 +7822,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-29T23:35:13",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7768,7 +7876,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-19T23:04:42",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7822,7 +7930,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T07:32:05",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7876,8 +7984,8 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
-        "maxprepsModifiedOn": "2026-08-02T14:50:34",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
+        "maxprepsModifiedOn": "2026-11-30T12:15:44",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
       },
@@ -7890,7 +7998,7 @@
         "nfhsStream": "https://www.nfhsnetwork.com/events/palma-high-school-salinas-ca/gambf0d158a58?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
       },
       "venue": {
-        "text": null
+        "text": "Palma HS"
       }
     },
     {
@@ -7930,7 +8038,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-30T03:43:49",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7984,7 +8092,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-01T12:30:38",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8038,7 +8146,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-10T22:13:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8092,7 +8200,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T13:33:35",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8146,7 +8254,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T07:05:30",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8200,7 +8308,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-21T17:12:09",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8254,7 +8362,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T14:28:53",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8308,7 +8416,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T23:31:14",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8362,7 +8470,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T12:16:34",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8416,7 +8524,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T13:47:53",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8470,7 +8578,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-19T23:05:21",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8524,7 +8632,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-10T16:32:33",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8578,7 +8686,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T14:54:53",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8632,7 +8740,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T12:38:20",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8686,7 +8794,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-27T11:49:03",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8740,7 +8848,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-17T13:50:31",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8794,7 +8902,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-14T13:51:15",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8848,7 +8956,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-02T21:51:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8902,7 +9010,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T01:20:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -8956,7 +9064,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-23T00:29:42",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9010,7 +9118,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T23:02:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9064,7 +9172,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-23T00:44:16",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9118,7 +9226,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T16:33:26",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9172,7 +9280,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T08:35:30",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9226,7 +9334,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T13:35:21",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9280,7 +9388,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T20:13:20",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9334,7 +9442,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-17T23:06:18",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9388,7 +9496,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-15T01:39:58",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9442,7 +9550,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-23T00:29:58",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9496,7 +9604,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-23T00:44:28",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9550,7 +9658,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T13:06:40",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9604,7 +9712,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-21T08:36:38",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9658,7 +9766,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-22T12:32:57",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9712,7 +9820,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-28T13:03:33",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9766,7 +9874,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-14T13:51:28",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9820,7 +9928,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-22T19:53:32",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9874,7 +9982,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-28T20:37:44",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9928,7 +10036,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-17T08:25:12",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9982,7 +10090,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T01:20:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10036,7 +10144,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-11T05:08:34",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10090,7 +10198,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T01:20:42",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10144,7 +10252,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-23T04:01:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10198,7 +10306,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T15:27:09",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10252,7 +10360,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-20T06:09:44",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10306,7 +10414,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T10:59:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10360,7 +10468,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T14:57:33",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10414,7 +10522,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T05:06:33",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10468,7 +10576,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-22T08:18:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10521,7 +10629,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T11:16:43",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10575,7 +10683,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-12T05:03:27",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10629,7 +10737,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-02T17:06:26",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10683,7 +10791,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T13:34:01",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10737,7 +10845,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T08:37:17",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10790,7 +10898,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T11:17:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10844,7 +10952,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-05T18:05:57",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10898,7 +11006,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T13:34:22",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -10952,7 +11060,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-16T21:10:20",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11006,7 +11114,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T13:56:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11060,7 +11168,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-02T14:52:38",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11114,7 +11222,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-05T18:06:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11168,7 +11276,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:43:55",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11221,7 +11329,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T11:17:54",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11275,7 +11383,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-16T21:10:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11329,7 +11437,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-26T11:54:25",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11383,7 +11491,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-26T13:06:52",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11437,7 +11545,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T13:34:43",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11491,7 +11599,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-12T01:00:38",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11545,7 +11653,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-16T21:11:02",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11599,7 +11707,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-22T00:14:44",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11653,7 +11761,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-16T10:59:59",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11707,7 +11815,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-23T04:39:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11761,7 +11869,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-02T21:45:23",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11815,7 +11923,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-17T13:51:00",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11869,7 +11977,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-21T13:42:13",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11923,7 +12031,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T22:10:13",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11977,7 +12085,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T04:17:16",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12031,7 +12139,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T15:38:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12085,7 +12193,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T12:08:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12139,7 +12247,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T11:44:13",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12193,7 +12301,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-12T22:20:18",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12247,7 +12355,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T12:16:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12301,7 +12409,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T04:10:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12355,7 +12463,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T14:40:53",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12409,7 +12517,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T22:00:58",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12463,7 +12571,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T11:58:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12517,7 +12625,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T12:35:57",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12571,7 +12679,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T12:28:43",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12625,7 +12733,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T12:30:18",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12679,7 +12787,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T11:56:47",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12733,7 +12841,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-07-17T01:00:21",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12787,7 +12895,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:44:58",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12841,7 +12949,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T09:06:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12895,7 +13003,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-12T22:20:39",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -12949,7 +13057,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T06:15:45",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13003,7 +13111,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-22T17:46:01",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13057,7 +13165,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T12:53:24",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13111,7 +13219,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T11:19:38",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13165,7 +13273,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-14T23:17:52",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13219,7 +13327,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T12:16:59",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13273,7 +13381,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T03:58:03",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13327,7 +13435,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T14:37:28",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13381,7 +13489,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:45:34",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13435,7 +13543,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T08:38:59",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13489,7 +13597,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-07-05T09:23:50",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13543,7 +13651,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T22:11:27",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13597,7 +13705,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T04:24:07",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13651,7 +13759,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-27T20:28:46",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13705,7 +13813,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T13:06:12",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13759,7 +13867,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T12:16:31",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13813,7 +13921,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-30T06:02:14",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13867,7 +13975,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-09T17:27:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13921,7 +14029,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-09T11:53:40",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13975,7 +14083,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-22T08:18:46",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14029,7 +14137,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-08T08:43:53",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14083,7 +14191,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T14:14:57",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14137,7 +14245,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T11:20:15",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14191,7 +14299,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T14:02:23",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14245,7 +14353,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-07-05T09:24:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14299,7 +14407,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T06:12:08",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14353,7 +14461,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-15T07:21:31",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14407,7 +14515,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T13:38:15",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14461,7 +14569,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-06T01:21:03",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14515,7 +14623,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T04:08:16",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14569,7 +14677,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T01:33:27",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14623,7 +14731,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T01:20:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14677,7 +14785,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-22T08:37:05",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14731,7 +14839,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T03:36:11",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14785,7 +14893,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:00:23",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14839,7 +14947,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T16:07:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14893,7 +15001,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-22T10:39:54",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14947,7 +15055,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-17T18:00:32",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15001,7 +15109,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T11:50:48",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15054,7 +15162,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T04:10:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15108,7 +15216,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T12:03:45",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15162,7 +15270,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-07-05T09:24:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15216,7 +15324,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T22:12:08",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15270,7 +15378,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T05:28:49",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15324,7 +15432,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-14T23:18:42",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15378,7 +15486,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T07:29:14",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15432,7 +15540,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T12:54:39",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15486,7 +15594,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T14:44:05",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15540,7 +15648,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-30T06:02:42",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15594,7 +15702,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-27T20:22:49",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15648,7 +15756,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-09T17:30:17",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15702,7 +15810,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T13:20:56",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15756,7 +15864,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T07:00:14",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15810,7 +15918,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T04:12:39",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15864,7 +15972,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T06:44:56",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15918,7 +16026,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-26T13:17:31",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -15972,7 +16080,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-27T18:10:43",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16026,7 +16134,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:30:05",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16080,7 +16188,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-22T10:42:39",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16134,7 +16242,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T09:09:03",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16188,7 +16296,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T07:10:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16242,7 +16350,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-23T11:54:58",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16296,7 +16404,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-07-17T01:00:23",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16350,7 +16458,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T04:33:12",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16404,7 +16512,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:47:02",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16458,7 +16566,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-16T21:11:54",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16512,7 +16620,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-14T23:19:05",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16566,7 +16674,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-27T14:20:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16620,7 +16728,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T11:20:50",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16674,7 +16782,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T08:41:26",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16728,7 +16836,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T20:37:27",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16782,7 +16890,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T14:26:18",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16836,7 +16944,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:03:30",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16890,7 +16998,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-12T22:22:01",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16944,7 +17052,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T09:10:27",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -16998,7 +17106,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T15:17:14",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17052,7 +17160,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T06:21:55",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17106,7 +17214,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T05:39:32",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17160,7 +17268,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-09T17:31:36",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17214,7 +17322,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T22:03:38",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17268,7 +17376,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T13:53:18",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17322,7 +17430,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-23T01:12:42",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17376,7 +17484,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-16T21:12:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17430,7 +17538,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T23:32:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17484,7 +17592,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-09T11:43:21",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17538,7 +17646,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-06T08:21:25",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17592,7 +17700,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-07-05T09:26:05",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17646,7 +17754,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T11:21:20",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17700,7 +17808,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-27T14:21:40",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17754,7 +17862,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T22:13:09",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17808,7 +17916,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-15T07:21:46",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17862,7 +17970,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T08:21:00",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17916,7 +18024,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-17T13:52:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17970,7 +18078,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-16T21:13:15",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18024,7 +18132,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-19T23:37:20",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18078,7 +18186,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T07:03:26",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18132,7 +18240,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-29T12:18:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18186,7 +18294,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T16:07:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18240,7 +18348,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:02:55",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18294,7 +18402,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T04:00:44",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18348,7 +18456,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T06:31:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18402,7 +18510,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T08:41:59",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18456,7 +18564,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T06:57:08",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18510,7 +18618,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-14T23:19:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18564,7 +18672,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-14T20:55:23",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18618,7 +18726,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T04:43:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18672,7 +18780,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-08T01:44:06",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18726,7 +18834,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-08T20:22:50",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18780,7 +18888,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T12:19:08",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18834,7 +18942,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T09:11:39",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18888,7 +18996,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T04:40:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18942,7 +19050,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-22T18:41:32",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -18996,7 +19104,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-12T22:22:36",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19050,7 +19158,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-28T08:36:25",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19104,7 +19212,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T01:21:06",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19158,7 +19266,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-22T10:55:30",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19212,7 +19320,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-07-17T01:00:26",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19266,7 +19374,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-23T12:51:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19320,7 +19428,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T12:19:44",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19374,7 +19482,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T14:19:56",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19428,7 +19536,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T04:14:40",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19482,7 +19590,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-09T17:33:13",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19536,7 +19644,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T12:53:15",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19590,7 +19698,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-08T01:44:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19644,7 +19752,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-23T01:12:23",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19698,7 +19806,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T08:42:35",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19752,7 +19860,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T13:37:07",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19806,7 +19914,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:47:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19860,7 +19968,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-26T04:36:17",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19914,7 +20022,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-27T14:22:18",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -19968,7 +20076,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-07-05T09:27:01",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20022,7 +20130,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T01:32:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20076,7 +20184,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T18:22:06",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20130,7 +20238,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T01:21:08",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20184,7 +20292,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T18:57:03",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20238,7 +20346,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T23:33:00",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20292,7 +20400,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-09T17:36:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20346,7 +20454,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T11:22:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20400,7 +20508,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T13:39:48",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20454,7 +20562,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:48:49",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20508,7 +20616,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T04:55:46",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20562,7 +20670,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T08:43:02",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20616,7 +20724,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T07:42:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20670,7 +20778,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T01:31:35",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20724,7 +20832,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T04:02:32",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20778,7 +20886,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-27T20:31:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20832,7 +20940,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T03:55:12",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20886,7 +20994,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-22T08:37:23",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20940,7 +21048,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-07-17T01:00:27",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20994,7 +21102,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-25T11:49:11",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21048,7 +21156,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T05:23:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21102,7 +21210,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-27T18:10:58",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21156,7 +21264,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T16:12:18",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21210,7 +21318,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T07:14:21",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21264,7 +21372,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-12T22:22:57",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21318,8 +21426,8 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
-        "maxprepsModifiedOn": "2026-11-19T12:50:28",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
+        "maxprepsModifiedOn": "2026-11-30T11:38:33",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
       },
@@ -21372,7 +21480,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-09T17:38:27",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21426,7 +21534,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T03:31:17",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21480,7 +21588,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-07-17T01:00:30",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21534,7 +21642,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T13:58:12",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21588,7 +21696,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-22T08:37:26",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21642,7 +21750,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T11:23:09",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21696,7 +21804,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-07-05T09:27:57",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21750,7 +21858,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T13:40:13",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21804,7 +21912,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-14T23:20:27",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21858,7 +21966,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-27T14:22:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21912,7 +22020,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-16T09:56:04",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -21966,7 +22074,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-12T22:23:15",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22020,7 +22128,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T09:13:20",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22074,7 +22182,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-22T17:46:43",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22128,7 +22236,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-09T17:39:49",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22182,7 +22290,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-23T01:13:40",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22236,7 +22344,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T19:26:07",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22290,7 +22398,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-16T21:14:31",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22344,7 +22452,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-07-05T09:28:56",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22398,7 +22506,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-28T13:40:28",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22452,7 +22560,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:49:30",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22506,7 +22614,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-27T14:22:59",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22560,7 +22668,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T08:21:11",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22614,7 +22722,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T08:43:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22668,7 +22776,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-28T01:34:58",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22722,7 +22830,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-06T01:21:59",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22776,7 +22884,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-14T23:21:08",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22830,7 +22938,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-08T01:44:18",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22884,7 +22992,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-20T08:37:55",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22938,7 +23046,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-23T04:32:11",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -22992,7 +23100,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-27T20:33:17",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23046,7 +23154,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T04:20:48",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23100,7 +23208,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-01T21:26:26",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23154,7 +23262,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T05:59:34",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23208,7 +23316,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:04:53",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23262,7 +23370,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-27T18:11:04",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23316,7 +23424,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T06:15:30",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23370,7 +23478,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T16:13:56",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23424,7 +23532,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-09T17:41:57",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23478,7 +23586,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T06:05:06",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23532,7 +23640,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-27T20:35:52",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23586,7 +23694,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T14:45:17",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23640,7 +23748,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-27T18:11:08",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23694,7 +23802,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T13:22:14",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23748,7 +23856,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T12:02:41",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23802,7 +23910,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-12T22:24:01",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23856,7 +23964,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-22T10:44:11",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23910,7 +24018,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T09:15:36",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -23964,7 +24072,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:06:58",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24018,7 +24126,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-18T13:16:40",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24072,7 +24180,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T03:59:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24126,7 +24234,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-23T11:55:40",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24180,7 +24288,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-09T17:42:32",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24234,7 +24342,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-22T08:19:45",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24288,7 +24396,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T11:52:44",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24342,7 +24450,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-09T11:44:00",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24396,7 +24504,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T06:14:39",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24450,7 +24558,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T14:19:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24504,7 +24612,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T12:43:19",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24558,7 +24666,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T11:07:26",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24612,7 +24720,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-26T01:04:55",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24666,7 +24774,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T13:39:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24720,7 +24828,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-12T22:24:28",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24774,7 +24882,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T04:50:10",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24828,7 +24936,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-08T20:23:23",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24882,7 +24990,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-08-14T13:53:51",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24936,7 +25044,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T09:17:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24990,7 +25098,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T04:39:08",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25044,7 +25152,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-19T11:37:30",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25098,7 +25206,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-12T22:24:44",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25152,7 +25260,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T05:41:07",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25206,7 +25314,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-07-17T01:00:34",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25260,7 +25368,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-24T03:38:23",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25314,7 +25422,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T09:18:24",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25368,7 +25476,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T11:53:31",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25422,7 +25530,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-22T10:47:11",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25476,7 +25584,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-16T12:21:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25530,7 +25638,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-11-20T12:41:42",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25584,7 +25692,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-09-30T18:58:18",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25638,7 +25746,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T08:21:14",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25692,7 +25800,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-08T01:44:22",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25746,7 +25854,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "maxprepsModifiedOn": "2026-10-17T01:21:15",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -25780,7 +25888,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 15,
         "status": "ok"
       },
@@ -25799,7 +25907,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -25818,7 +25926,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 20,
         "status": "ok"
       },
@@ -25837,7 +25945,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 22,
         "status": "ok"
       },
@@ -25856,7 +25964,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 15,
         "status": "ok"
       },
@@ -25875,7 +25983,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 15,
         "status": "ok"
       },
@@ -25894,7 +26002,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 16,
         "status": "ok"
       },
@@ -25913,7 +26021,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -25932,7 +26040,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -25951,7 +26059,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 21,
         "status": "ok"
       },
@@ -25970,7 +26078,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -25989,7 +26097,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26008,7 +26116,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 9,
         "status": "ok"
       },
@@ -26027,7 +26135,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 15,
         "status": "ok"
       },
@@ -26046,7 +26154,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 3,
         "status": "ok"
       },
@@ -26065,7 +26173,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 8,
         "status": "ok"
       },
@@ -26084,7 +26192,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26103,7 +26211,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26122,7 +26230,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26141,7 +26249,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26160,7 +26268,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 16,
         "status": "ok"
       },
@@ -26179,7 +26287,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26198,7 +26306,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 8,
         "status": "ok"
       },
@@ -26217,7 +26325,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 2,
         "status": "ok"
       },
@@ -26236,7 +26344,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 17,
         "status": "ok"
       },
@@ -26255,7 +26363,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26274,7 +26382,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26293,7 +26401,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 8,
         "status": "ok"
       },
@@ -26312,7 +26420,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26331,7 +26439,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26350,7 +26458,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26369,7 +26477,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26388,7 +26496,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26407,7 +26515,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26426,7 +26534,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26445,7 +26553,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26464,7 +26572,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26483,7 +26591,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26502,7 +26610,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26521,7 +26629,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26540,7 +26648,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26559,7 +26667,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 10,
         "status": "ok"
       },
@@ -26578,7 +26686,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 16,
         "status": "ok"
       },
@@ -26597,7 +26705,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 8,
         "status": "ok"
       },
@@ -26616,7 +26724,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 10,
         "status": "ok"
       },
@@ -26635,7 +26743,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 10,
         "status": "ok"
       },
@@ -26654,7 +26762,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 14,
         "status": "ok"
       },
@@ -26673,7 +26781,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 5,
         "status": "ok"
       },
@@ -26692,7 +26800,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 4,
         "status": "ok"
       },
@@ -26711,7 +26819,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 5,
         "status": "ok"
       },
@@ -26730,7 +26838,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26749,7 +26857,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 1,
         "status": "ok"
       },
@@ -26768,7 +26876,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 6,
         "status": "ok"
       },
@@ -26787,7 +26895,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 16,
         "status": "ok"
       },
@@ -26806,7 +26914,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -26825,7 +26933,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 2,
         "status": "ok"
       },
@@ -26844,7 +26952,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 15,
         "status": "ok"
       },
@@ -26863,7 +26971,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 20,
         "status": "ok"
       },
@@ -26882,7 +26990,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 20,
         "status": "ok"
       },
@@ -26901,8 +27009,8 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
-        "rowCount": 12,
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
+        "rowCount": 14,
         "status": "ok"
       },
       "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/belmont/carlmont-scots/basketball/freshman/schedule/",
@@ -26920,7 +27028,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 24,
         "status": "ok"
       },
@@ -26939,7 +27047,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 23,
         "status": "ok"
       },
@@ -26958,7 +27066,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 21,
         "status": "ok"
       },
@@ -26977,7 +27085,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 17,
         "status": "ok"
       },
@@ -26996,7 +27104,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 16,
         "status": "ok"
       },
@@ -27015,7 +27123,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 10,
         "status": "ok"
       },
@@ -27034,7 +27142,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 21,
         "status": "ok"
       },
@@ -27053,7 +27161,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 14,
         "status": "ok"
       },
@@ -27072,7 +27180,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 10,
         "status": "ok"
       },
@@ -27091,8 +27199,8 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
-        "rowCount": 12,
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
+        "rowCount": 13,
         "status": "ok"
       },
       "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/san-mateo/san-mateo-bearcats/basketball/freshman/schedule/",
@@ -27110,7 +27218,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 13,
         "status": "ok"
       },
@@ -27129,8 +27237,8 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
-        "rowCount": 11,
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
+        "rowCount": 12,
         "status": "ok"
       },
       "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/basketball/freshman/schedule/",
@@ -27148,7 +27256,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 19,
         "status": "ok"
       },
@@ -27167,7 +27275,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 6,
         "status": "ok"
       },
@@ -27186,7 +27294,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 6,
         "status": "ok"
       },
@@ -27205,7 +27313,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 2,
         "status": "ok"
       },
@@ -27224,7 +27332,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 17,
         "status": "ok"
       },
@@ -27243,7 +27351,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 2,
         "status": "ok"
       },
@@ -27262,7 +27370,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 9,
         "status": "ok"
       },
@@ -27281,7 +27389,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 9,
         "status": "ok"
       },
@@ -27300,7 +27408,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 15,
         "status": "ok"
       },
@@ -27319,7 +27427,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 13,
         "status": "ok"
       },
@@ -27338,7 +27446,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 6,
         "status": "ok"
       },
@@ -27357,7 +27465,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 24,
         "status": "ok"
       },
@@ -27376,7 +27484,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 15,
         "status": "ok"
       },
@@ -27395,7 +27503,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 11,
         "status": "ok"
       },
@@ -27414,7 +27522,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 20,
         "status": "ok"
       },
@@ -27433,7 +27541,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 17,
         "status": "ok"
       },
@@ -27452,7 +27560,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 19,
         "status": "ok"
       },
@@ -27471,7 +27579,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 19,
         "status": "ok"
       },
@@ -27490,7 +27598,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 9,
         "status": "ok"
       },
@@ -27509,7 +27617,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 15,
         "status": "ok"
       },
@@ -27528,7 +27636,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 18,
         "status": "ok"
       },
@@ -27547,7 +27655,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 16,
         "status": "ok"
       },
@@ -27566,7 +27674,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 9,
         "status": "ok"
       },
@@ -27585,7 +27693,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 2,
         "status": "ok"
       },
@@ -27604,7 +27712,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -27623,7 +27731,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -27642,7 +27750,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 7,
         "status": "ok"
       },
@@ -27661,7 +27769,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 3,
         "status": "ok"
       },
@@ -27680,7 +27788,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 2,
         "status": "ok"
       },
@@ -27699,7 +27807,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 6,
         "status": "ok"
       },
@@ -27718,7 +27826,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -27737,7 +27845,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -27756,7 +27864,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -27775,7 +27883,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -27794,7 +27902,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -27813,7 +27921,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -27832,7 +27940,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -27851,7 +27959,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -27870,7 +27978,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -27889,7 +27997,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -27908,7 +28016,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 7,
         "status": "ok"
       },
@@ -27927,7 +28035,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 2,
         "status": "ok"
       },
@@ -27946,7 +28054,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -27965,7 +28073,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -27984,7 +28092,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28003,7 +28111,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28022,7 +28130,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28041,7 +28149,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28060,7 +28168,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28079,7 +28187,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28098,7 +28206,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28117,7 +28225,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28136,7 +28244,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28155,7 +28263,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28174,7 +28282,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28193,7 +28301,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28212,7 +28320,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28231,7 +28339,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28250,7 +28358,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28269,7 +28377,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -28288,7 +28396,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-11-30T06:45:05.519Z",
+        "fetchedAt": "2026-11-30T15:26:51.064Z",
         "rowCount": 0,
         "status": "ok"
       },
