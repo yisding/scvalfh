@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0",
-  "contentHash": "9dea736f997e13128eef4ac9bad71c60eedf4198c237518f01ed6fa4d0478a4a",
+  "contentHash": "af960a95dafda7d7049b39cb5ec8e9d3b765edbbde842f2f1af7fcf6720e76db",
   "counts": {
     "byLeague": {
       "bval": {
@@ -20,15 +20,15 @@
       "pal": {
         "backfilled": 0,
         "finals": 3,
-        "games": 166,
+        "games": 165,
         "leagueGames": 112,
         "teams": 16
       },
       "pcal": {
         "backfilled": 0,
         "finals": 5,
-        "games": 208,
-        "leagueGames": 102,
+        "games": 212,
+        "leagueGames": 104,
         "teams": 27
       },
       "psal": {
@@ -48,15 +48,15 @@
       "scval": {
         "backfilled": 0,
         "finals": 1,
-        "games": 158,
+        "games": 159,
         "leagueGames": 89,
         "teams": 15
       },
       "wbal": {
         "backfilled": 0,
         "finals": 2,
-        "games": 105,
-        "leagueGames": 38,
+        "games": 106,
+        "leagueGames": 39,
         "teams": 13
       },
       "wcal": {
@@ -68,8 +68,8 @@
       }
     },
     "finals": 13,
-    "games": 950,
-    "leagueGames": 643,
+    "games": 954,
+    "leagueGames": 646,
     "mismatches": 2,
     "pending": 5,
     "teams": 123
@@ -81,7 +81,7 @@
     "conflicts": 0,
     "sbliveOnlyScored": 6
   },
-  "fetchedAt": "2026-11-29T14:36:43.688Z",
+  "fetchedAt": "2026-11-30T05:38:20.847Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -246,7 +246,7 @@
     },
     {
       "label": "milpitas schedule",
-      "rowCount": 12,
+      "rowCount": 13,
       "status": "ok"
     },
     {
@@ -556,7 +556,7 @@
     },
     {
       "label": "notre-dame-belmont schedule",
-      "rowCount": 11,
+      "rowCount": 12,
       "status": "ok"
     },
     {
@@ -566,7 +566,7 @@
     },
     {
       "label": "sacred-heart-prep schedule",
-      "rowCount": 10,
+      "rowCount": 11,
       "status": "ok"
     },
     {
@@ -831,12 +831,12 @@
     },
     {
       "label": "monte-vista-christian schedule",
-      "rowCount": 15,
+      "rowCount": 19,
       "status": "ok"
     },
     {
       "label": "pajaro-valley schedule",
-      "rowCount": 10,
+      "rowCount": 12,
       "status": "ok"
     },
     {
@@ -856,7 +856,7 @@
     },
     {
       "label": "king-city schedule",
-      "rowCount": 8,
+      "rowCount": 9,
       "status": "ok"
     },
     {
@@ -886,7 +886,7 @@
     },
     {
       "label": "marina-mariners schedule",
-      "rowCount": 5,
+      "rowCount": 6,
       "status": "ok"
     },
     {
@@ -1231,7 +1231,7 @@
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 336,
+      "rowCount": 337,
       "status": "ok"
     },
     {
@@ -1251,7 +1251,7 @@
     }
   ],
   "today": "2026-11-29",
-  "warnings": 38,
+  "warnings": 36,
   "window": {
     "firstGame": "2026-11-12T00:00:00",
     "lastGame": "2027-02-17T18:30:00",
