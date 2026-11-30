@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-30T05:38:20.847Z",
+  "fetchedAt": "2026-11-30T14:37:05.001Z",
   "fixtures": [
     {
       "claims": {
@@ -190,26 +190,7 @@
             }
           },
           "ref": "82a396dc-f7fe-4112-89e2-e07bf86339b2"
-        },
-        "sblive": [
-          {
-            "conflict": {
-              "contestId": "82a396dc-f7fe-4112-89e2-e07bf86339b2",
-              "published": {
-                "away": null,
-                "home": null
-              },
-              "scoreConflict": {
-                "note": "si.com reports Gunderson 5, Oakwood 0; MaxPreps has not published a score, so this game stays unreported. One side is not one of our teams.",
-                "sblive": {
-                  "away": 0,
-                  "home": 5
-                }
-              }
-            },
-            "ref": "contest:82a396dc-f7fe-4112-89e2-e07bf86339b2"
-          }
-        ]
+        }
       },
       "id": "2026-11-19-name:oakwood-at-gunderson",
       "published": [
@@ -440,27 +421,27 @@
             "row": {
               "dateIso": "2026-11-19T19:00:00.000-08:00",
               "dateKey": "2026-11-19",
-              "gameTypeLabel": null,
+              "gameTypeLabel": "League",
               "isFinal": true,
               "isScored": true,
-              "origin": "scoreboard",
+              "origin": "team-games",
               "sbliveGameId": "6662900",
               "sides": [
                 {
                   "name": "Ann Sobrato",
                   "sbliveSchoolId": "12138",
-                  "sbliveTeamId": null,
+                  "sbliveTeamId": "366616",
                   "score": 0,
                   "slug": "sobrato",
-                  "via": "school-id"
+                  "via": "team-id"
                 },
                 {
                   "name": "Yerba Buena",
                   "sbliveSchoolId": "10752",
-                  "sbliveTeamId": null,
+                  "sbliveTeamId": "364320",
                   "score": 9,
                   "slug": "yerba-buena",
-                  "via": "school-id"
+                  "via": "team-id"
                 }
               ],
               "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6662900-yerba-buena-vs-ann-sobrato"
@@ -1307,7 +1288,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-29T15:28:17",
+              "maxprepsModifiedOn": "2026-11-30T08:30:13",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -1703,7 +1684,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-29T04:29:25",
+              "maxprepsModifiedOn": "2026-11-30T08:29:58",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -4343,7 +4324,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-30T04:29:51",
+              "maxprepsModifiedOn": "2026-11-30T08:30:51",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -4871,7 +4852,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-30T04:59:38",
+              "maxprepsModifiedOn": "2026-11-30T14:32:58",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -5300,7 +5281,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-20T04:59:29",
+              "maxprepsModifiedOn": "2026-11-30T08:30:11",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -5861,7 +5842,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-26T03:29:36",
+              "maxprepsModifiedOn": "2026-11-30T14:06:38",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -6587,7 +6568,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-26T03:29:54",
+              "maxprepsModifiedOn": "2026-11-30T08:30:53",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -6942,7 +6923,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-27T08:29:13",
+              "maxprepsModifiedOn": "2026-11-30T08:30:49",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -7800,7 +7781,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-24T12:01:39",
+              "maxprepsModifiedOn": "2026-11-30T08:30:09",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -9451,7 +9432,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-30T01:59:55",
+              "maxprepsModifiedOn": "2026-11-30T08:30:31",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -14253,7 +14234,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-30T04:29:43",
+              "maxprepsModifiedOn": "2026-11-30T08:30:21",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -21536,7 +21517,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-26T23:58:20",
+              "maxprepsModifiedOn": "2026-11-30T08:30:50",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -21866,7 +21847,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-26T16:28:43",
+              "maxprepsModifiedOn": "2026-11-30T08:31:07",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -28074,6 +28055,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "East Palo Alto",
+              "name": "Eastside College Prep",
+              "result": null,
+              "score": null,
+              "slug": "eastside",
+              "teamId": "aabdd1c5-8378-485d-91d3-75827048bf70"
+            },
+            "contestId": "83623efc-b277-446f-b59d-565357e5a5b6",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-08",
+            "dateLocal": "2027-01-08T16:00:00",
+            "dateUtc": "2027-01-09T00:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Jose",
+              "name": "Harker",
+              "result": null,
+              "score": null,
+              "slug": "harker",
+              "teamId": "8c578d8d-b5c7-4f3a-a428-6ed79089ccaa"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "skyline",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-30T04:59:21",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/eastside-college-prep-east-palo-alto-vs-harker-san-jose/1-8-2027/?c=83623efc-b277-446f-b59d-565357e5a5b6",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "83623efc-b277-446f-b59d-565357e5a5b6"
+        }
+      },
+      "id": "2027-01-08-eastside-at-harker",
+      "published": [
+        {
+          "contestId": "83623efc-b277-446f-b59d-565357e5a5b6"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Cupertino",
               "name": "Homestead",
               "result": null,
@@ -30146,6 +30193,72 @@
       "published": [
         {
           "contestId": "77367695-915b-4f14-b77f-da3430f6f33f"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Jose",
+              "name": "Harker",
+              "result": null,
+              "score": null,
+              "slug": "harker",
+              "teamId": "8c578d8d-b5c7-4f3a-a428-6ed79089ccaa"
+            },
+            "contestId": "95dc8e27-f1b6-4cc6-a7b0-ccb8d3667254",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-12",
+            "dateLocal": "2027-01-12T16:00:00",
+            "dateUtc": "2027-01-13T00:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Portola Valley",
+              "name": "Priory",
+              "result": null,
+              "score": null,
+              "slug": "priory",
+              "teamId": "b22f99e1-f106-4b39-8d64-35983d4da891"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "skyline",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-30T05:00:40",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/harker-san-jose-vs-priory-portola-valley/1-12-2027/?c=95dc8e27-f1b6-4cc6-a7b0-ccb8d3667254",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "95dc8e27-f1b6-4cc6-a7b0-ccb8d3667254"
+        }
+      },
+      "id": "2027-01-12-harker-at-priory",
+      "published": [
+        {
+          "contestId": "95dc8e27-f1b6-4cc6-a7b0-ccb8d3667254"
         }
       ]
     },
@@ -35483,7 +35596,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-27T19:59:25",
+              "maxprepsModifiedOn": "2026-11-30T08:30:10",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -36663,6 +36776,72 @@
       "published": [
         {
           "contestId": "586684af-887d-4542-b0b7-9e8e67e91154"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Los Altos Hills",
+              "name": "Pinewood",
+              "result": null,
+              "score": null,
+              "slug": "pinewood",
+              "teamId": "ac9c9167-10bf-4859-bc74-7eb0f69517c6"
+            },
+            "contestId": "eff78130-2928-43af-a1cc-d19faa2f3170",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-15",
+            "dateLocal": "2027-01-15T16:00:00",
+            "dateUtc": "2027-01-16T00:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Jose",
+              "name": "Harker",
+              "result": null,
+              "score": null,
+              "slug": "harker",
+              "teamId": "8c578d8d-b5c7-4f3a-a428-6ed79089ccaa"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "skyline",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-30T05:01:39",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/harker-san-jose-vs-pinewood-los-altos-hills/1-15-2027/?c=eff78130-2928-43af-a1cc-d19faa2f3170",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "eff78130-2928-43af-a1cc-d19faa2f3170"
+        }
+      },
+      "id": "2027-01-15-pinewood-at-harker",
+      "published": [
+        {
+          "contestId": "eff78130-2928-43af-a1cc-d19faa2f3170"
         }
       ]
     },
@@ -40819,7 +40998,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-28T04:59:31",
+              "maxprepsModifiedOn": "2026-11-30T08:29:54",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -45535,7 +45714,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-30T04:29:51",
+              "maxprepsModifiedOn": "2026-11-30T08:30:53",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -49929,6 +50108,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "East Palo Alto",
+              "name": "Eastside College Prep",
+              "result": null,
+              "score": null,
+              "slug": "eastside",
+              "teamId": "aabdd1c5-8378-485d-91d3-75827048bf70"
+            },
+            "contestId": "00bcac35-46f6-420c-9ad7-094053204375",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-28",
+            "dateLocal": "2027-01-28T16:00:00",
+            "dateUtc": "2027-01-29T00:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Jose",
+              "name": "Harker",
+              "result": null,
+              "score": null,
+              "slug": "harker",
+              "teamId": "8c578d8d-b5c7-4f3a-a428-6ed79089ccaa"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "skyline",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-30T05:03:22",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/eastside-college-prep-east-palo-alto-vs-harker-san-jose/1-28-2027/?c=00bcac35-46f6-420c-9ad7-094053204375",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "00bcac35-46f6-420c-9ad7-094053204375"
+        }
+      },
+      "id": "2027-01-28-eastside-at-harker",
+      "published": [
+        {
+          "contestId": "00bcac35-46f6-420c-9ad7-094053204375"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Gilroy",
               "name": "Gilroy",
               "result": null,
@@ -52993,7 +53238,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-30T02:30:04",
+              "maxprepsModifiedOn": "2026-11-30T08:31:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -56463,6 +56708,72 @@
       "published": [
         {
           "contestId": "b6f4bc16-ab46-45a2-a310-024b4d77cf6b"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Portola Valley",
+              "name": "Priory",
+              "result": null,
+              "score": null,
+              "slug": "priory",
+              "teamId": "b22f99e1-f106-4b39-8d64-35983d4da891"
+            },
+            "contestId": "3aac79ac-41a8-4fab-a4e5-232a2d9fc4d3",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-02",
+            "dateLocal": "2027-02-02T16:00:00",
+            "dateUtc": "2027-02-03T00:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Jose",
+              "name": "Harker",
+              "result": null,
+              "score": null,
+              "slug": "harker",
+              "teamId": "8c578d8d-b5c7-4f3a-a428-6ed79089ccaa"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "skyline",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-30T05:04:01",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/harker-san-jose-vs-priory-portola-valley/2-2-2027/?c=3aac79ac-41a8-4fab-a4e5-232a2d9fc4d3",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "3aac79ac-41a8-4fab-a4e5-232a2d9fc4d3"
+        }
+      },
+      "id": "2027-02-02-priory-at-harker",
+      "published": [
+        {
+          "contestId": "3aac79ac-41a8-4fab-a4e5-232a2d9fc4d3"
         }
       ]
     },
@@ -62742,7 +63053,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-27T19:29:46",
+              "maxprepsModifiedOn": "2026-11-30T08:30:24",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -69358,8 +69669,8 @@
             },
             "countsFor": null,
             "dateKey": "2027-02-12",
-            "dateLocal": "2027-02-12T00:00:00",
-            "dateUtc": "2027-02-12T08:00:00Z",
+            "dateLocal": "2027-02-12T16:00:00",
+            "dateUtc": "2027-02-13T00:00:00Z",
             "decider": null,
             "forfeitBy": null,
             "home": {
@@ -69374,12 +69685,12 @@
             "isForfeit": false,
             "isLeague": true,
             "isOt": false,
-            "isTimeTba": true,
+            "isTimeTba": false,
             "leagueDivision": "skyline",
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-09-17T00:40:22",
+              "maxprepsModifiedOn": "2026-11-30T13:05:35",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
