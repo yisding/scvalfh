@@ -66,6 +66,8 @@ annotate() {
   msg="${msg//$'\r'/'%0D'}"
   msg="${msg//$'\n'/'%0A'}"
   echo "::error title=Player registry (${sport} rosters held back)::${msg}"
+  # The reason scripts/held-back-issues.sh files the rosters' issue with.
+  if [ -n "${HELD_BACK_DIR:-}" ]; then mkdir -p "$HELD_BACK_DIR" && printf '%s\n' "$1" > "$HELD_BACK_DIR/rosters.txt"; fi
 }
 
 restore() {

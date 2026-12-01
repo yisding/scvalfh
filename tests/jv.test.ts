@@ -395,6 +395,27 @@ describe('applyJvCorrections: a date move', () => {
   });
 });
 
+describe('applyJvCorrections: a time fix', () => {
+  it('moves the start to the school’s time while MaxPreps has the entry’s, and once MaxPreps has the school’s, keeps it confirmed and counts the entry used', () => {
+    const base = jvGame({ home: 'los-altos', away: 'st-ignatius', date: '2027-01-30', status: 'scheduled' });
+    const fix = { fromTime: '17:30', time: '17:00', source: 'The school’s schedule: 5pm.' };
+    const at = (hhmm: string) => ({ ...base, isTimeTba: false, dateLocal: `2027-01-30T${hhmm}:00` });
+    const moved = applyJvCorrections([at('17:30')], { excludedContestIds: {}, opponentFixes: {}, timeFixes: { [base.contestId]: fix } });
+    expect(moved.games[0]).toMatchObject({ dateLocal: '2027-01-30T17:00:00', timeConfirmed: true });
+    expect(moved.retimed).toHaveLength(1);
+    expect(moved.unused).toEqual([]);
+    // MaxPreps took the fix (2026-12-01): nothing retimed, still confirmed, and not reported unused.
+    const agreed = applyJvCorrections([at('17:00')], { excludedContestIds: {}, opponentFixes: {}, timeFixes: { [base.contestId]: fix } });
+    expect(agreed.games[0]).toMatchObject({ dateLocal: '2027-01-30T17:00:00', timeConfirmed: true });
+    expect(agreed.retimed).toEqual([]);
+    expect(agreed.unused).toEqual([]);
+    // Any other time is neither: left alone and reported unused, for a person to look at.
+    const other = applyJvCorrections([at('18:00')], { excludedContestIds: {}, opponentFixes: {}, timeFixes: { [base.contestId]: fix } });
+    expect(other.games[0].dateLocal).toBe('2027-01-30T18:00:00');
+    expect(other.unused).toEqual([base.contestId]);
+  });
+});
+
 describe('applyJvCorrections: a score fix', () => {
   it('rescores a final from the school’s page only while MaxPreps still has the score the entry names', () => {
     const g = jvGame({ home: 'monta-vista', away: 'santa-clara', date: '2026-09-10', hs: 3, as: 0, status: 'final' });

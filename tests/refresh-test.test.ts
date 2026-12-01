@@ -4,7 +4,7 @@
  * case can say which file group the tests refuse.
  */
 import { spawnSync } from 'node:child_process';
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -50,7 +50,7 @@ function run(changed: Group[], bad: string[] | 'always') {
   chmodSync(path.join(bin, 'pnpm'), 0o755);
   writeFileSync(path.join(dir, 'always'), 'new\n');
   for (const f of Object.values(FILES).flat()) writeFileSync(path.join(dir, f), '"old"\n');
-  writeFileSync(path.join(dir, '.gitignore'), '.bin/\ncalls\nout\nalways\n');
+  writeFileSync(path.join(dir, '.gitignore'), '.bin/\ncalls\nout\nalways\nheld-back/\n');
   git(dir, 'init', '-q');
   git(dir, '-c', 'user.email=t@example.com', '-c', 'user.name=t', 'add', '.');
   git(dir, '-c', 'user.email=t@example.com', '-c', 'user.name=t', 'commit', '-q', '-m', 'base');
@@ -62,11 +62,19 @@ function run(changed: Group[], bad: string[] | 'always') {
   const res = spawnSync('bash', [SCRIPT, 'soccer', 'tests/soccer.test.ts', 'tests/jv-hub.test.ts'], {
     cwd: dir,
     encoding: 'utf8',
-    env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, CALLS: calls, GITHUB_OUTPUT: out, BAD: bad === 'always' ? 'always' : bad.join(' ') },
+    env: {
+      ...process.env,
+      PATH: `${bin}:${process.env.PATH}`,
+      CALLS: calls,
+      GITHUB_OUTPUT: out,
+      BAD: bad === 'always' ? 'always' : bad.join(' '),
+      HELD_BACK_DIR: path.join(dir, 'held-back'),
+    },
   });
   const read = (rel: string) => readFileSync(path.join(dir, rel), 'utf8');
   const isNew = (g: Group) => FILES[g].every((f) => read(f).includes('new'));
-  return { ...res, read, isNew, runs: read('calls').trim().split('\n').filter(Boolean), outputs: read('out').trim().split('\n').filter(Boolean) };
+  const held = (g: string) => existsSync(path.join(dir, 'held-back', `${g}.txt`));
+  return { ...res, read, isNew, held, runs: read('calls').trim().split('\n').filter(Boolean), outputs: read('out').trim().split('\n').filter(Boolean) };
 }
 
 describe('scripts/refresh-test.sh', () => {
@@ -86,6 +94,14 @@ describe('scripts/refresh-test.sh', () => {
     for (const f of FILES.rosters) expect(r.read(f), f).toContain('old');
     expect(r.outputs).toEqual(['restored=true', 'restored_rosters=true']);
     expect(r.stdout).toContain("::warning::the soccer tests refused this run's rosters");
+  });
+
+  it('says why it held a group back in $HELD_BACK_DIR/<group>.txt (the held-back issue quotes it), and nothing for the others', () => {
+    const r = run(['jv', 'stats', 'rosters'], ['data/soccer/rosters.json']);
+    expect(r.status, r.stdout).toBe(0);
+    expect(r.read('held-back/rosters.txt')).toContain("the soccer tests (tests/soccer.test.ts tests/jv-hub.test.ts) failed with this run's rosters");
+    expect(r.read('held-back/rosters.txt')).toContain('FAIL because of data/soccer/rosters.json');
+    for (const g of ['jv', 'stats']) expect(r.held(g), g).toBe(false);
   });
 
   it('puts back only the stats file when it is the one refused, and keeps the rosters', () => {

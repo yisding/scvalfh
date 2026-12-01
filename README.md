@@ -2923,10 +2923,19 @@ person is ever re-keyed by hand: a roster refresh or a new season rewrites the i
 id (two records found to be one person) it rewrites the person-filed files to the id that stayed. A person on no
 row of a build this season (graduated, moved away, plays another sport) keeps her records, shown nowhere there:
 that is not roster drift. One whose row this season a coach has since dropped (a stint the registry marks `gone`)
-is: her club ties and commitment are reported by `pnpm roster-drift`, for a person to re-check. A roster refresh
-never commits a file filed by person: when a rebuild would rewrite one (it retired an id something is filed under),
-the refresh holds its rosters back and says so, and a person runs `pnpm build-players` and commits what moved. Previous schools are not shown on any page (owner's decision, 2026-11-26); previous
+is: her club ties and commitment are reported by `pnpm roster-drift`, for a person to re-check. When a roster
+refresh's rebuild re-keys a file filed by person (an id retired, or a name now spelled as the roster spells it), the
+refresh commits it with the rosters and warns which moved (since 2026-12-01; it used to hold every roster of the
+sport back instead). Previous schools are not shown on any page (owner's decision, 2026-11-26); previous
 clubs are, as before.
+
+**A refresh never holds data back silently.** Each refresh (`update-data.yml`, `update-data-<sport>.yml`) puts back
+the committed copy of a file group its tests refuse (`scripts/refresh-test.sh`) or its registry rebuild refuses
+(`scripts/refresh-player-registry.sh`), and commits the rest. That committed copy is the known-good one the site
+keeps serving (git history holds every older one), and the run stays green so the rest still deploys. What tells a
+person is an issue: `scripts/held-back-issues.sh` opens "Data refresh held back: <sport> <group>" with the failing
+tests and the run, edits it while the group stays held back, and closes it with a comment once a run commits the group
+again (since 2026-12-01; before, a green run with a warning annotation held the soccer rosters back for a week).
 
 **Every high school player is a person.** Since 2026-11-26 a school's own varsity list (otherRosters `listed`:
 Marina, Newport Harbor) is read into the registry too, so a listed player has an id like any other. Players on

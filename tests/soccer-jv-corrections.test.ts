@@ -1,7 +1,8 @@
 /**
  * Girls soccer's JV corrections (lib/jv/jv-corrections.ts SOCCER_JV_CORRECTIONS, SCVAL_SPORT=soccer), from Piedmont
  * Hills' own 2026-27 schedule: its Nov 17 row against "Non JV Opponent" is the Milpitas scrimmage and is left out, and
- * its Jan 30 JV game with Leland starts at 5:00, not MaxPreps' 5:30.
+ * its Jan 30 JV game with Leland starts at 5:00, not MaxPreps' 5:30 (MaxPreps has had 5:00 itself since 2026-12-01: the
+ * entry then confirms the time, lib/jv/jv-corrections.ts timeFixes).
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 

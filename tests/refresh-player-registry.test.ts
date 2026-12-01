@@ -3,7 +3,7 @@
  * with a stand-in `pnpm` on PATH, so the build and the registry tests can be made to pass or fail at will.
  */
 import { spawnSync } from 'node:child_process';
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -39,7 +39,7 @@ const git = (cwd: string, ...args: string[]) => {
 };
 
 /** A repository with committed soccer rosters and registry; `edit` changes the rosters before the step runs. */
-function run(opts: { editRosters: boolean; build?: 'ok' | 'fail' | 'rekey'; test?: 'ok' | 'fail' }) {
+function run(opts: { editRosters: boolean; build?: 'ok' | 'fail' | 'rekey'; test?: 'ok' | 'fail'; heldBackDir?: boolean }) {
   const dir = mkdtempSync(path.join(tmpdir(), 'refresh-registry-'));
   const bin = path.join(dir, '.bin');
   mkdirSync(bin);
@@ -51,7 +51,7 @@ function run(opts: { editRosters: boolean; build?: 'ok' | 'fail' | 'rekey'; test
   writeFileSync(path.join(dir, 'data', 'players.json'), '{"committed":true}\n');
   writeFileSync(path.join(dir, 'data', 'soccer', 'player-index.json'), '{"committed":true}\n');
   writeFileSync(path.join(dir, 'data', 'commitments.json'), '{"committed":true}\n');
-  writeFileSync(path.join(dir, '.gitignore'), '.bin/\ncalls\n');
+  writeFileSync(path.join(dir, '.gitignore'), '.bin/\ncalls\nheld-back/\n');
   git(dir, 'init', '-q');
   git(dir, '-c', 'user.email=t@example.com', '-c', 'user.name=t', 'add', '.');
   git(dir, '-c', 'user.email=t@example.com', '-c', 'user.name=t', 'commit', '-q', '-m', 'base');
@@ -61,7 +61,14 @@ function run(opts: { editRosters: boolean; build?: 'ok' | 'fail' | 'rekey'; test
   const res = spawnSync('bash', [SCRIPT, 'soccer'], {
     cwd: dir,
     encoding: 'utf8',
-    env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, CALLS: calls, FAKE_BUILD: opts.build ?? 'ok', FAKE_TEST: opts.test ?? 'ok' },
+    env: {
+      ...process.env,
+      PATH: `${bin}:${process.env.PATH}`,
+      CALLS: calls,
+      FAKE_BUILD: opts.build ?? 'ok',
+      FAKE_TEST: opts.test ?? 'ok',
+      HELD_BACK_DIR: opts.heldBackDir ? path.join(dir, 'held-back') : '',
+    },
   });
   const read = (rel: string) => readFileSync(path.join(dir, rel), 'utf8');
   return { ...res, read, calls: read('calls').trim().split('\n').filter(Boolean), changed: git(dir, 'status', '--porcelain').trimEnd() };
@@ -128,6 +135,12 @@ describe('scripts/refresh-player-registry.sh', () => {
     expect(spawnSync('bash', [SCRIPT, '--files'], { cwd: tmpdir(), encoding: 'utf8' }).status).toBe(1);
   });
 
+  it('says why it held the rosters back in $HELD_BACK_DIR/rosters.txt, for the held-back issue', () => {
+    const r = run({ editRosters: true, build: 'fail', heldBackDir: true });
+    expect(r.status).toBe(1);
+    expect(r.read('held-back/rosters.txt')).toContain('pnpm build-players failed on the new soccer rosters');
+  });
+
   it('when the registry tests fail: restores rosters and registry, says so in one error annotation, exits 1', () => {
     const r = run({ editRosters: true, test: 'fail' });
     expect(r.status).toBe(1);
@@ -154,7 +167,7 @@ describe("the refresh's Push step: a registry rebuilt before the rebase", () => 
    * A remote with one commit, a clone that commits a rebuilt data/players.json (the refresh), and a second commit
    * on the remote meanwhile touching `upstreamFile`; then the Push step runs in the clone.
    */
-  function race(upstreamFile: string, build: 'ok' | 'fail') {
+  function race(upstreamFile: string, build: 'ok' | 'fail', opts: { alsoStats?: boolean } = {}) {
     const root = mkdtempSync(path.join(tmpdir(), 'refresh-push-'));
     const remote = path.join(root, 'remote.git');
     const seed = path.join(root, 'seed');
@@ -180,6 +193,7 @@ describe("the refresh's Push step: a registry rebuilt before the rebase", () => 
     git(clone, 'config', 'user.email', 'bot@example.com');
     git(clone, 'config', 'user.name', 'bot');
     writeFileSync(path.join(clone, 'data', 'players.json'), '{"v":"refresh"}\n');
+    if (opts.alsoStats) writeFileSync(path.join(clone, 'data', 'soccer', 'player-stats.json'), '{"v":"refresh"}\n');
     git(clone, 'commit', '-q', '-am', 'data: refresh soccer');
     writeFileSync(path.join(seed, upstreamFile), '{"v":"upstream"}\n');
     git(seed, ...id, 'commit', '-q', '-am', 'meanwhile');
@@ -189,11 +203,13 @@ describe("the refresh's Push step: a registry rebuilt before the rebase", () => 
     const res = spawnSync('bash', ['-c', pushScript], {
       cwd: clone,
       encoding: 'utf8',
-      env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, CALLS: calls, FAKE_BUILD: build, FAKE_TEST: 'ok', GITHUB_REF_NAME: 'main' },
+      env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, CALLS: calls, FAKE_BUILD: build, FAKE_TEST: 'ok', GITHUB_REF_NAME: 'main', GITHUB_OUTPUT: path.join(root, 'output'), HELD_BACK_DIR: path.join(root, 'held-back') },
     });
     const pushed = git(remote, 'log', '--format=%s', 'main').trim().split('\n');
     const remotePlayers = spawnSync('git', ['show', 'main:data/players.json'], { cwd: remote, encoding: 'utf8' }).stdout;
-    return { ...res, pushed, remotePlayers, calls: readFileSync(calls, 'utf8').trim().split('\n').filter(Boolean) };
+    const remoteStats = spawnSync('git', ['show', 'main:data/soccer/player-stats.json'], { cwd: remote, encoding: 'utf8' }).stdout;
+    const output = existsSync(path.join(root, 'output')) ? readFileSync(path.join(root, 'output'), 'utf8') : '';
+    return { ...res, pushed, remotePlayers, remoteStats, output, calls: readFileSync(calls, 'utf8').trim().split('\n').filter(Boolean) };
   }
 
   it('pushes as it is when the commits it was rebased onto left the curation alone (a stats refresh meanwhile)', () => {
@@ -212,10 +228,22 @@ describe("the refresh's Push step: a registry rebuilt before the rebase", () => 
     expect(r.remotePlayers).toBe('{"rebuilt":true}\n');
   });
 
-  it('pushes nothing when the registry no longer rebuilds over the changed curation', () => {
+  it('holds back only the rosters and registry when they no longer rebuild over the changed curation: nothing else to push', () => {
     const r = race('data/player-identity.json', 'fail');
-    expect(r.status).toBe(1);
-    expect(r.stdout).toMatch(/^::error title=Player registry::main changed the registry's curation/m);
+    expect(r.status, r.stdout + r.stderr).toBe(0);
+    expect(r.stdout).toMatch(/^::error title=Player registry \(soccer rosters held back\)::main changed the registry's curation/m);
+    expect(r.stdout).toContain('nothing left to push without the rosters');
+    expect(r.output).toContain('rosters_held=true');
     expect(r.pushed).toEqual(['meanwhile', 'base']);
+  });
+
+  it('…and pushes the rest of the refresh without them (main keeps its registry)', () => {
+    // Until 2026-12-01 this pushed nothing at all: the day's stats and snapshot waited behind the rosters.
+    const r = race('data/player-identity.json', 'fail', { alsoStats: true });
+    expect(r.status, r.stdout + r.stderr).toBe(0);
+    expect(r.output).toContain('rosters_held=true');
+    expect(r.pushed).toEqual(['data: refresh soccer', 'meanwhile', 'base']);
+    expect(r.remoteStats).toBe('{"v":"refresh"}\n');
+    expect(r.remotePlayers).toBe('{"v":1}\n');
   });
 });

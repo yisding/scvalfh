@@ -38,6 +38,8 @@ on:
 
 permissions:
   contents: write
+  # One issue per file group a run held back (see "Held-back issues").
+  issues: write
 
 # Shared with update-data.yml: one refresh at a time on main, whichever sport.
 concurrency:
@@ -53,6 +55,8 @@ jobs:
 
     env:
       SCVAL_SPORT: soccer
+      # Where the steps that hold a file group back say why (scripts/held-back-issues.sh files it).
+      HELD_BACK_DIR: ${{ runner.temp }}/held-back
 
     steps:
       - name: Check out
@@ -146,6 +150,7 @@ jobs:
               exit 0
             fi
           fi
+          echo "fetched=true" >> "$GITHUB_OUTPUT"
           # Each script exits 1 when any team's page failed (it still writes its file, keeping that team's
           # previous rows), so the JV pages are read whatever the varsity run said.
           rc=0
@@ -270,6 +275,7 @@ jobs:
 
       # Rebase-then-push so a commit landed in between (field hockey's refresh, a human) is not clobbered.
       - name: Push
+        id: push
         if: steps.commit.outputs.changed == 'true'
         run: |
           set -euo pipefail
@@ -279,7 +285,7 @@ jobs:
           # The registry this commit carries was built before the rebase. When a commit it was rebased onto changed the
           # registry's curation (a person editing data/player-identity.json, or a file filed by person, meanwhile), rebuild
           # it over the rebased files
-          # and hold it to its tests again; push nothing rather than a registry its inputs no longer support.
+          # and hold it to its tests again; when it no longer rebuilds, push the rest without the rosters and registry.
           if git show --name-only --format= HEAD | grep -qx 'data/players.json' \
             && ! git diff --quiet "$before" HEAD~1 -- data/player-identity.json $registry; then
             if pnpm -s build-players --no-stamp \
@@ -287,11 +293,48 @@ jobs:
               git add -- $registry
               git commit --amend --no-edit
             else
-              echo "::error title=Player registry::main changed the registry's curation under this refresh and the registry no longer rebuilds over it; nothing pushed, the next run rebuilds it"
-              exit 1
+              # Hold back only the rosters and the registry built from them (main's copies stay); push the rest.
+              echo "::error title=Player registry (soccer rosters held back)::main changed the registry's curation under this refresh and the registry no longer rebuilds over it; the rosters wait for the next run, the rest is pushed"
+              echo "rosters_held=true" >> "$GITHUB_OUTPUT"
+              if [ -n "${HELD_BACK_DIR:-}" ]; then
+                mkdir -p "$HELD_BACK_DIR"
+                echo "main changed the registry's curation (data/player-identity.json or a file filed by person) while this refresh ran, and the registry no longer rebuilt over it (pnpm build-players or tests/players-registry.test.ts)" > "$HELD_BACK_DIR/rosters.txt"
+              fi
+              held="$(git ls-tree -r --name-only HEAD~1 -- data/soccer/rosters.json data/soccer/jv-rosters.json $registry)"
+              [ -z "$held" ] || git checkout HEAD~1 -- $held
+              git commit -q --amend --no-edit --allow-empty
+              if git diff --quiet HEAD~1 HEAD; then
+                echo "nothing left to push without the rosters"
+                exit 0
+              fi
             fi
           fi
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      # Never fatal, and never failing the run (a failed run deploys nothing: deploy-cloudflare.yml). A file group this
+      # run held back opens its issue, or updates the open one; a run that commits it again, or fetches it and the tests
+      # accept it unchanged, closes it (scripts/held-back-issues.sh). A refresh that keeps serving an old copy is never
+      # silent: the rosters waited a week behind a green run (2026-11-24 to 12-01) before anyone looked.
+      - name: Held-back issues
+        if: always() && steps.commit.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          HELD_STATS: ${{ steps.test.outputs.restored_stats == 'true' }}
+          HELD_JV: ${{ steps.test.outputs.restored_jv == 'true' }}
+          HELD_FRESHMAN: ${{ steps.test.outputs.restored_freshman == 'true' }}
+          HELD_ROSTERS: ${{ steps.registry.outcome == 'failure' || steps.test.outputs.restored_rosters == 'true' || steps.push.outputs.rosters_held == 'true' }}
+          COMMITTED_STATS: ${{ steps.commit.outputs.stats == 'true' && steps.push.outcome == 'success' }}
+          COMMITTED_JV: ${{ steps.commit.outputs.jv == 'true' && steps.push.outcome == 'success' }}
+          COMMITTED_FRESHMAN: ${{ steps.commit.outputs.freshman == 'true' && steps.push.outcome == 'success' }}
+          COMMITTED_ROSTERS: ${{ steps.commit.outputs.rosters == 'true' && steps.push.outcome == 'success' && steps.push.outputs.rosters_held != 'true' }}
+          TRIED_STATS: ${{ steps.stats.outcome == 'success' }}
+          TRIED_JV: ${{ steps.jv.outcome == 'success' }}
+          TRIED_FRESHMAN: ${{ steps.freshman.outcome == 'success' }}
+          TRIED_ROSTERS: ${{ steps.rosters.outputs.fetched == 'true' }}
+        run: scripts/held-back-issues.sh soccer stats jv freshman rosters
 
       - name: Summary
         if: always()
