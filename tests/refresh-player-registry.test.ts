@@ -96,24 +96,35 @@ describe('scripts/refresh-player-registry.sh', () => {
     expect(errors[0]).toContain('"Jhayde Domingo" (macdonald) to MaxPreps career 36jirp6p2fr44');
   });
 
-  it('when the rebuild re-keys a file filed by person: restores everything, says which in one error annotation, exits 1', () => {
+  it('when the rebuild re-keys a file filed by person: keeps it for the commit with the rosters and registry, warns which, exits 0', () => {
+    // Held the rosters back until 2026-12-01, when one corrected spelling cost soccer every team's roster.
     const r = run({ editRosters: true, build: 'rekey' });
-    expect(r.status).toBe(1);
-    expect(r.calls).toEqual(['pnpm -s build-players --no-stamp']);
-    expect(r.changed).toBe('');
-    expect(r.read('data/commitments.json')).toBe('{"committed":true}\n');
-    const errors = r.stdout.split('\n').filter((l) => l.startsWith('::error'));
-    expect(errors).toHaveLength(1);
-    expect(errors[0]).toContain('re-keyed a file filed by person');
-    expect(errors[0]).toContain('data/commitments.json');
+    expect(r.status, r.stdout + r.stderr).toBe(0);
+    expect(r.calls).toEqual(['pnpm -s build-players --no-stamp', 'pnpm exec vitest run tests/players-registry.test.ts']);
+    expect(r.changed.split('\n').sort()).toEqual([' M data/commitments.json', ' M data/players.json', ' M data/soccer/rosters.json']);
+    expect(r.read('data/commitments.json')).toBe('{"rekeyed":true}\n');
+    expect(r.stdout).not.toContain('::error');
+    const warnings = r.stdout.split('\n').filter((l) => l.startsWith('::warning'));
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toMatch(/^::warning title=Player registry \(soccer records re-keyed\)::/);
+    expect(warnings[0]).toContain('data/commitments.json');
   });
 
-  it('lists the registry a refresh commits, never a file filed by person, and fails outside a repository', () => {
+  it('when the registry tests refuse a re-keyed rebuild: restores the file filed by person with the rest, exits 1', () => {
+    const r = run({ editRosters: true, build: 'rekey', test: 'fail' });
+    expect(r.status).toBe(1);
+    expect(r.changed).toBe('');
+    expect(r.read('data/commitments.json')).toBe('{"committed":true}\n');
+  });
+
+  it('lists the registry a refresh commits with the files filed by person it may re-key, and fails outside a repository', () => {
     const r = spawnSync('bash', [SCRIPT, '--files'], { cwd: REPO, encoding: 'utf8' });
     expect(r.status).toBe(0);
     const files = r.stdout.trim().split(/\s+/);
     expect(files).toContain('data/players.json');
-    expect(files.filter((f) => !f.endsWith('/player-index.json') && f !== 'data/players.json')).toEqual([]);
+    expect(files).toEqual(expect.arrayContaining(['data/player-accounts.json', 'data/commitments.json', 'data/soccer/clubs.json']));
+    const curated = (f: string) => f === 'data/player-accounts.json' || f === 'data/commitments.json' || /^data\/[\w-]+\/clubs\.json$/.test(f);
+    expect(files.filter((f) => !f.endsWith('/player-index.json') && f !== 'data/players.json' && !curated(f))).toEqual([]);
     expect(spawnSync('bash', [SCRIPT, '--files'], { cwd: tmpdir(), encoding: 'utf8' }).status).toBe(1);
   });
 

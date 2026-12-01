@@ -66,7 +66,7 @@ import { z } from 'zod';
 
 import { slugId } from '../schema-primitives';
 import type { ClubRegion, ClubsView } from './clubs-schema';
-import { editDistance, nameKey, nameTokens } from './name-compare';
+import { editDistance, nameKey, nameTokens, slipApart } from './name-compare';
 import { givenForms } from './nicknames';
 
 /** The kind an affiliation source built from the kept copy carries (lib/players/clubs-schema.ts CLUB_SOURCE_KINDS). */
@@ -423,11 +423,14 @@ export function birthYearsFromTeamName(teamName: string): number[] | null {
  * start of the other ("Ben", "Benjamin"; three letters at least), or one spelling of the other (`respelled`). A middle
  * name on either side is not compared ("Ranvijay Abhimanyu Sinha" and "Ranvijay Sinha"); a second given name in
  * parentheses after the first is one of the first names (`givenNames`: "Aaron (Yaozeng) Huang", "Yaozeng Huang").
+ * Or the same first name and a one-word last name respelled (`slipApart`: "Mikkel Palateo", "Mikkel Palattao"): a
+ * school roster that corrects a surname's spelling must not leave a tie its club roster backs unbacked (2026-12-01).
  */
 export function isAnotherFormOf(rowName: string, rosterName: string): boolean {
   const row = nameTokens(rowName);
   const roster = nameTokens(rosterName);
   if (row.length < 2 || roster.length < 2) return false;
+  if (row.length === 2 && roster.length === 2 && row[0] === roster[0] && slipApart(row[1], roster[1])) return true;
   if (!sameSurname(rowName, rosterName)) return false;
   return givenNames(rowName, row[0]).some((a) => givenNames(rosterName, roster[0]).some((b) => sameGivenName(a, b)));
 }

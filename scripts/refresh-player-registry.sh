@@ -17,15 +17,18 @@
 # hand-curated file: the overlay the build stamps (--no-stamp), and the files filed by person (below).
 #
 # The registry a refresh commits is data/players.json and each sport's data/<sport>/player-index.json (the row ->
-# person index the pages read). `--files` prints them, for the workflows that restore and commit them with the
-# rosters; it exits 1 rather than print nothing.
+# person index the pages read), plus the files filed by person the rebuild may re-key (below). `--files` prints them
+# all, for the workflows that restore and commit them with the rosters; it exits 1 rather than print nothing.
 #
 #   scripts/refresh-player-registry.sh --files
 #
 # The files filed by person (data/player-accounts.json, data/commitments.json, each sport's clubs.json) are hand-curated
-# research: a refresh never commits them. A rebuild rewrites one only when it retires an id something is filed under
-# (two records found to be one person); then this step fails like any other refused rebuild, so a person runs
-# `pnpm build-players`, checks what moved and commits it.
+# research, but a rebuild rewrites them mechanically: an id the registry retired (two records found to be one person)
+# becomes the id that stayed, and a record's `name` follows the person's official spelling (lib/players rekeyRecords,
+# rekeyAccounts). That used to fail this step and hold back every roster of the sport until a person committed it by
+# hand (soccer 2026-12-01: one name's corrected spelling, "Viviana" -> "Vivianna" Pena, held back all 123 teams'
+# rosters). The owner wants refreshes never blocked (2026-12-01), so the re-keyed files are now committed with the
+# rosters and the registry, and a warning annotation names them for a person to look over.
 #
 # Exit 0: rosters unchanged (nothing to do), or rebuilt and tested. Exit 1: rosters and registry restored.
 set -uo pipefail
@@ -34,13 +37,13 @@ set -uo pipefail
 registry_files() {
   git ls-files -- data/players.json 'data/*/player-index.json'
 }
-# The files filed by person the repository holds, which a refresh never commits.
+# The files filed by person the repository holds: committed with the registry when a rebuild re-keys them.
 person_files() {
   git ls-files -- data/player-accounts.json data/commitments.json 'data/*/clubs.json'
 }
 
 if [ "${1:-}" = "--files" ]; then
-  files="$(registry_files)" || { echo "refresh-player-registry.sh: the registry's files are not in this repository" >&2; exit 1; }
+  files="$(registry_files; person_files)" || { echo "refresh-player-registry.sh: the registry's files are not in this repository" >&2; exit 1; }
   [ -n "$files" ] || { echo "refresh-player-registry.sh: no registry files" >&2; exit 1; }
   echo $files
   exit 0
@@ -78,12 +81,6 @@ if ! pnpm -s build-players --no-stamp 2>&1 | tee "$log"; then
   exit 1
 fi
 
-if [ "${#filed_by_person[@]}" -gt 0 ] && ! git diff --quiet -- "${filed_by_person[@]}"; then
-  annotate "pnpm build-players re-keyed a file filed by person on the new $sport rosters (it retired an id something is filed under: $(git diff --name-only -- "${filed_by_person[@]}" | tr '\n' ' ')), so they are not committed. Run pnpm build-players, check what moved, and commit it."
-  restore
-  exit 1
-fi
-
 if ! pnpm exec vitest run tests/players-registry.test.ts 2>&1 | tee "$log"; then
   reason="$(grep -m1 -E '(AssertionError|Error):' "$log" || echo 'see the step log')"
   annotate "tests/players-registry.test.ts failed on the registry rebuilt from the new $sport rosters, so they are not committed: ${reason}. Run pnpm build-players and the test by hand."
@@ -92,3 +89,10 @@ if ! pnpm exec vitest run tests/players-registry.test.ts 2>&1 | tee "$log"; then
 fi
 
 echo "rebuilt the registry from the new $sport rosters; tests/players-registry.test.ts passed"
+
+# Re-keyed files filed by person ride with the rosters (see the header); a person looks over what moved.
+if [ "${#filed_by_person[@]}" -gt 0 ] && ! git diff --quiet -- "${filed_by_person[@]}"; then
+  moved="$(git diff --name-only -- "${filed_by_person[@]}" | tr '\n' ' ')"
+  echo "::warning title=Player registry (${sport} records re-keyed)::pnpm build-players re-keyed records filed by person on the new ${sport} rosters (${moved% }): an id it retired became the id that stayed, or a name took the roster's spelling. They are committed with the rosters; look over the refresh commit's diff of them."
+  git diff -U0 -- "${filed_by_person[@]}" | grep -E '^[-+] ' | head -n 40 || true
+fi
