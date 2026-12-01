@@ -385,30 +385,22 @@ describe('the soccer recruiting pages (data/soccer/{clubs,rosters-enrichment}.js
     const onJv = raw.memberships.filter((t) => levels.get(t.playerId)?.has('jv') && !levels.get(t.playerId)?.has('varsity'));
     expect(onJv.length).toBeGreaterThan(0);
     expect(file.jvAffiliations).toHaveLength(onJv.length);
-    // Shown: the JV roster's club line (found by name) and the club page, each JV player marked JV.
-    const line = (team: string, name: string) =>
-      m.clubView.jvPlayerClubGroups(team as never, name).flatMap((g) => g.clubs.map((c) => `${g.label}: ${c.name}`));
-    expect(line('branham', 'Samantha Erickson')).toEqual(['Club: Force']);
-    expect(line('willow-glen', 'Lelie Vatton Raclot')).toEqual(['Club: Bay Area Surf']);
-    expect(line('branham', 'Nobody Here')).toEqual([]);
-    // Her own Hudl profile lists the club's team (2026-11-25); the league rosters give her no class year.
-    expect(line('mountain-view', 'Noa Goldberg')).toEqual(['Club: Force']);
-    const force = m.clubView.buildClubPageView('de-anza-force')!;
-    const jvRows = force.groups.flatMap((g) => g.rows).filter((r) => r.facts[0] === 'JV');
-    expect(jvRows.map((r) => r.name).sort()).toEqual([
-      'Caroline Zhang',
-      'Isabel Ramirez-Ortega',
-      'Kaia Gurdak',
-      'Mari Madalen Jan',
-      'Noa Goldberg',
-      'Reagan Connors',
-      'Samantha Bonar',
-      'Samantha Erickson',
-      'Shea Murphy',
-      'Taylor Laughter',
-      'Yuli Arbel',
-    ]);
-    for (const r of jvRows) expect(r.school.href).toMatch(/#jv-roster$/);
+    // Shown: the JV roster's club line (found by name) and the club page, each JV player marked JV. Held to the data,
+    // never to named players: a player who moves up to varsity takes her ties to her varsity row (Branham's Samantha
+    // Erickson, 2026-12-01), and a refresh must not fail over it.
+    const groups = (team: string, name: string) => m.clubView.jvPlayerClubGroups(team as never, name);
+    expect(groups('branham', 'Nobody Here')).toEqual([]);
+    for (const a of file.jvAffiliations) {
+      const shown = groups(a.teamSlug, a.fullName).flatMap((g) => g.clubs.map((c) => `${g.status} ${c.slug}`));
+      expect(shown, `${a.teamSlug} / ${a.fullName}`).toContain(`${a.status} ${a.club}`);
+    }
+    for (const club of new Set(file.jvAffiliations.map((a) => a.club))) {
+      const page = m.clubView.buildClubPageView(club)!;
+      const jvRows = page.groups.flatMap((g) => g.rows).filter((r) => r.facts[0] === 'JV');
+      const tied = [...new Set(file.jvAffiliations.filter((a) => a.club === club).map((a) => a.fullName))].sort();
+      expect([...new Set(jvRows.map((r) => r.name))].sort(), club).toEqual(tied);
+      for (const r of jvRows) expect(r.school.href).toMatch(/#jv-roster$/);
+    }
     expect(m.clubView.rostersWords()).toBe('varsity rosters and JV lists');
     // The areas searched for every club in the 2026-11-21 round (lib/players/clubs.ts): not the Central Coast.
     expect(m.clubs.SEARCHED_REGIONS).toEqual(['san-francisco', 'peninsula', 'south-bay']);

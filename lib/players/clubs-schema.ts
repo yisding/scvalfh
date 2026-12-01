@@ -326,7 +326,8 @@ export const AffiliationSourceSchema = z.object({
    * Set by hand, on a `league-roster` source only: the name the roster lists the player under, when it is not the
    * row's, and the tie was made on the owner's decision that they are one player (2026-11-28): the same last name,
    * and a first name that is a short form of the other ("Gigi" and "Giuliana", lib/players/nicknames.ts; "Ben" and
-   * "Benjamin"), or a spelling one letter or two apart ("Viviana" and "Vivianna"). `isAnotherFormOf`
+   * "Benjamin"), or a spelling one letter or two apart ("Viviana" and "Vivianna"); or the same first name and a last
+   * name respelled ("Palateo" and "Palattao", 2026-12-01). `isAnotherFormOf`
    * (lib/players/club-rosters.ts) is the test. The league-roster rule never makes such a match itself (its rule 1
    * asks for the same name).
    */

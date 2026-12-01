@@ -614,3 +614,17 @@ describe('withoutNullPart', () => {
     expect(withoutNullPart({ firstName: 'Ava', lastName: 'Smith', fullName: 'Ava Smith' }).fullName).toBe('Ava Smith');
   });
 });
+
+describe('parseRosterPage: a byte MaxPreps could not decode', () => {
+  it('drops U+FFFD from names and jersey numbers, so the page parses as if it were not there (El Camino SSF, 2026-12-01)', () => {
+    const html = fixture('mitty');
+    const clean = parseRosterPage(html, { url: 'mitty' });
+    const first = clean.players[0];
+    expect(first).toBeDefined();
+    const last = first.lastName ?? '';
+    expect(last).not.toBe('');
+    const broken = html.split(last).join(`${last}\uFFFD`);
+    expect(broken).not.toBe(html);
+    expect(parseRosterPage(broken, { url: 'mitty' })).toEqual(clean);
+  });
+});

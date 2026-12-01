@@ -4698,7 +4698,7 @@
     },
     {
       "playerId": "pa5d3691015",
-      "name": "Mikkel Palattao",
+      "name": "Mikkel Palateo",
       "club": "san-jose-spartans",
       "clubTeam": "San Jose Spartans 17U 300 Elite",
       "status": "current",
@@ -4711,7 +4711,8 @@
           "quote": "San Jose Spartans 17U 300 Elite (17U) | Mikkel Palattao | Class of 2027",
           "statedSchool": null,
           "statedClassYear": 2027,
-          "sourceDate": "2025-26"
+          "sourceDate": "2025-26",
+          "rosterName": "Mikkel Palattao"
         },
         {
           "url": "https://api.the-passport.com/api/players/by-player-number/131188",

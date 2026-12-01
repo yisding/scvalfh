@@ -129,6 +129,10 @@ jobs:
     # reaches the commit step.
     timeout-minutes: 60
 
+    env:
+      # Where the Test step says why it held a file back (scripts/held-back-issues.sh files it).
+      HELD_BACK_DIR: /tmp/held-back
+
     steps:
       - name: Check out
         uses: actions/checkout@v7
@@ -254,6 +258,11 @@ jobs:
         id: test
         run: |
           set -uo pipefail
+          held() {
+            [ -n "${HELD_BACK_DIR:-}" ] || return 0
+            mkdir -p "$HELD_BACK_DIR"
+            echo "pnpm test failed with this run's $2 (see the run's Test step for the failing tests)" > "$HELD_BACK_DIR/$1.txt"
+          }
           if pnpm test; then exit 0; fi
           jv_changed=false
           stats_changed=false
@@ -268,19 +277,21 @@ jobs:
             cp data/field-hockey/jv.json "$NEW_JV"
             echo "::warning::the tests failed; testing again without this run's data/field-hockey/jv.json"
             git checkout -- data/field-hockey/jv.json
-            if pnpm test; then echo "jv_restored=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-            if [ "$stats_changed" != true ]; then echo "jv_restored=true" >> "$GITHUB_OUTPUT"; exit 1; fi
+            if pnpm test; then echo "jv_restored=true" >> "$GITHUB_OUTPUT"; held jv data/field-hockey/jv.json; exit 0; fi
+            if [ "$stats_changed" != true ]; then echo "jv_restored=true" >> "$GITHUB_OUTPUT"; held jv data/field-hockey/jv.json; exit 1; fi
             # Not the JV file alone: put it back and try without this run's stats file instead.
             cp "$NEW_JV" data/field-hockey/jv.json
           fi
           echo "::warning::the tests failed; testing again without this run's data/field-hockey/player-stats.json"
           git checkout -- data/field-hockey/player-stats.json
           echo "stats_restored=true" >> "$GITHUB_OUTPUT"
+          held stats data/field-hockey/player-stats.json
           if pnpm test; then exit 0; fi
           if [ "$jv_changed" != true ]; then exit 1; fi
           echo "::warning::the tests still failed; testing again without this run's data/field-hockey/jv.json either"
           git checkout -- data/field-hockey/jv.json
           echo "jv_restored=true" >> "$GITHUB_OUTPUT"
+          held jv data/field-hockey/jv.json
           pnpm test
 
       # One open issue per official schedule revised upstream (a stale official-revision-check
@@ -419,6 +430,7 @@ jobs:
 
       # Rebase-then-push so a commit landed by a human between checkout and push is not clobbered.
       - name: Push
+        id: push
         if: steps.commit.outputs.changed == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -426,6 +438,25 @@ jobs:
           set -euo pipefail
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      # Never fatal, and never failing the run (a failed run deploys nothing: deploy-cloudflare.yml). A file group this
+      # run held back opens its issue, or updates the open one; a run that commits it again, or fetches it and the tests
+      # accept it unchanged, closes it (scripts/held-back-issues.sh). A refresh that keeps serving an old copy is never
+      # silent.
+      - name: Held-back issues
+        if: always() && steps.commit.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          HELD_STATS: ${{ steps.test.outputs.stats_restored == 'true' }}
+          HELD_JV: ${{ steps.test.outputs.jv_restored == 'true' }}
+          COMMITTED_STATS: ${{ steps.commit.outputs.stats == 'true' && steps.push.outcome == 'success' }}
+          COMMITTED_JV: ${{ steps.commit.outputs.jv == 'true' && steps.push.outcome == 'success' }}
+          TRIED_STATS: ${{ steps.stats.outcome == 'success' && steps.commit.outputs.stats != 'true' }}
+          TRIED_JV: ${{ steps.jv.outcome == 'success' && steps.commit.outputs.jv != 'true' }}
+        run: scripts/held-back-issues.sh field-hockey stats jv
 
       - name: Summary
         if: always()

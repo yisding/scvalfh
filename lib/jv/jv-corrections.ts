@@ -19,7 +19,9 @@
  *     the school against MaxPreps. The row takes the school's score (`provenance.scores: 'school-site'`, the †),
  *     only while MaxPreps still has the score the entry names, so a row MaxPreps fixes is left alone.
  *   - timeFixes: a row whose start time the host school's own schedule gives otherwise, moved to that time while
- *     MaxPreps still has the time the entry names.
+ *     MaxPreps still has the time the entry names. Once MaxPreps has the school's time itself, the two agree: the row
+ *     keeps its time, still confirmed, and the entry counts as used (Piedmont Hills-Leland, 2026-12-01), so a fix
+ *     MaxPreps took never fails the tests a refresh runs.
  *   - opponent: a row that is a real game but names the wrong MaxPreps team for one side. The side
  *     becomes the registry school only while MaxPreps still names the wrong team id (`wrongTeamId`), so
  *     a row MaxPreps fixes is left alone and the entry is reported unused.
@@ -324,6 +326,12 @@ export function applyJvCorrections(games: readonly Game[], config: JvCorrections
       };
       retimed.push({ game: t, source: timeFix.source });
       out.push(t);
+      continue;
+    }
+    if (timeFix && !g.isTimeTba && g.dateLocal.slice(11, 16) === timeFix.time) {
+      // MaxPreps now has the school's time: nothing to move, and the school's schedule still confirms it.
+      seen.add(g.contestId);
+      out.push({ ...g, timeConfirmed: true });
       continue;
     }
     const scoreFix = config.scoreFixes?.[g.contestId];

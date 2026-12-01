@@ -32,6 +32,8 @@ on:
 
 permissions:
   contents: write
+  # One issue per file group a run held back (see "Held-back issues").
+  issues: write
 
 # Shared with the other refreshes: one refresh at a time on main, whichever build.
 concurrency:
@@ -46,6 +48,8 @@ jobs:
 
     env:
       SCVAL_SPORT: val-soccer
+      # Where the Test step says why it held a file back (scripts/held-back-issues.sh files it).
+      HELD_BACK_DIR: /tmp/held-back
 
     steps:
       - name: Check out
@@ -108,6 +112,8 @@ jobs:
           echo "::warning::tests/val-soccer.test.ts failed; testing again with the committed JV file"
           git checkout -- data/val-soccer/jv.json
           echo "restored=true" >> "$GITHUB_OUTPUT"
+          mkdir -p "$HELD_BACK_DIR"
+          echo "tests/val-soccer.test.ts, tests/jv-hub.test.ts or tests/game-aliases.test.ts failed with this run's data/val-soccer/jv.json (see the run's Test step)" > "$HELD_BACK_DIR/jv.txt"
           run
 
       - name: Commit the data that changed
@@ -167,11 +173,28 @@ jobs:
 
       # Rebase-then-push so a commit landed in between (another refresh, a human) is not clobbered.
       - name: Push
+        id: push
         if: steps.commit.outputs.changed == 'true'
         run: |
           set -euo pipefail
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      # Never fatal, and never failing the run (a failed run deploys nothing: deploy-cloudflare.yml). A file group this
+      # run held back opens its issue, or updates the open one; a run that commits it again, or fetches it and the tests
+      # accept it unchanged, closes it (scripts/held-back-issues.sh). A refresh that keeps serving an old copy is never
+      # silent.
+      - name: Held-back issues
+        if: always() && steps.commit.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          HELD_JV: ${{ steps.test.outputs.restored == 'true' }}
+          COMMITTED_JV: ${{ steps.commit.outputs.jv == 'true' && steps.push.outcome == 'success' }}
+          TRIED_JV: ${{ steps.jv.outcome == 'success' && steps.commit.outputs.jv != 'true' }}
+        run: scripts/held-back-issues.sh val-soccer jv
 
       - name: Summary
         if: always()

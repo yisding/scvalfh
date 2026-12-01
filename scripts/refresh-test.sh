@@ -20,7 +20,9 @@
 # stats and JV games (2026-11-23); the loaders now report that roster drift instead of failing
 # (lib/players/roster-drift.ts), and this keeps whatever a remaining failure does not need.
 #
-# Writes restored=true and restored_<group>=true to $GITHUB_OUTPUT for each group put back. Exit: the tests' verdict.
+# Writes restored=true and restored_<group>=true to $GITHUB_OUTPUT for each group put back, and, when $HELD_BACK_DIR
+# is set, the first run's failures to $HELD_BACK_DIR/<group>.txt: the reason scripts/held-back-issues.sh files an
+# issue with. Exit: the tests' verdict.
 set -uo pipefail
 
 sport="${1:?usage: scripts/refresh-test.sh <sport> <test file>...}"
@@ -37,9 +39,22 @@ files_of() {
   esac
 }
 
-run() { pnpm exec vitest run "${tests[@]}"; }
+log="$(mktemp)"
+run() { pnpm exec vitest run "${tests[@]}" 2>&1 | tee "$log"; return "${PIPESTATUS[0]}"; }
 
 if run; then exit 0; fi
+first="$(mktemp)"
+cp "$log" "$first"
+
+# Why a group was held back: the failures of the run that had all of this run's files.
+held() {
+  [ -n "${HELD_BACK_DIR:-}" ] || return 0
+  mkdir -p "$HELD_BACK_DIR"
+  {
+    echo "the $sport tests (${tests[*]}) failed with this run's $1:"
+    grep -E '(^ *(FAIL|×) )|(AssertionError|Error):' "$first" | head -n 30
+  } > "$HELD_BACK_DIR/$1.txt"
+}
 
 changed=()
 for g in jv freshman stats rosters; do
@@ -68,6 +83,7 @@ restore() {
   git checkout -- $(files_of "$1")
   echo "restored=true" >> "$out"
   echo "restored_$1=true" >> "$out"
+  held "$1"
 }
 
 for g in "${changed[@]}"; do
@@ -77,6 +93,7 @@ for g in "${changed[@]}"; do
   if run; then
     echo "restored=true" >> "$out"
     echo "restored_$g=true" >> "$out"
+    held "$g"
     echo "::warning::the $sport tests refused this run's $g: it is not committed; the other files are"
     exit 0
   fi
