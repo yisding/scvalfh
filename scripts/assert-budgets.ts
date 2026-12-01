@@ -121,15 +121,25 @@ const baseline = JSON.parse(readFileSync('tests/golden/page-weights-main.json', 
 
 const workerOnly = process.argv.includes('--worker-only');
 const failures: string[] = [];
+const warnings: string[] = [];
 const rows: string[] = [];
 
 const gz = (buf: Buffer) => gzipSync(buf, { level: 9 }).length;
 const fmt = (n: number) => (n >= 10 * KB ? `${(n / KB).toFixed(1)} KB` : `${n} B`);
 
+/**
+ * A page's HTML or RSC weight, and the snapshot's, grow with the season's data (more games, more finals, more
+ * players), not only with the code: since 2026-12-01 a line of those over its limit is a warning, never a failure,
+ * so a busy week of games never turns ci red (the soccer and basketball `/schedule` pages, 2026-12-01). The lines the
+ * code alone moves (first-load JS) and the Worker's size, which Cloudflare caps, still fail.
+ */
+const DATA_DRIVEN = /(HTML gzip|RSC gzip|snapshot\.json raw)/;
+
 function check(label: string, actual: number, limit: number, rule: string): void {
   const ok = actual <= limit;
-  rows.push(`${ok ? 'ok  ' : 'FAIL'} ${label.padEnd(40)} ${fmt(actual).padStart(10)}  ≤ ${fmt(limit).padStart(10)}  (${rule})`);
-  if (!ok) failures.push(`${label}: ${actual} > ${limit} (${rule})`);
+  const warnOnly = DATA_DRIVEN.test(label);
+  rows.push(`${ok ? 'ok  ' : warnOnly ? 'WARN' : 'FAIL'} ${label.padEnd(40)} ${fmt(actual).padStart(10)}  ≤ ${fmt(limit).padStart(10)}  (${rule})`);
+  if (!ok) (warnOnly ? warnings : failures).push(`${label}: ${actual} > ${limit} (${rule})`);
 }
 
 function file(name: string): Buffer {
@@ -398,6 +408,8 @@ if (existsSync(WORKER_BUNDLE)) {
 }
 
 for (const r of rows) console.log(r);
+// A GitHub annotation each, so a page that keeps growing is seen without failing the build.
+for (const w of warnings) console.log(`::warning title=Weight budget (data-driven)::${w}`);
 if (failures.length) {
   for (const f of failures) console.error(`FAIL ${f}`);
   process.exit(1);

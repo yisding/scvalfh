@@ -900,8 +900,9 @@ Around that merge, three hand-checked layers (audit of 2026-11-03, `docs/DATA-SO
   which MaxPreps still dates Sep 9, is moved to Oct 8, when St. Ignatius' schedule says it was played.
   Girls soccer's (`SOCCER_JV_CORRECTIONS`, from Piedmont Hills' own 2026-27 schedule, given by the owner on
   2026-11-21): Piedmont Hills' Nov 17 JV row, a 0-0 "final" against MaxPreps' "Non JV Opponent", is its scrimmage with
-  Milpitas ("Milpitas (Scrimmage) 5pm/7pm") and is left out; and its Jan 30 JV game with Leland, which MaxPreps has at
-  5:30, starts at 5:00 (`timeFixes`, "Leland 5pm/7pm"), marked confirmed. Its Nov 19 scrimmage with Independence ("JV &
+  Milpitas ("Milpitas (Scrimmage) 5pm/7pm") and is left out; and its Jan 30 JV game with Leland, which MaxPreps had at
+  5:30, starts at 5:00 (`timeFixes`, "Leland 5pm/7pm"), marked confirmed. MaxPreps took that fix itself on 2026-11-30;
+  a time fix MaxPreps has taken keeps the game confirmed and is not reported unused, so it never fails a test. Its Nov 19 scrimmage with Independence ("JV &
   Var combined @ 6pm") needs nothing: Piedmont Hills deleted both MaxPreps rows. Every other game on that schedule
   (dates, hosts, the neutral Menlo game at Monta Vista, the JV-only and varsity-only days, the 5/7, 4/6 and 4/6:15
   start times) already matched.

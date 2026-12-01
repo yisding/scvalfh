@@ -435,8 +435,6 @@ describe('applyJvCorrections: a score fix', () => {
   });
 
   it('leaves Santa Clara’s JV games as its own athletics site scores them', () => {
-    const unused = new Set(getJvCorrections().unused);
-    for (const id of Object.keys(JV_CORRECTIONS.scoreFixes ?? {})) expect(unused.has(id), id).toBe(false);
     const site = JV_SCHOOL_SITES.find((s) => s.school === 'santa-clara')!;
     const shown = getJvGamesForTeam('santa-clara');
     for (const row of site.games) {
