@@ -1,39 +1,39 @@
 {
   "cifssCrossCheck": {
-    "agreements": 10,
+    "agreements": 11,
     "cifssOnlyScored": 0,
-    "compared": 10,
+    "compared": 11,
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0",
-  "contentHash": "0f5e45b2def4ad2770dff5bc49be5accc9eebfb71a94f3c1d58d48f5fdc912e7",
+  "contentHash": "8212b2f6a49c7e55bf6f1bb6cfc6ceee967bc365983fb74c939315ff7ba79896",
   "counts": {
     "byLeague": {
       "bval": {
         "backfilled": 0,
-        "finals": 22,
+        "finals": 26,
         "games": 301,
         "leagueGames": 132,
         "teams": 26
       },
       "pal": {
         "backfilled": 0,
-        "finals": 10,
-        "games": 225,
+        "finals": 11,
+        "games": 227,
         "leagueGames": 110,
         "teams": 16
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 15,
-        "games": 281,
-        "leagueGames": 136,
+        "finals": 16,
+        "games": 288,
+        "leagueGames": 143,
         "teams": 31
       },
       "psal": {
         "backfilled": 0,
-        "finals": 7,
+        "finals": 10,
         "games": 268,
         "leagueGames": 103,
         "teams": 23
@@ -41,15 +41,15 @@
       "sccal": {
         "backfilled": 0,
         "finals": 6,
-        "games": 78,
+        "games": 80,
         "leagueGames": 25,
         "teams": 6
       },
       "scval": {
         "backfilled": 0,
-        "finals": 11,
-        "games": 197,
-        "leagueGames": 96,
+        "finals": 12,
+        "games": 202,
+        "leagueGames": 98,
         "teams": 15
       },
       "wbal": {
@@ -62,26 +62,26 @@
       "wcal": {
         "backfilled": 0,
         "finals": 7,
-        "games": 109,
+        "games": 108,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 54,
-    "games": 1322,
-    "leagueGames": 698,
+    "finals": 61,
+    "games": 1334,
+    "leagueGames": 707,
     "mismatches": 2,
-    "pending": 12,
+    "pending": 13,
     "teams": 133
   },
   "crossCheck": {
-    "agreements": 22,
+    "agreements": 26,
     "backfilled": 0,
-    "compared": 132,
-    "conflicts": 0,
-    "sbliveOnlyScored": 3
+    "compared": 113,
+    "conflicts": 1,
+    "sbliveOnlyScored": 5
   },
-  "fetchedAt": "2026-11-30T15:15:16.349Z",
+  "fetchedAt": "2026-12-01T06:33:12.564Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -156,12 +156,12 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 14,
+  "officialFixturesUnmatched": 12,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 172,
     "official": 6,
-    "sblive": 47
+    "sblive": 46
   },
   "sources": [
     {
@@ -206,7 +206,7 @@
     },
     {
       "label": "lynbrook schedule",
-      "rowCount": 30,
+      "rowCount": 31,
       "status": "ok"
     },
     {
@@ -226,7 +226,7 @@
     },
     {
       "label": "cupertino schedule",
-      "rowCount": 19,
+      "rowCount": 21,
       "status": "ok"
     },
     {
@@ -236,7 +236,7 @@
     },
     {
       "label": "los-altos schedule",
-      "rowCount": 31,
+      "rowCount": 32,
       "status": "ok"
     },
     {
@@ -261,7 +261,7 @@
     },
     {
       "label": "wilcox schedule",
-      "rowCount": 18,
+      "rowCount": 25,
       "status": "ok"
     },
     {
@@ -351,7 +351,7 @@
     },
     {
       "label": "westmont schedule",
-      "rowCount": 32,
+      "rowCount": 33,
       "status": "ok"
     },
     {
@@ -401,7 +401,7 @@
     },
     {
       "label": "oak-grove schedule",
-      "rowCount": 15,
+      "rowCount": 16,
       "status": "ok"
     },
     {
@@ -651,7 +651,7 @@
     },
     {
       "label": "woodside schedule",
-      "rowCount": 22,
+      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -706,12 +706,12 @@
     },
     {
       "label": "aptos schedule",
-      "rowCount": 13,
+      "rowCount": 15,
       "status": "ok"
     },
     {
       "label": "harbor schedule",
-      "rowCount": 19,
+      "rowCount": 20,
       "status": "ok"
     },
     {
@@ -851,12 +851,12 @@
     },
     {
       "label": "everett-alvarez schedule",
-      "rowCount": 12,
+      "rowCount": 13,
       "status": "ok"
     },
     {
       "label": "gonzales schedule",
-      "rowCount": 15,
+      "rowCount": 17,
       "status": "ok"
     },
     {
@@ -866,27 +866,27 @@
     },
     {
       "label": "king-city schedule",
-      "rowCount": 11,
+      "rowCount": 12,
       "status": "ok"
     },
     {
       "label": "north-monterey-county schedule",
-      "rowCount": 10,
+      "rowCount": 12,
       "status": "ok"
     },
     {
       "label": "pajaro-valley schedule",
-      "rowCount": 8,
+      "rowCount": 9,
       "status": "ok"
     },
     {
       "label": "seaside schedule",
-      "rowCount": 19,
+      "rowCount": 27,
       "status": "ok"
     },
     {
       "label": "stevenson schedule",
-      "rowCount": 10,
+      "rowCount": 12,
       "status": "ok"
     },
     {
@@ -1310,11 +1310,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive piedmont-hills games",
-      "rowCount": 25,
-      "status": "ok"
-    },
-    {
       "label": "sblive prospect games",
       "rowCount": 15,
       "status": "ok"
@@ -1341,12 +1336,12 @@
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1085,
+      "rowCount": 1105,
       "status": "ok"
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 221,
+      "rowCount": 226,
       "status": "ok"
     },
     {
@@ -1361,7 +1356,7 @@
     }
   ],
   "today": "2026-11-30",
-  "warnings": 27,
+  "warnings": 28,
   "window": {
     "firstGame": "2026-11-16T18:30:00",
     "lastGame": "2027-02-16T19:30:00",
