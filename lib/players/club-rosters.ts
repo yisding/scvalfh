@@ -430,9 +430,17 @@ export function isAnotherFormOf(rowName: string, rosterName: string): boolean {
   const row = nameTokens(rowName);
   const roster = nameTokens(rosterName);
   if (row.length < 2 || roster.length < 2) return false;
-  if (row.length === 2 && roster.length === 2 && row[0] === roster[0] && slipApart(row[1], roster[1])) return true;
+  if (oneWordSurname(rowName) && oneWordSurname(rosterName) && row.length === 2 && roster.length === 2 && row[0] === roster[0] && slipApart(row[1], roster[1])) {
+    return true;
+  }
   if (!sameSurname(rowName, rosterName)) return false;
   return givenNames(rowName, row[0]).some((a) => givenNames(rosterName, roster[0]).some((b) => sameGivenName(a, b)));
+}
+
+/** "Mikkel Palateo": a first name and one plain last word. Not "Sam O-Martin" (a compound surname is compared whole). */
+function oneWordSurname(name: string): boolean {
+  const words = name.trim().split(/\s+/);
+  return words.length === 2 && /^[\p{L}'’]+$/u.test(words[1]);
 }
 
 function sameGivenName(a: string, b: string): boolean {

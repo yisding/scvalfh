@@ -131,7 +131,7 @@ jobs:
 
     env:
       # Where the Test step says why it held a file back (scripts/held-back-issues.sh files it).
-      HELD_BACK_DIR: ${{ runner.temp }}/held-back
+      HELD_BACK_DIR: /tmp/held-back
 
     steps:
       - name: Check out
@@ -454,8 +454,8 @@ jobs:
           HELD_JV: ${{ steps.test.outputs.jv_restored == 'true' }}
           COMMITTED_STATS: ${{ steps.commit.outputs.stats == 'true' && steps.push.outcome == 'success' }}
           COMMITTED_JV: ${{ steps.commit.outputs.jv == 'true' && steps.push.outcome == 'success' }}
-          TRIED_STATS: ${{ steps.stats.outcome == 'success' }}
-          TRIED_JV: ${{ steps.jv.outcome == 'success' }}
+          TRIED_STATS: ${{ steps.stats.outcome == 'success' && steps.commit.outputs.stats != 'true' }}
+          TRIED_JV: ${{ steps.jv.outcome == 'success' && steps.commit.outputs.jv != 'true' }}
         run: scripts/held-back-issues.sh field-hockey stats jv
 
       - name: Summary

@@ -60,7 +60,7 @@ jobs:
     env:
       SCVAL_SPORT: volleyball
       # Where the steps that hold a file group back say why (scripts/held-back-issues.sh files it).
-      HELD_BACK_DIR: ${{ runner.temp }}/held-back
+      HELD_BACK_DIR: /tmp/held-back
 
     steps:
       - name: Check out
@@ -134,12 +134,13 @@ jobs:
         timeout-minutes: 10
         run: |
           set -uo pipefail
-          echo "fetched=true" >> "$GITHUB_OUTPUT"
           # Each script exits 1 when any team's page failed (it still writes its file, keeping that team's
           # previous rows), so the JV pages are read whatever the varsity run said.
           rc=0
           pnpm fetch-rosters || rc=1
           pnpm fetch-rosters --level jv || rc=1
+          # Read by the Held-back issues step: only a fetch that read every page may clear the rosters' issue.
+          if [ "$rc" = 0 ]; then echo "fetched=true" >> "$GITHUB_OUTPUT"; fi
           exit "$rc"
 
       # Never fatal. When the roster fetch changed a roster file, rebuild data/players.json from the new rosters and
@@ -305,9 +306,9 @@ jobs:
           COMMITTED_STATS: ${{ steps.commit.outputs.stats == 'true' && steps.push.outcome == 'success' }}
           COMMITTED_JV: ${{ steps.commit.outputs.jv == 'true' && steps.push.outcome == 'success' }}
           COMMITTED_ROSTERS: ${{ steps.commit.outputs.rosters == 'true' && steps.push.outcome == 'success' && steps.push.outputs.rosters_held != 'true' }}
-          TRIED_STATS: ${{ steps.stats.outcome == 'success' }}
-          TRIED_JV: ${{ steps.jv.outcome == 'success' }}
-          TRIED_ROSTERS: ${{ steps.rosters.outputs.fetched == 'true' }}
+          TRIED_STATS: ${{ steps.stats.outcome == 'success' && steps.commit.outputs.stats != 'true' }}
+          TRIED_JV: ${{ steps.jv.outcome == 'success' && steps.commit.outputs.jv != 'true' }}
+          TRIED_ROSTERS: ${{ steps.rosters.outputs.fetched == 'true' && steps.commit.outputs.rosters != 'true' }}
         run: scripts/held-back-issues.sh volleyball stats jv rosters
 
       - name: Summary

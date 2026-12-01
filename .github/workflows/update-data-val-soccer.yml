@@ -49,7 +49,7 @@ jobs:
     env:
       SCVAL_SPORT: val-soccer
       # Where the Test step says why it held a file back (scripts/held-back-issues.sh files it).
-      HELD_BACK_DIR: ${{ runner.temp }}/held-back
+      HELD_BACK_DIR: /tmp/held-back
 
     steps:
       - name: Check out
@@ -193,7 +193,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           HELD_JV: ${{ steps.test.outputs.restored == 'true' }}
           COMMITTED_JV: ${{ steps.commit.outputs.jv == 'true' && steps.push.outcome == 'success' }}
-          TRIED_JV: ${{ steps.jv.outcome == 'success' }}
+          TRIED_JV: ${{ steps.jv.outcome == 'success' && steps.commit.outputs.jv != 'true' }}
         run: scripts/held-back-issues.sh val-soccer jv
 
       - name: Summary

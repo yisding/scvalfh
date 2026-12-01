@@ -123,8 +123,12 @@ describe('the refreshes run it', () => {
     it(`${w}: after the push, never fatal, with issues: write, and HELD_/COMMITTED_/TRIED_ for each group it names`, () => {
       const yml = readFileSync(path.join(REPO, '.github', 'workflows', `${w}.yml`), 'utf8');
       expect(yml).toMatch(/^permissions:\n(?: {2}.*\n)*? {2}issues: write$/m);
+      // The job-level env cannot read the runner context (GitHub rejects the whole workflow): a plain path.
+      expect(yml).toContain('      HELD_BACK_DIR: /tmp/held-back\n');
       const step = yml.slice(yml.indexOf('      - name: Held-back issues\n'), yml.indexOf('      - name: Summary\n'));
       expect(step.length).toBeGreaterThan(0);
+      // A changed group clears its issue only through a successful push, never as "fetched and unchanged".
+      for (const m of step.matchAll(/TRIED_([A-Z]+): \$\{\{ (.*) \}\}/g)) expect(m[2], m[1]).toContain(`steps.commit.outputs.${m[1].toLowerCase()} != 'true'`);
       expect(yml.indexOf('      - name: Push\n')).toBeLessThan(yml.indexOf('      - name: Held-back issues\n'));
       expect(step).toContain("if: always() && steps.commit.outcome == 'success'");
       expect(step).toContain('continue-on-error: true');

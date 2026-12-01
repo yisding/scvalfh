@@ -210,6 +210,8 @@ describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026
     expect(isAnotherFormOf('Gigi Richert', 'Giuliana Rickert')).toBe(false); // a respelled surname needs the same first name
     expect(isAnotherFormOf('Mikkel Palateo', 'Mikkel Palmer')).toBe(false); // three letters apart is another surname
     expect(isAnotherFormOf('Ana Li', 'Ana Lu')).toBe(false); // a short surname is never respelled
+    expect(isAnotherFormOf('Sam O-Martin', 'Sam Marton')).toBe(false); // a compound surname is compared whole
+    expect(isAnotherFormOf('Sam Marton', 'Sam O-Martin')).toBe(false);
     expect(isAnotherFormOf('Aaron (Yaozeng) Huang', 'Kevin Huang')).toBe(false); // neither given name
     expect(isAnotherFormOf('Aaron Huang (Yaozeng)', 'Yaozeng Huang')).toBe(false); // only straight after the first name
     expect(isAnotherFormOf('Aaron (GK) Huang', 'Gk Huang')).toBe(false); // a note is not a name

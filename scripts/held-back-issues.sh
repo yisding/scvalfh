@@ -21,7 +21,8 @@
 # Per group G (its name upper-cased), from the workflow's step outputs:
 #   HELD_G=true       this run put back the committed copy of the group
 #   COMMITTED_G=true  this run committed and pushed the group
-#   TRIED_G=true      this run fetched the group
+#   TRIED_G=true      this run fetched the whole group and it came out unchanged from the committed copy (a changed
+#                     group clears the issue only through COMMITTED_G, which needs the push to have succeeded)
 # and, when set, $HELD_BACK_DIR/<group>.txt is why (the scripts that hold a group back write it), and $RUN_URL the run.
 #
 # Bookkeeping only: the workflows run it with continue-on-error. Exit 1 only on a usage error or a failed gh call.

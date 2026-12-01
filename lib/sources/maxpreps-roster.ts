@@ -349,7 +349,10 @@ export interface ParseRosterOptions {
  * table header, or a table/array disagreement); returns warnings for the things that are merely
  * odd (a count that does not match, a duplicate id, a grade outside 9–12).
  */
-export function parseRosterPage(html: string, opts: ParseRosterOptions = {}): RosterPage {
+export function parseRosterPage(page: string, opts: ParseRosterOptions = {}): RosterPage {
+  // A byte MaxPreps itself could not decode reaches us as U+FFFD (El Camino SSF girls soccer, 2026-12-01:
+  // "Fernandez\uFFFD", jerseys "7\uFFFD"): never part of a name or a number, so it is dropped before parsing.
+  const html = page.replace(/\uFFFD/g, '');
   const url = opts.url ?? 'roster-page';
   const sportSeasonId = opts.sportSeasonId ?? SPORT_SEASON_ID;
   const fail = (message: string): never => {

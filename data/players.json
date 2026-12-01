@@ -39,7 +39,7 @@
     "multiSeason": 1227,
     "multiSport": 98,
     "nameOnly": 697,
-    "observations": 16844,
+    "observations": 16862,
     "players": 8480,
     "review": 76,
     "stintConflicts": 157,
@@ -14813,6 +14813,11 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "30",
+              "name": "A. Mireles",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -16092,6 +16097,11 @@
               "jersey": "5",
               "name": "Lisandro Sandoval",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "L. Sandoval",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -22289,6 +22299,11 @@
                 "SF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "G. Herrera",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -31141,6 +31156,11 @@
                 "SG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "J. Villavicencio",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -56128,6 +56148,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "41",
+              "name": "E. Vargas",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -65344,14 +65369,14 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": "24�",
+          "jersey": "24",
           "level": "varsity",
           "name": "Akesha Rhaine Prohibido Calleja",
           "observations": [
             {
               "athleteId": "a817127a-bc88-4615-8e02-e5e7953a0e7f",
               "grade": 9,
-              "jersey": "24�",
+              "jersey": "24",
               "name": "Akesha Rhaine Prohibido Calleja",
               "src": "maxpreps-roster"
             }
@@ -72423,14 +72448,14 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": "7�",
+          "jersey": "7",
           "level": "varsity",
           "name": "Amaya negrette",
           "observations": [
             {
               "athleteId": "ba584a0c-d6b7-48cc-af66-78273978eeca",
               "grade": 10,
-              "jersey": "7�",
+              "jersey": "7",
               "name": "Amaya negrette",
               "src": "maxpreps-roster"
             }
@@ -78332,14 +78357,14 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": "10�",
+          "jersey": "10",
           "level": "varsity",
           "name": "Areli Segura-Diaz",
           "observations": [
             {
               "athleteId": "28e27794-6e87-42de-a6fb-7203c495dc56",
               "grade": 9,
-              "jersey": "10�",
+              "jersey": "10",
               "name": "Areli Segura-Diaz",
               "src": "maxpreps-roster"
             }
@@ -105577,7 +105602,7 @@
           "conflicts": [],
           "grade": 12,
           "height": null,
-          "jersey": "13�",
+          "jersey": "13",
           "level": "varsity",
           "name": "Madelyn Valenzuela",
           "observations": [
@@ -105585,7 +105610,7 @@
               "athleteId": "dea228d9-ecf5-46de-90d7-20f32f57a534",
               "captain": true,
               "grade": 12,
-              "jersey": "13�",
+              "jersey": "13",
               "name": "Madelyn Valenzuela",
               "src": "maxpreps-roster"
             }
@@ -143291,14 +143316,14 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": "22�",
+          "jersey": "22",
           "level": "varsity",
           "name": "Jocelyn Padilla",
           "observations": [
             {
               "athleteId": "4f1ff3aa-8068-43ef-8ceb-bddb6b96dc59",
               "grade": 9,
-              "jersey": "22�",
+              "jersey": "22",
               "name": "Jocelyn Padilla",
               "src": "maxpreps-roster"
             }
@@ -145220,14 +145245,14 @@
           "conflicts": [],
           "grade": 9,
           "height": null,
-          "jersey": "20�",
+          "jersey": "20",
           "level": "varsity",
           "name": "Brissa Mendoza Magana",
           "observations": [
             {
               "athleteId": "baecdc65-cfd8-4357-87fb-943da8047465",
               "grade": 9,
-              "jersey": "20�",
+              "jersey": "20",
               "name": "Brissa Mendoza Magana",
               "src": "maxpreps-roster"
             }
@@ -182034,6 +182059,11 @@
               "jersey": "4",
               "name": "Oscar Ibarra",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "O. Ibarra",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -191372,6 +191402,11 @@
                 "SG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "T. Nguyen",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -217966,6 +218001,11 @@
                 "PF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "24",
+              "name": "J. Ratuita",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -256849,6 +256889,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "J. Cabana",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -267522,6 +267567,11 @@
                 "SF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "J. Ramirez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -274637,6 +274687,11 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "T. Pham",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -302299,6 +302354,11 @@
               "jersey": "1",
               "name": "Marcos Sanchez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "M. Sanchez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -306353,6 +306413,11 @@
               "jersey": "11",
               "name": "Isaiah Hernandez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "I. Hernandez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -333870,6 +333935,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "45",
+              "name": "I. Back",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -389512,6 +389582,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "24",
+              "name": "H. Syed",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -397048,6 +397123,11 @@
               "jersey": "12",
               "name": "David Quezada",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "12",
+              "name": "D. Quezada",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -425050,9 +425130,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Isabella Fernandez�",
+      "name": "Isabella Fernandez",
       "names": [
-        "Isabella Fernandez�"
+        "Isabella Fernandez"
       ],
       "stints": [
         {
@@ -425062,13 +425142,13 @@
           "height": null,
           "jersey": "2",
           "level": "varsity",
-          "name": "Isabella Fernandez�",
+          "name": "Isabella Fernandez",
           "observations": [
             {
               "athleteId": "6534ebc1-4d20-4464-b0f3-439dbbc61e47",
               "grade": 10,
               "jersey": "2",
-              "name": "Isabella Fernandez�",
+              "name": "Isabella Fernandez",
               "src": "maxpreps-roster"
             }
           ],
@@ -426752,6 +426832,11 @@
               "jersey": "2",
               "name": "William Nguyen",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "W. Nguyen",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -429939,14 +430024,14 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": "11�",
+          "jersey": "11",
           "level": "varsity",
           "name": "Juliana Saddi",
           "observations": [
             {
               "athleteId": "8d6702db-e531-4287-81a3-d66a1c4bd6af",
               "grade": 10,
-              "jersey": "11�",
+              "jersey": "11",
               "name": "Juliana Saddi",
               "src": "maxpreps-roster"
             }
@@ -446500,6 +446585,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "0",
+              "name": "P. Raman",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -461412,7 +461502,7 @@
         "Kaila Scott",
         "Kalia Scott"
       ],
-      "note": "Kaila Scott (soccer) and Kalia Scott (field-hockey) share a name at this school and no MaxPreps career id: a name is never joined across sports, so they are two records.",
+      "note": "Kaila Scott (soccer) and Kalia Scott (field-hockey) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
       "players": [
         "p5f8bfcf6cc",
         "p547dde8748"
@@ -461429,7 +461519,7 @@
       "names": [
         "Greta Jungjohann"
       ],
-      "note": "Greta Jungjohann (soccer) and Greta Jungjohann (field-hockey) share a name at this school and no MaxPreps career id: a name is never joined across sports, so they are two records.",
+      "note": "Greta Jungjohann (soccer) and Greta Jungjohann (field-hockey) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.",
       "players": [
         "p82f6d6df0b",
         "pa990e8b378"

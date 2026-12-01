@@ -1243,7 +1243,7 @@ function lookAlikes(players: readonly Player[], seasonsOf: (ids: readonly string
           seasons: seasonsOf([a.id, b.id]),
           names: [...new Set([a.name, b.name])],
           players: [a.id, b.id],
-          note: `${a.name} (${[...sportsA].sort().join(', ')}) and ${b.name} (${[...sportsB].sort().join(', ')}) share a name at this school and no MaxPreps career id: a name is never joined across sports, so they are two records.`,
+          note: `${a.name} (${[...sportsA].sort().join(', ')}) and ${b.name} (${[...sportsB].sort().join(', ')}) share a name at this school and no MaxPreps career id in common: a name is never joined across sports, so they are two records.`,
         });
       }
     }
