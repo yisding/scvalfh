@@ -36,10 +36,10 @@ const ON_A_ROW = new Set(
 const TIES = clubs.memberships.filter((m) => ON_A_ROW.has(m.playerId));
 
 describe('soccerClubTeamWords', () => {
-  it('prints every club team in data/soccer/clubs.json in one shape', () => {
-    const values = [...new Set(clubs.memberships.flatMap((a) => (a.clubTeam !== null ? [a.clubTeam] : [])))];
-    const table = Object.fromEntries(values.sort((x, y) => x.localeCompare(y)).map((v) => [v, words(v)]));
-    expect(table).toEqual({
+  // Examples of the wordings the sources have used, each with how a page prints it. Not a list of the file's club teams:
+  // a newly linked team needs no edit here (every team the file holds is held to one shape by the test below).
+  it('prints the club teams the sources have written, each in one shape', () => {
+    const examples: Record<string, string> = {
       "'07 ECNL RL": 'ECNL RL G2007',
       '08/09G Blue': 'Blue G2008/09',
       '09 ECNL': 'ECNL G2009',
@@ -161,7 +161,10 @@ describe('soccerClubTeamWords', () => {
       'U15G Quicksilver Black': 'Quicksilver Black',
       'U16G Quicksilver Black': 'Quicksilver Black',
       'U17/U18G Comp I': 'Comp I',
-    });
+      'Hollister Tremors N1 G2010/11 Black CA': 'Black N1 G2010/11',
+      'Santa Cruz United FC CNL RL G2009/10': 'ECNL RL G2009/10',
+    };
+    for (const [raw, printed] of Object.entries(examples)) expect(words(raw), raw).toBe(printed);
   });
 
   it('never prints a club name or an age group, and writes every birth year one way, last', () => {

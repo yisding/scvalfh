@@ -7611,6 +7611,950 @@
         }
       ],
       "basis": "Found 2026-11-28 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json), which had left the row for want of a club record: G365 Sactown Swish 2026 (2026-05-30, Roseville): Top Flight Elite 14U Red (14U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The program was given a record the same day (its Passport program record and its own site; the owner asked for records for the clubs without one, where it makes sense). The player's own Passport record (players/by-player-number/41920) names no school and gives the class of 2030 and a hometown of San Jose, CA, in the Bay Area or on the Central Coast: medium (rule (b), as widened 2026-11-27). The roster and the record were read live the same day."
+    },
+    {
+      "playerId": "p3c06e5a35b",
+      "name": "Rocco Smith",
+      "club": "lakeshow",
+      "clubTeam": "Lakeshow 17U Showtime Ned",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11368/teams/46459/roster",
+          "kind": "league-roster",
+          "quote": "Lakeshow 17U Showtime Ned (17U) | Rocco Smith | Class of 2027",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/95579",
+          "kind": "other",
+          "quote": "graduationYear 2027; address Palo Alto, CA; team history: Lakeshow (Lakeshow 17U Showtime Ned; Lakeshow 16U Fuca)",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): The Stage Summer Spotlight 2026 (2026-07-18, Oakland): Lakeshow 17U Showtime Ned (17U, class of 2027) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2027 and a hometown of Palo Alto, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "pe32019ef5d",
+      "name": "Lucas Chen",
+      "club": "san-jose-spartans",
+      "clubTeam": "San Jose Spartans 15U 300 Elite",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11193/teams/45021/roster",
+          "kind": "league-roster",
+          "quote": "San Jose Spartans 15U 300 Elite (15U) | Lucas Chen | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/35222",
+          "kind": "other",
+          "quote": "graduationYear 2029; address Santa Clara, CA; team history: San Jose Spartans (San Jose Spartans 15U 300 Elite)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Memorial Day Challenge 2026 (2026-05-23, Oakland): San Jose Spartans 15U 300 Elite (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2029 and a hometown of Santa Clara, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "pb516cfb72e",
+      "name": "Alejandro Gamboa",
+      "club": "south-bay-reapers",
+      "clubTeam": "South Bay Reapers 15U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11251/teams/44147/roster",
+          "kind": "league-roster",
+          "quote": "South Bay Reapers 15U (15U) | Alejandro Gamboa | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/113443",
+          "kind": "other",
+          "quote": "graduationYear 2029; address Gilroy, CA; team history: South Bay Reapers (South Bay Reapers 15U; South Bay Reapers 16U; South Bay Reapers 14U)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): The Stage The Preview NorCal 2026 (2026-03-21, Oakland): South Bay Reapers 15U (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2029 and a hometown of Gilroy, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "pac6cd5cbaf",
+      "name": "Naol Benti",
+      "club": "south-bay-reapers",
+      "clubTeam": "South Bay Reapers 15U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11251/teams/44147/roster",
+          "kind": "league-roster",
+          "quote": "South Bay Reapers 15U (15U) | Naol Benti | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/91447",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Brownell Middle School'; graduationYear 2029; address GILROY, CA; team history: South Bay Reapers (South Bay Reapers 15U; South Bay Reapers 16U; South Bay Reapers 14U)",
+          "statedSchool": "Brownell Middle School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): The Stage The Preview NorCal 2026 (2026-03-21, Oakland): South Bay Reapers 15U (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school (it lists 'Brownell Middle School', a school from before high school, which names no high school); it gives the class of 2029 and a hometown of GILROY, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "pcceb024b37",
+      "name": "Marco Cabezas",
+      "club": "south-bay-snipers",
+      "clubTeam": "South Bay Snipers 16U Jimmy",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11222/teams/47102/roster",
+          "kind": "league-roster",
+          "quote": "South Bay Snipers 16U Jimmy (16U) | Marco Cabezas | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/77369",
+          "kind": "other",
+          "quote": "graduationYear 2028; address Morgan hill, CA; team history: South Bay Snipers (South Bay Snipers 16U Jimmy; South Bay Snipers 15U Jimmy SPSU; South Bay Snipers 15U Jimmy Fall)",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 NorCal Clash 2026 (2026-04-25, Oakland): South Bay Snipers 16U Jimmy (16U, class of 2028) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2028 and a hometown of Morgan hill, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "pb2bbcedc63",
+      "name": "Ethan Freed",
+      "club": "norcal-rush",
+      "clubTeam": "NorCal Rush 17U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11273/teams/46496/roster",
+          "kind": "league-roster",
+          "quote": "NorCal Rush 17U (17U) | ethan freed | Class of 2027",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/133468",
+          "kind": "other",
+          "quote": "graduationYear 2027; address Menlo Park, CA; team history: NorCal Rush (NorCal Rush 17U)",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): The Stage ACT I NorCal 2026 (2026-04-18, Oakland): NorCal Rush 17U (17U, class of 2027) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2027 and a hometown of Menlo Park, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "pb5b520da25",
+      "name": "Sawyer Cohen",
+      "club": "bay-area-impact",
+      "clubTeam": "Bay Area Impact 16U 2029",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/50763/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Impact 16U 2029 (16U) | Sawyer Cohen | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/54629",
+          "kind": "other",
+          "quote": "graduationYear 2029; address Burlingame, CA; team history: Bay Area Impact (Bay Area Impact 16U 2029; Bay Area Impact 15U 2029; Bay Area Impact 14U Black)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): Bay Area Impact 16U 2029 (16U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2029 and a hometown of Burlingame, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "pbc4bbdcad5",
+      "name": "Ahmad Fakhry",
+      "club": "bay-area-impact",
+      "clubTeam": "Bay Area Impact 15U 2030",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/50762/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Impact 15U 2030 (15U) | Ahmad Fakhry | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/66030",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Hillsborough, CA; team history: Bay Area Impact (Bay Area Impact 15U 2030; Bay Area Impact 14U Black; Bay Area Impact 13U Black)",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): Bay Area Impact 15U 2030 (15U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2030 and a hometown of Hillsborough, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "pf5f9566185",
+      "name": "Ryan Huie",
+      "club": "norcal-rush",
+      "clubTeam": "NorCal Rush 17U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11273/teams/46496/roster",
+          "kind": "league-roster",
+          "quote": "NorCal Rush 17U (17U) | Ryan Huie | Class of 2027",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/54596",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Burlingame High School'; graduationYear 2027; address Hillsborough, CA; team history: NorCal Rush (NorCal Rush 17U; NorCal Rush 16U; NorCal Rush 15U Black; NorCal Rush 16U Select; NorCal Rush 15U Select)",
+          "statedSchool": "Burlingame High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): The Stage ACT I NorCal 2026 (2026-04-18, Oakland): NorCal Rush 17U (17U, class of 2027) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/54596, and its team history) names the school ('Burlingame High School'), the class of 2027 and a hometown of Hillsborough, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p9fee83c2f3",
+      "name": "Brandon Yang",
+      "club": "san-jose-spartans",
+      "clubTeam": "San Jose Spartans 16U 300 Elite",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11334/teams/45028/roster",
+          "kind": "league-roster",
+          "quote": "San Jose Spartans 16U 300 Elite (16U) | Brandon Yang | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/50466",
+          "kind": "other",
+          "quote": "graduationYear 2028; address Redwood City, CA; team history: San Jose Spartans (San Jose Spartans 16U 300 Elite)",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): 3Stripes Gold West Regional I & II 2026 (2026-04-10, Anaheim / Ladera Ranch / Oakland / Avondale): San Jose Spartans 16U 300 Elite (16U, class of 2028) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2028 and a hometown of Redwood City, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p6f683ac142",
+      "name": "Jackson Kott",
+      "club": "cali-legends",
+      "clubTeam": "Cali Legends 17U Vaughn",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/44222/roster",
+          "kind": "league-roster",
+          "quote": "Cali Legends 17U Vaughn (17U) | Jackson Kott | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/46282",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Carmel high school'; graduationYear 2028; address Carmel, CA; team history: Cali Legends (Cali Legends 17U Vaughn; Cali Legends 15U; Cali Legends 14U Cali Legends)",
+          "statedSchool": "Carmel high school",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): NorCal For the Love of the Game Hoops in the Sun 2026 (2026-07-03, Oakland): Cali Legends 17U Vaughn (17U, class of 2028) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/46282, and its team history) names the school ('Carmel high school'), the class of 2028 and a hometown of Carmel, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p0f22b5950c",
+      "name": "Jaxson Ruskell",
+      "club": "cali-legends",
+      "clubTeam": "Cali Legends 17U Vaughn",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/44222/roster",
+          "kind": "league-roster",
+          "quote": "Cali Legends 17U Vaughn (17U) | Jaxson Ruskell | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/91480",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Carmel high school'; graduationYear 2028; address Carmel valley, CA; team history: Cali Legends (Cali Legends 17U Vaughn; Cali Legends 15U)",
+          "statedSchool": "Carmel high school",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): NorCal For the Love of the Game Hoops in the Sun 2026 (2026-07-03, Oakland): Cali Legends 17U Vaughn (17U, class of 2028) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/91480, and its team history) names the school ('Carmel high school'), the class of 2028 and a hometown of Carmel valley, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p39a59b7fe0",
+      "name": "Tanner Ota",
+      "club": "san-jose-spartans",
+      "clubTeam": "San Jose Spartans 16U 300 Select",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11222/teams/46844/roster",
+          "kind": "league-roster",
+          "quote": "San Jose Spartans 16U 300 Select (16U) | Tanner Ota | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/39432",
+          "kind": "other",
+          "quote": "graduationYear 2028; address Morgan Hill, CA; team history: San Jose Spartans (San Jose Spartans 16U 300 Select)",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 NorCal Clash 2026 (2026-04-25, Oakland): San Jose Spartans 16U 300 Select (16U, class of 2028) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2028 and a hometown of Morgan Hill, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "pf443367eda",
+      "name": "Joey Maggi",
+      "club": "south-bay-h2g",
+      "clubTeam": "South Bay H2G 17U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11373/teams/44996/roster",
+          "kind": "league-roster",
+          "quote": "South Bay H2G 17U (17U) | Joey Maggi | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/events/11334/teams/44995/roster",
+          "kind": "league-roster",
+          "quote": "South Bay H2G 16U (16U) | Joey Maggi | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/55117",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Oakwood High School'; graduationYear 2028; address Gilroy, CA; team history: South Bay H2G (South Bay H2G 17U; South Bay H2G 16U)",
+          "statedSchool": "Oakwood High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): BTC Bay Barrage 2026 (2026-08-15, Oakland): South Bay H2G 17U (17U, class of 2028) lists a player of this name and class year, and no other tracked school has the name. 1 more of the club's rosters list the player too (South Bay H2G 16U). The player's own Passport record (players/by-player-number/55117, and its team history) names the school ('Oakwood High School'), the class of 2028 and a hometown of Gilroy, CA, and lists the club's team; high (rule (a), the player's own record). The rosters were read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p02ae3bbe72",
+      "name": "Enan Salihovic",
+      "club": "ronin-basketball",
+      "clubTeam": "Ronin 15U Ronin",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11473/teams/52185/roster",
+          "kind": "league-roster",
+          "quote": "Ronin 15U Ronin (15U) | Enan Salihovic | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/77107",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Britton Middle School'; graduationYear 2030; address Morgan Hill, CA; team history: Ronin (Ronin 15U Ronin)",
+          "statedSchool": "Britton Middle School",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Bay Breeze 2026 (2026-10-03, Oakland): Ronin 15U Ronin (15U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school (it lists 'Britton Middle School', a school from before high school, which names no high school); it gives the class of 2030 and a hometown of Morgan Hill, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "paf90e630a0",
+      "name": "Rio Cortez",
+      "club": "salinas-valley-kings",
+      "clubTeam": "Salinas Valley Kings 14U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11193/teams/47750/roster",
+          "kind": "league-roster",
+          "quote": "Salinas Valley Kings 14U (14U) | Rio Cortez | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/events/11193/teams/47751/roster",
+          "kind": "league-roster",
+          "quote": "Salinas Valley Kings 16U Black (16U) | Rio Cortez | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/139768",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Main Street Middle School'; graduationYear 2030; address Soledad, CA; team history: Salinas Valley Kings (Salinas Valley Kings 14U; Salinas Valley Kings 16U Black)",
+          "statedSchool": "Main Street Middle School",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Memorial Day Challenge 2026 (2026-05-23, Oakland): Salinas Valley Kings 14U (14U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. 1 more of the club's rosters list the player too (Salinas Valley Kings 16U Black). The player's own Passport record names no high school (it lists 'Main Street Middle School', a school from before high school, which names no high school); it gives the class of 2030 and a hometown of Soledad, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The rosters were read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p98702df920",
+      "name": "Omar Flores",
+      "club": "salinas-valley-kings",
+      "clubTeam": "Salinas Valley Kings 16U Elite",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11193/teams/47749/roster",
+          "kind": "league-roster",
+          "quote": "Salinas Valley Kings 16U Elite (16U) | Omar Flores | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/139726",
+          "kind": "other",
+          "quote": "graduationYear 2028; address Greenfield, CA; team history: Salinas Valley Kings (Salinas Valley Kings 16U Elite)",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Memorial Day Challenge 2026 (2026-05-23, Oakland): Salinas Valley Kings 16U Elite (16U, class of 2028) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2028 and a hometown of Greenfield, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p2bbf6cb1ac",
+      "name": "Marcus Tsang",
+      "club": "bay-area-hurricanes",
+      "clubTeam": "Bay Area Hurricanes 15U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11368/teams/46059/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Hurricanes 15U (15U) | Marcus Tsang | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/133252",
+          "kind": "other",
+          "quote": "graduationYear 2029; address Campbell, CA; team history: Bay Area Hurricanes (Bay Area Hurricanes 15U)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): The Stage Summer Spotlight 2026 (2026-07-18, Oakland): Bay Area Hurricanes 15U (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2029 and a hometown of Campbell, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p4a29b9f4ce",
+      "name": "Nathan Jou",
+      "club": "ballerz-united",
+      "clubTeam": "Ballerz United 15U BALLERZ UNITED CIRCUIT",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11417/teams/50793/roster",
+          "kind": "league-roster",
+          "quote": "Ballerz United 15U BALLERZ UNITED CIRCUIT (15U) | Nathan Jou | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/29708",
+          "kind": "other",
+          "quote": "graduationYear 2030; address San Jose, CA; team history: Ballerz United (Ballerz United 15U BALLERZ UNITED CIRCUIT; Ballerz United 15U Ballerz United HS; Ballerz United 14U)",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): NorCal For the Love of the Game Labor Day Classic 2026 (2026-09-05, Oakland): Ballerz United 15U BALLERZ UNITED CIRCUIT (15U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2030 and a hometown of San Jose, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p740650f370",
+      "name": "Luke Syslo",
+      "club": "hoopright",
+      "clubTeam": "HoopRight 15U Colin",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/52620/roster",
+          "kind": "league-roster",
+          "quote": "HoopRight 15U Colin (15U) | Luke Syslo | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/85024",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Campbell, CA; team history: HoopRight (HoopRight 15U Colin)",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): HoopRight 15U Colin (15U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2030 and a hometown of Campbell, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p50435fe3c1",
+      "name": "Chiuri Schutz",
+      "club": "ballerz-united",
+      "clubTeam": "Ballerz United 15U BALLERZ UNITED CIRCUIT",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11417/teams/50793/roster",
+          "kind": "league-roster",
+          "quote": "Ballerz United 15U BALLERZ UNITED CIRCUIT (15U) | Chiuri Schutz | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/84085",
+          "kind": "other",
+          "quote": "graduationYear 2030; address saratoga, CA; team history: Ballerz United (Ballerz United 15U BALLERZ UNITED CIRCUIT; Ballerz United 14U Select; Ballerz United 14U; Ballerz United 15U Ballerz United HS)",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): NorCal For the Love of the Game Labor Day Classic 2026 (2026-09-05, Oakland): Ballerz United 15U BALLERZ UNITED CIRCUIT (15U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2030 and a hometown of saratoga, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p39b12c53cd",
+      "name": "Malik Harrat",
+      "club": "bay-area-impact",
+      "clubTeam": "Bay Area Impact 16U 2029",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/50763/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Impact 16U 2029 (16U) | Malik Harrat | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/55252",
+          "kind": "other",
+          "quote": "graduationYear 2029; address Burlingame, CA; team history: Bay Area Impact (Bay Area Impact 16U 2029; Bay Area Impact 15U 2029; Bay Area Impact 14U Black)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): Bay Area Impact 16U 2029 (16U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2029 and a hometown of Burlingame, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p603aafdceb",
+      "name": "Vincent Kim",
+      "club": "bay-area-impact",
+      "clubTeam": "Bay Area Impact 15U 2030",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/50762/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Impact 15U 2030 (15U) | Vincent Kim | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/113967",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Burlingame High School'; graduationYear 2030; address Millbrae, CA; team history: Bay Area Impact (Bay Area Impact 15U 2030; Bay Area Impact 14U Black (Jarrod); Bay Area Impact 14U Black; Bay Area Impact 13U White)",
+          "statedSchool": "Burlingame High School",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): Bay Area Impact 15U 2030 (15U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/113967, and its team history) names the school ('Burlingame High School'), the class of 2030 and a hometown of Millbrae, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p9d3297f1f0",
+      "name": "Aaron Lo",
+      "club": "bay-area-impact",
+      "clubTeam": "Bay Area Impact 16U 2029",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/50763/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Impact 16U 2029 (16U) | Aaron Lo | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/56606",
+          "kind": "other",
+          "quote": "graduationYear 2029; address Burlingame, CA; team history: Bay Area Impact (Bay Area Impact 16U 2029; Bay Area Impact 15U 2029; Bay Area Impact 14U Black)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): Bay Area Impact 16U 2029 (16U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2029 and a hometown of Burlingame, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p7d1e1e1ef2",
+      "name": "Owen Rockich",
+      "club": "sbb-rebels",
+      "clubTeam": "SBB Rebels 14U Black",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11159/teams/41855/roster",
+          "kind": "league-roster",
+          "quote": "SBB Rebels 14U Black (14U) | Owen Rockich | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/118566",
+          "kind": "other",
+          "quote": "academicInfo.school: 'St. Catherine School'; graduationYear 2030; address Morgan Hill, CA; team history: SBB Rebels (SBB Rebels 14U Black)",
+          "statedSchool": "St. Catherine School",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): Breakthrough Rise to the Top Norcal 2026 (2026-05-16, Oakland): SBB Rebels 14U Black (14U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school (it lists 'St. Catherine School', a school from before high school, which names no high school); it gives the class of 2030 and a hometown of Morgan Hill, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "pf221ab7756",
+      "name": "Blake Benson",
+      "club": "sbb-rebels",
+      "clubTeam": "SBB Rebels 15U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11159/teams/47758/roster",
+          "kind": "league-roster",
+          "quote": "SBB Rebels 15U (15U) | Blake Benson | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/121977",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Oakwood School'; graduationYear 2029; address Morgan Hill, CA; team history: SBB Rebels (SBB Rebels 15U)",
+          "statedSchool": "Oakwood School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): Breakthrough Rise to the Top Norcal 2026 (2026-05-16, Oakland): SBB Rebels 15U (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/121977, and its team history) names the school ('Oakwood School'), the class of 2029 and a hometown of Morgan Hill, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p29624dbec9",
+      "name": "Nicholas Kranz",
+      "club": "sbb-rebels",
+      "clubTeam": "SBB Rebels 14U Black",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11159/teams/41855/roster",
+          "kind": "league-roster",
+          "quote": "SBB Rebels 14U Black (14U) | Nicholas kranz | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/events/11157/teams/41859/roster",
+          "kind": "league-roster",
+          "quote": "SBB Rebels 14U Silver (14U) | Nicholas kranz | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/118624",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Gilroy, CA; team history: SBB Rebels (SBB Rebels 14U Black; SBB Rebels 14U Silver)",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): Breakthrough Rise to the Top Norcal 2026 (2026-05-16, Oakland): SBB Rebels 14U Black (14U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. 1 more of the club's rosters list the player too (SBB Rebels 14U Silver). The player's own Passport record names no high school; it gives the class of 2030 and a hometown of Gilroy, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The rosters were read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p76e722ceae",
+      "name": "Silas Morrison",
+      "club": "sbb-rebels",
+      "clubTeam": "SBB Rebels 14U Black",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11159/teams/41855/roster",
+          "kind": "league-roster",
+          "quote": "SBB Rebels 14U Black (14U) | Silas Morrison | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/events/11159/teams/47759/roster",
+          "kind": "league-roster",
+          "quote": "SBB Rebels 14U Blue (14U) | Silas Morrison | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/events/11157/teams/41859/roster",
+          "kind": "league-roster",
+          "quote": "SBB Rebels 14U Silver (14U) | Silas Morrison | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/118619",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Gilroy, CA; team history: SBB Rebels (SBB Rebels 14U Black; SBB Rebels 14U Blue; SBB Rebels 14U Silver)",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): Breakthrough Rise to the Top Norcal 2026 (2026-05-16, Oakland): SBB Rebels 14U Black (14U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. 2 more of the club's rosters list the player too (SBB Rebels 14U Blue; SBB Rebels 14U Silver). The player's own Passport record names no high school; it gives the class of 2030 and a hometown of Gilroy, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The rosters were read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p29d11d3b00",
+      "name": "Calvin Banks",
+      "club": "sbb-rebels",
+      "clubTeam": "SBB Rebels 15U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11159/teams/47758/roster",
+          "kind": "league-roster",
+          "quote": "SBB Rebels 15U (15U) | Calvin Banks | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/139070",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Oakwood High School'; graduationYear 2029; address Morgan Hill, CA; team history: SBB Rebels (SBB Rebels 15U)",
+          "statedSchool": "Oakwood High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): Breakthrough Rise to the Top Norcal 2026 (2026-05-16, Oakland): SBB Rebels 15U (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/139070, and its team history) names the school ('Oakwood High School'), the class of 2029 and a hometown of Morgan Hill, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p0d64133c96",
+      "name": "Nolan Nieto",
+      "club": "salinas-valley-kings",
+      "clubTeam": "Salinas Valley Kings 16U Elite",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11193/teams/47749/roster",
+          "kind": "league-roster",
+          "quote": "Salinas Valley Kings 16U Elite (16U) | Nolan Nieto | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/138851",
+          "kind": "other",
+          "quote": "graduationYear 2028; address Salinas, CA; team history: Salinas Valley Kings (Salinas Valley Kings 16U Elite)",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Memorial Day Challenge 2026 (2026-05-23, Oakland): Salinas Valley Kings 16U Elite (16U, class of 2028) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2028 and a hometown of Salinas, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "pc992ade1b7",
+      "name": "Mason Polo",
+      "club": "bay-area-impact",
+      "clubTeam": "Bay Area Impact 16U Black",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/50800/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Impact 16U Black (16U) | Mason Polo | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/85833",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Summit Shasta'; graduationYear 2029; address South San Francisco, CA; team history: Bay Area Impact (Bay Area Impact 16U Black; Bay Area Impact 16U 2029)",
+          "statedSchool": "Summit Shasta",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): Bay Area Impact 16U Black (16U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/85833, and its team history) names the school ('Summit Shasta'), the class of 2029 and a hometown of South San Francisco, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-01."
+    },
+    {
+      "playerId": "p4e7066c1e0",
+      "name": "Raphael DeTar",
+      "club": "hoopright",
+      "clubTeam": "HoopRight 14U Colin",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11226/teams/41941/roster",
+          "kind": "league-roster",
+          "quote": "HoopRight 14U Colin (14U) | Raphael DeTar | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/events/11157/teams/41942/roster",
+          "kind": "league-roster",
+          "quote": "HoopRight 14U Wan (14U) | Raphael DeTar | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/124911",
+          "kind": "other",
+          "quote": "graduationYear 2030; address San Jose, CA; team history: HoopRight (HoopRight 14U Colin; HoopRight 14U Wan)",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 The Crown 2026 (2026-08-08, Oakland): HoopRight 14U Colin (14U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. 1 more of the club's rosters list the player too (HoopRight 14U Wan). The player's own Passport record names no high school; it gives the class of 2030 and a hometown of San Jose, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The rosters were read again live with the record and its team history, 2026-12-01."
     }
   ]
 }
