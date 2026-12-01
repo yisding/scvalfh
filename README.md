@@ -2831,6 +2831,28 @@ comparison found it; every cited roster was read again live before it was writte
   linked either: a name at two schools;
   six players on Lightning's 2025 rosters, which give no class year.
 
+**Linked on 2026-12-01**, over the rosters MaxPreps posted since the last comparison (Crystal Springs Uplands,
+Aragon, Nueva, Monterey, Watsonville, Hollister, Monte Vista Christian, Stevenson and Pacific Collegiate among them):
+`pnpm compare-club-rosters` and `:basketball` over the kept copies, every cited page read again live the same day.
+
+- **Girls soccer: 77 new ties, all medium, current for 2026-27** (50 ECNL or ECNL RL rows, 25 GotSport Rankings
+  rosters on birth years, 2 Hudl GA rows), each found on its page as the page shows it, at 18 schools; Crystal Springs
+  10. Three ECNL RL rows with no class year (Zoe Koh, Mayte and Marylin Loza-Valdez) link on their team's birth
+  years. Left out as on 2026-11-27: Taylor Williams (Branham) at Marin FC and Alexia Ramirez (Evergreen Valley JV) at
+  Mustang, and by the same rule Johanna Hernandez (Monterey) on Almaden FC's U16 GA in San Jose: a common name, a
+  club far from the school, no other page.
+- **Boys basketball: 32 new ties** (8 high, 24 medium), each with the player's own Passport record and team history
+  read again: a record naming the row's school is rule (a), high (Burlingame's Ryan Huie and Vincent Kim, Carmel's
+  Jackson Kott and Jaxson Ruskell, Oakwood's Joey Maggi, Blake Benson and Calvin Banks, Summit Shasta's Mason Polo);
+  one naming no high school (a middle school is none) with a hometown in the Bay Area or on the Central Coast is rule
+  (b), medium; Crystal Springs 3 (Ethan Freed to NorCal Rush, Sawyer Cohen and Ahmad Fakhry to Bay Area Impact). Not
+  linked: three records that name another school (Leland's Malachi Charles: University Preparatory Academy;
+  Hollister's Derrick Jones: Overfelt, as before; Salinas JV's Brandon Medrano: Soledad) and seven with no hometown.
+- **Volleyball and field hockey**: nothing new (field hockey's three remaining names are the common names left out on
+  2026-11-27).
+- Crystal Springs' other players are on no kept club roster; its Alyssa Lin is on Davis Legacy's ECNL RL G2011/12, a
+  club with no record and away from the schools, and is not linked.
+
 ### Soccer and basketball: last season's commitments
 
 `data/soccer/prior-commits.json` and `data/basketball/prior-commits.json` hold which of the 2025-26 varsity

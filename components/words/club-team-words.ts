@@ -23,12 +23,14 @@
  *
  * The data file keeps its own wording: this is display only, so a source's spelling is still there
  * for a maintainer, and a tie added by hand later is printed in the same shape without an edit.
- * tests/ui/club-team-words.test.ts pins what every `clubTeam` in data/soccer/clubs.json reads as.
+ * tests/ui/club-team-words.test.ts holds every `clubTeam` in data/soccer/clubs.json to one shape, with examples of
+ * the wordings sources have used.
  */
 
 /** A league, as matched in a source's wording, and how a page names it. Order matters: RL before ECNL. */
 const LEAGUES: ReadonlyArray<readonly [RegExp, string]> = [
-  [/\b(?:ECNL[\s-]*RL|RL[\s-]*ECNL|ECRL)\b/i, 'ECNL RL'],
+  // "CNL RL" is a league's own slip for ECNL RL (Santa Cruz United's "CNL RL G2009/10", 2026-12-01).
+  [/\b(?:ECNL[\s-]*RL|RL[\s-]*ECNL|ECRL|CNL[\s-]*RL)\b/i, 'ECNL RL'],
   [/\bECNL\b/i, 'ECNL'],
   [/\b(?:GA|Girls Academy)(?:\s+(II))?\b/i, 'GA'],
   // N1 before NPL: "N1NPL" is the National 1 League, not two leagues.
@@ -88,7 +90,8 @@ export function soccerClubTeamWords(clubTeam: string, clubNames: readonly string
   for (const name of names) {
     s = s.replace(new RegExp(`(?<![\\w])${escape(name)}(?![\\w])`, 'gi'), ' ');
   }
-  s = s.replace(/\(CA\)/gi, ' ');
+  // The state, as "(CA)" or a bare trailing "CA" ("Hollister Tremors N1 G2010/11 Black CA").
+  s = s.replace(/\(CA\)/gi, ' ').replace(/\s+CA\s*$/, ' ');
 
   // Age groups before birth years: the 16 of "U-16" is not a birth year.
   s = s.replace(AGE_WORDS, ' ');
