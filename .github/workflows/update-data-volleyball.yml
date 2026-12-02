@@ -188,16 +188,21 @@ jobs:
           git show HEAD:data/volleyball/snapshot.meta.json > "$PREV" 2>/dev/null || true
           SNAPSHOT=$(node -e '
             const fs = require("node:fs");
-            const hashOf = (p) => {
-              try { return JSON.parse(fs.readFileSync(p, "utf8")).contentHash ?? null; }
+            const read = (p) => {
+              try { return JSON.parse(fs.readFileSync(p, "utf8")); }
               catch { return null; }
             };
-            const next = hashOf("data/volleyball/snapshot.meta.json");
-            const prev = hashOf(process.argv[1]);
-            process.stdout.write(next === null || prev === null || next !== prev ? "true" : "false");
+            const next = read("data/volleyball/snapshot.meta.json");
+            const prev = read(process.argv[1]);
+            // A new Pacific day (`today`, the day of `fetchedAt`) is a change too, even when no score moved: the site
+            // "today" is the day of the snapshot (lib/data.ts getToday), so dropping it would leave the home page on
+            // yesterday until some score changed. At most one such commit a day.
+            const changed = !next?.contentHash || !prev?.contentHash || next.contentHash !== prev.contentHash
+              || next.today !== prev.today;
+            process.stdout.write(changed ? "true" : "false");
           ' "$PREV")
           if [ "$SNAPSHOT" != "true" ]; then
-            echo "no snapshot change — only the run timestamp moved"
+            echo "no snapshot change — only the run timestamp moved, on the same Pacific day"
             git checkout -- data/volleyball/snapshot.json data/volleyball/snapshot.meta.json
             # The claims file rides with the snapshot; it may be new and untracked, so remove it then.
             git checkout -- data/volleyball/claims.json 2>/dev/null || rm -f data/volleyball/claims.json

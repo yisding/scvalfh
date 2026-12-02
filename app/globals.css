@@ -541,7 +541,7 @@
   .sx-day:hover { background: var(--sx-surface-2); }
   .sx-day[aria-current] { color: var(--sx-text); font-weight: 700; box-shadow: inset 0 -3px 0 var(--sx-accent); }
   .sx-day[aria-current] > b { font-weight: 700; }
-  .sx-day[data-today] { color: var(--sx-accent-ink); font-weight: 700; }   /* the word "Today" is the today marker */
+  html:not([data-day-behind]) .sx-day[data-today] { color: var(--sx-accent-ink); font-weight: 700; }   /* the word "Today" is the today marker; not once the day is behind */
   .sx-day > small[data-live] { color: var(--sx-live); font-weight: 700; }
   .sx-day:focus-visible { outline-offset: -3px; }
   .sx-datebar .sx-btn { min-height: 2.75rem; }
@@ -570,7 +570,7 @@
   .sx-cal > :is(a, span) { display: grid; place-items: center; height: 2.75rem; border-radius: var(--sx-r-control); color: var(--sx-text-3); text-decoration: none; }
   .sx-cal > a { color: var(--sx-text); font-weight: 600; }
   .sx-cal > a:hover { background: var(--sx-surface-2); }
-  .sx-cal > a[data-today] { text-decoration: underline; text-decoration-color: var(--sx-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  html:not([data-day-behind]) .sx-cal > a[data-today] { text-decoration: underline; text-decoration-color: var(--sx-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .sx-cal > a[aria-current] { background: var(--sx-text); color: var(--sx-bg); }
 
   /* ── Tabs. One face for the league row (`.sx-league-chip`), page tabs (`.sx-tab`) and option rows
@@ -636,6 +636,13 @@
      data-fest-over (components/festival/follow-script.ts), so the notice comes down without waiting for a build
      (components/home/FestivalNotice.tsx, DESIGN §35.3). */
   html[data-fest-over] [data-festival-notice] { display: none; }
+  /* The day-behind stamp (components/layout/day-behind.ts): once the reader's clock is past the snapshot's Pacific day,
+     today-only words give way to their dated form and the Scores view's notice shows. Without JavaScript nothing is
+     stamped and the build's own words stand. */
+  html:not([data-day-behind]) [data-day-behind-only],
+  html[data-day-behind] [data-day-current-only] { display: none; }
+  .sx-behind { margin: 1rem 0 0; padding: 0.625rem 0.75rem; border: 1px solid var(--sx-border-strong); border-radius: var(--sx-r-control); font-size: 0.9375rem; line-height: 1.375rem; color: var(--sx-text); }
+  .sx-behind a { color: var(--sx-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; }
   /* Shooting Star Thanksgiving's notice, under its own stamp (DESIGN §37). */
   html[data-star-over] [data-star-notice] { display: none; }
   html[data-fest-over] [data-star-notice] { margin-top: 1.25rem; }
@@ -1240,7 +1247,7 @@
     /* The letter, the written label and the bar's side of the zero rule already carry every
        meaning, so nothing needs a fallback channel; fills and shadows need a real edge. */
     .sx-chip { forced-color-adjust: none; border: 1px solid CanvasText; background: Canvas; color: CanvasText; box-shadow: none; }
-    .sx-inset, .sx-stale > p { border: 1px solid CanvasText; }
+    .sx-inset, .sx-stale > p, .sx-behind { border: 1px solid CanvasText; }
     :is(.sx-tab, .sx-league-chip, .sx-opt):is([aria-pressed="true"], [aria-current], [aria-selected="true"]) { outline: 2px solid Highlight; outline-offset: -2px; }
     .sx-pin-note { forced-color-adjust: none; background: Highlight; }
     .sx-mast, .sx-foot, .sx-liveboard { border-color: CanvasText; }
