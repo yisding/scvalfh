@@ -16,6 +16,7 @@ import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
+import { shortDate } from '../../lib/format';
 import { REPO, corpusSnapshotPath } from '../helpers';
 import { textOf } from './html-text';
 
@@ -207,7 +208,7 @@ describe('/schedule: the Scores page for today (components/schedule/ScoreDay.tsx
     expect(html).toMatch(/<h1 class="sr-only">Scores, \w+day, \w+ \d+<\/h1>/);
     expect(html).toContain('<nav class="sx-datebar sx-print-hide" data-sticky="true" aria-label="Game days">');
     // Today's cell is the selected one in every region's set, reads "Today" and links to /.
-    const cells = [...html.matchAll(/<a class="sx-day"([^>]*)>([^<]*)<b>/g)].map((m) => ({
+    const cells = [...html.matchAll(/<a class="sx-day"([^>]*)>((?:[^<]|<\/?span\b[^>]*>)*)<b>/g)].map((m) => ({
       href: m[1].match(/ href="([^"]+)"/)?.[1],
       current: m[1].includes(' aria-current="date"'),
       today: m[1].includes(' data-today=""'),
@@ -217,7 +218,10 @@ describe('/schedule: the Scores page for today (components/schedule/ScoreDay.tsx
     // One selected cell per region's set.
     expect(current.length).toBe(2);
     for (const cell of current) {
-      expect(cell, 'components/schedule/DayNav.tsx selected cell').toEqual({ href: '/', current: true, today: true, word: 'Today' });
+      // "Today", with the weekday beside it for the day-behind stamp (components/layout/day-behind.ts).
+      const weekday = shortDate(today).split(' ')[0];
+      const word = `<span data-day-current-only="">Today</span><span data-day-behind-only="">${weekday}</span>`;
+      expect(cell, 'components/schedule/DayNav.tsx selected cell').toEqual({ href: '/', current: true, today: true, word });
     }
     // Every other cell is a game day's own page.
     for (const cell of cells.filter((c) => !c.current)) expect(cell.href).toMatch(/^\/scores\/\d{4}-\d{2}-\d{2}$/);
