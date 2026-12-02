@@ -12,17 +12,31 @@ import { DAY_BEHIND_ATTR, dayBehindScript, dayEndsAt } from '../../components/la
 
 const REPO = path.resolve(__dirname, '..', '..');
 
-function run(script: string, now: number | 'throws'): Set<string> {
+interface Run {
+  attrs: Set<string>;
+  timers: Array<{ fn: () => void; ms: number }>;
+  shown: Array<() => void>;
+  clock: { now: number | 'throws' };
+}
+
+function run(script: string, now: number | 'throws'): Run {
   const attrs = new Set<string>();
+  const timers: Run['timers'] = [];
+  const shown: Run['shown'] = [];
+  const clock: Run['clock'] = { now };
   const documentElement = { setAttribute: (name: string) => void attrs.add(name) };
   const DateStub = {
     now: () => {
-      if (now === 'throws') throw new Error('no clock');
-      return now;
+      if (clock.now === 'throws') throw new Error('no clock');
+      return clock.now;
     },
   };
-  vm.runInNewContext(script, { document: { documentElement }, Date: DateStub });
-  return attrs;
+  const setTimeout = (fn: () => void, ms: number) => void timers.push({ fn, ms });
+  const addEventListener = (type: string, fn: () => void) => {
+    if (type === 'visibilitychange') shown.push(fn);
+  };
+  vm.runInNewContext(script, { document: { documentElement, addEventListener }, Date: DateStub, setTimeout });
+  return { attrs, timers, shown, clock };
 }
 
 describe('dayEndsAt', () => {
@@ -51,25 +65,49 @@ describe('the head script', () => {
   const ends = dayEndsAt('2026-12-01');
   const script = dayBehindScript(ends);
 
-  it('stamps nothing on the snapshot’s own Pacific day', () => {
-    expect(run(script, Date.parse('2026-12-01T14:40:00Z')).size).toBe(0);
-    expect(run(script, ends - 1).size).toBe(0);
+  it('stamps nothing on the snapshot’s own Pacific day, and sets one timer for its end', () => {
+    const at = Date.parse('2026-12-01T14:40:00Z');
+    const page = run(script, at);
+    expect(page.attrs.size).toBe(0);
+    expect(page.timers.map((t) => t.ms)).toEqual([ends - at]);
+    // A tab left open across midnight turns when the timer fires.
+    page.clock.now = ends;
+    page.timers[0].fn();
+    expect([...page.attrs]).toEqual([DAY_BEHIND_ATTR]);
+    expect(run(script, ends - 1).attrs.size).toBe(0);
   });
 
-  it('stamps data-day-behind from the next Pacific midnight on', () => {
-    expect([...run(script, ends)]).toEqual([DAY_BEHIND_ATTR]);
-    expect([...run(script, Date.parse('2026-12-02T23:16:00Z'))]).toEqual([DAY_BEHIND_ATTR]);
+  it('checks again when the tab is shown, so a timer sleep delayed is not waited for', () => {
+    const page = run(script, Date.parse('2026-12-01T20:00:00Z'));
+    expect(page.shown).toHaveLength(1);
+    // Shown again before midnight: nothing.
+    page.shown[0]();
+    expect(page.attrs.size).toBe(0);
+    // Shown again after it (the laptop slept through midnight): stamped, timer or no timer.
+    page.clock.now = Date.parse('2026-12-02T16:00:00Z');
+    page.shown[0]();
+    expect([...page.attrs]).toEqual([DAY_BEHIND_ATTR]);
+  });
+
+  it('stamps data-day-behind from the next Pacific midnight on, with no timer', () => {
+    for (const at of [ends, Date.parse('2026-12-02T23:16:00Z')]) {
+      const { attrs, timers } = run(script, at);
+      expect([...attrs]).toEqual([DAY_BEHIND_ATTR]);
+      expect(timers).toEqual([]);
+    }
   });
 
   it('never throws, whatever the clock does', () => {
-    expect(run(script, 'throws').size).toBe(0);
+    expect(run(script, 'throws').attrs.size).toBe(0);
   });
 
-  it('interpolates nothing but a whole number', () => {
+  it('interpolates nothing but a whole number, and writes no `<`', () => {
     expect(() => dayBehindScript(Number.NaN)).toThrow();
     expect(() => dayBehindScript(1.5)).toThrow();
-    expect(script).toMatch(/^\(function\(\)\{try\{Date\.now\(\)>=\d+&&document\.documentElement\.setAttribute\('data-day-behind',''\)\}catch\(e\)\{\}\}\)\(\);$/);
-    expect(script.length).toBeLessThan(160);
+    expect(script).toContain(`var E=${ends};`);
+    expect(script.replace(String(ends), '')).not.toMatch(/\d{4,}/);
+    expect(script).not.toContain('<');
+    expect(script.length).toBeLessThan(260);
   });
 });
 

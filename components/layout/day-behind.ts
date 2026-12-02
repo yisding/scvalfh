@@ -26,10 +26,15 @@ export function dayEndsAt(today: string): number {
 }
 
 /**
- * The head script: stamps DAY_BEHIND_ATTR when the reader's clock is at or past `endsMs` (dayEndsAt). A whole
- * number, so nothing but digits is interpolated; `>=` and no `<`, like the other head scripts.
+ * The head script: stamps DAY_BEHIND_ATTR when the reader's clock is at or past `endsMs` (dayEndsAt). A page loaded
+ * before then sets one timer for that instant and checks again whenever the tab is shown, so a tab left open across
+ * midnight turns too, even when sleep or a background tab delayed the timer. A whole number, so nothing but digits is
+ * interpolated; no `<`, like the other head scripts.
  */
 export function dayBehindScript(endsMs: number): string {
   if (!Number.isSafeInteger(endsMs)) throw new Error(`day-behind: ${endsMs} is not an instant in ms`);
-  return `(function(){try{Date.now()>=${endsMs}&&document.documentElement.setAttribute('${DAY_BEHIND_ATTR}','')}catch(e){}})();`;
+  return (
+    `(function(){var E=${endsMs};function c(){try{Date.now()>=E&&document.documentElement.setAttribute('${DAY_BEHIND_ATTR}','')}catch(e){}}` +
+    `c();try{var t=E-Date.now();t>0&&setTimeout(c,t);document.addEventListener('visibilitychange',c)}catch(e){}})();`
+  );
 }

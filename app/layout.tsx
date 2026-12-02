@@ -157,7 +157,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             data-pin-stale on <html> before first paint, so the scope stylesheet below paints the
             right region and home panel first (CLS 0, no reordering). */}
         <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
-        {/* ~120 bytes, blocking: data-day-behind once the reader's Pacific day is past the snapshot's, so the
+        {/* ~240 bytes, blocking: data-day-behind once the reader's Pacific day is past the snapshot's, so the
             Scores page stops calling an old day "Today" when no refresh has landed since
             (components/layout/day-behind.ts). */}
         {DAY_BEHIND_SCRIPT ? <script dangerouslySetInnerHTML={{ __html: DAY_BEHIND_SCRIPT }} /> : null}

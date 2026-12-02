@@ -371,6 +371,11 @@ describe('the timeline rail’s today chip (components/schedule/TimelineRail.tsx
     // Today first (DESIGN §33), then the rest in date order; one row of links, no glyphs.
     expect(rail.map((c) => c.kind)).toEqual(['today', 'up', 'down']);
     expect(rail.map((c) => c.label)).toEqual(['Today', 'Sep 1', 'Oct 30']);
+    // Hidden once the reader's clock is past the snapshot's day (components/layout/day-behind.ts); no other chip is.
+    const { TimelineRail } = await import('../../components/schedule/TimelineRail');
+    const html = renderToStaticMarkup(createElement(TimelineRail, { dates: ['2026-09-01', '2026-10-06', '2026-10-30'], today: '2026-10-06', leagueId: 'scval' }));
+    expect([...html.matchAll(/<li data-day-current-only="">\s*<a [^>]*data-rail-kind="([^"]+)"/g)].map((m) => m[1])).toEqual(['today']);
+    expect(html.split('data-day-current-only').length - 1).toBe(1);
   });
 
   it('reads Next on a day with no game, first in the row, aimed at the next game day, and keeps the month chip', async () => {
