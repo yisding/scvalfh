@@ -205,7 +205,9 @@ export function TimelineRail({ dates, today, leagueId, className }: TimelineRail
         {markers.map((marker) => (
           // `relative`: the sr-only name inside the link needs a positioned ancestor of its own, or
           // it resolves against the page and can widen it at 320px.
-          <li key={`${marker.kind}:${marker.date}`}>
+          // A current Today chip is hidden once the reader's clock is past the snapshot's day (data-day-behind,
+          // components/layout/day-behind.ts): it would call that day "Today". The other chips stand.
+          <li key={`${marker.kind}:${marker.date}`} data-day-current-only={marker.current ? '' : undefined}>
             <a
               href={`#${hrefDate(marker)}`}
               data-rail-date={marker.date}

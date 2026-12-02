@@ -29,6 +29,7 @@ import { REGIONS } from '../../lib/league-config/sections';
 import { regionOf } from '../../lib/leagues';
 import type { Game, LeagueId, RegionId } from '../../lib/types';
 
+import DayBehindNotice from './DayBehindNotice';
 import DateBar from './DayNav';
 import GameList from './GameList';
 import LiveBoard from './LiveBoard';
@@ -53,6 +54,10 @@ import { dayGroups, dayRegions, gamesOfLeague } from './day-summary';
  * A day with no games at all: any day but today says so with the next game day linked; today (home
  * on an off day) says "No games today." and then lists the latest results and the next games, the
  * only place those two sections exist.
+ *
+ * Once the reader's clock is past that day (no refresh has landed since: `<html data-day-behind>`,
+ * components/layout/day-behind.ts) today's view says so (DayBehindNotice) and its today-only words give way to dated
+ * ones, by CSS alone.
  *
  * Static: "today" is the snapshot's own Pacific day (`getToday()`), never `Date.now()`, and nothing
  * here reads search params. The reader's pin and league live in the browser: the scope stylesheet and
@@ -216,6 +221,9 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
         <div className="min-w-0">
           <DateBar date={date} dates={dates} today={today} gamesOn={(d) => getGames({ date: d })} />
 
+          {/* Today's view only, and shown only once the reader's clock is past the snapshot's day (data-day-behind). */}
+          {isToday ? <DayBehindNotice fetchedAt={getFetchedAt()} next={next} /> : null}
+
           {before}
 
           <MyTeamLine lines={teamLines(date, today)} />
@@ -225,7 +233,10 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
               <section className="sx-section" data-first="">
                 <p className="sx-empty">
                   {isToday ? (
-                    'No games today.'
+                    <>
+                      <span data-day-current-only="">No games today.</span>
+                      <span data-day-behind-only="">No games on {dayWords(date)}.</span>
+                    </>
                   ) : (
                     <>
                       No games on this date.

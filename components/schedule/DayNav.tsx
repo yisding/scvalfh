@@ -15,7 +15,8 @@ import { dateBarView, dayCountWords } from './scores-page-view';
  * on it. The selected day and the six game days nearest to it (scores-page-view.ts `dateBarView`),
  * a step arrow each side and the Calendar button, whose panel is the season's month grids.
  *
- * A cell is three lines: the weekday ("Today" on the snapshot's own day), the date, and the number
+ * A cell is three lines: the weekday ("Today" on the snapshot's own day, its weekday again once the reader's clock
+ * is past it: components/layout/day-behind.ts), the date, and the number
  * of games that day in the reader's region. While a game that day is being played the count reads
  * "2 live". Today's cell links to `/`.
  *
@@ -120,7 +121,16 @@ export function DateBar({ date, dates, today, gamesOn }: DateBarProps) {
                   aria-current={cell.current ? 'date' : undefined}
                   data-today={cell.today ? '' : undefined}
                 >
-                  {cell.today ? 'Today' : shortDate(cell.date).split(' ')[0]}
+                  {cell.today ? (
+                    /* The weekday instead once the reader's clock is past the snapshot's day (data-day-behind,
+                       components/layout/day-behind.ts): a build no refresh has replaced must not call yesterday "Today". */
+                    <>
+                      <span data-day-current-only="">Today</span>
+                      <span data-day-behind-only="">{shortDate(cell.date).split(' ')[0]}</span>
+                    </>
+                  ) : (
+                    shortDate(cell.date).split(' ')[0]
+                  )}
                   <b>{monthDay(cell.date)}</b>
                   {counts.map(({ scope, count }) => (
                     <small key={scope} data-scope={scope} data-live={count.live ? '' : undefined}>

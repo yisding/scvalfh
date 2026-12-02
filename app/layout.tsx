@@ -6,6 +6,7 @@ import BottomTabBar from '../components/layout/BottomTabBar';
 import SiteHeader from '../components/layout/SiteHeader';
 import { BUILD_INSTANT } from '../components/layout/build-instant';
 import { DISCLOSURE_SCRIPT } from '../components/layout/disclosure-script';
+import { dayBehindScript, dayEndsAt } from '../components/layout/day-behind';
 import { festivalHeadScript } from '../components/festival/follow-script';
 import { festivalNoticeCloses } from '../components/home/FestivalNotice';
 import { buildLeagueScopeCss } from '../components/prefs/league-scope-css';
@@ -15,7 +16,7 @@ import { PINNED_TEAM_SCRIPT } from '../components/prefs/pinned-team-script';
 import { THEME_COLOR, THEME_SCRIPT } from '../components/prefs/theme-script';
 import PinnedTeamMarks from '../components/prefs/PinnedTeamMarks';
 import TwinMarks from '../components/layout/TwinMarks';
-import { getFetchedAt, getTeams } from '../lib/data';
+import { getFetchedAt, getSitePhase, getTeams, getToday } from '../lib/data';
 import { getFestival } from '../lib/festival/festival';
 import { DEFAULT_REGION } from '../lib/league-config/sections';
 import { LEAGUE_IDS, regionOf } from '../lib/leagues';
@@ -124,6 +125,13 @@ const FEST_HEAD_SCRIPT = HAS_FESTIVAL
     ])
   : '';
 
+/**
+ * The day-behind head script (components/layout/day-behind.ts): stamps data-day-behind once the reader's clock is past
+ * the snapshot's Pacific day, so a build a failed refresh left up stops calling yesterday "Today". Not once every
+ * league's season is over: the updates stop on purpose then, as the stale strip's do (LastUpdated.tsx).
+ */
+const DAY_BEHIND_SCRIPT = getSitePhase() === 'complete' ? '' : dayBehindScript(dayEndsAt(getToday()));
+
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   const snapshotAt = getFetchedAt();
   return (
@@ -149,6 +157,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             data-pin-stale on <html> before first paint, so the scope stylesheet below paints the
             right region and home panel first (CLS 0, no reordering). */}
         <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
+        {/* ~240 bytes, blocking: data-day-behind once the reader's Pacific day is past the snapshot's, so the
+            Scores page stops calling an old day "Today" when no refresh has landed since
+            (components/layout/day-behind.ts). */}
+        {DAY_BEHIND_SCRIPT ? <script dangerouslySetInnerHTML={{ __html: DAY_BEHIND_SCRIPT }} /> : null}
         {/* Unlayered on purpose: it must outrank every @layer, utilities included. Tailwind
             cannot generate one selector per league id (components/prefs/league-scope-css.ts);
             the region rules ride in the same sheet. */}
