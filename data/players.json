@@ -36,15 +36,15 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 254,
-    "multiSeason": 1249,
+    "multiSeason": 1250,
     "multiSport": 99,
     "nameOnly": 696,
     "observations": 17388,
-    "players": 8747,
-    "review": 80,
+    "players": 8746,
+    "review": 79,
     "stintConflicts": 167,
     "stints": 10760,
-    "withCareer": 8051
+    "withCareer": 8050
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -238346,12 +238346,19 @@
       "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pa5c6e64498"
+      ],
       "id": "p7d6d348cc3",
       "identifiers": [
         {
           "careerId": "8g91d8csh53p9",
           "careerProfileId": null,
+          "kind": "maxpreps-career"
+        },
+        {
+          "careerId": "ubic7hs5ku455",
+          "careerProfileId": "f1dcbecf-b7a7-4cfd-a5a5-26ca37fd037e",
           "kind": "maxpreps-career"
         }
       ],
@@ -238380,6 +238387,34 @@
           "season": "25-26",
           "sport": "basketball",
           "team": "overfelt"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": "6'1\"",
+          "jersey": "0",
+          "level": "varsity",
+          "name": "Derrick Jones",
+          "observations": [
+            {
+              "athleteId": "9b3f368a-0532-4732-805e-cc4ea66c3969",
+              "grade": 11,
+              "height": "6'1\"",
+              "jersey": "0",
+              "name": "Derrick Jones",
+              "positions": [
+                "F"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "hollister"
         }
       ]
     },
@@ -312898,54 +312933,6 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "fremont"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pa5c6e64498",
-      "identifiers": [
-        {
-          "careerId": "ubic7hs5ku455",
-          "careerProfileId": "f1dcbecf-b7a7-4cfd-a5a5-26ca37fd037e",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Derrick Jones",
-      "names": [
-        "Derrick Jones"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": "6'1\"",
-          "jersey": "0",
-          "level": "varsity",
-          "name": "Derrick Jones",
-          "observations": [
-            {
-              "athleteId": "9b3f368a-0532-4732-805e-cc4ea66c3969",
-              "grade": 11,
-              "height": "6'1\"",
-              "jersey": "0",
-              "name": "Derrick Jones",
-              "positions": [
-                "F"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "F"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "hollister"
         }
       ]
     },
@@ -475223,23 +475210,6 @@
       ],
       "sport": "basketball",
       "team": "cupertino"
-    },
-    {
-      "kind": "possible-transfer",
-      "names": [
-        "Derrick Jones"
-      ],
-      "note": "Derrick Jones (overfelt basketball 25-26) and Derrick Jones (hollister basketball 26-27) share a name, never play in the same season and their class years do not contradict; each has its own MaxPreps career id: a player who changed schools, or two people. Not joined: if one, say so in data/player-identity.json sameAs (the earlier school's name, the later one's career or name); if two, in notSame with otherTeam.",
-      "players": [
-        "p7d6d348cc3",
-        "pa5c6e64498"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "basketball",
-      "team": "overfelt"
     },
     {
       "kind": "possible-transfer",
