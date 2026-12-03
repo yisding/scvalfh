@@ -206,7 +206,7 @@ describe('/schedule: the Scores page for today (components/schedule/ScoreDay.tsx
     const today = data.getToday();
     expect(html.split('<h1').length - 1, 'one h1').toBe(1);
     expect(html).toMatch(/<h1 class="sr-only">Scores, \w+day, \w+ \d+<\/h1>/);
-    expect(html).toContain('<nav class="sx-datebar sx-print-hide" data-sticky="true" aria-label="Game days">');
+    expect(html).toContain('<nav class="sx-datebar sx-print-hide" data-sticky="true" aria-label="Game days" data-keep-day="">');
     // Today's cell is the selected one in every region's set, reads "Today" and links to /.
     const cells = [...html.matchAll(/<a class="sx-day"([^>]*)>((?:[^<]|<\/?span\b[^>]*>)*)<b>/g)].map((m) => ({
       href: m[1].match(/ href="([^"]+)"/)?.[1],

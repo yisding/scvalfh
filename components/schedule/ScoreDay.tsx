@@ -29,7 +29,6 @@ import { REGIONS } from '../../lib/league-config/sections';
 import { regionOf } from '../../lib/leagues';
 import type { Game, LeagueId, RegionId } from '../../lib/types';
 
-import DayBehindNotice from './DayBehindNotice';
 import DateBar from './DayNav';
 import GameList from './GameList';
 import LiveBoard from './LiveBoard';
@@ -56,8 +55,8 @@ import { dayGroups, dayRegions, gamesOfLeague } from './day-summary';
  * only place those two sections exist.
  *
  * Once the reader's clock is past that day (no refresh has landed since: `<html data-day-behind>`,
- * components/layout/day-behind.ts) today's view says so (DayBehindNotice) and its today-only words give way to dated
- * ones, by CSS alone.
+ * components/layout/day-behind.ts) `/` and `/schedule` open on the latest game day up to the reader's, the date bar
+ * calls the reader's day "Today", and on an off day today's view keeps the snapshot's day with dated words, by CSS.
  *
  * Static: "today" is the snapshot's own Pacific day (`getToday()`), never `Date.now()`, and nothing
  * here reads search params. The reader's pin and league live in the browser: the scope stylesheet and
@@ -221,9 +220,6 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
         <div className="min-w-0">
           <DateBar date={date} dates={dates} today={today} gamesOn={(d) => getGames({ date: d })} />
 
-          {/* Today's view only, and shown only once the reader's clock is past the snapshot's day (data-day-behind). */}
-          {isToday ? <DayBehindNotice fetchedAt={getFetchedAt()} next={next} /> : null}
-
           {before}
 
           <MyTeamLine lines={teamLines(date, today)} />
@@ -244,7 +240,7 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
                         <>
                           {' '}
                           Next games:{' '}
-                          <Link href={next === today ? '/' : `/scores/${next}`} prefetch={false} className="sx-link">
+                          <Link href={next === today ? '/' : `/scores/${next}`} prefetch={false} className="sx-link" data-keep-day="">
                             {dayWords(next)}
                           </Link>
                         </>

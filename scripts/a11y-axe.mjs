@@ -272,6 +272,10 @@ let checked = 0;
 /** A context with the theme and the given localStorage entries set before any page script runs. */
 async function newContext({ theme = 'light', width = 390, height = 900, storage = {} } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme });
+  // The browser's clock is the snapshot's own instant, so every run sees the build's day as today. Past it, the day-ahead
+  // head script (components/layout/day-behind.ts) would send `/` to a later day's page, and what this checks would
+  // depend on when CI ran.
+  if (snapshot?.fetchedAt && context.clock) await context.clock.setFixedTime(new Date(snapshot.fetchedAt));
   await context.addInitScript((entries) => {
     try {
       for (const [k, v] of Object.entries(entries)) localStorage.setItem(k, v);
