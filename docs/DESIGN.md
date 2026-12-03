@@ -5395,7 +5395,7 @@ scheduler; six an hour since 2026-11-27, up from three), plus one catch-up
 per day 2 h 15 min after the day's last slot. The cron lines are derived from the file's slots
 (`lib/festival/festival-crons.ts`). tests/workflows.test.ts holds the derivation to the YAML on a frozen copy of the
 slots as first published (`tests/fixtures/festival/slots-2026.json`), never on the live file: the whole suite also
-gates field hockey's own Saturday refresh, ci and the deploy, and a slot TourneyMachine moves must not fail any of
+gates field hockey's own Saturday refresh and ci, and a slot TourneyMachine moves must not fail any of
 them. Drift is reported instead: after its tests, the refresh job compares `pnpm festival-crons` with its own cron
 lines and leaves a warning (never a failure) on the run when they differ, the cue to paste the new lines. Each run first reads TourneyMachine's ~30-byte "last updated" stamp
 and stops when it equals the committed `sourceVersion`: no install, no download, no commit, no deploy. Only a
@@ -5537,7 +5537,7 @@ cap of 896 B. It is the sixth stored thing (§10.12), field hockey's alone. The 
 `.github/workflows/update-data-shootingstar.yml` is §35.6's job for this event: its own concurrency group, window
 Nov 27–29 Eastern, `pnpm fetch-festival --event shootingstar`, the festival tests plus
 `tests/shootingstar-file.test.ts`, the drift check against `pnpm festival-crons --event shootingstar`, commits
-"data: refresh shootingstar …", which deploy-cloudflare.yml accepts beside the festival's. Cron lines derived from
+"data: refresh shootingstar …", beside the festival's. Cron lines derived from
 the slots as first published (frozen: `tests/fixtures/shootingstar/slots-2026.json`). It fires only once on `main`.
 
 ### 37.6 The copy gate
