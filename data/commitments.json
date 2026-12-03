@@ -32,25 +32,27 @@
       ]
     },
     "soccer": {
-      "builtBy": "Research by hand, 2026-11-21, for the girls soccer build: commitment lists (TopDrawerSoccer, SoccerWire, PrepSoccer), college athletics sites' news feeds, school and local papers, the clubs' commitment pages and the players' own SportsRecruits pages. Every quote checked against its page as served (or rendered, where the page is drawn by script) by the pass and again at assembly. A further round on 2026-11-25 over all four builds (README and DATA-SOURCES §1.15).",
-      "capturedAt": "2026-11-25",
+      "builtBy": "Research by hand, 2026-11-21, for the girls soccer build: commitment lists (TopDrawerSoccer, SoccerWire, PrepSoccer), college athletics sites' news feeds, school and local papers, the clubs' commitment pages and the players' own SportsRecruits pages. Every quote checked against its page as served (or rendered, where the page is drawn by script) by the pass and again at assembly. Further rounds on 2026-11-25 over all four builds and on 2026-12-03 over the soccer and basketball rosters posted since (README and DATA-SOURCES §1.15).",
+      "capturedAt": "2026-12-03",
       "notes": [
         "Players on the tracked girls varsity soccer rosters a public page says have committed to, or signed with, a college team, in soccer or any other sport. The rules are field hockey's (README, \"College commitments\"): the page names the player, the college and the sport, and either names her high school or gives the roster's class year with a hometown in the school's own area (a row with no grade needs the school, with one exception below); offers, interests, visits and camps are not commitments; a social-media post counts only from an official college, school or club account (none is cited here).",
         "22 commitments: 19 soccer, 1 field hockey, 1 softball, 1 track and field; 1 signed; 9 high, 13 medium (counted 2026-11-25). Allison Park's (Illinois) is signed: the college's own signing release names her with her high school. Isabella Cain's row on Los Gatos' roster has no grade: her sources (TopDrawerSoccer) give class of 2028 and Los Gatos as her hometown but name no school, so her commitment is medium confidence. Kat Smith's is a field hockey commitment (Ithaca), on her soccer roster row.",
         "Read: TopDrawerSoccer's California girls commitment search for 2027 (225) and 2028 (128) and its player profiles, SoccerWire's commitment tracker (2027 and 2028), PrepSoccer's California list and 1,704 posts since 2025-11-01, 1,043 college athletics sites' news feeds (NCAA Division I, II and III women's soccer members and 19 NAIA; 6,237 stories opened, 3,236 dated 2026-11-11 or later), 12 student papers and 8 local papers, the clubs' commitment pages (MVLA, De Anza Force, SVSA, Bay Area Surf, Valley Surf, Los Gatos United), and the players' own SportsRecruits pages (\"Committed to …\", dated by the entry on the profile). Every quote was read twice by the pass and re-read at assembly by a separate script on 2026-11-21.",
         "Recall is partial: no name-by-name search of every senior, junior or ungraded row; no student paper was found for 20 of the schools; the San Mateo Daily Journal, the Los Altos Town Crier and the Half Moon Bay Review were not read; 96 college sites gave no feed; community-college sites were not retried; MVLA's and SF Elite's commitment widgets are drawn by script. Leads left out because no page meets the rule: four players named with a college but no school, hometown or agreeing class year (a Mercy Burlingame, a Soquel and two Valley Christian players).",
         "Removed 2026-11-25: Zuri Brandt's (Mitty) commitment to Washington, and Washington's college record with it. MaxPreps' Mitty roster of 2026-11-24 no longer lists Zuri Brandt (#20, grade 12) or Scarlett Martinez (#4, grade 11): 26 players on 2026-11-21, 24 on 2026-11-24, no other change. Hudl's 2026 Mitty varsity roster, read 2026-11-25, still lists both. The site shows only players on the MaxPreps rosters, so the record had been left out as roster drift; the owner decided to drop it (git history keeps it).",
-        "On 2026-11-25 a commitment round over all four builds (field hockey, volleyball, soccer, basketball), every row as it stood that day, varsity and JV, by the same rules; docs/DATA-SOURCES.md §1.15 says what it read and did not. It added ten. Caelyn Dyer (William & Mary) and Jasmine Vemuri (Whitman), Notre Dame San Jose, whose roster was posted after the 2026-11-21 round: PrepSoccer's player pages name the school (high). Alina Decker (Menlo-Atherton, listed by MaxPreps as 'Decker Alina') to Brandeis in track and field, from the M-A Chronicle (medium, for the swapped name). Seven on the owner's ruling of 2026-11-25 that a page that ties a commitment to the player through her club alone (the club's own announcement, or a list or profile naming the club and not the school) counts when the row is already tied to that club in clubs.json; the Monterey Surf and MVLA pages cited are the clubs' own announcements, shown on their own sites from their own accounts (all medium, the basis of each naming the tie): Rebecca Iffla, Audrey Pfeiffer, Kenzie Willerer and Kaitlyn Gray, the leads left out on 2026-11-21, and Bailey Portillo, Samantha Torres and Sherlyn Farfan, from Monterey Surf's own page, tied once Monterey Surf's N1 rosters were kept the same day. New sources: the M-A Chronicle for Juliana Pandolfo (dated Nov 9), TopDrawerSoccer's roundups of Nov 16 and 23 for Kailani Bock and Delaney Kumer. Leads left out: three Saint Francis and one Menlo-Atherton signee and others named in college releases whose schools' rosters do not list them (Saint Francis' roster is empty)."
+        "On 2026-11-25 a commitment round over all four builds (field hockey, volleyball, soccer, basketball), every row as it stood that day, varsity and JV, by the same rules; docs/DATA-SOURCES.md §1.15 says what it read and did not. It added ten. Caelyn Dyer (William & Mary) and Jasmine Vemuri (Whitman), Notre Dame San Jose, whose roster was posted after the 2026-11-21 round: PrepSoccer's player pages name the school (high). Alina Decker (Menlo-Atherton, listed by MaxPreps as 'Decker Alina') to Brandeis in track and field, from the M-A Chronicle (medium, for the swapped name). Seven on the owner's ruling of 2026-11-25 that a page that ties a commitment to the player through her club alone (the club's own announcement, or a list or profile naming the club and not the school) counts when the row is already tied to that club in clubs.json; the Monterey Surf and MVLA pages cited are the clubs' own announcements, shown on their own sites from their own accounts (all medium, the basis of each naming the tie): Rebecca Iffla, Audrey Pfeiffer, Kenzie Willerer and Kaitlyn Gray, the leads left out on 2026-11-21, and Bailey Portillo, Samantha Torres and Sherlyn Farfan, from Monterey Surf's own page, tied once Monterey Surf's N1 rosters were kept the same day. New sources: the M-A Chronicle for Juliana Pandolfo (dated Nov 9), TopDrawerSoccer's roundups of Nov 16 and 23 for Kailani Bock and Delaney Kumer. Leads left out: three Saint Francis and one Menlo-Atherton signee and others named in college releases whose schools' rosters do not list them (Saint Francis' roster is empty).",
+        "On 2026-12-03 a round over every soccer row, varsity and JV, after 39 schools' rosters were posted since 2026-11-25 (Crystal Springs, Leigh, Burlingame, Menlo School, Piedmont Hills, Aragon and others): TopDrawerSoccer's California search (2027 225, 2028 128) and 177 of its roundups, SoccerWire's tracker (2027 674, 2028 251), PrepSoccer's California list (173) and 26 live player pages, 26 club pages, every linked SportsRecruits and NCSA profile, and seven local papers. It added nine, all on rosters new since 2026-11-25. High: Ma'Lia Patolo (Crystal Springs) to UC Santa Barbara, Sophia Rodrigues (Mitty) to Oregon, Ella Vuong (Burlingame) to Columbia, Addi Bruni (Menlo School; 'Addison' on the pages) to UC Santa Barbara, and Kaia Gurdak (Pacific Collegiate, now on the varsity list) to Carleton from her own SportsRecruits page. Medium, under the club rule of 2026-11-25: Emi Lo (Aragon) to Brown, Amelia Warman (Menlo School) to Cornell, both through Bay Area Surf; Naina Rele (Mitty) to Penn State, from Los Gatos United's own post; Eva Sedillos (Carmel) to Minot State, from Monterey Surf's post and its repost of Minot State's own account. 31 commitments in all (28 soccer). Not kept: Sophia Norton (Piedmont Hills) to Cincinnati, a 2025 commitment her TopDrawerSoccer profile no longer shows, the college's signing release not naming her; namesakes at other schools."
       ]
     },
     "basketball": {
-      "builtBy": "Research by hand, 2026-11-21, for the boys basketball build: Prep Hoops' and Prep Redzone's commitment lists and player pages, On3/Rivals class rankings, Prep Baseball Report's California list, 304 college men's basketball news feeds, school athletics sites and student and local papers, and the players' own recruiting pages. Every quote was re-read at assembly on 2026-11-21. A further round on 2026-11-25 over all four builds (README and DATA-SOURCES §1.15).",
-      "capturedAt": "2026-11-25",
+      "builtBy": "Research by hand, 2026-11-21, for the boys basketball build: Prep Hoops' and Prep Redzone's commitment lists and player pages, On3/Rivals class rankings, Prep Baseball Report's California list, 304 college men's basketball news feeds, school athletics sites and student and local papers, and the players' own recruiting pages. Every quote was re-read at assembly on 2026-11-21. Further rounds on 2026-11-25 over all four builds and on 2026-12-03 over the soccer and basketball rosters posted since (README and DATA-SOURCES §1.15).",
+      "capturedAt": "2026-12-03",
       "notes": [
         "Players on the 58 boys basketball rosters MaxPreps lists so far whom a public page says have committed to, or signed with, a college team, in basketball or any other sport. The rules are field hockey's (README, \"College commitments\"): the page names the player, the college and the sport, and either names his high school or gives the roster's class year with a hometown in the school's own area; offers, interests, visits and camps are not commitments; a social-media post counts only from an official college, school or club account (none is cited here).",
         "5 commitments. Emmanuel Ahamefule (Archbishop Riordan) signed with Oregon State: its release of 2026-11-12 names him with his school. Adrian Barnett (The King's Academy) committed to Washington State football (On3/Rivals and the Spokesman-Review). Three rest on pages that put the player a class above the grade MaxPreps' 2026-27 roster still shows, which is last season's (each row carries a grade conflict in data/basketball/rosters-enrichment.json): Rocco Smith (Palo Alto, Linfield, Prep Hoops' page and commitments list), Jace Cannon (Serra, USC football, On3/Rivals and Cal-Hi Sports) and Brady Clugage (Archbishop Mitty, Chapman, medium: one row of Prep Hoops' commitments list).",
         "Recall is partial. The signing period had just opened; Prep Hoops' article bodies and On3's NorCal pages are paywalled; 247Sports, VerbalCommits and Perfect Game refuse automated reads or draw their pages by script; most seniors and every junior were not searched name by name, and the community colleges' sites were not read. Wyatt Vonblanco (Serra), whose Prep Hoops page says Cal State San Marcos, is not listed: the page puts him in the class of 2026, a class above a roster grade 12.",
-        "On 2026-11-25 a commitment round over all four builds (field hockey, volleyball, soccer, basketball), every row as it stood that day, varsity and JV, by the same rules; docs/DATA-SOURCES.md §1.15 says what it read and did not. For basketball, 1,212 varsity rows (466 new since 2026-11-21, the PCAL and PSAL teams among them) and 320 JV: no new commitment in any sport. Brady Clugage's is high since then: Prep Hoops' second page for him (/player/brady-kulage/, the one its list links) names Archbishop Mitty. VerbalCommits' page (readable in a browser this time) is a further source for Emmanuel Ahamefule's signing. Perfect Game was read by eye and is not cited; 247Sports showed a CAPTCHA."
+        "On 2026-11-25 a commitment round over all four builds (field hockey, volleyball, soccer, basketball), every row as it stood that day, varsity and JV, by the same rules; docs/DATA-SOURCES.md §1.15 says what it read and did not. For basketball, 1,212 varsity rows (466 new since 2026-11-21, the PCAL and PSAL teams among them) and 320 JV: no new commitment in any sport. Brady Clugage's is high since then: Prep Hoops' second page for him (/player/brady-kulage/, the one its list links) names Archbishop Mitty. VerbalCommits' page (readable in a browser this time) is a further source for Emmanuel Ahamefule's signing. Perfect Game was read by eye and is not cited; 247Sports showed a CAPTCHA.",
+        "On 2026-12-03 a round over every basketball row, varsity and JV (336 new since 2026-11-25): Prep Hoops' NorCal list (29), Prep Redzone's California list (198), Prep Baseball Report's California list (331), VerbalCommits' class of 2027 (996), Prep Hoops and Prep Redzone pages for the new grade-11 and grade-12 rows, 178 college signing stories (most of football's early signing day, Dec 2) and 29 local and student papers. It added Jordan Rice (Carlmont) to Carnegie Mellon (Prep Hoops' page names Carlmont; its list dates the commitment 10/29/26), and Adrian Barnett is now signed with Washington State (its own release of 2026-12-02). The Mercury News' list of Dec 2 signees could not be read past its paywall and is not cited; 112 athletics sites refused automated reads."
       ]
     },
     "volleyball": {
@@ -409,6 +411,28 @@
       "checkedOn": "2026-11-13"
     },
     {
+      "slug": "carleton",
+      "name": "Carleton College",
+      "shortName": "Carleton",
+      "city": "Northfield",
+      "state": "MN",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d3",
+          "conference": "Minnesota Intercollegiate Athletic Conference",
+          "url": "https://athletics.carleton.edu/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://athletics.carleton.edu/sports/womens-soccer",
+          "what": "Carleton athletics' women's soccer page (HTTP 200, read 2026-12-03); its Sidearm metadata gives school_division DIII and conference 'Minnesota Intercollegiate Athletic Conference' (MIAC)."
+        }
+      ],
+      "checkedOn": "2026-12-03"
+    },
+    {
       "slug": "carnegie-mellon",
       "name": "Carnegie Mellon University",
       "shortName": "Carnegie Mellon",
@@ -551,6 +575,28 @@
         }
       ],
       "checkedOn": "2026-11-21"
+    },
+    {
+      "slug": "cornell",
+      "name": "Cornell University",
+      "shortName": "Cornell",
+      "city": "Ithaca",
+      "state": "NY",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "The Ivy League",
+          "url": "https://cornellbigred.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ivyleague.com/sports/wsoc/index",
+          "what": "The Ivy League's own women's soccer page (HTTP 200, read 2026-12-03) lists Cornell among its members; the site's metadata gives Division 'DI'. cornellbigred.com answered 403 here."
+        }
+      ],
+      "checkedOn": "2026-12-03"
     },
     {
       "slug": "dartmouth",
@@ -1111,6 +1157,28 @@
       "checkedOn": "2026-10-06"
     },
     {
+      "slug": "minot-state",
+      "name": "Minot State University",
+      "shortName": "Minot State",
+      "city": "Minot",
+      "state": "ND",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d2",
+          "conference": "Northern Sun Intercollegiate Conference",
+          "url": "https://msubeavers.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://msubeavers.com/sports/womens-soccer",
+          "what": "Minot State athletics' women's soccer page (HTTP 200, read 2026-12-03); its Sidearm metadata gives school_division DII and conference 'Northern Sun Intercollegiate Conference'."
+        }
+      ],
+      "checkedOn": "2026-12-03"
+    },
+    {
       "slug": "muhlenberg",
       "name": "Muhlenberg College",
       "shortName": "Muhlenberg",
@@ -1184,6 +1252,12 @@
           "division": "ncaa-d1",
           "conference": "Big Ten",
           "url": "https://goducks.com/sports/womens-lacrosse"
+        },
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "Big Ten",
+          "url": "https://goducks.com/sports/womens-soccer"
         }
       ],
       "sources": [
@@ -1198,9 +1272,13 @@
         {
           "url": "https://www.ncaa.com/schools/oregon",
           "what": "NCAA.com school page, rendered in a browser: 'DIVISION I - EUGENE, OR', University of Oregon, 'CONFERENCE BIG TEN' (the university's conference, which its lacrosse team plays in)."
+        },
+        {
+          "url": "https://goducks.com/sports/womens-soccer",
+          "what": "Oregon athletics' women's soccer page. goducks.com and bigten.org answered 403 on 2026-12-03; the division and conference are the university's (NCAA.com's school page above: Division I, Big Ten), in which its women's soccer team plays (TopDrawerSoccer and PrepSoccer list Sophia Rodrigues' commitment to Oregon)."
         }
       ],
-      "checkedOn": "2026-10-06"
+      "checkedOn": "2026-12-03"
     },
     {
       "slug": "oregon-state",
@@ -1253,6 +1331,28 @@
         }
       ],
       "checkedOn": "2026-11-13"
+    },
+    {
+      "slug": "penn-state",
+      "name": "Pennsylvania State University",
+      "shortName": "Penn State",
+      "city": "University Park",
+      "state": "PA",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "Big Ten Conference",
+          "url": "https://gopsusports.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://gopsusports.com/sports/womens-soccer",
+          "what": "Penn State athletics' women's soccer page (HTTP 200, read 2026-12-03), titled 'Penn State women's soccer - Official Athletics Website'; its description reads 'Big Ten, Penn State women's soccer NCAA Division I'. The main campus at University Park; the commonwealth campuses play under their own names (Penn State Behrend and others)."
+        }
+      ],
+      "checkedOn": "2026-12-03"
     },
     {
       "slug": "portland",
@@ -1655,6 +1755,28 @@
       "checkedOn": "2026-11-21"
     },
     {
+      "slug": "uc-santa-barbara",
+      "name": "University of California, Santa Barbara",
+      "shortName": "UC Santa Barbara",
+      "city": "Santa Barbara",
+      "state": "CA",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "Big West Conference",
+          "url": "https://ucsbgauchos.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ucsbgauchos.com/sports/womens-soccer",
+          "what": "UC Santa Barbara athletics' women's soccer page (HTTP 200, read 2026-12-03); its Sidearm metadata gives school_division DI and school_conference Big West (conference 'The Big West')."
+        }
+      ],
+      "checkedOn": "2026-12-03"
+    },
+    {
       "slug": "usc",
       "name": "University of Southern California",
       "shortName": "USC",
@@ -1955,6 +2077,34 @@
       "basis": "Her own SportsRecruits lacrosse profile (iwlca. subdomain, address emerson_davis8; the other Emerson Davis profiles at addresses 1-10 are other people): class of 2028, Midfield/Defense/Draw Specialist/Attack, Mad Dog Girls Lacrosse - West Elite, San Diego, CA, 'Committed to Harvard University'. Its TEAMS block, drawn by script, lists The Bishops School, San Diego, CA, so the school is named; the roster row (Bishop's, grade 11 = 2028) agrees. SportsRecruits' Harvard women's lacrosse page lists her (repeats the profile, not independent). The commitment is for lacrosse, not field hockey. The profile's script-drawn tooltip reads 'on 9/15/2026', which is not used; a class of 2028 could first commit on 2026-09-01. No signing wording. Since 2026-11-25: The Tower, The Bishop's School's student paper, reports the commitment in its story of Nov 23, 2026 on the school's recruited athletes ('The Road to Recruitment'), with her class, '28: the first school-side source. The story's date, Nov 23, 2026, is the earliest a kept source gives, so it is the date here (the file's rule for asOf)."
     },
     {
+      "playerId": "p073d72ecdc",
+      "name": "Naina Rele",
+      "college": "penn-state",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-11-06",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://losgatosunited.com/naina-rele/",
+          "kind": "club-site",
+          "quote": "Congratulations to Naina Rele on her commitment to Penn State! Naina currently plays for Los Gatos United's 2009/08 ECNL RL team and is part of the Class of 2027.",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-11-06"
+        },
+        {
+          "url": "https://losgatosunited.com/comp-soccer/college-recruiting/",
+          "kind": "club-site",
+          "quote": "Naina Rele Penn State University | Class of 2027",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Club rule: Los Gatos United's own post of Nov 6, 2026 (WordPress post 1180, modified Nov 19) says she plays for its 2009/08 ECNL RL team, class of 2027 (= roster grade 12), committed to Penn State; clubs.json ties this Mitty row to Los Gatos United ECNL RL G2008/09 by the league roster, and no other tracked row has the name. Medium. Caveat: Penn State's own National Signing Day release (Nov 12, 2026, eight signees, none from California) does not include her, so she is not signed; the club names 'Penn State University', read here as the University Park program (Big Ten) — a Commonwealth campus would be named otherwise, but the assembler may want to hold this as a lead until a second source. Not on TDS, SoccerWire or PrepSoccer lists; no PrepSoccer page. Roster new since 2026-11-25. Read twice in separate runs. 'Penn State University' is read as the main campus's program (the Big Ten team at University Park); the commonwealth campuses go by their own names. Penn State's signing release of 2026-11-12 does not list her: committed, not signed. Found by the commitment round of 2026-12-03 (the school's roster is new since 2026-11-25); every quote read on the pass's first read and again in two separate runs that day, the key pages again at assembly."
+    },
+    {
       "playerId": "p074403cb46",
       "name": "Whitney Fleming",
       "college": "uc-riverside",
@@ -2041,6 +2191,42 @@
         }
       ],
       "basis": "PrepSoccer's player page names her school as Notre Dame-San Jose (school link titled 'Notre Dame-San Jose High School Soccer | San Jose, CA'), class 2027 (the roster's), club Almaden FC (the club clubs.json ties this row to), and its recruiting block reads 'Whitman (WA) Committed on04/21/2026'; its California commitment list repeats it. TopDrawerSoccer's profile (High School: Notre Dame High School), its roundup of May 4, 2026 under Division III, and its Whitman commitment list (class 2027, hometown San Jose) agree. Whitman is Division III, so no signing release is expected. The Hudl club roster cited in clubs.json gives her class of 2028; PrepSoccer, TopDrawerSoccer, her NCSA page and MaxPreps all say 2027. The roster row is new since the 2026-11-21 round. Found by the 2026-11-25 list pass, every page fetched twice; PrepSoccer's page re-read at assembly."
+    },
+    {
+      "playerId": "p139c020460",
+      "name": "Sophia Rodrigues",
+      "college": "oregon",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-07-20",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.topdrawersoccer.com/club-player-profile/sophia-rodrigues/pid-168230",
+          "kind": "other",
+          "quote": "Sophia Rodrigues Forward - Class of 2028 - Oregon Follow: Update Profile Club: De Anza Force SC Team Name: De Anza Force SC (ECNL) Jersey Number: #50 High School: Archbishop Mitty",
+          "statedSchool": "Archbishop Mitty",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://prepsoccer.com/player/sophia-rodrigues-3/",
+          "kind": "other",
+          "quote": "Sophia Rodrigues is a 5'6\" Forward/Midfielder in the 2028 class. Rodrigues attends Archbishop Mitty in California. … Offer graphic Oregon Committed",
+          "statedSchool": "Archbishop Mitty",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://prepsoccer.com/commitments/?state=California",
+          "kind": "other",
+          "quote": "Sophia Rodrigues … Class 2028 … High School: Archbishop Mitty … COMMITTED 7/20/26 … Oregon",
+          "statedSchool": "Archbishop Mitty",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-07-20"
+        }
+      ],
+      "basis": "Two scouting sites name her with Archbishop Mitty, class of 2028 (= roster grade 11) and Oregon: TopDrawerSoccer's profile (club De Anza Force, matching clubs.json's DAF tie) and PrepSoccer's page, whose school link team/ca/archbishop-mitty resolves to Archbishop Mitty, San Jose, CA (PrepSoccer has other Sophia Rodrigues pages; this one, -3, is the Mitty one). PrepSoccer's California list dates the commitment 7/20/26 (list quote abridged from its card fields). Mitty roster row new since 2026-11-25. Read twice in separate runs, agreeing. Found by the commitment round of 2026-12-03 (the school's roster is new since 2026-11-25); every quote read on the pass's first read and again in two separate runs that day, the key pages again at assembly."
     },
     {
       "playerId": "p15a4bf1dbc",
@@ -2193,6 +2379,34 @@
         }
       ],
       "basis": "Until 2026-11-13 no page named Canyon Hills together with Columbia, so this rested on the revised nickname rule (owner decision of 2026-10-06). FH College Path's class of 2027 list (under its Ivy League heading) has one line 'SAMANTHA LEE CA DEF-MID RUSH FH COLUMBIA': name, 'CA', position, club and college, no school. The match rests on the class year (2027, the roster's grade 12) plus RUSH Field Hockey, a Southern California club (Encinitas, with a San Diego training site). RUSH's own Elite Performance Group page for 'Samantha Lee' (graduation year 2027, position B/M) has a 'College Commitment' field that holds only a logo (an image, nav_main.svg) linking to gocolumbialions.com/sports/field-hockey, so a quote from it ends at 'College Commitment:' and the college is shown by the link; the page's own modified date (2025-08-22) is an edit date, not a commitment date, so it is not used. 'Samantha' is the full form of 'Sami', same surname, and the backing beyond the name is twofold: Sami Lee is already tied to RUSH in data/clubs.json (a high-confidence tie whose sources include the same RUSH page, which MAX Field Hockey and her own MaxPreps page corroborate), and her own MaxPreps career and bio page (same careerId f2s7ehnmtid33 as the roster row; Canyon Hills, class 2027) lists the club-teams entry team 'Rush', club 'RUSH', San Diego CA, Field Hockey, U19 (entered 2024-09). Second MaxPreps page: Canyon Hills 'Samantha Lee' (careerid 8eght4kgmcg66, athleteId 92b976e7, class 2027, #9) has only the 2023-24 season (Freshman, varsity, #9) and an empty club-teams block; Sami's page has 2024-25 (#9), 2025-26 (#24) and 2026-27 (#24) and no 2023-24 season. Canyon Hills' MaxPreps rosters show one Lee of that class in each season: 2023-24 Samantha Lee (Fr., #9), 2024-25 Sami Lee (So., #9), 2025-26 Sami Lee alone, and on the 2026-27 page 'Samantha Lee' (created 2026-08-09, no grade or number, linked to the old careerid fa5432ca) is a hidden row: it is not in the site's roster file, which dropped 5 soft-deleted rows, and it has the same shape as the Gianna Stratman and Teagan McKeown rows beside Gia and Tegan. So the two pages never appear on the same active roster, the number carries over and both are class 2027: the older page is almost certainly Sami's own 2023-24 career page, an inference MaxPreps does not state. Same-name check: the class of 2027 list has one Samantha Lee row, and the FH College Path class pages for 2026 and 2028 (and their second pages) show no Samantha or Sami Lee; SportsRecruits slugs samantha_lee to samantha_lee6 are volleyball, basketball, lacrosse and softball profiles and sami_lee is Page Not Found, so there is no other field hockey profile. The commitment is one list line plus a logo link, so medium. Undated: neither page gives a date for the commitment. Since 2026-11-13 MAX Field Hockey's player page for 'Samantha Lee' (served as HTML) names Canyon Hills with the class of 2027, San Diego, Rush and 'Committed to Columbia University', so a page now ties the given name to the school; MAX takes the commitments its users report (as for Kendall Gann), so she stays medium."
+    },
+    {
+      "playerId": "p22f4618a18",
+      "name": "Amelia Warman",
+      "college": "cornell",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.topdrawersoccer.com/club-player-profile/amelia-warman/pid-234806",
+          "kind": "other",
+          "quote": "Amelia Warman Midfielder - Class of 2028 - Cornell … Club: Bay Area Surf High School: N/A Region: Northern California & Hawaii",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.soccerwire.com/player/amelia-warman/",
+          "kind": "other",
+          "quote": "Committed: Cornell Women Youth club: Bay Area Surf Youth league: ECNL Girls Amelia Warman graduation: 2028 Location: CA, United States",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Medium, on the owner's ruling of 2026-11-25 (a page that ties the commitment to the player through her club alone counts when the row is already tied to that club): TopDrawerSoccer's profile (also on its California commitment search for 2028) and SoccerWire's player page give Cornell, class of 2028 (the roster's grade 11) and her club, Bay Area Surf, and no school ('High School: N/A'). Her Menlo School row is tied to Bay Area Surf in clubs.json since 2026-12-03 (Bay Area Surf ECNL G2009/10's league roster). TopDrawerSoccer's roundup of Oct 12-18, 2026 lists her too. A lead of the pass until the tie was made the same day; both pages read again at assembly. Found by the commitment round of 2026-12-03 (the school's roster is new since 2026-11-25); every quote read on the pass's first read and again in two separate runs that day, the key pages again at assembly."
     },
     {
       "playerId": "p269d5af661",
@@ -2427,6 +2641,26 @@
       "basis": "One line on the SF Hawks' (San Francisco Youth Field Hockey Club's) alumni and committed players table: 'Frankie Lemieux 2028 Dartmouth University' (the table's spelling; the college is Dartmouth College). The table names no school, so the match rests on the class year (2028, the roster's junior grade) plus a San Francisco club she is already tied to in data/clubs.json (high: her own SportsRecruits profile names Lick-Wilmerding and the SF Hawks; MaxPreps titles her 'Francine \"Frankie\" Lemieux'; the NFHCA watchlist lists her under San Francisco Hawks; the club's current-players page lists Frankie Lemieux, class of 2028). Medium: one compiled club line. The page gives no date; WordPress reports it modified 2026-11-02, so the line is likely new since the 2026-10-22 round, whose club sweep found no line for her (the same edit added Olivia Van de Braak's Iowa line, which the table lacked before). Her own SportsRecruits profile (re-read 2026-11-03) shows no commitment, and on 2026-11-03 MAX Field Hockey, FH College Path and Play College Field Hockey did not list her then: absences, not contradictions. No other Frankie or Francine Lemieux is on any list read. Found by the 2026-11-03 list sweep and re-read by hand. On 2026-11-06: Stick Together's issue of Nov 5, 2026 ('League Champions Crowned, Playoffs Begin') names her as a Lick-Wilmerding junior (SF Hawks) committed to Dartmouth, so a page names the school: high (asOf, the issue's date; it gives no commitment date). FH College Path's class of 2028 list now has her too, as Francine Lemieux, CA, San Francisco YFHC, under Dartmouth College. MAX Field Hockey's player page for Francine Lemieux (Lick-Wilmerding, 2028, Dartmouth) agrees (added 2026-11-13). Since 2026-11-22: her own SportsRecruits profile, already linked on her row, now shows 'Committed to Dartmouth College on 11/15/2026' (the date it was entered there; the commitment was public by Nov 5) and its statement names Lick-Wilmerding HS; the line is drawn by script and was read rendered twice by the SportsRecruits pass and again at assembly."
     },
     {
+      "playerId": "p3610d15281",
+      "name": "Ma'Lia Patolo",
+      "college": "uc-santa-barbara",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.topdrawersoccer.com/club-player-profile/malia-patolo/pid-162303",
+          "kind": "other",
+          "quote": "Ma'Lia Patolo Defender - Class of 2027 - UC Santa Barbara Update Profile Club: Mtn. View Los Altos SC Team Name: Mtn. View Los Altos SC (ECNL) Jersey Number: 34 High School: Crystal Springs Upland School",
+          "statedSchool": "Crystal Springs Upland School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "TopDrawerSoccer's club-player profile (on its California girls commitment search, class of 2027) names her, UC Santa Barbara and her high school, 'Crystal Springs Upland School' (Crystal Springs Uplands School, Hillsborough; no namesake), class of 2027 = roster grade 12. Club MVLA agrees with clubs.json's tie (MVLA ECNL G2008/09). PrepSoccer's page malia-patolo (school link team/ca/crystal-springs-uplands, Hillsborough, CA; class 2027) confirms school and class but shows no commitment. Not on SoccerWire's tracker or PrepSoccer's California list. No date on the page; no signing story on UCSB's athletics feed (latest 200 stories read 2026-12-03). Roster new since 2026-11-25. Read 2026-12-03 in three separate runs (list pass, run A, run B), agreeing. Found by the commitment round of 2026-12-03 (the school's roster is new since 2026-11-25); every quote read on the pass's first read and again in two separate runs that day, the key pages again at assembly."
+    },
+    {
       "playerId": "p3a0bf680a3",
       "name": "Vivian Baker",
       "college": "louisville",
@@ -2489,6 +2723,34 @@
         }
       ],
       "basis": "Prep Hoops' page for him names Palo Alto (linking the school's Prep Hoops team page in Palo Alto, CA), class 2027, and \"Linfield Committed\"; Prep Hoops' Northern California commitments list has the entry of 10/27/26 with the same school and class. Class 2027 is a grade above the one MaxPreps' 2026-27 roster still shows (grade 11, last season's): accepted on the row's stale-grade conflict; both pages re-fetched at assembly on 2026-11-21."
+    },
+    {
+      "playerId": "p3cac761975",
+      "name": "Addi Bruni",
+      "college": "uc-santa-barbara",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.topdrawersoccer.com/club-player-profile/addison-bruni/pid-171601",
+          "kind": "other",
+          "quote": "Addison Bruni Defender - Class of 2028 - UC Santa Barbara Follow: Update Profile Club: Bay Area Surf Jersey Number: 18 High School: Menlo School",
+          "statedSchool": "Menlo School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.soccerwire.com/player/addison-bruni/",
+          "kind": "other",
+          "quote": "Committed: UCSB Women Youth club: Bay Area Surf Youth league: ECNL Girls Addison Bruni high school: Menlo School graduation: 2028 … Birth Year: 2010 Location: Los Gatos, CA, United States",
+          "statedSchool": "Menlo School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Both pages give 'Addison Bruni' with Menlo School, class of 2028 (= roster grade 11), club Bay Area Surf, committed to UC Santa Barbara; the roster says 'Addi', a short form of Addison, so the nickname rule applies, backed by the school both pages name (precedent: Sophie/Sophia Giles kept high). Caveat for the assembler: SoccerWire gives her location as Los Gatos, CA, not near Atherton; Menlo School is private and draws widely, and both pages name Menlo School, so the school governs; mark medium if the nickname alone should cap it. PrepSoccer's page addi-bruni (school link team/ca/menlo-school, class 2028) shows no commitment. No date (SoccerWire record created 2025-06-06). Read twice in separate runs. Found by the commitment round of 2026-12-03 (the school's roster is new since 2026-11-25); every quote read on the pass's first read and again in two separate runs that day, the key pages again at assembly."
     },
     {
       "playerId": "p3d895f0fb8",
@@ -3155,6 +3417,26 @@
       "basis": "Her own field hockey profile (the one data/rosters-enrichment.json links for this row) says class of 2027, Gilroy, CA, committed to Maryville University of Saint Louis. It names no school, so the match rests on the class year plus a Gilroy hometown; SportsRecruits' Maryville page lists her under Committed Athletes from the same profile data, so it is not independent. No date, no signing wording. Both passes found no same-name player and no other college."
     },
     {
+      "playerId": "p72c39b67e9",
+      "name": "Kaia Gurdak",
+      "college": "carleton",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-11-03",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://my.sportsrecruits.com/athlete/kaia_gurdak2",
+          "kind": "sportsrecruits",
+          "quote": "Kaia Gurdak … 2027 GRAD YR Santa Cruz, CA HOMETOWN 09G ECNL, De Anza Force SC-Girls CLUB … Committed … Pacific Collegiate School Santa Cruz , CA; profile data: \"commitmentCollegeName\":\"Carleton College\",\"city\":\"Santa Cruz\",\"state\":\"CA\"",
+          "statedSchool": "Pacific Collegiate School",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-11-03"
+        }
+      ],
+      "basis": "Her own SportsRecruits soccer profile (already linked in data/player-accounts.json) names Pacific Collegiate School, Santa Cruz, class of 2027, and the commitment to Carleton College (commitment record created 2026-11-03; division NCAA DIII, MIAC per the page's data). The 2026-11-25 round kept this as a lead only because her school's rows were JV; Pacific Collegiate's varsity roster, posted since, now lists her with no grade, and class 2027 is a high school class this season (no-grade rule of 2026-11-25). Club De Anza Force agrees with clubs.json. Read through the page's own profile call in headless Chromium twice in separate runs, agreeing; her second page kaia_gurdak shows no commitment. Found by the commitment round of 2026-12-03 (the school's roster is new since 2026-11-25); every quote read on the pass's first read and again in two separate runs that day, the key pages again at assembly."
+    },
+    {
       "playerId": "p7311ac86b5",
       "name": "Shyla Paredes",
       "college": "cal-baptist",
@@ -3647,6 +3929,42 @@
       "basis": "Rule (b): her own SportsRecruits volleyball profile's description (in the page's served HTML meta tags, not drawn by script; fetched twice on 2026-11-13, both reads identical) gives the class of 2027, the roster's class, and the hometown Palo Alto, CA, the school's city, with 'Committed to Hamilton College'. The roster lists her as a setter, as the profile does. SportsRecruits' commits feed lists 'Emi Yu-Yang, 2027, Volleyball' under program id 183. No page naming Palo Alto High School was found, so medium. Her Hudl profile, which is on Palo Alto High School's own volleyball team, lists the same club, Marin Volleyball Club, for 2026 (data/volleyball/clubs.json), so the SportsRecruits page's club agrees with a page that names her school; the commitment itself still rests on the one page."
     },
     {
+      "playerId": "pa9cd86cdd0",
+      "name": "Emi Lo",
+      "college": "brown",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-06",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.soccerwire.com/player/emi-lo/",
+          "kind": "other",
+          "quote": "Committed: Brown Women Youth club: Bay Area Surf Youth league: ECNL Girls Emi Lo graduation: 2027 Location: CA, United States",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.topdrawersoccer.com/club-soccer-articles/recruiting-roundup:-june-8-14_aid56038",
+          "kind": "news",
+          "quote": "M Emi Lo (Bay Area Surf) committed to Brown .",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-06-08"
+        },
+        {
+          "url": "https://www.topdrawersoccer.com/club-player-profile/emi-lo/pid-170452",
+          "kind": "other",
+          "quote": "Emi Lo Midfielder - Class of 2027 - Brown Update Profile Club: FC Bay Area Jersey Number: 17 High School: N/A",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Club rule (owner, 2026-11-25): no page names her school or a hometown (SoccerWire 'CA'; TopDrawerSoccer 'High School: N/A'; PrepSoccer's emi-lo page, class 2027, 'Brown Committed', no school). SoccerWire's tracker profile and TopDrawerSoccer's June 8-14, 2026 roundup tie the Brown commitment to her through Bay Area Surf (TDS profile: 'FC Bay Area', Bay Area Surf's ECNL name, an alias in clubs.json), and clubs.json already ties this Aragon row to Bay Area Surf (ECNL G2008/09). Class of 2027 = roster grade 12; no other tracked row has the name. Medium. SoccerWire record posted 2026-06-09. Roster new since 2026-11-25. Read twice in separate runs. Found by the commitment round of 2026-12-03 (the school's roster is new since 2026-11-25); every quote read on the pass's first read and again in two separate runs that day, the key pages again at assembly."
+    },
+    {
       "playerId": "pab347f2b61",
       "name": "Abby Cardenas",
       "college": "uc-irvine",
@@ -3925,6 +4243,50 @@
         }
       ],
       "basis": "MAX Field Hockey's player page for her (served as HTML since MAX moved to WordPress; earlier rounds could read MAX only through a script and used it as a lead) names her, class of 2027, hometown Temecula, CA, high school Temecula Valley, club Myto, and 'Committed to Barton', linking MAX's college page for Barton College (Wilson, NC, Division II, South Atlantic Conference); its California commitments table lists the same row first. Rule (a): the page names the player, the college and the school in field hockey; class 2027 agrees with roster grade 12, and Myto is the club data/clubs.json ties her to. Medium, not high: MAX takes commitments its users report, and nothing else confirms it; her own SportsRecruits and NCSA profiles (2027, Temecula Valley, Myto) show no commitment, nor do FH College Path, Barton's site or Myto's. No date: the profile page's metadata says it was published 2026-10-14, which dates the page, not the commitment. Found by the 2026-10-22 list sweep; a checker and an independent refuter both re-read it and kept it as medium. High since 2026-11-25: her own FieldLevel field hockey page, already linked on her row, now shows 'Committed', Barton College, NCAA D2, class of 2027 and Temecula Valley High School, with a timeline entry of Nov 14 ('Joining Barton College women's field hockey'): a second page, her own, that names the school. The page is drawn by script; two separate browser reads agree. The date is the page's timeline entry, without a year beside it, so asOf stays unset."
+    },
+    {
+      "playerId": "pc0f280c3cb",
+      "name": "Ella Vuong",
+      "college": "columbia",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-06-23",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.topdrawersoccer.com/club-player-profile/ella-vuong/pid-173367",
+          "kind": "other",
+          "quote": "Ella Vuong Defender - Class of 2028 - Columbia Follow: Update Profile Club: Bay Area Surf Jersey Number: 28 High School: Burlingame",
+          "statedSchool": "Burlingame",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://prepsoccer.com/player/ella-vuong/",
+          "kind": "other",
+          "quote": "Ella Vuong is a 5'7\" Defender/Midfielder in the 2028 class. Vuong attends Burlingame in California and plays club soccer for FC Bay Area Surf ECNL . … Offer graphic Columbia (NY) Committed",
+          "statedSchool": "Burlingame",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://prepsoccer.com/commitments/?state=California",
+          "kind": "other",
+          "quote": "Ella Vuong … Class 2028 … High School: Burlingame … COMMITTED 6/23/26 … Columbia (NY)",
+          "statedSchool": "Burlingame",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-06-23"
+        },
+        {
+          "url": "https://www.topdrawersoccer.com/club-soccer-articles/recruiting-roundup:-july-6-12_aid56134",
+          "kind": "news",
+          "quote": "D Ella Vuong (Bay Area Surf) committed to Columbia .",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-07-06"
+        }
+      ],
+      "basis": "TopDrawerSoccer's profile and PrepSoccer's page both name her with Burlingame (PrepSoccer's school link team/ca/burlingame resolves to Burlingame, Burlingame, CA), class of 2028 (= roster grade 11) and Columbia; TopDrawerSoccer's roundup of July 6-12, 2026 lists her class-of-2028 commitment (club Bay Area Surf). PrepSoccer's California list dates it 6/23/26. No Bay Area Surf tie in clubs.json yet (not needed: the school is named). Roster new since 2026-11-25. Read twice in separate runs. Found by the commitment round of 2026-12-03 (the school's roster is new since 2026-11-25); every quote read on the pass's first read and again in two separate runs that day, the key pages again at assembly."
     },
     {
       "playerId": "pc678149d6a",
@@ -4697,6 +5059,34 @@
         }
       ],
       "basis": "FH College Path's class of 2028 Division I list has one line for her: name, CA, forward-midfield, Infinity Sports Club, under UC Davis. Stick Together's issue of Oct 6, 2026 ('NorCal Field Hockey Is Having a Moment') names her as a Christopher High School junior and Infinity Sports Club player headed to UC Davis, so a page now names the school: high (it was medium, on the compiled line plus the class year and her Gilroy club, until the 2026-10-22 round found the story). Junior agrees with roster grade 11. Her own SportsRecruits profile shows no commitment (absence, not contradiction). The only other Hemeon on those lists is a Maryland class of 2026 player. (2026-11-25: FH College Path's count beside UC Davis now reads 4 commits, a Texas player having been added; the quote follows the page, and her own row is unchanged.) Since 2026-11-25: MAX Field Hockey's own page for her, already linked on her row as her profile, shows 'Committed to' this college with her high school (Christopher) and class of 2028 (read twice in a browser; MAX takes the commitments its users report)."
+    },
+    {
+      "playerId": "pff847840e1",
+      "name": "Eva Sedillos",
+      "college": "minot-state",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.montereysurf.com/",
+          "kind": "club-site",
+          "quote": "A huge congratulations to Eva Sedillos on her verbal commitment to further her education and continue her soccer career at Minot University!",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.montereysurf.com/",
+          "kind": "club-site",
+          "quote": "Congratulations Eva!! Repost from @minotstate_wsoc • 🚨 ANOTHER BEAVER JOINS THE FAMILY! 🚨 Welcome to Minot State, Eva Sedillos!",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Club rule: Monterey Surf's own feed on its home page (as served; the captions are in the page's HTML) has two posts: the club's own ('verbal commitment … at Minot University!') and a repost of Minot State women's soccer's official account ('Welcome to Minot State, Eva Sedillos!'), which fixes the college as Minot State University. clubs.json ties this Carmel row to Monterey Surf N1 G2008/09 (GotSport roster, birth years 2008/09 admitting class 2027 = grade 12); no other tracked row has the name. No class year or date on the posts. Medium. Minot State's athletics feed (latest 200 stories) has no signing story. Roster new since 2026-11-25. Read twice in separate runs. Found by the commitment round of 2026-12-03 (the school's roster is new since 2026-11-25); every quote read on the pass's first read and again in two separate runs that day, the key pages again at assembly."
     }
   ]
 }
