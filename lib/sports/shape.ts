@@ -32,8 +32,8 @@ export interface SportRatings {
   /** The share of last season's strength a team starts this season with. */
   readonly carryover: number;
   /**
-   * One sentence the Elo board's method note adds where `eloPerUnit` and `marginCap` were not fitted to
-   * finished seasons of the sport (basketball); null where they were, or where the copy says nothing yet.
+   * One sentence the Elo board's method note adds where the constants are not all fitted to finished seasons
+   * of the sport (basketball: its start is not yet); null where they are, or where the copy says nothing yet.
    */
   readonly provisionalNote: string | null;
   /**

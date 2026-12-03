@@ -134,8 +134,8 @@ byte-identical to the build before the seam.
   - `GoalDiffBar`, the goal-margin strips, and the leaders' goals-per-game boards.
   - The stored keys `gf`/`ga`/`gd` are really for/against and can stay; only their labels change.
 - **Ratings.** The Elo-adjusted scoring model (`lib/ratings/adjusted-scoring.ts`) is a Poisson goal
-  model, which fits low scores only. Basketball needs a margin model with a cap near 20 and about 25
-  Elo per point, and a Gaussian or offense/defense rating in place of Poisson, so the model must
+  model, which fits low scores only. Basketball needs a margin model (fitted 2026-12-03 to a cap of 40 and
+  30 Elo per point, `lib/sports/basketball.ts`), and a Gaussian or offense/defense rating in place of Poisson, so the model must
   become optional per sport.
 - **Player stats.** The field and goalkeeper lines, the game-note regexes (goal, assist, save, hat
   trick) and the positions F/M/D/G. Basketball has points, rebounds, assists, steals, blocks and

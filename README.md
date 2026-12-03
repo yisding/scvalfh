@@ -1836,11 +1836,12 @@ What is basketball's own (each from a document read 2026-11-10, cited in
   quarterfinals, and a second on Sat Feb 20 (`keyDates.secondRound`); the Open Division's final is Fri Feb 26 and Divisions 1-5's Sat Feb 27. The field size and
   at-large count are `null`: the CCS Basketball Bylaws were not read (cifccs.org answers scripts with 405).
 - **JV**: see "JV games from the league's own schedule" above.
-- **Ratings**: the Elo constants are provisional (25 Elo points per point of margin, margins capped at 20),
-  and the Elo-adjusted scoring boards are not built (`Sport.ratings.adjustedScoring: null`: that model is a
-  Poisson fit of goals). A day-by-day replay of the 114 finals of 2025-26 picked 83% of winners at a cap of
-  15 or 20 and hinted that 30-35 Elo per point may fit better (Brier 0.1291 at 25, 0.1247 at 35); one
-  unseeded season is too little to move a constant on (`lib/sports/basketball.ts` has the numbers).
+- **Ratings**: 30 Elo points per point of margin, margins capped at 40, fitted on 2025-26 (a day-by-day replay
+  of its 1,403 finals between the 133 teams, 2026-12-03: Brier 0.1448 against 0.1531 at the earlier 25 and 20).
+  How much of last season a team carries over is not fitted yet (it needs about 200 of this season's finals),
+  so the Elo board still says to read a rating to the nearest 50 (`provisionalNote`). The Elo-adjusted scoring
+  boards are not built (`Sport.ratings.adjustedScoring: null`: that model is a Poisson fit of goals).
+  `lib/sports/basketball.ts` has the numbers.
 - **Player stats**: `Sport.stats.model: 'basketball'`. A player's one line (17 keys: points, field goals,
   three-pointers, free throws, rebounds, assists, steals, blocks, turnovers, fouls, minutes, games) is read
   from the "Shooting" and "Totals" groups of MaxPreps' rollup; there is no goalkeeper group and game notes
@@ -1910,8 +1911,10 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
 - **CIF State**: the regional and state rounds after the section finals (Nov 10-21) are listed as postseason
   games of another championship (`postseason.kind: 'other'`, labelled "CIF State"; `lib/classify.ts` rule 1d),
   never as CCS games; /playoffs draws each division's NorCal regional from MaxPreps' pages (`playoffs.brackets`).
-- **Ratings**: the margin is in sets, capped at 3, and a set of expected margin is 150 Elo points by rule of
-  thumb (`provisionalNote` says so on the Elo board). No Elo-adjusted boards (`adjustedScoring: null`).
+- **Ratings**: the margin is in sets, capped at 3, and a set of expected margin is 225 Elo points, fitted
+  2026-12-03 on the finished 2026 season replayed day by day and seeded from 2025 (Brier 0.1392 against 0.1450
+  at the earlier rule of thumb of 150; `lib/sports/volleyball.ts` has the numbers). No Elo-adjusted boards
+  (`adjustedScoring: null`).
 - **Player stats**: `Sport.stats.model: 'volleyball'`. A player's one line (13 keys: sets played, kills, attack
   errors and attempts, aces, serve errors and attempts, solo blocks, block assists, digs, assists, serve
   receptions and reception errors) is read from the six groups of MaxPreps' rollup; the per-set rates and the
@@ -1941,7 +1944,7 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
 
 What it leaves out: si.com (the winter builds read it; this one does not yet), the VNN calendars, /club-calendar
 and the region toggle.
-Not done yet: the hosting project and its domain, a refit of the rating constants, the CCS Volleyball Bylaws'
+Not done yet: the hosting project and its domain, the CCS Volleyball Bylaws'
 allocation of the field, and the smoke and axe passes on this build.
 
 ### Girls volleyball: recruiting
