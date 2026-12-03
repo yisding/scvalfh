@@ -35,14 +35,14 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 254,
+    "classOfConflicts": 262,
     "multiSeason": 1250,
     "multiSport": 99,
     "nameOnly": 696,
-    "observations": 17388,
+    "observations": 17607,
     "players": 8746,
     "review": 79,
-    "stintConflicts": 167,
+    "stintConflicts": 171,
     "stints": 10760,
     "withCareer": 8050
   },
@@ -862,6 +862,12 @@
               "jersey": "14",
               "name": "Scarlett Aeschliman",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33296357"
             }
           ],
           "positions": [],
@@ -2179,6 +2185,12 @@
               "jersey": "18",
               "name": "Allison Oh",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22385894"
             }
           ],
           "positions": [],
@@ -7692,6 +7704,12 @@
               "jersey": "7",
               "name": "Fiona Umstot",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25176575"
             }
           ],
           "positions": [],
@@ -8825,6 +8843,12 @@
               "jersey": "3",
               "name": "Gabriella Jackson",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29130274"
             }
           ],
           "positions": [],
@@ -9754,6 +9778,12 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29044480"
             }
           ],
           "positions": [
@@ -14726,6 +14756,11 @@
             {
               "name": "S. Kotlova",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29127733"
             }
           ],
           "positions": [
@@ -15275,6 +15310,12 @@
               "jersey": "4",
               "name": "Ella Bradford",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24415354"
             }
           ],
           "positions": [],
@@ -15317,6 +15358,12 @@
               "jersey": "0",
               "name": "Angel Gonzalez",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/20061518"
             }
           ],
           "positions": [],
@@ -18947,6 +18994,12 @@
               "jersey": "44",
               "name": "Thomas Yi",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33145922"
             }
           ],
           "positions": [],
@@ -21045,6 +21098,12 @@
               "jersey": "10",
               "name": "Mika Ureta",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29421133"
             }
           ],
           "positions": [],
@@ -22882,6 +22941,12 @@
               "jersey": "22",
               "name": "Sean McDonald",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29002336"
             }
           ],
           "positions": [],
@@ -24599,6 +24664,12 @@
                 "PG"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28025406"
             }
           ],
           "positions": [
@@ -26523,6 +26594,12 @@
               "jersey": "4",
               "name": "Michael Tarakanov",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25153819"
             }
           ],
           "positions": [],
@@ -30825,6 +30902,11 @@
               "jersey": "24",
               "name": "Sarayu Bhavaraju",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21575728"
             }
           ],
           "positions": [],
@@ -41145,6 +41227,12 @@
               "jersey": "3",
               "name": "Olive Ip",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/32158182"
             }
           ],
           "positions": [],
@@ -41233,6 +41321,12 @@
                 "C"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33085056"
             }
           ],
           "positions": [
@@ -42022,6 +42116,12 @@
               "jersey": "2",
               "name": "R. Rutter",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/20204728"
             }
           ],
           "positions": [
@@ -42453,6 +42553,11 @@
               "jersey": "29",
               "name": "Sophia Liu",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29135533"
             }
           ],
           "positions": [],
@@ -44276,6 +44381,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21114367"
             }
           ],
           "positions": [
@@ -46179,6 +46290,12 @@
               "jersey": "23",
               "name": "Kori Hong",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29213280"
             }
           ],
           "positions": [],
@@ -57452,6 +57569,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29654720"
             }
           ],
           "positions": [
@@ -58253,6 +58376,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22639330"
             }
           ],
           "positions": [
@@ -58719,6 +58848,12 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29163673"
             }
           ],
           "positions": [
@@ -58973,6 +59108,12 @@
               "jersey": "5",
               "name": "Izzy Han",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25543992"
             }
           ],
           "positions": [],
@@ -59482,6 +59623,12 @@
               "jersey": "25",
               "name": "Veronica Morse-DeBrier",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26072424"
             }
           ],
           "positions": [],
@@ -59504,12 +59651,6 @@
               "jersey": "14",
               "name": "Veronica Morse-DeBrier",
               "src": "maxpreps-roster"
-            },
-            {
-              "classOf": 2028,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/26072424"
             }
           ],
           "positions": [],
@@ -71871,6 +72012,12 @@
               "jersey": "12",
               "name": "Jordan Flores",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26708613"
             }
           ],
           "positions": [],
@@ -72428,6 +72575,12 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33334601"
             }
           ],
           "positions": [
@@ -74319,6 +74472,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29002346"
             }
           ],
           "positions": [
@@ -75210,6 +75369,12 @@
               "jersey": "20",
               "name": "P. Saravanan",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21385356"
             }
           ],
           "positions": [],
@@ -79331,6 +79496,12 @@
               "jersey": "11",
               "name": "Evan Gaily",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29002465"
             }
           ],
           "positions": [],
@@ -82370,6 +82541,12 @@
               "jersey": "22",
               "name": "Bryan Ling",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27512602"
             }
           ],
           "positions": [],
@@ -82554,6 +82731,11 @@
               "jersey": "1",
               "name": "Marcus Tsang",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29570711"
             }
           ],
           "positions": [],
@@ -85714,6 +85896,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33274936"
             }
           ],
           "positions": [
@@ -89207,6 +89395,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25996364"
             }
           ],
           "positions": [
@@ -91172,6 +91366,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25528402"
             }
           ],
           "positions": [
@@ -92680,6 +92879,12 @@
               "jersey": "15",
               "name": "Francis Kai Kai",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28936817"
             }
           ],
           "positions": [],
@@ -93454,6 +93659,11 @@
               "jersey": "33",
               "name": "Riall Moore",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28949147"
             }
           ],
           "positions": [],
@@ -96160,6 +96370,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25050287"
             }
           ],
           "positions": [
@@ -99145,6 +99361,11 @@
               "jersey": "4",
               "name": "O. Ford",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29135526"
             }
           ],
           "positions": [],
@@ -99869,6 +100090,12 @@
               "jersey": "1",
               "name": "Amelia Jackson",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33296342"
             }
           ],
           "positions": [],
@@ -101484,6 +101711,12 @@
               "jersey": "24",
               "name": "Ma'Lia Patolo",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29213380"
             }
           ],
           "positions": [],
@@ -104070,6 +104303,12 @@
               "jersey": "22",
               "name": "Scout Reese",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26072433"
             }
           ],
           "positions": [],
@@ -107024,6 +107263,12 @@
               "jersey": "20",
               "name": "Hiroki Wang",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29512176"
             }
           ],
           "positions": [],
@@ -107695,6 +107940,12 @@
               "jersey": "0",
               "name": "Malik Harrat",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28865474"
             }
           ],
           "positions": [],
@@ -115316,6 +115567,12 @@
               "jersey": "11",
               "name": "Chris Mwangi",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28938024"
             }
           ],
           "positions": [],
@@ -117363,6 +117620,12 @@
               "jersey": "30",
               "name": "Paxton McMinn",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25153813"
             }
           ],
           "positions": [],
@@ -117452,6 +117715,12 @@
                 "W"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23830801"
             }
           ],
           "positions": [
@@ -119388,6 +119657,12 @@
               "jersey": "13",
               "name": "Clara Toscani",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26072430"
             }
           ],
           "positions": [],
@@ -121386,6 +121661,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21272920"
             }
           ],
           "positions": [
@@ -122133,6 +122414,12 @@
               "jersey": "24",
               "name": "Clark Wilson",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26700789"
             }
           ],
           "positions": [],
@@ -122302,6 +122589,12 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23822902"
             }
           ],
           "positions": [
@@ -127980,6 +128273,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22599537"
             }
           ],
           "positions": [
@@ -135518,6 +135817,12 @@
               "grade": 11,
               "name": "Julia Vogensen Cascao",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29213337"
             }
           ],
           "positions": [],
@@ -136546,6 +136851,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29044476"
             }
           ],
           "positions": [
@@ -138474,6 +138785,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29127738"
             }
           ],
           "positions": [
@@ -141747,6 +142063,12 @@
               "jersey": "12",
               "name": "Nathan Jou",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33156828"
             }
           ],
           "positions": [],
@@ -144001,6 +144323,12 @@
               "jersey": "1",
               "name": "Isaiah Birch Corona",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23014523"
             }
           ],
           "positions": [],
@@ -144597,6 +144925,12 @@
               "jersey": "17",
               "name": "Charlotte Schipper",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29178070"
             }
           ],
           "positions": [],
@@ -145607,6 +145941,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25850641"
             }
           ],
           "positions": [
@@ -147811,6 +148151,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26117240"
             }
           ],
           "positions": [
@@ -149438,6 +149784,12 @@
               "jersey": "0",
               "name": "Ethan Simon",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26665870"
             }
           ],
           "positions": [],
@@ -153883,6 +154235,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33104558"
             }
           ],
           "positions": [
@@ -157166,6 +157523,12 @@
                 "G"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29148648"
             }
           ],
           "positions": [
@@ -160909,6 +161272,12 @@
               "jersey": "5",
               "name": "Garo Jabagchourian",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25042939"
             }
           ],
           "positions": [],
@@ -162600,6 +162969,12 @@
               "jersey": "3",
               "name": "Marcel Keenan",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21391467"
             }
           ],
           "positions": [],
@@ -163353,6 +163728,12 @@
               "jersey": "15",
               "name": "Ayaan Omer",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29259585"
             }
           ],
           "positions": [],
@@ -165534,6 +165915,12 @@
               "jersey": "0",
               "name": "Roan Duncan",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26398705"
             }
           ],
           "positions": [],
@@ -167849,6 +168236,12 @@
               "jersey": "0",
               "name": "C. Morrow",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25951491"
             }
           ],
           "positions": [
@@ -167893,6 +168286,12 @@
               "jersey": "0",
               "name": "Harshaan Johal",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28867390"
             }
           ],
           "positions": [],
@@ -169976,6 +170375,12 @@
               "jersey": "1",
               "name": "J. Telles",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/20204416"
             }
           ],
           "positions": [
@@ -171265,6 +171670,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29127735"
             }
           ],
           "positions": [
@@ -172711,6 +173121,12 @@
               "jersey": "6",
               "name": "Vivi Broughton",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29129274"
             }
           ],
           "positions": [],
@@ -175802,6 +176218,12 @@
               "jersey": "8",
               "name": "Claire Shin",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29213271"
             }
           ],
           "positions": [],
@@ -183336,6 +183758,12 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25400690"
             }
           ],
           "positions": [
@@ -184416,6 +184844,11 @@
               "jersey": "15",
               "name": "M. Ramasubramanian",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29135528"
             }
           ],
           "positions": [],
@@ -192651,6 +193084,12 @@
               "jersey": "11",
               "name": "Harper Krefetz",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24941446"
             }
           ],
           "positions": [],
@@ -196178,7 +196617,28 @@
     {
       "aliases": [],
       "classOf": 2028,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "basketball",
+          "src": "enrichment",
+          "team": "half-moon-bay",
+          "url": "https://www.hudl.com/profile/22639325"
+        },
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "basketball",
+          "src": "profile",
+          "team": "half-moon-bay",
+          "url": "https://www.hudl.com/profile/22639325"
+        }
+      ],
       "formerIds": [],
       "id": "p663a5ff8a0",
       "identifiers": [
@@ -196195,7 +196655,16 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "hudl",
+              "other": "12",
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/22639325"
+            }
+          ],
           "grade": 11,
           "height": "5'10\"",
           "jersey": "34",
@@ -196212,6 +196681,19 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/22639325"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22639325"
             }
           ],
           "positions": [
@@ -198337,6 +198819,12 @@
               "jersey": "8",
               "name": "Sam Rianhard",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28380100"
             }
           ],
           "positions": [],
@@ -203727,6 +204215,12 @@
               "jersey": "20",
               "name": "Ellie Lee",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21020793"
             }
           ],
           "positions": [],
@@ -203749,12 +204243,6 @@
               "jersey": "12",
               "name": "Ellie Lee",
               "src": "maxpreps-roster"
-            },
-            {
-              "classOf": 2027,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/21020793"
             }
           ],
           "positions": [],
@@ -204092,6 +204580,12 @@
               "jersey": "7",
               "name": "D. Stiles",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22793068"
             }
           ],
           "positions": [
@@ -209760,6 +210254,12 @@
               "jersey": "2",
               "name": "M. Zamora",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33302424"
             }
           ],
           "positions": [
@@ -210150,6 +210650,12 @@
               "jersey": "23",
               "name": "Preston Tollinger",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33323258"
             }
           ],
           "positions": [],
@@ -211710,6 +212216,12 @@
               "jersey": "2",
               "name": "Tatum LeTowt",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24036927"
             }
           ],
           "positions": [],
@@ -212922,6 +213434,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26600735"
             }
           ],
           "positions": [
@@ -213772,7 +214290,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p7000af2147",
@@ -213801,6 +214319,12 @@
               "athleteId": "14b988fa-8d15-47e7-a2c4-af78647b0734",
               "name": "Bella Valentina Vargas-Sanchez",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25252224"
             }
           ],
           "positions": [],
@@ -215832,6 +216356,12 @@
               "jersey": "27",
               "name": "Mira Apparao",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29942759"
             }
           ],
           "positions": [],
@@ -215874,6 +216404,12 @@
               "jersey": "3",
               "name": "Landen Kanazawa",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28938170"
             }
           ],
           "positions": [],
@@ -217697,6 +218233,12 @@
               "jersey": "3",
               "name": "Logan Anderton",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23013392"
             }
           ],
           "positions": [],
@@ -220089,6 +220631,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22639345"
             }
           ],
           "positions": [
@@ -220494,6 +221042,12 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21272887"
             }
           ],
           "positions": [
@@ -220579,6 +221133,12 @@
               "jersey": "25",
               "name": "Maison Jazz Cortes",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25153817"
             }
           ],
           "positions": [],
@@ -220850,6 +221410,12 @@
                 "G"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26579838"
             }
           ],
           "positions": [
@@ -221111,6 +221677,12 @@
               "jersey": "21",
               "name": "Luke Syslo",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33144562"
             }
           ],
           "positions": [],
@@ -221532,6 +222104,12 @@
               "jersey": "9",
               "name": "S. Lyons",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21087892"
             }
           ],
           "positions": [
@@ -222948,6 +223526,12 @@
               "jersey": "1",
               "name": "A. Diaz",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33275019"
             }
           ],
           "positions": [
@@ -224074,6 +224658,12 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21276472"
             }
           ],
           "positions": [
@@ -224904,6 +225494,12 @@
               "jersey": "12",
               "name": "H. Tipton",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28929954"
             }
           ],
           "positions": [
@@ -228796,6 +229392,12 @@
               "jersey": "1",
               "name": "Nico Rodriguez",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33214630"
             }
           ],
           "positions": [],
@@ -229389,6 +229991,12 @@
               "jersey": "16",
               "name": "Emma Travis",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25194431"
             }
           ],
           "positions": [],
@@ -231179,6 +231787,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21249531"
             }
           ],
           "positions": [
@@ -231414,6 +232028,12 @@
               "jersey": "20",
               "name": "Kanan Seeklander",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29002475"
             }
           ],
           "positions": [],
@@ -231656,6 +232276,12 @@
               "jersey": "11",
               "name": "Robbie Johnson",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23013499"
             }
           ],
           "positions": [],
@@ -232817,6 +233443,11 @@
               "jersey": "11",
               "name": "Reese Mordaunt",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25528406"
             }
           ],
           "positions": [],
@@ -233818,6 +234449,12 @@
               "jersey": "21",
               "name": "Royce Brown",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23380711"
             }
           ],
           "positions": [],
@@ -234453,6 +235090,12 @@
               "jersey": "0",
               "name": "Ryan Prakash",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28867359"
             }
           ],
           "positions": [],
@@ -235286,6 +235929,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21272879"
             }
           ],
           "positions": [
@@ -235809,6 +236458,12 @@
               "jersey": "23",
               "name": "Daniel Segev",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19253753"
             }
           ],
           "positions": [],
@@ -236680,6 +237335,12 @@
               "jersey": "0",
               "name": "Lucas Zhou",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29001099"
             }
           ],
           "positions": [],
@@ -238123,6 +238784,12 @@
               "jersey": "20",
               "name": "J. Orona",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/12923963"
             }
           ],
           "positions": [
@@ -239331,6 +239998,12 @@
                 "G"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33025938"
             }
           ],
           "positions": [
@@ -241985,6 +242658,12 @@
               "jersey": "19",
               "name": "L. Phillips",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/31477923"
             }
           ],
           "positions": [
@@ -248195,6 +248874,12 @@
               "jersey": "20",
               "name": "Greta Jungjohann",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/32445696"
             }
           ],
           "positions": [],
@@ -249241,6 +249926,12 @@
               "jersey": "12",
               "name": "K. Richardson",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24340555"
             }
           ],
           "positions": [
@@ -251092,6 +251783,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25446917"
             }
           ],
           "positions": [
@@ -252184,6 +252880,12 @@
               "jersey": "35",
               "name": "Sean Stewart",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/32752823"
             }
           ],
           "positions": [],
@@ -253081,6 +253783,12 @@
               "jersey": "12",
               "name": "Tyler Hanebrink",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21391462"
             }
           ],
           "positions": [],
@@ -263414,6 +264122,11 @@
               "jersey": "0",
               "name": "Isaiah Velez-Stargen",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23321955"
             }
           ],
           "positions": [],
@@ -264311,6 +265024,12 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/20484124"
             }
           ],
           "positions": [
@@ -266721,6 +267440,12 @@
               "jersey": "4",
               "name": "Bear Langmann",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29002340"
             }
           ],
           "positions": [],
@@ -267293,6 +268018,12 @@
               "jersey": "15",
               "name": "Hannah Smith",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/31920691"
             }
           ],
           "positions": [],
@@ -270759,6 +271490,12 @@
               "jersey": "20",
               "name": "Tedy Wu",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19747843"
             }
           ],
           "positions": [],
@@ -272386,6 +273123,12 @@
               "jersey": "34",
               "name": "David Spencer",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26612321"
             }
           ],
           "positions": [],
@@ -274838,7 +275581,28 @@
     {
       "aliases": [],
       "classOf": 2028,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "basketball",
+          "src": "enrichment",
+          "team": "oakwood",
+          "url": "https://www.hudl.com/profile/29069890"
+        },
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "basketball",
+          "src": "profile",
+          "team": "oakwood",
+          "url": "https://www.hudl.com/profile/29069890"
+        }
+      ],
       "formerIds": [],
       "id": "p905d93df9a",
       "identifiers": [
@@ -274855,7 +275619,16 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "hudl",
+              "other": "12",
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/29069890"
+            }
+          ],
           "grade": 11,
           "height": null,
           "jersey": "14",
@@ -274868,6 +275641,19 @@
               "jersey": "14",
               "name": "David Campbell",
               "src": "maxpreps-roster"
+            },
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/29069890"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29069890"
             }
           ],
           "positions": [],
@@ -276181,6 +276967,12 @@
               "jersey": "10",
               "name": "B. Naranjo",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33302425"
             }
           ],
           "positions": [
@@ -278064,6 +278856,11 @@
               "jersey": "2",
               "name": "S. Kumar",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29135541"
             }
           ],
           "positions": [],
@@ -281220,6 +282017,12 @@
               "jersey": "14",
               "name": "Daniel Chambers",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29437911"
             }
           ],
           "positions": [],
@@ -281820,6 +282623,12 @@
               "jersey": "26",
               "name": "Beatrice Reback",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29213267"
             }
           ],
           "positions": [],
@@ -283157,6 +283966,11 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29429380"
             }
           ],
           "positions": [
@@ -286629,6 +287443,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25021986"
             }
           ],
           "positions": [
@@ -291012,6 +291832,12 @@
               "jersey": "25",
               "name": "London Augustyn",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28938432"
             }
           ],
           "positions": [],
@@ -291651,6 +292477,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22639320"
             }
           ],
           "positions": [
@@ -292570,6 +293402,12 @@
               "jersey": "10",
               "name": "M. Tipton",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28929957"
             }
           ],
           "positions": [
@@ -292706,6 +293544,12 @@
                 "STRK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23908537"
             }
           ],
           "positions": [
@@ -293230,6 +294074,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22639452"
             }
           ],
           "positions": [
@@ -293322,6 +294172,12 @@
               "jersey": "21",
               "name": "Ariya Prasad",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29213389"
             }
           ],
           "positions": [],
@@ -297208,6 +298064,12 @@
               "jersey": "0",
               "name": "Aaron Lo",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28865284"
             }
           ],
           "positions": [],
@@ -299330,6 +300192,11 @@
               "jersey": "5",
               "name": "Avery Redmond",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28954489"
             }
           ],
           "positions": [],
@@ -300485,6 +301352,12 @@
               "jersey": "11",
               "name": "Henri Smit",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21391468"
             }
           ],
           "positions": [],
@@ -300706,6 +301579,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22639346"
             }
           ],
           "positions": [
@@ -302158,6 +303037,12 @@
               "jersey": "23",
               "name": "N. Carlson",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21256012"
             }
           ],
           "positions": [],
@@ -302200,6 +303085,12 @@
               "jersey": "21",
               "name": "Brandon Yang",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33142060"
             }
           ],
           "positions": [],
@@ -308736,6 +309627,12 @@
               "jersey": "22",
               "name": "D. Garcia",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33300655"
             }
           ],
           "positions": [
@@ -309055,6 +309952,12 @@
               "jersey": "32",
               "name": "Finn Mullen",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25153809"
             }
           ],
           "positions": [],
@@ -317837,6 +318740,12 @@
               "jersey": "10",
               "name": "Jaxon Harrington",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23013656"
             }
           ],
           "positions": [],
@@ -318078,7 +318987,28 @@
     {
       "aliases": [],
       "classOf": 2028,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "basketball",
+          "src": "enrichment",
+          "team": "oakwood",
+          "url": "https://www.hudl.com/profile/29069740"
+        },
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "basketball",
+          "src": "profile",
+          "team": "oakwood",
+          "url": "https://www.hudl.com/profile/29069740"
+        }
+      ],
       "formerIds": [],
       "id": "pa8b6a01fab",
       "identifiers": [
@@ -318095,7 +319025,16 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "hudl",
+              "other": "12",
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/29069740"
+            }
+          ],
           "grade": 11,
           "height": null,
           "jersey": "00",
@@ -318110,9 +319049,22 @@
               "src": "maxpreps-roster"
             },
             {
+              "grade": 12,
+              "kind": "hudl",
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/29069740"
+            },
+            {
               "jersey": "00",
               "name": "S. Gill",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29069740"
             }
           ],
           "positions": [],
@@ -318754,6 +319706,11 @@
               "jersey": "34",
               "name": "Maya Vizzi",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33305440"
             }
           ],
           "positions": [],
@@ -319930,6 +320887,12 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29127739"
             }
           ],
           "positions": [
@@ -320160,6 +321123,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21264350"
             }
           ],
           "positions": [
@@ -321804,6 +322773,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22158356"
             }
           ],
           "positions": [
@@ -322591,6 +323566,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26581926"
             }
           ],
           "positions": [
@@ -325865,6 +326846,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27975720"
             }
           ],
           "positions": [
@@ -328515,6 +329502,11 @@
               "jersey": "5",
               "name": "P. Owens",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26037811"
             }
           ],
           "positions": [
@@ -329146,6 +330138,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33334603"
             }
           ],
           "positions": [
@@ -329450,7 +330448,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pae7de7c689",
@@ -329479,6 +330477,12 @@
               "athleteId": "9ca9dec0-8053-43b6-aa57-3858552f1ee0",
               "name": "Alia Gutierrez",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27730603"
             }
           ],
           "positions": [],
@@ -330890,6 +331894,12 @@
               "jersey": "10",
               "name": "Jackson Haag",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24900884"
             }
           ],
           "positions": [],
@@ -333419,7 +334429,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pb05eb14363",
@@ -333448,6 +334458,12 @@
               "athleteId": "d733f17f-c107-4b7f-886b-f330d4252dfc",
               "name": "Alyssandra Peterson",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25252223"
             }
           ],
           "positions": [],
@@ -341084,6 +342100,12 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29840814"
             }
           ],
           "positions": [
@@ -341956,6 +342978,12 @@
               "jersey": "21",
               "name": "Sawyer Cohen",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28928050"
             }
           ],
           "positions": [],
@@ -345567,6 +346595,12 @@
               "jersey": "6",
               "name": "S. Reiland",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/20204160"
             }
           ],
           "positions": [
@@ -345878,6 +346912,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/lea_padilla"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28408799"
             }
           ],
           "positions": [],
@@ -346377,6 +347417,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27962637"
             }
           ],
           "positions": [
@@ -348248,6 +349294,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30581979"
             }
           ],
           "positions": [
@@ -351557,6 +352609,11 @@
               "jersey": "6",
               "name": "Zoe Chung",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29135530"
             }
           ],
           "positions": [],
@@ -352575,6 +353632,12 @@
               "jersey": "8",
               "name": "Natalia Rocha",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19183890"
             }
           ],
           "positions": [],
@@ -352702,6 +353765,12 @@
               "jersey": "15",
               "name": "Jesse Martinez",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28325217"
             }
           ],
           "positions": [],
@@ -354296,6 +355365,12 @@
               "jersey": "0",
               "name": "Shane Philip",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28865497"
             }
           ],
           "positions": [],
@@ -358528,6 +359603,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22599553"
             }
           ],
           "positions": [
@@ -358987,6 +360068,12 @@
               "jersey": "21",
               "name": "JC Curiel",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26629134"
             }
           ],
           "positions": [],
@@ -361343,6 +362430,11 @@
               "jersey": "17",
               "name": "I. Manolescu",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/32062059"
             }
           ],
           "positions": [],
@@ -362824,6 +363916,11 @@
               "jersey": "21",
               "name": "Aakriti Kasturi",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33324770"
             }
           ],
           "positions": [],
@@ -364100,6 +365197,12 @@
               "jersey": "30",
               "name": "Noah Borjal",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23013467"
             }
           ],
           "positions": [],
@@ -366136,6 +367239,12 @@
               "jersey": "11",
               "name": "Paige Skinner",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24036929"
             }
           ],
           "positions": [],
@@ -370550,6 +371659,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29044455"
             }
           ],
           "positions": [
@@ -372102,6 +373217,12 @@
               "jersey": "13",
               "name": "Kate Venema",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25070760"
             }
           ],
           "positions": [],
@@ -372569,6 +373690,12 @@
               "jersey": "23",
               "name": "Jordan Rice",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25012070"
             }
           ],
           "positions": [],
@@ -374039,6 +375166,12 @@
                 "F"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28778285"
             }
           ],
           "positions": [
@@ -379418,6 +380551,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/20484128"
             }
           ],
           "positions": [
@@ -383255,7 +384394,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pccb0f6ce55",
@@ -383284,6 +384423,12 @@
               "athleteId": "e33b157d-d8cc-4e27-b4c7-f52cda4336a8",
               "name": "Ella Dewig",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25252215"
             }
           ],
           "positions": [],
@@ -385043,6 +386188,12 @@
               "jersey": "25",
               "name": "Sebastian Magana",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33177711"
             }
           ],
           "positions": [],
@@ -385394,6 +386545,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29121170"
             }
           ],
           "positions": [
@@ -386929,6 +388085,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21359993"
             }
           ],
           "positions": [
@@ -390819,6 +391981,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29127751"
             }
           ],
           "positions": [
@@ -395826,6 +396993,12 @@
                 "G"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33025797"
             }
           ],
           "positions": [
@@ -398918,6 +400091,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29127747"
             }
           ],
           "positions": [
@@ -407401,6 +408579,12 @@
               "jersey": "5",
               "name": "Allie Willis",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29213417"
             }
           ],
           "positions": [],
@@ -407485,6 +408669,12 @@
               "jersey": "0",
               "name": "Jacob Fellner",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28872893"
             }
           ],
           "positions": [],
@@ -409726,6 +410916,12 @@
             {
               "name": "T. Weiss",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29127734"
             }
           ],
           "positions": [
@@ -410069,6 +411265,12 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21374489"
             }
           ],
           "positions": [
@@ -411086,6 +412288,11 @@
               "jersey": "8",
               "name": "Emma Nguyen",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29135540"
             }
           ],
           "positions": [],
@@ -412137,6 +413344,12 @@
               "jersey": "24",
               "name": "Holden Najar",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19863762"
             }
           ],
           "positions": [],
@@ -412473,6 +413686,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22639644"
             }
           ],
           "positions": [
@@ -413109,7 +414328,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pdcc6566ae7",
@@ -413138,6 +414357,12 @@
               "athleteId": "79ff979e-ec0a-4927-b2f4-98a5493d6481",
               "name": "Abigail Bedolla",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27730586"
             }
           ],
           "positions": [],
@@ -414234,6 +415459,12 @@
               "jersey": "0",
               "name": "Lucas Sandell",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26745199"
             }
           ],
           "positions": [],
@@ -414924,6 +416155,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29840823"
             }
           ],
           "positions": [
@@ -416348,6 +417585,12 @@
               "jersey": "14",
               "name": "Kaily Perez",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29213325"
             }
           ],
           "positions": [],
@@ -419435,6 +420678,12 @@
               "jersey": "11",
               "name": "D. Cardenas",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25194197"
             }
           ],
           "positions": [
@@ -422693,6 +423942,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25021991"
             }
           ],
           "positions": [
@@ -424497,6 +425752,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29127744"
             }
           ],
           "positions": [
@@ -428120,6 +429380,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19492137"
             }
           ],
           "positions": [
@@ -428943,7 +430209,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pe6cc71581c",
@@ -428972,6 +430238,12 @@
               "athleteId": "24e0cd70-5b0c-4726-9913-340519dbff4f",
               "name": "Mia Willow Martinez",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27730597"
             }
           ],
           "positions": [],
@@ -437074,6 +438346,12 @@
               "jersey": "4",
               "name": "Ellie Lichtenstein",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29213219"
             }
           ],
           "positions": [],
@@ -444572,6 +445850,11 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29127745"
             }
           ],
           "positions": [
@@ -449619,6 +450902,11 @@
               "jersey": "10",
               "name": "Nathan Givens",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29325159"
             }
           ],
           "positions": [],
@@ -451853,6 +453141,12 @@
               "jersey": "15",
               "name": "Gabriel Juarez",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33169363"
             }
           ],
           "positions": [],
@@ -453050,6 +454344,12 @@
                 "G"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33025778"
             }
           ],
           "positions": [
@@ -453064,7 +454364,28 @@
     {
       "aliases": [],
       "classOf": 2028,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "basketball",
+          "src": "enrichment",
+          "team": "oakwood",
+          "url": "https://www.hudl.com/profile/25183618"
+        },
+        {
+          "classOf": 2027,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "basketball",
+          "src": "profile",
+          "team": "oakwood",
+          "url": "https://www.hudl.com/profile/25183618"
+        }
+      ],
       "formerIds": [],
       "id": "pf443367eda",
       "identifiers": [
@@ -453081,7 +454402,16 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "hudl",
+              "other": "12",
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/25183618"
+            }
+          ],
           "grade": 11,
           "height": null,
           "jersey": "21",
@@ -453096,9 +454426,22 @@
               "src": "maxpreps-roster"
             },
             {
+              "grade": 12,
+              "kind": "hudl",
+              "rejected": true,
+              "src": "enrichment",
+              "url": "https://www.hudl.com/profile/25183618"
+            },
+            {
               "jersey": "21",
               "name": "J. Maggi",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25183618"
             }
           ],
           "positions": [],
@@ -455477,6 +456820,12 @@
               "jersey": "16",
               "name": "Sarina Rabkin",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26072426"
             }
           ],
           "positions": [],
@@ -456086,6 +457435,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19493193"
             }
           ],
           "positions": [
@@ -456899,6 +458254,11 @@
               "jersey": "22",
               "name": "Shahana Mohamed",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21383237"
             }
           ],
           "positions": [],
@@ -459083,6 +460443,11 @@
               "jersey": "14",
               "name": "Ran Wang",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33324768"
             }
           ],
           "positions": [],
@@ -459467,6 +460832,12 @@
               "jersey": "25",
               "name": "Miles Cohen",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25042950"
             }
           ],
           "positions": [],
@@ -462456,6 +463827,12 @@
               "jersey": "4",
               "name": "M. Grell",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/20438834"
             }
           ],
           "positions": [
@@ -466361,6 +467738,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19579312"
             }
           ],
           "positions": [
@@ -472043,6 +473426,12 @@
               "jersey": "23",
               "name": "A. Aguilar",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19508356"
             }
           ],
           "positions": [
@@ -472088,6 +473477,12 @@
               "jersey": "32",
               "name": "Marcielo Aquino",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26914005"
             }
           ],
           "positions": [],
@@ -473900,6 +475295,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25410801"
             }
           ],
           "positions": [
@@ -474078,6 +475479,12 @@
               "jersey": "35",
               "name": "Salem Swift",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24066119"
             }
           ],
           "positions": [],

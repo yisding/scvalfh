@@ -3377,9 +3377,34 @@
     {
       "coaches": [],
       "notes": [
-        "No hand-checked addition for this roster yet: every row shown is MaxPreps' own."
+        "2026-12-03: the Hudl sweep of rows new since 2026-11-25 marked grade conflicts (rosterBehind) where the player's own Hudl page on the school's team states the class a year before MaxPreps' grade."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "5aa2318f-9a86-4ce5-83d8-14b6bb840011",
+          "playerId": "p663a5ff8a0",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "other": "12",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/22639325",
+              "note": "The player's own Hudl profile, on Half Moon Bay High School's boys basketball team (Half Moon Bay High School Boys Freshmen Basketball (2023 - Present)), states class of 2027; MaxPreps' 2026-27 roster shows grade 11, last season's (read 2026-12-03).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Evan Adam",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "half-moon-bay",
       "sources": [],
       "schoolRoster": {
@@ -4280,9 +4305,82 @@
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the basketball build yet (PCAL and PSAL teams added 2026-11-25)."
+        "2026-12-03: the Hudl sweep of rows new since 2026-11-25 marked grade conflicts (rosterBehind) where the player's own Hudl page on the school's team states the class a year before MaxPreps' grade."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "e49fb45c-b96b-4401-8bd0-7be385290931",
+          "playerId": "pa8b6a01fab",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "other": "12",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/29069740",
+              "note": "The player's own Hudl profile, on Oakwood High School's boys basketball team (Oakwood High School Girls Varsity Basketball (2024 - 2025)), states class of 2027; MaxPreps' 2026-27 roster shows grade 11, last season's (read 2026-12-03).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Shaan Gill",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "dec89374-cd49-4f20-8c3a-16cf78b93e85",
+          "playerId": "p905d93df9a",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "other": "12",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/29069890",
+              "note": "The player's own Hudl profile, on Oakwood High School's boys basketball team (Oakwood High School Girls Varsity Basketball (2024 - 2025)), states class of 2027; MaxPreps' 2026-27 roster shows grade 11, last season's (read 2026-12-03).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "David Campbell",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "4675d51d-3847-46b4-82ca-159e50cc3db3",
+          "playerId": "pf443367eda",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "other": "12",
+              "kind": "hudl",
+              "source": "https://www.hudl.com/profile/25183618",
+              "note": "The player's own Hudl profile, on Oakwood High School's boys basketball team (Oakwood High School Girls Varsity Basketball (2024 - 2025)), states class of 2027; MaxPreps' 2026-27 roster shows grade 11, last season's (read 2026-12-03).",
+              "rosterBehind": true
+            }
+          ],
+          "fullName": "Joey Maggi",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "oakwood",
       "sources": [],
       "schoolRoster": {
