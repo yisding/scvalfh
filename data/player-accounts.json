@@ -18,18 +18,20 @@
       ]
     },
     "soccer": {
-      "builtBy": "Research by hand, 2026-11-21: Hudl's public rosters for every school's girls soccer teams and a SportsRecruits profile-address probe and NCSA, over the JV players MaxPreps lists; each page read at least twice by the pass that found it.",
-      "capturedAt": "2026-11-21",
+      "builtBy": "Research by hand, 2026-11-21: Hudl's public rosters for every school's girls soccer teams and a SportsRecruits profile-address probe and NCSA, over the JV players MaxPreps lists; each page read at least twice by the pass that found it. 2026-12-03: Hudl's school team rosters, a SportsRecruits address probe and NCSA for the JV rows posted since 2026-11-25, then a second Hudl pass (club rosters on Hudl and Hudl's athlete search) over every JV row with no Hudl page, under the owner's rule of that day (a profile without the school, when it is plainly the same person); each kept page read twice.",
+      "capturedAt": "2026-12-03",
       "notes": [
         "The JV players' own recruiting pages, linked by the rule of data/soccer/rosters-enrichment.json's profiles[]. Joined on team slug + the name the team page's JV list gives. No claimed-MaxPreps pages (the JV career pages were not read). A player on both the JV list and the varsity roster has her pages in the varsity file. The stale-grade marker is varsity-only: a JV page whose class year disagrees with the JV list is not linked. Recall is partial.",
-        "Counts as written: 32 profiles for 31 JV players at 11 schools (5 NCSA, 3 SportsRecruits, 24 Hudl)."
+        "Counts as written: 32 profiles for 31 JV players at 11 schools (5 NCSA, 3 SportsRecruits, 24 Hudl).",
+        "2026-12-03: the JV girls soccer rows were looked for again (README \"Girls soccer and boys basketball: recruiting\", \"The 2026-12-03 round\"; DATA-SOURCES §1.15). The JV list's footnote dates the profiles from this round; the earlier round was 2026-11-21."
       ]
     },
     "basketball": {
-      "builtBy": "Research by hand, 2026-11-21: Hudl's public rosters for every school's boys basketball teams, NCSA's school pages and name lookups and a SportsRecruits profile-address probe, over the 279 JV players MaxPreps lists; each Hudl and NCSA page read twice.",
-      "capturedAt": "2026-11-21",
+      "builtBy": "Research by hand, 2026-11-21: Hudl's public rosters for every school's boys basketball teams, NCSA's school pages and name lookups and a SportsRecruits profile-address probe, over the 279 JV players MaxPreps lists; each Hudl and NCSA page read twice. 2026-12-03: Hudl's school team rosters, a SportsRecruits address probe and NCSA for the JV rows posted since 2026-11-25, then a second Hudl pass (club rosters on Hudl and Hudl's athlete search) over every JV row with no Hudl page, under the owner's rule of that day (a profile without the school, when it is plainly the same person); each kept page read twice.",
+      "capturedAt": "2026-12-03",
       "notes": [
-        "The JV players' own recruiting pages, linked by the rule of data/basketball/rosters-enrichment.json's profiles[]. Joined on team slug + the name the team page's JV list gives. 62 pages for 61 players (2 NCSA, 60 Hudl). No claimed-MaxPreps pages (the JV career pages were not read). A player on both the JV list and the varsity roster has his pages in the varsity file. A JV page stating a class year one ahead of a stale MaxPreps grade is not linked (the JV check has no grade-conflict marker). Recall is partial."
+        "The JV players' own recruiting pages, linked by the rule of data/basketball/rosters-enrichment.json's profiles[]. Joined on team slug + the name the team page's JV list gives. 62 pages for 61 players (2 NCSA, 60 Hudl). No claimed-MaxPreps pages (the JV career pages were not read). A player on both the JV list and the varsity roster has his pages in the varsity file. A JV page stating a class year one ahead of a stale MaxPreps grade is not linked (the JV check has no grade-conflict marker). Recall is partial.",
+        "2026-12-03: the JV boys basketball rows were looked for again (README \"Girls soccer and boys basketball: recruiting\", \"The 2026-12-03 round\"; DATA-SOURCES §1.15). The JV list's footnote dates the profiles from this round; the earlier round was 2026-11-21."
       ]
     },
     "volleyball": {
@@ -2147,7 +2149,7 @@
             }
           ],
           "classOf": 2027,
-          "note": "SportsRecruits page that names no high school; hometown Sunnyvale, CA, 94087, in the school's own area, club 09G ECNL-RL, De Anza Force SC-Girls; class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+          "note": "SportsRecruits page that names no high school; hometown Sunnyvale, CA, in the school's own area, club 09G ECNL-RL, De Anza Force SC-Girls; class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         },
         {
           "platform": "ncsa",
@@ -19834,7 +19836,7 @@
             }
           ],
           "classOf": 2030,
-          "note": "SportsRecruits page that names no high school; hometown Daly City, CA, 94015, in the school's own area, club Academy Boys 15-1 West, Academy Volleyball Club (Boys); class of 2030 agrees with the roster. A volleyball page: the person's own profile, shown on the boys basketball row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+          "note": "SportsRecruits page that names no high school; hometown Daly City, CA, in the school's own area, club Academy Boys 15-1 West, Academy Volleyball Club (Boys); class of 2030 agrees with the roster. A volleyball page: the person's own profile, shown on the boys basketball row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -37557,7 +37559,7 @@
           "url": "https://www.hudl.com/profile/27816455",
           "sports": [
             "soccer",
-            "football"
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -47760,7 +47762,7 @@
           "url": "https://www.hudl.com/profile/27038749",
           "sports": [
             "soccer",
-            "football"
+            "flag-football"
           ],
           "linkedBy": [
             {
@@ -47769,7 +47771,7 @@
             }
           ],
           "classOf": 2030,
-          "note": "Hudl profile with no team of Willow Glen in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2030 agrees with the roster. What ties it to the player: (a) page team entry 'Almaden FC AFC U15 GA  (2024 - Present)'; clubs.json membership: Almaden FC (GA 11/12, current) ; (b) page location 'San Jose, CA' (school city San Jose). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+          "note": "Hudl profile with no team of Willow Glen in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2030 agrees with the roster. What ties it to the player: (a) page team entry 'Almaden FC AFC U15 GA  (2024 - Present)'; clubs.json membership: Almaden FC (GA 11/12, current) ; (b) page location 'San Jose, CA' (school city San Jose). The page also lists Willow Glen High School Girls JV Flag Football (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -47850,7 +47852,7 @@
             }
           ],
           "classOf": 2030,
-          "note": "SportsRecruits page that names no high school; hometown SAN JOSE, CA, 95117-1606, in the school's own area; class of 2030 agrees with the roster. A softball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+          "note": "SportsRecruits page that names no high school; hometown SAN JOSE, CA, in the school's own area; class of 2030 agrees with the roster. A softball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -55384,7 +55386,7 @@
             }
           ],
           "classOf": 2028,
-          "note": "SportsRecruits page that names no high school; hometown Menlo Park, CA, 94028, in the school's own area, club Olympic Club USL W | W League; class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+          "note": "SportsRecruits page that names no high school; hometown Menlo Park, CA, in the school's own area, club Olympic Club USL W | W League; class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         },
         {
           "platform": "ncsa",
@@ -58335,7 +58337,7 @@
             }
           ],
           "classOf": 2029,
-          "note": "SportsRecruits page that names no high school; hometown Palo Alto, CA, 94306, in the school's own area; class of 2029 agrees with the roster. A lacrosse page: the person's own profile, shown on the boys basketball row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+          "note": "SportsRecruits page that names no high school; hometown Palo Alto, CA, in the school's own area; class of 2029 agrees with the roster. A lacrosse page: the person's own profile, shown on the boys basketball row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -60903,7 +60905,7 @@
             }
           ],
           "classOf": 2028,
-          "note": "SportsRecruits page that names no high school; hometown San Carlos, CA, 94070, in the school's own area, club 2010G ECNL, De Anza Force SC-Girls; class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+          "note": "SportsRecruits page that names no high school; hometown San Carlos, CA, in the school's own area, club 2010G ECNL, De Anza Force SC-Girls; class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         },
         {
           "platform": "hudl",
@@ -65400,7 +65402,7 @@
             }
           ],
           "classOf": 2029,
-          "note": "SportsRecruits page that names no high school; hometown San Jose, CA, 95131, in the school's own area; class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+          "note": "SportsRecruits page that names no high school; hometown San Jose, CA, in the school's own area; class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },

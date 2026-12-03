@@ -14,11 +14,12 @@
     "name"
   ],
   "jvResearch": {
-    "builtBy": "Research by hand, 2026-11-21: Hudl's public rosters for every school's girls soccer teams and a SportsRecruits profile-address probe and NCSA, over the JV players MaxPreps lists; each page read at least twice by the pass that found it.",
-    "capturedAt": "2026-11-21",
+    "builtBy": "Research by hand, 2026-11-21: Hudl's public rosters for every school's girls soccer teams and a SportsRecruits profile-address probe and NCSA, over the JV players MaxPreps lists; each page read at least twice by the pass that found it. 2026-12-03: Hudl's school team rosters, a SportsRecruits address probe and NCSA for the JV rows posted since 2026-11-25, then a second Hudl pass (club rosters on Hudl and Hudl's athlete search) over every JV row with no Hudl page, under the owner's rule of that day (a profile without the school, when it is plainly the same person); each kept page read twice.",
+    "capturedAt": "2026-12-03",
     "notes": [
       "The JV players' own recruiting pages, linked by the rule of data/soccer/rosters-enrichment.json's profiles[]. Joined on team slug + the name the team page's JV list gives. No claimed-MaxPreps pages (the JV career pages were not read). A player on both the JV list and the varsity roster has her pages in the varsity file. The stale-grade marker is varsity-only: a JV page whose class year disagrees with the JV list is not linked. Recall is partial.",
-      "Counts as written: 32 profiles for 31 JV players at 11 schools (5 NCSA, 3 SportsRecruits, 24 Hudl)."
+      "Counts as written: 32 profiles for 31 JV players at 11 schools (5 NCSA, 3 SportsRecruits, 24 Hudl).",
+      "2026-12-03: the JV girls soccer rows were looked for again (README \"Girls soccer and boys basketball: recruiting\", \"The 2026-12-03 round\"; DATA-SOURCES §1.15). The JV list's footnote dates the profiles from this round; the earlier round was 2026-11-21."
     ]
   },
   "accountColumns": [
@@ -1196,7 +1197,7 @@
     "p7d2e926ec4": [["maxpreps","https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/emma-vega/?careerid=vedn7ns2gnf55",null,2029]],
     "p7d30fc5e91": [["maxpreps","https://www.maxpreps.com/ca/cupertino/homestead-mustangs/athletes/mia-arias/?careerid=8uqodjl06k2ff",null,2028]],
     "p7da9edd9d2": [["hudl","https://www.hudl.com/profile/27076454",["soccer"],null]],
-    "p7dfc4413ef": [["hudl","https://www.hudl.com/profile/27816455",["soccer","football"],2029]],
+    "p7dfc4413ef": [["hudl","https://www.hudl.com/profile/27816455",["soccer","flag-football"],2029]],
     "p7f22cbcf8e": [["hudl","https://www.hudl.com/profile/33166642",["soccer"],2030]],
     "p7f76d0e3ef": [["hudl","https://www.hudl.com/profile/31477923",["soccer"],2030]],
     "p7f7b8b731a": [["hudl","https://www.hudl.com/profile/25301938",["soccer"],2027]],
@@ -1284,7 +1285,7 @@
     "p9d878df592": [["hudl","https://www.hudl.com/profile/24937788",["soccer"],2028],["maxpreps","https://www.maxpreps.com/ca/santa-clara/wilcox-chargers/athletes/raz-meron/?careerid=ksf9qq369asue",null,null]],
     "pa0090b990d": [["hudl","https://www.hudl.com/profile/28844662",["soccer"],2029]],
     "pa0340cab54": [["hudl","https://www.hudl.com/profile/33236171",["soccer"],2027]],
-    "pa104b29396": [["hudl","https://www.hudl.com/profile/27038749",["soccer","football"],2030]],
+    "pa104b29396": [["hudl","https://www.hudl.com/profile/27038749",["soccer","flag-football"],2030]],
     "pa1bbe4d261": [["sportsrecruits","https://my.sportsrecruits.com/athlete/makayla_vital",["softball"],2030]],
     "pa1d301161c": [["maxpreps","https://www.maxpreps.com/ca/san-jose/santa-teresa-saints/athletes/isabella-gutierrez/?careerid=psmip0sv7k611",null,2027]],
     "pa1f1cd6b44": [["ncsa","https://www.ncsasports.org/womens-volleyball-recruiting/california/san-jose/branham-high-school/isabella-huston2",["volleyball"],2027]],
