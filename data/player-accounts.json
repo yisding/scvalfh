@@ -1126,6 +1126,25 @@
           ],
           "classOf": null,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23694211",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Leland in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC 09 NPL (2023)'; clubs.json membership: Almaden FC (N1 G2008/09 Quicksilver Green (CA), current) ; (a) page team entry 'Almaden FC AFC U18 GA (2024 - Present)'; clubs.json membership: Almaden FC (N1 G2008/09 Quicksilver Green (CA), current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC 09 NPL (2023)' ; (c) club team 'Almaden FC AFC U18 GA (2024 - Present)' also carries 5 of this school's players: Aylin Altinel (Leland), Kiana Van Every (Leland), Maile Bock (Leland), Morgan Hattery (Leland), Rylan Hickey (Leland). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -1521,6 +1540,27 @@
       ]
     },
     {
+      "playerId": "p0518d827d3",
+      "name": "William Ryken",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29109286",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "On Leigh's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; the page shows no class year. Team entries: Leigh High School Boys Varsity Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p055b81eaed",
       "name": "Jacob Doan",
       "accounts": [
@@ -1676,6 +1716,27 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p059cd54867",
+      "name": "Emmi Pham",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24182236",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl profile with no team of Leigh in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2027 agrees with the roster. What ties it to the player: (a) page team entry 'Almaden FC AFC U18 GA (2024 - Present)'; clubs.json membership: Almaden FC (AFC U18 GA, current) ; (a) page team entry 'Almaden FC AFC U13 GA  (2024 - Present)'; clubs.json membership: Almaden FC (AFC U18 GA, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U18 GA (2024 - Present)' ; (c) club team 'Almaden FC AFC U18 GA (2024 - Present)' also carries 3 of this school's players: Ava Perez (Leigh), Gianna Dini (Leigh), Kaya Schaefer (Leigh) ; (c) club team 'Almaden FC AFC U13 GA  (2024 - Present)' also carries 2 of this school's players: Ava Perez (Leigh), Gianna Dini (Leigh). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -1904,6 +1965,21 @@
           ],
           "classOf": 2027,
           "note": "The page names Evergreen Valley High School and class of 2027, which agrees with the roster. Read from the page's own profile JSON (served without login) in three separate fetches that agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23391844",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Evergreen Valley in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2008/09 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2008/09, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -2091,6 +2167,27 @@
       ]
     },
     {
+      "playerId": "p07402fcc87",
+      "name": "Alys Myers",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27440689",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Leland in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U16 GA (2024 - Present)'; clubs.json membership: Almaden FC (GA 11/12, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U16 GA (2024 - Present)' ; (c) club team 'Almaden FC AFC U16 GA (2024 - Present)' also carries 2 of this school's players: Paige Truong (Leland), Yoonwoo Kim (Leland). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p0742170c5b",
       "name": "Gia Smith",
       "accounts": [
@@ -2183,6 +2280,25 @@
           ],
           "classOf": 2027,
           "note": "NCSA men's basketball profile naming Henry M. Gunn High School; class of 2027 agrees with the roster. Found by the 2026-11-21 NCSA pass and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/12778397",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            },
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "On Gunn's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; the page shows no class year. Team entries: Gunn High School Varsity Boys Basketball (2026 - Present); Dylan See Godspeed (2018 - 2019). Name on the page: Tim Landt. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -3029,6 +3145,27 @@
           ],
           "classOf": 2028,
           "note": "On Los Gatos High School's own volleyball team on Hudl (Los Gatos High School - Girls Varsity Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p0abb13943f",
+      "name": "Isaac Gil",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29080802",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Sequoia's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Sequoia High School Boys Varsity Basketball (2026 - Present); Sequoia High School Boys JV Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -4144,6 +4281,21 @@
           ],
           "classOf": 2027,
           "note": "NCSA Women's Soccer profile naming Notre Dame High School (San Jose), San Jose, CA; class of 2027 agrees with the roster. Found by the 2026-11-25 commitment round's list pass; two separate loads agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26202433",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Notre Dame San Jose in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U13 GA  (2024 - Present)'; clubs.json membership: Almaden FC (GA 09/10, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U13 GA  (2024 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -4219,6 +4371,27 @@
           ],
           "classOf": 2028,
           "note": "On Carlmont High School's own boys basketball team on Hudl (Carlmont High School Boys Freshman Basketball (2024 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p0e6d8135ea",
+      "name": "Gianna Dini",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22961708",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Leigh in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U18 GA (2024 - Present)'; clubs.json membership: Almaden FC (AFC U18 GA, current) ; (a) page team entry 'Almaden FC AFC U13 GA  (2024 - Present)'; clubs.json membership: Almaden FC (AFC U18 GA, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U18 GA (2024 - Present)' ; (c) club team 'Almaden FC AFC U18 GA (2024 - Present)' also carries 3 of this school's players: Ava Perez (Leigh), Emmi Pham (Leigh), Kaya Schaefer (Leigh) ; (c) club team 'Almaden FC AFC U13 GA  (2024 - Present)' also carries 2 of this school's players: Ava Perez (Leigh), Emmi Pham (Leigh). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -5195,6 +5368,48 @@
       ]
     },
     {
+      "playerId": "p1225533df5",
+      "name": "Eva Drut",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29476863",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Santa Clara's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Santa Clara High School Soccer - Girls JV  (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p12274d5556",
+      "name": "Sahr Joe",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27964195",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Leigh's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Leigh High School Boys Varsity Basketball (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p12353e05e9",
       "name": "Arnavi Gupta",
       "accounts": [
@@ -5311,6 +5526,21 @@
           ],
           "classOf": 2027,
           "note": "NCSA page that names Leigh High School (San Jose, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27015019",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl profile with no team of Leigh in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2027 agrees with the roster. What ties it to the player: (a) page team entry 'Almaden FC AFC U18 GA (2026 - Present)'; clubs.json membership: Almaden FC (AFC U18 GA, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U18 GA (2026 - Present)' ; (c) club team 'Almaden FC AFC U18 GA (2026 - Present)' also carries 3 of this school's players: Ava Perez (Leigh), Emmi Pham (Leigh), Gianna Dini (Leigh). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -5398,6 +5628,27 @@
           ],
           "classOf": 2027,
           "note": "On Christopher High School's varsity field hockey team on Hudl (CHS Girls Varsity Field Hockey, Gilroy); class of 2027 agrees with the roster. Hudl gives the team's season as 2023 (a label it has not rolled over); the profile was created 27 August 2023. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p127c5923e3",
+      "name": "Aaliyah De Jesus",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28846449",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Monta Vista's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Monta Vista High School Girls JV Soccer (2025 - Present). Name on the page: Aaliyah DeJesus. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -5806,6 +6057,21 @@
           ],
           "classOf": 2028,
           "note": "Claimed MaxPreps career page (Archbishop Mitty (San Jose, CA); Girls Soccer (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23858174",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl profile with no team of Archbishop Mitty in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2028 agrees with the roster. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current) ; (c) club team 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)' also carries 4 of this school's players: Avery Richter (Archbishop Mitty), Ayla Briski (Archbishop Mitty), Sally Burns (Archbishop Mitty), Vivian Baker (Archbishop Mitty). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -5848,6 +6114,21 @@
           ],
           "classOf": 2028,
           "note": "The page (Addison O'Brien, soccer, class of 2028) gives ZIP 95033, Los Gatos, and lists De Anza Force SC-Girls' 2010G ECNL team (#12), the club she is tied to, whose league roster also gives class of 2028. The roster row has no grade, so the class year is checked as a high school class this season and against the club roster (owner's decision, 2026-11-25). Found by the 2026-11-25 SportsRecruits address probe of the rows with no grade; read through the page's own profile call in a browser, twice, agreeing."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26157433",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Los Gatos in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current) ; (c) club team 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)' also carries 2 of this school's players: Madison Harrington (Los Gatos), Mariana Nanez (Los Gatos). Name on the page: Addison O'Brien. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -6406,6 +6687,27 @@
           ],
           "classOf": 2028,
           "note": "Field hockey page for Adalee Branstetter, class of 2028, San Diego-area: the TEAMS block lists \"La Jolla High School\" (San Diego , CA)."
+        }
+      ]
+    },
+    {
+      "playerId": "p166bbee482",
+      "name": "Marea Hayes",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22172841",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Ann Sobrato in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'OV Toros FC OV Toros U19GA (2024 - Present)'; clubs.json membership: OV TOROS FC (N1 G2008/09 Academy (CA), current) ; (a) page team entry 'OV Toros FC OV Toros FC U16B Black (2023 - Present)'; clubs.json membership: OV TOROS FC (N1 G2008/09 Academy (CA), current) ; (b) page location 'Morgan Hill, CA' (school city Morgan Hill); it is also the city of the page's club team 'OV Toros FC OV Toros U19GA (2024 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -7181,6 +7483,27 @@
       ]
     },
     {
+      "playerId": "p18cb4977d2",
+      "name": "Sofia Cunningham",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33334869",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Half Moon Bay's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Half Moon Bay High School Girls Varsity/JV Soccer (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p18dcd55f4c",
       "name": "Mikaela Stalnaker",
       "accounts": [
@@ -7309,6 +7632,21 @@
           ],
           "classOf": 2030,
           "note": "Claimed MaxPreps career page (Stevenson (Pebble Beach, CA); Girls Soccer (Varsity, Freshman), Girls Water Polo (Varsity, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26940321",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl profile with no team of Stevenson in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2030 agrees with the roster. What ties it to the player: (a) page team entry 'Almaden FC AFC U15 GA  (2026 - Present)'; clubs.json membership: Almaden FC (AFC U15 GA, current) ; (a) page team entry 'Almaden FC AFC U16 GA (2024 - Present)'; clubs.json membership: Almaden FC (AFC U15 GA, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -7864,6 +8202,21 @@
           ],
           "classOf": 2028,
           "note": "NCSA Women's Soccer profile naming Ann Sobrato High School (Morgan Hill, CA); class of 2028, one year ahead of the grade MaxPreps' roster shows, which still carries last season's grade (the overlay records it as a grade conflict). Re-read at assembly on 2026-11-21."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23033052",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile with no team of Ann Sobrato in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'Morgan Hill, CA' (school city Morgan Hill); it is also the city of the page's club team 'OV Toros FC OV Toros FC U16GA (2023 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -8606,6 +8959,27 @@
       ]
     },
     {
+      "playerId": "p1d98a8a898",
+      "name": "Aalijah Hart",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33162717",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "On Ann Sobrato's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; the page shows no class year. Team entries: Ann Sobrato High School Sobrato JV (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p1db6fd6bd0",
       "name": "Kaitlyn Nguyen",
       "accounts": [
@@ -8620,6 +8994,27 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p1dd93ee24d",
+      "name": "Kaiden Smith",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33106322",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Live Oak's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2030 agrees with the roster. Team entries: Live Oak High School  Live Oak JV Boys Basketball (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -8690,6 +9085,31 @@
       ]
     },
     {
+      "playerId": "p1e0c272419",
+      "name": "Beatrice Buzoriute",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24086770",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Pacific Grove's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Pacific Grove High School Girls Varsity Soccer (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p1e1b6d74f5",
       "name": "Alessia Costa",
       "accounts": [
@@ -8722,6 +9142,21 @@
           ],
           "classOf": 2027,
           "note": "No school named: class of 2027 agrees with the roster and the hometown San Jose, CA is the school's own city. Read from the page's own profile JSON (served without login) in three separate fetches that agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26890617",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Valley Christian in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U18 GA (2024 - Present)'; clubs.json membership: Almaden FC (GA 08/09, current) ; (a) page team entry 'Almaden FC AFC U13 GA  (2025 - Present)'; clubs.json membership: Almaden FC (GA 08/09, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U18 GA (2024 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -8926,6 +9361,28 @@
           ],
           "classOf": 2029,
           "note": "On Monte Vista Christian High School's own girls soccer team on Hudl (Monte Vista Christian High School Girls Varsity Soccer (2025 - Present)); class of 2029 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p1ea117a7dd",
+      "name": "Javier Carter",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/19474042",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Capuchino's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Capuchino High School CHS FOOTBALL (2024 - Present); Capuchino High School JV Boys Basketball (2024 - Present); Capuchino High School Boys' JV Football (2023 - 2024). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -9673,6 +10130,27 @@
       ]
     },
     {
+      "playerId": "p20b051f676",
+      "name": "Yifan He",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26917496",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Ann Sobrato in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'OV Toros FC OV Toros FC U15G Black (2024 - Present)'; clubs.json membership: OV TOROS FC (U15G Black, current) ; (a) page team entry 'OV Toros FC OV Toros FC U8B Pre-MLS Next (2024 - Present)'; clubs.json membership: OV TOROS FC (U15G Black, current) ; (b) page location 'Morgan Hill, CA' (school city Morgan Hill); it is also the city of the page's club team 'OV Toros FC OV Toros FC U15G Black (2024 - Present)' ; (c) club team 'OV Toros FC OV Toros FC U15G Black (2024 - Present)' also carries 4 of this school's players: Alleah Guy (Ann Sobrato), Brianna Paredes (Ann Sobrato), Olivia Webber (Ann Sobrato), Xienna De La Torre (Ann Sobrato) ; (c) club team 'OV Toros FC OV Toros FC U8B Pre-MLS Next (2024 - Present)' also carries 2 of this school's players: Brianna Paredes (Ann Sobrato), Olivia Webber (Ann Sobrato). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p20b05d2916",
       "name": "Charlotte Fein",
       "accounts": [
@@ -10195,6 +10673,27 @@
       ]
     },
     {
+      "playerId": "p225bec6d98",
+      "name": "Dillon Rice",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33212019",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Archbishop Riordan's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2030 agrees with the roster. Team entries: Archbishop Riordan High School Boys' Varsity Basketball (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p2260ff5cb9",
       "name": "Winnie Wang",
       "accounts": [
@@ -10233,6 +10732,27 @@
           ],
           "classOf": 2029,
           "note": "On Branham High School's own girls soccer team on Hudl (Girls JV Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "p22940aa7a8",
+      "name": "Trevor Cho",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29317212",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On The Nueva School's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: The Nueva School Mens Varsity Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -11758,6 +12278,27 @@
       ]
     },
     {
+      "playerId": "p27fa37f922",
+      "name": "Benjamin Cohen",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33168975",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Aragon's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Aragon High School Boys' Varsity Basketball - New (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p2816b00c68",
       "name": "Danika Rivera",
       "accounts": [
@@ -11841,6 +12382,27 @@
           ],
           "classOf": 2027,
           "note": "Hudl page names Torrey Pines High School - Varsity Field Hockey, Class of 2027, San Diego, CA; class year agrees with the roster."
+        }
+      ]
+    },
+    {
+      "playerId": "p282e78e263",
+      "name": "Ben Yick",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25114477",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Sacred Heart Prep's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Sacred Heart Prep  Boys Varsity Basketball (2026 - Present); Sacred Heart Prep  Sacred Heart JV Boys Basketball (2025 - Present); Sacred Heart Prep  Boys Freshman Basketball (2024 - Present). Name on the page: Benjamin Yick. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -12916,6 +13478,28 @@
       ]
     },
     {
+      "playerId": "p2c55a2b72c",
+      "name": "Kurt Nguyen",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22183142",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Aragon's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Aragon High School Boys' Varsity Basketball - New (2026 - Present); Aragon High School Aragon Varsity Football (2023 - Present); Aragon High School Aragon JV FOOTBALL (2024 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p2c670c3dba",
       "name": "Mali Mehtlan",
       "accounts": [
@@ -12930,6 +13514,28 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p2ca4175204",
+      "name": "Clark Colglazier",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26609757",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Aragon's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Aragon High School Boys' Varsity Basketball - New (2026 - Present); Aragon High School Aragon Varsity Football (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -13029,6 +13635,21 @@
           ],
           "classOf": 2027,
           "note": "NCSA Women's Soccer profile naming Leland High School (San Jose, CA); class of 2027 agrees with the roster. Found by the 2026-11-21 NCSA name lookup; two separate loads agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26182017",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Leland's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Leland High School Womens Varsity Soccer (2024 - Present); Almaden FC AFC U18 GA (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -13050,6 +13671,27 @@
           ],
           "classOf": null,
           "note": "Listed as Genevieve (Evie) Ferrini. NCSA pages answer a bot challenge, so this was matched on the search result: its title and the school in the URL path."
+        }
+      ]
+    },
+    {
+      "playerId": "p2d35934a26",
+      "name": "Tyler Liu",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29094506",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2026 - Present); Burlingame High School Boys' JV Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -13203,6 +13845,27 @@
           ],
           "classOf": 2027,
           "note": "On The King's Academy High School's own volleyball team on Hudl (The King's Academy High School - Girls' Varsity Volleyball); class of 2027 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "p2e00711147",
+      "name": "Ava Perez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22961717",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Leigh in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U18 GA (2026 - Present)'; clubs.json membership: Almaden FC (AFC U18 GA, current) ; (a) page team entry 'Almaden FC AFC U13 GA  (2024 - Present)'; clubs.json membership: Almaden FC (AFC U18 GA, current) ; (a) page team entry 'Almaden FC AFC U15 GA  (2024 - Present)'; clubs.json membership: Almaden FC (AFC U18 GA, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U18 GA (2026 - Present)' ; (c) club team 'Almaden FC AFC U18 GA (2026 - Present)' also carries 3 of this school's players: Emmi Pham (Leigh), Gianna Dini (Leigh), Kaya Schaefer (Leigh) ; (c) club team 'Almaden FC AFC U13 GA  (2024 - Present)' also carries 2 of this school's players: Emmi Pham (Leigh), Gianna Dini (Leigh). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -13413,6 +14076,27 @@
           ],
           "classOf": null,
           "note": "On Kathleen MacDonald High School's own boys basketball team on Hudl (Boys JV basketball, 2026 - Present); the page states no class year. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p2ee9faa560",
+      "name": "Jaymie Matheou",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25529515",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Half Moon Bay's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Half Moon Bay High School Girls Varsity/JV Soccer (2024 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -13653,6 +14337,27 @@
           ],
           "classOf": 2028,
           "note": "NCSA Women's Track profile naming Independence High School (San Jose) (San Jose, CA); class of 2028 agrees with the roster. Found by the 2026-11-21 NCSA name lookup; two separate loads agree."
+        }
+      ]
+    },
+    {
+      "playerId": "p3000d4939b",
+      "name": "Tyson Pham",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24843458",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "On Ann Sobrato's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; the page shows no class year. Team entries: Ann Sobrato High School Sobrato Fr (2024 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -13935,6 +14640,31 @@
           ],
           "classOf": 2028,
           "note": "On Pleasant Valley High School's varsity field hockey team on Hudl (Girls' Varsity Field Hockey); class of 2028 agrees with the roster. The Hudl name is Libby Wilson."
+        }
+      ]
+    },
+    {
+      "playerId": "p311e4b2668",
+      "name": "Isadora Zhao",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24717658",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Gunn in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (b) page location 'Palo Alto, CA' (school city Palo Alto); it is also the city of the page's club team 'Palo Alto Soccer Club SVSA 12G GA (2024 - 2025)' ; (c) club team 'Palo Alto Soccer Club SVSA 12G GA (2024 - 2025)' also carries 2 of this school's players: Hala Farooqui (Gunn), Victoria Bach (Gunn). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -14295,6 +15025,31 @@
           ],
           "classOf": null,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p31f5e6796e",
+      "name": "Leo Lee",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24892576",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            },
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Monta Vista's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Monta Vista High School Boys Varsity Basketball (2024 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -14664,6 +15419,27 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p33984ada15",
+      "name": "Katelyn Edwards",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22292012",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile with no team of Ann Sobrato in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'Morgan Hill, CA' (school city Morgan Hill); it is also the city of the page's club team 'OV Toros FC OV Toros FC U16GA (2026 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -15051,6 +15827,21 @@
           ],
           "classOf": 2029,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27194569",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile with no team of Silver Creek in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (a) page team entry 'Almaden FC AFC U16 GA (2024 - Present)'; clubs.json membership: Almaden FC (GA 10/11, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U16 GA (2024 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -15720,6 +16511,21 @@
           ],
           "classOf": 2027,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33202176",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Santa Clara's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Santa Clara High School Boys Varsity Basketball (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -16180,6 +16986,27 @@
       ]
     },
     {
+      "playerId": "p39a9f74fe5",
+      "name": "Grace Wagner",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28376388",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Menlo-Atherton in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U16 GA (2024 - Present)'; clubs.json membership: Almaden FC (GA 10/11, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p39af6d59be",
       "name": "Karina McCrory",
       "accounts": [
@@ -16250,16 +17077,21 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/23694221",
           "sports": [
-            "field-hockey"
+            "field-hockey",
+            "soccer"
           ],
           "linkedBy": [
             {
               "build": "field-hockey",
               "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "varsity"
             }
           ],
           "classOf": 2028,
-          "note": "On Valley Christian's varsity field hockey team on Hudl (VCHS Girls Varsity Field Hockey, San Jose); class of 2028 agrees with the roster. The Hudl name is Madison McDougall. The profile also lists soccer. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+          "note": "On Valley Christian's varsity field hockey team on Hudl (VCHS Girls Varsity Field Hockey, San Jose); class of 2028 agrees with the roster. The Hudl name is Madison McDougall. The profile also lists soccer. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter. Linked to the soccer build by the 2026-12-03 second Hudl pass: the page's club team (Almaden FC AFC U17 GA (2024 - Present)) is of the club this player is tied to in data/soccer/clubs.json, and its class year agrees with the soccer row."
         },
         {
           "platform": "sportsrecruits",
@@ -16588,6 +17420,27 @@
       ]
     },
     {
+      "playerId": "p3b15e71c68",
+      "name": "Marianthi Panayotopoulos",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23700616",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Santa Teresa in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC 09 NPL (2023)'; clubs.json membership: Almaden FC (N1 G2008/09 Quicksilver Green (CA), current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC 09 NPL (2023)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p3b19a629cc",
       "name": "Claire Lovejoy",
       "accounts": [
@@ -16740,6 +17593,27 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p3b9285827f",
+      "name": "Daniela Jimenez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31171428",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile with no team of Santa Clara in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (a) page team entry 'Almaden FC AFC U16 GA (2026 - Present)'; clubs.json membership: Almaden FC (GA 10/11, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -17125,6 +17999,31 @@
       ]
     },
     {
+      "playerId": "p3cac192b04",
+      "name": "Jiayue Xu",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/18381820",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of KIPP San Jose Collegiate in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Santa Clara Sporting Santa Clara Sporting 10G GA (2021)'; clubs.json membership: Santa Clara Sporting Club (Santa Clara Sporting ECNL RL G2009/10, current). Name on the page: JiaYue Xu. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p3cd2267293",
       "name": "Haley Kim",
       "accounts": [
@@ -17205,6 +18104,21 @@
           ],
           "classOf": 2027,
           "note": "NCSA Women's Soccer profile naming Silver Creek High School (San Jose, CA); class of 2027 agrees with the roster. Found by the 2026-11-21 NCSA name lookup; two separate loads agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23391991",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Silver Creek in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2008/09 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (no team named, unknown) ; (a) page team entry 'Almaden FC AFC U13 GA  (2025 - Present)'; clubs.json membership: Almaden FC (GA 08/09, past) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U13 GA  (2025 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -18225,6 +19139,27 @@
           ],
           "classOf": 2027,
           "note": "On Burlingame High School Girls' JV Soccer (2023 - Present)'s own girls soccer team on Hudl (Burlingame High School Girls' JV Soccer (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p401a209cb0",
+      "name": "Jaydon Yoshimura",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33168801",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Aragon's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Aragon High School Boys' Varsity Basketball - New (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -20101,6 +21036,27 @@
       ]
     },
     {
+      "playerId": "p4542f5802c",
+      "name": "Ethan Philip",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22475660",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p454a4299c0",
       "name": "Courtney White",
       "accounts": [
@@ -20508,6 +21464,21 @@
           ],
           "classOf": 2028,
           "note": "No school named: class of 2028 agrees with the roster and the hometown Belmont, CA is the school's own city. Read from the page's own profile JSON (served without login) in three separate fetches that agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23408347",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl profile with no team of Carlmont in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2028 agrees with the roster. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -20956,6 +21927,27 @@
       ]
     },
     {
+      "playerId": "p47e92d0945",
+      "name": "Siena Landucci",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33236114",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Mills's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Mills High School Womens Varsity Soccer (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p47f0ea5ec8",
       "name": "Maya Rennie",
       "accounts": [
@@ -21294,6 +22286,21 @@
           ],
           "classOf": 2027,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22961719",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Prospect in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U18 GA (2024 - Present)'; clubs.json membership: Almaden FC (GA 08/09, current) ; (a) page team entry 'Almaden FC AFC U13 GA  (2024 - Present)'; clubs.json membership: Almaden FC (GA 08/09, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -22812,6 +23819,27 @@
       ]
     },
     {
+      "playerId": "p4f60f66a2e",
+      "name": "Megan Le",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26992050",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl profile with no team of Branham in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2030 agrees with the roster. What ties it to the player: (a) page team entry 'Almaden FC AFC U15 GA  (2024 - Present)'; clubs.json membership: Almaden FC (GA 11/12, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U15 GA  (2024 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p4f694cade3",
       "name": "Michaela Wu",
       "accounts": [
@@ -23025,6 +24053,27 @@
       ]
     },
     {
+      "playerId": "p5023812692",
+      "name": "Daniel Beloshapkin",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29094405",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Burlingame High School Boys' JV Basketball (2025 - Present); Burlingame High School Boys' Varsity Basketball (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p503e4b80fc",
       "name": "Katie Hickson",
       "accounts": [
@@ -23165,6 +24214,22 @@
           ],
           "classOf": 2028,
           "note": "Claimed MaxPreps career page (Harbor (Santa Cruz, CA); Boys Basketball (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21830471",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl profile with no team of Harbor in boys basketball, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2028 agrees with the roster. What ties it to the player: (b) page location 'Santa Cruz, CA' (school city Santa Cruz). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -23519,6 +24584,21 @@
           ],
           "classOf": 2028,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30692670",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Prospect in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U17 GA (2024 - Present)'; clubs.json membership: Almaden FC (GA 09/10, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -23966,6 +25046,21 @@
           ],
           "classOf": null,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29044475",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Half Moon Bay's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Half Moon Bay High School Girls Varsity/JV Soccer (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -24236,6 +25331,21 @@
           ],
           "classOf": 2027,
           "note": "The page names Willow Glen High School and class of 2027, which agrees with the roster. Read from the page's own profile JSON (served without login) in three separate fetches that agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24482894",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Willow Glen in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2008/09 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2008/09, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -24404,6 +25514,32 @@
           ],
           "classOf": 2027,
           "note": "NCSA page that names Pacific Collegiate Charter School (Santa Cruz, CA); class of 2027 (the row has no grade; a high school class this season). Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p5510709823",
+      "name": "Audrey Pin (Gamecho)",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23622629",
+          "sports": [
+            "soccer",
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Pacific Grove's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Pacific Grove High School PGHS Varsity Volleyball (2025 - Present); Pacific Grove High School Girls Varsity Soccer (2026 - Present); Pacific Grove High School PGHS JV Volleyball (2023 - Present). Name on the page: Audrey Gamecho. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -25180,16 +26316,21 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/26192272",
           "sports": [
-            "field-hockey"
+            "field-hockey",
+            "soccer"
           ],
           "linkedBy": [
             {
               "build": "field-hockey",
               "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "varsity"
             }
           ],
           "classOf": 2027,
-          "note": "On Valley Christian's varsity field hockey team on Hudl (VCHS Girls Varsity Field Hockey, San Jose); class of 2027 agrees with the roster. The profile also lists soccer. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+          "note": "On Valley Christian's varsity field hockey team on Hudl (VCHS Girls Varsity Field Hockey, San Jose); class of 2027 agrees with the roster. The profile also lists soccer. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter. Linked to the soccer build by the 2026-12-03 second Hudl pass: the page's club team (OV Toros FC OV Toros U19GA (2024 - Present)) is of the club this player is tied to in data/soccer/clubs.json, and its class year agrees with the soccer row."
         }
       ]
     },
@@ -25211,6 +26352,27 @@
           ],
           "classOf": 2027,
           "note": "On Palo Alto High School's own volleyball team on Hudl (Palo Alto High School - Girls Volleyball - Varsity); class of 2027 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p578a9bb3ea",
+      "name": "Tali Levitas",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/9335144",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile with no team of Leigh in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2010/11 (2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL RL G2008/09, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -25407,6 +26569,27 @@
       ]
     },
     {
+      "playerId": "p5872ea5dc4",
+      "name": "Jack Budde",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29317221",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On The Nueva School's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: The Nueva School Mens Varsity Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p588a1d38aa",
       "name": "Bella Garcia",
       "accounts": [
@@ -25442,6 +26625,27 @@
           ],
           "classOf": 2029,
           "note": "On Pinewood High School's own volleyball team on Hudl (Pinewood High School - Girls' Varsity Volleyball); class of 2029 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "p58c8c4d30d",
+      "name": "Daniel Perez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29340226",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Capuchino's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Capuchino High School JV Boys Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -25550,6 +26754,21 @@
           ],
           "classOf": 2029,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30701601",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Los Altos in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U16 GA (2024 - Present)'; clubs.json membership: Almaden FC (GA 10/11, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -26072,6 +27291,27 @@
           ],
           "classOf": 2027,
           "note": "On Los Altos High School's own boys basketball team on Hudl (Boys Varsity Basketball, 2025 - Present); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p5b3c54fe6d",
+      "name": "Ellie Torres-Guiang",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30697743",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile with no team of Lynbrook in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U16 GA (2026 - Present)'. Name on the page: Ellie Luz Torres-Guiang. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -27900,6 +29140,27 @@
       ]
     },
     {
+      "playerId": "p61c1146116",
+      "name": "Aaron Emelie",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29317217",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On The Nueva School's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: The Nueva School Mens Varsity Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p61c43f6b57",
       "name": "Maddie Orlando",
       "accounts": [
@@ -28953,6 +30214,27 @@
       ]
     },
     {
+      "playerId": "p64c9cd72d9",
+      "name": "Jordan Edwards",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22172985",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile with no team of Ann Sobrato in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'Morgan Hill, CA' (school city Morgan Hill); it is also the city of the page's club team 'OV Toros FC OV Toros FC U16GA (2026 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p64e8486f0e",
       "name": "Chima Abraham-Igwe",
       "accounts": [
@@ -29879,6 +31161,42 @@
           ],
           "classOf": 2029,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27194574",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile with no team of Willow Glen in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2010/11 (2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2010/11, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p67ba006d8b",
+      "name": "Sergen Serttunc",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21045898",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Pacific Grove's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Pacific Grove High School Boys Varsity Basketball (2023 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -29987,6 +31305,27 @@
           ],
           "classOf": 2028,
           "note": "On Sacred Heart Cathedral High School's own volleyball team on Hudl (Sacred Heart Cathedral High School - Girls Varsity Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "p6841750b1e",
+      "name": "Eli Sim",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29078839",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "On Sacred Heart Prep's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; the page shows no class year. Team entries: Sacred Heart Prep  Sacred Heart JV Boys Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -31931,6 +33270,27 @@
       ]
     },
     {
+      "playerId": "p6e6129bfb4",
+      "name": "David Reyna",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28836831",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Ann Sobrato's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Ann Sobrato High School Sobrato JV (2026 - Present); Ann Sobrato High School Sobrato Fr (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p6e764e5fc5",
       "name": "Tatum LeTowt",
       "accounts": [
@@ -33034,6 +34394,25 @@
           ],
           "classOf": 2027,
           "note": "NCSA page that names Pacific Collegiate Charter (Santa Cruz, CA); class of 2027 (the row has no grade; a high school class this season). Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23392011",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Pacific Collegiate in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2008/09 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2008/09, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -33145,6 +34524,27 @@
           ],
           "classOf": 2028,
           "note": "On Valley Christian's varsity field hockey team on Hudl (VCHS Girls Varsity Field Hockey, San Jose); class of 2028 agrees with the roster. The profile also lists softball. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p7325113173",
+      "name": "Benji Wojin",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29317218",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On The Nueva School's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: The Nueva School Mens Varsity Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -33899,6 +35299,27 @@
       ]
     },
     {
+      "playerId": "p75d734ed71",
+      "name": "Shayan Salimi",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29317215",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On The Nueva School's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: The Nueva School Mens Varsity Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p76077a8ec9",
       "name": "Chelsea Gibson",
       "accounts": [
@@ -34634,6 +36055,27 @@
       ]
     },
     {
+      "playerId": "p785eaffd93",
+      "name": "Abby Voelker",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29179758",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Mercy Burlingame's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Mercy High School Varsity Soccer (2025). Name on the page: Abigail Voelker. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p786b31782b",
       "name": "Emma Travis",
       "accounts": [
@@ -34837,6 +36279,21 @@
           ],
           "classOf": 2027,
           "note": "NCSA men's basketball profile naming Leigh High School, San Jose, CA; it states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 NCSA pass; re-read at assembly."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33294021",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Leigh's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Leigh High School Boys Varsity Basketball (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -35206,6 +36663,21 @@
           ],
           "classOf": 2028,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23404787",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Archbishop Mitty in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (ECNL, past) ; (c) club team 'De Anza Force Force (CA) ECNL G2009/10 (2023 - 2025)' also carries 4 of this school's players: Avery Richter (Archbishop Mitty), Sally Burns (Archbishop Mitty), Sophia Rodrigues (Archbishop Mitty), Vivian Baker (Archbishop Mitty). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -35365,6 +36837,27 @@
           ],
           "classOf": 2029,
           "note": "On Burlingame High School Boys' JV Basketball (2026 - Present); Burlingame High School's own boys basketball team on Hudl (Burlingame High School Boys' JV Basketball (2026 - Present); Burlingame High School Boys Freshmen (2025)); class of 2029 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p7b5598a0d4",
+      "name": "Lucca Maher",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23992146",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2024 - Present); Gold Basketball  15U UA Rise  (2024). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -35873,6 +37366,27 @@
       ]
     },
     {
+      "playerId": "p7da9edd9d2",
+      "name": "Sophia Norton",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27076454",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Piedmont Hills in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2008/09 (2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2008/09, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p7db7e27c7e",
       "name": "Elliot Engstrom",
       "accounts": [
@@ -36050,6 +37564,28 @@
       ]
     },
     {
+      "playerId": "p7dfc4413ef",
+      "name": "Miyako Szwarc",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27816455",
+          "sports": [
+            "soccer",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Branham's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Branham High School Girls Flag Football (2025 - Present); Branham High School Girls Varsity Soccer (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p7e7f646d06",
       "name": "Leighton Carpenter",
       "accounts": [
@@ -36152,6 +37688,50 @@
       ]
     },
     {
+      "playerId": "p7eb9097669",
+      "name": "David Parrot",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/19493201",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2023 - Present); Burlingame High School JV Football (2023 - Present); Burlingame High School Freshman Football (2023 - Present); Burlingame High School Boys' JV Basketball (2023 - 2025). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p7ee7eda861",
+      "name": "Adan Aguiniga",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/20010225",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Lincoln's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Lincoln High School Boys Basketball (2025 - Present); Lincoln High School Boys Varsity Football (2025 - Present); Lincoln High School Boys' FS Football (2023 - 2024). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p7efc123a89",
       "name": "Annabelle Gonzales",
       "accounts": [
@@ -36202,6 +37782,27 @@
           ],
           "classOf": 2027,
           "note": "On Archbishop Riordan High School's own volleyball team on Hudl (Archbishop Riordan High School - Girls' Varsity Volleyball); class of 2027 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "p7f22cbcf8e",
+      "name": "Sophia Jaime",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33166642",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Soledad's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2030 agrees with the roster. Team entries: Soledad High School Womens - Soccer (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -36497,6 +38098,27 @@
       ]
     },
     {
+      "playerId": "p8017e7fadc",
+      "name": "Christopher Vallejo",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28836851",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Ann Sobrato's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Ann Sobrato High School Sobrato JV (2026 - Present); Ann Sobrato High School Sobrato Fr (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p801a3cd7dc",
       "name": "Elise Atkins",
       "accounts": [
@@ -36697,6 +38319,27 @@
           ],
           "classOf": 2029,
           "note": "On Trinity Christian High School (Monterey)'s own boys basketball team on Hudl (TCHS Boys Varsity Basketball, 2026); the page states class of 2029, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "p80b9b7e8c0",
+      "name": "Elyse Chu",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23884209",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Notre Dame San Jose in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U17 GA (2024 - Present)'; clubs.json membership: Almaden FC (GA 10/11, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U17 GA (2024 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -37172,6 +38815,27 @@
       ]
     },
     {
+      "playerId": "p82fe74eba0",
+      "name": "Chloe Casey",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31384555",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl profile with no team of Ann Sobrato in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2030 agrees with the roster. What ties it to the player: (b) page location 'Morgan Hill, CA' (school city Morgan Hill); it is also the city of the page's club team 'OV Toros FC OV Toros FC U16GA (2026 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p83166e5b2b",
       "name": "Lucelia Wolff",
       "accounts": [
@@ -37505,6 +39169,27 @@
       ]
     },
     {
+      "playerId": "p844edc58c9",
+      "name": "Mikey Moore",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26567257",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "On Ann Sobrato's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; the page shows no class year. Team entries: Ann Sobrato High School Sobrato JV (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p845eb96a4f",
       "name": "Bryan Rosales",
       "accounts": [
@@ -37585,6 +39270,21 @@
           ],
           "classOf": 2028,
           "note": "No school named: class of 2028 agrees with the roster and the hometown Milpitas, CA is the school's own city. Read from the page's own profile JSON (served without login) in three separate fetches that agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23406137",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Milpitas in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -37801,6 +39501,27 @@
           ],
           "classOf": 2029,
           "note": "On Kathleen MacDonald High School's own volleyball team on Hudl (Kathleen MacDonald High School - Women's Junior Varsity); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p857385e47f",
+      "name": "Julian Deery",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29317216",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On The Nueva School's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: The Nueva School Mens Varsity Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -38482,6 +40203,21 @@
           ],
           "classOf": 2028,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33116792",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Menlo-Atherton's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Menlo-Atherton High School Boys Varsity Basketball (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -38923,6 +40659,21 @@
           ],
           "classOf": 2027,
           "note": "The page names Milpitas High School and class of 2027, which agrees with the roster. Read from the page's own profile JSON (served without login) in three separate fetches that agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26843012",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Milpitas in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2008/09 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2008/09, current). Name on the page: Tea Eugenio. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -39094,6 +40845,27 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p89ce878e24",
+      "name": "Sofia Marini",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23428585",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Burlingame in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL RL G2008/09, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -39774,6 +41546,48 @@
       ]
     },
     {
+      "playerId": "p8ce0ef2416",
+      "name": "Juan De Dios Chaidez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33256420",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Alisal's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2030 agrees with the roster. Team entries: Alisal High School Boys' Varsity Basketball (2026 - Present). Name on the page: Juan de Dios Chaidez. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p8cfdfa70bc",
+      "name": "Richard Dong",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22172326",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Carlmont in boys basketball, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (c) club team 'Team Esface Basketball 2028 16U College Prep (2023 - 2025)' also carries 2 of this school's players: Michael Tarakanov (Carlmont), Salem Swift (Carlmont). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p8d0c360651",
       "name": "Jacey Tseng",
       "accounts": [
@@ -40307,6 +42121,21 @@
           ],
           "classOf": 2027,
           "note": "The page names Los Altos High School and class of 2027, which agrees with the roster. Read from the page's own profile JSON (served without login) in three separate fetches that agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/16532868",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Hudl profile with no team of Los Altos in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2027 agrees with the roster. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2008/09 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (ECNL, unknown). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -40740,6 +42569,28 @@
       ]
     },
     {
+      "playerId": "p90022c5951",
+      "name": "Parker Smith",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/19386758",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Menlo School's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Menlo School Football - Varsity (2023 - Present); Menlo School Boys Varsity Basketball (2026 - Present); Menlo School Football - JV (2022 - 2024). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p905d93df9a",
       "name": "David Campbell",
       "accounts": [
@@ -40808,6 +42659,21 @@
           ],
           "classOf": 2027,
           "note": "SportsRecruits page that names Santa Teresa High School (San Jose, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23768358",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Santa Teresa in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC 09 NPL (2023)'; clubs.json membership: Almaden FC (N1 G2008/09 Quicksilver Green (CA), current) ; (a) page team entry 'Almaden FC AFC U18 GA (2024 - Present)'; clubs.json membership: Almaden FC (N1 G2008/09 Quicksilver Green (CA), current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC 09 NPL (2023)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -40991,6 +42857,27 @@
           ],
           "classOf": 2027,
           "note": "On Wilcox High School's own volleyball team on Hudl (Wilcox High School - Girls' Varsity Volleyball); class of 2027 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p915aef00c5",
+      "name": "Delaney Phillips",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33280415",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Branham's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2030 agrees with the roster. Team entries: Branham High School Girls Varsity Soccer (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -42108,6 +43995,27 @@
       ]
     },
     {
+      "playerId": "p94b900e2b1",
+      "name": "Mason Morato",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28859487",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Capuchino's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Capuchino High School JV Boys Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p94c5c70e78",
       "name": "Siena Baldwin",
       "accounts": [
@@ -42306,6 +44214,27 @@
       ]
     },
     {
+      "playerId": "p954b4f5bc0",
+      "name": "Nigel Li",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29317224",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On The Nueva School's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: The Nueva School Mens Varsity Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p956434d4d2",
       "name": "Lily Schaal",
       "accounts": [
@@ -42344,6 +44273,27 @@
           ],
           "classOf": 2027,
           "note": "On Sequoia High School's own boys basketball team on Hudl (Boys Varsity Basketball, 2025 - Present); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p957d9b4cb0",
+      "name": "Catcher Ashkinos",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21855060",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Oceana's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Oceana High School Boys varsity basketball  (2023 - 2025). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -42441,6 +44391,27 @@
       ]
     },
     {
+      "playerId": "p962a2d2603",
+      "name": "Isabella Cork",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26940078",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl profile with no team of Santa Teresa in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2030 agrees with the roster. What ties it to the player: (a) page team entry 'Almaden FC AFC U15 GA  (2024 - Present)'; clubs.json membership: Almaden FC (AFC U15 GA, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U15 GA  (2024 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p964f21b49d",
       "name": "Mihir Agrawal",
       "accounts": [
@@ -42527,6 +44498,27 @@
           ],
           "classOf": 2030,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p966f7f899e",
+      "name": "Emily Ha",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23615587",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Leland in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U17 GA (2024 - Present)' ; (c) club team 'Almaden FC AFC U17 GA (2024 - Present)' also carries 2 of this school's players: Kiana Van Every (Leland), Yoonwoo Kim (Leland). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -43623,6 +45615,27 @@
       ]
     },
     {
+      "playerId": "p9ad73c8f5d",
+      "name": "Greg Kozakov",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21510219",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2025 - Present); Burlingame High School Boys' JV Basketball (2023 - 2025). Name on the page: Gregory Kozakov. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p9ae346440a",
       "name": "Aaron Ortega",
       "accounts": [
@@ -43760,6 +45773,27 @@
           ],
           "classOf": 2028,
           "note": "On Gilroy High School's own volleyball team on Hudl (Gilroy High School - Girls Varsity Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p9b638066c4",
+      "name": "Ryan Oh",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/32979463",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Menlo School's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Menlo School Boys Varsity Basketball (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -43963,6 +45997,22 @@
           ],
           "classOf": 2027,
           "note": "NCSA Women's Soccer profile naming Ann Sobrato High School (Morgan Hill, CA); class of 2027 agrees with the roster. Found by the 2026-11-21 NCSA name lookup; two separate loads agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22961653",
+          "sports": [
+            "soccer",
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Ann Sobrato in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U18 GA (2024 - Present)'; clubs.json membership: Almaden FC (GA & NPL 1, past) ; (b) page location 'Morgan Hill, CA' (school city Morgan Hill); it is also the city of the page's club team 'North Coast Volleyball Club North Coast 16 Orange (2024)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -44338,6 +46388,22 @@
           ],
           "classOf": 2028,
           "note": "Claimed MaxPreps career page (Harbor (Santa Cruz, CA); Boys Basketball (Varsity, Junior), Boys Football (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21830028",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl profile with no team of Harbor in boys basketball, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2028 agrees with the roster. What ties it to the player: (b) page location 'Santa Cruz, CA' (school city Santa Cruz). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -45125,6 +47191,27 @@
       ]
     },
     {
+      "playerId": "p9f65677543",
+      "name": "Matias Lara Llabres",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33080429",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "On Menlo-Atherton's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; the page shows no class year. Team entries: Menlo-Atherton High School Boys JV Basketball (2026 - Present). Name on the page: Matias larallabres. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p9fa3e2c75a",
       "name": "Arrielle Shabaglian",
       "accounts": [
@@ -45422,6 +47509,27 @@
       ]
     },
     {
+      "playerId": "pa0340cab54",
+      "name": "Juliana Sarmiento Valencia",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33236171",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Mills's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Mills High School Womens Varsity Soccer (2026 - Present). Name on the page: Juli Sarmiento Valencia. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pa03b2a0e97",
       "name": "Dante Rosati",
       "accounts": [
@@ -45655,6 +47763,28 @@
           ],
           "classOf": 2027,
           "note": "NCSA men's basketball profile naming Yerba Buena High School; class of 2027 agrees with the roster. Found by the 2026-11-21 NCSA pass and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pa104b29396",
+      "name": "Alina Buckelew",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27038749",
+          "sports": [
+            "soccer",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl profile with no team of Willow Glen in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2030 agrees with the roster. What ties it to the player: (a) page team entry 'Almaden FC AFC U15 GA  (2024 - Present)'; clubs.json membership: Almaden FC (GA 11/12, current) ; (b) page location 'San Jose, CA' (school city San Jose). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -46342,6 +48472,21 @@
           ],
           "classOf": 2028,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23405950",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Los Altos in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -46471,6 +48616,27 @@
           ],
           "classOf": 2027,
           "note": "On Watsonville High School Boys' Varsity Basketball (2026 - Present)'s own boys basketball team on Hudl (Watsonville High School Boys' Varsity Basketball (2026 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pa3b1ad6d91",
+      "name": "Olivia Webber",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26855272",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Ann Sobrato in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'OV Toros FC OV Toros FC U8B Pre-MLS Next (2024 - Present)'; clubs.json membership: OV TOROS FC (U15G Black, current) ; (a) page team entry 'OV Toros FC OV Toros FC U15G Black (2024 - Present)'; clubs.json membership: OV TOROS FC (U15G Black, current) ; (b) page location 'Morgan Hill, CA' (school city Morgan Hill); it is also the city of the page's club team 'OV Toros FC OV Toros FC U8B Pre-MLS Next (2024 - Present)' ; (c) club team 'OV Toros FC OV Toros FC U8B Pre-MLS Next (2024 - Present)' also carries 2 of this school's players: Brianna Paredes (Ann Sobrato), Yifan He (Ann Sobrato) ; (c) club team 'OV Toros FC OV Toros FC U15G Black (2024 - Present)' also carries 4 of this school's players: Alleah Guy (Ann Sobrato), Brianna Paredes (Ann Sobrato), Xienna De La Torre (Ann Sobrato), Yifan He (Ann Sobrato). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -47113,6 +49279,27 @@
           ],
           "classOf": 2029,
           "note": "On Soquel High School's own boys basketball team on Hudl (Boys Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pa68f7134a3",
+      "name": "Joaquim Kohn",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29317213",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On The Nueva School's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: The Nueva School Mens Varsity Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -48125,6 +50312,27 @@
       ]
     },
     {
+      "playerId": "paa335437b0",
+      "name": "Connor Hou",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21282210",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Menlo School's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Menlo School Boys Varsity Basketball (2026 - Present); Menlo School Boys Junior Varsity Basketball (2023 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "paa39dd1e66",
       "name": "Lauren Hernandez",
       "accounts": [
@@ -49039,6 +51247,21 @@
           ],
           "classOf": 2028,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31188733",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Hudl profile with no team of Los Altos in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2028 agrees with the roster. What ties it to the player: (a) page team entry 'Almaden FC AFC U18 GA (2026 - Present)'; clubs.json membership: Almaden FC (GA 09/10, current) ; (a) page team entry 'Almaden FC AFC U17 GA (2026 - Present)'; clubs.json membership: Almaden FC (GA 09/10, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -50105,6 +52328,27 @@
       ]
     },
     {
+      "playerId": "pb1d603c8da",
+      "name": "Brianna Paredes",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26916440",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Ann Sobrato in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'OV Toros FC OV Toros FC U8B Pre-MLS Next (2024 - Present)'; clubs.json membership: OV TOROS FC (U15G Black, current) ; (b) page location 'Morgan Hill, CA' (school city Morgan Hill); it is also the city of the page's club team 'OV Toros FC OV Toros FC U8B Pre-MLS Next (2024 - Present)' ; (c) club team 'OV Toros FC OV Toros FC U8B Pre-MLS Next (2024 - Present)' also carries 2 of this school's players: Olivia Webber (Ann Sobrato), Yifan He (Ann Sobrato). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pb1df4aad6a",
       "name": "Allison Le",
       "accounts": [
@@ -50119,6 +52363,27 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "pb200eefeeb",
+      "name": "Sean Lumauig",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28836839",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Ann Sobrato's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Ann Sobrato High School Sobrato JV (2026 - Present); Ann Sobrato High School Sobrato Fr (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -50302,6 +52567,28 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "pb2a17a1e93",
+      "name": "Aidan Martins",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/20532031",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2026 - Present); Burlingame High School Boys' JV Basketball (2025 - Present); Burlingame High School JV Football (2024 - 2025); Burlingame High School Freshman Football (2024); SF Champions  2028 Circuit Elite  (2022 - 2023). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -51679,6 +53966,27 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pb946b693ce",
+      "name": "Nanami Oku",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28366486",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl profile with no team of Santa Clara in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2030 agrees with the roster. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2011/12 (2025 - Present)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2011/12, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -53107,6 +55415,21 @@
           ],
           "classOf": 2028,
           "note": "NCSA page that names Menlo School (Atherton, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26792874",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Menlo School in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current) ; (a) page team entry 'De Anza Force Force (CA) ECNL G2008/09 (2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -53227,6 +55550,28 @@
           ],
           "classOf": 2027,
           "note": "On Silver Creek High School's own volleyball team on Hudl (Silver Creek High School - Girls Volleyball); class of 2027 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "pbdd713575e",
+      "name": "Teddy Shih",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/19390987",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Menlo School's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Menlo School Football - Varsity (2023 - Present); Menlo School Boys Varsity Basketball (2026 - Present); Menlo School Football - JV (2022 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -53541,16 +55886,21 @@
           "platform": "hudl",
           "url": "https://www.hudl.com/profile/27951915",
           "sports": [
-            "field-hockey"
+            "field-hockey",
+            "soccer"
           ],
           "linkedBy": [
             {
               "build": "field-hockey",
               "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "varsity"
             }
           ],
           "classOf": 2027,
-          "note": "On Valley Christian's varsity field hockey team on Hudl (VCHS Girls Varsity Field Hockey, San Jose); class of 2027 agrees with the roster. The Hudl name is Addison Paradiso. The profile also lists soccer. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+          "note": "On Valley Christian's varsity field hockey team on Hudl (VCHS Girls Varsity Field Hockey, San Jose); class of 2027 agrees with the roster. The Hudl name is Addison Paradiso. The profile also lists soccer. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter. Linked to the soccer build by the 2026-12-03 second Hudl pass: the page's club team (OV Toros FC OV Toros U19GA (2024 - Present)) is of the club this player is tied to in data/soccer/clubs.json, and its class year agrees with the soccer row."
         }
       ]
     },
@@ -54050,6 +56400,32 @@
       ]
     },
     {
+      "playerId": "pc0492e2c10",
+      "name": "Eden Pin Gamecho",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23622610",
+          "sports": [
+            "soccer",
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Pacific Grove's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Pacific Grove High School PGHS Varsity Volleyball (2025 - Present); Pacific Grove High School Girls Varsity Soccer (2026 - Present); Pacific Grove High School PGHS JV Volleyball (2023 - Present). Name on the page: Eden Gamecho. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pc077c25458",
       "name": "Milan Pedroza",
       "accounts": [
@@ -54491,6 +56867,27 @@
       ]
     },
     {
+      "playerId": "pc267706c11",
+      "name": "Jackson Bortz",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33153262",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Los Altos's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Los Altos High School Boys Varsity Basketball (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pc2c4ffa48b",
       "name": "Tiger Li",
       "accounts": [
@@ -54562,6 +56959,48 @@
           ],
           "classOf": 2028,
           "note": "On Leland High School's own girls soccer team on Hudl (Womens Varsity Soccer); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "pc2cd2a1f8a",
+      "name": "Mariana Nanez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26407555",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Los Gatos in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current) ; (c) club team 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)' also carries 2 of this school's players: Addison O'Brien (Los Gatos), Madison Harrington (Los Gatos). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pc2d39cc83e",
+      "name": "Kaylee Souter",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30140774",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile with no team of Ann Sobrato in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'Morgan Hill, CA' (school city Morgan Hill); it is also the city of the page's club team 'OV Toros FC OV Toros FC U16GA (2025 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -54886,6 +57325,27 @@
           ],
           "classOf": 2027,
           "note": "Hudl profile lists \"Womens Varsity FieldHockey\" (University City High School, 2026), class of 2027, San Diego, CA; page name \"Sam Weathers\"."
+        }
+      ]
+    },
+    {
+      "playerId": "pc41161e35d",
+      "name": "Aaliyah Ortega",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33274430",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Branham's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2030 agrees with the roster. Team entries: Branham High School Girls JV Soccer (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -56267,6 +58727,31 @@
       ]
     },
     {
+      "playerId": "pc9123f37fe",
+      "name": "Paige Truong",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27292386",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile with no team of Leland in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U16 GA (2024 - Present)' ; (c) club team 'Almaden FC AFC U16 GA (2024 - Present)' also carries 2 of this school's players: Alys Myers (Leland), Yoonwoo Kim (Leland). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pc945237c7f",
       "name": "Brahmjot Singh",
       "accounts": [
@@ -56458,6 +58943,28 @@
           ],
           "classOf": 2027,
           "note": "On Hollister High School's own boys basketball team on Hudl (HHS  Boys Varsity Basketball, 2025-2026); class of 2027, which agrees with the roster. Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "pc990756e1a",
+      "name": "Thadeus Weng",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22419422",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Menlo School's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Menlo School Boys Varsity Basketball (2026 - Present); Menlo School Football - JV (2024 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -57258,6 +59765,27 @@
       ]
     },
     {
+      "playerId": "pcccfdcfb9c",
+      "name": "Madilyn Murdock",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28761842",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Branham's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Branham High School Girls Varsity Soccer (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pcce9177562",
       "name": "Fiona Alston",
       "accounts": [
@@ -57275,6 +59803,21 @@
           ],
           "classOf": 2028,
           "note": "SportsRecruits page that names Crystal Springs Uplands School (Hillsborough, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23811402",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Crystal Springs Uplands in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -57377,6 +59920,21 @@
           ],
           "classOf": 2028,
           "note": "The page names Los Gatos High School and class of 2028, which agrees with the roster. Read from the page's own profile JSON (served without login) in three separate fetches that agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26971091",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Los Gatos in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U17 GA (2024 - Present)'; clubs.json membership: Almaden FC (GA 09/10, current) ; (a) page team entry 'Almaden FC AFC U18 GA (2024 - Present)'; clubs.json membership: Almaden FC (GA 09/10, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -58053,6 +60611,27 @@
       ]
     },
     {
+      "playerId": "pd09fd93872",
+      "name": "Breeze Longhenry",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/20467072",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Hudl profile with no team of Menlo School in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2030 agrees with the roster. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2010/11 (2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2010/11, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pd0a73c9532",
       "name": "Victoria Bach",
       "accounts": [
@@ -58070,6 +60649,21 @@
           ],
           "classOf": 2030,
           "note": "NCSA page that names Henry M. Gunn High School (Palo Alto, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24717621",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Gunn in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (b) page location 'Palo Alto, CA' (school city Palo Alto); it is also the city of the page's club team 'Palo Alto Soccer Club SVSA 12G GA (2024 - 2025)' ; (c) club team 'Palo Alto Soccer Club SVSA 12G GA (2024 - 2025)' also carries 2 of this school's players: Hala Farooqui (Gunn), Isadora Zhao (Gunn). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -58325,6 +60919,21 @@
           ],
           "classOf": 2028,
           "note": "SportsRecruits page that names no high school; hometown San Carlos, CA, 94070, in the school's own area, club 2010G ECNL, De Anza Force SC-Girls; class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23811436",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Crystal Springs Uplands in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -58938,6 +61547,32 @@
       ]
     },
     {
+      "playerId": "pd3f5ff1e99",
+      "name": "Ella Uribe",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26450224",
+          "sports": [
+            "soccer",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            },
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile with no team of Salinas in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (a) page team entry 'Almaden FC AFC U16 GA (2026 - Present)'; clubs.json membership: Almaden FC (GA 10/11, current) ; (a) page team entry 'Almaden FC AFC U17 GA (2024 - Present)'; clubs.json membership: Almaden FC (GA 10/11, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pd416f5a7f4",
       "name": "Colette von Klemperer",
       "accounts": [
@@ -59255,6 +61890,28 @@
           ],
           "classOf": 2027,
           "note": "On Ann Sobrato High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2025 - Present); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pd56282ac6c",
+      "name": "Ben Henderson",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26609759",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Aragon's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Aragon High School Aragon Varsity Football (2025 - Present); Aragon High School Boys' Varsity Basketball - New (2026 - Present); Aragon High School Aragon JV FOOTBALL (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -59694,6 +62351,27 @@
       ]
     },
     {
+      "playerId": "pd7413de521",
+      "name": "Cruz Morales-Seymour",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28836824",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Ann Sobrato's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Ann Sobrato High School Sobrato JV (2026 - Present); Ann Sobrato High School Sobrato Fr (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pd765b1eac6",
       "name": "Ruby Wantt",
       "accounts": [
@@ -59921,6 +62599,27 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pd8400eaaf2",
+      "name": "Michael Mendoza",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24813592",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "On Ann Sobrato's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; the page shows no class year. Team entries: Ann Sobrato High School Boys' Varsity Basketball (2026 - Present); Ann Sobrato High School Sobrato JV (2025 - Present); Ann Sobrato High School Sobrato Fr (2024 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -60542,6 +63241,21 @@
           ],
           "classOf": null,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22749261",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Capuchino's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Capuchino High School JV Boys Basketball (2024 - Present). Name on the page: Benicio Costa. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -60756,6 +63470,27 @@
       ]
     },
     {
+      "playerId": "pdadfeca1ec",
+      "name": "Jaiden Ou",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29898542",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Aragon's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Aragon High School Boys' Varsity Basketball - New (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pdae02c083a",
       "name": "Marco Smith",
       "accounts": [
@@ -60794,6 +63529,27 @@
           ],
           "classOf": 2029,
           "note": "On Fremont High School Varsity's own girls soccer team on Hudl (Fremont High School Varsity Girls Soccer (2025 - Present)); class of 2029 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pdae4a6023b",
+      "name": "Mason Aronson",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26752216",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2025 - Present); Burlingame High School Boys' JV Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -61163,6 +63919,27 @@
           ],
           "classOf": 2028,
           "note": "On Alisal High School's own boys basketball team on Hudl (AHS Boys' Varsity Basketball, 2026); class of 2028, which agrees with the roster. Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "pdba4932914",
+      "name": "Parker Cossey",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27194567",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Leigh in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2011/12 (2026 - Present)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL RL G2008/09, current) ; (a) page team entry 'De Anza Force Force (CA) ECNL G2010/11 (2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL RL G2008/09, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -61790,6 +64567,27 @@
           ],
           "classOf": 2027,
           "note": "SportsRecruits lacrosse profile: class of 2027, San Diego, CA. Its summary line names no school, so it is linked on the class year plus a hometown in the school's own area. The roster row has no grade, so the class year is accepted as any of 2027-2030. Found by the 2026-10-12 address probe and re-read."
+        }
+      ]
+    },
+    {
+      "playerId": "pddd4f5b2e6",
+      "name": "Noah Edling",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26751947",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -62664,6 +65462,27 @@
       ]
     },
     {
+      "playerId": "pe16de01563",
+      "name": "Sadie Goldberg",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24403569",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Hudl profile with no team of Burlingame in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2010/11 (2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL RL G2010/11, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pe170f45992",
       "name": "Silas Yamaguma",
       "accounts": [
@@ -63234,6 +66053,28 @@
       ]
     },
     {
+      "playerId": "pe3c1a3c00d",
+      "name": "Luke St. Clair",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26673201",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2025 - Present); Burlingame High School JV Football (2025 - Present); Burlingame High School Boys' JV Basketball (2025 - Present); Burlingame High School Freshman Football (2025). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pe404eabf07",
       "name": "Emily Hayden",
       "accounts": [
@@ -63302,6 +66143,28 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pe47d2f8e40",
+      "name": "Jino Avona",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29966092",
+          "sports": [
+            "basketball",
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Lynbrook's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries:  Lynbrook High School Boys Varsity Basketball (2026 - Present);  Lynbrook High School Boys' Varsity Volleyball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -64176,6 +67039,27 @@
       ]
     },
     {
+      "playerId": "pe78a95600b",
+      "name": "Mason Celi",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33066976",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On MacDonald's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2030 agrees with the roster. Team entries: Kathleen MacDonald High School Boys JV basketball (2026 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pe7b959b9d1",
       "name": "Makayla Negrete",
       "accounts": [
@@ -64244,6 +67128,29 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pe7ec46f412",
+      "name": "Parker Perotti",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26573452",
+          "sports": [
+            "basketball",
+            "baseball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Sacred Heart Prep's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Sacred Heart Prep  Boys Varsity Basketball (2026 - Present); Sacred Heart Prep  Boys' JV Baseball (2025 - Present); Sacred Heart Prep  Boys JV Football (2025 - Present); Sacred Heart Prep  Sacred Heart JV Boys Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -64833,6 +67740,27 @@
       ]
     },
     {
+      "playerId": "pe9caa30dba",
+      "name": "Rudy Lopez Jr.",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28942395",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Hollister's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Hollister High School  Boys Varsity Basketball (2025 - Present). Name on the page: Rudy Lopez. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pe9e5b1a5ae",
       "name": "Ellice Chao",
       "accounts": [
@@ -65169,6 +68097,27 @@
       ]
     },
     {
+      "playerId": "peb4248412b",
+      "name": "Lucas Crowell",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27929987",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Ann Sobrato's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Ann Sobrato High School Sobrato Fr (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "peb476b0ca0",
       "name": "Jake Goines",
       "accounts": [
@@ -65378,6 +68327,27 @@
           ],
           "classOf": 2027,
           "note": "On Saint Francis High School's own boys basketball team on Hudl (Boys Freshman Basketball (White), 2024 - Present); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pebb4e22911",
+      "name": "Tyler Pham",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24813656",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "On Ann Sobrato's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; the page shows no class year. Team entries: Ann Sobrato High School Sobrato JV (2026 - Present); Ann Sobrato High School Boys' Varsity Basketball (2026 - Present); Ann Sobrato High School Sobrato Fr (2024 - Present); Ann Sobrato High School Boys' JV Basketball (2017). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -66498,6 +69468,28 @@
       ]
     },
     {
+      "playerId": "pf0757f1438",
+      "name": "Justin Zucca",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/16026333",
+          "sports": [
+            "basketball",
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Aragon in boys basketball, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (c) club team 'Team Esface Basketball 2028 16U College Prep (2020 - 2025)' also carries 2 of this school's players: Alec Ziskind (Aragon), Matthew Ma (Aragon). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pf07e5af2d1",
       "name": "Lucas Yi",
       "accounts": [
@@ -66906,6 +69898,27 @@
       ]
     },
     {
+      "playerId": "pf263b3908e",
+      "name": "Story Mettee",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22961655",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Willow Glen in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U18 GA (2024 - Present)'; clubs.json membership: Almaden FC (no team named, unknown) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U18 GA (2024 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pf283d01879",
       "name": "Taylor Skovmand",
       "accounts": [
@@ -67244,6 +70257,21 @@
           ],
           "classOf": 2027,
           "note": "The page names Willow Glen High School and class of 2027, which agrees with the roster. Read from the page's own profile JSON (served without login) in three separate fetches that agree."
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23694227",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Willow Glen in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC 09 NPL (2023)'; clubs.json membership: Almaden FC (Quicksilver Green 2009, unknown) ; (a) page team entry 'Almaden FC AFC U18 GA (2024 - Present)'; clubs.json membership: Almaden FC (Quicksilver Green 2009, unknown) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC 09 NPL (2023)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -68055,6 +71083,27 @@
       ]
     },
     {
+      "playerId": "pf69bded6d1",
+      "name": "Matthew Burque",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28836857",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Ann Sobrato's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Ann Sobrato High School Sobrato JV (2026 - Present); Ann Sobrato High School Sobrato Fr (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pf6a022ac8b",
       "name": "Leeandro Serrano",
       "accounts": [
@@ -68210,6 +71259,27 @@
           ],
           "classOf": 2028,
           "note": "On Pacific Grove High School's own girls soccer team on Hudl (PGHS Girls Varsity Soccer, 2024-2026); class of 2028. The roster row has no grade, so the class year is checked only as a high school class this season (owner's decision, 2026-11-25). Found by the 2026-11-25 Hudl team-roster sweep of the rows with no grade; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "pf77219da43",
+      "name": "Max Robenalt",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24798313",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2024 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },
@@ -70052,6 +73122,27 @@
           ],
           "classOf": 2029,
           "note": "SportsRecruits lacrosse profile: class of 2029, Palo Alto, CA, Team NorCal Lacrosse. Its summary line names no school, so it is linked on the class year plus a hometown in the school's own area. Found by the 2026-10-12 address probe and re-read."
+        }
+      ]
+    },
+    {
+      "playerId": "pfeca6ed2e5",
+      "name": "Samantha Childers",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22172837",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Hudl profile with no team of Ann Sobrato in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'OV Toros FC OV Toros U19GA (2024 - Present)'; clubs.json membership: OV TOROS FC (N1 G2010/11 Academy (CA), current) ; (a) page team entry 'OV Toros FC OV Toros FC U15GA (2026 - Present)'; clubs.json membership: OV TOROS FC (N1 G2010/11 Academy (CA), current) ; (a) page team entry 'OV Toros FC OV Toros FC U16B Black (2023 - Present)'; clubs.json membership: OV TOROS FC (N1 G2010/11 Academy (CA), current) ; (a) page team entry 'OV Toros FC OV Toros FC U15B Red (2024 - Present)'; clubs.json membership: OV TOROS FC (N1 G2010/11 Academy (CA), current) ; (b) page location 'Morgan Hill, CA' (school city Morgan Hill); it is also the city of the page's club team 'OV Toros FC OV Toros U19GA (2024 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
         }
       ]
     },

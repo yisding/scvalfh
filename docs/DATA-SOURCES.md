@@ -3999,6 +3999,15 @@ assembler per sport built the files from them with a second read, and they are k
   high school or a look-alike school are refused (Piedmont High for Piedmont Hills, Monta Vista for Monte Vista
   Christian, Monterey Peninsula district schools for Monterey); San Benito High School is Hollister's. Every kept
   page read twice in separate runs, all agreeing.
+  *Hudl, profiles without the school* (owner decision that day): every soccer and basketball row, varsity and JV,
+  with no Hudl page in its sport (1,888 and 1,060 rows; 2,709 people). The 99 clubs of the two `clubs.json` files
+  searched on Hudl by name, short name and alias (`fanSearch`, types ORGANIZATION and CLUB): 33 organizations of 31
+  clubs, chosen by name and city, 198 teams, 257 rosters of 2023 on, 3,630 member rows (only De Anza Force, Palo Alto
+  SC, Santa Clara Sporting, Almaden FC, OV Toros, Team Esface and Gold Basketball list players), 373 members matching
+  a row's name. Hudl's athlete search (the one the site's search box calls, on the same public endpoint) for 2,928
+  name terms: 4,351 pairs in California with an agreeing name, the 1,368 filed under a Northern California city read.
+  1,197 pages read (904 parsed, 287 HTTP 404, 6 unreadable), again in a separate run; 159 kept, of which one was
+  dropped at assembly (a girls soccer row whose page shows only a boys' club team). The rule is README's.
   *Commitments, soccer:* TopDrawerSoccer's California commitment search (2027: 225, 2028: 128), SoccerWire's tracker
   through its search endpoint, PrepSoccer's California list (173), 177 TopDrawerSoccer roundups and features since
   June 2025 (to the week of Nov 30), PrepSoccer pages for the 313 new upper-class rows, 26 club pages on 22 hosts in

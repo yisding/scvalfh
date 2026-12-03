@@ -35,11 +35,11 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 262,
+    "classOfConflicts": 263,
     "multiSeason": 1250,
     "multiSport": 99,
     "nameOnly": 696,
-    "observations": 17823,
+    "observations": 17978,
     "players": 8746,
     "review": 79,
     "stintConflicts": 171,
@@ -7208,6 +7208,11 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/leland-chargers/athletes/quinn-murphy/?careerid=h8dhmmfm82np9"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23694211"
             }
           ],
           "positions": [],
@@ -9554,6 +9559,11 @@
               "jersey": "44",
               "name": "William Ryken",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29109286"
             }
           ],
           "positions": [],
@@ -10433,6 +10443,12 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24182236"
             }
           ],
           "positions": [
@@ -11479,6 +11495,11 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/camila_valencia"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23391844"
             }
           ],
           "positions": [
@@ -13021,6 +13042,11 @@
               "athleteId": "72570479-c955-4800-8d7a-1561025a3b3f",
               "name": "Alys Myers",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27440689"
             }
           ],
           "positions": [],
@@ -13767,6 +13793,11 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/palo-alto/henry-m-gunn-high-school/timothy-landt"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/12778397"
             }
           ],
           "positions": [],
@@ -19209,6 +19240,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29080802"
             }
           ],
           "positions": [
@@ -26096,6 +26133,11 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/notre-dame-high-school-san-jose/jasmine-vemuri"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26202433"
             }
           ],
           "positions": [],
@@ -26844,6 +26886,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22961708"
             }
           ],
           "positions": [
@@ -33717,6 +33764,12 @@
               "jersey": "1",
               "name": "Eva Drut",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29476863"
             }
           ],
           "positions": [],
@@ -33759,6 +33812,12 @@
               "jersey": "0",
               "name": "Sahr Joe",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27964195"
             }
           ],
           "positions": [],
@@ -34195,6 +34254,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/leigh-high-school/kaya-schaefer"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27015019"
             }
           ],
           "positions": [
@@ -34720,6 +34785,12 @@
               "jersey": "8",
               "name": "Aaliyah De Jesus",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28846449"
             }
           ],
           "positions": [],
@@ -37014,6 +37085,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/archbishop-mitty-monarchs/athletes/sophia-rodrigues/?careerid=q1dq1v3ckhpj3"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23858174"
             }
           ],
           "positions": [
@@ -37571,6 +37648,11 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/addison_obrien2"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26157433"
             }
           ],
           "positions": [],
@@ -41865,6 +41947,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22172841"
             }
           ],
           "positions": [
@@ -46782,6 +46869,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33334869"
             }
           ],
           "positions": [
@@ -47914,6 +48007,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/samia-ducker/?careerid=6kho6mvebjjh1"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26940321"
             }
           ],
           "positions": [],
@@ -51616,6 +51715,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/morgan-hill/ann-sobrato-high-school1/avery-schwalen"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23033052"
             }
           ],
           "positions": [
@@ -56028,6 +56133,11 @@
               "jersey": "10",
               "name": "Aalijah Hart",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33162717"
             }
           ],
           "positions": [],
@@ -56438,6 +56548,12 @@
                 "C"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33106322"
             }
           ],
           "positions": [
@@ -56792,6 +56908,12 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24086770"
             }
           ],
           "positions": [
@@ -56962,6 +57084,11 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/alessia_costa"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26890617"
             }
           ],
           "positions": [],
@@ -57822,6 +57949,12 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19474042"
             }
           ],
           "positions": [
@@ -61490,6 +61623,11 @@
               "jersey": "0",
               "name": "Yifan He",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26917496"
             }
           ],
           "positions": [],
@@ -64518,6 +64656,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33212019"
             }
           ],
           "positions": [
@@ -65204,6 +65348,12 @@
               "jersey": "14",
               "name": "Trevor Cho",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29317212"
             }
           ],
           "positions": [],
@@ -76128,6 +76278,12 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33168975"
             }
           ],
           "positions": [
@@ -76598,6 +76754,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25114477"
             }
           ],
           "positions": [
@@ -84064,6 +84226,12 @@
                 "W"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22183142"
             }
           ],
           "positions": [
@@ -84548,6 +84716,12 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26609757"
             }
           ],
           "positions": [
@@ -85157,7 +85331,18 @@
     {
       "aliases": [],
       "classOf": 2027,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2028,
+          "kind": "hudl",
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "soccer",
+          "src": "profile",
+          "team": "leland",
+          "url": "https://www.hudl.com/profile/26182017"
+        }
+      ],
       "formerIds": [],
       "id": "p2d1587a847",
       "identifiers": [
@@ -85214,6 +85399,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/leland-high-school1/rylan-hickey"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26182017"
             }
           ],
           "positions": [],
@@ -85561,6 +85752,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29094506"
             }
           ],
           "positions": [
@@ -87036,6 +87233,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22961717"
             }
           ],
           "positions": [
@@ -88747,6 +88949,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25529515"
             }
           ],
           "positions": [
@@ -90810,6 +91018,11 @@
               "jersey": "1",
               "name": "Tyson Pham",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24843458"
             }
           ],
           "positions": [],
@@ -92539,6 +92752,11 @@
               "jersey": "3",
               "name": "Isadora Zhao",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24717658"
             }
           ],
           "positions": [],
@@ -94426,6 +94644,12 @@
                 "SF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24892576"
             }
           ],
           "positions": [
@@ -97422,6 +97646,12 @@
               "jersey": "0",
               "name": "Katelyn Edwards",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22292012"
             }
           ],
           "positions": [],
@@ -100034,6 +100264,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/silver-creek-raiders/athletes/maya-barajas/?careerid=0mie3b2sctqtd"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27194569"
             }
           ],
           "positions": [
@@ -104953,6 +105189,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/santa-clara/santa-clara-bruins/athletes/dominick-chavarria/?careerid=2ipunkrb65ok4"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33202176"
             }
           ],
           "positions": [],
@@ -108029,6 +108271,11 @@
               "jersey": "8",
               "name": "Grace Wagner",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28376388"
             }
           ],
           "positions": [],
@@ -111185,6 +111432,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23700616"
             }
           ],
           "positions": [
@@ -112827,6 +113079,12 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/31171428"
             }
           ],
           "positions": [
@@ -115318,6 +115576,11 @@
               "athleteId": "70404604-2dfd-44f3-961a-a6b5d2b8fe35",
               "name": "Jiayue Xu",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/18381820"
             }
           ],
           "positions": [],
@@ -116035,6 +116298,11 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/silver-creek-high-school6/joslyn-barajas"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23391991"
             }
           ],
           "positions": [
@@ -122320,6 +122588,12 @@
                 "W"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33168801"
             }
           ],
           "positions": [
@@ -133084,6 +133358,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22475660"
             }
           ],
           "positions": [
@@ -135732,6 +136012,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/ashleigh_bieser2"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23408347"
             }
           ],
           "positions": [
@@ -138327,6 +138613,12 @@
               "jersey": "11",
               "name": "Siena Landucci",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33236114"
             }
           ],
           "positions": [],
@@ -140538,6 +140830,11 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/saratoga/prospect-panthers/athletes/mireya-martinez/?careerid=io1kd7hnhj8i2"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22961719"
             }
           ],
           "positions": [
@@ -152608,6 +152905,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26992050"
             }
           ],
           "positions": [
@@ -154161,6 +154464,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29094405"
             }
           ],
           "positions": [
@@ -154885,6 +155194,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/santa-cruz/harbor-pirates/athletes/dane-loosbrock/?careerid=vsaf08i2r7899"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21830471"
             }
           ],
           "positions": [
@@ -157231,6 +157546,11 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/saratoga/prospect-panthers/athletes/natalie-hammer/?careerid=u89rhd45m72o8"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30692670"
             }
           ],
           "positions": [
@@ -160100,6 +160420,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/andrea-lourenco/?careerid=gk3abbp5ks3ue"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29044475"
             }
           ],
           "positions": [
@@ -162799,6 +163125,11 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/sierra_wilser"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24482894"
             }
           ],
           "positions": [
@@ -163622,6 +163953,12 @@
                 "FB"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23622629"
             }
           ],
           "positions": [
@@ -168387,6 +168724,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/9335144"
             }
           ],
           "positions": [
@@ -170074,6 +170417,12 @@
               "jersey": "10",
               "name": "Jack Budde",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29317221"
             }
           ],
           "positions": [],
@@ -170642,6 +170991,12 @@
                 "PF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29340226"
             }
           ],
           "positions": [
@@ -171211,6 +171566,11 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/los-altos/los-altos-eagles/athletes/audrey-littlewood/?careerid=0kopjdrip1etd"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30701601"
             }
           ],
           "positions": [],
@@ -174939,6 +175299,12 @@
               "jersey": "18",
               "name": "Ellie Torres-Guiang",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30697743"
             }
           ],
           "positions": [],
@@ -187606,6 +187972,12 @@
               "jersey": "30",
               "name": "Aaron Emelie",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29317217"
             }
           ],
           "positions": [],
@@ -193881,6 +194253,12 @@
               "jersey": "0",
               "name": "Jordan Edwards",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22172985"
             }
           ],
           "positions": [],
@@ -199840,6 +200218,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/willow-glen-rams/athletes/mia-tally/?careerid=47897o4lbl5vf"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27194574"
             }
           ],
           "positions": [
@@ -199938,6 +200322,12 @@
               "jersey": "23",
               "name": "S. Serttunc",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21045898"
             }
           ],
           "positions": [],
@@ -200976,6 +201366,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29078839"
             }
           ],
           "positions": [
@@ -212639,6 +213034,12 @@
               "jersey": "21",
               "name": "David Reyna",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28836831"
             }
           ],
           "positions": [],
@@ -219600,6 +220001,11 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/santa-cruz/pacific-collegiate-charter/kaia-gurdak"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23392011"
             }
           ],
           "positions": [],
@@ -220576,6 +220982,12 @@
               "jersey": "5",
               "name": "Benji Wojin",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29317218"
             }
           ],
           "positions": [],
@@ -225579,6 +225991,12 @@
               "jersey": "0",
               "name": "Shayan Salimi",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29317215"
             }
           ],
           "positions": [],
@@ -230387,6 +230805,12 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29179758"
             }
           ],
           "positions": [
@@ -232379,6 +232803,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/leigh-high-school/xiniu-wang"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33294021"
             }
           ],
           "positions": [
@@ -234474,6 +234904,11 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/archbishop-mitty-monarchs/athletes/ayla-briski/?careerid=uaubbc6loi0p9"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23404787"
             }
           ],
           "positions": [
@@ -235909,6 +236344,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23992146"
             }
           ],
           "positions": [
@@ -240055,6 +240496,11 @@
               "jersey": "6",
               "name": "S. Norton",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27076454"
             }
           ],
           "positions": [],
@@ -240889,6 +241335,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27816455"
             }
           ],
           "positions": [
@@ -241736,6 +242188,12 @@
                 "PF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19493201"
             }
           ],
           "positions": [
@@ -241942,6 +242400,12 @@
               "jersey": "15",
               "name": "Adan Aguiniga",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/20010225"
             }
           ],
           "positions": [],
@@ -242505,6 +242969,12 @@
               "jersey": "13",
               "name": "S. Jaime",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33166642"
             }
           ],
           "positions": [],
@@ -244668,6 +245138,12 @@
               "jersey": "30",
               "name": "Christopher Vallejo",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28836851"
             }
           ],
           "positions": [],
@@ -246171,6 +246647,11 @@
               "jersey": "4",
               "name": "Elyse Chu",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23884209"
             }
           ],
           "positions": [],
@@ -249655,6 +250136,12 @@
                 "STRK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/31384555"
             }
           ],
           "positions": [
@@ -252099,6 +252586,11 @@
               "jersey": "23",
               "name": "Mikey Moore",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26567257"
             }
           ],
           "positions": [],
@@ -252608,6 +253100,11 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/neirah_hafis"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23406137"
             }
           ],
           "positions": [],
@@ -254199,6 +254696,12 @@
               "jersey": "35",
               "name": "Julian Deery",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29317216"
             }
           ],
           "positions": [],
@@ -258859,6 +259362,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/kyle-gabriel/?careerid=68237fmo6d400"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33116792"
             }
           ],
           "positions": [],
@@ -262076,6 +262585,11 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/tea_eugenio2"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26843012"
             }
           ],
           "positions": [],
@@ -263211,6 +263725,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23428585"
             }
           ],
           "positions": [
@@ -269248,6 +269767,12 @@
               "jersey": "24",
               "name": "J. Chaidez",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33256420"
             }
           ],
           "positions": [
@@ -269292,6 +269817,11 @@
               "jersey": "33",
               "name": "Richard Dong",
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22172326"
             }
           ],
           "positions": [],
@@ -272836,6 +273366,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/selya_sen"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/16532868"
             }
           ],
           "positions": [],
@@ -275628,6 +276164,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19386758"
             }
           ],
           "positions": [
@@ -277000,6 +277542,11 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/sofia_ward"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23768358"
             }
           ],
           "positions": [
@@ -278601,6 +279148,12 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33280415"
             }
           ],
           "positions": [
@@ -285058,6 +285611,12 @@
               "jersey": "14",
               "name": "M. Morato",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28859487"
             }
           ],
           "positions": [
@@ -285952,6 +286511,12 @@
               "jersey": "4",
               "name": "Nigel Li",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29317224"
             }
           ],
           "positions": [],
@@ -286382,6 +286947,12 @@
               "jersey": "30",
               "name": "C. Ashkinos",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21855060"
             }
           ],
           "positions": [
@@ -287392,6 +287963,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26940078"
             }
           ],
           "positions": [
@@ -287884,6 +288461,11 @@
               "athleteId": "917f4e73-cce2-4d9c-ac1d-428112fdad4c",
               "name": "Emily Ha",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23615587"
             }
           ],
           "positions": [],
@@ -294829,6 +295411,12 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21510219"
             }
           ],
           "positions": [
@@ -295747,6 +296335,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/32979463"
             }
           ],
           "positions": [
@@ -297536,6 +298130,11 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/morgan-hill/ann-sobrato-high-school1/isabella-larsen3"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22961653"
             }
           ],
           "positions": [
@@ -299237,6 +299836,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/santa-cruz/harbor-pirates/athletes/hudson-bare/?careerid=b71doffbkq2n7"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21830028"
             }
           ],
           "positions": [
@@ -302970,6 +303575,11 @@
               "jersey": "2",
               "name": "Matias Lara Llabres",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33080429"
             }
           ],
           "positions": [],
@@ -304636,6 +305246,12 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33236171"
             }
           ],
           "positions": [
@@ -306388,6 +307004,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27038749"
             }
           ],
           "positions": [
@@ -309839,6 +310461,11 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/los-altos/los-altos-eagles/athletes/fernanda-mendieta/?careerid=lhp1gpfmr7laa"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23405950"
             }
           ],
           "positions": [],
@@ -310620,6 +311247,11 @@
               "jersey": "0",
               "name": "Olivia Webber",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26855272"
             }
           ],
           "positions": [],
@@ -316133,6 +316765,12 @@
               "jersey": "11",
               "name": "Joaquim Kohn",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29317213"
             }
           ],
           "positions": [],
@@ -322650,6 +323288,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21282210"
             }
           ],
           "positions": [
@@ -329170,6 +329814,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/los-altos/los-altos-eagles/athletes/rebecca-guting/?careerid=eo4ovoj7avf55"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/31188733"
             }
           ],
           "positions": [],
@@ -337816,6 +338466,11 @@
               "jersey": "0",
               "name": "Brianna Paredes",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26916440"
             }
           ],
           "positions": [],
@@ -338206,6 +338861,12 @@
               "jersey": "5",
               "name": "Sean Lumauig",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28836839"
             }
           ],
           "positions": [],
@@ -339413,6 +340074,12 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/20532031"
             }
           ],
           "positions": [
@@ -349317,6 +349984,12 @@
               "jersey": "17",
               "name": "Nanami Oku",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28366486"
             }
           ],
           "positions": [],
@@ -357533,6 +358206,11 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/atherton/menlo-school/everleigh-porter"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26792874"
             }
           ],
           "positions": [],
@@ -358745,6 +359423,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19390987"
             }
           ],
           "positions": [
@@ -364172,6 +364856,12 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23622610"
             }
           ],
           "positions": [
@@ -367533,6 +368223,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33153262"
             }
           ],
           "positions": [
@@ -368021,6 +368717,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26407555"
             }
           ],
           "positions": [
@@ -368146,6 +368847,12 @@
               "jersey": "0",
               "name": "Kaylee Souter",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30140774"
             }
           ],
           "positions": [],
@@ -370650,6 +371357,12 @@
                 "FB"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33274430"
             }
           ],
           "positions": [
@@ -379112,7 +379825,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pc9123f37fe",
@@ -379141,6 +379854,12 @@
               "athleteId": "74908fbf-dc81-40ef-8b38-dbb216c7aadc",
               "name": "Paige Truong",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27292386"
             }
           ],
           "positions": [],
@@ -380063,6 +380782,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22419422"
             }
           ],
           "positions": [
@@ -385988,6 +386713,12 @@
               "jersey": "23",
               "name": "M. Murdock",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28761842"
             }
           ],
           "positions": [
@@ -386147,6 +386878,11 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/fiona_alston2"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23811402"
             }
           ],
           "positions": [],
@@ -386555,6 +387291,11 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/charlotte_markovic"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26971091"
             }
           ],
           "positions": [],
@@ -392618,6 +393359,12 @@
               "jersey": "27",
               "name": "Breeze Longhenry",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/20467072"
             }
           ],
           "positions": [],
@@ -392708,6 +393455,11 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/palo-alto/henry-m-gunn-high-school/victoria-bach1"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24717621"
             }
           ],
           "positions": [],
@@ -394398,6 +395150,11 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/taylor_fleshman"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23811436"
             }
           ],
           "positions": [],
@@ -399165,6 +399922,12 @@
               "jersey": "3",
               "name": "Ella Uribe",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26450224"
             }
           ],
           "positions": [],
@@ -401587,6 +402350,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26609759"
             }
           ],
           "positions": [
@@ -404818,6 +405587,12 @@
               "jersey": "3",
               "name": "Cruz Morales-Seymour",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28836824"
             }
           ],
           "positions": [],
@@ -406436,6 +407211,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24813592"
             }
           ],
           "positions": [
@@ -410172,6 +410952,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/benicio-lourenco-costa/?careerid=um599n1ubdjue"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22749261"
             }
           ],
           "positions": [
@@ -411932,6 +412718,12 @@
                 "SG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29898542"
             }
           ],
           "positions": [
@@ -412096,6 +412888,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26752216"
             }
           ],
           "positions": [
@@ -413375,6 +414173,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27194567"
             }
           ],
           "positions": [
@@ -417180,6 +417983,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26751947"
             }
           ],
           "positions": [
@@ -422437,6 +423246,12 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24403569"
             }
           ],
           "positions": [
@@ -426481,6 +427296,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26673201"
             }
           ],
           "positions": [
@@ -427358,6 +428179,12 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29966092"
             }
           ],
           "positions": [
@@ -432803,6 +433630,12 @@
                 "SF"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33066976"
             }
           ],
           "positions": [
@@ -433445,6 +434278,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26573452"
             }
           ],
           "positions": [
@@ -437035,6 +437874,12 @@
                 "SF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28942395"
             }
           ],
           "positions": [
@@ -439738,6 +440583,12 @@
               "jersey": "11",
               "name": "Lucas Crowell",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27929987"
             }
           ],
           "positions": [],
@@ -440720,6 +441571,11 @@
               "jersey": "0",
               "name": "Tyler Pham",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24813656"
             }
           ],
           "positions": [],
@@ -449124,6 +449980,11 @@
               "jersey": "1",
               "name": "Justin Zucca",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/16026333"
             }
           ],
           "positions": [],
@@ -452390,6 +453251,11 @@
               "jersey": "15",
               "name": "S. Mettee",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22961655"
             }
           ],
           "positions": [
@@ -455154,6 +456020,11 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/makenna_wenski"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23694227"
             }
           ],
           "positions": [
@@ -459878,6 +460749,12 @@
               "jersey": "24",
               "name": "Matthew Burque",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28836857"
             }
           ],
           "positions": [],
@@ -461922,6 +462799,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24798313"
             }
           ],
           "positions": [
@@ -475788,6 +476671,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22172837"
             }
           ],
           "positions": [

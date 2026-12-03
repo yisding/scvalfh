@@ -2216,6 +2216,27 @@ Stevenson, Half Moon Bay, Carmel, Oakwood, Terra Nova and Carlmont among others 
   high school or a look-alike (Piedmont High for Piedmont Hills, Monta Vista for Monte Vista Christian, a Monterey
   Peninsula district school for Monterey), and Sydney Ward's (Santa Teresa), whose page names a high school called
   "STEM".
+- **Hudl profiles that name no team of the school: 158 pages for 169 rows** (soccer 96, basketball 73; 155 new
+  accounts and three Valley Christian field hockey pages, Addison and Kayden Paradiso's and Madison McDougall's,
+  that also show the club they are tied to, now linked for soccer too). **Owner decision, 2026-12-03: a Hudl profile
+  is linked without a team of the school on it when it is plainly the same person.** The second pass covered every
+  soccer and basketball row, varsity and JV, with no Hudl page in its sport (2,709 people): the Hudl rosters of the
+  clubs in `clubs.json` (33 Hudl organizations of 31 clubs, 198 teams; only De Anza Force, Palo Alto SC, Santa Clara
+  Sporting, Almaden FC, OV Toros, Team Esface and Gold Basketball list players) and Hudl's athlete search for every
+  name. A page is kept when its name is the row's, its class year (if shown) agrees, and at least one of these ties it
+  to the player: (a) a club team of a club the player is tied to in `clubs.json`; (b) a location in the school's own
+  city (for a page that shows only club teams, Hudl's location is the club's city, so only the school's own city
+  counts, never a neighbour); (c) two or more of the school's players on the same club team. No other tracked row may
+  fit the page (Matthew Ma against Kehillah's Matt Ma, Eddie Fan against Monta Vista's Edward Fan: refused). A page
+  with no class year never rests on a location alone. On what they rest: 89 rows are on the school's own team
+  after all (a page the school-roster sweeps had not reached; Ann Sobrato, Burlingame, Nueva, Aragon and Menlo
+  School basketball, Branham, Half Moon Bay, Mills and Pacific Grove soccer) with a location in the school's city;
+  of the rest, (a) alone 32, (a) and (b) 18, (a), (b) and (c) 10, (b) and (c) 6, (a) and (c) 4, (b) alone 8 (five
+  Ann Sobrato players on OV Toros in Morgan Hill, two Harbor players whose pages show Harbor High football and a
+  Santa Cruz middle school basketball team, one Lynbrook player on Almaden FC), (c) alone 2 (Carlmont's Richard Dong
+  and Aragon's Justin Zucca, each on a Team Esface team with two schoolmates). Refused among others: pages showing
+  another high school's team in the sport and none of the row's (23, some of them perhaps transfers), and Ann
+  Sobrato's Xienna De La Torre, whose page shows only a boys' OV Toros team. Every kept page was read twice.
 - **Commitments: 11.** Soccer 9, from the rosters posted since 2026-11-25. High: Ma'Lia Patolo (Crystal Springs) and
   Addi Bruni (Menlo School) to UC Santa Barbara, Sophia Rodrigues (Mitty) to Oregon, Ella Vuong (Burlingame) to
   Columbia, Kaia Gurdak (Pacific Collegiate) to Carleton. Medium, under the club rule of 2026-11-25: Emi Lo (Aragon)
