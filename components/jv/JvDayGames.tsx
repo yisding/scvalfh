@@ -73,7 +73,7 @@ export function JvGameList({
       <ul className={WIDE_SCORES ? 'sx-games sx-games-wide' : 'sx-games'}>
         {rows.map(({ game, differsNote, chips, fromSchedule, href }) => {
           const display = describeGame(game);
-          const state = rowState(game, display);
+          const state = rowState(display);
           const decided = state === 'final';
           const showScore = display.showScores && display.away.hasScore && display.home.hasScore;
           const note = [kindWords(display, chips), fromSchedule ? JV_SCHEDULE_TAG.text : null, differsNote]

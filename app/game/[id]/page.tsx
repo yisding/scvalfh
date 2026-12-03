@@ -125,9 +125,8 @@ export default async function GamePage({ params }: PageProps<'/game/[id]'>) {
     ...(model.scoreNote ? [model.scoreNote] : []),
     ...(model.crossLevelNote ? [model.crossLevelNote] : []),
   ];
-  // The short stamp sits with the facts while the score can still change: a live game, or one still to play today.
-  const fresh =
-    game.status === 'live' || (display.kind === 'scheduled' && game.dateKey === localDateKey(BUILD_INSTANT));
+  // The short stamp sits with the facts while the score can still change: a game still to play today.
+  const fresh = display.kind === 'scheduled' && game.dateKey === localDateKey(BUILD_INSTANT);
 
   return (
     <div className="pb-section-lg">

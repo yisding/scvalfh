@@ -23,7 +23,7 @@ import {
  * joined by connectors from 1024px, one round at a time below that.
  *
  * Every cell carries its seeds once the owner file names them (bracket-model.ts). A cell always shows
- * where its game stands: a final its two scores, a game in progress its two scores and "Live", a game
+ * where its game stands: a final its two scores, a game
  * to come its start time (with the weekday when it is not on the round's day); under an unplayed
  * game, where it is played (MaxPreps' location without its leading "@ ") and the `Tickets` and
  * `NFHS stream` links from the game's own urls, outside the cell's game link because an anchor cannot
@@ -107,7 +107,7 @@ function gameTie(entry: BracketGame, round: BracketRound): TieModel {
   const { game, seeds } = entry;
   const display = describeGame(game);
   const named = isNamedSide(game.home) || isNamedSide(game.away);
-  const state = rowState(game, display);
+  const state = rowState(display);
   const scored = named && display.showScores && display.away.hasScore && display.home.hasScore;
   const unplayed = state === 'upcoming';
   const venue = unplayed ? venueWords(game.venue.text) : null;

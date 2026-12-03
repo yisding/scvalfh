@@ -19,8 +19,7 @@ import { dateBarView, dayCountWords } from './scores-page-view';
  * A cell is three lines: the weekday ("Today" on the snapshot's own day; once the reader's Pacific date is past it,
  * that cell reads its weekday and the reader's day, when it is a cell, reads "Today": components/layout/day-behind.ts),
  * the date, and the number
- * of games that day in the reader's region. While a game that day is being played the count reads
- * "2 live". Today's cell links to `/`.
+ * of games that day in the reader's region. Today's cell links to `/`.
  *
  * The count follows the league tab, as the day's groups below do: one count line for the All tab
  * (`data-scope="none"`, the region's games) and one per league of the region (`data-scope="<league>"`,
@@ -145,8 +144,8 @@ export function DateBar({ date, dates, today, gamesOn }: DateBarProps) {
                   )}
                   <b>{monthDay(cell.date)}</b>
                   {counts.map(({ scope, count }) => (
-                    <small key={scope} data-scope={scope} data-live={count.live ? '' : undefined}>
-                      {count.text}
+                    <small key={scope} data-scope={scope}>
+                      {count}
                     </small>
                   ))}
                 </Link>

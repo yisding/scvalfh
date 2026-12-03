@@ -660,10 +660,10 @@ async function measureFold(storage, height) {
       const bar = document.querySelector('nav.sx-chrome-bottom');
       const barTop = bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().top : window.innerHeight;
       const top = (el) => (el ? Math.round(el.getBoundingClientRect().top) : null);
-      const rows = [...document.querySelectorAll('#main .sx-livegame, #main .sx-game')].filter(rendered);
-      const score = [...document.querySelectorAll('#main .sx-livegame-score, #main .sx-game-score')].find(rendered);
+      const rows = [...document.querySelectorAll('#main .sx-game')].filter(rendered);
+      const score = [...document.querySelectorAll('#main .sx-game-score')].find(rendered);
       const pin = document.documentElement.getAttribute('data-pin');
-      // The pinned team's first row: its game (list or live board), else its one-line team row.
+      // The pinned team's first row: its game in the list, else its one-line team row.
       const mine = pin
         ? [...document.querySelectorAll(`#main [data-team-slug="${pin}"], #main .sx-myline`)].find(rendered)
         : null;

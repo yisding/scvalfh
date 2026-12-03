@@ -20,7 +20,7 @@ import TopNav from './TopNav';
  * where the finder is the first thing on the page.
  *
  * There is no freshness stamp, theme control or region control here. "Updated 3:42 PM" is beside the
- * scores (the live board's head, else the league row) and in the footer. Only when the data is stale
+ * scores (the league row) and in the footer. Only when the data is stale
  * (and some league is still playing) does a bordered notice appear under the band. It is not sticky,
  * so the sticky stack every offset is measured against (--sx-sticky-top, html's scroll-padding-top)
  * stays the 48/64px band.

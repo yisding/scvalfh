@@ -693,7 +693,7 @@ describe('the one game row (GameRow, GameList)', () => {
   const STATES: Array<{ name: string; game: Game; state: string; scores: number }> = [
     { name: 'final', game: final(1, 3), state: 'final', scores: 2 },
     { name: 'upcoming', game: game(), state: 'upcoming', scores: 0 },
-    { name: 'live', game: game({ status: 'live' }), state: 'live', scores: 0 },
+    { name: 'in progress at the last refresh', game: game({ status: 'live' }), state: 'upcoming', scores: 0 },
     { name: 'off (unreported)', game: game({ status: 'score-pending' }), state: 'off', scores: 0 },
     { name: 'off (postponed)', game: game({ status: 'postponed' }), state: 'off', scores: 0 },
   ];
@@ -760,10 +760,12 @@ describe('the one game row (GameRow, GameList)', () => {
     }
   });
 
-  it('an upcoming row’s status is its start time; a live row’s is `Live`; a postponed one says so', async () => {
+  it('an upcoming row’s status is its start time, also for a game in progress at the last refresh (never `Live`); a postponed one says so', async () => {
     expect(await row(game())).toMatch(/<span class="sx-game-status" aria-hidden="true"><span class="sx-num sx-game-time">5:30 PM<\/span>/);
     expect(await row(game({ isTimeTba: true }))).toContain('<span class="sx-num sx-game-time">TBD</span>');
-    expect(await row(game({ status: 'live' }))).toContain('<span class="sx-game-status" aria-hidden="true"><span class="sx-live">Live</span>');
+    const inProgress = await row(game({ status: 'live' }));
+    expect(inProgress).toContain('<span class="sx-game-status" aria-hidden="true"><span class="sx-num sx-game-time">5:30 PM</span>');
+    expect(inProgress).not.toMatch(/sx-live|>Live</);
     const ppd = await row(game({ status: 'postponed' }));
     expect(ppd).toContain('<span class="sx-long">Postponed</span><abbr class="sx-short" title="Postponed">PPD</abbr>');
   });
@@ -794,7 +796,7 @@ describe('the one game row (GameRow, GameList)', () => {
     const tie = await row(final(2, 2));
     expect(tie).not.toContain('data-won');
     expect(tie).not.toContain('data-lost');
-    // A live lead is not a result, and a game still to play has none.
+    // A game still to play has no result, whether or not the source had it in progress at the last refresh.
     for (const g of [game({ status: 'live' }), game()]) {
       const out = await row(g);
       expect(out).not.toContain('data-won');

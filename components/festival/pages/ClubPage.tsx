@@ -6,6 +6,7 @@ import FestivalChrome from '../FestivalChrome';
 import FestivalPoolTable from '../FestivalPoolTable';
 import FollowButton from '../FollowButton';
 import FollowClubButton from '../FollowClubButton';
+import { NowOrNext } from '../LiveWords';
 import PlacementPath from '../PlacementPath';
 import TeamGameList from '../TeamGameList';
 import { buildClubView } from '../club-view';
@@ -143,11 +144,16 @@ export function ClubPage({ event, club }: { event: FestivalEventId; club: string
                   <td className="sx-num">{card.record ?? '—'}</td>
                   <td>{card.place ? card.place.words : '—'}</td>
                   <td className="sx-col-full text-left text-cell">
-                    {card.next
-                      ? `${card.next.status === 'live' ? 'Now' : 'Next'}: ${card.next.when}, ${card.next.field}`
-                      : card.last
-                        ? `Last: ${card.last.chip ?? ''} ${card.last.score ?? ''}`.trim()
-                        : '—'}
+                    {card.next ? (
+                      <>
+                        <NowOrNext live={card.next.status === 'live'} />
+                        {`: ${card.next.when}, ${card.next.field}`}
+                      </>
+                    ) : card.last ? (
+                      `Last: ${card.last.chip ?? ''} ${card.last.score ?? ''}`.trim()
+                    ) : (
+                      '—'
+                    )}
                   </td>
                 </tr>
               ))}

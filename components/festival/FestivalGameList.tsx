@@ -1,10 +1,12 @@
 import Link from 'next/link';
 
 import type { GameRowModel, SideModel } from './festival-model';
+import { FEST_LIVE_ONLY } from './live-window';
 
 /**
  * Games under a time slot's heading (DESIGN §35 §6), on the site's game-row grid (`.sx-games`, `.sx-game-grid`;
- * one column on a phone, columns of 21rem from 44rem): the field and the state ("Final", "Live") in the status
+ * one column on a phone, columns of 21rem from 44rem): the field and the state ("Final"; "Live" and the score so far
+ * only while the event's short refreshes are running, components/festival/live-window.ts) in the status
  * slot (the slot heading carries the time), the two sides in the feed's order with their scores, the winner bold
  * and the loser grey, and a note line: division, pool or "Placement", game number, and "Tied — shoot-out" for a
  * level placement game, which names no winner.
@@ -26,10 +28,10 @@ export function FestivalGameList({ games, id }: { games: readonly GameRowModel[]
             <div className="sx-game-grid">
               <div className="sx-game-status">
                 <span>{g.field}</span>
-                {g.statusWords ? <small>{g.statusWords}</small> : null}
+                {g.statusWords ? <small {...(g.status === 'live' ? FEST_LIVE_ONLY : {})}>{g.statusWords}</small> : null}
               </div>
-              <Side side={g.sides[0]} at="away" />
-              <Side side={g.sides[1]} at="home" />
+              <Side side={g.sides[0]} at="away" live={g.status === 'live'} />
+              <Side side={g.sides[1]} at="home" live={g.status === 'live'} />
               <div className="sx-game-note">
                 {g.note}
                 {g.bracketHref ? (
@@ -46,7 +48,7 @@ export function FestivalGameList({ games, id }: { games: readonly GameRowModel[]
   );
 }
 
-function Side({ side, at }: { side: SideModel; at: 'away' | 'home' }) {
+function Side({ side, at, live }: { side: SideModel; at: 'away' | 'home'; live: boolean }) {
   const won = side.result === 'won' ? '' : undefined;
   const lost = side.result === 'lost' ? '' : undefined;
   const plays = side.state === 'team' || side.state === 'pool-complete';
@@ -84,7 +86,7 @@ function Side({ side, at }: { side: SideModel; at: 'away' | 'home' }) {
         )}
       </div>
       {side.score !== undefined ? (
-        <span className="sx-num sx-game-score" data-side={at} data-won={won} data-lost={lost}>
+        <span className="sx-num sx-game-score" data-side={at} data-won={won} data-lost={lost} {...(live ? FEST_LIVE_ONLY : {})}>
           {side.score}
         </span>
       ) : null}
