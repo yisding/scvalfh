@@ -2853,6 +2853,32 @@ Aragon, Nueva, Monterey, Watsonville, Hollister, Monte Vista Christian, Stevenso
 - Crystal Springs' other players are on no kept club roster; its Alyssa Lin is on Davis Legacy's ECNL RL G2011/12, a
   club with no record and away from the schools, and is not linked.
 
+**Linked on 2026-12-03**, over the rosters MaxPreps posted since 2026-12-01 (Leigh, Burlingame, Piedmont Hills, Menlo
+School among them), every cited page read again live the same day:
+
+- **Girls soccer: 74 new ties, all medium, current for 2026-27** (68 varsity, 6 JV), each on an AthleteOne, GotSport
+  Rankings or Hudl club roster as the page shows it; Claire Barragan's and Adelyn Reierson's Los Gatos United ties gain
+  their GotSport roster. Left out as before: Taylor Williams, Alexia Ramirez and Johanna Hernandez.
+- **Boys basketball: 9 new ties**, the ten Passport matches left on 2026-12-01 looked at again on the owner's word
+  ("link the ones that make sense; loosen the rule if it is overly restrictive"): each player's Passport record and
+  team history, Hudl, Prep Hoops and the web, and each club team's roster checked for schoolmates. Two rules were
+  added (owner decision, 2026-12-03):
+  - **Rule (c)**, medium: a Passport record with no school and no hometown no longer rules a match out when a
+    schoolmate (a player on the same school's rosters) is on one of the player's club teams, or the club is in the
+    school's own county or the next one and the name is on no other tracked school's rosters. Linked so: Ben Doane
+    and Enzo Biasotti (Bellarmine; on College Park's 15U together, Doane's Spartans team with two more Bellarmine
+    2028s), Montell Oliver (Sacred Heart Cathedral JV; Daejon Mayfield on his team), Karl Kekobad (MacDonald JV;
+    Jayden Hernandez on his team), Thadeus Weng (Menlo School), Gianni Rivas (Saint Francis) and Makai Chin (Design
+    Tech).
+  - **A school given before this school year**, on whose rosters the player is not, is a school he left, not a
+    contradiction: Malachi Charles (Leland; University Preparatory Academy on a May 2025 record, hometown San Jose).
+  - Derrick Jones (Hollister): his record gives Overfelt in grade 10, a Hollister hometown and the Hollister row's
+    height, so his Overfelt 2025-26 and Hollister 2026-27 stints are joined in `data/player-identity.json` and he is
+    tied to South Bay H2G.
+  - Not linked: Brandon Medrano (Salinas JV), whose Passport record and Hudl page are Soledad's player of the name,
+    already tied to Salinas Valley Kings; nothing ties that player to Salinas.
+  - Jordan Rice (Carlmont) to Team Esface (high, undated), from the Prep Hoops page that gave his commitment.
+
 ### Soccer and basketball: last season's commitments
 
 `data/soccer/prior-commits.json` and `data/basketball/prior-commits.json` hold which of the 2025-26 varsity
