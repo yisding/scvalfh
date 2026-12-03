@@ -2202,6 +2202,30 @@ entries):
   the PCAL and PSAL teams have no NCSA or claimed-MaxPreps profile. A SportsRecruits address that redirects to
   another sport's subdomain was skipped.
 
+**The 2026-12-03 round**, over the 1,030 soccer and basketball rows MaxPreps posted since 2026-11-25 (soccer 694:
+526 varsity, 168 JV; basketball 336: 168 and 168), at Crystal Springs, Leigh, Burlingame, Menlo School, Lynbrook,
+Stevenson, Half Moon Bay, Carmel, Oakwood, Terra Nova and Carlmont among others (DATA-SOURCES §1.15, last entry):
+
+- **Hudl, the schools' teams: 214 rows** (soccer 106, basketball 108), each on the school's own team on Hudl with a
+  class year, if shown, that agrees; Ellie Lee's and Veronica Morse-DeBrier's volleyball pages show soccer too and
+  count for both. Four varsity rows whose own page states the class a year before MaxPreps' grade carry a
+  `rosterBehind` conflict (Half Moon Bay's Evan Adam; Oakwood's Shaan Gill, David Campbell and Joey Maggi); five
+  Oakwood JV rows of the kind are not marked (the marker is for varsity rows).
+- **SportsRecruits, NCSA and claimed MaxPreps pages: 216 for 177 players** (SportsRecruits 44, NCSA 78, MaxPreps 94;
+  soccer 148, basketball 68). NCSA and MaxPreps answered plain requests this time. Refused: pages naming another
+  high school or a look-alike (Piedmont High for Piedmont Hills, Monta Vista for Monte Vista Christian, a Monterey
+  Peninsula district school for Monterey), and Sydney Ward's (Santa Teresa), whose page names a high school called
+  "STEM".
+- **Commitments: 11.** Soccer 9, from the rosters posted since 2026-11-25. High: Ma'Lia Patolo (Crystal Springs) and
+  Addi Bruni (Menlo School) to UC Santa Barbara, Sophia Rodrigues (Mitty) to Oregon, Ella Vuong (Burlingame) to
+  Columbia, Kaia Gurdak (Pacific Collegiate) to Carleton. Medium, under the club rule of 2026-11-25: Emi Lo (Aragon)
+  to Brown and Amelia Warman (Menlo School) to Cornell through Bay Area Surf, Naina Rele (Mitty) to Penn State (Los
+  Gatos United's post), Eva Sedillos (Carmel) to Minot State (Monterey Surf's post and Minot State's own repost).
+  Basketball: Jordan Rice (Carlmont) to Carnegie Mellon (high: Prep Hoops' page names Carlmont, its NorCal list
+  dates the commitment Oct 29), and Adrian Barnett (King's Academy) signed with Washington State football (the
+  college's release of Dec 2). Now soccer 31 commitments, basketball 6. The Mercury News' list of Dec 2 signees is
+  paywalled here and is not cited; Jace Cannon's USC commitment stays as it was.
+
 What the research did not reach, so that an absence here says little:
 
 - **Soccer.**
