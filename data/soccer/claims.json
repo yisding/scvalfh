@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-03T04:24:52.073Z",
+  "fetchedAt": "2026-12-03T05:29:50.325Z",
   "fixtures": [
     {
       "claims": {
@@ -181,8 +181,7 @@
                 }
               ],
               "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6987005-yerba-buena-vs-evergreen-valley"
-            },
-            "seenAt": "2026-12-01T14:40:24.930Z"
+            }
           }
         ]
       },
@@ -571,8 +570,7 @@
                 }
               ],
               "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6662900-yerba-buena-vs-ann-sobrato"
-            },
-            "seenAt": "2026-12-01T14:40:24.930Z"
+            }
           }
         ]
       },
@@ -2207,7 +2205,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-02T19:03:33",
+              "maxprepsModifiedOn": "2026-12-03T04:45:34",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -2438,8 +2436,8 @@
             "away": {
               "city": "Daly City",
               "name": "Jefferson",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "jefferson",
               "teamId": "c88b0d9e-48e6-4dc5-86b0-274410c5823a"
             },
@@ -2452,13 +2450,13 @@
             "dateKey": "2026-12-01",
             "dateLocal": "2026-12-01T16:30:00",
             "dateUtc": "2026-12-02T00:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Pacifica",
               "name": "Terra Nova",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 8,
               "slug": "terra-nova",
               "teamId": "1a9eb7d4-e018-4d80-9059-2c5b6e13ec34"
             },
@@ -2471,13 +2469,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-02T05:04:46",
+              "maxprepsModifiedOn": "2026-12-03T05:25:12",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/jefferson-daly-city-vs-terra-nova-pacifica/12-1-2026/?c=8bffbde1-8afd-4b18-8b7e-e9a805d74ac5",
@@ -3422,6 +3420,14 @@
     },
     {
       "claims": {
+        "box": {
+          "ref": "8032d4dc-fdce-49c2-adfb-4ca2eb7d65ae",
+          "sides": {
+            "del-mar": {
+              "goals": 16
+            }
+          }
+        },
         "maxpreps": {
           "game": {
             "away": {
@@ -3477,7 +3483,26 @@
             }
           },
           "ref": "8032d4dc-fdce-49c2-adfb-4ca2eb7d65ae"
-        }
+        },
+        "sblive": [
+          {
+            "conflict": {
+              "contestId": "8032d4dc-fdce-49c2-adfb-4ca2eb7d65ae",
+              "published": {
+                "away": 0,
+                "home": 15
+              },
+              "scoreConflict": {
+                "note": "Sources disagree: we show MaxPreps’ 0-15 (Oakwood–Del Mar); si.com reports 16-0. MaxPreps’ score stands.",
+                "sblive": {
+                  "away": 16,
+                  "home": 0
+                }
+              }
+            },
+            "ref": "contest:8032d4dc-fdce-49c2-adfb-4ca2eb7d65ae"
+          }
+        ]
       },
       "id": "2026-12-01-name:oakwood-at-del-mar",
       "published": [
@@ -3790,7 +3815,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T01:29:32",
+              "maxprepsModifiedOn": "2026-12-03T04:29:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -4533,7 +4558,26 @@
             }
           },
           "ref": "ea0e0c99-7b5c-4425-995a-5f813176ab98"
-        }
+        },
+        "sblive": [
+          {
+            "conflict": {
+              "contestId": "ea0e0c99-7b5c-4425-995a-5f813176ab98",
+              "published": {
+                "away": 0,
+                "home": 2
+              },
+              "scoreConflict": {
+                "note": "Sources disagree: we show MaxPreps’ 0-2 (Westmoor–South San Francisco); si.com reports 0-3. MaxPreps’ score stands.",
+                "sblive": {
+                  "away": 0,
+                  "home": 3
+                }
+              }
+            },
+            "ref": "contest:ea0e0c99-7b5c-4425-995a-5f813176ab98"
+          }
+        ]
       },
       "id": "2026-12-01-westmoor-at-south-san-francisco",
       "published": [
@@ -4582,7 +4626,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T04:02:10",
+              "maxprepsModifiedOn": "2026-12-03T04:32:41",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -4615,8 +4659,8 @@
             "away": {
               "city": "Gilroy",
               "name": "Gilroy",
-              "result": null,
-              "score": null,
+              "result": "T",
+              "score": 2,
               "slug": "gilroy",
               "teamId": "fa72c6cc-34dc-4bb4-a184-9c4efaa643d3"
             },
@@ -4629,13 +4673,13 @@
             "dateKey": "2026-12-02",
             "dateLocal": "2026-12-02T17:45:00",
             "dateUtc": "2026-12-03T01:45:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Castroville",
               "name": "North Monterey County",
-              "result": null,
-              "score": null,
+              "result": "T",
+              "score": 2,
               "slug": "north-monterey-county",
               "teamId": "03d12475-a2f6-44c3-9332-0f682de3a31f"
             },
@@ -4648,13 +4692,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-30T21:49:14",
+              "maxprepsModifiedOn": "2026-12-03T05:15:12",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/gilroy-vs-north-monterey-county-castroville/12-2-2026/?c=9556c017-de53-4c65-9207-86749c8f777d",
@@ -4714,7 +4758,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-23T20:01:24",
+              "maxprepsModifiedOn": "2026-12-03T04:32:45",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -4912,7 +4956,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T03:54:01",
+              "maxprepsModifiedOn": "2026-12-03T05:05:57",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -5044,7 +5088,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-09-10T11:49:39",
+              "maxprepsModifiedOn": "2026-12-03T04:29:39",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -5057,7 +5101,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/los-altos-high-school-los-altos-ca/gam9f10c264e8?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
             },
             "venue": {
-              "text": null
+              "text": "Los Altos High School-Los Altos"
             }
           },
           "ref": "ee35dd2a-83ed-4e72-8a73-4e29fdeab3e8"
@@ -5110,7 +5154,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T03:14:04",
+              "maxprepsModifiedOn": "2026-12-03T04:32:31",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -6034,7 +6078,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T01:04:22",
+              "maxprepsModifiedOn": "2026-12-03T04:32:55",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -6595,7 +6639,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T02:30:09",
+              "maxprepsModifiedOn": "2026-12-03T04:32:26",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -8105,7 +8149,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T02:29:50",
+              "maxprepsModifiedOn": "2026-12-03T04:31:23",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -15936,7 +15980,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T01:59:25",
+              "maxprepsModifiedOn": "2026-12-03T04:30:38",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -21780,7 +21824,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T02:29:53",
+              "maxprepsModifiedOn": "2026-12-03T04:31:38",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
