@@ -3722,8 +3722,9 @@ assembler per sport built the files from them with a second read, and they are k
   Basketball: 772 of 782 read; Burlingame's 10 career addresses
   redirect to MaxPreps' "Inactive Careers" support article. 253 claimed on the first read (251 linked), 20 bio
   pages with a club entry. `careerCollegeInterestsData` is not a commitment and was not kept.
-- **PrepSoccer, TopDrawerSoccer, SoccerWire** (soccer). Scouting and news sites, not the players' own pages: never
-  linked as profiles, used as club-tie and commitment sources. PrepSoccer player pages
+- **PrepSoccer, TopDrawerSoccer, SoccerWire** (soccer). Scouting and news sites, not the players' own pages: used
+  as club-tie and commitment sources, and never linked as profiles, with one exception since 2026-12-03 (owner
+  decision): a PrepSoccer player page the player has claimed (below). PrepSoccer player pages
   (`prepsoccer.com/player/<first-last>[-N]/`) for the 634 varsity rows: 752 addresses, 63 live; a page counts only
   when its school link resolves to a team page in the right city (`team/ca/los-altos` is Hacienda Heights' Los Altos,
   ours `los-altos-1`; `mountain-view` is El Monte's; `central-catholic` Modesto's). TopDrawerSoccer's club-player
@@ -3732,6 +3733,19 @@ assembler per sport built the files from them with a second read, and they are k
   rows. SoccerWire's commitment tracker (2027: 672, 116 in California; 2028: 244, 54). PrepSoccer's California list
   (167 rows), 1,704 posts since 2025-11-01 and 12 player pages. Pages drawn by script were read rendered in headless
   Chromium.
+  *Claimed PrepSoccer pages, 2026-12-03.* A player page is server-rendered and carries a block with the id
+  `verify-player`: "Player Claimed: This player is currently claimed" on a page a player (or a parent) has taken
+  over, "Verify Player: Are you <name>? Claim Profile" on one nobody has. A claimed page is linked as the player's
+  profile (`platform: "prepsoccer"`, README "Girls soccer and boys basketball: recruiting") when it also passes the
+  profile rule: its school link leads to a team page titled with the row's own school and city, and its class year
+  agrees with the row's grade. The round: `prepsoccer.com/player/<first-last>[-N]/` for all 2,250 varsity and JV
+  rows, under every name the registry has for the person (2,352 addresses: a HEAD, then a GET of a live one, one
+  request at a time in each of three workers; a suffix tried only after the one before it answered), 141 live, 72
+  of them claimed; 39 row-page pairs for 36 players pass the school test, 32 of those players' pages claimed; every
+  one of the 39 was fetched and parsed a second time, with no difference. One more claimed page was reached from a
+  club roster's spelling (Jessica Ariana Lashgari, Valley Christian), which makes the 33 linked. The pages also gave
+  one new club tie and a school-naming source for eight ties made from league rosters (README, "Girls soccer: club
+  rosters"); the page's `article:modified_time` (else its "created on" date) is the source's date.
 - **Prep Hoops, Prep Redzone, On3** (basketball). Not profiles, for the same reason; club-tie, commitment and
   stale-grade sources. Prep Hoops player pages (`prephoops.com/player/<first-last>[-N]/`) for every varsity row:
   1,036 addresses, 235 pages, 88 at our schools, 31 naming a club ("<Surname> attends <school> in Northern

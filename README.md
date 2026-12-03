@@ -2064,7 +2064,16 @@ on 2026-11-21:
   players at 11 schools** (24 Hudl, 5 NCSA, 3 SportsRecruits; 1 each in volleyball, basketball, softball and
   lacrosse). Hudl's public rosters were read for every school's girls soccer teams, NCSA by name for every varsity
   row and 305 of the JV rows, every varsity row's MaxPreps career page for the claimed flag, and a SportsRecruits
-  address probe over every varsity and JV row.
+  address probe over every varsity and JV row. **Since 2026-12-03 (owner decision) a PrepSoccer player page is a
+  profile where the page says the player has claimed it** (`platform: "prepsoccer"`, "PrepSoccer profile"; always a
+  soccer page at `https://prepsoccer.com/player/<slug>/`, both checked by the schema). PrepSoccer, a scouting site,
+  writes a page for any player it covers, so a page alone is not the player's own, as a MaxPreps career page is not
+  until it is claimed; a claimed page's own block reads "Player Claimed: This player is currently claimed", and the
+  account's note records it with the day it was read (`tests/player-accounts.test.ts`). The page must still pass
+  the profile rule: its school link leads to the team page of the row's own school, in its own city, and its class
+  year agrees with the row's grade. That day's address probe ("Girls soccer: club rosters", below) linked **33**,
+  for 32 varsity players and one JV player at 19 schools (one of the pages, Jessica Lashgari's, under the full name a club roster gave); seven of them had no other profile. An unclaimed page is
+  still a source for a club tie or a commitment, as before.
 - **Clubs** (`clubs.json`; recounted on 2026-11-26, after the Girls Academy and NorCal Premier rosters, the refresh's
   ECNL ties, the Mitty drift, Alum Rock FC, the loosened league-roster rule, the roster team names and the rule's
   two extensions of 2026-11-26, El Camino FC Salinas, the Hudl rosters, OV Toros FC, Monterey Surf and the other
@@ -2305,8 +2314,9 @@ rosters the day a school posts it, without reading the leagues' pages again. The
 ```bash
 pnpm fetch-club-rosters             # rewrite data/soccer/club-rosters.json (a local Chromium; about 4 minutes)
 pnpm fetch-club-rosters --dry-run   # fetch and count, write nothing
-pnpm compare-club-rosters           # compare with the varsity and JV rosters; list the matches clubs.json does not cite
-pnpm compare-club-rosters --all     # every row that shares a name with a roster row, by outcome
+pnpm compare-club-rosters           # compare with the varsity and JV rosters; list the matches clubs.json does not cite,
+                                    # under the row's own name and, apart, under another form of it
+pnpm compare-club-rosters --all     # every row that shares a name, or another form of one, with a roster row, by outcome
 ```
 
 - **Where it is read.** Each league's own Schedules & Standings page (`app.athleteone.com/public/event/4267/…`,
@@ -2345,7 +2355,14 @@ pnpm compare-club-rosters --all     # every row that shares a name with a roster
   no birth years, and a class year that disagrees are reported and left alone; a Girls Academy row with no grade needs a linked page's class
   year, as the roster gives only birth years. A roster names no school, so a tie that rests on one alone is
   **medium** confidence; the club's location stands in for the hometown rule (b) asks for. `compare-club-rosters`
-  says where a match's class year came from ("class year from the profile", "from the roster").
+  says where a match's class year came from ("class year from the profile", "from the roster"). **Since 2026-12-03**
+  a row that no roster row is named as, in a tier, is also compared with the roster rows named **another form of its
+  name** (`isAnotherFormOf`: a nickname, a short form, a respelling, a middle name, or the same first name and a
+  last name one letter apart), under the same rules, and listed apart ("other-form match") for a person to check: a
+  nickname is weaker than a name. A row's own name always comes first; a roster row a tracked row is named as is
+  never offered to another row at that school; a roster row two schools' rows could claim is `name-at-two-schools`
+  (a row of the same last name comes before one whose last name is only close); and a row with no grade never takes
+  its class year from a roster that does not name it.
 - **Linking is by hand.** `pnpm compare-club-rosters` reads and reports only; each match it lists names the roster
   pages it rests on (two clubs' GA teams share a name, such as "GA 08/09"). A tie goes in `clubs.json`'s
   `memberships` under the player's registry id (`playerId`, from `data/soccer/player-index.json` or `data/players.json`;
@@ -2576,6 +2593,39 @@ pnpm compare-club-rosters --all     # every row that shares a name with a roster
   hockey 1 roster added (Beatrix Hom). Left out: Eli Hernandez (Live Oak JV basketball; his Passport record names
   Ann Sobrato), Mia Wang and Izabella Martinez (volleyball; common names with nothing else behind them), and pairs that
   are two names (Emily and Emma Garcia, Olivia and Alicia Chen). Each sport's `clubs.json` notes list them.
+- **Other forms of a name, in the script, 2026-12-03 (the owner's question and request).** Menlo's Addi Bruni was not
+  tied to Bay Area Surf, whose two ECNL rosters list Addison Bruni: rule 1 asked for the same name, so
+  `compare-club-rosters` never showed her, and the 2026-11-28 pass over other forms was run by hand, before MaxPreps
+  had posted Menlo's roster (2026-12-02). The comparison now makes that pass itself (the rule, above). It listed 18
+  soccer rows; each was checked and every cited roster read again live that day (AthleteOne's team data, Hudl and
+  GotSport Rankings as displayed in Chromium). **Tied, 14**, each `league-roster` source naming the roster's spelling
+  as `rosterName`, medium and current unless said: Addi Bruni (Addison; **high**, her PrepSoccer page names Menlo
+  School and the club), Bella Porten (Isabella; Stanford Strikers) and Camilia Rivas (Camelia; Bay Area Surf) at
+  Menlo; Kalliana Flora (Santa Clara; Pleasanton RAGE's "Kalliana “Kalli” Flora"); Ellie Torres-Guiang (Lynbrook;
+  "Ellie Luz"), Ashley Haejin Cho (Milpitas; "Ashley Cho") and Ishanvi Shande (Silver Creek; "Shinde") on Almaden
+  FC's Hudl rosters; Anika Mann (Piedmont Hills; Alum Rock FC's "Anaika"); Kaylee Benson (Sobrato; De Anza Force's
+  "Bensan", on the roster that lists her teammate Lea Bensan); Jessica Lashgari (Valley Christian; Bay Area Surf's
+  "Jessica Ariana Lashgari", the name her own claimed PrepSoccer page gives with the school) and Giuliana (GiGi)
+  Borello (Valley Christian; De Anza Force); Lara Rezende (El Camino; Burlingame SC's "Lara Dezotti Rezende"); Sam
+  Alvarado-Castillo (Hollister; Pajaro Valley's "Samantha"); and, on JV, Madaline Guevara (Santa Teresa; Bay Area
+  Surf's "Madeline"). **Left out, 4**: Ellie Kim (Nueva; Burlingame SC's Eleanor Kim, a common name with nothing
+  else behind it), Emily Bartolo Santos (Half Moon Bay JV; Bay Area Surf's Emmily Santos is another player, whose
+  claimed PrepSoccer page names El Cerrito and the class of 2029), and two pairs that are two names (Grace Wagner
+  and Grace Walker, Emily Cheng and Emily Zheng); `compare-club-rosters` still lists the four. The other sports'
+  lists (basketball 14, volleyball 9, field hockey 2 on 2026-12-03, three of them ties another page made that would
+  gain the roster) were not gone through in this round. `clubs.json`'s notes have each.
+- **PrepSoccer pages, 2026-12-03.** The same day an address probe of `prepsoccer.com/player/<first-last>[-N]/` for
+  every varsity and JV row (2,250 rows; 2,352 addresses with the registry's other names, one request at a time; 141
+  live) found 39 row-page pairs, for 36 players, whose school link leads to the row's own school in its own city;
+  all were read a second time, with no difference. The 33 pages that say the player has claimed them are linked as
+  profiles ("Girls soccer and boys basketball: recruiting", above). Club ties: Kaya Schaefer (Leigh) to Los Gatos
+  United (high; listed, the page last modified in May 2025, her Almaden FC tie current on its roster), and eight ties
+  made from a league roster alone gain the page, which names the school, and are now **high**: Ava Perez (Leigh),
+  Ella Vuong (Burlingame), Everleigh Porter (Menlo), Fiona Alston (Crystal Springs), Jasmine Vemuri (Notre Dame San
+  Jose), Joscelyn Santa Cruz (Independence), Megan Tran (Piedmont Hills) and, on JV, Lelie Vatton Raclot (Willow
+  Glen). Not used: a page whose school link leads to a namesake (Valley Christian in Cerritos, Mountain View in El
+  Monte, Los Altos in Hacienda Heights, Piedmont for Piedmont Hills) or to another school than the row's, and the 68
+  pages read that name no school. `clubs.json` then holds 563 memberships.
 - **Volleyball: distinctive names one class year off, 2026-11-28 (owner decision).** Of the 35 rows
   `compare-club-rosters:volleyball` left only for a class year one off, the owner asked for the distinctive names. 18
   were looked at; with the class year moved by one each passes the rest of the rule, every one a player a year younger
