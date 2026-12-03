@@ -455,8 +455,8 @@ describe('lib/players/commits.ts read API', () => {
     const latest = [raw.capturedAt, ...raw.colleges.map((c) => c.checkedOn)].sort().at(-1);
     expect(getCommitsLastChecked()).toBe(latest);
     expect(getCommitsLastChecked() >= raw.capturedAt).toBe(true);
-    // The 2026-11-25 round: fifteen more sources (The Tower, eleven players' own MAX pages, a FieldLevel page).
-    expect(getCommitsLastChecked()).toBe('2026-11-25');
+    // The 2026-12-03 round (soccer and basketball): the rosters posted since 2026-11-25, and seven college records.
+    expect(getCommitsLastChecked()).toBe('2026-12-03');
   });
 
   it('displays a college by its short name when it has one', () => {

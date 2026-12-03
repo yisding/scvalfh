@@ -3972,6 +3972,54 @@ assembler per sport built the files from them with a second read, and they are k
   over the passes, almost none returning anything published in November 2026. Many winter rosters (soccer at Saint
   Francis, Carmel, Hollister, Monterey and Stevenson; basketball at Carmel, Monterey and King City) were still empty,
   so stories naming their players could not be matched; the passes' reports list such leads for when they post.
+- **The round of 2026-12-03, soccer and basketball** (README "Girls soccer and boys basketball: recruiting", "The
+  2026-12-03 round"). Profiles over the 1,030 rows MaxPreps posted since 2026-11-25 (soccer 694, basketball 336);
+  commitments over every row (soccer 2,250, basketball 1,799). Each host one request at a time, about 1 a second; no
+  429 anywhere.
+  *Hudl, the schools' teams:* each school's organization from `data/<sport>/hudl-teams.json`, confirmed through the
+  GraphQL `school` query; `teamHeadersForSchool` for every team of the sport and gender at every level, each season of
+  2023 on (soccer 51 teams, 168 team-season rosters, 3,563 member rows; basketball 59, 190, 5,031). Oakwood's one
+  basketball team is named "Girls Varsity Basketball" but filed by Hudl as a men's team, and its rosters hold boys.
+  Every public profile matched by name (252) read from `window.__hudlEmbed`; kept when its own team list has one of
+  the school's teams in the sport and its class year, if shown, agrees; all 222 kept or rosterBehind pages read again
+  in a separate run. Not on Hudl: Cindy Avitia, KIPP San Jose Collegiate, KIPP Navigate, Latino College Prep, Pacific
+  Collegiate, Kehillah, San Francisco Christian, Summit Shasta, Westmoor. Only empty rosters: soccer at Capuchino,
+  Carmel, Greenfield, Leigh, Menlo School, Monterey, Piedmont Hills, Silver Creek, Thomas More and Watsonville;
+  basketball at Harbor. 58 soccer and 25 basketball matches are private profiles.
+  *SportsRecruits:* 1,314 address stems (name variants as before), the bare slug then suffixes 2 on while any of the
+  last three answered, to 30: 6,261 addresses, 1,021 live, 156 redirects to another sport's subdomain (followed);
+  each page's data from the profile JSON it loads (`api.sportsrecruits.com/api/v2/resources/athletes/<id>`).
+  *NCSA:* plain requests were answered this time (no Cloudflare 403): the fixed path
+  `…/<womens-soccer|mens-basketball>-recruiting/california/palo-alto/x/<first-last>[N]`, bare, 1 and 2 (to 6 where a
+  live page named another school), following the 308 chain to the athlete's own page: 4,428 addresses, 795 live.
+  *MaxPreps:* each new varsity row's career page (693 of 694; Emmanuel Afuhaamango's redirects to a support article
+  that answers 403) for the claimed flag, class and club entries, and the `/bio/` page of each claimed or
+  club-listing career (97). MaxPreps served real pages this time.
+  Rule (a) or (b) as before; a page in another sport is the person's own profile and is kept; pages naming another
+  high school or a look-alike school are refused (Piedmont High for Piedmont Hills, Monta Vista for Monte Vista
+  Christian, Monterey Peninsula district schools for Monterey); San Benito High School is Hollister's. Every kept
+  page read twice in separate runs, all agreeing.
+  *Hudl, profiles without the school* (owner decision that day): every soccer and basketball row, varsity and JV,
+  with no Hudl page in its sport (1,888 and 1,060 rows; 2,709 people). The 99 clubs of the two `clubs.json` files
+  searched on Hudl by name, short name and alias (`fanSearch`, types ORGANIZATION and CLUB): 33 organizations of 31
+  clubs, chosen by name and city, 198 teams, 257 rosters of 2023 on, 3,630 member rows (only De Anza Force, Palo Alto
+  SC, Santa Clara Sporting, Almaden FC, OV Toros, Team Esface and Gold Basketball list players), 373 members matching
+  a row's name. Hudl's athlete search (the one the site's search box calls, on the same public endpoint) for 2,928
+  name terms: 4,351 pairs in California with an agreeing name, the 1,368 filed under a Northern California city read.
+  1,197 pages read (904 parsed, 287 HTTP 404, 6 unreadable), again in a separate run; 159 kept, of which two were
+  dropped at assembly (a girls soccer row whose page shows only a boys' club team; a JV row with no grade whose
+  player is a varsity senior, the page saying 2028). The rule is README's.
+  *Commitments, soccer:* TopDrawerSoccer's California commitment search (2027: 225, 2028: 128), SoccerWire's tracker
+  through its search endpoint, PrepSoccer's California list (173), 177 TopDrawerSoccer roundups and features since
+  June 2025 (to the week of Nov 30), PrepSoccer pages for the 313 new upper-class rows, 26 club pages on 22 hosts in
+  Chromium, every linked SportsRecruits (55) and NCSA (81) soccer profile re-read, and local and student news by
+  WordPress search since Nov 20. *Basketball:* Prep Hoops' Northern California commitments list, Prep Redzone's
+  California list (198), Prep Baseball Report's California lists, VerbalCommits' class of 2027 in Chromium (996),
+  Prep Hoops and Prep Redzone player pages for the 145 new upper-class rows, the releases of 128 college athletics
+  hosts dated Nov 25 to Dec 3 (football's early signing day was Dec 2; 112 hosts answered 403 to an automated read
+  and were not read), and 29 local and student WordPress hosts since Nov 24. *Not read:* the Mercury News' list of
+  Dec 2 signees (paywalled here), TopDrawerSoccer's player search (no results to automated reads), the college hosts
+  that refused.
 
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 

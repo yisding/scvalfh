@@ -2205,6 +2205,52 @@ entries):
   the PCAL and PSAL teams have no NCSA or claimed-MaxPreps profile. A SportsRecruits address that redirects to
   another sport's subdomain was skipped.
 
+**The 2026-12-03 round**, over the 1,030 soccer and basketball rows MaxPreps posted since 2026-11-25 (soccer 694:
+526 varsity, 168 JV; basketball 336: 168 and 168), at Crystal Springs, Leigh, Burlingame, Menlo School, Lynbrook,
+Stevenson, Half Moon Bay, Carmel, Oakwood, Terra Nova and Carlmont among others (DATA-SOURCES §1.15, last entry):
+
+- **Hudl, the schools' teams: 214 rows** (soccer 106, basketball 108), each on the school's own team on Hudl with a
+  class year, if shown, that agrees; Ellie Lee's and Veronica Morse-DeBrier's volleyball pages show soccer too and
+  count for both. Four varsity rows whose own page states the class a year before MaxPreps' grade carry a
+  `rosterBehind` conflict (Half Moon Bay's Evan Adam; Oakwood's Shaan Gill, David Campbell and Joey Maggi); five
+  Oakwood JV rows of the kind are not marked (the marker is for varsity rows).
+- **SportsRecruits, NCSA and claimed MaxPreps pages: 216 for 177 players** (SportsRecruits 44, NCSA 78, MaxPreps 94;
+  soccer 148, basketball 68). NCSA and MaxPreps answered plain requests this time. Refused: pages naming another
+  high school or a look-alike (Piedmont High for Piedmont Hills, Monta Vista for Monte Vista Christian, a Monterey
+  Peninsula district school for Monterey), and Sydney Ward's (Santa Teresa), whose page names a high school called
+  "STEM".
+- **Hudl profiles that name no team of the school: 157 pages for 168 rows** (soccer 95, basketball 73; 154 new
+  accounts and three Valley Christian field hockey pages, Addison and Kayden Paradiso's and Madison McDougall's,
+  that also show the club they are tied to, now linked for soccer too). **Owner decision, 2026-12-03: a Hudl profile
+  is linked without a team of the school on it when it is plainly the same person.** The second pass covered every
+  soccer and basketball row, varsity and JV, with no Hudl page in its sport (2,709 people): the Hudl rosters of the
+  clubs in `clubs.json` (33 Hudl organizations of 31 clubs, 198 teams; only De Anza Force, Palo Alto SC, Santa Clara
+  Sporting, Almaden FC, OV Toros, Team Esface and Gold Basketball list players) and Hudl's athlete search for every
+  name. A page is kept when its name is the row's, its class year (if shown) agrees, and at least one of these ties it
+  to the player: (a) a club team of a club the player is tied to in `clubs.json`; (b) a location in the school's own
+  city (for a page that shows only club teams, Hudl's location is the club's city, so only the school's own city
+  counts, never a neighbour); (c) two or more of the school's players on the same club team. No other tracked row may
+  fit the page (Matthew Ma against Kehillah's Matt Ma, Eddie Fan against Monta Vista's Edward Fan: refused). A page
+  with no class year never rests on a location alone. On what they rest: 88 rows are on the school's own team
+  after all (a page the school-roster sweeps had not reached; Ann Sobrato, Burlingame, Nueva, Aragon and Menlo
+  School basketball, Branham, Half Moon Bay, Mills and Pacific Grove soccer) with a location in the school's city;
+  of the rest, (a) alone 32, (a) and (b) 18, (a), (b) and (c) 10, (b) and (c) 6, (a) and (c) 4, (b) alone 8 (five
+  Ann Sobrato players on OV Toros in Morgan Hill, two Harbor players whose pages show Harbor High football and a
+  Santa Cruz middle school basketball team, one Lynbrook player on Almaden FC), (c) alone 2 (Carlmont's Richard Dong
+  and Aragon's Justin Zucca, each on a Team Esface team with two schoolmates). Refused among others: pages showing
+  another high school's team in the sport and none of the row's (23, some of them perhaps transfers), and Ann
+  Sobrato's Xienna De La Torre, whose page shows only a boys' OV Toros team, and, at CI, Leland's Rylan Hickey: her
+  JV row has no grade, but she is a senior on the varsity roster (and on NCSA, class of 2027), and the page says 2028. Every kept page was read twice.
+- **Commitments: 11.** Soccer 9, from the rosters posted since 2026-11-25. High: Ma'Lia Patolo (Crystal Springs) and
+  Addi Bruni (Menlo School) to UC Santa Barbara, Sophia Rodrigues (Mitty) to Oregon, Ella Vuong (Burlingame) to
+  Columbia, Kaia Gurdak (Pacific Collegiate) to Carleton. Medium, under the club rule of 2026-11-25: Emi Lo (Aragon)
+  to Brown and Amelia Warman (Menlo School) to Cornell through Bay Area Surf, Naina Rele (Mitty) to Penn State (Los
+  Gatos United's post), Eva Sedillos (Carmel) to Minot State (Monterey Surf's post and Minot State's own repost).
+  Basketball: Jordan Rice (Carlmont) to Carnegie Mellon (high: Prep Hoops' page names Carlmont, its NorCal list
+  dates the commitment Oct 29), and Adrian Barnett (King's Academy) signed with Washington State football (the
+  college's release of Dec 2). Now soccer 31 commitments, basketball 6. The Mercury News' list of Dec 2 signees is
+  paywalled here and is not cited; Jace Cannon's USC commitment stays as it was.
+
 What the research did not reach, so that an absence here says little:
 
 - **Soccer.**
@@ -2855,6 +2901,32 @@ Aragon, Nueva, Monterey, Watsonville, Hollister, Monte Vista Christian, Stevenso
   2026-11-27).
 - Crystal Springs' other players are on no kept club roster; its Alyssa Lin is on Davis Legacy's ECNL RL G2011/12, a
   club with no record and away from the schools, and is not linked.
+
+**Linked on 2026-12-03**, over the rosters MaxPreps posted since 2026-12-01 (Leigh, Burlingame, Piedmont Hills, Menlo
+School among them), every cited page read again live the same day:
+
+- **Girls soccer: 74 new ties, all medium, current for 2026-27** (68 varsity, 6 JV), each on an AthleteOne, GotSport
+  Rankings or Hudl club roster as the page shows it; Claire Barragan's and Adelyn Reierson's Los Gatos United ties gain
+  their GotSport roster. Left out as before: Taylor Williams, Alexia Ramirez and Johanna Hernandez.
+- **Boys basketball: 9 new ties**, the ten Passport matches left on 2026-12-01 looked at again on the owner's word
+  ("link the ones that make sense; loosen the rule if it is overly restrictive"): each player's Passport record and
+  team history, Hudl, Prep Hoops and the web, and each club team's roster checked for schoolmates. Two rules were
+  added (owner decision, 2026-12-03):
+  - **Rule (c)**, medium: a Passport record with no school and no hometown no longer rules a match out when a
+    schoolmate (a player on the same school's rosters) is on one of the player's club teams, or the club is in the
+    school's own county or the next one and the name is on no other tracked school's rosters. Linked so: Ben Doane
+    and Enzo Biasotti (Bellarmine; on College Park's 15U together, Doane's Spartans team with two more Bellarmine
+    2028s), Montell Oliver (Sacred Heart Cathedral JV; Daejon Mayfield on his team), Karl Kekobad (MacDonald JV;
+    Jayden Hernandez on his team), Thadeus Weng (Menlo School), Gianni Rivas (Saint Francis) and Makai Chin (Design
+    Tech).
+  - **A school given before this school year**, on whose rosters the player is not, is a school he left, not a
+    contradiction: Malachi Charles (Leland; University Preparatory Academy on a May 2025 record, hometown San Jose).
+  - Derrick Jones (Hollister): his record gives Overfelt in grade 10, a Hollister hometown and the Hollister row's
+    height, so his Overfelt 2025-26 and Hollister 2026-27 stints are joined in `data/player-identity.json` and he is
+    tied to South Bay H2G.
+  - Not linked: Brandon Medrano (Salinas JV), whose Passport record and Hudl page are Soledad's player of the name,
+    already tied to Salinas Valley Kings; nothing ties that player to Salinas.
+  - Jordan Rice (Carlmont) to Team Esface (high, undated), from the Prep Hoops page that gave his commitment.
 
 ### Soccer and basketball: last season's commitments
 
