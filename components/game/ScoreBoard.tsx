@@ -18,7 +18,7 @@ import { sourceMarkWords } from '../ui/source-mark';
  * each a 56px logo, the name (a link to the team's page), what the page wants under it (the record
  * and whose table it is from), and the score at the row's end. ONE layout at every width, left-aligned
  * and capped at 34rem by `.sx-scoreboard`; the winner is bold and the losing side grey
- * (`data-won` / `data-lost`), a tie, a live game and a game still to play leave both sides alone.
+ * (`data-won` / `data-lost`), a tie and a game still to play leave both sides alone.
  *
  * The two team rows are the page's `<h1>`: its accessible name is the game's own sentence
  * (`describeGame`), then the two names as links. The scores, seeds and records beside them are
@@ -108,9 +108,8 @@ function BoardSide({
   );
 }
 
-/** The status line's words: `Final, overtime`, `Postponed`; a start time for a game still to play; Live for one in progress. */
+/** The status line's words: `Final, overtime`, `Postponed`; a start time for a game still to play (never "Live": summary.tsx rowState). */
 function BoardStatus({ game, display }: { game: Game; display: GameDisplay }) {
-  if (game.status === 'live') return <span className="sx-live">Live</span>;
   if (statusLabelIsTime(game, display.statusLabel)) {
     return <span className="sx-num">{game.isTimeTba ? 'Time TBA' : timeOfDayPT(game.dateLocal)}</span>;
   }
@@ -119,7 +118,7 @@ function BoardStatus({ game, display }: { game: Game; display: GameDisplay }) {
 
 export function ScoreBoard({ game, home, away, className }: ScoreBoardProps) {
   const display = describeGame(game);
-  const decided = rowState(game, display) === 'final';
+  const decided = rowState(display) === 'final';
   const showScore = display.showScores && display.away.hasScore && display.home.hasScore;
   return (
     <div className={['sx-scoreboard', className].filter(Boolean).join(' ')}>
@@ -142,7 +141,7 @@ export function ScoreBoard({ game, home, away, className }: ScoreBoardProps) {
 
 export interface GameFactsProps {
   game: Game;
-  /** `<LastUpdated variant="time" … />` while the game is live or is today's; omitted on a past final. */
+  /** `<LastUpdated variant="time" … />` while the game is today's and still to play; omitted otherwise. */
   stamp?: React.ReactNode;
   /** Where the date links: `/scores/<date>` by default; a JV game on a date with no varsity game links its league's JV season. */
   dayHref?: string;
@@ -158,7 +157,7 @@ export interface GameFactsProps {
 export function GameFacts({ game, stamp, dayHref, omitStatusNote = false, className }: GameFactsProps) {
   const display = describeGame(game);
   // A game still to play has its start time as the board's status line; it is not said again here.
-  const timeAbove = game.status !== 'live' && statusLabelIsTime(game, display.statusLabel);
+  const timeAbove = statusLabelIsTime(game, display.statusLabel);
   // Where: the venue's own name when a source gave one; else the league final's fixed site; else the host's school.
   // The street address and Directions are in Details.
   const at = gameAddress(game);

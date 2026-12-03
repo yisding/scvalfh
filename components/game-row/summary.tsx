@@ -96,11 +96,16 @@ export function gameMetaText(
   return display.postseasonTag ?? (display.isNonLeague ? 'Non-league' : '');
 }
 
-/** The four states a row can be in. A final nobody reported, a postponed and a cancelled game are `off`. */
-export type RowState = 'final' | 'live' | 'upcoming' | 'off';
+/**
+ * The three states a row can be in. A final nobody reported, a postponed and a cancelled game are `off`.
+ *
+ * There is no live state: the data is refreshed once or twice a day, so a game the source had in progress at the
+ * last refresh (`status: 'live'`) would be called live long after it ended. It is `upcoming`, with its start time,
+ * until a refresh brings its result.
+ */
+export type RowState = 'final' | 'upcoming' | 'off';
 
-export function rowState(game: Pick<Game, 'status'>, display: Pick<GameDisplay, 'kind'>): RowState {
-  if (game.status === 'live') return 'live';
+export function rowState(display: Pick<GameDisplay, 'kind'>): RowState {
   if (display.kind === 'scheduled') return 'upcoming';
   return display.kind === 'final' ? 'final' : 'off';
 }
@@ -148,7 +153,6 @@ function deciderWord(game: Pick<Game, 'shootout'>, display: Pick<GameDisplay, 'd
  * that sit on the two team lines:
  *
  *   upcoming   the start time (`TBD` when unset)      the date, when the list spans days (`showDate`)
- *   live       `Live` (red dot + red word)            —
  *   final      `Final`                                `OT` / `2 OT` / `SO` / `F`, then the date when asked
  *   off        `Postponed` (`PPD` at 320), `Canceled` (`CAN`), `No score` for an unreported final
  *
@@ -169,16 +173,14 @@ export function GameStatus({
   extra?: string;
   className?: string;
 }) {
-  const state = rowState(game, display);
+  const state = rowState(display);
   const second = [
     state === 'final' ? deciderWord(game, display) : null,
     showDate ? monthDay(game.dateLocal) : null,
     extra || null,
   ].filter(Boolean);
   const first =
-    state === 'live' ? (
-      <span className="sx-live">Live</span>
-    ) : state === 'upcoming' ? (
+    state === 'upcoming' ? (
       <span className="sx-num sx-game-time">{game.isTimeTba ? 'TBD' : statusWords(display)}</span>
     ) : state === 'final' ? (
       <span>Final</span>

@@ -2,13 +2,16 @@ import Link from 'next/link';
 
 import ResultChip from '../ui/ResultChip';
 import type { SideModel, TeamGameModel } from './festival-model';
+import { LiveOnly } from './LiveWords';
+import { FEST_LIVE_OFF } from './live-window';
 
 /**
  * One team's games, read from its side (DESIGN §35 §6), on the site's log-row grid (`.sx-logrow`): the venue's
  * weekday, the W/L/T chip, the score (own goals first) or the start time ET, the opponent, and the field. A
  * placement game is named as one ("Placement B3", with a link to its place in the bracket); one level at the
  * end says "Tied — shoot-out" (regs D.4: the feed has no shoot-out result, so neither side is called the
- * winner).
+ * winner). A game in progress says "Live" and gives its score so far only while the event's short refreshes are
+ * running (components/festival/live-window.ts); otherwise its row is a game still to play.
  *
  * `showTeam` (a club's merged schedule): the club's own team leads the opponent cell, with its division. Those rows
  * sit under day and slot headings that already say when (`slotted`), so they drop the weekday and the start time
@@ -32,7 +35,13 @@ export function TeamGameList({
         <li key={g.key} className="sx-logrow" data-slotted={plain ? 'plain' : slotted ? '' : undefined}>
           {slotted ? null : <span>{g.day}</span>}
           {plain ? null : <span>{g.chip ? <ResultChip kind={g.chip} size={20} /> : null}</span>}
-          {plain ? null : g.score !== null ? (
+          {plain ? null : g.score !== null && g.status === 'live' ? (
+            // In progress: the score so far while the short refreshes run, else what a game still to play shows here.
+            <span className="sx-num">
+              <LiveOnly>{g.score}</LiveOnly>
+              {slotted ? null : <span {...FEST_LIVE_OFF}>{g.time}</span>}
+            </span>
+          ) : g.score !== null ? (
             <span className="sx-num">{g.score}</span>
           ) : slotted ? (
             <span />
@@ -58,8 +67,9 @@ export function TeamGameList({
               ) : null}
               <span className="text-ink-2">v </span>
               <Opponent side={g.opponent} />
-              {g.note ? (
+              {g.note || g.status === 'live' ? (
                 <span className="block text-cell text-ink-2">
+                  {g.status === 'live' ? <LiveOnly>{g.note ? 'Live · ' : 'Live'}</LiveOnly> : null}
                   {g.note}
                   {g.bracketHref ? (
                     <>

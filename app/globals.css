@@ -3,8 +3,8 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    NorCal High School Field Hockey — design tokens and shared classes (DESIGN §33).
 
-   A white page printed in one navy ink. The same navy, solid, is the band: the header, the footer
-   and the live board. One accent blue marks where you are; green, red and the live red belong to
+   A white page printed in one navy ink. The same navy, solid, is the band: the header and the
+   footer. One accent blue marks where you are; green and red belong to
    results. Every hex below is measured: tests/ui/contrast.test.ts parses THIS FILE and re-measures
    every pair, so editing a token here fails `pnpm test` if it breaks a floor.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -57,10 +57,10 @@
 }
 
 /* Light: one ink. Text is a deep navy and every grey is on the same hue. The same navy, solid, is the
-   band: the header, the live board that continues it on a day with games in progress, and the footer.
+   band: the header and the footer.
    Dark: a near-black charcoal page with the faintest cool cast (still r <= g <= b), so the navy band
    stays a second plane. One accent blue marks where you are (the selected bar), focus, today, and
-   your team's star. Green, red and the live red belong to results. */
+   your team's star. Green and red belong to results. */
 :root {
   color-scheme: light;
   --sx-bg:            #ffffff;
@@ -86,21 +86,19 @@
   --sx-tie-ink:       #3d4a63;
   --sx-tie-wash:      #d9dfea;
   --sx-on-fill:       #ffffff;   /* the letter on the W chip, both themes */
-  --sx-live:          #c8281e;   /* Live: the dot and the word */
   --sx-bar:           #3d4a63;
   --sx-zero:          #5a667d;   /* = text-3. A losing zero is not lighter than any other losing score */
   --sx-focus:         #1747d1;
   --sx-pin:           #1747d1;   /* the "your team" star */
-  /* the navy band: header, live board, footer */
+  /* the navy band: header, footer */
   --sx-band:          #0c1b33;
-  --sx-band-2:        #1d2c47;   /* the search field on the band; a hovered live game */
-  --sx-band-3:        #2c3c5c;   /* hairline between live games */
+  --sx-band-2:        #1d2c47;   /* the search field on the band */
+  --sx-band-3:        #2c3c5c;   /* a hairline on the band (the share cards' rules, components/metadata/og-theme.ts) */
   --sx-band-line:     #6b7891;   /* control outline on the band */
   --sx-band-edge:     #0c1b33;   /* the band's edge against the page (visible in dark only) */
   --sx-band-text:     #ffffff;
   --sx-band-muted:    #aab6cc;
   --sx-band-accent:   #8fb0ff;   /* selected bar, focus ring and the star on the band */
-  --sx-band-live:     #ff8a7a;   /* "Live" on the band */
 
   --sx-r-tag: 0px;
   --sx-r-chip: 3px;
@@ -146,7 +144,6 @@
     --sx-tie-ink:       #c5cad3;
     --sx-tie-wash:      #33373f;
     --sx-on-fill:       #ffffff;
-    --sx-live:          #ff6654;
     --sx-bar:           #b9bfca;
     --sx-zero:          #9299a6;
     --sx-focus:         #8fb0ff;
@@ -159,7 +156,6 @@
     --sx-band-text:     #eef0f4;
     --sx-band-muted:    #a3aec6;
     --sx-band-accent:   #8fb0ff;
-    --sx-band-live:     #ff8a7a;
     --sx-shadow-lift:   0 -8px 24px rgb(0 0 0 / 0.5);
   }
 }
@@ -190,7 +186,6 @@
   --sx-tie-ink:       #c5cad3;
   --sx-tie-wash:      #33373f;
   --sx-on-fill:       #ffffff;
-  --sx-live:          #ff6654;
   --sx-bar:           #b9bfca;
   --sx-zero:          #9299a6;
   --sx-focus:         #8fb0ff;
@@ -203,7 +198,6 @@
   --sx-band-text:     #eef0f4;
   --sx-band-muted:    #a3aec6;
   --sx-band-accent:   #8fb0ff;
-  --sx-band-live:     #ff8a7a;
   --sx-shadow-lift:   0 -8px 24px rgb(0 0 0 / 0.5);
 }
 
@@ -387,7 +381,7 @@
   /* Titles are in the same condensed face. The scale has a gap on purpose: 15px group strips, 22px
      section heads (h2), then the page title (h1) at 36–60px, used only where the title is the page's
      identity (a team's name, "SCVAL standings", "Leaders"). Score pages have no visible h1: the selected
-     day in the date bar is the title. The other big thing on the site is a live score (40–48px).
+     day in the date bar is the title.
      No text anywhere is under 12px. */
   h1, h2, .sx-title { font-family: var(--font-num), var(--font-sans), sans-serif; font-weight: 700; letter-spacing: 0; }
   h1, .sx-title { font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem); line-height: 1; text-wrap: balance; }   /* = text-h1: 36px at 390, 60px from 1125 */
@@ -410,7 +404,7 @@
   }
   :where(a, button, input, select, summary, [role="tab"], [tabindex]):focus-visible { outline: 2px solid var(--sx-focus); outline-offset: 2px; }
   .sx-linkrow { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
-  /* "Updated 3:42 PM": plain text, once per page, beside the scores (the live board's head, else the end of the league row). */
+  /* "Updated 3:42 PM": plain text, once per page, beside the scores (the end of the league row). */
   .sx-stamp { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; color: var(--sx-text-2); white-space: nowrap; }
 
   /* ── Header: a solid navy band ────────────────────────────────────────────── */
@@ -566,7 +560,6 @@
   html[data-day-ahead="5"] .sx-day[data-ahead-day="5"] [data-day-td],
   html[data-day-ahead="6"] .sx-day[data-ahead-day="6"] [data-day-td],
   html[data-day-ahead="7"] .sx-day[data-ahead-day="7"] [data-day-td] { display: inline; }
-  .sx-day > small[data-live] { color: var(--sx-live); font-weight: 700; }
   .sx-day:focus-visible { outline-offset: -3px; }
   .sx-datebar .sx-btn { min-height: 2.75rem; }
   .sx-datebar .sx-btn > svg { display: none; }
@@ -667,6 +660,11 @@
      data-fest-over (components/festival/follow-script.ts), so the notice comes down without waiting for a build
      (components/home/FestivalNotice.tsx, DESIGN §35.3). */
   html[data-fest-over] [data-festival-notice] { display: none; }
+  /* A tournament game in progress (components/festival/live-window.ts): its "Live", "Now" and score so far show only
+     under <html data-fest-live>, stamped while the reader's clock is inside the event's 10-minute refreshes; at any
+     other time, and without JavaScript, the words beside them stand ("Next", the start time). */
+  html:not([data-fest-live]) [data-fest-live-only] { display: none; }
+  html[data-fest-live] [data-fest-live-off] { display: none; }
   /* The day-behind stamp (components/layout/day-behind.ts): once the reader's clock is past the snapshot's Pacific day,
      the snapshot day's today-only words give way to their dated form. Without JavaScript nothing is stamped and the
      build's own words stand. */
@@ -724,14 +722,12 @@
   .sx-note { margin: 0.5rem 0 0; max-width: 62ch; font-size: 0.875rem; line-height: 1.25rem; color: var(--sx-text-2); }
   .sx-empty { margin: 0; padding: 0.25rem 0 0.75rem; font-size: 1rem; line-height: 1.5rem; color: var(--sx-text-2); }
 
-  /* ── Status text, live, result chips ──────────────────────────────────────── */
+  /* ── Status text, result chips ──────────────────────────────────────────── */
   .sx-tag, .sx-status {
     display: inline; padding: 0; border: 0; border-radius: 0; background: none; min-height: 0;
     font-family: inherit; font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; letter-spacing: 0; text-transform: none;
     color: var(--sx-text-2); white-space: nowrap;
   }
-  .sx-live { display: inline-flex; align-items: center; gap: 0.3125rem; font-weight: 700; color: var(--sx-live); white-space: nowrap; }
-  .sx-live::before { content: ""; width: 0.4375rem; height: 0.4375rem; border-radius: 999px; background: currentColor; }
   /* W / L / T chip. The letter always carries the meaning. W is a solid green square with a white
      letter; L is a red outline with a red letter; T is a grey outline. A run of five therefore weighs
      less than the Pts column beside it, and the chip is the same in both themes. Letters are 12px or more. */
@@ -781,7 +777,7 @@
        status (fixed, 4.25rem) | two team lines (logo, name, seed) | the scores, flush right.
      The STATUS SLOT is the same place for every state, so nothing shifts between rows:
        upcoming  "4:00 PM"            final   "Final" (+ "OT" / "SO" on its second line)
-       live      "Live" + "2nd half"  off     "Postponed" / "Canceled"
+       off       "Postponed" / "Canceled"
      "Final" is therefore printed on every final. An upcoming game has nothing in the score column.
      Under the teams, one optional note line: the venue, the competition (in a list not grouped by
      competition), or how it was decided ("Palo Alto wins shootout 3-2").
@@ -816,7 +812,6 @@
   /* The status slot: two lines that sit on the two team lines. */
   .sx-game-status { grid-area: st; align-self: start; display: flex; flex-direction: column; min-width: 0; font-size: 0.8125rem; line-height: 1.75rem; font-weight: 600; color: var(--sx-text-2); white-space: nowrap; }
   .sx-game-status > small { font-size: 0.8125rem; line-height: 1.75rem; font-weight: 400; color: var(--sx-text-2); }
-  .sx-game-status > .sx-live { font-size: 0.8125rem; }
   .sx-game-time { font-size: 1.0625rem; font-weight: 600; color: var(--sx-text); }
   /* The line under a game. */
   .sx-game-note { grid-area: note; padding-left: 2rem; font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; color: var(--sx-text-2); }
@@ -828,7 +823,7 @@
   .sx-game-link { position: absolute; inset: 0; }
   .sx-game-link:focus-visible { outline: none; }
   .sx-game:has(.sx-game-link:focus-visible) { outline: 2px solid var(--sx-focus); outline-offset: -2px; }
-  @media (hover: none), (pointer: coarse) { a.sx-game-name, .sx-livegame a.sx-game-name { pointer-events: none; } }
+  @media (hover: none), (pointer: coarse) { a.sx-game-name { pointer-events: none; } }
   /* The festival's game rows have no game page to open (DESIGN §35): a tap on a team's name opens the team. */
   @media (hover: none), (pointer: coarse) { .sx-fest-games a.sx-game-name { pointer-events: auto; } }
   .sx-game-status .sx-short { display: none; }
@@ -842,38 +837,6 @@
   }
   @container games (min-width: 44rem) { .sx-games { grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); } }
   .sx-games-solo { grid-template-columns: minmax(0, 1fr) !important; }   /* a single game that takes the column's full width (a team's next game) */
-
-  /* ── Live board: the band continues below the header while games are in progress ──────────────
-     Rendered on the Scores page (which is the home page) for TODAY only, directly under the header,
-     full-bleed, when at least one game is live. Its games are not repeated in the list below.
-     Head: "Live" (dot + word) and the count at the left, "Updated 3:42 PM" at the right. Then one
-     block per game: a line with the period and the competition, two team lines, and the scores in
-     white at 40–48px: the largest figures on the site. Up to 6 games; with more, `data-many` drops
-     the figures to 28px so the board stays under one screen. */
-  /* The board is the first child of the page's content inside <main>. It breaks out to the viewport's
-     edges and pads itself back in, so its content box is exactly <main>'s content box. If <main> has
-     top padding, cancel it with an equal negative margin-top so the board touches the header. */
-  .sx-liveboard { margin-inline: calc(50% - 50vw); padding: 0.25rem calc(50vw - 50%) 0.5rem; background: var(--sx-band); border-bottom: 1px solid var(--sx-band-edge); color: var(--sx-band-text); }
-  .sx-liveboard-head { display: flex; align-items: center; gap: 0.625rem; min-height: 2.5rem; font-size: 0.875rem; line-height: 1.25rem; color: var(--sx-band-muted); }
-  .sx-liveboard-head > h2 { margin: 0; font-family: var(--font-sans), sans-serif; font-size: 0.9375rem; line-height: 1.25rem; }
-  .sx-liveboard .sx-live { color: var(--sx-band-live); }
-  .sx-liveboard .sx-stamp { margin-left: auto; color: var(--sx-band-muted); }
-  .sx-livegames { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
-  .sx-livegame { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: center; margin-inline: -0.5rem; padding: 0.5rem 0.5rem 0.75rem; border-top: 1px solid var(--sx-band-3); }
-  .sx-livegame:hover { background: var(--sx-band-2); }
-  .sx-livegame-kicker { grid-column: 1 / -1; font-size: 0.8125rem; line-height: 1.25rem; color: var(--sx-band-muted); }
-  .sx-livegame-kicker > b { margin-right: 0.5rem; font-weight: 700; color: var(--sx-band-text); }
-  .sx-livegame-team { display: flex; align-items: center; gap: 0.625rem; min-width: 0; min-height: 3rem; font-size: 1.125rem; line-height: 1.5rem; font-weight: 600; color: var(--sx-band-text); }
-  .sx-livegame .sx-seed { color: var(--sx-band-muted); }
-  .sx-livegame .sx-pin-note { background: var(--sx-band-accent); }
-  .sx-livegame-score { min-width: 1.75rem; text-align: right; font-size: clamp(2.5rem, 2.25rem + 1vw, 3rem); line-height: 1; font-weight: 700; color: var(--sx-band-text); }
-  .sx-livegames[data-many] .sx-livegame-score { font-size: 1.75rem; }
-  .sx-livegames[data-many] .sx-livegame-team { min-height: 2.25rem; font-size: 1rem; }
-  .sx-livegame > .sx-game-link:focus-visible { outline: 2px solid var(--sx-band-accent); outline-offset: -2px; }
-  @media (min-width: 48rem) {
-    .sx-liveboard { padding-bottom: 0.75rem; }
-    .sx-livegames { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }   /* 2 across at 768 and 1024, 3 at 1280: a block is never wider than 24rem */
-  }
 
   /* Team-perspective log row (GameLogRow): date, W/L chip, score or start time, vs/at opponent, note.
      Date, chip and score are fixed columns, so the result column is one vertical line down the list. */
@@ -977,16 +940,16 @@
   .sx-leadtable tr[data-pinned] .sx-leader-name { font-weight: 700; }
 
   /* ── Your team (pinned): a small star after the name, and a bold name in tables. The star is drawn
-     where it helps a reader scan: standings rows, game rows in lists, the live board. Not in the bracket. The words
+     where it helps a reader scan: standings rows, game rows in lists. Not in the bracket. The words
      "Your team" stay in the DOM for screen readers; the star is drawn from the same element. ── */
   .sx-table tr[data-team-slug][data-pinned] > .sx-col-team { font-weight: 700; }
   .sx-pin-note { display: inline-block; flex: none; width: 0.75rem; height: 0.75rem; margin-left: 0.375rem; overflow: hidden; text-indent: 200%; white-space: nowrap; vertical-align: -0.0625rem; background: var(--sx-pin);
     clip-path: polygon(50% 0, 62% 35%, 100% 37%, 70% 60%, 81% 97%, 50% 75%, 19% 97%, 30% 60%, 0 37%, 38% 35%); }
-  .sx-game-team > .sx-pin-note, .sx-livegame-team > .sx-pin-note { margin-left: 0; }
+  .sx-game-team > .sx-pin-note { margin-left: 0; }
   .sx-pin-words { margin-left: auto; font-size: 0.875rem; font-weight: 400; color: var(--sx-text-2); }   /* the words, where they are shown: the More sheet */
 
   /* ── Game header (the /game page scoreboard) ──────────────────────────────── */
-  /* One alignment at every width: everything is left-aligned. The status ("Final", "Live 2nd half",
+  /* One alignment at every width: everything is left-aligned. The status ("Final",
      a start time), then two stacked team rows (logo, name, seed, record) with the score at the row's
      end, capped at 34rem so the score is near the name. Date, time and venue follow underneath. */
   .sx-scoreboard { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.5rem; column-gap: 1rem; align-items: center; max-width: 34rem; margin: 0.5rem 0 0; padding: 0 0 1rem; }
@@ -1018,8 +981,8 @@
   .sx-tie-score { margin-left: auto; font-size: 1.25rem; font-weight: 600; }
   .sx-tie-line[data-won], .sx-tie-line[data-won] > .sx-tie-score { font-weight: 700; }
   .sx-tie-line[data-lost], .sx-tie-line[data-lost] > .sx-tie-score { font-weight: 400; color: var(--sx-text-3); }
-  /* A cell always says where its game stands. Played: the two scores. Live: the two scores and a
-     "Live 2nd half" line under them. Not started: the start time in the score position, across both lines. */
+  /* A cell always says where its game stands. Played: the two scores. Not started: the start time in the
+     score position, across both lines. */
   .sx-tie[data-state="upcoming"] { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .sx-tie[data-state="upcoming"] > .sx-tie-line { grid-column: 1; }
   .sx-tie-time { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; padding: 0 0.625rem; border-left: 1px solid var(--sx-border); font-size: 1.0625rem; font-weight: 600; color: var(--sx-text); white-space: nowrap; }
@@ -1279,7 +1242,7 @@
     .sx-inset, .sx-stale > p { border: 1px solid CanvasText; }
     :is(.sx-tab, .sx-league-chip, .sx-opt):is([aria-pressed="true"], [aria-current], [aria-selected="true"]) { outline: 2px solid Highlight; outline-offset: -2px; }
     .sx-pin-note { forced-color-adjust: none; background: Highlight; }
-    .sx-mast, .sx-foot, .sx-liveboard { border-color: CanvasText; }
+    .sx-mast, .sx-foot { border-color: CanvasText; }
     /* Any truthy `aria-current`, not only "page": the lit bar is a shadow, which forced colours drop. */
     [aria-current]:not([aria-current="false"]) .sx-indicator,
     .sx-tabbar-tab[data-current] { outline: 2px solid Highlight; outline-offset: -2px; }
@@ -1287,16 +1250,14 @@
     .sx-chrome-bottom { border-top: 1px solid CanvasText; }
   }
 
-  /* ── Motion: three things, CSS only, and only when the reader has not asked for less. ── */
+  /* ── Motion: two things, CSS only, and only when the reader has not asked for less. ── */
   @media (prefers-reduced-motion: no-preference) {
-    .sx-game, .sx-logrow, .sx-livegame, .sx-myline, .sx-table tbody tr > *, .sx-day { transition: background-color 120ms linear; }
+    .sx-game, .sx-logrow, .sx-myline, .sx-table tbody tr > *, .sx-day { transition: background-color 120ms linear; }
     details[open] > .sx-more-sheet { animation: sx-sheet 160ms var(--sx-ease); }
     details[open] > .sx-more-scrim { animation: sx-fade 160ms linear; }
-    .sx-live::before { animation: sx-pulse 1.6s ease-in-out infinite; }
   }
   @keyframes sx-sheet { from { opacity: 0; translate: 0 8px; } }
   @keyframes sx-fade { from { opacity: 0; } }
-  @keyframes sx-pulse { 50% { opacity: 0.35; } }
 }
 
 /* ── Unlayered on purpose: the game-page hero score must beat ScoreGlyph's `text-[2rem]` utility
@@ -1350,7 +1311,6 @@
     --sx-tie-ink:       #3d4a63;
     --sx-tie-wash:      #d9dfea;
     --sx-on-fill:       #ffffff;
-    --sx-live:          #c8281e;
     --sx-bar:           #3d4a63;
     --sx-zero:          #5a667d;
     --sx-focus:         #1747d1;

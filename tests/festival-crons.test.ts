@@ -13,6 +13,7 @@ import {
   cronList,
   festivalCrons,
   festivalRuns,
+  shortRefreshWindows,
 } from '../lib/festival/festival-crons';
 import { main } from '../scripts/festival-crons';
 
@@ -141,6 +142,38 @@ describe('cronList', () => {
     expect(cronList([14, 15])).toBe('14,15');
     expect(cronList([47, 7, 27, 7])).toBe('7,27,47');
     expect(cronList([])).toBe('');
+  });
+});
+
+describe('shortRefreshWindows: when the 10-minute refreshes run (the only time a page says "Live")', () => {
+  const iso = (ms: number) => new Date(ms).toISOString().replace('.000Z', 'Z');
+
+  it('is one window a festival day: from its first slot run to 20 minutes after its last', () => {
+    expect(shortRefreshWindows(festivalSlots(FESTIVAL)).map((w) => [iso(w.start), iso(w.end)])).toEqual([
+      // Thu: 8 AM ET slot ends 13:55 UTC, first run 14:07; 4 PM slot ends 21:55, last run 22:57.
+      ['2026-11-26T14:07:00Z', '2026-11-26T23:17:00Z'],
+      // Fri: the 6 PM ET slot's runs are on the next UTC day.
+      ['2026-11-27T14:07:00Z', '2026-11-28T01:17:00Z'],
+      ['2026-11-28T14:07:00Z', '2026-11-28T21:17:00Z'],
+    ]);
+  });
+
+  it('leaves the catch-up runs out: nothing re-reads the feed between a day’s last slot run and the catch-up', () => {
+    const slots = festivalSlots({ games: day('2026-11-27', 18, 18) });
+    expect(festivalRuns(slots).at(-1)).toEqual({ at: '2026-11-28T02:10:00Z', kind: 'catch-up' });
+    expect(shortRefreshWindows(slots).map((w) => [iso(w.start), iso(w.end)])).toEqual([['2026-11-28T00:07:00Z', '2026-11-28T01:17:00Z']]);
+  });
+
+  it('breaks where the runs stop for longer than the grace (a midday gap with no slot)', () => {
+    const windows = shortRefreshWindows(festivalSlots({ games: [...day('2026-11-26', 8, 8), ...day('2026-11-26', 12, 12)] }));
+    expect(windows.map((w) => [iso(w.start), iso(w.end)])).toEqual([
+      ['2026-11-26T14:07:00Z', '2026-11-26T15:17:00Z'],
+      ['2026-11-26T18:07:00Z', '2026-11-26T19:17:00Z'],
+    ]);
+  });
+
+  it('has none without games', () => {
+    expect(shortRefreshWindows([])).toEqual([]);
   });
 });
 

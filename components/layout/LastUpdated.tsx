@@ -10,8 +10,8 @@ import { DATA_CORRECTIONS_URL } from './site';
  * hydration-mismatch and no client ever reformats a date. It is never in the header.
  *
  * Four forms:
- *  - `time`: the short one, "Updated 3:42 PM", shown ONCE per page beside the scores (the live
- *    board's head, else the league row through ScopeBar's `stamp`, else PageHeader's `end` slot).
+ *  - `time`: the short one, "Updated 3:42 PM", shown ONCE per page beside the scores (the
+ *    league row through ScopeBar's `stamp`, else PageHeader's `end` slot).
  *    The time alone when the snapshot was taken on the current Pacific date (`now`, the build
  *    instant), with the weekday in front otherwise: "Updated Tue 9:12 PM". Plain text, never wraps.
  *  - `dateline`: the long one, "Updated Wed Nov 11, 1:03 PM PT" (/about, through Dateline.tsx).

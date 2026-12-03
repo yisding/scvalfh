@@ -396,7 +396,7 @@ export interface SideModel {
   slot: string | null;
   /** What a line prints first: the team's name, else the slot. */
   name: string;
-  /** The score figure for a live or final game; undefined when there is none to print. */
+  /** The score figure for a live or final game (a live game's shows only as its "Live" does: live-window.ts); undefined when there is none to print. */
   score?: string;
   result: 'won' | 'lost' | null;
 }
@@ -647,7 +647,7 @@ export interface TeamGameModel {
   chip: ChipLetter | null;
   /** '2–1', own goals first, for a live or final game. */
   score: string | null;
-  /** 'Tied — shoot-out', 'Exhibition', 'Live', '1st-place final · B3'. */
+  /** 'Tied — shoot-out', 'Exhibition', '1st-place final · B3'. Never "Live": the row says that from `status`. */
   note: string | null;
   bracketHref: string | null;
 }
@@ -663,7 +663,6 @@ export function teamGame(m: FestivalModel, game: FestivalGame, teamId: string): 
   if (game.status === 'final' && game.score) chip = own.result === 'won' ? 'W' : own.result === 'lost' ? 'L' : 'T';
   const division = m.divisionByKey.get(game.divisionKey)!;
   const note = [
-    game.status === 'live' ? 'Live' : null,
     game.kind === 'placement' ? `${finalLabel(game)} · ${game.number}` : null,
     game.kind === 'crossover' ? `Crossover, ${crossoverLabel(m, game)}: not in the pool table` : null,
     isShootoutTie(game) ? SHOOTOUT_WORDS : null,
@@ -723,7 +722,7 @@ export interface PlacementGameModel {
   sides: [SideModel, SideModel];
   /** '1st-place final', 'Final: 1st v 2nd' (finalLabel). */
   label: string;
-  /** 'Tied — shoot-out' for a level final. */
+  /** 'Tied — shoot-out' for a level final. Never "Live": the box says that from `status`. */
   note: string | null;
 }
 
@@ -739,7 +738,7 @@ export function placementGame(m: FestivalModel, game: FestivalGame): PlacementGa
     field: fieldName(m, game.fieldId),
     sides: sidesOf(m, game),
     label: finalLabel(game),
-    note: isShootoutTie(game) ? SHOOTOUT_WORDS : game.status === 'live' ? 'Live' : null,
+    note: isShootoutTie(game) ? SHOOTOUT_WORDS : null,
   };
 }
 

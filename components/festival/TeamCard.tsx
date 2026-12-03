@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { plural } from '../../lib/format';
 import ResultChip from '../ui/ResultChip';
 import FollowButton from './FollowButton';
+import { NowOrNext } from './LiveWords';
 import type { SideModel, TeamCardModel } from './festival-model';
 
 /**
@@ -70,7 +71,9 @@ export function TeamCard({
         ) : null}
         {card.next ? (
           <>
-            <dt className="text-ink-2">{card.next.status === 'live' ? 'Now' : 'Next'}</dt>
+            <dt className="text-ink-2">
+              <NowOrNext live={card.next.status === 'live'} />
+            </dt>
             <dd className="m-0 min-w-0 text-ink">
               {card.next.when}, {card.next.field} · v <Opponent side={card.next.opponent} />
             </dd>

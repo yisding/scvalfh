@@ -13,7 +13,7 @@ import BracketRounds from './BracketRounds';
  *
  * A round is an h3 ("Quarterfinals, Sat Nov 7") over its cells. A cell (`.sx-tie`) is a square
  * outlined box of two lines (logo, name, `#seed`, score) and ALWAYS shows where its game stands
- * (`data-state`): `final` the two scores, `live` the two scores and a "Live" line under them,
+ * (`data-state`): `final` the two scores,
  * `upcoming` the start time in the score position; a place no game fills yet has no state and names
  * the teams that can reach it ("Christopher or St. Ignatius"). The winner's line is bold (`data-won`),
  * the other one grey (`data-lost`); no bar, and no star: eight lines need no scanning aid.
@@ -38,7 +38,7 @@ export interface TieLineModel {
   name: React.ReactNode;
   /** Printed as `#1`; null prints none. */
   seed?: number | null;
-  /** A final's or a live game's figure (or the missing-score dash); undefined prints no score cell. */
+  /** A final's figure (or the missing-score dash); undefined prints no score cell. */
   score?: React.ReactNode;
   result?: 'won' | 'lost' | null;
   /** A place not settled yet (two possible teams, a rule, TBD): drawn in the secondary grey. */
@@ -49,12 +49,10 @@ export interface TieModel {
   key: string;
   /** The anchor a game's "Bracket" link lands on. */
   id?: string;
-  state: 'final' | 'live' | 'upcoming' | null;
+  state: 'final' | 'upcoming' | null;
   lines: readonly [TieLineModel, TieLineModel];
   /** `upcoming`: '4:00 PM', 'Sat 4:00 PM', 'TBD'. */
   time?: string | null;
-  /** `live`: the period ('2nd half'), when the source gives one. */
-  period?: string | null;
   /** One line under the two: 'Overtime', 'At La Jolla HS'. */
   note?: React.ReactNode;
   /** Links under the two lines (tickets, a stream): outside the cell's own link. */
@@ -127,7 +125,7 @@ function Tie({ tie, dense }: { tie: TieModel; dense: boolean }) {
   // In a bracket of five rounds a column is too narrow for a name beside a start time, so the time opens the
   // note row instead of taking the score position.
   const timeBelow = upcoming && dense;
-  const hasNote = tie.state === 'live' || timeBelow || Boolean(tie.note) || Boolean(tie.links);
+  const hasNote = timeBelow || Boolean(tie.note) || Boolean(tie.links);
   return (
     <div
       id={tie.id}
@@ -155,8 +153,6 @@ function Tie({ tie, dense }: { tie: TieModel; dense: boolean }) {
         // The note row is real text (a site, how the game was decided) and holds the extra links, which sit
         // above the cell's own link.
         <div className={upcoming ? 'sx-tie-note col-span-full flex-wrap py-1' : 'sx-tie-note flex-wrap py-1'}>
-          {tie.state === 'live' ? <span className="sx-live">Live</span> : null}
-          {tie.state === 'live' && tie.period ? <span>{tie.period}</span> : null}
           {timeBelow ? <span className="sx-num text-cell font-semibold text-ink">{tie.time ?? 'TBD'}</span> : null}
           {tie.note ? <span className="min-w-0">{tie.note}</span> : null}
           {tie.links ? <span className="relative flex flex-wrap gap-x-4">{tie.links}</span> : null}

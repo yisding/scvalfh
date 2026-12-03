@@ -116,15 +116,12 @@ const MATRIX: Array<[string, string, number, number]> = [
   ['--sx-loss-ink', '--sx-surface', 7.01, 9.13],
   ['--sx-loss', '--sx-surface', 3.34, 5.05],
   ['--sx-bg', '--sx-text', 17.21, 16.17],
-  ['--sx-live', '--sx-surface', 5.56, 6.40],
-  ['--sx-live', '--sx-surface-2', 5.04, 5.73],
   ['--sx-win-ink', '--sx-surface', 8.87, 9.91],
   ['--sx-band-text', '--sx-band', 17.21, 14.81],
   ['--sx-band-muted', '--sx-band', 8.42, 7.59],
   ['--sx-band-muted', '--sx-band-2', 6.83, 6.30],
   ['--sx-band-accent', '--sx-band', 8.05, 7.90],
   ['--sx-band-line', '--sx-band', 3.87, 3.85],
-  ['--sx-band-live', '--sx-band', 7.51, 7.38],
 ];
 
 describe('globals.css token map', () => {
@@ -231,9 +228,6 @@ describe('floors added by the 2026-11-12 refresh (DESIGN §33)', () => {
         ['--sx-loss-ink', '--sx-surface-2'],
         // The primary button and the selected calendar day: page colour on ink.
         ['--sx-bg', '--sx-text'],
-        // "Live" is text (a dot and the word).
-        ['--sx-live', '--sx-bg'],
-        ['--sx-live', '--sx-surface-2'],
         // The qualification label.
         ['--sx-win-ink', '--sx-bg'],
         // A hovered link, the word "Today", the selected phone-bar label.
@@ -266,8 +260,6 @@ describe('floors added by the 2026-11-12 refresh (DESIGN §33)', () => {
         ['--sx-band-text', '--sx-band-2'],
         ['--sx-band-muted', '--sx-band'],
         ['--sx-band-muted', '--sx-band-2'],
-        ['--sx-band-live', '--sx-band'],
-        ['--sx-band-live', '--sx-band-2'],
       ],
       AA,
     );

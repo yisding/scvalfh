@@ -170,7 +170,7 @@ function slotLine(slot: TournamentSlotView, score: string | undefined, result: '
  */
 function gameTie(game: TournamentGameView, idPrefix: string, id: string): TieModel {
   const display = game.game ? describeGame(game.game) : null;
-  const state = game.game && display ? rowState(game.game, display) : 'upcoming';
+  const state = display ? rowState(display) : 'upcoming';
   const scored = display !== null && display.showScores && display.away.hasScore && display.home.hasScore && state !== 'upcoming';
   const goals = (slot: TournamentSlotView): string | undefined => {
     if (!scored || !display) return undefined;

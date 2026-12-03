@@ -28,7 +28,7 @@ import {
  *               | home logo, name, seed, star | home score
  *               | note (a shootout, the competition, the venue, one link)
  *
- * - The STATUS SLOT is always rendered and always first: a start time, `Live`, `Final`,
+ * - The STATUS SLOT is always rendered and always first: a start time, `Final`,
  *   `Postponed` (summary.tsx `GameStatus`). "Final" is printed on every final.
  * - Away first, home second, always.
  * - Nothing but a score is ever in the score column, so the scores are one vertical line down a
@@ -37,7 +37,7 @@ import {
  *   renders two zeros (tests/ui/rendered-never-00.test.ts reads exactly these cells: the class
  *   starts `sx-num ` and holds `text-score`).
  * - Result = weight: the winner's name and score carry `data-won` (700), the loser's `data-lost`
- *   (grey). A tie, a live game and a game still to play carry neither. No W/L marks here.
+ *   (grey). A tie and a game still to play carry neither. No W/L marks here.
  * - The NOTE is one line under the names: how a shootout was decided (`data-decider`), the
  *   competition when the list is not grouped by competition (`showChips`), where a game still to
  *   play is (`at Los Altos`), and one optional link (`noteLink`).
@@ -135,10 +135,10 @@ export function GameRow({
   className,
 }: GameRowProps) {
   const display = describeGame(game, perspective);
-  const state = rowState(game, display);
-  // A score cell only for a score that exists: a final, or a live game with both numbers in.
+  const state = rowState(display);
+  // A score cell only for a score that exists (a final's, or the dashes of one nobody reported).
   const scores = display.showScores && display.away.hasScore && display.home.hasScore;
-  // Winner and loser are marked on a final only: a live lead is not a result.
+  // Winner and loser are marked on a final only.
   const decided = state === 'final';
   const decider = showMeta && meta === undefined && decided ? shootoutNote(game, display) : null;
   const noteParts =

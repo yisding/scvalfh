@@ -12,8 +12,8 @@ import type { Team } from '../../lib/types';
  * file and `srcSet` the 2× one. Each file is an opaque square (most on white), so on the dark page
  * and on the band it is its own small square.
  *
- * Sizes in use: 24 (game rows, tables, log rows, brackets, finder results, leaders), 32 (the live
- * board), 56 (the game header), 64 (the team header; CSS draws it at 48px below 768). A school this
+ * Sizes in use: 24 (game rows, tables, log rows, brackets, finder results, leaders), 32 (a league
+ * champion on its playoffs page), 56 (the game header), 64 (the team header; CSS draws it at 48px below 768). A school this
  * site does not track keeps GhostMonogram's letters.
  */
 export interface TeamMonogramProps {
