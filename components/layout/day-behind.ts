@@ -1,21 +1,33 @@
 /**
- * The day-behind stamp: `<html data-day-behind>` once the reader's clock is past the snapshot's own Pacific day.
+ * The reader's day, once it is past the snapshot's: `<html data-day-behind data-day-ahead="k">`, k the whole days
+ * the reader's Pacific date is past the snapshot's (1–7; 8 for more than a week).
  *
  * The site's "today" is the snapshot's day (lib/data.ts getToday), never the clock, so every page in a build agrees
  * with the data it shows. A build only happens when a refresh commits, though, and a refresh that fails (or never
- * runs: GitHub skipped every scheduled refresh on 2026-12-02) leaves the last build up. Without this, the morning
- * after, the Scores page would still call yesterday "Today" and say "No games today." about it.
+ * runs: GitHub fired none of the scheduled refreshes on 2026-12-02) leaves the last build up. Without this, the
+ * morning after, the home page would still open on yesterday and call it "Today".
  *
- * Like the festival notice's over-stamp (components/festival/follow-script.ts), the build bakes in ONE instant, the
- * Pacific midnight that ends the snapshot's day, and a blocking head script compares the reader's clock with it
- * before first paint. app/globals.css then does the rest: the date bar's "Today" becomes the weekday, the Scores
- * view's today-only copy gives way to its dated form, and the notice in components/schedule/DayBehindNotice.tsx
- * shows. Server-rendered text never changes, so nothing hydrates differently.
+ * The build bakes in the Pacific midnights that start each of the next eight days (DST is the server's to work out,
+ * not the reader's browser's) and, for each k, the latest game day in (snapshot day, snapshot day + k], the day the
+ * reader most likely came for. The blocking head script then, before first paint:
+ *  - stamps the two attributes. app/globals.css does the rest: the date bar's and the calendar's "Today" moves from the
+ *    snapshot's day to the reader's (cells carry `data-ahead-day`, components/schedule/DayNav.tsx), the snapshot's day
+ *    reads as its weekday, the league schedule's Today chip hides;
+ *  - on `/` and `/schedule` (today's view), replaces the page with that game day's `/scores/<date>`. With no game day
+ *    since the snapshot's (an off day), the snapshot's view stays, its "Today" relabelled;
+ *  - catches a click on a link to `/` or `/schedule` (the wordmark, the Scores tabs; a `#<date>` or query on it
+ *    aside) and goes to the same day, as a client-side navigation would not run this script again. A link that means
+ *    the snapshot's own day (the date bar's cell, a "Next games" link) carries `data-keep-day` and is left alone.
+ * Server-rendered text never changes, so nothing hydrates differently. One timer for the next midnight, and a check
+ * whenever the tab is shown again, keep an open tab's labels right (they never redirect it).
  */
 
-import { datesAtLocal, shiftDateKey } from '../../lib/format';
+import { datesAtLocal, dayDiff, shiftDateKey } from '../../lib/format';
 
 export const DAY_BEHIND_ATTR = 'data-day-behind';
+export const DAY_AHEAD_ATTR = 'data-day-ahead';
+/** How many days past the snapshot's the date bar can still mark the reader's "Today" and the home page follow it. */
+export const AHEAD_DAYS = 7;
 
 /** The instant (ms) the snapshot's Pacific day `today` ('YYYY-MM-DD') ends: the next day's Pacific midnight. */
 export function dayEndsAt(today: string): number {
@@ -25,16 +37,57 @@ export function dayEndsAt(today: string): number {
   return ms;
 }
 
+/** The Pacific midnights starting `today` + 1 … `today` + AHEAD_DAYS + 1, ascending. */
+export function aheadMidnights(today: string): number[] {
+  return Array.from({ length: AHEAD_DAYS + 1 }, (_, i) => dayEndsAt(shiftDateKey(today, i)));
+}
+
 /**
- * The head script: stamps DAY_BEHIND_ATTR when the reader's clock is at or past `endsMs` (dayEndsAt). A page loaded
- * before then sets one timer for that instant and checks again whenever the tab is shown, so a tab left open across
- * midnight turns too, even when sleep or a background tab delayed the timer. A whole number, so nothing but digits is
- * interpolated; no `<`, like the other head scripts.
+ * For k = 1 … AHEAD_DAYS, the latest game day in (`today`, `today` + k] (a day with a /scores/<date> page), or null
+ * when there is none: where `/` sends a reader whose Pacific date is `today` + k.
  */
-export function dayBehindScript(endsMs: number): string {
-  if (!Number.isSafeInteger(endsMs)) throw new Error(`day-behind: ${endsMs} is not an instant in ms`);
+export function aheadTargets(today: string, gameDates: readonly string[]): (string | null)[] {
+  return Array.from({ length: AHEAD_DAYS }, (_, i) => {
+    const until = shiftDateKey(today, i + 1);
+    return [...gameDates].filter((d) => d > today && d <= until).sort().at(-1) ?? null;
+  });
+}
+
+/**
+ * How many days after the snapshot's day `today` the day `date` is, when it is one the reader's own "Today" can land on
+ * before the build is replaced (1 … AHEAD_DAYS): a date bar or calendar cell's `data-ahead-day`. Else null.
+ */
+export function aheadOf(date: string, today: string): number | null {
+  const k = dayDiff(today, date);
+  return k >= 1 && k <= AHEAD_DAYS ? k : null;
+}
+
+const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * The head script (see the module comment). Only whole numbers and 'YYYY-MM-DD' strings are interpolated, each
+ * checked here; no `<`, like the other head scripts.
+ */
+export function dayAheadScript(midnights: readonly number[], targets: ReadonlyArray<string | null>): string {
+  for (const ms of midnights) if (!Number.isSafeInteger(ms)) throw new Error(`day-behind: ${ms} is not an instant in ms`);
+  for (const d of targets) if (d !== null && !DATE_KEY.test(d)) throw new Error(`day-behind: ${d} is not a date key`);
+  const M = midnights.join(',');
+  const G = targets.map((d) => (d === null ? '0' : `'${d}'`)).join(',');
   return (
-    `(function(){var E=${endsMs};function c(){try{Date.now()>=E&&document.documentElement.setAttribute('${DAY_BEHIND_ATTR}','')}catch(e){}}` +
-    `c();try{var t=E-Date.now();t>0&&setTimeout(c,t);document.addEventListener('visibilitychange',c)}catch(e){}})();`
+    `(function(){var d=document.documentElement,M=[${M}],G=[${G}],k=0,h;` +
+    // k: how many of the midnights are past. Stamped only upward; the timer aims at the next one.
+    `function c(){var t,j=0;try{t=Date.now()}catch(e){return}while(M.length>j&&t>=M[j])j++;` +
+    `if(j>k){k=j;try{d.setAttribute('${DAY_BEHIND_ATTR}','');d.setAttribute('${DAY_AHEAD_ATTR}',''+j)}catch(e){}}` +
+    `try{clearTimeout(h);if(M.length>j)h=setTimeout(c,M[j]-t)}catch(e){}}` +
+    `function g(){return k&&G[k-1]||0}` +
+    `c();` +
+    `try{var p=location.pathname;if(g()&&(p=='/'||p=='/schedule'||p=='/schedule/'))location.replace('/scores/'+g()+location.hash)}catch(e){}` +
+    `try{document.addEventListener('visibilitychange',c);` +
+    `document.addEventListener('click',function(e){var a=e.target,t=g(),r;` +
+    `if(!t||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;` +
+    `a=a&&a.closest?a.closest('a[href]'):0;if(!a||a.closest('[data-keep-day]'))return;` +
+    // The path part only: the phone's Scores tab is `/schedule#<landing date>` (BottomTabBar.tsx).
+    `r=a.getAttribute('target');if(r&&r!='_self')return;r=(a.getAttribute('href')||'').split(/[?#]/)[0];` +
+    `if(r=='/'||r=='/schedule'||r=='/schedule/'){e.preventDefault();e.stopPropagation();location.assign('/scores/'+t)}},true)}catch(e){}})();`
   );
 }

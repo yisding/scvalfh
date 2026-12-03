@@ -160,6 +160,8 @@ export default async function LeagueStandingsPage({ params }: PageProps<'/standi
                   <Link
                     href={nextDate === getToday() ? '/' : `/scores/${nextDate}`}
                     prefetch={false}
+                    // `/` here means the snapshot's day, not the reader's (components/layout/day-behind.ts).
+                    data-keep-day=""
                     // A 36px target with a mouse, 44px on touch (the strip grows with it).
                     className="inline-flex min-h-9 items-center pointer-coarse:min-h-11"
                   >

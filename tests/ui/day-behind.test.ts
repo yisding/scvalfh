@@ -1,6 +1,7 @@
 /**
- * The day-behind stamp (components/layout/day-behind.ts): `<html data-day-behind>` once the reader's clock is past the
- * snapshot's Pacific day, so a build a failed or skipped refresh left up stops calling yesterday "Today".
+ * The day-ahead head script (components/layout/day-behind.ts): once the reader's Pacific date is past the snapshot's,
+ * `<html data-day-behind data-day-ahead="k">`, `/` and `/schedule` open on the latest game day up to the reader's,
+ * and a click on a link to either goes there too.
  */
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
@@ -8,118 +9,283 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { DAY_BEHIND_ATTR, dayBehindScript, dayEndsAt } from '../../components/layout/day-behind';
+import {
+  AHEAD_DAYS,
+  aheadMidnights,
+  aheadOf,
+  aheadTargets,
+  dayAheadScript,
+  dayEndsAt,
+} from '../../components/layout/day-behind';
 
 const REPO = path.resolve(__dirname, '..', '..');
 
-interface Run {
-  attrs: Set<string>;
-  timers: Array<{ fn: () => void; ms: number }>;
-  shown: Array<() => void>;
-  clock: { now: number | 'throws' };
+const S = '2026-12-01';
+// Game days around the snapshot's (Tue Dec 1): Wed Dec 2, Thu Dec 3, then nothing until Mon Dec 7.
+const DATES = ['2026-11-28', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-07', '2026-12-20'];
+const M = aheadMidnights(S);
+const SCRIPT = dayAheadScript(M, aheadTargets(S, DATES));
+
+interface FakeAnchor {
+  href: string;
+  target?: string;
+  keep?: boolean;
 }
 
-function run(script: string, now: number | 'throws'): Run {
-  const attrs = new Set<string>();
-  const timers: Run['timers'] = [];
-  const shown: Run['shown'] = [];
-  const clock: Run['clock'] = { now };
-  const documentElement = { setAttribute: (name: string) => void attrs.add(name) };
+interface Page {
+  attrs: Map<string, string>;
+  replaced: string[];
+  assigned: string[];
+  timers: Array<{ fn: () => void; ms: number }>;
+  clock: { now: number | 'throws' };
+  fire: (type: string) => void;
+  click: (a: FakeAnchor | null, init?: Partial<Record<'button' | 'metaKey' | 'ctrlKey' | 'shiftKey' | 'altKey' | 'defaultPrevented', number | boolean>>) => {
+    prevented: boolean;
+    stopped: boolean;
+  };
+}
+
+function load(now: number | 'throws', pathname = '/', script = SCRIPT): Page {
+  const attrs = new Map<string, string>();
+  const replaced: string[] = [];
+  const assigned: string[] = [];
+  const timers: Page['timers'] = [];
+  const listeners = new Map<string, Array<(e: unknown) => void>>();
+  const clock: Page['clock'] = { now };
+  const documentElement = { setAttribute: (name: string, value: string) => void attrs.set(name, value) };
+  const document = {
+    documentElement,
+    addEventListener: (type: string, fn: (e: unknown) => void) => listeners.set(type, [...(listeners.get(type) ?? []), fn]),
+  };
   const DateStub = {
     now: () => {
       if (clock.now === 'throws') throw new Error('no clock');
       return clock.now;
     },
   };
-  const setTimeout = (fn: () => void, ms: number) => void timers.push({ fn, ms });
-  const addEventListener = (type: string, fn: () => void) => {
-    if (type === 'visibilitychange') shown.push(fn);
+  const location = {
+    pathname,
+    hash: '',
+    replace: (url: string) => void replaced.push(url),
+    assign: (url: string) => void assigned.push(url),
   };
-  vm.runInNewContext(script, { document: { documentElement, addEventListener }, Date: DateStub, setTimeout });
-  return { attrs, timers, shown, clock };
+  const setTimeout = (fn: () => void, ms: number) => {
+    timers.push({ fn, ms });
+    return timers.length;
+  };
+  const clearTimeout = () => {};
+  vm.runInNewContext(script, { document, Date: DateStub, location, setTimeout, clearTimeout });
+  return {
+    attrs,
+    replaced,
+    assigned,
+    timers,
+    clock,
+    fire: (type) => (listeners.get(type) ?? []).forEach((fn) => fn({})),
+    click: (a, init = {}) => {
+      const state = { prevented: Boolean(init.defaultPrevented), stopped: false };
+      const anchor = a && {
+        getAttribute: (name: string) => (name === 'href' ? a.href : name === 'target' ? (a.target ?? null) : null),
+        closest: (sel: string) => (sel === '[data-keep-day]' ? (a.keep ? anchor : null) : anchor),
+      };
+      const target = { closest: (sel: string) => (sel === 'a[href]' ? anchor : null) };
+      const event = {
+        target,
+        button: init.button ?? 0,
+        metaKey: init.metaKey ?? false,
+        ctrlKey: init.ctrlKey ?? false,
+        shiftKey: init.shiftKey ?? false,
+        altKey: init.altKey ?? false,
+        get defaultPrevented() {
+          return state.prevented;
+        },
+        preventDefault: () => void (state.prevented = true),
+        stopPropagation: () => void (state.stopped = true),
+      };
+      (listeners.get('click') ?? []).forEach((fn) => fn(event));
+      return state;
+    },
+  };
 }
 
-describe('dayEndsAt', () => {
-  it('is the next Pacific midnight, in standard time', () => {
-    expect(new Date(dayEndsAt('2026-12-01')).toISOString()).toBe('2026-12-02T08:00:00.000Z');
-  });
+/** Noon Pacific on the day `k` days after the snapshot's. */
+const noonAfter = (k: number) => M[k - 1] + 12 * 3_600_000;
 
-  it('is the next Pacific midnight, in daylight time', () => {
+describe('dayEndsAt and aheadMidnights', () => {
+  it('is the next Pacific midnight, in standard and daylight time', () => {
+    expect(new Date(dayEndsAt('2026-12-01')).toISOString()).toBe('2026-12-02T08:00:00.000Z');
     expect(new Date(dayEndsAt('2026-09-29')).toISOString()).toBe('2026-09-30T07:00:00.000Z');
   });
 
   it('crosses both daylight-time changes (the clocks move at 2 AM, so midnight always exists)', () => {
-    // 2027-03-14 springs forward; 2026-11-01 falls back.
     expect(new Date(dayEndsAt('2027-03-13')).toISOString()).toBe('2027-03-14T08:00:00.000Z');
     expect(new Date(dayEndsAt('2027-03-14')).toISOString()).toBe('2027-03-15T07:00:00.000Z');
     expect(new Date(dayEndsAt('2026-10-31')).toISOString()).toBe('2026-11-01T07:00:00.000Z');
     expect(new Date(dayEndsAt('2026-11-01')).toISOString()).toBe('2026-11-02T08:00:00.000Z');
+    expect(new Date(dayEndsAt('2026-12-31')).toISOString()).toBe('2027-01-01T08:00:00.000Z');
   });
 
-  it('crosses a month and a year', () => {
-    expect(new Date(dayEndsAt('2026-12-31')).toISOString()).toBe('2027-01-01T08:00:00.000Z');
+  it('lists the midnights starting each of the next AHEAD_DAYS + 1 days, across a DST change', () => {
+    const ms = aheadMidnights('2026-10-29');
+    expect(ms).toHaveLength(AHEAD_DAYS + 1);
+    expect(ms.map((m) => new Date(m).toISOString())).toEqual([
+      '2026-10-30T07:00:00.000Z',
+      '2026-10-31T07:00:00.000Z',
+      '2026-11-01T07:00:00.000Z',
+      '2026-11-02T08:00:00.000Z',
+      '2026-11-03T08:00:00.000Z',
+      '2026-11-04T08:00:00.000Z',
+      '2026-11-05T08:00:00.000Z',
+      '2026-11-06T08:00:00.000Z',
+    ]);
+  });
+});
+
+describe('aheadTargets and aheadOf', () => {
+  it('is, for each day ahead, the latest game day after the snapshot’s and on or before it', () => {
+    expect(aheadTargets(S, DATES)).toEqual([
+      '2026-12-02', // Wed: a game day
+      '2026-12-03', // Thu: a game day
+      '2026-12-03', // Fri: off, so Thu
+      '2026-12-03',
+      '2026-12-03',
+      '2026-12-07', // Mon
+      '2026-12-07',
+    ]);
+    // An off day with no game day since the snapshot's: none (the snapshot's view stays).
+    expect(aheadTargets('2026-12-03', DATES).slice(0, 3)).toEqual([null, null, null]);
+    expect(aheadTargets('2026-12-20', DATES)).toEqual(Array(AHEAD_DAYS).fill(null));
+  });
+
+  it('numbers the cells the reader’s "Today" can land on, 1 … AHEAD_DAYS', () => {
+    expect(aheadOf('2026-12-01', S)).toBeNull();
+    expect(aheadOf('2026-11-30', S)).toBeNull();
+    expect(aheadOf('2026-12-02', S)).toBe(1);
+    expect(aheadOf('2026-12-08', S)).toBe(7);
+    expect(aheadOf('2026-12-09', S)).toBeNull();
   });
 });
 
 describe('the head script', () => {
-  const ends = dayEndsAt('2026-12-01');
-  const script = dayBehindScript(ends);
-
-  it('stamps nothing on the snapshot’s own Pacific day, and sets one timer for its end', () => {
-    const at = Date.parse('2026-12-01T14:40:00Z');
-    const page = run(script, at);
-    expect(page.attrs.size).toBe(0);
-    expect(page.timers.map((t) => t.ms)).toEqual([ends - at]);
-    // A tab left open across midnight turns when the timer fires.
-    page.clock.now = ends;
-    page.timers[0].fn();
-    expect([...page.attrs]).toEqual([DAY_BEHIND_ATTR]);
-    expect(run(script, ends - 1).attrs.size).toBe(0);
+  it('does nothing on the snapshot’s own Pacific day but set one timer for its end', () => {
+    const at = Date.parse('2026-12-01T22:00:00Z');
+    const page = load(at);
+    expect([...page.attrs]).toEqual([]);
+    expect(page.replaced).toEqual([]);
+    expect(page.timers.map((t) => t.ms)).toEqual([M[0] - at]);
+    expect(page.click({ href: '/' })).toEqual({ prevented: false, stopped: false });
   });
 
-  it('checks again when the tab is shown, so a timer sleep delayed is not waited for', () => {
-    const page = run(script, Date.parse('2026-12-01T20:00:00Z'));
-    expect(page.shown).toHaveLength(1);
-    // Shown again before midnight: nothing.
-    page.shown[0]();
-    expect(page.attrs.size).toBe(0);
-    // Shown again after it (the laptop slept through midnight): stamped, timer or no timer.
-    page.clock.now = Date.parse('2026-12-02T16:00:00Z');
-    page.shown[0]();
-    expect([...page.attrs]).toEqual([DAY_BEHIND_ATTR]);
+  it('on the next day, stamps both attributes and opens / on that day’s scores', () => {
+    const page = load(noonAfter(1));
+    expect(Object.fromEntries(page.attrs)).toEqual({ 'data-day-behind': '', 'data-day-ahead': '1' });
+    expect(page.replaced).toEqual(['/scores/2026-12-02']);
+    expect(load(noonAfter(1), '/schedule').replaced).toEqual(['/scores/2026-12-02']);
+    expect(load(noonAfter(1), '/schedule/').replaced).toEqual(['/scores/2026-12-02']);
   });
 
-  it('stamps data-day-behind from the next Pacific midnight on, with no timer', () => {
-    for (const at of [ends, Date.parse('2026-12-02T23:16:00Z')]) {
-      const { attrs, timers } = run(script, at);
-      expect([...attrs]).toEqual([DAY_BEHIND_ATTR]);
-      expect(timers).toEqual([]);
+  it('opens on the latest game day up to the reader’s on an off day', () => {
+    expect(load(noonAfter(3)).replaced).toEqual(['/scores/2026-12-03']);
+    expect(load(noonAfter(6)).replaced).toEqual(['/scores/2026-12-07']);
+  });
+
+  it('leaves every other page where it is', () => {
+    for (const p of ['/scores/2026-12-01', '/standings/scval', '/teams', '/schedule/scval']) {
+      const page = load(noonAfter(1), p);
+      expect(page.attrs.get('data-day-ahead')).toBe('1');
+      expect(page.replaced, p).toEqual([]);
     }
   });
 
-  it('never throws, whatever the clock does', () => {
-    expect(run(script, 'throws').attrs.size).toBe(0);
+  it('stays on / with no game day since the snapshot’s, and past a week stamps 8 and sends nowhere', () => {
+    const quiet = dayAheadScript(aheadMidnights('2026-12-03'), aheadTargets('2026-12-03', DATES));
+    const off = load(aheadMidnights('2026-12-03')[0] + 3_600_000, '/', quiet);
+    expect(off.attrs.get('data-day-ahead')).toBe('1');
+    expect(off.replaced).toEqual([]);
+    expect(off.click({ href: '/' }).prevented).toBe(false);
+    const week = load(M[7] + 1);
+    expect(week.attrs.get('data-day-ahead')).toBe('8');
+    expect(week.replaced).toEqual([]);
+    expect(week.timers).toEqual([]);
   });
 
-  it('interpolates nothing but a whole number, and writes no `<`', () => {
-    expect(() => dayBehindScript(Number.NaN)).toThrow();
-    expect(() => dayBehindScript(1.5)).toThrow();
-    expect(script).toContain(`var E=${ends};`);
-    expect(script.replace(String(ends), '')).not.toMatch(/\d{4,}/);
-    expect(script).not.toContain('<');
-    expect(script.length).toBeLessThan(260);
+  it('sends a plain click on a link to / or /schedule to the same day, and leaves the snapshot day’s own links alone', () => {
+    const page = load(noonAfter(1), '/scores/2026-12-02');
+    expect(page.click({ href: '/' })).toEqual({ prevented: true, stopped: true });
+    expect(page.click({ href: '/schedule' })).toEqual({ prevented: true, stopped: true });
+    // The phone's Scores tab carries its landing date as a fragment (BottomTabBar.tsx).
+    expect(page.click({ href: '/schedule#2026-12-01' })).toEqual({ prevented: true, stopped: true });
+    expect(page.click({ href: '/schedule/' })).toEqual({ prevented: true, stopped: true });
+    expect(page.assigned).toEqual(Array(4).fill('/scores/2026-12-02'));
+    // The date bar's cell for the snapshot's day (data-keep-day), other links, new tabs and modified clicks: untouched.
+    for (const [a, init] of [
+      [{ href: '/', keep: true }, {}],
+      [{ href: '/standings' }, {}],
+      [{ href: '/schedule/scval#2026-12-01' }, {}],
+      [{ href: '#main' }, {}],
+      [{ href: '/', target: '_blank' }, {}],
+      [{ href: '/' }, { metaKey: true }],
+      [{ href: '/' }, { ctrlKey: true }],
+      [{ href: '/' }, { shiftKey: true }],
+      [{ href: '/' }, { button: 1 }],
+      [{ href: '/' }, { defaultPrevented: true }],
+      [null, {}],
+    ] as const) {
+      expect(page.click(a, init).stopped, JSON.stringify([a, init])).toBe(false);
+    }
+    expect(page.assigned).toHaveLength(4);
+  });
+
+  it('turns an open tab at midnight and when shown again, but never redirects it', () => {
+    const at = Date.parse('2026-12-01T22:00:00Z');
+    const page = load(at);
+    page.clock.now = M[0];
+    page.timers[0].fn();
+    expect(page.attrs.get('data-day-ahead')).toBe('1');
+    expect(page.timers.at(-1)!.ms).toBe(M[1] - M[0]);
+    // Slept through the next midnight: the next check (the tab shown again) catches up.
+    page.clock.now = noonAfter(2);
+    page.fire('visibilitychange');
+    expect(page.attrs.get('data-day-ahead')).toBe('2');
+    expect(page.replaced).toEqual([]);
+  });
+
+  it('never leaves the window between two clock reads: the timer aims at the next midnight from the same read', () => {
+    const page = load(M[0] - 1);
+    expect(page.attrs.size).toBe(0);
+    expect(page.timers.map((t) => t.ms)).toEqual([1]);
+  });
+
+  it('never throws, whatever the clock does', () => {
+    const page = load('throws');
+    expect(page.attrs.size).toBe(0);
+    expect(page.replaced).toEqual([]);
+  });
+
+  it('interpolates nothing but whole numbers and date keys, and writes no `<`', () => {
+    expect(() => dayAheadScript([Number.NaN], [])).toThrow();
+    expect(() => dayAheadScript([1.5], [])).toThrow();
+    expect(() => dayAheadScript([1], ["2026-12-02');alert(1)//"])).toThrow();
+    expect(SCRIPT).not.toContain('<');
+    expect(SCRIPT.length).toBeLessThan(1400);
   });
 });
 
 describe('the stylesheet', () => {
   const css = readFileSync(path.join(REPO, 'app', 'globals.css'), 'utf8');
 
-  it('shows the dated words only under the stamp, and the today words only without it', () => {
+  it('shows the snapshot day’s dated words only under the stamp, and its today words only without it', () => {
     expect(css).toContain('html:not([data-day-behind]) [data-day-behind-only],\n  html[data-day-behind] [data-day-current-only] { display: none; }');
   });
 
-  it('drops the date bar’s and the calendar’s today marker under the stamp', () => {
-    expect(css).toMatch(/html:not\(\[data-day-behind\]\) \.sx-day\[data-today\] \{/);
-    expect(css).toMatch(/html:not\(\[data-day-behind\]\) \.sx-cal > a\[data-today\] \{/);
+  it('moves the date bar’s and the calendar’s today marker to the cell k days ahead, for every k', () => {
+    expect(css).toMatch(/html:not\(\[data-day-behind\]\) \.sx-day\[data-today\],/);
+    expect(css).toMatch(/html:not\(\[data-day-behind\]\) \.sx-cal > a\[data-today\],/);
+    for (let k = 1; k <= AHEAD_DAYS; k += 1) {
+      expect(css).toContain(`html[data-day-ahead="${k}"] .sx-day[data-ahead-day="${k}"] [data-day-wd]`);
+      expect(css).toContain(`html[data-day-ahead="${k}"] .sx-day[data-ahead-day="${k}"] [data-day-td]`);
+      expect(css).toContain(`html[data-day-ahead="${k}"] .sx-cal > a[data-ahead-day="${k}"]`);
+    }
+    expect(css).not.toContain(`[data-day-ahead="${AHEAD_DAYS + 1}"]`);
   });
 });

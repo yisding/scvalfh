@@ -180,7 +180,7 @@ export default function ScoresRegionBlock({
     <>
       {' '}
       Next games:{' '}
-      <Link href={nextDate === today ? '/' : `/scores/${nextDate}`} prefetch={false} className="sx-link">
+      <Link href={nextDate === today ? '/' : `/scores/${nextDate}`} prefetch={false} className="sx-link" data-keep-day="">
         {dayWords(nextDate)}
       </Link>
     </>
@@ -189,7 +189,7 @@ export default function ScoresRegionBlock({
     <>
       {' '}
       {label}{' '}
-      <Link href={d === today ? '/' : `/scores/${d}`} prefetch={false} className="sx-link">
+      <Link href={d === today ? '/' : `/scores/${d}`} prefetch={false} className="sx-link" data-keep-day="">
         {dayWords(d)}
       </Link>
       .

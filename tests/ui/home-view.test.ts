@@ -446,16 +446,22 @@ describe('the rendered home page (app/page.tsx): the score day view for today', 
     expect(data.today, `${HV}: the corpus day`).toBe('2026-10-02');
   });
 
-  it('carries the day-behind words for a build no refresh has replaced, hidden until <html data-day-behind>', () => {
-    // components/layout/day-behind.ts: the date bar's "Today" has the weekday beside it, shown only under the stamp.
+  it('carries the day-ahead words for a build no refresh has replaced, and no banner', () => {
+    // components/layout/day-behind.ts: the date bar's "Today" has the weekday beside it, shown only under the stamp…
     const today = /<a\b[^>]*data-today=""[^>]*>([\s\S]*?)<\/a>/.exec(pageHtml)?.[1] ?? '';
     expect(today, 'components/schedule/DayNav.tsx: the today cell').toContain('<span data-day-current-only="">Today</span>');
     expect(today, 'components/schedule/DayNav.tsx: the today cell').toMatch(/<span data-day-behind-only="">(Mon|Tue|Wed|Thu|Fri|Sat|Sun)<\/span>/);
-    // One notice, on the stamp's terms, saying when the scores were last updated.
-    const notices = [...pageHtml.matchAll(/<aside\b[^>]*class="sx-behind[^"]*"[^>]*>([\s\S]*?)<\/aside>/g)];
-    expect(notices.length, 'components/schedule/DayBehindNotice.tsx: one notice').toBe(1);
-    expect(notices[0][0]).toContain('data-day-behind-only=""');
-    expect(notices[0][1]).toMatch(/^Scores were last updated <time dateTime="[^"]+">\w{3} \w{3} \d+, \d+:\d\d [AP]M PT<\/time>, so today’s games and scores\s+may be missing\. /);
+    // …and each later cell within a week has "Today" beside its weekday, numbered by its distance from the snapshot's day.
+    const later = [...pageHtml.matchAll(/<a class="sx-day"[^>]*data-ahead-day="(\d)"[^>]*>([\s\S]*?)<b>/g)];
+    expect(later.length, 'components/schedule/DayNav.tsx: later cells').toBeGreaterThan(0);
+    for (const [, k, label] of later) {
+      expect(Number(k)).toBeGreaterThanOrEqual(1);
+      expect(Number(k)).toBeLessThanOrEqual(7);
+      expect(label).toMatch(/^<span data-day-wd="">(Mon|Tue|Wed|Thu|Fri|Sat|Sun)<\/span><span data-day-td="">Today<\/span>$/);
+    }
+    // The date bar's links to `/` mean the snapshot's day: the head script's click redirect leaves them alone.
+    expect(pageHtml).toMatch(/<nav class="sx-datebar[^"]*"[^>]*data-keep-day=""/);
+    expect(pageHtml, 'no freshness banner').not.toMatch(/sx-behind|Scores were last updated/);
   });
 
   it('is not a second layout: no my-team strip, no "Today" headline, no league panels, cards or "This week" strip', () => {

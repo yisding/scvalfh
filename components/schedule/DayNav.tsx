@@ -4,6 +4,7 @@ import { getLeagueSummaries } from '../../lib/data';
 import { monthDay, shortDate } from '../../lib/format';
 import { REGIONS } from '../../lib/league-config/sections';
 import type { Game, LeagueId, RegionId } from '../../lib/types';
+import { aheadOf } from '../layout/day-behind';
 import { CalendarGlyph, ChevronLeft, ChevronRight } from '../ui/glyphs';
 
 import SeasonCalendar from './SeasonCalendar';
@@ -15,8 +16,9 @@ import { dateBarView, dayCountWords } from './scores-page-view';
  * on it. The selected day and the six game days nearest to it (scores-page-view.ts `dateBarView`),
  * a step arrow each side and the Calendar button, whose panel is the season's month grids.
  *
- * A cell is three lines: the weekday ("Today" on the snapshot's own day, its weekday again once the reader's clock
- * is past it: components/layout/day-behind.ts), the date, and the number
+ * A cell is three lines: the weekday ("Today" on the snapshot's own day; once the reader's Pacific date is past it,
+ * that cell reads its weekday and the reader's day, when it is a cell, reads "Today": components/layout/day-behind.ts),
+ * the date, and the number
  * of games that day in the reader's region. While a game that day is being played the count reads
  * "2 live". Today's cell links to `/`.
  *
@@ -100,7 +102,8 @@ export function DateBar({ date, dates, today, gamesOn }: DateBarProps) {
     ),
   }));
   return (
-    <nav className="sx-datebar sx-print-hide" data-sticky aria-label="Game days">
+    // data-keep-day: the cells and arrows that link `/` mean the snapshot's own day, never the reader's (day-behind.ts).
+    <nav className="sx-datebar sx-print-hide" data-sticky aria-label="Game days" data-keep-day="">
       {bars.map((bar) => (
         <Step key={bar.id} to={bar.view.previous} today={today} region={bar.region} />
       ))}
@@ -112,6 +115,8 @@ export function DateBar({ date, dates, today, gamesOn }: DateBarProps) {
               { scope: 'none', count: dayCountWords(games) },
               ...leaguesOf(bar.id).map((league) => ({ scope: league, count: dayCountWords(gamesOfLeague(games, league)) })),
             ];
+            const weekday = shortDate(cell.date).split(' ')[0];
+            const ahead = aheadOf(cell.date, today);
             return (
               <li key={`${bar.id}:${cell.date}`} data-far={cell.far ?? undefined} data-region-scope={bar.region}>
                 <Link
@@ -120,16 +125,23 @@ export function DateBar({ date, dates, today, gamesOn }: DateBarProps) {
                   prefetch={false}
                   aria-current={cell.current ? 'date' : undefined}
                   data-today={cell.today ? '' : undefined}
+                  data-ahead-day={ahead ?? undefined}
                 >
                   {cell.today ? (
                     /* The weekday instead once the reader's clock is past the snapshot's day (data-day-behind,
                        components/layout/day-behind.ts): a build no refresh has replaced must not call yesterday "Today". */
                     <>
                       <span data-day-current-only="">Today</span>
-                      <span data-day-behind-only="">{shortDate(cell.date).split(' ')[0]}</span>
+                      <span data-day-behind-only="">{weekday}</span>
+                    </>
+                  ) : ahead !== null ? (
+                    /* "Today" instead once the reader's Pacific date is this cell's (html[data-day-ahead="<ahead>"]). */
+                    <>
+                      <span data-day-wd="">{weekday}</span>
+                      <span data-day-td="">Today</span>
                     </>
                   ) : (
-                    shortDate(cell.date).split(' ')[0]
+                    weekday
                   )}
                   <b>{monthDay(cell.date)}</b>
                   {counts.map(({ scope, count }) => (

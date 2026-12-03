@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { longDate, parseLocal, weekdayIndex } from '../../lib/format';
+import { aheadOf } from '../layout/day-behind';
 
 /**
  * The month picker (DESIGN §33): the season as month grids, every day with a contest a link to its
@@ -98,6 +99,7 @@ export function SeasonCalendar({ dates, current, today, className }: SeasonCalen
                   aria-current={date === current ? 'date' : undefined}
                   aria-label={longDate(date)}
                   data-today={date === today ? '' : undefined}
+                  data-ahead-day={(today && aheadOf(date, today)) || undefined}
                 >
                   {parseLocal(date).day}
                 </Link>
