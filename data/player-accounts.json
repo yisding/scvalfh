@@ -371,6 +371,54 @@
       ]
     },
     {
+      "playerId": "p0169f1f51a",
+      "name": "Lauren Dener",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/lauren_dener",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Burlingame Highschool (Millbrae, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/burlingame/burlingame-high-school1/lauren-dener",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Burlingame High School (Burlingame, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/lauren-dener/?careerid=d8ftj48pt2dp9",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Burlingame (CA); Girls Soccer (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p01af6f3e50",
       "name": "Seljan Ibrahimli",
       "accounts": [
@@ -742,6 +790,27 @@
           ],
           "classOf": 2030,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p02ae3bbe72",
+      "name": "Enan Salihovic",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/morgan-hill/oakwood/enan-salihovic",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page that names Oakwood (Morgan Hill, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -1136,6 +1205,39 @@
           ],
           "classOf": 2028,
           "note": "On Stevenson School's own girls soccer team on Hudl (Stevenson School Girls Varsity Soccer (2026 - Present); Stevenson School Girls JV Soccer (2024 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/pebble-beach/stevenson-school-pebble-beach-campus/fiona-umstot",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Stevenson School Pebble Beach Campus (Pebble Beach, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p043f49ddf3",
+      "name": "Audrina DeLap",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/santa-teresa-saints/athletes/audrina-delap/?careerid=8s220qlfueol5",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Santa Teresa (San Jose, CA); Girls Soccer (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -1383,6 +1485,42 @@
       ]
     },
     {
+      "playerId": "p0514989173",
+      "name": "Layla Romero",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/layla_romero2",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page that names Watsonville High School (Watsonville, CA); class of 2028 agrees with the roster. A softball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/softball-recruiting/california/watsonville/watsonville-high-school/layla-romero4",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Watsonville High School (Watsonville, CA); class of 2028 agrees with the roster. A softball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p055b81eaed",
       "name": "Jacob Doan",
       "accounts": [
@@ -1418,6 +1556,33 @@
           ],
           "classOf": 2027,
           "note": "On Half Moon Bay High School's own girls soccer team on Hudl (Half Moon Bay High School Girls Varsity/JV Soccer (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/half-moon-bay/half-moon-bay-high-school1/melissa-bartolo",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Half Moon Bay High School (Half Moon Bay, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/melissa-bartolo-santos/?careerid=pe04085u8hs66",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Half Moon Bay (CA); Girls Soccer (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -1890,6 +2055,42 @@
       ]
     },
     {
+      "playerId": "p073d72ecdc",
+      "name": "Naina Rele",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/naina_rele",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names no high school; hometown Sunnyvale, CA, 94087, in the school's own area, club 09G ECNL-RL, De Anza Force SC-Girls; class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/archbishop-mitty-high-school/naina-rele",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Archbishop Mitty High School (San Jose, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p0742170c5b",
       "name": "Gia Smith",
       "accounts": [
@@ -2219,6 +2420,18 @@
           ],
           "classOf": 2028,
           "note": "On Stevenson School's own girls soccer team on Hudl (Stevenson School Girls Varsity Soccer (2024 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/ella-bradford/?careerid=4eaugvlla5s88",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Stevenson (Pebble Beach, CA); Girls Soccer (Varsity, Junior), Girls Lacrosse (Varsity, Sophomore), Girls Field Hockey (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -2240,6 +2453,18 @@
           ],
           "classOf": 2029,
           "note": "On Greenfield High School's own boys basketball team on Hudl (Greenfield High School Boys Basketball (2025 - Present)); class of 2029 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/greenfield/greenfield-bruins/athletes/angel-gonzalez/?careerid=s31cel8pfi2sc",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (Greenfield (CA); Boys Basketball (Varsity, Sophomore), Boys Football (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -2907,6 +3132,27 @@
       ]
     },
     {
+      "playerId": "p0b4fd777ee",
+      "name": "Hannah Goldberg",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/burlingame/burlingame-high-school1/hannah-goldberg3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Burlingame High School (Burlingame, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p0b629d8de4",
       "name": "Simone Richard",
       "accounts": [
@@ -3490,6 +3736,24 @@
           ],
           "classOf": 2028,
           "note": "On Carmel High School Boys' Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Carmel High School Boys' Varsity Basketball (2025 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p0cb1d9d809",
+      "name": "Gabriel Herrera",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/kipp-san-jose-collegiate-wes/athletes/gabriel-herrera/?careerid=v1rnu9av41bbb",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Claimed MaxPreps career page (KIPP San Jose Collegiate (San Jose, CA); Boys Soccer (JV, ), Boys Basketball (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -4340,6 +4604,42 @@
       ]
     },
     {
+      "playerId": "p0fd3043edd",
+      "name": "Sebastian Ibanez",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/kipp-san-jose-collegiate-wes/athletes/sebastian-ibanez/?careerid=nfsrp2r65dk44",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (KIPP San Jose Collegiate (San Jose, CA); Boys Basketball (Varsity, Sophomore), Boys Volleyball (JV, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p0fe80162fd",
+      "name": "Alejandro Rodriguez",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/watsonville-wildcatz/athletes/alejandro-rodriguez/?careerid=t6pqvdr9fgg66",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Watsonville (CA); Boys Basketball (Varsity, Senior), Boys Football (JV, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p0feba507a9",
       "name": "Braylen King",
       "accounts": [
@@ -4994,6 +5294,27 @@
       ]
     },
     {
+      "playerId": "p124f6779cf",
+      "name": "Kaya Schaefer",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/leigh-high-school/kaya-schaefer",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Leigh High School (San Jose, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p12679aaacb",
       "name": "Melanie Adler",
       "accounts": [
@@ -5452,6 +5773,39 @@
           ],
           "classOf": null,
           "note": "On Gunn High School's own boys basketball team on Hudl (Varsity Boys Basketball, 2026 - Present); the page states no class year. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p139c020460",
+      "name": "Sophia Rodrigues",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/sophia_rodrigues",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page that names Archbishop Mitty High School (San Jose, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/archbishop-mitty-monarchs/athletes/sophia-rodrigues/?careerid=q1dq1v3ckhpj3",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Archbishop Mitty (San Jose, CA); Girls Soccer (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -6073,6 +6427,51 @@
           ],
           "classOf": 2027,
           "note": "On Monte Vista Christian High School's own girls soccer team on Hudl (Monte Vista Christian High School Girls Varsity Soccer (2024 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/riley_rutter3",
+          "sports": [
+            "track-and-field"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Monte Vista Christian Track and Field (Girls) (Watsonville, California); class of 2027 agrees with the roster. A track and field page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/riley_rutter4",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Monte Vista Christian Girls Soccer (Watsonville, California); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/watsonville/monte-vista-christian/riley-rutter2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Monte Vista Christian (Watsonville, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -6430,6 +6829,18 @@
           ],
           "classOf": 2027,
           "note": "On Seaside High School's own girls soccer team on Hudl (Seaside High School Girls Varsity Soccer (2023 - Present); Seaside High School Girls' JV Soccer (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/jazly-arango/?careerid=pqgut0t7c9jue",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Seaside (CA); Girls Soccer (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -6880,6 +7291,24 @@
           ],
           "classOf": 2028,
           "note": "On Carlmont High School's own girls soccer team on Hudl (Girls  Freshman Soccer); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "p195f9fe831",
+      "name": "Samia Ducker",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/samia-ducker/?careerid=6kho6mvebjjh1",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Claimed MaxPreps career page (Stevenson (Pebble Beach, CA); Girls Soccer (Varsity, Freshman), Girls Water Polo (Varsity, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -7529,6 +7958,42 @@
       ]
     },
     {
+      "playerId": "p1bc06f2e07",
+      "name": "Katherine Buckley",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/katherine_buckley",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Pacific Collegiate School (Santa Cruz, CA); class of 2027 (the row has no grade; a high school class this season). A basketball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-basketball-recruiting/california/santa-cruz/pacific-collegiate-charter-school/katherine-buckley4",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Pacific Collegiate Charter School (Santa Cruz, CA); class of 2027 (the row has no grade; a high school class this season). A basketball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p1bda0b7bb8",
       "name": "Evelyn Luong",
       "accounts": [
@@ -7718,6 +8183,27 @@
       ]
     },
     {
+      "playerId": "p1c7d3765ee",
+      "name": "Christian Deloney",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/palo-alto/palo-alto-high-school/christian-deloney1",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page that names Palo Alto High School (Palo Alto, CA); class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p1c822ca0d9",
       "name": "Ellie Dong",
       "accounts": [
@@ -7768,6 +8254,27 @@
           ],
           "classOf": null,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p1c8fe64fb2",
+      "name": "Natalia Lopes",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/natalia_lopes",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page that names Piedmont Hills High School (San Jose, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -8005,6 +8512,54 @@
           ],
           "classOf": null,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p1d3c49a4bc",
+      "name": "Esperanza Sigala",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/esperanza_sigala",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Watsonville High (Watsonville, CA); class of 2027 agrees with the roster. A softball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/softball-recruiting/california/watsonville/watsonville-high-school/esperanza-sigala",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Watsonville High School (Watsonville, CA); class of 2027 agrees with the roster. A softball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/watsonville-wildcatz/athletes/esperanza-sigala/?careerid=e0elvg8t09o00",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Watsonville (CA); Girls Soccer (Varsity, Senior), Girls Volleyball (Varsity, Senior), Girls Softball (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -8465,6 +9020,24 @@
       ]
     },
     {
+      "playerId": "p1ed323020b",
+      "name": "Esteban Vargas",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/kipp-san-jose-collegiate-wes/athletes/esteban-vargas/?careerid=2m2gr9422ii11",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (KIPP San Jose Collegiate (San Jose, CA); Boys Basketball (Varsity, Sophomore), Boys Volleyball (JV, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p1f25e12edd",
       "name": "Soren Grierson",
       "accounts": [
@@ -8566,6 +9139,36 @@
           ],
           "classOf": 2028,
           "note": "On Monte Vista Christian High School's own girls soccer team on Hudl (Monte Vista Christian High School Girls Varsity Soccer (2026 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/charlotte_groves",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page that names Monte Vista Christian Girls Soccer (Watsonville, California); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/watsonville/monte-vista-christian/charlotte-groves",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Monte Vista Christian (Watsonville, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -8587,6 +9190,18 @@
           ],
           "classOf": 2027,
           "note": "On Carlmont High School's own boys basketball team on Hudl (Carlmont High School Boys JV Basketball (2024 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/belmont/carlmont-scots/athletes/izzy-han/?careerid=krp94t1u9nbcc",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Carlmont (Belmont, CA); Boys Basketball (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -9835,6 +10450,39 @@
       ]
     },
     {
+      "playerId": "p2396601e87",
+      "name": "Kiya Mas",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/south-san-francisco/el-camino-high-school6/kiya-mas",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names El Camino High School (South San Francisco) (South San Francisco, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/south-san-francisco/el-camino-colts/athletes/kiya-mas/?careerid=a6qgr0dnc9cbb",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (El Camino (South San Francisco, CA); Girls Soccer (Varsity, Junior), Girls Softball (Varsity, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p23b6a7e4c9",
       "name": "Zion Arbuckle",
       "accounts": [
@@ -10131,6 +10779,27 @@
           ],
           "classOf": 2028,
           "note": "On Berkeley High School's JV field hockey team on Hudl (BHS Girls JV Field Hockey); class of 2028 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p24e6bb24d5",
+      "name": "Talia Pereira",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/talia_pereira",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Piedmont Hills High School (San Jose, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -10521,6 +11190,21 @@
           ],
           "classOf": 2030,
           "note": "On Half Moon Bay High School's own girls soccer team on Hudl (Half Moon Bay High School Girls Varsity/JV Soccer (2026 - Present)); class of 2030 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/violet_amezcua",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page that names Half Moon Bay High school (El Granada, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -10656,6 +11340,27 @@
           ],
           "classOf": 2028,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p266db45263",
+      "name": "Serra Elvanoglu",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/leigh-high-school/serra-elvanoglu",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page that names Leigh High School (San Jose, CA); class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -10812,6 +11517,18 @@
           ],
           "classOf": 2027,
           "note": "On Carmel High School Boys' Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Carmel High School Boys' Varsity Basketball (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/don-desai/?careerid=jeld0sb816e88",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Carmel (CA); Boys Basketball (Varsity, Senior), Boys Football (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -12166,6 +12883,39 @@
       ]
     },
     {
+      "playerId": "p2c1dab1c05",
+      "name": "Mellani Pulido",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/morgan-hill/live-oak-high-school2/mellani-pulido",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Live Oak High School (Morgan Hill, CA); class of 2027 (the row has no grade; a high school class this season). A volleyball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/morgan-hill/live-oak-acorns/athletes/mellani-pulido/?careerid=ojabi3rposlee",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Live Oak (Morgan Hill, CA); Girls Soccer (Varsity, )); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p2c670c3dba",
       "name": "Mali Mehtlan",
       "accounts": [
@@ -12375,6 +13125,27 @@
           ],
           "classOf": 2028,
           "note": "On San Francisco University High School's varsity field hockey team on Hudl (UHS Girls Varsity Field Hockey); class of 2028 agrees with the roster. The profile also lists lacrosse. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p2da7148b55",
+      "name": "Nadine Asslam",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/burlingame/burlingame-high-school1/nadine-asslam",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Burlingame High School (Burlingame, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -12726,6 +13497,48 @@
           ],
           "classOf": 2027,
           "note": "On Aragon High School Girls' Varsity Soccer (2025 - Present)'s own girls soccer team on Hudl (Aragon High School Girls' Varsity Soccer (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/tessa_matthews",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Aragon High School (San Mateo, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-mateo/aragon-high-school1/tessa-matthews1",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Aragon High School (San Mateo, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/tessa-matthews/?careerid=3oemo0d2eubue",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Aragon (San Mateo, CA); Girls Soccer (Varsity, Senior), Girls Flag Football (Varsity, Senior), Girls Volleyball (Freshman, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -13954,6 +14767,24 @@
       ]
     },
     {
+      "playerId": "p341cc12be1",
+      "name": "Stephanie Velasco",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/latino-college-preparatory-academy-eagle-warriors/athletes/stephanie-velasco/?careerid=4dhum22265ntd",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Latino College Preparatory Academy (San Jose, CA); Girls Soccer (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p3447401580",
       "name": "Sharon Kong",
       "accounts": [
@@ -14245,6 +15076,24 @@
       ]
     },
     {
+      "playerId": "p352ef1fb34",
+      "name": "Deandra Moreno",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/latino-college-preparatory-academy-eagle-warriors/athletes/deandra-moreno/?careerid=2o79jbdf2lcsc",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Latino College Preparatory Academy (San Jose, CA); Girls Soccer (Varsity, Junior), Girls Volleyball (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p353001f859",
       "name": "Amelia Jackson",
       "accounts": [
@@ -14262,6 +15111,42 @@
           ],
           "classOf": 2030,
           "note": "On Stevenson School's own girls soccer team on Hudl (Stevenson School Girls Varsity Soccer (2026 - Present)); class of 2030 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p3533f6ec35",
+      "name": "Payden Cossey",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/payden_cossey",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page that names Leigh (Los Gatos, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/leigh-high-school/payden-cossey",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Leigh High School (San Jose, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -14460,6 +15345,24 @@
           ],
           "classOf": 2028,
           "note": "On San Francisco University High School's varsity field hockey team on Hudl (UHS Girls Varsity Field Hockey); class of 2028 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p3610ca0df6",
+      "name": "Averi Mendonsa",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/hollister/hollister-haybalers/athletes/averi-mendonsa/?careerid=b8vmm6b7063dd",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Hollister (CA); Girls Soccer (Varsity, Junior), Girls Field Hockey (JV, Junior), Girls Water Polo (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -14748,6 +15651,21 @@
           ],
           "classOf": 2027,
           "note": "On Crystal Springs Uplands School Girls' Varsity Soccer (2025 - Present)'s own girls soccer team on Hudl (Crystal Springs Uplands School Girls' Varsity Soccer (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/burlingame/crystal-springs-uplands-high-school/scout-reese1",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Crystal Springs Uplands High School (Burlingame, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -15223,6 +16141,24 @@
       ]
     },
     {
+      "playerId": "p39a59b7fe0",
+      "name": "Tanner Ota",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/athletes/tanner-ota/?careerid=rtpjc7gekjisc",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Oakwood (Morgan Hill, CA); Boys Basketball (Varsity, Junior), Boys Volleyball (Varsity, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p39a5fe561c",
       "name": "Sierra Duncan",
       "accounts": [
@@ -15627,6 +16563,45 @@
           ],
           "classOf": 2029,
           "note": "NCSA field hockey profile headed \"HARPER MORRIS '29 RECRUITING PROFILE\", Newport Harbor High School, Newport Beach, CA, midfielder/defender, age 15; listed on NCSA's Newport Harbor field hockey athlete list (the slug is misspelled haper-morris). CAUTION: Hudl's 2025 Newport Harbor field hockey roster lists a private Harper Morris entry with class of 2028; the two sources disagree by a year and the NCSA page gives her age as 15 on 2026-11-26, which fits 2029, not 2028."
+        }
+      ]
+    },
+    {
+      "playerId": "p3b08dcf8a4",
+      "name": "Steffanie Mae Osbual",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/piedmont-hills-high-school/steffanie-mae-osbual",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page that names Piedmont Hills High School (San Jose, CA); class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p3b19a629cc",
+      "name": "Claire Lovejoy",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/hollister/hollister-haybalers/athletes/claire-lovejoy/?careerid=raoqvbqcj2u44",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (Hollister (CA); Girls Soccer (Varsity, Sophomore), Girls Volleyball (JV, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -16471,6 +17446,39 @@
       ]
     },
     {
+      "playerId": "p3db705aea2",
+      "name": "Melissa Sariles",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-track-recruiting/california/monterey/monterey-high-school4/melissa-sariles",
+          "sports": [
+            "track-and-field"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Monterey High School (Monterey, CA); class of 2028 agrees with the roster. A track and field page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/melissa-sariles/?careerid=ng492maqfjcsc",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Monterey (CA); Girls Soccer (Varsity, Junior), Girls Flag Football (Varsity, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p3db930dcfd",
       "name": "Jan Wilkiewicz",
       "accounts": [
@@ -16530,6 +17538,33 @@
           ],
           "classOf": 2028,
           "note": "On Carlmont High School's own boys basketball team on Hudl (Carlmont High School Boys Freshman Basketball (2024 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/belmont/carlmont-high-school1/paxton-mcminn",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Carlmont High School (Belmont, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/belmont/carlmont-scots/athletes/paxton-mcminn/?careerid=dvo0iptmbjobb",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Carlmont (Belmont, CA); Boys Basketball (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -16551,6 +17586,21 @@
           ],
           "classOf": 2030,
           "note": "On Palo Alto High School's own boys basketball team on Hudl (Palo Alto High School Boys JV Basketball Vikings (2026 - Present)); class of 2030 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/palo-alto/palo-alto-high-school/fenris-casey",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page that names Palo Alto High School (Palo Alto, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -17304,6 +18354,18 @@
           ],
           "classOf": 2027,
           "note": "On Carmel High School Boys' Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Carmel High School Boys' Varsity Basketball (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/carter-lloyd/?careerid=ua7ghifnsfk55",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Carmel (CA); Boys Basketball (Varsity, Senior), Boys Baseball (Varsity, Junior), Boys Football (JV, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -17832,6 +18894,27 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p4216c1e8d4",
+      "name": "Jeremiah Tan",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/jeremiah_tan",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page that names no high school; hometown Daly City, CA, 94015, in the school's own area, club Academy Boys 15-1 West, Academy Volleyball Club (Boys); class of 2030 agrees with the roster. A volleyball page: the person's own profile, shown on the boys basketball row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -20215,6 +21298,24 @@
       ]
     },
     {
+      "playerId": "p492f9e7e0a",
+      "name": "Natalie Lopez",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/sunnyvale/fremont-firebirds/athletes/natalie-lopez/?careerid=2ml2vp1qbr5j3",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Fremont (Sunnyvale, CA); Girls Soccer (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p494c061b86",
       "name": "Reagan Roach",
       "accounts": [
@@ -20690,6 +21791,18 @@
           ],
           "classOf": 2027,
           "note": "On Terra Nova High School Mens Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Terra Nova High School Mens Varsity Basketball (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/isaiah-birch-corona/?careerid=ifn3df3bmv711",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Terra Nova (Pacifica, CA); Boys Basketball (Varsity, Senior), Boys Football (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -21393,6 +22506,24 @@
       ]
     },
     {
+      "playerId": "p4e94746aab",
+      "name": "Brennecke Daley",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/brennecke-daley/?careerid=nagsisb4klr99",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Stevenson (Pebble Beach, CA); Girls Soccer (Varsity, Junior), Girls Volleyball (Varsity, Senior), Girls Lacrosse (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p4eb6edc9ff",
       "name": "Avigale Hill",
       "accounts": [
@@ -21702,6 +22833,24 @@
       ]
     },
     {
+      "playerId": "p4f8cf1c9e4",
+      "name": "Alejandro Escobar",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/watsonville-wildcatz/athletes/alejandro-escobar/?careerid=4k71vr0lru9qa",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Watsonville (CA); Boys Basketball (Varsity, Senior), Boys Football (Varsity, Senior), Boys Baseball (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p4fafa7acb4",
       "name": "Daniela Treto",
       "accounts": [
@@ -21719,6 +22868,27 @@
           ],
           "classOf": 2028,
           "note": "Hudl page names Valley Center High School - Womens Varsity FieldHockey, Class of 2028, Valley Center, CA; class year agrees with the roster."
+        }
+      ]
+    },
+    {
+      "playerId": "p4fccf32a62",
+      "name": "Alinah Gomez",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/piedmont-hills-high-school/alinah-gomez",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page that names Piedmont Hills High School (San Jose, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -21897,6 +23067,24 @@
       ]
     },
     {
+      "playerId": "p504fa7e75c",
+      "name": "Dailin Ojeda",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/del-mar-dons/athletes/dailin-ojeda/?careerid=rh52b6ug4inp9",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Del Mar (San Jose, CA); Girls Soccer (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p5062421af1",
       "name": "Scarlett Costa",
       "accounts": [
@@ -21914,6 +23102,69 @@
           ],
           "classOf": null,
           "note": "On San Lorenzo Valley High School Womens Varsity Soccer (2026 - Present)'s own girls soccer team on Hudl (San Lorenzo Valley High School Womens Varsity Soccer (2026 - Present)); the page shows no class year. Name on the page: roster row 'Scarlett Costa', page 'Scarlet Costa' (shared first 3 letters). Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://iwlca.sportsrecruits.com/athlete/scarlett_costa2",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page that names San Lorenzo Valley High: Felton, CA; class of 2030 agrees with the roster. A lacrosse page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/felton/san-lorenzo-valley-high-school1/scarlett-costa",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page that names San Lorenzo Valley High School (Felton, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p5075c26103",
+      "name": "Dane Loosbrock",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/santa-cruz/harbor-high-school1/dane-loosbrock",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Harbor High School (Santa Cruz, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/santa-cruz/harbor-pirates/athletes/dane-loosbrock/?careerid=vsaf08i2r7899",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Harbor (Santa Cruz, CA); Boys Basketball (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -22719,6 +23970,24 @@
       ]
     },
     {
+      "playerId": "p5351768658",
+      "name": "Stella Tilston",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/santa-teresa-saints/athletes/stella-tilston/?careerid=l55l9f6sbrsdd",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Santa Teresa (San Jose, CA); Girls Soccer (Varsity, Senior), Girls Flag Football (Varsity, Junior), Girls Softball (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p535a37d847",
       "name": "Paige McKenery",
       "accounts": [
@@ -22835,6 +24104,18 @@
           ],
           "classOf": 2028,
           "note": "On Crystal Springs Uplands School Boys' Varsity Basketball (2026 - Present); Crystal Springs Uplands School's own boys basketball team on Hudl (Crystal Springs Uplands School Boys' Varsity Basketball (2026 - Present); Crystal Springs Uplands School Boys JV Basketball (2024 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/hillsborough/crystal-springs-uplands-gryphons/athletes/garo-jabagchourian/?careerid=6cbnb7si7vlm6",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Crystal Springs Uplands (Hillsborough, CA); Boys Basketball (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -23102,6 +24383,27 @@
           ],
           "classOf": 2027,
           "note": "On Crystal Springs Uplands School Boys' Varsity Basketball (2026 - Present); Crystal Springs Uplands School's own boys basketball team on Hudl (Crystal Springs Uplands School Boys' Varsity Basketball (2026 - Present); Crystal Springs Uplands School Boys JV Basketball (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p54eef7a0a7",
+      "name": "Eloise Allen",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/santa-cruz/pacific-collegiate-charter-school/eloise-allen1",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Pacific Collegiate Charter School (Santa Cruz, CA); class of 2027 (the row has no grade; a high school class this season). Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -23492,6 +24794,21 @@
           ],
           "classOf": 2029,
           "note": "On Burlingame High School Boys' JV Basketball (2026 - Present); Burlingame High School's own boys basketball team on Hudl (Burlingame High School Boys' JV Basketball (2026 - Present); Burlingame High School Boys Freshmen (2025)); class of 2029 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/football-recruiting/california/burlingame/burlingame-high-school1/roan-duncan1",
+          "sports": [
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page that names Burlingame High School (Burlingame, CA); class of 2029 agrees with the roster. A football page: the person's own profile, shown on the boys basketball row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -23835,6 +25152,27 @@
       ]
     },
     {
+      "playerId": "p5753f5f2db",
+      "name": "Samuel Darton",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/watsonville/monte-vista-christian-school/samuel-darton",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page that names Monte Vista Christian School (Watsonville, CA); class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p57574a49d2",
       "name": "Kayden Paradiso",
       "accounts": [
@@ -24069,6 +25407,24 @@
       ]
     },
     {
+      "playerId": "p588a1d38aa",
+      "name": "Bella Garcia",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/bella-garcia/?careerid=7vja7k8akfvbb",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Monterey (CA); Girls Soccer (Varsity, Junior), Girls Flag Football (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p5899d01b0a",
       "name": "Zea Rao",
       "accounts": [
@@ -24128,6 +25484,21 @@
           ],
           "classOf": 2027,
           "note": "On Monte Vista Christian High School's own girls soccer team on Hudl (Monte Vista Christian High School Girls Varsity Soccer (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/janae_telles",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names monte vista Christian school (watsonville, CA); Monte Vista Christian Girls Soccer (Watsonville, California); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -26183,6 +27554,18 @@
           ],
           "classOf": 2028,
           "note": "On Carmel High School Boys' Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Carmel High School Boys' Varsity Basketball (2025 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/tanner-henderson/?careerid=63ssm1utb3jcc",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Carmel (CA); Boys Basketball (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -26679,6 +28062,24 @@
       ]
     },
     {
+      "playerId": "p6207345b42",
+      "name": "Oscar Ibarra",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/oscar-ibarra/?careerid=6tl5obra819p9",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (KIPP Navigate College Prep (San Jose, CA); Boys Basketball (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p621634133e",
       "name": "Lilandra Witt",
       "accounts": [
@@ -27002,6 +28403,27 @@
           ],
           "classOf": 2028,
           "note": "On Kathleen MacDonald High School's own boys basketball team on Hudl (Mens Varsity Basketball, 2025 - Present); class of 2028 agrees with the roster. The page's name is \"Eesh Kapoor\", the roster's \"Eeshaansh Kapoor\": kept because school and class year both agree. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p63016f1ed2",
+      "name": "Oliver Sun",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-volleyball-recruiting/california/hillsborough/the-nueva-upper-school/oliver-sun4",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page that names The Nueva Upper School (Hillsborough, CA); class of 2029 agrees with the roster. A volleyball page: the person's own profile, shown on the boys basketball row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -27464,6 +28886,36 @@
           ],
           "classOf": 2028,
           "note": "On Menlo-Atherton High School's own girls soccer team on Hudl (Menlo-Atherton High School Girls JV Soccer (2024 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/atherton/menloatherton-high-school/harper-krefetz",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Menlo-Atherton High School (Atherton, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-track-recruiting/california/atherton/menlo-atherton-high-school/harper-krefetz1",
+          "sports": [
+            "track-and-field"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Menlo-Atherton High School (Atherton, CA); class of 2028 agrees with the roster. A track and field page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -27581,6 +29033,27 @@
           ],
           "classOf": 2028,
           "note": "MAX Field Hockey athlete page: class of 2028, midfield and forward, hometown Burlingame, CA; high school St. Ignatius College Prep (CA), club San Francisco. It names the school (St. Ignatius College Prep (CA)), and the class year agrees with the roster. Found by the 2026-11-16 MAX Field Hockey sweep (its California high school, club and player-directory pages) and re-read the same day."
+        }
+      ]
+    },
+    {
+      "playerId": "p651e42e352",
+      "name": "Storey Smith",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/carmel/carmel-high-school/storey-smith1",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Carmel High School (Carmel, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -27731,6 +29204,27 @@
           ],
           "classOf": 2027,
           "note": "On Gilroy High School's varsity field hockey team on Hudl (GHS Varsity Field Hockey); class of 2027 agrees with the roster. The profile also lists Christopher High School's varsity field hockey team (2023). Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p658570cb9a",
+      "name": "Ava Humphreys",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/hollister/hollister-high-school/ava-humphreys3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page that names Hollister High School (Hollister, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -28092,6 +29586,24 @@
       ]
     },
     {
+      "playerId": "p6699540df7",
+      "name": "Tristan Nguyen",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/kipp-san-jose-collegiate-wes/athletes/tristan-nguyen/?careerid=uakiaam3ktqaa",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (KIPP San Jose Collegiate (San Jose, CA); Boys Volleyball (Varsity, Senior), Boys Basketball (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p66de4f00dc",
       "name": "Lucy Chan",
       "accounts": [
@@ -28244,6 +29756,36 @@
           ],
           "classOf": 2028,
           "note": "On Stevenson School's own girls soccer team on Hudl (Stevenson School Girls Varsity Soccer (2025 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://iwlca.sportsrecruits.com/athlete/sam_rianhard",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page that names Stevenson School (Monterey, CA); class of 2028 agrees with the roster. A lacrosse page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-lacrosse-recruiting/california/pebble-beach/robert-louis-stevenson-school/sam-rianhard",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Robert Louis Stevenson School (Pebble Beach, CA); class of 2028 agrees with the roster. A lacrosse page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -28995,6 +30537,42 @@
       ]
     },
     {
+      "playerId": "p69ec15d8a8",
+      "name": "Mia Garcia",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/south-san-francisco/el-camino-colts/athletes/mia-garcia/?careerid=p5j4hnbe8ei33",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Claimed MaxPreps career page (El Camino (South San Francisco, CA); Girls Soccer (Varsity, Freshman), Girls Flag Football (Varsity, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p6a1661fba9",
+      "name": "Pavle Rajkovic",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/athletes/pavle-rajkovic/?careerid=36ugoh2aq84n7",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Oakwood (Morgan Hill, CA); Boys Basketball (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p6a40f0eb0d",
       "name": "Ellie Lee",
       "accounts": [
@@ -29080,6 +30658,21 @@
           ],
           "classOf": 2027,
           "note": "On San Lorenzo Valley High School Womens Varsity Soccer (2024 - Present)'s own girls soccer team on Hudl (San Lorenzo Valley High School Womens Varsity Soccer (2024 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/felton/san-lorenzo-valley-high-school1/danielle-stiles1",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names San Lorenzo Valley High School (Felton, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -30215,6 +31808,24 @@
       ]
     },
     {
+      "playerId": "p6e1b42a853",
+      "name": "Ava Hoehne",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/athletes/ava-hoehne/?careerid=pem9rqihl6al5",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Leigh (San Jose, CA); Girls Soccer (Varsity, Junior), Girls Flag Football (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p6e1cc1b607",
       "name": "Lexi Quin",
       "accounts": [
@@ -30337,6 +31948,21 @@
           ],
           "classOf": 2027,
           "note": "On Stevenson School's own girls soccer team on Hudl (Stevenson School Girls Varsity Soccer (2024 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://iwlca.sportsrecruits.com/athlete/tatum_letowt",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Stevenson (Pebble Beach, CA); class of 2027 agrees with the roster. A lacrosse page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -30487,6 +32113,18 @@
           ],
           "classOf": 2028,
           "note": "On Carmel High School Boys' Varsity Basketball (2024 - Present)'s own boys basketball team on Hudl (Carmel High School Boys' Varsity Basketball (2024 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/jackson-kott/?careerid=c57mr2qi3v6n7",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Carmel (CA); Boys Basketball (Varsity, Junior), Boys Football (JV, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -31381,6 +33019,21 @@
           ],
           "classOf": 2027,
           "note": "The page (soccer, class of 2027, Santa Cruz, CA) names Pacific Collegiate School and lists De Anza Force SC-Girls' 09G ECNL team; a second page of hers, kaia_gurdak, says the same with no integrated team, so this one is linked. Found by the 2026-11-25 SportsRecruits address probe of the rows with no grade; read through the page's own profile call in a browser, twice, agreeing."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/santa-cruz/pacific-collegiate-charter/kaia-gurdak",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Pacific Collegiate Charter (Santa Cruz, CA); class of 2027 (the row has no grade; a high school class this season). Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -31793,6 +33446,42 @@
       ]
     },
     {
+      "playerId": "p7443d34704",
+      "name": "Allison Mah",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/allison_mah2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page that names no high school; hometown Burlingame, CA, in the school's own area; class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/allison_mah4",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page that names Burlingame High School (Burlingame, CA); class of 2030 agrees with the roster. A softball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p744aebe72d",
       "name": "Samantha Lyons",
       "accounts": [
@@ -32125,6 +33814,66 @@
           ],
           "classOf": 2027,
           "note": "On Burlingame High School Girls' JV Soccer (2023 - Present)'s own girls soccer team on Hudl (Burlingame High School Girls' JV Soccer (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/kiley_lyons3",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Burlingame High School (Burlingame, CA); class of 2027 agrees with the roster. A softball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/softball-recruiting/california/burlingame/burlingame-high-school1/kiley-lyons2",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Burlingame High School (Burlingame, CA); class of 2027 agrees with the roster. A softball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/kiley-lyons/?careerid=bcr20bgsf2iqa",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Burlingame (CA); Girls Soccer (Varsity, Senior), Girls Softball (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p75a4c68e30",
+      "name": "Josiah Ratuita",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/kipp-san-jose-collegiate-wes/athletes/josiah-ratuita/?careerid=h20t9oq69a7dd",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (KIPP San Jose Collegiate (San Jose, CA); Boys Basketball (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -32287,6 +34036,27 @@
           ],
           "classOf": 2029,
           "note": "On Santa Clara High School's own girls soccer team on Hudl (Soccer - Girls JV); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "p766ed76478",
+      "name": "Anna Rose Samarani",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/watsonville/saint-francis-central-coast-catholic-high-school/anna-rose-samarani",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page that names Saint Francis Central Coast Catholic High School (Watsonville, CA); class of 2030 (the row has no grade; a high school class this season). Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -33032,6 +34802,24 @@
       ]
     },
     {
+      "playerId": "p79758de434",
+      "name": "Annalisa Redler-Medina",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/annalisa-redler-medina/?careerid=2q92jl24q2tff",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (Monterey (CA); Girls Soccer (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p79a231b6a2",
       "name": "Kevin Cross",
       "accounts": [
@@ -33070,6 +34858,18 @@
           ],
           "classOf": 2027,
           "note": "On Half Moon Bay High School's own boys basketball team on Hudl (Half Moon Bay High School Boys Varsity Basketball (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/preston-wyatt/?careerid=nkpvtt72hq2j3",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Half Moon Bay (CA); Boys Basketball (Varsity, Senior), Boys Football (Varsity, )); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -33130,6 +34930,39 @@
           ],
           "classOf": 2027,
           "note": "On Carmel High School Boys' Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Carmel High School Boys' Varsity Basketball (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/kanan-seeklander/?careerid=822ud946e4a88",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Carmel (CA); Boys Basketball (Varsity, Senior), Boys Lacrosse (Varsity, Freshman), Boys Football (JV, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p79e3059dff",
+      "name": "Rocco Brozicevic",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/willow-glen-high-school/rocco-brozicevic1",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page that names Willow Glen High School (San Jose, CA); class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -33151,6 +34984,18 @@
           ],
           "classOf": 2028,
           "note": "On Terra Nova High School Mens Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Terra Nova High School Mens Varsity Basketball (2025 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/robbie-johnson/?careerid=iod03487tjgcc",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Terra Nova (Pacifica, CA); Boys Basketball (Varsity, Junior), Boys Football (Varsity, Junior), Boys Baseball (JV, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -33421,6 +35266,18 @@
           ],
           "classOf": 2028,
           "note": "On Terra Nova High School Mens Varsity Basketball (2026 - Present)'s own boys basketball team on Hudl (Terra Nova High School Mens Varsity Basketball (2026 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/royce-brown/?careerid=a2h3nd6r4vm55",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Terra Nova (Pacifica, CA); Boys Basketball (Varsity, Junior), Boys Football (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -33550,6 +35407,21 @@
           ],
           "classOf": 2027,
           "note": "On Burlingame High School Girls' JV Soccer (2023 - Present)'s own girls soccer team on Hudl (Burlingame High School Girls' JV Soccer (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/natalie_chen6",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Burlingame High School (Burlingame, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -33664,6 +35536,18 @@
           ],
           "classOf": 2027,
           "note": "On Palo Alto High School Boy's Varsity Basketball (2024 - Present); Palo Alto High School Boy's Freshmen Basketball (2023 - Present); Palo Alto High School's own boys basketball team on Hudl (Palo Alto High School Boy's Varsity Basketball (2024 - Present); Palo Alto High School Boy's Freshmen Basketball (2023 - Present); Palo Alto High School Boys JV Basketball Vikings (2024)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/palo-alto/palo-alto-vikings/athletes/daniel-segev/?careerid=tdjh4aesm1lff",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Palo Alto (CA); Boys Basketball (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -33706,6 +35590,27 @@
           ],
           "classOf": 2029,
           "note": "On Leland High School's own boys basketball team on Hudl (Boys JV Basketball, 2026 - Present); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p7c8c520177",
+      "name": "Kendall Lichtenstein",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/burlingame/crystal-springs-uplands-high-school/kendall-lichtenstein",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Crystal Springs Uplands High School (Burlingame, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -35528,6 +37433,57 @@
       ]
     },
     {
+      "playerId": "p84105ca843",
+      "name": "Alexis Mah",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/alexis_mah",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page that names no high school; hometown Burlingame, CA, in the school's own area, club (G10) Burlingame SC ECNL RL G10, Burlingame SC Girls; class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/alexis_mah2",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page that names Burlingame High School (Burlingame, CA); class of 2029 agrees with the roster. A softball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/softball-recruiting/california/burlingame/burlingame-high-school1/alexis-mah",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page that names Burlingame High School (Burlingame, CA); class of 2029 agrees with the roster. A softball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p8425ed183f",
       "name": "Areha Shah",
       "accounts": [
@@ -36281,6 +38237,27 @@
       ]
     },
     {
+      "playerId": "p86d28e718e",
+      "name": "Siena Shillinger",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/carmel/carmel-high-school/siena-shillinger",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Carmel High School (Carmel, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p871038b880",
       "name": "Ksenia Strik",
       "accounts": [
@@ -36466,6 +38443,27 @@
           ],
           "classOf": 2028,
           "note": "On Bellarmine College Prep's own boys basketball team on Hudl (Boys' Varsity Basketball, 2026 - Present); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p8758218220",
+      "name": "Bryce Smith-Keeney",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/bryce_smith_keeney",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Oakwood School (Morgan Hill, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -37268,6 +39266,18 @@
           ],
           "classOf": null,
           "note": "On Terra Nova High School Mens Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Terra Nova High School Mens Varsity Basketball (2025 - Present)); the page shows no class year. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/isaiah-velez-stargen/?careerid=km94f3o1csum6",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Terra Nova (Pacifica, CA); Boys Basketball (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -37451,6 +39461,42 @@
           ],
           "classOf": 2029,
           "note": "On Mountain View High School's own volleyball team on Hudl (Mountain View High School - Girls Varsity Volleyball); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p8bcfc41d07",
+      "name": "Malik Wooden",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/santa-cruz/harbor-high-school1/malik-wooden",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Harbor High School (Santa Cruz, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/football-recruiting/california/santa-cruz/harbor-high-school1/malik-wooden1",
+          "sports": [
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Harbor High School (Santa Cruz, CA); class of 2027 agrees with the roster. A football page: the person's own profile, shown on the boys basketball row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -38168,6 +40214,21 @@
           ],
           "classOf": 2027,
           "note": "On Crystal Springs Uplands School Boys' Varsity Basketball (2026 - Present); Crystal Springs Uplands School's own boys basketball team on Hudl (Crystal Springs Uplands School Boys' Varsity Basketball (2026 - Present); Crystal Springs Uplands School Boys JV Basketball (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-volleyball-recruiting/california/burlingame/crystal-springs-uplands-high-school/tedy-wu",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Crystal Springs Uplands High School (Burlingame, CA); class of 2027 agrees with the roster. A volleyball page: the person's own profile, shown on the boys basketball row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -38384,6 +40445,18 @@
           ],
           "classOf": 2028,
           "note": "On Carmel High School Boys' Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Carmel High School Boys' Varsity Basketball (2025 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/david-spencer/?careerid=oi1g1lvi99r99",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Carmel (CA); Boys Basketball (Varsity, Junior), Boys Baseball (Freshman, ), Boys Football (JV, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -38684,6 +40757,18 @@
           ],
           "classOf": 2027,
           "note": "On Oakwood High School's own boys basketball team on Hudl (Oakwood High School Girls Varsity Basketball (2024 - 2025)); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (grade 11, last season's: the row carries a grade conflict marked rosterBehind). Hudl files Oakwood's only basketball team under the name 'Girls Varsity Basketball', but as a boys team, and its rosters hold the boys. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/athletes/david-campbell/?careerid=e0ppkoo13ku77",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Oakwood (Morgan Hill, CA); Boys Basketball (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -38702,6 +40787,27 @@
           ],
           "classOf": 2029,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p90989339e9",
+      "name": "Sofia Ward",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/sofia_ward",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Santa Teresa High School (San Jose, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -39653,6 +41759,21 @@
           ],
           "classOf": 2029,
           "note": "On Crystal Springs Uplands School Girls' Varsity Soccer (2025 - Present)'s own girls soccer team on Hudl (Crystal Springs Uplands School Girls' Varsity Soccer (2025 - Present)); class of 2029 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://iwlca.sportsrecruits.com/athlete/beatrice_reback",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page that names Crystal Springs Uplands School (Hillsborough, CA); class of 2029 agrees with the roster. A lacrosse page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -39846,6 +41967,24 @@
       ]
     },
     {
+      "playerId": "p94608d3468",
+      "name": "Rylan Wong",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/pacifica/oceana-sharks/athletes/rylan-wong/?careerid=nfg6jeplp7eee",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (Oceana (Pacifica, CA); Boys Basketball (JV, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p94930110bd",
       "name": "Moriuh Haynes",
       "accounts": [
@@ -40031,6 +42170,39 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p94d720f535",
+      "name": "Malia Hernandez",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/malia_hernandez6",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page that names El Camino High School (South San Francisco, CA); class of 2030 agrees with the roster. A softball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/south-san-francisco/el-camino-colts/athletes/malia-hernandez/?careerid=iss58tj2kverb",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Claimed MaxPreps career page (El Camino (South San Francisco, CA); Girls Soccer (Varsity, Freshman), Girls Flag Football (Varsity, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -40376,6 +42548,21 @@
           ],
           "classOf": 2027,
           "note": "On Monte Vista Christian High School's own girls soccer team on Hudl (Monte Vista Christian High School Girls Varsity Soccer (2024 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/coral_velasquez",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Monte Vista Christian Girls Soccer (Watsonville, California); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -41154,6 +43341,24 @@
       ]
     },
     {
+      "playerId": "p99dc953603",
+      "name": "Valerie Sanchez",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/latino-college-preparatory-academy-eagle-warriors/athletes/valerie-sanchez/?careerid=062gtkso2cp11",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Latino College Preparatory Academy (San Jose, CA); Girls Soccer (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p9a09473db0",
       "name": "Vivaan Garg",
       "accounts": [
@@ -41291,6 +43496,21 @@
           ],
           "classOf": 2030,
           "note": "On Monte Vista Christian High School's own girls soccer team on Hudl (Monte Vista Christian High School Girls Varsity Soccer (2026 - Present)); class of 2030 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/watsonville/monte-vista-christian-school/bria-wasche",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page that names Monte Vista Christian School (Watsonville, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -41441,6 +43661,21 @@
           ],
           "classOf": 2027,
           "note": "On Crystal Springs Uplands School Girls' Varsity Soccer (2025 - Present)'s own girls soccer team on Hudl (Crystal Springs Uplands School Girls' Varsity Soccer (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/ariya_prasad",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Crystal Springs Uplands School; class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -41780,6 +44015,27 @@
       ]
     },
     {
+      "playerId": "p9c5d91d227",
+      "name": "Jazlyn Saucedo",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/hollister/hollister-high-school/jazlyn-saucedo",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page that names Hollister High School (Hollister, CA); class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p9c8de78073",
       "name": "Clarissa Valdez",
       "accounts": [
@@ -41890,6 +44146,27 @@
           ],
           "classOf": 2029,
           "note": "On Silver Creek High School's own volleyball team on Hudl (Silver Creek High School - Girls Volleyball); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p9d2317bf73",
+      "name": "Veronica Chai",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/atherton/menlo-school/veronica-chai",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page that names Menlo School (Atherton, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -42043,6 +44320,24 @@
           ],
           "classOf": 2028,
           "note": "On Saint Francis' varsity field hockey team on Hudl (SFHS Girls Varsity Field Hockey, Mountain View); class of 2028 agrees with the roster. The class year is in the Hudl name, Aadya Kumar (Class of '28); the page's class-year field is empty. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p9d3c5d06af",
+      "name": "Hudson Bare",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/santa-cruz/harbor-pirates/athletes/hudson-bare/?careerid=b71doffbkq2n7",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Harbor (Santa Cruz, CA); Boys Basketball (Varsity, Junior), Boys Football (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -43424,6 +45719,27 @@
       ]
     },
     {
+      "playerId": "pa1bbe4d261",
+      "name": "Makayla Vital",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/makayla_vital",
+          "sports": [
+            "softball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "SportsRecruits page that names no high school; hometown SAN JOSE, CA, 95117-1606, in the school's own area; class of 2030 agrees with the roster. A softball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pa1bf6c3324",
       "name": "Josie Stout",
       "accounts": [
@@ -43504,6 +45820,24 @@
           ],
           "classOf": 2030,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pa1d301161c",
+      "name": "Isabella Gutierrez",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/santa-teresa-saints/athletes/isabella-gutierrez/?careerid=psmip0sv7k611",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Santa Teresa (San Jose, CA); Girls Soccer (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -43879,6 +46213,24 @@
           ],
           "classOf": 2029,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pa2e38cade6",
+      "name": "Johanna Hernandez",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/johanna-hernandez/?careerid=smni2kav4opk4",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Claimed MaxPreps career page (Monterey (CA); Girls Soccer (Varsity, Freshman), Girls Flag Football (JV, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -44786,6 +47138,24 @@
       ]
     },
     {
+      "playerId": "pa6b6cc2098",
+      "name": "Isaiah Hernandez",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/isaiah-hernandez/?careerid=2s9hqnt10tdj3",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (KIPP Navigate College Prep (San Jose, CA); Boys Basketball (Varsity, Senior), Boys Volleyball (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pa6bdd49c26",
       "name": "Tracy He",
       "accounts": [
@@ -45152,6 +47522,27 @@
       ]
     },
     {
+      "playerId": "pa83d586104",
+      "name": "Vaughn West",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/pacifica/terra-nova-high-school/vaughn-west1",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page that names Terra Nova High School (Pacifica, CA); class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pa84423926e",
       "name": "Catherine Hubbard",
       "accounts": [
@@ -45337,6 +47728,21 @@
           ],
           "classOf": null,
           "note": "On Crystal Springs Uplands School Girls' Varsity Soccer (2026 - Present)'s own girls soccer team on Hudl (Crystal Springs Uplands School Girls' Varsity Soccer (2026 - Present)); the page shows no class year. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/hillsborough/crystal-springs-uplands-school/maya-vizzi",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page that names Crystal Springs Uplands School (Hillsborough, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -45470,6 +47876,24 @@
       ]
     },
     {
+      "playerId": "pa9a49f0a5b",
+      "name": "Jackeline Cano",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/watsonville-wildcatz/athletes/jackeline-cano/?careerid=4hhibt2us4pbb",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Watsonville (CA); Girls Soccer (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pa9a4bde308",
       "name": "Abigail Futsum",
       "accounts": [
@@ -45487,6 +47911,21 @@
           ],
           "classOf": 2027,
           "note": "On Fremont High School Varsity's own girls soccer team on Hudl (Fremont High School Varsity Girls Soccer (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/sunnyvale/fremont-high-school-sunnyvale/abigail-futsum1",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Fremont High School (Sunnyvale) (Sunnyvale, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -45565,6 +48004,24 @@
           ],
           "classOf": 2028,
           "note": "Hudl page: Bonita High School - Womens Varsity FieldHockey (team 603971, 2025), class of 2028, La Verne, CA. Roster row has no grade, so a 2027-2030 class year is accepted. Page name is the nickname Gigi; the page names the school. Jersey #2."
+        }
+      ]
+    },
+    {
+      "playerId": "pa9dd1aa7df",
+      "name": "Evelyn Solorio",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/cindy-avitia-jaguars/athletes/evelyn-solorio/?careerid=sq830528jttj3",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (Cindy Avitia (San Jose, CA); Girls Soccer (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -45703,6 +48160,24 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "paa6696ef0d",
+      "name": "Jazlyn Romero",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/atherton/menlo-school-knights/athletes/jazlyn-romero/?careerid=937d76eu97455",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Menlo School (Atherton, CA); Girls Soccer (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -46336,6 +48811,18 @@
           ],
           "classOf": 2029,
           "note": "On Christopher High School's own boys basketball team on Hudl (Christopher High School Boys Varsity Basketball (2026 - Present)); class of 2029 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/athletes/naol-benti/?careerid=gu1t09fhaehj3",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (Christopher (Gilroy, CA); Boys Basketball (Varsity, Sophomore), Boys Football (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -46598,6 +49085,27 @@
       ]
     },
     {
+      "playerId": "padd83d5e30",
+      "name": "Lianni Preciado",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-track-recruiting/california/hollister/san-benito-high-school1/lianni-preciado",
+          "sports": [
+            "track-and-field"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names San Benito High School (Hollister, CA); class of 2027 agrees with the roster. A track and field page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pade46048c9",
       "name": "Phoebe Owens",
       "accounts": [
@@ -46615,6 +49123,21 @@
           ],
           "classOf": null,
           "note": "On San Lorenzo Valley High School Womens Varsity Soccer (2025 - Present)'s own girls soccer team on Hudl (San Lorenzo Valley High School Womens Varsity Soccer (2025 - Present)); the page shows no class year. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/felton/san-lorenzo-valley-high-school1/phoebe-owens",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page that names San Lorenzo Valley High School (Felton, CA); class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -46636,6 +49159,24 @@
           ],
           "classOf": 2029,
           "note": "On Branham High School's own girls soccer team on Hudl (Girls JV Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "pae2da398d1",
+      "name": "Alma Morales",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/alma-morales/?careerid=do6u9s8tm4dff",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (Seaside (CA); Girls Soccer (Varsity, Sophomore), Girls Flag Football (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -47044,6 +49585,27 @@
           ],
           "classOf": 2028,
           "note": "On Wilcox High School's own volleyball team on Hudl (Wilcox High School - Girls' Varsity Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "paf90e630a0",
+      "name": "Rio Cortez",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/soledad/soledad-high-school1/rio-cortez",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page that names Soledad High School (Soledad, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -47482,6 +50044,24 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "pb1880afb6b",
+      "name": "Grace Seymour",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/sunnyvale/fremont-firebirds/athletes/gracie-seymour/?careerid=8gbjd08mku800",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (Fremont (Sunnyvale, CA); Girls Soccer (Varsity, Sophomore), Girls Volleyball (JV, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -48169,6 +50749,18 @@
           ],
           "classOf": 2029,
           "note": "On Christopher High School's own boys basketball team on Hudl (Christopher High School Boys Varsity Basketball (2025 - Present)); class of 2029 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/athletes/alejandro-gamboa/?careerid=vjglbrt7co1j3",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (Christopher (Gilroy, CA); Boys Basketball (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -48268,6 +50860,24 @@
           ],
           "classOf": 2028,
           "note": "On Monta Vista High School's own volleyball team on Hudl (Monta Vista High School - Girls Varsity Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "pb59192a7a8",
+      "name": "Claudia Villa",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/greenfield/greenfield-bruins/athletes/claudia-villa/?careerid=thl4ovflhlsqa",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "Claimed MaxPreps career page (Greenfield (CA); Girls Soccer (JV, ), Girls Flag Football (JV, )); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -48829,6 +51439,21 @@
           ],
           "classOf": 2027,
           "note": "On Monte Vista Christian High School's own girls soccer team on Hudl (Monte Vista Christian High School Girls Varsity Soccer (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/sarah_reiland2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Monte Vista Christian Girls Soccer (Watsonville, California); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -48886,6 +51511,21 @@
           ],
           "classOf": 2028,
           "note": "On St. Francis High School's own girls soccer team on Hudl (St. Francis High School Girls Soccer (2026 - Present)); class of 2028 agrees with the roster (the row has no grade; a high school class this season). Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-basketball-recruiting/california/watsonville/st-francis-central-coast-catholic-high-school/lea-rose-padilla1",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names St Francis Central Coast Catholic High School (Watsonville, CA); class of 2028 (the row has no grade; a high school class this season). A basketball page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -50041,6 +52681,18 @@
           ],
           "classOf": 2027,
           "note": "On Terra Nova High School Mens Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Terra Nova High School Mens Varsity Basketball (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/jesse-martinez/?careerid=4ts4or6djvrqa",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Terra Nova (Pacifica, CA); Boys Basketball (Varsity, Senior), Boys Baseball (Varsity, Junior), Boys Football (JV, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -50113,6 +52765,39 @@
           ],
           "classOf": 2027,
           "note": "On Archbishop Mitty High School's own girls soccer team on Hudl (Girls Varsity Soccer); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "pbc47e5160e",
+      "name": "Sebastian Rieser",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/carmel/carmel-high-school/sebastian-rieser",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Carmel High School (Carmel, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/sebastian-rieser/?careerid=cujcacnaauhn7",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Carmel (CA); Boys Basketball (Varsity, Senior), Boys Lacrosse (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -50390,6 +53075,42 @@
       ]
     },
     {
+      "playerId": "pbd4a8e6236",
+      "name": "Everleigh Porter",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/everleigh_porter",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page that names no high school; hometown Menlo Park, CA, 94028, in the school's own area, club Olympic Club USL W | W League; class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/atherton/menlo-school/everleigh-porter",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Menlo School (Atherton, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pbd4b897eed",
       "name": "Sophia Reyes",
       "accounts": [
@@ -50573,6 +53294,42 @@
       ]
     },
     {
+      "playerId": "pbe70385b60",
+      "name": "Allison Wylie",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/allison_wylie2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page that names Burlingame High School (Burlingame, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/burlingame/burlingame-high-school1/allison-wylie2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Burlingame High School (Burlingame, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pbe78475800",
       "name": "Emery Chapman",
       "accounts": [
@@ -50629,6 +53386,18 @@
           ],
           "classOf": 2028,
           "note": "On Half Moon Bay High School's own boys basketball team on Hudl (Half Moon Bay High School Boys Varsity Basketball (2025 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/anthony-frediani/?careerid=s1hcve19cli77",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Half Moon Bay (CA); Boys Basketball (Varsity, Junior), Boys Football (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -50866,6 +53635,27 @@
           ],
           "classOf": 2027,
           "note": "Field hockey page titled 'Zuri St.Clair', class of 2027; TEAMS block lists Helix charter High School, La mesa, CA; roster has no grade (2027 accepted)."
+        }
+      ]
+    },
+    {
+      "playerId": "pbf745e3308",
+      "name": "Mackenzie Fippin",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/felton/san-lorenzo-valley-high-school1/mackenzie-fippin",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page that names San Lorenzo Valley High School (Felton, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -51506,6 +54296,27 @@
       ]
     },
     {
+      "playerId": "pc0f280c3cb",
+      "name": "Ella Vuong",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/burlingame/burlingame-high-school1/ella-vuong",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Burlingame High School (Burlingame, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pc1644824d5",
       "name": "Victoria Tuipulotu",
       "accounts": [
@@ -51565,6 +54376,18 @@
           ],
           "classOf": 2028,
           "note": "On Terra Nova High School Mens Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Terra Nova High School Mens Varsity Basketball (2025 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/noah-borjal/?careerid=d7ll5oqic4h44",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Terra Nova (Pacifica, CA); Boys Basketball (Varsity, Junior), Boys Football (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -51760,6 +54583,27 @@
           ],
           "classOf": 2027,
           "note": "On Stevenson School's own girls soccer team on Hudl (Stevenson School Girls Varsity Soccer (2024 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pc2df9f38f4",
+      "name": "Gianna Prouty",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/leigh-high-school/gianna-prouty",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Leigh High School (San Jose, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -51967,6 +54811,39 @@
           ],
           "classOf": 2029,
           "note": "On Hollister High School's own boys basketball team on Hudl (HHS  Boys Varsity Basketball, 2025-2026); class of 2029, which agrees with the roster. Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "pc3eb6e4228",
+      "name": "Santana Vegas",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/football-recruiting/california/greenfield/greenfield-high-school/santana-vegas",
+          "sports": [
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Greenfield High School (Greenfield, CA); class of 2028 agrees with the roster. A football page: the person's own profile, shown on the boys basketball row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/greenfield/greenfield-bruins/athletes/santana-vegas/?careerid=dch5i3fq5kgo8",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Greenfield (CA); Boys Basketball (Varsity, Junior), Boys Football (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -52451,6 +55328,24 @@
       ]
     },
     {
+      "playerId": "pc557093b37",
+      "name": "Camila Cuevas Coronel",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/camila-cuevas-coronel/?careerid=dvqp5vra33mdd",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Claimed MaxPreps career page (Monterey (CA); Girls Soccer (Varsity, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pc57a23d524",
       "name": "John Weaver",
       "accounts": [
@@ -52648,6 +55543,21 @@
           ],
           "classOf": 2027,
           "note": "On Stevenson School's own girls soccer team on Hudl (Stevenson School Girls Varsity Soccer (2024 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/pebble-beach/stevenson-school-pebble-beach-campus/kate-venema",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Stevenson School Pebble Beach Campus (Pebble Beach, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -52762,6 +55672,18 @@
           ],
           "classOf": 2027,
           "note": "On Carlmont High School's own boys basketball team on Hudl (Carlmont High School Boys Varsity Basketball  (2024 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/belmont/carlmont-scots/athletes/jordan-rice/?careerid=r1r57jdm9d0ff",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Carlmont (Belmont, CA); Boys Basketball (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -52825,6 +55747,24 @@
           ],
           "classOf": 2028,
           "note": "On Mountain View High School's own volleyball team on Hudl (Mountain View High School - Girls Varsity Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "pc6a50a94de",
+      "name": "Linette Gonzalez",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/piedmont-hills-pirates/athletes/linette-gonzalez/?careerid=jjv4l2e1g5fh1",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Piedmont Hills (San Jose, CA); Girls Soccer (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -52936,6 +55876,21 @@
           ],
           "classOf": 2029,
           "note": "On Palo Alto High School Boy's Varsity Basketball (2026 - Present); Palo Alto High School's own boys basketball team on Hudl (Palo Alto High School Boy's Varsity Basketball (2026 - Present); Palo Alto High School Boys JV Basketball Vikings (2025 - Present)); class of 2029 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://imlca.sportsrecruits.com/athlete/quentin_studdert",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page that names no high school; hometown Palo Alto, CA, 94306, in the school's own area; class of 2029 agrees with the roster. A lacrosse page: the person's own profile, shown on the boys basketball row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -52978,6 +55933,27 @@
           ],
           "classOf": 2030,
           "note": "On Greenfield High School's own boys basketball team on Hudl (GHS Boys Basketball, 2026); class of 2030, which agrees with the roster. Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "pc7655a59bf",
+      "name": "Olivia Ceribelli",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/leigh-high-school/olivia-ceribelli",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page that names Leigh High School (San Jose, CA); class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -53113,6 +56089,27 @@
           ],
           "classOf": 2029,
           "note": "SportsRecruits lacrosse profile: class of 2029, Emerald Hills, CA; it gives a hometown in the school's own area. Found by the 2026-11-06 address probe and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "pc85850bd86",
+      "name": "Arleen Tejeda",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/greenfield/greenfield-high-school/arleen-tejeda",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA page that names Greenfield High School (Greenfield, CA); class of 2029 (the row has no grade; a high school class this season). Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -53593,6 +56590,18 @@
           ],
           "classOf": 2027,
           "note": "On Aragon High School Girls' Varsity Soccer (2024 - Present); Aragon High School's own girls soccer team on Hudl (Aragon High School Girls' Varsity Soccer (2024 - Present); Aragon High School Girls JV Soccer (2024 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/dana-schanker/?careerid=10dvc2ga0ecj3",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Aragon (San Mateo, CA); Girls Soccer (Varsity, Senior), Girls Flag Football (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -54249,6 +57258,45 @@
       ]
     },
     {
+      "playerId": "pcce9177562",
+      "name": "Fiona Alston",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/fiona_alston2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page that names Crystal Springs Uplands School (Hillsborough, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pcceb024b37",
+      "name": "Marco Cabezas",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/athletes/marco-cabezas/?careerid=ks3c2pljeob33",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Leigh (San Jose, CA); Boys Basketball (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pccf808149c",
       "name": "Sophie Saibi",
       "accounts": [
@@ -54711,6 +57759,24 @@
       ]
     },
     {
+      "playerId": "pcf48c17da0",
+      "name": "Emmily Guzman",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/latino-college-preparatory-academy-eagle-warriors/athletes/emmily-guzman/?careerid=lkv1v1ut18btd",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Latino College Preparatory Academy (San Jose, CA); Girls Soccer (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pcf9fc69b58",
       "name": "Kaylee True",
       "accounts": [
@@ -54987,6 +58053,27 @@
       ]
     },
     {
+      "playerId": "pd0a73c9532",
+      "name": "Victoria Bach",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/palo-alto/henry-m-gunn-high-school/victoria-bach1",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA page that names Henry M. Gunn High School (Palo Alto, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pd0b2e62f00",
       "name": "Stella Musser",
       "accounts": [
@@ -55043,6 +58130,24 @@
           ],
           "classOf": 2029,
           "note": "SportsRecruits lacrosse profile: class of 2029, Greenbrae, CA, ADVNC Lacrosse. Its bio names the school (Marin Academy in San Rafael), so it is linked on that. Found by the 2026-11-03 address probe and re-read."
+        }
+      ]
+    },
+    {
+      "playerId": "pd0d27b24d7",
+      "name": "Manaya Rivera",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/hollister/hollister-haybalers/athletes/manaya-rivera/?careerid=64fklvsnls4p9",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (Hollister (CA); Girls Soccer (Varsity, Sophomore), Girls Flag Football (JV, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -55199,6 +58304,27 @@
           ],
           "classOf": 2027,
           "note": "On Greenfield High School's own boys basketball team on Hudl (GHS Boys Basketball, 2024-2026); class of 2027, which agrees with the roster. Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "pd199db8306",
+      "name": "Taylor Fleshman",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/taylor_fleshman",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page that names no high school; hometown San Carlos, CA, 94070, in the school's own area, club 2010G ECNL, De Anza Force SC-Girls; class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -56448,6 +59574,24 @@
       ]
     },
     {
+      "playerId": "pd62ef995f5",
+      "name": "Teagan Telles",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/monte-vista-christian-mustangs/athletes/teagan-telles/?careerid=9q5v71cpteu55",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Claimed MaxPreps career page (Monte Vista Christian (Watsonville, CA); Girls Soccer (Varsity, Freshman)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pd63d1e2573",
       "name": "Charlotte Baird",
       "accounts": [
@@ -56942,6 +60086,24 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pd8da615b00",
+      "name": "Sophia Dohina",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/santa-teresa-saints/athletes/sophia-dohina/?careerid=2p02n62rsku22",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Santa Teresa (San Jose, CA); Girls Soccer (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -57710,6 +60872,18 @@
           ],
           "classOf": 2027,
           "note": "On Aragon High School's own girls soccer team on Hudl (Aragon High School Girls JV Soccer (2024 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/keira-michon/?careerid=shq1cehh7hv33",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Aragon (San Mateo, CA); Girls Soccer (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -58014,6 +61188,27 @@
       ]
     },
     {
+      "playerId": "pdbba1d0158",
+      "name": "Amana Hussain",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/piedmont-hills-high-school/amana-hussain",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Piedmont Hills High School (San Jose, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pdbbbff34e8",
       "name": "Mia Villmow",
       "accounts": [
@@ -58181,6 +61376,33 @@
           ],
           "classOf": 2028,
           "note": "On Half Moon Bay High School's own boys basketball team on Hudl (Half Moon Bay High School Boys Varsity Basketball (2024 - Present); Half Moon Bay High School Boys Freshmen Basketball (2023 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/half-moon-bay/half-moon-bay-high-school1/ryan-steadman2",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Half Moon Bay High School (Half Moon Bay, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/ryan-steadman/?careerid=ohjh4taopj8n7",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Half Moon Bay (CA); Boys Basketball (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -58346,6 +61568,39 @@
           ],
           "classOf": 2028,
           "note": "On Bellarmine College Prep's own boys basketball team on Hudl (Boys' Varsity Basketball, 2024 - Present); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pdd388c934d",
+      "name": "Audrey Katz",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/atherton/menlo-school/audrey-katz1",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names Menlo School (Atherton, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/atherton/menlo-school-knights/athletes/audrey-katz/?careerid=vnn7u3m268911",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Claimed MaxPreps career page (Menlo School (Atherton, CA); Girls Soccer (Varsity, Junior), Girls Flag Football (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -58676,6 +61931,27 @@
           ],
           "classOf": 2027,
           "note": "The page names Lincoln High School and class of 2027, which agrees with the roster. School/teams read from the page's own profile JSON (served without login), in separate fetches that agree."
+        }
+      ]
+    },
+    {
+      "playerId": "pdee6f3a075",
+      "name": "Emily Dong",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/emily_dong",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "SportsRecruits page that names Menlo School (Atherton, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -59273,6 +62549,21 @@
           ],
           "classOf": 2028,
           "note": "On San Lorenzo Valley High School Womens Varsity Soccer (2024 - Present)'s own girls soccer team on Hudl (San Lorenzo Valley High School Womens Varsity Soccer (2024 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/felton/san-lorenzo-valley-high-school1/dahlia-cardenas1",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA page that names San Lorenzo Valley High School (Felton, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -59306,6 +62597,27 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pe0ecab2117",
+      "name": "Megan Tran",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/megan_tran3",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page that names no high school; hometown San Jose, CA, 95131, in the school's own area; class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -59369,6 +62681,27 @@
           ],
           "classOf": 2027,
           "note": "NCSA men's basketball profile naming Mountain View High School (Mountain View); class of 2027 agrees with the roster. Found by the 2026-11-21 NCSA pass and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pe176004534",
+      "name": "Sabina Sutaria",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-water-polo-recruiting/california/atherton/menlo-school/sabina-sutaria",
+          "sports": [
+            "water-polo"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Menlo School (Atherton, CA); class of 2027 agrees with the roster. A water polo page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -60122,6 +63455,39 @@
           ],
           "classOf": 2029,
           "note": "SportsRecruits softball profile. The page names Wilcox High School and class of 2029, which agrees with the roster. Read from the page's own profile JSON (served without login) in three separate fetches that agree."
+        }
+      ]
+    },
+    {
+      "playerId": "pe557274ff6",
+      "name": "Sienna Feliciano",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/santa-teresa-high-school/sienna-feliciano",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Santa Teresa High School (San Jose, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/santa-teresa-saints/athletes/sienna-feliciano/?careerid=9p5ss51i8q288",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Santa Teresa (San Jose, CA); Girls Soccer (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -61467,6 +64833,24 @@
       ]
     },
     {
+      "playerId": "pe9e5b1a5ae",
+      "name": "Ellice Chao",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/ellice-chao/?careerid=uhtnkh8b4akm6",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (Monterey (CA); Girls Soccer (Varsity, Sophomore), Girls Flag Football (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pea045a1c90",
       "name": "Loris Ulrych",
       "accounts": [
@@ -61574,6 +64958,27 @@
           ],
           "classOf": 2028,
           "note": "NCSA women's softball profile naming Live Oak High School; class of 2028 agrees with the roster. Found on NCSA (2026-11-14, school list or name search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pea7c68f395",
+      "name": "Makayla Lopez",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/makayla_lopez2",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Piedmont Hills High School (San Jose, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -61878,6 +65283,27 @@
       ]
     },
     {
+      "playerId": "peb69ade455",
+      "name": "Isabella Fernandez",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/isabella_fernandez13",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits page that names El Camino high school (South san francisco, CA); class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "peb6b2d3030",
       "name": "Karina Ferrie",
       "accounts": [
@@ -62081,6 +65507,24 @@
           ],
           "classOf": 2028,
           "note": "On Valley Christian High School's own boys basketball team on Hudl (Boys Varsity Basketball, 2025 - Present); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pec5d530511",
+      "name": "William Nguyen",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/william-nguyen/?careerid=4aj37obie7p99",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (KIPP Navigate College Prep (San Jose, CA); Boys Basketball (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -62810,6 +66254,21 @@
           ],
           "classOf": null,
           "note": "On Fremont High School Varsity's own girls soccer team on Hudl (Fremont High School Varsity Girls Soccer (2025 - Present)); the page shows no class year. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/sunnyvale/fremont-high-school-sunnyvale/hira-zahra",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Fremont High School (Sunnyvale) (Sunnyvale, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -63258,6 +66717,27 @@
       ]
     },
     {
+      "playerId": "pf15f3908a4",
+      "name": "Ana Kaplansky",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-track-recruiting/california/hollister/san-benito-high-school1/ana-kaplansky2",
+          "sports": [
+            "track-and-field"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names San Benito High School (Hollister, CA); class of 2027 agrees with the roster. A track and field page: the person's own profile, shown on the girls soccer row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pf16c4852f1",
       "name": "Minka Mendoza",
       "accounts": [
@@ -63539,6 +67019,24 @@
           ],
           "classOf": 2029,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pf311b28e74",
+      "name": "Maria Perez Mejia",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/maria-perez-mejia/?careerid=8b3huq9mles00",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Claimed MaxPreps career page (Monterey (CA); Girls Soccer (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -64310,6 +67808,33 @@
           ],
           "classOf": 2027,
           "note": "On Burlingame High School Boys' Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Burlingame High School Boys' Varsity Basketball (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/burlingame/burlingame-high-school1/ryan-huie2",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Burlingame High School (Burlingame, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/ryan-huie/?careerid=5mlb8mtlk4vue",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Burlingame (CA); Boys Basketball (Varsity, Senior), Boys Football (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -64625,6 +68150,24 @@
           ],
           "classOf": 2030,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pf748286ffa",
+      "name": "Elena Arguelles",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/elena-arguelles/?careerid=rj4qc2bktp233",
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Monterey (CA); Girls Soccer (Varsity, Senior), Girls Flag Football (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -64979,6 +68522,18 @@
           ],
           "classOf": 2027,
           "note": "On Watsonville High School Boys' Varsity Basketball (2026 - Present)'s own boys basketball team on Hudl (Watsonville High School Boys' Varsity Basketball (2026 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/watsonville-wildcatz/athletes/matthew-grell/?careerid=8i3bb17lq1b44",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Watsonville (CA); Boys Basketball (Varsity, Senior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -65522,6 +69077,33 @@
           ],
           "classOf": 2027,
           "note": "On Burlingame High School Boys' Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Burlingame High School Boys' Varsity Basketball (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://imlca.sportsrecruits.com/athlete/dylan_black5",
+          "sports": [
+            "lacrosse"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Burlingame High School; class of 2027 agrees with the roster. A lacrosse page: the person's own profile, shown on the boys basketball row. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/dylan-black/?careerid=2jc5qt97593n7",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Burlingame (CA); Boys Basketball (Varsity, Senior), Boys Football (Varsity, Senior), Boys Lacrosse (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -66299,6 +69881,18 @@
           ],
           "classOf": 2027,
           "note": "On Watsonville High School Boys' Varsity Basketball (2026 - Present)'s own boys basketball team on Hudl (Watsonville High School Boys' Varsity Basketball (2026 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/watsonville-wildcatz/athletes/andrew-aguilar/?careerid=pt5aqgthggaj3",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "Claimed MaxPreps career page (Watsonville (CA); Boys Basketball (Varsity, Senior), Boys Football (Varsity, Senior), Boys Baseball (Varsity, )); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -66671,6 +70265,21 @@
           ],
           "classOf": 2027,
           "note": "On Burlingame High School Girls' JV Soccer (2024 - Present)'s own girls soccer team on Hudl (Burlingame High School Girls' JV Soccer (2024 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/haley_winter",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "SportsRecruits page that names Burlingame High School (Burlingame, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
@@ -66755,6 +70364,27 @@
           ],
           "classOf": 2028,
           "note": "Hudl page: Harvard-Westlake School - Field Hockey - Varsity, class of 2028, Los Angeles, CA; roster class 2028. Jersey #17."
+        }
+      ]
+    },
+    {
+      "playerId": "pff847840e1",
+      "name": "Eva Sedillos",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/carmel/carmel-high-school/eva-sedillos1",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA page that names Carmel High School (Carmel, CA); class of 2027 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
         }
       ]
     },
