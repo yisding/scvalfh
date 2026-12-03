@@ -49,9 +49,14 @@ export const BASKETBALL = {
    *   Over that second half favorites by 0-100 points won 55% (Elo's curve expects 57%), by 100-200 73% (70%),
    *   by 200-300 83% (81%), by 300-400 87% (88%), by 400-600 97% (94%), by 600 or more 99% (99%). A 100-point
    *   favorite is expected to win by about three.
-   * - Start. Not fitted: that needs this season replayed seeded from 2025-26, and on 2026-12-03 it had 51
-   *   finals (field hockey's start was fitted on 196). Refit `startWeight` and `carryover` once it has about
-   *   200; `provisionalNote` says so on the Elo board until then.
+   * - This season, seeded. Its first 77 finals between these teams (Nov 19-Dec 2) scored 0.1446 here and 0.1359
+   *   at the old 25 and 20, a gap inside the noise of 77 games (95% bootstrap interval of old minus new,
+   *   -0.029 to +0.010; over 2025-26's 1,240 it is +0.004 to +0.013). The gap is a handful of early upsets the
+   *   wider scale was surer of (Cupertino over Santa Teresa by 1, favored here by 491). Recheck with the start.
+   * - Start. Not fitted: that needs this season replayed seeded from 2025-26, and on 2026-12-03 it had 77
+   *   finals (field hockey's start was fitted on 196). Over those 77, one game's weight and full carryover
+   *   were best of 0.5-3 games and 85-115%. Refit `startWeight` and `carryover` once it has about 200;
+   *   `provisionalNote` says so on the Elo board until then.
    * `adjustedScoring` is null: that model is a Poisson fit of goals, which does not describe basketball scores,
    * so the Elo-adjusted boards are not built.
    */
