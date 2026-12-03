@@ -213,11 +213,16 @@ describe('the head script', () => {
     const page = load(noonAfter(1), '/scores/2026-12-02');
     expect(page.click({ href: '/' })).toEqual({ prevented: true, stopped: true });
     expect(page.click({ href: '/schedule' })).toEqual({ prevented: true, stopped: true });
-    expect(page.assigned).toEqual(['/scores/2026-12-02', '/scores/2026-12-02']);
+    // The phone's Scores tab carries its landing date as a fragment (BottomTabBar.tsx).
+    expect(page.click({ href: '/schedule#2026-12-01' })).toEqual({ prevented: true, stopped: true });
+    expect(page.click({ href: '/schedule/' })).toEqual({ prevented: true, stopped: true });
+    expect(page.assigned).toEqual(Array(4).fill('/scores/2026-12-02'));
     // The date bar's cell for the snapshot's day (data-keep-day), other links, new tabs and modified clicks: untouched.
     for (const [a, init] of [
       [{ href: '/', keep: true }, {}],
       [{ href: '/standings' }, {}],
+      [{ href: '/schedule/scval#2026-12-01' }, {}],
+      [{ href: '#main' }, {}],
       [{ href: '/', target: '_blank' }, {}],
       [{ href: '/' }, { metaKey: true }],
       [{ href: '/' }, { ctrlKey: true }],
@@ -228,7 +233,7 @@ describe('the head script', () => {
     ] as const) {
       expect(page.click(a, init).stopped, JSON.stringify([a, init])).toBe(false);
     }
-    expect(page.assigned).toHaveLength(2);
+    expect(page.assigned).toHaveLength(4);
   });
 
   it('turns an open tab at midnight and when shown again, but never redirects it', () => {

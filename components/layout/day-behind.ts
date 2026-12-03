@@ -15,9 +15,9 @@
  *    reads as its weekday, the league schedule's Today chip hides;
  *  - on `/` and `/schedule` (today's view), replaces the page with that game day's `/scores/<date>`. With no game day
  *    since the snapshot's (an off day), the snapshot's view stays, its "Today" relabelled;
- *  - catches a click on a link to `/` or `/schedule` (the wordmark, the Scores tab) and goes to the same day, as a
- *    client-side navigation would not run this script again. A link that means the snapshot's own day (the date bar's
- *    cell, a "Next games" link) carries `data-keep-day` and is left alone.
+ *  - catches a click on a link to `/` or `/schedule` (the wordmark, the Scores tabs; a `#<date>` or query on it
+ *    aside) and goes to the same day, as a client-side navigation would not run this script again. A link that means
+ *    the snapshot's own day (the date bar's cell, a "Next games" link) carries `data-keep-day` and is left alone.
  * Server-rendered text never changes, so nothing hydrates differently. One timer for the next midnight, and a check
  * whenever the tab is shown again, keep an open tab's labels right (they never redirect it).
  */
@@ -86,7 +86,8 @@ export function dayAheadScript(midnights: readonly number[], targets: ReadonlyAr
     `document.addEventListener('click',function(e){var a=e.target,t=g(),r;` +
     `if(!t||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;` +
     `a=a&&a.closest?a.closest('a[href]'):0;if(!a||a.closest('[data-keep-day]'))return;` +
-    `r=a.getAttribute('target');if(r&&r!='_self')return;r=a.getAttribute('href');` +
-    `if(r=='/'||r=='/schedule'){e.preventDefault();e.stopPropagation();location.assign('/scores/'+t)}},true)}catch(e){}})();`
+    // The path part only: the phone's Scores tab is `/schedule#<landing date>` (BottomTabBar.tsx).
+    `r=a.getAttribute('target');if(r&&r!='_self')return;r=(a.getAttribute('href')||'').split(/[?#]/)[0];` +
+    `if(r=='/'||r=='/schedule'||r=='/schedule/'){e.preventDefault();e.stopPropagation();location.assign('/scores/'+t)}},true)}catch(e){}})();`
   );
 }
