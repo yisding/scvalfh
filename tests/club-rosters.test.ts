@@ -20,6 +20,7 @@ import {
   isAnotherFormOf,
   rosterName,
   rosterSource,
+  surnameRespelled,
   teamTier,
   type ClubRostersFile,
   type SchoolRow,
@@ -251,6 +252,105 @@ describe('compareClubRosters (the league-roster rule)', () => {
 
   it('matches a folded name whose class year agrees, at a club based near the schools', () => {
     expect(outcome([team(1, 10, [['Zoë', "O'Brien", 2028]])], [row('Zoe OBrien', 2028), row('Somebody Else', 2028)])).toEqual(['Zoe OBrien: match (new)']);
+  });
+
+  describe('another form of the name (2026-12-03)', () => {
+    const forms = (teams: ClubRostersFile['teams'], rows: SchoolRow[], c: typeof tied = tied) =>
+      compareClubRosters(rosters(teams), rows, c).map(
+        (r) => `${r.row.teamSlug} / ${r.row.fullName}: ${r.nameForm} ${r.outcome}${r.tie ? ` (${r.tie})` : ''} [${r.hits.map((h) => rosterName(h.player)).join(', ')}]`,
+      );
+
+    it('compares a row no roster row is named as with the rows named another form of it, and says so', () => {
+      // MaxPreps' "Addi Bruni" is the "Addison Bruni" of her club's roster: rule 1 alone never showed her.
+      const teams = [team(1, 10, [['Addison', 'Bruni', 2028], ['Giuliana', 'Borello', 2028], ['Lara Dezotti', 'Rezende', 2028], ['Camelia', 'Rivas', 2030]])];
+      expect(forms(teams, [row('Addi Bruni', 2028), row('Giuliana (GiGi) Borello', 2028), row('Lara Rezende', 2028), row('Camilia Rivas', 2030)])).toEqual([
+        'gunn / Addi Bruni: other match (new) [Addison Bruni]',
+        'gunn / Giuliana (GiGi) Borello: other match (new) [Giuliana Borello]',
+        'gunn / Lara Rezende: other match (new) [Lara Dezotti Rezende]',
+        'gunn / Camilia Rivas: other match (new) [Camelia Rivas]',
+      ]);
+      // The other rules hold as they do for the same name: the class year, the club's record and where it is.
+      expect(forms(teams, [row('Addi Bruni', 2029)])).toEqual(['gunn / Addi Bruni: other class-year-differs [Addison Bruni]']);
+      expect(forms([team(2, 20, [['Addison', 'Bruni', 2028]])], [row('Addi Bruni', 2028)])).toEqual(['gunn / Addi Bruni: other club-elsewhere [Addison Bruni]']);
+      expect(forms([team(9, 90, [['Addison', 'Bruni', 2028]])], [row('Addi Bruni', 2028)])).toEqual(['gunn / Addi Bruni: other no-club-record [Addison Bruni]']);
+      expect(forms([team(1, 10, [['Addison', 'Bruni', 2028]]), team(3, 30, [['Addie', 'Bruni', 2028]])], [row('Addi Bruni', 2028)])).toEqual([
+        'gunn / Addi Bruni: other several-clubs [Addison Bruni, Addie Bruni]',
+      ]);
+    });
+
+    it('keeps to the row\'s own name where a roster row has it, in each tier apart', () => {
+      const teams = [team(1, 10, [['Addi', 'Bruni', 2028]]), team(3, 30, [['Addison', 'Bruni', 2028]])];
+      expect(forms(teams, [row('Addi Bruni', 2028)])).toEqual(['gunn / Addi Bruni: same match (new) [Addi Bruni]']);
+      const ga = { ...team(3, 30, [['Addison', 'Bruni', null]]), url: 'https://rankings.gotsport.com/teams/30/roster', birthYears: [2009, 2010] };
+      expect(forms([teams[0], ga], [row('Addi Bruni', 2028)], { ...tied, clubs: [...tied.clubs, club('ga', 'south-bay')] })).toEqual([
+        'gunn / Addi Bruni: same match (new) [Addi Bruni]',
+        'gunn / Addi Bruni: other no-club-record [Addison Bruni]',
+      ]);
+    });
+
+    it('leaves a roster row another school\'s row is named as, or is another form of, and gives a schoolmate\'s to her', () => {
+      const teams = [team(1, 10, [['Addison', 'Bruni', 2028]])];
+      // Another school's player has the roster's own name: the roster row is hers to match.
+      expect(forms(teams, [row('Addi Bruni', 2028), row('Addison Bruni', 2028, 'paly')])).toEqual([
+        'gunn / Addi Bruni: other name-at-two-schools [Addison Bruni]',
+        'paly / Addison Bruni: same match (new) [Addison Bruni]',
+      ]);
+      // Two schools' rows are each another form of it.
+      expect(forms(teams, [row('Addi Bruni', 2028), row('Addie Bruni', 2028, 'paly')])).toEqual([
+        'gunn / Addi Bruni: other name-at-two-schools [Addison Bruni]',
+        'paly / Addie Bruni: other name-at-two-schools [Addison Bruni]',
+      ]);
+      // A schoolmate named as the roster row is: the roster row is hers, and the nickname's row has none.
+      expect(forms(teams, [row('Addi Bruni', 2028), row('Addison Bruni', 2028)])).toEqual(['gunn / Addison Bruni: same match (new) [Addison Bruni]']);
+    });
+
+    it('puts a row with the roster\'s surname before one with only a surname a slip of the pen away', () => {
+      const teams = [team(1, 10, [['Isabella', 'Porten', 2028]])];
+      expect(surnameRespelled('Isabella Cortes', 'Isabella Porten')).toBe(true);
+      expect(surnameRespelled('Bella Porten', 'Isabella Porten')).toBe(false);
+      expect(forms(teams, [row('Bella Porten', 2028), row('Isabella Cortes', 2028, 'paly')])).toEqual(['gunn / Bella Porten: other match (new) [Isabella Porten]']);
+      // With no such row, the respelled surname is still offered, for a person to check.
+      expect(forms(teams, [row('Isabella Cortes', 2028, 'paly')])).toEqual(['paly / Isabella Cortes: other match (new) [Isabella Porten]']);
+    });
+
+    it('never takes a class year from a roster row named another form of a row with no grade', () => {
+      const teams = [team(1, 10, [['Addison', 'Bruni', 2028]])];
+      expect(forms(teams, [row('Addi Bruni', null)])).toEqual(['gunn / Addi Bruni: other no-grade [Addison Bruni]']);
+      expect(forms(teams, [{ ...row('Addi Bruni', null), statedClassYears: [2028] }])).toEqual(['gunn / Addi Bruni: other match (new) [Addison Bruni]']);
+    });
+
+    it('reads a tie that cites the roster as linked', () => {
+      const teams = [team(1, 10, [['Addison', 'Bruni', 2028]])];
+      const r = row('Addi Bruni', 2028);
+      const linked = {
+        ...tied,
+        affiliations: [
+          {
+            ...clubs.affiliations[0],
+            teamSlug: r.teamSlug,
+            athleteId: r.athleteId,
+            club: 'near',
+            sources: [{ ...clubs.affiliations[0].sources[0], kind: LEAGUE_ROSTER_KIND, url: teams[0].url, rosterName: 'Addison Bruni' }],
+          },
+        ] as ClubsView['affiliations'],
+      };
+      expect(forms(teams, [r], linked)).toEqual(['gunn / Addi Bruni: other match (linked) [Addison Bruni]']);
+    });
+
+    it('offers the roster row of every tie in clubs.json that names a roster spelling', () => {
+      // The soccer files as they are: a tie made on a roster's other spelling rests on a row the comparison
+      // shows, whatever it then makes of it (a class year one off and a name another school has are left to a
+      // person, and the tie's basis tells). A row MaxPreps has since respelled as the roster does is its own name's.
+      const named = [...clubs.affiliations, ...(clubs.jvAffiliations ?? [])].filter((a) => a.sources.some((s) => s.rosterName !== undefined));
+      expect(named.length).toBeGreaterThan(0);
+      const rows: SchoolRow[] = named.map((a) => ({ level: 'varsity', teamSlug: a.teamSlug, athleteId: a.athleteId, fullName: a.fullName, classYear: null }));
+      const compared = compareClubRosters(file, rows, clubs);
+      for (const a of named) {
+        const found = compared.filter((r) => r.row.athleteId === a.athleteId && r.row.teamSlug === a.teamSlug);
+        const cited = new Set(a.sources.filter((s) => s.rosterName !== undefined).map((s) => s.url));
+        expect(found.some((r) => r.hits.some((h) => cited.has(h.team.url))), `${a.teamSlug} / ${a.fullName}: the comparison does not offer the roster row her tie names`).toBe(true);
+      }
+    });
   });
 
   it('never links on a name alone: no class year anywhere, or a class year that disagrees', () => {

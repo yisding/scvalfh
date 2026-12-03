@@ -39,7 +39,7 @@
     "multiSeason": 1250,
     "multiSport": 99,
     "nameOnly": 696,
-    "observations": 17977,
+    "observations": 18010,
     "players": 8746,
     "review": 79,
     "stintConflicts": 171,
@@ -18143,6 +18143,12 @@
               "jersey": "18",
               "name": "S. Li",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/sophia-li/"
             }
           ],
           "positions": [],
@@ -21812,6 +21818,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29121597"
+            },
+            {
+              "classOf": 2029,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/emma-holtz/"
             }
           ],
           "positions": [],
@@ -26138,6 +26150,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/26202433"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/jasmine-vemuri/"
             }
           ],
           "positions": [],
@@ -34260,6 +34278,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/27015019"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/kaya-schaefer/"
             }
           ],
           "positions": [
@@ -43755,6 +43779,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/24762467"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/megan-hellgren/"
             }
           ],
           "positions": [
@@ -45879,6 +45909,12 @@
               "grade": 11,
               "name": "Jessica Lashgari",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/jessica-ariana-lashgari/"
             }
           ],
           "positions": [],
@@ -87221,6 +87257,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/22961717"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/ava-perez-2/"
             }
           ],
           "positions": [
@@ -102259,6 +102301,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29213380"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/malia-patolo/"
             }
           ],
           "positions": [],
@@ -109332,6 +109380,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/archbishop-mitty-monarchs/athletes/vivian-baker/?careerid=0ag5cliago1o8"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/vivian-baker/"
             }
           ],
           "positions": [
@@ -114251,6 +114305,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29482183"
+            },
+            {
+              "classOf": 2029,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/sally-burns/"
             }
           ],
           "positions": [
@@ -115631,6 +115691,12 @@
               "jersey": "13",
               "name": "A. Bruni",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/addi-bruni/"
             }
           ],
           "positions": [],
@@ -116286,6 +116352,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23391991"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/joslyn-barajas/"
             }
           ],
           "positions": [
@@ -136001,6 +136073,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23408347"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/ashleigh-bieser/"
             }
           ],
           "positions": [
@@ -155232,6 +155310,12 @@
               "jersey": "5",
               "name": "A. Klemmer",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/ashlan-klemmer/"
             }
           ],
           "positions": [],
@@ -166020,6 +166104,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/san-jose/archbishop-mitty-monarchs/athletes/avery-richter/?careerid=dcet0b964h1qa"
+            },
+            {
+              "classOf": 2029,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/avery-richter/"
             }
           ],
           "positions": [
@@ -177064,6 +177154,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29213271"
+            },
+            {
+              "classOf": 2029,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/claire-shin/"
             }
           ],
           "positions": [],
@@ -188840,6 +188936,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/26092277"
+            },
+            {
+              "classOf": 2029,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/jessica-teixeira/"
             }
           ],
           "positions": [],
@@ -200207,6 +200309,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/27194574"
+            },
+            {
+              "classOf": 2029,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/mia-tally/"
             }
           ],
           "positions": [
@@ -234892,6 +235000,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23404787"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/ayla-briski/"
             }
           ],
           "positions": [
@@ -236486,6 +236600,12 @@
               "jersey": "13",
               "name": "Kinsley Ozawa",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/kinsley-ozawa/"
             }
           ],
           "positions": [],
@@ -262573,6 +262693,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/26843012"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/tea-eugenio/"
             }
           ],
           "positions": [],
@@ -283857,6 +283983,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/25415754"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/valerie-contreras/"
             }
           ],
           "positions": [],
@@ -284373,6 +284505,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29220378"
+            },
+            {
+              "classOf": 2029,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/kaylani-ahn/"
             }
           ],
           "positions": [],
@@ -295124,6 +295262,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/26806506"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/kylee-fore/"
             }
           ],
           "positions": [
@@ -329803,6 +329947,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/31188733"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/rebecca-guting/"
             }
           ],
           "positions": [],
@@ -358194,6 +358344,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/26792874"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/everleigh-porter/"
             }
           ],
           "positions": [],
@@ -366455,6 +366611,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/burlingame/burlingame-high-school1/ella-vuong"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/ella-vuong/"
             }
           ],
           "positions": [
@@ -381069,6 +381231,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23146871"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/kate-gutierrez/"
             }
           ],
           "positions": [
@@ -386866,6 +387034,12 @@
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/23811402"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/fiona-alston/"
             }
           ],
           "positions": [],
@@ -390436,6 +390610,12 @@
               "jersey": "21",
               "name": "Lelie Vatton Raclot",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/lelie-vatton-raclot/"
             }
           ],
           "positions": [],
@@ -422842,6 +423022,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/megan_tran3"
+            },
+            {
+              "classOf": 2029,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/megan-tran/"
             }
           ],
           "positions": [],
@@ -441045,6 +441231,12 @@
               "kind": "sportsrecruits",
               "src": "profile",
               "url": "https://my.sportsrecruits.com/athlete/isabella_fernandez13"
+            },
+            {
+              "classOf": 2029,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/isabella-fernandez-2/"
             }
           ],
           "positions": [],
@@ -466801,6 +466993,12 @@
               "jersey": "9",
               "name": "Caelyn Dyer",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/caelyn-dyer/"
             }
           ],
           "positions": [],

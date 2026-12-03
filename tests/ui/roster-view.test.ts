@@ -250,8 +250,9 @@ describe('buildRosterView', () => {
     expect(platforms('los-gatos')).toEqual(['NCSA', 'SportsRecruits', 'MAX Field Hockey']);
     expect(platforms('saratoga')).toEqual(['Hudl']);
     // Valley Christian had none until the 2026-10-12 probe found its softball players' SportsRecruits pages,
-    // and the 2026-11-13 Hudl sweep added seven of its players' Hudl pages.
-    expect(platforms('valley-christian')).toEqual(['SportsRecruits', 'Hudl']);
+    // and the 2026-11-13 Hudl sweep added seven of its players' Hudl pages. PrepSoccer since 2026-12-03: Jess
+    // Lashgari also plays soccer, and her claimed PrepSoccer page is hers in either sport's roster.
+    expect(platforms('valley-christian')).toEqual(['SportsRecruits', 'Hudl', 'PrepSoccer']);
     // The EAL (recruiting pages swept 2026-10-04): footnote platforms in NCSA, SportsRecruits, Hudl order.
     expect(platforms('chico')).toEqual(['NCSA', 'SportsRecruits', 'Hudl']);
     expect(platforms('davis')).toEqual(['NCSA', 'SportsRecruits', 'MAX Field Hockey']);
@@ -706,6 +707,7 @@ describe('profile link text', () => {
     expect(profileLabel({ platform: 'ncsa' })).toBe('NCSA profile');
     expect(profileLabel({ platform: 'sportsrecruits', sport: 'lacrosse' })).toBe('SportsRecruits lacrosse profile');
     expect(profileLabel({ platform: 'hudl', sport: 'softball' })).toBe('Hudl softball profile');
+    expect(profileLabel({ platform: 'prepsoccer', sport: 'soccer' })).toBe('PrepSoccer soccer profile');
     expect(profileLabel({ platform: 'personal' })).toBe('Recruiting site');
     expect(profileLabel({ platform: 'personal', sport: 'water-polo' })).toBe('Water polo recruiting site');
   });

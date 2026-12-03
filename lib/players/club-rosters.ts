@@ -53,6 +53,16 @@
  * season's set aside, so a player who changed clubs is matched to the one she plays for now. Which clubs
  * are near enough (rule 5) is the sport's (`ClubRosterCompareOptions.isLocal`).
  *
+ * Another form of the name (added 2026-12-03). Rule 1 asks for the same name, so a row MaxPreps lists as "Addi
+ * Bruni" never met the "Addison Bruni" of Bay Area Surf's ECNL rosters, and the report did not show her at all.
+ * A row with no roster row under its own name in a tier is now also compared with the roster rows whose name is
+ * another form of it (`isAnotherFormOf`: a nickname, a short form, a spelling, a middle name), by the same rules
+ * 2-5, and reported apart (`nameForm: 'other'`): a candidate for a person to check, since a nickname is weaker
+ * than a name (owner decision of 2026-11-28, README "Girls soccer: club rosters"). Rule 3 then also asks that no
+ * tracked row has the roster's own name (that row is the roster row's), and that no other school has a row the
+ * roster row is another form of. A row with no grade never takes its class year from such a roster row. The tie
+ * names the roster's spelling on its source (`rosterName`, lib/players/clubs-schema.ts).
+ *
  * Hudl (added 2026-11-26). A club that keeps a team on Hudl (Almaden FC's GA teams, OV Toros FC's U15G
  * Black) has a roster there for the season ("2026-2027"), listing the players this season's team
  * carries, many with a class year, where GotSport Rankings lists everyone a team has carried. Such a team
@@ -365,9 +375,16 @@ export type CompareTier = 'class-year' | 'birth-years';
 /** Where the class year a row was compared on came from: its grade, its own linked pages, or the roster (a row with no grade). */
 export type ClassYearFrom = 'grade' | 'profile' | 'roster';
 
+/**
+ * How the roster rows of a result are named: under the row's own name (rule 1), or under another form of it
+ * (`isAnotherFormOf`), which a person checks before it is tied.
+ */
+export type NameForm = 'same' | 'other';
+
 export interface CompareRow {
   row: SchoolRow;
   tier: CompareTier;
+  nameForm: NameForm;
   outcome: CompareOutcome;
   /** The class year compared on, and where it came from; null when there was none (no-grade, name-at-two-schools). */
   classYear: number | null;
@@ -430,11 +447,22 @@ export function isAnotherFormOf(rowName: string, rosterName: string): boolean {
   const row = nameTokens(rowName);
   const roster = nameTokens(rosterName);
   if (row.length < 2 || roster.length < 2) return false;
-  if (oneWordSurname(rowName) && oneWordSurname(rosterName) && row.length === 2 && roster.length === 2 && row[0] === roster[0] && slipApart(row[1], roster[1])) {
-    return true;
-  }
+  if (surnameRespelled(rowName, rosterName)) return true;
   if (!sameSurname(rowName, rosterName)) return false;
   return givenNames(rowName, row[0]).some((a) => givenNames(rosterName, roster[0]).some((b) => sameGivenName(a, b)));
+}
+
+/**
+ * The same first name and a one-word last name a slip of the pen apart ("Mikkel Palateo", "Mikkel Palattao"): the
+ * weaker of `isAnotherFormOf`'s two cases, since two people can share a first name and have surnames that close
+ * ("Isabella Cortes", "Isabella Porten"). Never true of the same surname.
+ */
+export function surnameRespelled(rowName: string, rosterName: string): boolean {
+  const row = nameTokens(rowName);
+  const roster = nameTokens(rosterName);
+  return (
+    oneWordSurname(rowName) && oneWordSurname(rosterName) && row.length === 2 && roster.length === 2 && row[0] === roster[0] && row[1] !== roster[1] && slipApart(row[1], roster[1])
+  );
 }
 
 /** "Mikkel Palateo": a first name and one plain last word. Not "Sam O-Martin" (a compound surname is compared whole). */
@@ -468,12 +496,24 @@ function givenNames(name: string, first: string): string[] {
  * Sinha"): the side with one surname word must have the other side's last word.
  */
 function sameSurname(rowName: string, rosterName: string): boolean {
-  const words = (name: string) => name.trim().split(/\s+/).slice(1).filter((w) => nameKey(w) !== '');
-  const [a, b] = [words(rowName), words(rosterName)];
+  const [a, b] = [surnameWords(rowName), surnameWords(rosterName)];
   if (a.length === 0 || b.length === 0) return false;
   if (nameKey(a.join(' ')) === nameKey(b.join(' '))) return true;
   const [short, long] = a.length <= b.length ? [a, b] : [b, a];
   return short.length === 1 && long.length > 1 && nameKey(short[0]) === nameKey(long.at(-1)!);
+}
+
+/** Every word after the first that has a letter in it: the surname, and any middle name before it. */
+const surnameWords = (name: string): string[] => name.trim().split(/\s+/).slice(1).filter((w) => nameKey(w) !== '');
+
+/**
+ * The keys two names must share one of for `isAnotherFormOf` to hold, so that a comparison need not try every
+ * pair: the first name (a surname respelled keeps it), the whole surname, and its last word (a middle name left
+ * out). A superset: `isAnotherFormOf` still decides.
+ */
+function formKeys(name: string): { first: string | null; surname: string; last: string } {
+  const words = surnameWords(name);
+  return { first: nameTokens(name)[0] ?? null, surname: nameKey(words.join(' ')), last: nameKey(words.at(-1) ?? '') };
 }
 
 /**
@@ -501,7 +541,8 @@ export interface ClubRosterCompareOptions {
 
 /**
  * Every high school row a roster row shares a name with, and what the league-roster rule makes of it
- * (see the header): one entry per row and tier that has a roster row under the name. `clubs` is the
+ * (see the header): one entry per row and tier that has a roster row under the name, or, when it has none,
+ * under another form of the name (`nameForm: 'other'`). `clubs` is the
  * clubs file the ties are read from, as lib/players/clubs.ts serves it: a varsity row's in `affiliations`, a JV row's in
  * `jvAffiliations`.
  */
@@ -563,81 +604,143 @@ export function compareClubRosters(
 
   const season = seasonClassYears(file.season);
   const out: CompareRow[] = [];
+
+  // Another form of the name: the roster rows a row's name is another form of, found through the keys the two
+  // names must share (`formKeys`). A roster row under some tracked row's own name is that row's and is never
+  // offered to another at the same school; at another school it is a name at two schools.
+  const index = { first: new Map<string, RosterHit[]>(), surname: new Map<string, RosterHit[]>(), last: new Map<string, RosterHit[]>() };
+  const put = (m: Map<string, RosterHit[]>, k: string | null, h: RosterHit) => {
+    if (k !== null && k !== '') m.set(k, [...(m.get(k) ?? []), h]);
+  };
+  for (const hits of byName.values()) {
+    for (const h of hits) {
+      const k = formKeys(rosterName(h.player));
+      put(index.first, k.first, h);
+      put(index.surname, k.surname, h);
+      put(index.last, k.last, h);
+    }
+  }
+  const otherForms = (row: SchoolRow): RosterHit[] => {
+    const key = nameKey(row.fullName);
+    if (key === '') return [];
+    const k = formKeys(row.fullName);
+    const candidates = new Set([
+      ...(k.first === null ? [] : (index.first.get(k.first) ?? [])),
+      ...(index.surname.get(k.surname) ?? []),
+      ...(index.last.get(k.surname) ?? []),
+      ...(index.surname.get(k.last) ?? []),
+    ]);
+    return [...candidates].filter((h) => nameKey(rosterName(h.player)) !== key && isAnotherFormOf(row.fullName, rosterName(h.player)));
+  };
+  // Who a roster row is another form of. A row that shares its surname (a nickname, a spelling of the first
+  // name, a middle name) comes before one that shares only the first name and has a surname a slip apart: where
+  // a roster row has both, the second kind is dropped ("Isabella Porten" is Bella Porten's, not Isabella Cortes').
+  const claims = new Map<RosterHit, SchoolRow[]>();
+  for (const row of rows) {
+    for (const h of otherForms(row)) {
+      if (!schoolsByName.get(nameKey(rosterName(h.player)))?.has(row.teamSlug)) claims.set(h, [...(claims.get(h) ?? []), row]);
+    }
+  }
+  const otherOf = new Map<SchoolRow, RosterHit[]>();
+  /** The schools whose rows a roster row is another form of. */
+  const claimedBy = new Map<RosterHit, Set<string>>();
+  for (const [h, claimants] of claims) {
+    const bySurname = claimants.filter((r) => !surnameRespelled(r.fullName, rosterName(h.player)));
+    const kept = bySurname.length > 0 ? bySurname : claimants;
+    claimedBy.set(h, new Set(kept.map((r) => r.teamSlug)));
+    for (const r of kept) otherOf.set(r, [...(otherOf.get(r) ?? []), h]);
+  }
+
+  const judge = (row: SchoolRow, tier: CompareTier, nameForm: NameForm, all: RosterHit[]): void => {
+    const key = nameKey(row.fullName);
+    let classYear: number | null = null;
+    let classYearFrom: ClassYearFrom | null = null;
+    const result = (outcome: CompareOutcome, hits: RosterHit[] = all, tie: TieState | null = null, setAside: RosterHit[] = []) =>
+      out.push({ row, tier, nameForm, outcome, classYear, classYearFrom, hits, tie, setAside });
+    // Rule 3. Under another form of the name, the roster's own name must be on no other school's rows either,
+    // nor the roster row another form of one.
+    const elsewhere =
+      nameForm === 'other' &&
+      all.some((h) => (schoolsByName.get(nameKey(rosterName(h.player)))?.size ?? 0) > 0 || (claimedBy.get(h)?.size ?? 0) > 1);
+    if ((schoolsByName.get(key)?.size ?? 0) > 1 || elsewhere) {
+      result('name-at-two-schools');
+      return;
+    }
+    const stated = [...new Set(row.statedClassYears ?? [])];
+    if (row.classYear !== null) [classYear, classYearFrom] = [row.classYear, 'grade'];
+    else if (stated.length === 1) [classYear, classYearFrom] = [stated[0], 'profile'];
+    else if (stated.length === 0 && tier === 'class-year' && nameForm === 'same') {
+      const fromRoster = classYearFromRoster(all);
+      if (fromRoster !== null) [classYear, classYearFrom] = [fromRoster, 'roster'];
+    }
+    if (classYear === null) {
+      result('no-grade');
+      return;
+    }
+    const year = classYear;
+    const inSeason = year >= season.first && year <= season.last;
+    if (stated.some((y) => y !== year) || (classYearFrom === 'roster' && !inSeason)) {
+      result('class-year-differs');
+      return;
+    }
+    const agreeing = all.filter((h) => agrees(h, year));
+    if (agreeing.length === 0) {
+      result(
+        all.every((h) => birthYearsOf(h) === null && h.player.gradYear === null && h.team.classYears === undefined) ? 'no-class-year' : 'class-year-differs',
+      );
+      return;
+    }
+    let kept = agreeing;
+    let setAside: RosterHit[] = [];
+    // Where the file holds two club seasons, the latest season's rows are the ones compared.
+    const seasons = [...new Set(agreeing.map((h) => clubSeasonOf(file, h.team)))];
+    if (seasons.length > 1 && seasons.every((x) => x !== null)) {
+      const latest = (seasons as string[]).sort().at(-1)!;
+      kept = agreeing.filter((h) => clubSeasonOf(file, h.team) === latest);
+      setAside = agreeing.filter((h) => clubSeasonOf(file, h.team) !== latest);
+    }
+    if (new Set(kept.map(clubOf)).size > 1) {
+      // Rule 4's second case: exactly one of the clubs is tied by a page other than a league roster. The
+      // class-year tier only: its rosters (ECNL's, Hudl's) are this season's, where a GotSport roster is
+      // undated and keeps players a team once carried, so a second club there says nothing about which is
+      // current.
+      if (tier !== 'class-year') {
+        result('several-clubs', kept);
+        return;
+      }
+      const byOtherPage = new Set(
+        tiesOf(row)
+          .filter((a) => a.sources.some((s) => s.kind !== LEAGUE_ROSTER_KIND && !keptPages.has(s.url)))
+          .map((a) => `slug:${a.club}`),
+      );
+      const picked = [...new Set(kept.map(clubOf))].filter((c) => byOtherPage.has(c));
+      if (picked.length !== 1) {
+        result('several-clubs', kept);
+        return;
+      }
+      setAside = [...setAside, ...kept.filter((h) => clubOf(h) !== picked[0])];
+      kept = kept.filter((h) => clubOf(h) === picked[0]);
+    }
+    const club = kept[0].club;
+    const region = club === null ? undefined : regionOf.get(club);
+    if (club === null || region === undefined) result('no-club-record', kept);
+    else if (!isLocal(region, row)) result('club-elsewhere', kept);
+    else result('match', kept, tieOf(row, club, kept), setAside);
+  };
+
   for (const row of rows) {
     const key = nameKey(row.fullName);
-    const named = key === '' ? undefined : byName.get(key);
-    if (!named) continue;
+    const named = key === '' ? [] : (byName.get(key) ?? []);
+    const other = otherOf.get(row) ?? [];
     for (const tier of ['class-year', 'birth-years'] as const) {
-      const all = named.filter((h) => teamTier(h.team) === tier);
-      if (all.length === 0) continue;
-      let classYear: number | null = null;
-      let classYearFrom: ClassYearFrom | null = null;
-      const result = (outcome: CompareOutcome, hits: RosterHit[] = all, tie: TieState | null = null, setAside: RosterHit[] = []) =>
-        out.push({ row, tier, outcome, classYear, classYearFrom, hits, tie, setAside });
-      if ((schoolsByName.get(key)?.size ?? 0) > 1) {
-        result('name-at-two-schools');
+      const same = named.filter((h) => teamTier(h.team) === tier);
+      if (same.length > 0) {
+        judge(row, tier, 'same', same);
         continue;
       }
-      const stated = [...new Set(row.statedClassYears ?? [])];
-      if (row.classYear !== null) [classYear, classYearFrom] = [row.classYear, 'grade'];
-      else if (stated.length === 1) [classYear, classYearFrom] = [stated[0], 'profile'];
-      else if (stated.length === 0 && tier === 'class-year') {
-        const fromRoster = classYearFromRoster(all);
-        if (fromRoster !== null) [classYear, classYearFrom] = [fromRoster, 'roster'];
-      }
-      if (classYear === null) {
-        result('no-grade');
-        continue;
-      }
-      const year = classYear;
-      const inSeason = year >= season.first && year <= season.last;
-      if (stated.some((y) => y !== year) || (classYearFrom === 'roster' && !inSeason)) {
-        result('class-year-differs');
-        continue;
-      }
-      const agreeing = all.filter((h) => agrees(h, year));
-      if (agreeing.length === 0) {
-        result(
-          all.every((h) => birthYearsOf(h) === null && h.player.gradYear === null && h.team.classYears === undefined) ? 'no-class-year' : 'class-year-differs',
-        );
-        continue;
-      }
-      let kept = agreeing;
-      let setAside: RosterHit[] = [];
-      // Where the file holds two club seasons, the latest season's rows are the ones compared.
-      const seasons = [...new Set(agreeing.map((h) => clubSeasonOf(file, h.team)))];
-      if (seasons.length > 1 && seasons.every((x) => x !== null)) {
-        const latest = (seasons as string[]).sort().at(-1)!;
-        kept = agreeing.filter((h) => clubSeasonOf(file, h.team) === latest);
-        setAside = agreeing.filter((h) => clubSeasonOf(file, h.team) !== latest);
-      }
-      if (new Set(kept.map(clubOf)).size > 1) {
-        // Rule 4's second case: exactly one of the clubs is tied by a page other than a league roster. The
-        // class-year tier only: its rosters (ECNL's, Hudl's) are this season's, where a GotSport roster is
-        // undated and keeps players a team once carried, so a second club there says nothing about which is
-        // current.
-        if (tier !== 'class-year') {
-          result('several-clubs', kept);
-          continue;
-        }
-        const byOtherPage = new Set(
-          tiesOf(row)
-            .filter((a) => a.sources.some((s) => s.kind !== LEAGUE_ROSTER_KIND && !keptPages.has(s.url)))
-            .map((a) => `slug:${a.club}`),
-        );
-        const picked = [...new Set(kept.map(clubOf))].filter((c) => byOtherPage.has(c));
-        if (picked.length !== 1) {
-          result('several-clubs', kept);
-          continue;
-        }
-        setAside = [...setAside, ...kept.filter((h) => clubOf(h) !== picked[0])];
-        kept = kept.filter((h) => clubOf(h) === picked[0]);
-      }
-      const club = kept[0].club;
-      const region = club === null ? undefined : regionOf.get(club);
-      if (club === null || region === undefined) result('no-club-record', kept);
-      else if (!isLocal(region, row)) result('club-elsewhere', kept);
-      else result('match', kept, tieOf(row, club, kept), setAside);
+      // Only a row with no roster row under its own name in the tier is compared under another form of it.
+      const forms = other.filter((h) => teamTier(h.team) === tier);
+      if (forms.length > 0) judge(row, tier, 'other', forms);
     }
   }
   return out;

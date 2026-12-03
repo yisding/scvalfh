@@ -27,6 +27,11 @@ interface RecruitingWords {
   clubKind: string | null;
   /** A sentence naming schools no round searched, or null. */
   unsearched: string | null;
+  /**
+   * A sentence on a scouting site's page that counts as a profile once the player claims it (soccer's PrepSoccer
+   * pages, owner decision 2026-12-03; field hockey's rosters show one for a player who also plays soccer), or null.
+   */
+  claimedPage: string | null;
 }
 
 /**
@@ -48,6 +53,9 @@ const WORDS = bySport<RecruitingWords>({
     profilePlace: 'a California hometown',
     clubKind: null,
     unsearched: null,
+    // A field hockey player who also plays soccer shows her soccer page here ("PrepSoccer soccer profile").
+    claimedPage:
+      'A PrepSoccer soccer profile is the scouting site PrepSoccer’s page for a player who also plays soccer, linked only where the page says the player has claimed it.',
   },
   volleyball: {
     clubSources:
@@ -63,6 +71,7 @@ const WORDS = bySport<RecruitingWords>({
     // The WCAL and the WBAL joined the build on 2026-11-14, after the 2026-11-13 research; the round of 2026-11-14
     // searched their nineteen schools the same way (README, "Girls volleyball: recruiting"), so no school is unsearched.
     unsearched: null,
+    claimedPage: null,
   },
   soccer: {
     // The 2026-11-21 round (data/soccer/clubs.json's notes): the ties' sources by host are PrepSoccer and
@@ -80,6 +89,7 @@ const WORDS = bySport<RecruitingWords>({
     // 32 of the 82 teams had a roster on MaxPreps on 2026-11-21; only rostered players can be searched.
     unsearched:
       'Only the teams whose 2026-27 roster MaxPreps had posted by November 21, 2026 were searched, 32 of the 82; the others’ players are not listed yet.',
+    claimedPage: 'A PrepSoccer profile is the scouting site PrepSoccer’s page for the player, linked only where the page says the player has claimed it.',
   },
   basketball: {
     // The 2026-11-21 round (data/basketball/clubs.json's notes): Prep Hoops player pages and article cards first,
@@ -98,6 +108,7 @@ const WORDS = bySport<RecruitingWords>({
     // 58 of the 79 teams had a roster on MaxPreps on 2026-11-21; only rostered players can be searched.
     unsearched:
       'Only the teams whose 2026-27 roster MaxPreps had posted by November 21, 2026 were searched, 58 of the 79; the others’ players are not listed yet.',
+    claimedPage: null,
   },
   // No recruiting pages (lib/sports/current.ts SPORT_FEATURES): the section renders nothing.
   'val-soccer': {
@@ -110,6 +121,7 @@ const WORDS = bySport<RecruitingWords>({
     profilePlace: '',
     clubKind: null,
     unsearched: null,
+    claimedPage: null,
   },
 });
 
@@ -287,6 +299,7 @@ export function RecruitingSection({ commitCount }: { commitCount: number }) {
             year the roster shows along with {WORDS.profilePlace}. A MaxPreps profile is the
             player&rsquo;s own page on MaxPreps, where the rosters come from, linked only where the
             player or a parent has claimed it.
+            {WORDS.claimedPage ? ` ${WORDS.claimedPage}` : ''}
             {recruiting.researched.profiles
               ? ` They were last gathered on ${recruiting.profilesCheckedOn}.`
               : ' None has been gathered for this site yet.'}

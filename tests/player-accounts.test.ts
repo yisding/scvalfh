@@ -77,6 +77,27 @@ describe('data/player-accounts.json', () => {
     expect(AccountSchema.safeParse(page({ linkedBy: [] })).success).toBe(false);
     expect(maxPrepsCareerId(maxpreps.url)).toBe('abc123');
   });
+
+  it('takes a PrepSoccer page as a soccer page at the site\'s own player address (2026-12-03)', () => {
+    const prep = (over: object = {}) => page({ platform: 'prepsoccer', url: 'https://prepsoccer.com/player/jane-doe-2/', sports: ['soccer'], ...over });
+    expect(AccountSchema.safeParse(prep()).success).toBe(true);
+    expect(AccountSchema.safeParse(prep({ sports: ['field-hockey'] })).success).toBe(false);
+    expect(AccountSchema.safeParse(prep({ sports: ['soccer', 'lacrosse'] })).success).toBe(false);
+    expect(AccountSchema.safeParse(prep({ url: 'https://prepsoccer.com/program/bay-area-surf/' })).success).toBe(false); // a club's page
+    expect(AccountSchema.safeParse(prep({ url: 'https://prepsoccer.com/player/jane-doe' })).success).toBe(false); // the address as the site writes it
+    expect(AccountSchema.safeParse(prep({ url: 'https://prephoops.com/player/jane-doe/' })).success).toBe(false);
+  });
+
+  it('links a PrepSoccer page only where the page says the player has claimed it', () => {
+    // The file's own record of it: PrepSoccer writes a page for any player it covers, so the note must say the
+    // page was read as claimed ("Player Claimed: This player is currently claimed"), and when.
+    const pages = file.players.flatMap((p) => p.accounts.filter((a) => a.platform === 'prepsoccer').map((a) => ({ p, a })));
+    expect(pages.length).toBeGreaterThan(0);
+    for (const { p, a } of pages) {
+      expect(a.note, `${p.name}: ${a.url}`).toMatch(/Player Claimed: This player is currently claimed/);
+      expect(a.note, `${p.name}: ${a.url}`).toMatch(/read .*20\d\d-\d\d-\d\d/);
+    }
+  });
 });
 
 describe('what this build shows of them', () => {

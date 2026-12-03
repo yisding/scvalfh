@@ -2,7 +2,7 @@
   "builtBy": "Moved here on 2026-11-26 from each sport's rosters-enrichment.json (the varsity rows' profiles and the listed players'), and jv-profiles.json, by person (data/players.json id); every page was linked by the research rounds those files describe, and is kept as they linked it. A page two files linked is one account, with the sports both gave.",
   "notes": [
     "Each person's own recruiting pages, across every sport, under the person's registry id (data/players.json). A page is the person's, not a roster's: it follows her from season to season, school to school and squad to squad, and a page that shows her in two sports is one account.",
-    "Linked by the profile rule (README \"Recruiting profiles\"): a page names the player and a sport, and the school or a class year that agrees with the roster together with a hometown in the school's area. A MaxPreps career page is linked only once the player or a parent has claimed it. Social media is never a profile.",
+    "Linked by the profile rule (README \"Recruiting profiles\"): a page names the player and a sport, and the school or a class year that agrees with the roster together with a hometown in the school's area. A MaxPreps career page is linked only once the player or a parent has claimed it, and a PrepSoccer player page (a scouting site's, written for any player it covers) only where the page says the player has claimed it (owner decision, 2026-12-03). Social media is never a profile.",
     "A page shows a person's accounts on a roster row through data/<sport>/player-index.json, and checks each against the row: a class year the page states must agree with the row's grade, and a MaxPreps page must be the row's own career's.",
     "`pnpm build-players` keeps the file keyed: an id the registry retires (two records found to be one person) is rewritten to the one that stays, and `name` to the person's official name. Nothing else in it is ever written by a script."
   ],
@@ -23,7 +23,8 @@
       "notes": [
         "The JV players' own recruiting pages, linked by the rule of data/soccer/rosters-enrichment.json's profiles[]. Joined on team slug + the name the team page's JV list gives. No claimed-MaxPreps pages (the JV career pages were not read). A player on both the JV list and the varsity roster has her pages in the varsity file. The stale-grade marker is varsity-only: a JV page whose class year disagrees with the JV list is not linked. Recall is partial.",
         "Counts as written: 32 profiles for 31 JV players at 11 schools (5 NCSA, 3 SportsRecruits, 24 Hudl).",
-        "2026-12-03: the JV girls soccer rows were looked for again (README \"Girls soccer and boys basketball: recruiting\", \"The 2026-12-03 round\"; DATA-SOURCES §1.15). The JV list's footnote dates the profiles from this round; the earlier round was 2026-11-21."
+        "2026-12-03: the JV girls soccer rows were looked for again (README \"Girls soccer and boys basketball: recruiting\", \"The 2026-12-03 round\"; DATA-SOURCES §1.15). The JV list's footnote dates the profiles from this round; the earlier round was 2026-11-21.",
+        "2026-12-03, PrepSoccer: the address probe of that day (data/soccer/rosters-enrichment.json's notes) covered every JV row; one JV player's claimed page is linked (Lelie Vatton Raclot, Willow Glen)."
       ]
     },
     "basketball": {
@@ -2941,6 +2942,27 @@
       ]
     },
     {
+      "playerId": "p09f9cf91ae",
+      "name": "Sophia Li",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/sophia-li/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Piedmont Hills (its school link leads to the team page titled \"Piedmont Hills High School Soccer | San Jose, CA | Prep Soccer\"); class of 2029 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
+        }
+      ]
+    },
+    {
       "playerId": "p0a05c106d5",
       "name": "Jayla Gerrard",
       "accounts": [
@@ -3701,6 +3723,21 @@
           ],
           "classOf": 2029,
           "note": "On Menlo-Atherton High School's own girls soccer team on Hudl (Girls Varsity Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/emma-holtz/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Menlo-Atherton (its school link leads to the team page titled \"Menlo-Atherton High School Soccer | Atherton, CA | Prep Soccer\"); class of 2029 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -4298,6 +4335,21 @@
           ],
           "classOf": null,
           "note": "Hudl profile with no team of Notre Dame San Jose in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U13 GA  (2024 - Present)'; clubs.json membership: Almaden FC (GA 09/10, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U13 GA  (2024 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/jasmine-vemuri/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Notre Dame-San Jose (its school link leads to the team page titled \"Notre Dame-San Jose High School Soccer | San Jose, CA | Prep Soccer\"); class of 2027 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -5543,6 +5595,21 @@
           ],
           "classOf": 2027,
           "note": "Hudl profile with no team of Leigh in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2027 agrees with the roster. What ties it to the player: (a) page team entry 'Almaden FC AFC U18 GA (2026 - Present)'; clubs.json membership: Almaden FC (AFC U18 GA, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U18 GA (2026 - Present)' ; (c) club team 'Almaden FC AFC U18 GA (2026 - Present)' also carries 3 of this school's players: Ava Perez (Leigh), Emmi Pham (Leigh), Gianna Dini (Leigh). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/kaya-schaefer/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Leigh (its school link leads to the team page titled \"Leigh High School Soccer | San Jose, CA | Prep Soccer\"); class of 2027 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -7010,6 +7077,21 @@
           ],
           "classOf": 2028,
           "note": "On Branham High School's own girls soccer team on Hudl (Girls Varsity Soccer); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/megan-hellgren/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Branham (its school link leads to the team page titled \"Branham High School Soccer | San Jose, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -7268,6 +7350,27 @@
           ],
           "classOf": 2028,
           "note": "On Trinity Christian High School (Monterey)'s own boys basketball team on Hudl (TCHS Boys Varsity Basketball, 2026); the page states class of 2028, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "p184a23123a",
+      "name": "Jessica Lashgari",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/jessica-ariana-lashgari/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Valley Christian (its school link leads to the team page titled \"Valley Christian High School Soccer | San Jose, CA | Prep Soccer\"); class of 2028 agrees with the roster. The page gives her name as \"Jessica Ariana Lashgari\", the name Bay Area Surf's ECNL Regional League rosters list. Found from the roster's spelling of her name (the address probe tried only first and last names) and read twice, 2026-12-03."
         }
       ]
     },
@@ -13853,6 +13956,21 @@
           ],
           "classOf": null,
           "note": "Hudl profile with no team of Leigh in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'Almaden FC AFC U18 GA (2026 - Present)'; clubs.json membership: Almaden FC (AFC U18 GA, current) ; (a) page team entry 'Almaden FC AFC U13 GA  (2024 - Present)'; clubs.json membership: Almaden FC (AFC U18 GA, current) ; (a) page team entry 'Almaden FC AFC U15 GA  (2024 - Present)'; clubs.json membership: Almaden FC (AFC U18 GA, current) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U18 GA (2026 - Present)' ; (c) club team 'Almaden FC AFC U18 GA (2026 - Present)' also carries 3 of this school's players: Emmi Pham (Leigh), Gianna Dini (Leigh), Kaya Schaefer (Leigh) ; (c) club team 'Almaden FC AFC U13 GA  (2024 - Present)' also carries 2 of this school's players: Emmi Pham (Leigh), Gianna Dini (Leigh). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/ava-perez-2/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Leigh (its school link leads to the team page titled \"Leigh High School Soccer | San Jose, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -16162,6 +16280,21 @@
           ],
           "classOf": 2027,
           "note": "On Crystal Springs Uplands School Girls' Varsity Soccer (2025 - Present)'s own girls soccer team on Hudl (Crystal Springs Uplands School Girls' Varsity Soccer (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/malia-patolo/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Crystal Springs Uplands (its school link leads to the team page titled \"Crystal Springs Uplands High School Soccer | Hillsborough, CA | Prep Soccer\"); class of 2027 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -17211,6 +17344,21 @@
           ],
           "classOf": 2028,
           "note": null
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/vivian-baker/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Archbishop Mitty (its school link leads to the team page titled \"Archbishop Mitty High School Soccer | San Jose, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -17880,6 +18028,21 @@
           ],
           "classOf": 2029,
           "note": "On Archbishop Mitty High School's own girls soccer team on Hudl (Girls Varsity Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/sally-burns/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Archbishop Mitty (its school link leads to the team page titled \"Archbishop Mitty High School Soccer | San Jose, CA | Prep Soccer\"); class of 2029 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -18011,6 +18174,27 @@
       ]
     },
     {
+      "playerId": "p3cac761975",
+      "name": "Addi Bruni",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/addi-bruni/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Menlo School (its school link leads to the team page titled \"Menlo School Soccer | Atherton, CA | Prep Soccer\"); class of 2028 agrees with the roster. The page gives her name as \"Addison “Addi” Bruni\". The owner's pointer of 2026-12-03, reached again by that day's address probe, and read twice, 2026-12-03."
+        }
+      ]
+    },
+    {
       "playerId": "p3cd2267293",
       "name": "Haley Kim",
       "accounts": [
@@ -18106,6 +18290,21 @@
           ],
           "classOf": null,
           "note": "Hudl profile with no team of Silver Creek in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2008/09 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (no team named, unknown) ; (a) page team entry 'Almaden FC AFC U13 GA  (2025 - Present)'; clubs.json membership: Almaden FC (GA 08/09, past) ; (b) page location 'San Jose, CA' (school city San Jose); it is also the city of the page's club team 'Almaden FC AFC U13 GA  (2025 - Present)'. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/joslyn-barajas/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Silver Creek (its school link leads to the team page titled \"Silver Creek High School Soccer | San Jose, CA | Prep Soccer\"); class of 2027 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -21466,6 +21665,21 @@
           ],
           "classOf": 2028,
           "note": "Hudl profile with no team of Carlmont in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2028 agrees with the roster. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/ashleigh-bieser/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Carlmont (its school link leads to the team page titled \"Carlmont High School Soccer | Belmont, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -24221,6 +24435,27 @@
       ]
     },
     {
+      "playerId": "p5079afa05f",
+      "name": "Ashlan Klemmer",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/ashlan-klemmer/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Menlo-Atherton (its school link leads to the team page titled \"Menlo-Atherton High School Soccer | Atherton, CA | Prep Soccer\"); class of 2030 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
+        }
+      ]
+    },
+    {
       "playerId": "p508163f066",
       "name": "Josie Daniel",
       "accounts": [
@@ -25857,6 +26092,21 @@
           ],
           "classOf": 2029,
           "note": null
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/avery-richter/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Archbishop Mitty (its school link leads to the team page titled \"Archbishop Mitty High School Soccer | San Jose, CA | Prep Soccer\"); class of 2029 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -27566,6 +27816,21 @@
           ],
           "classOf": 2029,
           "note": "On Crystal Springs Uplands School Girls' Varsity Soccer (2025 - Present)'s own girls soccer team on Hudl (Crystal Springs Uplands School Girls' Varsity Soccer (2025 - Present)); class of 2029 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/claire-shin/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Crystal Springs Uplands (its school link leads to the team page titled \"Crystal Springs Uplands High School Soccer | Hillsborough, CA | Prep Soccer\"); class of 2029 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -29393,6 +29658,21 @@
           ],
           "classOf": 2029,
           "note": "On Leland High School's own girls soccer team on Hudl (Womens Varsity Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/jessica-teixeira/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Leland (its school link leads to the team page titled \"Leland High School Soccer | San Jose, CA | Prep Soccer\"); class of 2029 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -31163,6 +31443,21 @@
           ],
           "classOf": 2029,
           "note": "Hudl profile with no team of Willow Glen in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2029 agrees with the roster. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2010/11 (2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2010/11, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/mia-tally/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Willow Glen (its school link leads to the team page titled \"Willow Glen High School Soccer | San Jose, CA | Prep Soccer\"); class of 2029 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -36665,6 +36960,21 @@
           ],
           "classOf": null,
           "note": "Hudl profile with no team of Archbishop Mitty in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (ECNL, past) ; (c) club team 'De Anza Force Force (CA) ECNL G2009/10 (2023 - 2025)' also carries 4 of this school's players: Avery Richter (Archbishop Mitty), Sally Burns (Archbishop Mitty), Sophia Rodrigues (Archbishop Mitty), Vivian Baker (Archbishop Mitty). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/ayla-briski/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Archbishop Mitty (its school link leads to the team page titled \"Archbishop Mitty High School Soccer | San Jose, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -36845,6 +37155,27 @@
           ],
           "classOf": 2028,
           "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2024 - Present); Gold Basketball  15U UA Rise  (2024). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p7b6a4f99d7",
+      "name": "Kinsley Ozawa",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/kinsley-ozawa/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Los Gatos (its school link leads to the team page titled \"Los Gatos High School Soccer | Los Gatos, CA | Prep Soccer\"); class of 2030 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -40661,6 +40992,21 @@
           ],
           "classOf": null,
           "note": "Hudl profile with no team of Milpitas in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2008/09 (2023 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2008/09, current). Name on the page: Tea Eugenio. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/tea-eugenio/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Milpitas (its school link leads to the team page titled \"Milpitas High School Soccer | Milpitas, CA | Prep Soccer\"); class of 2027 agrees with the roster. The page gives her name as \"Téa Eugenio\". Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -43612,6 +43958,21 @@
           ],
           "classOf": 2028,
           "note": "On Pioneer High School's own girls soccer team on Hudl (Womens Varsity Soccer); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/valerie-contreras/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Pioneer (its school link leads to the team page titled \"Pioneer High School Soccer | San Jose, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -43747,6 +44108,21 @@
           ],
           "classOf": 2029,
           "note": "On Leland High School's own girls soccer team on Hudl (Womens Varsity Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/kaylani-ahn/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Leland (its school link leads to the team page titled \"Leland High School Soccer | San Jose, CA | Prep Soccer\"); class of 2029 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -45577,6 +45953,21 @@
           ],
           "classOf": 2028,
           "note": "On Branham High School's own girls soccer team on Hudl (Girls Varsity Soccer); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/kylee-fore/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Branham (its school link leads to the team page titled \"Branham High School Soccer | San Jose, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -51249,6 +51640,21 @@
           ],
           "classOf": 2028,
           "note": "Hudl profile with no team of Los Altos in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2028 agrees with the roster. What ties it to the player: (a) page team entry 'Almaden FC AFC U18 GA (2026 - Present)'; clubs.json membership: Almaden FC (GA 09/10, current) ; (a) page team entry 'Almaden FC AFC U17 GA (2026 - Present)'; clubs.json membership: Almaden FC (GA 09/10, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/rebecca-guting/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Los Altos (its school link leads to the team page titled \"Los Altos High School Soccer | Los Altos, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -55417,6 +55823,21 @@
           ],
           "classOf": null,
           "note": "Hudl profile with no team of Menlo School in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current) ; (a) page team entry 'De Anza Force Force (CA) ECNL G2008/09 (2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/everleigh-porter/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Menlo School (its school link leads to the team page titled \"Menlo School Soccer | Atherton, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -56676,6 +57097,21 @@
           ],
           "classOf": 2028,
           "note": "NCSA page that names Burlingame High School (Burlingame, CA); class of 2028 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/ella-vuong/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Burlingame (its school link leads to the team page titled \"Burlingame High School Soccer | Burlingame, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -58994,6 +59430,21 @@
           ],
           "classOf": null,
           "note": "On Archbishop Mitty High School's own girls soccer team on Hudl (Girls JV Soccer); states no class year. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/kate-gutierrez/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Archbishop Mitty (its school link leads to the team page titled \"Archbishop Mitty High School Soccer | San Jose, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -59805,6 +60256,21 @@
           ],
           "classOf": null,
           "note": "Hudl profile with no team of Crystal Springs Uplands in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); the page shows no class year. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/fiona-alston/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Crystal Springs Uplands (its school link leads to the team page titled \"Crystal Springs Uplands High School Soccer | Hillsborough, CA | Prep Soccer\"); class of 2028 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -60225,6 +60691,27 @@
           ],
           "classOf": 2027,
           "note": "On Half Moon Bay High School's own boys basketball team on Hudl (Half Moon Bay High School Boys Varsity Basketball (2024 - Present); Half Moon Bay High School Boys Freshmen Basketball (2023 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pcef98ef9e5",
+      "name": "Lelie Vatton Raclot",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/lelie-vatton-raclot/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Willow Glen (its school link leads to the team page titled \"Willow Glen High School Soccer | San Jose, CA | Prep Soccer\"); class of 2030 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -65403,6 +65890,21 @@
           ],
           "classOf": 2029,
           "note": "SportsRecruits page that names no high school; hometown San Jose, CA, in the school's own area; class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/megan-tran/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Piedmont Hills (its school link leads to the team page titled \"Piedmont Hills High School Soccer | San Jose, CA | Prep Soccer\"); class of 2029 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -68236,6 +68738,21 @@
           ],
           "classOf": 2029,
           "note": "SportsRecruits page that names El Camino high school (South san francisco, CA); class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/isabella-fernandez-2/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names El Caminoschoo (its school link leads to the team page titled \"El Caminoschoo High School Soccer | South San Francisco, CA | Prep Soccer\"); class of 2029 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },
@@ -71651,6 +72168,27 @@
           ],
           "classOf": 2028,
           "note": "On Soquel High School's own boys basketball team on Hudl (Boys Varsity Basketball, 2024 - Present); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pf9fcbe0094",
+      "name": "Caelyn Dyer",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/caelyn-dyer/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Notre Dame-San Jose (its school link leads to the team page titled \"Notre Dame-San Jose High School Soccer | San Jose, CA | Prep Soccer\"); class of 2027 agrees with the roster. Found by the address probe of 2026-12-03 and read twice, 2026-12-03."
         }
       ]
     },

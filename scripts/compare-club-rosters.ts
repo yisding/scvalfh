@@ -12,7 +12,9 @@
  * ("birth-years"). A GA team kept from Hudl is compared with the ECNL teams, and the GotSport roster it
  * supersedes is not compared.
  *
- *   pnpm compare-club-rosters                  the counts, and every match clubs.json does not cite yet
+ *   pnpm compare-club-rosters                  the counts, and every match clubs.json does not cite yet: under the
+ *                                              row's own name, then under another form of it (a nickname, a short
+ *                                              form, a spelling, a middle name), which a person checks before tying
  *   pnpm compare-club-rosters --all            every row a roster shares a name with, whatever the outcome
  *   pnpm compare-club-rosters --json <path>    also write every compared row to <path>
  *
@@ -117,7 +119,7 @@ const setAsideNote = (r: CompareRow): string =>
 
 /** The outcome as the report groups it: a match by how it stands in clubs.json, a birth-years row marked apart. */
 const kindOf = (r: CompareRow): string =>
-  `${r.tier === 'birth-years' ? 'birth-years ' : ''}${r.outcome === 'match' ? `match: ${r.tie}${r.classYearFrom === 'grade' ? '' : ` (class year from the ${r.classYearFrom})`}` : r.outcome}`;
+  `${r.nameForm === 'other' ? 'other-form ' : ''}${r.tier === 'birth-years' ? 'birth-years ' : ''}${r.outcome === 'match' ? `match: ${r.tie}${r.classYearFrom === 'grade' ? '' : ` (class year from the ${r.classYearFrom})`}` : r.outcome}`;
 
 export function main(argv: readonly string[] = process.argv.slice(2)): number {
   const all = argv.includes('--all');
@@ -139,14 +141,22 @@ export function main(argv: readonly string[] = process.argv.slice(2)): number {
   console.log(`club rosters read ${file.fetchedAt}: ${file.counts.teams} teams, ${file.counts.players} players`);
   // A row can have a result in each tier (an ECNL and a GA roster): counted once here, once per tier below.
   const named = new Set(compared.map((r) => r.row)).size;
-  console.log(`high school rows: ${rows.filter((r) => r.level === 'varsity').length} varsity, ${rows.filter((r) => r.level === 'jv').length} JV; ${named} share a name with a roster row`);
+  const formed = new Set(compared.filter((r) => r.nameForm === 'other').map((r) => r.row)).size;
+  console.log(
+    `high school rows: ${rows.filter((r) => r.level === 'varsity').length} varsity, ${rows.filter((r) => r.level === 'jv').length} JV; ${named - formed} share a name with a roster row, ${formed} more another form of one`,
+  );
   const count = (level: string, what: string) => compared.filter((r) => r.row.level === level && kindOf(r) === what).length;
   const kinds = [...new Set(compared.map(kindOf))].sort();
   for (const k of kinds) console.log(`  ${k.padEnd(40)} varsity ${String(count('varsity', k)).padStart(3)}   JV ${String(count('jv', k)).padStart(3)}`);
 
-  const open = compared.filter((r) => r.outcome === 'match' && r.tie !== 'linked');
+  const open = compared.filter((r) => r.outcome === 'match' && r.tie !== 'linked' && r.nameForm === 'same');
   console.log(`\nMatches clubs.json does not cite yet (${open.length}; a varsity row's tie goes in affiliations, a JV row's in jvAffiliations):`);
   for (const r of open) console.log(`${line(r, true)} [${r.tie}${r.tier === 'birth-years' ? ', on birth years' : ''}]${setAsideNote(r)}`);
+  // Rule 1 asks for the same name; these pass every other rule under another form of it. A nickname is weaker
+  // than a name, so each is for a person to check, and its source names the roster's spelling (`rosterName`).
+  const forms = compared.filter((r) => r.outcome === 'match' && r.tie !== 'linked' && r.nameForm === 'other');
+  console.log(`\nMatches under another form of the name clubs.json does not cite yet (${forms.length}; check each, and name the roster's spelling on the source as rosterName):`);
+  for (const r of forms) console.log(`${line(r, true)} [${r.tie}${r.tier === 'birth-years' ? ', on birth years' : ''}]${setAsideNote(r)}`);
   if (all) {
     for (const k of kinds) {
       console.log(`\n${k}:`);
