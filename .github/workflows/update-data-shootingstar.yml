@@ -33,8 +33,8 @@
 # group and a newer one cancels it, and the other refreshes' group is busy in these hours. Only this job writes
 # shootingstar.json, so a rebase never conflicts. Its push is retried (three tries).
 #
-# The commit message starts "data: refresh shootingstar", which deploy-cloudflare.yml accepts as a data commit
-# (tests/workflows.test.ts holds the file and the message to its gate).
+# The commit message starts "data: refresh shootingstar". The push is what makes Cloudflare Workers Builds rebuild and
+# deploy the field hockey Worker (README "Cloudflare Workers").
 
 name: update-data-shootingstar
 
@@ -225,9 +225,6 @@ jobs:
             const finals = f.games.filter((g) => g.status === "final").length;
             process.stdout.write(`${finals} of ${f.games.length} games final`);
           ')
-          # deploy-cloudflare.yml accepts this commit as data only because it is recognisably this one: author
-          # github-actions[bot], one parent, a message starting "data: refresh shootingstar", nothing but the file below
-          # (tests/workflows.test.ts).
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/field-hockey/shootingstar.json

@@ -19,7 +19,7 @@
 # the Thursday and Friday catch-ups (7:10 PM and 9:10 PM ET) fall on the next UTC day. The lines below are exactly
 # what `pnpm festival-crons` derived from festival.json as first published; tests/workflows.test.ts holds them to the
 # derivation over a frozen copy of those slots (tests/fixtures/festival/slots-2026.json), never the live file: the
-# whole suite also gates field hockey's Saturday refresh (update-data.yml), ci and the deploy, and a slot
+# whole suite also gates field hockey's Saturday refresh (update-data.yml) and ci, and a slot
 # TourneyMachine moves must fail none of them. Drift is reported instead: the "Schedule drift check" step below
 # compares `pnpm festival-crons` on the file it just fetched with these lines and leaves a warning on the run (never
 # a failure) when they differ; paste its lines here. Day-of-week is '*': with both day fields restricted, cron
@@ -51,8 +51,8 @@
 # hockey's and volleyball's Saturday refreshes Nov 28 is the last, so a manual run). This job's own push is retried
 # (three tries, below).
 #
-# The commit message starts "data: refresh festival", which deploy-cloudflare.yml accepts as a data commit
-# (tests/workflows.test.ts holds the file and the message to its gate).
+# The commit message starts "data: refresh festival". The push is what makes Cloudflare Workers Builds rebuild and
+# deploy the field hockey Worker (README "Cloudflare Workers").
 
 name: update-data-festival
 
@@ -226,9 +226,6 @@ jobs:
             const finals = f.games.filter((g) => g.status === "final").length;
             process.stdout.write(`${finals} of ${f.games.length} games final`);
           ')
-          # deploy-cloudflare.yml accepts this commit as data only because it is recognisably this one: author
-          # github-actions[bot], one parent, a message starting "data: refresh festival", nothing but the file below
-          # (tests/workflows.test.ts).
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/field-hockey/festival.json

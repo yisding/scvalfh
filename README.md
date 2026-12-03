@@ -1717,8 +1717,8 @@ top level of the upload but `_headers`, `_next/` and `_vinext/` unless `.assetsi
 out. Then each starts its server (`vinext start`, or the Worker in workerd through `vite preview`)
 and runs the same `scripts/smoke-server.sh` and axe passes against it (the Worker's axe pass outside a pull
 request only). The other sports' jobs build each sport with Next and as its Worker, whose prerender is
-vinext's, so they make no separate `pnpm build:vinext`. Uploading the Worker is
-`.github/workflows/deploy-cloudflare.yml`'s job (see "Cloudflare Workers").
+vinext's, so they make no separate `pnpm build:vinext`. Uploading the Worker is Cloudflare Workers
+Builds' job (see "Cloudflare Workers").
 
 ### Girls soccer
 
@@ -4141,18 +4141,18 @@ Copy `.env.example` to `.env` (or set the same variables in the host's dashboard
     (`update-data-soccer.yml` writes only `data/soccer/`, `update-data.yml` only `data/field-hockey/`).
   - `update-data-soccer.yml` refreshes the soccer data Nov–Mar, half an hour after each field hockey
     refresh, in the same concurrency group, and ci's `soccer` job builds and asserts the soccer site
-    on every PR. The Cloudflare Worker deploy (`deploy-cloudflare.yml`) is field hockey's only; it
-    lets soccer data commits through its gate so they never hold up a field hockey deploy.
+    on every PR. Its Cloudflare Worker, `scvalfh-soccer`, is built and deployed by Workers Builds on every
+    push to `main` (see "Cloudflare Workers").
 - **The boys basketball site.** A third project, set up as the soccer one is: build command `pnpm build`,
   `SCVAL_SPORT=basketball` and its own `SITE_URL` set before the first build, and
   `bash scripts/vercel-ignore-build.sh basketball` as its Ignored Build Step (the script now knows three
   sports: each project skips a build whose changes are only another sport's data).
   `update-data-basketball.yml` refreshes `data/basketball/` Nov–Mar (6:07 and 15:07 UTC, after the other two,
-  in the same concurrency group), ci's `basketball` job builds and asserts the site on every PR, and
-  `deploy-cloudflare.yml` lets its data commits through. No domain is chosen in the repo.
+  in the same concurrency group), and ci's `basketball` job builds and asserts the site on every PR. No domain
+  is chosen in the repo.
 - **The National Hockey Festival.** `update-data-festival.yml` commits `data/field-hockey/festival.json` up to
   three times an hour while the festival's games are on (Nov 26-28, 2026; see "The festival refresh"). Only the
-  field hockey build reads it, so only that project rebuilds, and `deploy-cloudflare.yml` lets its commits through.
+  field hockey build reads it, so only that project rebuilds.
 - **Rosters refresh for the winter sports.** `update-data-soccer.yml` and `update-data-basketball.yml` also
   run `pnpm fetch-rosters` and `pnpm fetch-rosters --level jv` on every run and commit
   `data/<sport>/rosters.json` and `data/<sport>/jv-rosters.json` when their content changed: coaches post
@@ -4167,9 +4167,8 @@ Copy `.env.example` to `.env` (or set the same variables in the host's dashboard
   asks for, with no upper bound. They are safe to delete at any time (the next request renders the
   404 again), every new build starts without them, and `pnpm assert:prerender` ignores them.
 - **vinext:** `pnpm build:vinext && pnpm start:vinext` on Node, or `pnpm deploy:cloudflare` to
-  Cloudflare Workers, which `.github/workflows/deploy-cloudflare.yml` runs after every green `ci`
-  run and snapshot refresh on `main` once an account is connected. See "vinext" and "Cloudflare
-  Workers" below.
+  Cloudflare Workers by hand. The live sites are deployed by Cloudflare Workers Builds on every push
+  to `main`. See "vinext" and "Cloudflare Workers" below.
 
 `SITE_URL` defaults to `http://localhost:3000` (`components/layout/site.ts`) when unset, so
 `metadataBase`, `robots.txt` and `sitemap.xml` will point at localhost until it's set in the
@@ -4320,45 +4319,22 @@ A real deploy needs:
 - `SITE_URL` set to the Worker's public origin in the build environment, since it is baked in at
   build time.
 
-`.github/workflows/deploy-cloudflare.yml` runs that deploy from GitHub Actions. It follows the `ci`
-workflow and the refreshes, `update-data`, `update-data-soccer`, `update-data-basketball`, `update-data-volleyball`,
-`update-data-val-soccer` and `update-data-festival` (`workflow_run`, on `main`), rather than `push`, because each refresh
-pushes its snapshot commit with `GITHUB_TOKEN`, and a push made with `GITHUB_TOKEN` starts no
-`push` workflow. Every run deploys `main`'s tip, and only when the code there has passed `ci` on
-`main`: it walks down from the tip past `update-data`'s data commits (by the bot, one parent, a
-`data: refresh snapshot`, `data: refresh player stats` or `data: refresh JV games` message, nothing
-but the snapshot, its meta file, `data/field-hockey/player-stats.json` and `data/field-hockey/jv.json`, tested by that job
-before it pushed) to the commit whose
-code ships, and deploys only if that commit has a successful `ci` run on `main` and nothing but the
-data changed above it. `tests/workflows.test.ts` holds the two workflows to the same messages and
-files.
-Otherwise it skips, and that commit's own `ci` run deploys once it passes; a red one never
-ships, even when a data refresh is rebased on top of it. Each successful deploy is recorded as a
-GitHub Deployment (environment `cloudflare`) for the commit it shipped, and a run skips a tip that
-already has one: so a green `ci` run on `main` (never a pull request's) deploys the commit it
-tested, plus any snapshot since, an `update-data` run deploys its new snapshot, and a run that
-finds the tip undeployed deploys it whatever happened to the run queued before it (GitHub keeps
-one pending run per workflow, so a displaced run loses nothing). Deploying the tip means an older
-build never overwrites a newer one, and `workflow_dispatch` deploys `main`'s tip by hand under the
-same `ci` check, recorded or not. It needs the `CLOUDFLARE_API_TOKEN` secret, a
-`CLOUDFLARE_ACCOUNT_ID` variable (or secret) and a `SITE_URL` variable holding a bare origin
-(Settings → Secrets and variables → Actions). Without the token every run is a green no-op with a
-notice saying so; a token without the other two fails, naming what is missing. Its build does not
-pin `SCVAL_BUILD_AT`, so the footer's stale-snapshot notice measures from the instant the deploy
-really built. Cloudflare's own Git integration (Workers Builds) could run `pnpm deploy:cloudflare`
-on each push instead; that path has not been tried here.
+**How the sites deploy.** Cloudflare's own Git integration (Workers Builds) builds and deploys every
+sport's Worker (`scvalfh`, `scvalfh-soccer`, `scvalfh-basketball`, `scvalfh-volleyball`, `scvalfh-val-soccer`)
+on every push to `main`, the refreshes' data commits included. Each build reports back to GitHub as a
+"Workers Builds: <worker>" check on the commit, linking its log in the Cloudflare dashboard. The build
+and deploy commands, each Worker's `SCVAL_SPORT` and `SITE_URL`, and the account's credentials are set
+there (Workers & Pages → the Worker → Settings → Build), not in this repo, so a build failure is read
+there. Builds do not wait for `ci`: what keeps a red commit off `main` is the pull request's own `ci`
+run, and a refresh runs the suite before it pushes. A build that fails leaves the last good version
+serving; the next push to `main` builds again.
 
-**One Worker per sport.** The workflow's job is a matrix over field hockey, soccer and basketball.
-Each sport builds with its own `SCVAL_SPORT`, uploads to its own Worker, reads its own origin from
-its own variable (`SITE_URL`, `SITE_URL_SOCCER`, `SITE_URL_BASKETBALL`), is recorded in its own
-GitHub Deployment environment (`cloudflare`, `cloudflare-soccer`, `cloudflare-basketball`) and
-queues in its own concurrency group. Soccer's or basketball's variable unset skips that sport
-alone (green, with a notice), so the sites can move over one at a time. A run also skips a sport
-when everything that changed since that sport's last recorded deploy is another sport's data, the
-rule `scripts/vercel-ignore-build.sh` applies on Vercel. CI's `soccer` and `basketball` jobs build
-their sport's Worker and check its packaging and name.
+A GitHub Actions deploy (`deploy-cloudflare.yml`, which waited for a green `ci` on `main` and let only
+recognised data commits ship above it) was the plan before Workers Builds was connected. It never
+deployed (no `CLOUDFLARE_API_TOKEN` was ever set), and it was removed on 2026-12-03 so the two could
+never both upload.
 
-**Why the sites are moving here from Vercel.** The Vercel team was paused in November 2026 for
+**Why the sites moved here from Vercel.** The Vercel team was paused in November 2026 for
 going over the Hobby plan's 10 GB of Fast Origin Transfer, the bytes Vercel's CDN fetches from
 behind itself on a cache miss. Every page here is prerendered, but Vercel's CDN cache is per
 deployment, each sport redeploys after every data refresh (about 4 a day per project), and most of
@@ -4366,12 +4342,6 @@ the ~1,000 pages per sport (games, dates, teams) are each requested rarely, so n
 crawlers' included, was a miss. Workers Static Assets and Worker requests are not billed by the
 byte: the free plan allows 100,000 Worker requests a day (every page and RSC request is one;
 `/_next/static/**` is free), and the $5 paid plan 10 million a month.
-
-No upload was made while this target was developed, since no Cloudflare account was available:
-what was verified is the dry run, the local workerd smoke and axe passes, and a full
-`pnpm deploy:cloudflare` that builds and prerenders and then stops at `cf deploy`'s "No
-authentication token found". CI's `cloudflare` job checks the same without credentials (see
-"Local development").
 
 ### The vinext patch
 

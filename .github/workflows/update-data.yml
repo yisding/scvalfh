@@ -36,10 +36,6 @@
 # feeds through the same politeness gate, then up to 102 si.com JV pages one at a time, 1 s apart):
 # allowed to fail, scoped to the team and the source, and a JV file the tests refuse is restored the
 # same way, so JV never costs the day's scores or stats.
-# deploy-cloudflare.yml ships these commits
-# without a ci run of its own only because it recognises them; the commit step below says how, and
-# tests/workflows.test.ts holds the two files to it.
-#
 # The push deliberately does NOT carry [skip ci]: the commit is what triggers the hosting
 # provider's rebuild, which is the entire point of the job.
 #
@@ -384,12 +380,8 @@ jobs:
             const c = require("./data/field-hockey/jv.json").counts;
             process.stdout.write(`${c.games} games, ${c.finals} final`);
           ')
-          # deploy-cloudflare.yml ships this commit without a ci run of its own only because it is
-          # recognisably this one: author github-actions[bot], one parent, a message starting
-          # "data: refresh snapshot", "data: refresh player stats" or "data: refresh JV games",
-          # nothing but data/field-hockey/snapshot.json, data/field-hockey/snapshot.meta.json, data/field-hockey/claims.json (which rides with
-          # the snapshot), data/field-hockey/player-stats.json and data/field-hockey/jv.json. Keep them in step (tests/workflows.test.ts checks the messages and files
-          # against the gate).
+          # Nothing but data/field-hockey/snapshot.json, data/field-hockey/snapshot.meta.json, data/field-hockey/claims.json
+          # (which rides with the snapshot), data/field-hockey/player-stats.json and data/field-hockey/jv.json.
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$JV" = "true" ]; then
@@ -444,7 +436,7 @@ jobs:
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
-      # Never fatal, and never failing the run (a failed run deploys nothing: deploy-cloudflare.yml). A file group this
+      # Never fatal, and never failing the run (a failed run pushes nothing, so nothing deploys). A file group this
       # run held back opens its issue, or updates the open one; a run that commits it again, or fetches it and the tests
       # accept it unchanged, closes it (scripts/held-back-issues.sh). A refresh that keeps serving an old copy is never
       # silent.

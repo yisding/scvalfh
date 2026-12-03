@@ -1,14 +1,9 @@
 /**
- * update-data.yml and deploy-cloudflare.yml must agree on what a data commit is.
- *
- * deploy-cloudflare ships main's tip without a ci run of its own only when every commit above the
- * last ci-tested one is recognisably update-data's: by the bot, one parent, a message with one of
- * the gate's prefixes, and nothing but the gate's data files. Both halves live in YAML shell, so a
- * new data file or a reworded message on one side silently stops deploys (or, worse, widens what
- * ships untested). These read both files as text and hold them to each other.
+ * The GitHub Actions workflows hold their logic in YAML shell, where a reworded step or a moved file fails silently.
+ * These read the workflow files as text and hold them to the scripts and data they drive.
  */
 
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -49,7 +44,6 @@ const updateValSoccer = read('update-data-val-soccer.yml');
 const updateFestival = read('update-data-festival.yml');
 /** Shooting Star Thanksgiving's results (field hockey's build, data/field-hockey/shootingstar.json), Nov 27-29 2026. */
 const updateShootingStar = read('update-data-shootingstar.yml');
-const deploy = read('deploy-cloudflare.yml');
 const updates = [update, updateSoccer, updateBasketball, updateVolleyball, updateValSoccer, updateFestival, updateShootingStar];
 
 /**
@@ -59,124 +53,6 @@ const updates = [update, updateSoccer, updateBasketball, updateVolleyball, updat
 const FROZEN_SLOTS: FestivalSlot[] = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'festival', 'slots-2026.json'), 'utf8'));
 /** Shooting Star's slots as first published (2026-11-28), frozen the same way. */
 const FROZEN_STAR_SLOTS: FestivalSlot[] = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'shootingstar', 'slots-2026.json'), 'utf8'));
-
-/** The player registry's files (scripts/refresh-player-registry.sh --files), which a refresh stages as `$registry`. */
-const registryFiles = execFileSync('bash', ['scripts/refresh-player-registry.sh', '--files'], { encoding: 'utf8' }).trim().split(/\s+/);
-
-/** Every path the refreshes stage: the arguments of their `git add` lines, `$registry` read as the registry's files. */
-const committedFiles = new Set(
-  updates.flatMap((u) =>
-    [...u.matchAll(/^\s*git add ([^\n]+)$/gm)].flatMap((m) =>
-      m[1].replace('$registry', registryFiles.join(' ')).trim().split(/\s+/).filter((a) => a !== '--'),
-    ),
-  ),
-);
-
-/** The literal start of every message the refreshes commit with, up to its first `$`. */
-const messagePrefixes = updates.flatMap((u) => [...u.matchAll(/git commit -m "([^"$]+)/g)].map((m) => m[1]));
-
-/** The prefixes the gate accepts, from its `startswith("…")` tests. */
-const gatePrefixes = [...deploy.matchAll(/startswith\("([^"]+)"\)/g)].map((m) => m[1]);
-
-/** The files the gate lets change above the ci-tested commit: the array its jq subtracts. */
-const gateFiles = (() => {
-  const m = /\[\.files\[\]\?\.filename\] - \[([^\]]+)\]/.exec(deploy);
-  return new Set(m ? [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]) : []);
-})();
-
-describe('the update-data commit and the deploy gate', () => {
-  it('found what it reads in both files', () => {
-    expect(committedFiles.size).toBeGreaterThan(0);
-    expect(messagePrefixes.length).toBeGreaterThan(0);
-    expect(gatePrefixes.length).toBeGreaterThan(0);
-    expect(gateFiles.size).toBeGreaterThan(0);
-  });
-
-  it('commits only files the gate accepts, and the gate accepts nothing else', () => {
-    expect([...committedFiles].sort()).toEqual([...gateFiles].sort());
-    expect([...gateFiles].sort()).toEqual([
-      'data/basketball/claims.json',
-      'data/basketball/clubs.json',
-      'data/basketball/freshman.json',
-      'data/basketball/jv-rosters.json',
-      'data/basketball/jv.json',
-      'data/basketball/player-index.json',
-      'data/basketball/player-stats.json',
-      'data/basketball/rosters.json',
-      'data/basketball/snapshot.json',
-      'data/basketball/snapshot.meta.json',
-      'data/commitments.json',
-      'data/field-hockey/claims.json',
-      'data/field-hockey/clubs.json',
-      'data/field-hockey/festival.json',
-      'data/field-hockey/jv.json',
-      'data/field-hockey/player-index.json',
-      'data/field-hockey/player-stats.json',
-      'data/field-hockey/shootingstar.json',
-      'data/field-hockey/snapshot.json',
-      'data/field-hockey/snapshot.meta.json',
-      'data/player-accounts.json',
-      'data/players.json',
-      'data/soccer/claims.json',
-      'data/soccer/clubs.json',
-      'data/soccer/freshman.json',
-      'data/soccer/jv-rosters.json',
-      'data/soccer/jv.json',
-      'data/soccer/player-index.json',
-      'data/soccer/player-stats.json',
-      'data/soccer/rosters.json',
-      'data/soccer/snapshot.json',
-      'data/soccer/snapshot.meta.json',
-      'data/val-soccer/claims.json',
-      'data/val-soccer/clubs.json',
-      'data/val-soccer/jv.json',
-      'data/val-soccer/player-index.json',
-      'data/val-soccer/snapshot.json',
-      'data/val-soccer/snapshot.meta.json',
-      'data/volleyball/claims.json',
-      'data/volleyball/clubs.json',
-      'data/volleyball/jv-rosters.json',
-      'data/volleyball/jv.json',
-      'data/volleyball/player-index.json',
-      'data/volleyball/player-stats.json',
-      'data/volleyball/rosters.json',
-      'data/volleyball/snapshot.json',
-      'data/volleyball/snapshot.meta.json',
-    ]);
-  });
-
-  it('every commit message is one the gate recognises, and every prefix is used', () => {
-    for (const msg of messagePrefixes) {
-      expect(
-        gatePrefixes.some((p) => msg.startsWith(p)),
-        `"${msg}" matches none of ${JSON.stringify(gatePrefixes)}`,
-      ).toBe(true);
-    }
-    for (const p of gatePrefixes) {
-      expect(messagePrefixes.some((msg) => msg.startsWith(p)), `gate prefix "${p}" is never committed`).toBe(true);
-    }
-  });
-
-  /**
-   * A refresh pushes with GITHUB_TOKEN, which starts no `push` workflow, so the deploy only ever hears of
-   * a refresh through workflow_run: a refresh missing from that list never ships its data.
-   */
-  it('deploys after every refresh workflow, by its name', () => {
-    const listed = /workflow_run:\s*\n\s*workflows: \[([^\]]+)\]/.exec(deploy)?.[1].split(',').map((w) => w.trim());
-    expect(listed).toBeDefined();
-    for (const u of updates) {
-      const name = /^name: (\S+)$/m.exec(u)?.[1];
-      expect(name).toBeDefined();
-      expect(listed, `deploy-cloudflare.yml never runs after ${name}`).toContain(name);
-    }
-    expect(listed).toContain('ci');
-  });
-
-  it('commits as the bot the gate looks for', () => {
-    for (const u of updates) expect(u).toMatch(/git config user\.name {2}"github-actions\[bot\]"/);
-    expect(deploy).toContain('(.author.login // "") == "github-actions[bot]"');
-  });
-});
 
 describe('the player stats step', () => {
   const step = stepBody(update, 'Fetch player stats');
@@ -415,9 +291,9 @@ describe('the teamViews budget gates ci, never the data cron', () => {
     expect(test).toMatch(/env:\s*\n\s*CI_GATE: '1'/);
   });
 
-  it('update-data.yml and deploy-cloudflare.yml never set CI_GATE', () => {
+  it('the update-data workflows never set CI_GATE', () => {
     expect(stepBody(update, 'Test')).toMatch(/^\s*pnpm test$/m);
-    for (const text of [update, updateSoccer, updateBasketball, updateFestival, deploy]) expect(text).not.toMatch(/^\s*CI_GATE:/m);
+    for (const text of updates) expect(text).not.toMatch(/^\s*CI_GATE:/m);
   });
 });
 
@@ -782,7 +658,7 @@ describe('the field hockey refresh stops at the season window, before it install
 /**
  * The National Hockey Festival's refresh (update-data-festival.yml): its crons are the ones lib/festival/festival-crons.ts
  * derives from the festival's slots as first published (a frozen copy, tests/fixtures/festival/slots-2026.json: this
- * suite also gates update-data.yml's Saturday refresh, ci and the deploy, so it must not fail when TourneyMachine
+ * suite also gates update-data.yml's Saturday refresh and ci, so it must not fail when TourneyMachine
  * moves a live slot; the job's own non-blocking drift check warns instead), its window is the festival's own dates,
  * and its cheap change check skips the refresh only when both version stamps were read and are equal. The checks
  * run their own shell here, with a `date`, `curl`, `gh` and `pnpm` that print what a case needs (jq is the runner's
@@ -925,7 +801,7 @@ describe.each(REFRESH_SUITES)('$label', (suite) => {
     const expected = festivalCrons(FROZEN_SLOTS);
     expect(expected.length).toBeGreaterThan(0);
     // The frozen slots, not the live file: a slot TourneyMachine moves mid-event must not fail this suite (it gates
-    // field hockey's own refresh and the deploy). The refresh job's drift check reports that case.
+    // field hockey's own refresh and ci). The refresh job's drift check reports that case.
     expect(crons).toEqual(expected);
   });
 

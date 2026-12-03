@@ -14,8 +14,8 @@
 # other, and it rebases before it pushes. The festival refresh (update-data-festival.yml) has its own group: in its
 # hours one of its pushes can land in the ~1 s between this job's pull and its push, and this push, not retried, then
 # fails; the next scheduled run recovers the data (an accepted risk, 2026-11-26).
-# The commit messages start "data: refresh val-soccer", which deploy-cloudflare.yml accepts
-# as a data commit (tests/workflows.test.ts holds the files and messages to the gate).
+# The commit messages start "data: refresh val-soccer". The push is what makes Cloudflare Workers Builds rebuild
+# and deploy the VAL soccer Worker (README "Cloudflare Workers").
 
 name: update-data-val-soccer
 
@@ -159,9 +159,6 @@ jobs:
             const c = meta.counts;
             process.stdout.write(`7th/8th ${c.games} games, ${c.finals} finals · 6th/7th ${j.games} games, ${j.finals} final`);
           ')
-          # deploy-cloudflare.yml accepts this commit as data only because it is recognisably this one: author
-          # github-actions[bot], one parent, a message starting "data: refresh val-soccer", nothing but the files below
-          # (tests/workflows.test.ts).
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$SNAPSHOT" = "true" ]; then
@@ -185,7 +182,7 @@ jobs:
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
-      # Never fatal, and never failing the run (a failed run deploys nothing: deploy-cloudflare.yml). A file group this
+      # Never fatal, and never failing the run (a failed run pushes nothing, so nothing deploys). A file group this
       # run held back opens its issue, or updates the open one; a run that commits it again, or fetches it and the tests
       # accept it unchanged, closes it (scripts/held-back-issues.sh). A refresh that keeps serving an old copy is never
       # silent.

@@ -4,8 +4,8 @@
 #
 #   scripts/held-back-issues.sh <sport> <group>...
 #
-# A refresh never fails over a group it holds back: a failed run deploys nothing (deploy-cloudflare.yml deploys only
-# after a successful one), so failing it would hold back the snapshot it did commit as well. The tests refusing a
+# A refresh never fails over a group it holds back: a failed run pushes nothing, so nothing deploys (Workers Builds
+# builds only what reaches main), and failing it would hold back the snapshot it did commit as well. The tests refusing a
 # group put back the committed copy of it (scripts/refresh-test.sh, scripts/refresh-player-registry.sh, the Push
 # step), and that committed copy is the known-good one the site keeps serving; git history holds every older one. What
 # used to be missing was anyone hearing of it: the run went green with a warning annotation, and the rosters waited
