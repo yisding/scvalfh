@@ -1,87 +1,87 @@
 {
   "cifssCrossCheck": {
-    "agreements": 11,
+    "agreements": 14,
     "cifssOnlyScored": 0,
-    "compared": 11,
+    "compared": 14,
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0",
-  "contentHash": "816fd20ed8f45a5cfdff2b9dd6fa084653b5fb771ec3844ba8e8f1aac8ee2e5b",
+  "contentHash": "dfe043826018186c10c6bffa6fe594965d8c1fe9fa1f33d6ad720fd9090e4231",
   "counts": {
     "byLeague": {
       "bval": {
         "backfilled": 0,
-        "finals": 27,
-        "games": 301,
-        "leagueGames": 132,
+        "finals": 34,
+        "games": 306,
+        "leagueGames": 136,
         "teams": 26
       },
       "pal": {
         "backfilled": 0,
-        "finals": 11,
-        "games": 227,
+        "finals": 21,
+        "games": 225,
         "leagueGames": 110,
         "teams": 16
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 16,
-        "games": 288,
-        "leagueGames": 143,
+        "finals": 25,
+        "games": 298,
+        "leagueGames": 153,
         "teams": 31
       },
       "psal": {
         "backfilled": 0,
-        "finals": 12,
-        "games": 268,
-        "leagueGames": 103,
+        "finals": 24,
+        "games": 273,
+        "leagueGames": 104,
         "teams": 23
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 6,
-        "games": 80,
+        "finals": 11,
+        "games": 78,
         "leagueGames": 25,
         "teams": 6
       },
       "scval": {
         "backfilled": 0,
-        "finals": 12,
-        "games": 202,
+        "finals": 18,
+        "games": 206,
         "leagueGames": 98,
         "teams": 15
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 4,
+        "finals": 8,
         "games": 119,
         "leagueGames": 40,
         "teams": 8
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 7,
+        "finals": 9,
         "games": 108,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 63,
-    "games": 1334,
-    "leagueGames": 707,
+    "finals": 101,
+    "games": 1354,
+    "leagueGames": 722,
     "mismatches": 2,
-    "pending": 11,
+    "pending": 16,
     "teams": 133
   },
   "crossCheck": {
-    "agreements": 13,
+    "agreements": 36,
     "backfilled": 0,
-    "compared": 123,
-    "conflicts": 0,
-    "sbliveOnlyScored": 3
+    "compared": 160,
+    "conflicts": 3,
+    "sbliveOnlyScored": 19
   },
-  "fetchedAt": "2026-12-01T15:19:20.312Z",
+  "fetchedAt": "2026-12-03T04:34:46.517Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -98,8 +98,10 @@
       "finalsDelta": 0,
       "id": "bval",
       "missingPast": 0,
-      "reasons": [],
-      "state": "fresh"
+      "reasons": [
+        "BVAL revised the West Valley schedule after our copy (revised 11/16/26); official dates may be out of date."
+      ],
+      "state": "partial"
     },
     {
       "backfilled": 0,
@@ -156,12 +158,12 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 12,
+  "officialFixturesUnmatched": 8,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 172,
     "official": 6,
-    "sblive": 46
+    "sblive": 48
   },
   "sources": [
     {
@@ -211,7 +213,7 @@
     },
     {
       "label": "milpitas schedule",
-      "rowCount": 28,
+      "rowCount": 29,
       "status": "ok"
     },
     {
@@ -231,7 +233,7 @@
     },
     {
       "label": "fremont schedule",
-      "rowCount": 24,
+      "rowCount": 25,
       "status": "ok"
     },
     {
@@ -246,12 +248,12 @@
     },
     {
       "label": "monta-vista schedule",
-      "rowCount": 28,
+      "rowCount": 29,
       "status": "ok"
     },
     {
       "label": "santa-clara schedule",
-      "rowCount": 27,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -261,7 +263,7 @@
     },
     {
       "label": "wilcox schedule",
-      "rowCount": 25,
+      "rowCount": 26,
       "status": "ok"
     },
     {
@@ -371,7 +373,7 @@
     },
     {
       "label": "leland schedule",
-      "rowCount": 29,
+      "rowCount": 30,
       "status": "ok"
     },
     {
@@ -381,7 +383,7 @@
     },
     {
       "label": "silver-creek schedule",
-      "rowCount": 19,
+      "rowCount": 20,
       "status": "ok"
     },
     {
@@ -391,7 +393,7 @@
     },
     {
       "label": "gilroy schedule",
-      "rowCount": 18,
+      "rowCount": 31,
       "status": "ok"
     },
     {
@@ -401,7 +403,7 @@
     },
     {
       "label": "oak-grove schedule",
-      "rowCount": 16,
+      "rowCount": 18,
       "status": "ok"
     },
     {
@@ -416,7 +418,7 @@
     },
     {
       "label": "prospect schedule",
-      "rowCount": 12,
+      "rowCount": 14,
       "status": "ok"
     },
     {
@@ -492,7 +494,7 @@
     {
       "label": "BVAL · West Valley official schedule revision check",
       "rowCount": null,
-      "status": "ok"
+      "status": "stale"
     },
     {
       "label": "wcal league metadata",
@@ -571,7 +573,7 @@
     },
     {
       "label": "kings-academy schedule",
-      "rowCount": 23,
+      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -786,7 +788,7 @@
     },
     {
       "label": "monterey schedule",
-      "rowCount": 17,
+      "rowCount": 18,
       "status": "ok"
     },
     {
@@ -816,7 +818,7 @@
     },
     {
       "label": "marina-mariners schedule",
-      "rowCount": 32,
+      "rowCount": 34,
       "status": "ok"
     },
     {
@@ -841,7 +843,7 @@
     },
     {
       "label": "st-francis-watsonville schedule",
-      "rowCount": 27,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -851,12 +853,12 @@
     },
     {
       "label": "everett-alvarez schedule",
-      "rowCount": 13,
+      "rowCount": 16,
       "status": "ok"
     },
     {
       "label": "gonzales schedule",
-      "rowCount": 17,
+      "rowCount": 19,
       "status": "ok"
     },
     {
@@ -866,27 +868,27 @@
     },
     {
       "label": "king-city schedule",
-      "rowCount": 12,
+      "rowCount": 14,
       "status": "ok"
     },
     {
       "label": "north-monterey-county schedule",
-      "rowCount": 12,
+      "rowCount": 14,
       "status": "ok"
     },
     {
       "label": "pajaro-valley schedule",
-      "rowCount": 9,
+      "rowCount": 11,
       "status": "ok"
     },
     {
       "label": "seaside schedule",
-      "rowCount": 27,
+      "rowCount": 31,
       "status": "ok"
     },
     {
       "label": "stevenson schedule",
-      "rowCount": 12,
+      "rowCount": 22,
       "status": "ok"
     },
     {
@@ -901,7 +903,7 @@
     },
     {
       "label": "pacific-collegiate schedule",
-      "rowCount": 7,
+      "rowCount": 8,
       "status": "ok"
     },
     {
@@ -921,7 +923,7 @@
     },
     {
       "label": "kirby schedule",
-      "rowCount": 22,
+      "rowCount": 23,
       "status": "ok"
     },
     {
@@ -976,7 +978,7 @@
     },
     {
       "label": "oceana schedule",
-      "rowCount": 23,
+      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -1041,7 +1043,7 @@
     },
     {
       "label": "pacific-bay-christian schedule",
-      "rowCount": 12,
+      "rowCount": 14,
       "status": "ok"
     },
     {
@@ -1051,7 +1053,7 @@
     },
     {
       "label": "sf-christian schedule",
-      "rowCount": 9,
+      "rowCount": 15,
       "status": "ok"
     },
     {
@@ -1081,12 +1083,7 @@
     },
     {
       "label": "stratford schedule",
-      "rowCount": 17,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2125-bval-mt-hamilton scoreboard 2026-11-30",
-      "rowCount": 1,
+      "rowCount": 19,
       "status": "ok"
     },
     {
@@ -1095,8 +1092,8 @@
       "status": "ok"
     },
     {
-      "label": "sblive 2128-bval-west-valley scoreboard 2026-11-30",
-      "rowCount": 3,
+      "label": "sblive 2125-bval-mt-hamilton scoreboard 2026-12-02",
+      "rowCount": 1,
       "status": "ok"
     },
     {
@@ -1105,18 +1102,13 @@
       "status": "ok"
     },
     {
-      "label": "sblive 2259-pcal-cypress scoreboard 2026-11-30",
-      "rowCount": 0,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2259-pcal-cypress scoreboard 2026-12-01",
+      "label": "sblive 2128-bval-west-valley scoreboard 2026-12-02",
       "rowCount": 4,
       "status": "ok"
     },
     {
-      "label": "sblive 2260-pcal-gabilan scoreboard 2026-11-30",
-      "rowCount": 0,
+      "label": "sblive 2259-pcal-cypress scoreboard 2026-12-02",
+      "rowCount": 2,
       "status": "ok"
     },
     {
@@ -1125,28 +1117,23 @@
       "status": "ok"
     },
     {
-      "label": "sblive 2261-pcal-mission scoreboard 2026-11-30",
-      "rowCount": 1,
+      "label": "sblive 2260-pcal-gabilan scoreboard 2026-12-02",
+      "rowCount": 0,
       "status": "ok"
     },
     {
       "label": "sblive 2261-pcal-mission scoreboard 2026-12-01",
-      "rowCount": 5,
+      "rowCount": 6,
       "status": "ok"
     },
     {
-      "label": "sblive 2262-pcal-santa-lucia scoreboard 2026-11-30",
-      "rowCount": 1,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2262-pcal-santa-lucia scoreboard 2026-12-01",
+      "label": "sblive 2261-pcal-mission scoreboard 2026-12-02",
       "rowCount": 3,
       "status": "ok"
     },
     {
-      "label": "sblive 2263-pal-bay scoreboard 2026-11-30",
-      "rowCount": 1,
+      "label": "sblive 2262-pcal-santa-lucia scoreboard 2026-12-02",
+      "rowCount": 0,
       "status": "ok"
     },
     {
@@ -1155,8 +1142,8 @@
       "status": "ok"
     },
     {
-      "label": "sblive 2264-pal-ocean scoreboard 2026-11-30",
-      "rowCount": 1,
+      "label": "sblive 2263-pal-bay scoreboard 2026-12-02",
+      "rowCount": 6,
       "status": "ok"
     },
     {
@@ -1165,18 +1152,18 @@
       "status": "ok"
     },
     {
-      "label": "sblive 2272-psal-north scoreboard 2026-12-01",
-      "rowCount": 5,
+      "label": "sblive 2264-pal-ocean scoreboard 2026-12-02",
+      "rowCount": 7,
       "status": "ok"
     },
     {
-      "label": "sblive 2273-psal-south scoreboard 2026-12-01",
+      "label": "sblive 2272-psal-north scoreboard 2026-12-02",
       "rowCount": 1,
       "status": "ok"
     },
     {
-      "label": "sblive 2282-scval-de-anza scoreboard 2026-11-30",
-      "rowCount": 2,
+      "label": "sblive 2273-psal-south scoreboard 2026-12-02",
+      "rowCount": 0,
       "status": "ok"
     },
     {
@@ -1185,13 +1172,18 @@
       "status": "ok"
     },
     {
-      "label": "sblive 2283-scval-el-camino scoreboard 2026-11-30",
-      "rowCount": 0,
+      "label": "sblive 2282-scval-de-anza scoreboard 2026-12-02",
+      "rowCount": 4,
       "status": "ok"
     },
     {
       "label": "sblive 2283-scval-el-camino scoreboard 2026-12-01",
       "rowCount": 3,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2283-scval-el-camino scoreboard 2026-12-02",
+      "rowCount": 6,
       "status": "ok"
     },
     {
@@ -1205,18 +1197,23 @@
       "status": "ok"
     },
     {
+      "label": "sblive 2326-wbal scoreboard 2026-12-02",
+      "rowCount": 4,
+      "status": "ok"
+    },
+    {
       "label": "sblive 2327-wcal scoreboard 2026-12-01",
       "rowCount": 2,
       "status": "ok"
     },
     {
-      "label": "sblive 30792-psal-bay scoreboard 2026-12-01",
-      "rowCount": 4,
+      "label": "sblive 2327-wcal scoreboard 2026-12-02",
+      "rowCount": 1,
       "status": "ok"
     },
     {
-      "label": "sblive 31322-bval-santa-teresa-north scoreboard 2026-11-30",
-      "rowCount": 3,
+      "label": "sblive 30792-psal-bay scoreboard 2026-12-02",
+      "rowCount": 1,
       "status": "ok"
     },
     {
@@ -1225,18 +1222,18 @@
       "status": "ok"
     },
     {
-      "label": "sblive 31323-bval-santa-teresa-south scoreboard 2026-11-30",
+      "label": "sblive 31322-bval-santa-teresa-north scoreboard 2026-12-02",
       "rowCount": 1,
       "status": "ok"
     },
     {
       "label": "sblive 31323-bval-santa-teresa-south scoreboard 2026-12-01",
-      "rowCount": 2,
+      "rowCount": 3,
       "status": "ok"
     },
     {
-      "label": "sblive scoreboard 2026-11-17",
-      "rowCount": 24,
+      "label": "sblive 31323-bval-santa-teresa-south scoreboard 2026-12-02",
+      "rowCount": 6,
       "status": "ok"
     },
     {
@@ -1290,13 +1287,33 @@
       "status": "ok"
     },
     {
+      "label": "sblive scoreboard 2026-12-02",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
       "label": "sblive carlmont games",
-      "rowCount": 25,
+      "rowCount": 26,
+      "status": "ok"
+    },
+    {
+      "label": "sblive del-mar games",
+      "rowCount": 14,
+      "status": "ok"
+    },
+    {
+      "label": "sblive el-camino-ssf games",
+      "rowCount": 21,
+      "status": "ok"
+    },
+    {
+      "label": "sblive gonzales games",
+      "rowCount": 23,
       "status": "ok"
     },
     {
       "label": "sblive harbor games",
-      "rowCount": 18,
+      "rowCount": 19,
       "status": "ok"
     },
     {
@@ -1310,38 +1327,33 @@
       "status": "ok"
     },
     {
-      "label": "sblive woodside games",
-      "rowCount": 24,
-      "status": "ok"
-    },
-    {
       "label": "cifsshome.org Central Coast Section field hockey",
-      "rowCount": 42,
+      "rowCount": 46,
       "status": "ok"
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 143,
+      "rowCount": 155,
       "status": "ok"
     },
     {
       "label": "cifsshome.org Northern Section field hockey",
-      "rowCount": 3,
+      "rowCount": 4,
       "status": "ok"
     },
     {
       "label": "cifsshome.org SAC-Joaquin Section field hockey",
-      "rowCount": 121,
+      "rowCount": 127,
       "status": "ok"
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1104,
+      "rowCount": 1116,
       "status": "ok"
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 260,
+      "rowCount": 278,
       "status": "ok"
     },
     {
@@ -1355,8 +1367,8 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-01",
-  "warnings": 27,
+  "today": "2026-12-02",
+  "warnings": 29,
   "window": {
     "firstGame": "2026-11-16T18:30:00",
     "lastGame": "2027-02-16T19:30:00",
