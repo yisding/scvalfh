@@ -8807,6 +8807,26 @@
         }
       ],
       "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): 3Stripes Gold West Regional I & II 2026 (2026-04-10, Anaheim / Ladera Ranch / Oakland / Avondale): South Bay H2G 16U (16U, class of 2028) lists a player of this name and class year, which agrees with the roster grade, on one club that season. Left out on 2026-12-01 under the rule of the time. Rule (b), with the transfer joined in data/player-identity.json the same day: the record names Overfelt (San Jose), the school whose 2025-26 varsity listed a Derrick Jones in grade 10, class of 2028, as the record gives (grade 10th), and gives a hometown of Hollister, the school's own city, and a height of 73 inches, the 6'1\" of the Hollister roster row. He is on no Overfelt roster this season. Hollister's 2026-27 roster (grade 11, class of 2028) is the same player after a move; the record's school is the one he left; medium. The roster, the record and its team history were read again live, 2026-12-03; a search the same day (Hudl, Prep Hoops, the web) found no other page tying him to a club."
+    },
+    {
+      "playerId": "pc678149d6a",
+      "name": "Jordan Rice",
+      "club": "team-esface",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prephoops.com/player/jordan-rice-2/",
+          "kind": "other",
+          "quote": "Jordan Rice is a 6'4\" Small Forward/Combo Guard in the 2027 class. Rice attends Carlmont in Northern California and plays club basketball for Team Esface.",
+          "statedSchool": "Carlmont",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Prep Hoops player page (server HTML) names Jordan Rice, class of 2027, who attends Carlmont (linked to the Prep Hoops team page titled \"Carlmont High School Basketball | Belmont, CA | Prep Hoops\", the right city) and \"plays club basketball for Team Esface\". The class year agrees with the roster (grade 12). The page gives no date for the club line (only the profile's creation date, May 20, 2025), so the status is unknown. Found 2026-12-03 by the commitment round (Carlmont's roster is new since 2026-11-25) and read again at assembly; he is on no kept Passport roster."
     }
   ]
 }

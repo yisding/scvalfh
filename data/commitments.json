@@ -1,6 +1,6 @@
 {
   "builtBy": "Merged on 2026-11-26 from each build's data/<sport>/commits.json (each round as `rounds` records it), by person (data/players.json id). A college two files held is one record, with both files' programs and sources; a commitment two files held (Katarina Smith's, in field hockey and soccer) is one, the better-sourced record with the other's sources added.",
-  "capturedAt": "2026-11-25",
+  "capturedAt": "2026-12-03",
   "notes": [
     "Each person's college commitment, in any sport, under the person's registry id (data/players.json): a person has at most one. A build shows the commitments of the people on its varsity rosters this season, found through data/<sport>/player-index.json, so a two-sport player's commitment is on both builds' pages and stays with her from season to season.",
     "The research rules are each round's (`rounds`, README \"College commitments\"): official sources only, social media only as an official account's post, every commitment checked twice. `pnpm build-players` keeps the file keyed (an id the registry retires is rewritten to the one that stays, `name` to the official name); nothing else in it is ever written by a script."
@@ -407,6 +407,28 @@
         }
       ],
       "checkedOn": "2026-11-13"
+    },
+    {
+      "slug": "carnegie-mellon",
+      "name": "Carnegie Mellon University",
+      "shortName": "Carnegie Mellon",
+      "city": "Pittsburgh",
+      "state": "PA",
+      "programs": [
+        {
+          "sport": "basketball",
+          "division": "ncaa-d3",
+          "conference": "University Athletic Association",
+          "url": "https://athletics.cmu.edu/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.uaasports.info/sports/mbkb/index",
+          "what": "The University Athletic Association's own site (men's basketball page, HTTP 200, read 2026-12-03): its member list has Carnegie Mellon University, 5000 Forbes Avenue, Pittsburgh, PA, a full member, with its athletics site athletics.cmu.edu; the site's metadata gives Division 'DIII'. athletics.cmu.edu itself answered 403 here, so the program link is the athletics site's home page the conference gives."
+        }
+      ],
+      "checkedOn": "2026-12-03"
     },
     {
       "slug": "chapman",
@@ -3729,10 +3751,18 @@
       "name": "Adrian Barnett",
       "college": "washington-state",
       "sport": "football",
-      "status": "committed",
-      "asOf": "2026-06-02",
+      "status": "signed",
+      "asOf": "2026-12-02",
       "confidence": "high",
       "sources": [
+        {
+          "url": "https://wsucougars.com/news/2026/12/02/cougar-football-adds-23-on-national-signing-day",
+          "kind": "college-release",
+          "quote": "Adrian Barnett Wide Receiver 6-4 / 195 San Jose, Calif. The Kings Academy WASHINGTON STATE FRESHMAN (2027): Will enroll at WSU in January and participate in spring practice.",
+          "statedSchool": "The Kings Academy",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-12-02"
+        },
         {
           "url": "https://www.on3.com/rivals/adrian-barnett-285180/",
           "kind": "other",
@@ -3766,7 +3796,7 @@
           "sourceDate": null
         }
       ],
-      "basis": "On3/Rivals (server-rendered) names him with 'Sunnyvale, CA · The Kings Academy', class 2027 (the roster's class) and 'Washington State Cougars Committed · 6/2/2026' (rule (a): school with its city). The Spokesman-Review of 2026-06-02 reports the commitment of the class-of-2027 athlete from 'the King’s Academy in Sunnydale [sic], California'; Prep Redzone lists the same commitment. He is on The King's Academy's 2026-27 varsity basketball roster (grade 12). Football, not basketball."
+      "basis": "Signed: Washington State's own football release of 2026-12-02 (early signing day; headline 'Cougar Football Adds 24 on National Signing Day') lists him with The Kings Academy, class of 2027 (FRESHMAN (2027), enrolling in January), read 2026-12-03 by the commitment round and again at assembly; asOf is the signing. The commitment of 2026-06-02 rests on the pages below. On3/Rivals (server-rendered) names him with 'Sunnyvale, CA · The Kings Academy', class 2027 (the roster's class) and 'Washington State Cougars Committed · 6/2/2026' (rule (a): school with its city). The Spokesman-Review of 2026-06-02 reports the commitment of the class-of-2027 athlete from 'the King’s Academy in Sunnydale [sic], California'; Prep Redzone lists the same commitment. He is on The King's Academy's 2026-27 varsity basketball roster (grade 12). Football, not basketball."
     },
     {
       "playerId": "pb96f9e6610",
@@ -3895,6 +3925,34 @@
         }
       ],
       "basis": "MAX Field Hockey's player page for her (served as HTML since MAX moved to WordPress; earlier rounds could read MAX only through a script and used it as a lead) names her, class of 2027, hometown Temecula, CA, high school Temecula Valley, club Myto, and 'Committed to Barton', linking MAX's college page for Barton College (Wilson, NC, Division II, South Atlantic Conference); its California commitments table lists the same row first. Rule (a): the page names the player, the college and the school in field hockey; class 2027 agrees with roster grade 12, and Myto is the club data/clubs.json ties her to. Medium, not high: MAX takes commitments its users report, and nothing else confirms it; her own SportsRecruits and NCSA profiles (2027, Temecula Valley, Myto) show no commitment, nor do FH College Path, Barton's site or Myto's. No date: the profile page's metadata says it was published 2026-10-14, which dates the page, not the commitment. Found by the 2026-10-22 list sweep; a checker and an independent refuter both re-read it and kept it as medium. High since 2026-11-25: her own FieldLevel field hockey page, already linked on her row, now shows 'Committed', Barton College, NCAA D2, class of 2027 and Temecula Valley High School, with a timeline entry of Nov 14 ('Joining Barton College women's field hockey'): a second page, her own, that names the school. The page is drawn by script; two separate browser reads agree. The date is the page's timeline entry, without a year beside it, so asOf stays unset."
+    },
+    {
+      "playerId": "pc678149d6a",
+      "name": "Jordan Rice",
+      "college": "carnegie-mellon",
+      "sport": "basketball",
+      "status": "committed",
+      "asOf": "2026-10-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prephoops.com/player/jordan-rice-2/",
+          "kind": "other",
+          "quote": "Jordan Rice is a 6'4\" Small Forward/Combo Guard in the 2027 class. Rice attends Carlmont in Northern California and plays club basketball for Team Esface. … Carnegie Mellon Committed",
+          "statedSchool": "Carlmont (page links prephoops.com/team/ca/carlmont/, titled 'Carlmont High School Basketball | Belmont, CA')",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://prephoops.com/commitments/?state=Northern+California",
+          "kind": "event",
+          "quote": "Jordan Rice SF/CG Class 2027 State: Northern California High School: Carlmont COMMITTED 10/29/26",
+          "statedSchool": "Carlmont",
+          "statedClassYear": 2027,
+          "sourceDate": "10/29/26"
+        }
+      ],
+      "basis": "Prep Hoops' page for him (the -2 address; prephoops.com/player/jordan-rice/ is an Illinois player of 2021) names Carlmont, linking the school's Prep Hoops team page in Belmont, CA, class 2027 (the roster's grade 12), and shows 'Carnegie Mellon Committed'; Prep Hoops' Northern California commitments list has the entry of 10/29/26 with the same school and class, its college cell the Carnegie Mellon logo (linking prephoops.com/college/carnegie-mellon/; each row is the name, then its college's logo, as Rocco Smith's Linfield row is). Carlmont's roster is new since 2026-11-25. Found by the commitment round of 2026-12-03; both pages read twice that day by the pass and again at assembly. No college or school announcement found (athletics.cmu.edu answered 403)."
     },
     {
       "playerId": "pc9eb12fa14",
