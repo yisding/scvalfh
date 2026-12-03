@@ -63,7 +63,8 @@ import type { Game, Team, TeamId, TeamSlug } from '../types';
 export const ELO_BASE = 1500;
 /**
  * Elo points per unit of expected margin: per goal in field hockey and soccer (see above for how it was set),
- * per point in basketball, whose value is a rule of thumb checked on one season (lib/sports/basketball.ts).
+ * per point in basketball and per set in volleyball, each fitted on its own seasons (lib/sports/basketball.ts,
+ * lib/sports/volleyball.ts).
  * The name is from when every sport here scored goals.
  */
 export const ELO_PER_GOAL = SPORT.ratings.eloPerUnit;
