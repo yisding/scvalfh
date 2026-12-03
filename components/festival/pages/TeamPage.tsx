@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import FestivalChrome from '../FestivalChrome';
 import FestivalPoolTable from '../FestivalPoolTable';
 import FollowButton from '../FollowButton';
+import { NowOrNext } from '../LiveWords';
 import PlacementPath from '../PlacementPath';
 import TeamGameList from '../TeamGameList';
 import { opponentWords } from '../festival-model';
@@ -103,7 +104,9 @@ export function TeamPage({ event, team }: { event: FestivalEventId; team: string
       <dl className="mt-3 mb-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-body">
         <dt className="text-ink-2">Record</dt>
         <dd className="m-0 text-ink">{summary.join(' · ')}</dd>
-        <dt className="text-ink-2">{card.next?.status === 'live' ? 'Now' : 'Next'}</dt>
+        <dt className="text-ink-2">
+          <NowOrNext live={card.next?.status === 'live'} />
+        </dt>
         <dd className="m-0 text-ink">
           {card.next
             ? `${card.next.when}, ${card.next.field} v ${opponentWords(card.next.opponent)}`

@@ -107,9 +107,7 @@ export function dateBarView(dates: readonly string[], selected: string, today: s
   };
 }
 
-/** "8 games" / "1 game" / "No games", or "2 live" while any of them is being played. */
-export function dayCountWords(games: ReadonlyArray<{ status: string }>): { text: string; live: boolean } {
-  const live = games.filter((g) => g.status === 'live').length;
-  if (live > 0) return { text: `${live} live`, live: true };
-  return { text: games.length === 0 ? 'No games' : `${games.length} ${gameWord(games.length)}`, live: false };
+/** "8 games" / "1 game" / "No games". */
+export function dayCountWords(games: ReadonlyArray<unknown>): string {
+  return games.length === 0 ? 'No games' : `${games.length} ${gameWord(games.length)}`;
 }

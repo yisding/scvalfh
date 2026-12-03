@@ -17,11 +17,8 @@
 # each rebases before it pushes. The festival refresh (update-data-festival.yml) has its own group: in its hours one of
 # its pushes can land in the ~1 s between this job's pull and its push, and this push, not retried, then fails; the
 # next scheduled run recovers the data (an accepted risk, 2026-11-26).
-# The commit messages start "data: refresh soccer", which deploy-cloudflare.yml
-# accepts as a data commit, so a soccer refresh never holds back field hockey's Worker deploy
-# (tests/workflows.test.ts holds the files and messages to the gate). The push is what makes Vercel
-# rebuild the soccer project (soccer.ncfh.net); the field hockey project skips a build that touched only
-# data/soccer/ (scripts/vercel-ignore-build.sh).
+# The commit messages start "data: refresh soccer". The push is what makes Cloudflare Workers Builds rebuild and
+# deploy the soccer Worker (soccer.ncfh.net; README "Cloudflare Workers").
 
 name: update-data-soccer
 
@@ -247,11 +244,10 @@ jobs:
             const c = meta.counts;
             process.stdout.write(`${c.games} games, ${c.finals} finals · ${s.players} players · JV ${j.games} games, ${j.finals} final · freshman ${f.games} games, ${f.finals} final`);
           ')
-          # deploy-cloudflare.yml accepts this commit as data only because it is recognisably this one:
-          # author github-actions[bot], one parent, a message starting "data: refresh soccer", nothing but
-          # the files below: snapshot.json, snapshot.meta.json and claims.json (which rides with the snapshot),
-          # player-stats.json, jv.json, freshman.json, rosters.json and jv-rosters.json, and the registry rebuilt from the rosters (data/players.json, each sport's player-index.json and the files filed by person it re-keys)
-          # (tests/workflows.test.ts).
+          # Nothing but the files below: snapshot.json, snapshot.meta.json and claims.json (which rides with the
+          # snapshot), player-stats.json, jv.json, freshman.json, rosters.json and jv-rosters.json, and the registry
+          # rebuilt from the rosters (data/players.json, each sport's player-index.json and the files filed by person
+          # it re-keys).
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$SNAPSHOT" = "true" ]; then
@@ -317,7 +313,7 @@ jobs:
           fi
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
-      # Never fatal, and never failing the run (a failed run deploys nothing: deploy-cloudflare.yml). A file group this
+      # Never fatal, and never failing the run (a failed run pushes nothing, so nothing deploys). A file group this
       # run held back opens its issue, or updates the open one; a run that commits it again, or fetches it and the tests
       # accept it unchanged, closes it (scripts/held-back-issues.sh). A refresh that keeps serving an old copy is never
       # silent: the rosters waited a week behind a green run (2026-11-24 to 12-01) before anyone looked.

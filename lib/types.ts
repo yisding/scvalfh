@@ -215,8 +215,9 @@ export type GameStatus =
   /** contestState 2 */
   | 'scheduled'
   /**
-   * contestState 3 — never observed. Rendered exactly like 'scheduled': the pages are static and
-   * refreshed once or twice a day, so a LIVE label would be stale by the time anyone read it.
+   * contestState 3: in progress when the refresh read it (docs/DATA-SOURCES.md). A fact about that moment, kept for
+   * the cross-checks and the missing-game list. Rendered exactly like 'scheduled' (DESIGN §39): the pages are static
+   * and refreshed once or twice a day, so a LIVE label would be stale by the time anyone read it.
    */
   | 'live'
   /** contestState 4 */

@@ -31,7 +31,6 @@ import type { Game, LeagueId, RegionId } from '../../lib/types';
 
 import DateBar from './DayNav';
 import GameList from './GameList';
-import LiveBoard from './LiveBoard';
 import { MyTeamLine, type MyTeamLines } from './MyTeamLine';
 import { FRESHMAN_LEVEL, SECOND_LEVEL } from '../words/level-words';
 import ScoreRail from './ScoreRail';
@@ -43,9 +42,8 @@ import { dayGroups, dayRegions, gamesOfLeague } from './day-summary';
  * Pacific date, exactly like `/`) and `/scores/[date]`. The view shows the selected day; the date bar
  * is the filter and the visible title, so the h1 is for screen readers only.
  *
- * In order: the live board (today only, while a game is being played; a game on it is not in the list
- * below); the league row (league tabs, region switch, the short Updated stamp unless the board has
- * it); then main + rail from 768. Main: the date bar (the one sticky bar), `before` (home's
+ * In order: the league row (league tabs, region switch, the short Updated stamp); then main + rail
+ * from 768. Main: the date bar (the one sticky bar), `before` (home's
  * first-visit block), the reader's team line, each region's groups (ScoresRegionBlock), the NorCal vs
  * SoCal games between the two regions, the day's JV games, and on today the previous and next game
  * day as plain links. The rail is the standings (ScoreRail).
@@ -57,6 +55,9 @@ import { dayGroups, dayRegions, gamesOfLeague } from './day-summary';
  * Once the reader's clock is past that day (no refresh has landed since: `<html data-day-behind>`,
  * components/layout/day-behind.ts) `/` and `/schedule` open on the latest game day up to the reader's, the date bar
  * calls the reader's day "Today", and on an off day today's view keeps the snapshot's day with dated words, by CSS.
+ *
+ * No game is marked live: the data is refreshed once or twice a day, so a game the source had in progress at the
+ * last refresh is a row like any other still to play, with its start time (components/game-row/summary.tsx rowState).
  *
  * Static: "today" is the snapshot's own Pacific day (`getToday()`), never `Date.now()`, and nothing
  * here reads search params. The reader's pin and league live in the browser: the scope stylesheet and
@@ -152,29 +153,11 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
   const today = getToday();
   const dates = getGameDates();
   const isToday = date === today;
-  const all = [...getGames({ date })].sort((a, b) => a.dateLocal.localeCompare(b.dateLocal));
-  // A game being played is on the board and nowhere else on the page.
-  const live = isToday ? all.filter((game) => game.status === 'live') : [];
-  const games = all.filter((game) => !live.includes(game));
+  const games = [...getGames({ date })].sort((a, b) => a.dateLocal.localeCompare(b.dateLocal));
   const { regions, between } = dayRegions(games);
-  const liveRegions = dayRegions(live).regions;
-  const boards = new Set<RegionId>(liveRegions.filter((region) => region.withSide.length > 0).map((region) => region.id));
 
+  /* The stamp is beside the scores once: at the end of the league row. */
   const stamp = <LastUpdated at={getFetchedAt()} now={BUILD_INSTANT} variant="time" />;
-  /* The stamp is beside the scores once: in a region's board head when it has a board, else at the
-     end of the league row. */
-  const rowStamp =
-    boards.size === 0 ? (
-      stamp
-    ) : boards.size === REGIONS.length ? undefined : (
-      <>
-        {REGIONS.filter((region) => !boards.has(region.id)).map((region) => (
-          <span key={region.id} data-region-scope={region.id}>
-            {stamp}
-          </span>
-        ))}
-      </>
-    );
 
   const fixtures = getOfficialFixtures().filter((fixture) => fixture.dateKey === date);
   const leagues = getLeagueSummaries();
@@ -204,17 +187,13 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
   const nextIn = (region: RegionId): string | null => dates.find((d) => d > date && sideGames(d, region).length > 0) ?? null;
 
   const next = dates.find((d) => d > date) ?? null;
-  const nothing = all.length === 0;
+  const nothing = games.length === 0;
 
   return (
     <div className="pb-section-lg">
-      {liveRegions.map((region) => (
-        <LiveBoard key={region.id} region={region.id} games={region.withSide} idSuffix={region.idSuffix} stamp={stamp} />
-      ))}
-
       <PageHeader title={home ? `${SITE_NAME}, scores` : `Scores, ${longDate(date)}`} titleHidden />
 
-      <ScopeBar league={{ mode: 'scope', includeAll: true, label: 'Your league', leagues: leagueChips() }} stamp={rowStamp} />
+      <ScopeBar league={{ mode: 'scope', includeAll: true, label: 'Your league', leagues: leagueChips() }} stamp={stamp} />
 
       <div className="sx-cols">
         <div className="min-w-0">

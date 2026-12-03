@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import type { BracketColumnModel, PlacementGameModel, SideModel } from './festival-model';
+import { FEST_LIVE_ONLY } from './live-window';
 
 /**
  * A division's Saturday finals (DESIGN §35 §6), in TourneyMachine's own layout: one column per pair of pools ("Pool R
@@ -14,6 +15,8 @@ import type { BracketColumnModel, PlacementGameModel, SideModel } from './festiv
  * who fills it: the team TourneyMachine named; else, when the source pool is complete and one team is alone at
  * that place, that team "from the final pool table"; else, while the pool is under way or the place is tied (a full
  * tie is listed alphabetically: DESIGN §35.5), "Now: <team>" in the secondary grey; else the slot alone. A final's winner is bold; a level final reads "Tied — shoot-out" and names no winner.
+ * A game in progress says "Live" and gives its score so far only while the event's short refreshes are running
+ * (components/festival/live-window.ts).
  */
 export function PlacementBracket({ columns, label }: { columns: readonly BracketColumnModel[]; label: string }) {
   return (
@@ -36,21 +39,27 @@ export function PlacementBracket({ columns, label }: { columns: readonly Bracket
 
 export function PlacementBox({ game }: { game: PlacementGameModel }) {
   return (
-    <div id={game.anchor} className="sx-tie sx-target" data-state={game.status === 'scheduled' ? undefined : game.status}>
+    <div id={game.anchor} className="sx-tie sx-target" data-state={game.status === 'final' ? 'final' : undefined}>
       <div className="flex min-h-7 flex-wrap items-center gap-x-2 px-2 text-cell text-ink-2">
         <span className="font-semibold text-ink">{game.label}</span>
         <span>{game.when}</span>
         <span>{game.field}</span>
         <span>{game.number}</span>
       </div>
-      <Line side={game.sides[0]} />
-      <Line side={game.sides[1]} />
-      {game.note ? <div className="sx-tie-note font-semibold text-ink">{game.note}</div> : null}
+      <Line side={game.sides[0]} live={game.status === 'live'} />
+      <Line side={game.sides[1]} live={game.status === 'live'} />
+      {game.note ? (
+        <div className="sx-tie-note font-semibold text-ink">{game.note}</div>
+      ) : game.status === 'live' ? (
+        <div className="sx-tie-note font-semibold text-ink" {...FEST_LIVE_ONLY}>
+          Live
+        </div>
+      ) : null}
     </div>
   );
 }
 
-function Line({ side }: { side: SideModel }) {
+function Line({ side, live }: { side: SideModel; live: boolean }) {
   const plays = side.state === 'team' || side.state === 'pool-complete';
   return (
     <div
@@ -83,7 +92,11 @@ function Line({ side }: { side: SideModel }) {
           <span className="text-micro font-normal text-ink-2">From the final pool table</span>
         ) : null}
       </span>
-      {side.score !== undefined ? <span className="sx-num sx-tie-score">{side.score}</span> : null}
+      {side.score !== undefined ? (
+        <span className="sx-num sx-tie-score" {...(live ? FEST_LIVE_ONLY : {})}>
+          {side.score}
+        </span>
+      ) : null}
     </div>
   );
 }

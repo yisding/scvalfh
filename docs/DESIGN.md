@@ -3,6 +3,9 @@
 > and rejected the earlier card look and a black-and-yellow draft as AI design tropes; the direction was
 > then checked against Awwwards-level sites and against FotMob, SofaScore and StatMuse, and corrected once
 > after a blind review. What changed, and which earlier decisions it reverses:
+> - **No live indicators (§39, 2026-12-03)**: the live board, the "Live" status and the live red described in
+>   this list were removed; a game in progress at the last refresh reads as a game still to play. §39 wins
+>   over the lines below where they mention them.
 > - **Planes**: the page is white (`--sx-bg` = `--sx-surface` = `#ffffff`; dark a neutral charcoal
 >   `#121417`). A solid navy band (`--sx-band` `#0c1b33`; dark `#0c1c3a` with a 1px edge) is the header,
 >   the footer and the LIVE BOARD. A tint (`--sx-surface-2` `#f1f4f9` / `#1c1f24`) is used for group
@@ -5395,7 +5398,7 @@ scheduler; six an hour since 2026-11-27, up from three), plus one catch-up
 per day 2 h 15 min after the day's last slot. The cron lines are derived from the file's slots
 (`lib/festival/festival-crons.ts`). tests/workflows.test.ts holds the derivation to the YAML on a frozen copy of the
 slots as first published (`tests/fixtures/festival/slots-2026.json`), never on the live file: the whole suite also
-gates field hockey's own Saturday refresh, ci and the deploy, and a slot TourneyMachine moves must not fail any of
+gates field hockey's own Saturday refresh and ci, and a slot TourneyMachine moves must not fail any of
 them. Drift is reported instead: after its tests, the refresh job compares `pnpm festival-crons` with its own cron
 lines and leaves a warning (never a failure) on the run when they differ, the cue to paste the new lines. Each run first reads TourneyMachine's ~30-byte "last updated" stamp
 and stops when it equals the committed `sourceVersion`: no install, no download, no commit, no deploy. Only a
@@ -5537,7 +5540,7 @@ cap of 896 B. It is the sixth stored thing (§10.12), field hockey's alone. The 
 `.github/workflows/update-data-shootingstar.yml` is §35.6's job for this event: its own concurrency group, window
 Nov 27–29 Eastern, `pnpm fetch-festival --event shootingstar`, the festival tests plus
 `tests/shootingstar-file.test.ts`, the drift check against `pnpm festival-crons --event shootingstar`, commits
-"data: refresh shootingstar …", which deploy-cloudflare.yml accepts beside the festival's. Cron lines derived from
+"data: refresh shootingstar …", beside the festival's. Cron lines derived from
 the slots as first published (frozen: `tests/fixtures/shootingstar/slots-2026.json`). It fires only once on `main`.
 
 ### 37.6 The copy gate
@@ -5624,3 +5627,45 @@ feed first, as DATA-SOURCES §1.16a did), `data/field-hockey/<event>.json` and `
 (components/festival/follow-script.ts), layout, the five other route files, the refresh workflow and its frozen
 slots, and the gates' registries (prerender, smoke, axe, budgets, copy). Its `/base` page then renders `HubPage` in
 place of `UpcomingEventPage`, so the URL stays, and its entry here goes.
+
+## 39. No live indicators on the season sites; gated ones on the tournament pages (2026-12-03)
+
+Owner decision, 2026-12-03, after the basketball site showed nine 7:00 and 7:30 PM games under "Live" with no score
+from an 8:34 PM refresh until the next morning's: "Let's not mark games as live based on the last refresh." This
+restores R-12 (§1.2, §5.2 row 7) and reverses §33's live board.
+
+### 39.1 The season sites
+
+- **Nothing is marked live.** The live board (`components/schedule/LiveBoard.tsx`, `.sx-liveboard`, `.sx-livegame*`),
+  the "Live" status of a game row, the game page's board and a bracket cell (`.sx-live`, its pulse), the date bar's
+  "2 live" count, and the tokens `--sx-live` and `--sx-band-live` are deleted. A row has three states: final,
+  upcoming, off (`components/game-row/summary.tsx` `rowState`).
+- **A game in progress at the last refresh** keeps `status: 'live'` in the snapshot (the source's fact: the cross-checks
+  and the standings' missing-game list read it) and renders as a game still to play: its start time in the status
+  slot, no score, in the day's list like any other. The next refresh brings its final.
+- **Why not the reader's clock.** A label worked out from the start time and the browser's clock would not go stale,
+  but it would be a guess (a game length per sport, no late starts, no postponements, no time-TBA games) for a site
+  that has no score to show beside it: the refreshes are twice a day at most. The start time already says it.
+- **The stamp.** "Updated 3:42 PM" is at the end of the league row on every Scores page (it sat in the board's head
+  while a board showed). The navy band is the header and the footer only.
+
+### 39.2 The tournament pages (§35, §37)
+
+Their feed is re-read every 10 minutes while games are played (§35.6), so "Live", a team's "Now" and a score so far
+are true then, and only then. The pages are static, and a refresh commits only when the feed changed, so neither the
+build nor the file's `fetchedAt` can say whether the refreshes are still running; the reader's clock can.
+
+- **The windows.** `lib/festival/festival-crons.ts` `shortRefreshWindows`: one per unbroken run of slot refreshes (a
+  day of the event), from its first scheduled run to 20 minutes after its last (GitHub's lateness plus one interval).
+  The day's catch-up run is not one.
+- **The clock.** `components/festival/FestivalLiveWindow.tsx` (client, rendered by the event's layout only when the
+  file has a game in progress) stamps `<html data-fest-live>` while the reader's clock is inside a window, at each
+  edge and whenever the tab is shown again; `components/festival/live-window.ts` is the import-free logic.
+- **The words.** Every live word and in-progress score carries `data-fest-live-only`, hidden without the stamp; a
+  team's "Now" sits beside a `data-fest-live-off` "Next", and a team's row gives its start time in place of the score
+  so far (`components/festival/LiveWords.tsx`; the schedule row, the team list, the finals box, the team card, the
+  team and club pages). Without JavaScript, between an event's days and after it, such a game reads as one still to
+  play.
+- **Now.** Both 2026 events are over and every game in both files is final (295 and 730), so no page carries a live
+  word or the clock; tests/ui/festival-live.test.ts holds that, and the gating on edited copies of the file.
+

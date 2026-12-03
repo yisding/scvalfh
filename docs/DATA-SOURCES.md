@@ -5058,8 +5058,7 @@ and, when its `fetchedAt` is its snapshot's, gives every MaxPreps game of the sn
 
 **In the workflows.** The update-data workflows (`update-data.yml` and the soccer, basketball and volleyball ones)
 commit the sport's claims file with its snapshot, and when only the run's timestamp moved they revert it with the
-snapshot (`git checkout`, or `rm` when it is new and untracked); `deploy-cloudflare.yml` counts it among the data files
-that `main` may change above the commit a deploy is built from.
+snapshot (`git checkout`, or `rm` when it is new and untracked).
 
 ## 5. Cron fetch plan
 

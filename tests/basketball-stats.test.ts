@@ -324,11 +324,11 @@ describe('basketball words', () => {
   });
 
   it('states the Elo scale in points of margin, and says the constants are provisional', () => {
-    expect(m.ratings.ELO_PER_GOAL).toBe(25);
-    expect(m.ratings.MARGIN_CAP).toBe(20);
-    expect(m.elo.ELO_SCALE).toBe('1500 is an average team and 25 Elo points is about one point of winning margin');
+    expect(m.ratings.ELO_PER_GOAL).toBe(30);
+    expect(m.ratings.MARGIN_CAP).toBe(40);
+    expect(m.elo.ELO_SCALE).toBe('1500 is an average team and 30 Elo points is about one point of winning margin');
     expect(m.elo.MARGIN_WORDS).toBe('scoring margin');
-    expect(m.current.SPORT.ratings.provisionalNote).toMatch(/rule of thumb/);
+    expect(m.current.SPORT.ratings.provisionalNote).toMatch(/not yet checked/);
   });
 });
 

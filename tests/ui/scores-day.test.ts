@@ -498,7 +498,7 @@ describe('dayGroups: a postseason game is never a "league game" (components/sche
   });
 });
 
-// ---------------------------------------------------------------- the date bar and the live board (DESIGN §33)
+// ---------------------------------------------------------------- the date bar (DESIGN §33) and no live board (§39)
 
 describe('the date bar’s cells (components/schedule/scores-page-view.ts dateBarView)', () => {
   const DATES = ['2026-09-01', '2026-09-03', '2026-09-05', '2026-09-08', '2026-09-10', '2026-09-12', '2026-09-15', '2026-09-17', '2026-09-19'];
@@ -531,15 +531,15 @@ describe('the date bar’s cells (components/schedule/scores-page-view.ts dateBa
     const view = dateBarView(DATES, '2026-09-11', '2026-09-11');
     expect(view.cells.map((c) => c.date)).toEqual(['2026-09-05', '2026-09-08', '2026-09-10', '2026-09-11', '2026-09-12', '2026-09-15', '2026-09-17']);
     expect(view.cells.find((c) => c.current)).toMatchObject({ date: '2026-09-11', today: true, far: null });
-    expect(dayCountWords([])).toEqual({ text: 'No games', live: false });
-    expect(dayCountWords([{ status: 'final' }])).toEqual({ text: '1 game', live: false });
-    expect(dayCountWords([{ status: 'final' }, { status: 'scheduled' }])).toEqual({ text: '2 games', live: false });
-    // While a game is being played the count line is the live count.
-    expect(dayCountWords([{ status: 'live' }, { status: 'live' }, { status: 'final' }])).toEqual({ text: '2 live', live: true });
+    expect(dayCountWords([])).toBe('No games');
+    expect(dayCountWords([{ status: 'final' }])).toBe('1 game');
+    expect(dayCountWords([{ status: 'final' }, { status: 'scheduled' }])).toBe('2 games');
+    // A game the source had in progress at the last refresh is one of the day's games: there is no live count.
+    expect(dayCountWords([{ status: 'live' }, { status: 'live' }, { status: 'final' }])).toBe('3 games');
   });
 });
 
-describe('group order and the live board (components/schedule/day-summary.ts groupsByStart, LiveBoard.tsx)', () => {
+describe('group order, and no live board (components/schedule/day-summary.ts groupsByStart, ScoreDay.tsx)', () => {
   it('lists a day’s groups by first start time, and each group’s games in time order', () => {
     const at = (id: string, time: string, post: NonNullable<Game['postseason']>) => ({
       ...postseasonGame(id, '2026-11-07', 'los-gatos', 'gilroy', post),
@@ -559,33 +559,17 @@ describe('group order and the live board (components/schedule/day-summary.ts gro
     expect(ordered[0].games.map((g) => g.contestId)).toEqual(['c-early', 'c-late']);
   });
 
-  it('draws a live game on the board: one link to the game, the competition, both teams with the pin hooks', async () => {
-    const { LiveBoard } = await import('../../components/schedule/LiveBoard');
-    const { createElement } = await import('react');
-    const live = { ...data.getGames().find((g) => g.home.slug && g.away.slug && g.countsFor !== null)!, status: 'live' as const };
-    const html = renderToStaticMarkup(
-      createElement(LiveBoard, { region: 'norcal', games: [live], idSuffix: '', stamp: createElement('span', { className: 'sx-stamp' }, 'Updated 3:42 PM') }),
-    );
-    expect(html).toMatch(/^<section class="sx-liveboard sx-print-hide" data-region-scope="norcal" aria-labelledby="live-heading">/);
-    expect(html).toContain('<h2 id="live-heading"><span class="sx-live">Live</span></h2><span>1 game</span><span class="sx-stamp">Updated 3:42 PM</span>');
-    expect(html.split('class="sx-livegame"').length - 1).toBe(1);
-    expect(html.split('class="sx-game-link"').length - 1, 'one link to the game').toBe(1);
-    for (const side of [live.away, live.home]) {
-      expect(html).toContain(`<span class="sx-livegame-team sx-pinnable" data-team-slug="${side.slug}">`);
-    }
-    // The star ships hidden; only the pinned-team rule reveals it.
-    expect(html.split('<span class="sx-pin-note" hidden="">Your team</span>').length - 1).toBe(2);
-    // No board without a live game.
-    expect(renderToStaticMarkup(createElement(LiveBoard, { region: 'norcal', games: [], idSuffix: '', stamp: null }))).toBe('');
-  });
-
-  it('never marks a game live from the snapshot as fetched (the board appears only while one is)', async () => {
+  it('never marks a game live: a game in progress at the last refresh is a row in the day’s list, with its start time', async () => {
     const today = data.getToday();
-    const html = await renderDay(today).catch(() => null);
-    if (html === null) return; // today is not a game day: /scores/<today> does not exist
-    const live = data.getGames({ date: today }).filter((g) => g.status === 'live');
-    expect(html.includes('sx-liveboard')).toBe(live.length > 0);
-    // A game on the board is not in the list under it.
-    for (const game of live) expect(gameIn(html, game), `${game.contestId} is on the board only`).toBe(false);
+    for (const date of new Set([today, ...data.getGames().filter((g) => g.status === 'live').map((g) => g.dateKey)])) {
+      const html = await renderDay(date).catch(() => null);
+      if (html === null) continue; // not a game day: /scores/<date> does not exist
+      expect(html, date).not.toContain('sx-liveboard');
+      expect(html, date).not.toContain('sx-live');
+      expect(html, date).not.toMatch(/>Live</);
+      for (const game of data.getGames({ date }).filter((g) => g.status === 'live')) {
+        expect(gameIn(html, game), `${game.contestId} is in the list`).toBe(true);
+      }
+    }
   });
 });

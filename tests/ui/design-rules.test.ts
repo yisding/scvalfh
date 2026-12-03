@@ -10,7 +10,7 @@
  * - no yellow, and none of the retired palettes' literals;
  * - the reader's team is a star and a bold name: never a tint, a bar or a fill, and never reordered;
  * - sections are separated by space, table heads are untinted, logos are drawn as they are;
- * - navy fill is the band (header, live board, footer) and nothing else; the tint is group strips
+ * - navy fill is the band (header, footer) and nothing else; the tint is group strips
  *   and hover and nothing else;
  * - nothing moves except inside the one `prefers-reduced-motion: no-preference` block.
  *
@@ -257,11 +257,12 @@ describe('planes: space between sections, untinted table heads, logos as they ar
 });
 
 describe('fills: navy is the band, the tint is strips and hover', () => {
-  const BAND_OWNERS = ['.sx-mast', '.sx-wordmark', '.sx-navtop', '.sx-live', '.sx-textbtn', '.sx-foot'];
+  const BAND_OWNERS = ['.sx-mast', '.sx-wordmark', '.sx-navtop', '.sx-textbtn', '.sx-foot'];
 
-  it('`var(--sx-band…)` is used only by the header, the live board and the footer', () => {
+  it('`var(--sx-band…)` is used only by the header and the footer', () => {
     const users = RULES.filter((r) => /var\(--sx-band/.test(r.body) && r.selector !== ':root' && !r.selector.startsWith(':root'));
-    expect(users.length).toBeGreaterThan(20);
+    // 19 rules since the live board went (DESIGN §39); the floor only proves the parse still finds them.
+    expect(users.length).toBeGreaterThan(15);
     const offenders = users
       .filter((r) => !selectorsOf(r.selector).every((s) => BAND_OWNERS.some((o) => s.startsWith(o))))
       .map(where);

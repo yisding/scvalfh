@@ -35,19 +35,32 @@ export const VOLLEYBALL = {
    */
   ccs: { code: null, calendar: 'Girls_Volleyball' },
   /**
-   * Not fitted: no volleyball season has been replayed through lib/ratings/ratings.ts yet. A match's margin is
-   * its margin in sets (3-0 is three, 3-2 is one; a best-of-three tournament match gives two or one), so it is
-   * capped at 3, and a set of expected margin is 150 Elo points by rule of thumb: a 300-point favorite is
-   * expected to win 3-1. `provisionalNote` says so on the Elo board. `adjustedScoring` is null: that model is a
-   * Poisson fit of goals, which does not describe sets won, so the Elo-adjusted boards are not built.
+   * A match's margin is its margin in sets (3-0 is three, 3-2 is one; a best-of-three tournament match gives two
+   * or one), so the cap of 3 counts every margin in full. Fitted 2026-12-03 as field hockey's were
+   * (lib/ratings/ratings.ts): the finished 2026 season (594 finals between these 60 teams, Aug 21-Nov 7) replayed
+   * day by day, each day predicted from the games before it only, seeded from 2025 (data/volleyball/
+   * prior-season.json, 606 finals), and 2025 replayed unseeded (the 508 games after the first 10%).
+   * - Scale. Seeded, the Brier score was 0.1450 at the old rule of thumb of 150 Elo points per set, 0.1400 at
+   *   200, 0.1392 at 225 and 0.1391 at 250; unseeded 2025 it was 0.1683 at 200, 0.1690 at 225 and 0.1703 at
+   *   250. 225 is within a ten-thousandth of the best in both. Over the 594 seeded predictions favorites by
+   *   0-100 points won 59% (Elo's curve expects 58%), by 100-200 71% (70%), by 300-400 86% (88%), by 400-600
+   *   91% (94%) and by 600 or more 99% (98%); 80% of winners were picked. A 225-point favorite is expected to
+   *   win by a set.
+   * - Cap. 2 (a 3-0 counted as a 3-1) scored worse at every scale (0.1393 at best, at 300).
+   * - Start. One game's weight and full carryover were best or level with the starts fitted the same way: two
+   *   and three games scored 0.1435 and 0.1484 at 250. A team's strength over 2025 and over 2026 correlate at
+   *   0.89 with a slope of 1.00 (field hockey's: 0.89 and 0.93). Carrying more than all of last season over
+   *   (115-150%) scored up to 0.007 better on this one seeded season, which that slope does not explain, so it
+   *   is not taken; refit once 2027 can be replayed seeded from 2026.
+   * `adjustedScoring` is null: that model is a Poisson fit of goals, which does not describe sets won, so the
+   * Elo-adjusted boards are not built.
    */
   ratings: {
-    eloPerUnit: 150,
+    eloPerUnit: 225,
     marginCap: 3,
     startWeight: 1,
     carryover: 1,
-    provisionalNote:
-      'For volleyball the scale is set by rule of thumb and not yet checked against a finished season, so read a rating to the nearest 50.',
+    provisionalNote: null,
     adjustedScoring: null,
   },
   /**

@@ -18,9 +18,9 @@
 # On a pull request the axe pass runs once, against the vinext server (the vinext job). That is the
 # same vinext prerender the Worker serves (`pnpm build:cloudflare` prerenders in Node first and ships
 # those pages), and the axe pass is the longest step of the workflow, so running it three times on
-# every push to a pull request mostly re-checked the same markup. A push to main, which is what
-# deploy-cloudflare.yml waits for, and a manual run still put all three servers through it, so an
-# accessibility failure specific to `next start` or workerd still keeps that commit from deploying.
+# every push to a pull request mostly re-checked the same markup. A push to main and a manual run still put
+# all three servers through it, so an accessibility failure specific to `next start` or workerd is still
+# reported on main.
 # Everything else runs on every event.
 #
 # The vinext job builds the same app with vinext (Vite) instead of Next and serves it with
@@ -35,7 +35,7 @@
 # validates the deploy setup with a dry run (no credentials needed), builds the Worker, checks
 # that every prerendered route was packaged into its Static Assets upload, and runs the Worker
 # locally in workerd (`vite preview`) for the smoke and (outside a pull request) axe passes. The upload
-# itself is deploy-cloudflare.yml's job, and needs the account's secrets. The other sports' jobs also
+# itself is Cloudflare Workers Builds' job, on every push to main (README "Cloudflare Workers"). The other sports' jobs also
 # build their sport's Worker and check it is packaged under its own name (one Worker per sport).
 #
 # All three servers — `next start` in a11y, `vinext start` in vinext, workerd in cloudflare — are
@@ -463,7 +463,7 @@ jobs:
       - name: Assert copy honesty in the built pages
         run: pnpm assert:copy
 
-      # This sport's Cloudflare Worker (deploy-cloudflare.yml deploys one per sport): built as the
+      # This sport's Cloudflare Worker (Workers Builds deploys one per sport): built as the
       # cloudflare job builds field hockey's, and checked for every route packaged and for its own
       # Worker name (cloudflare.config.ts WORKER_NAMES), since a second sport uploaded under field
       # hockey's name would replace that site. It is this sport's vinext build too: the Worker build
@@ -527,7 +527,7 @@ jobs:
       - name: Assert copy honesty in the built pages
         run: pnpm assert:copy
 
-      # This sport's Cloudflare Worker (deploy-cloudflare.yml deploys one per sport): built as the
+      # This sport's Cloudflare Worker (Workers Builds deploys one per sport): built as the
       # cloudflare job builds field hockey's, and checked for every route packaged and for its own
       # Worker name (cloudflare.config.ts WORKER_NAMES), since a second sport uploaded under field
       # hockey's name would replace that site. It is this sport's vinext build too: the Worker build
@@ -592,7 +592,7 @@ jobs:
       - name: Assert copy honesty in the built pages
         run: pnpm assert:copy
 
-      # This sport's Cloudflare Worker (deploy-cloudflare.yml deploys one per sport): built as the
+      # This sport's Cloudflare Worker (Workers Builds deploys one per sport): built as the
       # cloudflare job builds field hockey's, and checked for every route packaged and for its own
       # Worker name (cloudflare.config.ts WORKER_NAMES), since a second sport uploaded under field
       # hockey's name would replace that site. It is this sport's vinext build too: the Worker build
@@ -656,7 +656,7 @@ jobs:
       - name: Assert copy honesty in the built pages
         run: pnpm assert:copy
 
-      # This sport's Cloudflare Worker (deploy-cloudflare.yml deploys one per sport): built as the
+      # This sport's Cloudflare Worker (Workers Builds deploys one per sport): built as the
       # cloudflare job builds field hockey's, and checked for every route packaged and for its own
       # Worker name (cloudflare.config.ts WORKER_NAMES), since a second sport uploaded under field
       # hockey's name would replace that site. It is this sport's vinext build too: the Worker build

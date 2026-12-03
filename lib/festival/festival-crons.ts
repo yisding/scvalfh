@@ -70,6 +70,40 @@ export function festivalRuns(slots: readonly SlotTimes[]): FestivalRun[] {
     .sort((a, b) => a.at.localeCompare(b.at));
 }
 
+/**
+ * How long after a slot run's scheduled minute the short refreshes still count as running: GitHub starts a scheduled
+ * run 5 to 15 minutes late, and the next one is 10 minutes on.
+ */
+export const SHORT_REFRESH_GRACE_MINUTES = 20;
+
+/** A stretch of the event during which the 10-minute refreshes run: instants in ms, `end` exclusive. */
+export interface ShortRefreshWindow {
+  start: number;
+  end: number;
+}
+
+/**
+ * When the short refreshes are running: one window per unbroken sequence of slot runs (a festival day), from its
+ * first run's scheduled minute to SHORT_REFRESH_GRACE_MINUTES after its last. Runs further apart than that grace
+ * (the night between two days) end one window and start the next; a day's catch-up run is not a short refresh.
+ *
+ * The pages mark a game "Live" only while the reader's clock is inside one of these (components/festival/
+ * live-window.ts): outside them nothing re-reads the feed for hours, and a game it had in progress at the last read
+ * would be called live long after it ended.
+ */
+export function shortRefreshWindows(slots: readonly SlotTimes[]): ShortRefreshWindow[] {
+  const grace = SHORT_REFRESH_GRACE_MINUTES * MINUTE;
+  const windows: ShortRefreshWindow[] = [];
+  for (const run of festivalRuns(slots)) {
+    if (run.kind !== 'slot') continue;
+    const at = Date.parse(run.at);
+    const last = windows.at(-1);
+    if (last && at <= last.end) last.end = at + grace;
+    else windows.push({ start: at, end: at + grace });
+  }
+  return windows;
+}
+
 /** A cron list: ascending numbers, a run of three or more consecutive ones as a range ('0,14-20'). */
 export function cronList(values: Iterable<number>): string {
   const sorted = [...new Set(values)].sort((a, b) => a - b);

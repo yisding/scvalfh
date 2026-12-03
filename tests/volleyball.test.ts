@@ -128,8 +128,9 @@ describe('the volleyball sport switch', () => {
   });
 
   it('rates a set of margin, capped at three, with no Elo-adjusted scoring model', () => {
-    expect(m.current.SPORT.ratings).toMatchObject({ eloPerUnit: 150, marginCap: 3, adjustedScoring: null });
-    expect(m.current.SPORT.ratings.provisionalNote).toMatch(/rule of thumb/);
+    expect(m.current.SPORT.ratings).toMatchObject({ eloPerUnit: 225, marginCap: 3, adjustedScoring: null });
+    // Fitted on the finished 2026 season (lib/sports/volleyball.ts), so the Elo board adds no caveat.
+    expect(m.current.SPORT.ratings.provisionalNote).toBeNull();
   });
 });
 

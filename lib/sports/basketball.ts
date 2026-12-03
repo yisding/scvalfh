@@ -35,23 +35,38 @@ export const BASKETBALL = {
    */
   ccs: { code: null, calendar: 'Basketball' },
   /**
-   * Not fitted: no finished basketball season has been replayed through lib/ratings/ratings.ts yet. A margin
-   * counts up to 20 points and a point of expected margin is 25 Elo points (docs/MULTI-SPORT.md, "Ratings"), so
-   * a 100-point favorite is expected to win by about four. A day-by-day replay of 2025-26 (the 114 finals
-   * between these 15 teams in data/basketball/prior-season.json, unseeded, the 84 games after the first 30,
-   * 2026-11-10) picked 83% of winners at a cap of 15 or 20 and 81-82% at 10, 25, 30 and no cap; at a cap of
-   * 20 the Brier score was 0.129 at 25 Elo points per point and 0.125 at 30-40, too small a gap over one
-   * unseeded season to move a constant on. Refit on two seeded seasons before trusting the ratings' second
-   * digit; `provisionalNote` says so on the Elo board. `adjustedScoring` is null: that model is a Poisson fit of goals, which does not
-   * describe basketball scores, so the Elo-adjusted boards are not built.
+   * The scale and the cap are fitted on one season, unseeded; the start's weight and carryover are not fitted.
+   * Fitted 2026-12-03: 2025-26 (the 1,403 finals between these 133 teams in data/basketball/prior-season.json)
+   * replayed day by day, each day predicted from the games before it only, unseeded, the 1,240 games after the
+   * first 10%. The first rule of thumb (25 Elo points per point, a cap of 20) was checked on 2026-11-10 against
+   * the 114 finals of the 15 SCVAL teams, when the registry held no others.
+   * - Cap. With 133 teams a blowout between leagues of different strength says something: the Brier score at
+   *   the best scale for each cap was 0.1493 at 20, 0.1459 at 30, 0.1444 at 40 and 0.1447-0.1449 at 50, 60 and
+   *   no cap. Winners picked: 78.2% at 20, 79.1% at 40.
+   * - Scale. At a cap of 40, 0.1444 at 25 and 28 Elo points per point, 0.1448 at 30; over the second half of the
+   *   season, when ratings rest on more games (as seeded ones do from the start), 0.1244 at 25 and 0.1229 at
+   *   30. 30 is within four ten-thousandths of the best in both (the old 25 at a cap of 20: 0.1531 and 0.1352).
+   *   Over that second half favorites by 0-100 points won 55% (Elo's curve expects 57%), by 100-200 73% (70%),
+   *   by 200-300 83% (81%), by 300-400 87% (88%), by 400-600 97% (94%), by 600 or more 99% (99%). A 100-point
+   *   favorite is expected to win by about three.
+   * - This season, seeded. Its first 77 finals between these teams (Nov 19-Dec 2) scored 0.1446 here and 0.1359
+   *   at the old 25 and 20, a gap inside the noise of 77 games (95% bootstrap interval of old minus new,
+   *   -0.029 to +0.010; over 2025-26's 1,240 it is +0.004 to +0.013). The gap is a handful of early upsets the
+   *   wider scale was surer of (Cupertino over Santa Teresa by 1, favored here by 491). Recheck with the start.
+   * - Start. Not fitted: that needs this season replayed seeded from 2025-26, and on 2026-12-03 it had 77
+   *   finals (field hockey's start was fitted on 196). Over those 77, one game's weight and full carryover
+   *   were best of 0.5-3 games and 85-115%. Refit `startWeight` and `carryover` once it has about 200;
+   *   `provisionalNote` says so on the Elo board until then.
+   * `adjustedScoring` is null: that model is a Poisson fit of goals, which does not describe basketball scores,
+   * so the Elo-adjusted boards are not built.
    */
   ratings: {
-    eloPerUnit: 25,
-    marginCap: 20,
+    eloPerUnit: 30,
+    marginCap: 40,
     startWeight: 1,
     carryover: 1,
     provisionalNote:
-      'For basketball the scale and the margin limit are set by rule of thumb and checked against one season only, so read a rating to the nearest 50.',
+      'For basketball the scale and the margin limit are fitted to last season alone, and how much of it a team carries into this one is not yet checked, so read a rating to the nearest 50.',
     adjustedScoring: null,
   },
   /**
