@@ -577,6 +577,8 @@ describe('buildLeadersView — schools, over synthetic games', () => {
     expect(elo.rows.find((r) => r.team.slug === 'fremont')!.cells[0].text).toBe('0');
     // Nobody is under a minimum, so no note names one.
     expect(region.schoolNotes.some((n) => n.includes('Elo board need'))).toBe(false);
+    // Two teams have played, so the notes say when the minimum starts, even at a median of 0.
+    expect(region.schoolNotes.some((n) => n.startsWith('The Elo board ranks every rated team until the median team has 4 games') && n.includes('(now 0)'))).toBe(true);
     // The Elo-adjusted goals board still needs a counted game: only Mitty, who scored, is on it.
     const adjustedGoals = region.schools.find((b) => b.id === 'adjusted-goals')!;
     expect(adjustedGoals.meta).toBe('At least 1 game');

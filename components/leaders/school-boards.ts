@@ -426,7 +426,7 @@ export function buildSchoolBoards(input: SchoolBoardsInput): { boards: LeaderBoa
       `The league record needs at least ${plural(leagueMin.min, 'league result')}, half the median of ${leagueMin.median}${notYet(leagueBelow)}`,
     );
   }
-  if (elo.minimum.min === 0 && elo.minimum.median > 0) {
+  if (elo.minimum.min === 0 && [...elo.ratingBySlug.values()].some((r) => r.games > 0)) {
     // Played, but too early for a minimum (ranking.ts eloMinimum): every rated team is on the Elo board.
     notes.push(
       `The Elo board ranks every rated team until the median team has ${plural(ELO_MINIMUM_FROM_MEDIAN, 'game')} against ${THE_LEAGUES_POSSESSIVE} teams${AND_INDEPENDENTS} (now ${elo.minimum.median}); from then on it needs half the median.` +
