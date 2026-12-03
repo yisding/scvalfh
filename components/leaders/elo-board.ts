@@ -7,7 +7,7 @@
  * links the two regions is the finals between them, few so far, so the board's method says how many (this
  * season's from the snapshot, last season's from data/field-hockey/prior-season.json, both counted at build time, never
  * typed in). The board's minimum counts the games its fit counts this season, by the rule of
- * ranking.ts eloMinimum (half the median, no 1-game floor, and none at all until the median rated team has 6
+ * ranking.ts eloMinimum (half the median, no 1-game floor, and none at all until the median rated team has 4
  * counted games: until then the board ranks every rated team, last season's starts included); a team under it is
  * still rated on its own page, as provisional. The ratings start from last season's (data/field-hockey/prior-season.json); synthetic sources without one start every team at
  * average.
@@ -57,7 +57,7 @@ export interface EloBoardView {
   ratingBySlug: Map<TeamSlug, TeamRating>;
   /** The season the ratings start from ("2025-26"); null when every team starts at average. */
   seededFrom: string | null;
-  /** The board's minimum: half the median of its rated teams' counted games (0 included), rounded up; 0 while that median is under 6. */
+  /** The board's minimum: half the median of its rated teams' counted games (0 included), rounded up; 0 while that median is under 4. */
   minimum: { min: number; median: number };
   /** "Del Mar (1)": teams that have played this season but fewer than the minimum, fewest first. */
   below: string[];
