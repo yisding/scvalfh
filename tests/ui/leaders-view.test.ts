@@ -389,13 +389,15 @@ describe('rankBoard and qualifyingMinimum', () => {
     expect(qualifyingMinimum([0, 0])).toEqual({ min: 1, median: 0 });
   });
 
-  it('is, for the Elo board, half the median of every rated team, those yet to play included, with no 1-game floor', () => {
+  it('is, for the Elo board, half the median of every rated team, those yet to play included, from a median of 6', () => {
     expect(eloMinimum([10, 10, 9, 11, 1])).toEqual({ min: 5, median: 10 });
-    // Most rated teams have played: the minimum is half the median, as the record boards'.
+    // The median team has 6 counted games: the minimum is half the median, as the record boards'.
     expect(eloMinimum([7, 6, 6, 0, 0])).toEqual({ min: 3, median: 6 });
-    // Half have played: the median sits between 0 and 1, so one game is enough.
-    expect(eloMinimum([0, 0, 1, 1])).toEqual({ min: 1, median: 0.5 });
-    // Most have not: no minimum, and every rated team is ranked.
+    expect(eloMinimum([8, 8, 7, 0, 0])).toEqual({ min: 4, median: 7 });
+    // Under 6: no minimum yet, and every rated team is ranked, those yet to play included.
+    expect(eloMinimum([7, 6, 6, 5, 5, 0])).toEqual({ min: 0, median: 5.5 });
+    expect(eloMinimum([6, 6, 5, 5, 0, 0])).toEqual({ min: 0, median: 5 });
+    expect(eloMinimum([0, 0, 1, 1])).toEqual({ min: 0, median: 0.5 });
     expect(eloMinimum([0, 0, 0, 1])).toEqual({ min: 0, median: 0 });
     expect(eloMinimum([0, 0])).toEqual({ min: 0, median: 0 });
     expect(eloMinimum([])).toEqual({ min: 0, median: 0 });
@@ -723,16 +725,36 @@ describe('buildLeadersView — players, over synthetic stats', () => {
     expect(adjusted.note).toContain('Saint Francis has not played enough counted games for a schedule factor yet.');
   });
 
-  it('leaves off a team that has played but is under the Elo minimum, and says why a board with no factor is empty', () => {
-    // Mitty plays four times, Leigh three, Saint Francis once: the median is 3, the minimum 2.
+  it('sets no Elo minimum until the median rated team has 6 counted games', () => {
+    // Mitty plays four times, Leigh three, Saint Francis once: the median is 3, under 6, so every rated team is
+    // ranked and Saint Francis, with one game, has a schedule factor.
     const more = [
-      game({ home: 'mitty', away: 'leigh', hs: 2, as: 1, league: false, date: '2026-09-20' }),
       game({ home: 'leigh', away: 'mitty', hs: 1, as: 1, league: false, date: '2026-09-22' }),
+      game({ home: 'mitty', away: 'leigh', hs: 2, as: 1, league: false, date: '2026-09-23' }),
       game({ home: 'mitty', away: 'saint-francis', hs: 0, as: 3, league: false, date: '2026-09-24' }),
+    ];
+    const v = nc(buildLeadersView(sources([...games, ...more], stats)));
+    const elo = v.schools.find((b) => b.id === 'elo-rating')!;
+    expect(elo.meta).toBe('Preseason ratings included');
+    expect(elo.rows.map((r) => r.team.slug).sort()).toEqual(['leigh', 'mitty', 'saint-francis']);
+    expect(v.schoolNotes).toContain(
+      'The Elo board ranks every rated team until the median team has 6 games against the nine leagues’ teams and the Southern Section’s five independents (now 3); from then on it needs half the median. The Elo-adjusted goals board needs at least 1 game.',
+    );
+    const adjusted = v.players.find((b) => b.id === 'adjusted-points')!;
+    expect(adjusted.note ?? '').not.toContain('Saint Francis has not played enough counted games');
+  });
+
+  it('leaves off a team that has played but is under the Elo minimum, and says why a board with no factor is empty', () => {
+    // Mitty plays seven times, Leigh six, Saint Francis once: the median is 6, the minimum 3.
+    const more = [
+      ...[21, 22, 23, 24, 25].map((day, i) =>
+        game({ home: i % 2 ? 'leigh' : 'mitty', away: i % 2 ? 'mitty' : 'leigh', hs: 2, as: 1, league: false, date: `2026-09-${day}` }),
+      ),
+      game({ home: 'mitty', away: 'saint-francis', hs: 0, as: 3, league: false, date: '2026-09-26' }),
     ];
     const v = buildLeadersView(sources([...games, ...more], stats));
     const adjusted = nc(v).players.find((b) => b.id === 'adjusted-points')!;
-    expect(nc(v).schools.find((b) => b.id === 'elo-rating')!.meta).toBe('At least 2 games');
+    expect(nc(v).schools.find((b) => b.id === 'elo-rating')!.meta).toBe('At least 3 games');
     expect(adjusted.rows.map((r) => r.name)).not.toContain('Eve Eck');
     expect(adjusted.rows.map((r) => r.name)).toContain('Dee Dunn');
     expect(adjusted.note).toContain('Saint Francis has not played enough counted games for a schedule factor yet.');

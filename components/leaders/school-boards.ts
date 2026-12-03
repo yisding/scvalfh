@@ -25,7 +25,7 @@ import {
 } from '../words/score-words';
 import { UNADJUSTED_NOTE, num, schoolBoard } from './board-kit';
 import type { EloBoardView } from './elo-board';
-import { byName, qualifyingMinimum } from './ranking';
+import { ELO_MINIMUM_FROM_MEDIAN, byName, qualifyingMinimum } from './ranking';
 import { AND_INDEPENDENTS, THE_LEAGUES_POSSESSIVE, type BoardScope } from './scope';
 import type { LeaderBoard, LeaderCell } from './types';
 
@@ -426,7 +426,13 @@ export function buildSchoolBoards(input: SchoolBoardsInput): { boards: LeaderBoa
       `The league record needs at least ${plural(leagueMin.min, 'league result')}, half the median of ${leagueMin.median}${notYet(leagueBelow)}`,
     );
   }
-  if (elo.minimum.median > 0) {
+  if (elo.minimum.min === 0 && elo.minimum.median > 0) {
+    // Played, but too early for a minimum (ranking.ts eloMinimum): every rated team is on the Elo board.
+    notes.push(
+      `The Elo board ranks every rated team until the median team has ${plural(ELO_MINIMUM_FROM_MEDIAN, 'game')} against ${THE_LEAGUES_POSSESSIVE} teams${AND_INDEPENDENTS} (now ${elo.minimum.median}); from then on it needs half the median.` +
+        (BASKETBALL || VOLLEYBALL ? '' : ' The Elo-adjusted goals board needs at least 1 game.'),
+    );
+  } else if (elo.minimum.median > 0) {
     notes.push(
       `${BASKETBALL || VOLLEYBALL ? 'The Elo board needs' : 'The Elo-adjusted goals board and the Elo board need'} at least ${plural(elo.minimum.min, 'game')} against ${THE_LEAGUES_POSSESSIVE} teams${AND_INDEPENDENTS}, half the median of ${elo.minimum.median}${notYet(elo.below)}`,
     );
