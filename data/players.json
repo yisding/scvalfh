@@ -35,11 +35,11 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 263,
+    "classOfConflicts": 262,
     "multiSeason": 1250,
     "multiSport": 99,
     "nameOnly": 696,
-    "observations": 17978,
+    "observations": 17977,
     "players": 8746,
     "review": 79,
     "stintConflicts": 171,
@@ -85331,18 +85331,7 @@
     {
       "aliases": [],
       "classOf": 2027,
-      "classOfConflicts": [
-        {
-          "classOf": 2028,
-          "kind": "hudl",
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "soccer",
-          "src": "profile",
-          "team": "leland",
-          "url": "https://www.hudl.com/profile/26182017"
-        }
-      ],
+      "classOfConflicts": [],
       "formerIds": [],
       "id": "p2d1587a847",
       "identifiers": [
@@ -85399,12 +85388,6 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/san-jose/leland-high-school1/rylan-hickey"
-            },
-            {
-              "classOf": 2028,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/26182017"
             }
           ],
           "positions": [],

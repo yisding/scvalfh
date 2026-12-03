@@ -4006,8 +4006,9 @@ assembler per sport built the files from them with a second read, and they are k
   SC, Santa Clara Sporting, Almaden FC, OV Toros, Team Esface and Gold Basketball list players), 373 members matching
   a row's name. Hudl's athlete search (the one the site's search box calls, on the same public endpoint) for 2,928
   name terms: 4,351 pairs in California with an agreeing name, the 1,368 filed under a Northern California city read.
-  1,197 pages read (904 parsed, 287 HTTP 404, 6 unreadable), again in a separate run; 159 kept, of which one was
-  dropped at assembly (a girls soccer row whose page shows only a boys' club team). The rule is README's.
+  1,197 pages read (904 parsed, 287 HTTP 404, 6 unreadable), again in a separate run; 159 kept, of which two were
+  dropped at assembly (a girls soccer row whose page shows only a boys' club team; a JV row with no grade whose
+  player is a varsity senior, the page saying 2028). The rule is README's.
   *Commitments, soccer:* TopDrawerSoccer's California commitment search (2027: 225, 2028: 128), SoccerWire's tracker
   through its search endpoint, PrepSoccer's California list (173), 177 TopDrawerSoccer roundups and features since
   June 2025 (to the week of Nov 30), PrepSoccer pages for the 313 new upper-class rows, 26 club pages on 22 hosts in
