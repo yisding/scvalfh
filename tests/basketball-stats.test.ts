@@ -23,9 +23,12 @@ const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'basketball');
 /** The box score capture's placeholder contest id (tests/fixtures/basketball/README.md). */
 const PLACEHOLDER = '00000000-0000-4000-8000-00000000b0c5';
 const PALO_ALTO_ID = 'a38a628c-c65f-487f-a65e-7264b6804ce0';
-/** The provenance a game carries for its result (lib/types.ts), which an unplayed game has none of. */
+/**
+ * The provenance a game carries for its result (lib/types.ts), which an unplayed game has none of. Not `backfill`:
+ * a game only si.com lists (an `sblive:` id) must keep it, and nothing reads a score back from it.
+ */
 const RESULT_EVIDENCE = [
-  'scoreConflict', 'backfill', 'cifssScore', 'shootoutSource', 'boxScore', 'overtimeEvidence', 'adjudicated',
+  'scoreConflict', 'cifssScore', 'shootoutSource', 'boxScore', 'overtimeEvidence', 'adjudicated',
   'resultCorrection', 'reportedWinner', 'resultConflict', 'overtimeNote',
 ] as const satisfies readonly (keyof Game['provenance'])[];
 const capture = (name: string) => JSON.parse(readFileSync(path.join(FIXTURES, name), 'utf8')) as unknown;
