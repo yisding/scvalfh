@@ -1,87 +1,87 @@
 {
   "cifssCrossCheck": {
-    "agreements": 9,
+    "agreements": 12,
     "cifssOnlyScored": 0,
-    "compared": 9,
+    "compared": 12,
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
-  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0",
-  "contentHash": "3a1994221a1a98ba1663a7ac8a284382ac21c98f61e4ed8e87f895c4abf57dc8",
+  "commitSummary": "SCVAL +0 finals · BVAL +2 · WCAL +0 · WBAL +0 · PAL +2 · SCCAL +0 · PCAL +0 · PSAL +0",
+  "contentHash": "0fe34d2c80472e03d870d3a8d5d3dd852270688aaae9e0cce7a08462f06f5683",
   "counts": {
     "byLeague": {
       "bval": {
-        "backfilled": 2,
-        "finals": 21,
-        "games": 264,
-        "leagueGames": 188,
+        "backfilled": 0,
+        "finals": 25,
+        "games": 265,
+        "leagueGames": 189,
         "teams": 26
       },
       "pal": {
         "backfilled": 0,
-        "finals": 15,
-        "games": 165,
+        "finals": 22,
+        "games": 166,
         "leagueGames": 111,
         "teams": 16
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 21,
-        "games": 220,
-        "leagueGames": 108,
+        "finals": 26,
+        "games": 222,
+        "leagueGames": 110,
         "teams": 27
       },
       "psal": {
         "backfilled": 0,
-        "finals": 5,
+        "finals": 6,
         "games": 111,
         "leagueGames": 74,
         "teams": 14
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 6,
-        "games": 73,
+        "finals": 9,
+        "games": 74,
         "leagueGames": 29,
         "teams": 6
       },
       "scval": {
         "backfilled": 2,
-        "finals": 16,
-        "games": 164,
-        "leagueGames": 89,
+        "finals": 18,
+        "games": 168,
+        "leagueGames": 92,
         "teams": 15
       },
       "wbal": {
         "backfilled": 1,
-        "finals": 16,
-        "games": 118,
-        "leagueGames": 45,
+        "finals": 20,
+        "games": 128,
+        "leagueGames": 52,
         "teams": 13
       },
       "wcal": {
         "backfilled": 1,
-        "finals": 6,
-        "games": 51,
-        "leagueGames": 18,
+        "finals": 10,
+        "games": 54,
+        "leagueGames": 19,
         "teams": 6
       }
     },
-    "finals": 68,
-    "games": 984,
-    "leagueGames": 662,
-    "mismatches": 7,
-    "pending": 8,
+    "finals": 86,
+    "games": 1003,
+    "leagueGames": 676,
+    "mismatches": 4,
+    "pending": 18,
     "teams": 123
   },
   "crossCheck": {
-    "agreements": 21,
-    "backfilled": 4,
-    "compared": 111,
+    "agreements": 24,
+    "backfilled": 2,
+    "compared": 99,
     "conflicts": 1,
     "sbliveOnlyScored": 4
   },
-  "fetchedAt": "2026-12-03T16:48:56.743Z",
+  "fetchedAt": "2026-12-04T06:18:09.293Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -94,12 +94,15 @@
     },
     {
       "backfilled": 0,
-      "countedFinals": 0,
-      "finalsDelta": 0,
+      "countedFinals": 2,
+      "finalsDelta": 2,
       "id": "bval",
       "missingPast": 0,
-      "reasons": [],
-      "state": "fresh"
+      "reasons": [
+        "BVAL revised the Mt. Hamilton schedule after our copy (revised 10/27/26); official dates may be out of date.",
+        "BVAL revised the West Valley schedule after our copy (revised 11/5/26); official dates may be out of date."
+      ],
+      "state": "partial"
     },
     {
       "backfilled": 0,
@@ -121,8 +124,8 @@
     },
     {
       "backfilled": 0,
-      "countedFinals": 3,
-      "finalsDelta": 0,
+      "countedFinals": 5,
+      "finalsDelta": 2,
       "id": "pal",
       "missingPast": 0,
       "reasons": [],
@@ -156,12 +159,12 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 23,
+  "officialFixturesUnmatched": 19,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 158,
     "official": 5,
-    "sblive": 46
+    "sblive": 45
   },
   "sources": [
     {
@@ -231,7 +234,7 @@
     },
     {
       "label": "fremont schedule",
-      "rowCount": 17,
+      "rowCount": 19,
       "status": "ok"
     },
     {
@@ -246,7 +249,7 @@
     },
     {
       "label": "milpitas schedule",
-      "rowCount": 14,
+      "rowCount": 17,
       "status": "ok"
     },
     {
@@ -261,7 +264,7 @@
     },
     {
       "label": "wilcox schedule",
-      "rowCount": 19,
+      "rowCount": 21,
       "status": "ok"
     },
     {
@@ -326,7 +329,7 @@
     },
     {
       "label": "leigh schedule",
-      "rowCount": 14,
+      "rowCount": 15,
       "status": "ok"
     },
     {
@@ -346,12 +349,12 @@
     },
     {
       "label": "westmont schedule",
-      "rowCount": 16,
+      "rowCount": 18,
       "status": "ok"
     },
     {
       "label": "willow-glen schedule",
-      "rowCount": 23,
+      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -411,7 +414,7 @@
     },
     {
       "label": "independence schedule",
-      "rowCount": 15,
+      "rowCount": 16,
       "status": "ok"
     },
     {
@@ -452,7 +455,7 @@
     {
       "label": "BVAL · Mt. Hamilton official schedule revision check",
       "rowCount": null,
-      "status": "ok"
+      "status": "stale"
     },
     {
       "label": "BVAL · Santa Teresa official schedule (bundled copy)",
@@ -472,7 +475,7 @@
     {
       "label": "BVAL · West Valley official schedule revision check",
       "rowCount": null,
-      "status": "ok"
+      "status": "stale"
     },
     {
       "label": "wcal league metadata",
@@ -496,17 +499,17 @@
     },
     {
       "label": "sacred-heart-cathedral schedule",
-      "rowCount": 10,
+      "rowCount": 11,
       "status": "ok"
     },
     {
       "label": "saint-francis schedule",
-      "rowCount": 9,
+      "rowCount": 10,
       "status": "ok"
     },
     {
       "label": "st-ignatius schedule",
-      "rowCount": 7,
+      "rowCount": 9,
       "status": "ok"
     },
     {
@@ -536,22 +539,22 @@
     },
     {
       "label": "castilleja schedule",
-      "rowCount": 11,
-      "status": "ok"
-    },
-    {
-      "label": "crystal-springs schedule",
-      "rowCount": 9,
-      "status": "ok"
-    },
-    {
-      "label": "kings-academy schedule",
       "rowCount": 13,
       "status": "ok"
     },
     {
+      "label": "crystal-springs schedule",
+      "rowCount": 10,
+      "status": "ok"
+    },
+    {
+      "label": "kings-academy schedule",
+      "rowCount": 15,
+      "status": "ok"
+    },
+    {
       "label": "menlo schedule",
-      "rowCount": 12,
+      "rowCount": 13,
       "status": "ok"
     },
     {
@@ -561,12 +564,12 @@
     },
     {
       "label": "presentation schedule",
-      "rowCount": 12,
+      "rowCount": 23,
       "status": "ok"
     },
     {
       "label": "sacred-heart-prep schedule",
-      "rowCount": 11,
+      "rowCount": 15,
       "status": "ok"
     },
     {
@@ -581,7 +584,7 @@
     },
     {
       "label": "mercy-burlingame schedule",
-      "rowCount": 17,
+      "rowCount": 18,
       "status": "ok"
     },
     {
@@ -681,7 +684,7 @@
     },
     {
       "label": "san-mateo schedule",
-      "rowCount": 21,
+      "rowCount": 22,
       "status": "ok"
     },
     {
@@ -726,7 +729,7 @@
     },
     {
       "label": "santa-cruz schedule",
-      "rowCount": 18,
+      "rowCount": 19,
       "status": "ok"
     },
     {
@@ -821,7 +824,7 @@
     },
     {
       "label": "carmel schedule",
-      "rowCount": 17,
+      "rowCount": 19,
       "status": "ok"
     },
     {
@@ -831,7 +834,7 @@
     },
     {
       "label": "monte-vista-christian schedule",
-      "rowCount": 19,
+      "rowCount": 21,
       "status": "ok"
     },
     {
@@ -1230,11 +1233,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive sobrato games",
-      "rowCount": 21,
-      "status": "ok"
-    },
-    {
       "label": "cifsshome.org Central Coast Section field hockey",
       "rowCount": 32,
       "status": "ok"
@@ -1251,17 +1249,17 @@
     },
     {
       "label": "cifsshome.org SAC-Joaquin Section field hockey",
-      "rowCount": 70,
+      "rowCount": 69,
       "status": "ok"
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 863,
+      "rowCount": 856,
       "status": "ok"
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 132,
+      "rowCount": 130,
       "status": "ok"
     },
     {
@@ -1276,7 +1274,7 @@
     }
   ],
   "today": "2026-12-03",
-  "warnings": 41,
+  "warnings": 45,
   "window": {
     "firstGame": "2026-11-12T00:00:00",
     "lastGame": "2027-02-17T18:30:00",
