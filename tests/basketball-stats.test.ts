@@ -23,6 +23,11 @@ const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'basketball');
 /** The box score capture's placeholder contest id (tests/fixtures/basketball/README.md). */
 const PLACEHOLDER = '00000000-0000-4000-8000-00000000b0c5';
 const PALO_ALTO_ID = 'a38a628c-c65f-487f-a65e-7264b6804ce0';
+/** The provenance a game carries for its result (lib/types.ts), which an unplayed game has none of. */
+const RESULT_EVIDENCE = [
+  'scoreConflict', 'backfill', 'cifssScore', 'shootoutSource', 'boxScore', 'overtimeEvidence', 'adjudicated',
+  'resultCorrection', 'reportedWinner', 'resultConflict', 'overtimeNote',
+] as const satisfies readonly (keyof Game['provenance'])[];
 const capture = (name: string) => JSON.parse(readFileSync(path.join(FIXTURES, name), 'utf8')) as unknown;
 
 type Modules = {
@@ -81,6 +86,11 @@ beforeAll(async () => {
     Object.assign(g, { status: 'scheduled', decider: null, isOt: false, otPeriods: 0, isForfeit: false, forfeitBy: null, shootout: null });
     Object.assign(g.home, { score: null, result: null });
     Object.assign(g.away, { score: null, result: null });
+    delete g.result;
+    // And none of a played game's result evidence: the loader (lib/snapshot/snapshot-load.ts) records each game
+    // afresh from it, and `unadjudicated` puts MaxPreps' score back from `adjudicated` whatever the status, so an
+    // adjudicated final left a "scheduled" game carrying a score and failed validation (Saratoga at Gunn, 2026-12-03).
+    for (const key of RESULT_EVIDENCE) delete g.provenance[key];
   }
   const paloAlto = game.home.slug === 'palo-alto' ? game.home : game.away;
   const opponent = game.home.slug === 'palo-alto' ? game.away : game.home;
