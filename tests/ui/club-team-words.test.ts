@@ -14,6 +14,7 @@ import { describe, expect, it } from 'vitest';
 import { soccerClubTeamWords } from '../../components/words/club-team-words';
 import { clubKey, LEAGUE_ROSTER_KIND, type ClubRostersFile } from '../../lib/players/club-rosters';
 import type { ClubsFile } from '../../lib/players/clubs-schema';
+import { publishedRosters } from '../helpers';
 
 const clubs = JSON.parse(readFileSync('data/soccer/clubs.json', 'utf8')) as ClubsFile;
 const NAMES = clubs.clubs.flatMap((c) => [c.name, ...(c.shortName !== null ? [c.shortName] : []), ...c.aliases]);
@@ -27,12 +28,8 @@ const ROSTER_BY_URL = new Map(rosters.teams.map((t) => [t.url, t]));
 const TEAM_NAMES = new Map<string, string[]>(rosters.teams.map((t) => [t.url, [t.teamName]]));
 for (const t of rosters.teams) if (t.supersededBy !== undefined) TEAM_NAMES.get(t.supersededBy)?.push(t.teamName);
 // The ties a club page prints: a membership whose person is on no soccer row this season is kept and shown nowhere
-// (data/soccer/player-index.json), so the rules below do not read it.
-const ON_A_ROW = new Set(
-  (JSON.parse(readFileSync('data/soccer/player-index.json', 'utf8')) as { rows: Array<[string, string, string, string | null, string]> }).rows
-    .filter((r) => r[3] !== null)
-    .map((r) => r[0]),
-);
+// (data/soccer/team-rosters.json), so the rules below do not read it.
+const ON_A_ROW = new Set(publishedRosters('soccer').teams.flatMap((t) => [...t.varsity.players, ...t.jv.players].map((p) => p.playerId)));
 const TIES = clubs.memberships.filter((m) => ON_A_ROW.has(m.playerId));
 
 describe('soccerClubTeamWords', () => {

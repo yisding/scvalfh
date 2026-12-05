@@ -314,8 +314,8 @@ export function birthYearsAdmit(birthYears: readonly number[], classYear: number
 export interface SchoolRow {
   level: 'varsity' | 'jv';
   teamSlug: string;
-  /** MaxPreps' athlete id; null on a row that has none (such a row is never tied in clubs.json). */
-  athleteId: string | null;
+  /** The row's person (data/players.json `id`); null on a row that is nobody the registry knows (such a row is never tied in clubs.json). */
+  playerId: string | null;
   fullName: string;
   /** The class year the row's grade gives; null for a row with no grade. */
   classYear: number | null;
@@ -573,9 +573,9 @@ export function compareClubRosters(
   // 'linked' only when the tie cites one of the rosters this match rests on: a tie citing a club's ECNL
   // roster does not make its GA match linked, nor the other way round.
   const tiesOf = (r: SchoolRow) =>
-    r.athleteId === null
+    r.playerId === null
       ? []
-      : (r.level === 'jv' ? (clubs.jvAffiliations ?? []) : clubs.affiliations).filter((a) => a.teamSlug === r.teamSlug && a.athleteId === r.athleteId);
+      : (r.level === 'jv' ? (clubs.jvAffiliations ?? []) : clubs.affiliations).filter((a) => a.teamSlug === r.teamSlug && a.playerId === r.playerId);
   // A tie cites a roster when a source is one of its pages, whatever kind the source is given (a field hockey
   // club's own roster page is a `club-site` or `sportsrecruits` source).
   const tieOf = (r: SchoolRow, club: string, agreeing: readonly RosterHit[]): TieState => {

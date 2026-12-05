@@ -376,22 +376,23 @@ describe('the soccer recruiting pages (data/soccer/{clubs,rosters-enrichment}.js
       expect(m.clubs.getClub(a.club), a.club).toBeDefined();
       expect(m.clubs.getAffiliatedPlayer(a).fullName).toBe(a.fullName);
     }
-    // A JV tie joins the school's MaxPreps JV roster (lib/players/clubs.ts withJvListRows): every membership of a person
-    // whose MaxPreps row this season is a JV one (data/soccer/player-index.json) is served, none left out as drift.
+    // A JV tie joins its person's row on the school's JV squad: every membership of a person who is on a JV squad
+    // this season and on no varsity one (data/soccer/team-rosters.json) is served, none left out as drift.
     const raw = JSON.parse(readFileSync('data/soccer/clubs.json', 'utf8')) as { memberships: Array<{ playerId: string }> };
-    const index = JSON.parse(readFileSync('data/soccer/player-index.json', 'utf8')) as { rows: Array<[string, string, string, string | null, string]> };
-    const levels = new Map<string, Set<string>>();
-    for (const [id, , level, athleteId] of index.rows) if (athleteId !== null) levels.set(id, (levels.get(id) ?? new Set()).add(level));
-    const onJv = raw.memberships.filter((t) => levels.get(t.playerId)?.has('jv') && !levels.get(t.playerId)?.has('varsity'));
+    type Squads = Record<'varsity' | 'jv', { players: Array<{ playerId: string | null }> }>;
+    const published = JSON.parse(readFileSync('data/soccer/team-rosters.json', 'utf8')) as { teams: Squads[] };
+    const on = (level: 'varsity' | 'jv') => new Set(published.teams.flatMap((t) => t[level].players.map((p) => p.playerId)));
+    const [varsity, jv] = [on('varsity'), on('jv')];
+    const onJv = raw.memberships.filter((t) => jv.has(t.playerId) && !varsity.has(t.playerId));
     expect(onJv.length).toBeGreaterThan(0);
     expect(file.jvAffiliations).toHaveLength(onJv.length);
-    // Shown: the JV roster's club line (found by name) and the club page, each JV player marked JV. Held to the data,
+    // Shown: the JV roster's club line (her person's) and the club page, each JV player marked JV. Held to the data,
     // never to named players: a player who moves up to varsity takes her ties to her varsity row (Branham's Samantha
     // Erickson, 2026-12-01), and a refresh must not fail over it.
-    const groups = (team: string, name: string) => m.clubView.jvPlayerClubGroups(team as never, name);
-    expect(groups('branham', 'Nobody Here')).toEqual([]);
+    const groups = (team: string, playerId: string) => m.clubView.jvPlayerClubGroups(team as never, playerId);
+    expect(groups('branham', 'p0000000000')).toEqual([]);
     for (const a of file.jvAffiliations) {
-      const shown = groups(a.teamSlug, a.fullName).flatMap((g) => g.clubs.map((c) => `${g.status} ${c.slug}`));
+      const shown = groups(a.teamSlug, a.playerId).flatMap((g) => g.clubs.map((c) => `${g.status} ${c.slug}`));
       expect(shown, `${a.teamSlug} / ${a.fullName}`).toContain(`${a.status} ${a.club}`);
     }
     for (const club of new Set(file.jvAffiliations.map((a) => a.club))) {
@@ -421,7 +422,7 @@ describe('the soccer recruiting pages (data/soccer/{clubs,rosters-enrichment}.js
   it('names a sport on a commitment or a profile only when it is not soccer', () => {
     expect(m.commitView.ledeWords(41, [])).toContain('soccer or any other');
     for (const c of m.commits.getCommitments()) {
-      expect(m.commitView.playerCommitLine(c.teamSlug, c.athleteId)!.sport).toBe(c.sport === 'soccer' ? null : m.commitView.SPORT_WORDS[c.sport]);
+      expect(m.commitView.playerCommitLine(c.teamSlug, c.playerId)!.sport).toBe(c.sport === 'soccer' ? null : m.commitView.SPORT_WORDS[c.sport]);
     }
     const profiles = [
       ...m.rosters.getAllEnrichedRosters().flatMap((t) => t.players.flatMap((p) => p.profiles)),
@@ -430,41 +431,39 @@ describe('the soccer recruiting pages (data/soccer/{clubs,rosters-enrichment}.js
     expect(profiles.every((p) => p.sport !== 'soccer')).toBe(true);
   });
 
-  it('serves a listed player’s commitment on her listed row, linked to her /commits row and listed on /recruiting', () => {
-    // Held to the data: a team's listed rows give way to its MaxPreps rows once MaxPreps lists it (mergedListedRows),
-    // and its commitments follow, so a refresh must not fail over a school MaxPreps starts listing.
-    const LISTED = m.rosters.listedPlayerKey('');
+  it('serves the commitment of a player only her school’s list names on her row, linked to her /commits row and listed on /recruiting', () => {
+    // Held to the data: a team's roster is its school's list only while MaxPreps lists nobody for it (or a person
+    // chose the list), and its commitments follow its rows, so a refresh must not fail over a school MaxPreps starts listing.
     const schools = m.recruitingView.buildRecruitingView().regions.flatMap((r) => r.leagues.flatMap((l) => l.schools));
-    const listedNow = new Set(m.rosters.getAllEnrichedRosters().filter((t) => m.rosters.mergedListedRows(t).length > 0).map((t) => t.slug as string));
-    const onListedRows = m.commits.getCommitments().filter((c) => c.athleteId.startsWith(LISTED));
-    for (const c of onListedRows) {
+    const bySchoolList = new Set(m.rosters.getAllEnrichedRosters().filter((t) => t.record === 'school').map((t) => t.slug as string));
+    const onListRows = m.commits.getCommitments().filter((c) => m.commits.getCommittedPlayer(c).athleteIds.length === 0);
+    for (const c of onListRows) {
       const who = `${c.teamSlug} / ${c.fullName}`;
-      // Keyed as her listed row is, and joined to it: no grade, so the class year is the sources' one.
-      expect(listedNow.has(c.teamSlug), who).toBe(true);
-      expect(c.athleteId, who).toBe(m.rosters.listedPlayerKey(c.fullName));
-      expect(m.commits.getCommittedPlayer(c).grade, who).toBeNull();
-      // A valid id on /commits, the listed name as a slug (never the key's colon and space), which her row's line links.
-      expect(m.commitView.commitAnchor(c), who).toMatch(new RegExp(`^${c.teamSlug}-listed-[a-z0-9-]+$`));
-      expect(m.commitView.playerCommitLine(c.teamSlug, c.athleteId)!.college.href, who).toBe(`/commits#${m.commitView.commitAnchor(c)}`);
-      // /recruiting shows her listed row with the commitment.
-      const row = schools.find((s) => s.slug === c.teamSlug)?.rows.find((r) => r.key.startsWith('listed-') && r.name === c.fullName);
+      // Her row is a row of her team's list of record, keyed by her person like any other row.
+      expect(bySchoolList.has(c.teamSlug), who).toBe(true);
+      expect(m.commits.getCommittedPlayer(c)).toMatchObject({ key: c.playerId, playerId: c.playerId, fullName: c.fullName, level: 'varsity' });
+      // A valid id on /commits, which her row's line links.
+      expect(m.commitView.commitAnchor(c), who).toBe(`${c.teamSlug}-${c.playerId}`);
+      expect(m.commitView.playerCommitLine(c.teamSlug, c.playerId)!.college.href, who).toBe(`/commits#${m.commitView.commitAnchor(c)}`);
+      // /recruiting shows her row with the commitment.
+      const row = schools.find((s) => s.slug === c.teamSlug)?.rows.find((r) => r.key === c.playerId);
       expect(row?.commitment ?? null, who).not.toBeNull();
     }
     // Saint Francis (2026-12-05): its own list, posted by its team Instagram, while MaxPreps lists nobody.
-    if (!listedNow.has('saint-francis')) return;
-    const sf = onListedRows.filter((c) => c.teamSlug === 'saint-francis');
-    expect(sf.map((c) => [c.fullName, c.college, m.commits.commitClassOf(c), m.commitView.commitAnchor(c)]).sort()).toEqual([
-      ['Anneliese Braun', 'texas', 2028, 'saint-francis-listed-anneliese-braun'],
-      ['Kiyomi Yoshimura', 'texas', 2028, 'saint-francis-listed-kiyomi-yoshimura'],
-      ['Lynn Byun', 'arizona-state', 2028, 'saint-francis-listed-lynn-byun'],
-      ['Mehr Khera', 'pittsburgh', 2027, 'saint-francis-listed-mehr-khera'],
-      ['Sophia Malloy', 'colorado', 2028, 'saint-francis-listed-sophia-malloy'],
-      ['Sophie McCarthy', 'loyola-marymount', 2027, 'saint-francis-listed-sophie-mccarthy'],
-      ['Tori Williams', 'texas', 2028, 'saint-francis-listed-tori-williams'],
+    if (!bySchoolList.has('saint-francis')) return;
+    const sf = onListRows.filter((c) => c.teamSlug === 'saint-francis');
+    expect(sf.map((c) => [c.fullName, c.college, m.commits.commitClassOf(c)]).sort()).toEqual([
+      ['Anneliese Braun', 'texas', 2028],
+      ['Kiyomi Yoshimura', 'texas', 2028],
+      ['Lynn Byun', 'arizona-state', 2028],
+      ['Mehr Khera', 'pittsburgh', 2027],
+      ['Sophia Malloy', 'colorado', 2028],
+      ['Sophie McCarthy', 'loyola-marymount', 2027],
+      ['Tori Williams', 'texas', 2028],
     ]);
     const school = schools.find((s) => s.slug === 'saint-francis')!;
     expect(school.rows.filter((r) => r.commitment !== null).map((r) => r.name).sort()).toEqual(sf.map((c) => c.fullName).sort());
-    expect(school.rows.every((r) => !r.jv && r.key.startsWith('listed-'))).toBe(true);
+    expect(school.rows.every((r) => !r.jv)).toBe(true);
   });
 
   it('lists only players the files tie to a club, a commitment or a profile on /recruiting', () => {

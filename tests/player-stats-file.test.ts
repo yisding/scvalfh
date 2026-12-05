@@ -27,7 +27,7 @@ import {
   playerStatsContentKey,
   type PlayerStatsFile,
 } from '../lib/players/player-stats-schema';
-import { getRosters } from '../lib/players/rosters';
+import { readRosterCapture } from '../lib/players/roster-captures';
 import { RostersSchema, countRosters, type Rosters } from '../lib/players/rosters-schema';
 import { pendingRoster } from '../lib/sources/maxpreps-roster';
 import { pendingPlayerStats } from '../lib/sources/maxpreps-player-stats';
@@ -116,8 +116,9 @@ describe('data/field-hockey/player-stats.json', () => {
   });
 
   it('joins every published line to the same team on data/field-hockey/rosters.json', () => {
+    const CAPTURE = readRosterCapture();
     for (const t of raw.teams) {
-      const roster = getRosters().teams.find((r) => r.slug === t.slug)!;
+      const roster = CAPTURE.teams.find((r) => r.slug === t.slug)!;
       const byCareer = new Map(roster.players.map((p) => [p.careerId, p]));
       for (const line of t.players) {
         if (!line.onRoster) continue;

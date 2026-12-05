@@ -110,12 +110,12 @@ export function TeamJvRoster({ view }: { view: TeamJvRosterView }) {
           <p className="mt-1 mb-0">
             The other list we found,{' '}
             {view.other.url === null ? view.other.words : <ExternalLink href={view.other.url}>{view.other.words}</ExternalLink>}, has{' '}
-            {view.other.count === 0
-              ? 'no JV player who is not on the varsity roster'
-              : view.other.count === 1
-                ? 'one'
-                : String(view.other.count)}
-            ; the fuller list is shown.
+            {view.other.count === 1 ? 'one' : String(view.other.count)}
+            {view.other.shown === 'fuller'
+              ? '; the fuller list is shown.'
+              : view.other.shown === 'tie'
+                ? '; the two list as many, so the school’s own is shown.'
+                : '; the list shown is the one we chose for this team.'}
           </p>
         ) : null}
         {view.profilePlatforms.length > 0 ? (

@@ -13,27 +13,15 @@
  * child-process test swaps them; nothing else writes clubs.json, and the tests that need a bad file
  * build one in memory and pass it to `loadClubs`. So this module reads no file of its own.
  *
- * The file names each tie by person (`memberships`: a registry id, data/players.json). The person is found on this
- * season's rows through data/<sport>/player-index.json (lib/players/player-index.ts), and the tie is served as that
- * row's: an `affiliation` on her varsity row (a MaxPreps row the overlay does not mark JV), else a
- * `listedAffiliation` on her row of a school's own varsity list (otherRosters `listed`), else a `jvAffiliation` on
- * her JV row. A person on no row of this sport this season (she graduated, moved away, or plays another sport) has
- * her ties kept in the file and shown nowhere: that is not drift, it is the season.
+ * The file names each tie by person (`memberships`: a registry id, data/players.json). This season's rosters name
+ * every row by the person too (lib/players/rosters.ts), so the tie is served as her row's: an `affiliation` on her
+ * varsity row, whichever list her team's varsity squad is read from, else a `jvAffiliation` on her JV row. A person
+ * on no row of this sport this season (she graduated, moved away, or plays another sport) has her ties kept in the
+ * file and shown nowhere: that is not drift, it is the season.
  *
- * The join, on team slug + MaxPreps athleteId, is against the MERGED rosters
- * (`getAllEnrichedRosters`): a merged row already carries the grade the team page shows (MaxPreps',
- * else the overlay's) and the overlay's `level`, so the checks below see what a reader sees.
- * Every affiliation must:
- *   1. join to a row of that team, under the row's own fullName
- *   2. not be a JV row (the overlay's `level`): clubs list varsity rows only
- *   3. agree with every class year a source states, when the row has a grade (a player with no
- *      grade anywhere has nothing to check)
- * and the player index must be of rosters.json's season. Steps 1-3 are lib/players/roster-join.ts, shared with
- * lib/players/commits.ts, whose step 3 asks more because /commits shows a class year; a club page never does.
- * A JV affiliation (`jvAffiliations`) must pass 1 and 3 too, and must be a JV row instead: a merged row
- * the overlay marks JV (field hockey's Los Gatos), or a row of the team's MaxPreps JV roster
- * (data/<sport>/jv-rosters.json) whose player is not on the varsity roster (withJvListRows): soccer's JV
- * players are all of this second kind.
+ * Every tie must agree with every class year a source states, when the row has a grade (a player with no grade
+ * anywhere has nothing to check): lib/players/roster-join.ts, shared with lib/players/commits.ts, whose check asks
+ * more because /commits shows a class year; a club page never does.
  *
  * A roster refetch can break a tie that held when it was written: `pnpm fetch-rosters` changes a tied player's
  * grade so that a source's class year no longer agrees. That is roster drift (lib/players/roster-drift.ts), not
@@ -57,23 +45,11 @@ import {
   type ClubRegion,
   type ClubsFile,
   type ClubsView,
-  type ListedAffiliation,
 } from './clubs-schema';
-import { goneFrom, homeRow } from './player-index';
+import { goneFrom } from './player-index';
 import { reportDrift } from './roster-drift';
-import { getJvRostersFile } from '../jv/jv-rosters';
-import { nameKey } from './name-compare';
-import { joinToRoster, playerKey } from './roster-join';
-import {
-  getAllEnrichedRosters,
-  getRosters,
-  listedPlayerKey,
-  mergedJvListRow,
-  type MergedPlayer,
-  type MergedTeamRoster,
-  withListedRows,
-} from './rosters';
-import type { Rosters } from './rosters-schema';
+import { joinToRoster, playerKey, type JoinTeam } from './roster-join';
+import { getAllEnrichedRosters, getAllJvSquads, getRosterSeason, type MergedPlayer } from './rosters';
 import type { TeamSlug } from '../types';
 import { HAS_RECRUITING, bySport } from '../sports/current';
 import { isResearched } from '../schema-primitives';
@@ -94,129 +70,78 @@ export type {
   ClubsFile,
   ClubsView,
   Membership,
-  ListedAffiliation,
 } from './clubs-schema';
 
-/**
- * A listed player's tie (`listedAffiliations`) in the shape every other tie has, keyed as her listed row is
- * (lib/players/rosters.ts listedPlayerKey): what the listings below and the pages read. Never written back.
- */
-export function asAffiliation(a: ListedAffiliation): ClubAffiliation {
-  return { ...a, athleteId: listedPlayerKey(a.fullName) };
+/** The rows a tie may join: every team's varsity squad, and every team's JV squad. */
+export interface ClubJoinRows {
+  varsity: readonly JoinTeam[];
+  jv: readonly JoinTeam[];
 }
 
-export { withListedRows };
+const siteRows = (): ClubJoinRows => ({ varsity: getAllEnrichedRosters(), jv: getAllJvSquads() });
 
 /**
  * Parse `raw` against the contract, then check the join the schema cannot see (see the header).
- * Throws on the first failure: a schema failure lists the first ten issues with their paths, a
- * join failure reads `clubs: <team> / <player> (<club>): <what>`. Runs once at module scope on the
- * bundled file; the tests call it on files built in memory.
+ * Throws on the first failure: a schema failure lists the first ten issues with their paths. Runs once at module
+ * scope on the bundled file; the tests call it on files built in memory.
  */
-export function loadClubs(
-  raw: unknown,
-  teams: readonly MergedTeamRoster[] = getAllEnrichedRosters(),
-  season: string = getRosters().season,
-): ClubsView {
-  return loadAndJoin(raw, teams, season).file;
+export function loadClubs(raw: unknown, rows: ClubJoinRows = siteRows(), season: string = getRosterSeason()): ClubsView {
+  return loadAndJoin(raw, rows, season).file;
 }
 
 /**
  * The file's memberships as the ties of this season's rows (see the header): each person on her varsity row, else
- * her listed row, else her JV row, named as that row is; a person on none of this sport's rows this season, in none.
+ * her JV row, named as that row is; a person on none of this sport's rows this season, in neither.
  */
-function tiesOfRows(memberships: ClubsFile['memberships'], teams: readonly MergedTeamRoster[]): Pick<ClubsView, 'affiliations' | 'jvAffiliations' | 'listedAffiliations'> {
-  const named = new Map(withJvListRows(teams).flatMap((t) => t.players.flatMap((p) => (p.athleteId === null ? [] : [[playerKey(t.slug, p.athleteId), p.fullName] as const]))));
-  const out: Pick<ClubsView, 'affiliations' | 'jvAffiliations' | 'listedAffiliations'> = { affiliations: [], jvAffiliations: [], listedAffiliations: [] };
+function tiesOfRows(memberships: ClubsFile['memberships'], rows: ClubJoinRows): Pick<ClubsView, 'affiliations' | 'jvAffiliations'> {
+  const home = (teams: readonly JoinTeam[]) => {
+    const out = new Map<string, { team: string; name: string }>();
+    for (const t of teams) for (const p of t.players) if (p.playerId !== null && !out.has(p.playerId)) out.set(p.playerId, { team: t.slug, name: p.fullName });
+    return out;
+  };
+  const varsity = home(rows.varsity);
+  const jv = home(rows.jv);
+  const out: Pick<ClubsView, 'affiliations' | 'jvAffiliations'> = { affiliations: [], jvAffiliations: [] };
   for (const m of memberships) {
     const { playerId } = m;
     const tie = { club: m.club, clubTeam: m.clubTeam, status: m.status, asOf: m.asOf, confidence: m.confidence, sources: m.sources, basis: m.basis };
-    const home = homeRow(playerId);
-    if (home === null) {
+    const at = (r: { team: string; name: string }): ClubAffiliation => ({ teamSlug: r.team, playerId, fullName: r.name, ...tie });
+    const onVarsity = varsity.get(playerId);
+    const onJv = jv.get(playerId);
+    if (onVarsity) out.affiliations.push(at(onVarsity));
+    else if (onJv) out.jvAffiliations.push(at(onJv));
+    else {
       // On a row this season that no source lists any more (a coach dropped it): roster drift, kept and reported.
       const team = goneFrom(playerId);
       if (team !== null) {
         reportDrift({ file: 'clubs', teamSlug: team, who: `${m.name} (${m.club})`, key: playerId, what: 'no roster row lists this player any more', leftOut: 'record' });
       }
-      continue;
     }
-    const varsity = home.athleteId !== null && home.level === 'varsity' ? home : undefined;
-    const listed = home.athleteId === null ? home : undefined;
-    const jv = home.athleteId !== null && home.level === 'jv' ? home : undefined;
-    const at = (r: { team: string; athleteId: string | null; name: string }): ClubAffiliation => ({
-      teamSlug: r.team,
-      athleteId: r.athleteId as string,
-      playerId,
-      fullName: named.get(playerKey(r.team, r.athleteId as string)) ?? r.name,
-      ...tie,
-    });
-    if (varsity) out.affiliations.push(at(varsity));
-    else if (listed) out.listedAffiliations.push({ teamSlug: listed.team, playerId, fullName: listed.name, ...tie });
-    else if (jv) out.jvAffiliations.push(at(jv));
   }
   return out;
 }
 
-/**
- * The rows a JV tie may join: each team's merged rows, plus the rows of its MaxPreps JV roster whose
- * player has no merged row (by athlete id or by name: a player on both lists is a varsity row, and her
- * ties are varsity ties), each as a JV row.
- */
-export function withJvListRows(teams: readonly MergedTeamRoster[], jv: Rosters = getJvRostersFile()): MergedTeamRoster[] {
-  const lists = new Map(jv.teams.map((t) => [t.slug, t.players]));
-  return teams.map((t) => {
-    const ids = new Set(t.players.map((p) => p.athleteId));
-    const names = new Set(t.players.map((p) => nameKey(p.fullName)));
-    const extra = (lists.get(t.slug) ?? [])
-      .filter((p) => p.athleteId !== null && !ids.has(p.athleteId) && !names.has(nameKey(p.fullName)))
-      .map(mergedJvListRow);
-    return extra.length === 0 ? t : { ...t, players: [...t.players, ...extra] };
-  });
-}
-
-/**
- * loadClubs, plus the merged row each tied player (varsity, JV or listed) joined to, by `playerKey`, and the
- * listed players' ties that joined, in the shape of the others (asAffiliation).
- */
-function loadAndJoin(
-  raw: unknown,
-  teams: readonly MergedTeamRoster[],
-  season: string,
-): { file: ClubsView; rows: Map<string, MergedPlayer>; listed: ClubAffiliation[] } {
+/** loadClubs, plus the roster row each tied player (varsity or JV) joined to, by `playerKey`. */
+function loadAndJoin(raw: unknown, rows: ClubJoinRows, season: string): { file: ClubsView; rows: Map<string, MergedPlayer> } {
   const { memberships, ...disk } = validateData('clubs', ClubsFileSchema, raw);
-  const file: ClubsView = { ...disk, season, ...tiesOfRows(memberships, teams) };
+  const file: ClubsView = { ...disk, season, ...tiesOfRows(memberships, rows) };
   // A tie the roster no longer supports is left out of the file this module serves (lib/players/roster-drift.ts).
-  const varsity = joinToRoster(file.affiliations, teams, season, { label: 'clubs', noun: 'clubs', subject: (a) => a.club });
-  const jv = joinToRoster(file.jvAffiliations, withJvListRows(teams), season, {
-    label: 'clubs',
-    noun: 'jvAffiliations',
-    subject: (a) => a.club,
-    level: 'jv',
-  });
-  // A listed player's tie joins her listed row: once MaxPreps lists the team, that row is gone and the tie is
-  // drift, to be re-keyed to her MaxPreps row by hand.
-  const listed = joinToRoster(file.listedAffiliations.map(asAffiliation), withListedRows(teams), season, {
-    label: 'clubs',
-    noun: 'listedAffiliations',
-    subject: (a) => a.club,
-  });
+  const varsity = joinToRoster(file.affiliations, rows.varsity, season, { label: 'clubs', noun: 'clubs', subject: (a) => a.club });
+  const jv = joinToRoster(file.jvAffiliations, rows.jv, season, { label: 'clubs', noun: 'jvAffiliations', subject: (a) => a.club, level: 'jv' });
   file.affiliations = varsity.joined;
   file.jvAffiliations = jv.joined;
-  const kept = new Set(listed.joined.map((a) => playerKey(a.teamSlug, a.athleteId) + ' ' + a.club));
-  file.listedAffiliations = file.listedAffiliations.filter((a) => kept.has(playerKey(a.teamSlug, listedPlayerKey(a.fullName)) + ' ' + a.club));
-  const rows = varsity.rows;
-  // The schema keeps a player out of both lists, so the maps never share a key; a listed key is never a MaxPreps id.
-  for (const [key, row] of jv.rows) rows.set(key, row);
-  for (const [key, row] of listed.rows) rows.set(key, row);
-  return { file, rows, listed: listed.joined };
+  const joined = varsity.rows;
+  // A person is on one squad, so the maps never share a key.
+  for (const [key, row] of jv.rows) joined.set(key, row);
+  return { file, rows: joined };
 }
 
 /** The file, and the merged roster row each tied player joined to at load time, by `playerKey`. */
 // Club affiliations are researched for every build with the recruiting pages (lib/sports/current.ts HAS_RECRUITING),
 // so each such build validates and joins its file, a placeholder with no club yet included (a round not yet run).
 // The VAL's middle school build lists no players and has no recruiting pages: its file is served as it is.
-const { file, rows: ROW_BY_PLAYER, listed: LISTED } = HAS_RECRUITING
-  ? loadAndJoin(bundled, getAllEnrichedRosters(), getRosters().season)
+const { file, rows: ROW_BY_PLAYER } = HAS_RECRUITING
+  ? loadAndJoin(bundled, siteRows(), getRosterSeason())
   : {
       // Served as it is, with no ties: the build lists no players, so no row is anybody.
       file: {
@@ -224,17 +149,15 @@ const { file, rows: ROW_BY_PLAYER, listed: LISTED } = HAS_RECRUITING
         capturedAt: (bundled as unknown as ClubsFile).capturedAt,
         notes: (bundled as unknown as ClubsFile).notes,
         clubs: (bundled as unknown as ClubsFile).clubs,
-        season: getRosters().season,
+        season: getRosterSeason(),
         affiliations: [],
         jvAffiliations: [],
-        listedAffiliations: [],
       } satisfies ClubsView,
       rows: new Map<string, MergedPlayer>(),
-      listed: [] as ClubAffiliation[],
     };
 
-/** The varsity ties the pages list: `affiliations`, then the listed players' (asAffiliation). */
-const VARSITY: readonly ClubAffiliation[] = [...file.affiliations, ...LISTED];
+/** The varsity ties the pages list. */
+const VARSITY: readonly ClubAffiliation[] = file.affiliations;
 
 function push<V>(map: Map<string, V[]>, key: string, value: V): void {
   const list = map.get(key);
@@ -250,7 +173,7 @@ const BY_PLAYER = new Map<string, ClubAffiliation[]>();
 for (const a of VARSITY) {
   push(BY_CLUB, a.club, a);
   push(BY_TEAM, a.teamSlug, a);
-  push(BY_PLAYER, playerKey(a.teamSlug, a.athleteId), a);
+  push(BY_PLAYER, playerKey(a.teamSlug, a.playerId), a);
 }
 
 /**
@@ -305,7 +228,7 @@ export function getClubSlugs(): string[] {
 }
 
 /**
- * The ties for players on JV rows, in file order. The listings above (getClubAffiliations,
+ * The ties for players on JV rows, in file order. The listings below (getClubAffiliations,
  * getTeamClubAffiliations, getPlayerClubs) hold varsity rows only; the pages list these beside them
  * (components/clubs/club-view.ts: a club page's players and counts, the JV roster's club line), each
  * marked JV. getAffiliatedPlayer resolves their rows like any other tie's.
@@ -319,15 +242,12 @@ export function getClubJvAffiliations(slug: string): readonly ClubAffiliation[] 
   return file.jvAffiliations.filter((a) => a.club === slug);
 }
 
-/**
- * Every varsity tie the pages list, in file order: `affiliations`, then the listed players' ties keyed as their
- * listed rows are (asAffiliation). The /clubs lede counts these with the JV ties.
- */
+/** Every varsity tie the pages list, in file order. The /clubs lede counts these with the JV ties. */
 export function getVarsityClubAffiliations(): readonly ClubAffiliation[] {
   return VARSITY;
 }
 
-/** The affiliations tied to one club (a listed player's among them), in file order (the view sorts); [] for an unknown slug. */
+/** The affiliations tied to one club, in file order (the view sorts); [] for an unknown slug. */
 export function getClubAffiliations(slug: string): readonly ClubAffiliation[] {
   return BY_CLUB.get(slug) ?? [];
 }
@@ -337,19 +257,19 @@ export function getTeamClubAffiliations(teamSlug: TeamSlug): readonly ClubAffili
   return BY_TEAM.get(teamSlug) ?? [];
 }
 
-/** One player's clubs: current, then unknown, then past. [] for a player no source ties to a club. */
-export function getPlayerClubs(teamSlug: TeamSlug, athleteId: string): readonly ClubAffiliation[] {
-  return BY_PLAYER.get(playerKey(teamSlug, athleteId)) ?? [];
+/** One varsity player's clubs, by her team and registry id: current, then unknown, then past. [] for a player no source ties to a club. */
+export function getPlayerClubs(teamSlug: TeamSlug, playerId: string): readonly ClubAffiliation[] {
+  return BY_PLAYER.get(playerKey(teamSlug, playerId)) ?? [];
 }
 
 /**
- * The merged roster row an affiliation joined to at load time: the name, grade and level the team
+ * The roster row an affiliation joined to at load time: the name, grade and level the team
  * page shows. Every affiliation has one (loadClubs checked), so this throws only for a team and
- * athleteId no affiliation names.
+ * person no affiliation names.
  */
-export function getAffiliatedPlayer(a: Pick<ClubAffiliation, 'teamSlug' | 'athleteId'>): MergedPlayer {
-  const row = ROW_BY_PLAYER.get(playerKey(a.teamSlug, a.athleteId));
-  if (!row) throw new Error(`lib/players/clubs.ts: no roster row for ${a.teamSlug} / ${a.athleteId}`);
+export function getAffiliatedPlayer(a: Pick<ClubAffiliation, 'teamSlug' | 'playerId'>): MergedPlayer {
+  const row = ROW_BY_PLAYER.get(playerKey(a.teamSlug, a.playerId));
+  if (!row) throw new Error(`lib/players/clubs.ts: no roster row for ${a.teamSlug} / ${a.playerId}`);
   return row;
 }
 

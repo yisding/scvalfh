@@ -10,7 +10,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import TeamPage from '../../app/teams/[slug]/page';
-import { getRosters } from '../../lib/players/rosters';
+import { getEnrichedTeamRoster } from '../../lib/players/rosters';
 import { getPlayerStats } from '../../lib/players/player-stats';
 import { TEAMS } from '../../lib/teams';
 import { SCVAL_ONLY_CLAIM } from '../../scripts/copy-rules';
@@ -62,7 +62,8 @@ describe('the team page, every league', () => {
   });
 
   it('says honestly what a team without a roster or stats has', async () => {
-    const noRoster = getRosters().teams.find((t) => t.status === 'empty');
+    // A team MaxPreps lists nobody for: its page says so, whether or not a school's own list stands in for it.
+    const noRoster = TEAMS.find((t) => getEnrichedTeamRoster(t.slug)!.status === 'empty');
     if (noRoster) {
       expect(await render(noRoster.slug)).toContain(`MaxPreps lists no players for`);
     }

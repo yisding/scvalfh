@@ -521,7 +521,8 @@ each listed player is a registry person) and shown on their rows and VCRD's page
 what was looked at. What a team with no MaxPreps players may say about other sources is recorded
 per team (`otherRosters`: `none`, `partial` with what the source lists and a link, as for Marin
 Academy's first-name-and-initial list, or `listed`: a source's whole current varsity list, transcribed as
-written, which the team page shows under its own note and link in place of the empty MaxPreps list, as for
+written (a name and position, and a number, grade, height or captain's mark where the list gives one), which is the
+team's roster while MaxPreps lists nobody, shown under its own note and link ("The rosters the pages read", below), as for
 Marina's athletics site and Newport Harbor's team site since 2026-11-26, and since 2026-11-28 Serra's boys basketball
 and Sacred Heart Cathedral's, Hillsdale's and Scotts Valley's girls soccer, and since 2026-12-05 Saint Francis' girls
 soccer, from the roster graphic its team Instagram posted (21 players with positions; the post's numbers and grades are
@@ -531,24 +532,56 @@ Separately, every team of the four recruiting builds records where its school pu
 (`schoolRoster`, owner decision 2026-11-28, swept that day): the page's URL, the season it shows (an older season
 or none is kept and said), whether it lists anyone yet (`listsPlayers`), or `none` with what was looked at. Of 418
 teams, 152 have a page (122 for the current season, 28 of them set up with nobody on it yet) and 266 none. It is
-where to look the day MaxPreps empties a roster; it is never rendered and never a source of names on its own. It only ever fills a blank; where a source disagrees
+where to look the day MaxPreps empties a roster; it is never rendered and never a source of names on its own. By default the overlay only fills a blank; where a source disagrees
 with MaxPreps, MaxPreps stays and the disagreement is recorded; where sources disagree with each
 other on a grade MaxPreps leaves blank, the grade stays blank and each source is recorded the same
-way, under the player's `conflicts`. Since 2026-11-21 a grade conflict may be marked `rosterBehind`: the cited page
-shows that MaxPreps' roster still carries last season's grade, so `other` is exactly `kept` + 1 (one such conflict a
-player, on a grade MaxPreps shows). MaxPreps' grade stays on the roster, which says so beside the row, and a class
-year a profile, club-tie or commitment source states may then be either grade's ("Girls soccer and boys basketball:
-recruiting"). A conflict may also cite, for a grade only, a player's recruiting profile (`recruiting-profile`) or a
-scouting site's page for the player (`scouting-site`), two kinds that never fill a value. Every value carries its
-source URL, kind and a confidence. `lib/players/rosters.ts` is the read API:
-`getTeamRoster(slug)` is MaxPreps alone, `getEnrichedTeamRoster(slug)` the merged view with
-per-field provenance, conflicts and coaches, `sortedPlayers(team)` the display order. Every team
+way, under the player's `conflicts`. A person can say otherwise in three ways, each recorded with its reason. Since
+2026-11-21 a grade conflict may be marked `rosterBehind`: the cited page shows that MaxPreps' roster still carries
+last season's grade, so `other` is exactly `kept` + 1 (one such conflict a player, on a grade MaxPreps shows). Since
+2026-12-05 the roster shows the corrected grade, marked †, and prints MaxPreps' own beside the row as the
+disagreement; a class year a profile, club-tie or commitment source states may be either grade's ("Girls soccer and
+boys basketball: recruiting"). Since 2026-12-05 a conflict on any field may be marked `preferred`, with a `note`
+saying why the cited page is the right one: the roster shows the page's value and prints the list's own as the
+disagreement, for as long as MaxPreps shows the value it was marked against (`kept`); once MaxPreps changes it the
+mark lapses, the list's value shows again and `pnpm roster-drift` says a person should re-read it. And a team may
+name which list its roster is read from (`listOfRecord`, below). A conflict may also cite, for a grade only, a
+player's recruiting profile (`recruiting-profile`) or a scouting site's page for the player (`scouting-site`), two
+kinds that never fill a value. Every value carries its source URL, kind and a confidence.
+
+**The rosters the pages read (since 2026-12-05).** No page reads MaxPreps' capture, a school's list or the overlay's
+values directly. `pnpm build-players` builds `data/<sport>/team-rosters.json` from the player registry and those
+files (`lib/players/team-rosters-build.ts`; the contract is `lib/players/team-rosters-schema.ts`), and
+`lib/players/rosters.ts` serves it: one varsity and one JV squad per team, each row a registry person (keyed by her
+`playerId`; MaxPreps' unnamed "Player #11" and a name two players of one list share are rows of nobody, keyed
+`row:…`). Each squad is read from a *list of record*: for varsity, MaxPreps where it lists anyone, else the school's
+own list (`otherRosters` `listed`); for JV, whichever of MaxPreps' JV page and the school's JV list names more
+players once the varsity players are taken out, the school's on a tie. The other list, and what a person recorded
+in the overlay, fill what the list of record leaves blank and are printed as disagreements where they differ. A
+player a list names twice is one row, and what her second row says differently is printed as the list disagreeing
+with itself; a player on the varsity squad is never also on the JV one; a row a school
+source marks JV on a MaxPreps varsity page that carries the whole program (Los Gatos) is on the JV squad. Where a
+team's MaxPreps roster is the worse one, a person says so in the overlay, per team and level:
+
+```json
+"listOfRecord": { "varsity": "school", "basis": "MaxPreps lists last season's 14; the school's page lists this season's 22 (read 2026-12-05)." }
+```
+
+(`varsity` and `jv` each `maxpreps` or `school`; a list that names nobody is not taken, and the build warns.) MaxPreps'
+rows then fill and disagree as the school's would have. A school's list is one thing to the build whichever file it
+was transcribed into (`lib/players/school-lists.ts`): a varsity list (`otherRosters` `listed` in the overlay) and a JV
+list (`jv-rosters-school-sites.json`) are read as the same rows under the same rule, that a name a list gives two
+players under two numbers names neither. `getEnrichedTeamRoster(slug)` is the varsity squad with
+per-field provenance (`'list'` for the list of record, else the page), conflicts, coaches, and which list it is
+(`record`, `lists`); `getJvSquad(slug)` the JV one; `sortedPlayers(team)` the display order. The raw captures are read
+only by the build, the scripts and the tests (`lib/players/roster-captures.ts`). Because the pages depend on this
+build, a refresh never lets it block: what the overlay says that the lists no longer support is published as
+`unplaced` and reported by `pnpm roster-drift`, not thrown. Every team
 page, in all nine leagues and the five independents, renders it in a Roster section (`components/teams/TeamRoster.tsx`,
 built by `components/teams/roster-view.ts`): varsity only, a † on every value that did not come
-from MaxPreps, the coaches, every recorded disagreement and a link to each source. A team with no
+from the squad's list of record, the coaches, every recorded disagreement and a link to each source. A team with no
 list says why instead of showing an empty card: MaxPreps lists no players, the last update failed
 with nothing to fall back on, or no update has covered the team yet; its coaches and their sources
-still show below.
+still show below. A team whose roster is its school's list says that MaxPreps lists nobody and names and links the list.
 
 The same overlay links players' own recruiting pages — NCSA, SportsRecruits, Hudl and FieldLevel
 profiles (`profiles` on each record; 401 for 316 players as of 2026-10-07). NorCal: 134 for 114 (SCVAL 70
@@ -1625,9 +1658,8 @@ into its server code, each imported by its read module, so no server reads `data
 | `data/field-hockey/prior-season.json` | `lib/history/prior-season.ts` |
 | `data/field-hockey/player-stats.json` | `lib/players/player-stats.ts` |
 | `data/field-hockey/jv.json` | `lib/jv/jv.ts` |
-| `data/field-hockey/rosters.json`, `data/field-hockey/rosters-enrichment.json` | `lib/players/rosters.ts` |
-| `data/field-hockey/jv-rosters.json`, `data/field-hockey/jv-rosters-school-sites.json` | `lib/jv/jv-rosters.ts` |
-| `data/field-hockey/player-index.json` (which person each roster row is; written by `pnpm build-players`) | `lib/players/player-index.ts` |
+| `data/field-hockey/team-rosters.json` (each team's varsity and JV squad, by person; written by `pnpm build-players`), `data/field-hockey/rosters-enrichment.json` (coaches, notes, what other sources showed) | `lib/players/rosters.ts`, and `lib/jv/jv-rosters.ts` through it |
+| `data/field-hockey/player-index.json` (the recruiting pages of the people on the rosters, and who is gone from one; written by `pnpm build-players`) | `lib/players/player-index.ts` |
 | the JV lists' recruiting profiles (`data/player-accounts.json`, through the player index) | `lib/jv/jv-profiles.ts` |
 | `data/field-hockey/clubs.json` | `lib/players/clubs.ts` |
 | `data/commitments.json` (every build's) | `lib/players/commits.ts` |
@@ -1660,8 +1692,8 @@ never `.env.production`.
 To point at a different snapshot file (e.g. a fixture-built one), set
 `SCVAL_SNAPSHOT=/path/to/snapshot.json`; `SCVAL_HISTORY` does the same for
 `data/field-hockey/history-2025-26.json`, `SCVAL_PLAYER_STATS` for `data/field-hockey/player-stats.json`, `SCVAL_JV` for
-`data/field-hockey/jv.json`, `SCVAL_JV_ROSTERS` for `data/field-hockey/jv-rosters.json`, and `SCVAL_ROSTERS` and
-`SCVAL_ROSTERS_ENRICHMENT` for `data/field-hockey/rosters.json` and `data/field-hockey/rosters-enrichment.json`. All seven are read with `node:fs` when the module loads, so they work under Next, vitest, tsx and vinext's
+`data/field-hockey/jv.json`, and `SCVAL_TEAM_ROSTERS`, `SCVAL_ROSTERS_ENRICHMENT` and `SCVAL_PLAYER_INDEX` for
+`data/field-hockey/team-rosters.json`, `data/field-hockey/rosters-enrichment.json` and `data/field-hockey/player-index.json` (`data/field-hockey/rosters.json`, the JV captures and the schools' JV lists are no longer bundled, so they have none: a test that changes one rebuilds the published file with `publishTeamRosters`, `lib/players/registry-file.ts`). All seven are read with `node:fs` when the module loads, so they work under Next, vitest, tsx and vinext's
 Node target, never on a Worker, which has no filesystem to read them from: leave them unset for the
 Cloudflare scripts. The other nine files have no override.
 
@@ -2153,11 +2185,11 @@ on 2026-11-21:
   is the rosters' Emerson Salita (her claimed PrepSoccer page, at that name's address, says Emmy; "Emmy" is now a short
   form of Emerson in `lib/players/nicknames.ts`). Not linked: Cho Morales (the rosters' Chandra Morales is on two
   clubs and nothing ties the names). **Since 2026-12-05 a listed player's commitment is served** (until then only a MaxPreps
-  row's was): `lib/players/commits.ts` joins it to her listed row as `lib/players/clubs.ts` joins a tie, by
-  `listedPlayerKey`, so it shows on her row of the school's list and on /commits (row id
-  `<team>-listed-<name slug>`), its class year the sources' one; once MaxPreps lists the team it follows her MaxPreps row.
-  /recruiting now lists a school's listed rows too (commitment, clubs and profiles, as on the team page; row id
-  `listed-<key>`), and a team page's /recruiting link counts them, so Saint Francis, Marina and Newport Harbor's listed
+  row's was): her row of the school's list is an ordinary roster row keyed by her person ("The rosters the pages
+  read"), so `lib/players/commits.ts` joins it as it does any row, and it shows on her row and on /commits (row id
+  `<team>-<playerId>`, as every commitment's is), its class year the sources' one where her list gives no grade; once
+  MaxPreps lists the team it follows her MaxPreps row.
+  /recruiting lists those rows with the rest (commitment, clubs and profiles, as on the team page), and a team page's /recruiting link counts them, so Saint Francis, Marina and Newport Harbor's listed
   players appear there.
 
 **Boys basketball**
@@ -3075,7 +3107,19 @@ pnpm build-players --dry-run   # build and report, write nothing
 Run it after `pnpm fetch-rosters`, after editing an overlay or a file filed by person, and **before a season
 rollover**: a season the registry has seen stays in it once `rosters.json` is overwritten; one it has not seen is
 gone with the files. It also writes each player's `playerId` into `data/<sport>/rosters-enrichment.json`, beside the
-per-season athleteId the overlay joins on.
+MaxPreps `athleteId` the record was written against.
+
+**An overlay record is about a person, not a MaxPreps row (since 2026-12-05).** A record of
+`data/<sport>/rosters-enrichment.json` joins the row its `athleteId` names while MaxPreps still has that row under
+the record's `fullName`. When it does not (the coach re-entered the roster under new ids, MaxPreps corrected a
+spelling), the record follows its `playerId` to the row the registry reads that person from
+(`lib/players/overlay-join.ts`), and is read as before. A refresh therefore loses a record only when its person is
+on no row of the team any more, or the row is now another player's: that is roster drift (`pnpm roster-drift`), as
+before. `pnpm build-players` rewrites a followed record's `athleteId` and `fullName` to the row it is on now (a
+refresh, which runs `--no-stamp`, leaves the file alone and the record keeps following). A record that joins no
+row keeps its `playerId`: who it is about is still true. A new record needs only the `athleteId` and `fullName` of
+its row; the build fills in the `playerId`. A record that named a "Player #12" stand-in follows its person only
+onto a stand-in or a row MaxPreps now names the same way.
 
 **Filed by person (since 2026-11-26).** What is known about a person beyond one roster row is filed under her
 registry id, so it follows her from season to season, school to school, squad to squad and sport to sport:
@@ -3086,14 +3130,15 @@ registry id, so it follows her from season to season, school to school, squad to
 | `data/<sport>/clubs.json` `memberships` | her ties to that sport's clubs (current, earlier, or not known to be current) | her home row |
 | `data/commitments.json` | her college commitment, in any sport (each build's research round in `rounds`) | her home row when it is a varsity one, in every build she is on |
 
-Her *home row* in a build is her varsity MaxPreps row, else her row of a school's own varsity list, else her JV row
-(`homeRow`, `lib/players/player-index.ts`): a player MaxPreps lists twice shows everything on one row, and a player on
-a varsity roster shows nothing on the JV list.
+Her *home row* in a build is her row on her team's varsity squad, else her row on its JV squad
+(`data/<sport>/team-rosters.json`, "The rosters the pages read" above): a player a list names twice is one row, and a
+player on a varsity roster shows nothing on the JV list. A person only a list that is not her squad's list of record
+names has no row, so what is filed under her is kept and shown nowhere until a list of record names her.
 
-Each build finds people on its rows through `data/<sport>/player-index.json`, which `pnpm build-players` writes
-with the registry: for each of this season's roster rows of a person something is filed under (a MaxPreps row by
-athleteId, a school's own varsity or JV list by name) the person it is, and what the pages show of those people's
-recruiting pages. Run it after adding a record for someone new, as the tests say. Nothing filed by
+Each build finds people on its rows through that file, which names every row by its person, and through
+`data/<sport>/player-index.json`, which holds what the pages show of those people's recruiting pages and the people
+something is filed under whom no roster lists any more; `pnpm build-players` writes both
+with the registry. Run it after adding a record for someone new, as the tests say. Nothing filed by
 person is ever re-keyed by hand: a roster refresh or a new season rewrites the index, and when a build retires an
 id (two records found to be one person) it rewrites the person-filed files to the id that stayed. A person on no
 row of a build this season (graduated, moved away, plays another sport) keeps her records, shown nowhere there:

@@ -197,8 +197,9 @@ export type Rosters = z.infer<typeof RostersSchema>;
 // ---------------------------------------------------------------- the enrichment overlay
 
 /**
- * data/field-hockey/rosters-enrichment.json — what OTHER public sources add to the MaxPreps rosters, joined on
- * team slug + MaxPreps athleteId (SPEC §1.1j).
+ * data/field-hockey/rosters-enrichment.json — what OTHER public sources add to the MaxPreps rosters, each record
+ * joined to its row on team slug + MaxPreps athleteId (SPEC §1.1j), or, once MaxPreps has reissued or respelled
+ * that row, to the row its person (`playerId`) is on (lib/players/overlay-join.ts).
  *
  * It is an overlay, never a replacement. The three rules, enforced by lib/players/rosters.ts at load time:
  *   1. a value is filled only where MaxPreps has null for that field
@@ -412,6 +413,13 @@ const GRADE_TEXT = /^(9|1[0-2])$/;
  * profile, club-tie or commitment source states may then be either grade's, and the recruiting pages
  * group the player by the corrected class (lib/players/rosters.ts effectiveGrade). lib/players/rosters.ts
  * checks at load that `kept` is MaxPreps' own grade, not one the overlay filled.
+ *
+ * `preferred` (since 2026-12-05, any field): a person read both and says the cited page is the right one, so the
+ * roster shows `other` in place of the list's own value and prints the list's as the note (a number the coach
+ * changed and MaxPreps still shows the old one of, a position MaxPreps has wrong). `note` says why, in a sentence.
+ * It holds only while the list still shows `kept`: once a refresh changes the list's value the statement is an
+ * ordinary disagreement again, and `pnpm roster-drift` says so (lib/players/team-rosters-build.ts). A grade a
+ * season behind is `rosterBehind`, never `preferred`: it has its own wording and class-year rule.
  */
 export const RosterConflictSchema = z
   .object({
@@ -422,6 +430,15 @@ export const RosterConflictSchema = z
     source: httpUrl,
     note: z.string().min(1).nullable(),
     rosterBehind: z.literal(true).optional(),
+    preferred: z.literal(true).optional(),
+  })
+  .refine((c) => c.preferred === undefined || c.rosterBehind === undefined, {
+    message: 'a conflict is rosterBehind or preferred, not both',
+    path: ['preferred'],
+  })
+  .refine((c) => c.preferred === undefined || (c.kept !== null && c.note !== null), {
+    message: 'preferred needs the value it replaces (kept) and a note saying why the cited page is the right one',
+    path: ['preferred'],
   })
   .refine(
     (c) =>
@@ -437,14 +454,16 @@ export const RosterConflictSchema = z
 
 export const EnrichedPlayerSchema = z
   .object({
-    /** The MaxPreps per-season id: the join key. */
+    /** The MaxPreps row the record was written against: its per-season id. With `fullName`, the first join key. */
     athleteId: z.string().min(1),
     /**
-     * The player's id in the player registry (data/players.json), written by `pnpm build-players`. It
-     * outlasts `athleteId`, which MaxPreps reissues every season. Never read by the site.
+     * The person the record is about: her id in the player registry (data/players.json), written by
+     * `pnpm build-players`. It outlasts `athleteId`, which MaxPreps reissues every season and whenever a coach
+     * re-enters a roster: a record whose row is gone or respelled follows her to the row she is on
+     * (lib/players/overlay-join.ts). Never read by the site.
      */
     playerId: playerId.optional(),
-    /** As MaxPreps spells it (for reading the file; the join is on athleteId). */
+    /** As MaxPreps spells it on that row: a record sits on its own row only under this name. */
     fullName: z.string().min(1),
     /** As the source spells it, when that differs (e.g. "Gabriella" for "Gigi"). */
     sourceName: z.string().min(1).nullable(),

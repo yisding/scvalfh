@@ -207,7 +207,7 @@ export interface LeadersView {
 /** A team's roster rows, as far as a leaderboard reads them. */
 export interface RosterSource {
   slug: Team['slug'];
-  players: readonly Pick<MergedPlayer, 'athleteId' | 'fullName' | 'level' | 'grade' | 'positions'>[];
+  players: readonly Pick<MergedPlayer, 'key' | 'athleteIds' | 'fullName' | 'grade' | 'positions' | 'positionsInWords'>[];
 }
 
 /** What the page is built from. Defaults to the bundled snapshot and player stats. */

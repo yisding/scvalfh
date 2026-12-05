@@ -1,6 +1,6 @@
 /**
  * The JV players' recruiting pages: filed by person in data/player-accounts.json, shown on the team page's JV list
- * through lib/jv/jv-profiles.ts (which finds each JV row's person by name, data/field-hockey/player-index.json), the
+ * on the JV squad's rows, each of which names its person (lib/players/rosters.ts; lib/jv/jv-profiles.ts gathers them), the
  * profile links on the team page's JV roster (components/jv/jv-roster-view.ts, TeamJvRoster) and the JV rows on
  * /recruiting.
  */
@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import TeamJvRoster from '../components/jv/TeamJvRoster';
 import { buildTeamJvRosterView } from '../components/jv/jv-roster-view';
 import { buildRecruitingView } from '../components/recruiting/recruiting-view';
-import { getJvPlayerProfiles, getJvProfilesFile } from '../lib/jv/jv-profiles';
+import { getJvProfilesFile } from '../lib/jv/jv-profiles';
 import { getJvRoster, nameKey } from '../lib/jv/jv-rosters';
 import { readAccountsFile } from '../lib/players/registry-file';
 import { classOf, getEnrichedTeamRoster, getRosterEnrichment } from '../lib/players/rosters';
@@ -21,6 +21,9 @@ import { REPO } from './helpers';
 import { textOf } from './ui/html-text';
 
 const file = getJvProfilesFile();
+/** A JV row's pages, by either spelling of the player's name. */
+const getJvPlayerProfiles = (slug: TeamSlug, name: string) =>
+  getJvRoster(slug)?.players.find((p) => nameKey(p.fullName) === nameKey(name) || (p.sourceName !== null && nameKey(p.sourceName) === nameKey(name)))?.profiles ?? [];
 const accounts = readAccountsFile(REPO)!;
 /** Every JV list row with a profile, as the site shows it. */
 const entries = file.teams.flatMap((t) => t.players.map((p) => ({ slug: t.slug, ...p })));
@@ -46,25 +49,32 @@ describe('the JV lists\u2019 recruiting pages', () => {
     for (const e of entries) {
       const roster = getJvRoster(e.slug);
       expect(roster, e.slug).not.toBeNull();
-      expect(roster!.players.some((p) => nameKey(p.name) === nameKey(e.name)), `${e.slug}: ${e.name}`).toBe(true);
-      const varsity = (getEnrichedTeamRoster(e.slug)?.players ?? []).filter((p) => p.level !== 'jv').map((p) => nameKey(p.fullName));
+      expect(roster!.players.some((p) => p.key === e.key && p.fullName === e.name), `${e.slug}: ${e.name}`).toBe(true);
+      const varsity = (getEnrichedTeamRoster(e.slug)?.players ?? []).map((p) => nameKey(p.fullName));
       expect(varsity, `${e.slug}: ${e.name}`).not.toContain(nameKey(e.name));
       expect(getJvPlayerProfiles(e.slug, e.name)).toEqual(e.profiles);
     }
   });
 
   it('show a JV-marked MaxPreps row\u2019s pages on the JV list (Los Gatos, whose MaxPreps list is the whole program)', () => {
-    const marked = (getEnrichedTeamRoster('los-gatos')?.players ?? []).filter((p) => p.level === 'jv' && p.profiles.length > 0);
+    const marked = getRosterEnrichment().teams.find((t) => t.slug === 'los-gatos')!.players.filter((p) => p.level === 'jv');
+    const varsity = getEnrichedTeamRoster('los-gatos')!;
     expect(marked.length).toBeGreaterThan(0);
-    for (const p of marked) {
-      const urls = getJvPlayerProfiles('los-gatos', p.sourceName ?? p.fullName).map((x) => x.url);
-      for (const x of p.profiles.filter((y) => y.platform !== 'maxpreps')) expect(urls, p.fullName).toContain(x.url);
+    expect(varsity.jvLeftOut).toBe(marked.length);
+    const jv = getJvRoster('los-gatos')!.players;
+    const onJv = marked.map((m) => jv.find((p) => p.athleteIds.includes(m.athleteId)));
+    // Each is one row of the JV list, under the name the school's list gives her, and off the varsity list.
+    for (const [i, row] of onJv.entries()) {
+      expect(row, marked[i].fullName).toBeDefined();
+      expect(varsity.players.some((p) => p.athleteIds.includes(marked[i].athleteId)), marked[i].fullName).toBe(false);
     }
+    expect(onJv.filter((row) => row!.profiles.length > 0).length).toBeGreaterThan(0);
+    for (const row of onJv) expect(row!.profiles.every((x) => x.platform !== 'maxpreps'), row!.fullName).toBe(true);
   });
 
   it('agree with the JV list\u2019s grade wherever a page states a class year, and link no MaxPreps page', () => {
     for (const e of entries) {
-      const grade = getJvRoster(e.slug)!.players.find((p) => nameKey(p.name) === nameKey(e.name))!.grade;
+      const grade = getJvRoster(e.slug)!.players.find((p) => p.key === e.key)!.grade;
       for (const x of e.profiles) {
         expect(x.platform, `${e.slug}: ${e.name}`).not.toBe('maxpreps');
         if (x.classOf === null || grade === null) continue;

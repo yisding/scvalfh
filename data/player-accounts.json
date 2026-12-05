@@ -11743,18 +11743,6 @@
           ],
           "classOf": 2028,
           "note": "On Woodside Priory School's own boys basketball team on Hudl (Priory Varsity Basketball, 2024 - Present); the page states class of 2028, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 Hudl team-roster sweep; re-read at assembly."
-        },
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/max-grudin/?careerid=pmvf9vdp26l22",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2029,
-          "note": null
         }
       ]
     },
@@ -13797,6 +13785,27 @@
           ],
           "classOf": 2027,
           "note": "NCSA Women's Soccer profile naming Leland High School (San Jose, CA); class of 2027 agrees with the roster. Found by the 2026-11-21 NCSA name lookup; two separate loads agree."
+        }
+      ]
+    },
+    {
+      "playerId": "p2d2a6d435c",
+      "name": "Shaan Gill",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29069740",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Oakwood High School's own boys basketball team on Hudl (Oakwood High School Girls Varsity Basketball (2024 - 2025)); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (grade 11, last season's: the row carries a grade conflict marked rosterBehind). Hudl files Oakwood's only basketball team under the name 'Girls Varsity Basketball', but as a boys team, and its rosters hold the boys. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -47144,24 +47153,6 @@
       ]
     },
     {
-      "playerId": "p9d97473ad8",
-      "name": "Kieran Cassidy",
-      "accounts": [
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/kieran-cassidy/?careerid=qjso5msd25haa",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2029,
-          "note": null
-        }
-      ]
-    },
-    {
       "playerId": "p9da4205ade",
       "name": "Michael Richert",
       "accounts": [
@@ -48999,24 +48990,6 @@
       ]
     },
     {
-      "playerId": "pa2ec70578d",
-      "name": "Michael Hildebrandt",
-      "accounts": [
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/michael-hildebrandt/?careerid=kq5pa0g8ebb11",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": null
-        }
-      ]
-    },
-    {
       "playerId": "pa2ee312285",
       "name": "Spencer Radunich",
       "accounts": [
@@ -50468,27 +50441,6 @@
           ],
           "classOf": 2028,
           "note": null
-        }
-      ]
-    },
-    {
-      "playerId": "pa8b6a01fab",
-      "name": "Shaan Gill",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29069740",
-          "sports": [
-            "basketball"
-          ],
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "On Oakwood High School's own boys basketball team on Hudl (Oakwood High School Girls Varsity Basketball (2024 - 2025)); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (grade 11, last season's: the row carries a grade conflict marked rosterBehind). Hudl files Oakwood's only basketball team under the name 'Girls Varsity Basketball', but as a boys team, and its rosters hold the boys. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -64654,7 +64606,7 @@
     },
     {
       "playerId": "pdb8635c3d4",
-      "name": "Tomas Jiminez Borbon",
+      "name": "Tomas Jimenez Borbon",
       "accounts": [
         {
           "platform": "hudl",
@@ -67869,7 +67821,7 @@
     },
     {
       "playerId": "pe7c2a00251",
-      "name": "William Guo",
+      "name": "Marcus Guo",
       "accounts": [
         {
           "platform": "maxpreps",

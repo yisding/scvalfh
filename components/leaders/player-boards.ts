@@ -490,7 +490,7 @@ export function buildPlayerBoards(input: PlayerBoardsInput): PlayerBoards {
   const teamBySlug = new Map(teams.map((t) => [t.slug, t]));
   const factsByPlayer = new Map(
     rosters.flatMap((r) =>
-      r.players.flatMap((p) => (p.athleteId === null ? [] : [[`${r.slug}:${p.athleteId}`, playerFacts(p)] as const])),
+      r.players.flatMap((p) => p.athleteIds.map((id) => [`${r.slug}:${id}`, playerFacts(p)] as const)),
     ),
   );
   // The roster row each player's row links to, by the same join (components/teams/player-anchors.ts).

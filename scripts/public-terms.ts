@@ -19,7 +19,7 @@ import { getClubs } from '../lib/players/clubs';
 import { getColleges } from '../lib/players/commits';
 import { getAvailableHistoryLeagues } from '../lib/history/history';
 import { gradeWord } from '../lib/format';
-import { getAllEnrichedRosters } from '../lib/players/rosters';
+import { getAllEnrichedRosters, getAllJvSquads } from '../lib/players/rosters';
 import { SPORT } from '../lib/sports/current';
 import { TEAMS, getTeamBySlug } from '../lib/teams';
 import type { ArchiveLine } from './copy-rules';
@@ -33,7 +33,7 @@ const add = (...values: Array<string | null | undefined>) => {
 for (const t of TEAMS) add(t.name, t.shortName, t.mascot, t.city, ...t.aliases);
 for (const c of getClubs()) add(c.name, c.shortName, c.city, ...c.aliases);
 for (const c of getColleges()) add(c.name, c.shortName, c.city, ...c.programs.map((p) => p.conference));
-for (const team of getAllEnrichedRosters()) for (const p of team.players) add(p.fullName, p.sourceName);
+for (const team of [...getAllEnrichedRosters(), ...getAllJvSquads()]) for (const p of team.players) add(p.fullName, p.sourceName);
 for (const { id, entry } of getAvailableHistoryLeagues()) {
   for (const d of entry.divisions) {
     for (const a of [d.awards.varsity, d.awards.jv]) {

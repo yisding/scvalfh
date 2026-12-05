@@ -27,7 +27,6 @@ import {
   type CommitsFile,
   type PersonCommitment,
 } from '../lib/players/commits-schema';
-import { personOfRow, rowsOfPerson } from '../lib/players/player-index';
 import {
   collegeDisplayName,
   commitClassOf,
@@ -44,7 +43,7 @@ import {
   loadCommits,
 } from '../lib/players/commits';
 import { joinToRoster } from '../lib/players/roster-join';
-import { classOf, getAllEnrichedRosters, getRosters, type MergedPlayer, type RosterConflict } from '../lib/players/rosters';
+import { classOf, getAllEnrichedRosters, getAllJvSquads, getRosters, type MergedPlayer, type RowConflict } from '../lib/players/rosters';
 import { getTeamBySlug } from '../lib/teams';
 import { loadProblems, REPO } from './helpers';
 
@@ -55,20 +54,17 @@ const raw = getCommitsFile();
 const teams = getAllEnrichedRosters();
 const season = getRosters().season;
 
-/**
- * The first varsity row (by roster order) that has an athleteId, is a person the player index knows (someone something
- * is filed under), and matches `pick`.
- */
+/** The first varsity row (by roster order) that is a person the registry knows and matches `pick`. */
 function findRow(pick: (p: MergedPlayer) => boolean): { teamSlug: string; row: MergedPlayer } {
   for (const t of teams) {
-    const row = t.players.find((p) => p.athleteId !== null && p.level !== 'jv' && personOfRow(t.slug, p.athleteId) !== null && pick(p));
+    const row = t.players.find((p) => p.playerId !== null && pick(p));
     if (row) return { teamSlug: t.slug, row };
   }
   throw new Error('no roster row matches');
 }
 
 const senior = findRow((p) => p.grade === 12);
-const junior = findRow((p) => p.grade === 11 && p.athleteId !== senior.row.athleteId);
+const junior = findRow((p) => p.grade === 11 && p.conflicts.length === 0);
 const noGrade = findRow((p) => p.grade === null);
 
 const COLLEGE: College = {
@@ -84,10 +80,10 @@ const COLLEGE: College = {
   checkedOn: '2026-10-03',
 };
 
-/** A commitment of the person on `r`'s row (data/field-hockey/player-index.json says who she is). */
+/** A commitment of the person on `r`'s row. */
 function commitmentFor(r: { teamSlug: string; row: MergedPlayer }, over: Partial<PersonCommitment> = {}): PersonCommitment {
   return {
-    playerId: personOfRow(r.teamSlug, r.row.athleteId)!,
+    playerId: r.row.playerId!,
     name: r.row.fullName,
     college: COLLEGE.slug,
     sport: 'field-hockey',
@@ -112,7 +108,7 @@ function commitmentFor(r: { teamSlug: string; row: MergedPlayer }, over: Partial
 /** A commitment as the pages read it, on `r`'s row. */
 function served(c: PersonCommitment, r: { teamSlug: string; row: MergedPlayer }): Commitment {
   const { name, ...rest } = c;
-  return { ...rest, teamSlug: r.teamSlug, athleteId: r.row.athleteId!, fullName: name };
+  return { ...rest, teamSlug: r.teamSlug, fullName: name };
 }
 
 /** A valid file with one commitment per given row, all to COLLEGE. */
@@ -151,7 +147,7 @@ describe('the committed data/commitments.json', () => {
   it('serves the commitment of every person on a varsity row here, and keeps the rest for the builds they play in', () => {
     const shown = new Set(raw.commitments.map((c) => c.playerId));
     for (const c of disk.commitments) {
-      const varsity = rowsOfPerson(c.playerId).some((r) => r.athleteId !== null && r.level === 'varsity');
+      const varsity = teams.some((t) => t.players.some((p) => p.playerId === c.playerId));
       expect(shown.has(c.playerId), `${c.name} (${c.college})`).toBe(varsity);
     }
     // Katarina Smith's, one record since 2026-11-26, is on both her field hockey and her soccer row.
@@ -185,8 +181,8 @@ describe('the committed data/commitments.json', () => {
     for (const c of raw.commitments) {
       const row = getCommittedPlayer(c);
       expect(row.fullName).toBe(c.fullName);
-      expect(row.level).not.toBe('jv');
-      const key = `${c.teamSlug} ${c.athleteId}`;
+      expect(row.level).toBe('varsity');
+      const key = `${c.teamSlug} ${c.playerId}`;
       expect(seen.has(key), key).toBe(false);
       seen.add(key);
     }
@@ -270,7 +266,7 @@ describe('the research of 2026-10-03, 2026-10-04, 2026-10-06, 2026-10-12, 2026-1
   });
 
   it('joins nothing to the six EAL teams: both 2026-10-04 sweeps of their 95 rows found no commitment', () => {
-    const eal = getRosters().teams.filter((t) => t.division === 'eal');
+    const eal = teams.filter((t) => getTeamBySlug(t.slug)!.league === 'eal');
     expect(eal.map((t) => t.slug).sort()).toEqual(['bella-vista', 'chico', 'corning', 'davis', 'lassen', 'pleasant-valley']);
     // 95 rows when swept; MaxPreps lists 111 since the 2026-11-13 re-read (the 16 added are not swept yet).
     expect(eal.reduce((n, t) => n + t.players.length, 0)).toBe(111);
@@ -440,15 +436,15 @@ describe('lib/players/commits.ts read API', () => {
   it('finds each commitment by player and by team, and nothing for anyone else', () => {
     for (const c of raw.commitments) {
       // By value: lib/players/commits.ts serves the objects its own parse produced, not this file's.
-      expect(getPlayerCommitment(c.teamSlug as never, c.athleteId)).toEqual(c);
+      expect(getPlayerCommitment(c.teamSlug as never, c.playerId)).toEqual(c);
       expect(getTeamCommitments(c.teamSlug as never)).toContainEqual(c);
       expect(getCollege(c.college)).toBeDefined();
     }
-    const committed = new Set(raw.commitments.map((c) => `${c.teamSlug} ${c.athleteId}`));
+    const committed = new Set(raw.commitments.map((c) => `${c.teamSlug} ${c.playerId}`));
     const free = teams.flatMap((t) => t.players.map((p) => ({ t: t.slug, p }))).find(
-      ({ t, p }) => p.athleteId !== null && !committed.has(`${t} ${p.athleteId}`),
+      ({ t, p }) => p.playerId !== null && !committed.has(`${t} ${p.playerId}`),
     )!;
-    expect(getPlayerCommitment(free.t as never, free.p.athleteId!)).toBeNull();
+    expect(getPlayerCommitment(free.t as never, free.p.playerId!)).toBeNull();
   });
 
   it('dates the page by its last check: capturedAt, or a later college checkedOn', () => {
@@ -643,10 +639,9 @@ describe('the join to the rosters refuses a file, or leaves a commitment out as 
   });
 
   it('a JV row: commitments list varsity rows only, so a JV player\'s is shown nowhere here', () => {
-    const jv = teams.flatMap((t) => t.players.map((row) => ({ teamSlug: t.slug, row }))).find(
-      (r) => r.row.level === 'jv' && r.row.athleteId !== null && personOfRow(r.teamSlug, r.row.athleteId) !== null,
-    );
-    expect(jv, 'Los Gatos lists JV rows on MaxPreps').toBeDefined();
+    const jv = getAllJvSquads().flatMap((t) => t.players.map((row) => ({ teamSlug: t.slug, row }))).find((r) => r.row.playerId !== null);
+    expect(jv, 'some school lists JV players').toBeDefined();
+    expect(jv!.row.level).toBe('jv');
     expect(loadCommits(fileWith([commitmentFor(jv!)]), teams, season).commitments).toEqual([]);
   });
 
@@ -681,29 +676,29 @@ describe('the join to the rosters refuses a file, or leaves a commitment out as 
   });
 });
 
-describe('a roster row whose MaxPreps grade is last season\'s (a rosterBehind grade conflict)', () => {
-  const behind = (row: MergedPlayer, marked: boolean): RosterConflict => ({
-    field: 'grade',
-    kept: String(row.grade),
-    other: String(row.grade! + 1),
-    kind: 'hudl',
-    source: 'https://www.hudl.com/profile/123456/Example-Player',
-    note: null,
-    ...(marked ? { rosterBehind: true as const } : {}),
+describe('a roster row whose list shows last season\'s grade (a listBehind grade conflict)', () => {
+  /** `junior`'s row as it is published when a person marked the list a season behind: the corrected grade, the list's own as the conflict. */
+  const corrected = (row: MergedPlayer): MergedPlayer => ({
+    ...row,
+    grade: row.grade! + 1,
+    gradeClass: 'Sr.',
+    provenance: { ...row.provenance, grade: { kind: 'hudl', source: 'https://www.hudl.com/profile/123456/Example-Player', derived: false, preferred: true } },
+    conflicts: [...row.conflicts, { field: 'grade', kept: String(row.grade! + 1), other: String(row.grade), kind: 'maxpreps-roster', source: null, listBehind: true, listOverruled: false, listTwice: false }],
   });
-  /** The merged rosters with `junior`'s row carrying `conflict`. */
-  const teamsWith = (conflict: RosterConflict) =>
-    teams.map((t) =>
-      t.slug !== junior.teamSlug
-        ? t
-        : { ...t, players: t.players.map((p) => (p.athleteId === junior.row.athleteId ? { ...p, conflicts: [...p.conflicts, conflict] } : p)) },
-    );
+  /** …and as it is published without the mark: the list's grade, the other page's as an ordinary disagreement. */
+  const disputed = (row: MergedPlayer): MergedPlayer => ({
+    ...row,
+    conflicts: [...row.conflicts, { field: 'grade', kept: String(row.grade), other: String(row.grade! + 1), kind: 'hudl', source: 'https://www.hudl.com/profile/123456/Example-Player', listBehind: false, listOverruled: false, listTwice: false } satisfies RowConflict],
+  });
+  /** The merged rosters with `junior`'s row replaced. */
+  const teamsWith = (as: (row: MergedPlayer) => MergedPlayer) =>
+    teams.map((t) => (t.slug !== junior.teamSlug ? t : { ...t, players: t.players.map((p) => (p.key === junior.row.key ? as(p) : p)) }));
   const stating = (year: number) => {
     const c = commitmentFor(junior);
     return { ...c, sources: [{ ...c.sources[0], statedClassYear: year }] };
   };
-  const marked = teamsWith(behind(junior.row, true));
-  const unmarked = teamsWith(behind(junior.row, false));
+  const marked = teamsWith(corrected);
+  const unmarked = teamsWith(disputed);
 
   it('takes a commitment source one class year ahead only with the marker', () => {
     const senior = stating(classOf(season, 12));
@@ -711,15 +706,15 @@ describe('a roster row whose MaxPreps grade is last season\'s (a rosterBehind gr
     expect(loadProblems(() => loadCommits(fileWith([senior]), unmarked, season))).toContain(
       `sportsrecruits source says class of ${classOf(season, 12)}, the roster shows grade 11`,
     );
-    // The roster grade's own class still passes; a class year two off still fails.
+    // The class the list's own grade means still passes (a page that copies the roster); a class year two off still fails.
     expect(loadProblems(() => loadCommits(fileWith([stating(classOf(season, 11))]), marked, season))).toBe('');
     expect(loadProblems(() => loadCommits(fileWith([stating(classOf(season, 10))]), marked, season))).toContain(
-      `sportsrecruits source says class of ${classOf(season, 10)}, the roster shows grade 11`,
+      `sportsrecruits source says class of ${classOf(season, 10)}, the roster shows grade 12`,
     );
   });
 
   it('takes a club-tie source one class year ahead only with the marker (the same join)', () => {
-    const tie = { teamSlug: junior.teamSlug, athleteId: junior.row.athleteId!, fullName: junior.row.fullName, club: 'x' };
+    const tie = { teamSlug: junior.teamSlug, playerId: junior.row.playerId!, fullName: junior.row.fullName, club: 'x' };
     const join = (t: typeof teams, year: number) =>
       loadProblems(() =>
         joinToRoster([{ ...tie, sources: [{ kind: 'event', statedClassYear: year }] }], t, season, {
@@ -730,12 +725,12 @@ describe('a roster row whose MaxPreps grade is last season\'s (a rosterBehind gr
       );
     expect(join(marked, classOf(season, 12))).toBe('');
     expect(join(unmarked, classOf(season, 12))).toContain(`event source says class of ${classOf(season, 12)}, the roster shows grade 11`);
-    expect(join(marked, classOf(season, 13))).toContain(`event source says class of ${classOf(season, 13)}, the roster shows grade 11`);
+    expect(join(marked, classOf(season, 13))).toContain(`event source says class of ${classOf(season, 13)}, the roster shows grade 12`);
   });
 
   it('lists the player under the corrected class: commitClassOf reads the grade the conflict gives', () => {
     const c = served(commitmentFor(junior), junior);
-    const row = (t: typeof teams) => t.find((x) => x.slug === junior.teamSlug)!.players.find((p) => p.athleteId === junior.row.athleteId)!;
+    const row = (t: typeof teams) => t.find((x) => x.slug === junior.teamSlug)!.players.find((p) => p.key === junior.row.key)!;
     expect(commitClassOf(c, row(marked))).toBe(classOf(season, 12));
     expect(commitClassOf(c, row(unmarked))).toBe(classOf(season, 11));
     expect(commitClassOf(c, junior.row)).toBe(classOf(season, 11));
