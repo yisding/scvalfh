@@ -4334,6 +4334,76 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   profiles) and Lightning's two SportsEngine rosters (its 2025 Fall Season; names only). About 30 requests. MAX Field
   Hockey's California club pages, which give a high school, were mined on 2026-11-16 (§1.1j2) and not re-copied.
 
+### 1.18 NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings (probed, not yet fetched)
+
+Probed 2026-12-05, one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round. The
+question: once the high school volleyball season is over, is there enough public data to follow Northern California
+girls club volleyball through its season, as `/festival` follows a field hockey event (§1.16)? Answer: yes, for the
+NCVA's own events; nothing reads it yet. §1.17's roster fetch already uses the same API.
+
+- **Where.** The NCVA (USA Volleyball's Northern California region) runs its leagues and tournaments on TM2Sign
+  (company 11). robots.txt disallows `/app/event/`, `/app/events/`, `/app/admin/`, `/app/company/` and `/app/club/`,
+  not `/api/public/`. The calls below were found in the TM2Sign app's own bundle (`/app/js/app.<hash>.js` and its
+  chunks: its results views are `results.courtGrid`, `results.poolBracket`, `results.leagueStandings`,
+  `results.finalFinishes` and `results.team`) and then requested directly. curl needs `-g` for the brackets.
+- **The 2026-27 calendar** (`api/public/events?filter[company_id]=11&limit=100&page=N`, two pages, 2026-12-05). Girls:
+  the 2027 Girls Power League (event 2585, Jan 9 – May 23, 2027: Jan 9–10, 23–24, 30–31, Feb 6–7, 20–21, 27–28,
+  Mar 6–7, 13–14, 20–21, 27–28, Apr 3–4, May 1–2, 15–16, 22–23), the Golden State Challenge (2578, Jan 16–18),
+  the Premier League (2587, Jan 23 – May 23), Presidents Day (2589, Feb 13–15), March Madness (2588, Mar 6–7), the
+  Bid Tournament (2586, May 8–9) and the Sunset Cup (2579, May 29–31). Boys: the Boys Far Western National Qualifier
+  (2583, Dec 12–13, 2026, Capital Sports Center, McClellan). The Power League's listed venues include the San Jose
+  and Santa Clara convention centers and San Mateo Event Center; the Premier League's, Sporthouse and LEMO U in
+  Redwood City. The Girls Far Western National Qualifier (Reno-Sparks Convention Center, Apr 9–11, 16–18 and 23–25,
+  2027; registration deadline Feb 1) is on ncva.com's calendar (`ncva.com/events/`, `ncva.com/farwestern/`) and was
+  not found in the TM2Sign list. The NCVA says dates and sites can change.
+- **What last season's league holds** (event 2136, the 2026 Girls Power League, Jan 10 – May 10, 2026, finished):
+  - `api/public/event-divisions?filter[event_id]=<event>`: 9 age groups ("18 Championship", "17 Championship",
+    "16" … "11", "18/17 League"), each with its own dates.
+  - `api/public/scheduler-matches?filter[event_id]=<event>`: 8,896 matches, each with its start and end time
+    (Unix seconds, `timezone` America/Los_Angeles), court, round, group, pool or bracket, both teams and their seeds,
+    the winner and loser, sets won and lost (`position_one_match_set_wins`…) and every set's points
+    (`position_one_score_one` … `_five`; 25–10, 25–20 on the first match read), its work team and its officials'
+    slots. `&filter[event_division_id]=<id>` narrows it to one age group (alone, without `event_id`, it answers a 302
+    to the home page).
+  - `api/public/scheduler-pool-brackets?filter[event_id]=<event>`: each pool or bracket, its team count, format,
+    scoring method, tiebreak procedure, whether its pool matches are all complete, and where its winner finishes.
+  - `api/public/scheduler-groups?filter[event_id]=<event>`: groups within a round ("Seeds 1-18"), with pool and
+    bracket team counts.
+  - `api/public/scheduler-rounds?filter[event_division_id]=<id>` (`event_id` alone answers 422): an age group's
+    rounds in order ("Qualifier Round A", "Qualifier Round B", "League 1", "League 2", "League 3", "PRL Round 1",
+    "PRL Round 2" for the 11s), each with `is_league_standings_round` and `is_result_lookup_public_view_enabled`
+    (true on every round read).
+  - `api/public/event-divisions/<id>/league-standings`: each team's finish in every round, its league points per
+    standings round (300, 450, 600…), its total `league_score` and its `place`.
+  - `api/public/scheduler-courts?filter[event_id]=<event>`: 236 courts, each named ("Sporthouse 1") and tied to a
+    site (`schedulerCourtLocation`: 24 sites, from San Jose CC South Hall, Santa Clara Convention Center and San Mateo
+    Event Center to Sporthouse, LEMO U and Capital Sports Center; `venue_id` was null, so a site's city comes from
+    the event's `venues`), with a `livestream_url` field (null on the site read).
+  - `api/public/scheduler-teams?filter[event_id]=<event>`: each entry's name, club, USAV code and age group (§1.17).
+- **Pagination.** Lists come 100 at a time. With no `page`, the first 100 come as a bare array; with `page=N`
+  (`page=1` included), a Laravel envelope (`current_page`, `data`, `last_page`, `total`, `next_page_url`). `limit`
+  had no effect on matches (`limit=1000` still gave 100). A whole season is about 90
+  match pages plus a dozen other calls: about two minutes at one request a second.
+- **The 2027 league on 2026-12-05.** 843 teams are registered (10s through 18s, by their USAV codes; §1.17 read the 594 of 14s
+  through 18s on 2026-11-27), but its age groups, rounds and matches are not yet public (`event-divisions` and
+  `scheduler-matches` answer `[]`). The 2026 league's schedule was in place well before its Jan 10 start (its pools
+  were created in September 2025), so the 2027 one should appear before Jan 9; until then a fetcher can only be
+  built and tested on event 2136.
+- **Open question: `is_published`.** All 100 matches on the first page carry `is_published: false`, though finished and scored,
+  while its round says its results are public (`is_result_lookup_public_view_enabled: true`) and the API serves it
+  to anyone. It reads like a scoresheet or printing flag rather than "hidden", but check it against what the NCVA's
+  public results view shows before a page prints scores.
+- **What it does not give.** No player statistics: a club roster is a name and a jersey (§1.17), so a club tracker
+  has no kills, digs or aces. Out-of-region national qualifiers and national championships are on AES, whose
+  robots.txt names ClaudeBot under `Disallow: /` (§1.17), and are out of reach. Only the Power League (2136, 2585)
+  was probed in depth; the Premier League (2587) and the one-off tournaments (Golden State Challenge, Presidents
+  Day, March Madness, Bid, Sunset Cup) are on the same system and should have the same structure, unconfirmed.
+- **What it would take.** A `pnpm fetch-ncva` read into `data/volleyball/ncva-*.json` and pages built like
+  `/festival`'s (DESIGN §35): one per age group (pools and brackets for each league day, then the season standings),
+  one per team (its matches with set scores and its place after each round), the club pages (`/clubs/<slug>`) linking
+  their teams through §1.17's `clubSlugs`, and the schedule by day, court site and time. Refreshed on league
+  weekends only, like the festival workflows.
+
 ### 1.6 Rejected sources (one line each)
 
 - MaxPreps statewide/league legacy scoreboard (`?leagueid=` silently ignored; grouped by CIF
