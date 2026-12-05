@@ -2136,7 +2136,7 @@ on 2026-11-21:
   on 2026-11-25, when MaxPreps' Mitty roster stopped listing her ("Girls soccer: club rosters", below).
 
 - **Saint Francis, 2026-12-05.** Its 21 players, listed from the team's Instagram (MaxPreps lists nobody), were
-  searched by the same rules: 18 recruiting pages for 14 players (11 claimed PrepSoccer pages, 6 NCSA, 1 Hudl), 20
+  searched by the same rules: 16 recruiting pages for 13 players (9 claimed PrepSoccer pages, 6 NCSA, 1 Hudl), 20
   club ties from the kept league rosters, each re-read live (MVLA 16, Bay Area Surf 2, De Anza Force 1, Almaden FC 1;
   10 high, where a page names school and club), and seven soccer commitments: six high, Mehr Khera to Pittsburgh,
   Anneliese Braun, Tori Williams and Kiyomi Yoshimura to Texas, Sophia Malloy to Colorado and Lynn Byun to Arizona
@@ -2147,7 +2147,9 @@ on 2026-11-21:
   which her NCSA page and last season's MaxPreps roster agree with): her tie is marked `classYearDiffers`. Emmy Salita
   is the rosters' Emerson Salita (her claimed PrepSoccer page, at that name's address, says Emmy; "Emmy" is now a short
   form of Emerson in `lib/players/nicknames.ts`). Not linked: Cho Morales (the rosters' Chandra Morales is on two
-  clubs and nothing ties the names). **Since 2026-12-05 a listed player's commitment is served** (until then only a MaxPreps
+  clubs and nothing ties the names), and Sophie Dettling's and Emmy Salita's claimed PrepSoccer pages, which name
+  "Saint Francis Mountain View" as plain text with no school link, so they fail the profile rule's school link (each
+  still a source for her club tie). **Since 2026-12-05 a listed player's commitment is served** (until then only a MaxPreps
   row's was): `lib/players/commits.ts` joins it to her listed row as `lib/players/clubs.ts` joins a tie, by
   `listedPlayerKey`, so it shows on her row of the school's list and on /commits (row id
   `<team>-listed-<name slug>`), its class year the sources' one; once MaxPreps lists the team it follows her MaxPreps row.
