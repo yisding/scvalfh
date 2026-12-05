@@ -5754,11 +5754,13 @@
     {
       "coaches": [],
       "notes": [
-        "MaxPreps lists no 2026-27 roster for Monterey (status empty), so there are no rows to enrich. No school roster, PDF or school-paper piece was found; the most recent MaxPreps roster page is 2024-25. MaxPreps' team page names the coaches only as R. McCormick and T. Fernandez Herrera."
+        "MaxPreps lists no 2026-27 roster for Monterey (status empty), so there are no rows to enrich. No school roster, PDF or school-paper piece was found. MaxPreps' team page names the coaches only as R. McCormick and T. Fernandez Herrera.",
+        "2026-12-05: MaxPreps' most recent Monterey roster is 2025-26 (18 varsity players, read that day; its 2023-24 and 2024-25 varsity rosters list 15 and 16, and it has no JV roster for any of those seasons). Its 2025-26 juniors and sophomores (Charlotte Burnett, Quinn Murphy, Rory Wilson, Alicia Rodger, Maddi Burnham, Eunice Geronimo, Ava Adame, Evelyn Munoz) are the players who could return in 2026-27; nothing confirms who did.",
+        "2026-12-05: the CIF Sac-Joaquin-branded rosters site (Mascot Media) lists 38 girls' field hockey athletes for Monterey High School Toreadores (https://www.cifsjs.org/school/2635021/roster/16/2), by name only, with no season, level, grade or number. It is not the current roster. Read against MaxPreps it is the program of 2023-24: its first 16 names, in their own alphabetical run (Bommarito to Tinoco), hold 14 of the 15 on MaxPreps' 2023-24 varsity (Amy Mendez Rodriguez read as MaxPreps' Amy Melendez), three of them seniors that year (Melina Jones, Elva Mayora, Jacqueline Hernandez), plus Kendall Conlin (on no MaxPreps roster) and Nicolas Fisher (varsity 2024-25 and 2025-26). The other 22, a second alphabetical run (Arrazola Corro to Velarde), are mostly that year's JV and younger players: Hoffman, Espiritu Pineda, Morales Maldonado and Nuovo are on the 2024-25 varsity, Cordova, Rodger and Eunice Geronimo on the 2025-26 varsity, and Remi Morgan, whom MaxPreps puts on the 2023-24 varsity, is in this run too, so the split is not clean. Eunice Jeronimo Ramirez is listed twice (MaxPreps' all-time list also has a Madai Jeronimo Ramirez). By MaxPreps' grades about 30 of the 38 have graduated. None of the 38 full names is in any club roster, JV roster or other team's data on this site; Hudl's Monterey team (607424) has not been used since 2020; searches of SI/ScoreBook Live and the Monterey Herald found scores but no names."
       ],
       "otherRosters": {
-        "checkedOn": "2026-10-03",
-        "note": "No school roster, roster PDF or school-paper piece was found; MaxPreps' most recent roster page is 2024-25.",
+        "checkedOn": "2026-12-05",
+        "note": "No current roster outside MaxPreps: the school's athletics roster page is a 404 (2026-12-05), and the only other list found, 38 names on the CIF Sac-Joaquin-branded rosters site (cifsjs.org), is the program of 2023-24, not 2026-27 (see notes). MaxPreps' most recent roster page is 2025-26.",
         "status": "none"
       },
       "players": [],
@@ -5766,8 +5768,8 @@
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "School's Bound athletics site page https://www.mhsgodores.com/sport/field%20hockey/girls/?tab=roster exists (found via search) but returns HTTP 403 Cloudflare block to curl and fetch, so roster could not be opened/verified. montereyhigh.mpusd.net athletics pages have no roster."
+        "checkedOn": "2026-12-05",
+        "note": "School's Bound athletics site page https://www.mhsgodores.com/sport/field%20hockey/girls/?tab=roster (found via search) returned an HTTP 403 Cloudflare block to curl and fetch on 2026-11-28 and again on 2026-12-05; the site's owner opened it in a browser on 2026-12-05 and it is a 404, so the school publishes no roster there. montereyhigh.mpusd.net athletics pages have no roster."
       }
     },
     {
