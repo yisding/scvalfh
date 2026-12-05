@@ -44,6 +44,7 @@
 import { z } from 'zod';
 
 import { nameKey } from './name-compare';
+import { joinOverlay, overlayPeople } from './overlay-join';
 import { isPlaceholderName, isPlaceholderRow } from './placeholder-name';
 import type { Observation, ObservationSource, Player, PlayersFile, Stint } from './registry-schema';
 import {
@@ -131,9 +132,10 @@ export const RosterOverlayInput = z.looseObject({
       players: z.array(
         z.looseObject({
           athleteId: text,
+          playerId: text.optional(),
           fullName: text,
           level: z.enum(['varsity', 'jv']).nullable(),
-          name: z.unknown().optional(),
+          name: z.looseObject({ value: z.string() }).nullable().optional(),
           conflicts: z
             .array(z.looseObject({ field: z.string().optional(), kept: z.string().nullable().optional(), other: z.string().optional(), rosterBehind: z.boolean().optional(), preferred: z.boolean().optional() }))
             .optional(),
@@ -697,18 +699,33 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
     return { slug, varsity, jv };
   });
 
-  // The overlay's records no MaxPreps row answers to under the name the record gives: nothing of them is read.
+  // The overlay's records no MaxPreps row answers to, by the record's own row keys or by its person
+  // (lib/players/overlay-join.ts): nothing of them is read.
   // (lib/players/registry-sources.ts leaves the same records out of the registry.)
   const unplaced: TeamRostersFile['unplaced'] = [];
-  const capture = new Map(rosters.teams.map((t) => [t.slug, new Map(t.players.flatMap((p) => (p.athleteId === null ? [] : [[p.athleteId, p] as const])))]));
+  const capture = new Map(rosters.teams.map((t) => [t.slug, t.players]));
+  const knownPeople = overlayPeople(input.registry);
   for (const team of overlay?.teams ?? []) {
+    const rows = capture.get(team.slug) ?? [];
+    const joined = joinOverlay(
+      { sport, season, team: team.slug },
+      rows.map((row) => ({
+        athleteId: row.athleteId,
+        careerId: row.careerId,
+        fullName: row.fullName,
+        placeholder: isPlaceholderRow(row) || isPlaceholderName(row.fullName.replace(/^null\s+/, '')),
+      })),
+      team.players,
+      knownPeople,
+    );
+    const why = new Map(joined.unplaced.map((u) => [u.record, u.what]));
     for (const e of team.players) {
-      const row = capture.get(team.slug)?.get(e.athleteId);
-      const what = row === undefined ? `athleteId ${e.athleteId} is not a MaxPreps row of this team` : row.fullName !== e.fullName ? `MaxPreps spells this player "${row.fullName}"` : null;
-      if (what !== null || row === undefined) {
-        unplaced.push({ teamSlug: team.slug, name: e.fullName, key: e.athleteId, what: what as string });
+      const at = joined.placed.get(e);
+      if (at === undefined) {
+        unplaced.push({ teamSlug: team.slug, name: e.fullName, key: e.athleteId, what: why.get(e) as string });
         continue;
       }
+      const row = rows[at.row];
       // A statement of a record that is otherwise read, which no squad shows: said, never silently dropped.
       const part = (said: string) => unplaced.push({ teamSlug: team.slug, name: e.fullName, key: e.athleteId, what: said, field: true });
       // A name is for MaxPreps' "Player #11" stand-in only: a row MaxPreps names keeps its name.

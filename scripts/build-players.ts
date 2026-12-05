@@ -45,15 +45,16 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { AccountsFileSchema, type AccountsFile } from '../lib/players/accounts-schema';
+import { joinOverlay, overlayPeople } from '../lib/players/overlay-join';
+import { isPlaceholderName, isPlaceholderRow } from '../lib/players/placeholder-name';
 import { buildPlayerIndex, formatPlayerIndex } from '../lib/players/player-index-schema';
-import { buildRegistry } from '../lib/players/registry-build';
 import {
   COMMITMENTS_FILE,
   PLAYER_ACCOUNTS_FILE,
   PLAYERS_FILE,
   playerIndexFile,
   readAccountsFile,
-  readBuildInput,
+  buildSettledRegistry,
   readCareerUrls,
   readTeamRostersInput,
   sportDataDir,
@@ -174,36 +175,25 @@ export function rekeyAccounts(accounts: AccountsFile, file: PlayersFile): Accoun
   return parsed.data;
 }
 
-export interface StampIndex {
-  /** `<sport> <season> <team> <athleteId>` → player id. */
-  byAthlete: Map<string, string>;
-}
-
-export function stampIndex(file: PlayersFile): StampIndex {
-  const byAthlete = new Map<string, string>();
-  for (const p of file.players) {
-    for (const s of p.stints) {
-      // A stint no source lists any more is a row somebody else's now (a career passed on, a row respelled): the
-      // row's player is the one a source still lists it under.
-      if (s.gone) continue;
-      for (const o of s.observations) {
-        if (o.athleteId) byAthlete.set(`${s.sport} ${s.season} ${s.team} ${o.athleteId}`, p.id);
-      }
-    }
-  }
-  return { byAthlete };
-}
-
 /**
  * One sport's curated files with `playerId` set on every record the registry can place. Returns the
  * new text of each file that would change, and what could not be placed.
+ *
+ * rosters-enrichment.json: a record is about a person (lib/players/overlay-join.ts). One that sits on its own row
+ * (its `athleteId`, under its `fullName`) is filed under that row's person. One that followed its person to another
+ * row (the coach re-entered the roster, MaxPreps corrected a spelling) keeps her, and its `athleteId` and `fullName`
+ * are rewritten to the row she is on now, so the file reads as MaxPreps does. One that joins no row is left as it
+ * is, under her current id: who it is about is still true, and a person decides what becomes of it
+ * (`pnpm roster-drift`).
  */
-export function stampCuratedFiles(root: string, sport: SportId, index: StampIndex): { changed: Map<string, string>; unplaced: string[] } {
+export function stampCuratedFiles(root: string, sport: SportId, registry: PlayersFile, overrides: Readonly<Record<string, unknown>> = {}): { changed: Map<string, string>; unplaced: string[] } {
   const dir = sportDataDir(sport);
   const changed = new Map<string, string>();
   const unplaced: string[] = [];
+  /** A file of the sport, or what `overrides` gives in its place (a test's changed copy, as lib/players/registry-file.ts reads one). */
   const load = (name: string): { rel: string; text: string; json: Json } | null => {
     const rel = `${dir}/${name}`;
+    if (rel in overrides) return { rel, text: JSON.stringify(overrides[rel]), json: overrides[rel] as Json };
     const file = path.join(root, rel);
     if (!existsSync(file)) return null;
     const text = readFileSync(file, 'utf8');
@@ -214,23 +204,53 @@ export function stampCuratedFiles(root: string, sport: SportId, index: StampInde
   const finish = (f: { rel: string; text: string; json: Json }, json: Json) => {
     if (JSON.stringify(json) !== JSON.stringify(f.json)) changed.set(f.rel, `${JSON.stringify(json, null, 2)}\n`);
   };
-  const byAthlete = (season: unknown, team: unknown, athleteId: unknown, label: string): string | null => {
-    const id = index.byAthlete.get(`${sport} ${String(season)} ${String(team)} ${String(athleteId)}`);
-    if (!id) unplaced.push(label);
-    return id ?? null;
-  };
 
   const overlay = load('rosters-enrichment.json');
   if (overlay && Array.isArray(overlay.json.teams)) {
+    const people = overlayPeople(registry);
+    const capture = load('rosters.json')?.json;
+    const season = String(overlay.json.season);
+    // Rows of another season are not this file's (a rollover moves one file before the other): nothing joins.
+    const captured = capture && capture.season === overlay.json.season && Array.isArray(capture.teams) ? (capture.teams as Json[]) : [];
+    const rowsOf = new Map(captured.map((t) => [String(t.slug), (t.players as CaptureRow[] | undefined) ?? []]));
     const json = {
       ...overlay.json,
-      teams: (overlay.json.teams as Json[]).map((t) => ({
-        ...t,
-        players: ((t.players as Json[] | undefined) ?? []).map((r) => {
-          const id = byAthlete(overlay.json.season, t.slug, r.athleteId, `${overlay.rel}: ${String(t.slug)} / ${String(r.fullName)}`);
-          return id ? withPlayerId(r, 'athleteId', id) : r;
-        }),
-      })),
+      teams: (overlay.json.teams as Json[]).map((t) => {
+        const scope = { sport, season, team: String(t.slug) };
+        const rows = rowsOf.get(scope.team) ?? [];
+        const records = (t.players as OverlayRecord[] | undefined) ?? [];
+        const joined = joinOverlay(
+          scope,
+          rows.map((row) => ({
+            athleteId: row.athleteId,
+            careerId: row.careerId,
+            fullName: row.fullName,
+            placeholder: isPlaceholderRow(row) || isPlaceholderName(row.fullName.replace(/^null\s+/, '')),
+          })),
+          records,
+          people,
+        );
+        return {
+          ...t,
+          players: records.map((r) => {
+            const label = `${overlay.rel}: ${scope.team} / ${r.fullName}`;
+            const at = joined.placed.get(r);
+            if (at === undefined) {
+              const person = typeof r.playerId === 'string' ? people.person(r.playerId) : null;
+              if (!person) unplaced.push(label);
+              return person && person.id !== r.playerId ? withPlayerId(r, 'athleteId', person.id) : r;
+            }
+            const row = rows[at.row];
+            const id = row.athleteId === null ? null : people.ownerOf(scope, row.athleteId);
+            if (!id) {
+              unplaced.push(label);
+              return r;
+            }
+            const out = withPlayerId(r, 'athleteId', id);
+            return at.via === 'person' && row.athleteId !== null ? { ...out, athleteId: row.athleteId, fullName: row.fullName } : out;
+          }),
+        };
+      }),
     };
     finish(overlay, json);
   }
@@ -238,19 +258,20 @@ export function stampCuratedFiles(root: string, sport: SportId, index: StampInde
   return { changed, unplaced };
 }
 
+/** A MaxPreps roster row and an overlay record, as far as stamping reads them. */
+type CaptureRow = { athleteId: string | null; careerId: string | null; firstName: string | null; lastName: string | null; fullName: string };
+type OverlayRecord = Json & { athleteId: string; playerId?: string | null; fullName: string; name?: { value: string } | null };
+
 export function main(argv: readonly string[]): number {
   const args = parseArgs(argv);
   const root = process.cwd();
-  const input = readBuildInput(root, 'scripts/build-players.ts');
-  for (const line of input.skipped) console.warn(`WARN ${line}`);
   // Curation the sources no longer support (a roster refresh dropped a career): a warning, on a refresh's run page
   // an annotation, never a failed build (lib/players/roster-drift.ts; `pnpm roster-drift` fails a change that made it).
-  const file = buildRegistry(input, {
-    onDrift: (d) => {
-      const line = describeDrift(d);
-      console.warn(process.env.GITHUB_ACTIONS === 'true' ? `::warning title=Player registry curation drift::${line}` : `WARN ${line}`);
-    },
-  });
+  // The build may run more than once to settle (lib/players/registry-file.ts buildSettledRegistry): each line is said once.
+  const drift = new Set<string>();
+  const { registry: file, input } = buildSettledRegistry(root, 'scripts/build-players.ts', {}, { onDrift: (d) => drift.add(describeDrift(d)) });
+  for (const line of input.skipped) console.warn(`WARN ${line}`);
+  for (const line of drift) console.warn(process.env.GITHUB_ACTIONS === 'true' ? `::warning title=Player registry curation drift::${line}` : `WARN ${line}`);
   const text = stableStringify(file);
   const out = path.join(root, PLAYERS_FILE);
   const before = existsSync(out) ? readFileSync(out, 'utf8') : null;
@@ -336,9 +357,8 @@ export function main(argv: readonly string[]): number {
     if (body !== had) writes.set(rel, body);
   }
   if (args.stamp) {
-    const index = stampIndex(file);
     for (const sport of SPORT_IDS) {
-      const { changed, unplaced } = stampCuratedFiles(root, sport, index);
+      const { changed, unplaced } = stampCuratedFiles(root, sport, file);
       for (const [rel, body] of changed) writes.set(rel, body);
       for (const u of unplaced) console.warn(`WARN no player for ${u}`);
     }

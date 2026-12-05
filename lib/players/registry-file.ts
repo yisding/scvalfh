@@ -13,6 +13,7 @@ import path from 'node:path';
 import type { ZodType } from 'zod';
 
 import { AccountsFileSchema, type AccountsFile } from './accounts-schema';
+import { overlayPeople } from './overlay-join';
 import { buildRegistry, type BuildInput, type Sighting } from './registry-build';
 import {
   PlayerIdentitySchema,
@@ -29,6 +30,7 @@ import {
   PriorPlayersInput,
   RostersInput,
   currentSeasonSightings,
+  overlayJoinSignature,
   pastSeasonSightings,
   seasonYearOf,
 } from './registry-sources';
@@ -105,9 +107,12 @@ const LIVE_SOURCES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster',
  * all-league lists). A past season the previous registry already holds from its live files is only
  * topped up from those, never rebuilt from them.
  */
-export function readBuildInput(root: string, builtBy: string, overrides: FileOverrides = {}): BuildInput & { skipped: string[] } {
-  const previous = readPlayersFile(root);
+export function readBuildInput(root: string, builtBy: string, overrides: FileOverrides = {}, onto?: PlayersFile): BuildInput & { skipped: string[] } {
+  // `onto`: the registry to build on in place of the file's (scripts/build-players.ts, settling the overlay's join).
+  const previous = onto ?? readPlayersFile(root);
   const identity = readPlayerIdentity(root);
+  // The hand-kept overlay's records follow their people (lib/players/overlay-join.ts): who they are is the registry's word.
+  const people = overlayPeople(previous);
   const accounts = readAccountsFile(root)?.players ?? [];
   const built: Array<BuildInput['built'][number]> = [];
   const sightings: Sighting[] = [];
@@ -129,6 +134,7 @@ export function readBuildInput(root: string, builtBy: string, overrides: FileOve
           jvSchoolSites: readJson(root, `${dir}/jv-rosters-school-sites.json`, JvSchoolSitesInput, overrides),
         },
         identity,
+        people,
       );
       current = now.season;
       skipped.push(...now.skipped);
@@ -160,6 +166,23 @@ export function readBuildInput(root: string, builtBy: string, overrides: FileOve
 }
 
 /**
+ * Which rows the roster overlays' records join with `registry` as the registry, every sport's as one string
+ * (lib/players/registry-sources.ts overlayJoinSignature).
+ */
+export function overlayJoins(root: string, registry: PlayersFile | null, overrides: FileOverrides = {}): string {
+  const identity = readPlayerIdentity(root);
+  const people = overlayPeople(registry);
+  return SPORT_IDS.filter((s) => SPORT_LISTS_PLAYERS[s])
+    .map((sport) => {
+      const dir = sportDataDir(sport);
+      const rosters = readJson(root, `${dir}/rosters.json`, RostersInput, overrides);
+      const enrichment = readJson(root, `${dir}/rosters-enrichment.json`, EnrichmentInput, overrides);
+      return rosters ? `${sport} ${overlayJoinSignature({ sport, rosters, enrichment }, identity, people)}` : sport;
+    })
+    .join('\n');
+}
+
+/**
  * What one sport's rosters are built from (lib/players/team-rosters-build.ts): the registry just built, and the
  * lists as each source gives them. null for a sport with no roster file.
  */
@@ -184,10 +207,35 @@ export function readTeamRostersInput(root: string, sport: SportId, registry: Pla
  * What the tests publish a changed overlay or capture through, so they see what the site would.
  */
 export function publishTeamRosters(root: string, sport: SportId, builtBy: string, overrides: FileOverrides = {}, options: TeamRostersBuildOptions = {}): TeamRostersFile {
-  const registry = buildRegistry(readBuildInput(root, builtBy, overrides));
+  const { registry } = buildSettledRegistry(root, builtBy, overrides);
   const input = readTeamRostersInput(root, sport, registry, builtBy, overrides);
   if (!input) throw new Error(`${sportDataDir(sport)}/rosters.json: no such file`);
   return buildTeamRosters(input, options);
+}
+
+/**
+ * The registry as one run of `pnpm build-players` leaves it: built from the repository at `root`, and built again
+ * on its own result while that changes which rows the roster overlays' records join. A record follows its person
+ * (lib/players/overlay-join.ts) and the people are the registry's, so a build that moves a person to another row
+ * (a refresh re-entered a roster) can read the overlay differently the next time. Settled here, the next run
+ * finds nothing to change. `input` is the first build's: what the files held, and the registry they were built on.
+ */
+export function buildSettledRegistry(
+  root: string,
+  builtBy: string,
+  overrides: FileOverrides = {},
+  options: Parameters<typeof buildRegistry>[1] = {},
+): { registry: PlayersFile; input: BuildInput & { skipped: string[] } } {
+  const input = readBuildInput(root, builtBy, overrides);
+  let registry = buildRegistry(input, options);
+  let joins = overlayJoins(root, input.previous, overrides);
+  for (let pass = 0; pass < 2; pass += 1) {
+    const now = overlayJoins(root, registry, overrides);
+    if (now === joins) break;
+    joins = now;
+    registry = buildRegistry(readBuildInput(root, builtBy, overrides, registry), options);
+  }
+  return { registry, input };
 }
 
 /**

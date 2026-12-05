@@ -38,9 +38,10 @@ import {
   type PlayerIdentity,
   type PlayersFile,
 } from '../lib/players/registry-schema';
+import { overlayPeople } from '../lib/players/overlay-join';
 import { currentSeasonSightings, pastSeasonSightings } from '../lib/players/registry-sources';
 import { SPORT_IDS, SPORT_LISTS_PLAYERS } from '../lib/sports/current';
-import { rekeyRecords, stampCuratedFiles, stampIndex } from '../scripts/build-players';
+import { rekeyRecords, stampCuratedFiles } from '../scripts/build-players';
 import type { RosterDrift } from '../lib/players/roster-drift';
 
 const NO_IDENTITY: PlayerIdentity = { notes: [], sameAs: [], rowSplits: [], distinct: [], notSame: [], names: [] };
@@ -1512,7 +1513,7 @@ describe('data/players.json', () => {
   });
 
   describe('the roster overlays carry each row\'s player id', () => {
-    const index = stampIndex(file);
+    const people = overlayPeople(file);
     const byId = new Map(file.players.flatMap((p) => [p.id, ...p.formerIds].map((id) => [id, p] as const)));
     type Rec = Record<string, unknown>;
     const read = (rel: string): Rec | null => (existsSync(path.join(ROOT, rel)) ? (JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8')) as Rec) : null);
@@ -1541,24 +1542,26 @@ describe('data/players.json', () => {
             if (drifted.has(`${String(t.slug)} ${String(r.athleteId)}`)) continue;
             const where = `rosters-enrichment.json ${String(t.slug)} / ${String(r.fullName)}`;
             expect(r.playerId, `${where} has no playerId: run pnpm build-players`).toBeTypeOf('string');
-            const expected = index.byAthlete.get(`${sport} ${String(overlay?.season)} ${String(t.slug)} ${String(r.athleteId)}`);
-            // A row the registry has not seen yet (it lags a roster refresh) is not a failure; a row it
-            // has seen under another player is.
-            if (expected !== undefined) expect(byId.get(r.playerId as string)?.id, where).toBe(expected);
+            const expected = people.ownerOf({ sport, season: String(overlay?.season), team: String(t.slug) }, String(r.athleteId));
+            // A row the registry does not hold (the record followed its person to a row a refresh re-entered, and
+            // no build has rewritten its row keys since) is not a failure; a row it holds under another player is.
+            if (expected !== null) expect(byId.get(r.playerId as string)?.id, where).toBe(expected);
             else expect(byId.has(r.playerId as string), `${where}: ${String(r.playerId)} is not a player`).toBe(true);
           }
         }
       });
 
-      it(`${sport}: stamping again changes nothing`, () => {
-        const { changed, unplaced } = stampCuratedFiles(ROOT, sport, index);
+      it(`${sport}: stamping again files no record under another person`, () => {
+        const { changed, unplaced } = stampCuratedFiles(ROOT, sport, file);
         const restamped: string[] = [];
         for (const [rel, text] of changed) {
           const before = read(rel)!;
           const after = JSON.parse(text) as Rec;
           ((before.teams as Rec[] | undefined) ?? []).forEach((t, i) => {
             ((t.players as Rec[] | undefined) ?? []).forEach((r, j) => {
-              if (JSON.stringify(r) === JSON.stringify(((after.teams as Rec[])[i].players as Rec[])[j])) return;
+              // A record a refresh moved to another row of its person's has its row keys rewritten by the next
+              // build a person runs (a refresh stamps nothing): only another PERSON would be a record refiled.
+              if (r.playerId === ((after.teams as Rec[])[i].players as Rec[])[j].playerId) return;
               if (!drifted.has(`${String(t.slug)} ${String(r.athleteId)}`)) restamped.push(`${rel} ${String(t.slug)} / ${String(r.fullName)}`);
             });
           });
@@ -1582,6 +1585,7 @@ describe('the registry is internal', () => {
   /** The registry's own modules: nothing the site renders may load them. */
   const INTERNAL = [
     'lib/players/registry-build',
+    'lib/players/overlay-join',
     'lib/players/registry-file',
     'lib/players/registry-sources',
     'lib/players/registry-schema',

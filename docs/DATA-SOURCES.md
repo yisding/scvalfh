@@ -275,7 +275,8 @@ Saint Francis's 24 names are exactly the school's **2025-26** roster. Useful onl
 cross-check (17/17 for Los Altos, 13/13 for Cupertino).
 
 **Beyond MaxPreps — school athletics sites (`data/field-hockey/rosters-enrichment.json`).** The overlay has one
-entry per registry team (102), joined on `slug + athleteId`; its rules below hold for every league.
+entry per registry team (102); a record joins its row on `slug + athleteId` under the row's `fullName`, else the row
+its `playerId`'s person is on (`lib/players/overlay-join.ts`, since 2026-12-05); its rules below hold for every league.
 SCVAL was swept on 2026-10-02 and BVAL, PCAL and MCAL on 2026-10-03 (the second sweep's tables
 follow the SCVAL one). The six EAL entries, added 2026-10-04, hold **recruiting profiles only** (the
 "Players' own recruiting pages" sweep below, run the same day): no coaches or sources, and each
@@ -387,7 +388,7 @@ for being wrong. The only thing removed was the 33 low-confidence prior-season p
 
 Rules of the overlay, enforced by `lib/players/rosters-schema.ts` and applied when `pnpm build-players` builds the
 rosters the pages read (`lib/players/team-rosters-build.ts`, since 2026-12-05; what the overlay says that the lists
-no longer support is published as roster drift, never thrown): it joins on `slug + athleteId` (MaxPreps rows only — a
+no longer support is published as roster drift, never thrown): it joins on `slug + athleteId`, or by its `playerId` when MaxPreps has reissued or respelled that row (MaxPreps rows only — a
 school-only name is counted, never added, unless the school's list is the team's list of record); it fills a field
 **only where the list is null**, unless a person marked the conflict `preferred` (any field, with a note; the page's
 value is then shown and the list's printed as the disagreement, while MaxPreps still shows the value it was marked
@@ -2235,10 +2236,16 @@ one, and the 2026-11-14 build's HTML and RSC payloads contain none.)
   the person-filed files keyed: an id it retires (two records found to be one person) is rewritten to the one
   that stayed, and every `name` to the official one. A page's class year is a statement about its person, added
   to her latest stint (in the page's sport where she has one there), so it still counts in `classOf`.
-- **`playerId` in the roster overlay.** `data/<sport>/rosters-enrichment.json` joins to a roster row by team and
-  MaxPreps' per-season `athleteId`; `pnpm build-players` writes each record's `playerId` beside that key (the
-  row's player, never a `gone` stint's). The site does not read it. A file is rewritten only when an id in it
-  changes.
+- **`playerId` in the roster overlay.** A record of `data/<sport>/rosters-enrichment.json` is about a person. It
+  joins the row its `athleteId` names while that row still has the record's `fullName`, and `pnpm build-players`
+  writes that row's player beside the key as `playerId` (never a `gone` stint's). Since 2026-12-05 a record whose
+  row MaxPreps reissued or respelled follows its `playerId` to the row the registry reads her from
+  (`lib/players/overlay-join.ts`): to the row she owns, or, while a refresh is read and the registry has not seen
+  the new rows, to the one unowned row with her career or name; never to a row that is another person's. The build
+  then rewrites the record's `athleteId` and `fullName` to that row and keeps the `playerId`; a record that joins
+  no row is left as it is, under her current id. The build runs again on its own result when that changes which
+  rows the records join, so one run settles. The site does not read `playerId`. A file is rewritten only when a
+  key in it changes.
 - **Changing schools (since 2026-11-26).** A name is never joined across schools by rule. `possible-transfer`
   lists one name at two schools never in the same season, with class years that do not contradict and that each
   school's seasons can hold (a graduate, or a player in eighth grade the other season, is two people). A person

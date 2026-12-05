@@ -3103,7 +3103,19 @@ pnpm build-players --dry-run   # build and report, write nothing
 Run it after `pnpm fetch-rosters`, after editing an overlay or a file filed by person, and **before a season
 rollover**: a season the registry has seen stays in it once `rosters.json` is overwritten; one it has not seen is
 gone with the files. It also writes each player's `playerId` into `data/<sport>/rosters-enrichment.json`, beside the
-per-season athleteId the overlay joins on.
+MaxPreps `athleteId` the record was written against.
+
+**An overlay record is about a person, not a MaxPreps row (since 2026-12-05).** A record of
+`data/<sport>/rosters-enrichment.json` joins the row its `athleteId` names while MaxPreps still has that row under
+the record's `fullName`. When it does not (the coach re-entered the roster under new ids, MaxPreps corrected a
+spelling), the record follows its `playerId` to the row the registry reads that person from
+(`lib/players/overlay-join.ts`), and is read as before. A refresh therefore loses a record only when its person is
+on no row of the team any more, or the row is now another player's: that is roster drift (`pnpm roster-drift`), as
+before. `pnpm build-players` rewrites a followed record's `athleteId` and `fullName` to the row it is on now (a
+refresh, which runs `--no-stamp`, leaves the file alone and the record keeps following). A record that joins no
+row keeps its `playerId`: who it is about is still true. A new record needs only the `athleteId` and `fullName` of
+its row; the build fills in the `playerId`. A record that named a "Player #12" stand-in follows its person only
+onto a stand-in or a row MaxPreps now names the same way.
 
 **Filed by person (since 2026-11-26).** What is known about a person beyond one roster row is filed under her
 registry id, so it follows her from season to season, school to school, squad to squad and sport to sport:

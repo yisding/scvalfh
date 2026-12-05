@@ -32,6 +32,7 @@
 
 import { z } from 'zod';
 
+import { joinOverlay, overlayPeople, type OverlayJoin, type OverlayPeople, type OverlayScope } from './overlay-join';
 import { isPlaceholderName, isPlaceholderRow } from './placeholder-name';
 import { isShortName, nameKey, type Sighting } from './registry-build';
 import type { Observation, PlayerIdentity, PlayerLevel } from './registry-schema';
@@ -90,6 +91,8 @@ export const EnrichmentInput = z.looseObject({
       players: z.array(
         z.looseObject({
           athleteId: text,
+          /** The person the record is about, once `pnpm build-players` has stamped it (lib/players/overlay-join.ts). */
+          playerId: text.optional(),
           fullName: text,
           sourceName: text.nullable(),
           name: z.looseObject({ value: text, firstName: text, lastName: text, ...sourced }).nullable().optional(),
@@ -206,13 +209,53 @@ function rosterObservation(row: Row, page: PlayerLevel): Observation {
   };
 }
 
+type OverlayRecord = z.infer<typeof EnrichmentInput>['teams'][number]['players'][number];
+
+/** `<team> <page> <careerId> <nameKey>` of every row data/player-identity.json says is not its career's player. */
+function splitRows(identity: PlayerIdentity, sport: SportId): Set<string> {
+  return new Set(identity.rowSplits.filter((r) => r.sport === sport).map((r) => `${r.team} ${r.page} ${r.careerId} ${nameKey(r.name)}`));
+}
+
+/** One team's overlay records joined to the rows of its MaxPreps page (lib/players/overlay-join.ts). */
+function joinTeamOverlay(scope: OverlayScope, page: PlayerLevel, rows: readonly Row[], records: readonly OverlayRecord[], people: OverlayPeople, split: ReadonlySet<string>): OverlayJoin<OverlayRecord> {
+  return joinOverlay(
+    scope,
+    rows.map((row) => ({
+      athleteId: row.athleteId,
+      careerId: row.careerId !== null && split.has(`${scope.team} ${page} ${row.careerId} ${nameKey(row.fullName)}`) ? null : row.careerId,
+      fullName: row.fullName,
+      placeholder: isPlaceholderRow(row) || isPlaceholderName(row.fullName.replace(/^null\s+/, '')),
+    })),
+    records,
+    people,
+  );
+}
+
+/**
+ * Which row each overlay record of a sport joins when `people` is the registry, as one string. The join reads the
+ * registry the build starts from, and the build may change who a row is (a refresh re-entered a roster): two
+ * registries with one signature read the overlay alike (scripts/build-players.ts builds again when they do not).
+ */
+export function overlayJoinSignature(files: Pick<CurrentSeasonFiles, 'sport' | 'rosters' | 'enrichment'>, identity: PlayerIdentity, people: OverlayPeople): string {
+  const { sport, rosters, enrichment } = files;
+  if (!enrichment || enrichment.season !== rosters.season) return '';
+  const split = splitRows(identity, sport);
+  const rowsOf = new Map(rosters.teams.map((t) => [t.slug, t.players]));
+  return enrichment.teams
+    .map((t) => {
+      const joined = joinTeamOverlay({ sport, season: rosters.season, team: t.slug }, 'varsity', rowsOf.get(t.slug) ?? [], t.players, people, split);
+      return `${t.slug}:${t.players.map((r) => joined.placed.get(r)?.row ?? '-').join(',')}`;
+    })
+    .join(' ');
+}
+
 /**
  * The season the current files are for, and every sighting they hold. The season is the varsity
  * rosters'. A file for another season is left out and named in `skipped`, not refused: in the middle
  * of a rollover one file moves before the others, and a registry that lags is better than a build
  * that stops.
  */
-export function currentSeasonSightings(given: CurrentSeasonFiles, identity: PlayerIdentity): { season: string; sightings: Sighting[]; skipped: string[] } {
+export function currentSeasonSightings(given: CurrentSeasonFiles, identity: PlayerIdentity, people: OverlayPeople = overlayPeople(null)): { season: string; sightings: Sighting[]; skipped: string[] } {
   const { sport } = given;
   const season = given.rosters.season;
   const skipped: string[] = [];
@@ -230,19 +273,19 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
     playerStats: same('player-stats', given.playerStats),
   };
 
-  const split = new Set(identity.rowSplits.filter((r) => r.sport === sport).map((r) => `${r.team} ${r.page} ${r.careerId} ${nameKey(r.name)}`));
+  const split = splitRows(identity, sport);
   const sightings: Sighting[] = [];
   const base = (team: string, level: PlayerLevel) => ({ sport, season, team, level });
 
-  const fromPage = (file: z.infer<typeof RostersInput>, page: PlayerLevel, overlay: Map<string, z.infer<typeof EnrichmentInput>['teams'][number]['players'][number]>) => {
+  const fromPage = (file: z.infer<typeof RostersInput>, page: PlayerLevel, overlay: Map<string, readonly OverlayRecord[]>) => {
     for (const team of file.teams) {
-      for (const row of team.players) {
-        // The rules lib/players/rosters.ts holds the overlay to at load, held here too (this reads the file itself),
-        // and as leniently (lib/players/roster-drift.ts): a record joins its row only under the row's own fullName.
-        // One whose row MaxPreps has since respelled or renamed (a "Player #12" that became Xia Lam) may now be
-        // about someone else, so none of it is read, as the loader leaves all of it out.
-        const joined = row.athleteId !== null ? overlay.get(`${team.slug} ${row.athleteId}`) : undefined;
-        const extra = joined !== undefined && joined.fullName === row.fullName ? joined : undefined;
+      // A record joins the row it was written against, under the row's own fullName, or else the row its person
+      // is now on (lib/players/overlay-join.ts). One that joins neither (the player was dropped; a "Player #12"
+      // that became Xia Lam and may now be about someone else) is roster drift (lib/players/roster-drift.ts):
+      // none of it is read, and lib/players/team-rosters-build.ts reports it.
+      const joined = joinTeamOverlay({ sport, season, team: team.slug }, page, team.players, overlay.get(team.slug) ?? [], people, split).byRow;
+      for (const [index, row] of team.players.entries()) {
+        const extra = joined.get(index);
         // MaxPreps' "Player #4" (lib/players/placeholder-name.ts) is a number, not a player, until a source
         // names it; then it is that player, under that name. A name only ever fills a numbered stand-in: on a row
         // MaxPreps has named since, the overlay's name is roster drift, not a reason to fail the registry build.
@@ -307,8 +350,7 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
     }
   };
 
-  const overlay = new Map((files.enrichment?.teams ?? []).flatMap((t) => t.players.map((p) => [`${t.slug} ${p.athleteId}`, p] as const)));
-  fromPage(files.rosters, 'varsity', overlay);
+  fromPage(files.rosters, 'varsity', new Map((files.enrichment?.teams ?? []).map((t) => [t.slug, t.players] as const)));
   if (files.jvRosters) fromPage(files.jvRosters, 'jv', new Map());
 
   // A school's own varsity list (otherRosters `listed`): one sighting per listed name, with no id, whether or not

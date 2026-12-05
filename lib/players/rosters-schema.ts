@@ -197,8 +197,9 @@ export type Rosters = z.infer<typeof RostersSchema>;
 // ---------------------------------------------------------------- the enrichment overlay
 
 /**
- * data/field-hockey/rosters-enrichment.json — what OTHER public sources add to the MaxPreps rosters, joined on
- * team slug + MaxPreps athleteId (SPEC §1.1j).
+ * data/field-hockey/rosters-enrichment.json — what OTHER public sources add to the MaxPreps rosters, each record
+ * joined to its row on team slug + MaxPreps athleteId (SPEC §1.1j), or, once MaxPreps has reissued or respelled
+ * that row, to the row its person (`playerId`) is on (lib/players/overlay-join.ts).
  *
  * It is an overlay, never a replacement. The three rules, enforced by lib/players/rosters.ts at load time:
  *   1. a value is filled only where MaxPreps has null for that field
@@ -453,14 +454,16 @@ export const RosterConflictSchema = z
 
 export const EnrichedPlayerSchema = z
   .object({
-    /** The MaxPreps per-season id: the join key. */
+    /** The MaxPreps row the record was written against: its per-season id. With `fullName`, the first join key. */
     athleteId: z.string().min(1),
     /**
-     * The player's id in the player registry (data/players.json), written by `pnpm build-players`. It
-     * outlasts `athleteId`, which MaxPreps reissues every season. Never read by the site.
+     * The person the record is about: her id in the player registry (data/players.json), written by
+     * `pnpm build-players`. It outlasts `athleteId`, which MaxPreps reissues every season and whenever a coach
+     * re-enters a roster: a record whose row is gone or respelled follows her to the row she is on
+     * (lib/players/overlay-join.ts). Never read by the site.
      */
     playerId: playerId.optional(),
-    /** As MaxPreps spells it (for reading the file; the join is on athleteId). */
+    /** As MaxPreps spells it on that row: a record sits on its own row only under this name. */
     fullName: z.string().min(1),
     /** As the source spells it, when that differs (e.g. "Gabriella" for "Gigi"). */
     sourceName: z.string().min(1).nullable(),
