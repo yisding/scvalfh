@@ -161,13 +161,13 @@ export default function AwardsDraftPage() {
           is <T slug="university-sf">University High</T>&rsquo;s{' '}
           <P team="university-sf" name="Vivienne Wong" />. 64 points in a single season is an impressive start to her
           high school career! On the other side of the pitch was <T slug="saint-francis">Saint Francis</T>&rsquo;s{' '}
-          <P team="saint-francis" name="Nora Lagenfeld" />. 66 saves and a save rate of 91.7%! Simply putting a shot on
+          <P team="saint-francis" name="Nora Langenfeld" />. 66 saves and a save rate of 91.7%! Simply putting a shot on
           goal won&rsquo;t be enough against this freshman over the next 4 years.
         </p>
 
         <h2 className="mt-8 text-ink">NorCal&rsquo;s Best Goalkeeper</h2>
         <p>
-          As impressive as <P team="saint-francis" name="Nora Lagenfeld">Nora</P>&rsquo;s stats were, there was another
+          As impressive as <P team="saint-francis" name="Nora Langenfeld">Nora</P>&rsquo;s stats were, there was another
           goalie who caught our attention on the stats sheets even more. <P team="valley-christian" name="Shyla Paredes" />{' '}
           recorded 242 saves this season, boosting <T slug="valley-christian">Valley Christian</T> to third place in the
           very tough <DeAnza /> division. That is an impressive number of saves and stamina! This is after last year where
