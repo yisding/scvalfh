@@ -742,8 +742,8 @@ describe('the clubs routes, rendered', () => {
     const pages: Array<[string, string]> = [['/clubs', renderIndex()]];
     for (const slug of getClubSlugs()) pages.push([`/clubs/${slug}`, await renderClub(slug)]);
     const teams = [...new Set(file.affiliations.map((a) => a.teamSlug))];
-    // 48, and Mt. Carmel since the 2026-11-26 sweep.
-    expect(teams).toHaveLength(49);
+    // 48, Mt. Carmel since the 2026-11-26 sweep, and Marina since MaxPreps listed it (2026-12-05).
+    expect(teams).toHaveLength(50);
     for (const slug of teams) pages.push([`/teams/${slug}`, await renderTeam(slug)]);
     for (const [route, html] of pages) expect(affiliationLeaks(html, file, { publicTerms: PUBLIC_TERMS }), route).toEqual([]);
   });

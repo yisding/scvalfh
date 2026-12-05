@@ -264,12 +264,14 @@ describe('data/field-hockey/clubs.json', () => {
     expect(raw.jvAffiliations.filter(fromMaxfh1116)).toEqual([]);
   });
 
-  it('ties three players from the 2026-11-26 sweep of the rows no sweep had reached, each re-read by a refuter', () => {
+  it('ties four players from the 2026-11-26 sweep of the rows no sweep had reached, each re-read by a refuter', () => {
     const found = raw.affiliations.filter(fromSweep1126);
     expect(found.map((a) => [a.teamSlug, a.fullName, a.club, a.clubTeam, a.status, a.asOf, a.confidence])).toEqual([
       ['corning', 'Aliza Thuemler', 'chico-hotshots', null, 'current', '2026-08-05', 'high'],
       ['convent-sacred-heart', 'Alexandra Dorf', 'sf-hawks', null, 'current', null, 'medium'],
       ['mt-carmel', 'Aashi Gauba', 'htc', 'HTC - California', 'current', '2026-08-27', 'high'],
+      // A listed player's tie until MaxPreps listed Marina (the 2026-12-05 roster read): hers by her name, on her MaxPreps row since.
+      ['marina', 'Anna Schwab', 'vcrd', null, 'current', null, 'high'],
     ]);
     // An NCSA page gives no date: its club season ("2024") is not one.
     for (const a of found) for (const s of a.sources.filter((x) => x.kind === 'ncsa')) expect(s.sourceDate, a.fullName).toBeNull();
@@ -317,8 +319,8 @@ describe('data/field-hockey/clubs.json', () => {
       expect(new Set(rows.filter((r) => r.level === 'jv').map((r) => r.team))).toEqual(new Set(['los-gatos']));
       expect(swept).toHaveLength(49);
       expect(teams).toHaveLength(102);
-      // 842 Southern California rows until the 2026-11-13 re-read, 867 since.
-      expect(teams.filter((t) => !SWEPT.has(getTeamBySlug(t.slug)!.league)).flatMap((t) => t.players)).toHaveLength(867);
+      // 842 Southern California rows until the 2026-11-13 re-read, 867 until the 2026-12-05 one (Marina's 20, one at Westview).
+      expect(teams.filter((t) => !SWEPT.has(getTeamBySlug(t.slug)!.league)).flatMap((t) => t.players)).toHaveLength(888);
     });
 
     it('counts 71 current, 13 past and 10 unknown; 79 high and 15 medium', () => {
@@ -529,8 +531,9 @@ describe('data/field-hockey/clubs.json', () => {
       expect(socal).toHaveLength(76);
       // 170, the one 2026-10-07 tie and the one 2026-11-16 tie (both above), Beatrix Monk's tie moved from
       // jvAffiliations (2026-11-16), the 2026-11-26 sweep's three, and the 2026-11-27 comparison's two varsity ties
-      // (Julia Ahlstrand; Lucy Miller, on the owner's decision).
-      expect(raw.affiliations).toHaveLength(178);
+      // (Julia Ahlstrand; Lucy Miller, on the owner's decision), and Marina's Anna Schwab, a listed player's tie until
+      // MaxPreps listed her team (2026-12-05).
+      expect(raw.affiliations).toHaveLength(179);
       expect(new Set(socal.map((a) => `${a.teamSlug} ${a.athleteId}`)).size).toBe(68);
       expect(new Set(socal.map((a) => a.teamSlug)).size).toBe(23);
       // Nothing from the SoCal sweep is on a NorCal row, and nothing from the NorCal sweeps on a SoCal one.
@@ -610,9 +613,9 @@ describe('data/field-hockey/clubs.json', () => {
 });
 
 describe('data/field-hockey/clubs.json: listedAffiliations', () => {
-  it('ties two listed players to VCRD, each by team and listed name, from her own page (2026-11-26)', () => {
+  it('ties a listed player to VCRD, by team and listed name, from her own page (2026-11-26)', () => {
+    // Two until MaxPreps listed Marina (2026-12-05): Anna Schwab's tie is on her MaxPreps row since, with the varsity ties above.
     expect(raw.listedAffiliations.map((a) => [a.teamSlug, a.fullName, a.club, a.clubTeam, a.status, a.asOf, a.confidence])).toEqual([
-      ['marina', 'Anna Schwab', 'vcrd', null, 'current', null, 'high'],
       ['newport-harbor', 'Kate Shepherd', 'vcrd', 'VCRD/Rush Devils', 'current', null, 'high'],
     ]);
     for (const a of raw.listedAffiliations) {
@@ -633,7 +636,6 @@ describe('data/field-hockey/clubs.json: listedAffiliations', () => {
   it('serves them with the varsity ties, keyed as the listed rows are, and joined to those rows', () => {
     const listed = getVarsityClubAffiliations().filter((a) => a.athleteId.startsWith('listed:'));
     expect(listed.map((a) => [a.teamSlug, a.athleteId, a.club])).toEqual([
-      ['marina', listedPlayerKey('Anna Schwab'), 'vcrd'],
       ['newport-harbor', listedPlayerKey('Kate Shepherd'), 'vcrd'],
     ]);
     for (const a of listed) {

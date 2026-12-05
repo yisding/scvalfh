@@ -118,8 +118,14 @@ const raw: Omit<RosterEnrichment, 'teams'> & { teams: Array<Omit<RosterEnrichmen
   };
 })();
 
-/** A profile the 2026-11-26 sweep of the rows no sweep had reached linked: its note says so. */
-const fromSweep1126 = (x: { note: string | null }) => x.note?.includes('Found by the 2026-11-26 sweep') ?? false;
+/**
+ * A page the 2026-11-26 sweep linked for a player of a school's own list (otherRosters `listed`), whose note does not
+ * name the sweep: on a MaxPreps row since MaxPreps listed her team (Marina, the 2026-12-05 roster read).
+ */
+const LISTED_1126: ReadonlySet<string> = new Set(['https://nfhca.sportsrecruits.com/athlete/anna_schwab']);
+/** A profile the 2026-11-26 sweep of the rows no sweep had reached linked: its note says so (or it is one of LISTED_1126). */
+const fromSweep1126 = (x: { note: string | null; url?: string }) =>
+  (x.note?.includes('Found by the 2026-11-26 sweep') ?? false) || (x.url !== undefined && LISTED_1126.has(x.url));
 /** A claimed MaxPreps career page, linked by the 2026-10-13 sweep: the MaxPreps pages the 2026-11-26 sweep did not add. */
 const claimed1013 = (x: { platform: string; note: string | null }) => x.platform === 'maxpreps' && !fromSweep1126(x);
 /** A profile the 2026-10-12 SportsRecruits address probe added: its note says so. */
@@ -258,8 +264,9 @@ describe('data/field-hockey/rosters-enrichment.json', () => {
     // SportsRecruits probe in every sport 2026-10-12, and the claimed MaxPreps pages 2026-10-13,
     // against the roster file read 2026-10-07). The athleteId join below is what keeps the two
     // files in step.
-    // 2026-11-13: reconciled with a fresh read of every MaxPreps roster (the file's last note says what changed).
-    expect(raw.capturedAt).toBe('2026-11-13');
+    // 2026-11-13: reconciled with a fresh read of every MaxPreps roster (the file's note of that day says what changed),
+    // and again on 2026-12-05 (its last note).
+    expect(raw.capturedAt).toBe('2026-12-05');
     expect(base.fetchedAt.slice(0, 10) <= raw.capturedAt).toBe(true);
   });
 
@@ -979,6 +986,7 @@ describe('recruiting profiles', () => {
   });
 
   it('what the 2026-11-26 sweep of the rows no sweep had reached found: 19 pages for 14 rows, each re-read by a refuter', () => {
+    // And a 20th page on a 15th row since 2026-12-05: a listed player's (LISTED_1126), now that MaxPreps lists Marina.
     const found = raw.teams.flatMap((t) => t.players.flatMap((p) => p.profiles.filter(fromSweep1126).map((x) => ({ slug: t.slug, p, x }))));
     expect(found.map((r) => [r.slug, r.p.fullName, r.x.platform, r.x.sport ?? null, r.x.classOf])).toEqual([
       ['gilroy', 'Claudia Lei', 'sportsrecruits', null, 2029],
@@ -996,12 +1004,13 @@ describe('recruiting profiles', () => {
       ['corning', 'Aliza Thuemler', 'maxpreps', null, 2027],
       ['corning', 'Anaya Sherrod', 'maxpreps', null, 2027],
       ['lassen', 'Austan Mueller', 'maxpreps', null, 2030],
+      ['marina', 'Anna Schwab', 'sportsrecruits', null, 2028],
       ['mt-carmel', 'Aashi Gauba', 'sportsrecruits', null, 2027],
       ['mt-carmel', 'Aashi Gauba', 'ncsa', null, 2027],
       ['mt-carmel', 'Aashi Gauba', 'fieldlevel', null, 2027],
       ['mt-carmel', 'Aashi Gauba', 'maxpreps', null, 2027],
     ]);
-    expect(new Set(found.map((r) => `${r.slug} ${r.p.athleteId}`)).size).toBe(14);
+    expect(new Set(found.map((r) => `${r.slug} ${r.p.athleteId}`)).size).toBe(15);
     // Every claimed page is the row's own career page.
     const rows = new Map(base.teams.flatMap((t) => t.players.map((p) => [`${t.slug} ${p.athleteId}`, p])));
     for (const { slug, p, x } of found.filter((r) => r.x.platform === 'maxpreps')) {

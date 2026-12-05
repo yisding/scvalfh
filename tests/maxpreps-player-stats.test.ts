@@ -174,7 +174,9 @@ describe('parsePlayerStats over the captures', () => {
       for (const l of lines) {
         expect(l.onRoster, `${team.slug} ${l.shortName}`).toBe(true);
         const last = l.shortName.split(' ').slice(1).join(' ');
-        expect(l.fullName, `${team.slug} ${l.shortName}`).toContain(last);
+        // The captures are of 2026-10-02; MaxPreps has since respelled one name the roster now carries (2026-12-05).
+        const respelled: Record<string, string> = { 'saint-francis N. Lagenfeld': 'Langenfeld' };
+        expect(l.fullName, `${team.slug} ${l.shortName}`).toContain(respelled[`${team.slug} ${l.shortName}`] ?? last);
       }
     }
   });

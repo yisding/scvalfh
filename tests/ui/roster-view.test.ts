@@ -328,8 +328,9 @@ describe('buildRosterView: club lines (DESIGN §17.4)', () => {
     }
     // 150 since Beatrix Monk's Los Gatos row moved to varsity (2026-11-16); 153 with the 2026-11-26 sweep's three; 154
     // with Convent's Julia Ahlstrand (the kept club rosters, 2026-11-27).
-    // 155 with Scripps Ranch's Lucy Miller (the owner's decision, 2026-11-27).
-    expect(tied).toBe(155);
+    // 155 with Scripps Ranch's Lucy Miller (the owner's decision, 2026-11-27); 156 with Marina's Anna Schwab, a listed
+    // player's row until MaxPreps listed her team (2026-12-05).
+    expect(tied).toBe(156);
   });
 
   it('words the pinned rows', () => {
@@ -488,7 +489,8 @@ describe('TeamRoster', () => {
   });
 
   it('shows a listed roster in place of the empty MaxPreps list, naming and linking its source', () => {
-    for (const slug of ['marina', 'newport-harbor']) {
+    // Marina's too until MaxPreps listed the team (2026-12-05): its 20 MaxPreps rows are shown since, as below.
+    for (const slug of ['newport-harbor']) {
       const view = views.find((v) => v.slug === slug)!.view;
       const other = getEnrichedTeamRoster(slug)!.otherRosters;
       if (other.status !== 'listed') throw new Error(`${slug}: expected listed`);
@@ -507,24 +509,27 @@ describe('TeamRoster', () => {
       ['Katelyn Clark', 'Goalkeeper'],
       ['Paris Rodriguez', 'Goalkeeper'],
     ]);
-    // A listed player's own recruiting pages show on her row, as on a MaxPreps row (2026-11-26: 13 players, 15 pages).
-    const withPages = ['marina', 'newport-harbor'].flatMap((slug) =>
+    // A listed player's own recruiting pages show on her row, as on a MaxPreps row (2026-11-26: 13 players, 15 pages;
+    // 12 and 14 at Newport Harbor since Marina's one is on a MaxPreps row).
+    const withPages = ['newport-harbor'].flatMap((slug) =>
       views.find((v) => v.slug === slug)!.view.listedRows.filter((r) => r.profiles.length > 0).map((r) => [slug, r.name, r.profiles.length]),
     );
-    expect(withPages).toHaveLength(13);
-    expect(withPages.reduce((n, [, , k]) => n + (k as number), 0)).toBe(15);
+    expect(withPages).toHaveLength(12);
+    expect(withPages.reduce((n, [, , k]) => n + (k as number), 0)).toBe(14);
     const shepherd = nh.listedRows.find((r) => r.name === 'Kate Shepherd')!;
     const shepherdHtml = renderToStaticMarkup(createElement(TeamRoster, { view: nh }));
     for (const link of shepherd.profiles) expect(shepherdHtml).toContain(`href="${link.url}"`);
     // A listed player's club tie (clubs.json listedAffiliations) shows on her row, linked to the club's page.
-    const tiedRows = ['marina', 'newport-harbor'].flatMap((slug) =>
+    const tiedRows = ['newport-harbor'].flatMap((slug) =>
       views.find((v) => v.slug === slug)!.view.listedRows.filter((r) => r.clubs.length > 0).map((r) => [slug, r.name, r.clubs.map((g) => `${g.label}: ${g.clubs.map((c) => `${c.name} ${c.team ?? ''}`.trim()).join(', ')}`)]),
     );
-    expect(tiedRows).toEqual([
-      ['marina', 'Anna Schwab', ['Club: VCRD']],
-      ['newport-harbor', 'Kate Shepherd', ['Club: VCRD VCRD/Rush Devils']],
-    ]);
-    const marinaHtml = renderToStaticMarkup(createElement(TeamRoster, { view: views.find((v) => v.slug === 'marina')!.view }));
+    expect(tiedRows).toEqual([['newport-harbor', 'Kate Shepherd', ['Club: VCRD VCRD/Rush Devils']]]);
+    // Marina's Anna Schwab keeps her page and her club on her MaxPreps row: both are filed under her, not under a row.
+    const marina = views.find((v) => v.slug === 'marina')!.view;
+    expect(marina.listedRows).toEqual([]);
+    const anna = marina.rows.find((r) => r.name === 'Anna Schwab')!;
+    expect(anna.profiles.map((x) => x.url)).toEqual(['https://nfhca.sportsrecruits.com/athlete/anna_schwab']);
+    const marinaHtml = renderToStaticMarkup(createElement(TeamRoster, { view: marina }));
     expect(marinaHtml).toContain('href="/clubs/vcrd"');
     expect(marinaHtml).toContain('Anna Schwab’s club: ');
     // Every other team has no listed rows, and a team with MaxPreps rows never shows one.
