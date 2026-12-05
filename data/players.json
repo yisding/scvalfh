@@ -39,7 +39,7 @@
     "multiSeason": 1260,
     "multiSport": 99,
     "nameOnly": 714,
-    "observations": 18282,
+    "observations": 18284,
     "players": 8791,
     "review": 79,
     "stintConflicts": 189,
@@ -39802,6 +39802,12 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/st-francis-high-schoolmountain-view/sophie-dettling"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/sophie-dettling/"
             }
           ],
           "positions": [
@@ -323163,7 +323169,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pa8e5e7ae54",
@@ -323196,6 +323202,12 @@
               ],
               "src": "school-roster",
               "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/emerson-salita/"
             }
           ],
           "positions": [

@@ -6471,6 +6471,21 @@
           ],
           "classOf": 2027,
           "note": "NCSA Women's Soccer profile, headed \"Sophie Dettling '27 Recruiting Profile | St. Francis High School(Mountain View)\", naming the school in Mountain View, CA; class of 2027 agrees with the grade Saint Francis’s own 2026-27 list (its team Instagram) gives. Found by the research of 2026-12-05; read twice that day (the pass's load and a second at assembly, as displayed in Chromium)."
+        },
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/sophie-dettling/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). Its SCHOOL field names \"Saint Francis Mountain View\" in plain text, with no school link: the school and its city, which counts (owner decision, 2026-12-05); class of 2027 agrees with the grade Saint Francis’s own 2026-27 list (its team Instagram) gives. Found by the research of 2026-12-05; read twice, 2026-12-05 (by the pass and again at assembly)."
         }
       ]
     },
@@ -50474,6 +50489,27 @@
           ],
           "classOf": 2027,
           "note": "On Oakwood High School's own boys basketball team on Hudl (Oakwood High School Girls Varsity Basketball (2024 - 2025)); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (grade 11, last season's: the row carries a grade conflict marked rosterBehind). Hudl files Oakwood's only basketball team under the name 'Girls Varsity Basketball', but as a boys team, and its rosters hold the boys. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pa8e5e7ae54",
+      "name": "Emmy Salita",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/emerson-salita/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). Its SCHOOL field names \"Saint Francis Mountain View\" in plain text, with no school link: the school and its city, which counts (owner decision, 2026-12-05), under the name Emmy Salita (the address is her full name's, Emerson); class of 2027 agrees with the grade Saint Francis’s own 2026-27 list (its team Instagram) gives. Found by the research of 2026-12-05; read twice, 2026-12-05 (by the pass and again at assembly)."
         }
       ]
     },
