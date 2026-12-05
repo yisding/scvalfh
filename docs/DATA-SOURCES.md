@@ -2575,9 +2575,18 @@ checked as one: every ordered pair a@b exactly once (n·(n−1) fixtures), each 
 **Revision checks (every run).** For each bundled division the cron downloads the document and
 hashes its bytes (1 request each: 2 BVAL, 1 PCAL, 1 MCAL, plus 1 for the MCAL changes page). A
 different hash is published as a `SourceStatus` row `official-revision-check` with status `stale`,
-the league gets a reason (`<League> revised the <Division> schedule after our copy…`), the workflow
-opens one issue, and **the bundled fixtures are still used** — a changed upstream document is
-never applied automatically. A failed fetch is an `error` row and nothing else.
+the league gets a reason (`<League> revised the <Division> schedule after our copy…`), the run logs
+one warning, the workflow opens one issue, and **the bundled fixtures are still used**. A failed fetch is an
+`error` row and nothing else.
+
+**BVAL revisions are applied automatically** (since 2026-12-05). A BVAL document is a Google Doc, so when its
+hash differs the cron also reads its text (`/export?format=txt` of the division's `scheduleUrl`, resource
+`official-text`; 1 more request per revised division) and parses it with the transcription's own parser
+(`lib/official/bval-live.ts`: field hockey `lib/official/bval-text.ts`, the winter sports
+`lib/official/bval-winter-text.ts`), checked as a double round robin. When it reads, its fixtures replace the
+division's bundled ones for that run, the revision-check row is `ok` and nothing is warned. Only when it does not
+read (an unknown team, time note or shape) does the revision fall back to the stale row, reason, single warning
+and issue above. Re-transcribing (below) is still how the bundled copy catches up.
 
 **Re-transcription runbook** (when a revision check fires, or at the start of a season):
 

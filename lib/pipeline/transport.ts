@@ -14,6 +14,7 @@
  *   scval-pdf-text        scvalScheduleUrl(d) (config official.scheduleUrl) → HttpClient.bytes → pdfToText
  *   scval-standings-index SCVAL_STANDINGS_INDEX → HttpClient.text
  *   official-revision     getDivision(d).official.revisionCheckUrl (bundled only) → bytes → sha256 hex
+ *   official-text         googleDocTextUrl(official.scheduleUrl) (bundled BVAL only) → HttpClient.text
  *   official-changes      getLeague(l).officialChanges.url → text → officialChanges cell → sha256 hex
  *   sblive-*              sbliveScoresUrl(date) / the registry's si.com team page → HttpClient(SBLIVE_HTTP_OPTIONS)
  *   vnn-ics               vnnIcsUrl(VNN_SITE_IDS[team].siteId) → HttpClient.text

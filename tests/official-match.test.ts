@@ -492,7 +492,28 @@ describe('stepOfficial over the corpus', () => {
     expect(rec.sources.find((r) => r.kind === 'standings-index')?.error).toBe('not in corpus');
   });
 
-  it('a revised upstream document: stale row, revisedUpstream, league reason — fixtures still used', async () => {
+  it('a revised BVAL document is read live and its fixtures used: no warning, no stale row, no league reason', async () => {
+    // The revision moves Leigh @ Gilroy (Sep 17) to a 4pm start.
+    const revised = readFileSync(path.join(REPO, 'tests', 'fixtures', 'official', 'bval-sched-A.txt'), 'utf8')
+      .replace(/^Leigh @ Gilroy$/m, 'Leigh @ Gilroy 4pm');
+    const rec = makeCtx({
+      transport: corpusTransport({ 'official/revision/mt-hamilton': `${'a'.repeat(64)}\n`, 'official/text/mt-hamilton': revised }),
+    });
+    const res = await stepOfficial(rec.ctx, games);
+    expect(res.revisedUpstream.size).toBe(0);
+    expect(rec.degraded).toEqual([]);
+    expect(rec.warnings.filter((w) => w.includes('mt-hamilton'))).toEqual([]);
+    expect(rec.sources.find((r) => r.kind === 'official-revision-check' && r.scope?.division === 'mt-hamilton')?.status).toBe('ok');
+    expect(rec.sources.find((r) => r.kind === 'official-schedule' && r.scope?.division === 'mt-hamilton')).toMatchObject({
+      status: 'ok', rowCount: 30, label: expect.stringContaining('live document'),
+    });
+    const moved = res.fixtures?.find((f) => f.id === 'mt-hamilton:2026-09-17:leigh@gilroy');
+    expect(moved?.time).toBe('16:00');
+    expect(res.fixtures?.filter((f) => f.division === 'mt-hamilton')).toHaveLength(30);
+    expect(res.games.filter((g) => g.official?.division === 'mt-hamilton')).toHaveLength(30);
+  });
+
+  it('a revised document that cannot be read: ONE warning, stale row, revisedUpstream, league reason — bundled fixtures still used', async () => {
     const rec = makeCtx({ transport: corpusTransport({ 'official/revision/mt-hamilton': `${'a'.repeat(64)}\n` }) });
     const res = await stepOfficial(rec.ctx, games);
     expect([...res.revisedUpstream]).toEqual(['mt-hamilton']);
@@ -501,7 +522,22 @@ describe('stepOfficial over the corpus', () => {
       status: 'stale', error: reason, id: 'bval-docx',
     });
     expect(rec.degraded).toEqual([{ league: 'bval', state: 'partial', reason, cause: 'upstream revised' }]);
+    expect(rec.warnings.filter((w) => w.includes('mt-hamilton'))).toEqual([
+      `mt-hamilton: ${reason} (the new document could not be read: not in corpus)`,
+    ]);
     expect(res.games.filter((g) => g.official?.division === 'mt-hamilton')).toHaveLength(30);
+  });
+
+  it('a revised BVAL document that does not parse keeps the bundled copy, with the parse error in its one warning', async () => {
+    const rec = makeCtx({
+      transport: corpusTransport({ 'official/revision/mt-hamilton': `${'a'.repeat(64)}\n`, 'official/text/mt-hamilton': 'not a schedule' }),
+    });
+    const res = await stepOfficial(rec.ctx, games);
+    expect([...res.revisedUpstream]).toEqual(['mt-hamilton']);
+    const mine = rec.warnings.filter((w) => w.includes('mt-hamilton'));
+    expect(mine).toHaveLength(1);
+    expect(mine[0]).toMatch(/the new document could not be read: bval-text mt-hamilton: no "YYYY - YYYY" season line/);
+    expect(res.fixtures?.filter((f) => f.division === 'mt-hamilton')).toHaveLength(30);
   });
 
   it('a revised PCAL document names no division (single-division league)', async () => {

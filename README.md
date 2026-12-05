@@ -440,8 +440,10 @@ documents, so their league fixtures are bundled in
 `data/field-hockey/official/{bval,pcal,mcal}-2026.json`, written by `pnpm build-official-fixtures` from the
 transcriptions under `tests/fixtures/official/source/` and never hand-edited (`pnpm
 build-official-fixtures --check` exits 1 if a file differs). The cron compares each document's hash
-with the bundled one; a difference is published as a "revised upstream" reason and an issue, and the
-bundled fixtures are still used until someone re-transcribes them (the runbook is in
+with the bundled one. A revised BVAL document (a Google Doc) is then read live through its text export with the
+same parser the transcription uses, and its fixtures are used for that division with no warning. Any other
+difference, or a BVAL document that does not read, is published as one warning, a "revised upstream" reason and
+an issue, and the bundled fixtures are still used until someone re-transcribes them (the runbook is in
 `docs/DATA-SOURCES.md`).
 
 ### Postseason bracket files

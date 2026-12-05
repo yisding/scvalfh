@@ -26,6 +26,8 @@ export type ResourceKey =
   | { kind: 'scval-pdf-text'; division: DivisionId }      // pdftotext output of the SCVAL grid PDF
   | { kind: 'scval-standings-index' }
   | { kind: 'official-revision'; division: DivisionId }   // body = lowercase hex sha256 of the upstream document bytes
+  /** A bundled BVAL division's live schedule document as plain text (read only when its revision check sees a new document). */
+  | { kind: 'official-text'; division: DivisionId }
   | { kind: 'official-changes'; league: LeagueId }        // body = lowercase hex sha256 of the officialChanges cell text (§2.1)
   | { kind: 'sblive-scores'; date: string }               // YYYY-MM-DD
   | { kind: 'sblive-team-games'; team: TeamSlug }
@@ -51,7 +53,7 @@ export type ResourceKey =
 /**
  * 'maxpreps/bootstrap', 'maxpreps/league-meta/<division>', 'maxpreps/standings/<division>',
  * 'maxpreps/schedule/<slug>', 'scval/pdf-text/<division>', 'scval/standings-index',
- * 'official/revision/<division>', 'official/changes/<league>', 'sblive/scores/<date>', 'sblive/team-games/<slug>',
+ * 'official/revision/<division>', 'official/text/<division>', 'official/changes/<league>', 'sblive/scores/<date>', 'sblive/team-games/<slug>',
  * 'sblive/league-scores/<league slug>/<date>',
  * 'vnn/<slug>', 'ccs/ical', 'ccs/bracket', 'maxpreps/tournament/<bracket id>',
  * 'maxpreps/tournament-divisions/<tournament id>', 'cifss/<section>/<page>', 'sds/bracket-sheet/<division>',
@@ -73,6 +75,8 @@ export function resourcePath(key: ResourceKey): string {
       return 'scval/standings-index';
     case 'official-revision':
       return `official/revision/${key.division}`;
+    case 'official-text':
+      return `official/text/${key.division}`;
     case 'official-changes':
       return `official/changes/${key.league}`;
     case 'sblive-scores':
