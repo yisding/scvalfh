@@ -46,6 +46,7 @@ import { z } from 'zod';
 import { nameKey } from './name-compare';
 import { joinOverlay, overlayPeople } from './overlay-join';
 import { isPlaceholderName, isPlaceholderRow } from './placeholder-name';
+import { JvSchoolListInput, VarsitySchoolListInput, jvSchoolList, varsitySchoolList, type SchoolList } from './school-lists';
 import type { Observation, ObservationSource, Player, PlayersFile, Stint } from './registry-schema';
 import {
   TEAM_ROSTERS_NOTES,
@@ -108,26 +109,7 @@ export const RosterOverlayInput = z.looseObject({
   teams: z.array(
     z.looseObject({
       slug: text,
-      otherRosters: z
-        .looseObject({
-          status: text,
-          checkedOn: text.optional(),
-          source: text.optional(),
-          players: z
-            .array(
-              z.looseObject({
-                firstName: text,
-                lastName: text,
-                position: text.nullable(),
-                jersey: text.nullable().optional(),
-                grade: z.number().int().min(9).max(12).nullable().optional(),
-                height: z.string().nullable().optional(),
-                captain: z.boolean().optional(),
-              }),
-            )
-            .optional(),
-        })
-        .optional(),
+      otherRosters: VarsitySchoolListInput.optional(),
       listOfRecord: z.looseObject({ varsity: LIST_SOURCE.optional(), jv: LIST_SOURCE.optional(), basis: text }).optional(),
       players: z.array(
         z.looseObject({
@@ -147,27 +129,7 @@ export const RosterOverlayInput = z.looseObject({
 export type RosterOverlay = z.infer<typeof RosterOverlayInput>;
 
 /** The schools' own JV lists (data/<sport>/jv-rosters-school-sites.json), as far as a squad needs them. */
-export const SchoolJvListsInput = z.looseObject({
-  teams: z.array(
-    z.looseObject({
-      slug: text,
-      pageUrl: text.nullable(),
-      /** "2026-27". */
-      season: text,
-      checkedOn: text,
-      players: z.array(
-        z.looseObject({
-          name: text,
-          jersey: text.nullable(),
-          grade: z.number().int().min(9).max(12).nullable(),
-          position: text.nullable(),
-          height: z.string().nullable(),
-          captain: z.boolean(),
-        }),
-      ),
-    }),
-  ),
-});
+export const SchoolJvListsInput = z.looseObject({ teams: z.array(JvSchoolListInput) });
 export type SchoolJvLists = z.infer<typeof SchoolJvListsInput>;
 
 export interface TeamRostersInput {
@@ -580,7 +542,7 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
 
   const jvByTeam = new Map((jvRosters?.teams ?? []).map((t) => [t.slug, t]));
   const overlayByTeam = new Map((overlay?.teams ?? []).map((t) => [t.slug, t]));
-  const sitesByTeam = new Map((input.schoolJvLists?.teams ?? []).flatMap((t) => (seasonYear(t.season) === season ? [[t.slug, t] as const] : [])));
+  const sitesByTeam = new Map((input.schoolJvLists?.teams ?? []).flatMap((t) => (seasonYear(t.season) === season ? [[t.slug, jvSchoolList(t)] as const] : [])));
   const mpRows = new Map<string, CaptureRow>();
   for (const file of [rosters, jvRosters]) {
     for (const t of file?.teams ?? []) for (const p of t.players) if (p.athleteId !== null && !mpRows.has(`${t.slug} ${p.athleteId}`)) mpRows.set(`${t.slug} ${p.athleteId}`, p);
@@ -607,34 +569,29 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
       entries: entriesOf(pageRows.filter((r) => r.level === 'varsity').map((r) => r.row)),
       elsewhere: pageRows.filter((r) => r.level === 'jv').length,
     };
-    const listed = over?.otherRosters?.status === 'listed' ? over.otherRosters : undefined;
-    const schoolVarsity: Candidate | null = listed?.players
-      ? {
-          info: { source: 'school', url: listed.source ?? null },
-          readAt: listed.checkedOn ?? null,
-          entries: entriesOf(
-            listed.players.map((p, i): ListRow => {
-              const name = `${p.firstName} ${p.lastName}`;
-              return {
-                source: 'school',
-                rowKey: `school:varsity:${i}`,
-                name,
-                firstName: p.firstName,
-                lastName: p.lastName,
-                jersey: p.jersey ?? null,
-                grade: p.grade ?? null,
-                positions: p.position !== null ? [p.position] : [],
-                height: p.height != null && HEIGHT.test(p.height) ? p.height : null,
-                captain: p.captain === true,
-                maxpreps: null,
-                placeholder: false,
-                placed: byName('varsity', name),
-              };
-            }),
-          ),
-          elsewhere: 0,
-        }
-      : null;
+    // The school's own list of a squad, as a list's rows (lib/players/school-lists.ts): a row is whoever the registry
+    // knows by its name at that level, and nobody's when the list gives the name to two players.
+    const schoolRows = (list: SchoolList): ListRow[] =>
+      list.rows.map(
+        (p): ListRow => ({
+          source: 'school',
+          rowKey: `school:${list.level}:${p.index}`,
+          name: p.name,
+          firstName: p.firstName,
+          lastName: p.lastName ?? lastWord(p.name),
+          jersey: p.jersey,
+          grade: p.grade,
+          positions: p.position !== null ? [p.position] : [],
+          height: p.height,
+          captain: p.captain,
+          maxpreps: null,
+          placeholder: false,
+          placed: p.identifies ? byName(list.level, p.name) : null,
+        }),
+      );
+    const schoolInfo = (list: SchoolList) => ({ info: { source: 'school' as const, url: list.url }, readAt: list.checkedOn });
+    const listed = varsitySchoolList(slug, over?.otherRosters);
+    const schoolVarsity: Candidate | null = listed ? { ...schoolInfo(listed), entries: entriesOf(schoolRows(listed)), elsewhere: 0 } : null;
     const varsity = squadOf('varsity', [mpVarsity, ...(schoolVarsity ? [schoolVarsity] : [])], over?.listOfRecord?.varsity, slug, mpRows, onWarning);
 
     // ---- JV: MaxPreps' JV page and the school's own list, each less the players on the varsity squad
@@ -665,35 +622,7 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
       ...lessVarsity(entriesOf(jvPageRead ? jvPage.players.map((row) => fromCapture(row, 'jv', byAthlete(row.athleteId))) : [])),
     };
     const site = sitesByTeam.get(slug);
-    const schoolJv: Candidate | null = site
-      ? (() => {
-          // A name rows of the list share under two numbers is two players the name cannot tell apart: it names neither.
-          const numbers = new Map<string, Set<string>>();
-          for (const p of site.players) {
-            const set = numbers.get(nameKey(p.name)) ?? new Set<string>();
-            if (p.jersey !== null) set.add(p.jersey);
-            numbers.set(nameKey(p.name), set);
-          }
-          const rows = site.players.map(
-            (p, i): ListRow => ({
-              source: 'school',
-              rowKey: `school:jv:${i}`,
-              name: p.name,
-              firstName: null,
-              lastName: lastWord(p.name),
-              jersey: p.jersey,
-              grade: p.grade,
-              positions: p.position !== null ? [p.position] : [],
-              height: p.height !== null && HEIGHT.test(p.height) ? p.height : null,
-              captain: p.captain,
-              maxpreps: null,
-              placeholder: false,
-              placed: (numbers.get(nameKey(p.name))?.size ?? 0) > 1 ? null : byName('jv', p.name),
-            }),
-          );
-          return { info: { source: 'school' as const, url: site.pageUrl }, readAt: site.checkedOn, ...lessVarsity(entriesOf(rows)) };
-        })()
-      : null;
+    const schoolJv: Candidate | null = site ? { ...schoolInfo(site), ...lessVarsity(entriesOf(schoolRows(site))) } : null;
     const jv = squadOf('jv', [mpJv, ...(schoolJv ? [schoolJv] : [])], over?.listOfRecord?.jv, slug, mpRows, onWarning);
 
     return { slug, varsity, jv };

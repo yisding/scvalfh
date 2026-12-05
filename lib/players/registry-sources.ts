@@ -36,6 +36,7 @@ import { joinOverlay, overlayPeople, type OverlayJoin, type OverlayPeople, type 
 import { isPlaceholderName, isPlaceholderRow } from './placeholder-name';
 import { isShortName, nameKey, type Sighting } from './registry-build';
 import type { Observation, PlayerIdentity, PlayerLevel } from './registry-schema';
+import { JvSchoolListInput, VarsitySchoolListInput, jvSchoolList, varsitySchoolList, type SchoolList } from './school-lists';
 import type { SportId } from '../sports/current';
 
 const text = z.string().min(1);
@@ -63,31 +64,12 @@ export const RostersInput = z.looseObject({
 
 const sourced = { kind: text, source: text };
 
-/** otherRosters, as the registry reads it: only a `listed` team's names say who is on it. */
-const OtherRostersInput = z.looseObject({
-  status: text,
-  source: text.optional(),
-  players: z
-    .array(
-      z.looseObject({
-        firstName: text,
-        lastName: text,
-        position: text.nullable(),
-        jersey: text.nullable().optional(),
-        grade: z.number().int().min(9).max(12).nullable().optional(),
-        height: z.string().nullable().optional(),
-        captain: z.boolean().optional(),
-      }),
-    )
-    .optional(),
-});
-
 export const EnrichmentInput = z.looseObject({
   season: text,
   teams: z.array(
     z.looseObject({
       slug: text,
-      otherRosters: OtherRostersInput.optional(),
+      otherRosters: VarsitySchoolListInput.optional(),
       players: z.array(
         z.looseObject({
           athleteId: text,
@@ -127,27 +109,8 @@ export const PlayerStatsInput = z.looseObject({
   ),
 });
 
-export const JvSchoolSitesInput = z.looseObject({
-  teams: z.array(
-    z.looseObject({
-      slug: text,
-      /** null for a school's own list that no public page carries. */
-      pageUrl: text.nullable(),
-      /** "2026-27". */
-      season: text,
-      players: z.array(
-        z.looseObject({
-          name: text,
-          jersey: text.nullable(),
-          grade: z.number().int().min(9).max(12).nullable(),
-          position: text.nullable(),
-          height: z.string().nullable(),
-          captain: z.boolean(),
-        }),
-      ),
-    }),
-  ),
-});
+/** The schools' own JV lists (data/<sport>/jv-rosters-school-sites.json): each entry is a school list (lib/players/school-lists.ts). */
+export const JvSchoolSitesInput = z.looseObject({ teams: z.array(JvSchoolListInput) });
 
 const AwardRow = z.looseObject({ player: text, slug: text.nullable().optional(), year: z.number().int().nullable().optional(), position: text.nullable().optional() });
 const AwardList = z.looseObject({
@@ -353,35 +316,40 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
   fromPage(files.rosters, 'varsity', new Map((files.enrichment?.teams ?? []).map((t) => [t.slug, t.players] as const)));
   if (files.jvRosters) fromPage(files.jvRosters, 'jv', new Map());
 
-  // A school's own varsity list (otherRosters `listed`): one sighting per listed name, with no id, whether or not
-  // MaxPreps lists the team. Where it does, a listed player and her MaxPreps row are one person by her name, and
-  // the list is one more statement about her: which of the two lists says who is on the team is the roster's
+  // A school's own list of a squad (lib/players/school-lists.ts): one sighting per listed name, with no id, whether
+  // or not MaxPreps lists the team. Where it does, a listed player and her MaxPreps row are one person by her name,
+  // and the list is one more statement about her: which of the two lists says who is on the team is the roster's
   // business (lib/players/team-rosters-build.ts), not the registry's.
-  for (const team of files.enrichment?.teams ?? []) {
-    const other = team.otherRosters;
-    if (other?.status !== 'listed' || !other.players) continue;
-    for (const p of other.players) {
-      const name = `${p.firstName} ${p.lastName}`;
+  const fromSchoolList = (list: SchoolList, file: string) => {
+    for (const row of list.rows) {
+      // A name the list gives two players identifies neither, as player-index.json leaves such a name out.
+      if (!row.identifies) {
+        skipped.push(`${sport} ${file} ${list.team}: "${row.name}" is on the list under two numbers: left out`);
+        continue;
+      }
       sightings.push({
-        ...base(team.slug, 'varsity'),
+        ...base(list.team, list.level),
         careerIds: [],
-        nameKeys: [nameKey(name)],
-        firstName: p.firstName,
-        lastName: p.lastName,
+        nameKeys: [nameKey(row.name)],
+        ...(row.firstName !== null ? { firstName: row.firstName, lastName: row.lastName } : {}),
         observations: [
           {
-            src: 'school-roster',
-            ...(other.source ? { url: other.source } : {}),
-            name,
-            ...(p.jersey != null ? { jersey: p.jersey } : {}),
-            ...(p.grade != null ? { grade: p.grade } : {}),
-            ...(p.position !== null ? { positions: [p.position] } : {}),
-            ...(p.height != null && HEIGHT.test(p.height) ? { height: p.height } : {}),
-            ...(p.captain === true ? { captain: true as const } : {}),
+            src: list.level === 'jv' ? 'school-jv-roster' : 'school-roster',
+            ...(list.url !== null ? { url: list.url } : {}),
+            name: row.name,
+            ...(row.jersey !== null ? { jersey: row.jersey } : {}),
+            ...(row.grade !== null ? { grade: row.grade } : {}),
+            ...(row.position !== null ? { positions: [row.position] } : {}),
+            ...(row.height !== null ? { height: row.height } : {}),
+            ...(row.captain ? { captain: true as const } : {}),
           },
         ],
       });
     }
+  };
+  for (const team of files.enrichment?.teams ?? []) {
+    const list = varsitySchoolList(team.slug, team.otherRosters);
+    if (list) fromSchoolList(list, 'rosters-enrichment');
   }
 
   for (const team of files.playerStats?.teams ?? []) {
@@ -405,39 +373,7 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
       skipped.push(`${sport} jv-rosters-school-sites ${team.slug} is for ${team.season}, the rosters for ${season}: left out`);
       continue;
     }
-    // A name rows of one list share under two different numbers (two players a first-names-only list calls Ethan,
-    // #15 and #22) is two people the name cannot tell apart: it identifies nobody, as player-index.json
-    // leaves such a name out. The same row written twice (Point Loma field hockey's Chloe Zakaria, no number on
-    // either) is one player, and stays.
-    const numbers = new Map<string, Set<string>>();
-    for (const p of team.players) {
-      const set = numbers.get(nameKey(p.name)) ?? new Set<string>();
-      if (p.jersey !== null) set.add(p.jersey);
-      numbers.set(nameKey(p.name), set);
-    }
-    for (const p of team.players) {
-      if ((numbers.get(nameKey(p.name))?.size ?? 0) > 1) {
-        skipped.push(`${sport} jv-rosters-school-sites ${team.slug}: "${p.name}" is on the list under two numbers: left out`);
-        continue;
-      }
-      sightings.push({
-        ...base(team.slug, 'jv'),
-        careerIds: [],
-        nameKeys: [nameKey(p.name)],
-        observations: [
-          {
-            src: 'school-jv-roster',
-            ...(team.pageUrl !== null ? { url: team.pageUrl } : {}),
-            name: p.name,
-            ...(p.grade !== null ? { grade: p.grade } : {}),
-            ...(p.jersey !== null ? { jersey: p.jersey } : {}),
-            ...(p.position !== null ? { positions: [p.position] } : {}),
-            ...(p.height !== null && HEIGHT.test(p.height) ? { height: p.height } : {}),
-            ...(p.captain ? { captain: true as const } : {}),
-          },
-        ],
-      });
-    }
+    fromSchoolList(jvSchoolList(team), 'jv-rosters-school-sites');
   }
 
   return { season, sightings: sightings.filter((s) => s.careerIds.length > 0 || s.nameKeys.some((k) => k !== '')), skipped };

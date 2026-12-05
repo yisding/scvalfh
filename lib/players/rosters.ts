@@ -93,7 +93,8 @@ export type { RosterListSource, Squad, SquadLevel, SquadList, TeamRostersFile } 
  *                captaincy it gives. This is the school's own list of the squad
  *                (lib/players/team-rosters-build.ts): the list of record while MaxPreps lists nobody, or where
  *                a person says so (`listOfRecord`); otherwise it fills what MaxPreps leaves blank and its
- *                disagreements are kept
+ *                disagreements are kept. The build reads it as a school list, the same shape and rules as a
+ *                school's JV list in jv-rosters-school-sites.json (lib/players/school-lists.ts)
  *   not-checked  nobody looked; the default for a team whose entry does not say
  * It sits beside lib/players/rosters-schema.ts' team record (whose schema ignores unknown keys) and is
  * validated here, at load.

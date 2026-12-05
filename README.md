@@ -566,7 +566,10 @@ team's MaxPreps roster is the worse one, a person says so in the overlay, per te
 ```
 
 (`varsity` and `jv` each `maxpreps` or `school`; a list that names nobody is not taken, and the build warns.) MaxPreps'
-rows then fill and disagree as the school's would have. `getEnrichedTeamRoster(slug)` is the varsity squad with
+rows then fill and disagree as the school's would have. A school's list is one thing to the build whichever file it
+was transcribed into (`lib/players/school-lists.ts`): a varsity list (`otherRosters` `listed` in the overlay) and a JV
+list (`jv-rosters-school-sites.json`) are read as the same rows under the same rule, that a name a list gives two
+players under two numbers names neither. `getEnrichedTeamRoster(slug)` is the varsity squad with
 per-field provenance (`'list'` for the list of record, else the page), conflicts, coaches, and which list it is
 (`record`, `lists`); `getJvSquad(slug)` the JV one; `sortedPlayers(team)` the display order. The raw captures are read
 only by the build, the scripts and the tests (`lib/players/roster-captures.ts`). Because the pages depend on this

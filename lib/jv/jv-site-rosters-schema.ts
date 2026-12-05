@@ -2,7 +2,9 @@
  * The contract of data/<sport>/jv-rosters-school-sites.json: the JV lists the schools' own athletics sites (or the
  * page a school links as its roster) publish for 2026-27, transcribed by hand with the date each was read and the
  * evidence for its season. `pnpm build-players` reads the file into the registry and the published rosters
- * (data/<sport>/team-rosters.json); the site reads those, never this file (lib/jv/jv-rosters.ts).
+ * (data/<sport>/team-rosters.json); the site reads those, never this file (lib/jv/jv-rosters.ts). The build reads
+ * each entry as a school list, the same shape and rules as a school's varsity list in rosters-enrichment.json
+ * (lib/players/school-lists.ts).
  */
 
 import { z } from 'zod';
