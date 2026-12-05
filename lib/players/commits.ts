@@ -14,7 +14,7 @@
  * rather than half-way through a render. There is no env override, for lib/players/clubs.ts' reason: nothing
  * else writes the file, and the tests that need a bad one build it in memory and pass it to `loadCommits`.
  *
- * The join, on team slug + MaxPreps athleteId, is against the MERGED rosters
+ * The join, on team slug + MaxPreps athleteId (a listed row's: listedPlayerKey), is against the MERGED rosters
  * (`getAllEnrichedRosters`), so the checks see the grade and level a reader sees. Every commitment
  * must:
  *   1. join to a row of that team (the person's varsity row: the overlay's `level` keeps JV rows out)

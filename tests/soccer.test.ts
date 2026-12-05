@@ -445,10 +445,18 @@ describe('the soccer recruiting pages (data/soccer/{clubs,rosters-enrichment}.js
       expect(c.athleteId).toBe(m.rosters.listedPlayerKey(c.fullName));
       expect(m.commits.getCommittedPlayer(c).grade).toBeNull();
       expect(m.commits.commitClassOf(c)).toBe(c.fullName === 'Mehr Khera' ? 2027 : 2028);
-      // A valid id on /commits: the listed name as a slug, never the key's colon and space.
-      expect(m.commitView.commitAnchor(c)).toMatch(/^saint-francis-listed-[a-z0-9-]+$/);
+      // Her row's line links her own /commits row.
       expect(m.commitView.playerCommitLine('saint-francis', c.athleteId)!.college.href).toBe(`/commits#${m.commitView.commitAnchor(c)}`);
     }
+    // A valid id on /commits, one per player: the listed name as a slug, never the key's colon and space.
+    expect(listed.map((c) => m.commitView.commitAnchor(c)).sort()).toEqual([
+      'saint-francis-listed-anneliese-braun',
+      'saint-francis-listed-kiyomi-yoshimura',
+      'saint-francis-listed-lynn-byun',
+      'saint-francis-listed-mehr-khera',
+      'saint-francis-listed-sophia-malloy',
+      'saint-francis-listed-tori-williams',
+    ]);
     // /recruiting lists the school from its listed rows, as its team page shows them, and the page links it.
     const school = m.recruitingView
       .buildRecruitingView()
