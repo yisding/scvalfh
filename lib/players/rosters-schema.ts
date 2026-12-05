@@ -412,6 +412,13 @@ const GRADE_TEXT = /^(9|1[0-2])$/;
  * profile, club-tie or commitment source states may then be either grade's, and the recruiting pages
  * group the player by the corrected class (lib/players/rosters.ts effectiveGrade). lib/players/rosters.ts
  * checks at load that `kept` is MaxPreps' own grade, not one the overlay filled.
+ *
+ * `preferred` (since 2026-12-05, any field): a person read both and says the cited page is the right one, so the
+ * roster shows `other` in place of the list's own value and prints the list's as the note (a number the coach
+ * changed and MaxPreps still shows the old one of, a position MaxPreps has wrong). `note` says why, in a sentence.
+ * It holds only while the list still shows `kept`: once a refresh changes the list's value the statement is an
+ * ordinary disagreement again, and `pnpm roster-drift` says so (lib/players/team-rosters-build.ts). A grade a
+ * season behind is `rosterBehind`, never `preferred`: it has its own wording and class-year rule.
  */
 export const RosterConflictSchema = z
   .object({
@@ -422,6 +429,15 @@ export const RosterConflictSchema = z
     source: httpUrl,
     note: z.string().min(1).nullable(),
     rosterBehind: z.literal(true).optional(),
+    preferred: z.literal(true).optional(),
+  })
+  .refine((c) => c.preferred === undefined || c.rosterBehind === undefined, {
+    message: 'a conflict is rosterBehind or preferred, not both',
+    path: ['preferred'],
+  })
+  .refine((c) => c.preferred === undefined || (c.kept !== null && c.note !== null), {
+    message: 'preferred needs the value it replaces (kept) and a note saying why the cited page is the right one',
+    path: ['preferred'],
   })
   .refine(
     (c) =>

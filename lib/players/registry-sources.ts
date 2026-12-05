@@ -98,7 +98,16 @@ export const EnrichmentInput = z.looseObject({
           positions: z.looseObject({ value: z.array(text).min(1), ...sourced }).nullable(),
           jersey: z.looseObject({ value: text, ...sourced }).nullable(),
           height: z.looseObject({ value: text, ...sourced }).nullable(),
-          conflicts: z.array(z.looseObject({ field: z.enum(['jersey', 'grade', 'position', 'height']), other: text, rosterBehind: z.literal(true).optional(), ...sourced })),
+          conflicts: z.array(
+            z.looseObject({
+              field: z.enum(['jersey', 'grade', 'position', 'height']),
+              kept: text.nullable().optional(),
+              other: text,
+              rosterBehind: z.literal(true).optional(),
+              preferred: z.literal(true).optional(),
+              ...sourced,
+            }),
+          ),
         }),
       ),
     }),
@@ -265,7 +274,21 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
               : HEIGHT.test(c.other) ? { height: c.other } : null;
             // A statement the registry cannot hold (a grade of "13", a position of ",") is left out.
             if (said && !(said.positions !== undefined && said.positions.length === 0)) {
-              observations.push({ ...cite(c), ...said, rejected: true, ...(c.rosterBehind && said.grade !== undefined ? { behind: true as const } : {}) });
+              // A statement a person marked as the right one stands only while MaxPreps still shows the value it was
+              // marked against (`kept`); once the row changes it is an ordinary disagreement again.
+              const listShows =
+                c.field === 'grade' ? (row.grade === null ? null : String(row.grade))
+                : c.field === 'jersey' ? row.jersey
+                : c.field === 'position' ? (row.positions.length > 0 ? row.positions.join(', ') : null)
+                : row.height;
+              const preferred = c.preferred === true && c.kept != null && c.kept === listShows;
+              observations.push({
+                ...cite(c),
+                ...said,
+                rejected: true,
+                ...(c.rosterBehind && said.grade !== undefined ? { behind: true as const } : {}),
+                ...(preferred ? { preferred: true as const } : {}),
+              });
             }
           }
         }

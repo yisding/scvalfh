@@ -83,8 +83,14 @@ export const LineConflictSchema = z
      * the list of record's own, a season behind.
      */
     listBehind: z.literal(true).optional(),
+    /**
+     * Any field: the line shows a value a person marked as the right one (`preferred`), and `other` is the list of
+     * record's own. A grade a season behind is `listBehind` instead.
+     */
+    listOverruled: z.literal(true).optional(),
   })
-  .strict();
+  .strict()
+  .refine((c) => c.listBehind === undefined || c.listOverruled === undefined, 'a conflict is listBehind or listOverruled, not both');
 export type LineConflict = z.infer<typeof LineConflictSchema>;
 
 const HEIGHT = /^\d'\d{1,2}"$/;

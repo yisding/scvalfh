@@ -236,6 +236,11 @@ export interface RowConflict {
    * marked as the right one from the page its provenance names.
    */
   listBehind: boolean;
+  /**
+   * Any field: `other` is the list of record's own value, and the row shows the one a person marked as right
+   * from the page its provenance names (the overlay's `preferred`).
+   */
+  listOverruled: boolean;
 }
 
 const GRADE_CLASSES = ['Fr.', 'So.', 'Jr.', 'Sr.'] as const;
@@ -404,6 +409,7 @@ function rowOf(slug: string, level: SquadLevel, record: RosterListSource, l: Ros
     kind: kindOf(c, where),
     source: c.url ?? null,
     listBehind: c.listBehind === true,
+    listOverruled: c.listOverruled === true,
   });
   return {
     key: l.key,

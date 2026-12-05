@@ -101,6 +101,12 @@ export const ObservationSchema = z
      * (lib/players/team-rosters-build.ts).
      */
     behind: z.literal(true).optional(),
+    /**
+     * With `rejected`: a person marked this statement as the right one where the roster's list is not (the overlay's
+     * `preferred`), and the list still shows the value it was marked against. The team's roster shows it in place of
+     * the list's own (lib/players/team-rosters-build.ts); it decides nothing in the registry.
+     */
+    preferred: z.literal(true).optional(),
   })
   .strict();
 

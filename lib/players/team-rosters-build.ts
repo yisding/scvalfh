@@ -134,7 +134,9 @@ export const RosterOverlayInput = z.looseObject({
           fullName: text,
           level: z.enum(['varsity', 'jv']).nullable(),
           name: z.unknown().optional(),
-          conflicts: z.array(z.looseObject({ rosterBehind: z.boolean().optional() })).optional(),
+          conflicts: z
+            .array(z.looseObject({ field: z.string().optional(), kept: z.string().nullable().optional(), other: z.string().optional(), rosterBehind: z.boolean().optional(), preferred: z.boolean().optional() }))
+            .optional(),
         }),
       ),
     }),
@@ -352,15 +354,28 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
     }
   }
 
-  // ---- a grade a person marked as the right one: the list of record still shows last season's
+  // ---- a value a person marked as the right one, shown in place of the list of record's own
   const conflicts: LineConflict[] = [];
+  /** The statements shown that way, each with the fields it decided: not disagreements with the line, below. */
+  const preferred = new Map<Observation, Set<LineField>>();
+  const prefer = (field: LineField, o: Observation, value: string, how: 'listBehind' | 'listOverruled') => {
+    const listValue = shown[field] as string;
+    take(field, value, { ...citeOf(o), preferred: true }, o.positions);
+    preferred.set(o, (preferred.get(o) ?? new Set()).add(field));
+    conflicts.push({ field, kept: value, other: listValue, src: recordSrc, ...(record.url ? { url: record.url } : {}), [how]: true });
+  };
+  // A grade: the list of record still shows last season's (the overlay's `rosterBehind`).
   const behind = observations.find((o) => o.src === 'enrichment' && o.behind === true && o.grade !== undefined);
   const listGrade = from.grade?.src === recordSrc ? Number(shown.grade) : null;
-  let preferred: Observation | null = null;
-  if (behind?.grade !== undefined && listGrade !== null && behind.grade === listGrade + 1) {
-    preferred = behind;
-    take('grade', String(behind.grade), { ...citeOf(behind), preferred: true });
-    conflicts.push({ field: 'grade', kept: String(behind.grade), other: String(listGrade), src: recordSrc, ...(record.url ? { url: record.url } : {}), listBehind: true });
+  if (behind?.grade !== undefined && listGrade !== null && behind.grade === listGrade + 1) prefer('grade', behind, String(behind.grade), 'listBehind');
+  // Any field: the page is right and the list is not (the overlay's `preferred`), while the list shows a value of its own.
+  for (const o of observations) {
+    if (o.src !== 'enrichment' || o.preferred !== true) continue;
+    for (const field of FIELDS) {
+      const value = said(o, field);
+      if (value === undefined || value === shown[field] || from[field]?.src !== recordSrc || from[field]?.preferred === true) continue;
+      prefer(field, o, value, 'listOverruled');
+    }
   }
 
   // ---- what says something else
@@ -374,14 +389,13 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
     conflicts.push(c);
   };
   for (const o of observations) {
-    if (o === preferred) continue;
     // The overlay's statements, a fill the list of record has since given another value for among them, and the other list's.
     const recorded = o.src === 'enrichment';
     const otherRow = otherSrc !== null && o.src === otherSrc;
     if (!recorded && !otherRow) continue;
     for (const field of FIELDS) {
       const value = said(o, field);
-      if (value === undefined) continue;
+      if (value === undefined || preferred.get(o)?.has(field)) continue;
       // Two sources' position words disagree only when they share nothing ("Midfield" and "M" are one position);
       // a disagreement a person recorded is kept as recorded.
       if (o.rejected !== true && field === 'positions' && !positionsDisagree(o.positions ?? [], positionsOf.value)) continue;
@@ -701,6 +715,20 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
       if (e.name != null && !(isPlaceholderRow(row) || isPlaceholderName(row.fullName.replace(/^null\s+/, '')))) part('name would overwrite a MaxPreps name');
       if (row.grade === null && (e.conflicts ?? []).some((c) => c.rosterBehind === true)) {
         part("rosterBehind says MaxPreps shows last season's grade, but MaxPreps shows no grade");
+      }
+      // A page preferred over a value MaxPreps no longer shows is an ordinary disagreement again: a person re-reads it.
+      // (Not when MaxPreps now shows the page's own value: that is settled, like any disagreement the list catches up on.)
+      for (const c of e.conflicts ?? []) {
+        if (c.preferred !== true) continue;
+        const listShows =
+          c.field === 'grade' ? (row.grade === null ? null : String(row.grade))
+          : c.field === 'jersey' ? row.jersey
+          : c.field === 'position' ? (row.positions.length > 0 ? row.positions.join(', ') : null)
+          : c.field === 'height' ? row.height
+          : undefined;
+        if (listShows !== undefined && listShows !== (c.kept ?? null) && listShows !== c.other) {
+          part(`preferred was recorded against MaxPreps' ${c.field} ${c.kept ?? 'none'}, and MaxPreps shows ${listShows ?? 'none'}`);
+        }
       }
     }
   }

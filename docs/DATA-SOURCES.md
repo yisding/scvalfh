@@ -303,8 +303,12 @@ and school-paper game stories naming 14 Fountain Valley and 3 Bonita Vista playe
 roster and not recorded; those ten entries are unchanged. A `listed` player may carry `profiles` (the same
 PlayerProfileSchema, at most one per platform and sport, never a MaxPreps page). With no grade to check a class
 year against, a page is linked only when it names the player and the school; the 2026-11-26 sweep linked 15 for
-13 of the 40 (rosters-enrichment.json, its last file note). A listed player's club tie is in `clubs.json`
-`listedAffiliations` (§1.1j2, "Listed players' ties"): Anna Schwab and Kate Shepherd, both VCRD. The
+13 of the 40 (rosters-enrichment.json, its last file note). A listed player's club tie is a membership like any
+other (§1.1j2, "Listed players' ties"): Anna Schwab and Kate Shepherd, both VCRD. Since 2026-12-05 a `listed` list is
+the team's roster while MaxPreps lists nobody (its *list of record*: README, "The rosters the pages read"), each
+player an ordinary roster row, and a listed player may carry the number, grade, height and captain's mark her list
+gives. A person may also name the school's list as a team's list of record while MaxPreps does list the team
+(`listOfRecord`, with its `basis`), where MaxPreps' roster is the worse one; none is set today. The
 coaches and sources found for such a team still show under its empty state. Where a coach left
 MaxPreps blank, the school's own public roster often is not. A one-off sweep on 2026-10-02 (16
 teams; official athletics sites, one roster PDF, two school papers, MaxPreps career and JV pages)
@@ -381,9 +385,13 @@ articles; MaxPreps career, 2025-26 and JV roster pages for Live Oak, Berkeley an
 Lick-Wilmerding's roster; SportsRecruits, NCSA and Hudl profiles). All held: no record was dropped
 for being wrong. The only thing removed was the 33 low-confidence prior-season positions described above.
 
-Rules of the overlay, enforced by `lib/players/rosters-schema.ts` and re-checked against the base file in
-`lib/players/rosters.ts` at load: it joins on `slug + athleteId` (MaxPreps rows only — a school-only name is
-counted, never added); it fills a field **only where MaxPreps is null**; where a source disagrees
+Rules of the overlay, enforced by `lib/players/rosters-schema.ts` and applied when `pnpm build-players` builds the
+rosters the pages read (`lib/players/team-rosters-build.ts`, since 2026-12-05; what the overlay says that the lists
+no longer support is published as roster drift, never thrown): it joins on `slug + athleteId` (MaxPreps rows only — a
+school-only name is counted, never added, unless the school's list is the team's list of record); it fills a field
+**only where the list is null**, unless a person marked the conflict `preferred` (any field, with a note; the page's
+value is then shown and the list's printed as the disagreement, while MaxPreps still shows the value it was marked
+against); where a source disagrees
 with MaxPreps (SCVAL: 9 numbers, 1 position, 1 grade; BVAL, PCAL and MCAL: 2 grades) MaxPreps stays and the disagreement is stored under
 `conflicts`, which also hold, with `kept: null`, the sources of a grade left blank because they
 disagree with each other (17 entries for 8 BVAL, PCAL and MCAL players), and, since 2026-11-21, a grade conflict
@@ -1163,19 +1171,19 @@ new season). It is never pruned automatically.
 
 *Ties by person (since 2026-11-26).* The file holds every tie as a `membership`: the person's registry id
 (`playerId`, `data/players.json`) and her official name, then the club and the rest of what an affiliation was. It
-names no roster row. `data/field-hockey/player-index.json` (written by `pnpm build-players`) says which person each
-of this season's rows is, and `lib/players/clubs.ts` serves each membership as the tie of her row: an `affiliation`
-on her varsity row, else a `listedAffiliation` on her row of a school's own varsity list, else a `jvAffiliation` on
-her JV row, named as the row is. A person on no field hockey row this season keeps her ties, shown nowhere (not
+names no roster row. `data/field-hockey/team-rosters.json` (written by `pnpm build-players`) names every row of
+this season's squads by its person, and `lib/players/clubs.ts` serves each membership as the tie of her row: an
+`affiliation` on her row of her team's varsity squad (whichever list that squad is read from), else a
+`jvAffiliation` on her row of its JV squad, named as the row is. A person on no field hockey row this season keeps her ties, shown nowhere (not
 drift); a season rollover re-keys nothing. Before, the three lists named a row (team slug and MaxPreps' per-season
 athleteId, or the listed name), and a new season's rows lost them. The pages are as they were: current and earlier
 clubs are both shown.
 
 *Listed players' ties.* Players on a team's `listed` roster (`rosters-enrichment.json` otherRosters: a team MaxPreps
 lists nobody for, whose own site lists its varsity) are registry people since 2026-11-26 (a `school-roster`
-sighting per name), so their ties are memberships like any other. `lib/players/clubs.ts` keys each as her listed
-row is (`listedPlayerKey`, "listed:Anna Schwab", never written to a file) while the team page shows the list, and
-serves it with `affiliations`: the club pages and counts list her, and her listed row shows the club line. Once
+sighting per name), so their ties are memberships like any other. Since 2026-12-05 her row of the school's list is
+an ordinary varsity row, keyed by her person, and `lib/players/clubs.ts` serves her tie with `affiliations` as it
+does anyone's: the club pages and counts list her, and her row shows the club line. Once
 MaxPreps lists the team, her MaxPreps row is her (joined by name) and the tie moves with her. Two: Marina's Anna
 Schwab and Newport Harbor's Kate Shepherd, both VCRD, each from her own SportsRecruits page, re-opened by an
 independent refuter (2026-11-26).
@@ -2217,11 +2225,13 @@ one, and the 2026-11-14 build's HTML and RSC payloads contain none.)
 - **Filed by person (since 2026-11-26).** A person's recruiting pages (`data/player-accounts.json`), club ties
   (each sport's `clubs.json` `memberships`) and college commitment (`data/commitments.json`) are filed under her
   registry id, not under a roster row, so nothing needs re-keying at a rollover or when she changes school, squad
-  or sport. `pnpm build-players` writes `data/<sport>/player-index.json` with the registry: which person each of
-  this season's rows is (a MaxPreps row by `athleteId`, a school's own varsity or JV list by name; a stint no
-  source lists any more is no row; only the people something is filed under, to keep each build's bundle small),
-  and what the pages show of those people's pages. The loaders find people
-  through it, and it is held to be what a build writes (`tests/players-registry.test.ts`). The build also keeps
+  or sport. `pnpm build-players` writes two files per sport with the registry. `data/<sport>/team-rosters.json`
+  (since 2026-12-05) is the rosters the pages read: each team's varsity and JV squad, read from a list of record
+  (MaxPreps where it lists anyone, else the school's list; for JV the fuller list; or the one a person names in the
+  overlay's `listOfRecord`), every row named by its person, with the other sources' fills and disagreements
+  (README, "The rosters the pages read"). `data/<sport>/player-index.json` is what the pages show of those people's
+  recruiting pages, and the people something is filed under whom no roster lists any more. The loaders find people
+  through them, and both are held to be what a build writes (`tests/players-registry.test.ts`). The build also keeps
   the person-filed files keyed: an id it retires (two records found to be one person) is rewritten to the one
   that stayed, and every `name` to the official one. A page's class year is a statement about its person, added
   to her latest stint (in the page's sport where she has one there), so it still counts in `classOf`.

@@ -249,6 +249,11 @@ export interface RosterConflictLine {
    * the list still shows, and `listWords` names that list ("MaxPreps’ roster").
    */
   listBehind: boolean;
+  /**
+   * true for any value a person marked as right where the list of record is not: the row shows the value read
+   * from `source`, `other` is what the list shows, and `listWords` names that list.
+   */
+  listOverruled: boolean;
   listWords: string | null;
 }
 
@@ -344,8 +349,24 @@ export function conflictLine(
     shown: c.kept === null ? null : conflictValue(c.field, c.kept),
     sourceUrl: c.source,
     listBehind: false,
+    listOverruled: false,
     listWords: null,
   };
+  const listWords = record === 'school' ? 'the school’s list' : 'MaxPreps’ roster';
+  if (c.listOverruled) {
+    // The row shows the value a person marked as right from another page; the conflict holds the list's own.
+    const from = elsewhereSource(p.provenance[c.field === 'position' ? 'positions' : c.field]);
+    return {
+      ...base,
+      other: conflictValue(c.field, c.other),
+      now: null,
+      derived: false,
+      sourceLabel: from ? conflictSourceLabel(from) : KIND_WORDS[c.kind],
+      sourceUrl: from ? from.source : null,
+      listOverruled: true,
+      listWords,
+    };
+  }
   if (c.listBehind) {
     // The row shows the grade a person recorded from another page; the conflict holds the list's own, a season behind.
     const from = elsewhereSource(p.provenance.grade);
@@ -358,7 +379,7 @@ export function conflictLine(
       sourceLabel: from ? conflictSourceLabel(from) : KIND_WORDS[c.kind],
       sourceUrl: from ? from.source : null,
       listBehind: true,
-      listWords: record === 'school' ? 'the school’s list' : 'MaxPreps’ roster',
+      listWords,
     };
   }
   if (page) {

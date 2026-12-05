@@ -46,7 +46,7 @@ interface Files {
 }
 
 /** One team ("alpha", field hockey, 26-27) built from the files given, and what the build warned of. */
-function build(files: Files): { varsity: Squad; jv: Squad; warnings: string[] } {
+function build(files: Files): { varsity: Squad; jv: Squad; warnings: string[]; unplaced: string[] } {
   const capture = (players: Row[], level: string) => ({
     season: '26-27', fetchedAt: '2026-12-05T15:00:00.000Z',
     teams: [{ slug: 'alpha', status: players.length ? ('ok' as const) : ('empty' as const), rosterUrl: `https://www.maxpreps.com/alpha/${level}/roster/`, fetchedAt: '2026-12-05T15:00:00.000Z', players }],
@@ -70,7 +70,7 @@ function build(files: Files): { varsity: Squad; jv: Squad; warnings: string[] } 
   const warnings: string[] = [];
   const file = buildTeamRosters({ sport: 'field-hockey', builtBy: 'test', registry, rosters, jvRosters, overlay, schoolJvLists }, { onWarning: (w) => warnings.push(w) });
   expect(TeamRostersFileSchema.parse(JSON.parse(formatTeamRosters(file)))).toEqual(file);
-  return { ...file.teams[0], warnings };
+  return { ...file.teams[0], warnings, unplaced: file.unplaced.map((u) => `${u.name}: ${u.what}`) };
 }
 
 const shown = (l: RosterLine) => `${l.name} #${l.jersey ?? '-'} ${l.grade ?? '-'} ${l.positions.join('/') || '-'}`;
@@ -245,6 +245,38 @@ describe('what a line shows', () => {
     const plain = build({ varsity: [elsewhere], records: [{ ...behind(), athleteId: elsewhere.athleteId }] }).varsity.players[0];
     expect(plain.grade).toBe(9);
     expect(plain.conflicts).toEqual([{ field: 'grade', kept: '9', other: '12', src: 'enrichment', kind: 'news', url: NEWS }]);
+  });
+
+  it("a value a person marked as right is shown in place of the list's, which becomes the disagreement, while the list shows what it was marked against", () => {
+    const r = row('Ana Lima', { jersey: '4', positions: ['F'], grade: 11 });
+    const prefer = (over: Record<string, unknown> = {}) =>
+      record(r, { conflicts: [cite({ field: 'jersey', kept: '4', other: '14', note: 'The team\'s own page shows her new number.', preferred: true, ...over })] });
+    const built = build({ varsity: [r], records: [prefer()] });
+    const line = built.varsity.players[0];
+    expect(shown(line)).toBe('Ana Lima #14 11 F');
+    expect(line.from.jersey).toEqual({ src: 'enrichment', kind: 'news', url: NEWS, preferred: true });
+    // The other fields are still the list's.
+    expect(line.from).toMatchObject({ grade: { src: 'maxpreps-roster' }, positions: { src: 'maxpreps-roster' } });
+    expect(line.conflicts).toEqual([{ field: 'jersey', kept: '14', other: '4', src: 'maxpreps-roster', url: 'https://www.maxpreps.com/alpha/varsity/roster/', listOverruled: true }]);
+    expect(built.unplaced).toEqual([]);
+
+    // A position, in the list's own codes.
+    const position = build({ varsity: [r], records: [record(r, { conflicts: [cite({ field: 'position', kept: 'F', other: 'M, D', note: 'why', preferred: true })] })] }).varsity.players[0];
+    expect([position.positions, position.conflicts]).toEqual([['M', 'D'], [{ field: 'positions', kept: 'M, D', other: 'F', src: 'maxpreps-roster', url: 'https://www.maxpreps.com/alpha/varsity/roster/', listOverruled: true }]]);
+
+    // The list caught up: settled, nothing to say.
+    const caughtUp = row('Ana Lima', { jersey: '14' });
+    const settled = build({ varsity: [caughtUp], records: [{ ...prefer(), athleteId: caughtUp.athleteId }] });
+    expect(settled.varsity.players[0]).toMatchObject({ jersey: '14', from: { jersey: { src: 'maxpreps-roster' } }, conflicts: [] });
+    expect(settled.unplaced).toEqual([]);
+
+    // The list moved to a third value: the mark was against "4", so the list's number stands, the page's is an ordinary
+    // disagreement, and the build says a person should read it again.
+    const moved = row('Ana Lima', { jersey: '5' });
+    const stale = build({ varsity: [moved], records: [{ ...prefer(), athleteId: moved.athleteId }] });
+    expect(stale.varsity.players[0].jersey).toBe('5');
+    expect(stale.varsity.players[0].conflicts).toEqual([{ field: 'jersey', kept: '5', other: '14', src: 'enrichment', kind: 'news', url: NEWS }]);
+    expect(stale.unplaced).toEqual(["Ana Lima: preferred was recorded against MaxPreps' jersey 4, and MaxPreps shows 5"]);
   });
 
   it('two lists that word one position two ways do not disagree', () => {

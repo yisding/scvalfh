@@ -1376,3 +1376,67 @@ describe('a rosterBehind grade conflict (MaxPreps\' roster still shows last seas
     expect(loadError(filled)).toMatch(/rosterBehind says MaxPreps shows last season's grade, but MaxPreps shows no grade/);
   });
 });
+
+describe('a preferred conflict (a person says the cited page is right and the roster\'s list is not)', () => {
+  const prefer = (over: Record<string, unknown> = {}) => ({
+    field: 'jersey',
+    kept: '4',
+    other: '14',
+    kind: 'school-site',
+    source: 'https://example-school.org/athletics/field-hockey/roster',
+    note: 'The school\'s roster, updated after the coach reissued numbers; MaxPreps still shows the old one.',
+    preferred: true,
+    ...over,
+  });
+  const ok = (c: unknown) => RosterConflictSchema.safeParse(c).success;
+
+  it('is allowed on any field, with the value it replaces and a note saying why', () => {
+    expect(ok(prefer())).toBe(true);
+    expect(ok(prefer({ field: 'position', kept: 'F', other: 'M' }))).toBe(true);
+    expect(ok(prefer({ field: 'height', kept: '5\'4"', other: '5\'6"' }))).toBe(true);
+    expect(ok(prefer({ field: 'grade', kept: '10', other: '12', kind: 'news' }))).toBe(true);
+    expect(ok(prefer({ note: null }))).toBe(false);
+    expect(ok(prefer({ kept: null }))).toBe(false);
+    expect(ok(prefer({ preferred: false }))).toBe(false);
+    // A grade a season behind is rosterBehind, with its own wording and class-year rule: never both.
+    expect(ok(prefer({ field: 'grade', kept: '11', other: '12', kind: 'news', rosterBehind: true }))).toBe(false);
+    // A recruiting profile is still cited only for a grade.
+    expect(ok(prefer({ kind: 'recruiting-profile' }))).toBe(false);
+  });
+
+  it('is used nowhere in the committed file yet: every roster shows its list\'s own values unless a person says otherwise', () => {
+    expect(raw.teams.flatMap((t) => t.players.flatMap((p) => p.conflicts.filter((c) => c.preferred)))).toEqual([]);
+  });
+
+  it('shows the page\'s value on the row while MaxPreps shows the value it was marked against, and says so once MaxPreps moves', () => {
+    // A row with a number and no record of its own, on a team whose roster is MaxPreps'.
+    const rec = new Set(raw.teams.flatMap((t) => t.players.map((p) => `${t.slug} ${p.athleteId}`)));
+    let found: { slug: string; athleteId: string; fullName: string; jersey: string } | undefined;
+    for (const t of base.teams) {
+      const p = t.players.find((x) => x.jersey !== null && x.athleteId !== null && !rec.has(`${t.slug} ${x.athleteId}`) && PERSON_OF_ROW.has(`${t.slug} ${x.athleteId}`));
+      if (p) {
+        found = { slug: t.slug, athleteId: p.athleteId!, fullName: p.fullName, jersey: p.jersey! };
+        break;
+      }
+    }
+    expect(found).toBeDefined();
+    const { slug, athleteId, fullName, jersey } = found!;
+    const other = jersey === '98' ? '99' : '98';
+    const withConflict = (kept: string) => {
+      const f = structuredClone(overlayFile);
+      recordFor(f, slug, athleteId, fullName).conflicts.push(RosterConflictSchema.parse(prefer({ kept, other })));
+      return f;
+    };
+    const line = publish(withConflict(jersey)).teams.find((t) => t.slug === slug)!.varsity.players.find((l) => l.maxpreps?.athleteIds.includes(athleteId))!;
+    expect(line.jersey).toBe(other);
+    expect(line.from.jersey).toMatchObject({ src: 'enrichment', kind: 'school-site', preferred: true });
+    expect(line.conflicts).toContainEqual(expect.objectContaining({ field: 'jersey', kept: other, other: jersey, src: 'maxpreps-roster', listOverruled: true }));
+    expect(loadError(withConflict(jersey))).toBe('');
+    // Marked against a number MaxPreps does not show (it changed since): MaxPreps' number stands, and drift says so.
+    const stale = withConflict(jersey === '97' ? '96' : '97');
+    const staleLine = publish(stale).teams.find((t) => t.slug === slug)!.varsity.players.find((l) => l.maxpreps?.athleteIds.includes(athleteId))!;
+    expect(staleLine.jersey).toBe(jersey);
+    expect(staleLine.conflicts).toContainEqual(expect.objectContaining({ field: 'jersey', kept: jersey, other, src: 'enrichment' }));
+    expect(loadError(stale)).toContain(`preferred was recorded against MaxPreps' jersey ${jersey === '97' ? '96' : '97'}, and MaxPreps shows ${jersey}`);
+  });
+});
