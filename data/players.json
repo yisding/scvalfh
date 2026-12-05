@@ -39,7 +39,7 @@
     "multiSeason": 1273,
     "multiSport": 99,
     "nameOnly": 691,
-    "observations": 18685,
+    "observations": 18721,
     "players": 9095,
     "review": 92,
     "stintConflicts": 147,
@@ -1095,6 +1095,11 @@
               "jersey": "00",
               "name": "Marilyn Talamantes",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Marilyn Talamantes",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -3377,6 +3382,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -10631,6 +10637,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -12944,6 +12951,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 10,
               "kind": "hudl",
               "rejected": true,
@@ -13855,6 +13863,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -17109,6 +17118,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 10,
               "kind": "hudl",
               "rejected": true,
@@ -19658,6 +19668,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -29056,6 +29067,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -29921,6 +29933,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -32751,6 +32764,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -34197,6 +34211,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -36516,6 +36531,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -46841,6 +46857,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -53322,6 +53339,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "recruiting-profile",
               "rejected": true,
@@ -58446,6 +58464,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -59588,6 +59607,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -66256,6 +66276,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -66356,6 +66377,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -68804,6 +68826,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -69793,6 +69816,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -71336,6 +71360,11 @@
               "jersey": "8",
               "name": "Brooke Lesniak",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Brooke Lesniak",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -74174,6 +74203,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -75540,6 +75570,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -88663,6 +88694,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -89976,6 +90008,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -90763,6 +90796,11 @@
               "athleteId": "04e845a7-48a2-4785-bab7-06abe8c5b13f",
               "name": "Alina Martin",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Alina Martin",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -93038,6 +93076,11 @@
               "athleteId": "2ecfe54a-4ffc-4c93-bd47-e285ef8203aa",
               "name": "Kailyn Scott-Schubert",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Kailyn Scott-Schubert",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -95329,6 +95372,11 @@
               "athleteId": "0bd6d9c7-59de-4729-bc85-f19f904852b9",
               "name": "Jonier Gebraeel",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Jonier Gebraeel",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -96705,6 +96753,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -99664,6 +99713,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -101317,6 +101367,11 @@
               "jersey": "18",
               "name": "Graysen Flores",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Graysen Flores",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -102953,6 +103008,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -114615,6 +114671,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -117750,6 +117807,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -118614,6 +118672,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -125029,6 +125088,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -126190,6 +126250,11 @@
               "jersey": "15",
               "name": "Lauren Lima",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Lauren Lima",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -127783,6 +127848,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -132593,6 +132659,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "name": "Anna Schwab",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
+            },
+            {
               "classOf": 2028,
               "kind": "sportsrecruits",
               "src": "profile",
@@ -134253,6 +134324,11 @@
               "athleteId": "9fc08251-58ee-4a87-a2d8-fdadff843321",
               "name": "Claira Ko",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Claira Ko",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -137304,6 +137380,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -141375,6 +141452,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 10,
               "kind": "hudl",
               "rejected": true,
@@ -145862,6 +145940,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -147428,6 +147507,11 @@
               "jersey": "5",
               "name": "Vivian Chomentowski",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Vivian Chomentowski",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             },
             {
               "jersey": "5",
@@ -151449,6 +151533,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -158029,6 +158114,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -159642,6 +159728,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -161663,6 +161750,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -164690,6 +164778,11 @@
               "athleteId": "96fcfe6e-eb0d-4731-9734-2a2a39874d15",
               "name": "Madian Fernandez",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Madian Fernandez",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -165014,6 +165107,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -168200,6 +168294,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 10,
               "kind": "hudl",
               "rejected": true,
@@ -168980,6 +169075,11 @@
               "athleteId": "c342a0cc-38ad-4c32-9698-ff684884a5d9",
               "name": "Ellene Elgindi",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Ellene Elgindi",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -169229,6 +169329,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -171440,6 +171541,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -173536,6 +173638,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -181166,6 +181269,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -183370,6 +183474,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -193411,6 +193516,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -193707,6 +193813,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -195067,6 +195174,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -195863,6 +195971,11 @@
               "jersey": "11",
               "name": "Taylor Ericson",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Taylor Ericson",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -196619,6 +196732,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -201150,6 +201264,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -202691,6 +202806,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -205227,6 +205343,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -208209,6 +208326,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -213188,6 +213306,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -214018,6 +214137,11 @@
               "athleteId": "7d21f733-a310-45da-a5e0-6574daeaf7ec",
               "name": "Hannah Ly",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Hannah Ly",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -215205,6 +215329,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -216913,6 +217038,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -220906,6 +221032,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -223765,6 +223892,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -224243,6 +224371,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -227237,6 +227366,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -232715,6 +232845,11 @@
               "jersey": "4",
               "name": "Jalina Watkins",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Jalina Watkins",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -235191,6 +235326,11 @@
               "jersey": "1",
               "name": "Eva Pogrowski",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Eva Pogrowski",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -238852,6 +238992,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -241713,6 +241854,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "recruiting-profile",
               "rejected": true,
@@ -242467,6 +242609,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -244745,6 +244888,11 @@
               "athleteId": "60bd7234-fc74-4b0a-b9de-42bf9c1c90c9",
               "name": "Kaila Martin",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Kaila Martin",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -246395,6 +246543,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -246783,6 +246932,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -247362,6 +247512,11 @@
               "athleteId": "158cb39f-f5b0-412c-89f1-788cb483fb51",
               "name": "Nina Endl",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Nina Endl",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -247719,6 +247874,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -248135,6 +248291,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -255230,6 +255387,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -255979,6 +256137,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 10,
               "kind": "hudl",
               "rejected": true,
@@ -257329,6 +257488,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -258055,6 +258215,11 @@
               "jersey": "3",
               "name": "Carmella Iles",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Carmella Iles",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             },
             {
               "jersey": "3",
@@ -260155,6 +260320,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -260887,6 +261053,11 @@
               "athleteId": "0a5e34c8-5b3e-4ae5-b6f9-4ab1038946d7",
               "name": "Ravyn Arazi",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Ravyn Arazi",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -266485,6 +266656,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -266781,6 +266953,11 @@
               "athleteId": "159a0777-0352-4525-8ddd-e2cdaa6905f1",
               "name": "Tanith Quesada",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Tanith Quesada",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -278389,6 +278566,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -283112,6 +283290,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -283519,6 +283698,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -287708,6 +287888,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -292574,6 +292755,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -296289,6 +296471,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -296553,6 +296736,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -299316,6 +299500,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -300517,6 +300702,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -300821,6 +301007,11 @@
               "jersey": "2",
               "name": "Sawyer McCormick",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Sawyer McCormick",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             },
             {
               "jersey": "2",
@@ -305167,6 +305358,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -317085,6 +317277,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 10,
               "kind": "hudl",
               "rejected": true,
@@ -319707,6 +319900,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -325491,6 +325685,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -327373,6 +327568,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -331946,7 +332142,6 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": null,
           "height": null,
           "jersey": null,
@@ -333336,6 +333531,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -335018,6 +335214,11 @@
               "jersey": "6",
               "name": "Lyla Bradley",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Lyla Bradley",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -337239,6 +337440,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -341211,6 +341413,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 10,
               "kind": "hudl",
               "rejected": true,
@@ -343610,6 +343813,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -345377,6 +345581,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -348243,6 +348448,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -350053,6 +350259,11 @@
               "athleteId": "ade66beb-16b1-49c5-9c8e-191b5bf74c60",
               "name": "Leyna Bui Le",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Leyna Bui Le",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -350638,6 +350849,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -353451,6 +353663,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -357804,6 +358017,11 @@
               "jersey": "16",
               "name": "Leanna Hinn",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Leanna Hinn",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -361374,6 +361592,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -368454,6 +368673,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -369118,6 +369338,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -370727,6 +370948,11 @@
               "jersey": "17",
               "name": "Lucy Dunton",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Lucy Dunton",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -379102,6 +379328,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -389809,6 +390036,11 @@
               "jersey": "13",
               "name": "Madeline Pipal",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Madeline Pipal",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -390177,6 +390409,11 @@
               "athleteId": "709d5596-6634-48b0-b3cc-d1bbe73ae146",
               "name": "Lily McEwen",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Lily McEwen",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -391907,6 +392144,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -394493,6 +394731,11 @@
               "athleteId": "67f70e6b-462f-44e8-971c-b7164349a0fe",
               "name": "Aurelia Sawyer",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Aurelia Sawyer",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -397609,7 +397852,6 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": null,
           "height": null,
           "jersey": null,
@@ -398583,6 +398825,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -403380,6 +403623,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -403593,6 +403837,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -405253,7 +405498,12 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "variant",
+          "name": "Lillian Le"
+        }
+      ],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -405265,8 +405515,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Lillian Le",
+      "name": "Lillian LE",
       "names": [
+        "Lillian LE",
         "Lillian Le"
       ],
       "stints": [
@@ -405283,6 +405534,11 @@
               "athleteId": "7b649e7e-4078-44f5-bc3a-76e02064573e",
               "name": "Lillian Le",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Lillian LE",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -408139,6 +408395,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -410983,6 +411240,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -411250,6 +411508,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -413700,6 +413959,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 10,
               "kind": "hudl",
               "rejected": true,
@@ -414565,6 +414825,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -416267,6 +416528,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 10,
               "kind": "hudl",
               "rejected": true,
@@ -421195,6 +421457,11 @@
               "athleteId": "d6aadb15-cad0-4a05-96c2-78fc14e6a3d3",
               "name": "Bailey Uriarte",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Bailey Uriarte",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -426623,6 +426890,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "recruiting-profile",
               "rejected": true,
@@ -427144,6 +427412,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -433418,6 +433687,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -435907,6 +436177,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -442263,6 +442534,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 10,
               "kind": "hudl",
               "rejected": true,
@@ -448467,6 +448739,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -451717,6 +451990,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -451951,6 +452225,11 @@
               "athleteId": "61106c40-463a-48ea-a38e-8f311c9a46e1",
               "name": "Grace Fernandez",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Grace Fernandez",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -452384,6 +452663,11 @@
               "athleteId": "77cbedf3-2262-4422-9237-ddf8cfc0c214",
               "name": "Reagan McEwen",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Reagan McEwen",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -454771,6 +455055,11 @@
               "jersey": "10",
               "name": "Naomi Eyre",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Naomi Eyre",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -454947,6 +455236,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -462524,6 +462814,11 @@
               "athleteId": "21da57a2-daee-4572-a859-8c722626abaa",
               "name": "Sharaya Dunsford",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Sharaya Dunsford",
+              "src": "school-roster",
+              "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
             }
           ],
           "positions": [],
@@ -464521,6 +464816,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -471960,6 +472256,11 @@
               "jersey": "12",
               "name": "Campbell Flores",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Campbell Flores",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -474013,6 +474314,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -478464,6 +478766,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -483314,6 +483617,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -485020,6 +485324,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -486078,6 +486383,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 12,
               "kind": "hudl",
               "rejected": true,
@@ -489452,6 +489758,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -490542,6 +490849,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "behind": true,
               "grade": 11,
               "kind": "hudl",
               "rejected": true,
@@ -494094,7 +494402,6 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": null,
           "height": null,
           "jersey": null,

@@ -28,7 +28,7 @@ import {
   type ClubsView,
   type Membership,
 } from '../lib/players/clubs-schema';
-import { rowsOfPerson } from '../lib/players/player-index';
+import { goneFrom } from '../lib/players/player-index';
 import {
   SEARCHED_REGIONS,
   clubDisplayName,
@@ -44,16 +44,17 @@ import {
   getTeamClubAffiliations,
   getVarsityClubAffiliations,
   loadClubs,
+  type ClubJoinRows,
 } from '../lib/players/clubs';
 import { LEAGUES } from '../lib/leagues';
-import { classOf, classYearAgrees, getAllEnrichedRosters, getEnrichedTeamRoster, getRosters, listedPlayerKey } from '../lib/players/rosters';
+import { classOf, classYearAgrees, getAllEnrichedRosters, getAllJvSquads, getEnrichedTeamRoster, getRosters, type MergedPlayer } from '../lib/players/rosters';
 import { isHttpsUrl, isResearched } from '../lib/schema-primitives';
 import { getTeamBySlug } from '../lib/teams';
 import { loadProblems, REPO } from './helpers';
 
 /** The file as committed: clubs, and each tie under its person (`memberships`). */
 const disk = JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'clubs.json'), 'utf8')) as ClubsFile;
-/** The file as the pages read it: each membership found on this season's rows, as a varsity, JV or listed tie. */
+/** The file as the pages read it: each membership found on its person's row this season, as a varsity or JV tie. */
 const raw = getClubsFile();
 /** The twelve club records the 2026-10-06 Southern California sweep added. */
 const SOCAL_CLUBS: ReadonlySet<string> = new Set([
@@ -61,12 +62,18 @@ const SOCAL_CLUBS: ReadonlySet<string> = new Set([
   'wc-riptide', 'la-tigers', 'sc-royals', 'hb-surfers', 'socal-strikers', 'oc-field-hockey-club',
 ]);
 const teams = getAllEnrichedRosters();
+const jvTeams = getAllJvSquads();
 const season = getRosters().season;
 
-/** The merged roster row an affiliation names, looked up here rather than through lib/players/clubs.ts. */
-function rowOf(a: { teamSlug: string; athleteId: string }) {
-  return teams.find((t) => t.slug === a.teamSlug)?.players.find((p) => p.athleteId === a.athleteId);
+/** The roster row a tie names (its person's varsity row, else her JV row), looked up here rather than through lib/players/clubs.ts. */
+function rowOf(a: { teamSlug: string; playerId: string }): MergedPlayer | undefined {
+  const on = (rows: ReadonlyArray<{ slug: string; players: readonly MergedPlayer[] }>) =>
+    rows.find((t) => t.slug === a.teamSlug)?.players.find((p) => p.playerId === a.playerId);
+  return on(teams) ?? on(jvTeams);
 }
+
+/** A tie on a row only her school's list carries: MaxPreps does not list her, so the row has no MaxPreps athlete. */
+const onSchoolListOnly = (a: { teamSlug: string; playerId: string }) => rowOf(a)!.athleteIds.length === 0;
 
 /** The index of the affiliation for `name` (at `club`, when a player has several). */
 function at(name: string, club?: string): number {
@@ -88,12 +95,11 @@ function refusals(f: unknown): string[] {
   return parsed.success ? [] : parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`);
 }
 
-/** loadClubs' message for `f` (schema, then the join), or '' when it loads. */
 /**
  * What loading `f` found wrong: the error loadClubs threw, else the roster drift it reported for a tie the rosters no
  * longer support (left out, not thrown: tests/helpers.ts loadProblems), else ''.
  */
-function loadError(f: unknown, ...rest: [typeof teams?, string?]): string {
+function loadError(f: unknown, ...rest: [ClubJoinRows?, string?]): string {
   return loadProblems(() => loadClubs(f, ...rest));
 }
 
@@ -135,13 +141,15 @@ describe('data/field-hockey/clubs.json', () => {
   });
 
   it('serves every membership on its person\'s row this season, and keeps one whose person is on none', () => {
-    const served = new Set([...raw.affiliations, ...raw.jvAffiliations, ...raw.listedAffiliations].map((a) => `${a.playerId} ${a.club}`));
+    const served = new Set([...raw.affiliations, ...raw.jvAffiliations].map((a) => `${a.playerId} ${a.club}`));
+    const shown = new Set([...teams, ...jvTeams].flatMap((t) => t.players.map((p) => p.playerId)));
     for (const m of disk.memberships) {
       if (served.has(`${m.playerId} ${m.club}`)) continue;
-      // Shown nowhere: she is on no field hockey row this season (gone from her roster, or graduated).
-      expect(rowsOfPerson(m.playerId), `${m.name} (${m.club})`).toEqual([]);
+      // Shown nowhere: she is on no row the site shows this season (gone from her roster, graduated, or on a list
+      // that is not her team's list of record).
+      expect(shown.has(m.playerId), `${m.name} (${m.club})`).toBe(false);
     }
-    expect(served.size).toBe(raw.affiliations.length + raw.jvAffiliations.length + raw.listedAffiliations.length);
+    expect(served.size).toBe(raw.affiliations.length + raw.jvAffiliations.length);
   });
 
   it('is for the rosters\' season', () => {
@@ -161,7 +169,8 @@ describe('data/field-hockey/clubs.json', () => {
       const row = rowOf(a);
       expect(row, `${a.teamSlug} / ${a.fullName}`).toBeDefined();
       expect(row!.fullName).toBe(a.fullName);
-      expect(row!.level, `${a.teamSlug} / ${a.fullName}`).not.toBe('jv');
+      expect(row!.level, `${a.teamSlug} / ${a.fullName}`).toBe('varsity');
+      expect(teams.find((t) => t.slug === a.teamSlug)!.players, `${a.teamSlug} / ${a.fullName}`).toContain(row);
       expect(getAffiliatedPlayer(a)).toEqual(row);
     }
   });
@@ -236,18 +245,18 @@ describe('data/field-hockey/clubs.json', () => {
       teams
         .find((t) => t.slug === slug)!
         .players.filter((p) => slug === 'marin-academy' || ['Kaylee True', 'Lexi True', 'Savannah Murdoch'].includes(p.fullName))
-        .map((p) => p.athleteId),
+        .map((p) => p.playerId),
     ),
   );
 
   it('ties one of the 21 rows swept on 2026-10-07: Kaylee True to Fly FHC, from her own NCSA profile', () => {
     expect(OCT_7_ROWS.size).toBe(21);
-    const found = raw.affiliations.filter((a) => OCT_7_ROWS.has(a.athleteId));
+    const found = raw.affiliations.filter((a) => OCT_7_ROWS.has(a.playerId));
     expect(found.map((a) => [a.teamSlug, a.fullName, a.club, a.clubTeam, a.status, a.asOf, a.confidence])).toEqual([
       ['westmont', 'Kaylee True', 'fly-fhc', 'U16', 'unknown', '2025', 'high'],
     ]);
     expect(found[0].sources.map((s) => [s.kind, s.statedSchool, s.statedClassYear])).toEqual([['ncsa', 'Westmont High School', 2028]]);
-    expect(raw.jvAffiliations.filter((a) => OCT_7_ROWS.has(a.athleteId))).toEqual([]);
+    expect(raw.jvAffiliations.filter((a) => OCT_7_ROWS.has(a.playerId))).toEqual([]);
   });
 
   it('ties one more player from the 2026-11-16 read of MAX Field Hockey: Margaux Schlumberger to RUSH, medium', () => {
@@ -265,7 +274,8 @@ describe('data/field-hockey/clubs.json', () => {
   });
 
   it('ties four players from the 2026-11-26 sweep of the rows no sweep had reached, each re-read by a refuter', () => {
-    const found = raw.affiliations.filter(fromSweep1126);
+    // The sweep's fifth, Newport Harbor's Kate Shepherd, is on a row only her school's list carries: pinned below.
+    const found = raw.affiliations.filter((a) => fromSweep1126(a) && !onSchoolListOnly(a));
     expect(found.map((a) => [a.teamSlug, a.fullName, a.club, a.clubTeam, a.status, a.asOf, a.confidence])).toEqual([
       ['corning', 'Aliza Thuemler', 'chico-hotshots', null, 'current', '2026-08-05', 'high'],
       ['convent-sacred-heart', 'Alexandra Dorf', 'sf-hawks', null, 'current', null, 'medium'],
@@ -298,10 +308,10 @@ describe('data/field-hockey/clubs.json', () => {
     // Ties from the 2026-10-07 sweep of the rows MaxPreps added later are pinned in their own test below.
     // Beatrix Monk's tie moved here from jvAffiliations on 2026-11-16 with her row: it is pinned with the JV ties below.
     const norcal = raw.affiliations.filter(
-      (a) => SWEPT.has(getTeamBySlug(a.teamSlug)!.league) && !OCT_7_ROWS.has(a.athleteId) && !movedToVarsity1116(a) && !fromSweep1126(a) && !fromClubRosters1127(a),
+      (a) => SWEPT.has(getTeamBySlug(a.teamSlug)!.league) && !OCT_7_ROWS.has(a.playerId) && !movedToVarsity1116(a) && !fromSweep1126(a) && !fromClubRosters1127(a),
     );
     const norcalClubs = raw.clubs.filter((c) => !SOCAL_CLUBS.has(c.slug));
-    const players = new Set(norcal.map((a) => `${a.teamSlug} ${a.athleteId}`));
+    const players = new Set(norcal.map((a) => `${a.teamSlug} ${a.playerId}`));
     const schools = new Set(norcal.map((a) => a.teamSlug));
 
     it('holds 16 clubs and 94 affiliations: 80 of the 811 varsity rows, at 25 of the 49 swept schools', () => {
@@ -313,14 +323,16 @@ describe('data/field-hockey/clubs.json', () => {
       // 840 rows when swept; the 2026-10-07 BVAL and MCAL roster refresh added 20 no sweep has covered
       // (Marin Academy's 18 and Westmont's 3, less one Tamalpais row MaxPreps dropped), and the 2026-11-13
       // re-read of every roster 76 more (not swept for clubs either).
-      expect(rows).toHaveLength(936);
-      // 29 when swept; 28 since Beatrix Monk moved to varsity (2026-11-16).
-      expect(rows.filter((r) => r.level === 'jv')).toHaveLength(28);
-      expect(new Set(rows.filter((r) => r.level === 'jv').map((r) => r.team))).toEqual(new Set(['los-gatos']));
+      // 936 until the rosters were built from the player registry (2026-12-05): the 28 JV players on Los Gatos'
+      // MaxPreps varsity page are its JV squad's since, and the 16 Hollister players MaxPreps lists twice are one row each.
+      expect(rows).toHaveLength(892);
+      expect(rows.filter((r) => r.level !== 'varsity')).toEqual([]);
       expect(swept).toHaveLength(49);
       expect(teams).toHaveLength(102);
       // 842 Southern California rows until the 2026-11-13 re-read, 867 until the 2026-12-05 one (Marina's 20, one at Westview).
-      expect(teams.filter((t) => !SWEPT.has(getTeamBySlug(t.slug)!.league)).flatMap((t) => t.players)).toHaveLength(888);
+      // 888 until the rosters were built from the player registry (2026-12-05): Newport Harbor's 20, from its school's
+      // list (MaxPreps lists nobody), less five rows MaxPreps lists twice (Huntington Beach 2, Granite Hills 2, Harvard-Westlake 1).
+      expect(teams.filter((t) => !SWEPT.has(getTeamBySlug(t.slug)!.league)).flatMap((t) => t.players)).toHaveLength(903);
     });
 
     it('counts 71 current, 13 past and 10 unknown; 79 high and 15 medium', () => {
@@ -452,7 +464,7 @@ describe('data/field-hockey/clubs.json', () => {
     });
 
     it('ties 13 players to more than one club', () => {
-      const n = Object.values(countBy(norcal, (a) => `${a.teamSlug} ${a.athleteId}`)).filter((k) => k > 1).length;
+      const n = Object.values(countBy(norcal, (a) => `${a.teamSlug} ${a.playerId}`)).filter((k) => k > 1).length;
       expect(n).toBe(13);
     });
 
@@ -483,7 +495,7 @@ describe('data/field-hockey/clubs.json', () => {
           const inLeague = raw.affiliations.filter((a) => getTeamBySlug(a.teamSlug)!.league === l.id && !fromSweep1126(a) && !fromClubRosters1127(a));
           return [
             l.id,
-            [new Set(inLeague.map((a) => `${a.teamSlug} ${a.athleteId}`)).size, new Set(inLeague.map((a) => a.teamSlug)).size],
+            [new Set(inLeague.map((a) => `${a.teamSlug} ${a.playerId}`)).size, new Set(inLeague.map((a) => a.teamSlug)).size],
           ];
         }),
       );
@@ -533,8 +545,9 @@ describe('data/field-hockey/clubs.json', () => {
       // jvAffiliations (2026-11-16), the 2026-11-26 sweep's three, and the 2026-11-27 comparison's two varsity ties
       // (Julia Ahlstrand; Lucy Miller, on the owner's decision), and Marina's Anna Schwab, a listed player's tie until
       // MaxPreps listed her team (2026-12-05).
-      expect(raw.affiliations).toHaveLength(179);
-      expect(new Set(socal.map((a) => `${a.teamSlug} ${a.athleteId}`)).size).toBe(68);
+      // …and Newport Harbor's Kate Shepherd, on a row of her school's list: a tie like any other since 2026-12-05.
+      expect(raw.affiliations).toHaveLength(180);
+      expect(new Set(socal.map((a) => `${a.teamSlug} ${a.playerId}`)).size).toBe(68);
       expect(new Set(socal.map((a) => a.teamSlug)).size).toBe(23);
       // Nothing from the SoCal sweep is on a NorCal row, and nothing from the NorCal sweeps on a SoCal one.
       expect(raw.affiliations.filter((a) => !fromMaxfh1116(a) && !movedToVarsity1116(a) && !fromSweep1126(a) && !fromClubRosters1127(a)).length - socal.length).toBe(95);
@@ -600,7 +613,7 @@ describe('data/field-hockey/clubs.json', () => {
     });
 
     it('ties 7 players to more than one club, and never credits a bare "Rush Devils" to one', () => {
-      const n = Object.values(countBy(socal, (a) => `${a.teamSlug} ${a.athleteId}`)).filter((k) => k > 1).length;
+      const n = Object.values(countBy(socal, (a) => `${a.teamSlug} ${a.playerId}`)).filter((k) => k > 1).length;
       expect(n).toBe(7);
       // "Rush Devils" is a joint RUSH and VCRD squad: a RUSH or VCRD tie needs a page that names the club.
       for (const a of socal.filter((x) => x.club === 'rush' || x.club === 'vcrd')) {
@@ -612,38 +625,34 @@ describe('data/field-hockey/clubs.json', () => {
 
 });
 
-describe('data/field-hockey/clubs.json: listedAffiliations', () => {
-  it('ties a listed player to VCRD, by team and listed name, from her own page (2026-11-26)', () => {
-    // Two until MaxPreps listed Marina (2026-12-05): Anna Schwab's tie is on her MaxPreps row since, with the varsity ties above.
-    expect(raw.listedAffiliations.map((a) => [a.teamSlug, a.fullName, a.club, a.clubTeam, a.status, a.asOf, a.confidence])).toEqual([
+describe('data/field-hockey/clubs.json: ties on a row only the school\'s list carries', () => {
+  const listed = raw.affiliations.filter(onSchoolListOnly);
+
+  it('ties a listed player to VCRD, from her own page (2026-11-26)', () => {
+    // Two until MaxPreps listed Marina (2026-12-05): Anna Schwab's tie is on her MaxPreps row since.
+    expect(listed.map((a) => [a.teamSlug, a.fullName, a.club, a.clubTeam, a.status, a.asOf, a.confidence])).toEqual([
       ['newport-harbor', 'Kate Shepherd', 'vcrd', 'VCRD/Rush Devils', 'current', null, 'high'],
     ]);
-    for (const a of raw.listedAffiliations) {
-      // A listed player has no MaxPreps row, so no athleteId; she is a registry person like any other.
-      expect(Object.keys(a), a.fullName).not.toContain('athleteId');
-      expect(rowsOfPerson(a.playerId as string).map((r) => [r.team, r.athleteId, r.name]), a.fullName).toEqual([[a.teamSlug, null, a.fullName]]);
-      // She is on her team's listed roster, under that name.
-      const other = getEnrichedTeamRoster(a.teamSlug)!.otherRosters;
-      expect(other.status, a.fullName).toBe('listed');
-      if (other.status === 'listed') expect(other.players.map((p) => `${p.firstName} ${p.lastName}`), a.fullName).toContain(a.fullName);
+    for (const a of listed) {
+      // MaxPreps lists nobody for her team, so its list of record is the school's, and she is a row of it.
+      const roster = getEnrichedTeamRoster(a.teamSlug)!;
+      expect(roster.record, a.fullName).toBe('school');
+      expect(roster.players.map((p) => p.fullName), a.fullName).toContain(a.fullName);
       expect(a.sources.map((s) => [s.kind, s.statedSchool, s.statedClassYear]), a.fullName).toEqual([
-        ['sportsrecruits', a.teamSlug === 'marina' ? 'Marina High School' : 'Newport Harbor High School', 2028],
+        ['sportsrecruits', 'Newport Harbor High School', 2028],
       ]);
       expect(a.basis, a.fullName).toMatch(/Read 2026-11-26\.$/);
     }
   });
 
-  it('serves them with the varsity ties, keyed as the listed rows are, and joined to those rows', () => {
-    const listed = getVarsityClubAffiliations().filter((a) => a.athleteId.startsWith('listed:'));
-    expect(listed.map((a) => [a.teamSlug, a.athleteId, a.club])).toEqual([
-      ['newport-harbor', listedPlayerKey('Kate Shepherd'), 'vcrd'],
-    ]);
+  it('serves them as it does any varsity tie: by her person, joined to her row', () => {
     for (const a of listed) {
-      expect(getAffiliatedPlayer(a)).toMatchObject({ fullName: a.fullName, grade: null, careerUrl: null, level: null });
-      expect(getPlayerClubs(a.teamSlug, a.athleteId)).toEqual([a]);
+      expect(getVarsityClubAffiliations()).toContain(a);
+      expect(getAffiliatedPlayer(a)).toMatchObject({ fullName: a.fullName, playerId: a.playerId, athleteIds: [], careerUrl: null, level: 'varsity' });
+      expect(getPlayerClubs(a.teamSlug, a.playerId)).toEqual([a]);
       expect(getTeamClubAffiliations(a.teamSlug)).toEqual([a]);
+      expect(getClubAffiliations(a.club)).toContain(a);
     }
-    expect(getClubAffiliations('vcrd').filter((a) => a.athleteId.startsWith('listed:'))).toEqual(listed);
   });
 
   it('names a listed player by her person, like any other: an unknown club and a tie given twice are refused', () => {
@@ -663,7 +672,8 @@ describe('data/field-hockey/clubs.json: jvAffiliations', () => {
     expect(jv.map((a) => [a.fullName, rowOf(a)!.grade, a.club, a.status, a.clubTeam])).toEqual([
       ['Casey Moorehouse', 9, 'norcal-impact', 'current', null],
       ['Casey Moorehouse', 9, 'sf-hawks', 'current', null],
-      ['Colette Von Klemperer', 10, 'norcal-impact', 'current', null],
+      // Her name as Los Gatos' own JV list spells it, the list its JV squad is read from.
+      ['Colette von Klemperer', 10, 'norcal-impact', 'current', null],
     ]);
     // Beatrix Monk's tie was the fourth until 2026-11-16, when her row moved to varsity and the tie with it.
     const monk = raw.affiliations.filter(movedToVarsity1116);
@@ -690,13 +700,12 @@ describe('data/field-hockey/clubs.json: jvAffiliations', () => {
 
   it('keeps them out of everything that lists varsity ties', () => {
     expect(getJvClubAffiliations()).toEqual(raw.jvAffiliations);
-    const jvPlayers = new Set(raw.jvAffiliations.map((a) => `${a.teamSlug} ${a.athleteId}`));
+    const jvPlayers = new Set(raw.jvAffiliations.map((a) => `${a.teamSlug} ${a.playerId}`));
     const served = getClubSlugs().flatMap((slug) => getClubAffiliations(slug));
-    // The varsity ties and the listed players' (listedAffiliations), which are varsity players too.
-    expect(served).toHaveLength(raw.affiliations.length + raw.listedAffiliations.length);
-    expect(served.filter((a) => jvPlayers.has(`${a.teamSlug} ${a.athleteId}`))).toEqual([]);
+    expect(served).toHaveLength(raw.affiliations.length);
+    expect(served.filter((a) => jvPlayers.has(`${a.teamSlug} ${a.playerId}`))).toEqual([]);
     for (const a of raw.jvAffiliations) {
-      expect(getPlayerClubs(a.teamSlug, a.athleteId)).toEqual([]);
+      expect(getPlayerClubs(a.teamSlug, a.playerId)).toEqual([]);
       expect(getTeamClubAffiliations(a.teamSlug)).not.toContainEqual(a);
     }
   });
@@ -767,7 +776,7 @@ describe('lib/players/clubs.ts', () => {
     expect(getClubAffiliations('pac-heights')).toEqual([]);
     expect(getClubAffiliations('nope')).toEqual([]);
     const total = getClubSlugs().reduce((n, slug) => n + getClubAffiliations(slug).length, 0);
-    expect(total).toBe(raw.affiliations.length + raw.listedAffiliations.length);
+    expect(total).toBe(raw.affiliations.length);
   });
 
   it('serves a team\'s affiliations', () => {
@@ -779,17 +788,17 @@ describe('lib/players/clubs.ts', () => {
 
   it('serves a player\'s clubs current first, then unknown, then past', () => {
     const mh = raw.affiliations[at('Melanie Henderson', 'norcal-impact')];
-    const clubs = getPlayerClubs(mh.teamSlug, mh.athleteId);
+    const clubs = getPlayerClubs(mh.teamSlug, mh.playerId);
     expect(clubs.map((a) => a.status)).toEqual(['current', 'past', 'past']);
     expect(clubs[0].club).toBe('norcal-impact');
     expect(new Set(clubs.map((a) => a.club))).toEqual(new Set(['norcal-impact', 'fly-fhc', 'lightning']));
     const riya = raw.affiliations[at('Riya Mehrotra')];
-    expect(getPlayerClubs(riya.teamSlug, riya.athleteId).map((a) => [a.club, a.status])).toEqual([['fly-fhc', 'unknown']]);
+    expect(getPlayerClubs(riya.teamSlug, riya.playerId).map((a) => [a.club, a.status])).toEqual([['fly-fhc', 'unknown']]);
     expect(getPlayerClubs(mh.teamSlug, 'nope')).toEqual([]);
     // The rule over every player: statuses never go back up the order.
     const rank = { current: 0, unknown: 1, past: 2 } as const;
     for (const a of raw.affiliations) {
-      const ranks = getPlayerClubs(a.teamSlug, a.athleteId).map((x) => rank[x.status]);
+      const ranks = getPlayerClubs(a.teamSlug, a.playerId).map((x) => rank[x.status]);
       expect(ranks, a.fullName).toEqual([...ranks].sort((x, y) => x - y));
     }
   });
@@ -798,7 +807,7 @@ describe('lib/players/clubs.ts', () => {
     // Ella Rennie's San Dieguito Academy row has no grade from any source.
     const ella = raw.affiliations[at('Ella Rennie')];
     expect(getAffiliatedPlayer(ella).grade).toBeNull();
-    expect(() => getAffiliatedPlayer({ teamSlug: 'st-ignatius', athleteId: 'nope' })).toThrow(/no roster row/);
+    expect(() => getAffiliatedPlayer({ teamSlug: 'st-ignatius', playerId: 'nope' })).toThrow(/no roster row/);
   });
 
   it('names the eleven areas notes[] says were searched: six in NorCal, five in SoCal', () => {
@@ -873,10 +882,10 @@ describe('a bad file is refused at load', () => {
     expect(isResearched([], 1)).toBe(true);
   });
 
-  it('refuses a class year that disagrees with a MaxPreps grade, naming the player', () => {
+  it('refuses a class year that disagrees with the grade her list gives, naming the player', () => {
     const bad = structuredClone(disk);
     const row = rowOf(raw.affiliations[at('Caitlyn Hughes')])!;
-    expect(row.provenance.grade).toBe('maxpreps');
+    expect(row.provenance.grade).toBe('list');
     member(bad, 'Caitlyn Hughes').sources[0].statedClassYear = classOf(season, row.grade!) + 1;
     const msg = loadError(bad);
     expect(msg).toMatch(/class of/);
@@ -885,10 +894,10 @@ describe('a bad file is refused at load', () => {
     expect(msg).toContain(`clubs: st-ignatius / Caitlyn Hughes (sf-hawks): event source says class of ${classOf(season, row.grade!) + 1}, the roster shows grade ${row.grade}`);
   });
 
-  it('checks a class year against the overlay grade when MaxPreps has none', () => {
+  it('checks a class year against a grade from another source when her list gives none', () => {
     const bad = structuredClone(disk);
     const row = rowOf(raw.affiliations[at('Junali Dutta')])!;
-    expect(row.provenance.grade).not.toBe('maxpreps');
+    expect(row.provenance.grade).not.toBe('list');
     expect(row.grade).not.toBeNull();
     member(bad, 'Junali Dutta').sources[0].statedClassYear = classOf(season, row.grade!) - 1;
     const msg = loadError(bad);
@@ -928,7 +937,8 @@ describe('a bad file is refused at load', () => {
     // A person who is on no field hockey row this season (a player of another sport).
     const elsewhere = 'p0000000000';
     away.memberships[0].playerId = elsewhere;
-    expect(rowsOfPerson(elsewhere)).toEqual([]);
+    expect([...teams, ...jvTeams].some((t) => t.players.some((p) => p.playerId === elsewhere))).toBe(false);
+    expect(goneFrom(elsewhere)).toBeNull();
     expect(loadError(away)).toBe('');
     expect(loadClubs(away).affiliations).toHaveLength(raw.affiliations.length - 1);
   });
@@ -947,8 +957,12 @@ describe('a bad file is refused at load', () => {
     expect(loadError(year)).toMatch(/Casey Moorehouse \(norcal-impact\): sportsrecruits source says class of 2027, the roster shows grade 9/);
   });
 
-  it('refuses a team the rosters do not hold', () => {
-    expect(loadError(disk, teams.filter((t) => t.slug !== 'st-ignatius'))).toMatch(/st-ignatius \/ .*: no such team in rosters\.json/);
+  it('reads each tie\'s team off the rows: a team the rosters do not hold has no ties, and nothing is refused', () => {
+    const without: ClubJoinRows = { varsity: teams.filter((t) => t.slug !== 'st-ignatius'), jv: jvTeams };
+    expect(loadError(disk, without)).toBe('');
+    const view = loadClubs(disk, without);
+    expect(view.affiliations).toEqual(raw.affiliations.filter((x) => x.teamSlug !== 'st-ignatius'));
+    expect(view.jvAffiliations).toEqual(raw.jvAffiliations);
   });
 
   it('names no season: the player index says which season\'s rows it is of', () => {

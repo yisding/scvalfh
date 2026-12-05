@@ -5,8 +5,9 @@ import { JerseyNumber } from '../ui/JerseyNumber';
 import type { RosterFact, RosterRow, RosterView } from './roster-view';
 
 /**
- * The team page's roster (SPEC §1.1j): every varsity player MaxPreps lists, with whatever number,
- * grade, position and height somebody published.
+ * The team page's roster (SPEC §1.1j): every varsity player the team's list of record names (MaxPreps'
+ * roster page, or the school's own list where MaxPreps lists nobody or a person chose the school's), with
+ * whatever number, grade, position and height somebody published.
  *
  * A list, not a table (DESIGN §33): a five-column table cannot reflow at 320px without a scroller,
  * and for many programs most columns would be empty. Each item is the number (when the team
@@ -15,7 +16,7 @@ import type { RosterFact, RosterRow, RosterView } from './roster-view';
  * columns with a hairline under each: one column on a phone, two in the team page's main column.
  * Reading order is DOM order: left to right, then down.
  *
- * Provenance is visible: a value that did not come from MaxPreps carries a † that the ONE legend
+ * Provenance is visible: a value that did not come from that list carries a † that the ONE legend
  * line under the list explains and the Sources row links; where a source disagrees with what is
  * shown, the disagreement is listed with a link to it. How clubs, commitments and profile links are
  * collected is said once, on /about.
@@ -200,32 +201,33 @@ function OtherRostersText({ view }: { view: RosterView }) {
 }
 
 /**
- * Another source's whole current list, for a team MaxPreps lists nobody for (otherRosters `listed`): the
- * names as that source writes them, in its order, with the one fact it gives (a position) where it gives
- * one, her club line (data/<sport>/clubs.json memberships, served as listedAffiliations) and her own recruiting pages where one
- * names the player and the school, and her commitment line where a public page says she has committed
- * (data/commitments.json). The note above it names and links the source; nothing here joins a stat.
+ * What stands above a list read from the school's own source: that MaxPreps lists nobody (when it does not),
+ * and the file's own sentence about the list shown, with a link to it.
  */
-function ListedRoster({ view }: { view: RosterView }) {
-  if (view.listedRows.length === 0) return null;
+function SchoolListIntro({ view }: { view: RosterView }) {
   return (
-    <ul className="sx-auto m-0 mt-3 list-none p-0" aria-label={`${view.teamName} players, from another source`}>
-      {view.listedRows.map((row) => (
-        <li key={row.key} className="flex min-w-0 items-baseline gap-3 border-b border-hairline py-1.5">
-          <span className="min-w-0 flex-1">
-            <span className="block text-body font-medium text-ink">{row.name}</span>
-            {row.position ? <span className="block text-cell text-ink-2">{row.position}</span> : null}
-            {row.commitment ? <Commitment row={row} /> : null}
-            {row.clubs.length > 0 ? <Clubs row={row} /> : null}
-            {row.profiles.length > 0 ? <Profiles row={row} /> : null}
-          </span>
-        </li>
-      ))}
-    </ul>
+    <>
+      {view.maxprepsCount === 0 && view.status !== 'error' && view.status !== 'pending' ? (
+        <p className="sx-empty">
+          MaxPreps lists no players for {view.teamName}.
+          {view.rosterUrl ? (
+            <>
+              {' '}
+              <ExternalLink href={view.rosterUrl} className="sx-link">
+                Check MaxPreps
+              </ExternalLink>
+            </>
+          ) : null}
+        </p>
+      ) : null}
+      <p className="sx-note mt-0">
+        <OtherRostersText view={view} />
+      </p>
+    </>
   );
 }
 
-/** The link to the school's block on /recruiting, when a row (its MaxPreps rows or its own list's) has one. */
+/** The link to the school's block on /recruiting, when a row has a line there. */
 function RecruitingLink({ view }: { view: RosterView }) {
   if (!view.recruitingHref) return null;
   return (
@@ -246,8 +248,8 @@ export interface TeamRosterProps {
 export function TeamRoster({ view }: TeamRosterProps) {
   const { rows, showNumbers, teamName } = view;
 
-  if (view.status === 'error' || view.status === 'pending' || rows.length === 0) {
-    // Coaches and the sources come from the enrichment file, not the MaxPreps list, so a team
+  if (rows.length === 0) {
+    // Coaches and the sources come from the enrichment file, not a roster list, so a team
     // with no list still shows them (each renders nothing when it has nothing).
     return (
       <div>
@@ -271,7 +273,6 @@ export function TeamRoster({ view }: TeamRosterProps) {
             <OtherRostersText view={view} />
           </p>
         ) : null}
-        <ListedRoster view={view} />
         <RecruitingLink view={view} />
         <Coaches view={view} />
         <Sources view={view} />
@@ -279,13 +280,18 @@ export function TeamRoster({ view }: TeamRosterProps) {
     );
   }
 
+  const fromSchool = view.record === 'school';
   const hasCaptain = rows.some((r) => r.captain);
   // Two digits (and a †) fit 2rem; Valley Christian's "21/88" needs the wider column.
   const numberWidth = view.numberChars > 3 ? 'w-11' : 'w-8';
 
   return (
     <div>
-      <ul className="sx-auto m-0 list-none p-0">
+      {fromSchool ? <SchoolListIntro view={view} /> : null}
+      <ul
+        className={['sx-auto m-0 list-none p-0', fromSchool ? 'mt-3' : ''].join(' ').trim()}
+        aria-label={fromSchool ? `${teamName} players, from the school’s own list` : undefined}
+      >
         {rows.map((row) => (
           <li
             key={row.key}
@@ -322,7 +328,10 @@ export function TeamRoster({ view }: TeamRosterProps) {
 
       {/* ONE legend line: where the list comes from and what its two marks mean. */}
       <p className="sx-note">
-        From MaxPreps{view.asOf ? `, as of ${view.asOf}` : ''}.{hasCaptain ? ' C: captain.' : ''}
+        {fromSchool
+          ? `From the school’s list${view.schoolListAsOf ? `, read ${view.schoolListAsOf}` : ''}.`
+          : `From MaxPreps${view.asOf ? `, as of ${view.asOf}` : ''}.`}
+        {hasCaptain ? ' C: captain.' : ''}
         {view.hasElsewhere ? (
           <>
             {' '}
@@ -330,7 +339,7 @@ export function TeamRoster({ view }: TeamRosterProps) {
           </>
         ) : null}
         {view.jvLeftOut > 0 ? ` The ${view.jvLeftOut} players the school lists as JV are not shown.` : ''}
-        {view.status === 'carried-forward' ? ' The latest roster update could not read MaxPreps.' : ''}
+        {!fromSchool && view.status === 'carried-forward' ? ' The latest roster update could not read MaxPreps.' : ''}
       </p>
       <RecruitingLink view={view} />
 
@@ -340,18 +349,29 @@ export function TeamRoster({ view }: TeamRosterProps) {
         <div className="mt-6">
           <h3 className="m-0 mb-1 text-lead text-ink">Where sources disagree</h3>
           <ul className="m-0 flex max-w-prose list-none flex-col gap-1 p-0 text-cell text-ink-2">
-            {view.conflicts.map((c) => (
-              <li key={c.key}>
-                <span className="text-ink">{c.name}</span>: {c.field}{' '}
-                {c.shown === null ? 'not listed here' : `${c.shown} here`}, {c.other}
-                {c.derived ? ', worked out from ' : ' on '}
+            {view.conflicts.map((c) => {
+              const source = c.sourceUrl ? (
                 <ExternalLink href={c.sourceUrl} className="sx-link">
                   {c.sourceLabel}
                 </ExternalLink>
-                {c.now ? `, so ${c.now} now` : ''}
-                {c.rosterBehind ? '; MaxPreps’ roster still shows last season’s grade' : ''}.
-              </li>
-            ))}
+              ) : (
+                c.sourceLabel
+              );
+              return c.listBehind ? (
+                <li key={c.key}>
+                  <span className="text-ink">{c.name}</span>: {c.field} {c.shown} here, from {source}; {c.listWords} still shows
+                  last season’s grade, {c.other}.
+                </li>
+              ) : (
+                <li key={c.key}>
+                  <span className="text-ink">{c.name}</span>: {c.field}{' '}
+                  {c.shown === null ? 'not listed here' : `${c.shown} here`}, {c.other}
+                  {c.derived ? ', worked out from ' : ' on '}
+                  {source}
+                  {c.now ? `, so ${c.now} now` : ''}.
+                </li>
+              );
+            })}
           </ul>
         </div>
       ) : null}

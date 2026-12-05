@@ -23,7 +23,7 @@ import {
   TeamPlayerStatsSchema,
   type PlayerStatsFile,
 } from '../lib/players/player-stats-schema';
-import { getTeamRoster } from '../lib/players/rosters';
+import { readRosterCapture } from '../lib/players/roster-captures';
 import { boxScoreUrl, toBoxScore } from '../lib/sources/maxpreps-box-score';
 import { parseGameRows } from '../lib/sources/maxpreps-game-stats';
 import { parsePlayerStats } from '../lib/sources/maxpreps-player-stats';
@@ -81,7 +81,7 @@ describe('a box score', () => {
     expectedTeamId: DAVIS,
     url: boxScoreUrl(DAVIS, DAVIS_GAME),
   })!;
-  const box = toBoxScore(page, getTeamRoster('davis')?.players ?? [], DAVIS_GAME, 'abc')!;
+  const box = toBoxScore(page, readRosterCapture().teams.find((t) => t.slug === 'davis')?.players ?? [], DAVIS_GAME, 'abc')!;
 
   it("reads with the season rollup's rules: tracked stats, the game's own counts, no per-game columns", () => {
     expect(box.tracked.field).toEqual(['goals', 'assists', 'points', 'shots', 'shotsOnGoal', 'steals']);

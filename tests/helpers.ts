@@ -10,7 +10,9 @@ import { afterAll, beforeAll, vi } from 'vitest';
 
 import { readManifest } from '../lib/pipeline/corpus';
 import { resolveFile, runtimeImports, specifierBase } from './import-graph';
+import type { ClubAffiliation, ClubsFile, ClubsView } from '../lib/players/clubs-schema';
 import { PlayerStatsFileSchema, type PlayerStatsFile } from '../lib/players/player-stats-schema';
+import type { TeamRostersFile } from '../lib/players/team-rosters-schema';
 import { describeDrift, getRosterDrift } from '../lib/players/roster-drift';
 import { loadSnapshot } from '../lib/snapshot/snapshot-load';
 import { ScheduleResponseSchema, type ScheduleRow } from '../lib/sources/maxpreps';
@@ -351,6 +353,38 @@ export function loadProblems(fn: () => unknown): string {
     return (err as Error).message;
   }
   return getRosterDrift().slice(before).map(describeDrift).join('\n');
+}
+
+// ---------------------------------------------------------------- another sport's rosters and ties
+
+/** A sport's published squads (data/<sport>/team-rosters.json), read off disk: a run is one sport's build, a test may need another's. */
+export function publishedRosters(sport: string): TeamRostersFile {
+  return JSON.parse(readFileSync(path.join(REPO, 'data', sport, 'team-rosters.json'), 'utf8')) as TeamRostersFile;
+}
+
+/**
+ * A sport's clubs.json as its pages read it (lib/players/clubs.ts): each membership on its person's varsity row this
+ * season, else her JV row, named as that row is; a person on neither, nowhere.
+ */
+export function clubsViewOf(sport: string): Pick<ClubsView, 'season' | 'clubs' | 'affiliations' | 'jvAffiliations'> {
+  const disk = JSON.parse(readFileSync(path.join(REPO, 'data', sport, 'clubs.json'), 'utf8')) as ClubsFile;
+  const rosters = publishedRosters(sport);
+  const home = (level: 'varsity' | 'jv') => {
+    const out = new Map<string, { team: string; name: string }>();
+    for (const t of rosters.teams) for (const p of t[level].players) if (p.playerId !== null && !out.has(p.playerId)) out.set(p.playerId, { team: t.slug, name: p.name });
+    return out;
+  };
+  const varsity = home('varsity');
+  const jv = home('jv');
+  const affiliations: ClubAffiliation[] = [];
+  const jvAffiliations: ClubAffiliation[] = [];
+  for (const { playerId, name, ...tie } of disk.memberships) {
+    void name;
+    const row = varsity.get(playerId) ?? jv.get(playerId);
+    if (!row) continue;
+    (varsity.has(playerId) ? affiliations : jvAffiliations).push({ teamSlug: row.team, playerId, fullName: row.name, ...tie });
+  }
+  return { season: rosters.season, clubs: disk.clubs, affiliations, jvAffiliations };
 }
 
 // ---------------------------------------------------------------- synthetic games

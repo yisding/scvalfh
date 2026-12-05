@@ -1,0 +1,31 @@
+/**
+ * Reading one sport's roster captures from disk, under their own contracts: MaxPreps' varsity and JV roster pages
+ * (data/<sport>/rosters.json, jv-rosters.json: lib/players/rosters-schema.ts RostersSchema) and the schools' own
+ * JV lists (jv-rosters-school-sites.json: lib/jv/jv-site-rosters-schema.ts).
+ *
+ * For scripts and tests only. The site does not read a capture: it reads the rosters `pnpm build-players` publishes
+ * from the registry (data/<sport>/team-rosters.json, lib/players/rosters.ts), so no capture is bundled and no module
+ * under app/ or components/ may reach this file (tests/players-registry.test.ts holds that). The schools' lists are
+ * checked against this build's teams (lib/teams.ts), so read the sport SCVAL_SPORT names.
+ */
+
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { validateData } from '../data-file';
+import { JvSiteRostersFileSchema, type JvSiteRostersFile } from '../jv/jv-site-rosters-schema';
+import { DATA_DIR } from '../sports/current';
+import { RostersSchema, type Rosters } from './rosters-schema';
+
+const read = (root: string, name: string): unknown => JSON.parse(readFileSync(path.join(root, DATA_DIR, name), 'utf8'));
+
+/** This build's MaxPreps roster capture: the varsity pages', or the JV pages'. */
+export function readRosterCapture(level: 'varsity' | 'jv' = 'varsity', root: string = process.cwd()): Rosters {
+  const name = level === 'jv' ? 'jv-rosters' : 'rosters';
+  return validateData(name, RostersSchema, read(root, `${name}.json`));
+}
+
+/** This build's JV lists from the schools' own sites. */
+export function readJvSiteRosters(root: string = process.cwd()): JvSiteRostersFile {
+  return validateData('jv-rosters-school-sites', JvSiteRostersFileSchema, read(root, 'jv-rosters-school-sites.json'));
+}

@@ -1,36 +1,42 @@
 /**
- * The join data/field-hockey/clubs.json and data/commitments.json both make to the merged rosters (DESIGN §17,
- * §21: commitments follow the clubs' matching rule), on team slug + MaxPreps athleteId.
+ * The join data/<sport>/clubs.json and data/commitments.json both make to the rosters (DESIGN §17, §21:
+ * commitments follow the clubs' matching rule), on team slug + the person's registry id, which every roster row
+ * of a known person carries (lib/players/rosters.ts).
  *
- * Every record must join to a row of its team under the row's own fullName, the row must be at the
- * level the caller asks for (varsity, unless `level: 'jv'`), and, when the row has a grade, every class year a source states must be that grade's
- * (or, where the overlay records that MaxPreps' roster shows last season's grade — a `rosterBehind`
- * conflict — the corrected grade's: lib/players/rosters.ts classYearAgrees). A club source marked
- * `classYearDiffers` may be one year off that class year (lib/players/clubs-schema.ts).
+ * Every record must join to a row of its team at the level the caller gives rows for, and, when the row has a
+ * grade, every class year a source states must be that grade's (or, where the row shows a corrected grade because
+ * its list of record is a season behind, the class that list's own grade would mean: lib/players/rosters.ts
+ * classYearAgrees). A club source marked `classYearDiffers` may be one year off that class year
+ * (lib/players/clubs-schema.ts).
  *
  * Each of those rules reads the roster row, which every roster refresh rewrites, so a record that fails one
  * is roster drift (lib/players/roster-drift.ts), not a load failure: it is left out of the join, and of the
- * file the caller serves, and reported as `<label>: <team> / <player> (<subject>): <what>`. Only a team
- * rosters.json does not hold still throws: no refresh removes a team.
+ * file the caller serves, and reported as `<label>: <team> / <player> (<subject>): <what>`. Only a team the
+ * rosters do not hold still throws: no refresh removes a team.
  * What a file asks beyond that stays in its own loader: lib/players/commits.ts also settles a class year
  * for a player with no grade, because /commits groups players by class year; clubs never show
  * one (lib/players/clubs.ts).
  */
 
-import { classYearAgrees, type MergedPlayer, type MergedTeamRoster } from './rosters';
+import { classYearAgrees, type MergedPlayer } from './rosters';
 import { reportDrift } from './roster-drift';
 
-/** The key a joined row is found by: team slug and MaxPreps athleteId. */
-export function playerKey(teamSlug: string, athleteId: string): string {
-  return `${teamSlug} ${athleteId}`;
+/** The key a joined row is found by: team slug and the person's registry id. */
+export function playerKey(teamSlug: string, playerId: string): string {
+  return `${teamSlug} ${playerId}`;
+}
+
+/** The rows of one team a record may join: its varsity squad's, or its JV squad's. */
+export interface JoinTeam {
+  slug: string;
+  players: readonly MergedPlayer[];
 }
 
 /** What a joinable record carries: who it names, and the class years its sources state. */
 export interface RosterJoinRecord {
   teamSlug: string;
-  athleteId: string;
-  /** The person's registry id, when the record is filed by person: what a drift report names it by. */
-  playerId?: string | null;
+  /** The person's registry id: her row's, and what a drift report names the record by. */
+  playerId: string;
   fullName: string;
   /** `classYearDiffers`: a source whose class year may be one off the grade's (lib/players/clubs-schema.ts). */
   sources: readonly { kind: string; statedClassYear: number | null; classYearDiffers?: true }[];
@@ -41,10 +47,7 @@ export interface RosterJoinOptions<R> {
   label: 'clubs' | 'commitments';
   /** What the file lists, for the level message: "clubs list varsity rows only". */
   noun: string;
-  /**
-   * The level every joined row must be: 'varsity' (the default: any row the overlay does not mark
-   * JV) or 'jv' (only rows it does). data/field-hockey/clubs.json's `jvAffiliations` join with 'jv'.
-   */
+  /** The squad `teams` holds the rows of, for the message: a record whose person is on the other is not joined. */
   level?: 'varsity' | 'jv';
   /** The record's club or college, for the message's parenthesis. */
   subject: (r: R) => string;
@@ -57,7 +60,7 @@ export interface RosterJoinOptions<R> {
  */
 export function joinToRoster<R extends RosterJoinRecord>(
   records: readonly R[],
-  teams: readonly MergedTeamRoster[],
+  teams: readonly JoinTeam[],
   season: string,
   { label, noun, subject, level = 'varsity' }: RosterJoinOptions<R>,
 ): { rows: Map<string, MergedPlayer>; joined: R[] } {
@@ -66,13 +69,13 @@ export function joinToRoster<R extends RosterJoinRecord>(
   const joined: R[] = [];
   for (const r of records) {
     const team = bySlug.get(r.teamSlug);
-    if (!team) throw new Error(`${label}: ${r.teamSlug} / ${r.fullName} (${subject(r)}): no such team in rosters.json`);
+    if (!team) throw new Error(`${label}: ${r.teamSlug} / ${r.fullName} (${subject(r)}): no such team in the rosters`);
     const why = mismatch(r, team, season, level, noun);
     if (why !== null) {
-      reportDrift({ file: label, teamSlug: r.teamSlug, who: `${r.fullName} (${subject(r)})`, key: r.playerId ?? r.athleteId, what: why, leftOut: 'record' });
+      reportDrift({ file: label, teamSlug: r.teamSlug, who: `${r.fullName} (${subject(r)})`, key: r.playerId, what: why, leftOut: 'record' });
       continue;
     }
-    rows.set(playerKey(r.teamSlug, r.athleteId), team.players.find((p) => p.athleteId === r.athleteId)!);
+    rows.set(playerKey(r.teamSlug, r.playerId), team.players.find((p) => p.playerId === r.playerId)!);
     joined.push(r);
   }
   return { rows, joined };
@@ -81,16 +84,14 @@ export function joinToRoster<R extends RosterJoinRecord>(
 /** Why the roster no longer supports a record, or null when it does. */
 function mismatch(
   r: RosterJoinRecord,
-  team: MergedTeamRoster,
+  team: JoinTeam,
   season: string,
   level: 'varsity' | 'jv',
   noun: string,
 ): string | null {
-  const row = team.players.find((p) => p.athleteId === r.athleteId);
-  if (!row) return `athleteId ${r.athleteId} is not a MaxPreps row of this team`;
-  if (r.fullName !== row.fullName) return `MaxPreps spells this player "${row.fullName}"`;
-  if (level === 'varsity' && row.level === 'jv') return `a JV row: ${noun} list varsity rows only`;
-  if (level === 'jv' && row.level !== 'jv') return `not a JV row: ${noun} list JV rows only`;
+  const row = team.players.find((p) => p.playerId === r.playerId);
+  if (!row) return level === 'jv' ? `not on this team's JV roster: ${noun} list JV rows only` : `not on this team's varsity roster: ${noun} list varsity rows only`;
+  if (r.fullName !== row.fullName) return `the roster spells this player "${row.fullName}"`;
   for (const s of r.sources) {
     if (s.statedClassYear === null) continue;
     // A source marked by hand as one year off the grade's class year (owner decision, 2026-11-25).

@@ -228,7 +228,7 @@ describe('source labels: the kind and the host, never the path', () => {
         }
       }
     }
-    expect(checked).toBe([...file.affiliations, ...file.jvAffiliations, ...file.listedAffiliations].reduce((n, a) => n + new Set(a.sources.map((s) => s.url)).size, 0));
+    expect(checked).toBe([...file.affiliations, ...file.jvAffiliations].reduce((n, a) => n + new Set(a.sources.map((s) => s.url)).size, 0));
   });
 });
 
@@ -352,8 +352,8 @@ describe('buildClubPageView (/clubs/[slug])', () => {
         [view.groups.some((g) => g.id === 'current') ? 'current' : null, view.groups.some((g) => g.id === 'other') ? 'other' : null].filter(Boolean),
       );
       const ties = [
-        ...getClubAffiliations(slug).map((a) => ({ a, key: `${a.teamSlug}-${a.athleteId}` })),
-        ...getClubJvAffiliations(slug).map((a) => ({ a, key: `jv-${a.teamSlug}-${a.athleteId}` })),
+        ...getClubAffiliations(slug).map((a) => ({ a, key: `${a.teamSlug}-${a.playerId}` })),
+        ...getClubJvAffiliations(slug).map((a) => ({ a, key: `jv-${a.teamSlug}-${a.playerId}` })),
       ];
       for (const g of view.groups) {
         expect(g.rows.every((r) => (g.id === 'current') === (r.statusKind === 'current')), `${slug} ${g.id}`).toBe(true);
@@ -389,21 +389,21 @@ describe('buildClubPageView (/clubs/[slug])', () => {
       const ties = getClubAffiliations(slug);
       const jvTies = getClubJvAffiliations(slug);
       expect(rows.map((r) => r.key).sort(), slug).toEqual(
-        [...ties.map((a) => `${a.teamSlug}-${a.athleteId}`), ...jvTies.map((a) => `jv-${a.teamSlug}-${a.athleteId}`)].sort(),
+        [...ties.map((a) => `${a.teamSlug}-${a.playerId}`), ...jvTies.map((a) => `jv-${a.teamSlug}-${a.playerId}`)].sort(),
       );
       expect(view.playerCount, slug).toBe(ties.length + jvTies.length);
       for (const a of ties) {
-        const row = rows.find((r) => r.key === `${a.teamSlug}-${a.athleteId}`)!;
-        // A listed player's tie (clubs.json listedAffiliations) joins her listed row, not a MaxPreps one.
-        const merged = getEnrichedTeamRoster(a.teamSlug)!.players.find((p) => p.athleteId === a.athleteId) ?? getAffiliatedPlayer(a);
-        expect(merged.level, `${slug} / ${a.fullName}`).not.toBe('jv');
+        const row = rows.find((r) => r.key === `${a.teamSlug}-${a.playerId}`)!;
+        const merged = getEnrichedTeamRoster(a.teamSlug)!.players.find((p) => p.playerId === a.playerId)!;
+        expect(merged, `${slug} / ${a.fullName}`).toBe(getAffiliatedPlayer(a));
+        expect(merged.level, `${slug} / ${a.fullName}`).toBe('varsity');
         expect(row.name, slug).toBe(merged.fullName);
         expect(row.school.href, slug).toBe(`/teams/${a.teamSlug}#roster`);
         expect(row.school.name, slug).toBe(getTeamBySlug(a.teamSlug)!.name);
         expect(row.facts[0], slug).not.toBe('JV');
       }
       for (const a of jvTies) {
-        const row = rows.find((r) => r.key === `jv-${a.teamSlug}-${a.athleteId}`)!;
+        const row = rows.find((r) => r.key === `jv-${a.teamSlug}-${a.playerId}`)!;
         expect(getAffiliatedPlayer(a).level, `${slug} / ${a.fullName}`).toBe('jv');
         expect(row.name, slug).toBe(getAffiliatedPlayer(a).fullName);
         expect(row.school.href, slug).toBe(`/teams/${a.teamSlug}#jv-roster`);
@@ -413,7 +413,7 @@ describe('buildClubPageView (/clubs/[slug])', () => {
     // Field hockey's JV ties, all at Los Gatos: listed on their clubs' pages, marked JV.
     expect(viewOf('norcal-impact').groups.flatMap((g) => g.rows).filter((r) => r.facts[0] === 'JV').map((r) => r.name).sort()).toEqual([
       'Casey Moorehouse',
-      'Colette Von Klemperer',
+      'Colette von Klemperer',
     ]);
   });
 
@@ -742,8 +742,9 @@ describe('the clubs routes, rendered', () => {
     const pages: Array<[string, string]> = [['/clubs', renderIndex()]];
     for (const slug of getClubSlugs()) pages.push([`/clubs/${slug}`, await renderClub(slug)]);
     const teams = [...new Set(file.affiliations.map((a) => a.teamSlug))];
-    // 48, Mt. Carmel since the 2026-11-26 sweep, and Marina since MaxPreps listed it (2026-12-05).
-    expect(teams).toHaveLength(50);
+    // 48, Mt. Carmel since the 2026-11-26 sweep, Marina since MaxPreps listed it (2026-12-05), and Newport Harbor,
+    // whose one tie is on a row of its school's list: a varsity tie like the rest since the rosters are built from the registry.
+    expect(teams).toHaveLength(51);
     for (const slug of teams) pages.push([`/teams/${slug}`, await renderTeam(slug)]);
     for (const [route, html] of pages) expect(affiliationLeaks(html, file, { publicTerms: PUBLIC_TERMS }), route).toEqual([]);
   });

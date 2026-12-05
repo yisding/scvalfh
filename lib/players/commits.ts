@@ -6,18 +6,18 @@
  * The file is research, written by hand and checked twice; no script rebuilds it (see lib/players/commits-schema.ts),
  * and `pnpm build-players` only keeps it keyed.
  * It is one file for every build: a commitment is filed under its person's registry id, and this module serves the
- * commitments of the people this build's varsity rows are this season (data/<sport>/player-index.json,
- * lib/players/player-index.ts), named as those rows are. A person on no varsity row of this build (she graduated,
+ * commitments of the people on this build's varsity rows this season, each of which names its person
+ * (lib/players/rosters.ts), named as those rows are. A person on no varsity row of this build (she graduated,
  * or plays another sport) is kept in the file and shown nowhere here. It is imported so the build bundles it, for
  * the reason lib/players/rosters.ts gives: a Worker has no project filesystem. It is validated once at module
  * scope — the schema, then the join to the rosters the schema cannot see — so a bad file fails at import time
  * rather than half-way through a render. There is no env override, for lib/players/clubs.ts' reason: nothing
  * else writes the file, and the tests that need a bad one build it in memory and pass it to `loadCommits`.
  *
- * The join, on team slug + MaxPreps athleteId (a listed row's: listedPlayerKey), is against the MERGED rosters
+ * The join, on team slug + the person's registry id, is against the rosters the pages show
  * (`getAllEnrichedRosters`), so the checks see the grade and level a reader sees. Every commitment
  * must:
- *   1. join to a row of that team (the person's varsity row: the overlay's `level` keeps JV rows out)
+ *   1. join to a row of that team's varsity squad, whichever list it is read from
  *   2. agree with every class year a source states: with the row's grade when it has one, else
  *      with each other, and be a class a high school roster of the season can hold (a player with
  *      no grade anywhere still gets one class year, or none)
@@ -42,19 +42,16 @@ import {
   type CommitsFile,
   type CommitsView,
 } from './commits-schema';
-import { goneFrom, homeRow } from './player-index';
+import { goneFrom } from './player-index';
 import { SPORT_ID } from '../sports/current';
 import { reportDrift } from './roster-drift';
-import { joinToRoster, playerKey } from './roster-join';
+import { joinToRoster, playerKey, type JoinTeam } from './roster-join';
 import {
   classOf,
   effectiveClassOf,
   getAllEnrichedRosters,
-  getRosters,
-  listedPlayerKey,
-  withListedRows,
+  getRosterSeason,
   type MergedPlayer,
-  type MergedTeamRoster,
 } from './rosters';
 import { getTeamBySlug } from '../teams';
 import type { TeamSlug } from '../types';
@@ -85,8 +82,8 @@ export type {
  */
 export function loadCommits(
   raw: unknown,
-  teams: readonly MergedTeamRoster[] = getAllEnrichedRosters(),
-  season: string = getRosters().season,
+  teams: readonly JoinTeam[] = getAllEnrichedRosters(),
+  season: string = getRosterSeason(),
 ): CommitsView {
   return loadAndJoin(raw, teams, season).file;
 }
@@ -95,23 +92,20 @@ export function loadCommits(
  * The file as this build's pages read it: its round's record, the commitments of the people on its varsity rows
  * (named as their rows are), and the colleges those name, each with only the programs they name.
  */
-function viewOf(file: CommitsFile, teams: readonly MergedTeamRoster[], season: string): CommitsView {
-  const named = new Map(teams.flatMap((t) => t.players.flatMap((p) => (p.athleteId === null ? [] : [[playerKey(t.slug, p.athleteId), p.fullName] as const]))));
+function viewOf(file: CommitsFile, teams: readonly JoinTeam[], season: string): CommitsView {
+  const home = new Map<string, { team: string; name: string }>();
+  for (const t of teams) for (const p of t.players) if (p.playerId !== null && !home.has(p.playerId)) home.set(p.playerId, { team: t.slug, name: p.fullName });
   const commitments: Commitment[] = file.commitments.flatMap(({ name, playerId, ...c }) => {
-    const home = homeRow(playerId);
-    // Her varsity row: a MaxPreps one, or her row of a school's own varsity list (otherRosters `listed`), keyed as
-    // that row is (listedPlayerKey) while the team page shows the list.
-    const row = home !== null && home.level === 'varsity' ? home : null;
+    const row = home.get(playerId);
     if (!row) {
       // On a row this season that no source lists any more (a coach dropped it): roster drift, kept and reported.
-      const team = home === null ? goneFrom(playerId) : null;
+      const team = goneFrom(playerId);
       if (team !== null) {
         reportDrift({ file: 'commitments', teamSlug: team, who: `${name} (${c.college})`, key: playerId, what: 'no roster row lists this player any more', leftOut: 'record' });
       }
       return [];
     }
-    if (row.athleteId === null) return [{ teamSlug: row.team, athleteId: listedPlayerKey(row.name), playerId, fullName: row.name, ...c }];
-    return [{ teamSlug: row.team, athleteId: row.athleteId, playerId, fullName: named.get(playerKey(row.team, row.athleteId)) ?? name, ...c }];
+    return [{ teamSlug: row.team, playerId, fullName: row.name, ...c }];
   });
   const programs = new Set(commitments.map((c) => `${c.college} ${c.sport}`));
   const colleges = file.colleges
@@ -124,24 +118,22 @@ function viewOf(file: CommitsFile, teams: readonly MergedTeamRoster[], season: s
 /** loadCommits, plus the merged row each committed player joined to, by `playerKey`. */
 function loadAndJoin(
   raw: unknown,
-  teams: readonly MergedTeamRoster[],
+  teams: readonly JoinTeam[],
   season: string,
 ): { file: CommitsView; rows: Map<string, MergedPlayer> } {
   const file = viewOf(validateData('commitments', CommitsFileSchema, raw), teams, season);
   // A commitment the roster no longer supports is left out of the file this module serves (lib/players/roster-drift.ts).
-  // A listed player's commitment joins her listed row: once MaxPreps lists the team, that row is gone, her home row
-  // is her MaxPreps one, and the commitment follows it.
-  const { rows, joined } = joinToRoster(file.commitments, withListedRows(teams), season, {
+  const { rows, joined } = joinToRoster(file.commitments, teams, season, {
     label: 'commitments',
     noun: 'commitments',
     subject: (c) => c.college,
   });
   // Step 3 for a row with no grade (lib/players/roster-join.ts checked the rest): the sources must settle
   // on one class year a high school roster of the season can hold, which commitClassOf shows. It reads the
-  // row's grade, which a refresh can take away (or a rosterBehind correction with it), so a commitment that
+  // row's grade, which a refresh can take away, so a commitment that
   // fails it is roster drift too: left out and reported, not thrown.
   file.commitments = joined.filter((c) => {
-    if (rows.get(playerKey(c.teamSlug, c.athleteId))!.grade !== null) return true;
+    if (rows.get(playerKey(c.teamSlug, c.playerId))!.grade !== null) return true;
     const stated = [...new Set(c.sources.flatMap((s) => (s.statedClassYear === null ? [] : [s.statedClassYear])))];
     const why =
       stated.length > 1 ? `sources disagree on the class year (${stated.join(', ')}) and the roster has no grade`
@@ -149,37 +141,37 @@ function loadAndJoin(
       : stated.length === 1 && (stated[0] < classOf(season, 12) || stated[0] > classOf(season, 9)) ? `a source says class of ${stated[0]}, not a class on a ${season} high school roster`
       : null;
     if (why === null) return true;
-    reportDrift({ file: 'commitments', teamSlug: c.teamSlug, who: `${c.fullName} (${c.college})`, key: c.playerId ?? c.athleteId, what: why, leftOut: 'record' });
-    rows.delete(playerKey(c.teamSlug, c.athleteId));
+    reportDrift({ file: 'commitments', teamSlug: c.teamSlug, who: `${c.fullName} (${c.college})`, key: c.playerId, what: why, leftOut: 'record' });
+    rows.delete(playerKey(c.teamSlug, c.playerId));
     return false;
   });
   return { file, rows };
 }
 
-const SEASON = getRosters().season;
+const SEASON = getRosterSeason();
 /** The file, and the merged roster row each committed player joined to at load time, by `playerKey`. */
 const { file, rows: ROW_BY_PLAYER } = loadAndJoin(bundled, getAllEnrichedRosters(), SEASON);
 
 /**
  * The merged roster row a commitment joined to at load time: the name, grade and level the team
  * page shows. Every commitment has one (loadCommits checked), so this throws only for a team and
- * athleteId no commitment names.
+ * person no commitment names.
  */
-export function getCommittedPlayer(c: Pick<Commitment, 'teamSlug' | 'athleteId'>): MergedPlayer {
-  const row = ROW_BY_PLAYER.get(playerKey(c.teamSlug, c.athleteId));
-  if (!row) throw new Error(`lib/players/commits.ts: no roster row for ${c.teamSlug} / ${c.athleteId}`);
+export function getCommittedPlayer(c: Pick<Commitment, 'teamSlug' | 'playerId'>): MergedPlayer {
+  const row = ROW_BY_PLAYER.get(playerKey(c.teamSlug, c.playerId));
+  if (!row) throw new Error(`lib/players/commits.ts: no roster row for ${c.teamSlug} / ${c.playerId}`);
   return row;
 }
 
 /**
- * The class a committed player graduates with: the roster grade's (MaxPreps', else the overlay's, or
- * the corrected grade where the overlay records MaxPreps' roster shows last season's — lib/players/rosters.ts
- * effectiveClassOf), else the one class year the sources state (loadCommits checked they agree), else null.
+ * The class a committed player graduates with: her row's grade's (the corrected one where a person recorded
+ * that the list shows last season's: lib/players/rosters.ts), else the one class year the sources state
+ * (loadCommits checked they agree), else null.
  * `row` is the merged row the commitment joined to; the tests pass one built in memory.
  */
 export function commitClassOf(
   c: Commitment,
-  row: Pick<MergedPlayer, 'grade' | 'conflicts'> = getCommittedPlayer(c),
+  row: Pick<MergedPlayer, 'grade'> = getCommittedPlayer(c),
 ): number | null {
   const cls = effectiveClassOf(SEASON, row);
   if (cls !== null) return cls;
@@ -196,7 +188,7 @@ const BY_COLLEGE = new Map<string, Commitment[]>(file.colleges.map((c) => [c.slu
 const BY_PLAYER = new Map<string, Commitment>();
 for (const c of file.commitments) {
   BY_COLLEGE.get(c.college)!.push(c);
-  BY_PLAYER.set(playerKey(c.teamSlug, c.athleteId), c);
+  BY_PLAYER.set(playerKey(c.teamSlug, c.playerId), c);
 }
 
 const schoolName = (slug: string) => getTeamBySlug(slug)?.name ?? slug;

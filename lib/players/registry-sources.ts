@@ -17,9 +17,8 @@
  *                                    is an observation naming its source, each recorded conflict a
  *                                    rejected one, `sourceName` another spelling, and `level` moves the
  *                                    row to the squad the school says it is on. A team's otherRosters
- *                                    `listed` (the school's own varsity list, for a team MaxPreps lists
- *                                    nobody for) is one sighting per listed name, with no id, while the
- *                                    team page shows it.
+ *                                    `listed` (the school's own varsity list) is one sighting per listed
+ *                                    name, with no id, whether or not MaxPreps lists the team.
  *   player-stats.json                the stat sheet's number for the career, filed under varsity
  *                                    unless the player's only row that season is a JV one
  *   prior-players.json               a past season's stat sheet: career id, rebuilt name, class,
@@ -67,7 +66,19 @@ const sourced = { kind: text, source: text };
 const OtherRostersInput = z.looseObject({
   status: text,
   source: text.optional(),
-  players: z.array(z.looseObject({ firstName: text, lastName: text, position: text.nullable() })).optional(),
+  players: z
+    .array(
+      z.looseObject({
+        firstName: text,
+        lastName: text,
+        position: text.nullable(),
+        jersey: text.nullable().optional(),
+        grade: z.number().int().min(9).max(12).nullable().optional(),
+        height: z.string().nullable().optional(),
+        captain: z.boolean().optional(),
+      }),
+    )
+    .optional(),
 });
 
 export const EnrichmentInput = z.looseObject({
@@ -87,7 +98,7 @@ export const EnrichmentInput = z.looseObject({
           positions: z.looseObject({ value: z.array(text).min(1), ...sourced }).nullable(),
           jersey: z.looseObject({ value: text, ...sourced }).nullable(),
           height: z.looseObject({ value: text, ...sourced }).nullable(),
-          conflicts: z.array(z.looseObject({ field: z.enum(['jersey', 'grade', 'position', 'height']), other: text, ...sourced })),
+          conflicts: z.array(z.looseObject({ field: z.enum(['jersey', 'grade', 'position', 'height']), other: text, rosterBehind: z.literal(true).optional(), ...sourced })),
         }),
       ),
     }),
@@ -253,7 +264,9 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
               : c.field === 'position' ? { positions: c.other.split(',').map((p) => p.trim()).filter(Boolean) }
               : HEIGHT.test(c.other) ? { height: c.other } : null;
             // A statement the registry cannot hold (a grade of "13", a position of ",") is left out.
-            if (said && !(said.positions !== undefined && said.positions.length === 0)) observations.push({ ...cite(c), ...said, rejected: true });
+            if (said && !(said.positions !== undefined && said.positions.length === 0)) {
+              observations.push({ ...cite(c), ...said, rejected: true, ...(c.rosterBehind && said.grade !== undefined ? { behind: true as const } : {}) });
+            }
           }
         }
         const isSplit = row.careerId !== null && split.has(`${team.slug} ${page} ${row.careerId} ${nameKey(asRow.fullName)}`);
@@ -275,15 +288,13 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
   fromPage(files.rosters, 'varsity', overlay);
   if (files.jvRosters) fromPage(files.jvRosters, 'jv', new Map());
 
-  // A school's own varsity list, for a team MaxPreps lists nobody for: read while the team page shows it, which is
-  // while no MaxPreps row of the team is a varsity one (lib/players/rosters.ts mergedListedRows). Once MaxPreps lists
-  // the team, its rows are the sightings, and each listed player is joined to her MaxPreps row by her name.
-  const rostered = new Map(files.rosters.teams.map((t) => [t.slug, t.players]));
+  // A school's own varsity list (otherRosters `listed`): one sighting per listed name, with no id, whether or not
+  // MaxPreps lists the team. Where it does, a listed player and her MaxPreps row are one person by her name, and
+  // the list is one more statement about her: which of the two lists says who is on the team is the roster's
+  // business (lib/players/team-rosters-build.ts), not the registry's.
   for (const team of files.enrichment?.teams ?? []) {
     const other = team.otherRosters;
     if (other?.status !== 'listed' || !other.players) continue;
-    const onMaxPreps = (rostered.get(team.slug) ?? []).some((row) => row.athleteId === null || overlay.get(`${team.slug} ${row.athleteId}`)?.level !== 'jv');
-    if (onMaxPreps) continue;
     for (const p of other.players) {
       const name = `${p.firstName} ${p.lastName}`;
       sightings.push({
@@ -293,7 +304,16 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
         firstName: p.firstName,
         lastName: p.lastName,
         observations: [
-          { src: 'school-roster', ...(other.source ? { url: other.source } : {}), name, ...(p.position !== null ? { positions: [p.position] } : {}) },
+          {
+            src: 'school-roster',
+            ...(other.source ? { url: other.source } : {}),
+            name,
+            ...(p.jersey != null ? { jersey: p.jersey } : {}),
+            ...(p.grade != null ? { grade: p.grade } : {}),
+            ...(p.position !== null ? { positions: [p.position] } : {}),
+            ...(p.height != null && HEIGHT.test(p.height) ? { height: p.height } : {}),
+            ...(p.captain === true ? { captain: true as const } : {}),
+          },
         ],
       });
     }

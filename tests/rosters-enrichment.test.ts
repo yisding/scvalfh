@@ -28,14 +28,14 @@ import {
   getAllEnrichedRosters,
   getEnrichedTeamRoster,
   getRosterEnrichment,
-  getRosters,
-  getTeamRoster,
-  rosterBehindGrade,
+  getJvSquad,
+  listBehindGrade,
 } from '../lib/players/rosters';
 import { TEAMS, getTeamBySlug, teamsInLeague } from '../lib/teams';
 import { describeDrift, type RosterDrift } from '../lib/players/roster-drift';
 import { REPO, runScript } from './helpers';
-import { readAccountsFile } from '../lib/players/registry-file';
+import { publishTeamRosters, readAccountsFile } from '../lib/players/registry-file';
+import { formatTeamRosters, type TeamRostersFile } from '../lib/players/team-rosters-schema';
 import type { IndexAccountTuple, PlayerIndexFile } from '../lib/players/player-index-schema';
 
 /**
@@ -65,6 +65,14 @@ const DERIVED_FROM_OTHER: Record<string, readonly string[]> = {
 };
 
 const base = JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'rosters.json'), 'utf8')) as Rosters;
+/** The rosters as the site reads them (lib/players/rosters.ts): every MaxPreps row a line answers to names its person. */
+const published = JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'team-rosters.json'), 'utf8')) as TeamRostersFile;
+/** `<team> <athleteId>` → the person that MaxPreps row is. */
+const PERSON_OF_ROW = new Map(
+  published.teams.flatMap((t) =>
+    [...t.varsity.players, ...t.jv.players].flatMap((l) => (l.playerId === null ? [] : (l.maxpreps?.athleteIds ?? []).map((id) => [`${t.slug} ${id}`, l.playerId as string] as const))),
+  ),
+);
 const overlayFile = JSON.parse(
   readFileSync(path.join(REPO, 'data', 'field-hockey', 'rosters-enrichment.json'), 'utf8'),
 ) as RosterEnrichment;
@@ -83,8 +91,7 @@ type OverlayRecord = RosterEnrichment['teams'][number]['players'][number] & { pr
 const raw: Omit<RosterEnrichment, 'teams'> & { teams: Array<Omit<RosterEnrichment['teams'][number], 'players'> & { players: OverlayRecord[] }> } = (() => {
   const accounts = readAccountsFile(REPO);
   const pagesOf = new Map((accounts?.players ?? []).map((p) => [p.playerId, p.accounts]));
-  const index = JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'player-index.json'), 'utf8')) as { rows: Array<[string, string, string, string | null, string]> };
-  const personOf = new Map(index.rows.flatMap(([id, team, , athleteId]) => (athleteId === null ? [] : [[`${team} ${athleteId}`, id] as const])));
+  const personOf = PERSON_OF_ROW;
   const rows = new Map(base.teams.map((t) => [t.slug, t.players]));
   return {
     ...overlayFile,
@@ -181,21 +188,32 @@ const pre: typeof raw = {
   })),
 };
 
+/** The rosters `pnpm build-players` would publish from the committed files with `enrichment` (and `rosters`) in their place. */
+function publish(enrichment: RosterEnrichment, rosters?: Rosters): TeamRostersFile {
+  return publishTeamRosters(REPO, 'field-hockey', 'tests/rosters-enrichment.test.ts', {
+    'data/field-hockey/rosters-enrichment.json': enrichment,
+    ...(rosters ? { 'data/field-hockey/rosters.json': rosters } : {}),
+  });
+}
+
 /**
- * Load lib/players/rosters.ts in a child process with `enrichment` swapped in (through scripts/roster-drift.ts), and
- * return what it found wrong: what it printed to stderr when the load failed, else the overlay's roster drift
- * (lib/players/roster-drift.ts: a record or field the roster no longer supports is left out, not thrown), one line
- * each; '' when it loaded clean. The load-time checks need both files, so only a real load shows them.
+ * Load lib/players/rosters.ts in a child process with `enrichment` swapped in (through scripts/roster-drift.ts), over
+ * the rosters the registry build would publish from it, and return what it found wrong: what it printed to stderr
+ * when the load failed, else the overlay's roster drift (lib/players/roster-drift.ts: a record or field the roster no
+ * longer supports is left out, not thrown), one line each; '' when it loaded clean.
  */
 function loadError(enrichment: RosterEnrichment, rosters?: Rosters, index?: PlayerIndexFile): string {
   const dir = mkdtempSync(path.join(tmpdir(), 'scvalfh-enrich-'));
   const file = path.join(dir, 'bad.json');
   writeFileSync(file, JSON.stringify(enrichment));
-  const env: NodeJS.ProcessEnv = { ...process.env, SCVAL_ROSTERS_ENRICHMENT: file };
-  if (rosters) {
-    env.SCVAL_ROSTERS = path.join(dir, 'rosters.json');
-    writeFileSync(env.SCVAL_ROSTERS, JSON.stringify(rosters));
+  const env: NodeJS.ProcessEnv = { ...process.env, SCVAL_ROSTERS_ENRICHMENT: file, SCVAL_TEAM_ROSTERS: path.join(dir, 'team-rosters.json') };
+  let built: TeamRostersFile;
+  try {
+    built = publish(enrichment, rosters);
+  } catch (e) {
+    return String(e);
   }
+  writeFileSync(env.SCVAL_TEAM_ROSTERS!, formatTeamRosters(built));
   if (index) {
     env.SCVAL_PLAYER_INDEX = path.join(dir, 'player-index.json');
     writeFileSync(env.SCVAL_PLAYER_INDEX, JSON.stringify(index));
@@ -211,7 +229,7 @@ const committedIndex = JSON.parse(readFileSync(path.join(REPO, 'data', 'field-ho
 /** The committed player index with one more recruiting page for the person on a team's MaxPreps row. */
 function indexWithPage(slug: string, athleteId: string, page: IndexAccountTuple): PlayerIndexFile {
   const index = structuredClone(committedIndex);
-  const person = index.rows.find(([, team, , id]) => team === slug && id === athleteId)![0];
+  const person = PERSON_OF_ROW.get(`${slug} ${athleteId}`)!;
   index.accounts[person] = [...(index.accounts[person] ?? []), page];
   return index;
 }
@@ -385,7 +403,7 @@ describe('data/field-hockey/rosters-enrichment.json', () => {
     // A partial list must say what it lists and link it.
     const bad = structuredClone(overlayFile) as unknown as { teams: Array<{ slug: string; otherRosters?: unknown }> };
     bad.teams.find((t) => t.slug === 'marin-academy')!.otherRosters = { status: 'partial', checkedOn: '2026-10-03' };
-    expect(loadError(bad as unknown as RosterEnrichment)).toMatch(/otherRosters failed validation/);
+    expect(loadError(bad as unknown as RosterEnrichment)).toMatch(/rosters-enrichment team facts[\s\S]*otherRosters/);
   });
 
   it('holds a listed roster as its source writes it: 20 names each, no name twice, validated at load', () => {
@@ -407,12 +425,16 @@ describe('data/field-hockey/rosters-enrichment.json', () => {
       t.otherRosters = { ...(t.otherRosters as object), players };
       return loadError(bad as unknown as RosterEnrichment);
     };
-    expect(withList([])).toMatch(/otherRosters failed validation/);
+    // Refused by the reader's contract (lib/players/rosters.ts), or before it by the registry build's own reading.
+    const refused = /otherRosters/;
+    expect(withList([])).toMatch(refused);
     const one = { firstName: 'Ravyn', lastName: 'Arazi', position: null };
-    expect(withList([one, one])).toMatch(/otherRosters failed validation/);
-    expect(withList([{ ...one, grade: 12 }])).toMatch(/otherRosters failed validation/);
+    expect(withList([one, one])).toMatch(refused);
+    // A list may give a player's number, grade, height and captaincy too, where its page does (2026-12-05).
+    expect(withList([{ ...one, grade: 12, jersey: '7', height: '5\'6"', captain: true }])).toBe('');
+    expect(withList([{ ...one, grade: 13 }])).toMatch(refused);
     // A listed player's recruiting pages are her person's (data/player-accounts.json), never the list's.
-    expect(withList([{ ...one, profiles: [] }])).toMatch(/otherRosters failed validation/);
+    expect(withList([{ ...one, profiles: [] }])).toMatch(refused);
   });
 
   it('tags every filled value with a source, a kind and a confidence', () => {
@@ -457,22 +479,30 @@ describe('data/field-hockey/rosters-enrichment.json', () => {
     }
   });
 
-  it('refuses a record that would overwrite MaxPreps (asserted at load, not just by the schema)', () => {
+  /** The published line a MaxPreps row of a team answers to. */
+  const lineOf = (file: TeamRostersFile, slug: string, athleteId: string) =>
+    file.teams.find((t) => t.slug === slug)!.varsity.players.find((l) => l.maxpreps?.athleteIds.includes(athleteId))!;
+
+  it('never lets a record replace a value MaxPreps has: the row keeps MaxPreps\' and the other value is a disagreement', () => {
     const bad = structuredClone(overlayFile);
     const si = bad.teams.find((t) => t.slug === 'st-ignatius')!;
-    // Storey Lewis has a MaxPreps grade (12); her existing record (a height) must not add one.
+    // Storey Lewis has a MaxPreps grade (12); her existing record (a height) says 11.
     const storey = base.teams.find((t) => t.slug === 'st-ignatius')!.players[0];
     expect(storey.grade).toBe(12);
     const record = si.players.find((p) => p.athleteId === storey.athleteId)!;
     record.grade = { value: 11, derived: false, kind: 'school-site', source: 'https://example.com/', confidence: 'high', note: null };
-    // The schema alone accepts it (it cannot see the base file)...
+    // The schema alone accepts it (it cannot see the MaxPreps file)...
     expect(RosterEnrichmentSchema.safeParse(bad).success).toBe(true);
-    // ...which is why lib/players/rosters.ts re-checks the join at load. Exercise that check in a child
-    // process with the bad file swapped in.
-    expect(loadError(bad)).toMatch(/grade would overwrite a MaxPreps value/);
+    // ...and the rosters built from it keep MaxPreps' grade, with the record's as a source that disagrees: a fill
+    // MaxPreps later contradicts needs no hand edit, and nothing is dropped unseen.
+    const line = lineOf(publish(bad), 'st-ignatius', storey.athleteId!);
+    expect(line.grade).toBe(12);
+    expect(line.from.grade).toEqual({ src: 'maxpreps-roster' });
+    expect(line.conflicts).toContainEqual({ field: 'grade', kept: '12', other: '11', src: 'enrichment', kind: 'school-site', url: 'https://example.com/' });
+    expect(loadError(bad)).toBe('');
   });
 
-  it('names only a "Player #N" stand-in, never a row MaxPreps names (asserted at load)', () => {
+  it('names only a "Player #N" stand-in, never a row MaxPreps names (left out, and reported)', () => {
     const name = {
       value: 'Ann Other', firstName: 'Ann', lastName: 'Other', kind: 'hudl' as const,
       source: 'https://www.hudl.com/profile/1', confidence: 'high' as const, note: null,
@@ -483,6 +513,9 @@ describe('data/field-hockey/rosters-enrichment.json', () => {
     const storey = base.teams.find((t) => t.slug === 'st-ignatius')!.players[0];
     bad.teams.find((t) => t.slug === 'st-ignatius')!.players.find((p) => p.athleteId === storey.athleteId)!.name = name;
     expect(RosterEnrichmentSchema.safeParse(bad).success).toBe(true);
+    const built = publish(bad);
+    expect(lineOf(built, 'st-ignatius', storey.athleteId!)).toMatchObject({ name: storey.fullName, from: { name: { src: 'maxpreps-roster' } } });
+    expect(built.unplaced).toContainEqual({ teamSlug: 'st-ignatius', name: storey.fullName, key: storey.athleteId, what: 'name would overwrite a MaxPreps name', field: true });
     expect(loadError(bad)).toMatch(/name would overwrite a MaxPreps name/);
   });
 });
@@ -1045,12 +1078,24 @@ describe('recruiting profiles', () => {
     expect(names('marin-catholic')).not.toContain('Alexandra Schmidt');
   });
 
-  it('reaches the merged view: each row shows its person\'s pages, less one whose class year the roster contradicts', () => {
+  it('reaches the squads: each row shows its person\'s pages, less one whose class year the roster contradicts', () => {
     for (const t of raw.teams) {
-      const merged = new Map(getEnrichedTeamRoster(t.slug)!.players.map((p) => [p.athleteId, p]));
+      // A record's row is on the varsity squad, or (a row a school source marks JV) on the JV squad; a player
+      // MaxPreps lists twice is one row.
+      const merged = new Map(
+        [...getEnrichedTeamRoster(t.slug)!.players, ...(getJvSquad(t.slug)?.players ?? [])].flatMap((p) => p.athleteIds.map((id) => [id, p] as const)),
+      );
       for (const e of t.players) {
-        const row = merged.get(e.athleteId)!;
-        const kept = e.profiles.filter((x) => x.classOf === null || row.grade === null || classYearAgrees(base.season, row, x.classOf));
+        const row = merged.get(e.athleteId);
+        // A row the JV squad's list of record does not name is on neither squad (a JV-marked row of a varsity page).
+        if (row === undefined) {
+          expect(e.level, `${t.slug} / ${e.fullName}`).toBe('jv');
+          continue;
+        }
+        const kept = e.profiles.filter(
+          // A MaxPreps career page is never linked from a JV row.
+          (x) => (x.classOf === null || row.grade === null || classYearAgrees(base.season, row, x.classOf)) && (row.level === 'varsity' || x.platform !== 'maxpreps'),
+        );
         // Field hockey's rounds' pages, and any page another build's round linked for the same person.
         expect(row.profiles.map((x) => [x.platform, x.url, x.classOf, x.sport]), `${t.slug} / ${e.fullName}`).toEqual(
           expect.arrayContaining(kept.map((x) => [x.platform, x.url, x.classOf, x.sport])),
@@ -1079,7 +1124,8 @@ describe('the load-time rules hold for every league, not just SCVAL', () => {
       maxprepsTeamId: t.teamId,
       athleteCount: donor.athleteCount,
       staffCount: donor.staffCount,
-      players: donor.players,
+      // A copy: the row pushed onto Redwood below must not reach the committed capture's Cupertino.
+      players: [...donor.players],
       fetchedAt: base.fetchedAt,
     });
   }
@@ -1102,7 +1148,7 @@ describe('the load-time rules hold for every league, not just SCVAL', () => {
     }
   });
 
-  it('refuses a record for a player the team does not list, or one that would overwrite MaxPreps', () => {
+  it('leaves out a record for a player the team does not list, and never lets one overwrite MaxPreps', () => {
     const stranger = structuredClone(cleanRaw);
     stranger.teams.find((t) => t.slug === 'leigh')!.players.push(
       { ...record({ value: 11, derived: false, ...sourced }), athleteId: 'not-an-athlete' } as never,
@@ -1112,28 +1158,33 @@ describe('the load-time rules hold for every league, not just SCVAL', () => {
     const pending = structuredClone(cleanRaw);
     pending.teams.find((t) => t.slug === 'carmel')!.players.push(record({ value: 11, derived: false, ...sourced }) as never);
     expect(loadError(pending, rosters)).toMatch(/not a MaxPreps row of this team/);
+    // A record whose grade MaxPreps contradicts loads: the row keeps MaxPreps', and the record's is a disagreement.
     const overwrite = structuredClone(cleanRaw);
     overwrite.teams.find((t) => t.slug === 'redwood')!.players.push(
-      { ...record({ value: 10, derived: false, ...sourced }), athleteId: withGrade.athleteId!, fullName: withGrade.fullName } as never,
+      { ...record({ value: withGrade.grade === 10 ? 11 : 10, derived: false, ...sourced }), athleteId: withGrade.athleteId!, fullName: withGrade.fullName } as never,
     );
-    expect(loadError(overwrite, rosters)).toMatch(/grade would overwrite a MaxPreps value/);
+    expect(loadError(overwrite, rosters)).toBe('');
+    const line = publish(overwrite, rosters).teams.find((t) => t.slug === 'redwood')!.varsity.players.find((l) => l.maxpreps?.athleteIds.includes(withGrade.athleteId!))!;
+    expect(line.grade).toBe(withGrade.grade);
+    expect(line.conflicts.filter((c) => c.field === 'grade' && c.src === 'enrichment')).toHaveLength(1);
   });
 });
 
 describe('lib/players/rosters.ts merged view', () => {
   it('fills blanks from the overlay and says where each value came from', () => {
     const cup = getEnrichedTeamRoster('cupertino')!;
-    expect(getTeamRoster('cupertino')!.players.every((p) => p.grade === null)).toBe(true);
+    expect(base.teams.find((t) => t.slug === 'cupertino')!.players.every((p) => p.grade === null)).toBe(true);
+    expect(cup.record).toBe('maxpreps');
     expect(cup.players.every((p) => p.grade !== null)).toBe(true);
     for (const p of cup.players) {
-      expect(p.provenance.grade).not.toBe('maxpreps');
+      expect(p.provenance.grade).not.toBe('list');
       expect(p.provenance.grade).not.toBeNull();
       expect((p.provenance.grade as { kind: string }).kind).toBe('school-site');
       expect(p.gradeClass).toBe((['Fr.', 'So.', 'Jr.', 'Sr.'] as const)[p.grade! - 9]);
     }
     const si = getEnrichedTeamRoster('st-ignatius')!;
     const storey = si.players.find((p) => p.fullName === 'Storey Lewis')!;
-    expect(storey.provenance.grade).toBe('maxpreps');
+    expect(storey.provenance.grade).toBe('list');
     expect(storey.height).toMatch(/^\d'\d{1,2}"$/);
     expect((storey.provenance.height as { kind: string }).kind).toBe('school-site');
     const gigi = si.players.find((p) => p.fullName === 'Gigi Colant')!;
@@ -1154,11 +1205,24 @@ describe('lib/players/rosters.ts merged view', () => {
   });
 
   it('carries the Los Gatos squad split and the coaches', () => {
+    // MaxPreps' Los Gatos varsity page carries the whole program, 58 rows: the 28 a school source says are JV are on
+    // the JV squad (whose list of record is the school's own JV list), and the other 30 (28 the school lists as
+    // varsity, 2 it lists nowhere) are the varsity squad.
     const lg = getEnrichedTeamRoster('los-gatos')!;
-    expect(lg.players.length).toBe(58);
-    expect(lg.players.filter((p) => p.level === 'varsity').length).toBe(28);
-    expect(lg.players.filter((p) => p.level === 'jv').length).toBe(28);
-    expect(lg.players.filter((p) => p.level === null).length).toBe(2);
+    const lgBase = base.teams.find((t) => t.slug === 'los-gatos')!;
+    const lgOverlay = overlayFile.teams.find((t) => t.slug === 'los-gatos')!;
+    expect(lgBase.players.length).toBe(58);
+    expect(lgOverlay.players.filter((p) => p.level === 'varsity').length).toBe(28);
+    expect(lgOverlay.players.filter((p) => p.level === 'jv').length).toBe(28);
+    expect(lg.record).toBe('maxpreps');
+    expect(lg.players.length).toBe(30);
+    expect(lg.jvLeftOut).toBe(28);
+    expect(lg.players.every((p) => p.level === 'varsity')).toBe(true);
+    const lgJv = getJvSquad('los-gatos')!;
+    expect(lgJv.record).toBe('school');
+    const marked = new Set(lgOverlay.players.filter((p) => p.level === 'jv').map((p) => p.athleteId));
+    expect(lgJv.players.filter((p) => p.athleteIds.some((id) => marked.has(id))).length).toBe(28);
+    expect(lg.players.some((p) => p.athleteIds.some((id) => marked.has(id)))).toBe(false);
     // The one row whose level does not come from the school's lists: Beatrix Monk, varsity on her MAX Field Hockey
     // page's 2026 season ('Freshman Season, Varsity #1'), which the school's JV list has not caught up with.
     const lgRaw = raw.teams.find((t) => t.slug === 'los-gatos')!;
@@ -1170,8 +1234,13 @@ describe('lib/players/rosters.ts merged view', () => {
   });
 
   it('coverage after the overlay, for SCVAL', () => {
-    const scvalBase = getRosters().teams.filter((t) => SCVAL_SLUGS.has(t.slug)).flatMap((t) => t.players);
-    const all = getAllEnrichedRosters().filter((t) => SCVAL_SLUGS.has(t.slug)).flatMap((t) => t.players);
+    const scvalBase = base.teams.filter((t) => SCVAL_SLUGS.has(t.slug)).flatMap((t) => t.players);
+    // Every MaxPreps row of an SCVAL varsity page, as the squads show it: on the varsity squad, or (Los Gatos' 28
+    // JV-marked rows) on the JV squad.
+    const onPage = new Set(scvalBase.map((p) => p.athleteId));
+    const all = [...SCVAL_SLUGS]
+      .flatMap((slug) => [...getEnrichedTeamRoster(slug)!.players, ...(getJvSquad(slug)?.players ?? [])])
+      .filter((p) => p.athleteIds.some((id) => onPage.has(id)));
     expect(all.length).toBe(scvalBase.length);
     const n = (ps: ReadonlyArray<{ grade: number | null; position: string | null; height: string | null }>, k: 'grade' | 'position' | 'height') =>
       ps.filter((p) => p[k] !== null).length;
@@ -1236,14 +1305,15 @@ describe('a rosterBehind grade conflict (MaxPreps\' roster still shows last seas
   });
 
   it('gives the corrected grade and class to the helpers, and lets a stated class year be either grade\'s', () => {
+    // A row shows the corrected grade, and its conflict holds the list's own, a season behind (lib/players/rosters.ts).
     const plain = { grade: 11, conflicts: [] };
-    const marked = { grade: 11, conflicts: [RosterConflictSchema.parse(behind())] };
-    const unmarked = { grade: 11, conflicts: [RosterConflictSchema.parse({ ...behind(), rosterBehind: undefined })] };
-    expect([rosterBehindGrade(plain), rosterBehindGrade(marked), rosterBehindGrade(unmarked)]).toEqual([null, 12, null]);
+    const marked = { grade: 12, conflicts: [{ field: 'grade' as const, other: '11', listBehind: true }] };
+    const unmarked = { grade: 11, conflicts: [{ field: 'grade' as const, other: '12', listBehind: false }] };
+    expect([listBehindGrade(plain), listBehindGrade(marked), listBehindGrade(unmarked)]).toEqual([null, 11, null]);
     expect([effectiveGrade(plain), effectiveGrade(marked), effectiveGrade(unmarked)]).toEqual([11, 12, 11]);
     expect(effectiveClassOf('26-27', marked)).toBe(2027);
     expect(effectiveClassOf('26-27', plain)).toBe(2028);
-    expect(effectiveClassOf('26-27', { grade: null, conflicts: [] })).toBeNull();
+    expect(effectiveClassOf('26-27', { grade: null })).toBeNull();
     expect([2026, 2027, 2028, 2029].map((y) => classYearAgrees('26-27', marked, y))).toEqual([false, true, true, false]);
     expect([2027, 2028].map((y) => classYearAgrees('26-27', plain, y))).toEqual([false, true]);
     expect([2027, 2028].map((y) => classYearAgrees('26-27', unmarked, y))).toEqual([false, true]);
@@ -1253,13 +1323,13 @@ describe('a rosterBehind grade conflict (MaxPreps\' roster still shows last seas
     const grade = raw.teams.flatMap((t) => t.players.flatMap((p) => p.conflicts.filter((c) => c.field === 'grade')));
     expect(grade.length).toBe(38);
     expect(grade.some((c) => c.rosterBehind)).toBe(false);
-    for (const t of getAllEnrichedRosters()) for (const p of t.players) expect(effectiveGrade(p), p.fullName).toBe(p.grade);
+    for (const t of getAllEnrichedRosters()) for (const p of t.players) expect(listBehindGrade(p), p.fullName).toBeNull();
   });
 
   it('lets a profile one class year ahead load only with the marker, and only for MaxPreps\' own grade', () => {
     const rec = new Set(raw.teams.flatMap((t) => t.players.map((p) => `${t.slug} ${p.athleteId}`)));
-    // A row the player index knows (its person has something filed), so a page can be added for her.
-    const indexed = new Set(committedIndex.rows.flatMap(([, team, , id]) => (id === null ? [] : [`${team} ${id}`])));
+    // A row that is a person the registry knows, so a page can be added for her.
+    const indexed = new Set(PERSON_OF_ROW.keys());
     let junior: { slug: string; athleteId: string; fullName: string } | undefined;
     for (const t of base.teams) {
       const p = t.players.find((x) => x.grade === 11 && x.athleteId !== null && !rec.has(`${t.slug} ${x.athleteId}`) && indexed.has(`${t.slug} ${x.athleteId}`));
@@ -1280,7 +1350,8 @@ describe('a rosterBehind grade conflict (MaxPreps\' roster still shows last seas
     // accepted with it; two ahead is refused either way.
     expect(withProfile(classOf(base.season, 12), false)).toMatch(/ncsa profile says class of 2027, the roster shows grade 11/);
     expect(withProfile(classOf(base.season, 12), true)).toBe('');
-    expect(withProfile(classOf(base.season, 13), true)).toMatch(/ncsa profile says class of 2026, the roster shows grade 11/);
+    // (With the marker the row shows the corrected grade, 12.)
+    expect(withProfile(classOf(base.season, 13), true)).toMatch(/ncsa profile says class of 2026, the roster shows grade 12/);
 
     // MaxPreps catching up: on a row that now shows the conflict's corrected grade, the conflict is settled and the
     // file still loads (the refresh that brings the grade needs no hand edit).

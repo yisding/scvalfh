@@ -1,13 +1,15 @@
 /**
- * The team page's roster section (SPEC §1.1j), derived from the merged MaxPreps + enrichment
- * view in lib/players/rosters.ts, for every team of all five leagues. Pure, so tests/ui/roster-view.test.ts
+ * The team page's roster section (SPEC §1.1j), derived from the team's varsity squad in
+ * lib/players/rosters.ts, for every team of all five leagues. Pure, so tests/ui/roster-view.test.ts
  * can assert it over the real files.
  *
  * What the page promises, and this module enforces:
  *   - varsity only: rows a school source marks JV are left out and counted (Los Gatos' MaxPreps
  *     page is the whole program);
+ *   - one list says who is on the squad (its list of record): MaxPreps' roster page, or the school's own
+ *     list where MaxPreps lists nobody or a person chose the school's (`record`);
  *   - a blank is a blank: a fact nobody published is simply not printed, never guessed;
- *   - a value that did NOT come from MaxPreps carries `elsewhere`, which the page marks with †
+ *   - a value that did NOT come from that list carries `elsewhere`, which the page marks with †
  *     and explains under the list, with a link to every page those values came from;
  *   - where a source disagrees with the value shown, the disagreement is published (DESIGN §9's
  *     posture: trust comes from showing the disagreement, not from silently picking a side);
@@ -29,23 +31,21 @@ import { PROFILE_HOSTS } from '../../lib/players/rosters-schema';
 import {
   classOf,
   getEnrichedTeamRoster,
-  getRosters,
-  listedPlayerKey,
-  listedPlayerProfiles,
+  getRosterSeason,
   sortedPlayers,
-  type EnrichmentSource,
   type MergedPlayer,
   type MergedTeamRoster,
   type OtherRosters,
   type PlayerProfile,
   type ProfilePlatform,
-  type RosterConflict,
+  type RowConflict,
+  type RowSourceKind,
 } from '../../lib/players/rosters';
 import type { TeamSlug } from '../../lib/types';
 import { playerClubGroups, type RosterClubGroup } from '../clubs/club-view';
 import { SPORT_WORDS, playerCommitLine, sportLabel, type RosterCommitLine } from '../commits/commit-view';
-import { positionFromText, positionWords } from '../words/position-words';
-import { playerAnchors } from './player-anchors';
+import { positionWords } from '../words/position-words';
+import { playerAnchors, rowPositionWords } from './player-anchors';
 
 /**
  * How a conflict sentence names the source that disagrees. A MaxPreps roster page of an earlier
@@ -54,7 +54,8 @@ import { playerAnchors } from './player-anchors';
  * `news` covers student papers and local news alike (the Redwood Bark, BenitoLink), so it says
  * neither.
  */
-const KIND_WORDS: Record<RosterConflict['kind'], string> = {
+const KIND_WORDS: Record<RowSourceKind, string> = {
+  'maxpreps-roster': 'MaxPreps’ roster',
   'school-site': 'the school site',
   'school-pdf': 'the school’s roster PDF',
   news: 'a news story',
@@ -77,9 +78,9 @@ const SCOUTING_SITE_WORDS: Record<string, string> = {
  * player's Hudl profile is not the team's Hudl page, and a recruiting profile or scouting page says
  * which site it is on ("the player’s NCSA profile", "the player’s Prep Hoops page").
  */
-function conflictSourceLabel(c: Pick<RosterConflict, 'kind' | 'source'>): string {
-  const host = hostLabel(c.source);
-  if (host === null) return KIND_WORDS[c.kind];
+function conflictSourceLabel(c: Pick<RowConflict, 'kind' | 'source'>): string {
+  const host = c.source === null ? null : hostLabel(c.source);
+  if (host === null || c.source === null) return KIND_WORDS[c.kind];
   const on = (domain: string) => host === domain || host.endsWith(`.${domain}`);
   if (c.kind === 'hudl' && on('hudl.com') && /^\/profile\//.test(new URL(c.source).pathname)) {
     return 'the player’s Hudl profile';
@@ -96,7 +97,8 @@ function conflictSourceLabel(c: Pick<RosterConflict, 'kind' | 'source'>): string
 }
 
 /** How the † footnote names each kind of source a shown value came from. */
-const FOOTNOTE_WORDS: Record<EnrichmentSource['kind'], [one: string, many: string]> = {
+const FOOTNOTE_WORDS: Partial<Record<RowSourceKind, [one: string, many: string]>> = {
+  'maxpreps-roster': ['MaxPreps’ roster', 'MaxPreps’ roster'],
   'school-site': ['the school’s athletics site', 'the school’s athletics site'],
   'school-pdf': ['the school’s roster PDF', 'the school’s roster PDF'],
   news: ['a news story', 'news stories'],
@@ -121,7 +123,7 @@ export function seasonPage(url: string): { season: string; jv: boolean; label: s
 
 /** Seasons between a page's season ("2025-26") and the roster file's ("26-27"): 1. */
 function seasonsSince(pageSeason: string): number {
-  const current = /^(\d{2})-\d{2}$/.exec(getRosters().season);
+  const current = /^(\d{2})-\d{2}$/.exec(getRosterSeason());
   const page = /^20(\d{2})-\d{2}$/.exec(pageSeason);
   return current && page ? Number(current[1]) - Number(page[1]) : 0;
 }
@@ -170,7 +172,7 @@ export function profilePlatformWords(platforms: readonly ProfilePlatform[]): str
   return PROFILE_ORDER.filter((k) => k !== 'maxpreps' && platforms.includes(k)).map((k) => PROFILE_WORDS[k].footnote);
 }
 
-const FIELD_WORDS: Record<RosterConflict['field'], string> = {
+const FIELD_WORDS: Record<RowConflict['field'], string> = {
   jersey: 'number',
   grade: 'grade',
   position: 'position',
@@ -179,7 +181,7 @@ const FIELD_WORDS: Record<RosterConflict['field'], string> = {
 
 export interface RosterFact {
   text: string;
-  /** true when the value came from a source other than MaxPreps (the page marks it †). */
+  /** true when the value came from a page other than the squad's list of record (the page marks it †). */
   elsewhere: boolean;
 }
 
@@ -191,10 +193,10 @@ export interface RosterProfileLink {
 
 export interface RosterRow {
   key: string;
-  /** The row's `id`, `player-jane-doe` (components/teams/player-anchors.ts); null without an athleteId. */
+  /** The row's `id`, `player-jane-doe` (components/teams/player-anchors.ts). */
   anchor: string | null;
   name: string;
-  /** The name is not MaxPreps' (it shows "Player #11" for this number): another source's, marked †. */
+  /** The name is not the list's (MaxPreps shows "Player #11" for this number): another source's, marked †. */
   nameElsewhere: boolean;
   jersey: RosterFact | null;
   captain: boolean;
@@ -234,15 +236,20 @@ export interface RosterConflictLine {
    * career page, which shows a class year, not this grade.
    */
   derived: boolean;
-  /** "the school site", "a news story", "MaxPreps' 2025-26 roster" … */
-  sourceLabel: string;
-  sourceUrl: string;
   /**
-   * true for a `rosterBehind` grade conflict: the source shows MaxPreps' roster still carries last
-   * season's grade. `other` then names the class year too ("senior (class of 2027)"), and the line
-   * says the roster's grade is last season's.
+   * "the school site", "a news story", "MaxPreps' 2025-26 roster" …; for a `listBehind` line, the page the
+   * grade shown was read from.
    */
-  rosterBehind: boolean;
+  sourceLabel: string;
+  /** null for a school's list no public page carries: the line names it and links nothing. */
+  sourceUrl: string | null;
+  /**
+   * true for a grade the squad's list of record is a season behind on: the row shows the grade a person
+   * recorded from `source` (`shown` names the class year too, "senior (class of 2027)"), `other` is the grade
+   * the list still shows, and `listWords` names that list ("MaxPreps’ roster").
+   */
+  listBehind: boolean;
+  listWords: string | null;
 }
 
 export interface RosterSourceLink {
@@ -252,7 +259,12 @@ export interface RosterSourceLink {
 
 export interface RosterView {
   teamName: string;
+  /** What MaxPreps' own roster page read came to, whichever list the squad is read from. */
   status: MergedTeamRoster['status'];
+  /** The list the rows are read from; null when no list names anybody (no rows). */
+  record: MergedTeamRoster['record'];
+  /** How many players MaxPreps' roster page lists for the squad: 0 when it lists nobody. */
+  maxprepsCount: number;
   rows: RosterRow[];
   /** false when nobody published a number for any listed player: the column is dropped. */
   showNumbers: boolean;
@@ -260,7 +272,7 @@ export interface RosterView {
   numberChars: number;
   /** Rows a school source says are JV, left off this varsity list. */
   jvLeftOut: number;
-  /** Any value on the list came from a source other than MaxPreps. */
+  /** Any value on the list came from a page other than its list of record. */
   hasElsewhere: boolean;
   /** Some grade is worked out from a class year on another season (Los Altos, Saratoga). */
   hasDerivedGrade: boolean;
@@ -294,6 +306,8 @@ export interface RosterView {
   rosterUrl: string | null;
   /** "Fri Oct 2": when MaxPreps was read (older than the file when carried forward). */
   asOf: string | null;
+  /** For a squad read from the school's list: "Nov 26, 2026", the day that list was read. */
+  schoolListAsOf: string | null;
   /** The kinds of source the †-marked values came from, as the footnote names them. */
   elsewhereSources: string[];
   /**
@@ -302,23 +316,10 @@ export interface RosterView {
    * the one case that may claim no other source has a roster.
    */
   otherRosters: OtherRosters;
-  /**
-   * For a team MaxPreps lists nobody for whose otherRosters is `listed`: that source's players, in its
-   * order, each with the position it gives in the site's words. Empty otherwise, and empty as soon as
-   * MaxPreps lists anyone, so MaxPreps' rows always win.
-   */
-  listedRows: Array<{
-    key: string;
-    name: string;
-    position: string | null;
-    profiles: RosterProfileLink[];
-    clubs: RosterClubGroup[];
-    commitment: RosterCommitLine | null;
-  }>;
 }
 
 /** A conflict's value in the list's own words, lower-cased for the middle of a sentence. */
-function conflictValue(field: RosterConflict['field'], value: string): string {
+function conflictValue(field: RowConflict['field'], value: string): string {
   if (field === 'grade' && /^\d+$/.test(value)) return gradeWord(Number(value)).toLowerCase();
   if (field === 'position') return positionWords(value.split(/\s*[,/]\s*/)).toLowerCase();
   return value;
@@ -330,28 +331,34 @@ function conflictValue(field: RosterConflict['field'], value: string): string {
  * what it means now, so it never prints a grade the page does not show.
  */
 export function conflictLine(
-  p: Pick<MergedPlayer, 'athleteId' | 'fullName'>,
-  c: RosterConflict,
+  p: Pick<MergedPlayer, 'key' | 'fullName' | 'provenance'>,
+  c: RowConflict,
   i: number,
+  record: MergedTeamRoster['record'] = 'maxpreps',
 ): RosterConflictLine {
-  const page = seasonPage(c.source);
+  const page = c.source === null ? null : seasonPage(c.source);
   const base = {
-    key: `${p.athleteId ?? p.fullName}-${c.field}-${i}`,
+    key: `${p.key}-${c.field}-${i}`,
     name: p.fullName,
     field: FIELD_WORDS[c.field],
     shown: c.kept === null ? null : conflictValue(c.field, c.kept),
     sourceUrl: c.source,
-    rosterBehind: false,
+    listBehind: false,
+    listWords: null,
   };
-  if (c.rosterBehind) {
-    // The schema allows the marker only on a grade conflict whose other grade is kept + 1.
+  if (c.listBehind) {
+    // The row shows the grade a person recorded from another page; the conflict holds the list's own, a season behind.
+    const from = elsewhereSource(p.provenance.grade);
     return {
       ...base,
-      other: `${conflictValue('grade', c.other)} (class of ${classOf(getRosters().season, Number(c.other))})`,
+      shown: c.kept === null ? null : `${conflictValue('grade', c.kept)} (class of ${classOf(getRosterSeason(), Number(c.kept))})`,
+      other: conflictValue('grade', c.other),
       now: null,
       derived: false,
-      sourceLabel: conflictSourceLabel(c),
-      rosterBehind: true,
+      sourceLabel: from ? conflictSourceLabel(from) : KIND_WORDS[c.kind],
+      sourceUrl: from ? from.source : null,
+      listBehind: true,
+      listWords: record === 'school' ? 'the school’s list' : 'MaxPreps’ roster',
     };
   }
   if (page) {
@@ -378,27 +385,25 @@ export function conflictLine(
   };
 }
 
-/** A provenance tag that is not MaxPreps — the enrichment record, with its source URL. */
+/** A provenance tag that is not the squad's list of record: the page the value was read from. */
 function elsewhereSource(tag: MergedPlayer['provenance'][keyof MergedPlayer['provenance']]) {
-  return tag !== null && tag !== 'maxpreps' ? tag : null;
+  return tag !== null && tag !== 'list' ? tag : null;
 }
 
-function rowFor(team: TeamSlug, p: MergedPlayer, index: number, anchor: string | null): RosterRow {
+function rowFor(team: TeamSlug, p: MergedPlayer, anchor: string | null): RosterRow {
   const facts: RosterFact[] = [];
   if (p.grade !== null) {
     facts.push({ text: gradeWord(p.grade), elsewhere: elsewhereSource(p.provenance.grade) !== null });
   }
-  if (p.positions.length > 0) {
-    facts.push({
-      text: positionWords(p.positions),
-      elsewhere: elsewhereSource(p.provenance.positions) !== null,
-    });
+  const position = rowPositionWords(p);
+  if (position !== null) {
+    facts.push({ text: position, elsewhere: elsewhereSource(p.provenance.positions) !== null });
   }
   if (p.height !== null) {
     facts.push({ text: p.height, elsewhere: elsewhereSource(p.provenance.height) !== null });
   }
   return {
-    key: p.athleteId ?? `${p.fullName}-${index}`,
+    key: p.key,
     anchor,
     name: p.fullName,
     nameElsewhere: elsewhereSource(p.provenance.name) !== null,
@@ -409,8 +414,8 @@ function rowFor(team: TeamSlug, p: MergedPlayer, index: number, anchor: string |
     captain: p.isCaptain,
     facts,
     profiles: profileLinks(p.profiles),
-    clubs: playerClubGroups(team, p.athleteId),
-    commitment: playerCommitLine(team, p.athleteId),
+    clubs: p.playerId === null ? [] : playerClubGroups(team, p.playerId),
+    commitment: p.playerId === null ? null : playerCommitLine(team, p.playerId),
   };
 }
 
@@ -445,10 +450,12 @@ const PROVENANCE_USE: Record<keyof MergedPlayer['provenance'], SourceUse> = {
 const FOLD_OVER = 2;
 
 /** A source link's label: the site, or for MaxPreps what the page is (by its URL, not its kind). */
-function siteLabel(kind: EnrichmentSource['kind'], host: string, url: string): string {
+function siteLabel(kind: RowSourceKind, host: string, url: string): string {
   const page = kind.startsWith('maxpreps-') ? seasonPage(url) : null;
   if (page) return `MaxPreps ${page.label}`;
   switch (kind) {
+    case 'maxpreps-roster':
+      return 'MaxPreps roster';
     case 'maxpreps-team':
       return 'MaxPreps team page';
     case 'maxpreps-jv':
@@ -484,13 +491,14 @@ function sourceLinks(team: MergedTeamRoster, players: MergedPlayer[]): RosterSou
   interface Entry {
     url: string;
     host: string;
-    kind: EnrichmentSource['kind'];
+    kind: RowSourceKind;
     uses: Map<SourceUse, number>;
     names: string[];
   }
   const entries = new Map<string, Entry>();
-  const note = (url: string, kind: EnrichmentSource['kind'], use: SourceUse, name?: string) => {
-    if (url === team.rosterUrl) return;
+  const note = (url: string | null, kind: RowSourceKind, use: SourceUse, name?: string) => {
+    // A list no public page carries has nothing to link; MaxPreps' roster page is the first link already.
+    if (url === null || url === team.rosterUrl) return;
     const host = hostLabel(url);
     if (!host) return;
     let e = entries.get(url);
@@ -562,13 +570,13 @@ function elsewhereSources(players: MergedPlayer[]): string[] {
     for (const tag of Object.values(p.provenance)) {
       const source = elsewhereSource(tag);
       if (!source) continue;
-      const page = source.kind.startsWith('maxpreps-') ? seasonPage(source.source) : null;
+      const page = source.source !== null && source.kind.startsWith('maxpreps-') ? seasonPage(source.source) : null;
       const key = page ? `MaxPreps’ ${page.label}` : source.kind;
-      urls.set(key, (urls.get(key) ?? new Set()).add(source.source));
+      urls.set(key, (urls.get(key) ?? new Set()).add(source.source ?? ''));
     }
   }
   return [...urls].map(([key, set]) => {
-    const words = FOOTNOTE_WORDS[key as EnrichmentSource['kind']];
+    const words = FOOTNOTE_WORDS[key as RowSourceKind];
     return words ? words[set.size === 1 ? 0 : 1] : key;
   });
 }
@@ -578,49 +586,30 @@ function elsewhereSources(players: MergedPlayer[]): string[] {
  * does not hold (not a registry team), so the team page never prints an empty state for something
  * that does not exist. A team no run has covered yet has status 'pending' and says so; one whose
  * fetch failed with nothing to fall back on has status 'error'; one MaxPreps lists no players for
- * has status 'empty'. Never throws for a registry slug.
+ * has status 'empty', and shows its school's own list when one is on file. Never throws for a registry slug.
  */
 export function buildRosterView(slug: TeamSlug): RosterView | null {
   const team = getEnrichedTeamRoster(slug);
   if (!team) return null;
 
-  const varsity = team.players.filter((p) => p.level !== 'jv');
-  const players = sortedPlayers({ players: varsity });
+  const players = sortedPlayers(team);
   const anchors = playerAnchors(team.players);
-  const rows = players.map((p, i) => rowFor(slug, p, i, p.athleteId === null ? null : (anchors.get(p.athleteId) ?? null)));
+  const rows = players.map((p) => rowFor(slug, p, anchors.get(p.key) ?? null));
 
-  const conflicts: RosterConflictLine[] = players.flatMap((p) => p.conflicts.map((c, i) => conflictLine(p, c, i)));
-
-  const listedRows: RosterView['listedRows'] =
-    team.otherRosters.status === 'listed' && varsity.length === 0
-      ? team.otherRosters.players.map((p, i) => {
-          const name = `${p.firstName} ${p.lastName}`;
-          return {
-            key: `${p.firstName}-${p.lastName}-${i}`,
-            name,
-            position: positionFromText(p.position),
-            profiles: profileLinks(listedPlayerProfiles(slug, name)),
-            // A listed player's ties (data/<sport>/clubs.json memberships, served as listedAffiliations), found by her listed name.
-            clubs: playerClubGroups(slug, listedPlayerKey(name)),
-            // Her commitment (data/commitments.json), joined to her listed row by the same key (lib/players/commits.ts).
-            commitment: playerCommitLine(slug, listedPlayerKey(name)),
-          };
-        })
-      : [];
-  const recruitingRows = [...rows, ...listedRows];
+  const conflicts: RosterConflictLine[] = players.flatMap((p) => p.conflicts.map((c, i) => conflictLine(p, c, i, team.record)));
+  const schoolList = team.record === 'school' ? team.lists.find((l) => l.source === 'school') : undefined;
 
   return {
     teamName: team.name,
     status: team.status,
+    record: team.record,
+    maxprepsCount: team.lists.find((l) => l.source === 'maxpreps')?.count ?? 0,
     rows,
     showNumbers: rows.some((r) => r.jersey !== null),
     numberChars: Math.max(0, ...rows.map((r) => r.jersey?.text.length ?? 0)),
-    jvLeftOut: team.players.length - varsity.length,
+    jvLeftOut: team.jvLeftOut,
     hasElsewhere: rows.some((r) => r.nameElsewhere || r.jersey?.elsewhere || r.facts.some((f) => f.elsewhere)),
-    hasDerivedGrade: players.some((p) => {
-      const g = elsewhereSource(p.provenance.grade);
-      return g !== null && 'derived' in g && g.derived;
-    }),
+    hasDerivedGrade: players.some((p) => elsewhereSource(p.provenance.grade)?.derived === true),
     profilePlatforms: PROFILE_ORDER.filter(
       (k) => k !== 'maxpreps' && players.some((p) => p.profiles.some((x) => x.platform === k)),
     ).map((k) => PROFILE_WORDS[k].footnote),
@@ -629,7 +618,7 @@ export function buildRosterView(slug: TeamSlug): RosterView | null {
     hasListedClub: rows.some((r) => r.clubs.some((g) => g.status === 'unknown')),
     hasCommitments: rows.some((r) => r.commitment !== null),
     commitsCheckedOn: dateWithYear(getCommitsFile().capturedAt),
-    recruitingHref: recruitingRows.some((r) => r.commitment !== null || r.clubs.length > 0 || r.profiles.length > 0)
+    recruitingHref: rows.some((r) => r.commitment !== null || r.clubs.length > 0 || r.profiles.length > 0)
       ? `/recruiting#${slug}`
       : null,
     coaches: team.coaches.map((c, i) => ({ key: `${c.name}-${i}`, name: c.name, role: c.role })),
@@ -637,8 +626,8 @@ export function buildRosterView(slug: TeamSlug): RosterView | null {
     sources: sourceLinks(team, players),
     rosterUrl: team.rosterUrl,
     asOf: team.fetchedAt ? shortDate(toLocalTimestamp(team.fetchedAt)) : null,
+    schoolListAsOf: schoolList?.readAt ? dateWithYear(`${schoolList.readAt}T12:00:00`) : null,
     elsewhereSources: elsewhereSources(players),
     otherRosters: team.otherRosters,
-    listedRows,
   };
 }

@@ -56,7 +56,7 @@ function T({ slug, children }: { slug: string; children: React.ReactNode }) {
 /** A player's name (full or first), linked to her team page's roster. `name` is her roster name. */
 function P({ team, name, children }: { team: string; name: string; children?: React.ReactNode }) {
   const roster = getRosters().teams.find((t) => t.slug === team);
-  if (!roster?.players.some((p) => p.fullName === name)) {
+  if (!roster?.varsity.players.some((p) => p.name === name)) {
     throw new Error(`app/draft/awards: ${name} is not on ${team}'s roster`);
   }
   return (

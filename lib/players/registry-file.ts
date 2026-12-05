@@ -13,7 +13,7 @@ import path from 'node:path';
 import type { ZodType } from 'zod';
 
 import { AccountsFileSchema, type AccountsFile } from './accounts-schema';
-import type { BuildInput, Sighting } from './registry-build';
+import { buildRegistry, type BuildInput, type Sighting } from './registry-build';
 import {
   PlayerIdentitySchema,
   PlayersFileSchema,
@@ -32,6 +32,15 @@ import {
   pastSeasonSightings,
   seasonYearOf,
 } from './registry-sources';
+import {
+  RosterCaptureInput,
+  RosterOverlayInput,
+  SchoolJvListsInput,
+  buildTeamRosters,
+  type TeamRostersBuildOptions,
+  type TeamRostersInput,
+} from './team-rosters-build';
+import type { TeamRostersFile } from './team-rosters-schema';
 import { SPORT_IDS, type SportId, SPORT_LISTS_PLAYERS } from '../sports/current';
 
 export const PLAYERS_FILE = 'data/players.json';
@@ -51,10 +60,21 @@ export function playerIndexFile(sport: SportId): string {
   return `${sportDataDir(sport)}/player-index.json`;
 }
 
-function readJson<T>(root: string, rel: string, schema: ZodType<T>): T | null {
+/** A sport's rosters as the site shows them, written with the registry (lib/players/team-rosters-schema.ts). */
+export function teamRostersFile(sport: SportId): string {
+  return `${sportDataDir(sport)}/team-rosters.json`;
+}
+
+/**
+ * Files to read in place of the repository's, by their path from its root (`data/soccer/rosters-enrichment.json`),
+ * each as its parsed JSON: how a test, or a what-if, builds from a changed file without writing it.
+ */
+export type FileOverrides = Readonly<Record<string, unknown>>;
+
+function readJson<T>(root: string, rel: string, schema: ZodType<T>, overrides: FileOverrides = {}): T | null {
   const file = path.join(root, rel);
-  if (!existsSync(file)) return null;
-  const parsed = schema.safeParse(JSON.parse(readFileSync(file, 'utf8')));
+  if (!(rel in overrides) && !existsSync(file)) return null;
+  const parsed = schema.safeParse(rel in overrides ? overrides[rel] : JSON.parse(readFileSync(file, 'utf8')));
   if (!parsed.success) {
     throw new Error(
       `${rel} does not read as the registry expects:\n${parsed.error.issues.slice(0, 8).map((i) => `  ${i.path.join('.') || '(root)'}: ${i.message}`).join('\n')}`,
@@ -85,7 +105,7 @@ const LIVE_SOURCES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster',
  * all-league lists). A past season the previous registry already holds from its live files is only
  * topped up from those, never rebuilt from them.
  */
-export function readBuildInput(root: string, builtBy: string): BuildInput & { skipped: string[] } {
+export function readBuildInput(root: string, builtBy: string, overrides: FileOverrides = {}): BuildInput & { skipped: string[] } {
   const previous = readPlayersFile(root);
   const identity = readPlayerIdentity(root);
   const accounts = readAccountsFile(root)?.players ?? [];
@@ -96,17 +116,17 @@ export function readBuildInput(root: string, builtBy: string): BuildInput & { sk
   // A build that lists no players (the VAL's middle schools) is never read into the registry.
   for (const sport of SPORT_IDS.filter((s) => SPORT_LISTS_PLAYERS[s])) {
     const dir = sportDataDir(sport);
-    const rosters = readJson(root, `${dir}/rosters.json`, RostersInput);
+    const rosters = readJson(root, `${dir}/rosters.json`, RostersInput, overrides);
     let current: string | null = null;
     if (rosters) {
       const now = currentSeasonSightings(
         {
           sport,
           rosters,
-          jvRosters: readJson(root, `${dir}/jv-rosters.json`, RostersInput),
-          enrichment: readJson(root, `${dir}/rosters-enrichment.json`, EnrichmentInput),
+          jvRosters: readJson(root, `${dir}/jv-rosters.json`, RostersInput, overrides),
+          enrichment: readJson(root, `${dir}/rosters-enrichment.json`, EnrichmentInput, overrides),
           playerStats: readJson(root, `${dir}/player-stats.json`, PlayerStatsInput),
-          jvSchoolSites: readJson(root, `${dir}/jv-rosters-school-sites.json`, JvSchoolSitesInput),
+          jvSchoolSites: readJson(root, `${dir}/jv-rosters-school-sites.json`, JvSchoolSitesInput, overrides),
         },
         identity,
       );
@@ -137,6 +157,37 @@ export function readBuildInput(root: string, builtBy: string): BuildInput & { sk
     }
   }
   return { previous, identity, accounts, built, sightings, builtBy, skipped };
+}
+
+/**
+ * What one sport's rosters are built from (lib/players/team-rosters-build.ts): the registry just built, and the
+ * lists as each source gives them. null for a sport with no roster file.
+ */
+export function readTeamRostersInput(root: string, sport: SportId, registry: PlayersFile | null, builtBy: string, overrides: FileOverrides = {}): TeamRostersInput | null {
+  const dir = sportDataDir(sport);
+  const rosters = readJson(root, `${dir}/rosters.json`, RosterCaptureInput, overrides);
+  if (!rosters) return null;
+  return {
+    sport,
+    builtBy,
+    registry,
+    rosters,
+    jvRosters: readJson(root, `${dir}/jv-rosters.json`, RosterCaptureInput, overrides),
+    overlay: readJson(root, `${dir}/rosters-enrichment.json`, RosterOverlayInput, overrides),
+    schoolJvLists: readJson(root, `${dir}/jv-rosters-school-sites.json`, SchoolJvListsInput, overrides),
+  };
+}
+
+/**
+ * One sport's rosters as `pnpm build-players` would publish them from the repository at `root`, with `overrides`
+ * read in place of its files: the registry built afresh from every sport's files, then the sport's rosters from it.
+ * What the tests publish a changed overlay or capture through, so they see what the site would.
+ */
+export function publishTeamRosters(root: string, sport: SportId, builtBy: string, overrides: FileOverrides = {}, options: TeamRostersBuildOptions = {}): TeamRostersFile {
+  const registry = buildRegistry(readBuildInput(root, builtBy, overrides));
+  const input = readTeamRostersInput(root, sport, registry, builtBy, overrides);
+  if (!input) throw new Error(`${sportDataDir(sport)}/rosters.json: no such file`);
+  return buildTeamRosters(input, options);
 }
 
 /**

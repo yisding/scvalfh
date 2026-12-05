@@ -23,33 +23,16 @@ import {
   type ClubRostersFile,
   type SchoolRow,
 } from '../lib/players/club-rosters';
-import type { ClubAffiliation, ClubsFile, ClubsView } from '../lib/players/clubs-schema';
+import type { ClubsView } from '../lib/players/clubs-schema';
 import { nameKey } from '../lib/players/name-compare';
 import { recaseName } from '../lib/sources/person-name';
 import { circuitClassYears, isPlaceholder, parseTeamList, parseTeamPage, splitName } from '../scripts/fetch-club-rosters-circuitstats.mjs';
 import { ageGroupClassYears } from '../scripts/fetch-club-rosters-ncva.mjs';
+import { clubsViewOf } from './helpers';
 
 const json = (rel: string): unknown => JSON.parse(readFileSync(rel, 'utf8'));
 
-/** A sport's clubs.json as its pages read it: each membership on its person's row this season, varsity before JV. */
-function clubsOf(sport: string): Pick<ClubsView, 'season' | 'clubs' | 'affiliations' | 'jvAffiliations'> {
-  const disk = json(`data/${sport}/clubs.json`) as ClubsFile;
-  const index = json(`data/${sport}/player-index.json`) as { season: string; rows: Array<[string, string, 'varsity' | 'jv', string | null, string]> };
-  const rowsOf = new Map<string, Array<{ team: string; level: string; athleteId: string; name: string }>>();
-  for (const [id, team, level, athleteId, name] of index.rows) {
-    if (athleteId !== null) rowsOf.set(id, [...(rowsOf.get(id) ?? []), { team, level, athleteId, name }]);
-  }
-  const affiliations: ClubAffiliation[] = [];
-  const jvAffiliations: ClubAffiliation[] = [];
-  for (const { playerId, name, ...tie } of disk.memberships) {
-    void name;
-    const rows = rowsOf.get(playerId) ?? [];
-    const row = rows.find((r) => r.level === 'varsity') ?? rows.find((r) => r.level === 'jv');
-    if (!row) continue;
-    (row.level === 'varsity' ? affiliations : jvAffiliations).push({ teamSlug: row.team, athleteId: row.athleteId, playerId, fullName: row.name, ...tie });
-  }
-  return { season: index.season, clubs: disk.clubs, affiliations, jvAffiliations };
-}
+const clubsOf = clubsViewOf;
 
 const SPORTS = [
   { sport: 'volleyball', sources: ['tm2'] },
@@ -159,7 +142,7 @@ describe('the league-roster rule, as the other sports use it', () => {
   });
   const club = (slug: string, region: ClubsView['clubs'][number]['region']) => ({ ...clubsOf('volleyball').clubs[0], slug, region });
   const clubs = { clubs: [club('near', 'south-bay'), club('near-two', 'peninsula'), club('far', 'sacramento')], affiliations: [] as ClubsView['affiliations'] };
-  const row = (fullName: string, classYear: number | null, teamSlug = 'gunn'): SchoolRow => ({ level: 'varsity', teamSlug, athleteId: `${teamSlug}-${fullName}`, fullName, classYear });
+  const row = (fullName: string, classYear: number | null, teamSlug = 'gunn'): SchoolRow => ({ level: 'varsity', teamSlug, playerId: `${teamSlug}-${fullName}`, fullName, classYear });
   const outcomes = (file: ClubRostersFile, rows: SchoolRow[], options = {}) =>
     compareClubRosters(file, rows, clubs, options).map((r) => `${r.row.fullName}: ${r.outcome}${r.tie ? ` (${r.tie})` : ''} ${r.hits.map((h) => h.club).join(',')}`.trim());
 

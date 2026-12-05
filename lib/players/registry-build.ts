@@ -829,12 +829,18 @@ export function buildRegistry(input: BuildInput, { onDrift = () => {} }: BuildOp
   const couldBe = (d: Draft, p: Player) =>
     d.spellings.length === 0 || d.spellings.some((a) => p.names.some((b) => namesCompatible(a, b) || sameWords(a, b)));
   const sharesName = (d: Draft, p: Player) => d.spellings.some((a) => p.names.some((b) => nameKey(a) === nameKey(b)));
+  // The drafts that answer to each key, in `drafts`' order: a previous player is claimed only by a draft that shares
+  // one of her keys, so only those are asked (asking every draft of every player is millions of comparisons).
+  const draftIndex = new Map<Draft, number>(drafts.map((d, i) => [d, i]));
+  const answering = new Map<string, Draft[]>();
+  for (const d of drafts) for (const k of [...d.primary, ...d.secondary]) answering.set(k, [...(answering.get(k) ?? []), d]);
   /** Each previous player → the one draft that is still her. */
   const heirOf = new Map<string, Draft>();
   for (const p of prevPlayers) {
     const keys = p.identifiers.map(identifierKey);
     const first = identifierKey([...p.identifiers].sort(compareIdentifiers)[0]);
-    const claimants = drafts.filter(
+    const sharing = [...new Set(keys.flatMap((k) => answering.get(k) ?? []))].sort((a, b) => draftIndex.get(a)! - draftIndex.get(b)!);
+    const claimants = sharing.filter(
       (d) =>
         (d.primary.some((k) => keys.includes(k)) ||
           // A name the draft only used to answer to counts while nobody else is known by it; a career

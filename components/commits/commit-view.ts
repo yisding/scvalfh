@@ -43,8 +43,7 @@ import { COLLEGE_DIVISIONS, COMMIT_SPORTS, type SocialPlatform } from '../../lib
 import { dateWithYear, gradeWord, listWords, partialDate } from '../../lib/format';
 import { REGIONS } from '../../lib/league-config/sections';
 import { regionOf } from '../../lib/leagues';
-import { effectiveGrade, getRosters, listedPlayerKey } from '../../lib/players/rosters';
-import { slugifyName } from '../../lib/game-slug';
+import { effectiveGrade, getRosters } from '../../lib/players/rosters';
 import { SPORT, SPORT_ID } from '../../lib/sports/current';
 import { isResearched } from '../../lib/schema-primitives';
 import { getTeamBySlug } from '../../lib/teams';
@@ -199,16 +198,13 @@ function placeWords(college: College): string {
 }
 
 /**
- * The id of a commitment's row on /commits: the team slug and the MaxPreps athleteId, never a name. A player on a
- * school's own list (otherRosters `listed`) has no athleteId: her row's key is her listed name
- * (listedPlayerKey, "listed:Anna Schwab"), written into the id as `listed-anna-schwab`.
+ * The id of a commitment's row on /commits: the team slug and the person's registry id, never a name. The id
+ * is the person's, so it holds across roster refreshes (MaxPreps reissues its own row ids every season) and
+ * whichever list her team's roster is read from.
  */
-export function commitAnchor(c: Pick<Commitment, 'teamSlug' | 'athleteId'>): string {
-  const listed = c.athleteId.startsWith(LISTED_PREFIX) ? c.athleteId.slice(LISTED_PREFIX.length) : null;
-  return listed === null ? `${c.teamSlug}-${c.athleteId}` : `${c.teamSlug}-listed-${slugifyName(listed)}`;
+export function commitAnchor(c: Pick<Commitment, 'teamSlug' | 'playerId'>): string {
+  return `${c.teamSlug}-${c.playerId}`;
 }
-
-const LISTED_PREFIX = listedPlayerKey('');
 
 /**
  * The id of a college's row on /commits, in one region's block: a college players from both halves
@@ -245,9 +241,8 @@ export interface RosterCommitLine {
 }
 
 /** null for a row without a MaxPreps athleteId (or a listed row's key) or a player no source says has committed — most rows. */
-export function playerCommitLine(teamSlug: TeamSlug, athleteId: string | null): RosterCommitLine | null {
-  if (athleteId === null) return null;
-  const c = getPlayerCommitment(teamSlug, athleteId);
+export function playerCommitLine(teamSlug: TeamSlug, playerId: string): RosterCommitLine | null {
+  const c = getPlayerCommitment(teamSlug, playerId);
   if (c === null) return null;
   const { college } = commitProgram(c);
   const sport = c.sport === SPORT_ID ? null : SPORT_WORDS[c.sport];

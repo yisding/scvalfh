@@ -47,7 +47,20 @@ import path from 'node:path';
 import { AccountsFileSchema, type AccountsFile } from '../lib/players/accounts-schema';
 import { buildPlayerIndex, formatPlayerIndex } from '../lib/players/player-index-schema';
 import { buildRegistry } from '../lib/players/registry-build';
-import { COMMITMENTS_FILE, PLAYER_ACCOUNTS_FILE, PLAYERS_FILE, playerIndexFile, readAccountsFile, readBuildInput, readCareerUrls, sportDataDir } from '../lib/players/registry-file';
+import {
+  COMMITMENTS_FILE,
+  PLAYER_ACCOUNTS_FILE,
+  PLAYERS_FILE,
+  playerIndexFile,
+  readAccountsFile,
+  readBuildInput,
+  readCareerUrls,
+  readTeamRostersInput,
+  sportDataDir,
+  teamRostersFile,
+} from '../lib/players/registry-file';
+import { buildTeamRosters } from '../lib/players/team-rosters-build';
+import { formatTeamRosters } from '../lib/players/team-rosters-schema';
 import { buildReviewReport, formatReviewReport } from '../lib/players/review-report';
 import type { PlayersFile } from '../lib/players/registry-schema';
 import { SPORT_IDS, type SportId } from '../lib/sports/current';
@@ -309,6 +322,16 @@ export function main(argv: readonly string[]): number {
     // Only the people something is filed under: what a page can show of anyone else is nothing.
     const filed = new Set([...(accounts?.players ?? []).map((p) => p.playerId), ...(clubPeople.get(sport) ?? []), ...committed]);
     const body = formatPlayerIndex(buildPlayerIndex(file, sport, 'scripts/build-players.ts', accounts, filed));
+    const had = existsSync(path.join(root, rel)) ? readFileSync(path.join(root, rel), 'utf8') : null;
+    if (body !== had) writes.set(rel, body);
+  }
+  // Each sport's rosters as the site shows them (lib/players/team-rosters-schema.ts): who is on each squad, by
+  // the registry's people, from the list of record and what the other sources add.
+  for (const sport of SPORT_IDS) {
+    const from = readTeamRostersInput(root, sport, file, 'scripts/build-players.ts');
+    if (!from) continue;
+    const rel = teamRostersFile(sport);
+    const body = formatTeamRosters(buildTeamRosters(from, { onWarning: (line) => console.warn(`WARN ${line}`) }));
     const had = existsSync(path.join(root, rel)) ? readFileSync(path.join(root, rel), 'utf8') : null;
     if (body !== had) writes.set(rel, body);
   }

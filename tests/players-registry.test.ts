@@ -22,9 +22,13 @@ import {
   readBuildInput,
   readPlayerIdentity,
   readPlayersFile,
+  readTeamRostersInput,
   sportDataDir,
+  teamRostersFile,
 } from '../lib/players/registry-file';
 import { maxPrepsCareerId } from '../lib/players/accounts-schema';
+import { buildTeamRosters } from '../lib/players/team-rosters-build';
+import { TeamRostersFileSchema, formatTeamRosters } from '../lib/players/team-rosters-schema';
 import { buildPlayerIndex, formatPlayerIndex } from '../lib/players/player-index-schema';
 import {
   PlayersFileSchema,
@@ -1010,20 +1014,6 @@ describe('what is filed by person', () => {
     expect(third.players[0].stints.flatMap((s) => s.observations).some((o) => o.src === 'profile')).toBe(false);
   });
 
-  it('a name two people share on one list names neither in the index, whoever of them has a record', () => {
-    const file = build([
-      row({ name: 'Ana Ruiz', level: 'jv', observations: [{ src: 'school-jv-roster', name: 'Ana Ruiz', grade: 9 }] }),
-      row({ name: 'Ana Ruiz', level: 'jv', observations: [{ src: 'school-jv-roster', name: 'Ana Ruiz', grade: 12 }] }),
-    ]);
-    expect(file.players).toHaveLength(1);
-    // Two people under one name and team are one record by the name rule; build two by hand.
-    const [p] = file.players;
-    const twin = { ...p, id: 'p00000000aa', identifiers: [{ kind: 'maxpreps-career' as const, careerId: 'cX', careerProfileId: null }] };
-    const two = { ...file, players: [p, twin] };
-    expect(buildPlayerIndex(two, 'field-hockey', 'test', null, new Set([p.id])).rows).toEqual([]);
-    expect(buildPlayerIndex(file, 'field-hockey', 'test', null, new Set([p.id])).rows).toEqual([[p.id, 'alpha', 'jv', null, 'Ana Ruiz']]);
-  });
-
   it('two commitments that become one person\'s are folded only when they agree, and otherwise both reach the check', () => {
     const file = { players: [{ id: 'p00000000a1', formerIds: ['p00000000b2'], name: 'Ada Ng' }] } as unknown as PlayersFile;
     const commit = (playerId: string, college: string, url: string) => ({ playerId, name: 'x', college, sport: 'soccer', sources: [{ url }] });
@@ -1136,7 +1126,7 @@ describe('the sources as sightings', () => {
     expect(p.classOf).toBe(2029);
   });
 
-  it("a school's own varsity list is a sighting per name while MaxPreps lists nobody for the team", () => {
+  it("a school's own varsity list is a sighting per name, whether or not MaxPreps lists the team", () => {
     const listed = {
       status: 'listed',
       source: 'https://school.test/roster',
@@ -1164,8 +1154,9 @@ describe('the sources as sightings', () => {
     expect(build(sightings).players.map((p) => p.identifiers.map(identifierKey).join())).toEqual(
       expect.arrayContaining(['name:field-hockey:alpha:annaschwab', 'name:field-hockey:alpha:katelynclark']),
     );
-    // Once MaxPreps lists the team, its rows are the sightings.
-    expect(read([rosterRow({})]).map((s) => s.observations[0].src)).toEqual(['maxpreps-roster']);
+    // Once MaxPreps lists the team its rows are sightings too, and the school's list still is: either can be the
+    // team's list of record (lib/players/team-rosters-build.ts), and the other fills its blanks.
+    expect(read([rosterRow({})]).map((s) => s.observations[0].src)).toEqual(['maxpreps-roster', 'school-roster', 'school-roster']);
   });
 
   it('a row a person has split from its career is known by its name', () => {
@@ -1488,6 +1479,35 @@ describe('data/players.json', () => {
           formatPlayerIndex(buildPlayerIndex(file, sport, 'scripts/build-players.ts', accounts, filed)),
         );
       });
+
+      it(`${sport}: the rosters the pages read are what pnpm build-players writes from the committed registry and lists`, () => {
+        const rel = teamRostersFile(sport);
+        const from = readTeamRostersInput(ROOT, sport, file, 'scripts/build-players.ts');
+        expect(from === null, rel).toBe(!existsSync(path.join(ROOT, rel)));
+        if (!from) return;
+        const text = readFileSync(path.join(ROOT, rel), 'utf8');
+        expect(text, `${rel} is stale: run pnpm build-players`).toBe(formatTeamRosters(buildTeamRosters(from)));
+        const published = TeamRostersFileSchema.parse(JSON.parse(text));
+        expect(published.sport).toBe(sport);
+        for (const t of published.teams) {
+          for (const level of ['varsity', 'jv'] as const) {
+            const squad = t[level];
+            const keys = squad.players.map((p) => p.key);
+            expect(new Set(keys).size, `${t.slug} ${level}: a key twice`).toBe(keys.length);
+            // No list of record, no players; and the list of record is the first of the squad's lists.
+            if (squad.record === null) expect(squad.players, `${t.slug} ${level}`).toEqual([]);
+            else expect(squad.lists[0]?.source, `${t.slug} ${level}`).toBe(squad.record);
+            // A row is a registry person under her current id and official name, or nobody's (`row:…`).
+            for (const p of squad.players) {
+              if (p.playerId === null) expect(p.key, `${t.slug} ${level} / ${p.name}`).toMatch(/^row:/);
+              else expect([p.key, byId.get(p.playerId)?.id], `${t.slug} ${level} / ${p.name}`).toEqual([p.playerId, p.playerId]);
+            }
+          }
+          // Nobody is on both of a team's squads: a varsity player a JV list also names is left off the JV squad.
+          const varsity = new Set(t.varsity.players.flatMap((p) => (p.playerId === null ? [] : [p.playerId])));
+          expect(t.jv.players.filter((p) => p.playerId !== null && varsity.has(p.playerId)).map((p) => p.name), t.slug).toEqual([]);
+        }
+      });
     }
   });
 
@@ -1560,7 +1580,16 @@ describe('data/players.json', () => {
 
 describe('the registry is internal', () => {
   /** The registry's own modules: nothing the site renders may load them. */
-  const INTERNAL = ['lib/players/registry-build', 'lib/players/registry-file', 'lib/players/registry-sources', 'lib/players/registry-schema', 'lib/players/prior-players-schema'];
+  const INTERNAL = [
+    'lib/players/registry-build',
+    'lib/players/registry-file',
+    'lib/players/registry-sources',
+    'lib/players/registry-schema',
+    'lib/players/prior-players-schema',
+    // The published rosters' builder and the raw captures it reads: the site reads only what they publish.
+    'lib/players/team-rosters-build',
+    'lib/players/roster-captures',
+  ];
 
   function resolve(spec: string, fromFile: string): Target {
     const base = specifierBase(spec, fromFile, ROOT);

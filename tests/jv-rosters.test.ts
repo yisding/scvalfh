@@ -14,7 +14,8 @@ import { describe, expect, it } from 'vitest';
 
 import TeamJvRoster from '../components/jv/TeamJvRoster';
 import { buildTeamJvRosterView } from '../components/jv/jv-roster-view';
-import { JvSiteRostersFileSchema, getJvRoster, getJvRostersFile, getJvSiteRostersFile } from '../lib/jv/jv-rosters';
+import { JvSiteRostersFileSchema, getJvRoster } from '../lib/jv/jv-rosters';
+import { readJvSiteRosters, readRosterCapture } from '../lib/players/roster-captures';
 import { getEnrichedTeamRoster } from '../lib/players/rosters';
 import { ROSTER_TEAM_COUNT, RostersSchema } from '../lib/players/rosters-schema';
 import { JV_SPORT_SEASON_ID, SPORT_SEASON_ID } from '../lib/season';
@@ -35,7 +36,7 @@ describe('data/field-hockey/jv-rosters.json', () => {
       expect(t.rosterUrl, t.slug).toMatch(/\/field-hockey\/jv\/roster\/$/);
     }
     expect(file.source.notes.join(' ')).toMatch(/JV roster page on MaxPreps/);
-    expect(getJvRostersFile().counts).toEqual(file.counts);
+    expect(readRosterCapture('jv')).toEqual(file);
   });
 });
 
@@ -64,7 +65,7 @@ describe('data/field-hockey/jv-rosters-school-sites.json', () => {
   const file = JvSiteRostersFileSchema.parse(read('jv-rosters-school-sites.json'));
 
   it('validates, one entry per school, each list this season’s and dated', () => {
-    expect(getJvSiteRostersFile()).toEqual(file);
+    expect(readJvSiteRosters()).toEqual(file);
     expect(file.teams.length).toBeGreaterThan(0);
     for (const t of file.teams) {
       expect(t.season, t.slug).toBe('2026-27');
@@ -90,8 +91,8 @@ describe('data/field-hockey/jv-rosters-school-sites.json', () => {
 });
 
 describe('getJvRoster: which list a school gets', () => {
-  const sites = new Set(getJvSiteRostersFile().teams.map((t) => t.slug));
-  const maxpreps = new Map(getJvRostersFile().teams.map((t) => [t.slug, t]));
+  const sites = new Map(readJvSiteRosters().teams.map((t) => [t.slug, t]));
+  const maxpreps = new Map(readRosterCapture('jv').teams.map((t) => [t.slug, t]));
 
   it('the fuller list, less varsity players, where both sources have one (the school’s on a tie); else the one there is', () => {
     for (const t of TEAMS) {
@@ -104,32 +105,44 @@ describe('getJvRoster: which list a school gets', () => {
         continue;
       }
       expect(roster, t.slug).not.toBeNull();
-      if (hasSite && hasMp) {
-        expect(roster!.other, t.slug).not.toBeNull();
-        expect(roster!.players.length, t.slug).toBeGreaterThanOrEqual(roster!.other!.count);
-        if (roster!.players.length === roster!.other!.count) expect(roster!.source, t.slug).toBe('school-site');
-      } else {
-        expect(roster!.other, t.slug).toBeNull();
+      expect(roster!.chosenBy, t.slug).toBe('rule');
+      if (roster!.other) {
+        // The other list is named only when it lists a JV player who is not on varsity.
+        expect(hasSite && hasMp, t.slug).toBe(true);
+        expect(roster!.other.count, t.slug).toBeGreaterThan(0);
+        expect(roster!.players.length, t.slug).toBeGreaterThanOrEqual(roster!.other.count);
+        if (roster!.players.length === roster!.other.count) expect(roster!.source, t.slug).toBe('school-site');
+      } else if (!(hasSite && hasMp)) {
         expect(roster!.source, t.slug).toBe(hasSite ? 'school-site' : 'maxpreps');
       }
       if (roster!.source === 'maxpreps') expect(roster!.url, t.slug).toBe(mp.rosterUrl);
+      else expect(roster!.url, t.slug).toBe(sites.get(t.slug)!.pageUrl);
     }
     // Los Gatos' MaxPreps JV page lists one player (its varsity page carries the program); its site's list is shown.
     expect(getJvRoster('los-gatos')).toMatchObject({ source: 'school-site', other: { source: 'maxpreps' } });
+    // Scripps Ranch's MaxPreps JV page lists one more than its site: MaxPreps' is shown, the site's named.
+    expect(getJvRoster('scripps-ranch')).toMatchObject({ source: 'maxpreps', other: { source: 'school-site' } });
   });
 
-  it('leaves out every player on the varsity roster the page shows, and counts them', () => {
+  it('leaves out every player on the varsity roster the page shows, and counts them; a player a list names twice is one row', () => {
     for (const t of TEAMS) {
       const roster = getJvRoster(t.slug);
       if (!roster) continue;
-      const varsity = (getEnrichedTeamRoster(t.slug)?.players ?? []).filter((p) => p.level !== 'jv');
+      const varsity = getEnrichedTeamRoster(t.slug)?.players ?? [];
       const names = new Set(varsity.map((p) => p.fullName.toLowerCase()));
-      for (const p of roster.players) expect(names.has(p.name.toLowerCase()), `${t.slug}: ${p.name}`).toBe(false);
-      const listed =
-        roster.source === 'school-site'
-          ? getJvSiteRostersFile().teams.find((s) => s.slug === t.slug)!.players.length
-          : maxpreps.get(t.slug)!.players.length;
-      expect(roster.players.length + roster.onVarsity, t.slug).toBe(listed);
+      const people = new Set(varsity.flatMap((p) => (p.playerId === null ? [] : [p.playerId])));
+      for (const p of roster.players) {
+        expect(names.has(p.fullName.toLowerCase()), `${t.slug}: ${p.fullName}`).toBe(false);
+        if (p.playerId !== null) expect(people.has(p.playerId), `${t.slug}: ${p.fullName}`).toBe(false);
+      }
+      expect(new Set(roster.players.map((p) => p.key)).size, t.slug).toBe(roster.players.length);
+      const listed = roster.source === 'school-site' ? sites.get(t.slug)!.players.length : maxpreps.get(t.slug)!.players.length;
+      expect(roster.players.length + roster.onVarsity, t.slug).toBeLessThanOrEqual(listed);
+      // …and nobody the list names is lost: every row it has is a JV row here or a varsity player.
+      const rowNames = roster.source === 'school-site' ? sites.get(t.slug)!.players.map((p) => p.name) : maxpreps.get(t.slug)!.players.map((p) => p.fullName);
+      if (new Set(rowNames.map((n) => n.toLowerCase())).size === rowNames.length) {
+        expect(roster.players.length + roster.onVarsity, t.slug).toBe(listed);
+      }
     }
     // Marin Academy's MaxPreps JV page carries its whole program: its 18 varsity players are left out.
     expect(getJvRoster('marin-academy')).toMatchObject({ source: 'maxpreps', onVarsity: 18 });
@@ -172,9 +185,12 @@ describe('the team page’s JV roster section', () => {
     const sf = textOf(renderToStaticMarkup(createElement(TeamJvRoster, { view: buildTeamJvRosterView('saint-francis')! })));
     expect(sf).toMatch(/Saint Francis’s own JV list on sfhsathletics\.com, as read Nov 6, 2026\./);
 
-    // Palo Alto: MaxPreps' list is the fuller one; the school's is named with its count.
+    // Scripps Ranch: MaxPreps' list is the fuller one; the school's is named with its count.
+    const scripps = textOf(renderToStaticMarkup(createElement(TeamJvRoster, { view: buildTeamJvRosterView('scripps-ranch')! })));
+    expect(scripps).toMatch(/The other list we found, the JV list on srfalcons\.org.*, has \d+; the fuller list is shown\./);
+    // Palo Alto: the two list as many JV players (MaxPreps names one of its own twice), so the school's own is shown.
     const paly = textOf(renderToStaticMarkup(createElement(TeamJvRoster, { view: buildTeamJvRosterView('palo-alto')! })));
-    expect(paly).toMatch(/The other list we found, the JV list on palyathletics\.com.*, has \d+; the fuller list is shown\./);
+    expect(paly).toMatch(/The other list we found, MaxPreps’ JV roster.*, has 22; the two list as many, so the school’s own is shown\./);
     expect(sf).toMatch(/sfhsathletics\.com JV roster/);
   });
 
