@@ -39,7 +39,7 @@
     "multiSeason": 1260,
     "multiSport": 99,
     "nameOnly": 714,
-    "observations": 18284,
+    "observations": 18282,
     "players": 8791,
     "review": 79,
     "stintConflicts": 189,
@@ -10127,8 +10127,8 @@
     {
       "aliases": [
         {
-          "kind": "variant",
-          "name": "Kaycee Landa"
+          "kind": "short-form",
+          "name": "K. Landa"
         }
       ],
       "classOf": 2028,
@@ -10142,10 +10142,10 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "K. Landa",
+      "name": "Kaycee Landa",
       "names": [
-        "K. Landa",
-        "Kaycee Landa"
+        "Kaycee Landa",
+        "K. Landa"
       ],
       "stints": [
         {
@@ -39802,12 +39802,6 @@
               "kind": "ncsa",
               "src": "profile",
               "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/st-francis-high-schoolmountain-view/sophie-dettling"
-            },
-            {
-              "classOf": 2027,
-              "kind": "prepsoccer",
-              "src": "profile",
-              "url": "https://prepsoccer.com/player/sophie-dettling/"
             }
           ],
           "positions": [
@@ -170541,8 +170535,8 @@
     {
       "aliases": [
         {
-          "kind": "variant",
-          "name": "Emily Gonzalez"
+          "kind": "short-form",
+          "name": "E. Gonzalez"
         }
       ],
       "classOf": 2029,
@@ -170556,10 +170550,10 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "E. Gonzalez",
+      "name": "Emily Gonzalez",
       "names": [
-        "E. Gonzalez",
-        "Emily Gonzalez"
+        "Emily Gonzalez",
+        "E. Gonzalez"
       ],
       "stints": [
         {
@@ -220504,8 +220498,8 @@
     {
       "aliases": [
         {
-          "kind": "variant",
-          "name": "Mesihas Julian-Tillmon"
+          "kind": "short-form",
+          "name": "M. Julian-Tillmon"
         }
       ],
       "classOf": 2027,
@@ -220519,10 +220513,10 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "M. Julian-Tillmon",
+      "name": "Mesihas Julian-Tillmon",
       "names": [
-        "M. Julian-Tillmon",
-        "Mesihas Julian-Tillmon"
+        "Mesihas Julian-Tillmon",
+        "M. Julian-Tillmon"
       ],
       "stints": [
         {
@@ -230583,8 +230577,8 @@
     {
       "aliases": [
         {
-          "kind": "variant",
-          "name": "Ashley Moreno"
+          "kind": "short-form",
+          "name": "A. Moreno"
         }
       ],
       "classOf": 2027,
@@ -230598,10 +230592,10 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "A. Moreno",
+      "name": "Ashley Moreno",
       "names": [
-        "A. Moreno",
-        "Ashley Moreno"
+        "Ashley Moreno",
+        "A. Moreno"
       ],
       "stints": [
         {
@@ -251628,8 +251622,8 @@
     {
       "aliases": [
         {
-          "kind": "variant",
-          "name": "Andres Barajas"
+          "kind": "short-form",
+          "name": "A. Barajas"
         }
       ],
       "classOf": 2027,
@@ -251643,10 +251637,10 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "A. Barajas",
+      "name": "Andres Barajas",
       "names": [
-        "A. Barajas",
-        "Andres Barajas"
+        "Andres Barajas",
+        "A. Barajas"
       ],
       "stints": [
         {
@@ -319531,8 +319525,8 @@
     {
       "aliases": [
         {
-          "kind": "variant",
-          "name": "Mikah Tillmon"
+          "kind": "short-form",
+          "name": "M. Tillmon"
         }
       ],
       "classOf": 2028,
@@ -319546,10 +319540,10 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "M. Tillmon",
+      "name": "Mikah Tillmon",
       "names": [
-        "M. Tillmon",
-        "Mikah Tillmon"
+        "Mikah Tillmon",
+        "M. Tillmon"
       ],
       "stints": [
         {
@@ -323169,7 +323163,7 @@
     },
     {
       "aliases": [],
-      "classOf": 2027,
+      "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pa8e5e7ae54",
@@ -323202,12 +323196,6 @@
               ],
               "src": "school-roster",
               "url": "https://www.instagram.com/sfhs_girlssoccer/"
-            },
-            {
-              "classOf": 2027,
-              "kind": "prepsoccer",
-              "src": "profile",
-              "url": "https://prepsoccer.com/player/emerson-salita/"
             }
           ],
           "positions": [
@@ -401430,8 +401418,8 @@
     {
       "aliases": [
         {
-          "kind": "variant",
-          "name": "Jaslene Alvarado"
+          "kind": "short-form",
+          "name": "J. Alvarado"
         }
       ],
       "classOf": 2028,
@@ -401445,10 +401433,10 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "J. Alvarado",
+      "name": "Jaslene Alvarado",
       "names": [
-        "J. Alvarado",
-        "Jaslene Alvarado"
+        "Jaslene Alvarado",
+        "J. Alvarado"
       ],
       "stints": [
         {
