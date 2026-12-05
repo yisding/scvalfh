@@ -110,15 +110,17 @@ const SOCAL_QUERY = 'la jolla';
 
 /**
  * The clubs of data/field-hockey/clubs.json whose pages show the empty state: no membership names a person on one of
- * this season's rows (data/field-hockey/player-index.json, which lib/players/clubs.ts serves the ties through). Read
- * like the snapshot, from this tree; none (and no extra run) when the script runs outside the repo.
+ * this season's squads (data/field-hockey/team-rosters.json, the rosters lib/players/clubs.ts serves the
+ * ties through). Read like the snapshot, from this tree; none (and no extra run) when the script runs outside the repo.
  */
 function readEmptyClubs() {
   const file = 'data/field-hockey/clubs.json';
-  const indexFile = 'data/field-hockey/player-index.json';
-  if (!existsSync(file) || !existsSync(indexFile)) return new Set();
+  const rostersFile = 'data/field-hockey/team-rosters.json';
+  if (!existsSync(file) || !existsSync(rostersFile)) return new Set();
   const { clubs, memberships } = JSON.parse(readFileSync(file, 'utf8'));
-  const onARow = new Set(JSON.parse(readFileSync(indexFile, 'utf8')).rows.map((r) => r[0]));
+  const onARow = new Set(
+    JSON.parse(readFileSync(rostersFile, 'utf8')).teams.flatMap((t) => [...t.varsity.players, ...t.jv.players].flatMap((p) => (p.playerId === null ? [] : [p.playerId]))),
+  );
   const tied = new Set(memberships.filter((m) => onARow.has(m.playerId)).map((m) => m.club));
   return new Set(clubs.map((c) => c.slug).filter((slug) => !tied.has(slug)));
 }

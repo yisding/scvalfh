@@ -37,7 +37,7 @@ describe('one shape for a school list', () => {
   it('a varsity list and a JV list of the same players read as the same rows, but for the name parts only one gives', () => {
     expect(varsity).toMatchObject({ team: 'mitty', level: 'varsity', url: 'https://example.org/varsity', checkedOn: '2026-11-26', season: null });
     expect(jv).toMatchObject({ team: 'mitty', level: 'jv', url: 'https://example.org/jv', checkedOn: '2026-11-06', season: '2026-27' });
-    const bare = (rows: NonNullable<typeof varsity>['rows']) => rows.map(({ firstName: _f, lastName: _l, ...rest }) => rest);
+    const bare = (rows: NonNullable<typeof varsity>['rows']) => rows.map((r) => ({ ...r, firstName: null, lastName: null }));
     expect(bare(varsity!.rows)).toEqual(bare(jv.rows));
     expect(varsity!.rows[1]).toEqual({ index: 1, name: 'Bea De La Cruz', firstName: 'Bea', lastName: 'De La Cruz', jersey: null, grade: null, position: null, height: null, captain: false, identifies: true });
     expect(jv.rows[1]).toMatchObject({ firstName: null, lastName: null });
