@@ -523,7 +523,9 @@ per team (`otherRosters`: `none`, `partial` with what the source lists and a lin
 Academy's first-name-and-initial list, or `listed`: a source's whole current varsity list, transcribed as
 written, which the team page shows under its own note and link in place of the empty MaxPreps list, as for
 Marina's athletics site and Newport Harbor's team site since 2026-11-26, and since 2026-11-28 Serra's boys basketball
-and Sacred Heart Cathedral's, Hillsdale's and Scotts Valley's girls soccer; Overfelt basketball's four names are
+and Sacred Heart Cathedral's, Hillsdale's and Scotts Valley's girls soccer, and since 2026-12-05 Saint Francis' girls
+soccer, from the roster graphic its team Instagram posted (21 players with positions; the post's numbers and grades are
+kept in the team's notes, as a listed player has no field for them, and its coaches are the team's); Overfelt basketball's four names are
 `partial`); a team without it says "we have not checked other public sources" rather than claim there are none.
 Separately, every team of the four recruiting builds records where its school publishes its own varsity roster
 (`schoolRoster`, owner decision 2026-11-28, swept that day): the page's URL, the season it shows (an older season
@@ -2072,8 +2074,9 @@ on 2026-11-21:
   writes a page for any player it covers, so a page alone is not the player's own, as a MaxPreps career page is not
   until it is claimed; a claimed page's own block reads "Player Claimed: This player is currently claimed", and the
   account's note records it with the day it was read (`tests/player-accounts.test.ts`). The page must still pass
-  the profile rule: its school link leads to the team page of the row's own school, in its own city, and its class
-  year agrees with the row's grade. That day's address probe ("Girls soccer: club rosters", below) linked **33**,
+  the profile rule: its school link leads to the team page of the row's own school, in its own city (or, since
+  2026-12-05 by owner decision, the page names that school and city in plain text where it gives no link), and its
+  class year agrees with the row's grade. That day's address probe ("Girls soccer: club rosters", below) linked **33**,
   for 32 varsity players and one JV player at 19 schools (one of the pages, Jessica Lashgari's, under the full name a club roster gave); seven of them had no other profile. An unclaimed page is
   still a source for a club tie or a commitment, as before.
 - **Clubs** (`clubs.json`; recounted on 2026-11-26, after the Girls Academy and NorCal Premier rosters, the refresh's
@@ -2134,6 +2137,28 @@ on 2026-11-21:
   research ("Soccer and basketball: last season's commitments" below). Every quote was checked against its page as
   served, by the pass that found it and again at assembly. Zuri Brandt's (Mitty) commitment to Washington was removed
   on 2026-11-25, when MaxPreps' Mitty roster stopped listing her ("Girls soccer: club rosters", below).
+
+- **Saint Francis, 2026-12-05.** Its 21 players, listed from the team's Instagram (MaxPreps lists nobody), were
+  searched by the same rules: 18 recruiting pages for 14 players (11 claimed PrepSoccer pages, 6 NCSA, 1 Hudl; Sophie
+  Dettling's and Emmy Salita's PrepSoccer pages name "Saint Francis Mountain View" in plain text with no school link,
+  which counts by the owner's decision of 2026-12-05), 20
+  club ties from the kept league rosters, each re-read live (MVLA 16, Bay Area Surf 2, De Anza Force 1, Almaden FC 1;
+  10 high, where a page names school and club), and seven soccer commitments: six high, Mehr Khera to Pittsburgh,
+  Anneliese Braun, Tori Williams and Kiyomi Yoshimura to Texas, Sophia Malloy to Colorado and Lynn Byun to Arizona
+  State (four colleges added), and one medium, Sophie McCarthy to Loyola Marymount (LMU's soccer program added). Hers
+  is MVLA's own announcement (its commitments page's #mvlacommits feed, 2025-11-04, the post the owner pointed to on
+  MVLA's Facebook, which needs a login), "Sophie McCarthy (09G ECNL)", tied to her through her MVLA ECNL G2008/09 club
+  tie under the owner's 2026-11-25 ruling; her unclaimed PrepSoccer page agrees but no page names her school. Sophie McCarthy's MVLA rosters give the class of 2028 against the school's senior (2027,
+  which her NCSA page and last season's MaxPreps roster agree with): her tie is marked `classYearDiffers`. Emmy Salita
+  is the rosters' Emerson Salita (her claimed PrepSoccer page, at that name's address, says Emmy; "Emmy" is now a short
+  form of Emerson in `lib/players/nicknames.ts`). Not linked: Cho Morales (the rosters' Chandra Morales is on two
+  clubs and nothing ties the names). **Since 2026-12-05 a listed player's commitment is served** (until then only a MaxPreps
+  row's was): `lib/players/commits.ts` joins it to her listed row as `lib/players/clubs.ts` joins a tie, by
+  `listedPlayerKey`, so it shows on her row of the school's list and on /commits (row id
+  `<team>-listed-<name slug>`), its class year the sources' one; once MaxPreps lists the team it follows her MaxPreps row.
+  /recruiting now lists a school's listed rows too (commitment, clubs and profiles, as on the team page; row id
+  `listed-<key>`), and a team page's /recruiting link counts them, so Saint Francis, Marina and Newport Harbor's listed
+  players appear there.
 
 **Boys basketball**
 

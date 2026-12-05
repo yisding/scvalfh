@@ -386,6 +386,8 @@ describe('/commits, rendered', () => {
 
   it('gives every commitment and every region’s colleges their anchors, each id once', () => {
     for (const c of file.commitments) expect(html).toContain(`id="${commitAnchor(c)}"`);
+    // No two commitments share a row id, a listed player's (her name as a slug) included.
+    expect(new Set(file.commitments.map(commitAnchor)).size).toBe(file.commitments.length);
     for (const region of view.regions) {
       for (const c of region.colleges) expect(html).toContain(`id="${collegeAnchor(region.id, c.slug)}"`);
     }

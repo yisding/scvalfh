@@ -45,6 +45,16 @@ describe('chooseNames', () => {
     expect(kinds(c)).toEqual({ 'Alana Phan': 'short-form' });
   });
 
+  it('a first name cut to its initial is a short form of the whole one, though it is the later season (Yerba Buena, 2026-12-05)', () => {
+    const c = choose([at('Kaycee Landa', 'maxpreps-stats', '25-26'), at('K. Landa', 'maxpreps-stats')]);
+    expect(c.name).toBe('Kaycee Landa');
+    expect(c.decidedBy).toBe('fullest');
+    expect(kinds(c)).toEqual({ 'K. Landa': 'short-form' });
+    // Not of another first letter, nor of a spelling with another last name.
+    expect(choose([at('Maya Landa', 'maxpreps-stats', '25-26'), at('K. Landa', 'maxpreps-stats')]).name).toBe('K. Landa');
+    expect(choose([at('Kaycee Lando', 'maxpreps-stats', '25-26'), at('K. Landa', 'maxpreps-stats')]).name).toBe('K. Landa');
+  });
+
   it('a name in parentheses or quotes is a nickname: of the plain spelling when there is one, else it stands', () => {
     expect(choose([at('Wenhe (Angela) Zhang', 'maxpreps-roster'), at('Wenhe Zhang', 'maxpreps-stats', '25-26')])).toEqual({
       name: 'Wenhe Zhang',

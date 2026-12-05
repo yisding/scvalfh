@@ -3746,8 +3746,9 @@ assembler per sport built the files from them with a second read, and they are k
   `verify-player`: "Player Claimed: This player is currently claimed" on a page a player (or a parent) has taken
   over, "Verify Player: Are you <name>? Claim Profile" on one nobody has. A claimed page is linked as the player's
   profile (`platform: "prepsoccer"`, README "Girls soccer and boys basketball: recruiting") when it also passes the
-  profile rule: its school link leads to a team page titled with the row's own school and city, and its class year
-  agrees with the row's grade. The round: `prepsoccer.com/player/<first-last>[-N]/` for all 2,250 varsity and JV
+  profile rule: its school link leads to a team page titled with the row's own school and city (or, since
+  2026-12-05 by owner decision, a page without a school link names that school and city in plain text, as Sophie
+  Dettling's and Emmy Salita's "Saint Francis Mountain View" does), and its class year agrees with the row's grade. The round: `prepsoccer.com/player/<first-last>[-N]/` for all 2,250 varsity and JV
   rows, under every name the registry has for the person (2,352 addresses: a HEAD, then a GET of a live one, one
   request at a time in each of three workers; a suffix tried only after the one before it answered), 141 live, 72
   of them claimed; 39 row-page pairs for 36 players pass the school test, 32 of those players' pages claimed; every

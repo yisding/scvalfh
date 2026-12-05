@@ -36,15 +36,15 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 262,
-    "multiSeason": 1250,
+    "multiSeason": 1260,
     "multiSport": 99,
-    "nameOnly": 696,
-    "observations": 18010,
-    "players": 8746,
+    "nameOnly": 714,
+    "observations": 18284,
+    "players": 8791,
     "review": 79,
-    "stintConflicts": 171,
-    "stints": 10760,
-    "withCareer": 8050
+    "stintConflicts": 189,
+    "stints": 10815,
+    "withCareer": 8077
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -862,6 +862,11 @@
               "jersey": "14",
               "name": "Scarlett Aeschliman",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "14",
+              "name": "S. Aeschliman",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2030,
@@ -2939,6 +2944,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "12",
+              "name": "S. Beals",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -6185,6 +6195,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "25",
+              "name": "K. Maldonado",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -10110,7 +10125,12 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "K. Landa"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -10124,7 +10144,8 @@
       ],
       "name": "Kaycee Landa",
       "names": [
-        "Kaycee Landa"
+        "Kaycee Landa",
+        "K. Landa"
       ],
       "stints": [
         {
@@ -10145,6 +10166,26 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "yerba-buena"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "2",
+          "level": "varsity",
+          "name": "K. Landa",
+          "observations": [
+            {
+              "jersey": "2",
+              "name": "K. Landa",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "soccer",
           "team": "yerba-buena"
         }
@@ -12920,6 +12961,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "14",
+              "name": "N. Rele",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "sportsrecruits",
               "src": "profile",
@@ -14654,6 +14700,11 @@
                 "STRK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "A. Rodriguez-Muniz",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -14842,7 +14893,7 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "16",
           "level": "varsity",
           "name": "Sofiia Kotlova",
           "observations": [
@@ -14857,6 +14908,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "16",
               "name": "S. Kotlova",
               "src": "maxpreps-stats"
             },
@@ -15068,7 +15120,7 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "8",
           "level": "varsity",
           "name": "Sofia Patou",
           "observations": [
@@ -15083,6 +15135,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "8",
               "name": "S. Patou",
               "src": "maxpreps-stats"
             }
@@ -15304,6 +15357,11 @@
                 "FB"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "24",
+              "name": "C. Daly",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -16164,6 +16222,10 @@
               "athleteId": "ccb2f55a-5683-4d32-b955-58b9a88cddc6",
               "name": "Joscelyn Santa Cruz",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "J. Santa Cruz",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -21231,6 +21293,11 @@
               "jersey": "10",
               "name": "Mika Ureta",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "M. Ureta",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -28091,6 +28158,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "4",
+              "name": "Y. Trujillo",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -29020,6 +29092,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "9",
+              "name": "A. Ahuja",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/25509046"
@@ -29874,7 +29951,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "5",
+              "other": "15",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 12,
           "height": "6'1\"",
           "jersey": "5",
@@ -29894,7 +29978,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "5",
+              "jersey": "15",
               "name": "A. Rodriguez",
               "src": "maxpreps-stats"
             },
@@ -31278,6 +31362,11 @@
               "jersey": "8",
               "name": "Saira Sumano Cruz",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "8",
+              "name": "S. Sumano Cruz",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -32517,6 +32606,11 @@
               "jersey": "14",
               "name": "Norah Velasquez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "14",
+              "name": "N. Velasquez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -39003,6 +39097,11 @@
               "jersey": "9",
               "name": "Alden Birchby",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "9",
+              "name": "A. Birchby",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -39659,6 +39758,64 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "crystal-springs"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p151f14ab61",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sophiedettling",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Sophie Dettling",
+      "names": [
+        "Sophie Dettling"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Sophie Dettling",
+          "observations": [
+            {
+              "name": "Sophie Dettling",
+              "positions": [
+                "GK"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/st-francis-high-schoolmountain-view/sophie-dettling"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/sophie-dettling/"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -43574,6 +43731,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "8",
+              "name": "K. Flora",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "maxpreps",
               "src": "profile",
@@ -45784,6 +45946,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "A. Fung",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -48039,6 +48206,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "12",
+              "name": "S. Ducker",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2030,
               "kind": "maxpreps",
               "src": "profile",
@@ -48401,6 +48573,58 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "marin-catholic"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p198655b5db",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kiyomiyoshimura",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Kiyomi Yoshimura",
+      "names": [
+        "Kiyomi Yoshimura"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kiyomi Yoshimura",
+          "observations": [
+            {
+              "name": "Kiyomi Yoshimura",
+              "positions": [
+                "MID"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/kiyomi-yoshimura/"
+            }
+          ],
+          "positions": [
+            "MID"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -55223,7 +55447,7 @@
             {
               "field": "jersey",
               "kept": "44",
-              "other": "0",
+              "other": "23",
               "src": "maxpreps-stats"
             }
           ],
@@ -55244,7 +55468,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "0",
+              "jersey": "23",
               "name": "K. Islamov",
               "src": "maxpreps-stats"
             },
@@ -57108,6 +57332,10 @@
               "grade": 12,
               "name": "Alessia Costa",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "A. Costa",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -59082,7 +59310,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "9",
+              "other": "6",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 12,
           "height": null,
           "jersey": "9",
@@ -59095,6 +59330,11 @@
               "jersey": "9",
               "name": "Lani Gilbert",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "6",
+              "name": "L. Gilbert",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -60856,6 +61096,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "1",
+              "name": "B. Mansfield",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
@@ -62584,6 +62829,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "11",
+              "name": "P. Slone",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -63570,6 +63820,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "J. Corbett",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -64872,6 +65127,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "8",
+              "name": "T. Williams",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "hudl",
               "src": "profile",
@@ -65671,6 +65931,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "24",
+              "name": "A. Chen",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -67469,6 +67734,11 @@
               "jersey": "3",
               "name": "Mia Barton",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "M. Barton",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -70450,6 +70720,10 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "K. Williams",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -71927,6 +72201,11 @@
               "jersey": "22",
               "name": "Danni Preston",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "22",
+              "name": "D. Preston",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -76336,6 +76615,46 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p27fb38111e",
+      "identifiers": [
+        {
+          "careerId": "eoqfnv31uqqff",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "K. Bailey",
+      "names": [
+        "K. Bailey"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "24",
+          "level": "varsity",
+          "name": "K. Bailey",
+          "observations": [
+            {
+              "jersey": "24",
+              "name": "K. Bailey",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p27fe7b6bda",
       "identifiers": [
         {
@@ -76790,6 +77109,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "B. Yick",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -79118,6 +79442,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "8",
+              "name": "M. Shah",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -81073,6 +81402,52 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2ae9542c3e",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "chomorales",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Cho Morales",
+      "names": [
+        "Cho Morales"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Cho Morales",
+          "observations": [
+            {
+              "name": "Cho Morales",
+              "positions": [
+                "FWD"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            }
+          ],
+          "positions": [
+            "FWD"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -82030,6 +82405,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "M. Moncada Jimenez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -85773,6 +86153,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "21",
+              "name": "T. Liu",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -86642,6 +87027,46 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "salinas"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2dcaf2758d",
+      "identifiers": [
+        {
+          "careerId": "ebgjca7urd333",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "D. Myung",
+      "names": [
+        "D. Myung"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "14",
+          "level": "varsity",
+          "name": "D. Myung",
+          "observations": [
+            {
+              "jersey": "14",
+              "name": "D. Myung",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "kings-academy"
         }
       ]
     },
@@ -89764,6 +90189,11 @@
               "jersey": "9",
               "name": "Daniella Toscano",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "9",
+              "name": "D. Toscano",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -89903,6 +90333,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "17",
+              "name": "T. Matthews",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -90208,6 +90643,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "J. Sanchez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -90520,6 +90960,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "15",
+              "name": "P. Marroquin",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -92686,6 +93131,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "A. Swamy",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -93469,6 +93919,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "4",
+              "name": "M. Nevarez",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2030,
               "kind": "sportsrecruits",
               "src": "profile",
@@ -93746,6 +94201,11 @@
               "jersey": "20",
               "name": "Karla Chirinos",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "20",
+              "name": "K. Chirinos",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -96225,6 +96685,11 @@
               "url": "https://www.hudl.com/profile/25116097"
             },
             {
+              "jersey": "21",
+              "name": "V. Ravi",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -97433,6 +97898,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "32",
+              "name": "Z. Fan",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "hudl",
               "src": "profile",
@@ -97922,6 +98392,58 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "lick-wilmerding"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p33c21d18e6",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "amandaau",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Amanda Au",
+      "names": [
+        "Amanda Au"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Amanda Au",
+          "observations": [
+            {
+              "name": "Amanda Au",
+              "positions": [
+                "MID"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/st-francis-high-school24/amanda-au"
+            }
+          ],
+          "positions": [
+            "MID"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -101148,6 +101670,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "22",
+              "name": "W. Robinson",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -101241,6 +101768,46 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "basketball",
+          "team": "overfelt"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p35849c5022",
+      "identifiers": [
+        {
+          "careerId": "j3f4eo25dvhcc",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "A. Sayson",
+      "names": [
+        "A. Sayson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "23",
+          "level": "varsity",
+          "name": "A. Sayson",
+          "observations": [
+            {
+              "jersey": "23",
+              "name": "A. Sayson",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "basketball",
           "team": "overfelt"
         }
@@ -105210,6 +105777,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "4",
+              "name": "D. Chavarria",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "ncsa",
               "src": "profile",
@@ -106553,6 +107125,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "19",
+              "name": "S. Chaboya",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2030,
               "kind": "ncsa",
               "src": "profile",
@@ -106770,6 +107347,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "7",
+              "name": "C. Cohen",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -108884,6 +109466,10 @@
               "grade": 11,
               "name": "Madison McDougall",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "M. McDougall",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -111849,6 +112435,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "A. Malek",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -113118,6 +113709,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "00",
+              "name": "D. Jimenez",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "hudl",
               "src": "profile",
@@ -113415,6 +114011,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/22833945"
+            },
+            {
+              "jersey": "12",
+              "name": "T. Katzir",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -114128,6 +114729,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "2",
+              "name": "M. Garcia",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "ncsa",
               "src": "profile",
@@ -114247,6 +114853,46 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "palo-alto"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3c09928725",
+      "identifiers": [
+        {
+          "careerId": "aistq873pqsff",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "C. McCarty",
+      "names": [
+        "C. McCarty"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "13",
+          "level": "varsity",
+          "name": "C. McCarty",
+          "observations": [
+            {
+              "jersey": "13",
+              "name": "C. McCarty",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "kings-academy"
         }
       ]
     },
@@ -115441,6 +116087,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "24",
+              "name": "J. Hu",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -115742,6 +116393,10 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "L. Zarazua Martinez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -115964,6 +116619,58 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "cupertino"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p3cd98a9a94",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sophiestewart",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Sophie Stewart",
+      "names": [
+        "Sophie Stewart"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Sophie Stewart",
+          "observations": [
+            {
+              "name": "Sophie Stewart",
+              "positions": [
+                "DEF"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2030,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/sophie-stewart/"
+            }
+          ],
+          "positions": [
+            "DEF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -116406,6 +117113,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "G. Hidalgo Fierro",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -117964,6 +118676,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "3",
+              "name": "M. Sariles",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "ncsa",
               "src": "profile",
@@ -118976,6 +119693,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "15",
+              "name": "J. Lau",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -120313,6 +121035,11 @@
                 "W"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "0",
+              "name": "M. Barriga-Flores",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -120659,6 +121386,11 @@
                 "FB"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "18",
+              "name": "C. Macias",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -122516,6 +123248,46 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "notre-dame-san-jose"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p400c8620a1",
+      "identifiers": [
+        {
+          "careerId": "gcub18fsoeoi2",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "J. Long",
+      "names": [
+        "J. Long"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "13",
+          "level": "varsity",
+          "name": "J. Long",
+          "observations": [
+            {
+              "jersey": "13",
+              "name": "J. Long",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
         }
       ]
     },
@@ -130975,7 +131747,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "5",
+              "other": "4",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 12,
           "height": null,
           "jersey": "5",
@@ -130988,6 +131767,11 @@
               "jersey": "5",
               "name": "Caitlin Curley",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "C. Curley",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -131808,7 +132592,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "16",
+              "other": "9",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 10,
           "height": null,
           "jersey": "16",
@@ -131821,6 +132612,11 @@
               "jersey": "16",
               "name": "Juna Diaz",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "9",
+              "name": "J. Diaz",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -133413,6 +134209,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "E. Philip",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -137404,6 +138205,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "12",
+              "name": "A. Arevalo",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -139272,6 +140078,11 @@
               "jersey": "12",
               "name": "Jocelin Murillo",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "12",
+              "name": "J. Murillo",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -140351,6 +141162,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "23",
+              "name": "A. Gutierrez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -141528,6 +142344,46 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "mountain-view"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p49612cfd38",
+      "identifiers": [
+        {
+          "careerId": "2dfe21n91jok4",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "B. Mathews",
+      "names": [
+        "B. Mathews"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "1",
+          "level": "varsity",
+          "name": "B. Mathews",
+          "observations": [
+            {
+              "jersey": "1",
+              "name": "B. Mathews",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
         }
       ]
     },
@@ -144514,6 +145370,64 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p4af3977e29",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "mehrkhera",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Mehr Khera",
+      "names": [
+        "Mehr Khera"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Mehr Khera",
+          "observations": [
+            {
+              "name": "Mehr Khera",
+              "positions": [
+                "DEF"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/st-francis-high-schoolmountain-view/mehr-khera"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/mehr-khera/"
+            }
+          ],
+          "positions": [
+            "DEF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -147022,6 +147936,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "12",
+              "name": "S. Hari",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -148910,6 +149829,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "12",
+              "name": "S. Cornelius",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -151144,6 +152068,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "5",
+              "name": "B. Daley",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "maxpreps",
               "src": "profile",
@@ -151569,6 +152498,58 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "independence"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p4ec3f0fecc",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kenziewashington",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Kenzie Washington",
+      "names": [
+        "Kenzie Washington"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kenzie Washington",
+          "observations": [
+            {
+              "name": "Kenzie Washington",
+              "positions": [
+                "MID"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2030,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/kenzie-washington/"
+            }
+          ],
+          "positions": [
+            "MID"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -154527,6 +155508,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "25",
+              "name": "D. Beloshapkin",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "hudl",
               "src": "profile",
@@ -154628,6 +155614,46 @@
           "season": "25-26",
           "sport": "basketball",
           "team": "piedmont-hills"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p5038d6de55",
+      "identifiers": [
+        {
+          "careerId": "cmdd4gfv1dji2",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "M. Mathews",
+      "names": [
+        "M. Mathews"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "4",
+          "level": "varsity",
+          "name": "M. Mathews",
+          "observations": [
+            {
+              "jersey": "4",
+              "name": "M. Mathews",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
         }
       ]
     },
@@ -156565,6 +157591,11 @@
               "jersey": "10",
               "name": "Nevaeh Corona",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "N. Corona",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -162645,7 +163676,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "6",
+              "other": "5",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 10,
           "height": null,
           "jersey": "6",
@@ -162658,6 +163696,11 @@
               "jersey": "6",
               "name": "Leala Bennett",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "L. Bennett",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -163188,6 +164231,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "10",
+              "name": "S. Wilser",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "sportsrecruits",
               "src": "profile",
@@ -163378,6 +164426,52 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "point-loma"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p549d4dfb07",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kayliegiusti",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Kaylie Giusti",
+      "names": [
+        "Kaylie Giusti"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kaylie Giusti",
+          "observations": [
+            {
+              "name": "Kaylie Giusti",
+              "positions": [
+                "MID"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            }
+          ],
+          "positions": [
+            "MID"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -166244,6 +167338,52 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p564201af27",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kylacumby",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Kyla Cumby",
+      "names": [
+        "Kyla Cumby"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kyla Cumby",
+          "observations": [
+            {
+              "name": "Kyla Cumby",
+              "positions": [
+                "FWD"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            }
+          ],
+          "positions": [
+            "FWD"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -166456,6 +167596,46 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "branham"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p565aa8abb7",
+      "identifiers": [
+        {
+          "careerId": "8eqlqc9o70fg0",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "C. Moore",
+      "names": [
+        "C. Moore"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "22",
+          "level": "varsity",
+          "name": "C. Moore",
+          "observations": [
+            {
+              "jersey": "22",
+              "name": "C. Moore",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
         }
       ]
     },
@@ -169359,7 +170539,12 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "E. Gonzalez"
+        }
+      ],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -169373,7 +170558,8 @@
       ],
       "name": "Emily Gonzalez",
       "names": [
-        "Emily Gonzalez"
+        "Emily Gonzalez",
+        "E. Gonzalez"
       ],
       "stints": [
         {
@@ -169394,6 +170580,26 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "yerba-buena"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "22",
+          "level": "varsity",
+          "name": "E. Gonzalez",
+          "observations": [
+            {
+              "jersey": "22",
+              "name": "E. Gonzalez",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "soccer",
           "team": "yerba-buena"
         }
@@ -170247,6 +171453,11 @@
               "jersey": "11",
               "name": "Danna Rodriguez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "D. Rodriguez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -170631,6 +171842,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "4",
+              "name": "B. Garcia",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "maxpreps",
               "src": "profile",
@@ -170879,6 +172095,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "13",
+              "name": "C. Castro",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -170929,6 +172150,46 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "westmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p58bd464246",
+      "identifiers": [
+        {
+          "careerId": "es8ge97kgp8n7",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "C. Dahlberg",
+      "names": [
+        "C. Dahlberg"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "16",
+          "level": "varsity",
+          "name": "C. Dahlberg",
+          "observations": [
+            {
+              "jersey": "16",
+              "name": "C. Dahlberg",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
         }
       ]
     },
@@ -172294,6 +173555,11 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "0",
+              "name": "M. Azevedo",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -180694,6 +181960,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "2",
+              "name": "B. Torres",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -181081,6 +182352,10 @@
               "src": "maxpreps-roster"
             },
             {
+              "name": "J. Geborski",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
@@ -181273,6 +182548,11 @@
               "jersey": "1",
               "name": "Maya Coriell",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "M. Coriell",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -183988,7 +185268,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "2",
+              "other": "22",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 12,
           "height": "5'7\"",
           "jersey": "2",
@@ -184005,6 +185292,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "22",
+              "name": "M. Mitchell",
+              "src": "maxpreps-stats"
             },
             {
               "kind": "hudl",
@@ -187897,6 +189189,11 @@
               "url": "https://www.hudl.com/profile/19785979"
             },
             {
+              "jersey": "2",
+              "name": "A. Fischer",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -191089,7 +192386,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "10",
+              "other": "15",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 12,
           "height": "6'0\"",
           "jersey": "10",
@@ -191103,6 +192407,11 @@
               "jersey": "10",
               "name": "Trey Sherman",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "15",
+              "name": "T. Sherman",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -191193,6 +192502,11 @@
               "jersey": "5",
               "name": "Jayvon Burns",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "J. Burns",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -191832,6 +193146,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "E. Gulbinas",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -195177,6 +196496,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "7",
+              "name": "D. Plaha",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2030,
               "kind": "ncsa",
               "src": "profile",
@@ -196941,6 +198265,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "23",
+              "name": "A. Sun",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -197160,6 +198489,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "Q. Zhao",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -201459,6 +202793,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "15",
+              "name": "E. Sim",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29078839"
@@ -203897,6 +205236,11 @@
               "jersey": "13",
               "name": "Litzy Vazquez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "13",
+              "name": "L. Vazquez",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -209249,6 +210593,11 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "J. Juan",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -209794,6 +211143,11 @@
                 "SG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "T. Toivonen",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -211287,7 +212641,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "2",
+              "other": "4",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 11,
           "height": "5'11\"",
           "jersey": "2",
@@ -211306,7 +212667,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "2",
+              "jersey": "4",
               "name": "M. Zamora",
               "src": "maxpreps-stats"
             },
@@ -213493,6 +214854,46 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p6e9464b740",
+      "identifiers": [
+        {
+          "careerId": "lb4e17411pvqa",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "J. Pancoast",
+      "names": [
+        "J. Pancoast"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "12",
+          "level": "varsity",
+          "name": "J. Pancoast",
+          "observations": [
+            {
+              "jersey": "12",
+              "name": "J. Pancoast",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -215544,6 +216945,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/21386400"
+            },
+            {
+              "jersey": "4",
+              "name": "B. Moroney",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -219096,7 +220502,12 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "M. Julian-Tillmon"
+        }
+      ],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -219110,7 +220521,8 @@
       ],
       "name": "Mesihas Julian-Tillmon",
       "names": [
-        "Mesihas Julian-Tillmon"
+        "Mesihas Julian-Tillmon",
+        "M. Julian-Tillmon"
       ],
       "stints": [
         {
@@ -219131,6 +220543,26 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "basketball",
+          "team": "overfelt"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "M. Julian-Tillmon",
+          "observations": [
+            {
+              "jersey": "3",
+              "name": "M. Julian-Tillmon",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "basketball",
           "team": "overfelt"
         }
@@ -221867,6 +223299,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "24",
+              "name": "G. Randhawa",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -224310,6 +225747,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "5",
+              "name": "A. Feroze",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -225999,6 +227441,46 @@
           "season": "25-26",
           "sport": "soccer",
           "team": "wilcox"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p75c9122b18",
+      "identifiers": [
+        {
+          "careerId": "36bc30umi2v99",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "A. McArthur",
+      "names": [
+        "A. McArthur"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "11",
+          "level": "varsity",
+          "name": "A. McArthur",
+          "observations": [
+            {
+              "jersey": "11",
+              "name": "A. McArthur",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
         }
       ]
     },
@@ -229099,7 +230581,12 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "A. Moreno"
+        }
+      ],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -229113,7 +230600,8 @@
       ],
       "name": "Ashley Moreno",
       "names": [
-        "Ashley Moreno"
+        "Ashley Moreno",
+        "A. Moreno"
       ],
       "stints": [
         {
@@ -229134,6 +230622,26 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "yerba-buena"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "10",
+          "level": "varsity",
+          "name": "A. Moreno",
+          "observations": [
+            {
+              "jersey": "10",
+              "name": "A. Moreno",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "soccer",
           "team": "yerba-buena"
         }
@@ -232702,6 +234210,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "22",
+              "name": "A. Redler-Medina",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "maxpreps",
               "src": "profile",
@@ -235382,6 +236895,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "C. Aquino",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -236441,6 +237959,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "33",
+              "name": "L. Maher",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -239012,6 +240535,58 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p7cbb297529",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "anneliesebraun",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Anneliese Braun",
+      "names": [
+        "Anneliese Braun"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Anneliese Braun",
+          "observations": [
+            {
+              "name": "Anneliese Braun",
+              "positions": [
+                "GK"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/anneliese-braun/"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -239995,7 +241570,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "20",
+              "other": "0",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 12,
           "height": "5'9\"",
           "jersey": "20",
@@ -240014,7 +241596,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "20",
+              "jersey": "0",
               "name": "J. Orona",
               "src": "maxpreps-stats"
             },
@@ -242293,6 +243875,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "22",
+              "name": "D. Parrot",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -243267,6 +244854,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "4",
+              "name": "R. Loverme",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "ncsa",
               "src": "profile",
@@ -244130,6 +245722,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "21",
+              "name": "I. Valdez",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -244817,6 +246414,46 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p7fea07f4af",
+      "identifiers": [
+        {
+          "careerId": "bcshq2si6s3o8",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "L. Wilson",
+      "names": [
+        "L. Wilson"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "17",
+          "level": "varsity",
+          "name": "L. Wilson",
+          "observations": [
+            {
+              "jersey": "17",
+              "name": "L. Wilson",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p7ff9eb76f8",
       "identifiers": [
         {
@@ -244981,6 +246618,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "3",
+              "name": "V. Rubina",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2030,
               "kind": "ncsa",
               "src": "profile",
@@ -245030,6 +246672,11 @@
               "jersey": "11",
               "name": "Aaliyah Ponce",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "A. Ponce",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -245956,6 +247603,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/21201079"
+            },
+            {
+              "jersey": "1",
+              "name": "Z. Beals",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -247673,6 +249325,64 @@
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p815d11ce18",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "toriwilliams",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Tori Williams",
+      "names": [
+        "Tori Williams"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Tori Williams",
+          "observations": [
+            {
+              "name": "Tori Williams",
+              "positions": [
+                "DEF"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23068745/Tori-Williams"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/tori-williams/"
+            }
+          ],
+          "positions": [
+            "DEF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p81630d008b",
       "identifiers": [
         {
@@ -248142,6 +249852,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "J. Siri",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -249911,7 +251626,12 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "A. Barajas"
+        }
+      ],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -249925,7 +251645,8 @@
       ],
       "name": "Andres Barajas",
       "names": [
-        "Andres Barajas"
+        "Andres Barajas",
+        "A. Barajas"
       ],
       "stints": [
         {
@@ -249946,6 +251667,26 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "basketball",
+          "team": "overfelt"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "4",
+          "level": "varsity",
+          "name": "A. Barajas",
+          "observations": [
+            {
+              "jersey": "4",
+              "name": "A. Barajas",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "basketball",
           "team": "overfelt"
         }
@@ -252308,6 +254049,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "A. Dominguez",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -254834,7 +256580,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "13",
+              "other": "3",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 12,
           "height": "6'0\"",
           "jersey": "13",
@@ -254851,6 +256604,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "B. Hines",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -256470,6 +258228,11 @@
               "jersey": "13",
               "name": "Angie Cuevas",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "13",
+              "name": "A. Cuevas",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -257203,6 +258966,46 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "serra"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8659c5ecb4",
+      "identifiers": [
+        {
+          "careerId": "q9145lb5nktl5",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "A. Browne",
+      "names": [
+        "A. Browne"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "1",
+          "level": "varsity",
+          "name": "A. Browne",
+          "observations": [
+            {
+              "jersey": "1",
+              "name": "A. Browne",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mid-peninsula"
         }
       ]
     },
@@ -260043,6 +261846,31 @@
           "season": "25-26",
           "sport": "soccer",
           "team": "saint-francis"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Maya Meltz",
+          "observations": [
+            {
+              "name": "Maya Meltz",
+              "positions": [
+                "FWD"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            }
+          ],
+          "positions": [
+            "FWD"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -260193,6 +262021,58 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "westmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p87cfda5c6a",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "makenamercer",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Makena Mercer",
+      "names": [
+        "Makena Mercer"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Makena Mercer",
+          "observations": [
+            {
+              "name": "Makena Mercer",
+              "positions": [
+                "DEF"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/saint-francis-high-school/makena-mercer2"
+            }
+          ],
+          "positions": [
+            "DEF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -261338,6 +263218,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "17",
+              "name": "B. Rodriguez-Muniz",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -264808,6 +266693,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "7",
+              "name": "A. Wang",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
@@ -265565,6 +267455,11 @@
               "jersey": "15",
               "name": "Elizabeth Lopez-Acosta",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "15",
+              "name": "E. Lopez-Acosta",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2030,
@@ -270569,6 +272464,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "3",
+              "name": "V. Murillo",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "ncsa",
               "src": "profile",
@@ -272578,6 +274478,11 @@
               "url": "https://www.hudl.com/profile/21201096"
             },
             {
+              "jersey": "5",
+              "name": "A. Debernardis",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -274244,6 +276149,11 @@
                 "SF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "G. Vargara-Perez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -274695,6 +276605,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "14",
+              "name": "K. Garnica",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/santa-clara/santa-clara-bruins/athletes/kathelyn-garnica/?careerid=d2dpni6ev5ddd"
@@ -275140,6 +277055,11 @@
                 "W"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "13",
+              "name": "E. Garcia",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -275565,6 +277485,11 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "I. Abdelrahman",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -278362,7 +280287,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "10",
+              "other": "12",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 12,
           "height": null,
           "jersey": "10",
@@ -278381,7 +280313,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "10",
+              "jersey": "12",
               "name": "B. Naranjo",
               "src": "maxpreps-stats"
             },
@@ -278706,6 +280638,11 @@
                 "W"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "12",
+              "name": "B. Gordon",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -281188,6 +283125,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "2",
+              "name": "A. Edens",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/santa-clara/santa-clara-bruins/athletes/ariella-edens/?careerid=qpcin0v1v9ucc"
@@ -281395,6 +283337,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "S. Mello",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -282712,6 +284659,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "22",
+              "name": "Y. Qin",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "ncsa",
               "src": "profile",
@@ -283703,6 +285655,11 @@
               "jersey": "18",
               "name": "Graciela Rodriguez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "18",
+              "name": "G. Rodriguez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -283749,6 +285706,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "G. Rivas",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -286541,6 +288503,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "23",
+              "name": "D. Gates",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -287328,6 +289295,11 @@
               "jersey": "16",
               "name": "Amelia Garcia",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "16",
+              "name": "A. Garcia",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -290890,6 +292862,46 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p97f42d6fc9",
+      "identifiers": [
+        {
+          "careerId": "rqpeh2h2chsue",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "N. Alexiev",
+      "names": [
+        "N. Alexiev"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "15",
+          "level": "varsity",
+          "name": "N. Alexiev",
+          "observations": [
+            {
+              "jersey": "15",
+              "name": "N. Alexiev",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -291919,6 +293931,11 @@
               "jersey": "20",
               "name": "Jenevieve Mendoza",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "20",
+              "name": "J. Mendoza",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -292959,6 +294976,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "A. Espinoza",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -293851,6 +295873,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "Z. Lichaa",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -294966,6 +296993,46 @@
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p9a7c5d4456",
+      "identifiers": [
+        {
+          "careerId": "k1l6hk0cbun88",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "M. Ansary",
+      "names": [
+        "M. Ansary"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "40",
+          "level": "varsity",
+          "name": "M. Ansary",
+          "observations": [
+            {
+              "jersey": "40",
+              "name": "M. Ansary",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "mid-peninsula"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p9a82cdef5f",
       "identifiers": [
         {
@@ -295538,6 +297605,11 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "G. Kozakov",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -296742,6 +298814,11 @@
                 "SF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "24",
+              "name": "B. Mhoon",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -298365,6 +300442,46 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9c3dc4c9c9",
+      "identifiers": [
+        {
+          "careerId": "l0afbgbe666td",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "G. Chan",
+      "names": [
+        "G. Chan"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "19",
+          "level": "varsity",
+          "name": "G. Chan",
+          "observations": [
+            {
+              "jersey": "19",
+              "name": "G. Chan",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -299030,6 +301147,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "E. Guan",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -301808,6 +303930,58 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9e273a6b66",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sophiamalloy",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Sophia Malloy",
+      "names": [
+        "Sophia Malloy"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Sophia Malloy",
+          "observations": [
+            {
+              "name": "Sophia Malloy",
+              "positions": [
+                "GK"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/sophia-malloy/"
+            }
+          ],
+          "positions": [
+            "GK"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -302674,6 +304848,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "1",
+              "name": "V. Loverme",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "ncsa",
               "src": "profile",
@@ -302805,6 +304984,11 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "30",
+              "name": "K. Ng",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -304764,6 +306948,11 @@
                 "PF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "34",
+              "name": "D. Plancarte",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -306832,6 +309021,11 @@
               "jersey": "21",
               "name": "Zoe Plotsky",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "Z. Plotsky",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -308383,6 +310577,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "33",
+              "name": "J. Berania",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "maxpreps",
               "src": "profile",
@@ -309150,6 +311349,46 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "menlo"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa29d757457",
+      "identifiers": [
+        {
+          "careerId": "p1p0qv71ualrb",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "D. Guterres",
+      "names": [
+        "D. Guterres"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "7",
+          "level": "varsity",
+          "name": "D. Guterres",
+          "observations": [
+            {
+              "jersey": "7",
+              "name": "D. Guterres",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
         }
       ]
     },
@@ -310135,6 +312374,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "13",
+              "name": "J. Hernandez",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2030,
               "kind": "maxpreps",
               "src": "profile",
@@ -310764,6 +313008,46 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa33f2e8ad6",
+      "identifiers": [
+        {
+          "careerId": "fek2r8712s7rb",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "N. Mutti",
+      "names": [
+        "N. Mutti"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "8",
+          "level": "varsity",
+          "name": "N. Mutti",
+          "observations": [
+            {
+              "jersey": "8",
+              "name": "N. Mutti",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -311204,7 +313488,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "22",
+              "other": "11",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 12,
           "height": "5'10\"",
           "jersey": "22",
@@ -311223,7 +313514,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "22",
+              "jersey": "11",
               "name": "D. Garcia",
               "src": "maxpreps-stats"
             },
@@ -314828,6 +317119,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "24",
+              "name": "Y. Becerril",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -316207,6 +318503,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "37",
+              "name": "A. Hernandez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -317228,7 +319529,12 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "M. Tillmon"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -317242,7 +319548,8 @@
       ],
       "name": "Mikah Tillmon",
       "names": [
-        "Mikah Tillmon"
+        "Mikah Tillmon",
+        "M. Tillmon"
       ],
       "stints": [
         {
@@ -317263,6 +319570,26 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "basketball",
+          "team": "overfelt"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "5",
+          "level": "varsity",
+          "name": "M. Tillmon",
+          "observations": [
+            {
+              "jersey": "5",
+              "name": "M. Tillmon",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "basketball",
           "team": "overfelt"
         }
@@ -319861,6 +322188,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "4",
+              "name": "J. Hagberg",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -320032,6 +322364,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "14",
+              "name": "S. Salazar",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -320835,6 +323172,58 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pa8e5e7ae54",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "emmysalita",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Emmy Salita",
+      "names": [
+        "Emmy Salita"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Emmy Salita",
+          "observations": [
+            {
+              "name": "Emmy Salita",
+              "positions": [
+                "FWD"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/emerson-salita/"
+            }
+          ],
+          "positions": [
+            "FWD"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pa8e6a80e2f",
       "identifiers": [
         {
@@ -321596,6 +323985,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "I. Decker",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -322763,6 +325157,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "E. Lo",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -324300,6 +326699,11 @@
                 "STRK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "15",
+              "name": "D. Aragon Jimenez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -336931,6 +339335,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "22",
+              "name": "M. De Reza",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -337470,6 +339879,52 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "branham"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb12c397e05",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "carolinemortimore",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Caroline Mortimore",
+      "names": [
+        "Caroline Mortimore"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Caroline Mortimore",
+          "observations": [
+            {
+              "name": "Caroline Mortimore",
+              "positions": [
+                "FWD"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            }
+          ],
+          "positions": [
+            "FWD"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -340207,6 +342662,11 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "14",
+              "name": "A. Martins",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -344316,6 +346776,11 @@
               "jersey": "23",
               "name": "Maribel Arce Fuentes",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "23",
+              "name": "M. Arce Fuentes",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -348885,6 +351350,52 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb89e9b6714",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "sloaneguido",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Sloane Guido",
+      "names": [
+        "Sloane Guido"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Sloane Guido",
+          "observations": [
+            {
+              "name": "Sloane Guido",
+              "positions": [
+                "FWD"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            }
+          ],
+          "positions": [
+            "FWD"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -350117,6 +352628,11 @@
               "jersey": "17",
               "name": "Nanami Oku",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "17",
+              "name": "N. Oku",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2030,
@@ -355454,6 +357970,11 @@
               "jersey": "6",
               "name": "Jazmine Carballido",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "6",
+              "name": "J. Carballido",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -356269,6 +358790,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "15",
+              "name": "P. Dela Cruz",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -369825,6 +372351,46 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pc342983a07",
+      "identifiers": [
+        {
+          "careerId": "5fv9mn8ilc6vf",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "J. Adam",
+      "names": [
+        "J. Adam"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "10",
+          "level": "varsity",
+          "name": "J. Adam",
+          "observations": [
+            {
+              "jersey": "10",
+              "name": "J. Adam",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -372981,6 +375547,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "34",
+              "name": "H. Wright",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -374004,6 +376575,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "14",
+              "name": "C. Cuevas Coronel",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2030,
               "kind": "maxpreps",
               "src": "profile",
@@ -374167,6 +376743,11 @@
                 "W"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "13",
+              "name": "J. Weaver",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -380327,6 +382908,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "32",
+              "name": "C. Barragan",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -382435,7 +385021,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "22",
+              "other": "14",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 10,
           "height": null,
           "jersey": "22",
@@ -382451,6 +385044,11 @@
                 "W"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "14",
+              "name": "S. Borders",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -384437,7 +387035,14 @@
         },
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "00",
+              "other": "12",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 12,
           "height": null,
           "jersey": "00",
@@ -384455,7 +387060,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "00",
+              "jersey": "12",
               "name": "E. Lopez",
               "src": "maxpreps-stats"
             }
@@ -384782,6 +387387,11 @@
               "jersey": "2",
               "name": "Kwylee Holloway",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "K. Holloway",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -385606,6 +388216,46 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "greenfield"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pcbf47b3b6c",
+      "identifiers": [
+        {
+          "careerId": "f9s0h3927gucc",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "A. Mendoza",
+      "names": [
+        "A. Mendoza"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "37",
+          "level": "varsity",
+          "name": "A. Mendoza",
+          "observations": [
+            {
+              "jersey": "37",
+              "name": "A. Mendoza",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "yerba-buena"
         }
       ]
     },
@@ -386819,6 +389469,46 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "design-tech"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pccced30748",
+      "identifiers": [
+        {
+          "careerId": "f55b0hc0uc4aa",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "L. Farmer",
+      "names": [
+        "L. Farmer"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "2",
+          "level": "varsity",
+          "name": "L. Farmer",
+          "observations": [
+            {
+              "jersey": "2",
+              "name": "L. Farmer",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
         }
       ]
     },
@@ -388718,6 +391408,11 @@
                 "GK"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "00",
+              "name": "T. Myers",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -392419,6 +395114,46 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pcfcf59790e",
+      "identifiers": [
+        {
+          "careerId": "kr1k7uls6jd00",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "D. Gbenoba",
+      "names": [
+        "D. Gbenoba"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "10",
+          "level": "varsity",
+          "name": "D. Gbenoba",
+          "observations": [
+            {
+              "jersey": "10",
+              "name": "D. Gbenoba",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "andrew-hill"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -394432,6 +397167,37 @@
           "season": "25-26",
           "sport": "soccer",
           "team": "saint-francis"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Sophie McCarthy",
+          "observations": [
+            {
+              "name": "Sophie McCarthy",
+              "positions": [
+                "MID"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/saint-francis-high-school/sophie-mccarthy2"
+            }
+          ],
+          "positions": [
+            "MID"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -395427,6 +398193,46 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pd1a4fe31ed",
+      "identifiers": [
+        {
+          "careerId": "thk322l7m3vqa",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "A. Annino",
+      "names": [
+        "A. Annino"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "9",
+          "level": "varsity",
+          "name": "A. Annino",
+          "observations": [
+            {
+              "jersey": "9",
+              "name": "A. Annino",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -395662,6 +398468,10 @@
               "athleteId": "4bcb7164-1f52-4a03-b432-d3c55c700a0d",
               "name": "Serenity Trueba",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "S. Trueba",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -396049,6 +398859,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "A. Walters",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -398204,6 +401019,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "6",
+              "name": "X. Guzman Coronel",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -398608,7 +401428,12 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "J. Alvarado"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -398622,7 +401447,8 @@
       ],
       "name": "Jaslene Alvarado",
       "names": [
-        "Jaslene Alvarado"
+        "Jaslene Alvarado",
+        "J. Alvarado"
       ],
       "stints": [
         {
@@ -398643,6 +401469,26 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "yerba-buena"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "7",
+          "level": "varsity",
+          "name": "J. Alvarado",
+          "observations": [
+            {
+              "jersey": "7",
+              "name": "J. Alvarado",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
           "sport": "soccer",
           "team": "yerba-buena"
         }
@@ -398935,6 +401781,11 @@
               "jersey": "4",
               "name": "Shaylene Crespin",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "S. Crespin",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -400734,6 +403585,11 @@
               "jersey": "16",
               "name": "Kayla Hartwick",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "16",
+              "name": "K. Hartwick",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -401052,6 +403908,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/26573466"
+            },
+            {
+              "jersey": "23",
+              "name": "N. Hunt",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -403516,6 +406377,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "18",
+              "name": "H. Kao",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -403925,6 +406791,11 @@
               "jersey": "5",
               "name": "Mariana Louie",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "M. Louie",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -407179,6 +410050,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "H. Bayuga",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -407954,6 +410830,11 @@
               "jersey": "5",
               "name": "Maite Sierra",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "M. Sierra",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -409300,6 +412181,11 @@
               "jersey": "7",
               "name": "Jocelyn Rocha",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "7",
+              "name": "J. Rocha",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -410984,6 +413870,10 @@
               "athleteId": "7a9bb9c3-de64-48e1-8979-a3f7cbdeb927",
               "name": "Alina Veloz",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "A. Veloz",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -412981,7 +415871,7 @@
           "conflicts": [],
           "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "21",
           "level": "varsity",
           "name": "Tamar Weiss",
           "observations": [
@@ -412995,6 +415885,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "21",
               "name": "T. Weiss",
               "src": "maxpreps-stats"
             },
@@ -413051,6 +415942,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "23",
+              "name": "M. Aronson",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -414688,6 +417584,11 @@
               "jersey": "15",
               "name": "Ava Nunez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "15",
+              "name": "A. Nunez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -417403,6 +420304,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "0",
+              "name": "M. Grabovac",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "ncsa",
               "src": "profile",
@@ -418148,6 +421054,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "24",
+              "name": "N. Edling",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "hudl",
               "src": "profile",
@@ -418381,6 +421292,11 @@
               "jersey": "10",
               "name": "Kaitlyn Gray",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "K. Gray",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -419675,6 +422591,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "22",
+              "name": "N. Azar",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -422762,6 +425683,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "22",
+              "name": "S. Zermeno",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "hudl",
               "src": "profile",
@@ -424352,6 +427278,11 @@
               "jersey": "8",
               "name": "Milana Flores",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "8",
+              "name": "M. Flores",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -425780,7 +428711,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "15",
+              "other": "25",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 10,
           "height": null,
           "jersey": "15",
@@ -425799,7 +428737,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "15",
+              "jersey": "25",
               "name": "Z. Melendez",
               "src": "maxpreps-stats"
             }
@@ -425960,6 +428898,11 @@
               "jersey": "6",
               "name": "Shea Watson",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "6",
+              "name": "S. Watson",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -427465,6 +430408,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "L. St. Clair",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -429780,6 +432728,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "7",
+              "name": "E. Garcia",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -431065,6 +434018,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "24",
+              "name": "D. Miranda",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -433126,6 +436084,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "30",
+              "name": "C. Tsung",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -434447,6 +437410,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "P. Perotti",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -436998,6 +439966,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "14",
+              "name": "K. Babbage",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "ncsa",
               "src": "profile",
@@ -438144,6 +441117,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "13",
+              "name": "E. Chao",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -443763,6 +446741,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "20",
+              "name": "A. Khan",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -446944,6 +449927,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "12",
+              "name": "M. Perez",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/santa-clara/santa-clara-bruins/athletes/malia-perez/?careerid=rio61j82ddmqa"
@@ -447641,6 +450629,46 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "sobrato"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "peebb13be70",
+      "identifiers": [
+        {
+          "careerId": "c4lleaku7vgue",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "D. Cruz Nanez",
+      "names": [
+        "D. Cruz Nanez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "40",
+          "level": "varsity",
+          "name": "D. Cruz Nanez",
+          "observations": [
+            {
+              "jersey": "40",
+              "name": "D. Cruz Nanez",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "yerba-buena"
         }
       ]
     },
@@ -450806,6 +453834,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "6",
+              "name": "Z. Nesvacil",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/santa-clara/santa-clara-bruins/athletes/zoe-nesvacil/?careerid=o0nva6o7q16aa"
@@ -451329,6 +454362,64 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pf0e40fb4d5",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "kendallkoury",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Kendall Koury",
+      "names": [
+        "Kendall Koury"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Kendall Koury",
+          "observations": [
+            {
+              "name": "Kendall Koury",
+              "positions": [
+                "DEF"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/st-francis-high-school24/kendall-koury2"
+            },
+            {
+              "classOf": 2027,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/kendall-koury/"
+            }
+          ],
+          "positions": [
+            "DEF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pf0e6389e7c",
       "identifiers": [
         {
@@ -451587,6 +454678,46 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "mt-pleasant"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf100ff87d7",
+      "identifiers": [
+        {
+          "careerId": "2dfmo4o6h3155",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "M. Shih",
+      "names": [
+        "M. Shih"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "6",
+          "level": "varsity",
+          "name": "M. Shih",
+          "observations": [
+            {
+              "jersey": "6",
+              "name": "M. Shih",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
         }
       ]
     },
@@ -453047,6 +456178,46 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "cupertino"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf22839b284",
+      "identifiers": [
+        {
+          "careerId": "g2sl92teeihj3",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "M. Rosales",
+      "names": [
+        "M. Rosales"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "18",
+          "level": "varsity",
+          "name": "M. Rosales",
+          "observations": [
+            {
+              "jersey": "18",
+              "name": "M. Rosales",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "terra-nova"
         }
       ]
     },
@@ -454526,6 +457697,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "11",
+              "name": "M. Perez Mejia",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "maxpreps",
               "src": "profile",
@@ -454803,7 +457979,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "11",
+              "other": "15",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 10,
           "height": null,
           "jersey": "11",
@@ -454819,6 +458002,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "15",
+              "name": "S. Singhal",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -455750,6 +458938,11 @@
               "jersey": "9",
               "name": "Abigail Liao",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "9",
+              "name": "A. Liao",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -456080,6 +459273,11 @@
                 "FORW"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "8",
+              "name": "A. Tanielu",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -456189,6 +459387,11 @@
                 "D"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "M. Wenski",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -458145,6 +461348,52 @@
           "season": "25-26",
           "sport": "soccer",
           "team": "christopher"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf51ff4c99c",
+      "identifiers": [
+        {
+          "kind": "name",
+          "name": "paytonhahn",
+          "sport": "soccer",
+          "team": "saint-francis"
+        }
+      ],
+      "name": "Payton Hahn",
+      "names": [
+        "Payton Hahn"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Payton Hahn",
+          "observations": [
+            {
+              "name": "Payton Hahn",
+              "positions": [
+                "DEF"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            }
+          ],
+          "positions": [
+            "DEF"
+          ],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "saint-francis"
         }
       ]
     },
@@ -462190,6 +465439,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "30",
+              "name": "V. Hernandez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -462536,6 +465790,11 @@
                 "FB"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "8",
+              "name": "E. Arguelles",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -462976,6 +466235,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "3",
+              "name": "M. Robenalt",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -462989,6 +466253,46 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "burlingame"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf772ea46b3",
+      "identifiers": [
+        {
+          "careerId": "u932em59n2f55",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "D. Salinas",
+      "names": [
+        "D. Salinas"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "10",
+          "level": "varsity",
+          "name": "D. Salinas",
+          "observations": [
+            {
+              "jersey": "10",
+              "name": "D. Salinas",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "kings-academy"
         }
       ]
     },
@@ -463288,7 +466592,7 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "8",
           "level": "varsity",
           "name": "Arlette Gomez",
           "observations": [
@@ -463299,6 +466603,7 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "8",
               "name": "A. Gomez",
               "src": "maxpreps-stats"
             },
@@ -463641,6 +466946,37 @@
             "Midfielder"
           ],
           "season": "25-26",
+          "sport": "soccer",
+          "team": "saint-francis"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "Lynn Byun",
+          "observations": [
+            {
+              "name": "Lynn Byun",
+              "positions": [
+                "MID"
+              ],
+              "src": "school-roster",
+              "url": "https://www.instagram.com/sfhs_girlssoccer/"
+            },
+            {
+              "classOf": 2028,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/lynn-byun/"
+            }
+          ],
+          "positions": [
+            "MID"
+          ],
+          "season": "26-27",
           "sport": "soccer",
           "team": "saint-francis"
         }
@@ -465576,6 +468912,11 @@
               "jersey": "35",
               "name": "Tony Zhao",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "35",
+              "name": "T. Zhao",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -466120,7 +469461,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "4",
+              "other": "22",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 12,
           "height": "6'0\"",
           "jersey": "4",
@@ -466140,7 +469488,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "4",
+              "jersey": "22",
               "name": "M. Grell",
               "src": "maxpreps-stats"
             },
@@ -467046,6 +470394,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "18",
+              "name": "M. Lipps",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -467921,6 +471274,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "11",
+              "name": "N. Suresh",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/santa-clara/santa-clara-bruins/athletes/natalie-suresh/?careerid=35nu6bk3s2kh1"
@@ -468367,6 +471725,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/28751915"
+            },
+            {
+              "jersey": "10",
+              "name": "K. Shamoun",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -469321,6 +472684,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "5",
+              "name": "M. Huang",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
@@ -470066,6 +473434,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "D. Black",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -471275,6 +474648,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "20",
+              "name": "J. Wilson",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -471686,6 +475064,11 @@
                 "W"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "H. Patel",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -472130,7 +475513,14 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "30",
+              "other": "12",
+              "src": "maxpreps-stats"
+            }
+          ],
           "grade": 12,
           "height": null,
           "jersey": "30",
@@ -472148,7 +475538,7 @@
               "src": "maxpreps-roster"
             },
             {
-              "jersey": "30",
+              "jersey": "12",
               "name": "K. Hernandez",
               "src": "maxpreps-stats"
             }
@@ -472588,6 +475978,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/22840183"
+            },
+            {
+              "jersey": "20",
+              "name": "B. Neil",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -477239,6 +480634,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "24",
+              "name": "D. Cumby",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "ncsa",
               "src": "profile",
@@ -479052,7 +482452,8 @@
     {
       "kind": "same-name-two-careers",
       "names": [
-        "Rocco Loverme"
+        "Rocco Loverme",
+        "R. Loverme"
       ],
       "note": "MaxPreps careers p53ugalo1buff and v8fr11194o1bb are listed under one name on this team (one of the spellings may be the overlay's) and their class years do not contradict: treated as one player.",
       "players": [

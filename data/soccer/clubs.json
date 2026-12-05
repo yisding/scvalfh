@@ -16562,6 +16562,625 @@
         }
       ],
       "basis": "PrepSoccer (the Prep Dig network's soccer site) player page, reached by the address probe of 2026-12-03 (read twice that day): names her, club soccer, the club \"Los Gatos United\" (linked to https://prepsoccer.com/program/los-gatos-united/) and her school \"Leigh\", linked to the team page titled \"Leigh High School Soccer | San Jose, CA | Prep Soccer\"; class 2027 equals the roster. Server-rendered HTML; profile created 2024-07-03, modified 2025-05-19; the page says the player has claimed it, and it is linked as her profile. A page that names player, club and school: high confidence, under the ordinary linking rule (README, \"Clubs\"). Status unknown: no source is dated 2026 (latest date 2025-05-19); she is on none of the club's kept 2026-27 rosters, and her tie to another club is current on its own roster."
+    },
+    {
+      "playerId": "p7cbb297529",
+      "name": "Anneliese Braun",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/player/anneliese-braun/",
+          "kind": "other",
+          "quote": "Anneliese Braun is a 6'0\" Goalkeeper in the 2028 class. Braun attends Saint Francis in California and plays club soccer for MVLA ECNL.",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.soccerwire.com/player/anneliese-braun/",
+          "kind": "other",
+          "quote": "Youth club: Mountain View Los Altos SC (MVLA) | high school: Saint Francis | graduation: 2028",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.mvlasc.org/commitments",
+          "kind": "club-site",
+          "quote": "Congratulations to Anneliese Braun from our 09G ECNL team on her commitment to Texas!",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/33633/40579",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2009/10 | Braun, Anneliese | Goal Keeper | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a junior, the class of 2028; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2009/10 (First Team Player, class year 2028)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: Her claimed PrepSoccer page and SoccerWire's player page name the school (PrepSoccer's link is to its Saint Francis, Mountain View team page), her class year and MVLA; MVLA's own commitments page names her its 09G ECNL player: high. Each page read twice that day."
+    },
+    {
+      "playerId": "p4af3977e29",
+      "name": "Mehr Khera",
+      "club": "bay-area-surf",
+      "clubTeam": "Bay Area Surf ECNL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.soccerwire.com/player/mehr-khera",
+          "kind": "other",
+          "quote": "Committed: Pitt Women | Youth club: Bay Area Surf | graduation: 2027 … Starting Varsity Player at Saint Francis High School",
+          "statedSchool": "Saint Francis High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://prepsoccer.com/player/mehr-khera/",
+          "kind": "other",
+          "quote": "Mehr Khera F/D Class 2027 … HS Saint Francis | CA Khera had an excellent performance in her Bay Area Surf ‘s 6-1 win against the Atlanta Fire.",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/69035/40580",
+          "kind": "league-roster",
+          "quote": "Bay Area Surf ECNL G2008/09 | Khera, Mehr | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a senior, the class of 2027; the league's own roster (ECNL Girls Northern Cal 2026-27: Bay Area Surf ECNL G2008/09 (First Team Player, class year 2027)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: SoccerWire's player page names her club, Bay Area Surf, with Saint Francis High School and her class year, and her own claimed PrepSoccer page's evaluation names the club with the school: high. Each page read twice that day."
+    },
+    {
+      "playerId": "pf0e40fb4d5",
+      "name": "Kendall Koury",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/st-francis-high-school24/kendall-koury2",
+          "kind": "ncsa",
+          "quote": "Kendall Koury '27 … St Francis High School - Mountain View … Club MVLA ECNL (CA) (CA) … I am a defender on the MVLA 09G ECNL team, 2025 U16 ECNL National Champions.",
+          "statedSchool": "St Francis High School - Mountain View",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/33438/40580",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2008/09 | Koury, Kendall | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a senior, the class of 2027; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2008/09 (First Team Player, class year 2027)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: Her own NCSA page names the school, her class year and the club (MVLA 09G ECNL, in her own words): high. Each page read twice that day."
+    },
+    {
+      "playerId": "p87cfda5c6a",
+      "name": "Makena Mercer",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/55477/40578",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2010/11 | Mercer, Makena | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.mvlasc.org/commitments",
+          "kind": "club-site",
+          "quote": "Congratulations to Makena Mercer on being named 2026 ECNL Girls Northern Cal Conference U15 Player of the Year! Makena's consistent, quality performances helped our 11G ECNL Girls win the Northern Cal Conference title",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        },
+        {
+          "url": "https://prepsoccer.com/player/makena-mercer/",
+          "kind": "other",
+          "quote": "Makena Mercer is a Defender in the 2029 class. Mercer attends in California and plays club soccer for MVLA ECNL.",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a sophomore, the class of 2029; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2010/11 (First Team Player, class year 2029)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: MVLA's own page names her its 11G ECNL player, and her claimed PrepSoccer page (which leaves the school blank) gives MVLA ECNL and her class year; neither names the school, so still medium. Each page read twice that day."
+    },
+    {
+      "playerId": "p815d11ce18",
+      "name": "Tori Williams",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/player/tori-williams/",
+          "kind": "other",
+          "quote": "Tori Williams is a 5'11\" Defender in the 2028 class. Williams attends Saint Francis in California and plays club soccer for MVLA ECNL.",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.mvlasc.org/commitments",
+          "kind": "club-site",
+          "quote": "Congratulations to Tori Williams from our 10G ECNL team on her commitment to Texas!",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/33633/40579",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2009/10 | Williams, Tori | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a junior, the class of 2028; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2009/10 (First Team Player, class year 2028)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: Her claimed PrepSoccer page names the school (its link is to Prep Soccer's Saint Francis, Mountain View team page), her class year and MVLA ECNL; MVLA's commitments page names her its 10G ECNL player (she plays up on the G2009/10 team): high. Each page read twice that day."
+    },
+    {
+      "playerId": "pd1369db2d8",
+      "name": "Sophie McCarthy",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/33438/40580",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2008/09 | McCarthy, Sophie | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27",
+          "classYearDiffers": true
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/33633/40579",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2009/10 | McCarthy, Sophie | Midfielder | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27",
+          "classYearDiffers": true
+        },
+        {
+          "url": "https://www.topdrawersoccer.com/club-player-profile/sophie-mccarthy/pid-173598",
+          "kind": "other",
+          "quote": "Sophie McCarthy | Midfielder - Class of 2027 | Club: Mtn. View Los Altos SC | High School: N/A",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a senior, the class of 2027; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2008/09 (First Team Player, class year 2028); ECNL Girls Northern Cal 2026-27: MVLA ECNL G2009/10 (Club Player Pool, class year 2028)) lists a player of this name. The roster's class year, 2028, is one off the 2027 the school list gives (and last season's MaxPreps roster gave): the sources are marked classYearDiffers, accepted on the owner's decision of 2026-11-28 as she is very likely the same player (the same name on both of the club's two oldest ECNL teams, at the club of the school's own town, beside eight of her school teammates on those two teams). No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: TopDrawerSoccer's profile gives MVLA and the class of 2027, the school's year (her NCSA page, linked to her, has '27 with Saint Francis): the rosters' 2028 is the outlier. No page names school and club together: still medium. Each page read twice that day."
+    },
+    {
+      "playerId": "pa8e5e7ae54",
+      "name": "Emmy Salita",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/player/emerson-salita/",
+          "kind": "other",
+          "quote": "Emmy Salita is a 5'6\" Defender in the 2027 class. Salita attends Saint Francis Mountain View in California. … MVLA ECNL Club",
+          "statedSchool": "Saint Francis Mountain View",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/33438/40580",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2008/09 | Salita, Emerson | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-27",
+          "rosterName": "Emerson Salita"
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a senior, the class of 2027; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2008/09 (First Team Player, class year 2027)) lists a player of 'Emerson Salita'. 'Emmy' is a short form of 'Emerson' (owner decision of 2026-11-28: another form of the name ties when everything else the rule asks agrees). Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: Her own claimed PrepSoccer page (at her full name's address, emerson-salita, under the name Emmy Salita) names the school, her class year and MVLA ECNL: high; it also settles that the roster's Emerson Salita is she. Each page read twice that day."
+    },
+    {
+      "playerId": "pf7e08ed54a",
+      "name": "Lynn Byun",
+      "club": "bay-area-surf",
+      "clubTeam": "Bay Area Surf ECNL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/player/lynn-byun/",
+          "kind": "other",
+          "quote": "Lynn Byun is a 5'5\" Midfielder/Defender in the 2028 class. Byun attends Saint Francis in California. … Byun was exceptional in midfield today for Bay Area Surf.",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.soccerwire.com/player/lynn-byun/",
+          "kind": "other",
+          "quote": "Committed: ASU Women | Youth club: Bay Area Surf | graduation: 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/69036/40579",
+          "kind": "league-roster",
+          "quote": "Bay Area Surf ECNL G2009/10 | Byun, Lynn | Mid/Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a junior, the class of 2028; the league's own roster (ECNL Girls Northern Cal 2026-27: Bay Area Surf ECNL G2009/10 (First Team Player, class year 2028)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: Her claimed PrepSoccer page names the school and her class year, and its evaluation her play for Bay Area Surf; SoccerWire agrees on the club and class year: high. Each page read twice that day."
+    },
+    {
+      "playerId": "p87acdf6359",
+      "name": "Maya Meltz",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/33633/40579",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2009/10 | Meltz, Maya | Forward | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a junior, the class of 2028; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2009/10 (First Team Player, class year 2028)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her."
+    },
+    {
+      "playerId": "p198655b5db",
+      "name": "Kiyomi Yoshimura",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/player/kiyomi-yoshimura/",
+          "kind": "other",
+          "quote": "Kiyomi Yoshimura is a 5'3\" Midfielder/Forward in the 2028 class. Yoshimura attends Saint Francis in California and plays club soccer for MVLA ECNL.",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.soccerwire.com/player/kiyomi-yoshimura/",
+          "kind": "other",
+          "quote": "Youth club: Mountain View Los Altos SC (MVLA) | high school: Saint Francis | graduation: 2028",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.mvlasc.org/commitments",
+          "kind": "club-site",
+          "quote": "Congratulations to Kiyomi Yoshimura from our 10G ECNL team on her commitment to Texas!",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/33633/40579",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2009/10 | Yoshimura, Kiyomi | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a junior, the class of 2028; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2009/10 (First Team Player, class year 2028)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: Her claimed PrepSoccer page and SoccerWire's player page name the school, her class year and MVLA; MVLA's commitments page names her: high. Each page read twice that day."
+    },
+    {
+      "playerId": "pb12c397e05",
+      "name": "Caroline Mortimore",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/55477/40578",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2010/11 | Mortimore, Caroline | Forward | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://prepsoccer.com/player/caroline-mortimore/",
+          "kind": "other",
+          "quote": "Caroline Mortimore Forward 2029 Class MVLA ECNL Club",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a sophomore, the class of 2029; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2010/11 (First Team Player, class year 2029)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: PrepSoccer's page for her (not claimed) gives MVLA ECNL and the class of 2029, no school: still medium. Each page read twice that day."
+    },
+    {
+      "playerId": "p9e273a6b66",
+      "name": "Sophia Malloy",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/33438/40580",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2008/09 | Malloy, Sophia | Goal Keeper | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.mvlasc.org/commitments",
+          "kind": "club-site",
+          "quote": "Congratulations to Sophia Malloy from our U18/19 ECNL team on her commitment to Colorado!",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.soccerwire.com/player/sophia-malloy/",
+          "kind": "other",
+          "quote": "Committed: Colorado Women | Youth club: Mountain View Los Altos SC (MVLA) | graduation: 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a junior, the class of 2028; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2008/09 (First Team Player, class year 2028)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: MVLA's own commitments page names her its U18/19 ECNL player, and SoccerWire gives MVLA with her class year; neither names the school, so still medium. Each page read twice that day."
+    },
+    {
+      "playerId": "p4ec3f0fecc",
+      "name": "Kenzie Washington",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2011/12",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/player/kenzie-washington/",
+          "kind": "other",
+          "quote": "Kenzie Washington is a Defender/Midfielder in the 2030 class. Washington attends Saint Francis in California and plays club soccer for MVLA ECNL.",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/55325/40577",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2011/12 | Washington, Kenzie | Mid/Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a freshman, the class of 2030; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2011/12 (First Team Player, class year 2030)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: Her claimed PrepSoccer page names the school (its link is to Prep Soccer's Saint Francis, Mountain View team page), her class year and MVLA ECNL: high. Each page read twice that day."
+    },
+    {
+      "playerId": "p549d4dfb07",
+      "name": "Kaylie Giusti",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/33438/40580",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2008/09 | Giusti, Kaylie | Fwd/Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://prepsoccer.com/player/kaylie-giusti/",
+          "kind": "other",
+          "quote": "Kaylie Giusti F Class 2028 CA The MVLA ECNL G09 player got goal #6 for the Lancers.",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a junior, the class of 2028; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2008/09 (First Team Player, class year 2028)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: PrepSoccer's page for her (not claimed, so not a profile) calls her 'the MVLA ECNL G09 player' scoring for the Lancers, Saint Francis's team, with the class of 2028: a nickname standing for the school, so still medium. Each page read twice that day."
+    },
+    {
+      "playerId": "p3cd98a9a94",
+      "name": "Sophie Stewart",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2011/12",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/player/sophie-stewart/",
+          "kind": "other",
+          "quote": "Sophie Stewart is a 5'8\" Defender in the 2030 class. Stewart attends Saint Francis in California and plays club soccer for MVLA ECNL.",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/55325/40577",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2011/12 | Stewart, Sophie | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a freshman, the class of 2030; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2011/12 (First Team Player, class year 2030)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: Her claimed PrepSoccer page names the school (its link is to Prep Soccer's Saint Francis, Mountain View team page), her class year and MVLA ECNL: high. Each page read twice that day."
+    },
+    {
+      "playerId": "p564201af27",
+      "name": "Kyla Cumby",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2011/12",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/55325/40577",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2011/12 | Cumby, Kyla | Forward | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://prepsoccer.com/player/kyla-cumby/",
+          "kind": "other",
+          "quote": "Kyla Cumby Forward 2030 Class MVLA ECNL Club",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a freshman, the class of 2030; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2011/12 (First Team Player, class year 2030)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: PrepSoccer's page for her (not claimed) gives MVLA ECNL and the class of 2030, no school: still medium. Each page read twice that day."
+    },
+    {
+      "playerId": "pb89e9b6714",
+      "name": "Sloane Guido",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/55477/40578",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL G2010/11 | Guido, Sloane | Forward | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a sophomore, the class of 2029; the league's own roster (ECNL Girls Northern Cal 2026-27: MVLA ECNL G2010/11 (First Team Player, class year 2029)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her."
+    },
+    {
+      "playerId": "pf51ff4c99c",
+      "name": "Payton Hahn",
+      "club": "mvla-soccer-club",
+      "clubTeam": "MVLA ECNL RL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4300/schedules-standings/team/82271/40776",
+          "kind": "league-roster",
+          "quote": "MVLA ECNL RL G2010/11 | Hahn, Payton | Forward | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a sophomore, the class of 2029; the league's own roster (ECNL Regional League Golden State 2026-27: MVLA ECNL RL G2010/11 (First Team Player, class year 2029)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her."
+    },
+    {
+      "playerId": "p151f14ab61",
+      "name": "Sophie Dettling",
+      "club": "de-anza-force",
+      "clubTeam": "Force (CA) ECNL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.ncsasports.org/womens-soccer-recruiting/california/mountain-view/st-francis-high-schoolmountain-view/sophie-dettling",
+          "kind": "ncsa",
+          "quote": "Sophie Dettling '27 Recruiting Profile | St. Francis High School(Mountain View) … Club ECNL De Anza Force Soccer Club",
+          "statedSchool": "St. Francis High School(Mountain View)",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://prepsoccer.com/player/sophie-dettling/",
+          "kind": "other",
+          "quote": "Sophie Dettling is a 5'6\" Goalkeeper in the 2027 class. Dettling attends Saint Francis Mountain View in California and plays club soccer for De Anza Force.",
+          "statedSchool": "Saint Francis Mountain View",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4267/schedules-standings/team/45841/40580",
+          "kind": "league-roster",
+          "quote": "Force (CA) ECNL G2008/09 | Dettling, Sophie | Goal Keeper | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "2026-12-05, a league roster: Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a senior, the class of 2027; the league's own roster (ECNL Girls Northern Cal 2026-27: Force (CA) ECNL G2008/09 (First Team Player, class year 2027)) lists a player of this name. Its class year agrees with the school's grade. No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one in the tier (the league-roster rule, lib/players/club-rosters.ts). No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team page's Roster dialog as displayed in Chromium. Status current: the season's roster lists her. 2026-12-05, the research the same day: Her own NCSA page and her claimed PrepSoccer page each name the school, her class year and De Anza Force: high. Each page read twice that day."
+    },
+    {
+      "playerId": "p33c21d18e6",
+      "name": "Amanda Au",
+      "club": "almaden-fc",
+      "clubTeam": "GA 08/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://fan.hudl.com/usa/ca/san-jose/organization/97189/almaden-soccer-club/team/819095/afc-u18-ga/roster",
+          "kind": "league-roster",
+          "quote": "AFC U18 GA (Almaden FC), Season 2026-2027 | Amanda Au | - | #58 | Class of -",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "2026-12-05, a league roster: the club's Girls Academy team roster on Hudl for the 2026-2027 season (AFC U18 GA, the GA U19 team, born 2008/2009, with no class year) lists a player of this name. Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a junior, the class of 2028, which those birth years admit (born 2009). No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one. No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team's roster page as displayed in Chromium. Status current for 2026-27: the season's roster lists her. The club team is named as the GotSport page names the same team (GA 08/09, Hudl's AFC U18 GA)."
     }
   ]
 }

@@ -321,11 +321,15 @@ export const PersonCommitmentSchema = z
 
 /**
  * A commitment as a build's pages read it (lib/players/commits.ts): the person's, found on her varsity row of this
- * season and named by the row (team slug, MaxPreps athleteId, the name the row shows). Never written to a file.
+ * season and named by the row (team slug, MaxPreps athleteId or a listed row's key, the name the row shows). Never
+ * written to a file.
  */
 export const CommitmentSchema = z.object({
   teamSlug,
-  /** The MaxPreps per-season athlete GUID of the row the person was found on. */
+  /**
+   * The MaxPreps per-season athlete GUID of the row the person was found on, or, for a player on a school's own list
+   * (otherRosters `listed`, no MaxPreps row), that row's key, listedPlayerKey(name): `listed:<name>`, never a GUID.
+   */
   athleteId: text,
   /** The person's registry id (data/players.json). */
   playerId: playerId.optional(),

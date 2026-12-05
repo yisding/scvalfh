@@ -14,7 +14,7 @@
  * rather than half-way through a render. There is no env override, for lib/players/clubs.ts' reason: nothing
  * else writes the file, and the tests that need a bad one build it in memory and pass it to `loadCommits`.
  *
- * The join, on team slug + MaxPreps athleteId, is against the MERGED rosters
+ * The join, on team slug + MaxPreps athleteId (a listed row's: listedPlayerKey), is against the MERGED rosters
  * (`getAllEnrichedRosters`), so the checks see the grade and level a reader sees. Every commitment
  * must:
  *   1. join to a row of that team (the person's varsity row: the overlay's `level` keeps JV rows out)
@@ -46,7 +46,16 @@ import { goneFrom, homeRow } from './player-index';
 import { SPORT_ID } from '../sports/current';
 import { reportDrift } from './roster-drift';
 import { joinToRoster, playerKey } from './roster-join';
-import { classOf, effectiveClassOf, getAllEnrichedRosters, getRosters, type MergedPlayer, type MergedTeamRoster } from './rosters';
+import {
+  classOf,
+  effectiveClassOf,
+  getAllEnrichedRosters,
+  getRosters,
+  listedPlayerKey,
+  withListedRows,
+  type MergedPlayer,
+  type MergedTeamRoster,
+} from './rosters';
 import { getTeamBySlug } from '../teams';
 import type { TeamSlug } from '../types';
 
@@ -90,7 +99,9 @@ function viewOf(file: CommitsFile, teams: readonly MergedTeamRoster[], season: s
   const named = new Map(teams.flatMap((t) => t.players.flatMap((p) => (p.athleteId === null ? [] : [[playerKey(t.slug, p.athleteId), p.fullName] as const]))));
   const commitments: Commitment[] = file.commitments.flatMap(({ name, playerId, ...c }) => {
     const home = homeRow(playerId);
-    const row = home !== null && home.athleteId !== null && home.level === 'varsity' ? home : null;
+    // Her varsity row: a MaxPreps one, or her row of a school's own varsity list (otherRosters `listed`), keyed as
+    // that row is (listedPlayerKey) while the team page shows the list.
+    const row = home !== null && home.level === 'varsity' ? home : null;
     if (!row) {
       // On a row this season that no source lists any more (a coach dropped it): roster drift, kept and reported.
       const team = home === null ? goneFrom(playerId) : null;
@@ -99,7 +110,8 @@ function viewOf(file: CommitsFile, teams: readonly MergedTeamRoster[], season: s
       }
       return [];
     }
-    return [{ teamSlug: row.team, athleteId: row.athleteId as string, playerId, fullName: named.get(playerKey(row.team, row.athleteId as string)) ?? name, ...c }];
+    if (row.athleteId === null) return [{ teamSlug: row.team, athleteId: listedPlayerKey(row.name), playerId, fullName: row.name, ...c }];
+    return [{ teamSlug: row.team, athleteId: row.athleteId, playerId, fullName: named.get(playerKey(row.team, row.athleteId)) ?? name, ...c }];
   });
   const programs = new Set(commitments.map((c) => `${c.college} ${c.sport}`));
   const colleges = file.colleges
@@ -117,7 +129,9 @@ function loadAndJoin(
 ): { file: CommitsView; rows: Map<string, MergedPlayer> } {
   const file = viewOf(validateData('commitments', CommitsFileSchema, raw), teams, season);
   // A commitment the roster no longer supports is left out of the file this module serves (lib/players/roster-drift.ts).
-  const { rows, joined } = joinToRoster(file.commitments, teams, season, {
+  // A listed player's commitment joins her listed row: once MaxPreps lists the team, that row is gone, her home row
+  // is her MaxPreps one, and the commitment follows it.
+  const { rows, joined } = joinToRoster(file.commitments, withListedRows(teams), season, {
     label: 'commitments',
     noun: 'commitments',
     subject: (c) => c.college,

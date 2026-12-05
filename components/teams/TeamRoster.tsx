@@ -203,8 +203,8 @@ function OtherRostersText({ view }: { view: RosterView }) {
  * Another source's whole current list, for a team MaxPreps lists nobody for (otherRosters `listed`): the
  * names as that source writes them, in its order, with the one fact it gives (a position) where it gives
  * one, her club line (data/<sport>/clubs.json memberships, served as listedAffiliations) and her own recruiting pages where one
- * names the player and the school. The note above it names and links the source; nothing here joins a
- * commitment or a stat.
+ * names the player and the school, and her commitment line where a public page says she has committed
+ * (data/commitments.json). The note above it names and links the source; nothing here joins a stat.
  */
 function ListedRoster({ view }: { view: RosterView }) {
   if (view.listedRows.length === 0) return null;
@@ -215,11 +215,26 @@ function ListedRoster({ view }: { view: RosterView }) {
           <span className="min-w-0 flex-1">
             <span className="block text-body font-medium text-ink">{row.name}</span>
             {row.position ? <span className="block text-cell text-ink-2">{row.position}</span> : null}
-            {row.clubs.length > 0 ? <Clubs row={{ ...row, commitment: null }} /> : null}
+            {row.commitment ? <Commitment row={row} /> : null}
+            {row.clubs.length > 0 ? <Clubs row={row} /> : null}
             {row.profiles.length > 0 ? <Profiles row={row} /> : null}
           </span>
         </li>
       ))}
+    </ul>
+  );
+}
+
+/** The link to the school's block on /recruiting, when a row (its MaxPreps rows or its own list's) has one. */
+function RecruitingLink({ view }: { view: RosterView }) {
+  if (!view.recruitingHref) return null;
+  return (
+    <ul className="sx-linkrow">
+      <li>
+        <Link href={view.recruitingHref} prefetch={false} className="sx-action">
+          Recruiting
+        </Link>
+      </li>
     </ul>
   );
 }
@@ -257,6 +272,7 @@ export function TeamRoster({ view }: TeamRosterProps) {
           </p>
         ) : null}
         <ListedRoster view={view} />
+        <RecruitingLink view={view} />
         <Coaches view={view} />
         <Sources view={view} />
       </div>
@@ -316,15 +332,7 @@ export function TeamRoster({ view }: TeamRosterProps) {
         {view.jvLeftOut > 0 ? ` The ${view.jvLeftOut} players the school lists as JV are not shown.` : ''}
         {view.status === 'carried-forward' ? ' The latest roster update could not read MaxPreps.' : ''}
       </p>
-      {view.recruitingHref ? (
-        <ul className="sx-linkrow">
-          <li>
-            <Link href={view.recruitingHref} prefetch={false} className="sx-action">
-              Recruiting
-            </Link>
-          </li>
-        </ul>
-      ) : null}
+      <RecruitingLink view={view} />
 
       <Coaches view={view} />
 

@@ -69,9 +69,9 @@ import {
   getRosters,
   listedPlayerKey,
   mergedJvListRow,
-  mergedListedRows,
   type MergedPlayer,
   type MergedTeamRoster,
+  withListedRows,
 } from './rosters';
 import type { Rosters } from './rosters-schema';
 import type { TeamSlug } from '../types';
@@ -105,13 +105,7 @@ export function asAffiliation(a: ListedAffiliation): ClubAffiliation {
   return { ...a, athleteId: listedPlayerKey(a.fullName) };
 }
 
-/** Each team's merged rows plus its listed players' rows while its page shows them (mergedListedRows). */
-export function withListedRows(teams: readonly MergedTeamRoster[]): MergedTeamRoster[] {
-  return teams.map((t) => {
-    const listed = mergedListedRows(t);
-    return listed.length === 0 ? t : { ...t, players: [...t.players, ...listed] };
-  });
-}
+export { withListedRows };
 
 /**
  * Parse `raw` against the contract, then check the join the schema cannot see (see the header).
