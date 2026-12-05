@@ -19,7 +19,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { getDivision } from '../lib/leagues';
-import { BVAL_WINTER_GAME_TIMES, fixturesOf, parseDivisionText, type GameTimes } from '../lib/official/bval-winter-text';
+import { BVAL_WINTER_GAME_TIMES, fixturesOf, parseDivisionText, parseGameTimes, type GameTimes } from '../lib/official/bval-winter-text';
 import {
   OFFICIAL_BUNDLE_SCHEMA,
   bundleToFixtures,
@@ -112,7 +112,12 @@ export function buildBundle(
   for (const src of sport.sources) {
     const config = getDivision(src.division);
     if (!hasOfficialDocument(config)) throw new Error(`${src.division} has no official document`);
-    const parsed = parseDivisionText(src.division, readSource(src.file));
+    const text = readSource(src.file);
+    const parsed = parseDivisionText(src.division, text);
+    const times = parseGameTimes(text);
+    if (times.varsity !== sport.defaults.varsity || times.jv !== sport.defaults.jv) {
+      throw new Error(`${src.division}: GAME TIMES says varsity ${times.varsity}, JV ${times.jv}; the build's are ${sport.defaults.varsity}, ${sport.defaults.jv}`);
+    }
     if (config.official.bundledSha256 !== src.sha256) throw new Error(`${src.division}: bundledSha256 is not the document's`);
     if (config.official.revisedOn !== parsed.revisedOn) {
       throw new Error(`${src.division}: revisedOn is ${config.official.revisedOn}, the document says ${parsed.revisedOn}`);

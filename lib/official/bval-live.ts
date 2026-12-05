@@ -8,13 +8,15 @@
  * 2026-12-05 on West Valley boys basketball: identical but for runs of spaces, which the parsers trim). The text is
  * parsed by the build's own transcription parser (field hockey: lib/official/bval-text.ts; the winter sports:
  * lib/official/bval-winter-text.ts), so a document only reads live when it reads as the bundled copy did: anything
- * new (a team of another division, a time note no one has read) throws, and the cron keeps the bundled copy.
+ * new (a team of another division, a time note no one has read) throws, and the cron keeps the bundled copy. A game
+ * with no time note starts at the times of the document's OWN `GAME TIMES` line (parseGameTimes), never the bundled
+ * copy's, so a revised header is applied too.
  */
 
 import { SPORT_ID, type SportId } from '../sports/current';
 import type { DivisionId, LeagueId, OfficialFixture } from '../types';
-import { parseBvalScheduleText } from './bval-text';
-import { BVAL_WINTER_GAME_TIMES, fixturesOf, parseDivisionText } from './bval-winter-text';
+import { BVAL_DEFAULT_VARSITY, parseBvalScheduleText } from './bval-text';
+import { fixturesOf, parseDivisionText, parseGameTimes } from './bval-winter-text';
 import { OFFICIAL_BUNDLE_SCHEMA, bundleToFixtures, type BundleFixture } from './schema';
 import { assertDoubleRoundRobin } from './validate';
 
@@ -28,7 +30,10 @@ export function googleDocTextUrl(scheduleUrl: string): string | null {
 
 /** The bundle fixtures of one division's schedule text, by the build's parser. Throws when it does not read. */
 function bundleFixturesOf(division: DivisionId, text: string, sport: SportId): BundleFixture[] {
+  const times = parseGameTimes(text);
   if (sport === 'field-hockey') {
+    // Its parser starts every game without an override at BVAL_DEFAULT_VARSITY: a header that says otherwise is new.
+    if (times.varsity !== BVAL_DEFAULT_VARSITY) throw new Error(`GAME TIMES gives varsity ${times.varsity}, not ${BVAL_DEFAULT_VARSITY}`);
     return parseBvalScheduleText(text, division).fixtures.map((f): BundleFixture => {
       const { timeOverride, ...fixture } = f;
       void timeOverride;
@@ -36,7 +41,7 @@ function bundleFixturesOf(division: DivisionId, text: string, sport: SportId): B
     });
   }
   if (sport === 'basketball' || sport === 'soccer' || sport === 'volleyball') {
-    return fixturesOf(BVAL_WINTER_GAME_TIMES[sport], parseDivisionText(division, text));
+    return fixturesOf(times, parseDivisionText(division, text));
   }
   throw new Error(`no BVAL schedule parser for ${sport}`);
 }

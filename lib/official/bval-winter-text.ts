@@ -41,6 +41,26 @@ export const BVAL_WINTER_GAME_TIMES: Readonly<Record<BvalWinterSport, GameTimes>
   volleyball: { varsity: '19:00', jv: '17:30' },
 };
 
+const GAME_TIMES_LINE_RE = /^\s*GAME TIMES:(.*)$/im;
+const LEVEL_TIME_RE = (level: 'JV' | 'VARSITY') => new RegExp(`\\b${level}\\b[^0-9]*?(\\d{1,2})(?::(\\d{2}))?\\s*([ap])m\\b`, 'i');
+
+/**
+ * The document's own `GAME TIMES` line, 24h: "JV @ 5:30pm / Varsity @ 7:00pm", "JV – 5:00pm; VARSITY – 7:00pm
+ * (unless stated below)", "JV @ 5:30PM, Varsity @ 7:00PM", "VARSITY – 5:00pm, JV – 6:15pm". Throws when the
+ * document has no such line or it gives no JV or no varsity start, so a revised header is never read past.
+ */
+export function parseGameTimes(text: string): GameTimes {
+  const line = GAME_TIMES_LINE_RE.exec(text);
+  if (!line) throw new Error('no "GAME TIMES:" line');
+  const read = (level: 'JV' | 'VARSITY'): string => {
+    const m = LEVEL_TIME_RE(level).exec(line[1]);
+    if (!m) throw new Error(`unreadable GAME TIMES line "${line[0].trim()}"`);
+    const hour = (Number(m[1]) % 12) + (m[3].toLowerCase() === 'p' ? 12 : 0);
+    return `${pad(hour)}:${m[2] ?? '00'}`;
+  };
+  return { varsity: read('VARSITY'), jv: read('JV') };
+}
+
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DATE_HEADING_RE = new RegExp(`^(${WEEKDAYS.join('|')}),\\s+(${MONTHS.join('|')})\\s+(\\d{1,2})(?:st|nd|rd|th)?$`);

@@ -536,7 +536,7 @@ describe('stepOfficial over the corpus', () => {
     expect([...res.revisedUpstream]).toEqual(['mt-hamilton']);
     const mine = rec.warnings.filter((w) => w.includes('mt-hamilton'));
     expect(mine).toHaveLength(1);
-    expect(mine[0]).toMatch(/the new document could not be read: bval-text mt-hamilton: no "YYYY - YYYY" season line/);
+    expect(mine[0]).toMatch(/the new document could not be read: no "GAME TIMES:" line/);
     expect(res.fixtures?.filter((f) => f.division === 'mt-hamilton')).toHaveLength(30);
   });
 

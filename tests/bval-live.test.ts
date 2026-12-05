@@ -12,6 +12,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { googleDocTextUrl, readLiveBvalSchedule } from '../lib/official/bval-live';
+import { parseGameTimes } from '../lib/official/bval-winter-text';
 import { loadBundledFixtures } from '../lib/official/schema';
 import { REPO } from './helpers';
 
@@ -35,6 +36,21 @@ describe('googleDocTextUrl', () => {
   });
 });
 
+describe('parseGameTimes', () => {
+  it("reads every form the documents' GAME TIMES line takes", () => {
+    expect(parseGameTimes('x\n   GAME TIMES: JV @ 5:30pm / Varsity @ 7:00pm\n')).toEqual({ jv: '17:30', varsity: '19:00' });
+    expect(parseGameTimes('GAME TIMES: JV @ 5:30pm / Varsity @ 7:00pm, unless noted below')).toEqual({ jv: '17:30', varsity: '19:00' });
+    expect(parseGameTimes('GAME TIMES: JV – 5:00pm; VARSITY – 7:00pm (unless stated below)')).toEqual({ jv: '17:00', varsity: '19:00' });
+    expect(parseGameTimes('GAME TIMES: JV @ 5:30PM, Varsity @ 7:00PM')).toEqual({ jv: '17:30', varsity: '19:00' });
+    expect(parseGameTimes('\tGAME TIMES:  VARSITY – 5:00pm, JV – 6:15pm')).toEqual({ jv: '18:15', varsity: '17:00' });
+  });
+
+  it('throws when the line is missing or gives no start for a level', () => {
+    expect(() => parseGameTimes('CHAIRPERSON: someone')).toThrow(/no "GAME TIMES:" line/);
+    expect(() => parseGameTimes('GAME TIMES: Varsity @ 7:00pm')).toThrow(/unreadable GAME TIMES/);
+  });
+});
+
 describe('readLiveBvalSchedule', () => {
   const bundled = loadBundledFixtures('bval');
 
@@ -51,6 +67,12 @@ describe('readLiveBvalSchedule', () => {
   it("throws on another division's document and on a text that is no schedule", () => {
     expect(() => readLiveBvalSchedule('santa-teresa', textA)).toThrow();
     expect(() => readLiveBvalSchedule('mt-hamilton', 'Sorry, the file you have requested does not exist.')).toThrow();
+  });
+
+  it("refuses a document whose GAME TIMES moves the default varsity start (field hockey's parser assumes 5:00)", () => {
+    const moved = textA.replace(/VARSITY – 5:00pm/, 'VARSITY – 4:00pm');
+    expect(moved).not.toBe(textA);
+    expect(() => readLiveBvalSchedule('mt-hamilton', moved)).toThrow(/GAME TIMES gives varsity 16:00/);
   });
 
   it('throws on a document that is no longer a double round robin', () => {
