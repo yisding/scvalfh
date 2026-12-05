@@ -207,6 +207,10 @@ describe('the pages that link /recruiting', () => {
     const schools = view.regions.flatMap((r) => r.leagues).flatMap((l) => l.schools);
     const withRows = schools[0];
     expect(await renderTeam(withRows.slug)).toContain(`href="/recruiting#${withRows.slug}"`);
+    // A school whose only rows are its own list's (MaxPreps lists nobody) links it too.
+    const listOnly = schools.filter((s) => s.rows.every((r) => r.key.startsWith('listed-')));
+    expect(listOnly.length).toBeGreaterThan(0);
+    for (const s of listOnly) expect(await renderTeam(s.slug), s.slug).toContain(`href="/recruiting#${s.slug}"`);
     const listedSlugs = new Set(schools.map((s) => s.slug));
     const without = TEAMS.find((t) => !listedSlugs.has(t.slug))!;
     expect(await renderTeam(without.slug)).not.toContain('href="/recruiting');

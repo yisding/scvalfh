@@ -225,6 +225,20 @@ function ListedRoster({ view }: { view: RosterView }) {
   );
 }
 
+/** The link to the school's block on /recruiting, when a row (its MaxPreps rows or its own list's) has one. */
+function RecruitingLink({ view }: { view: RosterView }) {
+  if (!view.recruitingHref) return null;
+  return (
+    <ul className="sx-linkrow">
+      <li>
+        <Link href={view.recruitingHref} prefetch={false} className="sx-action">
+          Recruiting
+        </Link>
+      </li>
+    </ul>
+  );
+}
+
 export interface TeamRosterProps {
   view: RosterView;
 }
@@ -258,6 +272,7 @@ export function TeamRoster({ view }: TeamRosterProps) {
           </p>
         ) : null}
         <ListedRoster view={view} />
+        <RecruitingLink view={view} />
         <Coaches view={view} />
         <Sources view={view} />
       </div>
@@ -317,15 +332,7 @@ export function TeamRoster({ view }: TeamRosterProps) {
         {view.jvLeftOut > 0 ? ` The ${view.jvLeftOut} players the school lists as JV are not shown.` : ''}
         {view.status === 'carried-forward' ? ' The latest roster update could not read MaxPreps.' : ''}
       </p>
-      {view.recruitingHref ? (
-        <ul className="sx-linkrow">
-          <li>
-            <Link href={view.recruitingHref} prefetch={false} className="sx-action">
-              Recruiting
-            </Link>
-          </li>
-        </ul>
-      ) : null}
+      <RecruitingLink view={view} />
 
       <Coaches view={view} />
 
