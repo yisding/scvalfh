@@ -39,7 +39,7 @@
     "multiSeason": 1273,
     "multiSport": 99,
     "nameOnly": 688,
-    "observations": 18721,
+    "observations": 18739,
     "players": 9092,
     "review": 90,
     "stintConflicts": 147,
@@ -10885,6 +10885,11 @@
                 "SG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "J. Vives",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -13816,6 +13821,11 @@
               "jersey": "3",
               "name": "Austin Nguyen",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "A. Nguyen",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -46012,6 +46022,11 @@
               "jersey": "10",
               "name": "Carlos Robledo",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "C. Robledo",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -59727,6 +59742,11 @@
                 "PG"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "30",
+              "name": "J. Carter",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -104281,6 +104301,11 @@
               "jersey": "12",
               "name": "Angel Aguilar",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "12",
+              "name": "A. Aguilar",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -110224,6 +110249,11 @@
               "jersey": "5",
               "name": "Jackson McCoy",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "J. McCoy",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -123443,6 +123473,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "30",
+              "name": "B. Wu",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -170687,6 +170722,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "21",
+              "name": "M. Le",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -204465,6 +204505,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "14",
+              "name": "E. Shimada",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -247200,6 +247245,11 @@
               "jersey": "21",
               "name": "Damian Rosas",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "D. Rosas",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -254229,6 +254279,11 @@
               "jersey": "4",
               "name": "Bilal Ahmadou",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "B. Ahmadou",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -266102,6 +266157,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "34",
+              "name": "M. Baring",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -314199,6 +314259,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "W. Schluchter",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -332929,6 +332994,11 @@
               "jersey": "24",
               "name": "Bilal Mohmand",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "24",
+              "name": "B. Mohmand",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -340786,6 +340856,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "J. Ngai",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -354175,6 +354250,11 @@
               "jersey": "33",
               "name": "Jamez Banuelos",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "33",
+              "name": "J. Banuelos",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -401017,6 +401097,11 @@
               "jersey": "2",
               "name": "Miguel Hernandez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "M. Hernandez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -437775,6 +437860,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "J. Coven",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -497608,7 +497698,8 @@
     {
       "kind": "same-name-two-careers",
       "names": [
-        "Carlos Robledo"
+        "Carlos Robledo",
+        "C. Robledo"
       ],
       "note": "MaxPreps careers b5pq93au89ik4 and mlbklec722kk4 are listed under one name on this team (one of the spellings may be the overlay's) and their class years do not contradict: treated as one player.",
       "players": [
