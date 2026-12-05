@@ -68,6 +68,7 @@ function everyKey(): ResourceKey[] {
     }
     if (d.official.mode === 'live-pdf') keys.push({ kind: 'scval-pdf-text', division: d.id });
     if (d.official.mode === 'bundled' && d.official.revisionCheckUrl) keys.push({ kind: 'official-revision', division: d.id });
+    if (d.official.mode === 'bundled' && d.leagueId === 'bval') keys.push({ kind: 'official-text', division: d.id });
   }
   for (const t of TEAMS) keys.push({ kind: 'maxpreps-schedule', team: t.slug });
   for (const l of LEAGUES) if (l.officialChanges) keys.push({ kind: 'official-changes', league: l.id });

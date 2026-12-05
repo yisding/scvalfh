@@ -10,9 +10,12 @@
  *    (schema + config + assertDoubleRoundRobin). A file that fails puts its divisions in
  *    `degradedDivisions` (classified by MaxPreps' league flag this run, league `degraded`) and
  *    carries the previous annotations. Otherwise the 'two-phase' matcher runs. Revision checks
- *    ('official-revision' per division vs `bundledSha256`) and the MCAL changes check
- *    ('official-changes' vs `officialChanges.sha256`) mark the row stale, the division
- *    `revisedUpstream` and the league `partial` with a reason — the bundled fixtures are STILL used.
+ *    ('official-revision' per division vs `bundledSha256`): a revised BVAL document is read live
+ *    ('official-text', parsed by lib/official/bval-live.ts) and its fixtures REPLACE the division's
+ *    bundled ones, with no warning. A revised document that is not read that way, and the MCAL changes
+ *    check ('official-changes' vs `officialChanges.sha256`), mark the row stale, the division
+ *    `revisedUpstream` and the league `partial` with a reason (one warning per document) — the
+ *    bundled fixtures are then STILL used.
  *  - EAL (official mode 'none'): the league publishes no schedule, so nothing is fetched, loaded or
  *    matched here; its league games are MaxPreps' league flag (classify step).
  *
@@ -38,6 +41,7 @@ import { postseasonTag } from '../../classify';
 import { unknownFixtureMoves } from '../../crosscheck/backfill';
 import type { DivisionConfig, LeagueConfig } from '../../league-config/shape';
 import { LEAGUES, divisionDisplay, divisionHeading } from '../../leagues';
+import { googleDocTextUrl, readLiveBvalSchedule } from '../../official/bval-live';
 import { applyOfficialDecision, decideOfficialMatches, officialDecisionOf, type MatchResult, type OfficialDecision } from '../../official/match';
 import { hasOfficialDocument, loadBundledFixtures, type DocumentDivision } from '../../official/schema';
 import { assertDoubleRoundRobin } from '../../official/validate';
@@ -286,6 +290,25 @@ async function runLivePdfLeague(ctx: RunContext, league: LeagueConfig, divisions
 
 // ---------------------------------------------------------------- BVAL, PCAL, MCAL (bundled)
 
+/**
+ * A revised BVAL division's live document (its Google Doc's text export), read by the build's own parser
+ * (lib/official/bval-live.ts): its fixtures, or why it could not be read (`null`: the league has no live document).
+ */
+async function readRevisedDivision(
+  ctx: RunContext,
+  league: LeagueConfig,
+  d: DocumentDivision,
+): Promise<{ fixtures: OfficialFixture[] } | { error: string | null }> {
+  if (league.id !== 'bval' || googleDocTextUrl(d.official.scheduleUrl) === null) return { error: null };
+  const res = await fetchResource(ctx, { kind: 'official-text', division: d.id });
+  if ('failed' in res) return { error: res.failed.error };
+  try {
+    return { fixtures: readLiveBvalSchedule(d.id, res.ok.body) };
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
 async function runBundledLeague(ctx: RunContext, league: LeagueConfig, divisions: readonly DocumentDivision[], state: StepState): Promise<void> {
   const scopeOf = (d: DivisionConfig) => ({ league: league.id, division: d.id });
 
@@ -298,12 +321,63 @@ async function runBundledLeague(ctx: RunContext, league: LeagueConfig, divisions
   } catch (err) {
     failure = err instanceof Error ? err.message : String(err);
   }
+  // 2. Revision checks. A BVAL document revised after our copy is read live (readRevisedDivision) and its fixtures
+  //    replace the bundled ones for that division: no warning, the revision is simply used. Any other revised
+  //    document, or a BVAL one that cannot be read, keeps the bundled fixtures with ONE warning, the row stale, the
+  //    division `revisedUpstream` and the league `partial`.
+  const revisionRows: SourceStatus[] = [];
+  const liveFixtures = new Map<DivisionId, OfficialFixture[]>();
   for (const d of divisions) {
+    const base = {
+      id: d.official.source,
+      kind: 'official-revision-check' as const,
+      scope: scopeOf(d),
+      label: `${divisionDisplay(d.id)} official schedule revision check`,
+      url: d.official.revisionCheckUrl ?? d.official.scheduleUrl,
+      fetchedAt: ctx.fetchedAt,
+    };
+    if (!ctx.args.official) {
+      revisionRows.push({ ...base, status: 'skipped', error: 'disabled (--no-official)' });
+      continue;
+    }
+    const res = await fetchResource(ctx, { kind: 'official-revision', division: d.id });
+    if ('failed' in res) {
+      if (res.failed.status === 'error') ctx.warn(`${d.id} revision check failed: ${res.failed.error}`, base.scope);
+      revisionRows.push({ ...base, ...res.failed });
+      continue;
+    }
+    const hash = res.ok.body.trim().toLowerCase();
+    if (hash === d.official.bundledSha256) {
+      revisionRows.push({ ...base, status: 'ok', httpStatus: res.ok.httpStatus });
+      continue;
+    }
+    const live = failure === null ? await readRevisedDivision(ctx, league, d) : { error: null };
+    if ('fixtures' in live) {
+      liveFixtures.set(d.id, live.fixtures);
+      revisionRows.push({ ...base, status: 'ok', httpStatus: res.ok.httpStatus });
+      ctx.log(`  ${d.id}: ${league.shortName} revised the schedule after our copy; using the live document (${live.fixtures.length} fixtures)`);
+      continue;
+    }
+    const reason = revisionReason(d, league);
+    revisionRows.push({ ...base, status: 'stale', httpStatus: res.ok.httpStatus, error: reason });
+    state.revisedUpstream.add(d.id);
+    const why = live.error === null ? '' : ` (the new document could not be read: ${live.error})`;
+    ctx.warn(`${d.id}: ${reason}${why}`, base.scope);
+    ctx.degrade(league.id, 'partial', reason, 'upstream revised');
+  }
+  if (liveFixtures.size > 0) {
+    // Division by division in config order, as the bundle is (each live division's own rows are in bundle order).
+    const bundled = fixtures;
+    fixtures = divisions.flatMap((d) => liveFixtures.get(d.id) ?? bundled.filter((f) => f.division === d.id));
+  }
+
+  for (const d of divisions) {
+    const live = liveFixtures.get(d.id);
     const base = {
       id: d.official.source,
       kind: 'official-schedule' as const,
       scope: scopeOf(d),
-      label: `${divisionDisplay(d.id)} official schedule (bundled copy)`,
+      label: `${divisionDisplay(d.id)} official schedule (${live ? 'live document' : 'bundled copy'})`,
       url: d.official.scheduleUrl,
       fetchedAt: ctx.fetchedAt,
     };
@@ -321,38 +395,7 @@ async function runBundledLeague(ctx: RunContext, league: LeagueConfig, divisions
     }
     ctx.degrade(league.id, 'degraded', validationReason(league), 'official file invalid');
   }
-
-  // 2. Revision checks (never change which fixtures are used).
-  for (const d of divisions) {
-    const base = {
-      id: d.official.source,
-      kind: 'official-revision-check' as const,
-      scope: scopeOf(d),
-      label: `${divisionDisplay(d.id)} official schedule revision check`,
-      url: d.official.revisionCheckUrl ?? d.official.scheduleUrl,
-      fetchedAt: ctx.fetchedAt,
-    };
-    if (!ctx.args.official) {
-      ctx.source({ ...base, status: 'skipped', error: 'disabled (--no-official)' });
-      continue;
-    }
-    const res = await fetchResource(ctx, { kind: 'official-revision', division: d.id });
-    if ('failed' in res) {
-      if (res.failed.status === 'error') ctx.warn(`${d.id} revision check failed: ${res.failed.error}`, base.scope);
-      ctx.source({ ...base, ...res.failed });
-      continue;
-    }
-    const hash = res.ok.body.trim().toLowerCase();
-    if (hash === d.official.bundledSha256) {
-      ctx.source({ ...base, status: 'ok', httpStatus: res.ok.httpStatus });
-    } else {
-      const reason = revisionReason(d, league);
-      ctx.source({ ...base, status: 'stale', httpStatus: res.ok.httpStatus, error: reason });
-      state.revisedUpstream.add(d.id);
-      ctx.warn(`${d.id}: upstream sha256 ${hash} ≠ bundled ${d.official.bundledSha256}`, base.scope);
-      ctx.degrade(league.id, 'partial', reason, 'upstream revised');
-    }
-  }
+  for (const row of revisionRows) ctx.source(row);
 
   // 3. The league's posted-changes page (MCAL Schedir.htm).
   if (league.officialChanges !== null) {

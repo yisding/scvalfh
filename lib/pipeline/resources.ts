@@ -10,6 +10,7 @@
 
 import { requireCcs, sdsBracketSheetCsvUrl } from '../league-config/sections';
 import { getDivision, getLeague } from '../leagues';
+import { googleDocTextUrl } from '../official/bval-live';
 import { officialChangesCellText, sha256Hex } from '../official/validate';
 import { BOOTSTRAP_URL } from '../season';
 import { CCS_ICAL_URL } from '../sources/ccs';
@@ -144,6 +145,19 @@ export const RESOURCES: { [K in ResourceKind]: ResourceSpec<KeyOf<K>> } = {
       const res = await c.http.bytes(url, '*/*');
       return { url: res.url, httpStatus: res.httpStatus, body: sha256Hex(res.body) };
     },
+  },
+  'official-text': {
+    host: 'official',
+    ext: '.txt',
+    url: (key) => {
+      // Bundled BVAL divisions only: their schedules are Google Docs, whose text export is read when one is revised.
+      const division = getDivision(key.division);
+      const official = division.official;
+      const url = division.leagueId === 'bval' && official.mode === 'bundled' ? googleDocTextUrl(official.scheduleUrl) : null;
+      if (!url) throw new Error(`${ERR}: ${key.division} has no live schedule text`);
+      return url;
+    },
+    fetch: (c, url) => httpText(c.http, url),
   },
   'official-changes': {
     host: 'official',
