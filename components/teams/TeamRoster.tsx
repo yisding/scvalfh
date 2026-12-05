@@ -362,6 +362,11 @@ export function TeamRoster({ view }: TeamRosterProps) {
                   <span className="text-ink">{c.name}</span>: {c.field} {c.shown} here, from {source}; {c.listWords} still shows
                   last season’s grade, {c.other}.
                 </li>
+              ) : c.listTwice ? (
+                <li key={c.key}>
+                  <span className="text-ink">{c.name}</span>: {c.field} {c.shown === null ? 'not listed here' : `${c.shown} here`}; {source}{' '}
+                  lists the player twice, and the other row says {c.other}.
+                </li>
               ) : c.listOverruled ? (
                 <li key={c.key}>
                   <span className="text-ink">{c.name}</span>: {c.field} {c.shown} here, from {source}; {c.listWords} shows {c.other}.

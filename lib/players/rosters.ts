@@ -242,6 +242,11 @@ export interface RowConflict {
    * from the page its provenance names (the overlay's `preferred`).
    */
   listOverruled: boolean;
+  /**
+   * The list of record names the player twice, and `other` is what its other row says: a disagreement of the list
+   * with itself (Milpitas basketball's MaxPreps roster has one player as #12 and as #20).
+   */
+  listTwice: boolean;
 }
 
 const GRADE_CLASSES = ['Fr.', 'So.', 'Jr.', 'Sr.'] as const;
@@ -411,6 +416,7 @@ function rowOf(slug: string, level: SquadLevel, record: RosterListSource, l: Ros
     source: c.url ?? null,
     listBehind: c.listBehind === true,
     listOverruled: c.listOverruled === true,
+    listTwice: c.src === own && c.listBehind !== true && c.listOverruled !== true,
   });
   return {
     key: l.key,

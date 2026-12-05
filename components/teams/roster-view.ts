@@ -254,6 +254,8 @@ export interface RosterConflictLine {
    * from `source`, `other` is what the list shows, and `listWords` names that list.
    */
   listOverruled: boolean;
+  /** true where the list of record names the player twice: `other` is what its other row says, and `listWords` names the list. */
+  listTwice: boolean;
   listWords: string | null;
 }
 
@@ -350,9 +352,14 @@ export function conflictLine(
     sourceUrl: c.source,
     listBehind: false,
     listOverruled: false,
+    listTwice: false,
     listWords: null,
   };
   const listWords = record === 'school' ? 'the school’s list' : 'MaxPreps’ roster';
+  if (c.listTwice) {
+    // The list names the player twice; the row shows its first row's value and the conflict holds the other's.
+    return { ...base, other: conflictValue(c.field, c.other), now: null, derived: false, sourceLabel: listWords, listTwice: true, listWords };
+  }
   if (c.listOverruled) {
     // The row shows the value a person marked as right from another page; the conflict holds the list's own.
     const from = elsewhereSource(p.provenance[c.field === 'position' ? 'positions' : c.field]);

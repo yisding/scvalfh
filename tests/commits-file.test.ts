@@ -683,12 +683,12 @@ describe('a roster row whose list shows last season\'s grade (a listBehind grade
     grade: row.grade! + 1,
     gradeClass: 'Sr.',
     provenance: { ...row.provenance, grade: { kind: 'hudl', source: 'https://www.hudl.com/profile/123456/Example-Player', derived: false, preferred: true } },
-    conflicts: [...row.conflicts, { field: 'grade', kept: String(row.grade! + 1), other: String(row.grade), kind: 'maxpreps-roster', source: null, listBehind: true, listOverruled: false }],
+    conflicts: [...row.conflicts, { field: 'grade', kept: String(row.grade! + 1), other: String(row.grade), kind: 'maxpreps-roster', source: null, listBehind: true, listOverruled: false, listTwice: false }],
   });
   /** …and as it is published without the mark: the list's grade, the other page's as an ordinary disagreement. */
   const disputed = (row: MergedPlayer): MergedPlayer => ({
     ...row,
-    conflicts: [...row.conflicts, { field: 'grade', kept: String(row.grade), other: String(row.grade! + 1), kind: 'hudl', source: 'https://www.hudl.com/profile/123456/Example-Player', listBehind: false, listOverruled: false } satisfies RowConflict],
+    conflicts: [...row.conflicts, { field: 'grade', kept: String(row.grade), other: String(row.grade! + 1), kind: 'hudl', source: 'https://www.hudl.com/profile/123456/Example-Player', listBehind: false, listOverruled: false, listTwice: false } satisfies RowConflict],
   });
   /** The merged rosters with `junior`'s row replaced. */
   const teamsWith = (as: (row: MergedPlayer) => MergedPlayer) =>

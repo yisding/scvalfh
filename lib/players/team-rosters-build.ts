@@ -301,11 +301,22 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
     from[field] = cite;
     if (field === 'positions') positionsOf.value = [...(positions ?? value.split(', '))];
   };
+  // A list that names the player twice (Milpitas basketball's MaxPreps roster has one player as #12 and as #20) is
+  // one line, with the first row's value for each field; what a later row says differently is a disagreement of
+  // the list with itself, kept below like any other, never dropped.
+  const laterRows: Array<{ field: LineField; value: string; positions?: readonly string[] }> = [];
   for (const row of rows) {
-    if (shown.jersey === null && row.jersey !== null) take('jersey', row.jersey, recordCite);
-    if (shown.grade === null && row.grade !== null) take('grade', String(row.grade), recordCite);
-    if (shown.positions === null && row.positions.length > 0) take('positions', row.positions.join(', '), recordCite, row.positions);
-    if (shown.height === null && row.height !== null) take('height', row.height, recordCite);
+    const values: Array<{ field: LineField; value: string | null; positions?: readonly string[] }> = [
+      { field: 'jersey', value: row.jersey },
+      { field: 'grade', value: row.grade === null ? null : String(row.grade) },
+      { field: 'positions', value: row.positions.length > 0 ? row.positions.join(', ') : null, positions: row.positions },
+      { field: 'height', value: row.height },
+    ];
+    for (const { field, value, positions } of values) {
+      if (value === null) continue;
+      if (shown[field] === null) take(field, value, recordCite, positions);
+      else if (value !== shown[field]) laterRows.push({ field, value, ...(positions ? { positions } : {}) });
+    }
   }
   const fills = observations.filter((o) => o.src === 'enrichment' && o.rejected !== true);
   const otherList = otherSrc === null ? [] : observations.filter((o) => o.src === otherSrc);
@@ -352,6 +363,10 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
     seen.add(k);
     conflicts.push(c);
   };
+  for (const { field, value, positions } of laterRows) {
+    if (field === 'positions' && !positionsDisagree(positions ?? [], positionsOf.value)) continue;
+    disagree(field, value, { src: recordSrc, ...(record.url ? { url: record.url } : {}) });
+  }
   for (const o of observations) {
     // The overlay's statements, a fill the list of record has since given another value for among them, and the other list's.
     const recorded = o.src === 'enrichment';

@@ -177,7 +177,9 @@ describe('buildRosterView', () => {
       expect(html, slug).not.toContain('school paper');
     }
     const hollister = views.find((v) => v.slug === 'hollister')!.view;
-    expect(hollister.conflicts.map((c) => c.sourceLabel)).toEqual(['a news story']);
+    // MaxPreps lists Isabella Guzman twice, as a junior and as a sophomore; the story says sophomore too.
+    expect(hollister.conflicts.map((c) => c.sourceLabel)).toEqual(['MaxPreps’ roster', 'a news story']);
+    expect(hollister.conflicts[0]).toMatchObject({ name: 'Isabella Guzman', field: 'grade', shown: 'junior', other: 'sophomore', listTwice: true });
     expect(hollister.elsewhereSources).toEqual(['a news story']);
   });
 
@@ -725,7 +727,7 @@ describe('a listBehind grade conflict: the roster\'s list shows last season\'s g
     fullName: 'Jane Doe',
     provenance: { name: 'list', grade: { kind, source, derived: false, preferred: true }, positions: null, jersey: null, height: null },
   });
-  const behind: RowConflict = { field: 'grade', kept: '12', other: '11', kind: 'maxpreps-roster', source: null, listBehind: true, listOverruled: false };
+  const behind: RowConflict = { field: 'grade', kept: '12', other: '11', kind: 'maxpreps-roster', source: null, listBehind: true, listOverruled: false, listTwice: false };
   const senior = `senior (class of ${classOf(getRosters().season, 12)})`;
 
   it('names the grade shown, its class year and the page it is from, whichever kind that page is', () => {
@@ -745,14 +747,14 @@ describe('a listBehind grade conflict: the roster\'s list shows last season\'s g
     // A squad read from the school's list names that list as the one behind.
     expect(conflictLine(player('hudl', 'https://www.hudl.com/profile/123456/Jane-Doe'), behind, 0, 'school').listWords).toBe('the school’s list');
     // A grade two pages simply disagree on reads as it always did: what the row shows, and what the other page shows.
-    const plain: RowConflict = { field: 'grade', kept: '11', other: '12', kind: 'hudl', source: 'https://www.hudl.com/team/v2/1/roster', listBehind: false, listOverruled: false };
+    const plain: RowConflict = { field: 'grade', kept: '11', other: '12', kind: 'hudl', source: 'https://www.hudl.com/team/v2/1/roster', listBehind: false, listOverruled: false, listTwice: false };
     expect(conflictLine({ ...player('hudl', 'x'), provenance: { ...player('hudl', 'x').provenance, grade: 'list' } }, plain, 0)).toMatchObject({
       shown: 'junior', other: 'senior', sourceLabel: 'the team’s Hudl page', listBehind: false, listWords: null,
     });
   });
 
   it('words any other value a person marked as right the same way: shown here, from the page, and what the list shows', () => {
-    const overruled: RowConflict = { field: 'jersey', kept: '14', other: '4', kind: 'maxpreps-roster', source: null, listBehind: false, listOverruled: true };
+    const overruled: RowConflict = { field: 'jersey', kept: '14', other: '4', kind: 'maxpreps-roster', source: null, listBehind: false, listOverruled: true, listTwice: false };
     const row: Pick<MergedPlayer, 'key' | 'fullName' | 'provenance'> = {
       key: 'p1',
       fullName: 'Jane Doe',
@@ -765,6 +767,19 @@ describe('a listBehind grade conflict: the roster\'s list shows last season\'s g
       .replace(/\s+/g, ' ')
       .replace(/ \(opens in a new tab\)/g, '');
     expect(text).toContain('Jane Doe: number 14 here, from the school site; MaxPreps’ roster shows 4.');
+  });
+
+  it('says so where the list of record names a player twice and its two rows differ', () => {
+    const twice: RowConflict = { field: 'jersey', kept: '12', other: '20', kind: 'maxpreps-roster', source: 'https://www.maxpreps.com/x/roster/', listBehind: false, listOverruled: false, listTwice: true };
+    const row: Pick<MergedPlayer, 'key' | 'fullName' | 'provenance'> = { key: 'p1', fullName: 'Jane Doe', provenance: { name: 'list', grade: 'list', positions: 'list', jersey: 'list', height: null } };
+    const line = conflictLine(row, twice, 0);
+    expect(line).toMatchObject({ field: 'number', shown: '12', other: '20', sourceLabel: 'MaxPreps’ roster', listTwice: true, listWords: 'MaxPreps’ roster' });
+    const base = buildRosterView(TEAMS[0].slug)!;
+    const text = decodeEntities(stripTags(renderToStaticMarkup(createElement(TeamRoster, { view: { ...base, conflicts: [line] } })), ''))
+      .replace(/\s+/g, ' ')
+      .replace(/ \(opens in a new tab\)/g, '');
+    expect(text).toContain('Jane Doe: number 12 here; MaxPreps’ roster lists the player twice, and the other row says 20.');
+    expect(conflictLine(row, twice, 0, 'school').sourceLabel).toBe('the school’s list');
   });
 
   it('says on the page which grade is shown, where it is from, and that the list shows last season\'s', () => {

@@ -557,7 +557,8 @@ files (`lib/players/team-rosters-build.ts`; the contract is `lib/players/team-ro
 own list (`otherRosters` `listed`); for JV, whichever of MaxPreps' JV page and the school's JV list names more
 players once the varsity players are taken out, the school's on a tie. The other list, and what a person recorded
 in the overlay, fill what the list of record leaves blank and are printed as disagreements where they differ. A
-player a list names twice is one row; a player on the varsity squad is never also on the JV one; a row a school
+player a list names twice is one row, and what her second row says differently is printed as the list disagreeing
+with itself; a player on the varsity squad is never also on the JV one; a row a school
 source marks JV on a MaxPreps varsity page that carries the whole program (Los Gatos) is on the JV squad. Where a
 team's MaxPreps roster is the worse one, a person says so in the overlay, per team and level:
 

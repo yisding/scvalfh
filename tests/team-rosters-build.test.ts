@@ -181,6 +181,16 @@ describe('who a row is', () => {
     expect(varsity.players.map(shown)).toEqual(['Ana Lima #4 11 -', 'Bea Ortiz #- - -']);
     expect(varsity.players[0]).toMatchObject({ captain: true, maxpreps: { athleteIds: [first.athleteId, again.athleteId] } });
     expect(varsity.lists[0].count).toBe(2);
+    expect(varsity.players[0].conflicts).toEqual([]);
+  });
+
+  it('what the second of two such rows says differently is kept as a disagreement of the list with itself', () => {
+    // Milpitas basketball's MaxPreps roster has one player as #12 and, on another row, as #20.
+    const first = row('Ana Lima', { jersey: '12', positions: ['M'] });
+    const again = row('Ana Lima', { careerId: first.careerId, careerProfileId: first.careerProfileId, jersey: '20', grade: 12, positions: ['M'] });
+    const { varsity } = build({ varsity: [first, again] });
+    expect(varsity.players.map(shown)).toEqual(['Ana Lima #12 12 M']);
+    expect(varsity.players[0].conflicts).toEqual([{ field: 'jersey', kept: '12', other: '20', src: 'maxpreps-roster', url: varsity.lists[0].url }]);
   });
 
   it("MaxPreps' numbered stand-in is a line of its own until a source names it", () => {
