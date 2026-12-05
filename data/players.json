@@ -38,12 +38,12 @@
     "classOfConflicts": 236,
     "multiSeason": 1273,
     "multiSport": 99,
-    "nameOnly": 691,
+    "nameOnly": 688,
     "observations": 18721,
-    "players": 9095,
-    "review": 92,
+    "players": 9092,
+    "review": 90,
     "stintConflicts": 147,
-    "stints": 11162,
+    "stints": 11159,
     "withCareer": 8404
   },
   "notes": [
@@ -16010,7 +16010,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p088b6781a3",
@@ -16030,13 +16030,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Kira Tennant",
           "observations": [
             {
+              "grade": 11,
               "name": "Kira Tennant",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -22810,7 +22811,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p0c41d53bbc",
@@ -22830,13 +22831,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Hannah Chan",
           "observations": [
             {
+              "grade": 11,
               "name": "Hannah Chan",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -40841,13 +40843,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
-          "jersey": null,
+          "jersey": "25",
           "level": "varsity",
           "name": "Sophie Dettling",
           "observations": [
             {
+              "grade": 12,
+              "jersey": "25",
               "name": "Sophie Dettling",
               "positions": [
                 "GK"
@@ -49780,13 +49784,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "10",
           "level": "varsity",
           "name": "Kiyomi Yoshimura",
           "observations": [
             {
+              "grade": 11,
+              "jersey": "10",
               "name": "Kiyomi Yoshimura",
               "positions": [
                 "MID"
@@ -78926,10 +78932,17 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "nickname",
+          "name": "Jessi Dunn"
+        }
+      ],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pa7fedf70da"
+      ],
       "id": "p2801efba88",
       "identifiers": [
         {
@@ -78940,7 +78953,8 @@
       ],
       "name": "Jessica Dunn",
       "names": [
-        "Jessica Dunn"
+        "Jessica Dunn",
+        "Jessi Dunn"
       ],
       "stints": [
         {
@@ -78958,6 +78972,11 @@
               "jersey": "14",
               "name": "Jessica Dunn",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Jessi Dunn",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -80872,10 +80891,17 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "nickname",
+          "name": "Kensi Horn"
+        }
+      ],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pca9f73c879"
+      ],
       "id": "p2918f63e6a",
       "identifiers": [
         {
@@ -80886,7 +80912,8 @@
       ],
       "name": "Kensingtyn Horn",
       "names": [
-        "Kensingtyn Horn"
+        "Kensingtyn Horn",
+        "Kensi Horn"
       ],
       "stints": [
         {
@@ -80904,6 +80931,11 @@
               "jersey": "7",
               "name": "Kensingtyn Horn",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Kensi Horn",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -81688,7 +81720,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p299a134237",
@@ -81708,13 +81740,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Areya-Sol Garcia",
           "observations": [
             {
+              "grade": 11,
               "name": "Areya-Sol Garcia",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -83975,7 +84008,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p2ae9542c3e",
@@ -83995,13 +84028,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "18",
           "level": "varsity",
           "name": "Cho Morales",
           "observations": [
             {
+              "grade": 9,
+              "jersey": "18",
               "name": "Cho Morales",
               "positions": [
                 "FWD"
@@ -97874,7 +97909,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p31d3dffe91",
@@ -97894,13 +97929,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Alyssa Han",
           "observations": [
             {
+              "grade": 11,
               "name": "Alyssa Han",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -101732,13 +101768,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "20",
           "level": "varsity",
           "name": "Amanda Au",
           "observations": [
             {
+              "grade": 11,
+              "jersey": "20",
               "name": "Amanda Au",
               "positions": [
                 "MID"
@@ -120502,13 +120540,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "15",
           "level": "varsity",
           "name": "Sophie Stewart",
           "observations": [
             {
+              "grade": 9,
+              "jersey": "15",
               "name": "Sophie Stewart",
               "positions": [
                 "DEF"
@@ -125227,7 +125267,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p3f22098e82",
@@ -125247,13 +125287,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Sadie Knox",
           "observations": [
             {
+              "grade": 12,
               "name": "Sadie Knox",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -142091,7 +142132,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p4702604343",
@@ -142111,13 +142152,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Johanna Murillo Reyes",
           "observations": [
             {
+              "grade": 11,
               "name": "Johanna Murillo Reyes",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -149972,13 +150014,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
-          "jersey": null,
+          "jersey": "2",
           "level": "varsity",
           "name": "Mehr Khera",
           "observations": [
             {
+              "grade": 12,
+              "jersey": "2",
               "name": "Mehr Khera",
               "positions": [
                 "DEF"
@@ -157454,13 +157498,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "13",
           "level": "varsity",
           "name": "Kenzie Washington",
           "observations": [
             {
+              "grade": 9,
+              "jersey": "13",
               "name": "Kenzie Washington",
               "positions": [
                 "MID"
@@ -169691,7 +169737,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p549d4dfb07",
@@ -169711,13 +169757,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "14",
           "level": "varsity",
           "name": "Kaylie Giusti",
           "observations": [
             {
+              "grade": 11,
+              "jersey": "14",
               "name": "Kaylie Giusti",
               "positions": [
                 "MID"
@@ -172766,7 +172814,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p564201af27",
@@ -172786,13 +172834,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "16",
           "level": "varsity",
           "name": "Kyla Cumby",
           "observations": [
             {
+              "grade": 9,
+              "jersey": "16",
               "name": "Kyla Cumby",
               "positions": [
                 "FWD"
@@ -202397,7 +202447,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p652dd861d6",
@@ -202417,13 +202467,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Kendal Fahey",
           "observations": [
             {
+              "grade": 11,
               "name": "Kendal Fahey",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -226743,7 +226794,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p71d1f3d769",
@@ -226763,13 +226814,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Anagha Tendulkar",
           "observations": [
             {
+              "grade": 10,
               "name": "Anagha Tendulkar",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -235059,7 +235111,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p75f89cf951",
@@ -235079,13 +235131,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Nada Masri",
           "observations": [
             {
+              "grade": 12,
               "name": "Nada Masri",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -240622,7 +240675,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p78d0f75311",
@@ -240642,13 +240695,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Lucia Forney",
           "observations": [
             {
+              "grade": 10,
               "name": "Lucia Forney",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -241406,7 +241460,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p7964a86472",
@@ -241426,13 +241480,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Kaitlyn Chao",
           "observations": [
             {
+              "grade": 11,
               "name": "Kaitlyn Chao",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -248152,13 +248207,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "1",
           "level": "varsity",
           "name": "Anneliese Braun",
           "observations": [
             {
+              "grade": 11,
+              "jersey": "1",
               "name": "Anneliese Braun",
               "positions": [
                 "GK"
@@ -257141,13 +257198,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "5",
           "level": "varsity",
           "name": "Tori Williams",
           "observations": [
             {
+              "grade": 11,
+              "jersey": "5",
               "name": "Tori Williams",
               "positions": [
                 "DEF"
@@ -264607,7 +264666,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p856c01416b",
@@ -264627,13 +264686,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Gia Belforte",
           "observations": [
             {
+              "grade": 12,
               "name": "Gia Belforte",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -270062,13 +270122,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "9",
           "level": "varsity",
           "name": "Maya Meltz",
           "observations": [
             {
+              "grade": 11,
+              "jersey": "9",
               "name": "Maya Meltz",
               "positions": [
                 "FWD"
@@ -270258,13 +270320,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "4",
           "level": "varsity",
           "name": "Makena Mercer",
           "observations": [
             {
+              "grade": 10,
+              "jersey": "4",
               "name": "Makena Mercer",
               "positions": [
                 "DEF"
@@ -279247,7 +279311,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p8c4689f8f2",
@@ -279267,13 +279331,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 9,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Marwa Chraibi",
           "observations": [
             {
+              "grade": 9,
               "name": "Marwa Chraibi",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -313614,13 +313679,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "12",
           "level": "varsity",
           "name": "Sophia Malloy",
           "observations": [
             {
+              "grade": 11,
+              "jersey": "12",
               "name": "Sophia Malloy",
               "positions": [
                 "GK"
@@ -332122,47 +332189,6 @@
     },
     {
       "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pa7fedf70da",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "jessidunn",
-          "sport": "soccer",
-          "team": "scotts-valley"
-        }
-      ],
-      "name": "Jessi Dunn",
-      "names": [
-        "Jessi Dunn"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": null,
-          "level": "varsity",
-          "name": "Jessi Dunn",
-          "observations": [
-            {
-              "name": "Jessi Dunn",
-              "src": "school-roster",
-              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "scotts-valley"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -333346,13 +333372,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
-          "jersey": null,
+          "jersey": "7",
           "level": "varsity",
           "name": "Emmy Salita",
           "observations": [
             {
+              "grade": 12,
+              "jersey": "7",
               "name": "Emmy Salita",
               "positions": [
                 "FWD"
@@ -339167,7 +339195,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pab89432bc0",
@@ -339187,13 +339215,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Skye Stevenson",
           "observations": [
             {
+              "grade": 10,
               "name": "Skye Stevenson",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -345453,10 +345482,17 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "nickname",
+          "name": "Bella Agnone"
+        }
+      ],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pfe6c9e74c5"
+      ],
       "id": "paeaa966680",
       "identifiers": [
         {
@@ -345467,7 +345503,8 @@
       ],
       "name": "Isabella Agnone",
       "names": [
-        "Isabella Agnone"
+        "Isabella Agnone",
+        "Bella Agnone"
       ],
       "stints": [
         {
@@ -345486,6 +345523,11 @@
               "jersey": "9",
               "name": "Isabella Agnone",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "Bella Agnone",
+              "src": "school-roster",
+              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
             }
           ],
           "positions": [],
@@ -350577,7 +350619,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pb12c397e05",
@@ -350597,13 +350639,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "11",
           "level": "varsity",
           "name": "Caroline Mortimore",
           "observations": [
             {
+              "grade": 10,
+              "jersey": "11",
               "name": "Caroline Mortimore",
               "positions": [
                 "FWD"
@@ -362421,7 +362465,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pb89e9b6714",
@@ -362441,13 +362485,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "17",
           "level": "varsity",
           "name": "Sloane Guido",
           "observations": [
             {
+              "grade": 10,
+              "jersey": "17",
               "name": "Sloane Guido",
               "positions": [
                 "FWD"
@@ -373498,7 +373544,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pbde71fcf1c",
@@ -373518,13 +373564,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Charlotte Hanna",
           "observations": [
             {
+              "grade": 10,
               "name": "Charlotte Hanna",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -381591,7 +381638,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pc1f12f3b40",
@@ -381611,13 +381658,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Alyssa Romersa",
           "observations": [
             {
+              "grade": 10,
               "name": "Alyssa Romersa",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -387892,7 +387940,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pc5277ec341",
@@ -387912,13 +387960,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Liv Stevenson",
           "observations": [
             {
+              "grade": 12,
               "name": "Liv Stevenson",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -389274,7 +389323,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pc60e04923f",
@@ -389294,13 +389343,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Savanah Klemish",
           "observations": [
             {
+              "grade": 11,
               "name": "Savanah Klemish",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -397827,47 +397877,6 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "kipp-esperanza"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pca9f73c879",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "kensihorn",
-          "sport": "soccer",
-          "team": "scotts-valley"
-        }
-      ],
-      "name": "Kensi Horn",
-      "names": [
-        "Kensi Horn"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": null,
-          "level": "varsity",
-          "name": "Kensi Horn",
-          "observations": [
-            {
-              "name": "Kensi Horn",
-              "src": "school-roster",
-              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "scotts-valley"
         }
       ]
     },
@@ -409678,13 +409687,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
-          "jersey": null,
+          "jersey": "6",
           "level": "varsity",
           "name": "Sophie McCarthy",
           "observations": [
             {
+              "grade": 12,
+              "jersey": "6",
               "name": "Sophie McCarthy",
               "positions": [
                 "MID"
@@ -409752,7 +409763,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pd13e8a8f03",
@@ -409772,13 +409783,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Caitlyn Yuen",
           "observations": [
             {
+              "grade": 11,
               "name": "Caitlyn Yuen",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -411625,7 +411637,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pd1f8f69fef",
@@ -411645,13 +411657,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Ella Michon",
           "observations": [
             {
+              "grade": 11,
               "name": "Ella Michon",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -457607,7 +457620,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "peb2e979395",
@@ -457627,13 +457640,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Billie McCann",
           "observations": [
             {
+              "grade": 11,
               "name": "Billie McCann",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -465417,7 +465431,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pef08d5279c",
@@ -465437,13 +465451,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Deya Sandoval",
           "observations": [
             {
+              "grade": 11,
               "name": "Deya Sandoval",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -467671,7 +467686,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pf0910ef2b6",
@@ -467691,13 +467706,14 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Milana Brockmeyer",
           "observations": [
             {
+              "grade": 11,
               "name": "Milana Brockmeyer",
               "src": "school-roster",
               "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters"
@@ -468650,13 +468666,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
-          "jersey": null,
+          "jersey": "3",
           "level": "varsity",
           "name": "Kendall Koury",
           "observations": [
             {
+              "grade": 12,
+              "jersey": "3",
               "name": "Kendall Koury",
               "positions": [
                 "DEF"
@@ -475844,7 +475862,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pf51ff4c99c",
@@ -475864,13 +475882,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "23",
           "level": "varsity",
           "name": "Payton Hahn",
           "observations": [
             {
+              "grade": 10,
+              "jersey": "23",
               "name": "Payton Hahn",
               "positions": [
                 "DEF"
@@ -481554,13 +481574,15 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "8",
           "level": "varsity",
           "name": "Lynn Byun",
           "observations": [
             {
+              "grade": 11,
+              "jersey": "8",
               "name": "Lynn Byun",
               "positions": [
                 "MID"
@@ -494381,47 +494403,6 @@
       ]
     },
     {
-      "aliases": [],
-      "classOf": null,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pfe6c9e74c5",
-      "identifiers": [
-        {
-          "kind": "name",
-          "name": "bellaagnone",
-          "sport": "soccer",
-          "team": "scotts-valley"
-        }
-      ],
-      "name": "Bella Agnone",
-      "names": [
-        "Bella Agnone"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": null,
-          "height": null,
-          "jersey": null,
-          "level": "varsity",
-          "name": "Bella Agnone",
-          "observations": [
-            {
-              "name": "Bella Agnone",
-              "src": "school-roster",
-              "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "scotts-valley"
-        }
-      ]
-    },
-    {
       "aliases": [
         {
           "kind": "spelling",
@@ -497469,40 +497450,6 @@
       ],
       "sport": "soccer",
       "team": "santa-teresa"
-    },
-    {
-      "kind": "possible-match",
-      "names": [
-        "Jessica Dunn",
-        "Jessi Dunn"
-      ],
-      "note": "\"Jessica Dunn\" (26-27) and \"Jessi Dunn\" (26-27) may be one player of this team: not joined. If they are one, say so in data/player-identity.json sameAs.",
-      "players": [
-        "p2801efba88",
-        "pa7fedf70da"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "scotts-valley"
-    },
-    {
-      "kind": "possible-match",
-      "names": [
-        "Kensingtyn Horn",
-        "Kensi Horn"
-      ],
-      "note": "\"Kensingtyn Horn\" (26-27) and \"Kensi Horn\" (26-27) may be one player of this team: not joined. If they are one, say so in data/player-identity.json sameAs.",
-      "players": [
-        "p2918f63e6a",
-        "pca9f73c879"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "scotts-valley"
     },
     {
       "kind": "possible-match",
