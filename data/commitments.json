@@ -32,8 +32,8 @@
       ]
     },
     "soccer": {
-      "builtBy": "Research by hand, 2026-11-21, for the girls soccer build: commitment lists (TopDrawerSoccer, SoccerWire, PrepSoccer), college athletics sites' news feeds, school and local papers, the clubs' commitment pages and the players' own SportsRecruits pages. Every quote checked against its page as served (or rendered, where the page is drawn by script) by the pass and again at assembly. Further rounds on 2026-11-25 over all four builds and on 2026-12-03 over the soccer and basketball rosters posted since (README and DATA-SOURCES §1.15).",
-      "capturedAt": "2026-12-03",
+      "builtBy": "Research by hand, 2026-11-21, for the girls soccer build: commitment lists (TopDrawerSoccer, SoccerWire, PrepSoccer), college athletics sites' news feeds, school and local papers, the clubs' commitment pages and the players' own SportsRecruits pages. Every quote checked against its page as served (or rendered, where the page is drawn by script) by the pass and again at assembly. Further rounds on 2026-11-25 over all four builds and on 2026-12-03 over the soccer and basketball rosters posted since (README and DATA-SOURCES §1.15), and on 2026-12-05 over Saint Francis’s list (README, \"Girls soccer and boys basketball: recruiting\").",
+      "capturedAt": "2026-12-05",
       "notes": [
         "Players on the tracked girls varsity soccer rosters a public page says have committed to, or signed with, a college team, in soccer or any other sport. The rules are field hockey's (README, \"College commitments\"): the page names the player, the college and the sport, and either names her high school or gives the roster's class year with a hometown in the school's own area (a row with no grade needs the school, with one exception below); offers, interests, visits and camps are not commitments; a social-media post counts only from an official college, school or club account (none is cited here).",
         "22 commitments: 19 soccer, 1 field hockey, 1 softball, 1 track and field; 1 signed; 9 high, 13 medium (counted 2026-11-25). Allison Park's (Illinois) is signed: the college's own signing release names her with her high school. Isabella Cain's row on Los Gatos' roster has no grade: her sources (TopDrawerSoccer) give class of 2028 and Los Gatos as her hometown but name no school, so her commitment is medium confidence. Kat Smith's is a field hockey commitment (Ithaca), on her soccer roster row.",
@@ -41,7 +41,8 @@
         "Recall is partial: no name-by-name search of every senior, junior or ungraded row; no student paper was found for 20 of the schools; the San Mateo Daily Journal, the Los Altos Town Crier and the Half Moon Bay Review were not read; 96 college sites gave no feed; community-college sites were not retried; MVLA's and SF Elite's commitment widgets are drawn by script. Leads left out because no page meets the rule: four players named with a college but no school, hometown or agreeing class year (a Mercy Burlingame, a Soquel and two Valley Christian players).",
         "Removed 2026-11-25: Zuri Brandt's (Mitty) commitment to Washington, and Washington's college record with it. MaxPreps' Mitty roster of 2026-11-24 no longer lists Zuri Brandt (#20, grade 12) or Scarlett Martinez (#4, grade 11): 26 players on 2026-11-21, 24 on 2026-11-24, no other change. Hudl's 2026 Mitty varsity roster, read 2026-11-25, still lists both. The site shows only players on the MaxPreps rosters, so the record had been left out as roster drift; the owner decided to drop it (git history keeps it).",
         "On 2026-11-25 a commitment round over all four builds (field hockey, volleyball, soccer, basketball), every row as it stood that day, varsity and JV, by the same rules; docs/DATA-SOURCES.md §1.15 says what it read and did not. It added ten. Caelyn Dyer (William & Mary) and Jasmine Vemuri (Whitman), Notre Dame San Jose, whose roster was posted after the 2026-11-21 round: PrepSoccer's player pages name the school (high). Alina Decker (Menlo-Atherton, listed by MaxPreps as 'Decker Alina') to Brandeis in track and field, from the M-A Chronicle (medium, for the swapped name). Seven on the owner's ruling of 2026-11-25 that a page that ties a commitment to the player through her club alone (the club's own announcement, or a list or profile naming the club and not the school) counts when the row is already tied to that club in clubs.json; the Monterey Surf and MVLA pages cited are the clubs' own announcements, shown on their own sites from their own accounts (all medium, the basis of each naming the tie): Rebecca Iffla, Audrey Pfeiffer, Kenzie Willerer and Kaitlyn Gray, the leads left out on 2026-11-21, and Bailey Portillo, Samantha Torres and Sherlyn Farfan, from Monterey Surf's own page, tied once Monterey Surf's N1 rosters were kept the same day. New sources: the M-A Chronicle for Juliana Pandolfo (dated Nov 9), TopDrawerSoccer's roundups of Nov 16 and 23 for Kailani Bock and Delaney Kumer. Leads left out: three Saint Francis and one Menlo-Atherton signee and others named in college releases whose schools' rosters do not list them (Saint Francis' roster is empty).",
-        "On 2026-12-03 a round over every soccer row, varsity and JV, after 39 schools' rosters were posted since 2026-11-25 (Crystal Springs, Leigh, Burlingame, Menlo School, Piedmont Hills, Aragon and others): TopDrawerSoccer's California search (2027 225, 2028 128) and 177 of its roundups, SoccerWire's tracker (2027 674, 2028 251), PrepSoccer's California list (173) and 26 live player pages, 26 club pages, every linked SportsRecruits and NCSA profile, and seven local papers. It added nine, all on rosters new since 2026-11-25. High: Ma'Lia Patolo (Crystal Springs) to UC Santa Barbara, Sophia Rodrigues (Mitty) to Oregon, Ella Vuong (Burlingame) to Columbia, Addi Bruni (Menlo School; 'Addison' on the pages) to UC Santa Barbara, and Kaia Gurdak (Pacific Collegiate, now on the varsity list) to Carleton from her own SportsRecruits page. Medium, under the club rule of 2026-11-25: Emi Lo (Aragon) to Brown, Amelia Warman (Menlo School) to Cornell, both through Bay Area Surf; Naina Rele (Mitty) to Penn State, from Los Gatos United's own post; Eva Sedillos (Carmel) to Minot State, from Monterey Surf's post and its repost of Minot State's own account. 31 commitments in all (28 soccer). Not kept: Sophia Norton (Piedmont Hills) to Cincinnati, a 2025 commitment her TopDrawerSoccer profile no longer shows, the college's signing release not naming her; namesakes at other schools."
+        "On 2026-12-03 a round over every soccer row, varsity and JV, after 39 schools' rosters were posted since 2026-11-25 (Crystal Springs, Leigh, Burlingame, Menlo School, Piedmont Hills, Aragon and others): TopDrawerSoccer's California search (2027 225, 2028 128) and 177 of its roundups, SoccerWire's tracker (2027 674, 2028 251), PrepSoccer's California list (173) and 26 live player pages, 26 club pages, every linked SportsRecruits and NCSA profile, and seven local papers. It added nine, all on rosters new since 2026-11-25. High: Ma'Lia Patolo (Crystal Springs) to UC Santa Barbara, Sophia Rodrigues (Mitty) to Oregon, Ella Vuong (Burlingame) to Columbia, Addi Bruni (Menlo School; 'Addison' on the pages) to UC Santa Barbara, and Kaia Gurdak (Pacific Collegiate, now on the varsity list) to Carleton from her own SportsRecruits page. Medium, under the club rule of 2026-11-25: Emi Lo (Aragon) to Brown, Amelia Warman (Menlo School) to Cornell, both through Bay Area Surf; Naina Rele (Mitty) to Penn State, from Los Gatos United's own post; Eva Sedillos (Carmel) to Minot State, from Monterey Surf's post and its repost of Minot State's own account. 31 commitments in all (28 soccer). Not kept: Sophia Norton (Piedmont Hills) to Cincinnati, a 2025 commitment her TopDrawerSoccer profile no longer shows, the college's signing release not naming her; namesakes at other schools.",
+        "2026-12-05, Saint Francis (Mountain View): the 21 players its team Instagram listed for 2026-27 (MaxPreps lists nobody), each searched on PrepSoccer, SoccerWire, TopDrawerSoccer, NCSA, SportsRecruits, Hudl, MVLA's, Bay Area Surf's and De Anza Force's commitment pages and the web. Six commitments, all soccer, all high: Mehr Khera (Pittsburgh), Anneliese Braun, Tori Williams and Kiyomi Yoshimura (Texas), Sophia Malloy (Colorado), Lynn Byun (Arizona State). Left out: Sophie McCarthy to Loyola Marymount, which only her unclaimed PrepSoccer page states (a scouting site's page, uncorroborated by SoccerWire's lists, MVLA or LMU)."
       ]
     },
     "basketball": {
@@ -74,6 +75,28 @@
     }
   },
   "colleges": [
+    {
+      "slug": "arizona-state",
+      "name": "Arizona State University",
+      "shortName": "Arizona State",
+      "city": "Tempe",
+      "state": "AZ",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "Big 12 Conference",
+          "url": "https://sundevils.com/sports/womens/soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://thesundevils.com/sports/womens-soccer",
+          "what": "ASU Sun Devil Athletics' soccer page (thesundevils.com/sports/womens-soccer, which redirects to sundevils.com/sports/womens/soccer; HTTP 200, read 2026-12-05), titled 'Soccer | ASU Sun Devil Athletics', with the 'Big 12 Conference' in its links. Arizona State is an NCAA Division I member in Tempe, AZ."
+        }
+      ],
+      "checkedOn": "2026-12-05"
+    },
     {
       "slug": "azusa-pacific",
       "name": "Azusa Pacific University",
@@ -527,6 +550,32 @@
         }
       ],
       "checkedOn": "2026-10-04"
+    },
+    {
+      "slug": "colorado",
+      "name": "University of Colorado Boulder",
+      "shortName": "Colorado",
+      "city": "Boulder",
+      "state": "CO",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "Big 12 Conference",
+          "url": "https://cubuffs.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://big12sports.com/sports/womens-soccer",
+          "what": "The Big 12 Conference's women's soccer page (HTTP 200, read 2026-12-05) lists Colorado among its members' teams. cubuffs.com answered 403 to every read."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Colorado_Buffaloes_women%27s_soccer",
+          "what": "Wikipedia, read 2026-12-05: 'The Colorado Buffaloes women's soccer team represents University of Colorado in the Big 12 Conference of NCAA Division I college soccer'; city Boulder; back in the Big 12 since 2024."
+        }
+      ],
+      "checkedOn": "2026-12-05"
     },
     {
       "slug": "columbia",
@@ -1355,6 +1404,28 @@
       "checkedOn": "2026-12-03"
     },
     {
+      "slug": "pittsburgh",
+      "name": "University of Pittsburgh",
+      "shortName": "Pitt",
+      "city": "Pittsburgh",
+      "state": "PA",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "Atlantic Coast Conference",
+          "url": "https://pittsburghpanthers.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://pittsburghpanthers.com/sports/womens-soccer",
+          "what": "Pitt Panthers' women's soccer page (HTTP 200, read 2026-12-05), titled 'Women's Soccer - Pitt Panthers #H2P', with the 'Atlantic Coast Conference' in its links. Pitt is an NCAA Division I member in Pittsburgh, PA."
+        }
+      ],
+      "checkedOn": "2026-12-05"
+    },
+    {
       "slug": "portland",
       "name": "University of Portland",
       "shortName": "Portland",
@@ -1557,6 +1628,28 @@
         }
       ],
       "checkedOn": "2026-11-25"
+    },
+    {
+      "slug": "texas",
+      "name": "The University of Texas at Austin",
+      "shortName": "Texas",
+      "city": "Austin",
+      "state": "TX",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "Southeastern Conference",
+          "url": "https://texaslonghorns.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Texas_Longhorns_women%27s_soccer",
+          "what": "Wikipedia, read 2026-12-05: the Texas Longhorns women's soccer team's conference 'Southeastern Conference', city Austin, its NCAA Division I Women's Soccer Tournament appearances. texaslonghorns.com (texassports.com redirects there) answered 403 to every read."
+        }
+      ],
+      "checkedOn": "2026-12-05"
     },
     {
       "slug": "trinity-ct",
@@ -2337,6 +2430,50 @@
       "basis": "Rule (b): TopDrawerSoccer's UC Davis list gives class 2027 (roster grade 12) and hometown San Carlos, which borders Belmont (Carlmont); her TopDrawerSoccer profile and PrepSoccer page (class 2027, CA) agree on UC Davis. No source names a school. Medium. No UC Davis signing release in its women's soccer feed or page on 2026-11-21. Every source re-read at assembly on 2026-11-21. Since 2026-11-25: TopDrawerSoccer's Recruiting Roundup of Nov 23, 2026 lists her under girls, Division I, class of 2027 (club named, not the school), which gives the date."
     },
     {
+      "playerId": "p198655b5db",
+      "name": "Kiyomi Yoshimura",
+      "college": "texas",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-06-01",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/player/kiyomi-yoshimura/",
+          "kind": "other",
+          "quote": "Kiyomi Yoshimura is a 5'3\" Midfielder/Forward in the 2028 class. Yoshimura attends Saint Francis in California and plays club soccer for MVLA ECNL. … Texas | Committed",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.soccerwire.com/player/kiyomi-yoshimura/",
+          "kind": "other",
+          "quote": "Committed: Texas Longhorns Women | Youth club: Mountain View Los Altos SC (MVLA) | high school: Saint Francis | graduation: 2028",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.soccerwire.com/resources/ncaa-womens-soccer-commitment-announcements-june-2026/",
+          "kind": "event",
+          "quote": "Graduation: 2028 | Kiyomi Yoshimura | Midfielder | CA | Texas Longhorns Women | Mountain View Los Altos SC (MVLA) | ECNL Girls",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-06-01"
+        },
+        {
+          "url": "https://www.mvlasc.org/commitments",
+          "kind": "club-site",
+          "quote": "COMMITTED! Congratulations to Kiyomi Yoshimura from our 10G ECNL team on her commitment to Texas!",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "High: her own claimed PrepSoccer page shows the commitment to Texas and SoccerWire's player page names Saint Francis with it; MVLA announced it. asOf is SoccerWire's June 2026 list's publication date, 2026-06-01; her PrepSoccer page's recruiting table reads 'on 06/26/2026', later than the list, so the earlier date is kept. Found by the research of 2026-12-05 (Saint Francis’s list, posted by its team Instagram, was new that day); every quote read by the pass and again at assembly the same day."
+    },
+    {
       "playerId": "p215bbe711a",
       "name": "Sami Lee",
       "college": "columbia",
@@ -2981,6 +3118,42 @@
       "basis": "Rule (b): TopDrawerSoccer's Columbia list gives class 2028 (roster grade 11) and hometown Belmont (Carlmont's city); her profile there and SoccerWire agree (class 2028, De Anza Force, Columbia). Neither names a school. Her PrepSoccer page (\"Ashleigh Bieser D/M Class 2028 ... HS Carlmont | CA\", De Anza Force) ties the same class and club to Carlmont but names no college. Medium. SportsRecruits pass: Her own SportsRecruits soccer profile (No school named: class of 2028 agrees with the roster and the hometown Belmont, CA is the school's own city.) shows \"Committed to Columbia University\" in its server-rendered meta description; the profile JSON dates the entry 2026-08-21; read in three separate fetches that agree. asOf is the earliest date a source gives (2026-08-21). Every source re-read at assembly on 2026-11-21."
     },
     {
+      "playerId": "p4af3977e29",
+      "name": "Mehr Khera",
+      "college": "pittsburgh",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2025-09-17",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/player/mehr-khera/",
+          "kind": "other",
+          "quote": "Mehr Khera is a 5'4\" Forward/Defender in the 2027 class. Khera attends Saint Francis in California. … Pittsburgh | Committed",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.soccerwire.com/player/mehr-khera",
+          "kind": "other",
+          "quote": "Committed: Pitt Women | Youth club: Bay Area Surf | graduation: 2027 … Starting Varsity Player at Saint Francis High School",
+          "statedSchool": "Saint Francis High School",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.soccerwire.com/resources/ncaa-womens-soccer-commitment-announcements-september-2025/",
+          "kind": "event",
+          "quote": "Graduation: 2027 | Mehr Khera | Defender | Midfielder | CA | Pitt Women | Bay Area Surf | ECNL Girls",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2025-09-17"
+        }
+      ],
+      "basis": "High: her own claimed PrepSoccer page (its school link leads to Prep Soccer's Saint Francis, Mountain View team page) shows the commitment to Pittsburgh, and SoccerWire's player page names Saint Francis High School with Pitt. SoccerWire's September 2025 commitment list (published 2025-09-17) is the earliest date. Found by the research of 2026-12-05 (Saint Francis’s list, posted by its team Instagram, was new that day); every quote read by the pass and again at assembly the same day."
+    },
+    {
       "playerId": "p4ee2f81dd0",
       "name": "Clara Froemming",
       "college": "wellesley",
@@ -3537,6 +3710,50 @@
       "basis": "Rule (a): her SoccerWire page and TopDrawerSoccer profile (\"High School: Archbishop Mitty\") name Archbishop Mitty (San Jose), class 2028 (roster grade 11), committed to Brown; Brown's list on TopDrawerSoccer agrees (San Jose). Every source re-read at assembly on 2026-11-21."
     },
     {
+      "playerId": "p7cbb297529",
+      "name": "Anneliese Braun",
+      "college": "texas",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-07-07",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/player/anneliese-braun/",
+          "kind": "other",
+          "quote": "Anneliese Braun is a 6'0\" Goalkeeper in the 2028 class. Braun attends Saint Francis in California and plays club soccer for MVLA ECNL. … Texas | Committed",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.soccerwire.com/player/anneliese-braun/",
+          "kind": "other",
+          "quote": "Committed: Texas Longhorns Women | Youth club: Mountain View Los Altos SC (MVLA) | high school: Saint Francis | graduation: 2028",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.soccerwire.com/resources/ncaa-womens-soccer-commitment-announcements-july-2026/",
+          "kind": "event",
+          "quote": "Graduation: 2028 | Anneliese Braun | Goalkeeper | CA | Texas Longhorns Women | Mountain View Los Altos SC (MVLA) | ECNL Girls",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-07-07"
+        },
+        {
+          "url": "https://www.mvlasc.org/commitments",
+          "kind": "club-site",
+          "quote": "COMMITTED! Congratulations to Anneliese Braun from our 09G ECNL team on her commitment to Texas!",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "High: her own claimed PrepSoccer page shows the commitment to Texas, and SoccerWire's player page names her high school, Saint Francis, with it; MVLA, her club, announced it on its commitments page. SoccerWire's July 2026 list (published 2026-07-07) is the earliest date. Found by the research of 2026-12-05 (Saint Francis’s list, posted by its team Instagram, was new that day); every quote read by the pass and again at assembly the same day."
+    },
+    {
       "playerId": "p7dbd91826d",
       "name": "Dylan Rietti",
       "college": "richmond",
@@ -3595,6 +3812,42 @@
         }
       ],
       "basis": "Her own SportsRecruits field hockey profile (class of 2027, HTC Field Hockey Club, Rancho Santa Fe, CA; its TEAMS block, drawn by script, lists Torrey Pines High School, San Diego, CA) shows 'Committed to University of Richmond'. The Falconer, Torrey Pines High School's student paper, calls her a Torrey Pines varsity captain in its Sep 22, 2026 Athlete of the Month story: committed to Division I field hockey at Richmond, 'in July before beginning her senior year' (asOf is that month), and again on Sep 16, 2026 ('DI University of Richmond field hockey commit Dylan Rietti (12)'; the Falconer's pages are served to curl as HTTP 200). FH College Path's class of 2027 list has the line 'DYLAN RIETTI CA MID HTC-CA UNIVERSITY OF RICHMOND' (no school; corroboration), and SportsRecruits' Richmond page lists her under Committed Athletes (it repeats the profile, so it is not independent). The profile's own commitment tooltip, drawn by script, reads 'on 7/19/2026'; that date is not used (a profile edit date, not a commitment date: the Falconer says July and the tooltip dates elsewhere disagree with dated news). MAX Field Hockey also lists her but is not cited. The NFHCA 2026 watchlist names her with no college. Roster row grade 12 = 2027, which agrees. No signing wording. Since 2026-11-25: MAX Field Hockey's own page for her, already linked on her row as her profile, shows 'Committed to' this college with her high school (Torrey Pines) and class of 2027 (read twice in a browser; MAX takes the commitments its users report)."
+    },
+    {
+      "playerId": "p815d11ce18",
+      "name": "Tori Williams",
+      "college": "texas",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/player/tori-williams/",
+          "kind": "other",
+          "quote": "Tori Williams is a 5'11\" Defender in the 2028 class. Williams attends Saint Francis in California and plays club soccer for MVLA ECNL. … Texas | Committed",
+          "statedSchool": "Saint Francis",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.topdrawersoccer.com/club-player-profile/tori-williams/pid-167316",
+          "kind": "other",
+          "quote": "Defender - Class of 2028 - Texas … Club: Mtn. View Los Altos SC … High School: St. Francis-Mountain View",
+          "statedSchool": "St. Francis-Mountain View",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.mvlasc.org/commitments",
+          "kind": "club-site",
+          "quote": "COMMITTED! Congratulations to Tori Williams from our 10G ECNL team on her commitment to Texas!",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "High: her own claimed PrepSoccer page shows the commitment to Texas; TopDrawerSoccer's profile names St. Francis-Mountain View with it; MVLA, her club, announced it. No source gives a date. Found by the research of 2026-12-05 (Saint Francis’s list, posted by its team Instagram, was new that day); every quote read by the pass and again at assembly the same day."
     },
     {
       "playerId": "p8be16a3c02",
@@ -3871,6 +4124,50 @@
         }
       ],
       "basis": "The roster row is Samantha Ippolito (no grade). Her own SportsRecruits field hockey profile, under that name (class of 2027, San Diego, CA), shows 'Committed to Michigan State University'; its TEAMS block, drawn by script, lists Scripps Ranch, San Diego, CA. Three pages call her Sammy and name Scripps Ranch: the San Diego Union-Tribune's Sep 22, 2025 Athletes of the Week ('A junior who has verbally committed to Michigan State'; asOf), the Scripps Ranch News of Oct 3, 2025 (junior co-captain) and of Sep 21, 2026. The two Scripps Ranch News pages show no date on the page; the dates are the publication dates its WordPress API gives (2025-10-03, 2026-09-21), and the pages' own text places them in the 2025 and 2026 seasons. A junior in fall 2025 is the class of 2027, which agrees with the profile; the roster row has no grade, so any stated class 2027-2030 would be accepted (the profile's 2027 is the one stated). FH College Path's class of 2027 list ('SAMMY IPPOLITO CA MID-FWD RUSH FH MICHIGAN STATE'; a nickname and no school, so it corroborates only) and SportsRecruits' Michigan State page (repeats the profile) agree. Rush Field Hockey's Elite Performance Group page for her (graduation year 2027) has a 'College Commitment' field that holds only a logo linking to msuspartans.com/sports/field-hockey, so the college is shown by the link, not in text; it corroborates only. The profile's script-drawn tooltip reads 'on 1/6/2026', later than the Sep 2025 story, which shows the tooltip is a profile date and is not used. MAX Field Hockey also lists her but is not cited. Her younger teammate CJ Ippolito is another player. No signing wording. Since 2026-11-25: MAX Field Hockey's own page for her, already linked on her row as her profile, shows 'Committed to' this college with her high school (Scripps Ranch) and class of 2027 (read twice in a browser; MAX takes the commitments its users report)."
+    },
+    {
+      "playerId": "p9e273a6b66",
+      "name": "Sophia Malloy",
+      "college": "colorado",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-09-04",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/2026/09/2028-commits-nationally-ranked-and-youth-national-team-players/",
+          "kind": "news",
+          "quote": "Sophia Malloy (2028) - Goalkeeper - Saint Francis High School, Mountain View, CA … Power 4 conferences are on tap for Malloy at Colorado and Byun at ASU (Arizona State University).",
+          "statedSchool": "Saint Francis High School, Mountain View, CA",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-09-16"
+        },
+        {
+          "url": "https://www.soccerwire.com/player/sophia-malloy/",
+          "kind": "other",
+          "quote": "Committed: Colorado Women | Youth club: Mountain View Los Altos SC (MVLA) | graduation: 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.soccerwire.com/resources/ncaa-womens-soccer-commitment-announcements-september-2026/",
+          "kind": "event",
+          "quote": "Graduation: 2028 | Sophia Malloy | Goalkeeper | CA | Colorado Women | Mountain View Los Altos SC (MVLA) | ECNL Girls",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-09-04"
+        },
+        {
+          "url": "https://www.mvlasc.org/commitments",
+          "kind": "club-site",
+          "quote": "COMMITTED! Congratulations to Sophia Malloy from our U18/19 ECNL team on her commitment to Colorado!",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "High: PrepSoccer's '2028 commits' feature of 2026-09-16 names her with Saint Francis High School, Mountain View, and Colorado; SoccerWire and MVLA, her club, agree. Her own claimed PrepSoccer page's recruiting table shows only 'Colorado | Visited on 08/20/2026', which is not a commitment and does not contradict it. SoccerWire's September 2026 list (published 2026-09-04) is the earliest date. Found by the research of 2026-12-05 (Saint Francis’s list, posted by its team Instagram, was new that day); every quote read by the pass and again at assembly the same day."
     },
     {
       "playerId": "p9e7131a781",
@@ -4915,6 +5212,34 @@
         }
       ],
       "basis": "Prep Dig's player page: class of 2027 (the roster's), attends St. Ignatius College Prep (its school link goes to Prep Dig's team page for the school in San Francisco, CA), and 'Nevada Committed' in its recruiting table. Prep Dig's California commitments list shows the same college as a logo link; its date is an entry date and, like the player page's 'Committed on' date, is not used (as in the 2026-11-13 round). Nevada posted a volleyball signing-day release on 2026-11-11, but its site refused automated reads on 2026-11-14, so whether it names her was not checked and the status stays 'committed'. Undated. Found by the 2026-11-14 Prep Dig pass and read twice. Signed since 2026-11-22: Nevada's own release of 2026-11-11 ('Nevada Volleyball announces 2026 national signing day class') names her with Saint Ignatius College Preparatory, San Francisco; read by the college pass and again at assembly."
+    },
+    {
+      "playerId": "pf7e08ed54a",
+      "name": "Lynn Byun",
+      "college": "arizona-state",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-09-16",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/2026/09/2028-commits-nationally-ranked-and-youth-national-team-players/",
+          "kind": "news",
+          "quote": "Lynn Byun (2028) - Midfielder/Defender - Saint Francis High School, Mountain View, CA … Power 4 conferences are on tap for Malloy at Colorado and Byun at ASU (Arizona State University).",
+          "statedSchool": "Saint Francis High School, Mountain View, CA",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-09-16"
+        },
+        {
+          "url": "https://www.soccerwire.com/player/lynn-byun/",
+          "kind": "other",
+          "quote": "Committed: ASU Women | Youth club: Bay Area Surf | graduation: 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "High: PrepSoccer's '2028 commits' feature of 2026-09-16 names her with Saint Francis High School, Mountain View, and Arizona State; SoccerWire's player page agrees (club Bay Area Surf, class of 2028). Her claimed PrepSoccer page's scout note says she 'is going to Power 4 conferences at ASU'. Found by the research of 2026-12-05 (Saint Francis’s list, posted by its team Instagram, was new that day); every quote read by the pass and again at assembly the same day."
     },
     {
       "playerId": "pf94702f8a4",

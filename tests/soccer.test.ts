@@ -430,6 +430,27 @@ describe('the soccer recruiting pages (data/soccer/{clubs,rosters-enrichment}.js
     expect(profiles.every((p) => p.sport !== 'soccer')).toBe(true);
   });
 
+  it('serves a listed player’s commitment on her listed row, linked to her /commits row (Saint Francis, 2026-12-05)', () => {
+    const listed = m.commits.getCommitments().filter((c) => c.teamSlug === 'saint-francis');
+    expect(listed.map((c) => [c.fullName, c.college]).sort()).toEqual([
+      ['Anneliese Braun', 'texas'],
+      ['Kiyomi Yoshimura', 'texas'],
+      ['Lynn Byun', 'arizona-state'],
+      ['Mehr Khera', 'pittsburgh'],
+      ['Sophia Malloy', 'colorado'],
+      ['Tori Williams', 'texas'],
+    ]);
+    for (const c of listed) {
+      // Keyed as her listed row is, and joined to it: no grade, so the class year is the sources' one.
+      expect(c.athleteId).toBe(m.rosters.listedPlayerKey(c.fullName));
+      expect(m.commits.getCommittedPlayer(c).grade).toBeNull();
+      expect(m.commits.commitClassOf(c)).toBe(c.fullName === 'Mehr Khera' ? 2027 : 2028);
+      // A valid id on /commits: the listed name as a slug, never the key's colon and space.
+      expect(m.commitView.commitAnchor(c)).toMatch(/^saint-francis-listed-[a-z0-9-]+$/);
+      expect(m.commitView.playerCommitLine('saint-francis', c.athleteId)!.college.href).toBe(`/commits#${m.commitView.commitAnchor(c)}`);
+    }
+  });
+
   it('lists only players the files tie to a club, a commitment or a profile on /recruiting', () => {
     const view = m.recruitingView.buildRecruitingView();
     for (const region of view.regions) {

@@ -98,7 +98,8 @@ export type {
  *                athletics site, Newport Harbor's team site, 2026-11-26), transcribed as written in
  *                `players`, in the source's order. The page shows it in place of the empty MaxPreps
  *                list. Each listed player is a person in the registry (by her name on the list), so her own
- *                recruiting pages and club ties show on her row (listedPlayerProfiles, lib/players/clubs.ts); once
+ *                recruiting pages, club ties and commitment show on her row (listedPlayerProfiles,
+ *                lib/players/clubs.ts, lib/players/commits.ts); once
  *                MaxPreps lists anyone for the team, MaxPreps' rows are shown and this is not
  *   not-checked  nobody looked; the default for a team whose entry does not say
  * It sits beside lib/players/rosters-schema.ts' team record (whose schema ignores unknown keys) and is
@@ -552,6 +553,17 @@ export function mergedListedRows(team: Pick<MergedTeamRoster, 'slug' | 'players'
       createdOn: null,
     };
     return { ...mergePlayer(row, undefined, listedPlayerProfiles(team.slug, fullName)), provenance: { name: null, grade: null, positions: null, jersey: null, height: null } };
+  });
+}
+
+/**
+ * Each team's merged rows plus its listed players' rows while its page shows them (mergedListedRows): what a listed
+ * player's club tie (lib/players/clubs.ts) and commitment (lib/players/commits.ts) join.
+ */
+export function withListedRows(teams: readonly MergedTeamRoster[]): MergedTeamRoster[] {
+  return teams.map((t) => {
+    const listed = mergedListedRows(t);
+    return listed.length === 0 ? t : { ...t, players: [...t.players, ...listed] };
   });
 }
 

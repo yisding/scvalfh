@@ -203,8 +203,8 @@ function OtherRostersText({ view }: { view: RosterView }) {
  * Another source's whole current list, for a team MaxPreps lists nobody for (otherRosters `listed`): the
  * names as that source writes them, in its order, with the one fact it gives (a position) where it gives
  * one, her club line (data/<sport>/clubs.json memberships, served as listedAffiliations) and her own recruiting pages where one
- * names the player and the school. The note above it names and links the source; nothing here joins a
- * commitment or a stat.
+ * names the player and the school, and her commitment line where a public page says she has committed
+ * (data/commitments.json). The note above it names and links the source; nothing here joins a stat.
  */
 function ListedRoster({ view }: { view: RosterView }) {
   if (view.listedRows.length === 0) return null;
@@ -215,7 +215,8 @@ function ListedRoster({ view }: { view: RosterView }) {
           <span className="min-w-0 flex-1">
             <span className="block text-body font-medium text-ink">{row.name}</span>
             {row.position ? <span className="block text-cell text-ink-2">{row.position}</span> : null}
-            {row.clubs.length > 0 ? <Clubs row={{ ...row, commitment: null }} /> : null}
+            {row.commitment ? <Commitment row={row} /> : null}
+            {row.clubs.length > 0 ? <Clubs row={row} /> : null}
             {row.profiles.length > 0 ? <Profiles row={row} /> : null}
           </span>
         </li>

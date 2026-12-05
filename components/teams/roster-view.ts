@@ -307,7 +307,14 @@ export interface RosterView {
    * order, each with the position it gives in the site's words. Empty otherwise, and empty as soon as
    * MaxPreps lists anyone, so MaxPreps' rows always win.
    */
-  listedRows: Array<{ key: string; name: string; position: string | null; profiles: RosterProfileLink[]; clubs: RosterClubGroup[] }>;
+  listedRows: Array<{
+    key: string;
+    name: string;
+    position: string | null;
+    profiles: RosterProfileLink[];
+    clubs: RosterClubGroup[];
+    commitment: RosterCommitLine | null;
+  }>;
 }
 
 /** A conflict's value in the list's own words, lower-cased for the middle of a sentence. */
@@ -623,6 +630,8 @@ export function buildRosterView(slug: TeamSlug): RosterView | null {
             profiles: profileLinks(listedPlayerProfiles(slug, `${p.firstName} ${p.lastName}`)),
             // A listed player's ties (data/<sport>/clubs.json memberships, served as listedAffiliations), found by her listed name.
             clubs: playerClubGroups(slug, listedPlayerKey(`${p.firstName} ${p.lastName}`)),
+            // Her commitment (data/commitments.json), joined to her listed row by the same key (lib/players/commits.ts).
+            commitment: playerCommitLine(slug, listedPlayerKey(`${p.firstName} ${p.lastName}`)),
           }))
         : [],
   };
