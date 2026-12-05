@@ -2149,6 +2149,9 @@ on 2026-11-21:
   row's was): `lib/players/commits.ts` joins it to her listed row as `lib/players/clubs.ts` joins a tie, by
   `listedPlayerKey`, so it shows on her row of the school's list and on /commits (row id
   `<team>-listed-<name slug>`), its class year the sources' one; once MaxPreps lists the team it follows her MaxPreps row.
+  /recruiting now lists a school's listed rows too (commitment, clubs and profiles, as on the team page; row id
+  `listed-<key>`), and a team page's /recruiting link counts them, so Saint Francis, Marina and Newport Harbor's listed
+  players appear there.
 
 **Boys basketball**
 

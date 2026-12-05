@@ -591,6 +591,24 @@ export function buildRosterView(slug: TeamSlug): RosterView | null {
 
   const conflicts: RosterConflictLine[] = players.flatMap((p) => p.conflicts.map((c, i) => conflictLine(p, c, i)));
 
+  const listedRows: RosterView['listedRows'] =
+    team.otherRosters.status === 'listed' && varsity.length === 0
+      ? team.otherRosters.players.map((p, i) => {
+          const name = `${p.firstName} ${p.lastName}`;
+          return {
+            key: `${p.firstName}-${p.lastName}-${i}`,
+            name,
+            position: positionFromText(p.position),
+            profiles: profileLinks(listedPlayerProfiles(slug, name)),
+            // A listed player's ties (data/<sport>/clubs.json memberships, served as listedAffiliations), found by her listed name.
+            clubs: playerClubGroups(slug, listedPlayerKey(name)),
+            // Her commitment (data/commitments.json), joined to her listed row by the same key (lib/players/commits.ts).
+            commitment: playerCommitLine(slug, listedPlayerKey(name)),
+          };
+        })
+      : [];
+  const recruitingRows = [...rows, ...listedRows];
+
   return {
     teamName: team.name,
     status: team.status,
@@ -611,7 +629,7 @@ export function buildRosterView(slug: TeamSlug): RosterView | null {
     hasListedClub: rows.some((r) => r.clubs.some((g) => g.status === 'unknown')),
     hasCommitments: rows.some((r) => r.commitment !== null),
     commitsCheckedOn: dateWithYear(getCommitsFile().capturedAt),
-    recruitingHref: rows.some((r) => r.commitment !== null || r.clubs.length > 0 || r.profiles.length > 0)
+    recruitingHref: recruitingRows.some((r) => r.commitment !== null || r.clubs.length > 0 || r.profiles.length > 0)
       ? `/recruiting#${slug}`
       : null,
     coaches: team.coaches.map((c, i) => ({ key: `${c.name}-${i}`, name: c.name, role: c.role })),
@@ -621,18 +639,6 @@ export function buildRosterView(slug: TeamSlug): RosterView | null {
     asOf: team.fetchedAt ? shortDate(toLocalTimestamp(team.fetchedAt)) : null,
     elsewhereSources: elsewhereSources(players),
     otherRosters: team.otherRosters,
-    listedRows:
-      team.otherRosters.status === 'listed' && varsity.length === 0
-        ? team.otherRosters.players.map((p, i) => ({
-            key: `${p.firstName}-${p.lastName}-${i}`,
-            name: `${p.firstName} ${p.lastName}`,
-            position: positionFromText(p.position),
-            profiles: profileLinks(listedPlayerProfiles(slug, `${p.firstName} ${p.lastName}`)),
-            // A listed player's ties (data/<sport>/clubs.json memberships, served as listedAffiliations), found by her listed name.
-            clubs: playerClubGroups(slug, listedPlayerKey(`${p.firstName} ${p.lastName}`)),
-            // Her commitment (data/commitments.json), joined to her listed row by the same key (lib/players/commits.ts).
-            commitment: playerCommitLine(slug, listedPlayerKey(`${p.firstName} ${p.lastName}`)),
-          }))
-        : [],
+    listedRows,
   };
 }

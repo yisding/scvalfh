@@ -12,7 +12,9 @@
  *   - the same rows and the same words as the team pages: every row here is a row of
  *     components/teams/roster-view.ts buildRosterView (the varsity roster's own spelling and order),
  *     so its commitment line, club line and profile links are the ones the school's page shows, with
- *     nothing the data files keep but never render (a quote, a basis, a confidence). After them come
+ *     nothing the data files keep but never render (a quote, a basis, a confidence). For a school MaxPreps lists
+ *     nobody for, the rows are those of the school's own list the team page shows (otherRosters `listed`), with
+ *     their position as the one fact. After them come
  *     the JV players with a recruiting profile (data/player-accounts.json), each a row of the team page's
  *     JV roster (components/jv/jv-roster-view.ts), its facts led by "JV", and the JV players a public page ties
  *     to a club (data/<sport>/clubs.json memberships, served as jvAffiliations); a JV row has profile links and a club line, never a
@@ -40,7 +42,7 @@ import { leagueHeading } from '../../lib/leagues';
 import { getRosterEnrichment, getRosters } from '../../lib/players/rosters';
 import type { RegionId, TeamSlug } from '../../lib/types';
 import { buildTeamJvRosterView, type JvRosterRow } from '../jv/jv-roster-view';
-import { buildRosterView, type RosterRow } from '../teams/roster-view';
+import { buildRosterView, type RosterRow, type RosterView } from '../teams/roster-view';
 import { plural } from '../words/plural';
 
 /** A roster row with something to show here: its commitment, clubs and profiles, as the team page has them. */
@@ -141,7 +143,24 @@ function jvRecruitingRow(row: JvRosterRow): RecruitingRow {
   };
 }
 
-const hasAny = (row: RosterRow) => row.commitment !== null || row.clubs.length > 0 || row.profiles.length > 0;
+/**
+ * A row of a school's own varsity list (otherRosters `listed`, shown while MaxPreps lists nobody): its commitment,
+ * clubs and profiles as the team page has them, and the one fact the list gives, a position.
+ */
+function listedRecruitingRow(row: RosterView['listedRows'][number]): RecruitingRow {
+  return {
+    key: `listed-${row.key}`,
+    name: row.name,
+    jv: false,
+    facts: row.position ? [row.position] : [],
+    commitment: row.commitment,
+    clubs: row.clubs,
+    profiles: row.profiles,
+  };
+}
+
+const hasAny = (row: Pick<RosterRow, 'commitment' | 'clubs' | 'profiles'>) =>
+  row.commitment !== null || row.clubs.length > 0 || row.profiles.length > 0;
 
 function countRows(rows: readonly RecruitingRow[]): Omit<RecruitingCounts, 'schools' | 'players'> & { players: number } {
   return {
@@ -220,8 +239,10 @@ export function buildRecruitingView(): RecruitingView {
           .sort((a, b) => a.name.localeCompare(b.name));
         const schools: RecruitingSchool[] = [];
         for (const team of teams) {
+          const view = buildRosterView(team.slug);
           const rows = [
-            ...(buildRosterView(team.slug)?.rows ?? []).filter(hasAny).map(recruitingRow),
+            ...(view?.rows ?? []).filter(hasAny).map(recruitingRow),
+            ...(view?.listedRows ?? []).filter(hasAny).map(listedRecruitingRow),
             ...(buildTeamJvRosterView(team.slug)?.rows ?? []).filter((r) => r.profiles.length > 0 || r.clubs.length > 0).map(jvRecruitingRow),
           ];
           if (rows.length === 0) continue;

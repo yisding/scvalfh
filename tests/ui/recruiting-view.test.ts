@@ -28,6 +28,7 @@ import { buildRecruitingView, ledeWords, regionSummary, schoolMeta } from '../..
 import { buildRosterView } from '../../components/teams/roster-view';
 import { getClubsFile } from '../../lib/players/clubs';
 import { getCommitsFile } from '../../lib/players/commits';
+import { listedPlayerKey } from '../../lib/players/rosters';
 import { getTeamsGrouped } from '../../lib/data';
 import { getLeague } from '../../lib/leagues';
 import { TEAMS } from '../../lib/teams';
@@ -53,12 +54,22 @@ describe('buildRecruitingView', () => {
   it('lists each school’s roster rows that have a profile, a club or a commitment, in roster order', () => {
     for (const s of schools) {
       const roster = buildRosterView(s.slug)!;
-      // The varsity rows; the JV rows after them are tests/jv-profiles.test.ts'.
-      const varsityRows = s.rows.filter((r) => !r.jv);
+      // The varsity rows; the JV rows after them are tests/jv-profiles.test.ts'. A school MaxPreps lists nobody for
+      // shows the rows of its own list (otherRosters `listed`) instead, keyed `listed-<key>`, its position the one fact.
+      const varsityRows = s.rows.filter((r) => !r.jv && !r.key.startsWith('listed-'));
       expect(
         varsityRows.map((r) => r.key),
         s.slug,
       ).toEqual(roster.rows.filter(listed).map((r) => r.key));
+      const listedRows = s.rows.filter((r) => r.key.startsWith('listed-'));
+      expect(listedRows.map((r) => r.key), s.slug).toEqual(roster.listedRows.filter(listed).map((r) => `listed-${r.key}`));
+      for (const row of listedRows) {
+        const rosterRow = roster.listedRows.find((r) => `listed-${r.key}` === row.key)!;
+        expect(row.commitment, `${s.slug} / ${row.name}`).toEqual(rosterRow.commitment);
+        expect(row.clubs).toEqual(rosterRow.clubs);
+        expect(row.profiles).toEqual(rosterRow.profiles);
+        expect(row.facts).toEqual(rosterRow.position ? [rosterRow.position] : []);
+      }
       for (const row of varsityRows) {
         const rosterRow = roster.rows.find((r) => r.key === row.key)!;
         expect(row.commitment, `${s.slug} / ${row.name}`).toEqual(rosterRow.commitment);
@@ -71,7 +82,10 @@ describe('buildRecruitingView', () => {
   });
 
   it('lists exactly the schools with a listed player, each once, in its own region and league', () => {
-    const want = TEAMS.filter((t) => (buildRosterView(t.slug)?.rows ?? []).some(listed)).map((t) => t.slug);
+    const want = TEAMS.filter((t) => {
+      const v = buildRosterView(t.slug);
+      return [...(v?.rows ?? []), ...(v?.listedRows ?? [])].some(listed);
+    }).map((t) => t.slug);
     expect(schools.map((s) => s.slug).sort()).toEqual([...want].sort());
     for (const region of view.regions) {
       // Section by section, as /teams groups them (the Southern Section's independents before the San Diego Section).
@@ -94,7 +108,7 @@ describe('buildRecruitingView', () => {
     expect(view.counts.committed).toBe(getCommitsFile().commitments.length);
     const file = getClubsFile();
     expect(view.counts.withClub).toBe(
-      new Set([...file.affiliations, ...file.jvAffiliations].map((a) => `${a.teamSlug} ${a.athleteId}`)).size,
+      new Set([...file.affiliations, ...file.jvAffiliations, ...file.listedAffiliations.map((a) => ({ ...a, athleteId: listedPlayerKey(a.fullName) }))].map((a) => `${a.teamSlug} ${a.athleteId}`)).size,
     );
     expect(view.counts.jvWithClub).toBe(new Set(file.jvAffiliations.map((a) => `${a.teamSlug} ${a.athleteId}`)).size);
     expect(view.counts.withProfile).toBe(rows.filter((r) => r.profiles.length > 0).length);

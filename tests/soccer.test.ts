@@ -449,6 +449,13 @@ describe('the soccer recruiting pages (data/soccer/{clubs,rosters-enrichment}.js
       expect(m.commitView.commitAnchor(c)).toMatch(/^saint-francis-listed-[a-z0-9-]+$/);
       expect(m.commitView.playerCommitLine('saint-francis', c.athleteId)!.college.href).toBe(`/commits#${m.commitView.commitAnchor(c)}`);
     }
+    // /recruiting lists the school from its listed rows, as its team page shows them, and the page links it.
+    const school = m.recruitingView
+      .buildRecruitingView()
+      .regions.flatMap((r) => r.leagues.flatMap((l) => l.schools))
+      .find((s) => s.slug === 'saint-francis')!;
+    expect(school.rows.filter((r) => r.commitment !== null).map((r) => r.name).sort()).toEqual(listed.map((c) => c.fullName).sort());
+    expect(school.rows.every((r) => !r.jv && r.key.startsWith('listed-'))).toBe(true);
   });
 
   it('lists only players the files tie to a club, a commitment or a profile on /recruiting', () => {
