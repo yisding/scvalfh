@@ -42,7 +42,7 @@
         "Removed 2026-11-25: Zuri Brandt's (Mitty) commitment to Washington, and Washington's college record with it. MaxPreps' Mitty roster of 2026-11-24 no longer lists Zuri Brandt (#20, grade 12) or Scarlett Martinez (#4, grade 11): 26 players on 2026-11-21, 24 on 2026-11-24, no other change. Hudl's 2026 Mitty varsity roster, read 2026-11-25, still lists both. The site shows only players on the MaxPreps rosters, so the record had been left out as roster drift; the owner decided to drop it (git history keeps it).",
         "On 2026-11-25 a commitment round over all four builds (field hockey, volleyball, soccer, basketball), every row as it stood that day, varsity and JV, by the same rules; docs/DATA-SOURCES.md §1.15 says what it read and did not. It added ten. Caelyn Dyer (William & Mary) and Jasmine Vemuri (Whitman), Notre Dame San Jose, whose roster was posted after the 2026-11-21 round: PrepSoccer's player pages name the school (high). Alina Decker (Menlo-Atherton, listed by MaxPreps as 'Decker Alina') to Brandeis in track and field, from the M-A Chronicle (medium, for the swapped name). Seven on the owner's ruling of 2026-11-25 that a page that ties a commitment to the player through her club alone (the club's own announcement, or a list or profile naming the club and not the school) counts when the row is already tied to that club in clubs.json; the Monterey Surf and MVLA pages cited are the clubs' own announcements, shown on their own sites from their own accounts (all medium, the basis of each naming the tie): Rebecca Iffla, Audrey Pfeiffer, Kenzie Willerer and Kaitlyn Gray, the leads left out on 2026-11-21, and Bailey Portillo, Samantha Torres and Sherlyn Farfan, from Monterey Surf's own page, tied once Monterey Surf's N1 rosters were kept the same day. New sources: the M-A Chronicle for Juliana Pandolfo (dated Nov 9), TopDrawerSoccer's roundups of Nov 16 and 23 for Kailani Bock and Delaney Kumer. Leads left out: three Saint Francis and one Menlo-Atherton signee and others named in college releases whose schools' rosters do not list them (Saint Francis' roster is empty).",
         "On 2026-12-03 a round over every soccer row, varsity and JV, after 39 schools' rosters were posted since 2026-11-25 (Crystal Springs, Leigh, Burlingame, Menlo School, Piedmont Hills, Aragon and others): TopDrawerSoccer's California search (2027 225, 2028 128) and 177 of its roundups, SoccerWire's tracker (2027 674, 2028 251), PrepSoccer's California list (173) and 26 live player pages, 26 club pages, every linked SportsRecruits and NCSA profile, and seven local papers. It added nine, all on rosters new since 2026-11-25. High: Ma'Lia Patolo (Crystal Springs) to UC Santa Barbara, Sophia Rodrigues (Mitty) to Oregon, Ella Vuong (Burlingame) to Columbia, Addi Bruni (Menlo School; 'Addison' on the pages) to UC Santa Barbara, and Kaia Gurdak (Pacific Collegiate, now on the varsity list) to Carleton from her own SportsRecruits page. Medium, under the club rule of 2026-11-25: Emi Lo (Aragon) to Brown, Amelia Warman (Menlo School) to Cornell, both through Bay Area Surf; Naina Rele (Mitty) to Penn State, from Los Gatos United's own post; Eva Sedillos (Carmel) to Minot State, from Monterey Surf's post and its repost of Minot State's own account. 31 commitments in all (28 soccer). Not kept: Sophia Norton (Piedmont Hills) to Cincinnati, a 2025 commitment her TopDrawerSoccer profile no longer shows, the college's signing release not naming her; namesakes at other schools.",
-        "2026-12-05, Saint Francis (Mountain View): the 21 players its team Instagram listed for 2026-27 (MaxPreps lists nobody), each searched on PrepSoccer, SoccerWire, TopDrawerSoccer, NCSA, SportsRecruits, Hudl, MVLA's, Bay Area Surf's and De Anza Force's commitment pages and the web. Six commitments, all soccer, all high: Mehr Khera (Pittsburgh), Anneliese Braun, Tori Williams and Kiyomi Yoshimura (Texas), Sophia Malloy (Colorado), Lynn Byun (Arizona State). Left out: Sophie McCarthy to Loyola Marymount, which only her unclaimed PrepSoccer page states (a scouting site's page, uncorroborated by SoccerWire's lists, MVLA or LMU)."
+        "2026-12-05, Saint Francis (Mountain View): the 21 players its team Instagram listed for 2026-27 (MaxPreps lists nobody), each searched on PrepSoccer, SoccerWire, TopDrawerSoccer, NCSA, SportsRecruits, Hudl, MVLA's, Bay Area Surf's and De Anza Force's commitment pages and the web. Seven commitments, all soccer: six high, Mehr Khera (Pittsburgh), Anneliese Braun, Tori Williams and Kiyomi Yoshimura (Texas), Sophia Malloy (Colorado), Lynn Byun (Arizona State); and one medium, Sophie McCarthy (Loyola Marymount). McCarthy's was left out of the first pass, when only her unclaimed PrepSoccer page stated it; the owner then pointed to MVLA's Facebook post, and the same post on MVLA's own commitments page (its #mvlacommits feed, page 2, dated 2025-11-04) ties it to her through her club team, so it was added that day (LMU's soccer program added to its college record)."
       ]
     },
     "basketball": {
@@ -1001,15 +1001,25 @@
           "division": "ncaa-d1",
           "conference": "West Coast Conference",
           "url": "https://lmulions.com/sports/beach-volleyball"
+        },
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "West Coast Conference",
+          "url": "https://lmulions.com/sports/womens-soccer"
         }
       ],
       "sources": [
         {
           "url": "https://lmulions.com/sports/beach-volleyball",
           "what": "Loyola Marymount University Athletics' beach volleyball page (HTTP 200, read 2026-11-22). Embedded Sidearm metadata reads school_division DI and school_conference West Coast; both are the school's values, and the beach team's own conference was not read from a schedule."
+        },
+        {
+          "url": "https://lmulions.com/sports/womens-soccer/schedule/2026",
+          "what": "Loyola Marymount University Athletics' women's soccer 2026 schedule (HTTP 200, read 2026-12-05): its games are marked 'WCC Play' and it played the WCC Championship (November 14, 2026); the women's soccer page's Sidearm metadata reads school_division DI."
         }
       ],
-      "checkedOn": "2026-11-22"
+      "checkedOn": "2026-12-05"
     },
     {
       "slug": "macalester",
@@ -4736,6 +4746,34 @@
         }
       ],
       "basis": "Her own SportsRecruits field hockey profile (linked in data/rosters-enrichment.json; class of 2028, San Diego, CA; its TEAMS block, drawn by script, names 'Canyon Hills (formerly Serra) High') now shows 'Committed to Harvard University': it did not on 2026-10-06, 2026-10-12 or 2026-10-22, and the 2026-11-03 probe found it (the page's dateModified is 2026-11-03). That is the player's own recruiting profile showing the commitment, with a class year that agrees with the roster's junior grade and a San Diego hometown, so high (it was medium until 2026-11-03). FH College Path's class of 2028 list, the first source, puts 'Rylie Storm CA Fwd-Mid Rush FH' under Harvard University (2 commits); it names no school, only 'CA' and the San Diego club RUSH (rushfieldhockey.org/contact-us/ gives RUSH Field Hockey, Inc., 681 Sparta Drive, Encinitas, CA 92024). MAX Field Hockey also lists her (Canyon Hills, Rush, Harvard) but is not cited. Undated. Since 2026-11-22: MAX Field Hockey's California commitments table has her row with her high school, the first page read that names the school with the college (MAX takes the commitments its users report). Since 2026-11-25: MAX Field Hockey's own page for her, already linked on her row as her profile, shows 'Committed to' this college with her high school (Canyon Hills) and class of 2028 (read twice in a browser; MAX takes the commitments its users report)."
+    },
+    {
+      "playerId": "pd1369db2d8",
+      "name": "Sophie McCarthy",
+      "college": "loyola-marymount",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2025-11-04",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.mvlasc.org/commitments",
+          "kind": "club-site",
+          "quote": "Congratulations to Sophie McCarthy (09G ECNL) on her commitment to play soccer at Loyola Marymount.",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "November 04, 2025"
+        },
+        {
+          "url": "https://prepsoccer.com/player/sophie-mccarthy/",
+          "kind": "other",
+          "quote": "Sophie McCarthy | Midfielder | 2027 CLASS | MVLA ECNL CLUB … Recruiting | School | Offer? | Loyola Marymount | Committed",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Medium: no page names her school. MVLA's own commitments page (the club's #mvlacommits feed, shown on its site; the post is dated November 04, 2025) congratulates 'Sophie McCarthy (09G ECNL) on her commitment to play soccer at Loyola Marymount'; the owner sent the same post on MVLA's Facebook (facebook.com/mvlasoccerclub/photos/…/1718212409435020/, its address reads 'congratulations-to-sophie-mccarthy-09g-ecnl-on-her-commitment-to-play-soccer-at-') on 2026-12-05, which Facebook shows only after a login, so the feed's copy is the source. The match rests on the name and the club team, per the owner's ruling of 2026-11-25: clubs.json ties her Saint Francis listed row to MVLA ECNL G2008/09 by the league's own roster, the '09G ECNL' team of the post. Her PrepSoccer page, unclaimed, agrees (Loyola Marymount, committed; class of 2027, the school's senior) but names no school. Left out of the round's first pass that day, when only the PrepSoccer page was found; added the same day on the owner's pointer. Every quote read 2026-12-05."
     },
     {
       "playerId": "pd3209d04a6",

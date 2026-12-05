@@ -438,13 +438,14 @@ describe('the soccer recruiting pages (data/soccer/{clubs,rosters-enrichment}.js
       ['Lynn Byun', 'arizona-state'],
       ['Mehr Khera', 'pittsburgh'],
       ['Sophia Malloy', 'colorado'],
+      ['Sophie McCarthy', 'loyola-marymount'],
       ['Tori Williams', 'texas'],
     ]);
     for (const c of listed) {
       // Keyed as her listed row is, and joined to it: no grade, so the class year is the sources' one.
       expect(c.athleteId).toBe(m.rosters.listedPlayerKey(c.fullName));
       expect(m.commits.getCommittedPlayer(c).grade).toBeNull();
-      expect(m.commits.commitClassOf(c)).toBe(c.fullName === 'Mehr Khera' ? 2027 : 2028);
+      expect(m.commits.commitClassOf(c)).toBe(['Mehr Khera', 'Sophie McCarthy'].includes(c.fullName) ? 2027 : 2028);
       // Her row's line links her own /commits row.
       expect(m.commitView.playerCommitLine('saint-francis', c.athleteId)!.college.href).toBe(`/commits#${m.commitView.commitAnchor(c)}`);
     }
@@ -455,6 +456,7 @@ describe('the soccer recruiting pages (data/soccer/{clubs,rosters-enrichment}.js
       'saint-francis-listed-lynn-byun',
       'saint-francis-listed-mehr-khera',
       'saint-francis-listed-sophia-malloy',
+      'saint-francis-listed-sophie-mccarthy',
       'saint-francis-listed-tori-williams',
     ]);
     // /recruiting lists the school from its listed rows, as its team page shows them, and the page links it.

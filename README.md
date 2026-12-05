@@ -2138,14 +2138,16 @@ on 2026-11-21:
 - **Saint Francis, 2026-12-05.** Its 21 players, listed from the team's Instagram (MaxPreps lists nobody), were
   searched by the same rules: 18 recruiting pages for 14 players (11 claimed PrepSoccer pages, 6 NCSA, 1 Hudl), 20
   club ties from the kept league rosters, each re-read live (MVLA 16, Bay Area Surf 2, De Anza Force 1, Almaden FC 1;
-  10 high, where a page names school and club), and six soccer commitments, all high: Mehr Khera to Pittsburgh,
+  10 high, where a page names school and club), and seven soccer commitments: six high, Mehr Khera to Pittsburgh,
   Anneliese Braun, Tori Williams and Kiyomi Yoshimura to Texas, Sophia Malloy to Colorado and Lynn Byun to Arizona
-  State (four colleges added). Sophie McCarthy's MVLA rosters give the class of 2028 against the school's senior (2027,
+  State (four colleges added), and one medium, Sophie McCarthy to Loyola Marymount (LMU's soccer program added). Hers
+  is MVLA's own announcement (its commitments page's #mvlacommits feed, 2025-11-04, the post the owner pointed to on
+  MVLA's Facebook, which needs a login), "Sophie McCarthy (09G ECNL)", tied to her through her MVLA ECNL G2008/09 club
+  tie under the owner's 2026-11-25 ruling; her unclaimed PrepSoccer page agrees but no page names her school. Sophie McCarthy's MVLA rosters give the class of 2028 against the school's senior (2027,
   which her NCSA page and last season's MaxPreps roster agree with): her tie is marked `classYearDiffers`. Emmy Salita
   is the rosters' Emerson Salita (her claimed PrepSoccer page, at that name's address, says Emmy; "Emmy" is now a short
   form of Emerson in `lib/players/nicknames.ts`). Not linked: Cho Morales (the rosters' Chandra Morales is on two
-  clubs and nothing ties the names), and Sophie McCarthy's Loyola Marymount commitment, which only her unclaimed
-  PrepSoccer page states. **Since 2026-12-05 a listed player's commitment is served** (until then only a MaxPreps
+  clubs and nothing ties the names). **Since 2026-12-05 a listed player's commitment is served** (until then only a MaxPreps
   row's was): `lib/players/commits.ts` joins it to her listed row as `lib/players/clubs.ts` joins a tie, by
   `listedPlayerKey`, so it shows on her row of the school's list and on /commits (row id
   `<team>-listed-<name slug>`), its class year the sources' one; once MaxPreps lists the team it follows her MaxPreps row.
