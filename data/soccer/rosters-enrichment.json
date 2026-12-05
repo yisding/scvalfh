@@ -918,13 +918,143 @@
       }
     },
     {
-      "coaches": [],
+      "coaches": [
+        {
+          "name": "Carlos Barboza",
+          "role": "Head Coach",
+          "source": "https://www.instagram.com/sfhs_girlssoccer/"
+        },
+        {
+          "name": "Evan Conway",
+          "role": "Assistant Coach",
+          "source": "https://www.instagram.com/sfhs_girlssoccer/"
+        },
+        {
+          "name": "Gina Eagleson",
+          "role": "Assistant Coach",
+          "source": "https://www.instagram.com/sfhs_girlssoccer/"
+        }
+      ],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (WCAL and WBAL teams added 2026-11-14)."
+        "No roster is enriched by hand for the soccer build yet (WCAL and WBAL teams added 2026-11-14).",
+        "2026-12-05: the team’s own Instagram (sfhs_girlssoccer, linked from the school’s athletics site; data/soccer/instagram.json) posted its varsity roster graphic, “SFHS Girls Varsity Soccer 2026 Team Roster”, captioned “Introducing your 2026-2027 Girls Varsity Soccer Roster!” (two days old in the owner’s screenshot of the post, sent 2026-12-05). Its 21 players are otherRosters `listed`, with the post’s positions, and its coaches are the coaches here (team managers and the athletic director are left out). A listed player has no field for a number or a grade, so the post’s are kept here: seniors Mehr Khera (2), Kendall Koury (3), Sophie McCarthy (6), Emmy Salita (7), Sophie Dettling (25); juniors Anneliese Braun (1), Tori Williams (5), Lynn Byun (8), Maya Meltz (9), Kiyomi Yoshimura (10), Sophia Malloy (12), Kaylie Giusti (14), Amanda Au (20); sophomores Makena Mercer (4), Caroline Mortimore (11), Sloane Guido (17), Payton Hahn (23); freshmen Kenzie Washington (13), Sophie Stewart (15), Kyla Cumby (16), Cho Morales (18)."
       ],
       "players": [],
       "slug": "saint-francis",
       "sources": [],
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-05",
+        "source": "https://www.instagram.com/sfhs_girlssoccer/",
+        "summary": "The team’s own Instagram (sfhs_girlssoccer, linked from the school’s athletics site) posted these 21 players as its 2026-27 Girls Varsity Soccer roster on 2026-12-03, by number, grade and position; MaxPreps lists nobody, and the athletics site’s roster page still shows 2025-26. Positions are the post’s own (GK, DEF, MID, FWD).",
+        "players": [
+          {
+            "firstName": "Anneliese",
+            "lastName": "Braun",
+            "position": "GK"
+          },
+          {
+            "firstName": "Mehr",
+            "lastName": "Khera",
+            "position": "DEF"
+          },
+          {
+            "firstName": "Kendall",
+            "lastName": "Koury",
+            "position": "DEF"
+          },
+          {
+            "firstName": "Makena",
+            "lastName": "Mercer",
+            "position": "DEF"
+          },
+          {
+            "firstName": "Tori",
+            "lastName": "Williams",
+            "position": "DEF"
+          },
+          {
+            "firstName": "Sophie",
+            "lastName": "McCarthy",
+            "position": "MID"
+          },
+          {
+            "firstName": "Emmy",
+            "lastName": "Salita",
+            "position": "FWD"
+          },
+          {
+            "firstName": "Lynn",
+            "lastName": "Byun",
+            "position": "MID"
+          },
+          {
+            "firstName": "Maya",
+            "lastName": "Meltz",
+            "position": "FWD"
+          },
+          {
+            "firstName": "Kiyomi",
+            "lastName": "Yoshimura",
+            "position": "MID"
+          },
+          {
+            "firstName": "Caroline",
+            "lastName": "Mortimore",
+            "position": "FWD"
+          },
+          {
+            "firstName": "Sophia",
+            "lastName": "Malloy",
+            "position": "GK"
+          },
+          {
+            "firstName": "Kenzie",
+            "lastName": "Washington",
+            "position": "MID"
+          },
+          {
+            "firstName": "Kaylie",
+            "lastName": "Giusti",
+            "position": "MID"
+          },
+          {
+            "firstName": "Sophie",
+            "lastName": "Stewart",
+            "position": "DEF"
+          },
+          {
+            "firstName": "Kyla",
+            "lastName": "Cumby",
+            "position": "FWD"
+          },
+          {
+            "firstName": "Sloane",
+            "lastName": "Guido",
+            "position": "FWD"
+          },
+          {
+            "firstName": "Cho",
+            "lastName": "Morales",
+            "position": "FWD"
+          },
+          {
+            "firstName": "Amanda",
+            "lastName": "Au",
+            "position": "MID"
+          },
+          {
+            "firstName": "Payton",
+            "lastName": "Hahn",
+            "position": "DEF"
+          },
+          {
+            "firstName": "Sophie",
+            "lastName": "Dettling",
+            "position": "GK"
+          }
+        ]
+      },
       "schoolRoster": {
         "status": "found",
         "checkedOn": "2026-11-28",

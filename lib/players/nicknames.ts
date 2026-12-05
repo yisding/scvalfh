@@ -21,7 +21,7 @@ export const NICKNAMES: Record<string, readonly string[]> = {
   cece: ['cecilia', 'cecelia'], charlie: ['charlotte'], callie: ['caroline', 'calista'], caro: ['caroline', 'carolina'],
   ella: ['eleanor', 'elena', 'gabriella', 'isabella', 'ellen'], ellie: ['eleanor', 'elizabeth', 'ellen', 'elena', 'eliana'],
   liz: ['elizabeth'], lizzie: ['elizabeth'], lizzy: ['elizabeth'], beth: ['elizabeth', 'bethany'], libby: ['elizabeth'], eliza: ['elizabeth'], betsy: ['elizabeth'],
-  em: ['emma', 'emily', 'emerson', 'emilia'], emmy: ['emma', 'emily', 'emilia'],
+  em: ['emma', 'emily', 'emerson', 'emilia'], emmy: ['emma', 'emily', 'emerson', 'emilia'],
   gabby: ['gabrielle', 'gabriella'], gabbi: ['gabrielle', 'gabriella'], gabbie: ['gabrielle', 'gabriella'], gabi: ['gabrielle', 'gabriella'], gaby: ['gabrielle', 'gabriella'],
   jen: ['jennifer'], jenny: ['jennifer'], jess: ['jessica'], jessie: ['jessica'], josie: ['josephine'],
   kenzie: ['mackenzie', 'mckenzie'],

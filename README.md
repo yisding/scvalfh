@@ -521,7 +521,9 @@ per team (`otherRosters`: `none`, `partial` with what the source lists and a lin
 Academy's first-name-and-initial list, or `listed`: a source's whole current varsity list, transcribed as
 written, which the team page shows under its own note and link in place of the empty MaxPreps list, as for
 Marina's athletics site and Newport Harbor's team site since 2026-11-26, and since 2026-11-28 Serra's boys basketball
-and Sacred Heart Cathedral's, Hillsdale's and Scotts Valley's girls soccer; Overfelt basketball's four names are
+and Sacred Heart Cathedral's, Hillsdale's and Scotts Valley's girls soccer, and since 2026-12-05 Saint Francis' girls
+soccer, from the roster graphic its team Instagram posted (21 players with positions; the post's numbers and grades are
+kept in the team's notes, as a listed player has no field for them, and its coaches are the team's); Overfelt basketball's four names are
 `partial`); a team without it says "we have not checked other public sources" rather than claim there are none.
 Separately, every team of the four recruiting builds records where its school publishes its own varsity roster
 (`schoolRoster`, owner decision 2026-11-28, swept that day): the page's URL, the season it shows (an older season

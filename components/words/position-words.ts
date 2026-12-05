@@ -78,9 +78,9 @@ const SPELLINGS: Readonly<Record<string, string>> = BASKETBALL
       s: 'S', setter: 'S', l: 'L', lib: 'L', libero: 'L', ds: 'DS', 'defensive specialist': 'DS',
     }
   : {
-      f: 'F', forward: 'F', attack: 'F',
+      f: 'F', fwd: 'F', forward: 'F', attack: 'F',
       m: 'M', mid: 'M', midfield: 'M', midfielder: 'M', midfiled: 'M', 'mid center': 'M', 'center left': 'M',
-      d: 'D', defense: 'D', defender: 'D',
+      d: 'D', def: 'D', defense: 'D', defender: 'D',
       g: 'G', gk: 'G', goalie: 'G', goalkeeper: 'G',
     };
 
