@@ -4407,7 +4407,15 @@ bullets marked "corrected" below.
     its three weekends, each answering at `api/public/events/<id>`), with registration on OttoEvent, so "will
     probably be listed nearer its date" may not hold: an event can exist and be missing from the list. The Girls 18s
     Sierra National Qualifier (2584, Feb 26–28, 2027, SAFE Credit Union Convention Center, Sacramento) exists the
-    same way; it is not in the calendar file, because the plan's list of events does not name it.
+    same way. It was first left out of the calendar file, not being on the plan's list of events, and was added on
+    the owner's decision the same day (MULTI-SPORT, "Decided", events). Its registration is on OttoEvent until
+    Dec 14, so TM2Sign held one team for it that day. Last season's (2149, the 2026 No Dinx/NCVA Sierra National
+    Qualifier, Feb 28 – Mar 2, 2026, results public), read whole for its teams the same day: 117 teams, 112 18s
+    and 5 17s; 62 Northern California codes and 55 of other regions; 43 codes also in the 2026 Power League, all
+    under the same name; 30 teams of 20 clubs with a record in the local areas, found through those codes. Its
+    rows are thinner than the league's: 61 of the 62 Northern California rows have an empty `club_name`, and 116
+    of 117 a null `region` and `state`, so a team's club comes from its code's Power League row, and a team that
+    played no league has none.
   - The Premier League's days differ between ncva.com and TM2Sign from late March: the NCVA's page has the third
     league day on Apr 10, 17 or 18 for three of the four age groups and Region Championships on May 15–16 in
     Sacramento; the listing (`event_dates`) has Mar 21, 27 and 28 and May 22–23 instead. The file marks it
@@ -4583,7 +4591,7 @@ bullets marked "corrected" below.
   than Pacific fail the read. The captures in `tests/fixtures/tm2sign/` had the officials' slots removed before they
   were committed and hold no roster.
 - **Not looked at.** One look by a person at the NCVA's public results view for event 2136 (above); the Far
-  Western weeks' and the Sierra qualifier's contents (only their place in the events list was read); what a
+  Western weeks' contents and the Sierra qualifier's matches (only its teams were read, above); what a
   forfeit or a withdrawn team looks like in a match.
 - **What it would take.** Built on 2026-12-06: the source module (above). Not built: a `pnpm fetch-ncva` read into season-named `data/volleyball/ncva-<event>-<season>.json`
   files (MULTI-SPORT, "Season names") and pages built like
