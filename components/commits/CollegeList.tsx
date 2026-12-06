@@ -1,5 +1,8 @@
+import { Fragment } from 'react';
+
 import { listWords } from '../../lib/format';
 import ExternalLink from '../ui/ExternalLink';
+import { spaced } from '../ui/spaced';
 import type { CollegeRow } from './commit-view';
 
 /**
@@ -24,30 +27,37 @@ export function CollegeList({ colleges }: CollegeListProps) {
       {colleges.map((college) => (
         <li key={college.slug} id={college.anchor} className="sx-target min-w-0 border-b border-hairline py-1.5">
           <span className="block text-body font-semibold text-ink">{college.name}</span>
+          {' '}
           <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
-            {college.fullName ? <span>{college.fullName}</span> : null}
-            <span>{college.place}</span>
+            {spaced([college.fullName ? <span key="full">{college.fullName}</span> : null, <span key="place">{college.place}</span>])}
           </span>
           {college.programs.map((program) => (
-            <span key={program.sport} className="flex flex-wrap gap-x-3 text-cell text-ink-2">
-              {program.facts.map((fact) => (
-                <span key={fact}>{fact}</span>
-              ))}
-            </span>
+            <Fragment key={program.sport}>
+              {' '}
+              <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
+                {spaced(program.facts.map((fact) => <span key={fact}>{fact}</span>))}
+              </span>
+            </Fragment>
           ))}
+          {' '}
           <span className="block text-cell text-ink-2">
             {college.countLine}: {listWords(college.schools)}
           </span>
           {college.programs.some((program) => program.link) ? (
-            <span className="flex flex-wrap gap-x-4">
-              {college.programs.map((program) =>
-                program.link ? (
-                  <ExternalLink key={program.sport} href={program.link.url} className="sx-action whitespace-normal">
-                    {program.link.label}
-                  </ExternalLink>
-                ) : null,
-              )}
-            </span>
+            <>
+              {' '}
+              <span className="flex flex-wrap gap-x-4">
+                {spaced(
+                  college.programs.map((program) =>
+                    program.link ? (
+                      <ExternalLink key={program.sport} href={program.link.url} className="sx-action whitespace-normal">
+                        {program.link.label}
+                      </ExternalLink>
+                    ) : null,
+                  ),
+                )}
+              </span>
+            </>
           ) : null}
         </li>
       ))}

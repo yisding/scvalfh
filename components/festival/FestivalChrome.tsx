@@ -60,7 +60,7 @@ export function FestivalChrome({ title, meta, current, exact = true, children, e
           <ExternalLink href={chrome.resultsUrl} arrow={false}>
             TourneyMachine
           </ExternalLink>
-        </p>
+        </p>{' '}
         <FestivalFreshness complete={chrome.complete} stamp={chrome.resultsStamp} url={freshnessUrl(m.base)} />
       </div>
       {children}

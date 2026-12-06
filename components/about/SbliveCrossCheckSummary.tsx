@@ -58,6 +58,7 @@ export function SbliveCrossCheckSummary({ cross }: SbliveCrossCheckSummaryProps)
               <tr key={row.contestId}>
                 <td className="py-2 text-left whitespace-normal">
                   {row.label}
+                  {' '}
                   <span className="block text-cell text-ink-2">
                     <time dateTime={row.dateKey}>{shortDate(row.dateKey)}</time>. {row.note}
                   </span>
@@ -84,16 +85,17 @@ export function SbliveCrossCheckSummary({ cross }: SbliveCrossCheckSummaryProps)
             {sbliveOnlyScored.map((row) => (
               <li key={row.contestId} className="py-2 text-cell text-ink-2">
                 <span className="flex flex-wrap items-baseline gap-x-3 text-body text-ink">
-                  <span>{row.label}</span>
+                  <span>{row.label}</span>{' '}
                   <time dateTime={row.dateKey} className="sx-num text-ink-2">
                     {shortDate(row.dateKey)}
-                  </time>
+                  </time>{' '}
                   {row.sbliveUrl ? (
                     <ExternalLink href={row.sbliveUrl} arrow={false} className="sx-link ml-auto text-cell">
                       si.com
                     </ExternalLink>
                   ) : null}
                 </span>
+                {' '}
                 {row.note ? <span className="block">{row.note}</span> : null}
               </li>
             ))}

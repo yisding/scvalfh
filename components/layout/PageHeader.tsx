@@ -1,4 +1,5 @@
 import Dateline from './Dateline';
+import { spaced } from '../ui/spaced';
 
 /**
  * The page title block (DESIGN §33), for pages whose title is their identity: a team's name, "SCVAL
@@ -89,7 +90,9 @@ export function PageHeader({
       {meta || stamp ? (
         // A <div>, not a <p>: un-migrated pages still pass a paragraph of their own as `meta`.
         <div className="sx-pagehead-meta">
-          {meta}
+          {/* Spaced: the line is a flex row, which draws no space between its items (components/ui/spaced.ts). */}
+          {spaced(meta)}
+          {meta && stamp ? ' ' : null}
           {stamp ? <Dateline /> : null}
         </div>
       ) : null}

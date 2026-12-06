@@ -257,7 +257,7 @@ describe('buildTournamentView — results re-seed the semifinals; the final is a
     expect(textOf(html), COMPONENT).toContain(`3 ${short(TM)} at 2 ${short(RW)}. ${short(TM)} won and advances to the final.`);
     // The winner's line: its team's slug, the mark, the name and its seed.
     expect(html, COMPONENT).toMatch(
-      new RegExp(`<div class="sx-tie-line" aria-hidden="true" data-team-slug="${TM}" data-won="">.*?<span class="sx-game-name">${short(TM)}</span><span class="sx-seed sx-num">#(?:<!-- -->)?3</span>`),
+      new RegExp(`<div class="sx-tie-line" aria-hidden="true" data-team-slug="${TM}" data-won="">.*?<span class="sx-game-name">${short(TM)}</span> <span class="sx-seed sx-num">#(?:<!-- -->)?3</span>`),
     );
     // The cells keep the anchors their games link to (bracket-link.ts).
     for (const id of ['play-in', 'qf-1', 'qf-2', 'sf-1', 'sf-2', 'final']) expect(html, `${COMPONENT}: #${id}`).toContain(`id="${id}"`);
@@ -353,7 +353,7 @@ describe('/playoffs/mcal (rendered on the corpus snapshot)', () => {
     for (const [, slug, href, inner] of rows) {
       expect(href, 'components/playoffs/LeagueTournament.tsx row link').toBe(slug);
       expect(inner, 'components/playoffs/LeagueTournament.tsx pin note').toContain(
-        '<span class="sr-only"><span class="sx-pin-note" hidden="">Your team. </span>',
+        '<span class="sr-only"><span class="sx-pin-note" hidden=""> Your team. </span>',
       );
       // The row sentence counts points in words: "1 point", never "1 points".
       expect(inner, 'components/playoffs/LeagueTournament.tsx row sentence').not.toMatch(/\b1 points\b/);

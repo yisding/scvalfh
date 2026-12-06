@@ -40,7 +40,7 @@ export function PlaceMark({ place, shared, ranked = true, form = 'table', classN
   ) : shared ? (
     <>
       <span aria-hidden="true">{form === 'table' ? <>T{place}</> : <>T-{ordinal(place)}</>}</span>
-      <span className="sr-only">tied for {ordinal(place)}</span>
+      <span className="sr-only"> tied for {ordinal(place)}</span>
     </>
   ) : form === 'table' ? (
     place

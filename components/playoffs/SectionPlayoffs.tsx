@@ -55,16 +55,16 @@ export default function SectionPlayoffs({
             <ExternalLink href={ps.bracketSheetUrl} className="sx-action">
               Official CIF-SDS brackets (Google Sheet)
             </ExternalLink>
-          ) : null}
+          ) : null}{' '}
           <ExternalLink href={ps.bracketsPageUrl} className="sx-action">
             CIF-SDS field hockey page (brackets are posted here)
-          </ExternalLink>
+          </ExternalLink>{' '}
           <ExternalLink href={ps.calendarUrl} className="sx-action">
             SDFHOA playoff calendar
-          </ExternalLink>
+          </ExternalLink>{' '}
           <ExternalLink href={ps.sourceUrl} className="sx-action">
             {ps.sourceLabel}
-          </ExternalLink>
+          </ExternalLink>{' '}
           <ExternalLink href={ps.powerRankingsUrl} className="sx-action">
             CIF-SDS power rankings
           </ExternalLink>

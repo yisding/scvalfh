@@ -39,10 +39,11 @@ export function FollowButton({ slug, name, event, className }: FollowButtonProps
   const on = ready && follows.includes(slug);
   return (
     <span className={['sx-js-only inline-flex flex-wrap items-center gap-x-3', className].filter(Boolean).join(' ')}>
+      {' '}
       {on ? (
         <span className="sx-pinstate">
           <span className="sx-pin-note" aria-hidden="true" />
-          Following
+          Following{' '}
           <button type="button" onClick={() => save(false)} className="sx-link min-h-11">
             Unfollow
             <span className="sr-only"> &mdash; {name}</span>
@@ -58,7 +59,7 @@ export function FollowButton({ slug, name, event, className }: FollowButtonProps
           Follow
           <span className="sr-only"> &mdash; {name}, saved in this browser only</span>
         </button>
-      )}
+      )}{' '}
       {failed ? (
         <span role="status" className="text-meta text-ink-2">
           This browser did not save that. Try again, or check that it allows this site to store data.
@@ -67,6 +68,8 @@ export function FollowButton({ slug, name, event, className }: FollowButtonProps
       {ready && full && !on ? (
         <span className="text-meta text-ink-2">You follow {FEST_FOLLOW_MAX} teams, the most this browser keeps.</span>
       ) : null}
+      {/* Spaces at both ends, for the page's plain text (a search snippet): the button's sr-only words would
+          otherwise run into whatever the host prints next. The box is inline-flex, which draws neither. */}{' '}
     </span>
   );
 }

@@ -29,7 +29,7 @@ describe('JerseyNumber', () => {
 
   it('says there is no number, and still separates the dash from the name', () => {
     const out = html(createElement(JerseyNumber, { number: null }));
-    expect(out).toContain('<span class="sr-only">No number listed</span>');
+    expect(out).toContain('<span class="sr-only"> No number listed</span>');
     expect(out.endsWith(html(createElement(CopySpace)))).toBe(true);
   });
 });

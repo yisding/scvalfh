@@ -14,11 +14,15 @@ export function DateItem({ row, today }: { row: KeyDateRow; today?: string }) {
     <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-x-3 border-t border-divider py-2 first:border-t-0">
       <dt className={`sx-num text-body ${past ? 'text-ink-3' : 'text-ink-2'}`}>
         <time dateTime={row.dateKey}>{row.dateLabel}</time>
+        {' '}
         {row.time ? <span className="block whitespace-nowrap text-cell">{row.time}</span> : null}
       </dt>
       <dd className="m-0 min-w-0">
         <span className={[`text-body ${ink}`, row.isRound ? 'font-semibold' : null].filter(Boolean).join(' ')}>{row.label}</span>
-        {row.leagueShort ? <span className={`ml-2 text-cell ${past ? 'text-ink-3' : 'text-ink-2'}`}>{row.leagueShort}</span> : null}
+        {/* A space and ml-1 rather than ml-2 alone: the same gap, and a space in the page's plain text. */}
+        {row.leagueShort ? ' ' : null}
+        {row.leagueShort ? <span className={`ml-1 text-cell ${past ? 'text-ink-3' : 'text-ink-2'}`}>{row.leagueShort}</span> : null}
+        {row.detail ? ' ' : null}
         {row.detail ? <span className={`block text-cell ${past ? 'text-ink-3' : 'text-ink-2'}`}>{row.detail}</span> : null}
       </dd>
     </div>

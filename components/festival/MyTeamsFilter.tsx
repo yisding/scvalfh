@@ -45,7 +45,7 @@ export function MyTeamsFilter({ event }: { event: FollowEventId }) {
       <div className="sx-seg" role="group" aria-label="Games to show">
         <button type="button" className="sx-opt min-h-11" aria-pressed={!active} onClick={() => setMine(false)}>
           All games
-        </button>
+        </button>{' '}
         <button type="button" className="sx-opt min-h-11" aria-pressed={active} disabled={none} onClick={() => setMine(true)}>
           Only my teams
         </button>

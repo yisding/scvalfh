@@ -258,7 +258,7 @@ describe('a pool table with a full tie', () => {
     };
     const html = render(createElement(FestivalPoolTable, { pool }));
     const cells = [...html.matchAll(/<td class="sx-num sx-col-rank">(.*?)<\/td>/g)].map((m) => m[1]);
-    const tied = '<span aria-hidden="true">=1</span><span class="sr-only">tied 1</span>';
+    const tied = '<span aria-hidden="true">=1</span><span class="sr-only"> tied 1</span>';
     expect(cells.slice(0, 3)).toEqual([tied, tied, '3']);
   });
 });

@@ -555,9 +555,9 @@ describe('buildLeadersView — players, over synthetic stats', () => {
       createElement(LeaderBoardTable, { board: nc(v).players.find((b) => b.id === 'most-points')! }),
     );
     const dot = '<span aria-hidden="true"> · </span><span class="sr-only">, </span>';
-    expect(html).toContain(`Ana Ames</a><small>Mitty</small><small><span>Senior</span><span>${dot}Forward / Midfield</span></small>`);
-    expect(html).toContain('Bea Bell</a><small>Mitty</small><small><span>Defense</span></small>');
-    expect(html).toMatch(/Dee Dunn<\/a><small>[^<]+<\/small><\/span>/);
+    expect(html).toContain(`Ana Ames</a> <small>Mitty</small> <small><span>Senior</span><span>${dot}Forward / Midfield</span></small>`);
+    expect(html).toContain('Bea Bell</a> <small>Mitty</small> <small><span>Defense</span></small>');
+    expect(html).toMatch(/Dee Dunn<\/a> <small>[^<]+<\/small><\/span>/);
     // Each joined row links its player's roster row on the team page; one no roster row joins, the stats.
     expect(html).toContain('href="/teams/mitty#player-ana-ames"');
     expect(html).toContain('href="/teams/mitty#player-bea-bell"');
@@ -817,7 +817,7 @@ describe('buildLeadersView — player boards past 10th', () => {
   it('renders a top five, and every later row in a closed "Show all" as one continued list', () => {
     const board = pointsBoard(Array.from({ length: 30 }, (_, i) => 30 - i));
     const html = renderToStaticMarkup(createElement(LeaderBoardTable, { board }));
-    expect(html).toContain('<details class="sx-disclosure"><summary><span data-when="closed">Show all</span><span data-when="open">Show fewer</span></summary><table class="sx-table sx-leadtable">');
+    expect(html).toContain('<details class="sx-disclosure"><summary><span data-when="closed">Show all</span> <span data-when="open">Show fewer</span></summary><table class="sx-table sx-leadtable">');
     expect(html).not.toContain('<details open');
     // Two tables, the second's head drawn as nothing (its columns line up with the first's).
     expect(html.match(/<table/g)).toHaveLength(2);
@@ -863,22 +863,22 @@ describe('LeaderBoardTable', () => {
     expect(textOf(html.slice(html.indexOf('<thead'), html.indexOf('</thead>'))).replace(/\s+/g, ' ').trim()).toBe(
       '# Place Player G Goals A Assists Pts Points',
     );
-    expect(html).toContain('<th scope="col" class="sx-col-key"><span aria-hidden="true">Pts</span><span class="sr-only">Points</span></th>');
+    expect(html).toContain('<th scope="col" class="sx-col-key"><span aria-hidden="true">Pts</span><span class="sr-only"> Points</span></th>');
     // rank · logo · name over school · G · A · Pts (5 goals, 2 assists, 12 points).
     expect(html).toMatch(/<tr class="relative" data-team-slug="mitty"><td class="sx-num sx-col-rank">/);
     expect(html).toMatch(
-      /Ana Ames<\/a><small>Mitty<\/small><\/span><\/span><\/th><td class="sx-num sx-col-quiet">5<\/td><td class="sx-num sx-col-quiet">2<\/td><td class="sx-num sx-col-key">12<\/td><\/tr>/,
+      /Ana Ames<\/a> <small>Mitty<\/small><\/span><\/span><\/th><td class="sx-num sx-col-quiet">5<\/td><td class="sx-num sx-col-quiet">2<\/td><td class="sx-num sx-col-key">12<\/td><\/tr>/,
     );
-    expect(html).toContain('<span aria-hidden="true">T1</span><span class="sr-only">tied for 1st</span>');
+    expect(html).toContain('<span aria-hidden="true">T1</span><span class="sr-only"> tied for 1st</span>');
     expect(html).toContain('data-team-slug="leigh"');
-    expect(html).toContain('<span class="sx-pin-note" hidden="">Your team’s player. </span>');
+    expect(html).toContain('<span class="sx-pin-note" hidden=""> Your team’s player. </span>');
     expect(html).toMatch(/<a class="sx-leader-name sx-rowlink" href="\/teams\/leigh#player-stats">/);
     // Dee Dunn's assists are not tracked: on the assists board she is not ranked on a 0, and a
     // figure that is missing prints as a dash with words.
     const blank = structuredClone(nc(view).players[0]);
     blank.rows[0].cells[blank.rankedBy] = { text: null };
     expect(renderToStaticMarkup(createElement(LeaderBoardTable, { board: blank }))).toContain(
-      '<span aria-hidden="true">—</span><span class="sr-only">not recorded</span>',
+      '<span aria-hidden="true">—</span><span class="sr-only"> not recorded</span>',
     );
   });
 });

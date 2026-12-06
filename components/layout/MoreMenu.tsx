@@ -115,7 +115,7 @@ export function MoreMenu({ lead, links, stamp, teamNames, mascotBase = '/mascots
       <div className="sx-more-sheet">
         <div className="sx-more-head">
           {/* The tab that opened the sheet already says "More"; the heading is for screen readers. */}
-          <span className="sr-only">More</span>
+          <span className="sr-only">More </span>
           <button type="button" className="sx-btn sx-js-only" onClick={() => close(true)}>
             Close
           </button>

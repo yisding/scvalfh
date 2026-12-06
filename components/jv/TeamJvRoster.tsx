@@ -1,5 +1,5 @@
 import { listWords } from '../../lib/format';
-import { Clubs, Profiles } from '../teams/TeamRoster';
+import { RecruitingLines } from '../teams/TeamRoster';
 import ExternalLink from '../ui/ExternalLink';
 import { JerseyNumber } from '../ui/JerseyNumber';
 import type { TeamJvRosterView } from './jv-roster-view';
@@ -55,6 +55,8 @@ export function TeamJvRoster({ view }: { view: TeamJvRosterView }) {
                 <JerseyNumber number={row.jersey ?? null} />
               </span>
             ) : null}
+            {/* The spaces between the parts and lines are for the page's plain text (a search snippet); the
+                item is a flex row and the lines are blocks, so none is drawn (RecruitingLines). */}{' '}
             <span className="min-w-0 flex-1">
               <span className="block text-body font-medium text-ink">
                 {row.name}
@@ -63,23 +65,26 @@ export function TeamJvRoster({ view }: { view: TeamJvRosterView }) {
                     {' '}
                     <span className="text-cell font-semibold text-ink-2">
                       <span aria-hidden="true">C</span>
-                      <span className="sr-only">captain</span>
+                      <span className="sr-only"> captain</span>
                     </span>
                   </>
                 ) : null}
               </span>
-              {row.facts.length > 0 ? (
-                <span className="block text-meta text-ink-2">
-                  {row.facts.map((fact, i) => (
-                    <span key={i}>
-                      {i > 0 ? ', ' : null}
-                      <span className="whitespace-nowrap">{fact}</span>
+              <RecruitingLines
+                row={{ ...row, commitment: null }}
+                facts={
+                  row.facts.length > 0 ? (
+                    <span className="block text-meta text-ink-2">
+                      {row.facts.map((fact, i) => (
+                        <span key={i}>
+                          {i > 0 ? ', ' : null}
+                          <span className="whitespace-nowrap">{fact}</span>
+                        </span>
+                      ))}
                     </span>
-                  ))}
-                </span>
-              ) : null}
-              {row.clubs.length > 0 ? <Clubs row={{ ...row, commitment: null }} /> : null}
-              {row.profiles.length > 0 ? <Profiles row={row} /> : null}
+                  ) : null
+                }
+              />
             </span>
           </li>
         ))}

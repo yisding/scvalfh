@@ -234,7 +234,7 @@ describe('/scores/[date] by region (app/scores/[date]/page.tsx, components/sched
     const selectedCount = (html: string, region: string): string | undefined =>
       html.match(
         new RegExp(
-          `<li data-region-scope="${region}"><a class="sx-day" [^>]*aria-current="date"[^>]*>[^<]*<b>[^<]*</b><small data-scope="none"[^>]*>([^<]*)</small>`,
+          `<li data-region-scope="${region}"><a class="sx-day" [^>]*aria-current="date"[^>]*>[^<]*<b>[^<]*</b> <small data-scope="none"[^>]*>([^<]*)</small>`,
         ),
       )?.[1];
     const both = dateWhere('games in both regions', ({ regions }) => regions.every((r) => r.withSide.length > 0));

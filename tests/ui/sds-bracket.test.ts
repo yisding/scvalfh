@@ -108,7 +108,7 @@ describe('the 2025 brackets, drawn (SdsBracket over sds-bracket-view)', () => {
       expect(playedText, VIEW).toContain(sentence);
     }
     // A decided card with no score prints the missing-score dash, never a 0.
-    expect(played, COMPONENT).toContain('<span class="sr-only">score not posted</span>');
+    expect(played, COMPONENT).toContain('<span class="sr-only"> score not posted</span>');
     // The winner's line is marked `data-won` (bold) and the other `data-lost` (grey), on every decided card
     // (29 of 30: the play-in is not); the 2px winner bar is retired (spec §5.6).
     expect(played.match(/class="sx-tie-line" aria-hidden="true"[^>]* data-won=""/g)?.length, COMPONENT).toBe(29);

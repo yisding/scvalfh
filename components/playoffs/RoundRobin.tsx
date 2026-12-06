@@ -64,7 +64,8 @@ export default function RoundRobin({ view }: { view: RoundRobinView }) {
             <ul className="sx-list mt-2">
               {pool.games.map((g) => (
                 <li key={g.key} className="flex gap-3 py-2 text-sm">
-                  <span className="sx-num w-24 shrink-0 text-ink-2">{g.dateLabel}</span>
+                  {/* The space is for the page's plain text (a search snippet); the flex row draws none. */}
+                  <span className="sx-num w-24 shrink-0 text-ink-2">{g.dateLabel}</span>{' '}
                   {g.href ? (
                     <Link href={g.href} prefetch={false} className="sx-link min-w-0">
                       {g.words}

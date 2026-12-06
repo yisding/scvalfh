@@ -143,10 +143,10 @@ export function HubPage({ event }: { event: FestivalEventId }) {
             <li key={d.slug} className="flex flex-wrap items-baseline gap-x-3 border-t border-hairline py-2 first:border-t-0">
               <Link href={d.href} prefetch={false} className="sx-action font-semibold">
                 {d.short}
-              </Link>
+              </Link>{' '}
               <span className="text-cell text-ink-2">
                 {d.format} · {d.facts}
-              </span>
+              </span>{' '}
               {d.hasBracket ? (
                 <Link href={`${d.href}#bracket`} prefetch={false} className="sx-action ml-auto">
                   Finals

@@ -103,7 +103,7 @@ function JvTable({ view }: { view: JvTableView }) {
                         </TeamRowLink>
                         {/* The star. aria-hidden: the row link's own sentence already starts "Your team." */}
                         <span className="sx-pin-note" aria-hidden="true" hidden>
-                          Your team
+                          {' Your team '}
                         </span>
                       </span>
                     </span>

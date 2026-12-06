@@ -121,7 +121,7 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
           <ul className="m-0 list-none p-0">
             {e.hours.map((h) => (
               <li key={h.day} className="flex flex-wrap gap-x-3 border-t border-hairline py-2 text-body first:border-t-0">
-                <span className="font-semibold text-ink">{h.day}</span>
+                <span className="font-semibold text-ink">{h.day}</span>{' '}
                 <span className="text-ink-2">{h.hours}</span>
               </li>
             ))}

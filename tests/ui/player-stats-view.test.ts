@@ -158,7 +158,7 @@ describe('buildPlayerStatsView — rules, over the committed file', () => {
         expect(html, `${slug} ${r.name}`).toContain(r.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;'));
       }
       for (const c of [...(view.scoring?.columns ?? []), ...(view.more?.columns ?? [])]) {
-        expect(html, `${slug} ${c.key}`).toContain(`<span class="sr-only">${c.title}</span>`);
+        expect(html, `${slug} ${c.key}`).toContain(`<span class="sr-only"> ${c.title}</span>`);
       }
       if (!view.scoring && !view.more && view.goalies.length === 0) expect(html, slug).not.toContain('<table');
     }
@@ -354,7 +354,7 @@ describe('goalkeeping — entered figures, a computed save %, and the keeper fir
     expect(view.goalies[0].stats.find((s) => s.label === 'Minutes')!.text).toBeNull();
     const html = renderToStaticMarkup(createElement(TeamPlayerStats, { view }));
     // Up to four goalkeeping figures are a table (Player, then one column each); more keep the cells.
-    expect(html).toContain('<td class="sx-num text-right"><span aria-hidden="true">—</span><span class="sr-only">not recorded</span></td>');
+    expect(html).toContain('<td class="sx-num text-right"><span aria-hidden="true">—</span><span class="sr-only"> not recorded</span></td>');
     expect(html).not.toMatch(/>—<\/dd>/);
   });
 

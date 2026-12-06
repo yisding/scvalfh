@@ -74,7 +74,8 @@ function Seat({ side, which }: { side: PlayInSide; which: 'away' | 'home' }) {
       data-team-slug={settled ? first.team.slug : undefined}
       data-undecided={settled ? undefined : ''}
     >
-      {settled ? <TeamMonogram team={first.team} size={24} /> : null}
+      {/* The spaces between the flex items are for the page's plain text (a search snippet); none is drawn. */}
+      {settled ? <TeamMonogram team={first.team} size={24} /> : null}{' '}
       {/* Each contender taps through to its team page. The seats are aria-hidden (the row's sr-only
           sentence speaks for them), so these are pointer-only links kept out of the tab order. */}
       {/* Two contenders' names wrap on a phone instead of being cut. */}
@@ -89,8 +90,8 @@ function Seat({ side, which }: { side: PlayInSide; which: 'away' | 'home' }) {
                 </Link>
               </Fragment>
             ))}
-      </span>
-      <span className="sx-seed">{seat}</span>
+      </span>{' '}
+      <span className="sx-seed">{seat}</span>{' '}
       {settled && first.standing?.hasReportedResults ? (
         <span className="sx-seed sx-num">{recordString(first.standing.computed)}</span>
       ) : null}
@@ -121,18 +122,18 @@ export function PlayInCard({ title, when, sides, sentence, purpose, notes = [], 
         <GameRow game={game} showChips={false} showDate meta={note || undefined} />
       ) : (
         <div className="sx-game" data-state="upcoming">
-          <span className="sr-only">{sentence}</span>
+          <span className="sr-only">{sentence} </span>
           <div className="sx-game-grid" aria-hidden="true">
             <span className="sx-game-status">
-              <span className="sx-num sx-game-time">{when?.timeLabel ? when.timeLabel.replace(/ PT$/, '') : 'TBD'}</span>
+              <span className="sx-num sx-game-time">{when?.timeLabel ? when.timeLabel.replace(/ PT$/, '') : 'TBD'}</span>{' '}
               {when ? (
                 <small>
                   <time dateTime={when.dateKey}>{when.dateLabel}</time>
                 </small>
               ) : null}
-            </span>
-            <Seat side={sides[0]} which="away" />
-            <Seat side={sides[1]} which="home" />
+            </span>{' '}
+            <Seat side={sides[0]} which="away" />{' '}
+            <Seat side={sides[1]} which="home" />{' '}
             {note ? <span className="sx-game-note">{note}</span> : null}
           </div>
         </div>

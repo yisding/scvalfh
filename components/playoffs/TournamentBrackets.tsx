@@ -2,6 +2,7 @@ import { shortDate } from '../../lib/format';
 import ExternalLink from '../ui/ExternalLink';
 import MissingValue from '../ui/MissingValue';
 import SectionHeader from '../ui/SectionHeader';
+import { spaced } from '../ui/spaced';
 
 import Bracket, { type BracketRoundModel, type TieLineModel, type TieModel } from './Bracket';
 import type { TournamentBracketView, TournamentBracketsView, TournamentTie, TournamentTieLine } from './tournament-brackets-view';
@@ -82,11 +83,14 @@ export function TournamentBrackets({ view, id = 'bracket', navLabel = 'Brackets'
     <div id={id} className="sx-target">
       {brackets.length > 1 ? (
         <nav aria-label={navLabel} className="sx-linkrow sx-print-hide">
-          {brackets.map((b) => (
-            <a key={b.id} href={`#${b.id}`} className="sx-action">
-              {b.nav}
-            </a>
-          ))}
+          {/* Spaced for the page's plain text (a search snippet); the flex row draws no space. */}
+          {spaced(
+            brackets.map((b) => (
+              <a key={b.id} href={`#${b.id}`} className="sx-action">
+                {b.nav}
+              </a>
+            )),
+          )}
         </nav>
       ) : null}
       {brackets.map((b, index) => (
@@ -111,7 +115,7 @@ export function TournamentBrackets({ view, id = 'bracket', navLabel = 'Brackets'
           </span>
         ))}
       </p>
-      {children ? <p className="sx-linkrow">{children}</p> : null}
+      {children ? <p className="sx-linkrow">{spaced(children)}</p> : null}
     </div>
   );
 }

@@ -147,7 +147,7 @@ export function GameStatus({
       <span>No score</span>
     ) : (
       <span>
-        <span className="sx-long">{display.kind === 'cancelled' ? 'Canceled' : 'Postponed'}</span>
+        <span className="sx-long">{display.kind === 'cancelled' ? 'Canceled' : 'Postponed'}</span>{' '}
         <abbr className="sx-short" title={display.kind === 'cancelled' ? 'Canceled' : 'Postponed'}>
           {display.kind === 'cancelled' ? 'CAN' : 'PPD'}
         </abbr>
@@ -155,7 +155,8 @@ export function GameStatus({
     );
   return (
     <span className={['sx-game-status', className].filter(Boolean).join(' ')} aria-hidden="true">
-      {first}
+      {/* The space is for the page's plain text ("Final Oct 3"); the status is a flex column, which draws none. */}
+      {first}{' '}
       {second.length > 0 || display.sourceMark !== null ? (
         <small>
           {second.join(' ')}

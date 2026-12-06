@@ -191,7 +191,7 @@ describe('a game in progress on the pages', () => {
     const row = teamGame(m, livePool, teamId);
     expect(row.note ?? '').not.toContain('Live');
     const html = render(createElement(TeamGameList, { games: [row] }));
-    expect(html).toContain(`<span class="sx-num"><span data-fest-live-only="">${row.score}</span><span data-fest-live-off="">${row.time}</span></span>`);
+    expect(html).toContain(`<span class="sx-num"><span data-fest-live-only="">${row.score}</span> <span data-fest-live-off="">${row.time}</span></span>`);
     expect(html).toMatch(/<span data-fest-live-only="">Live( · )?<\/span>/);
     expect(shown(html, false)).not.toContain('Live');
     expect(shown(html, false)).toContain(row.time);

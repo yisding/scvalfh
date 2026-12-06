@@ -41,13 +41,13 @@ export function PlacementBox({ game }: { game: PlacementGameModel }) {
   return (
     <div id={game.anchor} className="sx-tie sx-target" data-state={game.status === 'final' ? 'final' : undefined}>
       <div className="flex min-h-7 flex-wrap items-center gap-x-2 px-2 text-cell text-ink-2">
-        <span className="font-semibold text-ink">{game.label}</span>
-        <span>{game.when}</span>
-        <span>{game.field}</span>
+        {/* The spaces are for the page's plain text (a search snippet); the flex rows draw none. */}
+        <span className="font-semibold text-ink">{game.label}</span> <span>{game.when}</span> <span>{game.field}</span>{' '}
         <span>{game.number}</span>
       </div>
-      <Line side={game.sides[0]} live={game.status === 'live'} />
-      <Line side={game.sides[1]} live={game.status === 'live'} />
+      {' '}
+      <Line side={game.sides[0]} live={game.status === 'live'} />{' '}
+      <Line side={game.sides[1]} live={game.status === 'live'} />{' '}
       {game.note ? (
         <div className="sx-tie-note font-semibold text-ink">{game.note}</div>
       ) : game.status === 'live' ? (
@@ -68,14 +68,14 @@ function Line({ side, live }: { side: SideModel; live: boolean }) {
       data-lost={side.result === 'lost' ? '' : undefined}
     >
       <span className="flex min-w-0 flex-col py-1 leading-5">
-        <span className="text-cell font-normal text-ink-2">{side.slot}</span>
+        <span className="text-cell font-normal text-ink-2">{side.slot}</span>{' '}
         {plays ? (
           <span data-fest-team={side.team!.slug} className="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">
             <Link href={side.team!.href} prefetch={false} className="sx-link">
               {side.team!.name}
             </Link>
             <span className="sx-pin-note" hidden>
-              Following
+              {' Following '}
             </span>
           </span>
         ) : side.state === 'provisional' ? (
@@ -89,9 +89,12 @@ function Line({ side, live }: { side: SideModel; live: boolean }) {
           <span className="text-cell font-normal text-ink-3">To be decided</span>
         )}
         {side.state === 'pool-complete' ? (
-          <span className="text-micro font-normal text-ink-2">From the final pool table</span>
+          <>
+            {' '}
+            <span className="text-micro font-normal text-ink-2">From the final pool table</span>
+          </>
         ) : null}
-      </span>
+      </span>{' '}
       {side.score !== undefined ? (
         <span className="sx-num sx-tie-score" {...(live ? FEST_LIVE_ONLY : {})}>
           {side.score}

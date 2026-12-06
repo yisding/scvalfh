@@ -74,7 +74,8 @@ export function Attribution({ snapshotAt, now, className }: AttributionProps) {
           </ul>
         </nav>
         <div className="sx-foot-prefs">
-          <ThemeToggle />
+          {/* The space is for the page's plain text ("Dark mode Switch to SoCal"); the flex row draws none. */}
+          <ThemeToggle />{' '}
           <RegionSwitcher face="text" className="sx-textbtn" />
         </div>
         <p className="sx-foot-line">

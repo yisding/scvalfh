@@ -217,7 +217,7 @@ export function TimelineRail({ dates, today, leagueId, className }: TimelineRail
             >
               <span aria-hidden="true" data-rail-label>
                 {marker.label}
-              </span>
+              </span>{' '}
               <span className="sr-only" data-rail-sr>
                 {marker.sr}
               </span>
@@ -227,7 +227,7 @@ export function TimelineRail({ dates, today, leagueId, className }: TimelineRail
         {chip ? (
           <li>
             <Link href={chip.href} prefetch={false} className="sx-action relative">
-              <span aria-hidden="true">{chip.label}</span>
+              <span aria-hidden="true">{chip.label}</span>{' '}
               <span className="sr-only">{chip.sr}</span>
             </Link>
           </li>

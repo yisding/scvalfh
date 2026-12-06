@@ -12,6 +12,7 @@ import {
   tournamentView,
 } from '../../../components/playoffs/tournament-league';
 import ExternalLink from '../../../components/ui/ExternalLink';
+import { spaced } from '../../../components/ui/spaced';
 import LeagueHealthNote from '../../../components/ui/LeagueHealthNote';
 import SectionHeader from '../../../components/ui/SectionHeader';
 import TeamMonogram from '../../../components/ui/TeamMonogram';
@@ -113,10 +114,10 @@ export default async function LeagueTournamentPage({ params }: PageProps<'/playo
       {headline.champion && champion ? (
         <section id="headline" className="sx-section">
           <p className="m-0 flex items-center gap-3" data-team-slug={champion.slug}>
-            <TeamMonogram team={champion} size={32} />
+            <TeamMonogram team={champion} size={32} />{' '}
             <Link href={`/teams/${champion.slug}`} prefetch={false} className="sx-teamlink text-body font-bold text-ink">
               {champion.shortName}
-            </Link>
+            </Link>{' '}
             <span className="text-cell text-ink-2">Champion</span>
           </p>
           <p className="sx-note">{titleSentence(projection, ps)}</p>
@@ -158,24 +159,27 @@ export default async function LeagueTournamentPage({ params }: PageProps<'/playo
           ) : null}
         </div>
         <p className="sx-linkrow">
-          <ExternalLink href={ps.sourceUrl} className="sx-action">
-            {/\.pdf$/i.test(ps.sourceUrl) ? `${ps.name} play-off sheet (PDF)` : `${ps.name} schedule`}
-          </ExternalLink>
-          {config.links
-            .filter((l) => l.href !== ps.sourceUrl)
-            .map((l) => (
-              <ExternalLink key={l.href} href={l.href} className="sx-action">
-                {l.label}
-              </ExternalLink>
-            ))}
-          <Link href={`/about#rules-${summary.id}`} prefetch={false} className="sx-action">
-            {`How ${summary.shortName} standings are computed`}
-          </Link>
-          {ccsLeagues.length > 0 ? (
-            <Link href="/playoffs" prefetch={false} className="sx-action">
-              {`CCS playoffs (${ccsLeagues.join(', ')})`}
-            </Link>
-          ) : null}
+          {/* Spaced for the page's plain text (a search snippet); the flex row draws no space. */}
+          {spaced([
+            <ExternalLink key="source" href={ps.sourceUrl} className="sx-action">
+              {/\.pdf$/i.test(ps.sourceUrl) ? `${ps.name} play-off sheet (PDF)` : `${ps.name} schedule`}
+            </ExternalLink>,
+            ...config.links
+              .filter((l) => l.href !== ps.sourceUrl)
+              .map((l) => (
+                <ExternalLink key={l.href} href={l.href} className="sx-action">
+                  {l.label}
+                </ExternalLink>
+              )),
+            <Link key="rules" href={`/about#rules-${summary.id}`} prefetch={false} className="sx-action">
+              {`How ${summary.shortName} standings are computed`}
+            </Link>,
+            ccsLeagues.length > 0 ? (
+              <Link key="ccs" href="/playoffs" prefetch={false} className="sx-action">
+                {`CCS playoffs (${ccsLeagues.join(', ')})`}
+              </Link>
+            ) : null,
+          ])}
         </p>
       </section>
       </div>

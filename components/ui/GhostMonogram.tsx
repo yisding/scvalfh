@@ -59,7 +59,9 @@ export function GhostMonogram({ name, size = 24, className, title }: GhostMonogr
       title={title}
       aria-hidden="true"
     >
-      {ghostInitials(name)}
+      {/* The spaces keep the letters off the words beside the tile in the page's plain text (a search
+          snippet): "We Westmoor", not "WeWestmoor". A line's edge drops them, so none is drawn. */}
+      {` ${ghostInitials(name)} `}
     </span>
   );
 }

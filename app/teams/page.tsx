@@ -121,9 +121,9 @@ export default function TeamsPage() {
                                 {team.name}
                               </Link>
                               <span className="sx-pin-note" hidden>
-                                Your team
+                                {' Your team '}
                               </span>
-                            </span>
+                            </span>{' '}
                             {standing.hasReportedResults ? (
                               <span className="sx-num shrink-0 text-body text-ink-2">
                                 <span className="sr-only">League record </span>

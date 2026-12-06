@@ -33,12 +33,14 @@ export function TeamGameList({
     <ul className="m-0 list-none p-0">
       {games.map((g) => (
         <li key={g.key} className="sx-logrow" data-slotted={plain ? 'plain' : slotted ? '' : undefined}>
-          {slotted ? null : <span>{g.day}</span>}
-          {plain ? null : <span>{g.chip ? <ResultChip kind={g.chip} size={20} /> : null}</span>}
+          {/* The spaces between the cells are for the page's plain text (a search snippet): the row is
+              a grid, which draws none of them. */}
+          {slotted ? null : <span>{g.day}</span>}{' '}
+          {plain ? null : <span>{g.chip ? <ResultChip kind={g.chip} size={20} /> : null}</span>}{' '}
           {plain ? null : g.score !== null && g.status === 'live' ? (
             // In progress: the score so far while the short refreshes run, else what a game still to play shows here.
             <span className="sx-num">
-              <LiveOnly>{g.score}</LiveOnly>
+              <LiveOnly>{g.score}</LiveOnly>{' '}
               {slotted ? null : <span {...FEST_LIVE_OFF}>{g.time}</span>}
             </span>
           ) : g.score !== null ? (
@@ -49,7 +51,7 @@ export function TeamGameList({
             <span className="sx-num" data-time="">
               {g.time}
             </span>
-          )}
+          )}{' '}
           <span className="sx-teamcell">
             <span>
               {showTeam ? (
@@ -59,14 +61,14 @@ export function TeamGameList({
                       {g.team.name}
                     </Link>
                     <span className="sx-pin-note" hidden>
-                      Following
+                      {' Following '}
                     </span>
                   </span>
                   <span className="text-ink-2"> ({g.team.divisionShort})</span>{' '}
                 </>
               ) : null}
               <span className="text-ink-2">v </span>
-              <Opponent side={g.opponent} />
+              <Opponent side={g.opponent} />{' '}
               {g.note || g.status === 'live' ? (
                 <span className="block text-cell text-ink-2">
                   {g.status === 'live' ? <LiveOnly>{g.note ? 'Live · ' : 'Live'}</LiveOnly> : null}
@@ -82,7 +84,7 @@ export function TeamGameList({
                 </span>
               ) : null}
             </span>
-          </span>
+          </span>{' '}
           <span className="sx-logrow-note">{g.field}</span>
         </li>
       ))}
@@ -98,7 +100,7 @@ function Opponent({ side }: { side: SideModel }) {
           {side.team!.name}
         </Link>
         <span className="sx-pin-note" hidden>
-          Following
+          {' Following '}
         </span>
       </span>
     );

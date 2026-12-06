@@ -65,7 +65,7 @@ export function FestivalPoolTable({ pool, showClub = true }: { pool: PoolTableMo
                 ) : row.tied ? (
                   <>
                     <span aria-hidden="true">={row.rank}</span>
-                    <span className="sr-only">tied {row.rank}</span>
+                    <span className="sr-only"> tied {row.rank}</span>
                   </>
                 ) : (
                   row.rank
@@ -78,7 +78,7 @@ export function FestivalPoolTable({ pool, showClub = true }: { pool: PoolTableMo
                       {row.team.name}
                     </Link>
                     <span className="sx-pin-note" hidden>
-                      Following
+                      {' Following '}
                     </span>
                   </span>
                 </span>
@@ -109,7 +109,7 @@ function Abbr({ short, long }: { short: string; long: string }) {
   return (
     <>
       <span aria-hidden="true">{short}</span>
-      <span className="sr-only">{long}</span>
+      <span className="sr-only"> {long}</span>
     </>
   );
 }

@@ -16,6 +16,7 @@ import Link from 'next/link';
 export function PinNote({ text = 'Your team. ' }: { text?: string }) {
   return (
     <span className="sx-pin-note" hidden>
+      {' '}
       {text}
     </span>
   );

@@ -74,7 +74,7 @@ export function ClubsPage({ event }: { event: FestivalEventId }) {
                 <div className="flex flex-wrap items-baseline gap-x-3">
                   <Link href={club.href} prefetch={false} className="sx-action font-semibold whitespace-normal">
                     {club.name}
-                  </Link>
+                  </Link>{' '}
                   <span className="text-cell text-ink-2">
                     {[club.region, club.teamsWord, club.record ? `${club.record} in pool games` : null, club.winRateWords]
                       .filter(Boolean)
@@ -89,7 +89,7 @@ export function ClubsPage({ event }: { event: FestivalEventId }) {
                           {team.name}
                         </Link>
                         <span className="sx-pin-note" hidden>
-                          Following
+                          {' Following '}
                         </span>
                       </span>
                       <span className="text-ink-2"> {team.divisionShort}</span>

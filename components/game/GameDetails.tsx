@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Fragment } from 'react';
 
 import { mapsSearchHref, monthDay } from '../../lib/format';
 import { findDivision, findLeague } from '../../lib/leagues';
@@ -119,10 +120,12 @@ export function GameDetails({ model, className }: GameDetailsProps) {
           <div>
             <dt className="sr-only">Address</dt>
             <dd className="m-0">
-              {address ? <span className="block">{addressLine(address)}</span> : null}
+              {/* A space before each line, for the page's plain text (a search snippet); the lines are blocks, so
+                  none is drawn. */}
+              {address ? <span className="block">{addressLine(address)}</span> : null}{' '}
               {game.provenance.hostConflict ? (
                 <span className="block text-cell text-ink-2">Hosts disagree — {game.provenance.hostConflict}</span>
-              ) : null}
+              ) : null}{' '}
               {/* The fixture ledger’s host (lib/fixtures/, lib/results/host-correction.ts): the host shown is a better source's,
                   not MaxPreps'; say so, on whose word (the override's source sentence). */}
               {game.provenance.hostCorrection ? (
@@ -138,12 +141,12 @@ export function GameDetails({ model, className }: GameDetailsProps) {
             <dd className="m-0 text-cell text-ink-2">
               {game.timeConfirmed ? (
                 <span className="block">Start time confirmed against the school&rsquo;s athletics calendar.</span>
-              ) : null}
+              ) : null}{' '}
               {movedFrom ? (
                 <span className="block">
                   Moved — the official {officialLeague ?? 'league'} schedule has this game on {monthDay(movedFrom)}.
                 </span>
-              ) : null}
+              ) : null}{' '}
               {/* The fixture ledger’s date (lib/fixtures/, lib/pipeline/normalize.ts): the date shown is a better source's,
                   not MaxPreps'; say so, from what, and on whose word (the override's source sentence). */}
               {game.provenance.dateCorrection ? (
@@ -159,7 +162,7 @@ export function GameDetails({ model, className }: GameDetailsProps) {
         <div>
           <dt className="sr-only">Counts as</dt>
           <dd className="m-0">
-            <span className="block">{countsAs.detail}</span>
+            <span className="block">{countsAs.detail}</span>{' '}
             {countsAs.classificationNote ? (
               <span className="block text-cell text-ink-2">{countsAs.classificationNote}</span>
             ) : null}
@@ -171,7 +174,7 @@ export function GameDetails({ model, className }: GameDetailsProps) {
             <dt className="sr-only">Note</dt>
             {/* MaxPreps' `location` field, verbatim. It is a note, not a venue. */}
             <dd className="m-0">
-              {note}
+              {note}{' '}
               {/* lib/pipeline/normalize.ts overtimeFromNote: the OT on this page is the note's, not MaxPreps'. */}
               {game.provenance.overtimeNote ? (
                 <span className="block text-cell text-ink-2">
@@ -185,10 +188,15 @@ export function GameDetails({ model, className }: GameDetailsProps) {
 
       {buttons.length > 0 ? (
         <p className="mt-4 mb-0 flex flex-wrap gap-2">
+          {/* The spaces between the flex items are for the page's plain text (a search snippet); the row
+              draws none of them. */}
           {buttons.map((link) => (
-            <ExternalLink key={link.href} href={link.href} className="sx-btn" arrow={false}>
-              {link.label}
-            </ExternalLink>
+            <Fragment key={link.href}>
+              {' '}
+              <ExternalLink href={link.href} className="sx-btn" arrow={false}>
+                {link.label}
+              </ExternalLink>
+            </Fragment>
           ))}
         </p>
       ) : null}
@@ -198,11 +206,14 @@ export function GameDetails({ model, className }: GameDetailsProps) {
             <li key={source.name ?? source.links[0].href} className="flex flex-wrap items-baseline gap-x-4">
               {source.name ? <span className="text-meta text-ink-2">{source.name}</span> : null}
               {source.links.map((link) => (
-                <ExternalLink key={link.href} href={link.href} className="sx-action" arrow={source.name === null}>
-                  {link.before ? <span className="sr-only">{link.before}</span> : null}
-                  {link.text}
-                  {link.after ? <span className="sr-only">{link.after}</span> : null}
-                </ExternalLink>
+                <Fragment key={link.href}>
+                  {' '}
+                  <ExternalLink href={link.href} className="sx-action" arrow={source.name === null}>
+                    {link.before ? <span className="sr-only">{link.before}</span> : null}
+                    {link.text}
+                    {link.after ? <span className="sr-only">{link.after}</span> : null}
+                  </ExternalLink>
+                </Fragment>
               ))}
             </li>
           ))}

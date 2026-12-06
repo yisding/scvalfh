@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import TeamMonogram from '../ui/TeamMonogram';
+import { spaced } from '../ui/spaced';
 import type { Team } from '../../lib/types';
 
 /**
@@ -25,16 +26,27 @@ export default function ChampionRow({
 }) {
   return (
     <li className="flex flex-wrap items-center gap-x-3 px-2 py-2" data-team-slug={team?.slug}>
-      {team ? <TeamMonogram team={team} size={24} /> : null}
-      {team ? (
-        <Link href={`/teams/${team.slug}`} prefetch={false} className="sx-teamlink text-body font-bold text-ink">
-          {name}
-        </Link>
-      ) : (
-        <span className="text-body font-bold text-ink">{name}</span>
-      )}
-      <span className="text-cell text-ink-2">{label}</span>
-      {detail ? <span className="text-cell text-ink-2 sm:ml-auto">{detail}</span> : null}
+      {/* Spaced for the page's plain text (a search snippet); the flex row draws no space (components/ui/spaced.ts). */}
+      {spaced([
+        team ? <TeamMonogram key="logo" team={team} size={24} /> : null,
+        team ? (
+          <Link key="name" href={`/teams/${team.slug}`} prefetch={false} className="sx-teamlink text-body font-bold text-ink">
+            {name}
+          </Link>
+        ) : (
+          <span key="name" className="text-body font-bold text-ink">
+            {name}
+          </span>
+        ),
+        <span key="label" className="text-cell text-ink-2">
+          {label}
+        </span>,
+        detail ? (
+          <span key="detail" className="text-cell text-ink-2 sm:ml-auto">
+            {detail}
+          </span>
+        ) : null,
+      ])}
     </li>
   );
 }

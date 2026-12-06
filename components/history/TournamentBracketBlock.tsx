@@ -1,5 +1,6 @@
 import ExternalLink from '../ui/ExternalLink';
 import SectionHeader from '../ui/SectionHeader';
+import { spaced } from '../ui/spaced';
 import { getTeamBySlug } from '../../lib/data';
 import { dateSpan, dateWithYear, listWords } from '../../lib/format';
 import type { TournamentBracket } from '../../lib/history/history';
@@ -58,11 +59,14 @@ export default function TournamentBracketBlock({
         broken. Read on {dateWithYear(bracket.retrievedOn)}.
       </p>
       <p className="sx-linkrow">
-        {bracket.sources.map((doc) => (
-          <ExternalLink key={doc.url} href={doc.url} className="sx-action">
-            {doc.label}
-          </ExternalLink>
-        ))}
+        {/* Spaced for the page's plain text (a search snippet); the flex row draws no space. */}
+        {spaced(
+          bracket.sources.map((doc) => (
+            <ExternalLink key={doc.url} href={doc.url} className="sx-action">
+              {doc.label}
+            </ExternalLink>
+          )),
+        )}
       </p>
     </section>
   );

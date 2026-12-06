@@ -82,7 +82,7 @@ export function FlagMark({ name }: { name: string }) {
         &dagger;
       </span>
       <span className="sr-only">
-        Flagged: MaxPreps publishes a different row for {name}; see the note under this table.
+        {' '}Flagged: MaxPreps publishes a different row for {name}; see the note under this table.
       </span>
     </>
   );
@@ -99,7 +99,7 @@ export function Abbr({ short, long }: { short: string; long: string }) {
   return (
     <>
       <span aria-hidden="true">{short}</span>
-      <span className="sr-only">{long}</span>
+      <span className="sr-only"> {long}</span>
     </>
   );
 }

@@ -83,6 +83,8 @@ export function ClubPage({ event, club }: { event: FestivalEventId; club: string
             Club website
           </ExternalLink>
         ) : null}
+        {/* For the page's plain text (a search snippet); the flex row draws no space. */}
+        {view.website && view.site ? ' ' : null}
         {view.site ? (
           <Link href={view.site.href} prefetch={false} className="sx-action">
             Club page on this site
@@ -134,10 +136,11 @@ export function ClubPage({ event, club }: { event: FestivalEventId; club: string
                           {card.team.name}
                         </a>
                         <span className="sx-pin-note" hidden>
-                          Following
+                          {' Following '}
                         </span>
                       </span>
                     </span>
+                    {' '}
                     <span className="block text-micro font-normal text-ink-2">{card.team.divisionShort}</span>
                   </th>
                   <td className="sx-col-wide">{card.team.poolName}</td>

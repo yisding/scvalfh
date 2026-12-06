@@ -32,14 +32,14 @@ function Side({ side, which, decided, showScore }: { side: SideView; which: 'awa
   return (
     <>
       <span className="sx-game-team sx-pinnable" data-side={which} data-team-slug={side.slug ?? undefined} data-won={won} data-lost={lost}>
-        <SideCrest side={side} />
+        <SideCrest side={side} />{' '}
         <span className="sx-game-name">{side.shortName}</span>
         {side.slug ? (
           <span className="sx-pin-note" hidden>
-            Your team
+            {' Your team '}
           </span>
         ) : null}
-      </span>
+      </span>{' '}
       {showScore ? (
         <span data-side={which} data-won={won} data-lost={lost} className="sx-num sx-game-score text-score">
           <span>{side.glyph}</span>
@@ -93,11 +93,13 @@ export function JvGameList({
                   className="sx-game-link"
                   aria-label={`${levelLabel}: ${display.sentence}${fromSchedule ? ` ${JV_SCHEDULE_TAG.label}` : ''}`}
                 />
-                <GameStatus game={game} display={display} showDate={showDate} />
+                {/* The spaces between the grid's cells are for the page's plain text (a search snippet); the grid
+                    draws none of them (GameRow). */}
+                <GameStatus game={game} display={display} showDate={showDate} />{' '}
                 <span className="contents" aria-hidden="true">
-                  <Side side={display.away} which="away" decided={decided} showScore={showScore} />
+                  <Side side={display.away} which="away" decided={decided} showScore={showScore} />{' '}
                   <Side side={display.home} which="home" decided={decided} showScore={showScore} />
-                </span>
+                </span>{' '}
                 {note ? <span className="sx-game-note whitespace-normal">{note}</span> : null}
               </div>
             </li>

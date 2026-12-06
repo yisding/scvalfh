@@ -40,10 +40,10 @@ export function TeamCard({
             {/* The star still shows; its word is hidden from screen readers here because the FollowButton beside
                 it already says "Following", which would otherwise be heard twice. */}
             <span className="sx-pin-note" aria-hidden="true" hidden>
-              Following
+              {' Following '}
             </span>
           </span>
-        </Heading>
+        </Heading>{' '}
         <FollowButton slug={team.slug} name={`${team.name} (${team.divisionShort})`} event={team.event} />
       </div>
       <p className="m-0 text-cell text-ink-2">
@@ -60,8 +60,9 @@ export function TeamCard({
           <>
             <dt className="text-ink-2">Last</dt>
             <dd className="m-0 flex min-w-0 items-center gap-2 text-ink">
-              {card.last.chip ? <ResultChip kind={card.last.chip} size={16} /> : null}
-              <span className="sx-num">{card.last.score}</span>
+              {/* The spaces are for the page's plain text (a search snippet); the flex row draws none. */}
+              {card.last.chip ? <ResultChip kind={card.last.chip} size={16} /> : null}{' '}
+              <span className="sx-num">{card.last.score}</span>{' '}
               <span className="min-w-0">
                 v <Opponent side={card.last.opponent} />
                 {card.last.note ? <span className="text-ink-2"> · {card.last.note}</span> : null}

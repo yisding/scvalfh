@@ -88,22 +88,25 @@ export function GameLogRowBody({
     kind ? (kind === display.postseasonTag ? postseasonChipText(kind) : kind) : null,
     extraTag?.text ?? null,
   ].filter(Boolean);
+  // The spaces between the cells are for the page's plain text (a search snippet, a copied row):
+  // "Aug 19 W 2-1 vs Hilltop Non-league", never "Aug 19W2-1vs HilltopNon-league". The row is a grid,
+  // which draws none of them.
   return (
     <>
       <span className="sx-num">
         <span className="sr-only">
           {isThisGame ? 'This game. ' : ''}
           {day}: {display.sentence}
-          {extraTag ? ` ${extraTag.label}` : ''}
+          {extraTag ? ` ${extraTag.label}` : ''}{' '}
         </span>
         <span aria-hidden="true">{day}</span>
-      </span>
+      </span>{' '}
       {/* The chip column is always there, so the scores line up; a game still to play leaves it empty. */}
       <span aria-hidden="true">
         {/* No chip for a score nobody reported: an empty outlined square reads as a checkbox, and the
             dash in the score column already says it. */}
         {display.perspectiveOutcome ? <ResultChip kind={display.perspectiveOutcome} size={20} /> : null}
-      </span>
+      </span>{' '}
       {/* Mine first. A start time takes the same column; a score nobody reported is a dash, never 0-0. */}
       {final ? (
         <span className="sx-num" aria-hidden="true">
@@ -117,7 +120,7 @@ export function GameLogRowBody({
         <span className="sx-num text-ink-3" aria-hidden="true">
           {display.kind === 'unreported' ? EM_DASH : ''}
         </span>
-      )}
+      )}{' '}
       {/* The short name, as every game row prints it; the sr-only sentence keeps the full name. */}
       <span className="sx-teamcell" aria-hidden="true">
         {team ? <TeamMonogram team={team} size={24} /> : <GhostMonogram name={opponent.name} size={24} />}
@@ -127,7 +130,7 @@ export function GameLogRowBody({
               its own (the note drops under the name on a phone) reads as a stray character. */}
           {notes.length === 0 ? <SourceMark display={display} /> : null}
         </span>
-      </span>
+      </span>{' '}
       <span className="sx-logrow-note" aria-hidden="true">
         {notes.join(', ')}
         {notes.length > 0 ? <SourceMark display={display} /> : null}

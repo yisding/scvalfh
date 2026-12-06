@@ -826,7 +826,7 @@
   /* The line under a game. */
   .sx-game-note { grid-area: note; padding-left: 2rem; font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; color: var(--sx-text-2); }
   .sx-game-note[data-decider] { font-weight: 600; color: var(--sx-text); }
-  .sx-game-note > a { position: relative; z-index: 1; margin-left: 0.75rem; }   /* "Bracket" at the end of a next game's note */
+  .sx-game-note > a { position: relative; z-index: 1; margin-left: 0.5rem; }   /* "Bracket" at the end of a next game's note; with the space before it (for the plain text), 0.75rem */
   .sx-game-sep, .sx-game-meta, .sx-game-tag { display: none; }   /* retired elements; remove them from GameRow */
   /* The row opens the game. On a mouse the team names are links too (above the row link). On touch the
      row is ONE target: the names stop being links, and the teams are reached from the game page. */

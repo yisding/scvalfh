@@ -493,7 +493,7 @@ describe('chips — league, postseason and source (SPEC §10.4)', () => {
       }),
     );
     expect(html).toContain('<span aria-hidden="true">MCAL tourney</span>');
-    expect(html).toContain('<span class="sr-only">MCAL tournament</span>');
+    expect(html).toContain('<span class="sr-only"> MCAL tournament</span>');
   });
   it('marks a score published from si.com, and only that', () => {
     const sb = final(3, 1, {
@@ -724,7 +724,7 @@ describe('the one game row (GameRow, GameList)', () => {
     expect(inProgress).toContain('<span class="sx-game-status" aria-hidden="true"><span class="sx-num sx-game-time">5:30 PM</span>');
     expect(inProgress).not.toMatch(/sx-live|>Live</);
     const ppd = await row(game({ status: 'postponed' }));
-    expect(ppd).toContain('<span class="sx-long">Postponed</span><abbr class="sx-short" title="Postponed">PPD</abbr>');
+    expect(ppd).toContain('<span class="sx-long">Postponed</span> <abbr class="sx-short" title="Postponed">PPD</abbr>');
   });
 
   it('an unreported game renders no score cell: never a dash, never a zero', async () => {
@@ -788,7 +788,7 @@ describe('the one game row (GameRow, GameList)', () => {
     const html = await row(final(1, 3));
     expect(html).toContain('<a class="sx-game-name" href="/teams/saint-francis">Saint Francis</a>');
     expect(html).toContain('<a class="sx-game-name" href="/teams/homestead">Homestead</a>');
-    expect(html.match(/<span class="sx-pin-note" hidden="">Your team<\/span>/g)).toHaveLength(2);
+    expect(html.match(/<span class="sx-pin-note" hidden=""> Your team <\/span>/g)).toHaveLength(2);
     // Away first, home second, always.
     expect(html.indexOf('data-side="away"')).toBeLessThan(html.indexOf('data-side="home"'));
     const seeded = await row(final(1, 3), { seeds: { away: 2, home: 7 } });

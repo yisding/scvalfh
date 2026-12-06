@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 
 import EmptyState from '../ui/EmptyState';
+import { spaced } from '../ui/spaced';
 import { gameWord } from '../words/plural';
 
 import {
@@ -183,21 +184,25 @@ function PillGroup<T extends string>({
       {/* An option row (`.sx-opts`): the pressed option is bold over the 3px bar, the one selected
           look on the site, never colour alone. */}
       <div className="sx-opts">
+        {/* The space between the options is for the page's plain text ("All League"); the row is a flex
+            box, which draws none. */}
         {options.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={option.value === value}
-            disabled={disabled}
-            onClick={() => onPick(option.value)}
-            className="sx-opt disabled:cursor-not-allowed"
-          >
-            {/* The label holds its bold width at either weight (`.sx-weight-hold`, globals.css):
-                a selection never changes an option's width, so its neighbours stay put. */}
-            <span className="sx-weight-hold" data-label={option.label}>
-              {option.label}
-            </span>
-          </button>
+          <Fragment key={option.value}>
+            {' '}
+            <button
+              type="button"
+              aria-pressed={option.value === value}
+              disabled={disabled}
+              onClick={() => onPick(option.value)}
+              className="sx-opt disabled:cursor-not-allowed"
+            >
+              {/* The label holds its bold width at either weight (`.sx-weight-hold`, globals.css):
+                  a selection never changes an option's width, so its neighbours stay put. */}
+              <span className="sx-weight-hold" data-label={option.label}>
+                {option.label}
+              </span>
+            </button>
+          </Fragment>
         ))}
       </div>
     </fieldset>
@@ -363,11 +368,14 @@ function FiltersPanel({
         aria-live="polite"
         className="m-0 flex flex-wrap gap-x-3 text-cell text-ink-2 max-[399px]:basis-full md:ml-auto"
       >
-        {countLine.split(' · ').map((part) => (
-          <span key={part} className="whitespace-nowrap">
-            {part}
-          </span>
-        ))}
+        {/* Spaced for the page's plain text (a search snippet); the flex row draws no space. */}
+        {spaced(
+          countLine.split(' · ').map((part) => (
+            <span key={part} className="whitespace-nowrap">
+              {part}
+            </span>
+          )),
+        )}
       </p>
     </div>
   );

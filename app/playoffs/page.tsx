@@ -35,6 +35,7 @@ import { titleSentence, tournamentLeague, tournamentView } from '../../component
 import { tournamentBracketView } from '../../components/playoffs/tournament-bracket-view';
 import { buildUnbracketedResults, unbracketedChampion } from '../../components/playoffs/unbracketed-view';
 import ExternalLink from '../../components/ui/ExternalLink';
+import { spaced } from '../../components/ui/spaced';
 import LeagueHealthNote from '../../components/ui/LeagueHealthNote';
 import ScopeBar from '../../components/prefs/ScopeBar';
 import SectionHeader from '../../components/ui/SectionHeader';
@@ -354,11 +355,13 @@ export default function PlayoffsPage() {
             {/* With two divisions, a jump to each (2026-11-03): Division 2 starts a screen or two down. */}
             {paths.length > 1 ? (
               <nav aria-label="CCS divisions" className="sx-linkrow sx-print-hide">
-                {paths.map((path) => (
-                  <a key={path.id} href={`#${path.id}`} className="sx-action">
-                    {path.name.replace(/^CCS /, '')}
-                  </a>
-                ))}
+                {spaced(
+                  paths.map((path) => (
+                    <a key={path.id} href={`#${path.id}`} className="sx-action">
+                      {path.name.replace(/^CCS /, '')}
+                    </a>
+                  )),
+                )}
               </nav>
             ) : null}
             {roundRobins.map((view) => (
@@ -396,7 +399,7 @@ export default function PlayoffsPage() {
                 : `The CCS field is two eight-team divisions, ${listWords(ccsDivisionLabels(playoffs))}. Our data does not say which division a game belongs to, so the games above are grouped by round and, where the bracket splits into independent paths, by path.`}
             </p> : null}
             <p className="sx-linkrow">
-              {officialBracket}
+              {officialBracket}{' '}
               <Link href="/schedule" prefetch={false} className="sx-action">
                 Scores
               </Link>
@@ -538,16 +541,19 @@ export default function PlayoffsPage() {
               {/* How to watch: the listing's streams and the listing itself (config `streams`, `site.url`). */}
               {ps.streams.length > 0 || ps.site ? (
                 <p className="sx-linkrow">
-                  {ps.streams.map((s) => (
-                    <ExternalLink key={s.href} href={s.href} className="sx-action">
-                      {`Stream: ${s.label}`}
-                    </ExternalLink>
-                  ))}
-                  {ps.site ? (
-                    <ExternalLink href={ps.site.url} className="sx-action">
-                      {`${league.section.shortName === 'NS' ? 'CIFNS' : league.section.shortName} ${SPORT.noun} on the NFHS Network`}
-                    </ExternalLink>
-                  ) : null}
+                  {/* Spaced for the page's plain text (a search snippet); the flex row draws no space. */}
+                  {spaced([
+                    ...ps.streams.map((s) => (
+                      <ExternalLink key={s.href} href={s.href} className="sx-action">
+                        {`Stream: ${s.label}`}
+                      </ExternalLink>
+                    )),
+                    ps.site ? (
+                      <ExternalLink key="site" href={ps.site.url} className="sx-action">
+                        {`${league.section.shortName === 'NS' ? 'CIFNS' : league.section.shortName} ${SPORT.noun} on the NFHS Network`}
+                      </ExternalLink>
+                    ) : null,
+                  ])}
                 </p>
               ) : null}
             </section>

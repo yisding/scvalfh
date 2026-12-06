@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 
 import { setLeague, setRegion, useEffectiveLeague, useEffectiveRegion } from './use-league';
 import type { SectionConfig } from '../../lib/league-config/shape';
@@ -264,18 +264,21 @@ export function RegionSwitcher({ face = 'switch', className, label = 'Region' }:
 
   return (
     <div role="group" aria-label={label} className={['sx-js-only sx-seg', className].filter(Boolean).join(' ')}>
+      {/* The space between the options is for the page's plain text ("NorCal SoCal"); the grid draws none. */}
       {REGION_ORDER.map((id) => (
-        <button
-          key={id}
-          type="button"
-          data-region-option={id}
-          aria-pressed={ready ? region === id : false}
-          disabled={!ready}
-          onClick={() => choose(id)}
-          className="sx-opt"
-        >
-          {REGION_WORDS[id].shortName}
-        </button>
+        <Fragment key={id}>
+          {' '}
+          <button
+            type="button"
+            data-region-option={id}
+            aria-pressed={ready ? region === id : false}
+            disabled={!ready}
+            onClick={() => choose(id)}
+            className="sx-opt"
+          >
+            {REGION_WORDS[id].shortName}
+          </button>
+        </Fragment>
       ))}
       <span role="status" aria-live="polite" className="sr-only">
         {said}

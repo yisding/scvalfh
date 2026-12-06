@@ -38,7 +38,7 @@ export const SCHOOL_LINK = 'sx-teamlink inline-flex min-h-7 items-center gap-2 t
 export function SchoolFace({ school }: { school: ClubPlayerRow['school'] }) {
   return (
     <>
-      <TeamMonogram team={school} size={24} />
+      <TeamMonogram team={school} size={24} />{' '}
       <span>
         {school.name}
         <span className="sr-only"> roster</span>
@@ -71,16 +71,23 @@ function PlayerRow({ row }: { row: ClubPlayerRow }) {
   return (
     <li className="min-w-0 border-b border-hairline py-1.5">
       <span className="block text-body font-semibold text-ink">{row.name}</span>
+      {' '}
       <span className="flex flex-wrap items-center gap-x-3 text-cell text-ink-2">
         {/* `prefetch={false}`: one link per row, to a static team page (tests/ui/prefetch-policy). */}
         <Link href={row.school.href} prefetch={false} className={SCHOOL_LINK}>
           <SchoolFace school={row.school} />
         </Link>
+        {/* The spaces between the parts and lines are for the page's plain text (a search snippet); the parts are
+            flex items and the lines blocks, so none is drawn. */}
         {row.facts.map((fact, i) => (
-          <span key={i}>{fact}</span>
+          <Fragment key={i}>
+            {' '}
+            <span>{fact}</span>
+          </Fragment>
         ))}
       </span>
-      <span className="block text-cell text-ink-2">{row.status}</span>
+      {' '}
+      <span className="block text-cell text-ink-2">{row.status}</span>{' '}
       <SourcesLine name={row.name} sources={row.sources} />
     </li>
   );
