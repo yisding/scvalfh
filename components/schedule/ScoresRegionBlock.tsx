@@ -5,6 +5,7 @@ import { gameWord } from '../words/plural';
 import { shortNameOf } from '../words/team-short-name';
 import type { LeagueSummary } from '../../lib/data';
 import { monthDay, shortDate } from '../../lib/format';
+import { scoresDayHref } from '../../lib/home';
 import type { Game, OfficialFixture } from '../../lib/types';
 
 import GameList from './GameList';
@@ -180,7 +181,7 @@ export default function ScoresRegionBlock({
     <>
       {' '}
       Next games:{' '}
-      <Link href={nextDate === today ? '/' : `/scores/${nextDate}`} prefetch={false} className="sx-link" data-keep-day="">
+      <Link href={scoresDayHref(nextDate, today)} prefetch={false} className="sx-link" data-keep-day="">
         {dayWords(nextDate)}
       </Link>
     </>
@@ -189,7 +190,7 @@ export default function ScoresRegionBlock({
     <>
       {' '}
       {label}{' '}
-      <Link href={d === today ? '/' : `/scores/${d}`} prefetch={false} className="sx-link" data-keep-day="">
+      <Link href={scoresDayHref(d, today)} prefetch={false} className="sx-link" data-keep-day="">
         {dayWords(d)}
       </Link>
       .

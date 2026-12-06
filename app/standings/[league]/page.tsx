@@ -18,6 +18,7 @@ import ExternalLink from '../../../components/ui/ExternalLink';
 import { getLeagueIds, getLeagueSummary, getToday, getUpcoming } from '../../../lib/data';
 import { longDate, plural, shortDate } from '../../../lib/format';
 import { hasHistory } from '../../../lib/history/history';
+import { scoresDayHref } from '../../../lib/home';
 import { getLeague, leagueSportWords, standingsLabel } from '../../../lib/leagues';
 import { SPORT } from '../../../lib/sports/current';
 import { ARCHIVE_PATH, ARCHIVE_SEASON } from '../../../lib/season';
@@ -159,9 +160,9 @@ export default async function LeagueStandingsPage({ params }: PageProps<'/standi
               <div className="sx-strip">
                 <h3 className="m-0 text-lead text-ink">
                   <Link
-                    href={nextDate === getToday() ? '/' : `/scores/${nextDate}`}
+                    href={scoresDayHref(nextDate, getToday())}
                     prefetch={false}
-                    // `/` here means the snapshot's day, not the reader's (components/layout/day-behind.ts).
+                    // Today's address here means the snapshot's day, not the reader's (components/layout/day-behind.ts).
                     data-keep-day=""
                     // A 36px target with a mouse, 44px on touch (the strip grows with it).
                     className="inline-flex min-h-9 items-center pointer-coarse:min-h-11"

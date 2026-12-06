@@ -25,6 +25,7 @@ import {
   getToday,
 } from '../../lib/data';
 import { dayDiff, longDate, monthDay, shortDate, timeOfDay } from '../../lib/format';
+import { scoresDayHref } from '../../lib/home';
 import { REGIONS } from '../../lib/league-config/sections';
 import { regionOf } from '../../lib/leagues';
 import type { Game, LeagueId, RegionId } from '../../lib/types';
@@ -39,12 +40,13 @@ import { dayGroups, dayRegions, gamesOfLeague } from './day-summary';
 
 /**
  * The Scores page (DESIGN §33): ONE date-driven view for `/` (app/page.tsx), `/schedule` (today's
- * Pacific date, exactly like `/`) and `/scores/[date]`. The view shows the selected day; the date bar
+ * Pacific date, exactly like `/`) and `/scores/[date]`. While `/` is the club season's home (volleyball's build,
+ * lib/home.ts; DESIGN §40) the view is not `/`, and `/schedule` is today's view with the first-visit block. The view shows the selected day; the date bar
  * is the filter and the visible title, so the h1 is for screen readers only.
  *
  * In order: the league row (league tabs, region switch, the short Updated stamp); then main + rail
- * from 768. Main: the date bar (the one sticky bar), `before` (home's
- * first-visit block), the reader's team line, each region's groups (ScoresRegionBlock), the NorCal vs
+ * from 768. Main: the date bar (the one sticky bar), `before` (the first-visit block of today's view: `/`, or
+ * `/schedule` while `/` is the club season's home), the reader's team line, each region's groups (ScoresRegionBlock), the NorCal vs
  * SoCal games between the two regions, the day's JV games, and on today the previous and next game
  * day as plain links. The rail is the standings (ScoreRail).
  *
@@ -53,8 +55,9 @@ import { dayGroups, dayRegions, gamesOfLeague } from './day-summary';
  * only place those two sections exist.
  *
  * Once the reader's clock is past that day (no refresh has landed since: `<html data-day-behind>`,
- * components/layout/day-behind.ts) `/` and `/schedule` open on the latest game day up to the reader's, the date bar
- * calls the reader's day "Today", and on an off day today's view keeps the snapshot's day with dated words, by CSS.
+ * components/layout/day-behind.ts) `/` and `/schedule` (`/schedule` alone while `/` is the club season's home) open on
+ * the latest game day up to the reader's, the date bar calls the reader's day "Today", and on an off day today's view
+ * keeps the snapshot's day with dated words, by CSS.
  *
  * No game is marked live: the data is refreshed once or twice a day, so a game the source had in progress at the
  * last refresh is a row like any other still to play, with its start time (components/game-row/summary.tsx rowState).
@@ -68,7 +71,10 @@ export interface ScoreDayProps {
   date: string;
   /** This is `/`: the h1 leads with the site's name. */
   home?: boolean;
-  /** Rendered at the top of the main column, under the date bar (home's "Find your team"). */
+  /**
+   * Rendered at the top of the main column, under the date bar ("Find your team" on today's view: `/`, or `/schedule`
+   * while `/` is the club season's home).
+   */
   before?: React.ReactNode;
 }
 
@@ -219,7 +225,7 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
                         <>
                           {' '}
                           Next games:{' '}
-                          <Link href={next === today ? '/' : `/scores/${next}`} prefetch={false} className="sx-link" data-keep-day="">
+                          <Link href={scoresDayHref(next, today)} prefetch={false} className="sx-link" data-keep-day="">
                             {dayWords(next)}
                           </Link>
                         </>
