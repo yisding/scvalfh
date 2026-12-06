@@ -32,8 +32,6 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { validateData } from '../lib/data-file';
-import { getJvPlayerProfiles } from '../lib/jv/jv-profiles';
-import { getJvRostersFile } from '../lib/jv/jv-rosters';
 import {
   ClubRostersFileSchema,
   compareClubRosters,
@@ -46,10 +44,8 @@ import { getClubsFile } from '../lib/players/clubs';
 import { CLUB_REGION_SITE_REGION, type ClubRegion } from '../lib/players/clubs-schema';
 import { regionOf } from '../lib/leagues';
 import { getTeamBySlug } from '../lib/teams';
-import { nameKey } from '../lib/players/name-compare';
-import { classOf, effectiveClassOf, getAllEnrichedRosters, getRosters } from '../lib/players/rosters';
+import { effectiveClassOf, getAllEnrichedRosters, getAllJvSquads, getRosterSeason, type MergedPlayer } from '../lib/players/rosters';
 import { DATA_DIR, SPORT_ID } from '../lib/sports/current';
-import type { TeamSlug } from '../lib/types';
 import { runCliIfMain } from './cli';
 
 const USAGE = 'Usage: pnpm compare-club-rosters[:basketball|:volleyball|:field-hockey] [--all] [--json <path>]';
@@ -72,32 +68,17 @@ const SPORT_OPTIONS: Partial<Record<typeof SPORT_ID, ClubRosterCompareOptions>> 
 const statedYears = (profiles: readonly { classOf: number | null }[]): number[] =>
   profiles.flatMap((x) => (x.classOf === null ? [] : [x.classOf]));
 
-/** Every tracked high school row: the merged varsity rows, then the JV list's rows that are not also varsity rows. */
+/** Every tracked high school row: each team's varsity squad, then its JV squad (which never repeats a varsity player). */
 function schoolRows(): SchoolRow[] {
-  const season = getRosters().season;
+  const season = getRosterSeason();
   const rows: SchoolRow[] = [];
-  const varsity = new Set<string>();
-  for (const team of getAllEnrichedRosters()) {
-    for (const p of team.players) {
-      const level = p.level === 'jv' ? 'jv' : 'varsity';
-      if (level === 'varsity') varsity.add(`${team.slug} ${nameKey(p.fullName)}`);
-      const stated = statedYears([...p.profiles, ...(level === 'jv' ? getJvPlayerProfiles(team.slug, p.fullName) : [])]);
-      rows.push({ level, teamSlug: team.slug, athleteId: p.athleteId, fullName: p.fullName, classYear: effectiveClassOf(season, p), statedClassYears: stated });
+  const add = (level: SchoolRow['level'], teamSlug: string, players: readonly MergedPlayer[]) => {
+    for (const p of players) {
+      rows.push({ level, teamSlug, playerId: p.playerId, fullName: p.fullName, classYear: effectiveClassOf(season, p), statedClassYears: statedYears(p.profiles) });
     }
-  }
-  for (const team of getJvRostersFile().teams) {
-    for (const p of team.players) {
-      if (varsity.has(`${team.slug} ${nameKey(p.fullName)}`)) continue;
-      rows.push({
-        level: 'jv',
-        teamSlug: team.slug,
-        athleteId: p.athleteId,
-        fullName: p.fullName,
-        classYear: p.grade === null ? null : classOf(season, p.grade),
-        statedClassYears: statedYears(getJvPlayerProfiles(team.slug as TeamSlug, p.fullName)),
-      });
-    }
-  }
+  };
+  for (const team of getAllEnrichedRosters()) add('varsity', team.slug, team.players);
+  for (const team of getAllJvSquads()) add('jv', team.slug, team.players);
   return rows;
 }
 

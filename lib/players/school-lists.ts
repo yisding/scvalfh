@@ -1,0 +1,144 @@
+/**
+ * A school's own list of one of its squads, in one shape whichever file holds it.
+ *
+ * The schools' lists are transcribed by hand into two files, for the two times they were first needed:
+ *
+ *   - a varsity list sits in data/<sport>/rosters-enrichment.json, as the team's `otherRosters` with status
+ *     `listed` (first and last name apart, the other fields optional);
+ *   - a JV list sits in data/<sport>/jv-rosters-school-sites.json (one name, every field present, its own
+ *     season and the page a reader opens).
+ *
+ * Nothing about a list depends on which squad it is of: it names the players the school says are on it, with
+ * whatever of number, grade, position, height and captaincy its page gives. So the registry
+ * (lib/players/registry-sources.ts) and the published rosters (lib/players/team-rosters-build.ts) both read a
+ * list through here, as a SchoolList, and hold both levels to the same rules. Which list says who is on a squad
+ * is the rosters' business (the list of record), not this module's.
+ *
+ * The one rule a list is read by: a name two of its rows share under two different numbers (two players a
+ * first-names-only list calls Ethan, #15 and #22) is two people the name cannot tell apart, so it identifies
+ * neither (`identifies` false: the rows are shown, and are nobody's). The same row written twice with one number,
+ * or none, is one player.
+ */
+
+import { z } from 'zod';
+
+import { nameKey } from './name-compare';
+
+const text = z.string().min(1);
+const grade = z.number().int().min(9).max(12);
+const HEIGHT = /^\d'\d{1,2}"$/;
+
+/** A team's `otherRosters` in rosters-enrichment.json, as far as a list needs it: only a `listed` one names players. */
+export const VarsitySchoolListInput = z.looseObject({
+  status: text,
+  checkedOn: text.optional(),
+  source: text.optional(),
+  players: z
+    .array(
+      z.looseObject({
+        firstName: text,
+        lastName: text,
+        position: text.nullable(),
+        jersey: text.nullable().optional(),
+        grade: grade.nullable().optional(),
+        height: z.string().nullable().optional(),
+        captain: z.boolean().optional(),
+      }),
+    )
+    .optional(),
+});
+
+/** One school's entry in jv-rosters-school-sites.json, as far as a list needs it. */
+export const JvSchoolListInput = z.looseObject({
+  slug: text,
+  /** null for a school's own list that no public page carries. */
+  pageUrl: text.nullable(),
+  /** "2026-27". */
+  season: text,
+  checkedOn: text.optional(),
+  players: z.array(
+    z.looseObject({
+      name: text,
+      jersey: text.nullable(),
+      grade: grade.nullable(),
+      position: text.nullable(),
+      height: z.string().nullable(),
+      captain: z.boolean(),
+    }),
+  ),
+});
+
+export interface SchoolListRow {
+  /** The row's place in the list as its file holds it. */
+  index: number;
+  name: string;
+  /** The name's parts where the list gives them apart; null where it gives one name. */
+  firstName: string | null;
+  lastName: string | null;
+  jersey: string | null;
+  grade: number | null;
+  /** The list's own word. */
+  position: string | null;
+  /** Only a height written as feet and inches (`5'2"`). */
+  height: string | null;
+  captain: boolean;
+  /** False when the list gives the name to two rows under two numbers: it then names neither of them. */
+  identifies: boolean;
+}
+
+export interface SchoolList {
+  team: string;
+  level: 'varsity' | 'jv';
+  /** The page a reader opens to see the list; null for one no public page carries. */
+  url: string | null;
+  /** The day the list was read. */
+  checkedOn: string | null;
+  /** The season the list says it is for ("2026-27"); null for a list filed in a file that is one season's as a whole. */
+  season: string | null;
+  rows: SchoolListRow[];
+}
+
+function listOf(head: Omit<SchoolList, 'rows'>, rows: ReadonlyArray<Omit<SchoolListRow, 'index' | 'identifies'>>): SchoolList {
+  const numbers = new Map<string, Set<string>>();
+  for (const r of rows) {
+    const set = numbers.get(nameKey(r.name)) ?? new Set<string>();
+    if (r.jersey !== null) set.add(r.jersey);
+    numbers.set(nameKey(r.name), set);
+  }
+  return { ...head, rows: rows.map((r, index) => ({ ...r, index, identifies: (numbers.get(nameKey(r.name))?.size ?? 0) <= 1 })) };
+}
+
+/** A team's varsity list, from its `otherRosters`; null unless that is a `listed` one with players. */
+export function varsitySchoolList(team: string, other: z.infer<typeof VarsitySchoolListInput> | undefined): SchoolList | null {
+  if (other?.status !== 'listed' || !other.players) return null;
+  return listOf(
+    { team, level: 'varsity', url: other.source ?? null, checkedOn: other.checkedOn ?? null, season: null },
+    other.players.map((p) => ({
+      name: `${p.firstName} ${p.lastName}`,
+      firstName: p.firstName,
+      lastName: p.lastName,
+      jersey: p.jersey ?? null,
+      grade: p.grade ?? null,
+      position: p.position,
+      height: p.height != null && HEIGHT.test(p.height) ? p.height : null,
+      captain: p.captain === true,
+    })),
+  );
+}
+
+/** A school's JV list, from its entry in jv-rosters-school-sites.json. */
+export function jvSchoolList(entry: z.infer<typeof JvSchoolListInput>): SchoolList {
+  return listOf(
+    { team: entry.slug, level: 'jv', url: entry.pageUrl, checkedOn: entry.checkedOn ?? null, season: entry.season },
+    entry.players.map((p) => ({
+      name: p.name,
+      firstName: null,
+      lastName: null,
+      jersey: p.jersey,
+      grade: p.grade,
+      position: p.position,
+      height: p.height !== null && HEIGHT.test(p.height) ? p.height : null,
+      captain: p.captain,
+    })),
+  );
+}

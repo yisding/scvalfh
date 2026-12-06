@@ -2,6 +2,10 @@
  * scripts/roster-drift.ts and the loaders' roster drift (lib/players/roster-drift.ts): a curated record the rosters no
  * longer support is left out and reported, and `--base` tells a refresh's drift (the record is as the base branch has
  * it: a warning) from a change's own (the record is new or edited: a failure).
+ *
+ * The site reads the rosters `pnpm build-players` publishes (data/<sport>/team-rosters.json), which carry the overlay
+ * records no MaxPreps row answers to (`unplaced`); each case here publishes them from changed files, as that build
+ * would, and hands the result to the script through SCVAL_TEAM_ROSTERS.
  */
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -9,7 +13,9 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { publishTeamRosters } from '../lib/players/registry-file';
 import type { RosterDrift } from '../lib/players/roster-drift';
+import { formatTeamRosters } from '../lib/players/team-rosters-schema';
 import { countRosters, type RosterEnrichment, type Rosters } from '../lib/players/rosters-schema';
 import { REPO, runScript } from './helpers';
 
@@ -24,9 +30,13 @@ const player = team.players[0];
 function drift(args: string[], files: { rosters?: Rosters; enrichment?: RosterEnrichment }) {
   const dir = mkdtempSync(path.join(tmpdir(), 'scvalfh-drift-'));
   const env: NodeJS.ProcessEnv = { ...process.env, SCVAL_SPORT: 'field-hockey' };
-  if (files.rosters) {
-    env.SCVAL_ROSTERS = path.join(dir, 'rosters.json');
-    writeFileSync(env.SCVAL_ROSTERS, JSON.stringify(files.rosters));
+  if (files.rosters || files.enrichment) {
+    const built = publishTeamRosters(REPO, 'field-hockey', 'tests/roster-drift.test.ts', {
+      ...(files.rosters ? { 'data/field-hockey/rosters.json': files.rosters } : {}),
+      ...(files.enrichment ? { 'data/field-hockey/rosters-enrichment.json': files.enrichment } : {}),
+    });
+    env.SCVAL_TEAM_ROSTERS = path.join(dir, 'team-rosters.json');
+    writeFileSync(env.SCVAL_TEAM_ROSTERS, formatTeamRosters(built));
   }
   if (files.enrichment) {
     env.SCVAL_ROSTERS_ENRICHMENT = path.join(dir, 'enrichment.json');

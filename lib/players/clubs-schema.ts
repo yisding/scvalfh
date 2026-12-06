@@ -347,7 +347,7 @@ export const AffiliationSourceSchema = z.object({
  */
 export const MembershipSchema = z
   .object({
-    /** The person's registry id: data/<sport>/player-index.json finds her on this season's rows. */
+    /** The person's registry id: this season's rosters name her row by it (data/<sport>/team-rosters.json). */
     playerId,
     /** Her official name in the registry, for whoever reads the file: `pnpm build-players` keeps it so. */
     name: text,
@@ -366,14 +366,13 @@ export const MembershipSchema = z
 
 /**
  * A tie as the pages read it (lib/players/clubs.ts): a membership found on one of this season's roster rows, named
- * by the row (team slug, MaxPreps athleteId and the name the row shows). Never written to a file.
+ * by the row's team and the name the row shows. The row is the person's (`playerId`): the rosters name every row
+ * by the person (lib/players/team-rosters-schema.ts). Never written to a file.
  */
 export const ClubAffiliationSchema = z.object({
   teamSlug,
-  /** The MaxPreps per-season athlete GUID of the row the person was found on (a listed player's: listedPlayerKey). */
-  athleteId: text,
-  /** The person's registry id (data/players.json): the membership's. */
-  playerId: playerId.optional(),
+  /** The person's registry id (data/players.json): the membership's, and her roster row's. */
+  playerId,
   /** As the row spells it. */
   fullName: text,
   club: slugId,
@@ -388,9 +387,6 @@ export const ClubAffiliationSchema = z.object({
   basis: text,
 });
 
-/** A listed player's tie (otherRosters `listed`): an affiliation without the MaxPreps athleteId she does not have. */
-export const ListedAffiliationSchema = ClubAffiliationSchema.omit({ athleteId: true }).strict();
-
 const ClubsFileObject = z
   .object({
     /** How the file was made. */
@@ -401,8 +397,8 @@ const ClubsFileObject = z
     /** Empty only in a placeholder no research round has filled yet (lib/schema-primitives.ts isResearched). */
     clubs: z.array(ClubSchema),
     /**
-     * Every tie, by person. Which list a page shows it in follows from the row the person is on this season
-     * (lib/players/clubs.ts): a varsity row's, a JV row's, or a listed player's (otherRosters `listed`).
+     * Every tie, by person. Which list a page shows it in follows from the squad the person is on this season
+     * (lib/players/clubs.ts): varsity or JV.
      */
     memberships: z.array(MembershipSchema),
   })
@@ -413,14 +409,12 @@ const ClubsFileObject = z
  * season's rows, each list as the pages have always read it.
  */
 export interface ClubsView extends Omit<z.infer<typeof ClubsFileObject>, 'memberships'> {
-  /** The season of the rows the ties were found on: rosters.json's. */
+  /** The season of the rows the ties were found on: the rosters'. */
   season: string;
-  /** Ties of people on a varsity row (a MaxPreps row the overlay does not mark JV). */
+  /** Ties of people on a varsity squad, whichever list the squad is read from. */
   affiliations: ClubAffiliation[];
-  /** Ties of people on a JV row: a MaxPreps JV roster page's, or a varsity page's the overlay marks JV. */
+  /** Ties of people on a JV squad. */
   jvAffiliations: ClubAffiliation[];
-  /** Ties of listed players (otherRosters `listed`), named by team and the listed name. */
-  listedAffiliations: ListedAffiliation[];
 }
 
 type Ctx = z.RefinementCtx;
@@ -452,6 +446,5 @@ export type ClubSource = z.infer<typeof ClubSourceSchema>;
 export type Club = z.infer<typeof ClubSchema>;
 export type AffiliationSource = z.infer<typeof AffiliationSourceSchema>;
 export type ClubAffiliation = z.infer<typeof ClubAffiliationSchema>;
-export type ListedAffiliation = z.infer<typeof ListedAffiliationSchema>;
 export type Membership = z.infer<typeof MembershipSchema>;
 export type ClubsFile = z.infer<typeof ClubsFileSchema>;

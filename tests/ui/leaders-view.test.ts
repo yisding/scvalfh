@@ -237,7 +237,7 @@ describe('buildLeadersView — rules, over the committed data', () => {
       for (const row of [...board.rows, ...(board.extra?.rows ?? [])]) {
         const line = stats.find((t) => t.slug === row.team.slug)!.players.find((p) => p.fullName === row.name)!;
         const rosterRow = getEnrichedTeamRoster(row.team.slug)!.players.find(
-          (p) => line.athleteId !== null && p.athleteId === line.athleteId,
+          (p) => line.athleteId !== null && p.athleteIds.includes(line.athleteId),
         );
         const expected = rosterRow
           ? [
@@ -248,7 +248,7 @@ describe('buildLeadersView — rules, over the committed data', () => {
         expect(row.facts, `${board.id}: ${row.name}`).toEqual(expected);
         if (row.facts.length > 0) withFacts += 1;
         // The link opens the team page on the id its roster section gives that same player's row.
-        const anchor = buildRosterView(row.team.slug)!.rows.find((r) => line.athleteId !== null && r.key === line.athleteId)?.anchor;
+        const anchor = buildRosterView(row.team.slug)!.rows.find((r) => rosterRow !== undefined && r.key === rosterRow.key)?.anchor;
         expect(row.team.href, `${board.id}: ${row.name}`).toBe(`/teams/${row.team.slug}#${anchor ?? 'player-stats'}`);
         if (anchor) anchored += 1;
       }
@@ -820,9 +820,9 @@ describe('buildLeadersView — players, over synthetic stats', () => {
         {
           slug: 'mitty',
           players: [
-            { athleteId: 'mitty-a0', fullName: 'Ana Ames', level: null, grade: 12, positions: ['F', 'M'] },
-            { athleteId: 'mitty-a1', fullName: 'Bea Bell', level: null, grade: null, positions: ['D'] },
-            { athleteId: 'mitty-a3', fullName: 'Gia Gray', level: null, grade: 10, positions: [] },
+            { key: 'mitty-a0', athleteIds: ['mitty-a0'], fullName: 'Ana Ames', grade: 12, positions: ['F', 'M'], positionsInWords: false },
+            { key: 'mitty-a1', athleteIds: ['mitty-a1'], fullName: 'Bea Bell', grade: null, positions: ['D'], positionsInWords: false },
+            { key: 'mitty-a3', athleteIds: ['mitty-a3'], fullName: 'Gia Gray', grade: 10, positions: [], positionsInWords: false },
           ],
         },
       ],

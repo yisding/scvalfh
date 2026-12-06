@@ -157,7 +157,8 @@ describe('the data files', () => {
   });
 
   it('lists no player of any team', () => {
-    expect(m.rosters.getRosters().teams.every((t) => t.status === 'pending' && t.players.length === 0)).toBe(true);
+    expect(m.rosters.getAllEnrichedRosters().every((t) => t.status === 'pending' && t.record === null && t.players.length === 0)).toBe(true);
+    expect(m.rosters.getAllJvSquads().every((t) => t.players.length === 0)).toBe(true);
     expect(m.playerStats.getPlayerStats().teams.every((t) => t.status === 'pending' && t.players.length === 0)).toBe(true);
   });
 

@@ -562,7 +562,7 @@ describe('the basketball recruiting pages (data/basketball/{clubs,commits,roster
   it('names a sport on a commitment or a profile only when it is not basketball', () => {
     expect(m.commitView.ledeWords(41, [])).toContain('basketball or any other');
     for (const c of m.commits.getCommitments()) {
-      expect(m.commitView.playerCommitLine(c.teamSlug, c.athleteId)!.sport).toBe(c.sport === 'basketball' ? null : m.commitView.SPORT_WORDS[c.sport]);
+      expect(m.commitView.playerCommitLine(c.teamSlug, c.playerId)!.sport).toBe(c.sport === 'basketball' ? null : m.commitView.SPORT_WORDS[c.sport]);
     }
     const profiles = [
       ...m.rosters.getAllEnrichedRosters().flatMap((t) => t.players.flatMap((p) => p.profiles)),

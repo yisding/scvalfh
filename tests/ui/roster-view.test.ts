@@ -17,7 +17,7 @@ import TeamRoster from '../../components/teams/TeamRoster';
 import { buildRosterView, conflictLine, profileLabel, seasonPage, type RosterRow } from '../../components/teams/roster-view';
 import { getPlayerClubs } from '../../lib/players/clubs';
 import { LEAGUE_IDS } from '../../lib/leagues';
-import { classOf, getEnrichedTeamRoster, getRosters, type RosterConflict } from '../../lib/players/rosters';
+import { classOf, getEnrichedTeamRoster, getJvSquad, getRosters, type MergedPlayer, type RowConflict } from '../../lib/players/rosters';
 import { TEAMS, teamsInLeague } from '../../lib/teams';
 import { decodeEntities, stripTags, textOf } from './html-text';
 
@@ -34,39 +34,48 @@ describe('buildRosterView', () => {
     expect(buildRosterView('not-a-school' as never)).toBeNull();
   });
 
-  it('says what each team\'s list is: its players, MaxPreps listing none, a failed read, or not covered yet', () => {
+  it('says what each team\'s list is: the list its rows are read from, and what the read of MaxPreps came to', () => {
     for (const { slug, view } of views) {
       const merged = getEnrichedTeamRoster(slug)!;
       expect(view.status, slug).toBe(merged.status);
-      if (view.status === 'error' || view.status === 'pending' || view.status === 'empty') expect(view.rows, slug).toEqual([]);
+      expect(view.record, slug).toBe(merged.record);
+      // No list of record, no rows: MaxPreps lists nobody (or its read failed, or has not run) and no school list is known.
+      expect(view.rows.length === 0, slug).toBe(view.record === null);
+      // MaxPreps is the list wherever it lists anyone; a school's own list is where it lists nobody.
+      if (view.maxprepsCount > 0) expect(view.record, slug).toBe('maxpreps');
+      if (view.record === 'school') expect([view.maxprepsCount, view.schoolListAsOf === null], slug).toEqual([0, false]);
+      else expect(view.schoolListAsOf, slug).toBeNull();
       if (view.status === 'pending') expect(view.asOf, slug).toBeNull();
     }
+    // Newport Harbor: MaxPreps lists nobody for it, so its roster is its school's list.
+    expect(views.filter((v) => v.view.record === 'school').map((v) => v.slug)).toEqual(['newport-harbor']);
   });
 
-  it('lists every MaxPreps row except the ones a school source marks JV', () => {
+  it('lists every row of the varsity squad, which leaves out the ones a school source marks JV', () => {
     for (const { slug, view } of views) {
       const merged = getEnrichedTeamRoster(slug)!;
-      const varsity = merged.players.filter((p) => p.level !== 'jv');
-      expect(view.rows.map((r) => r.name).sort(), slug).toEqual(varsity.map((p) => p.fullName).sort());
-      expect(view.jvLeftOut, slug).toBe(merged.players.length - varsity.length);
+      expect(merged.players.every((p) => p.level === 'varsity'), slug).toBe(true);
+      expect(view.rows.map((r) => r.key), slug).toEqual(merged.players.map((p) => p.key).sort((a, b) => view.rows.findIndex((r) => r.key === a) - view.rows.findIndex((r) => r.key === b)));
+      expect(view.jvLeftOut, slug).toBe(merged.jvLeftOut);
     }
-    // Los Gatos' MaxPreps page is the whole program; the school site splits it.
+    // Los Gatos' MaxPreps page is the whole program; the school site splits it, and the 28 it marks JV are its JV squad's.
     const losGatos = views.find((v) => v.slug === 'los-gatos')!.view;
-    expect(losGatos.jvLeftOut).toBeGreaterThan(0);
-    expect(losGatos.rows.length).toBeLessThan(getEnrichedTeamRoster('los-gatos')!.players.length);
+    expect(losGatos.jvLeftOut).toBe(28);
+    expect([losGatos.rows.length, losGatos.maxprepsCount]).toEqual([30, 30]);
+    const jv = new Set(getJvSquad('los-gatos')!.players.map((p) => p.key));
+    expect(losGatos.rows.filter((r) => jv.has(r.key))).toEqual([]);
   });
 
   it('prints only facts somebody published, in words', () => {
     for (const { slug, view } of views) {
-      // By name, every player of that name: MaxPreps can list one player twice under two careers
-      // (Granite Hills' Anaai Trujillo, once with a grade and once without), and both rows show.
-      const merged = new Map<string, NonNullable<ReturnType<typeof getEnrichedTeamRoster>>['players'][number][]>();
-      for (const p of getEnrichedTeamRoster(slug)!.players) merged.set(p.fullName, [...(merged.get(p.fullName) ?? []), p]);
+      // By the row's key: a player MaxPreps lists twice under two careers (Granite Hills' Anaai Trujillo, once with
+      // a grade and once without) is one row, with what either gives.
+      const merged = new Map<string, MergedPlayer>(getEnrichedTeamRoster(slug)!.players.map((p) => [p.key, p]));
+      expect(merged.size, slug).toBe(view.rows.length);
       for (const row of view.rows) {
-        const same = merged.get(row.name)!;
-        const expected = same.map((p) => (p.grade !== null ? 1 : 0) + (p.positions.length ? 1 : 0) + (p.height !== null ? 1 : 0));
-        expect(expected, `${slug} / ${row.name}`).toContain(row.facts.length);
-        expect(same.map((p) => p.jersey), `${slug} / ${row.name}`).toContain(row.jersey?.text ?? null);
+        const p = merged.get(row.key)!;
+        expect(row.facts.length, `${slug} / ${row.name}`).toBe((p.grade !== null ? 1 : 0) + (p.positions.length ? 1 : 0) + (p.height !== null ? 1 : 0));
+        expect(row.jersey?.text ?? null, `${slug} / ${row.name}`).toBe(p.jersey);
         for (const f of row.facts) {
           expect(f.text, `${slug} / ${row.name}`).not.toMatch(/^(null|undefined|)$/);
           // Position codes are spelled out; the raw MaxPreps letters never reach the page.
@@ -76,17 +85,14 @@ describe('buildRosterView', () => {
     }
   });
 
-  it('marks exactly the values that came from somewhere other than MaxPreps', () => {
+  it('marks exactly the values that came from somewhere other than the squad\'s list of record', () => {
     for (const { slug, view } of views) {
-      // By the row's key, the athlete id: a name can sit on two rows (Huntington Beach's Valentina D'Angelo).
-      const players = getEnrichedTeamRoster(slug)!.players;
-      const byId = new Map(players.filter((p) => p.athleteId !== null).map((p) => [p.athleteId, p]));
-      const byName = new Map(players.map((p) => [p.fullName, p]));
+      const byKey = new Map(getEnrichedTeamRoster(slug)!.players.map((p) => [p.key, p]));
       for (const row of view.rows) {
-        const p = byId.get(row.key) ?? byName.get(row.name)!;
+        const p = byKey.get(row.key)!;
         const grade = row.facts.find((f) => /^(Freshman|Sophomore|Junior|Senior)$/.test(f.text));
-        if (grade) expect(grade.elsewhere, `${slug} / ${row.name}`).toBe(p.provenance.grade !== 'maxpreps');
-        if (row.jersey) expect(row.jersey.elsewhere, `${slug} / ${row.name}`).toBe(p.provenance.jersey !== 'maxpreps');
+        if (grade) expect(grade.elsewhere, `${slug} / ${row.name}`).toBe(p.provenance.grade !== 'list');
+        if (row.jersey) expect(row.jersey.elsewhere, `${slug} / ${row.name}`).toBe(p.provenance.jersey !== 'list');
       }
       expect(view.hasElsewhere, slug).toBe(
         view.rows.some((r) => r.jersey?.elsewhere || r.facts.some((f) => f.elsewhere)),
@@ -106,9 +112,7 @@ describe('buildRosterView', () => {
   it('publishes every recorded disagreement, in the list’s own words', () => {
     for (const { slug, view } of views) {
       const merged = getEnrichedTeamRoster(slug)!;
-      const expected = merged.players
-        .filter((p) => p.level !== 'jv')
-        .reduce((n, p) => n + p.conflicts.length, 0);
+      const expected = merged.players.reduce((n, p) => n + p.conflicts.length, 0);
       expect(view.conflicts.length, slug).toBe(expected);
     }
     const monta = views.find((v) => v.slug === 'monta-vista')!.view;
@@ -173,7 +177,9 @@ describe('buildRosterView', () => {
       expect(html, slug).not.toContain('school paper');
     }
     const hollister = views.find((v) => v.slug === 'hollister')!.view;
-    expect(hollister.conflicts.map((c) => c.sourceLabel)).toEqual(['a news story']);
+    // MaxPreps lists Isabella Guzman twice, as a junior and as a sophomore; the story says sophomore too.
+    expect(hollister.conflicts.map((c) => c.sourceLabel)).toEqual(['MaxPreps’ roster', 'a news story']);
+    expect(hollister.conflicts[0]).toMatchObject({ name: 'Isabella Guzman', field: 'grade', shown: 'junior', other: 'sophomore', listTwice: true });
     expect(hollister.elsewhereSources).toEqual(['a news story']);
   });
 
@@ -182,9 +188,10 @@ describe('buildRosterView', () => {
       const merged = getEnrichedTeamRoster(slug)!;
       const linked = new Set(view.sources.map((s) => s.url));
       const hosts = new Set(view.sources.map((s) => new URL(s.url).hostname));
-      for (const p of merged.players.filter((x) => x.level !== 'jv')) {
+      for (const p of merged.players) {
         for (const tag of Object.values(p.provenance)) {
-          if (tag === null || tag === 'maxpreps') continue;
+          // The list of record's own values are unmarked; a school list no public page carries has no page to link.
+          if (tag === null || tag === 'list' || tag.source === null) continue;
           // Either the exact page, or (for a run of per-player profiles) that site's roster page.
           const reachable = linked.has(tag.source) || hosts.has(new URL(tag.source).hostname);
           expect(reachable, `${slug} / ${p.fullName}: ${tag.source}`).toBe(true);
@@ -240,7 +247,7 @@ describe('buildRosterView', () => {
         const backs = new Set(
           players
             .filter((p) => p.fullName === row.name)
-            .flatMap((p) => Object.values(p.provenance).flatMap((v) => (v && v !== 'maxpreps' ? [v.source] : []))),
+            .flatMap((p) => Object.values(p.provenance).flatMap((v) => (v && v !== 'list' && v.source !== null ? [v.source] : []))),
         );
         for (const x of row.profiles) expect(sources.has(x.url) && !backs.has(x.url), slug).toBe(false);
       }
@@ -284,8 +291,7 @@ describe('buildRosterView', () => {
   });
 
   it('shows no profile from a JV row, which the list leaves out', () => {
-    const lg = getEnrichedTeamRoster('los-gatos')!;
-    const jvWithProfile = lg.players.filter((p) => p.level === 'jv' && p.profiles.length > 0);
+    const jvWithProfile = getJvSquad('los-gatos')!.players.filter((p) => p.profiles.length > 0);
     expect(jvWithProfile.length).toBeGreaterThan(0);
     const shown = new Set(views.find((v) => v.slug === 'los-gatos')!.view.rows.flatMap((r) => r.profiles.map((x) => x.url)));
     for (const p of jvWithProfile) for (const x of p.profiles) expect(shown.has(x.url), p.fullName).toBe(false);
@@ -299,10 +305,10 @@ describe('buildRosterView: club lines (DESIGN §17.4)', () => {
   it('gives every row exactly its player’s clubs: current, then listed, then earlier', () => {
     let tied = 0;
     for (const { slug, view } of views) {
-      const merged = getEnrichedTeamRoster(slug)!.players.filter((p) => p.level !== 'jv');
+      const merged = getEnrichedTeamRoster(slug)!.players;
       for (const row of view.rows) {
-        const p = merged.find((x) => (x.athleteId ?? `${x.fullName}`) === row.key || x.fullName === row.name)!;
-        const ties = p.athleteId === null ? [] : getPlayerClubs(slug, p.athleteId);
+        const p = merged.find((x) => x.key === row.key)!;
+        const ties = p.playerId === null ? [] : getPlayerClubs(slug, p.playerId);
         const shown = row.clubs.flatMap((g) => g.clubs.map((c) => `${g.status} ${c.slug}`));
         expect(shown.sort(), `${slug} / ${row.name}`).toEqual(ties.map((a) => `${a.status} ${a.club}`).sort());
         expect(row.clubs.map((g) => g.status), `${slug} / ${row.name}`).toEqual(
@@ -328,8 +334,10 @@ describe('buildRosterView: club lines (DESIGN §17.4)', () => {
     }
     // 150 since Beatrix Monk's Los Gatos row moved to varsity (2026-11-16); 153 with the 2026-11-26 sweep's three; 154
     // with Convent's Julia Ahlstrand (the kept club rosters, 2026-11-27).
-    // 155 with Scripps Ranch's Lucy Miller (the owner's decision, 2026-11-27).
-    expect(tied).toBe(155);
+    // 155 with Scripps Ranch's Lucy Miller (the owner's decision, 2026-11-27); 156 with Marina's Anna Schwab, a listed
+    // player's row until MaxPreps listed her team (2026-12-05); 157 with Newport Harbor's Kate Shepherd, whose row of
+    // her school's list is a roster row like any other since the rosters are built from the registry.
+    expect(tied).toBe(157);
   });
 
   it('words the pinned rows', () => {
@@ -487,50 +495,49 @@ describe('TeamRoster', () => {
     expect(unchecked).not.toContain('No other public source we checked');
   });
 
-  it('shows a listed roster in place of the empty MaxPreps list, naming and linking its source', () => {
-    for (const slug of ['marina', 'newport-harbor']) {
-      const view = views.find((v) => v.slug === slug)!.view;
-      const other = getEnrichedTeamRoster(slug)!.otherRosters;
-      if (other.status !== 'listed') throw new Error(`${slug}: expected listed`);
-      expect(view.rows, slug).toEqual([]);
-      expect(view.listedRows.map((r) => r.name), slug).toEqual(other.players.map((p) => `${p.firstName} ${p.lastName}`));
-      const html = renderToStaticMarkup(createElement(TeamRoster, { view })).replace(/<!-- -->/g, '');
-      expect(html, slug).toContain(`MaxPreps lists no players for ${view.teamName}.`);
-      expect(html, slug).toContain(other.summary);
-      expect(html, slug).toContain(`href="${other.source.replace(/&/g, '&amp;')}"`);
-      for (const r of view.listedRows) expect(html, `${slug} ${r.name}`).toContain(r.name);
-      expect(html, slug).not.toContain('No other public source we checked');
-    }
-    // The source's "GK" reads in the site's words; a player it gives no position has none.
+  it('shows a school\'s own list as the roster where MaxPreps lists nobody, naming and linking its source', () => {
+    // Marina's too until MaxPreps listed the team (2026-12-05): its 20 MaxPreps rows are shown since.
     const nh = views.find((v) => v.slug === 'newport-harbor')!.view;
-    expect(nh.listedRows.filter((r) => r.position).map((r) => [r.name, r.position])).toEqual([
-      ['Katelyn Clark', 'Goalkeeper'],
-      ['Paris Rodriguez', 'Goalkeeper'],
+    const other = getEnrichedTeamRoster('newport-harbor')!.otherRosters;
+    if (other.status !== 'listed') throw new Error('newport-harbor: expected listed');
+    expect([nh.record, nh.maxprepsCount, nh.status]).toEqual(['school', 0, 'empty']);
+    // The list's own order and spelling, each player a row like any other: a key, an anchor, her pages and clubs.
+    expect(nh.rows.map((r) => r.name)).toEqual(other.players.map((p) => `${p.firstName} ${p.lastName}`));
+    expect(nh.rows.every((r) => /^p[0-9a-f]+$/.test(r.key) && r.anchor !== null)).toBe(true);
+    const html = renderToStaticMarkup(createElement(TeamRoster, { view: nh })).replace(/<!-- -->/g, '');
+    expect(html).toContain(`MaxPreps lists no players for ${nh.teamName}.`);
+    expect(html).toContain(other.summary);
+    expect(html).toContain(`href="${other.source.replace(/&/g, '&amp;')}"`);
+    expect(textOf(html)).toContain(`From the school’s list, read ${nh.schoolListAsOf}.`);
+    for (const r of nh.rows) expect(html, r.name).toContain(r.name);
+    expect(html).not.toContain('No other public source we checked');
+    // The list is the roster, so nothing it gives is marked as from elsewhere.
+    expect(nh.hasElsewhere).toBe(false);
+    // The source's "GK" reads in the site's words; a player it gives no position has none.
+    expect(nh.rows.filter((r) => r.facts.length > 0).map((r) => [r.name, r.facts.map((f) => f.text)])).toEqual([
+      ['Katelyn Clark', ['Goalkeeper']],
+      ['Paris Rodriguez', ['Goalkeeper']],
     ]);
-    // A listed player's own recruiting pages show on her row, as on a MaxPreps row (2026-11-26: 13 players, 15 pages).
-    const withPages = ['marina', 'newport-harbor'].flatMap((slug) =>
-      views.find((v) => v.slug === slug)!.view.listedRows.filter((r) => r.profiles.length > 0).map((r) => [slug, r.name, r.profiles.length]),
-    );
-    expect(withPages).toHaveLength(13);
-    expect(withPages.reduce((n, [, , k]) => n + (k as number), 0)).toBe(15);
-    const shepherd = nh.listedRows.find((r) => r.name === 'Kate Shepherd')!;
-    const shepherdHtml = renderToStaticMarkup(createElement(TeamRoster, { view: nh }));
-    for (const link of shepherd.profiles) expect(shepherdHtml).toContain(`href="${link.url}"`);
-    // A listed player's club tie (clubs.json listedAffiliations) shows on her row, linked to the club's page.
-    const tiedRows = ['marina', 'newport-harbor'].flatMap((slug) =>
-      views.find((v) => v.slug === slug)!.view.listedRows.filter((r) => r.clubs.length > 0).map((r) => [slug, r.name, r.clubs.map((g) => `${g.label}: ${g.clubs.map((c) => `${c.name} ${c.team ?? ''}`.trim()).join(', ')}`)]),
-    );
-    expect(tiedRows).toEqual([
-      ['marina', 'Anna Schwab', ['Club: VCRD']],
-      ['newport-harbor', 'Kate Shepherd', ['Club: VCRD VCRD/Rush Devils']],
+    // Her own recruiting pages show on her row, as on a MaxPreps row (2026-11-26: 13 players, 15 pages; 12 and 14 at
+    // Newport Harbor since Marina's one is on a MaxPreps row).
+    const withPages = nh.rows.filter((r) => r.profiles.length > 0);
+    expect(withPages).toHaveLength(12);
+    expect(withPages.reduce((n, r) => n + r.profiles.length, 0)).toBe(14);
+    const shepherd = nh.rows.find((r) => r.name === 'Kate Shepherd')!;
+    for (const link of shepherd.profiles) expect(html).toContain(`href="${link.url.replace(/&/g, '&amp;')}"`);
+    // …and her club tie, linked to the club's page.
+    expect(nh.rows.filter((r) => r.clubs.length > 0).map((r) => [r.name, r.clubs.map((g) => `${g.label}: ${g.clubs.map((c) => `${c.name} ${c.team ?? ''}`.trim()).join(', ')}`)])).toEqual([
+      ['Kate Shepherd', ['Club: VCRD VCRD/Rush Devils']],
     ]);
-    const marinaHtml = renderToStaticMarkup(createElement(TeamRoster, { view: views.find((v) => v.slug === 'marina')!.view }));
+    // Marina's Anna Schwab keeps her page and her club on her MaxPreps row: both are filed under her, not under a row.
+    const marina = views.find((v) => v.slug === 'marina')!.view;
+    expect(marina.record).toBe('maxpreps');
+    const anna = marina.rows.find((r) => r.name === 'Anna Schwab')!;
+    expect(anna.profiles.map((x) => x.url)).toEqual(['https://nfhca.sportsrecruits.com/athlete/anna_schwab']);
+    const marinaHtml = renderToStaticMarkup(createElement(TeamRoster, { view: marina }));
     expect(marinaHtml).toContain('href="/clubs/vcrd"');
     expect(marinaHtml).toContain('Anna Schwab’s club: ');
-    // Every other team has no listed rows, and a team with MaxPreps rows never shows one.
-    for (const { slug, view } of views.filter((v) => !['marina', 'newport-harbor'].includes(v.slug))) {
-      expect(view.listedRows, slug).toEqual([]);
-    }
+    expect(marinaHtml).not.toContain('From the school’s list');
   });
 
   it('shows the coaches and their sources for a team with no list', () => {
@@ -713,15 +720,18 @@ describe('profile link text', () => {
   });
 });
 
-describe('a rosterBehind grade conflict: MaxPreps\' roster shows last season\'s grade', () => {
-  const player = { athleteId: 'a1', fullName: 'Jane Doe' };
-  const conflict = (kind: RosterConflict['kind'], source: string): RosterConflict => ({
-    field: 'grade', kept: '11', other: '12', kind, source, note: null, rosterBehind: true,
+describe('a listBehind grade conflict: the roster\'s list shows last season\'s grade', () => {
+  /** A row that shows the grade a person recorded from `source`; its list of record still shows the one below. */
+  const player = (kind: Exclude<MergedPlayer['provenance']['grade'], 'list' | null>['kind'], source: string): Pick<MergedPlayer, 'key' | 'fullName' | 'provenance'> => ({
+    key: 'p1',
+    fullName: 'Jane Doe',
+    provenance: { name: 'list', grade: { kind, source, derived: false, preferred: true }, positions: null, jersey: null, height: null },
   });
+  const behind: RowConflict = { field: 'grade', kept: '12', other: '11', kind: 'maxpreps-roster', source: null, listBehind: true, listOverruled: false, listTwice: false };
   const senior = `senior (class of ${classOf(getRosters().season, 12)})`;
 
-  it('names the grade, the class year and the page, whichever kind cites it', () => {
-    const cases: Array<[RosterConflict['kind'], string, string]> = [
+  it('names the grade shown, its class year and the page it is from, whichever kind that page is', () => {
+    const cases: Array<[Parameters<typeof player>[0], string, string]> = [
       ['hudl', 'https://www.hudl.com/profile/123456/Jane-Doe', 'the player’s Hudl profile'],
       ['recruiting-profile', 'https://www.ncsasports.org/basketball-recruiting/california/x/y/jane-doe', 'the player’s NCSA profile'],
       ['recruiting-profile', 'https://my.sportsrecruits.com/athlete/jane_doe', 'the player’s SportsRecruits profile'],
@@ -730,23 +740,56 @@ describe('a rosterBehind grade conflict: MaxPreps\' roster shows last season\'s 
       ['news', 'https://example-student-paper.org/2026/11/story', 'a news story'],
     ];
     for (const [kind, url, label] of cases) {
-      expect(conflictLine(player, conflict(kind, url), 0), url).toMatchObject({
-        field: 'grade', shown: 'junior', other: senior, now: null, derived: false, sourceLabel: label, sourceUrl: url, rosterBehind: true,
+      expect(conflictLine(player(kind, url), behind, 0), url).toMatchObject({
+        field: 'grade', shown: senior, other: 'junior', now: null, derived: false, sourceLabel: label, sourceUrl: url, listBehind: true, listWords: 'MaxPreps’ roster',
       });
     }
-    // The same grade conflict without the marker reads as it always did.
-    const plain = { ...conflict('hudl', 'https://www.hudl.com/team/v2/1/roster'), rosterBehind: undefined };
-    expect(conflictLine(player, plain, 0)).toMatchObject({ other: 'senior', sourceLabel: 'the team’s Hudl page', rosterBehind: false });
+    // A squad read from the school's list names that list as the one behind.
+    expect(conflictLine(player('hudl', 'https://www.hudl.com/profile/123456/Jane-Doe'), behind, 0, 'school').listWords).toBe('the school’s list');
+    // A grade two pages simply disagree on reads as it always did: what the row shows, and what the other page shows.
+    const plain: RowConflict = { field: 'grade', kept: '11', other: '12', kind: 'hudl', source: 'https://www.hudl.com/team/v2/1/roster', listBehind: false, listOverruled: false, listTwice: false };
+    expect(conflictLine({ ...player('hudl', 'x'), provenance: { ...player('hudl', 'x').provenance, grade: 'list' } }, plain, 0)).toMatchObject({
+      shown: 'junior', other: 'senior', sourceLabel: 'the team’s Hudl page', listBehind: false, listWords: null,
+    });
   });
 
-  it('says on the page that the roster shows last season\'s grade', () => {
+  it('words any other value a person marked as right the same way: shown here, from the page, and what the list shows', () => {
+    const overruled: RowConflict = { field: 'jersey', kept: '14', other: '4', kind: 'maxpreps-roster', source: null, listBehind: false, listOverruled: true, listTwice: false };
+    const row: Pick<MergedPlayer, 'key' | 'fullName' | 'provenance'> = {
+      key: 'p1',
+      fullName: 'Jane Doe',
+      provenance: { name: 'list', grade: 'list', positions: 'list', jersey: { kind: 'school-site', source: 'https://example-school.org/roster', derived: false, preferred: true }, height: null },
+    };
+    const line = conflictLine(row, overruled, 0);
+    expect(line).toMatchObject({ field: 'number', shown: '14', other: '4', sourceLabel: 'the school site', sourceUrl: 'https://example-school.org/roster', listBehind: false, listOverruled: true, listWords: 'MaxPreps’ roster' });
     const base = buildRosterView(TEAMS[0].slug)!;
-    const line = conflictLine(player, conflict('recruiting-profile', 'https://www.ncsasports.org/a/b/jane-doe'), 0);
+    const text = decodeEntities(stripTags(renderToStaticMarkup(createElement(TeamRoster, { view: { ...base, conflicts: [line] } })), ''))
+      .replace(/\s+/g, ' ')
+      .replace(/ \(opens in a new tab\)/g, '');
+    expect(text).toContain('Jane Doe: number 14 here, from the school site; MaxPreps’ roster shows 4.');
+  });
+
+  it('says so where the list of record names a player twice and its two rows differ', () => {
+    const twice: RowConflict = { field: 'jersey', kept: '12', other: '20', kind: 'maxpreps-roster', source: 'https://www.maxpreps.com/x/roster/', listBehind: false, listOverruled: false, listTwice: true };
+    const row: Pick<MergedPlayer, 'key' | 'fullName' | 'provenance'> = { key: 'p1', fullName: 'Jane Doe', provenance: { name: 'list', grade: 'list', positions: 'list', jersey: 'list', height: null } };
+    const line = conflictLine(row, twice, 0);
+    expect(line).toMatchObject({ field: 'number', shown: '12', other: '20', sourceLabel: 'MaxPreps’ roster', listTwice: true, listWords: 'MaxPreps’ roster' });
+    const base = buildRosterView(TEAMS[0].slug)!;
+    const text = decodeEntities(stripTags(renderToStaticMarkup(createElement(TeamRoster, { view: { ...base, conflicts: [line] } })), ''))
+      .replace(/\s+/g, ' ')
+      .replace(/ \(opens in a new tab\)/g, '');
+    expect(text).toContain('Jane Doe: number 12 here; MaxPreps’ roster lists the player twice, and the other row says 20.');
+    expect(conflictLine(row, twice, 0, 'school').sourceLabel).toBe('the school’s list');
+  });
+
+  it('says on the page which grade is shown, where it is from, and that the list shows last season\'s', () => {
+    const base = buildRosterView(TEAMS[0].slug)!;
+    const line = conflictLine(player('recruiting-profile', 'https://www.ncsasports.org/a/b/jane-doe'), behind, 0);
     const text = decodeEntities(stripTags(renderToStaticMarkup(createElement(TeamRoster, { view: { ...base, conflicts: [line] } })), ''))
       .replace(/\s+/g, ' ')
       .replace(/ \(opens in a new tab\)/g, ''); // the link's screen-reader note
     expect(text).toContain(
-      `Jane Doe: grade junior here, ${senior} on the player’s NCSA profile; MaxPreps’ roster still shows last season’s grade.`,
+      `Jane Doe: grade ${senior} here, from the player’s NCSA profile; MaxPreps’ roster still shows last season’s grade, junior.`,
     );
   });
 });

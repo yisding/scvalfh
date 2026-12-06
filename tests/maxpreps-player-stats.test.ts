@@ -13,7 +13,7 @@ import path from 'node:path';
 
 import { describe, expect, it, vi } from 'vitest';
 
-import { getRosters } from '../lib/players/rosters';
+import { readRosterCapture } from '../lib/players/roster-captures';
 import { MaxPrepsClient, NEXT_DATA_RE } from '../lib/sources/maxpreps';
 import {
   fetchPlayerStats,
@@ -42,7 +42,8 @@ const TEAMS = teamsInLeague('scval');
 
 const raw = (slug: string): unknown =>
   JSON.parse(readFileSync(path.join(FIXTURE_DIR, `stats-${slug}.json`), 'utf8')) as unknown;
-const rosterOf = (slug: string) => getRosters().teams.find((t) => t.slug === slug)!;
+const CAPTURE = readRosterCapture();
+const rosterOf = (slug: string) => CAPTURE.teams.find((t) => t.slug === slug)!;
 const parse = (slug: string) =>
   parsePlayerStats(raw(slug), { expectedTeamId: rosterOf(slug).maxprepsTeamId! });
 
@@ -174,7 +175,9 @@ describe('parsePlayerStats over the captures', () => {
       for (const l of lines) {
         expect(l.onRoster, `${team.slug} ${l.shortName}`).toBe(true);
         const last = l.shortName.split(' ').slice(1).join(' ');
-        expect(l.fullName, `${team.slug} ${l.shortName}`).toContain(last);
+        // The captures are of 2026-10-02; MaxPreps has since respelled one name the roster now carries (2026-12-05).
+        const respelled: Record<string, string> = { 'saint-francis N. Lagenfeld': 'Langenfeld' };
+        expect(l.fullName, `${team.slug} ${l.shortName}`).toContain(respelled[`${team.slug} ${l.shortName}`] ?? last);
       }
     }
   });

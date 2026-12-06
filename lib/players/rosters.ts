@@ -1,26 +1,30 @@
 /**
- * The read API for data/field-hockey/rosters.json and data/field-hockey/rosters-enrichment.json — every registry team's
- * roster, all nine leagues and the five independents (SPEC §1.1j).
+ * The read API for the rosters every page shows: each registry team's varsity and JV squad, from
+ * data/<sport>/team-rosters.json (lib/players/team-rosters-schema.ts).
  *
- * Two files, one view:
- *   - data/field-hockey/rosters.json is the MaxPreps roster, rebuilt by `scripts/fetch-rosters.ts` (by hand or
- *     on a weekly schedule, not by the twice-daily cron).
- *   - data/field-hockey/rosters-enrichment.json is what other public sources add — school athletics sites, a
- *     school roster PDF, school and local papers, MaxPreps career, JV and earlier-season pages — joined on team slug +
- *     MaxPreps athleteId. It only ever fills a blank; where a source disagrees with MaxPreps,
- *     MaxPreps stays and the disagreement is recorded. `getEnrichedTeamRoster` merges the two and says, per field,
- *     where each value came from, and gives each row its player's own recruiting profiles (NCSA and the like, and
- *     MaxPreps career pages the player has claimed): data/player-accounts.json files them under the person, and
- *     data/<sport>/player-index.json (lib/players/player-index.ts) says which person each row is. Both files hold one entry per registry team (102); a team no run
- *     has covered yet is status 'pending', and a team nothing was found for has an empty overlay.
- *     A team's entry may also say what other public sources showed for its current roster
- *     (`otherRosters`, below), which is what a team page with no MaxPreps players may claim.
+ * That file is this site's own account of who is on a team, built by `pnpm build-players` from the player
+ * registry and the lists it was built from (lib/players/team-rosters-build.ts). No page reads a source's own
+ * roster file: MaxPreps' roster pages (data/<sport>/rosters.json, jv-rosters.json) and the schools' own lists
+ * are what a squad is BUILT from, and each squad says which of them is its list of record. So a row here is a
+ * person of the registry (`playerId`, which no roster refresh and no new season changes), and what is filed
+ * under a person (her recruiting pages, club ties, commitment: lib/players/player-index.ts, clubs.ts, commits.ts)
+ * finds her row by that id, with no source's row id in between.
  *
- * Both are imported so the build bundles them, for the reason lib/history/history.ts and lib/data.ts give:
- * a Worker has no project filesystem. Both are validated once at module scope, and the merge rules
- * are asserted at load time too, so a bad file fails at import time rather than half-way through a
- * render. `SCVAL_ROSTERS` / `SCVAL_ROSTERS_ENRICHMENT` swap in other files through node:fs (Node
- * only; never set them on a Worker).
+ * What this module adds to the file, at load:
+ *   - each row in the shape the pages read (MergedPlayer), every value tagged with where it was read: the squad's
+ *     list of record, or another page (the overlay's, or the other list's), which the team page marks †
+ *   - each row's own recruiting pages (data/player-accounts.json through the player index), held to the row: a
+ *     class year a page states must agree with the grade the row shows, and a MaxPreps career page shows only on
+ *     a row one of whose MaxPreps rows is of that career. A page that fails is roster drift
+ *     (lib/players/roster-drift.ts): left off the row and reported
+ *   - the team's curated facts from data/<sport>/rosters-enrichment.json, which are about the team and not a row:
+ *     its coaches, the pages consulted, the notes, and what other public sources showed for its roster
+ *     (`otherRosters`, `schoolRoster`, `listOfRecord`)
+ *   - the overlay's records no roster row answers to any more (the file's `unplaced`), reported as drift
+ *
+ * Both files are imported so the build bundles them (a Worker has no project filesystem) and validated once at
+ * module scope, so a bad file fails at import time rather than half-way through a render. `SCVAL_TEAM_ROSTERS` /
+ * `SCVAL_ROSTERS_ENRICHMENT` swap in other files through node:fs (Node only; never set them on a Worker).
  */
 
 import { z } from 'zod';
@@ -29,35 +33,38 @@ import bundledEnrichmentBasketball from '../../data/basketball/rosters-enrichmen
 import bundledEnrichmentVolleyball from '../../data/volleyball/rosters-enrichment.json';
 import bundledEnrichmentSoccer from '../../data/soccer/rosters-enrichment.json';
 import bundledEnrichmentValSoccer from '../../data/val-soccer/rosters-enrichment.json';
-import bundledRostersFieldHockey from '../../data/field-hockey/rosters.json';
-import bundledRostersBasketball from '../../data/basketball/rosters.json';
-import bundledRostersVolleyball from '../../data/volleyball/rosters.json';
-import bundledRostersSoccer from '../../data/soccer/rosters.json';
-import bundledRostersValSoccer from '../../data/val-soccer/rosters.json';
+import bundledTeamRostersFieldHockey from '../../data/field-hockey/team-rosters.json';
+import bundledTeamRostersBasketball from '../../data/basketball/team-rosters.json';
+import bundledTeamRostersVolleyball from '../../data/volleyball/team-rosters.json';
+import bundledTeamRostersSoccer from '../../data/soccer/team-rosters.json';
+import bundledTeamRostersValSoccer from '../../data/val-soccer/team-rosters.json';
 import { readOverride, validateData } from '../data-file';
 import {
+  CONFLICT_KINDS,
   RosterEnrichmentSchema,
-  RostersSchema,
-  type EnrichedGrade,
-  type EnrichedHeight,
-  type EnrichedJersey,
-  type EnrichedName,
-  type EnrichedPlayer,
-  type EnrichedPositions,
   type EnrichedTeam,
   type EnrichmentSource,
   type PlayerProfile,
   type RosterCoach,
-  type RosterConflict,
   type RosterEnrichment,
-  type RosterPlayer,
-  type Rosters,
-  type TeamRoster,
 } from './rosters-schema';
-import { isPlaceholderRow } from './placeholder-name';
-import { accountsOfPerson, assertPlayerIndexSeason, homeRow, isCareerPage, personOfName, personOfRow, rowsOfPerson } from './player-index';
+import { accountsOfPerson, assertPlayerIndexSeason, isCareerPage } from './player-index';
 import { reportDrift } from './roster-drift';
+import {
+  ROSTER_LIST_SOURCES,
+  TeamRostersFileSchema,
+  type Cite,
+  type LineConflict,
+  type RosterLine,
+  type RosterListSource,
+  type Squad,
+  type SquadLevel,
+  type SquadList,
+  type TeamRostersFile,
+} from './team-rosters-schema';
 import { dateKey, httpUrl, httpsUrl } from '../schema-primitives';
+import { SPORT_ID } from '../sports/current';
+import { getTeamBySlug } from '../teams';
 import type { TeamSlug } from '../types';
 
 /** Names this module in a failed override read. */
@@ -66,41 +73,28 @@ const MODULE = 'lib/players/rosters.ts';
 /** This build's copy (data/<sport>/: lib/sports/current.ts DATA_DIR). */
 const bundledEnrichment = process.env.SCVAL_SPORT === 'basketball' ? bundledEnrichmentBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledEnrichmentVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledEnrichmentValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledEnrichmentSoccer : bundledEnrichmentFieldHockey;
 /** This build's copy (data/<sport>/: lib/sports/current.ts DATA_DIR). */
-const bundledRosters = process.env.SCVAL_SPORT === 'basketball' ? bundledRostersBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledRostersVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledRostersValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledRostersSoccer : bundledRostersFieldHockey;
+const bundledTeamRosters = process.env.SCVAL_SPORT === 'basketball' ? bundledTeamRostersBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledTeamRostersVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledTeamRostersValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledTeamRostersSoccer : bundledTeamRostersFieldHockey;
 
-export type {
-  EnrichedGrade,
-  EnrichedHeight,
-  EnrichedJersey,
-  EnrichedName,
-  EnrichedPlayer,
-  EnrichedPositions,
-  EnrichedTeam,
-  EnrichmentSource,
-  PlayerProfile,
-  ProfilePlatform,
-  RosterCoach,
-  RosterConflict,
-  RosterEnrichment,
-  RosterPlayer,
-  Rosters,
-  TeamRoster,
-} from './rosters-schema';
+export type { EnrichmentSource, PlayerProfile, ProfilePlatform, RosterCoach, RosterEnrichment } from './rosters-schema';
+
+/** What MaxPreps' read of a team's roster page came to (lib/players/rosters-schema.ts TeamRosterStatus). */
+export type TeamRosterStatus = NonNullable<SquadList['status']>;
+export type { RosterListSource, Squad, SquadLevel, SquadList, TeamRostersFile } from './team-rosters-schema';
 
 /**
- * What other public sources showed for a team's CURRENT roster — the one claim a team page with
- * no MaxPreps players makes about them, so it is recorded per team rather than inferred:
- *   none         looked, and no other source publishes a current roster (`note`: what was looked at)
- *   partial      a source lists current players, but not in a form that can be joined to MaxPreps
- *                rows (Marin Academy: first name, last initial and class year); `summary` says what
+ * What OTHER public sources showed for a team's current roster, recorded per team in
+ * rosters-enrichment.json (`otherRosters`):
+ *   none         a named search found no current roster anywhere else: `note` says what was looked at
+ *   partial      a source names some of the team (a news story's five starters): `summary` says what
  *                it lists and `source` links it
  *   listed       a source publishes the team's whole current varsity list with full names (Marina's
  *                athletics site, Newport Harbor's team site, 2026-11-26), transcribed as written in
- *                `players`, in the source's order. The page shows it in place of the empty MaxPreps
- *                list. Each listed player is a person in the registry (by her name on the list), so her own
- *                recruiting pages, club ties and commitment show on her row (listedPlayerProfiles,
- *                lib/players/clubs.ts, lib/players/commits.ts); once
- *                MaxPreps lists anyone for the team, MaxPreps' rows are shown and this is not
+ *                `players`, in the source's order, with whatever of number, grade, position, height and
+ *                captaincy it gives. This is the school's own list of the squad
+ *                (lib/players/team-rosters-build.ts): the list of record while MaxPreps lists nobody, or where
+ *                a person says so (`listOfRecord`); otherwise it fills what MaxPreps leaves blank and its
+ *                disagreements are kept. The build reads it as a school list, the same shape and rules as a
+ *                school's JV list in jv-rosters-school-sites.json (lib/players/school-lists.ts)
  *   not-checked  nobody looked; the default for a team whose entry does not say
  * It sits beside lib/players/rosters-schema.ts' team record (whose schema ignores unknown keys) and is
  * validated here, at load.
@@ -111,6 +105,11 @@ const ListedPlayerSchema = z
     lastName: z.string().min(1),
     /** The source's own position text ("GK"), or null where it gives none: shown through positionFromText. */
     position: z.string().min(1).nullable(),
+    /** What else the list gives for the player; left out where it gives none. */
+    jersey: z.string().min(1).nullable().optional(),
+    grade: z.number().int().min(9).max(12).nullable().optional(),
+    height: z.string().regex(/^\d'\d{1,2}"$/, 'expected feet\'inches"').nullable().optional(),
+    captain: z.boolean().optional(),
   })
   .strict();
 export type ListedPlayer = z.infer<typeof ListedPlayerSchema>;
@@ -170,123 +169,34 @@ export const SchoolRosterSchema = z.discriminatedUnion('status', [
 ]);
 export type SchoolRoster = z.infer<typeof SchoolRosterSchema>;
 
-const OtherRostersFileSchema = z.object({
+/**
+ * A person's choice of the list that says who is on a team's squad, where the rule
+ * (lib/players/team-rosters-build.ts: MaxPreps for varsity where it lists anyone; the fuller list for JV) picks the
+ * worse one: MaxPreps still carries last season's team, a coach entered half of it, the school's page is the one
+ * kept up. Per level, with the reason and the day it was decided in `basis`. The other list still fills blanks and
+ * its disagreements are still shown. A choice of a list that names nobody is not honoured (`pnpm build-players`
+ * warns), so a school page taken down never empties a roster.
+ */
+export const ListOfRecordSchema = z
+  .object({
+    varsity: z.enum(ROSTER_LIST_SOURCES).optional(),
+    jv: z.enum(ROSTER_LIST_SOURCES).optional(),
+    basis: z.string().min(1),
+  })
+  .strict()
+  .refine((l) => l.varsity !== undefined || l.jv !== undefined, 'names no level');
+export type ListOfRecord = z.infer<typeof ListOfRecordSchema>;
+
+const TeamFactsFileSchema = z.object({
   teams: z.array(
-    z.object({ slug: z.string(), otherRosters: OtherRostersSchema.optional(), schoolRoster: SchoolRosterSchema.optional() }),
+    z.object({
+      slug: z.string(),
+      otherRosters: OtherRostersSchema.optional(),
+      schoolRoster: SchoolRosterSchema.optional(),
+      listOfRecord: ListOfRecordSchema.optional(),
+    }),
   ),
 });
-
-function loadOtherRosters(): Map<string, OtherRosters> {
-  const file = validateData(
-    'rosters-enrichment otherRosters',
-    OtherRostersFileSchema,
-    readOverride(MODULE, 'SCVAL_ROSTERS_ENRICHMENT', bundledEnrichment),
-  );
-  return new Map(file.teams.map((t) => [t.slug, t.otherRosters ?? NOT_CHECKED]));
-}
-
-function loadSchoolRosters(): Map<string, SchoolRoster> {
-  const file = validateData(
-    'rosters-enrichment schoolRoster',
-    OtherRostersFileSchema,
-    readOverride(MODULE, 'SCVAL_ROSTERS_ENRICHMENT', bundledEnrichment),
-  );
-  return new Map(file.teams.flatMap((t) => (t.schoolRoster ? [[t.slug, t.schoolRoster] as const] : [])));
-}
-
-function loadRosters(): Rosters {
-  return validateData('rosters', RostersSchema, readOverride(MODULE, 'SCVAL_ROSTERS', bundledRosters));
-}
-
-/**
- * The overlay's rules, checked against the base at load time (the schema alone cannot see both files):
- * every record joins to a MaxPreps row of the same team under the row's own fullName, a filled field
- * was null on MaxPreps, and a recorded conflict's `kept` value is MaxPreps' own (and a `rosterBehind` one's
- * is a grade MaxPreps shows).
- *
- * Every one of those rules reads the MaxPreps row, which each roster refresh rewrites, so a record that
- * held when it was written can break with no edit of the overlay. A break is roster drift
- * (lib/players/roster-drift.ts), not a load failure: the part of the record the row no longer supports
- * is left out (the whole record when it no longer joins, else the one field, conflict or profile) and
- * the drift is reported. MaxPreps' value is what the page shows either way. Only a file of another
- * season or a team rosters.json does not hold still throws.
- */
-function loadEnrichment(base: Rosters): RosterEnrichment {
-  const enrichment = validateData(
-    'rosters-enrichment',
-    RosterEnrichmentSchema,
-    readOverride(MODULE, 'SCVAL_ROSTERS_ENRICHMENT', bundledEnrichment),
-  );
-  if (enrichment.season !== base.season) {
-    throw new Error(`rosters-enrichment is for season ${enrichment.season}, rosters for ${base.season}`);
-  }
-  for (const team of enrichment.teams) {
-    const baseTeam = base.teams.find((t) => t.slug === team.slug);
-    if (!baseTeam) throw new Error(`rosters-enrichment: ${team.slug} / -: no such team in rosters.json`);
-    const byId = new Map(baseTeam.players.map((p) => [p.athleteId, p]));
-    team.players = team.players.filter((e) => {
-      const drift = (what: string, leftOut: 'record' | 'field') =>
-        reportDrift({ file: 'rosters-enrichment', teamSlug: team.slug, who: e.fullName, key: e.athleteId, what, leftOut });
-      const p = byId.get(e.athleteId);
-      if (!p) {
-        drift(`athleteId ${e.athleteId} is not a MaxPreps row of this team`, 'record');
-        return false;
-      }
-      if (e.fullName !== p.fullName) {
-        // A record whose name no longer matches may name someone else now: leave it all out, never misattribute it.
-        drift(`MaxPreps spells this player "${p.fullName}"`, 'record');
-        return false;
-      }
-      // A name fills only the one blank MaxPreps leaves in a name: its stand-in for a bare number.
-      if (e.name && !isPlaceholderRow(p)) {
-        drift('name would overwrite a MaxPreps name', 'field');
-        e.name = null;
-      }
-      if (e.name && p.jersey === null) {
-        drift('a name is tied to a number, and this row has none', 'field');
-        e.name = null;
-      }
-      if (e.grade && p.grade !== null) {
-        drift('grade would overwrite a MaxPreps value', 'field');
-        e.grade = null;
-      }
-      if (e.positions && p.position !== null) {
-        drift('positions would overwrite a MaxPreps value', 'field');
-        e.positions = null;
-      }
-      if (e.jersey && p.jersey !== null) {
-        drift('jersey would overwrite a MaxPreps value', 'field');
-        e.jersey = null;
-      }
-      if (e.height && p.height !== null) {
-        drift('height would overwrite a MaxPreps value', 'field');
-        e.height = null;
-      }
-      // MaxPreps catching up ends a `rosterBehind` conflict: once the roster shows the grade the conflict's page
-      // gave (`other`), the record is settled, not broken, and it is dropped here without a report.
-      e.conflicts = e.conflicts.filter((c) => !(c.rosterBehind && p.grade !== null && String(p.grade) === c.other));
-      e.conflicts = e.conflicts.filter((c) => {
-        const own =
-          c.field === 'grade' ? (p.grade === null ? (e.grade ? String(e.grade.value) : null) : String(p.grade))
-          : c.field === 'jersey' ? p.jersey
-          : c.field === 'position' ? p.position
-          : p.height;
-        if (c.kept !== own) {
-          drift(`conflict on ${c.field} says kept="${c.kept}" but the roster shows "${own}"`, 'field');
-          return false;
-        }
-        // A stale grade is MaxPreps' own: a grade the overlay filled is not "the roster's last season".
-        if (c.rosterBehind && p.grade === null) {
-          drift("rosterBehind says MaxPreps shows last season's grade, but MaxPreps shows no grade", 'field');
-          return false;
-        }
-        return true;
-      });
-      return true;
-    });
-  }
-  return enrichment;
-}
 
 /** The graduation year of a player in `grade` during `season`: in "26-27" a senior is class of 2027. */
 export function classOf(season: string, grade: number): number {
@@ -295,163 +205,281 @@ export function classOf(season: string, grade: number): number {
   return 2000 + Number(m[2]) + (12 - grade);
 }
 
+// ---------------------------------------------------------------- a row
+
+/** The kinds of page a value or a disagreement cites: the overlay's kinds, and MaxPreps' own roster page as the other list. */
+export type RowSourceKind = (typeof CONFLICT_KINDS)[number] | 'maxpreps-roster';
+
+/** A page other than the squad's list of record that a row's value was read from. */
+export interface RowSource {
+  kind: RowSourceKind;
+  /** The page; null for a school's list no public page carries. */
+  source: string | null;
+  /** true for a grade worked out from a class year on another season. */
+  derived: boolean;
+  /** true for a value shown in place of the list of record's own (a grade the list is a season behind on). */
+  preferred: boolean;
+}
+
+/** Where a row's value came from: the squad's list of record, another page, or nowhere (a blank). */
+export type FieldProvenance = 'list' | RowSource | null;
+
+/** A source that says something else than the row shows. */
+export interface RowConflict {
+  field: 'jersey' | 'grade' | 'position' | 'height';
+  /** What the row shows, as text; null when it shows nothing for the field. */
+  kept: string | null;
+  other: string;
+  kind: RowSourceKind;
+  source: string | null;
+  /**
+   * Grade only: `other` is the list of record's own grade, a season behind, and the row shows the grade a person
+   * marked as the right one from the page its provenance names.
+   */
+  listBehind: boolean;
+  /**
+   * Any field: `other` is the list of record's own value, and the row shows the one a person marked as right
+   * from the page its provenance names (the overlay's `preferred`).
+   */
+  listOverruled: boolean;
+  /**
+   * The list of record names the player twice, and `other` is what its other row says: a disagreement of the list
+   * with itself (Milpitas basketball's MaxPreps roster has one player as #12 and as #20).
+   */
+  listTwice: boolean;
+}
+
+const GRADE_CLASSES = ['Fr.', 'So.', 'Jr.', 'Sr.'] as const;
+
+/** One player on a squad, as the pages read the row. */
+export interface MergedPlayer {
+  /** The row's key within its squad: the person's registry id, or `row:…` for a row that is nobody the registry knows. */
+  key: string;
+  /** The person (data/players.json `id`); null for MaxPreps' unnamed stand-in and a name two players of a list share. */
+  playerId: string | null;
+  /** The MaxPreps roster rows that are this player: what a stat line joins by. [] for a row no MaxPreps row backs. */
+  athleteIds: readonly string[];
+  /** The first of them, or null. */
+  athleteId: string | null;
+  careerId: string | null;
+  careerProfileId: string | null;
+  careerUrl: string | null;
+  firstName: string | null;
+  lastName: string | null;
+  fullName: string;
+  /** A string on purpose: "00" and "21/88" occur. */
+  jersey: string | null;
+  grade: number | null;
+  /** "Sr." / "Jr." / "So." / "Fr.", in step with `grade`. */
+  gradeClass: (typeof GRADE_CLASSES)[number] | null;
+  /** MaxPreps' codes, or a school's own words (`positionsInWords`). */
+  positions: string[];
+  /** `positions` joined with ", "; null when blank. */
+  position: string | null;
+  /** true when `positions` are a school list's own words ("Midfield", "Winger/Striker"), not MaxPreps' codes. */
+  positionsInWords: boolean;
+  height: string | null;
+  heightInches: number | null;
+  isCaptain: boolean;
+  /** As another source spells the name, when a person recorded it. */
+  sourceName: string | null;
+  /** MaxPreps' stand-in name for the row ("Player #11") where a source named the player; null otherwise. */
+  listedAs: string | null;
+  /** The squad the row is on. */
+  level: SquadLevel;
+  provenance: {
+    /** null on MaxPreps' "Player #11" stand-in until a source names it. */
+    name: FieldProvenance;
+    grade: FieldProvenance;
+    positions: FieldProvenance;
+    jersey: FieldProvenance;
+    height: FieldProvenance;
+  };
+  /** Sources that disagree with the value shown. */
+  conflicts: RowConflict[];
+  /** The player's own recruiting pages (NCSA and the like), in data/player-accounts.json's order. */
+  profiles: PlayerProfile[];
+}
+
 /** What the class-year helpers read from a row: its grade and its recorded conflicts. */
-type GradedRow = { grade: number | null; conflicts: readonly RosterConflict[] };
+type GradedRow = { grade: number | null; conflicts: readonly Pick<RowConflict, 'field' | 'other' | 'listBehind'>[] };
 
 /**
- * The grade a `rosterBehind` conflict gives a row — the player's real one, a grade above the stale
- * grade MaxPreps' roster still shows (lib/players/rosters-schema.ts RosterConflictSchema) — or null.
+ * The list of record's own grade for a row that shows a corrected one (a `listBehind` conflict): last season's,
+ * a grade below what the row shows. null for every other row.
  */
-export function rosterBehindGrade(p: Pick<GradedRow, 'conflicts'>): number | null {
-  const c = p.conflicts.find((x) => x.field === 'grade' && x.rosterBehind === true);
+export function listBehindGrade(p: Pick<GradedRow, 'conflicts'>): number | null {
+  const c = p.conflicts.find((x) => x.field === 'grade' && x.listBehind);
   return c ? Number(c.other) : null;
 }
 
-/**
- * The grade the recruiting pages read a row's class year from: a `rosterBehind` conflict's, else the
- * grade the roster shows. The roster table itself keeps showing MaxPreps' grade.
- */
-export function effectiveGrade(p: GradedRow): number | null {
-  return rosterBehindGrade(p) ?? p.grade;
+/** The grade a row shows, which is the one the recruiting pages read its class year from. */
+export function effectiveGrade(p: Pick<GradedRow, 'grade'>): number | null {
+  return p.grade;
 }
 
-/** The class a row's player graduates with, by effectiveGrade; null without a grade. */
-export function effectiveClassOf(season: string, p: GradedRow): number | null {
-  const grade = effectiveGrade(p);
-  return grade === null ? null : classOf(season, grade);
+/** The class a row's player graduates with; null without a grade. */
+export function effectiveClassOf(season: string, p: Pick<GradedRow, 'grade'>): number | null {
+  return p.grade === null ? null : classOf(season, p.grade);
 }
 
 /**
- * Whether a class year a source states agrees with a row: true for a row with no grade, else when it
- * is the roster grade's class or, for a row with a `rosterBehind` conflict, the corrected grade's.
- * The one test profiles (above), club ties and commitments (lib/players/roster-join.ts) share.
+ * Whether a class year a source states agrees with a row: true for a row with no grade, else when it is the
+ * class of the grade the row shows or, for a row whose list of record is a season behind (`listBehind`), the
+ * class that list's own grade would mean: a page that copies the roster is not wrong about who she is.
+ * The one test profiles (below), club ties and commitments (lib/players/roster-join.ts) share.
  */
 export function classYearAgrees(season: string, p: GradedRow, stated: number): boolean {
   if (p.grade === null) return true;
   if (stated === classOf(season, p.grade)) return true;
-  const behind = rosterBehindGrade(p);
+  const behind = listBehindGrade(p);
   return behind !== null && stated === classOf(season, behind);
 }
 
-const rosters = loadRosters();
-const enrichment = loadEnrichment(rosters);
-const OTHER_ROSTERS = loadOtherRosters();
-const SCHOOL_ROSTERS = loadSchoolRosters();
+// ---------------------------------------------------------------- the files
+
+const file: TeamRostersFile = validateData('team-rosters', TeamRostersFileSchema, readOverride(MODULE, 'SCVAL_TEAM_ROSTERS', bundledTeamRosters));
+if (file.sport !== SPORT_ID) throw new Error(`team-rosters is ${file.sport}'s, this build is ${SPORT_ID}'s`);
+assertPlayerIndexSeason(file.season);
+
+function loadEnrichment(): RosterEnrichment {
+  const enrichment = validateData('rosters-enrichment', RosterEnrichmentSchema, readOverride(MODULE, 'SCVAL_ROSTERS_ENRICHMENT', bundledEnrichment));
+  if (enrichment.season !== file.season) {
+    throw new Error(`rosters-enrichment is for season ${enrichment.season}, rosters for ${file.season}`);
+  }
+  const known = new Set(file.teams.map((t) => t.slug));
+  for (const team of enrichment.teams) {
+    if (!known.has(team.slug)) throw new Error(`rosters-enrichment: ${team.slug} / -: no such team in team-rosters.json`);
+  }
+  return enrichment;
+}
+
+const enrichment = loadEnrichment();
+const teamFacts = validateData('rosters-enrichment team facts', TeamFactsFileSchema, readOverride(MODULE, 'SCVAL_ROSTERS_ENRICHMENT', bundledEnrichment));
+const OTHER_ROSTERS = new Map(teamFacts.teams.map((t) => [t.slug, t.otherRosters ?? NOT_CHECKED]));
+const SCHOOL_ROSTERS = new Map(teamFacts.teams.flatMap((t) => (t.schoolRoster ? [[t.slug, t.schoolRoster] as const] : [])));
+const LIST_OF_RECORD = new Map(teamFacts.teams.flatMap((t) => (t.listOfRecord ? [[t.slug, t.listOfRecord] as const] : [])));
+const ENRICHMENT_BY_SLUG = new Map<string, EnrichedTeam>(enrichment.teams.map((t) => [t.slug, t]));
+
+// What the overlay says that no squad shows (a record no roster row answers to any more, a statement the list rules out): said.
+for (const u of file.unplaced) {
+  reportDrift({ file: 'rosters-enrichment', teamSlug: u.teamSlug, who: u.name, key: u.key, what: u.what, leftOut: u.field ? 'field' : 'record' });
+}
 
 /** The school's own varsity roster page for the team (SchoolRosterSchema), or null when the team has not been checked. */
 export function getSchoolRoster(slug: string): SchoolRoster | null {
   return SCHOOL_ROSTERS.get(slug) ?? null;
 }
-const BASE_BY_SLUG = new Map<string, TeamRoster>(rosters.teams.map((t) => [t.slug, t]));
-const ENRICHMENT_BY_SLUG = new Map<string, EnrichedTeam>(enrichment.teams.map((t) => [t.slug, t]));
-assertPlayerIndexSeason(rosters.season);
 
-/**
- * Each MaxPreps row's recruiting profiles, by `<slug> <athleteId>`: its person's accounts (lib/players/player-index.ts),
- * on her home row only (homeRow: the row her club ties and commitment show on, so a player MaxPreps lists twice has
- * one row with all of it; a MaxPreps career page goes on its own career's row, the home row when that is it),
- * held to the row as the overlay's profiles always were. A class year a page states must
- * agree with the grade the row shows (MaxPreps', else the overlay's, or the corrected grade of a `rosterBehind`
- * conflict: classYearAgrees), and a MaxPreps page is shown only on a row of its own career. A page that fails the
- * class year is roster drift (the grade is the roster's, which a refresh rewrites): left out of the row and reported.
- */
-const PROFILES_BY_ROW: ReadonlyMap<string, PlayerProfile[]> = (() => {
-  const out = new Map<string, PlayerProfile[]>();
-  for (const team of rosters.teams) {
-    const extra = new Map((ENRICHMENT_BY_SLUG.get(team.slug)?.players ?? []).map((e) => [e.athleteId, e]));
-    for (const p of team.players) {
-      if (p.athleteId === null) continue;
-      const person = personOfRow(team.slug, p.athleteId);
-      const home = person === null ? null : homeRow(person);
-      if (home === null) continue;
-      const isHome = home.team === team.slug && home.athleteId === p.athleteId;
-      // The home row's career, when it is a MaxPreps row of a team rosters.json holds: a MaxPreps page of another of
-      // her careers (she was listed twice under two) shows on that career's row instead.
-      const homeCareer = home.athleteId === null ? null : (BASE_BY_SLUG.get(home.team)?.players.find((x) => x.athleteId === home.athleteId)?.careerId ?? null);
-      const e = extra.get(p.athleteId);
-      const row = { grade: p.grade ?? e?.grade?.value ?? null, conflicts: e?.conflicts ?? [] };
-      const profiles = accountsOfPerson(person).filter((x) => {
-        if (x.platform !== 'maxpreps' && !isHome) return false;
-        if (x.platform === 'maxpreps' && (!isCareerPage(x.url, p.careerId) || (!isHome && isCareerPage(x.url, homeCareer)))) return false;
-        if (x.classOf !== null && !classYearAgrees(rosters.season, row, x.classOf)) {
-          reportDrift({
-            file: 'player-accounts',
-            teamSlug: team.slug,
-            who: p.fullName,
-            key: person as string,
-            what: `${x.platform} profile says class of ${x.classOf}, the roster shows grade ${row.grade}`,
-            leftOut: 'field',
-          });
-          return false;
-        }
-        return true;
-      });
-      if (profiles.length > 0) out.set(`${team.slug} ${p.athleteId}`, profiles);
-    }
+/** A person's choice of list of record for the team (ListOfRecordSchema), or null: the rule decides. */
+export function getListOfRecord(slug: string): ListOfRecord | null {
+  return LIST_OF_RECORD.get(slug) ?? null;
+}
+
+// ---------------------------------------------------------------- lines → rows
+
+const LIST_SRC: Record<RosterListSource, Record<SquadLevel, Cite['src']>> = {
+  maxpreps: { varsity: 'maxpreps-roster', jv: 'maxpreps-jv-roster' },
+  school: { varsity: 'school-roster', jv: 'school-jv-roster' },
+};
+
+const KINDS: ReadonlySet<string> = new Set(CONFLICT_KINDS);
+
+/** The kind of page a cite is, as the pages name kinds. */
+function kindOf(c: { src: Cite['src']; kind?: string }, where: string): RowSourceKind {
+  if (c.src === 'enrichment') {
+    if (c.kind === undefined || !KINDS.has(c.kind)) throw new Error(`team-rosters: ${where}: an overlay statement of kind "${c.kind}"`);
+    return c.kind as RowSourceKind;
   }
-  return out;
-})();
-
-/**
- * Whether a person's varsity roster row shows the page `url`: lib/jv/jv-profiles.ts leaves it off her JV list row. A
- * row of the varsity page a school source marks JV is her JV row, so its pages show on the JV list as well.
- */
-export function shownOnVarsityRow(playerId: string, url: string): boolean {
-  return rowsOfPerson(playerId).some(
-    (r) =>
-      r.level === 'varsity' &&
-      r.athleteId !== null &&
-      (PROFILES_BY_ROW.get(`${r.team} ${r.athleteId}`) ?? []).some((x) => x.url === url),
-  );
+  if (c.src === 'maxpreps-roster') return 'maxpreps-roster';
+  if (c.src === 'maxpreps-jv-roster') return 'maxpreps-jv';
+  if (c.src === 'school-roster' || c.src === 'school-jv-roster') return 'school-site';
+  throw new Error(`team-rosters: ${where}: a value read from ${c.src}`);
 }
 
-/**
- * A listed player's recruiting profiles (otherRosters `listed`): her person's accounts, found by her name on the
- * school's list. The list gives no grade to check a class year against, and she has no MaxPreps page to link.
- */
-export function listedPlayerProfiles(slug: string, fullName: string): PlayerProfile[] {
-  return accountsOfPerson(personOfName(slug, 'varsity', fullName)).filter((x) => x.platform !== 'maxpreps');
+function inches(height: string | null): number | null {
+  const m = height === null ? null : /^(\d)'(\d{1,2})"$/.exec(height);
+  return m ? Number(m[1]) * 12 + Number(m[2]) : null;
 }
 
-export function getRosters(): Rosters {
-  return rosters;
-}
-
-export function getRosterEnrichment(): RosterEnrichment {
-  return enrichment;
-}
-
-/** The MaxPreps roster alone, as fetched. */
-export function getTeamRoster(slug: TeamSlug): TeamRoster | undefined {
-  return BASE_BY_SLUG.get(slug);
-}
-
-// ---------------------------------------------------------------- the merged view
-
-/** Where a merged value came from: MaxPreps, an enrichment record, or nowhere. */
-export type FieldProvenance<E> = 'maxpreps' | E | null;
-
-export interface MergedPlayer extends RosterPlayer {
-  /** As a non-MaxPreps source spells the name, when it differs. */
-  sourceName: string | null;
-  /** Only where a school source says which squad the row belongs to (Los Gatos). */
-  level: 'varsity' | 'jv' | null;
-  provenance: {
-    /** 'maxpreps' for every row MaxPreps names; null on its "Player #11" stand-in until a source names it. */
-    name: FieldProvenance<EnrichedName>;
-    grade: FieldProvenance<EnrichedGrade>;
-    positions: FieldProvenance<EnrichedPositions>;
-    jersey: FieldProvenance<EnrichedJersey>;
-    height: FieldProvenance<EnrichedHeight>;
+/** One line of a squad as a row, before its profiles. */
+function rowOf(slug: string, level: SquadLevel, record: RosterListSource, l: RosterLine): MergedPlayer {
+  const where = `${slug} / ${l.name}`;
+  const own = LIST_SRC[record][level];
+  const tag = (c: Cite | null): FieldProvenance =>
+    c === null ? null : c.src === own ? 'list' : { kind: kindOf(c, where), source: c.url ?? null, derived: c.derived === true, preferred: c.preferred === true };
+  const conflict = (c: LineConflict): RowConflict => ({
+    field: c.field === 'positions' ? 'position' : c.field,
+    kept: c.kept,
+    other: c.other,
+    kind: kindOf(c, where),
+    source: c.url ?? null,
+    listBehind: c.listBehind === true,
+    listOverruled: c.listOverruled === true,
+    listTwice: c.src === own && c.listBehind !== true && c.listOverruled !== true,
+  });
+  return {
+    key: l.key,
+    playerId: l.playerId,
+    athleteIds: l.maxpreps?.athleteIds ?? [],
+    athleteId: l.maxpreps?.athleteIds[0] ?? null,
+    careerId: l.maxpreps?.careerId ?? null,
+    careerProfileId: l.maxpreps?.careerProfileId ?? null,
+    careerUrl: l.maxpreps?.careerUrl ?? null,
+    firstName: l.firstName,
+    lastName: l.lastName,
+    fullName: l.name,
+    jersey: l.jersey,
+    grade: l.grade,
+    gradeClass: l.grade === null ? null : GRADE_CLASSES[l.grade - 9],
+    positions: [...l.positions],
+    position: l.positions.length ? l.positions.join(', ') : null,
+    positionsInWords: l.from.positions?.src === 'school-roster' || l.from.positions?.src === 'school-jv-roster',
+    height: l.height,
+    heightInches: inches(l.height),
+    isCaptain: l.captain,
+    sourceName: l.alsoSpelled,
+    listedAs: l.listedAs,
+    level,
+    provenance: { name: tag(l.from.name), grade: tag(l.from.grade), positions: tag(l.from.positions), jersey: tag(l.from.jersey), height: tag(l.from.height) },
+    conflicts: l.conflicts.map(conflict),
+    profiles: [],
   };
-  /** Sources that disagree with the value shown. */
-  conflicts: RosterConflict[];
-  /** The player's own recruiting pages (NCSA and the like), in data/player-accounts.json's order. */
-  profiles: PlayerProfile[];
 }
 
-export interface MergedTeamRoster extends Omit<TeamRoster, 'players'> {
+/** One MaxPreps or school list of a squad, as a page names it. */
+export type RosterList = SquadList;
+
+/** A team's squad at one level, as the pages read it. */
+export interface TeamSquad {
+  /** The list that says who is on the squad; null when no list names anybody. */
+  record: RosterListSource | null;
+  /** 'curated' when a person chose the list (rosters-enrichment.json `listOfRecord`). */
+  chosenBy: Squad['chosenBy'];
+  /** Every list known for the squad, the list of record first. */
+  lists: readonly RosterList[];
+  /** The players, in the list of record's own order. */
   players: MergedPlayer[];
+  /** Players the list of record names who are left off because they are on the team's other squad. */
+  elsewhere: number;
+}
+
+export interface MergedTeamRoster {
+  slug: TeamSlug;
+  /** The registry team's name (lib/teams.ts). */
+  name: string;
+  /** The list the varsity squad is read from; null when no list names anybody. */
+  record: RosterListSource | null;
+  /** MaxPreps' own roster page for the team: what its read came to, the page, and when it was read. */
+  status: TeamRosterStatus;
+  rosterUrl: string | null;
+  fetchedAt: string | null;
+  /** Every list known for the varsity squad, the list of record first. */
+  lists: readonly RosterList[];
+  /** The varsity squad, in the list of record's order. */
+  players: MergedPlayer[];
+  /** Rows of the varsity list of record a school source says are JV: on the JV squad, not here. */
+  jvLeftOut: number;
   coaches: RosterCoach[];
   /** The non-MaxPreps sources consulted for this team. */
   sources: EnrichmentSource[];
@@ -461,124 +489,94 @@ export interface MergedTeamRoster extends Omit<TeamRoster, 'players'> {
   otherRosters: OtherRosters;
 }
 
-function mergePlayer(p: RosterPlayer, e: EnrichedPlayer | undefined, profiles: PlayerProfile[] = []): MergedPlayer {
-  const base: MergedPlayer = {
-    ...p,
-    sourceName: e?.sourceName ?? null,
-    level: e?.level ?? null,
-    provenance: {
-      name: isPlaceholderRow(p) ? null : 'maxpreps',
-      grade: p.grade !== null ? 'maxpreps' : null,
-      positions: p.position !== null ? 'maxpreps' : null,
-      jersey: p.jersey !== null ? 'maxpreps' : null,
-      height: p.height !== null ? 'maxpreps' : null,
-    },
-    conflicts: e?.conflicts ?? [],
-    profiles,
-  };
-  if (!e) return base;
-  if (e.name) {
-    base.firstName = e.name.firstName;
-    base.lastName = e.name.lastName;
-    base.fullName = e.name.value;
-    base.provenance.name = e.name;
-  }
-  if (e.grade) {
-    base.grade = e.grade.value;
-    base.gradeClass = (['Fr.', 'So.', 'Jr.', 'Sr.'] as const)[e.grade.value - 9];
-    base.provenance.grade = e.grade;
-  }
-  if (e.positions) {
-    base.positions = [...e.positions.value];
-    base.position = e.positions.value.join(', ');
-    base.provenance.positions = e.positions;
-  }
-  if (e.jersey) {
-    base.jersey = e.jersey.value;
-    base.provenance.jersey = e.jersey;
-  }
-  if (e.height) {
-    base.height = e.height.value;
-    base.heightInches = e.height.inches;
-    base.provenance.height = e.height;
-  }
-  return base;
+interface Loaded {
+  varsity: TeamSquad;
+  jv: TeamSquad;
 }
 
 /**
- * A row of the team's MaxPreps JV roster (data/<sport>/jv-rosters.json), in the merged shape, as a JV
- * row the overlay says nothing about: what a JV club tie joins when the player has no row here
- * (lib/players/clubs.ts).
+ * Every squad's rows, each with its player's recruiting pages. A person's pages show on one row: her varsity row,
+ * else her JV row (a team's JV squad never repeats a varsity player), and of two teams that both list her, the
+ * first in the file's order. A MaxPreps career page shows on a varsity row one of whose MaxPreps rows is of that
+ * career, and never on a JV row.
  */
-export function mergedJvListRow(p: RosterPlayer): MergedPlayer {
-  return { ...mergePlayer(p, undefined), level: 'jv' };
-}
-
-/**
- * The key a listed player (otherRosters `listed`) is joined by where a MaxPreps row would give an athleteId:
- * "listed:Anna Schwab". Never a MaxPreps id, never written to a file: lib/players/clubs.ts gives it to the ties
- * in data/<sport>/clubs.json `listedAffiliations`, which name the player by team and name.
- */
-export function listedPlayerKey(fullName: string): string {
-  return `listed:${fullName}`;
-}
-
-/**
- * A team's listed players as merged rows, while the page shows them (the team's otherRosters is `listed` and
- * MaxPreps lists no varsity player): what a listed player's club tie joins (lib/players/clubs.ts). Each has
- * the source's name, no grade and no MaxPreps id ([] for any other team).
- */
-export function mergedListedRows(team: Pick<MergedTeamRoster, 'slug' | 'players' | 'otherRosters'>): MergedPlayer[] {
-  const other = team.otherRosters;
-  if (other.status !== 'listed' || team.players.some((p) => p.level !== 'jv')) return [];
-  return other.players.map((l) => {
-    const fullName = `${l.firstName} ${l.lastName}`;
-    const row: RosterPlayer = {
-      athleteId: listedPlayerKey(fullName),
-      rosterId: null,
-      careerProfileId: null,
-      careerId: null,
-      firstName: l.firstName,
-      lastName: l.lastName,
-      fullName,
-      jersey: null,
-      grade: null,
-      gradeClass: null,
-      positions: [],
-      position: null,
-      height: null,
-      heightInches: null,
-      isCaptain: false,
-      careerUrl: null,
-      createdOn: null,
-    };
-    return { ...mergePlayer(row, undefined, listedPlayerProfiles(team.slug, fullName)), provenance: { name: null, grade: null, positions: null, jersey: null, height: null } };
+const SQUADS: ReadonlyMap<string, Loaded> = (() => {
+  const out = new Map<string, Loaded>();
+  const squad = (slug: string, level: SquadLevel, s: Squad): TeamSquad => ({
+    record: s.record,
+    chosenBy: s.chosenBy,
+    lists: s.lists,
+    players: s.record === null ? [] : s.players.map((l) => rowOf(slug, level, s.record as RosterListSource, l)),
+    elsewhere: s.elsewhere,
   });
+  for (const t of file.teams) out.set(t.slug, { varsity: squad(t.slug, 'varsity', t.varsity), jv: squad(t.slug, 'jv', t.jv) });
+
+  const home = new Map<string, MergedPlayer>();
+  for (const level of ['varsity', 'jv'] as const) {
+    for (const t of file.teams) for (const p of out.get(t.slug)![level].players) if (p.playerId !== null && !home.has(p.playerId)) home.set(p.playerId, p);
+  }
+  for (const t of file.teams) {
+    for (const level of ['varsity', 'jv'] as const) {
+      for (const p of out.get(t.slug)![level].players) {
+        if (p.playerId === null || home.get(p.playerId) !== p) continue;
+        const careers = file.teams.find((x) => x.slug === t.slug)![level].players.find((l) => l.key === p.key)?.maxpreps?.careerIds ?? [];
+        p.profiles = accountsOfPerson(p.playerId).filter((x) => {
+          if (x.platform === 'maxpreps' && (level === 'jv' || !careers.some((c) => isCareerPage(x.url, c)))) return false;
+          if (x.classOf !== null && !classYearAgrees(file.season, p, x.classOf)) {
+            reportDrift({
+              file: 'player-accounts',
+              teamSlug: t.slug,
+              who: p.fullName,
+              key: p.playerId as string,
+              what: `${x.platform} profile says class of ${x.classOf}, the ${level === 'jv' ? 'JV list' : 'roster'} shows grade ${p.grade}`,
+              leftOut: 'field',
+            });
+            return false;
+          }
+          return true;
+        });
+      }
+    }
+  }
+  return out;
+})();
+
+/** The file every squad is read from: its season, when it was built from, and one entry per registry team. */
+export function getRosters(): TeamRostersFile {
+  return file;
 }
 
-/**
- * Each team's merged rows plus its listed players' rows while its page shows them (mergedListedRows): what a listed
- * player's club tie (lib/players/clubs.ts) and commitment (lib/players/commits.ts) join.
- */
-export function withListedRows(teams: readonly MergedTeamRoster[]): MergedTeamRoster[] {
-  return teams.map((t) => {
-    const listed = mergedListedRows(t);
-    return listed.length === 0 ? t : { ...t, players: [...t.players, ...listed] };
-  });
+/** The season the squads are of ("26-27"). */
+export function getRosterSeason(): string {
+  return file.season;
 }
 
-/** The MaxPreps roster with every blank the enrichment file can fill, each value tagged. */
+export function getRosterEnrichment(): RosterEnrichment {
+  return enrichment;
+}
+
+/** A team's JV squad: its list of record, the other list, and its players less those on the varsity squad. */
+export function getJvSquad(slug: TeamSlug): TeamSquad | undefined {
+  return SQUADS.get(slug)?.jv;
+}
+
+/** A team's varsity squad with the team's curated facts. undefined for a slug that is no registry team. */
 export function getEnrichedTeamRoster(slug: TeamSlug): MergedTeamRoster | undefined {
-  const team = BASE_BY_SLUG.get(slug);
-  if (!team) return undefined;
+  const loaded = SQUADS.get(slug);
+  if (!loaded) return undefined;
+  const { varsity } = loaded;
   const extra = ENRICHMENT_BY_SLUG.get(slug);
-  const byId = new Map((extra?.players ?? []).map((e) => [e.athleteId, e]));
-  const { players, ...rest } = team;
+  const maxpreps = varsity.lists.find((l) => l.source === 'maxpreps');
   return {
-    ...rest,
-    players: players.map((p) =>
-      p.athleteId === null ? mergePlayer(p, undefined) : mergePlayer(p, byId.get(p.athleteId), PROFILES_BY_ROW.get(`${slug} ${p.athleteId}`) ?? []),
-    ),
+    slug,
+    name: getTeamBySlug(slug)?.name ?? slug,
+    record: varsity.record,
+    status: maxpreps?.status ?? 'pending',
+    rosterUrl: maxpreps?.url ?? null,
+    fetchedAt: maxpreps?.readAt ?? null,
+    lists: varsity.lists,
+    players: varsity.players,
+    jvLeftOut: varsity.elsewhere,
     coaches: extra?.coaches ?? [],
     sources: extra?.sources ?? [],
     enrichmentNotes: extra?.notes ?? [],
@@ -592,24 +590,25 @@ export function getEnrichedTeamRoster(slug: TeamSlug): MergedTeamRoster | undefi
  * stats run joined to those rows under MaxPreps' name.
  */
 export function placeholderNames(slug: TeamSlug): ReadonlyMap<string, string> {
-  const base = BASE_BY_SLUG.get(slug);
   const names = new Map<string, string>();
-  for (const e of ENRICHMENT_BY_SLUG.get(slug)?.players ?? []) {
-    const row = e.name ? base?.players.find((p) => p.athleteId === e.athleteId) : undefined;
-    if (e.name && row) names.set(row.fullName, e.name.value);
-  }
+  for (const p of SQUADS.get(slug)?.varsity.players ?? []) if (p.listedAs !== null) names.set(p.listedAs, p.fullName);
   return names;
 }
 
 export function getAllEnrichedRosters(): MergedTeamRoster[] {
-  return rosters.teams.map((t) => getEnrichedTeamRoster(t.slug)!);
+  return file.teams.map((t) => getEnrichedTeamRoster(t.slug as TeamSlug)!);
+}
+
+/** Every team's JV squad rows, by team: what a JV player's club tie joins (lib/players/clubs.ts). */
+export function getAllJvSquads(): Array<{ slug: TeamSlug; players: MergedPlayer[] }> {
+  return file.teams.map((t) => ({ slug: t.slug as TeamSlug, players: SQUADS.get(t.slug)!.jv.players }));
 }
 
 /**
  * Display order: by jersey number when at least half the roster has one (numeric part first, so
- * "00" < "1" < "21/88"; blanks last), otherwise by last name. The files keep MaxPreps' own order.
+ * "00" < "1" < "21/88"; blanks last), otherwise by last name. The file keeps the list of record's own order.
  */
-export function sortedPlayers<P extends RosterPlayer>(team: { players: P[] }): P[] {
+export function sortedPlayers<P extends Pick<MergedPlayer, 'jersey' | 'lastName' | 'fullName'>>(team: { players: readonly P[] }): P[] {
   const players = [...team.players];
   const numbered = players.filter((p) => p.jersey !== null).length;
   const byName = (a: P, b: P) =>

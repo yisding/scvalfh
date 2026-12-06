@@ -1,0 +1,69 @@
+{
+  "builtBy": "scripts/build-players.ts",
+  "sport": "val-soccer",
+  "season": "26-27",
+  "maxprepsReadAt": "2026-11-21T00:00:00.000Z",
+  "curatedOn": "2026-11-21",
+  "notes": [
+    "Each team's varsity and JV rosters as the site shows them. A squad's `record` names the list that says who is on it (MaxPreps' roster page, or the school's own list); every line is a person of the player registry (data/players.json `id`) where the registry knows one, and each value names the source it was read from. Written by pnpm build-players; never edited by hand.",
+    "To change what a roster shows, change what it is built from: a MaxPreps roster refresh (pnpm fetch-rosters), the overlay (rosters-enrichment.json: a value another public page gives, a recorded disagreement, `listOfRecord` where the school's list is the better one), or a school's JV list (jv-rosters-school-sites.json). Then run pnpm build-players."
+  ],
+  "teams": [
+    {
+      "slug": "blach",
+      "varsity": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]},
+      "jv": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]}
+    },
+    {
+      "slug": "columbia",
+      "varsity": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]},
+      "jv": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]}
+    },
+    {
+      "slug": "crittenden",
+      "varsity": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]},
+      "jv": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]}
+    },
+    {
+      "slug": "cupertino-ms",
+      "varsity": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]},
+      "jv": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]}
+    },
+    {
+      "slug": "egan",
+      "varsity": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]},
+      "jv": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]}
+    },
+    {
+      "slug": "graham",
+      "varsity": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]},
+      "jv": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]}
+    },
+    {
+      "slug": "hyde",
+      "varsity": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]},
+      "jv": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]}
+    },
+    {
+      "slug": "kennedy",
+      "varsity": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]},
+      "jv": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]}
+    },
+    {
+      "slug": "lawson",
+      "varsity": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]},
+      "jv": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]}
+    },
+    {
+      "slug": "miller",
+      "varsity": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]},
+      "jv": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]}
+    },
+    {
+      "slug": "sunnyvale-ms",
+      "varsity": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]},
+      "jv": {"record":null,"chosenBy":"rule","lists":[{"source":"maxpreps","url":null,"readAt":null,"status":"pending","count":0,"unlisted":0}],"elsewhere":0,"players":[]}
+    }
+  ],
+  "unplaced": []
+}

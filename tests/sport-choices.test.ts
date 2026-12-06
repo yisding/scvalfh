@@ -55,8 +55,9 @@ describe('choices among sports', () => {
   it('finds the bundled-data chains', () => {
     // lib/data.ts alone holds two; every loader of a per-sport file holds at least one. (Since 2026-11-26 the
     // commitments and the recruiting pages are one file for every build, data/commitments.json and
-    // data/player-accounts.json, and each build's data/<sport>/player-index.json has a chain of its own.)
-    expect(chains.length).toBeGreaterThanOrEqual(19);
+    // data/player-accounts.json, and each build's data/<sport>/player-index.json has a chain of its own. Since
+    // 2026-12-05 the pages read one roster file, data/<sport>/team-rosters.json, where three loaders read a capture each.)
+    expect(chains.length).toBeGreaterThanOrEqual(18);
   });
 
   it.each(chains.map((c) => [c.file, c.chain] as const))('%s: names every sport, each branch its own file', (_file, chain) => {

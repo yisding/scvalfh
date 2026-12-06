@@ -31,6 +31,7 @@ type Modules = {
   jv: typeof import('../lib/jv/jv');
   jvRosters: typeof import('../lib/jv/jv-rosters');
   rosters: typeof import('../lib/players/rosters');
+  captures: typeof import('../lib/players/roster-captures');
   clubs: typeof import('../lib/players/clubs');
   commits: typeof import('../lib/players/commits');
   jvProfiles: typeof import('../lib/jv/jv-profiles');
@@ -71,6 +72,7 @@ beforeAll(async () => {
     jv: await import('../lib/jv/jv'),
     jvRosters: await import('../lib/jv/jv-rosters'),
     rosters: await import('../lib/players/rosters'),
+    captures: await import('../lib/players/roster-captures'),
     clubs: await import('../lib/players/clubs'),
     commits: await import('../lib/players/commits'),
     jvProfiles: await import('../lib/jv/jv-profiles'),
@@ -355,7 +357,7 @@ describe('the bundled volleyball data', () => {
   it('holds a stats entry, a roster and a JV entry for every team, and last season’s archive of all four leagues', () => {
     for (const team of m.teams.TEAMS) {
       expect(m.playerStats.getTeamPlayerStats(team.slug), team.slug).toBeDefined();
-      expect(m.rosters.getTeamRoster(team.slug), team.slug).toBeDefined();
+      expect(m.rosters.getEnrichedTeamRoster(team.slug), team.slug).toBeDefined();
     }
     expect(m.jv.getJvFile().teams).toHaveLength(60);
     expect(m.history.getAvailableHistoryLeagues().map((l) => l.id)).toEqual(['scval', 'bval', 'wcal', 'wbal']);
@@ -368,7 +370,7 @@ describe('the bundled volleyball data', () => {
   });
 
   it('holds the JV lists 13 schools publish themselves, and shows one where it is the fuller list', () => {
-    const file = m.jvRosters.getJvSiteRostersFile();
+    const file = m.captures.readJvSiteRosters();
     expect(file.teams.map((t) => t.slug)).toEqual([
       'cupertino',
       'los-gatos',
@@ -396,17 +398,20 @@ describe('the bundled volleyball data', () => {
       }
     }
     // Held as a rule, not as the MaxPreps JV pages of one day (the weekly roster refresh rewrites them): a school's own
-    // list is always shown or offered, MaxPreps' is the other source exactly when its page lists anyone, the fuller
+    // list is always shown or offered, MaxPreps' is the other source exactly when its page lists a JV player, the fuller
     // list is the one shown, and a team has a JV roster exactly when either source lists its players.
     const listedOnMaxPreps = (slug: string) => {
-      const e = m.jvRosters.getJvRostersFile().teams.find((t) => t.slug === slug);
+      const e = m.captures.readRosterCapture('jv').teams.find((t) => t.slug === slug);
       return !!e && (e.status === 'ok' || e.status === 'carried-forward') && e.players.length > 0 && !!e.rosterUrl && !!e.fetchedAt;
     };
     const site = new Set(file.teams.map((t) => t.slug));
     for (const slug of site) {
       const r = m.jvRosters.getJvRoster(slug as never)!;
       expect(r, slug).not.toBeNull();
-      expect([r.source, r.other?.source ?? 'none'].sort(), slug).toEqual(listedOnMaxPreps(slug) ? ['maxpreps', 'school-site'] : ['none', 'school-site']);
+      // MaxPreps' is named as the other list only when it lists a JV player who is not on varsity (Yerba Buena's lists none).
+      const onMaxPreps = m.rosters.getJvSquad(slug as never)!.lists.find((l) => l.source === 'maxpreps')?.count ?? 0;
+      if (onMaxPreps > 0) expect(listedOnMaxPreps(slug), slug).toBe(true);
+      expect([r.source, r.other?.source ?? 'none'].sort(), slug).toEqual(onMaxPreps > 0 ? ['maxpreps', 'school-site'] : ['none', 'school-site']);
       if (r.other) expect(r.players.length >= r.other.count, slug).toBe(true);
     }
     for (const t of m.teams.TEAMS) {
@@ -620,7 +625,7 @@ describe('the volleyball recruiting research (data/volleyball/{clubs,commits,ros
     );
     const line = (name: string) => {
       const c = commitments.find((x) => x.fullName === name)!;
-      return m.commitView.playerCommitLine(c.teamSlug, c.athleteId)!;
+      return m.commitView.playerCommitLine(c.teamSlug, c.playerId)!;
     };
     expect(line('Maura Hambly')).toMatchObject({ label: 'Signed', sport: null, srLabel: 'college signing' });
     expect(line('Katie Hamburger')).toMatchObject({ label: 'Committed', sport: 'beach volleyball' });
@@ -665,7 +670,7 @@ describe('MaxPreps\' "Player #N" stand-ins (lib/players/placeholder-name.ts)', (
       '11': ['Anjelica Llamas', null, null],
       '12': ['Grace Gnagne', 9, 'MH'],
     };
-    const raw = m.rosters.getTeamRoster('gilroy' as never)!.players.filter((p) => p.jersey === '11' || p.jersey === '12');
+    const raw = m.captures.readRosterCapture().teams.find((t) => t.slug === 'gilroy')!.players.filter((p) => p.jersey === '11' || p.jersey === '12');
     const standIns = raw.filter((p) => p.firstName === null).map((p) => p.jersey!);
     const named = m.rosters.getEnrichedTeamRoster('gilroy' as never)!.players.filter((p) => p.jersey === '11' || p.jersey === '12');
     for (const p of named) {

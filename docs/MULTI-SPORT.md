@@ -403,15 +403,19 @@ now". What made that possible:
 - Since 2026-11-26 what is known about a player beyond one roster row is filed under her registry id, once for every
   build: her recruiting pages in `data/player-accounts.json`, her college commitment in `data/commitments.json`, and
   her ties to a sport's clubs in that sport's `clubs.json` `memberships`. Each build finds the people on its rows
-  through `data/<sport>/player-index.json`, which `pnpm build-players` writes, so a two-sport player's pages and
+  through `data/<sport>/team-rosters.json` and `data/<sport>/player-index.json`, which `pnpm build-players` writes, so a two-sport player's pages and
   commitment show on both builds' rosters from one record (README, "The player registry").
 - Stale grades: a grade conflict in the roster overlay may be marked `rosterBehind` (`other` exactly `kept` + 1),
   and may cite a recruiting profile or a scouting site (`CONFLICT_KINDS`, `lib/players/rosters-schema.ts`). Profiles,
   club ties and commitments check a stated class year through one function, `classYearAgrees`
   (`lib/players/rosters.ts`, called by `lib/players/roster-join.ts`), which accepts the corrected class on a marked
-  row. The roster keeps MaxPreps' grade and says MaxPreps shows last season's; /commits groups and labels the player
-  by `effectiveGrade` / `effectiveClassOf`; the recruiting and club pages keep MaxPreps' grade. 109 basketball rows
-  and 2 soccer rows carry the marker.
+  row. Until 2026-12-05 the roster kept MaxPreps' grade and said MaxPreps shows last season's; since then every
+  page shows the corrected grade, marked as from the cited page, and the roster prints MaxPreps' own as the
+  disagreement (README, "The rosters the pages read"). 109 basketball rows and 2 soccer rows carry the marker.
+- Since 2026-12-05 every build's pages read `data/<sport>/team-rosters.json`, which `pnpm build-players` writes from
+  the registry: a team's roster is read from a list of record (MaxPreps, a school's own list where MaxPreps lists
+  nobody, or the one a person names in the overlay's `listOfRecord`), and a conflict marked `preferred` shows the
+  cited page's value in place of the list's.
 
 **WCAL and WBAL (2026-11-14).** The owner asked for the two leagues on the volleyball site too.
 `lib/league-config/volleyball/{wcal,wbal}.ts` and `lib/registry/volleyball/{wcal,wbal}.ts` add the same 19 schools

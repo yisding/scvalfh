@@ -20,7 +20,8 @@ async function render(slug: string): Promise<string> {
 }
 
 describe('playerAnchors', () => {
-  const p = (athleteId: string | null, fullName: string, level: 'varsity' | 'jv' | null = null) => ({ athleteId, fullName, level });
+  /** A varsity row: its key, and the MaxPreps rows it answers to (none for a row only a school's list carries). */
+  const p = (key: string, fullName: string, athleteIds: string[] = [key]) => ({ key, athleteIds, fullName });
 
   it("is the player's name in ASCII, a hyphen for every run of anything else", () => {
     const a = playerAnchors([
@@ -39,13 +40,11 @@ describe('playerAnchors', () => {
     ]);
   });
 
-  it('numbers a repeated name in file order, skips JV and athleteId-less rows, and never takes a section id', () => {
+  it('numbers a repeated name in file order, and never takes a section id', () => {
     const a = playerAnchors([
       p('a', 'Mia Vega'),
       p('b', 'Mia Vega'),
       p('c', 'mia  vega'),
-      p('d', 'Jo Jones', 'jv'),
-      p(null, 'No Id'),
       p('e', 'Stats'),
       p('f', '?!'),
     ]);
@@ -56,6 +55,11 @@ describe('playerAnchors', () => {
       e: 'player-stats-2',
       f: 'player-unnamed',
     });
+  });
+
+  it('gives a row one anchor under its key and under every MaxPreps row it answers to; a school-list row has its key alone', () => {
+    const a = playerAnchors([p('p1', 'Mia Vega', ['x', 'y']), p('p2', 'Jo Jones', [])]);
+    expect(Object.fromEntries(a)).toEqual({ p1: 'player-mia-vega', x: 'player-mia-vega', y: 'player-mia-vega', p2: 'player-jo-jones' });
   });
 });
 

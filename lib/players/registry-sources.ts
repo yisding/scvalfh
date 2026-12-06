@@ -17,9 +17,8 @@
  *                                    is an observation naming its source, each recorded conflict a
  *                                    rejected one, `sourceName` another spelling, and `level` moves the
  *                                    row to the squad the school says it is on. A team's otherRosters
- *                                    `listed` (the school's own varsity list, for a team MaxPreps lists
- *                                    nobody for) is one sighting per listed name, with no id, while the
- *                                    team page shows it.
+ *                                    `listed` (the school's own varsity list) is one sighting per listed
+ *                                    name, with no id, whether or not MaxPreps lists the team.
  *   player-stats.json                the stat sheet's number for the career, filed under varsity
  *                                    unless the player's only row that season is a JV one
  *   prior-players.json               a past season's stat sheet: career id, rebuilt name, class,
@@ -33,9 +32,11 @@
 
 import { z } from 'zod';
 
+import { joinOverlay, overlayPeople, type OverlayJoin, type OverlayPeople, type OverlayScope } from './overlay-join';
 import { isPlaceholderName, isPlaceholderRow } from './placeholder-name';
 import { isShortName, nameKey, type Sighting } from './registry-build';
 import type { Observation, PlayerIdentity, PlayerLevel } from './registry-schema';
+import { JvSchoolListInput, VarsitySchoolListInput, jvSchoolList, varsitySchoolList, type SchoolList } from './school-lists';
 import type { SportId } from '../sports/current';
 
 const text = z.string().min(1);
@@ -63,22 +64,17 @@ export const RostersInput = z.looseObject({
 
 const sourced = { kind: text, source: text };
 
-/** otherRosters, as the registry reads it: only a `listed` team's names say who is on it. */
-const OtherRostersInput = z.looseObject({
-  status: text,
-  source: text.optional(),
-  players: z.array(z.looseObject({ firstName: text, lastName: text, position: text.nullable() })).optional(),
-});
-
 export const EnrichmentInput = z.looseObject({
   season: text,
   teams: z.array(
     z.looseObject({
       slug: text,
-      otherRosters: OtherRostersInput.optional(),
+      otherRosters: VarsitySchoolListInput.optional(),
       players: z.array(
         z.looseObject({
           athleteId: text,
+          /** The person the record is about, once `pnpm build-players` has stamped it (lib/players/overlay-join.ts). */
+          playerId: text.optional(),
           fullName: text,
           sourceName: text.nullable(),
           name: z.looseObject({ value: text, firstName: text, lastName: text, ...sourced }).nullable().optional(),
@@ -87,7 +83,16 @@ export const EnrichmentInput = z.looseObject({
           positions: z.looseObject({ value: z.array(text).min(1), ...sourced }).nullable(),
           jersey: z.looseObject({ value: text, ...sourced }).nullable(),
           height: z.looseObject({ value: text, ...sourced }).nullable(),
-          conflicts: z.array(z.looseObject({ field: z.enum(['jersey', 'grade', 'position', 'height']), other: text, ...sourced })),
+          conflicts: z.array(
+            z.looseObject({
+              field: z.enum(['jersey', 'grade', 'position', 'height']),
+              kept: text.nullable().optional(),
+              other: text,
+              rosterBehind: z.literal(true).optional(),
+              preferred: z.literal(true).optional(),
+              ...sourced,
+            }),
+          ),
         }),
       ),
     }),
@@ -104,27 +109,8 @@ export const PlayerStatsInput = z.looseObject({
   ),
 });
 
-export const JvSchoolSitesInput = z.looseObject({
-  teams: z.array(
-    z.looseObject({
-      slug: text,
-      /** null for a school's own list that no public page carries. */
-      pageUrl: text.nullable(),
-      /** "2026-27". */
-      season: text,
-      players: z.array(
-        z.looseObject({
-          name: text,
-          jersey: text.nullable(),
-          grade: z.number().int().min(9).max(12).nullable(),
-          position: text.nullable(),
-          height: z.string().nullable(),
-          captain: z.boolean(),
-        }),
-      ),
-    }),
-  ),
-});
+/** The schools' own JV lists (data/<sport>/jv-rosters-school-sites.json): each entry is a school list (lib/players/school-lists.ts). */
+export const JvSchoolSitesInput = z.looseObject({ teams: z.array(JvSchoolListInput) });
 
 const AwardRow = z.looseObject({ player: text, slug: text.nullable().optional(), year: z.number().int().nullable().optional(), position: text.nullable().optional() });
 const AwardList = z.looseObject({
@@ -186,13 +172,53 @@ function rosterObservation(row: Row, page: PlayerLevel): Observation {
   };
 }
 
+type OverlayRecord = z.infer<typeof EnrichmentInput>['teams'][number]['players'][number];
+
+/** `<team> <page> <careerId> <nameKey>` of every row data/player-identity.json says is not its career's player. */
+function splitRows(identity: PlayerIdentity, sport: SportId): Set<string> {
+  return new Set(identity.rowSplits.filter((r) => r.sport === sport).map((r) => `${r.team} ${r.page} ${r.careerId} ${nameKey(r.name)}`));
+}
+
+/** One team's overlay records joined to the rows of its MaxPreps page (lib/players/overlay-join.ts). */
+function joinTeamOverlay(scope: OverlayScope, page: PlayerLevel, rows: readonly Row[], records: readonly OverlayRecord[], people: OverlayPeople, split: ReadonlySet<string>): OverlayJoin<OverlayRecord> {
+  return joinOverlay(
+    scope,
+    rows.map((row) => ({
+      athleteId: row.athleteId,
+      careerId: row.careerId !== null && split.has(`${scope.team} ${page} ${row.careerId} ${nameKey(row.fullName)}`) ? null : row.careerId,
+      fullName: row.fullName,
+      placeholder: isPlaceholderRow(row) || isPlaceholderName(row.fullName.replace(/^null\s+/, '')),
+    })),
+    records,
+    people,
+  );
+}
+
+/**
+ * Which row each overlay record of a sport joins when `people` is the registry, as one string. The join reads the
+ * registry the build starts from, and the build may change who a row is (a refresh re-entered a roster): two
+ * registries with one signature read the overlay alike (scripts/build-players.ts builds again when they do not).
+ */
+export function overlayJoinSignature(files: Pick<CurrentSeasonFiles, 'sport' | 'rosters' | 'enrichment'>, identity: PlayerIdentity, people: OverlayPeople): string {
+  const { sport, rosters, enrichment } = files;
+  if (!enrichment || enrichment.season !== rosters.season) return '';
+  const split = splitRows(identity, sport);
+  const rowsOf = new Map(rosters.teams.map((t) => [t.slug, t.players]));
+  return enrichment.teams
+    .map((t) => {
+      const joined = joinTeamOverlay({ sport, season: rosters.season, team: t.slug }, 'varsity', rowsOf.get(t.slug) ?? [], t.players, people, split);
+      return `${t.slug}:${t.players.map((r) => joined.placed.get(r)?.row ?? '-').join(',')}`;
+    })
+    .join(' ');
+}
+
 /**
  * The season the current files are for, and every sighting they hold. The season is the varsity
  * rosters'. A file for another season is left out and named in `skipped`, not refused: in the middle
  * of a rollover one file moves before the others, and a registry that lags is better than a build
  * that stops.
  */
-export function currentSeasonSightings(given: CurrentSeasonFiles, identity: PlayerIdentity): { season: string; sightings: Sighting[]; skipped: string[] } {
+export function currentSeasonSightings(given: CurrentSeasonFiles, identity: PlayerIdentity, people: OverlayPeople = overlayPeople(null)): { season: string; sightings: Sighting[]; skipped: string[] } {
   const { sport } = given;
   const season = given.rosters.season;
   const skipped: string[] = [];
@@ -210,19 +236,19 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
     playerStats: same('player-stats', given.playerStats),
   };
 
-  const split = new Set(identity.rowSplits.filter((r) => r.sport === sport).map((r) => `${r.team} ${r.page} ${r.careerId} ${nameKey(r.name)}`));
+  const split = splitRows(identity, sport);
   const sightings: Sighting[] = [];
   const base = (team: string, level: PlayerLevel) => ({ sport, season, team, level });
 
-  const fromPage = (file: z.infer<typeof RostersInput>, page: PlayerLevel, overlay: Map<string, z.infer<typeof EnrichmentInput>['teams'][number]['players'][number]>) => {
+  const fromPage = (file: z.infer<typeof RostersInput>, page: PlayerLevel, overlay: Map<string, readonly OverlayRecord[]>) => {
     for (const team of file.teams) {
-      for (const row of team.players) {
-        // The rules lib/players/rosters.ts holds the overlay to at load, held here too (this reads the file itself),
-        // and as leniently (lib/players/roster-drift.ts): a record joins its row only under the row's own fullName.
-        // One whose row MaxPreps has since respelled or renamed (a "Player #12" that became Xia Lam) may now be
-        // about someone else, so none of it is read, as the loader leaves all of it out.
-        const joined = row.athleteId !== null ? overlay.get(`${team.slug} ${row.athleteId}`) : undefined;
-        const extra = joined !== undefined && joined.fullName === row.fullName ? joined : undefined;
+      // A record joins the row it was written against, under the row's own fullName, or else the row its person
+      // is now on (lib/players/overlay-join.ts). One that joins neither (the player was dropped; a "Player #12"
+      // that became Xia Lam and may now be about someone else) is roster drift (lib/players/roster-drift.ts):
+      // none of it is read, and lib/players/team-rosters-build.ts reports it.
+      const joined = joinTeamOverlay({ sport, season, team: team.slug }, page, team.players, overlay.get(team.slug) ?? [], people, split).byRow;
+      for (const [index, row] of team.players.entries()) {
+        const extra = joined.get(index);
         // MaxPreps' "Player #4" (lib/players/placeholder-name.ts) is a number, not a player, until a source
         // names it; then it is that player, under that name. A name only ever fills a numbered stand-in: on a row
         // MaxPreps has named since, the overlay's name is roster drift, not a reason to fail the registry build.
@@ -253,7 +279,23 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
               : c.field === 'position' ? { positions: c.other.split(',').map((p) => p.trim()).filter(Boolean) }
               : HEIGHT.test(c.other) ? { height: c.other } : null;
             // A statement the registry cannot hold (a grade of "13", a position of ",") is left out.
-            if (said && !(said.positions !== undefined && said.positions.length === 0)) observations.push({ ...cite(c), ...said, rejected: true });
+            if (said && !(said.positions !== undefined && said.positions.length === 0)) {
+              // A statement a person marked as the right one stands only while MaxPreps still shows the value it was
+              // marked against (`kept`); once the row changes it is an ordinary disagreement again.
+              const listShows =
+                c.field === 'grade' ? (row.grade === null ? null : String(row.grade))
+                : c.field === 'jersey' ? row.jersey
+                : c.field === 'position' ? (row.positions.length > 0 ? row.positions.join(', ') : null)
+                : row.height;
+              const preferred = c.preferred === true && c.kept != null && c.kept === listShows;
+              observations.push({
+                ...cite(c),
+                ...said,
+                rejected: true,
+                ...(c.rosterBehind && said.grade !== undefined ? { behind: true as const } : {}),
+                ...(preferred ? { preferred: true as const } : {}),
+              });
+            }
           }
         }
         const isSplit = row.careerId !== null && split.has(`${team.slug} ${page} ${row.careerId} ${nameKey(asRow.fullName)}`);
@@ -271,32 +313,43 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
     }
   };
 
-  const overlay = new Map((files.enrichment?.teams ?? []).flatMap((t) => t.players.map((p) => [`${t.slug} ${p.athleteId}`, p] as const)));
-  fromPage(files.rosters, 'varsity', overlay);
+  fromPage(files.rosters, 'varsity', new Map((files.enrichment?.teams ?? []).map((t) => [t.slug, t.players] as const)));
   if (files.jvRosters) fromPage(files.jvRosters, 'jv', new Map());
 
-  // A school's own varsity list, for a team MaxPreps lists nobody for: read while the team page shows it, which is
-  // while no MaxPreps row of the team is a varsity one (lib/players/rosters.ts mergedListedRows). Once MaxPreps lists
-  // the team, its rows are the sightings, and each listed player is joined to her MaxPreps row by her name.
-  const rostered = new Map(files.rosters.teams.map((t) => [t.slug, t.players]));
-  for (const team of files.enrichment?.teams ?? []) {
-    const other = team.otherRosters;
-    if (other?.status !== 'listed' || !other.players) continue;
-    const onMaxPreps = (rostered.get(team.slug) ?? []).some((row) => row.athleteId === null || overlay.get(`${team.slug} ${row.athleteId}`)?.level !== 'jv');
-    if (onMaxPreps) continue;
-    for (const p of other.players) {
-      const name = `${p.firstName} ${p.lastName}`;
+  // A school's own list of a squad (lib/players/school-lists.ts): one sighting per listed name, with no id, whether
+  // or not MaxPreps lists the team. Where it does, a listed player and her MaxPreps row are one person by her name,
+  // and the list is one more statement about her: which of the two lists says who is on the team is the roster's
+  // business (lib/players/team-rosters-build.ts), not the registry's.
+  const fromSchoolList = (list: SchoolList, file: string) => {
+    for (const row of list.rows) {
+      // A name the list gives two players identifies neither, as player-index.json leaves such a name out.
+      if (!row.identifies) {
+        skipped.push(`${sport} ${file} ${list.team}: "${row.name}" is on the list under two numbers: left out`);
+        continue;
+      }
       sightings.push({
-        ...base(team.slug, 'varsity'),
+        ...base(list.team, list.level),
         careerIds: [],
-        nameKeys: [nameKey(name)],
-        firstName: p.firstName,
-        lastName: p.lastName,
+        nameKeys: [nameKey(row.name)],
+        ...(row.firstName !== null ? { firstName: row.firstName, lastName: row.lastName } : {}),
         observations: [
-          { src: 'school-roster', ...(other.source ? { url: other.source } : {}), name, ...(p.position !== null ? { positions: [p.position] } : {}) },
+          {
+            src: list.level === 'jv' ? 'school-jv-roster' : 'school-roster',
+            ...(list.url !== null ? { url: list.url } : {}),
+            name: row.name,
+            ...(row.jersey !== null ? { jersey: row.jersey } : {}),
+            ...(row.grade !== null ? { grade: row.grade } : {}),
+            ...(row.position !== null ? { positions: [row.position] } : {}),
+            ...(row.height !== null ? { height: row.height } : {}),
+            ...(row.captain ? { captain: true as const } : {}),
+          },
         ],
       });
     }
+  };
+  for (const team of files.enrichment?.teams ?? []) {
+    const list = varsitySchoolList(team.slug, team.otherRosters);
+    if (list) fromSchoolList(list, 'rosters-enrichment');
   }
 
   for (const team of files.playerStats?.teams ?? []) {
@@ -320,39 +373,7 @@ export function currentSeasonSightings(given: CurrentSeasonFiles, identity: Play
       skipped.push(`${sport} jv-rosters-school-sites ${team.slug} is for ${team.season}, the rosters for ${season}: left out`);
       continue;
     }
-    // A name rows of one list share under two different numbers (two players a first-names-only list calls Ethan,
-    // #15 and #22) is two people the name cannot tell apart: it identifies nobody, as player-index.json
-    // leaves such a name out. The same row written twice (Point Loma field hockey's Chloe Zakaria, no number on
-    // either) is one player, and stays.
-    const numbers = new Map<string, Set<string>>();
-    for (const p of team.players) {
-      const set = numbers.get(nameKey(p.name)) ?? new Set<string>();
-      if (p.jersey !== null) set.add(p.jersey);
-      numbers.set(nameKey(p.name), set);
-    }
-    for (const p of team.players) {
-      if ((numbers.get(nameKey(p.name))?.size ?? 0) > 1) {
-        skipped.push(`${sport} jv-rosters-school-sites ${team.slug}: "${p.name}" is on the list under two numbers: left out`);
-        continue;
-      }
-      sightings.push({
-        ...base(team.slug, 'jv'),
-        careerIds: [],
-        nameKeys: [nameKey(p.name)],
-        observations: [
-          {
-            src: 'school-jv-roster',
-            ...(team.pageUrl !== null ? { url: team.pageUrl } : {}),
-            name: p.name,
-            ...(p.grade !== null ? { grade: p.grade } : {}),
-            ...(p.jersey !== null ? { jersey: p.jersey } : {}),
-            ...(p.position !== null ? { positions: [p.position] } : {}),
-            ...(p.height !== null && HEIGHT.test(p.height) ? { height: p.height } : {}),
-            ...(p.captain ? { captain: true as const } : {}),
-          },
-        ],
-      });
-    }
+    fromSchoolList(jvSchoolList(team), 'jv-rosters-school-sites');
   }
 
   return { season, sightings: sightings.filter((s) => s.careerIds.length > 0 || s.nameKeys.some((k) => k !== '')), skipped };

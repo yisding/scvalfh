@@ -16,8 +16,11 @@
 # rosters wait until a person fixes it and runs `pnpm build-players` (the error says what). It never commits a
 # hand-curated file: the overlay the build stamps (--no-stamp), and the files filed by person (below).
 #
-# The registry a refresh commits is data/players.json and each sport's data/<sport>/player-index.json (the row ->
-# person index the pages read), plus the files filed by person the rebuild may re-key (below). `--files` prints them
+# The registry a refresh commits is data/players.json, each sport's data/<sport>/team-rosters.json (the rosters as the
+# pages show them, built from the registry and the lists: lib/players/team-rosters-schema.ts) and
+# data/<sport>/player-index.json, plus the files filed by person the rebuild may re-key (below). The pages read
+# team-rosters.json and never the roster files themselves, so rosters held back here stay off the site whole: the
+# committed team-rosters.json still matches the committed rosters. `--files` prints them
 # all, for the workflows that restore and commit them with the rosters; it exits 1 rather than print nothing.
 #
 #   scripts/refresh-player-registry.sh --files
@@ -35,7 +38,7 @@ set -uo pipefail
 
 # The registry's files the repository holds, one per line.
 registry_files() {
-  git ls-files -- data/players.json 'data/*/player-index.json'
+  git ls-files -- data/players.json 'data/*/player-index.json' 'data/*/team-rosters.json'
 }
 # The files filed by person the repository holds: committed with the registry when a rebuild re-keys them.
 person_files() {
