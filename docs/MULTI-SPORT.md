@@ -448,7 +448,8 @@ on (§1.18, "The switch that says results are public").
 
 - The 30 clubs of the 2027 league registered in the local regions that had no record get one (done the same day,
   pull request #288: README, "Girls volleyball: recruiting", "The Power League's other local clubs"; one of them,
-  Napa Storm, turned out to run in Napa). "Local" below means a league club with a record in `data/volleyball/clubs.json` in
+  Napa Storm, turned out to run in Napa). "Local" below means a league club with a record in
+  `data/volleyball/clubs.json` in
   `LOCAL_REGIONS`: 63 of the league's 120 clubs.
 - No permission step before launch ("Don't worry about the permission side"). The fetch still identifies itself
   and keeps to one request a second (below).
@@ -467,7 +468,8 @@ on (§1.18, "The switch that says results are public").
    18s). The whole league is fetched either way, because pools and standings need every opponent; a team with no
    page shows as an opponent and in the tables, as a school outside the site's leagues does.
 2. *Age groups.* Recommended: 14s to 18s, the groups that can hold a high school player and that
-   `pnpm fetch-club-rosters:volleyball` already reads. The league also has 10s to 13s (243 of its 844 registered teams).
+   `pnpm fetch-club-rosters:volleyball` already reads. The league also has 10s to 13s (243 of its 844 registered
+   teams).
 3. *Events.* Recommended: the Power League first; then the Premier League (2587), the one-off tournaments (Golden
    State Challenge 2578, Presidents Day 2589, March Madness 2588, Bid Tournament 2586, Sunset Cup 2579) and the
    Far Western qualifier if TM2Sign lists it. Events on AES stay links (its robots.txt disallows the crawler).
@@ -498,7 +500,8 @@ high school team to her club team and back. The join already exists in the data 
   another team a season later.
 - *One link per season.* A team's id belongs to one event, so a tie's 2026 roster links last season's team and
   its 2027 roster this season's. On 2026-12-06 (with #288's ties), 485 players' ties cite a 2026 league roster
-  (147 teams) and 14 a 2027 one (6 teams): 42 of the 594 rosters of the 2027 league's 14s to 18s had players on 2026-11-27. So the 2027
+  (147 teams) and 14 a 2027 one (6 teams): 42 of the 594 rosters of the 2027 league's 14s to 18s had players on
+  2026-11-27. So the 2027
   links arrive as the rosters fill and the ties are added (decision 4), not on the day the pages ship.
 - *Two levels, so a link never waits on a roster.* A current tie to a club that plays the event links the club's
   page in the event (through `clubSlugs`, no roster needed); a tie that cites one of the event's rosters links
@@ -566,7 +569,8 @@ read from its site, and the league's) and two lists of its players. Instead, one
   One rule for every build, so a reader can predict it: a club's players are grouped by team when at least two
   thirds of them have one, and listed as now otherwise; teams run oldest first; a player with no team follows
   under "No team named". In field hockey that groups Rush (15 players, all with a team) and leaves SF Hawks (20 of
-  36), HTC (14 of 27) and NorCal Impact (8 of 28) as they are. The soccer wording of a team (`components/words/club-team-words.ts`) already gives one shape to group on.
+  36), HTC (14 of 27) and NorCal Impact (8 of 28) as they are. The soccer wording of a team
+  (`components/words/club-team-words.ts`) already gives one shape to group on.
 - *The same grouping from the school's side.* A school's team page keeps the club line on each roster row (DESIGN
   §17.4) and gains one summary above the roster's footnote: its players by club and team ("Vision 17 Blue 3 ·
   MVVC G 16 Red 2"), each linking the club's page, or the team's where there is one. In every build with the
@@ -584,9 +588,11 @@ read from its site, and the league's) and two lists of its players. Instead, one
    (an empty file outside the volleyball build). A trimmed fixture captured from event 2136. The join of ties to
    teams, on the 2026 league, where 485 players already have one.
 2. *Pages (to Jan 2).* A hub; an age group's page (season standings, then each round's groups, pools and
-   brackets, a bracket drawn from the matches' tracking labels, §1.18); a team's page (place, league points by round, matches by day with set scores, court and site); the
+   brackets, a bracket drawn from the matches' tracking labels, §1.18); a team's page (place, league points by round,
+   matches by day with set scores, court and site); the
    club's page, which is `/clubs/<slug>` reworked ("One club page" above), and the grouping of its players by
-   team in every build; a schedule page per day of play. The players' links in both directions. A row in the More menu. A volleyball
+   team in every build; a schedule page per day of play. The players' links in both directions. A row in the More
+   menu. A volleyball
    `/club-calendar` (listed under "Not done yet" above) from the events list and ncva.com, which can ship before
    any match exists.
 3. *Launch (the week of Jan 4).* When event 2585's flag turns on: the first fetch, the workflow's crons derived
