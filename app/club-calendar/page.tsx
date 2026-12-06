@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import ClubEventList from '../../components/club-calendar/ClubEventList';
 import { buildClubCalendarView } from '../../components/club-calendar/calendar-view';
+import { CALENDAR_WORDS } from '../../components/club-calendar/calendar-words';
 import PageHeader from '../../components/layout/PageHeader';
 import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../components/layout/site';
 import RecruitingTabs from '../../components/recruiting/RecruitingTabs';
@@ -18,10 +19,10 @@ const PAGE_TITLE = 'Club calendar';
 /**
  * /club-calendar — "When and where do Northern California club teams play?" (DESIGN §34).
  *
- * The tournaments, league days and national events of data/field-hockey/club-events.json, as their organizers'
- * own pages listed them on the file's `capturedAt` day, which the header prints. It is the club
+ * The tournaments, league days and national events of the build's data/<sport>/club-events.json, as their
+ * organizers' own pages listed them on the file's `capturedAt` day, which the header prints. It is the club
  * season's page: the high school season ends in November, and the club tournaments run from
- * December to July.
+ * December to July (field hockey's) or January to May (volleyball's, the NCVA's girls' events).
  *
  * Heading outline: the h1, then "Under way" (a league part-way through its season on the day the
  * list was read), one h2 per month with an event coming up after that day (each event an h3), then "Dates not announced yet" (recurring events whose next
@@ -33,12 +34,14 @@ const PAGE_TITLE = 'Club calendar';
  * (`exact={false}`), and is a top-level route rather than /clubs/calendar because /clubs/<slug> is
  * the club pages' family, whose prerendered files are checked against the club slugs exactly
  * (scripts/lib/prerender-expectations.ts). /clubs and every club page with an event link it. Not in
- * the nav (DESIGN §17.6). Field hockey's alone: another sport's build renders it as a 404. Takes the
+ * the nav (DESIGN §17.6). Field hockey's and volleyball's: another sport's build renders it as a 404. The words
+ * that name the sport or its sources come from components/club-calendar/calendar-words.ts. Takes the
  * root OG card. Nothing on it is a client component.
  */
 export function generateMetadata(): Metadata {
+  if (!HAS_CLUB_CALENDAR || !CALENDAR_WORDS) return { title: 'Page not found' };
   const view = buildClubCalendarView();
-  const description = `Northern California club field hockey tournaments, leagues and national events for the 2026-27 club season, with links to each event’s page and where its fixtures and results are posted. As listed ${view.checkedOn}. Unofficial and incomplete.`;
+  const description = `Northern California club ${CALENDAR_WORDS.sport} tournaments, leagues and national events for the 2026-27 club season, with links to each event’s page and where its fixtures and results are posted. As listed ${view.checkedOn}. Unofficial and incomplete.`;
   return {
     title: PAGE_TITLE,
     description,
@@ -48,7 +51,8 @@ export function generateMetadata(): Metadata {
 }
 
 export default function ClubCalendarPage() {
-  if (!HAS_CLUB_CALENDAR) notFound();
+  if (!HAS_CLUB_CALENDAR || !CALENDAR_WORDS) notFound();
+  const words = CALENDAR_WORDS;
   const view = buildClubCalendarView();
 
   return (
@@ -69,7 +73,7 @@ export default function ClubCalendarPage() {
         Club tournaments, leagues and the national events Northern California club teams travel to, as each
         organizer’s own page listed them on {view.checkedOn}. Club fixtures are posted by each event, usually in
         the week before it: follow an event’s links for its schedule, and check its page before you go, because
-        dates and fields change.
+        dates and {words.places} change.
       </p>
       <ul className="sx-linkrow">
         <li>
@@ -158,10 +162,10 @@ export default function ClubCalendarPage() {
         <SectionHeader id="how-made" kicker="How this list is made" />
         <div className="max-w-prose text-body text-ink-2">
           <p className="mt-0">
-            Every event here was read from its organizer’s own page, or from a club’s or a field hockey association’s
-            page, on {view.checkedOn}; none is from social media. A club is named on an event only when its own page
-            lists the event. Club events move, fill up and are added through the season, so this list is incomplete
-            and is not updated with each change: the event’s own page is the one to trust.
+            Every event here was read from {words.readFrom} on {view.checkedOn}; none is from social media. A club is
+            named on an event only when its own page lists the event. Club events move, fill up and are added through
+            the season, so this list is incomplete and is not updated with each change: the event’s own page is the
+            one to trust.
           </p>
           <p className="mb-0">
             Know of an event that is missing, or a date that has changed?{' '}

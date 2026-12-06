@@ -94,9 +94,9 @@ export const DATA_DIR = `data/${SPORT_ID}`;
  *   which lists no players (SPORT_LISTS_PLAYERS), does not, and renders each as a 404 and links to none of them.
  *   A recruiting build's data files may hold nothing yet (a file with no `notes` is a placeholder no research has
  *   filled), and the pages say so rather than report a search that was not made.
- * - `clubCalendar`: /club-calendar and the club pages' "Tournaments and leagues" section.
- *   data/field-hockey/club-events.json is field hockey's research alone, so every other build renders the page as a
- *   404 and links to it from nowhere.
+ * - `clubCalendar`: /club-calendar and the club pages' "Tournaments and leagues" section, from the build's own
+ *   data/<sport>/club-events.json: field hockey's, and volleyball's since 2026-12-06 (the NCVA's girls' events,
+ *   docs/DATA-SOURCES.md §1.18). Every other build renders the page as a 404 and links to it from nowhere.
  * - `festival`: /festival and its pages, the 2026 National Hockey Festival's results from TourneyMachine
  *   (data/field-hockey/festival.json, DESIGN §35). USA Field Hockey's event is field hockey's alone; every other
  *   build renders the pages as a 404, lists none of them in the sitemap and links to none.
@@ -113,7 +113,7 @@ export const SPORT_FEATURES = bySport<{
   'field-hockey': { recruiting: true, clubCalendar: true, festival: true, clubHub: false },
   soccer: { recruiting: true, clubCalendar: false, festival: false, clubHub: false },
   basketball: { recruiting: true, clubCalendar: false, festival: false, clubHub: false },
-  volleyball: { recruiting: true, clubCalendar: false, festival: false, clubHub: true },
+  volleyball: { recruiting: true, clubCalendar: true, festival: false, clubHub: true },
   'val-soccer': { recruiting: false, clubCalendar: false, festival: false, clubHub: false },
 });
 

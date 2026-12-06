@@ -1,7 +1,8 @@
 /**
- * The pages a build other than field hockey's has and has not (lib/sports/current.ts SPORT_FEATURES; DESIGN §35, §37,
- * §38): girls soccer, boys basketball and girls volleyball each have the recruiting pages, and none has the club
- * calendar or a field hockey event's pages. One set of checks for the three, each build loaded with its own
+ * The pages a build other than field hockey's has and has not (lib/sports/current.ts SPORT_FEATURES; DESIGN §34, §35,
+ * §37, §38): girls soccer, boys basketball and girls volleyball each have the recruiting pages, and none has a field
+ * hockey event's pages. Soccer and basketball have no club calendar; volleyball has one since 2026-12-06 (the NCVA's
+ * girls' events, data/volleyball/club-events.json). One set of checks for the three, each build loaded with its own
  * SCVAL_SPORT; what the committed files hold is tests/refresh/live-data.test.ts's.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -18,6 +19,9 @@ async function load(sport: string) {
   };
 }
 
+/** Which of the three has the club calendar (SPORT_FEATURES.clubCalendar): volleyball's since 2026-12-06. */
+const CLUB_CALENDAR: Record<string, boolean> = { soccer: false, basketball: false, volleyball: true };
+
 /** The pages of an event of field hockey's alone: every one skipped, none expected. */
 const EVENT_ROUTES = (event: string) => [`/${event}`, `/${event}/schedule`, `/${event}/clubs`, `/${event}/clubs/:club`, `/${event}/teams/:team`, `/${event}/:division`];
 
@@ -33,11 +37,11 @@ describe.each(['soccer', 'basketball', 'volleyball'])('the %s build’s pages', 
     vi.resetModules();
   });
 
-  it('has the recruiting pages and no club calendar', () => {
-    expect([m.current.HAS_RECRUITING, m.current.HAS_CLUB_CALENDAR]).toEqual([true, false]);
+  it(`has the recruiting pages and ${CLUB_CALENDAR[sport] ? 'the' : 'no'} club calendar`, () => {
+    expect([m.current.HAS_RECRUITING, m.current.HAS_CLUB_CALENDAR]).toEqual([true, CLUB_CALENDAR[sport]]);
     expect(m.expectations.FIXED_PAGES).toEqual(expect.arrayContaining(['clubs', 'commits', 'recruiting']));
-    expect(m.expectations.FIXED_PAGES).not.toContain('club-calendar');
-    expect(m.expectations.SKIPPED_ROUTES).toContain('/club-calendar');
+    expect(m.expectations.FIXED_PAGES.includes('club-calendar')).toBe(CLUB_CALENDAR[sport]);
+    expect(m.expectations.SKIPPED_ROUTES.includes('/club-calendar')).toBe(!CLUB_CALENDAR[sport]);
     expect(m.expectations.SKIPPED_ROUTES).not.toContain('/clubs');
     expect(m.expectations.SKIPPED_ROUTES).not.toContain('/clubs/:slug');
   });

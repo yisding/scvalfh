@@ -131,7 +131,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(HAS_RECRUITING
       ? [
           { url: url('/clubs'), lastModified: clubsStamp, changeFrequency: 'monthly' as const, priority: 0.4 },
-          // The club calendar (DESIGN §34) takes the day data/field-hockey/club-events.json was last checked. Field hockey's alone.
+          // The club calendar (DESIGN §34) takes the day the build's club-events.json was last checked: field hockey's
+          // and volleyball's, each from its own data/<sport>/ file.
           ...(HAS_CLUB_CALENDAR
             ? [
                 {
