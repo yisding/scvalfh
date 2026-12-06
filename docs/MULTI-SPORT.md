@@ -595,7 +595,7 @@ read from its site, and the league's) and two lists of its players. Instead, one
   of results, so only volleyball has team pages, places and schedules. A team page with no results would hold
   three to eight names and nothing else, so soccer and basketball get none until a league's results are read
   (ECNL's on Athlete One and The Passport's are candidates, unprobed).
-- *Players by club team, across the board where the data carries it.* Counted on 2026-12-06, after #290, from
+- *Players by club team, across the board where the data carries it.* Counted on 2026-12-06, after #294, from
   each `clubs.json`, current ties only (a past or unknown tie is not on a team this season):
 
   | Build | Largest club | Its players, teams | Ties with no team | By team? |
