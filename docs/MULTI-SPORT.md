@@ -444,7 +444,366 @@ and WBAL in the volleyball build", "Girls volleyball: recruiting").
 Not done yet: a refit of the rating constants on finished seasons; the CCS Volleyball Bylaws' allocation;
 BVAL's 2025-26 standings; "match" for "game" in the site's own copy; the
 smoke and axe passes on the volleyball build; a volleyball club calendar; the volleyball programs' own Instagram
-accounts.
+accounts. The club season has a plan and no code: the next section.
+
+## Club volleyball on the volleyball build (plan, 2026-12-06)
+
+The owner asked for a plan to bring the area's club volleyball onto volleyball.ncfh.net, for the months after the
+high school season (the build's last scheduled refresh was Nov 28; the club season runs January to May). **Nothing
+below is built.** The source and what was read from it are DATA-SOURCES §1.18; the map of what the plan reuses is
+DESIGN §35 (`/festival`), §17 (clubs) and §39 (live indicators: none on the season sites, gated ones on the
+tournament pages).
+
+**What it is.** A club-season section in the volleyball build only, behind a new `clubLeague` flag in
+`SPORT_FEATURES` (`lib/sports/current.ts`; not `clubSeason`, which `club-rosters.json`'s `leagues[]` already uses
+for a league's school year), starting with the NCVA Girls Power League (TM2Sign event 2585, Jan 9 –
+May 23, 2027, 28 days of play). It is built like `/festival`: an event registry, one committed JSON file per event,
+thin route files round shared page bodies, a refresh workflow that runs often on days of play and once a day
+otherwise. It does not reuse
+festival's schema, which holds goals, ties, Eastern time and TourneyMachine's bracket boxes; volleyball needs sets
+and set points, Pacific time, and rounds that hold groups that hold pools and brackets. The fetcher and the pages
+are built on last season's finished league (event 2136) and go live when the NCVA turns the 2027 league's results
+on (§1.18, "The switch that says results are public"). The home page turns to the club season before that, in
+the first pull request ("The home page and the high school season" below).
+
+**Decided (owner, 2026-12-06).**
+
+- The 30 clubs of the 2027 league registered in the local regions that had no record get one (done the same day,
+  pull request #288: README, "Girls volleyball: recruiting", "The Power League's other local clubs"; one of them,
+  Napa Storm, turned out to run in Napa). "Local" below means a league club with a record in
+  `data/volleyball/clubs.json` in
+  `LOCAL_REGIONS`: 63 of the league's 120 clubs.
+- No permission step before launch ("Don't worry about the permission side"). The fetch still identifies itself
+  and keeps to one request a second (below).
+- A player links both ways between her high school team and her club team ("Players between school and club"
+  below).
+- One page per club, and the same page in every build ("One club page" below): "the one club page proposal is the
+  direction".
+- Soccer and basketball take the grouping of a club's players by team in mid-season, not after it.
+- The roster matches the comparison reports at the 30 new clubs are added as ties now, in a pull request of their
+  own (#288, with the clubs' records: 25 ties, the 24 first reported and one that the registry-built rosters
+  brought up the same day).
+- *A named player beside a court and an hour: as on the school pages, and no further.* A club team's page names
+  the tracked players on it and lists its matches with court, site and time, as a school's team page holds its
+  roster and its games. The pages that list matches by day, site, court or age group name teams only, and the club
+  page's line for a team gives the date of its next day of play, not a court and an hour.
+- *Work assignments are kept, not shown.* A team works (officiates) other matches on its days (9 of one team's 35
+  rows, §1.18). The event file keeps each match's work team id and no page shows it, so showing them later is a
+  page change only. Officials and staff are dropped.
+- *"Live" as on the tournament pages (DESIGN §39.2).* A day of play is re-read every 10 to 15 minutes, the
+  tournament case, not the season sites' twice a day (§39.1). "Live" is shown only inside the refresh windows
+  `shortRefreshWindows` derives from the crons; outside them, the "Scores as of" stamp only.
+- *Field hockey's festival club pages stay as they are*, not folded into `/clubs/<slug>`: the festival lists clubs
+  from other states that have no record here, so folding would drop them or add records the site does not keep.
+- *Which teams get a page: the local clubs' teams* (about 375 of the 601 registered in the 14s to 18s). The whole
+  league is fetched either way, because pools and standings need every opponent; a team with no page shows as an
+  opponent and in the tables, as a school outside the site's leagues does.
+- *Age groups: 14s to 18s*, the groups that can hold a high school player and that
+  `pnpm fetch-club-rosters:volleyball` already reads. The league also has 10s to 13s (243 of its 844 registered
+  teams).
+- *Events: the Power League first*; then the Premier League (2587), the one-off tournaments (Golden State
+  Challenge 2578, Presidents Day 2589, March Madness 2588, Bid Tournament 2586, Sunset Cup 2579) and the Far
+  Western qualifier if TM2Sign lists it. Events on AES stay links (its robots.txt disallows the crawler). The
+  NCVA's boys' events are out: the build is the girls' season. The tournaments add days to a Power League team's
+  season (half of Presidents Day's teams last season were league teams, under the same USAV code). The Premier
+  League does not: its teams are other teams, half with no USAV code (§1.18, "What identifies a team"), so it is
+  a second league to follow, and the last thing to add.
+- *New ties from a league roster stay a person's decision*, as now (`pnpm compare-club-rosters:volleyball`
+  reports, a person adds the tie), and the roster fetch and the comparison run weekly from mid December to
+  February, when the 2027 rosters fill. The comparison does not write ties itself; the two-way link would work the
+  same if it did. On 2026-12-06 the owner settled all but one of the 13 rows then waiting (#290): the 4 JV rows at
+  clubs with an older record were tied; of the 9 matched only under another form of the name, 7 were tied and 1
+  was ruled out in `clubs.json`'s new `notSame` list; the ninth, Palo Alto's JV Elle Martin, is the one left.
+- *The home page is the club season's, from now* (owner, 2026-12-06; this replaces the notice above the scores
+  first planned). In the volleyball build `/` becomes the club season's home in the first pull request, before
+  the league's pages exist, and stays so until the build rolls to its next high school season in August. The high
+  school season stays one click away and every address it has keeps working ("The home page and the high school
+  season" below).
+- *Last season's league is published as a record.* The finished 2026 league is the real-data test of every page,
+  and the pages are then not empty before Jan 9.
+
+**Players between school and club (owner, 2026-12-06).** A player on a tracked roster can be followed from her
+high school team to her club team and back. The join already exists in the data and needs no new matching:
+
+- *The key is the league's own team id.* A tie made from a league roster cites that roster's address
+  (`…/scheduler-teams/<id>/roster`, source kind `league-roster`), and `<id>` is the team's row id in the event's
+  feed. A helper beside `rosterSource` (`lib/players/club-rosters.ts`, which already tells a TM2Sign roster address
+  by `TM2_TEAM`) reads the id; the event file keeps every row id of each team (a team of the 17s or 18s has two
+  or three in one league, §1.18); the build joins the two into `playerId → club teams` and
+  `club team → playerIds`. The free-text `clubTeam` ("Vision 17 Blue") is never matched by name: the same name is
+  another team a season later.
+- *One link per season.* A team's id belongs to one event, so a tie's 2026 roster links last season's team and
+  its 2027 roster this season's. On 2026-12-06 (with #288's and #290's ties), 492 players' current ties cite a
+  2026 league roster (147 teams) and 14 a 2027 one (6 teams): 42 of the 594 rosters of the 2027 league's 14s to
+  18s had players on 2026-11-27. So the 2027 links arrive as the rosters fill and a person adds the ties
+  ("Decided" above), not on the day the pages ship.
+- *Two levels, so a link never waits on a roster.* A current tie to a club that plays the event links the club's
+  page in the event (through `clubSlugs`, no roster needed); a tie that cites one of the event's rosters links
+  the team's page.
+- *School to club.* On the team page's roster row and on `/recruiting`, the club line gains the team link
+  (today it links `/clubs/<slug>` only). Later, on a school's team page, a block of its players by club team.
+- *Club to school.* On a club team's page, "Players from tracked high school rosters" (the heading
+  `/clubs/<slug>` uses): the roster's spelling of the name, school and grade, linking the row's anchor on the
+  school's team page (`#player-…`, `components/teams/player-anchors.ts`). The club's page in the event counts
+  them by team.
+- *What stays as it is.* Only players on a tracked roster are named, by `/clubs/<slug>`'s rule for varsity and JV
+  rows; the list is never called the team's roster, and a page's title and description name no player. The pages
+  read the ties in `clubs.json`, never `club-rosters.json`, which stays unrendered and outside the bundle.
+- *Checks.* A test holds every cited team id to a team of the right club in the event file (today: 510 of 511
+  citations are of a kept roster, and every one's club agrees with the tie's; the other is a 2024 league roster
+  behind a past tie, which links nothing). A team with more than one row in an event has one USAV code: the event
+  file keeps its row ids on one team, so any of them finds the page (all 147 cited 2026 teams have a code, and no
+  two cited ids are one team). A weekly
+  report names a tie whose cited roster no longer lists the player (she changed teams), for a person to move.
+- *It widens which teams get a page.* A team with a tied player gets a page whatever its club. Ties are made only
+  at clubs with a record in the local regions, so this adds none today.
+- *Where a name meets a court and an hour.* Only on the team's own page, as on a school's ("Decided" above).
+
+**One club page, and what the other sports get (owner, 2026-12-06: this is the direction).** Built as first
+planned, volleyball would have two pages for a club (`/clubs/<slug>` and the club's page in the event, as
+field hockey has `/clubs/sf-hawks` and `/festival/clubs/sf-hawks`), two lists of its teams (the "Teams and programs"
+read from its site, and the league's) and two lists of its players. Instead, one home for each fact:
+
+- *The club's page is `/clubs/<slug>`, and the only one.* The event has no club pages of its own; its standings,
+  pools and schedule link here.
+- *The team is the unit, and a team has one page for its season*, under its club
+  (`/clubs/<slug>/<season>/<team>`), not one per event: the Power League dates, the tournaments and a qualifier are
+  one schedule to the family that follows the team. The join across events is the team's USAV code
+  (`G16RROCK2NC`), which is the same in every event of a season (checked on last season's league and Presidents
+  Day: 170 shared codes, 169 under the same name); the id in an event's feed is not, and `club_team_id` is the
+  club's slot for an age group, which holds other players a season later. A row with no code (15 of the league's
+  889) is a team by its row id, in that event only. The code joins the Power League and the one-off tournaments
+  and qualifiers only: the Premier League is a second league whose teams are other teams, so its rows never join
+  a Power League team's season, and a Premier League team is its own team, by its code within that league (or
+  its row id where it has none). A code found in both leagues (one of the Premier League's 218 last season, under
+  another team's name) is reported for a person and joins nothing. Field hockey's
+  festival and Shooting Star pages show the cost of the other way: the same team has a page in each.
+- *The club page, in order:* who the club is (as now); its teams this season from the league's feed, by age group,
+  each with its place, its next day of play and the tracked players on it (name and school; the grade, the status
+  words and the sources are on the team's page); then the tracked players with no team this season (last season's
+  team, an earlier club, a club a page only lists), in today's full rows; then the club's own programs, less the
+  team lists the feed now gives; then the sources.
+- *The season is said, not assumed.* A tie's team is last season's until this season's roster is posted: on
+  2026-12-06, 492 players are on a 2026 team and 14 on a 2027 one. Players sit under "2025-26 teams" until their
+  2027 roster is read, so a page never shows last year's team as this year's.
+- *`/clubs` stays the list of clubs with a record, by region*, each row gaining its teams in the league. The 56
+  league clubs with no record are counted in one line, not listed.
+- *The other sports take the same page, not a second design.* The page is one set of parts, and a part shows only
+  where a sport has the data: every sport has the club, its players and its sources; only volleyball has a feed
+  of results, so only volleyball has team pages, places and schedules. A team page with no results would hold
+  three to eight names and nothing else, so soccer and basketball get none until a league's results are read
+  (ECNL's on Athlete One and The Passport's are candidates, unprobed).
+- *Players by club team, across the board where the data carries it.* Counted on 2026-12-06, after #294, from
+  each `clubs.json`, current ties only (a past or unknown tie is not on a team this season):
+
+  | Build | Largest club | Its players, teams | Ties with no team | By team? |
+  |---|---|---|---|---|
+  | Soccer | MVLA | 92 on 13, 1 with none | 1 of 593 | Yes: about 7 a team, where today's list is 92 names by surname |
+  | Basketball | San Jose Spartans | 29 on 6, 4 with none | 8 of 258 | Yes |
+  | Volleyball | Mountain View | 78 on 39, 4 with none | 15 of 540 | By age group, then team: about 2 a team |
+  | Field hockey | SF Hawks | 41 on 4, 21 with none | 64 of 149 | Mostly no: one list, the team a fact on the row |
+
+  One rule for every build, so a reader can predict it: a club's players are grouped by team when at least two
+  thirds of them have one, and listed as now otherwise; teams run oldest first; a player with no team follows
+  under "No team named". That groups every club with a current tie in soccer (37) and volleyball (32), and 34 of
+  basketball's 35. In field hockey it groups 5 of the 12, Rush (15 players, all with a team) and Myto (12 of 13)
+  the largest, and leaves SF Hawks (20 of 41), HTC (14 of 27) and NorCal Impact (8 of 28) as they are. The soccer
+  wording of a team (`components/words/club-team-words.ts`) already gives one shape to group on.
+- *The same grouping from the school's side.* A school's team page keeps the club line on each roster row (DESIGN
+  §17.4) and gains one summary above the roster's footnote: its players by club and team ("Vision 17 Blue 3 ·
+  MVVC G 16 Red 2"), each linking the club's page, or the team's where there is one. In every build with the
+  recruiting pages.
+- *Order.* Volleyball first, while its school season is over and a change to its pages disturbs no one; soccer and
+  basketball take the grouping in mid-season (owner, 2026-12-06), once volleyball's has been read on real pages;
+  field hockey's festival club pages stay as they are ("Decided" above).
+
+**The home page and the high school season (owner, 2026-12-06).** `/` is the score day view today (DESIGN, "Home
+is Scores"). In the volleyball build it becomes the club season's home in the first pull request:
+
+- *One switch.* A per-build `SPORT_HOME` in `lib/sports/current.ts`: `'scores'` in every build but volleyball's,
+  `'club-season'` there until the season rollover in August sets it back (README, "Rolling a build to a new
+  season", gains the step). Every rule below reads it, so the switch and its undoing are one line each.
+- *The club home.* `/` renders the club season's hub, whose own address is `/club-season`, as `/` and `/schedule`
+  share the score view today. The hub keeps that address after August, so no link to it breaks. Before the
+  league's pages land it holds the season's calendar (`/club-calendar`'s list: the Power League's days and sites,
+  the tournaments, the qualifier), the local clubs and the way to the high school season; the league's standings,
+  its next day of play and last season's final standings join it with the pages (pull request 5). Its title and
+  description name the club season; the visually hidden h1 still starts with the site name. The installed app
+  (`app/manifest.ts`, `start_url` `/`) opens on it too.
+- *The way to the high school season.* The club home's first block, above the fold on a phone: "High school
+  season", with links to its final scores (`/schedule`), standings, playoffs and teams. The header and the phone
+  bar keep their Scores, Standings, Playoffs and Teams items, unchanged and pointing where they point now. The
+  header gains "Club season" and the More sheet a first row for it; the wordmark leads home, so to the club
+  season.
+- *Every high school address keeps its page.* Only `/` changes. `/schedule` stays today's score view and every
+  game day; `/scores/<date>`, `/schedule/<league>`, `/standings`, `/playoffs`, `/teams/<slug>`, `/game/…`, the
+  history, leaders, JV and recruiting pages are untouched. A test reads the volleyball build's sitemap from before
+  the switch (committed as a fixture) and holds every address on it but `/` to a prerendered page of the same
+  kind after it.
+- *Links that meant "today's scores" stop pointing at `/`.* The date bar's Today cell
+  (`components/schedule/DayNav.tsx`), the "next games" links in `ScoreDay.tsx` and `ScoresRegionBlock.tsx`, and
+  `/standings/<league>`'s link to the next game day point at `/` when the day is today. Through one helper they
+  point at `/schedule` while `/` is the club home. `/schedule`'s canonical and Open Graph address, `/` today,
+  become `/schedule`.
+- *What reads `/` as Scores stops doing so.* `NavLink`'s `SECTION_EXACT` (the Scores item lit on `/`) and the
+  stale-day head script (`components/layout/day-behind.ts`, which replaces `/`, and a click on a link to `/`,
+  with a later `/scores/<date>`) act on `/schedule` only. The first-visit "Find your team" block moves with the
+  score view to `/schedule`.
+- *The other builds keep "Home is Scores".* Soccer's, basketball's and the VAL's seasons are under way, and
+  field hockey has no club league here.
+- *Gates.* `tests/ui/page-metadata.test.ts`, `assert:budgets`' entry for `/`, the prerender expectations, the
+  smoke and axe samples of `/`, and DESIGN's "Home is Scores", which gains the volleyball exception.
+
+**Order of work.** The dates are targets: seven pull requests before the launch, across the holidays, is tight,
+and the launch waits on the NCVA's switch (§1.18), not on a date. The numbers after each date are the pull
+requests under "Ready to build".
+
+1. *The home page (this week; 1).* `/` becomes the club season's home, with the club calendar and the way to the
+   high school season ("The home page and the high school season" above). It needs nothing from the fetcher.
+2. *Foundations (to mid December; 2 to 4).* `lib/sources/tm2sign.ts` (addresses and a pure `normalize`,
+   build-only) and `scripts/fetch-ncva.ts` on `HttpClient` with `POLITE_USER_AGENT` (the roster fetch sends Node's
+   default User-Agent; move it over). `lib/ncva/`: the event registry, the zod schema with its invariants, the
+   loader (an empty file outside the volleyball build). A trimmed fixture captured from event 2136. The join of
+   ties to teams, on the 2026 league, where 492 players already have one. The weekly roster fetch and comparison
+   start with it in mid December and run to February ("Decided" above), so the 2027 teams gain their players.
+3. *Pages (to Jan 2; 5 to 7).* The hub's league blocks; an age group's page (season standings, then each
+   round's groups, pools and brackets, a bracket drawn from the matches' tracking labels, §1.18); a team's page
+   (place, league points by round, matches by day with set scores, court and site); a schedule page per day of
+   play; the follow list. The club's page, which is `/clubs/<slug>` reworked ("One club page" above), and the
+   grouping of its players by team in every build. The players' links in both directions.
+4. *Launch (the week of Jan 4; 8).* The workflow lands with its crons derived from the posted schedule, writing
+   nothing until event 2585's flag turns on; its first run after that is the first fetch.
+5. *From January.* The tournaments and the Premier League.
+6. *After May 23.* The league stays as the season's record, as the festival pages do, until the volleyball build
+   rolls to 2027-28 in August: the 2026-27 league becomes the archived season and the 2025-26 one leaves the build
+   ("Season names" below), and `/` returns to the score view for the new high school season.
+
+**Requirements.**
+
+- *Data.*
+  - Nothing is published for an event or a round whose public flag is off. The event file records each flag as
+    read. If a flag turns off after launch, the refresh commits the file with that flag off and its results
+    left out (the schedule and teams stay), so the pages stop showing what the NCVA has withdrawn on the next
+    build, and the run also opens an issue so a person looks. When the flag turns back on, the next refresh
+    restores them.
+  - The NCVA's own order, finishes and league points are printed (a fractional score as given); no tiebreak is
+    recomputed, and a pool shows no rank until the source says it is complete (festival's rule, DESIGN §35). The
+    feed has no pool table: a pool's wins, losses and sets are counted from its matches, and its order of finish
+    is shown only where the source states it (the round's standings, or the next bracket's labels once they name
+    teams).
+  - The number of sets is read from each match (best of three in the league; the Premier League has longer
+    ones).
+  - Officials and staff are dropped. A team's work (officiating) assignments are kept as each match's work team id
+    and not shown.
+  - A team's slug does not change during a season: follow lists store it. It is made from the USAV code, not the
+    name, which a club can change mid-season. A team's id is per event, and its code names an age group, so last
+    season's team and this season's are two records.
+  - *A team with no code* (15 of the Power League's 889 rows last season, 209 of the Premier League's 427) has no
+    identity across events, so it is a team of one event: its season page is that event's alone, under its club
+    as any team's, and its slug is the event's key and its row id (`premier-48211`), which the event keeps for
+    its whole run (the Premier League is one event from January to May). It joins no other event's team, and its
+    follow entry is that slug. Two code-less rows of one event (a 17s or 18s team in two divisions) stay two
+    teams. If the source gives it a code mid-season, the code's page takes over and the old slug forwards to it.
+  - *Season names.* A club season is named as the build's school season is: the 2027 league is the volleyball
+    build's 2026-27 (`seasonSpan`) and the finished 2026 league its archived 2025-26 (`archiveSeason`,
+    `lib/sports/seasons.ts`), and `<season>` in `/clubs/<slug>/<season>/<team>` is computed from them, never
+    written out. `tests/season-names.test.ts` (#297) treats a data file whose name ends in a year
+    (`-\d{4}(-\d{2})?.json`) and is imported by a page as a season file: it may be imported only by the modules
+    the test lists, under the name `seasonFileNames` computes, with no other season's copy beside it. A name
+    like `ncva-power-2026.json` or `ncva-2585.json` (an event id is four digits too) fails it. So an event's
+    file is `ncva-<event>-<season>.json` (the league's `ncva-league-2026-27.json` and
+    `ncva-league-2025-26.json`), `seasonFileNames` gives volleyball's, `lib/ncva/`'s loader joins the test's
+    importers, and the test's list of season-file kinds gains each `ncva-<event>`. Rolling the build to a new
+    season then rolls the event files with it.
+  - The feed gives a court's site by name only; a small sourced table gives each site its city.
+  - Times are Pacific; daylight saving starts on Mar 14, 2027, mid-season, which the cron derivation must handle.
+- *Privacy and copy.*
+  - No player is named from a club roster alone: only one already tied on a tracked roster ("Players between school
+    and club"). No coach, official or staff member is named at all (DESIGN §17.2).
+  - The volleyball copy rules ban "boys", the other sports' names and tie words (`NO_TIES_SPORT_CLAIMS`). Team and
+    club names need the exemption festival's get (`EVENT_NAMES` in `scripts/assert-copy.ts`). No match read ended
+    one set each (§1.18, "Sets"); the schema still keeps `is_split`, and if one appears the page prints the sets
+    ("1-1") with no word for it.
+  - The NCVA, USA Volleyball and TM2Sign join the "Unofficial, not affiliated" text; the scope note
+    (`SITE_SCOPE_NOTE`), the site description and /about say the site also follows the club season.
+  - Every page says "Scores as of …, from the NCVA's results on TM2Sign". A "Live" mark only inside the
+    refresh windows (DESIGN §39.2, as festival's pages), never from the last refresh alone.
+- *Refresh and deploy.*
+  - `update-data-ncva.yml`, its crons printed by a script and held to it by `tests/workflows.test.ts`, as
+    festival's are: the frequent refreshes on days of play, and one daily run on every other day from when the
+    workflow lands to May 23.
+  - On a day of play: the day's matches by `filter[date]` (under ten requests) every 10 to 15 minutes, and one
+    whole-event read that night. On other days the daily run is a whole-event read, which finds a newly posted
+    round or a moved match. Until the event's flag first turns on it writes nothing, so the workflow can land
+    before the NCVA turns the 2027 results on, and its first run after that is the one that publishes them.
+  - *A day read updates its day; only a whole read replaces the file.* A `filter[date]` read upserts that day's
+    matches by match id into the event file and leaves every other match, round, pool and team as it is. A match
+    the file has on that day and the read lacks is kept, unless the day's read is complete (its last page
+    reached) and the match has no score, in which case it has moved and the night's whole read places it. The
+    file is replaced only by a whole-event read with every list read to its last page and the counts the source
+    gives (`total`) matched.
+  - *Its own concurrency group, `update-data-ncva`, with festival's retried push.* Not the shared `update-data`
+    group: GitHub keeps one pending run per group and a newer one cancels it, and from January to March soccer's,
+    basketball's and the VAL's refreshes hold that group at 6:30 to about 7:40 AM and 9:30 to about 10:40 PM
+    Pacific every day (an hour later from Mar 14), as a day of play starts and when its night read would run. A
+    run queued behind them would be dropped, which is why festival has its own group (`update-data-festival.yml`).
+    This job's push is retried (pull with rebase, three tries, as festival's); only it writes the NCVA files, so a
+    rebase never conflicts. The cost festival accepted for three days, that its push can land between another
+    refresh's pull and push and fail that one (`update-data-sport.yml` pushes once, with no retry), would be 28
+    days here, so the launch pull request gives `update-data-sport.yml` the same retried push. The night read is
+    timed clear of those windows.
+  - A write that would drop scored matches is refused, whichever read it comes from. Festival leans on
+    TourneyMachine's version stamp, which this feed does not have.
+  - Every push to `main` builds all five Workers. Festival's refresh did that for three days; 28 days of play is
+    another scale, so the Cloudflare build allowance is checked first, or builds are limited by path.
+- *Gates.*
+  - `assert:prerender` (an entry per route family in `scripts/lib/prerender-expectations.ts`), the sitemap, the
+    smoke and axe samples, `tests/data-boundary.test.ts` and `tests/build-only-boundary.test.ts`.
+  - `assert:budgets`: a day's 400 matches will not fit a schedule page, so a day's page shows the local teams'
+    matches and the age groups' pages hold the full lists.
+  - /about's Privacy section counts what the browser stores; a follow list for the club season changes the count.
+  - README, DESIGN (a new section), DATA-SOURCES §1.18 and this file.
+
+**Settled on 2026-12-06** (§1.18): a bracket can be drawn from its matches' labels; no call gives a pool's
+table; the tournaments and the Premier League have the Power League's shape; no match read ended one set each; a
+team is its USAV code within a season, and neither its row id nor `club_team_id` across events or seasons.
+
+**Not yet verified:** one look by a person at the NCVA's public results view for event 2136, to see the same set
+scores; what a forfeit or a withdrawn team looks like in the feed; when the NCVA turns the 2027 league's results
+on (the launch waits on it, not on a date here); and the Cloudflare build allowance against 28 days of refreshes.
+
+**Ready to build.** Every decision is taken (owner, 2026-12-06), and the ones most likely to be revisited can
+change later without redoing the fetch or the schema: which teams have a page, which age groups and events are
+read, and whether last season is published are each one list or one flag. In pull requests, each with its own
+tests and green on its own:
+
+1. *The club season's home.* `SPORT_HOME`, the `/club-season` hub rendered at `/`, `clubCalendar` on for
+   volleyball in `SPORT_FEATURES` with a hand-kept `data/volleyball/club-events.json` (as field hockey's, from
+   TM2Sign's events list and ncva.com, §1.18), the "High school season" block, the "Club season" header link and
+   More row, and every change in "The home page and the high school season" above, with the sitemap test and the
+   gates it names.
+2. *The source.* `lib/sources/tm2sign.ts` (addresses, paging, a pure `normalize`), and the roster fetch moved onto
+   `HttpClient` and `POLITE_USER_AGENT`. No page changes.
+3. *The event file.* `lib/ncva/` (registry, schema, loader), `scripts/fetch-ncva.ts`, a trimmed fixture from event
+   2136, and the 2026 league committed as `data/volleyball/ncva-league-2025-26.json`, with `seasonFileNames` and
+   `tests/season-names.test.ts` taught the new kind ("Season names" above). Tests: the schema's invariants (every
+   match's teams and pool exist, a team's row ids share its code, set points agree with sets won), the refusal to
+   drop scored matches, that a day read upserts its day and removes no other day's match, that nothing is
+   written before a public flag first turns on, and that a flag turned off leaves its results out of the file.
+4. *The join.* Ties to teams by cited row id, with the check above; a weekly workflow, mid December to February,
+   that runs the roster fetch and the comparison for a person to read; and its report of a tie whose roster no
+   longer lists the player.
+5. *The club season's pages*, behind `clubLeague`: the hub's league blocks, an age group, a team's season, a day
+   of play, the follow list (and /about's count of what the browser stores), with their prerender expectations,
+   sitemap entries, copy-rule exemptions and budgets.
+6. *The club page.* `/clubs/<slug>` reworked and `/clubs` gaining each club's teams; the grouping of players by
+   team (volleyball's build first; the rule is shared, so soccer and basketball take it in a pull request of their
+   own in mid-season).
+7. *The links from the school's side.* The roster row, `/recruiting`, and the summary above a roster's footnote.
+8. *Launch.* The 2027 event in the registry (`ncva-league-2026-27.json`), `update-data-ncva.yml` with its derived
+   crons, its own concurrency group and retried push, the same retried push in `update-data-sport.yml`, the scope
+   and "not affiliated" text, README, DESIGN's new section and §1.18 brought up to what was
+   built.
 
 ## Middle school girls soccer: the VAL (2026-11-21)
 
