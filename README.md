@@ -3018,7 +3018,7 @@ in the site**, since it names players on no tracked roster. A source probe of th
 event-wide public source of club rosters in each sport (DATA-SOURCES §1.17).
 
 ```bash
-pnpm fetch-club-rosters:volleyball      # data/volleyball/club-rosters.json (TM2Sign's public API; about 25 minutes)
+pnpm fetch-club-rosters:volleyball      # data/volleyball/club-rosters.json (TM2Sign's public API; about 20 minutes)
 pnpm fetch-club-rosters:basketball      # data/basketball/club-rosters.json (The Passport's public API; about 30 minutes)
 pnpm fetch-club-rosters:basketball-circuitstats  # adds the EYBL and UAA teams to it (Circuit Stats; about 15 seconds)
 pnpm fetch-club-rosters:field-hockey    # data/field-hockey/club-rosters.json (the clubs' own pages; about a minute)

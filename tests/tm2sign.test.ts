@@ -310,10 +310,10 @@ describe('the JSON reader', () => {
     expect(accepts).toEqual([`${url} application/json`]);
   });
 
-  it('refuses an answer that is not JSON, naming the address: a filter the API does not take is sent to the home page', async () => {
+  it("refuses an answer that is not JSON, naming the address: a list asked without its event's filter is redirected to the home page", async () => {
     const http = { text: async () => answer('<!doctype html><html></html>', 'text/html; charset=UTF-8', 'https://tm2sign.com/') };
     await expect(tm2signJson(http, url)).rejects.toThrow(
-      `tm2sign: ${url} did not answer JSON (text/html; charset=UTF-8, from https://tm2sign.com/): a filter the API does not take is sent to the home page`,
+      `tm2sign: ${url} did not answer JSON (text/html; charset=UTF-8, from https://tm2sign.com/): a list asked without its event's filter is redirected to the home page`,
     );
     await expect(tm2signJson({ text: async () => answer('', null) }, url)).rejects.toThrow('(no content type, from');
   });

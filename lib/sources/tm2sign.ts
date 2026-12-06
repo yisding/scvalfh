@@ -262,8 +262,8 @@ export async function readPaged(urlOf: (page: number) => string, get: (url: stri
 
 /**
  * One call's body, parsed. `http` is the caller's client (HttpClient: its User-Agent, pacing and retries). An
- * answer that is not JSON fails with the address: a filter the API does not take is redirected to the home page,
- * which the client returns as a success.
+ * answer that is not JSON fails with the address: a list asked without its event's filter is redirected to the home
+ * page, which the client returns as a success (a filter the API does not take answers 400, which the client throws).
  */
 export async function tm2signJson(http: Pick<HttpClient, 'text'>, url: string): Promise<unknown> {
   let res: Awaited<ReturnType<HttpClient['text']>>;
@@ -276,7 +276,7 @@ export async function tm2signJson(http: Pick<HttpClient, 'text'>, url: string): 
     return JSON.parse(res.body) as unknown;
   } catch {
     return fail(
-      `${url} did not answer JSON (${res.contentType ?? 'no content type'}, from ${res.url}): a filter the API does not take is sent to the home page`,
+      `${url} did not answer JSON (${res.contentType ?? 'no content type'}, from ${res.url}): a list asked without its event's filter is redirected to the home page`,
     );
   }
 }
