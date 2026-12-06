@@ -97,6 +97,8 @@ export const NAV_LABELS = {
   history: 'History',
   about: 'About',
   report: 'Report an error',
+  // The club season's hub (/club-season, DESIGN §40): volleyball's.
+  clubSeason: 'Club season',
 } as const;
 /** The manifest `short_name` (≤ 12 characters, so a home-screen label never truncates). */
 export const SITE_SHORT_NAME = `${SITE_HEAD.short} ${SPORT.abbr}`;

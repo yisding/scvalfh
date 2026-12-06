@@ -6,12 +6,12 @@ import ClubEventList from '../../components/club-calendar/ClubEventList';
 import { buildClubCalendarView } from '../../components/club-calendar/calendar-view';
 import { CALENDAR_WORDS } from '../../components/club-calendar/calendar-words';
 import PageHeader from '../../components/layout/PageHeader';
-import { DATA_CORRECTIONS_URL, OG_BASE, ROOT_OG_IMAGE } from '../../components/layout/site';
+import { DATA_CORRECTIONS_URL, NAV_LABELS, OG_BASE, ROOT_OG_IMAGE } from '../../components/layout/site';
 import RecruitingTabs from '../../components/recruiting/RecruitingTabs';
 import ExternalLink from '../../components/ui/ExternalLink';
 import SectionHeader from '../../components/ui/SectionHeader';
 import { plural } from '../../components/words/plural';
-import { HAS_CLUB_CALENDAR } from '../../lib/sports/current';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB } from '../../lib/sports/current';
 
 /** The page's title, and its og:title too: og:title never carries the site-name suffix (OG_BASE). */
 const PAGE_TITLE = 'Club calendar';
@@ -34,7 +34,8 @@ const PAGE_TITLE = 'Club calendar';
  * (`exact={false}`), and is a top-level route rather than /clubs/calendar because /clubs/<slug> is
  * the club pages' family, whose prerendered files are checked against the club slugs exactly
  * (scripts/lib/prerender-expectations.ts). /clubs and every club page with an event link it. Not in
- * the nav (DESIGN §17.6). Field hockey's and volleyball's: another sport's build renders it as a 404. The words
+ * the nav (DESIGN §17.6); in the build with the club season's hub (/club-season, which prints the same list of coming
+ * events) its link row leads there too. Field hockey's and volleyball's: another sport's build renders it as a 404. The words
  * that name the sport or its sources come from components/club-calendar/calendar-words.ts. Takes the
  * root OG card. Nothing on it is a client component.
  */
@@ -86,6 +87,15 @@ export default function ClubCalendarPage() {
             Club teams
           </Link>
         </li>
+        {/* By the hub's existence, not by the home switch: after August, when the header link and the More row are
+            gone, this is the link that keeps /club-season reachable from the site (DESIGN §40). */}
+        {HAS_CLUB_HUB ? (
+          <li>
+            <Link href="/club-season" prefetch={false} className="sx-action">
+              {NAV_LABELS.clubSeason}
+            </Link>
+          </li>
+        ) : null}
       </ul>
 
       {view.underway.length > 0 ? (
