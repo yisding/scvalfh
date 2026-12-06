@@ -481,6 +481,18 @@ on (§1.18, "The switch that says results are public").
 - The roster matches the comparison reports at the 30 new clubs are added as ties now, in a pull request of their
   own (#288, with the clubs' records: 25 ties, the 24 first reported and one that the registry-built rosters
   brought up the same day).
+- *A named player beside a court and an hour: as on the school pages, and no further.* A club team's page names
+  the tracked players on it and lists its matches with court, site and time, as a school's team page holds its
+  roster and its games. The pages that list matches by day, site, court or age group name teams only, and the club
+  page's line for a team gives the date of its next day of play, not a court and an hour.
+- *Work assignments are kept, not shown.* A team works (officiates) other matches on its days (9 of one team's 35
+  rows, §1.18). The event file keeps each match's work team id and no page shows it, so showing them later is a
+  page change only. Officials and staff are dropped.
+- *"Live" as on the tournament pages (DESIGN §39.2).* A day of play is re-read every 10 to 15 minutes, the
+  tournament case, not the season sites' twice a day (§39.1). "Live" is shown only inside the refresh windows
+  `shortRefreshWindows` derives from the crons; outside them, the "Scores as of" stamp only.
+- *Field hockey's festival club pages stay as they are*, not folded into `/clubs/<slug>`: the festival lists clubs
+  from other states that have no record here, so folding would drop them or add records the site does not keep.
 
 **Open, for the owner, each with a recommendation.**
 
@@ -509,24 +521,6 @@ on (§1.18, "The switch that says results are public").
    August.
 6. *Last season's league.* Recommended: publish the finished 2026 league as a record. It is the real-data test of
    every page, and the pages are then not empty before Jan 9.
-7. *A named player beside a court and an hour.* A club team's page names the tracked players on it and lists its
-   matches with court, site and time, so a page puts a named minor where she will be and when. A school's team page
-   already does the same with its roster and its games, and both come from public pages. Recommended: the same as
-   the school pages and no further. A team's season page holds both its tracked players and its matches; the
-   pages that list matches by day, site, court or age group name teams only; and the club page's line for a team
-   gives the date of its next day of play, not a court and an hour. The other choice is a team page with no
-   names, which leaves the link from school to club at the club's page.
-8. *Work assignments.* A team works (officiates) other matches on its days (9 of one team's 35 rows, §1.18).
-   Recommended: kept in the event file as the match's work team id, and not shown, so showing them later is a page
-   change only. Officials and staff are dropped either way.
-9. *Live indicators.* DESIGN §39 has none on the season sites (§39.1: twice-a-day refreshes made "Live" a guess)
-   and gated ones on the tournament pages (§39.2: a feed re-read every 10 minutes, "Live" shown only inside the
-   refresh windows `shortRefreshWindows` derives from the crons). A day of play here is re-read every 10 to 15
-   minutes, the tournament case. Recommended: §39.2's gated indicators, from the derived crons. The other choice
-   is §39.1's: none, the "Scores as of" stamp only.
-10. *Field hockey's festival club pages.* Recommended: they stay as they are, not folded into `/clubs/<slug>`:
-    the festival lists clubs from other states that have no record here, so folding would drop them or add
-    records the site does not keep.
 
 **Players between school and club (owner, 2026-12-06).** A player on a tracked roster can be followed from her
 high school team to her club team and back. The join already exists in the data and needs no new matching:
@@ -563,7 +557,7 @@ high school team to her club team and back. The join already exists in the data 
   report names a tie whose cited roster no longer lists the player (she changed teams), for a person to move.
 - *It widens decision 1.* A team with a tied player gets a page whatever its club. Ties are made only at clubs
   with a record in the local regions, so this adds none today.
-- *Where a name meets a court and an hour.* Which pages may name a player beside her team's matches is decision 7.
+- *Where a name meets a court and an hour.* Only on the team's own page, as on a school's ("Decided" above).
 
 **One club page, and what the other sports get (owner, 2026-12-06: this is the direction).** Built as first
 planned, volleyball would have two pages for a club (`/clubs/<slug>` and the club's page in the event, as
@@ -617,7 +611,7 @@ read from its site, and the league's) and two lists of its players. Instead, one
   recruiting pages.
 - *Order.* Volleyball first, while its school season is over and a change to its pages disturbs no one; soccer and
   basketball take the grouping in mid-season (owner, 2026-12-06), once volleyball's has been read on real pages;
-  field hockey's festival club pages are decision 10.
+  field hockey's festival club pages stay as they are ("Decided" above).
 
 **Order of work.** The dates are targets: seven pull requests before the launch, across the holidays, is tight,
 and the launch waits on the NCVA's switch (§1.18), not on a date. The numbers after each date are the pull
@@ -654,7 +648,8 @@ requests under "Ready to build".
     teams).
   - The number of sets is read from each match (best of three in the league; the Premier League has longer
     ones).
-  - Officials and staff are dropped. A team's work (officiating) assignments are decision 8.
+  - Officials and staff are dropped. A team's work (officiating) assignments are kept as each match's work team id
+    and not shown.
   - A team's slug does not change during a season: follow lists store it. It is made from the USAV code, not the
     name, which a club can change mid-season. A team's id is per event, and its code names an age group, so last
     season's team and this season's are two records.
@@ -680,8 +675,8 @@ requests under "Ready to build".
     ("1-1") with no word for it.
   - The NCVA, USA Volleyball and TM2Sign join the "Unofficial, not affiliated" text; the scope note
     (`SITE_SCOPE_NOTE`), the site description and /about say the site also follows the club season.
-  - Every page says "Scores as of …, from the NCVA's results on TM2Sign". A "Live" mark only as decision 9 says
-    (recommended: §39.2's, inside the refresh windows only).
+  - Every page says "Scores as of …, from the NCVA's results on TM2Sign". A "Live" mark only inside the
+    refresh windows (DESIGN §39.2, as festival's pages), never from the last refresh alone.
 - *Refresh and deploy.*
   - `update-data-ncva.yml`, on days of play only, its crons printed by a script and held to it by
     `tests/workflows.test.ts`, as festival's are.
@@ -717,11 +712,10 @@ team is its USAV code within a season, and neither its row id nor `club_team_id`
 scores; what a forfeit or a withdrawn team looks like in the feed; when the NCVA turns the 2027 league's results
 on (the launch waits on it, not on a date here); and the Cloudflare build allowance against 28 days of refreshes.
 
-**Ready to build.** The work does not wait on the ten open decisions: it goes ahead on each recommendation, and
+**Ready to build.** The work does not wait on the six open decisions: it goes ahead on each recommendation, and
 every one can be changed later without redoing the fetch or the schema (which teams have a page, which age groups
-and events are read, and whether last season is published are each one list or one flag; what the pages show of
-a player's whereabouts, the work assignments and a "Live" mark, decisions 7 to 9, are page changes; decision 10
-touches field hockey only). In pull requests, each with its own tests and green on its own:
+and events are read, and whether last season is published are each one list or one flag). In pull requests, each
+with its own tests and green on its own:
 
 1. *The source.* `lib/sources/tm2sign.ts` (addresses, paging, a pure `normalize`), and the roster fetch moved onto
    `HttpClient` and `POLITE_USER_AGENT`. No page changes.
