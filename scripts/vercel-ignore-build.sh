@@ -1,18 +1,21 @@
 #!/usr/bin/env bash
 # Vercel's "Ignored Build Step" for the projects this repo deploys (README "Deploy notes"): the field hockey
 # site, the girls soccer site (SCVAL_SPORT=soccer, soccer.ncfh.net), the boys basketball site
-# (SCVAL_SPORT=basketball) and the girls volleyball site (SCVAL_SPORT=volleyball). Every push to main reaches every project; this skips a build whose changes since
+# (SCVAL_SPORT=basketball), the girls volleyball site (SCVAL_SPORT=volleyball) and the VAL's middle school soccer
+# site (SCVAL_SPORT=val-soccer). Every push to main reaches every project; this skips a build whose changes since
 # the project's last deployment are all ANOTHER sport's data files, which its build never reads
 # (lib/sports/current.ts DATA_DIR):
 #
 #   each sport skips a change only under data/ outside its own data/<sport>/ (the other sports' refreshes):
-#   field hockey skips one only under data/soccer/, data/basketball/ or data/volleyball/, and so on.
+#   field hockey skips one only under data/soccer/, data/basketball/, data/volleyball/ or data/val-soccer/, and
+#   so on. The files kept by person at the root of data/ build every sport.
 #
 # Set in each Vercel project (Settings → Git → Ignored Build Step), naming the project's sport:
 #   bash scripts/vercel-ignore-build.sh field-hockey
 #   bash scripts/vercel-ignore-build.sh soccer
 #   bash scripts/vercel-ignore-build.sh basketball
 #   bash scripts/vercel-ignore-build.sh volleyball
+#   bash scripts/vercel-ignore-build.sh val-soccer
 #
 # Vercel's contract: exit 0 skips the build, exit 1 builds. Anything this cannot decide (no previous
 # deployment, a previous commit outside the shallow clone, an unknown sport) builds.

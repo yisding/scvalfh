@@ -1547,24 +1547,28 @@ lib/                   data, config and engines; no React
 lib/sports/            the sport this build covers (current.ts) and its definition: ids, words,
                        rating constants, stat lines (docs/MULTI-SPORT.md)
 data/                  the committed JSON the site is built from: data/<sport>/ per sport, and the
-                       cross-sport player registry (players.json, player-identity.json)
+                       files kept by person across sports (players.json, player-identity.json,
+                       player-accounts.json, commitments.json)
 scripts/               the data refresh, the build assertions and dev tools
 ```
 
 Imports run `app/` → `components/` → `lib/`, never back up: nothing in `lib/` imports a component,
-and no feature folder imports a route. Inside `components/`, features build on the shared folders,
-with two deliberate exceptions: `metadata/` draws each feature's OG card and JSON-LD, so it reads
-those features' view models, and `game-row/` links a playoff game to its place in the bracket
-through `playoffs/bracket-link.ts`.
+and no feature folder imports a route. Inside `components/`, the shared folders import no feature,
+with one deliberate exception: `metadata/` draws each feature's OG card and JSON-LD, so it reads the
+game's and the standings' view models. Features build on the shared folders and, where one page shows
+another's thing, on each other: a team page shows its JV and freshman blocks, a day's game list links
+a playoff game to its place in the bracket through `playoffs/bracket-link.ts`, and the archive draws
+its brackets with the one drawer (`playoffs/BracketView.tsx`).
 
-**`components/`.** Features: `about`, `clubs`, `commits`, `game`, `history`, `home`, `jv`,
+**`components/`.** Features: `about`, `club-calendar`, `clubs`, `commits`, `festival` (the two club
+tournaments, `/festival` and `/shootingstar`), `freshman`, `game`, `history`, `home`, `jv`,
 `leaders`, `playoffs`, `recruiting`, `schedule` (also `/scores/<date>`), `search` (the team finder),
 `standings`, `teams`. Shared folders:
 
 | Folder | Holds |
 |---|---|
 | `ui/` | presentational building blocks used by several features (chips, strips, the stretched team-row link and its pin note) and `describe-game.ts`, the game rows' view model |
-| `game-row/` | the faces of one game in a list: `GameRow` (the phone row), `GameCard`, `GameLine` (one line) and `GameLogRow` (a team's log and the season series), and the summary pieces they share |
+| `game-row/` | the faces of one game in a list: `GameRow` (a day's row) and `GameLogRow` (a team's log and the season series), and the summary pieces they share |
 | `layout/` | the page chrome: header, nav, tab bar, page header, attribution, site constants, the league chips' targets |
 | `metadata/` | what crawlers and link previews see: the OG and icon image renderers (kebab-case, like Next's own `opengraph-image.tsx`) and JSON-LD |
 | `prefs/` | the remembered league, theme and pinned team: the inline `<head>` scripts that apply them before paint, the client hooks that read them and the controls that change them (league and region switchers, theme toggle, pin) |
