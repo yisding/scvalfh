@@ -15,24 +15,19 @@
  * assembly derives from the previous snapshot, and a run given none has none to derive them from.
  */
 
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { claimsFileText, parseClaimsText } from '../../lib/claims/file';
+import { ledgerEditor } from '../../lib/claims/editor';
+import { claimsFromSnapshot } from '../../lib/claims/from-snapshot';
 import type { ClaimsFile } from '../../lib/claims/types';
-import { FixtureMissing, type PipelineSteps, type Transport } from '../../lib/pipeline/contract';
+import { FixtureMissing, type Transport } from '../../lib/pipeline/contract';
 import { SILENT_SINK } from '../../lib/pipeline/ledger';
 import { createPipelineContext, parseRunArgs, runPipeline } from '../../lib/pipeline/run';
-import { stepOfficial } from '../../lib/pipeline/steps/official';
-import { stepSblive } from '../../lib/pipeline/steps/sblive';
 import { loadSnapshot } from '../../lib/snapshot/snapshot-load';
 import type { Game, Snapshot } from '../../lib/types';
-import { REPO, corpusDir } from '../helpers';
+import { REPO, corpusDir, final2026SnapshotRaw } from '../helpers';
 import { snapshotOf } from '../pipeline/support/run-corpus';
-
-const STEPS: PipelineSteps = { official: stepOfficial, sblive: stepSblive };
+import { STEPS, asWritten as readBack } from './support/fixtures';
 
 /** A game without its run history: `aliases` and `provenance.contentChangedAt`. */
 function sansHistory(g: Game): Omit<Game, 'aliases'> {
@@ -45,7 +40,8 @@ function sansHistory(g: Game): Omit<Game, 'aliases'> {
 
 /** What the next run reads back: the snapshot and the claims file as written. */
 function asWritten(snapshot: Snapshot, claims: ClaimsFile): { snapshot: Snapshot; claims: ClaimsFile } {
-  return { snapshot: loadSnapshot(JSON.parse(JSON.stringify(snapshot)) as unknown), claims: parseClaimsText(claimsFileText(claims)) };
+  const { previous, claims: read } = readBack({ snapshot, claims });
+  return { snapshot: previous, claims: read };
 }
 
 /** A run with `claims` alone, stamped with its fetchedAt: no previous snapshot, no league read, every source off, no request answered. */
@@ -82,10 +78,11 @@ async function expectReproduced(written: { snapshot: Snapshot; claims: ClaimsFil
 
 describe('a run given only the claims file publishes the games written with it', () => {
   let fresh: { snapshot: Snapshot; claims: ClaimsFile };
-  let committed: { snapshot: Snapshot; claims: ClaimsFile };
+  /** The 2026 season's last snapshot (frozen, playoffs included) and the claims a run seeds from it. */
+  let finished: { snapshot: Snapshot; claims: ClaimsFile };
   beforeAll(() => {
-    const read = (rel: string) => readFileSync(path.join(REPO, 'data', 'field-hockey', rel), 'utf8');
-    committed = { snapshot: loadSnapshot(JSON.parse(read('snapshot.json')) as unknown), claims: parseClaimsText(read('claims.json')) };
+    const snapshot = loadSnapshot(final2026SnapshotRaw());
+    finished = { snapshot, claims: claimsFromSnapshot(snapshot, ledgerEditor(snapshot.fetchedAt).view) as ClaimsFile };
   });
 
   it('a run of the all corpus with no previous snapshot', async () => {
@@ -94,16 +91,16 @@ describe('a run given only the claims file publishes the games written with it',
     await expectReproduced(fresh);
   });
 
-  it('the committed field hockey snapshot and its seeded claims file', async () => {
-    await expectReproduced(committed);
+  it('a finished season’s snapshot and the claims seeded from it', async () => {
+    await expectReproduced(finished);
   });
 
-  it('a run from the committed snapshot that carried contests and editor listings whose feeds it did not read', async () => {
+  it('a run from that snapshot that carried contests and editor listings whose feeds it did not read', async () => {
     const { snapshot, run } = await snapshotOf({
       steps: STEPS,
       variants: ['leland-feed-503'],
-      previous: committed.snapshot,
-      claims: committed.claims,
+      previous: finished.snapshot,
+      claims: finished.claims,
       extraArgs: ['--leagues', 'scval,pcal', '--accept-regression', 'scval,pcal'],
     });
     expect(snapshot.games.some((g) => g.contestId.startsWith('official:'))).toBe(true);

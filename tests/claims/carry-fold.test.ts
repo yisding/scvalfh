@@ -4,38 +4,24 @@
  * source's claim says the last publication showed, classification cleared. So a contest the previous publication
  * lacks, and every contest of a run that has only the claims file, carries as the previous run published it.
  *
- * Checked over the committed snapshot and claims file of each sport, and over a run of the all corpus as written.
- * The fields left out are run history, which assembly gives every game from the previous snapshot: the slug, the
- * aliases and `provenance.contentChangedAt`.
+ * Checked over a run of the all corpus as written, and over the 2026 season's last snapshot (frozen, playoffs
+ * included) with the claims a run seeds from it. The fields left out are run history, which assembly gives every game
+ * from the previous snapshot: the slug, the aliases and `provenance.contentChangedAt`.
  */
-
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
 import { ledgerEditor } from '../../lib/claims/editor';
-import { claimsFileText, parseClaimsText } from '../../lib/claims/file';
+import { claimsFromSnapshot } from '../../lib/claims/from-snapshot';
 import { resolveCarriedClaims, withoutClassification } from '../../lib/claims/resolve';
 import { ClaimStore } from '../../lib/claims/store';
 import type { ClaimsFile } from '../../lib/claims/types';
 import { GUID_RE } from '../../lib/game-id';
-import type { PipelineSteps } from '../../lib/pipeline/contract';
-import { stepOfficial } from '../../lib/pipeline/steps/official';
-import { stepSblive } from '../../lib/pipeline/steps/sblive';
 import { loadSnapshot } from '../../lib/snapshot/snapshot-load';
-import type { Game, Snapshot } from '../../lib/types';
-import { REPO } from '../helpers';
+import type { Snapshot } from '../../lib/types';
+import { final2026SnapshotRaw } from '../helpers';
 import { snapshotOf } from '../pipeline/support/run-corpus';
-
-/** A game without its run history. */
-function sansHistory(g: Game): Game {
-  const { slug: _slug, aliases: _aliases, ...rest } = g;
-  void [_slug, _aliases];
-  const { contentChangedAt: _changed, ...provenance } = g.provenance;
-  void _changed;
-  return { ...rest, provenance };
-}
+import { STEPS, asWritten, sansHistory } from './support/fixtures';
 
 /** Each MaxPreps game of `snapshot` against its claims folded; returns how many were compared. */
 function expectEveryContestFolds(snapshot: Snapshot, claims: ClaimsFile): number {
@@ -54,14 +40,14 @@ function expectEveryContestFolds(snapshot: Snapshot, claims: ClaimsFile): number
 
 describe('a MaxPreps game is its claims folded', () => {
   it('in a run of the all corpus, as written', async () => {
-    const { snapshot, run } = await snapshotOf({ steps: { official: stepOfficial, sblive: stepSblive } satisfies PipelineSteps });
-    const written = loadSnapshot(JSON.parse(JSON.stringify(snapshot)) as unknown);
-    expect(expectEveryContestFolds(written, parseClaimsText(claimsFileText(run.result!.claims)))).toBeGreaterThan(100);
+    const { snapshot, run } = await snapshotOf({ steps: STEPS });
+    const written = asWritten({ snapshot, claims: run.result!.claims });
+    expect(expectEveryContestFolds(written.previous, written.claims)).toBeGreaterThan(100);
   });
 
-  it('in the committed field hockey snapshot and its claims file', () => {
-    const read = (rel: string) => readFileSync(path.join(REPO, 'data', 'field-hockey', rel), 'utf8');
-    const snapshot = loadSnapshot(JSON.parse(read('snapshot.json')) as unknown);
-    expect(expectEveryContestFolds(snapshot, parseClaimsText(read('claims.json')))).toBeGreaterThan(100);
+  it('in a finished season’s snapshot, with the claims seeded from it', () => {
+    const snapshot = loadSnapshot(final2026SnapshotRaw());
+    const seeded = claimsFromSnapshot(snapshot, ledgerEditor(snapshot.fetchedAt).view) as ClaimsFile;
+    expect(expectEveryContestFolds(snapshot, seeded)).toBeGreaterThan(100);
   });
 });

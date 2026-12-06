@@ -2,16 +2,14 @@
  * claimsFromSnapshot (lib/claims/from-snapshot.ts, docs/DATA-SOURCES.md §4.2): each step that merges into a MaxPreps
  * game, undone from a stored game.
  *
- *  - The committed snapshot's games the ledger corrects (date fc8be1f8, host 8f8d3fe5, result 7d6e0426, the result
- *    a bracket sheet gave dba373ca): the seeded claim, resolved through the `maxpreps` stage under the ledger, is
- *    the stored game's day, host and sides again, and names what it could not recover.
- *  - Every MaxPreps game of the committed snapshot: the same, for day and sides.
+ *  - Games of the 2026 season's last snapshot (tests/fixtures/field-hockey-2026-final, frozen) that the ledger
+ *    corrects (date fc8be1f8, host 8f8d3fe5, result 7d6e0426, the result a bracket sheet gave dba373ca): the seeded
+ *    claim, resolved through the `maxpreps` stage under the ledger, is the stored game's day, host and sides again,
+ *    and names what it could not recover.
+ *  - Every MaxPreps game of that snapshot: the same, for day and sides.
  *  - One case per step: a clean contest, merged by that step, comes back as it was, apart from the fields the step
  *    loses, which the claim names in `reconstructed`.
  */
-
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
@@ -27,9 +25,9 @@ import { applyHostCorrection } from '../../lib/results/host-correction';
 import { applyResultCorrection } from '../../lib/results/result';
 import { loadSnapshot } from '../../lib/snapshot/snapshot-load';
 import type { Game, Snapshot } from '../../lib/types';
-import { REPO } from '../helpers';
+import { final2026SnapshotRaw } from '../helpers';
 
-const snapshot: Snapshot = loadSnapshot(JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'snapshot.json'), 'utf8')) as unknown);
+const snapshot: Snapshot = loadSnapshot(final2026SnapshotRaw());
 const LATER = '2026-11-20T15:00:00.000Z';
 
 const stored = (prefix: string): Game => {
@@ -42,7 +40,7 @@ const where = (g: Pick<Game, 'dateKey' | 'dateLocal' | 'dateUtc' | 'isTimeTba' |
   dateKey: g.dateKey, dateLocal: g.dateLocal, dateUtc: g.dateUtc, isTimeTba: g.isTimeTba, site: g.site, home: g.home.slug, away: g.away.slug,
 });
 
-describe('the committed snapshot’s ledger games', () => {
+describe('the 2026 snapshot’s ledger games', () => {
   it('date fc8be1f8: MaxPreps’ day and time come back; resolving puts the ledger’s day back', () => {
     const g = stored('fc8be1f8');
     const c = seeded(g);
@@ -84,7 +82,7 @@ describe('the committed snapshot’s ledger games', () => {
   });
 });
 
-describe('every MaxPreps game of the committed snapshot', () => {
+describe('every MaxPreps game of the 2026 snapshot', () => {
   const file = claimsFromSnapshot(snapshot, LEDGER_VIEW)!;
   const byRef = new Map(file.fixtures.flatMap((f) => (f.claims.maxpreps ? [[f.claims.maxpreps.ref, f.claims.maxpreps] as const] : [])));
 
@@ -117,7 +115,7 @@ describe('each thing a run merges into a MaxPreps game, undone', () => {
         ['de-anza', 'el-camino'].includes(x.leagueDivision ?? '') && !x.venue.name && !x.isTimeTba &&
         Object.keys(x.provenance).every((k) => ['scores', 'schedule', 'fetchedAt', 'maxprepsModifiedOn', 'contentChangedAt'].includes(k)),
     );
-    if (!g) throw new Error('no plain SCVAL final in the committed snapshot');
+    if (!g) throw new Error('no plain SCVAL final in the 2026 snapshot');
     return g;
   })();
   const clean = seeded(base);

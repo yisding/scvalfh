@@ -4,9 +4,6 @@
  * the rows came in.
  */
 
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { describe, expect, it } from 'vitest';
 
 import { claimsFileText } from '../../lib/claims/file';
@@ -15,9 +12,10 @@ import { baseFixtureId, fixtureSideKey, mintFixtureId } from '../../lib/claims/i
 import { LEDGER_VIEW, fixtureKey } from '../../lib/fixtures/ledger';
 import { loadSnapshot } from '../../lib/snapshot/snapshot-load';
 import type { Game, Snapshot } from '../../lib/types';
-import { REPO } from '../helpers';
+import { final2026SnapshotRaw } from '../helpers';
 
-const committed = (): Snapshot => loadSnapshot(JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'snapshot.json'), 'utf8')) as unknown);
+/** The 2026 season's last snapshot (tests/fixtures/field-hockey-2026-final, frozen). */
+const final2026 = (): Snapshot => loadSnapshot(final2026SnapshotRaw());
 
 describe('fixture ids', () => {
   it('reads like a game slug, a school outside the registry by its name key', () => {
@@ -33,13 +31,13 @@ describe('fixture ids', () => {
   });
 
   it('a contest the ledger links takes the ledger fixture’s name', () => {
-    const file = claimsFromSnapshot(committed(), LEDGER_VIEW)!;
+    const file = claimsFromSnapshot(final2026(), LEDGER_VIEW)!;
     const [contest, fixture] = [...LEDGER_VIEW.byContest].find(([id]) => file.fixtures.some((f) => f.claims.maxpreps?.ref === id))!;
     expect(file.fixtures.find((f) => f.claims.maxpreps?.ref === contest)?.id).toBe(fixtureKey(fixture));
   });
 
   it('is the same whatever order the games come in, a doubleheader included', () => {
-    const snapshot = committed();
+    const snapshot = final2026();
     const [first] = snapshot.games;
     // A second game of the same pair on the same day, with a contest id that sorts first.
     const second: Game = { ...first, contestId: '00000000-0000-4000-8000-000000000000', slug: undefined, aliases: undefined };

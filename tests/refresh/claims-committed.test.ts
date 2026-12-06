@@ -1,7 +1,9 @@
 /**
- * The committed claims files: beside each sport's committed snapshot sits the claims file a run writes, or
- * scripts/claims-seed.ts seeded from it. Each one parses (lib/claims/schema.ts), is written as the pipeline writes
- * it, and is for its sport.
+ * The committed claims files, for each sport this run checks (./sport.ts): beside each sport's committed snapshot
+ * sits the claims file a run writes, or scripts/claims-seed.ts seeded from it. Each one parses
+ * (lib/claims/schema.ts), is written as the pipeline writes it, and is for its sport. This is the only test of the
+ * suite that reads a committed claims file; the claims logic is tested on the corpora and the frozen snapshot
+ * (tests/claims).
  *
  * Two properties are NOT asserted, because the data crons may legitimately break them: the file's size (the pipeline
  * warns past CLAIMS_WARN_BYTES, and that warning is the signal), and that its `fetchedAt` is the snapshot's (the
@@ -19,17 +21,11 @@ import { describe, expect, it } from 'vitest';
 
 import { claimsFileText, claimsPathOf, parseClaimsText } from '../../lib/claims/file';
 import { GUID_RE } from '../../lib/game-id';
-import type { SportId } from '../../lib/sports/current';
 import { REPO } from '../helpers';
+import { REFRESH_SPORTS } from './sport';
 
-const DIRS: ReadonlyArray<[SportId, string]> = [
-  ['field-hockey', 'data/field-hockey'],
-  ['soccer', 'data/soccer'],
-  ['basketball', 'data/basketball'],
-  ['volleyball', 'data/volleyball'],
-];
-
-describe.each(DIRS)('%s: %s/claims.json', (sport, dir) => {
+describe.each(REFRESH_SPORTS)('data/%s/claims.json', (sport) => {
+  const dir = `data/${sport}`;
   const snapshotFile = path.join(REPO, dir, 'snapshot.json');
   const claimsFile = claimsPathOf(snapshotFile);
 

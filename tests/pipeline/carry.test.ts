@@ -12,17 +12,13 @@ import path from 'node:path';
 
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { stepOfficial } from '../../lib/pipeline/steps/official';
-import { stepSblive } from '../../lib/pipeline/steps/sblive';
 import { loadSnapshot, parseSnapshot } from '../../lib/snapshot/snapshot-load';
-import type { PipelineSteps } from '../../lib/pipeline/contract';
 import type { Snapshot } from '../../lib/types';
-import { REPO, corpusDir, corpusSnapshotPath } from '../helpers';
+import { STEPS, allCorpusSchedule as schedule, catalinaContestVariant } from '../claims/support/fixtures';
+import { corpusDir, corpusSnapshotPath } from '../helpers';
 import { snapshotOf, writeTempVariant } from './support/run-corpus';
 
-const STEPS: PipelineSteps = { official: stepOfficial, sblive: stepSblive };
 const CORPUS = corpusDir('all-2026-10-02');
-const schedule = (slug: string) => readFileSync(path.join(CORPUS, 'maxpreps', 'schedule', `${slug}.json`), 'utf8');
 
 /** The contest MaxPreps had for STE@GRE on 9/21, and the si.com fill for the 9/4 GRE@CAT fixture. */
 const STE_GRE_0921 = 'f999e2b1-aa11-4c04-925a-da2c5bd56fff';
@@ -87,12 +83,7 @@ describe('step 06: a failed feed’s carried games are decided again, never coun
   });
 
   it('MaxPreps adds the contest a si.com fill stood in for while a feed fails: the fill is not carried', async () => {
-    const row = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'pipeline', 'santa-catalina-gre-0904-row.json'), 'utf8')) as unknown;
-    const cat = JSON.parse(schedule('santa-catalina')) as { data: unknown[] };
-    const variant = writeTempVariant({
-      'maxpreps/schedule/greenfield': 503,
-      'maxpreps/schedule/santa-catalina': { rel: 'santa-catalina.json', body: JSON.stringify({ ...cat, data: [...cat.data, row] }) },
-    });
+    const variant = catalinaContestVariant({ 'maxpreps/schedule/greenfield': 503 });
     const { snapshot } = await snapshotOf({ variants: [variant], previous, steps: STEPS });
     expect(previous.games.some((g) => g.contestId === GRE_CAT_FILL)).toBe(true);
     expect(snapshot.games.some((g) => g.contestId === GRE_CAT_FILL)).toBe(false);
