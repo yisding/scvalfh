@@ -1265,7 +1265,7 @@ export interface ContentRemoval {
 }
 
 export interface Snapshot {
-  /** NEW. v1 files (no field) are upgraded in memory by lib/snapshot/snapshot-migrate.ts. */
+  /** The one version there is. A file without it (the SCVAL-only site's) is refused: its migration was removed 2026-12-06. */
   schemaVersion: 2;
   /** ISO UTC, when the run started. 'today' everywhere is derived from this. */
   fetchedAt: string;

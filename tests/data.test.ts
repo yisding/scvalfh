@@ -1,15 +1,14 @@
 /**
- * The site-facing read API (SPEC §13.3), against the committed v1 golden snapshot migrated to v2
- * and written to a temp file in SCVAL_SNAPSHOT. SCVAL has its real 2026-10-02 results; BVAL, PCAL
- * and MCAL are registry teams with no results and a degraded health row, and the EAL (which the v1
- * file predates) is added by loadSnapshot's league upgrade. A second snapshot, the same file plus a
+ * The site-facing read API (SPEC §13.3), against the frozen 2026-10-02 snapshot (tests/helpers.ts
+ * GOLDEN_SNAPSHOT), loaded and written to a temp file in SCVAL_SNAPSHOT. SCVAL has its real 2026-10-02
+ * results; every other league is registry teams with no results and a degraded health row. A second snapshot, the same file plus a
  * few synthetic EAL league games, drives the EAL cases (a fresh module instance), a third the Southern California
  * tables, and the last block restages the CCS play-ins on the snapshot as the 2026 season ended
  * (tests/fixtures/field-hockey-2026-final). The registry's shape (leagues, divisions, team counts) is read from the
  * config, never stated here.
  */
 
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -24,7 +23,7 @@ import { computeStandings } from '../lib/standings/engine';
 import { leaguePairings } from '../lib/standings/pairings';
 import type { Game, Snapshot } from '../lib/types';
 import { game, withGames } from './game-builder';
-import { final2026SnapshotRaw } from './helpers';
+import { final2026SnapshotRaw, readGoldenSnapshot } from './helpers';
 
 type DataModule = typeof import('../lib/data');
 type LineModule = typeof import('../components/playoffs/team-postseason-line');
@@ -38,11 +37,8 @@ const TEAMS = teamsIn(ALL_DIVISIONS);
 const priorEnv = process.env.SCVAL_SNAPSHOT;
 
 beforeAll(async () => {
-  const raw = JSON.parse(
-    readFileSync(path.join(import.meta.dirname, 'golden', 'snapshot-2026-10-02.v1.json'), 'utf8'),
-  ) as unknown;
   const file = path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-data-')), 'snapshot.json');
-  writeFileSync(file, JSON.stringify(loadSnapshot(raw)));
+  writeFileSync(file, JSON.stringify(loadSnapshot(readGoldenSnapshot())));
   process.env.SCVAL_SNAPSHOT = file;
   data = await import('../lib/data');
   dataLine = await import('../components/playoffs/team-postseason-line');
@@ -549,10 +545,7 @@ describe('data: an EAL table with results', () => {
   let pending: Game;
 
   beforeAll(async () => {
-    const raw = JSON.parse(
-      readFileSync(path.join(import.meta.dirname, 'golden', 'snapshot-2026-10-02.v1.json'), 'utf8'),
-    ) as unknown;
-    const base = loadSnapshot(raw);
+    const base = loadSnapshot(readGoldenSnapshot());
     pending = game({ home: 'corning', away: 'pleasant-valley', date: '2026-09-29', status: 'score-pending' });
     const added = [
       game({ home: 'chico', away: 'davis', hs: 1, as: 1, date: '2026-09-28', results: { home: 'W', away: 'L' } }),
@@ -657,10 +650,7 @@ describe('data: Southern California tables with results', () => {
   let crossDivision: Game;
 
   beforeAll(async () => {
-    const raw = JSON.parse(
-      readFileSync(path.join(import.meta.dirname, 'golden', 'snapshot-2026-10-02.v1.json'), 'utf8'),
-    ) as unknown;
-    const base = loadSnapshot(raw);
+    const base = loadSnapshot(readGoldenSnapshot());
     henry = game({ home: 'patrick-henry', away: 'point-loma', date: '2026-09-29', status: 'score-pending', league: false });
     crossDivision = game({ home: 'mission-bay', away: 'clairemont', hs: 1, as: 2, date: '2026-09-16' });
     const added = [

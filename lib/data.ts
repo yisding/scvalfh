@@ -121,7 +121,7 @@ const bundledSnapshot = process.env.SCVAL_SPORT === 'basketball' ? bundledSnapsh
  *
  * SCVAL_SNAPSHOT still swaps in another file (tests, a --out build), read with node:fs when this
  * module loads. It needs a real filesystem: next start, vinext start, vitest and tsx, never a
- * Worker. Both paths go through `loadSnapshot`, so a v1 file is migrated in memory (SPEC §4.3).
+ * Worker. Both paths go through `loadSnapshot`, so an older file is brought up to the current config in memory.
  */
 function load(): Snapshot {
   // The box scores of the same commit weigh on each result (lib/results/box-evidence.ts): read as plain JSON here,

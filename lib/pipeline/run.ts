@@ -1,7 +1,8 @@
 /**
  * The pipeline (SPEC §7.4): `runPipeline(ctx, steps)` runs the thirteen steps in order, and the
  * small amount of CLI plumbing `scripts/fetch-data.ts` needs (§7.12): argument parsing, the
- * transport for the run, the previous snapshot (through loadSnapshot, so a v1 file is migrated),
+ * transport for the run, the previous snapshot (through loadSnapshot, so an older file is brought up to the
+ * current config),
  * the claims file beside it, and writing the three output files.
  *
  *   01 window      out of season → log, write nothing, exit 0 (unless --force)

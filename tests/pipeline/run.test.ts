@@ -29,7 +29,7 @@ import { stableStringify } from '../../lib/stable-json';
 import { FETCHABLE_TEAMS, TEAMS } from '../../lib/teams';
 import type { Snapshot } from '../../lib/types';
 import { game } from '../game-builder';
-import { REPO, corpusDir, final2026SnapshotRaw, variantDir } from '../helpers';
+import { GOLDEN_SNAPSHOT, REPO, corpusDir, final2026SnapshotRaw, variantDir } from '../helpers';
 import { NOOP_STEPS } from './support/noop-steps';
 import { runCorpus, snapshotOf, writeTempVariant } from './support/run-corpus';
 
@@ -307,11 +307,12 @@ describe('prepareRun and the outputs', () => {
     expect(existsSync(capture)).toBe(true);
   });
 
-  it('reads a v1 previous snapshot through loadSnapshot (migrated)', () => {
-    const args = parseRunArgs(['--fixtures', corpusDir('scval'), '--out', path.join(REPO, 'tests', 'golden', 'snapshot-2026-10-02.v1.json'), '--dry-run'], opts);
+  it('reads the previous snapshot through loadSnapshot (an older file, brought up to the current config)', () => {
+    const args = parseRunArgs(['--fixtures', corpusDir('scval'), '--out', GOLDEN_SNAPSHOT, '--dry-run'], opts);
     const prepared = prepareRun(args, SILENT_SINK);
     expect(prepared.ctx.previous?.schemaVersion).toBe(2);
-    // The v1 file migrates to v2 and gains the leagues it predates (the EAL): every registry team.
+    // The 2026-10-02 file has no game URLs; loadSnapshot adds them, so this is the loaded file and not the raw one.
+    expect(prepared.ctx.previous?.games.every((g) => typeof g.slug === 'string')).toBe(true);
     expect(prepared.ctx.previous?.teams.length).toBe(TEAMS.length);
     expect(prepared.ctx.previous?.season.leagues.map((l) => l.id)).toEqual(LEAGUES.map((l) => l.id));
   });

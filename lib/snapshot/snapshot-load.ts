@@ -1,7 +1,7 @@
 /**
- * Reading a snapshot: `loadSnapshot` is the one entry point for a file from disk. A v1 file (no
- * `schemaVersion`) is upgraded in memory by lib/snapshot/snapshot-migrate.ts first, and so is a v2 file
- * written before a configured league existed (the "league added" upgrade).
+ * Reading a snapshot: `loadSnapshot` is the one entry point for a file from disk. A v2 file written before a
+ * later change (a league added, a rule changed, a key renamed) is upgraded in memory by
+ * lib/snapshot/snapshot-migrate.ts first. A file with no `schemaVersion` is not a snapshot any more.
  */
 
 import { formatIssues } from '../schema-primitives';
@@ -9,9 +9,7 @@ import { SnapshotSchema } from './snapshot-invariants';
 import {
   addConfiguredLeagues,
   hasLegacyChampionshipFlag,
-  isSnapshotV1,
   lacksConfiguredLeagues,
-  migrateV1ToV2,
   needsRecordedResults,
   needsPlayoffGames,
   needsReclassification,
@@ -37,17 +35,16 @@ export function parseSnapshot(raw: unknown): Snapshot {
 }
 
 /**
- * v1 (no schemaVersion) → migrateV1ToV2; a v2 written before a configured league existed →
- * addConfiguredLeagues; a v2 whose games no longer classify under the current rules or registry →
- * reclassify; one whose games the current rules record differently → recordStoredResults; one whose sections hold
- * the championship flag under its old name → renameChampionshipFlag (straight after the v1 step); one
- * written before game slugs → addGameUrls (lib/game-urls.ts, straight after the v1 step); then parseSnapshot. Used by lib/data.ts and the pipeline's readPrevious.
+ * A v2 written before a configured league existed → addConfiguredLeagues; one whose games no longer classify
+ * under the current rules or registry → reclassify; one whose games the current rules record differently →
+ * recordStoredResults; one whose sections hold the championship flag under its old name → renameChampionshipFlag
+ * (first of all); one written before game slugs → addGameUrls (lib/game-urls.ts, straight after the rename); then
+ * parseSnapshot. Used by lib/data.ts and the pipeline's readPrevious.
  */
 export function loadSnapshot(raw: unknown, evidence: { box?: BoxEvidence } = {}): Snapshot {
-  const upgraded = isSnapshotV1(raw) ? migrateV1ToV2(raw) : raw;
   // A section's championship flag under its name of before 2026-12-06: renamed first, so every step below (which
   // builds new sections from config) and the parse see one name.
-  const v2 = hasLegacyChampionshipFlag(upgraded) ? renameChampionshipFlag(upgraded) : upgraded;
+  const v2 = hasLegacyChampionshipFlag(raw) ? renameChampionshipFlag(raw) : raw;
   // Slugs first, from the games as the file holds them: proxy.ts derives the same ones from the same file
   // (lib/game-aliases.ts) without the upgrades below, and the two must agree on where each old URL leads.
   const located = needsGameUrls(v2) ? addGameUrls(v2) : v2;

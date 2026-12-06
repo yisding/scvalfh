@@ -15,7 +15,6 @@
  */
 
 import { existsSync, readFileSync } from 'node:fs';
-import path from 'node:path';
 
 import { beforeAll, describe, expect, it } from 'vitest';
 
@@ -27,7 +26,7 @@ import { SPORT_SEASON_ID } from '../lib/season';
 import { loadSnapshot, parseSnapshot } from '../lib/snapshot/snapshot-load';
 import { FETCHABLE_TEAMS, TEAMS } from '../lib/teams';
 import type { Snapshot } from '../lib/types';
-import { REPO, corpusDir, corpusSnapshotPath, runFixtureCli, type CliRun } from './helpers';
+import { GOLDEN_SNAPSHOT, corpusDir, corpusSnapshotPath, runFixtureCli, type CliRun } from './helpers';
 import { writeTempVariant } from './pipeline/support/run-corpus';
 
 /**
@@ -376,12 +375,12 @@ describe('fetch-data: carrying a failed team feed', () => {
 });
 
 describe('fetch-data: the previous snapshot', () => {
-  it('reads a v1 previous through loadSnapshot and starts a run from it', () => {
-    // A v1 previous snapshot (the Stage-0 golden, tests/golden/snapshot-2026-10-02.v1.json) is read
-    // through loadSnapshot (migrated in memory); SCVAL's 09-29 feeds have fewer finals than that 10-02 copy.
+  it('reads an older previous through loadSnapshot and starts a run from it', () => {
+    // The frozen 2026-10-02 snapshot (tests/helpers.ts GOLDEN_SNAPSHOT) is read through loadSnapshot, which
+    // brings it up to the current config; SCVAL's 09-29 feeds have fewer finals than that 10-02 copy.
     const res = runFixtureCli({
       corpus: 'scval',
-      previous: path.join(REPO, 'tests', 'golden', 'snapshot-2026-10-02.v1.json'),
+      previous: GOLDEN_SNAPSHOT,
       extraArgs: ['--dry-run', '--leagues', 'scval'],
     });
     expect(res.output).not.toMatch(/previous snapshot .* could not be loaded/);
