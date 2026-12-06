@@ -4294,11 +4294,19 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   `tm2sign.com/api/public/events?filter[company_id]=11&limit=100&page=N` (122 NCVA events; 2136 is the 2026 Girls
   Power League, 2585 the 2027), `api/public/scheduler-teams?filter[event_id]=<event>` (each team: id, name, club name,
   the USAV team code, `G16RROCK2NC`, whose first letters give the age group, region, finish; a team in two divisions
-  is listed twice with one `club_team_id`) and `api/public/scheduler-teams/<team>/roster` (players' first and last
+  is listed twice with one `club_team_id`; the fetch reads such a team once, by that id within the event, and
+  §1.18 has why it joins nothing else) and `api/public/scheduler-teams/<team>/roster` (players' first and last
   name and jersey; staff, never kept). robots.txt disallows `/app/event/` and the other app pages, not `/api/public/`.
   The 2026 league: 591 NC-region girls teams 13s-17s read, 579 with players; the 2027 league: 594 teams 14s-18s, 42
-  with players on 2026-11-27 (it starts Jan 9, 2027). 1,185 roster requests and 2 team lists, no 403 or 429. The
-  event-registration list the app loads gives each club's city, used to tell clubs of one name apart (RAGE VBC is
+  with players on 2026-11-27 (it starts Jan 9, 2027). 1,185 roster requests and 2 team lists, no 403 or 429.
+  Since 2026-12-06 the fetch (`scripts/fetch-club-rosters-ncva.mjs`) goes through `lib/sources/http.ts`: the
+  site's descriptive User-Agent (the command runs it as the volleyball build, which the User-Agent names), a 15 s
+  timeout, retries on 429/5xx only, one request at a time with starts a second apart; until then it sent Node's
+  default User-Agent. Its addresses and its reading of a list and of a roster are `lib/sources/tm2sign.ts`'s
+  (§1.18): `normalizeRoster` copies the players' two names and neither the staff nor a jersey. The requests are the
+  same (a team list with no `page`, which answers every row: 889 for the 2026 league on 2026-12-06, then each
+  roster), and the same answers write the same file: `tests/fetch-club-rosters-ncva.test.ts` holds it to the bytes
+  the earlier script wrote from a made-up set of answers. The event-registration list the app loads gives each club's city, used to tell clubs of one name apart (RAGE VBC is
   Ripon's, NCVC Grass Valley's). A row has no class year: the team's age group admits two classes (USA Volleyball's
   July 1 age definition and California's September 1 cutoff), `classYears` in the file.
 - **AES** (Advanced Event Systems, `results.advancedeventsystems.com`), volleyball's national events: an OData event
@@ -4352,15 +4360,22 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   profiles) and Lightning's two SportsEngine rosters (its 2025 Fall Season; names only). About 30 requests. MAX Field
   Hockey's California club pages, which give a high school, were mined on 2026-11-16 (§1.1j2) and not re-copied.
 
-### 1.18 NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings (probed; its events list is transcribed by hand into the volleyball club calendar; results not yet fetched)
+### 1.18 NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings (probed; its calls, paging and row shapes are `lib/sources/tm2sign.ts`; its events list is transcribed by hand into the volleyball club calendar; results not yet fetched)
 
 Probed 2026-12-05, one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round. The
 question: once the high school volleyball season is over, is there enough public data to follow Northern California
 girls club volleyball through its season, as `/festival` follows a field hockey event (§1.16)? Answer: yes, for the
-NCVA's own events; nothing fetches it yet; the 2026-27 calendar below is kept by hand in
-`data/volleyball/club-events.json` (README, "Club calendar"). §1.17's roster fetch already uses the same API. Probed again on 2026-12-06
+NCVA's own events; no schedule or result is fetched yet; the 2026-27 calendar below is kept by hand in
+`data/volleyball/club-events.json` (README, "Club calendar"). §1.17's roster fetch uses the same API, since
+2026-12-06 through the module below. Probed again on 2026-12-06
 (about 160 requests in two passes, the same way), which settled the questions marked "2026-12-06" below; the plan
-built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
+built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build". A third pass that day (30
+requests to check each call's shape and 18 for the captures, under a generic client name) built
+`lib/sources/tm2sign.ts`: the address of every call below, how a list is paged, and a pure `normalize` of their
+rows, tested over trimmed captures in `tests/fixtures/tm2sign/` (`tests/tm2sign.test.ts`) and held out of the pages
+and of the Worker's entry by `tests/build-only-boundary.test.ts`. No script reads an event with it yet, and no event
+has been read whole: the rows' types come from the pages the captures were cut from. That pass corrected the
+bullets marked "corrected" below.
 
 - **Where.** The NCVA (USA Volleyball's Northern California region) runs its leagues and tournaments on TM2Sign
   (company 11). robots.txt disallows `/app/event/`, `/app/events/`, `/app/admin/`, `/app/company/` and `/app/club/`,
@@ -4423,7 +4438,7 @@ built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
   - `api/public/scheduler-pool-brackets?filter[event_id]=<event>`: each pool or bracket, its team count, format,
     scoring method, tiebreak procedure, whether its pool matches are all complete, and where its winner finishes.
   - `api/public/scheduler-groups?filter[event_id]=<event>`: groups within a round ("Seeds 1-18"), with pool and
-    bracket team counts.
+    bracket team counts (20 to a page: 322 in 17).
   - `api/public/scheduler-rounds?filter[event_division_id]=<id>` (`event_id` alone answers 422): an age group's
     rounds in order ("Qualifier Round A", "Qualifier Round B", "League 1", "League 2", "League 3", "PRL Round 1",
     "PRL Round 2" for the 11s), each with `is_league_standings_round` and `is_result_lookup_public_view_enabled`
@@ -4437,14 +4452,28 @@ built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
     site (`schedulerCourtLocation`: 24 sites, from San Jose CC South Hall, Santa Clara Convention Center and San Mateo
     Event Center to Sporthouse, LEMO U and Capital Sports Center; `venue_id` was null, so a site's city comes from
     the event's `venues`), with a `livestream_url` field (null on the site read).
-  - `api/public/scheduler-teams?filter[event_id]=<event>`: each entry's name, club, USAV code and age group (§1.17).
-- **Pagination.** Lists come 100 at a time. With no `page`, the first 100 come as a bare array; with `page=N`
-  (`page=1` included), a Laravel envelope (`current_page`, `data`, `last_page`, `total`, `next_page_url`). `limit`
-  had no effect on matches (`limit=1000` still gave 100). A whole season is about 90
-  match pages plus a dozen other calls: about two minutes at one request a second. 2026-12-06: with `page=1`,
-  `scheduler-teams`, `scheduler-courts` and `scheduler-pool-brackets` came 20 to a page (843 teams in 43 pages, 236
-  courts in 12, the 16s' 434 pools and brackets in 22) and matches 100; and one league day is 5 match pages with
-  `filter[date]`, so a refresh on a day of play is under ten requests, not the whole season.
+  - `api/public/scheduler-teams?filter[event_id]=<event>`: each entry's name, club and USAV code; its age group is
+    its `event_division_id`, the row has no field of its own (§1.17).
+- **Pagination (corrected 2026-12-06).** With `page=N` (`page=1` included) a list answers a Laravel envelope
+  (`current_page`, `data`, `last_page`, `per_page`, `total`, `next_page_url`): matches and the events list 100 to a
+  page, `scheduler-teams`, `scheduler-courts`, `scheduler-groups` and `scheduler-pool-brackets` 20 (the 2026 league:
+  889 teams in 45 pages, 236 courts in 12, 322 groups in 17, the 16s' 434 pools and brackets in 22, 8,896 matches
+  in 89). `limit` had no effect on matches (`limit=1000` still gave 100). With no `page` the answer is a bare array,
+  and what it holds differs: `scheduler-matches` stops at its first 100 rows and says nothing, while
+  `scheduler-teams` (889 rows, 417 KB) and `scheduler-pool-brackets` (the 16s' 434, the 11s' 100) answer every row;
+  "the first 100" as first written here was read on matches only, and §1.17's roster fetch has read each league's
+  teams in one such request since 2026-11-27. `event-divisions`, `scheduler-rounds` and `league-standings` are bare
+  arrays, never paged. The envelope's `next_page_url`, `first_page_url`, `last_page_url` and `path` drop the filters
+  (`…/scheduler-matches?page=2`), so following one would read the unfiltered table. A page past the last answers 200
+  with an empty `data`. Pages filtered by event or age group come in id order, `filter[date]`'s in start-time order,
+  and the date is the Pacific day. `lib/sources/tm2sign.ts` builds each page's address from the filters, reads
+  `page=1` to `last_page`, and refuses a read whose rows are not the `total` the source counts, whose count moved
+  between pages, or that runs past 500 pages. A whole season is 89 match pages, and the other lists come 20 to a
+  page (45 pages of teams, 12 of courts, 17 of groups, the pools and brackets likewise: 22 for the 16s alone) unless
+  a list is read with no `page`, which teams and pools and brackets answer whole; with two calls an age group for
+  its rounds and standings that is some hundreds of requests at one a second, not the two minutes first written
+  here. The event file's fetch will measure it. One league day is 5 match pages with `filter[date]`, so a refresh on
+  a day of play is under ten requests, not the whole season.
 - **The 2027 league on 2026-12-05.** 843 teams are registered (10s through 18s, by their USAV codes; §1.17 read the 594 of 14s
   through 18s on 2026-11-27), but its age groups, rounds and matches are not yet public (`event-divisions` and
   `scheduler-matches` answer `[]`). The 2026 league's schedule was in place well before its Jan 10 start (its pools
@@ -4457,7 +4486,9 @@ built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
   `schedulerEventProfile.is_result_lookup_public_view_enabled`: `true` for the finished 2026 league (2136), `false`
   for the 2027 league (2585) on 2026-12-06. Each round has a flag of the same name. A fetcher should publish an
   event only while its flag is on, and a round only while its own is; when the 2027 flag turns on is when the site
-  can go live. The events list does not carry the profile (`null` on every row), so it is one request per event.
+  can go live. The events list does not carry the profile (corrected 2026-12-06: a list row has no
+  `schedulerEventProfile` key at all), so it is one request per event. `events/<id>` carries no `venues`, so a
+  site's city can come only from the list's `venues`.
 - **The registration list (2026-12-06).** `api/public/team-registrations?filter[event_id]=2585` answers every
   registration in one array (844 rows, 1.2 MB; other names tried, `event-registrations`, `clubs` and
   `events/<id>/teams`, are 404). Each row has `team_meta` (the team's name, `age_group`, `usav_identifier`, rank in
@@ -4479,16 +4510,22 @@ built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
   `position_one_tracking_label` and `position_two_tracking_label`: `16R3G1P1-1st` is the first-place finisher of
   round 3, group 1, pool 1, and `16R3G1B1M1*W` (or `*L`) the winner (or loser) of that bracket's match 1. The
   label's first part is the `friendly_label` of the pool or match it points at. A four-team bracket read whole:
-  M1 and M2 take the pools' finishers, M3 the two winners and M4 the two losers. Pool matches carry no label
-  (`null`). 697 of the 16s' 1,522 matches are bracket matches.
+  M1 and M2 take the pools' finishers, M3 the two winners and M4 the two losers. A first-round pool match carries
+  no label (`null`); corrected 2026-12-06: a later round's pool match carries both when its seats are filled from an
+  earlier round (801294, `11R2G1P1M1`: `11R1G1B1M2*W` and `11R1G1P6-2nd`; 48 of the league's first 100 matches).
+  697 of the 16s' 1,522 matches are bracket matches.
 - **A pool's record comes from its matches (2026-12-06).** `scheduler-pool-brackets/<id>` answers the one record
   (its format, scoring method, tiebreak procedure, whether its matches are complete); `…/<id>/standings` and
   `scheduler-pool-bracket-teams` are 404. So a pool's wins and losses are counted from its matches, and its
   finishing order is the one the source gives: `league-standings` for a standings round, and the bracket labels
   (`…P1-1st`) once the next matches name their teams. No order is worked out from a tiebreak here.
-- **Sets (2026-12-06).** No match read had `is_split` true: 235 of the league's, 100 of a tournament's and 100 of
-  the Premier League's. League and tournament matches ended 2-0 or 2-1 (best of three). Two of the Premier
-  League's 100 ended 3-0, so the number of sets is read from the match, not assumed; the fields run to
+- **Sets (2026-12-06; corrected 2026-12-06).** No match read had `is_split` true: 235 of the league's, 100 of a
+  tournament's and 100 of the Premier League's. No match holds a fourth set: `filter[not_null]=position_one_score_four`
+  counts 0 in the league, Presidents Day and the Premier League. The 3-0 results first read here as longer matches
+  are three sets all played (`scheduler_scoring_method_id` 2; 1 is best of three): the Premier League's 824778 and
+  824779 and the league's 806062 (25-21, 25-19, 25-20), so the league did not end only 2-0 or 2-1 either. An
+  unplayed set is `null` and a 0 is a score (801295: 25-0, 25-4); an unplayed match (the Premier League's 818038)
+  has null winner, loser, set counts and points. The number of sets is still read from the match, to
   `_score_five`.
 - **The tournaments and the Premier League have the league's shape (2026-12-06).** Presidents Day (2147): 7 age
   groups ("18" … "12 + 11s"), 342 teams, 1,292 matches. The Premier League (2164): 15 divisions (regional ones such
@@ -4512,12 +4549,31 @@ built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
   - *The Premier League's teams are other teams.* One of its 218 codes is also in the Power League (under
     another team's name), and 209 of its 427 rows have no code at all. Following it adds teams; it does not add
     matches to a Power League team's season.
+  - *A row with no code has nothing else either*: null `region`, `state`, `club_team_id` and
+    `event_registration_id` (the Premier League's 271806).
   - `filter[club_team_id]` answers 400, and `filter[alternate_identifier]` without an event "Request is too
     broad".
+- **What `lib/sources/tm2sign.ts` keeps and drops (2026-12-06).** `normalize` gives plain typed rows: an event's id,
+  name, days and public flag; an age group's, round's (with its public flag and `is_league_standings_round`),
+  group's, pool's or bracket's and court's (with its site) ids, names and order; a team's row id, age group, name,
+  club and USAV code; a match's start and end as instants, court, round, group, pool or bracket, both seats (team,
+  seeds, tracking label, sets won), every set's points as the match holds them, winner and loser, `is_split`,
+  `is_tiebreaker`, `friendly_label` and its work team's id; a team's place, league score and finish in each round.
+  `normalizeRoster` gives a roster's players, two names each (§1.17). **Dropped on purpose** (the plan's list): a
+  match's four officials' slots, a roster's staff, `is_published` (not the visibility flag, above) and a team's
+  `club_team_id` (above); no call the module makes returns a phone number, and the registration list, which holds
+  one and user ids, is not read. **Not read yet** (no decision drops these; the pull request that needs one adds
+  it): a team's `starting_seed_number` and `final_finish_position_number` (both filled on the finished league: row
+  245850 has 40 and 46; a tournament with no league standings may give its finishes nowhere else), its `region`,
+  `state`, `event_registration_id` and two free-text notes; a match's `is_locked`, `scheduler_scoring_method_id`,
+  `_match_set_losses`, its scoresheet fields and every work-team field but the team's id; a player's
+  `uniform_number`. A row of another event, a row listed twice, a set with one side's points and a time zone other
+  than Pacific fail the read. The captures in `tests/fixtures/tm2sign/` had the officials' slots removed before they
+  were committed and hold no roster.
 - **Not looked at.** One look by a person at the NCVA's public results view for event 2136 (above); the Far
   Western weeks' and the Sierra qualifier's contents (only their place in the events list was read); what a
   forfeit or a withdrawn team looks like in a match.
-- **What it would take.** A `pnpm fetch-ncva` read into season-named `data/volleyball/ncva-<event>-<season>.json`
+- **What it would take.** Built on 2026-12-06: the source module (above). Not built: a `pnpm fetch-ncva` read into season-named `data/volleyball/ncva-<event>-<season>.json`
   files (MULTI-SPORT, "Season names") and pages built like
   `/festival`'s (DESIGN §35): one per age group (pools and brackets for each league day, then the season standings),
   one per team (its matches with set scores and its place after each round), the club pages (`/clubs/<slug>`) linking
