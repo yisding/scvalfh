@@ -3149,7 +3149,8 @@ game at Chaparral (hbfieldhockey.com) may surface as team rows inside the Southe
 
 ### 1.9 CLUB CALENDAR — organizers' and clubs' own pages (`data/field-hockey/club-events.json`)
 
-Read by hand on 2026-11-13 for `/club-calendar` (DESIGN §34); nothing fetches it. Two sweeps ran in
+Read by hand on 2026-11-13 for `/club-calendar` (DESIGN §34); nothing fetches it. The volleyball build's
+calendar (`data/volleyball/club-events.json`, 2026-12-06) is the NCVA's, from §1.18's sources. Two sweeps ran in
 parallel, one over the associations, tournaments and national bodies, one over the 15 Northern
 California clubs of `data/field-hockey/clubs.json`; every quote kept in the file was then re-matched against its
 live page (60 by script in Chromium, the other 9 by hand where the text sits in a page's meta
@@ -4351,12 +4352,13 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   profiles) and Lightning's two SportsEngine rosters (its 2025 Fall Season; names only). About 30 requests. MAX Field
   Hockey's California club pages, which give a high school, were mined on 2026-11-16 (§1.1j2) and not re-copied.
 
-### 1.18 NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings (probed, not yet fetched)
+### 1.18 NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings (probed; its events list is transcribed by hand into the volleyball club calendar; results not yet fetched)
 
 Probed 2026-12-05, one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round. The
 question: once the high school volleyball season is over, is there enough public data to follow Northern California
 girls club volleyball through its season, as `/festival` follows a field hockey event (§1.16)? Answer: yes, for the
-NCVA's own events; nothing reads it yet. §1.17's roster fetch already uses the same API. Probed again on 2026-12-06
+NCVA's own events; nothing fetches it yet; the 2026-27 calendar below is kept by hand in
+`data/volleyball/club-events.json` (README, "Club calendar"). §1.17's roster fetch already uses the same API. Probed again on 2026-12-06
 (about 160 requests in two passes, the same way), which settled the questions marked "2026-12-06" below; the plan
 built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
 
@@ -4379,6 +4381,30 @@ built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
   Qualifier, 2149), as were its one-off tournaments (California Kickstart 2146, California Kickoff 2139, Presidents
   Day 2147, March Madness 2150, Golden State Classic 2148, Sunset Cup 2533) and its Premier League (2164, Jan 11 –
   May 17, 2026), so the 2027 Far Western will probably be listed nearer its date.
+  2026-12-06, read again for the calendar file (the two list pages, events 2580 to 2582 and 2584, and ncva.com's
+  calendar and each event's page, one request at a time; `data/volleyball/club-events.json`):
+  - The Girls Far Western is on TM2Sign already, as three events the company list leaves out (2580, 2581 and 2582,
+    its three weekends, each answering at `api/public/events/<id>`), with registration on OttoEvent, so "will
+    probably be listed nearer its date" may not hold: an event can exist and be missing from the list. The Girls 18s
+    Sierra National Qualifier (2584, Feb 26–28, 2027, SAFE Credit Union Convention Center, Sacramento) exists the
+    same way; it is not in the calendar file, because the plan's list of events does not name it.
+  - The Premier League's days differ between ncva.com and TM2Sign from late March: the NCVA's page has the third
+    league day on Apr 10, 17 or 18 for three of the four age groups and Region Championships on May 15–16 in
+    Sacramento; the listing (`event_dates`) has Mar 21, 27 and 28 and May 22–23 instead. The file marks it
+    `tentative` and lists no league day.
+  - The Power League's listing names nine venues (San Mateo Event Center, Capital Sports Center, SAFE Credit Union
+    Convention Center, The Roebbelen Center @ theGrounds, Cal Expo, the San Jose and Santa Clara convention
+    centers, UC Davis's University Credit Union Center and RallyHouse); the NCVA's page gives every site as TBA. Its
+    28 listed days agree with the page's age-group tables, which give no age group for Mar 27–28, Apr 3–4 and
+    May 15–16. Region Championships are Mar 20–21 for the 17s, the 18s and the 15s' and 16s' top 36 seeds (the
+    page's update of 9/16/26), May 1–2 for the 11s to 14s and May 22–23 for the 15s' and 16s' other seeds.
+  - March Madness is one day of play for each team (the 14/13s and 16/15s on Mar 6, the 12/11s and 18/17s on
+    Mar 7). "Absolute Facility, Petaluma" is on ncva.com only (Golden State Challenge, March Madness), not in any
+    TM2Sign listing.
+  - TM2Sign spells Manteca "Mateca" (Courtside Sports, venue 328), and keeps one hall as two venue records more
+    than once: the Sacramento convention center as "SAFE Credit Union Convention Center" (184, the Power League)
+    and "Sacramento Convention Center" (152, the Bid Tournament), and Capital Sports Center and San Mateo Event
+    Center twice each. A table of sites keyed on the venue id would need to fold them.
 - **What last season's league holds** (event 2136, the 2026 Girls Power League, Jan 10 – May 10, 2026, finished):
   - `api/public/event-divisions?filter[event_id]=<event>`: 9 age groups ("18 Championship", "17 Championship",
     "16" … "11", "18/17 League"), each with its own dates.
