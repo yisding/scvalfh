@@ -396,7 +396,7 @@ function jumpListOf(leagues: readonly LeagueSummary[]): JumpListItem[] {
     { id: 'dropped', label: 'Dropped contests' },
     { id: 'freshness', label: 'How often this updates' },
     { id: 'playoffs', label: 'Postseason' },
-    // The hand-researched pages are every high school build's (lib/sports/current.ts HAS_RECRUITING).
+    // The hand-researched pages are field hockey's alone (lib/sports/current.ts).
     ...(HAS_RECRUITING ? [{ id: 'recruiting', label: 'Clubs, commitments and recruiting' }] : []),
     { id: 'privacy', label: 'Privacy & accessibility' },
     { id: 'contact', label: 'Corrections & contact' },
