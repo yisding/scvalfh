@@ -8,21 +8,25 @@
  * Catholic" girls volleyball table (standings read 2026-11-14) holds the same six.
  *
  * They are the six schools of the soccer registry (lib/registry/soccer/wcal.ts), so each seed is that school's
- * soccer seed with its volleyball page: a school's id, slug, names, abbr, acronym, mascot, city, colors and
- * aliases are the school's, and soccer's file says where they come from. `maxprepsPath` is the school's MaxPreps
- * path with `/volleyball/` for `/soccer/girls/winter/`, which is each team's `canonicalUrl` on its MaxPreps
+ * record of lib/schools/table with its volleyball page: a school's id, slug, names, abbr, acronym, mascot, city,
+ * colors and aliases are the school's, and soccer's file says where they come from. `maxprepsPath` is the school's
+ * MaxPreps path with `volleyball/` after it, which is each team's `canonicalUrl` on its MaxPreps
  * volleyball page (team-context, read 2026-11-14: all six agree; tests/volleyball.test.ts pins the six paths).
  *
  * No si.com or VNN ids: the volleyball build reads neither.
  */
 
-import { WCAL_SOCCER_SEEDS } from '../soccer/wcal';
-import type { Seed } from '../seed';
+import { teamSeeds, type Seed } from '../seed';
 
-/** A school's soccer seed as its volleyball seed: the same school, on its MaxPreps volleyball page. */
-export function volleyballSeedOf(seed: Seed, division: Seed['division']): Seed {
-  if (!seed.maxprepsPath?.endsWith('/soccer/girls/winter/')) throw new Error(`${seed.slug}: not a girls soccer seed`);
-  return { ...seed, division, maxprepsPath: seed.maxprepsPath.replace(/soccer\/girls\/winter\/$/, 'volleyball/') };
-}
-
-export const WCAL_VOLLEYBALL_SEEDS: readonly Seed[] = WCAL_SOCCER_SEEDS.map((seed) => volleyballSeedOf(seed, 'wcal'));
+export const WCAL_VOLLEYBALL_SEEDS: readonly Seed[] = teamSeeds('volleyball', 'wcal', [
+  { school: 'mitty', division: 'wcal', sblive: '400413-archbishop-mitty-monarchs' },
+  { school: 'riordan', division: 'wcal', sblive: '496907-archbishop-riordan-crusaders' },
+  {
+    school: 'sacred-heart-cathedral',
+    division: 'wcal',
+    sblive: '354479-sacred-heart-cathedral-preparatory-fightin-irish',
+  },
+  { school: 'saint-francis', division: 'wcal', sblive: '359171-saint-francis-lancers' },
+  { school: 'st-ignatius', division: 'wcal', sblive: '354485-st-ignatius-wildcats' },
+  { school: 'valley-christian', division: 'wcal', sblive: '354754-valley-christian-warriors' },
+]);

@@ -1,7 +1,8 @@
 /**
  * The pipeline (SPEC §7.4): `runPipeline(ctx, steps)` runs the thirteen steps in order, and the
  * small amount of CLI plumbing `scripts/fetch-data.ts` needs (§7.12): argument parsing, the
- * transport for the run, the previous snapshot (through loadSnapshot, so a v1 file is migrated),
+ * transport for the run, the previous snapshot (through loadSnapshot, so an older file is brought up to the
+ * current config),
  * the claims file beside it, and writing the three output files.
  *
  *   01 window      out of season → log, write nothing, exit 0 (unless --force)
@@ -97,6 +98,7 @@ import {
   RecordingTransport,
   type RequestCounts,
 } from './transport';
+import { SEASON_YEAR } from '../season';
 import { DATA_DIR, HAS_MAXPREPS, SPORT_ID } from '../sports/current';
 
 export { claimsPathOf } from '../claims/file';
@@ -344,6 +346,7 @@ export const USAGE = `Usage: pnpm fetch-data [flags]
   --force                      run even outside the season window
   --leagues <a,b>              fetch only these leagues; the others are carried forward, frozen
   --accept-regression <a,b>    skip the finals-regression guard for these leagues, this run only
+  --discard-previous           start from nothing when the previous snapshot cannot be loaded (a run stops otherwise)
   --no-sblive                  skip si.com
   --sblive-full                also read every si.com team page (manual, never the cron default)
   --no-official                skip the official schedule sources (alias: --no-scval)
@@ -381,6 +384,7 @@ export function parseRunArgs(argv: readonly string[], opts: ParseOptions): RunAr
     force: false,
     leagues: null,
     acceptRegression: [],
+    discardPrevious: false,
     // si.com and cifsshome.org cover high schools only: a build MaxPreps does not carry (the VAL's middle schools)
     // reads neither, whatever the flags say (below).
     sblive: HAS_MAXPREPS,
@@ -409,6 +413,7 @@ export function parseRunArgs(argv: readonly string[], opts: ParseOptions): RunAr
       case '--force': args.force = true; break;
       case '--leagues': args.leagues = parseLeaguesFlag(next(), arg); break;
       case '--accept-regression': args.acceptRegression.push(...parseLeaguesFlag(next(), arg)); break;
+      case '--discard-previous': args.discardPrevious = true; break;
       case '--no-sblive': args.sblive = false; break;
       case '--sblive-full': args.sbliveFull = true; break;
       case '--no-official':
@@ -432,14 +437,37 @@ export function parseRunArgs(argv: readonly string[], opts: ParseOptions): RunAr
   return args;
 }
 
-/** The previous snapshot at `file` through loadSnapshot (v1 migrated), or null when absent or unreadable. */
-export function readPrevious(file: string, sink: LogSink = CONSOLE_SINK): Snapshot | null {
+/**
+ * The previous snapshot at `file` through loadSnapshot (an older file brought up to the current config).
+ *
+ * null, and the run starts from nothing, when there is no file, or when the file is another season's: the first run
+ * after the season object changes (lib/sports/<sport>.ts `year`) finds the finished season's snapshot there, and none
+ * of it is this season's to carry or to compare with.
+ *
+ * A file of this season that cannot be loaded stops the run (RunAbort, so nothing is written and the file stays): a
+ * run without it would carry no league forward when a source fails and could not see a final that went missing, and
+ * would publish the result as if nothing were wrong. `--discard-previous` (`discard`) starts from nothing instead,
+ * for a file known to be beyond repair.
+ */
+export function readPrevious(file: string, sink: LogSink = CONSOLE_SINK, discard = false): Snapshot | null {
   if (!existsSync(file)) return null;
   try {
-    return loadSnapshot(JSON.parse(readFileSync(file, 'utf8')) as unknown);
+    const raw = JSON.parse(readFileSync(file, 'utf8')) as unknown;
+    const year = (raw as { season?: { year?: unknown } } | null)?.season?.year;
+    if (typeof year === 'string' && year !== SEASON_YEAR) {
+      sink.log(`previous: ${file} is the ${year} season's and this run is ${SEASON_YEAR}'s, so it starts from nothing`);
+      return null;
+    }
+    return loadSnapshot(raw);
   } catch (err) {
-    sink.warn(`WARN previous snapshot ${file} could not be loaded, so nothing is carried: ${(err as Error).message.split('\n')[0]}`);
-    return null;
+    const why = (err as Error).message.split('\n')[0];
+    if (discard) {
+      sink.warn(`WARN previous snapshot ${file} could not be loaded and --discard-previous was given, so nothing is carried: ${why}`);
+      return null;
+    }
+    throw new RunAbort(
+      `previous snapshot ${file} could not be loaded: ${why}. Without it the run would carry nothing forward and could not tell a result that went missing. Repair the file, or pass --discard-previous to start from nothing.`,
+    );
   }
 }
 
@@ -494,7 +522,7 @@ export function prepareRun(raw: RunArgs, sink: LogSink = CONSOLE_SINK, live?: ()
       else rmSync(claimsFile, { force: true });
     }
   }
-  const previous = previousFile ? readPrevious(previousFile, sink) : null;
+  const previous = previousFile ? readPrevious(previousFile, sink, args.discardPrevious) : null;
   const claims = previous ? previousClaims(claimsFile, previous, sink) : null;
   const ctx = createPipelineContext({ args, transport, previous, sink, claims });
   return { args, corpus, previousFile: previous ? previousFile : null, ctx };

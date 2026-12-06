@@ -203,8 +203,8 @@ function contentHash(file: string): string {
 let pipelineJsonMemo: string[] | null = null;
 
 /**
- * Every `.json` file in the runtime import closure of scripts/fetch-data.ts (data/field-hockey/schools.json, the
- * bracket files, …), sorted: the data the pipeline bundles rather than reads from the corpus.
+ * Every `.json` file in the runtime import closure of scripts/fetch-data.ts (the bracket files, the
+ * official fixtures, …), sorted: the data the pipeline bundles rather than reads from the corpus.
  */
 function pipelineJsonImports(): string[] {
   if (pipelineJsonMemo) return pipelineJsonMemo;
@@ -260,7 +260,7 @@ const corpusSnapshotMemo = new Map<string, string>();
  * once into os.tmpdir() and reused afterwards — by later calls in this process and by later test
  * files and runs. The cache key (corpusSnapshotKey) hashes the manifest, the run's extra flags, the
  * mtimes of lib/**, scripts/fetch-data.ts, scripts/cli.ts and data/field-hockey/official/**, the contents of
- * every JSON file the cron script imports (data/field-hockey/schools.json, the bracket files, …), pnpm-lock.yaml
+ * every JSON file the cron script imports (the bracket files, the official fixtures, …), pnpm-lock.yaml
  * and the corpus variants, and SCVAL_SPORT, so any change to the pipeline, its data or the corpus
  * rebuilds it. A test file that renders against a corpus points lib/data at it with
  * `stubCorpusSnapshot(corpus)` below (which stubs SCVAL_SNAPSHOT to this path and resets the module
@@ -331,6 +331,22 @@ export function buildFixturePlayerStats(fetchedAt = '2026-10-02T14:00:00.000Z'):
  */
 export function stubCorpusSnapshot(corpus: CorpusName): void {
   stubSnapshotFile(() => corpusSnapshotPath(corpus));
+}
+
+/**
+ * Field hockey's snapshot of 2026-10-02, frozen: SCVAL's real results of that day (158 games) in a v2 file, with
+ * every other league present as registry teams with no league results and a `degraded` health row. It is what the
+ * v1 → v2 migration made of the SCVAL-only site's last v1 snapshot, written out once on 2026-12-06, the day the
+ * migration was removed; its SCVAL rows are the golden's (tests/golden.test.ts, which recomputes them).
+ *
+ * A stored file of its date, like any committed snapshot: read it through `loadSnapshot` (which brings it up to
+ * the current config), or `parseSnapshot` it when a test is about the file as written.
+ */
+export const GOLDEN_SNAPSHOT = path.join(REPO, 'tests', 'golden', 'snapshot-2026-10-02.json');
+
+/** The frozen 2026-10-02 snapshot as raw JSON, a fresh copy on every call. */
+export function readGoldenSnapshot(): Record<string, unknown> {
+  return JSON.parse(readFileSync(GOLDEN_SNAPSHOT, 'utf8')) as Record<string, unknown>;
 }
 
 /**

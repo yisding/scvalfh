@@ -12,7 +12,7 @@
  *    same days, with each round's site ("at Home Sites" through the semifinals, "CCS Finals at Neutral Sites").
  *    The feed names Oct 31 "D1-D5 Quarterfinals" and Nov 3 "Open Quarterfinals & D1-D5 1st Round", the two
  *    rounds the other way round from the Playoff Calendar; the Playoff Calendar's order is used.
- *  - MaxPreps' tournament page (VOLLEYBALL_GIRLS_2026.ccsBracketPath), read 2026-11-14: one bracket block each
+ *  - MaxPreps' tournament page (VOLLEYBALL_GIRLS_SEASON.ccsBracketPath), read 2026-11-14: one bracket block each
  *    for the Open Division and Divisions 1-5, all six published.
  *  - SCVAL Volleyball By-Laws Article V §1-§2: SCVAL's automatic berths (De Anza 1-3, El Camino 1).
  *  - BVAL Girls Volleyball By-Laws §3.5: BVAL's (Mt. Hamilton 1-3, the Santa Teresa and Almaden Valley

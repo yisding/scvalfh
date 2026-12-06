@@ -37,6 +37,7 @@ import {
 } from '../lib/festival/festival';
 import { UPCOMING_EVENT_IDS, UPCOMING_EVENTS } from '../lib/festival/upcoming-events';
 import { HAS_CLUB_CALENDAR, HAS_FESTIVAL, HAS_RECRUITING } from '../lib/sports/current';
+import { ARCHIVE_PATH } from '../lib/season';
 
 /**
  * /sitemap.xml — every route family (SPEC §8.1): the fixed pages, `/standings/<id>` and
@@ -125,7 +126,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           })),
         ]
       : []),
-    { url: url('/history/2025-26'), lastModified: new Date(getHistoryLastChecked()), changeFrequency: 'yearly', priority: 0.3 },
+    { url: url(ARCHIVE_PATH), lastModified: new Date(getHistoryLastChecked()), changeFrequency: 'yearly', priority: 0.3 },
     { url: url('/about'), lastModified, changeFrequency: 'monthly', priority: 0.3 },
     ...(HAS_RECRUITING
       ? [

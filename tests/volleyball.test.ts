@@ -239,7 +239,7 @@ describe('the official schedules', () => {
     expect(built.transcribedOn).toBe('2026-11-14');
     const text = readFileSync(path.join(REPO, 'tests/fixtures/official/source/bval-volleyball-girls-santa-teresa-2026.txt'), 'utf8');
     expect(text).toContain('Santa Teresa 2nd Place @ West Valley Division Champion');
-    const parsed = m.bvalFixtures.parseDivisionText('santa-teresa', text);
+    const parsed = m.bvalFixtures.parseDivisionText('santa-teresa', text, 2026);
     expect(parsed.games.some((g) => /Place|Champion/.test(`${g.away} ${g.home}`))).toBe(false);
     expect(parsed.revisedOn).toBe('5/26/26');
   });

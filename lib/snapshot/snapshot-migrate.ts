@@ -1,10 +1,12 @@
 /**
  * Snapshot upgrades, in memory. Pure: no I/O, no clock.
  *
- * v1 → v2 (SPEC §4.3). A v1 file (the SCVAL-only site, no `schemaVersion`) keeps loading until the
- * first v2 run replaces it. Every SCVAL value is recomputed by the same engine the v2 pipeline uses,
- * so the migrated SCVAL standings rows are byte-identical to the v1 rows (golden-gated); the other
- * leagues are present as registry teams with no results and a `degraded` health row that says why.
+ * Every step is v2 → v2 and none bumps `schemaVersion`: each is keyed on what the file holds, so a file written
+ * before a change loads as if it had been written after it, and the next refresh writes it that way.
+ *
+ * There was a v1 → v2 step before these (the SCVAL-only site's snapshot, which had no `schemaVersion`). It was
+ * removed on 2026-12-06: every committed snapshot is v2, and a file with no `schemaVersion` now fails
+ * `parseSnapshot`. What it made of the last v1 snapshot is kept as a test fixture (tests/helpers.ts GOLDEN_SNAPSHOT).
  *
  * "League added" (v2 → v2). A v2 file written before a configured league existed (the four-league
  * snapshot before the EAL; the five-league NorCal snapshot before the Sunset and the three San Diego
@@ -55,11 +57,11 @@ import { excessOver, finalizeResult, withAddedGames } from '../results/result';
 import { stableStringify } from '../stable-json';
 import { EXCLUSIONS } from '../fixtures/ledger';
 import { CCS, requireCcs } from '../league-config/sections';
-import { LEAGUES, LEAGUE_IDS, findDivision, leagueOfDivision } from '../leagues';
+import { LEAGUES, LEAGUE_IDS, leagueOfDivision } from '../leagues';
 import { buildSeason, leagueWindowOf } from './season-build';
 import { buildCrossCheck } from '../standings/cross-check';
 import { assertFullTable, computeStandings, divisionGames } from '../standings/engine';
-import { TEAMS, getTeamById, getTeamBySlug, teamOfSide, teamsInLeague } from '../teams';
+import { TEAMS, getTeamById, teamOfSide, teamsInLeague } from '../teams';
 import type {
   CcsPlayoffs,
   CifssConflictRow,
@@ -69,8 +71,6 @@ import type {
   GameSide,
   LeagueHealth,
   LeagueId,
-  OfficialFixture,
-  OfficialStamp,
   ReportedRecord,
   Snapshot,
   Standing,
@@ -81,13 +81,6 @@ import type {
 type Json = Record<string, unknown>;
 
 const isObject = (v: unknown): v is Json => typeof v === 'object' && v !== null && !Array.isArray(v);
-
-/** No schemaVersion and `season.leagues` is an object (the v1 two-key record). */
-export function isSnapshotV1(raw: unknown): boolean {
-  if (!isObject(raw) || 'schemaVersion' in raw) return false;
-  const season = raw.season;
-  return isObject(season) && isObject(season.leagues);
-}
 
 /**
  * A side re-resolved by teamId through the registry (a now-registry opponent gains its slug and name: the
@@ -109,115 +102,6 @@ function addedLeagueReason(league: (typeof LEAGUES)[number]): string {
     return `No data for the ${league.name} in this snapshot yet: it was written before they were added.`;
   }
   return `No ${league.shortName} data in this snapshot yet: it was written before ${league.shortName} was added.`;
-}
-
-/** One v1 game → a v2 game with placeholders (classification runs over the whole list afterwards). */
-function upgradeGame(raw: Json): Game {
-  const v1 = raw as unknown as Game & { official?: { scheduledDate: string; source: string } };
-  const home = upgradeSide(v1.home);
-  const away = upgradeSide(v1.away);
-  const homeTeam = home.slug ? getTeamBySlug(home.slug) : undefined;
-  const awayTeam = away.slug ? getTeamBySlug(away.slug) : undefined;
-  const leagueDivision =
-    homeTeam && awayTeam && homeTeam.division === awayTeam.division ? homeTeam.division : null;
-
-  const { official: v1Official, ...rest } = v1;
-  let stamp: OfficialStamp | undefined;
-  if (v1Official && leagueDivision !== null) {
-    // v1 stamps exist only on SCVAL same-division games.
-    const division = leagueDivision;
-    const official = findDivision(division)?.official;
-    const source = !official || official.mode === 'none' ? 'scval-pdf' : official.source;
-    stamp = {
-      scheduledDate: v1Official.scheduledDate,
-      division,
-      source,
-      fixtureId: `${division}:${v1Official.scheduledDate}:${away.slug}@${home.slug}`,
-      pass: v1Official.scheduledDate === v1.dateKey ? 'same-date' : 'rescheduled',
-    };
-  }
-
-  return {
-    ...rest,
-    home,
-    away,
-    leagueDivision,
-    contestTypes: { home: null, away: null },
-    postseason: null,
-    countsFor: null,
-    ...(stamp ? { official: stamp } : {}),
-  };
-}
-
-/** v1 fixtures gain `id`, `league` and `time`. */
-function upgradeFixture(raw: Json): OfficialFixture {
-  const f = raw as unknown as Omit<OfficialFixture, 'id' | 'league' | 'time'>;
-  const league = findDivision(f.division)?.leagueId ?? 'scval';
-  return {
-    id: `${f.division}:${f.dateKey}:${f.awaySlug ?? f.awayName}@${f.homeSlug ?? f.homeName}`,
-    league,
-    division: f.division,
-    dateKey: f.dateKey,
-    time: null,
-    awayName: f.awayName,
-    homeName: f.homeName,
-    awaySlug: f.awaySlug,
-    homeSlug: f.homeSlug,
-    source: f.source,
-  };
-}
-
-function healthRows(
-  fetchedAt: string,
-  games: readonly Game[],
-  v1Standings: readonly Standing[],
-): LeagueHealth[] {
-  return LEAGUES.map((league) => {
-    const isScval = league.id === 'scval';
-    const divisions: DivisionHealth[] = league.divisions.map((d) =>
-      isScval
-        ? {
-            divisionId: d.id,
-            meta: 'ok',
-            reportedTable: 'ok',
-            reportedRows: v1Standings.filter((s) => s.division === d.id && s.reported !== null).length,
-            classification: 'contest-type',
-            official: null,
-            countedFinals: divisionGames(games, d.id).length,
-            previousCountedFinals: null,
-            backfilled: 0,
-          }
-        : {
-            divisionId: d.id,
-            meta: 'skipped',
-            reportedTable: 'skipped',
-            reportedRows: null,
-            classification: league.rules.classification,
-            official: null,
-            countedFinals: 0,
-            previousCountedFinals: null,
-            backfilled: 0,
-          },
-    );
-    const total = teamsInLeague(league.id).length;
-    return isScval
-      ? {
-          leagueId: league.id,
-          state: 'fresh',
-          lastFreshAt: fetchedAt,
-          reasons: [],
-          divisions,
-          teamFeeds: { total, ok: total, carried: 0, failed: 0 },
-        }
-      : {
-          leagueId: league.id,
-          state: 'degraded',
-          lastFreshAt: null,
-          reasons: [addedLeagueReason(league)],
-          divisions,
-          teamFeeds: { total, ok: 0, carried: 0, failed: 0 },
-        };
-  });
 }
 
 /** `counts`, recomputed (incl. byLeague; `leagueGames` = games with countsFor !== null). */
@@ -246,67 +130,6 @@ export function countsOf(games: readonly Game[], standings: readonly Standing[])
     mismatches: standings.filter((s) => s.mismatch).length,
     byLeague,
   };
-}
-
-/** Returns v2 JSON, not yet parsed. Throws on input that is not a v1 snapshot. */
-export function migrateV1ToV2(raw: unknown): unknown {
-  if (!isSnapshotV1(raw)) throw new Error('lib/snapshot/snapshot-migrate.ts: not a v1 snapshot');
-  const v1 = raw as Json;
-  const fetchedAt = String(v1.fetchedAt);
-
-  // 3. games: re-resolved sides, membership from the registry, then the pipeline's classification.
-  const games = classifyGames(((v1.games as Json[]) ?? []).map(upgradeGame));
-
-  // 4. standings, from the same engine, with MaxPreps' reported rows carried over.
-  const v1Standings = (v1.standings as Standing[]) ?? [];
-  const reported = new Map<TeamId, ReportedRecord>();
-  for (const row of v1Standings) if (row.reported) reported.set(row.teamId, row.reported);
-  const standings = computeStandings(games, { reported });
-  assertFullTable(standings);
-
-  // 7. CCS playoffs: section config copies, v1's observed fields kept.
-  // A v1 file is field hockey's (the only build that wrote one), so the CCS block is there.
-  const p = (v1.playoffs as Json) ?? {};
-  const block = requireCcs();
-  const playoffs: CcsPlayoffs = {
-    keyDates: { ...block.keyDates },
-    ...(p.ccsCalendar !== undefined ? { ccsCalendar: p.ccsCalendar as CcsPlayoffs['ccsCalendar'] } : {}),
-    ...(p.keyDatesConfirmed !== undefined ? { keyDatesConfirmed: p.keyDatesConfirmed as boolean } : {}),
-    format: {
-      elimination: 'single',
-      ccsDivisions: block.ccsDivisions.map((d) => ({ name: d.name, seeds: [d.seeds[0], d.seeds[1]] as [number, number] })),
-      autoQualifiers: { ...block.autoQualifiers },
-      highSeedHostsThrough: block.highSeedHostsThrough,
-    },
-    bracketPublished: Boolean(p.bracketPublished),
-    bracketUrl: typeof p.bracketUrl === 'string' ? p.bracketUrl : block.bracketUrl,
-    games: classifyGames(((p.games as Json[]) ?? []).map(upgradeGame)),
-  };
-
-  const sblive = v1.sbliveCrossCheck as Json | undefined;
-  const fixtures = v1.officialFixtures as Json[] | undefined;
-
-  const out: Snapshot = {
-    schemaVersion: 2,
-    fetchedAt,
-    season: buildSeason(games),
-    teams: TEAMS.map((t) => ({ ...t })),
-    games,
-    standings,
-    playoffs,
-    sources: (v1.sources as Snapshot['sources']) ?? [],
-    leagueHealth: healthRows(fetchedAt, games, v1Standings),
-    dropped: [],
-    crossCheck: buildCrossCheck(standings),
-    ...(sblive ? { sbliveCrossCheck: { ...(sblive as unknown as Snapshot['sbliveCrossCheck'] & object), backfilled: [] } } : {}),
-    ...(fixtures ? { officialFixtures: fixtures.map(upgradeFixture) } : {}),
-    supersededGames: {},
-    ...(v1.officialStandingsPdfUrl !== undefined
-      ? { officialStandingsPdfUrl: v1.officialStandingsPdfUrl as string | null }
-      : {}),
-    counts: countsOf(games, standings),
-  };
-  return out;
 }
 
 // ---------------------------------------------------------------- "championship flag renamed" (v2 → v2)
@@ -386,7 +209,7 @@ export function addConfiguredLeagues(raw: unknown): unknown {
   const upgradeSides = (g: Game): Game => ({ ...g, home: upgradeSide(g.home), away: upgradeSide(g.away) });
   const games = v2.games.map(upgradeSides);
   // The CCS berth table is the section config's copy, keyed by league: a league added to the config adds its key
-  // (the PAL and the SCCAL to both winter builds, 2026-11-21), so the copy is taken afresh, as migrateV1ToV2 does.
+  // (the PAL and the SCCAL to both winter builds, 2026-11-21), so the copy is taken afresh.
   // A build with no CCS block (the VAL) writes none.
   const playoffs: Snapshot['playoffs'] = v2.playoffs === null || CCS === null ? null : {
     ...v2.playoffs,

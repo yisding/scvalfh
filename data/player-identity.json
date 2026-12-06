@@ -1304,6 +1304,13 @@
       "name": "Zuri St. Clair",
       "official": "Zuri St. Clair",
       "basis": "MaxPreps writes 'Stclair' (respelled 'St. Clair' by lib/sources/person-name.ts NAME_SPELLINGS); Helix's athletics site writes 'StClair' on its 2025-26 and 2026-27 rosters and her SportsRecruits page 'St.Clair'. The site owner confirmed a two-word last name, 'St. Clair', which no source writes exactly, so the rule alone would take the school site's 'StClair'. Decided 2026-12-06."
+    },
+    {
+      "sport": "soccer",
+      "team": "lynbrook",
+      "name": "Jing Yi Wang",
+      "official": "Jingyi Wang",
+      "basis": "One player, two spellings of her given name. MaxPreps' 26-27 Lynbrook roster has \"Jing Yi Wang\" (#1, grade 9); Lynbrook's own varsity girls soccer roster (lynbrookvikings.com/varsity/soccer-girls/roster) spells it \"Jingyi\", one word. The school's own list is the more official source. Decided 2026-12-06."
     }
   ]
 }

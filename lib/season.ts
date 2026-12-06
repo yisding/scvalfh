@@ -47,6 +47,10 @@ export const SEASON_YEARS_DISPLAY =
   SPORT_SEASON.term === 'Fall' ? SEASON_CALENDAR_YEAR : `${SEASON_CALENDAR_YEAR}-${SEASON_YEAR.slice(3, 5)}`;
 /** 'Fall 2026', 'Winter 2026-27': the season as the site's own copy names it. Derived from SEASON_YEAR, not read. */
 export const SEASON_DISPLAY = `${SPORT_SEASON.term} ${SEASON_YEARS_DISPLAY}`;
+/** '2025-26': the finished season the archive holds (the season object's `archive`; lib/history/history.ts checks its file is that season's). */
+export const ARCHIVE_SEASON: string = SPORT_SEASON.archive;
+/** '/history/2025-26': the archive page's address, which every link to it reads from here. */
+export const ARCHIVE_PATH = `/history/${ARCHIVE_SEASON}`;
 /** [V] verdicts 25/28/33/36/37/52 */
 export const SPORT_SEASON_ID: string = MAXPREPS_SEASON?.sportSeasonId ?? '';
 /** [V] verdicts 5, 33 */

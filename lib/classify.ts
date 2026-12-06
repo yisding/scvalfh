@@ -1,6 +1,6 @@
 /**
- * Classification: which division's table a game belongs to, decided ONCE (in the pipeline, and in
- * the v1 migration) and persisted as `Game.countsFor` (SPEC §5.1). Pure: no I/O, no clock.
+ * Classification: which division's table a game belongs to, decided ONCE (in the pipeline, and when
+ * `loadSnapshot` reclassifies an older file) and persisted as `Game.countsFor` (SPEC §5.1). Pure: no I/O, no clock.
  *
  * Membership of the same division (`Game.leagueDivision`) is always necessary, never sufficient:
  *  - SCVAL keeps its original contest-type evidence (`isLeague`) and excludes only CCS section games,

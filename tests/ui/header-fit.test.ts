@@ -29,12 +29,12 @@ import { describe, expect, it } from 'vitest';
 
 import { WORDMARK_SHORT, WORDMARK_TAIL } from '../../components/layout/site';
 import { TOP_LINKS } from '../../components/layout/TopNav';
-import { BASKETBALL_BOYS_2026 } from '../../lib/sports/basketball';
+import { BASKETBALL_BOYS_SEASON } from '../../lib/sports/basketball';
 import { SPORT_ID, SPORT_IDS, type SportId } from '../../lib/sports/current';
-import { FIELD_HOCKEY_GIRLS_2026 } from '../../lib/sports/field-hockey';
-import { SOCCER_GIRLS_2026 } from '../../lib/sports/soccer';
-import { VOLLEYBALL_GIRLS_2026 } from '../../lib/sports/volleyball';
-import { VAL_SOCCER_GIRLS_2026 } from '../../lib/sports/val-soccer';
+import { FIELD_HOCKEY_GIRLS_SEASON } from '../../lib/sports/field-hockey';
+import { SOCCER_GIRLS_SEASON } from '../../lib/sports/soccer';
+import { VOLLEYBALL_GIRLS_SEASON } from '../../lib/sports/volleyball';
+import { VAL_SOCCER_GIRLS_SEASON } from '../../lib/sports/val-soccer';
 
 import { REPO } from '../helpers';
 
@@ -65,11 +65,11 @@ const LABEL_PX: Readonly<Record<string, number>> = {
 };
 
 const SEASONS = {
-  'field-hockey': FIELD_HOCKEY_GIRLS_2026,
-  soccer: SOCCER_GIRLS_2026,
-  basketball: BASKETBALL_BOYS_2026,
-  volleyball: VOLLEYBALL_GIRLS_2026,
-  'val-soccer': VAL_SOCCER_GIRLS_2026,
+  'field-hockey': FIELD_HOCKEY_GIRLS_SEASON,
+  soccer: SOCCER_GIRLS_SEASON,
+  basketball: BASKETBALL_BOYS_SEASON,
+  volleyball: VOLLEYBALL_GIRLS_SEASON,
+  'val-soccer': VAL_SOCCER_GIRLS_SEASON,
 } satisfies Record<SportId, unknown>;
 
 /** The wordmark's sport label, as components/layout/site.ts builds it (PROGRAM_TITLE). */

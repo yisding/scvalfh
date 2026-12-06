@@ -10,27 +10,30 @@
  * MaxPreps' "West Bay - Foothill" and "West Bay - Skyline" girls volleyball tables (standings read 2026-11-14)
  * hold the same teams.
  *
- * They are the 13 schools of the soccer registry, so each seed is that school's soccer seed in its volleyball
- * division and with its volleyball page (lib/registry/volleyball/wcal.ts `volleyballSeedOf`; every path agrees
+ * They are the 13 schools of the soccer registry, so each seed is that school's record of lib/schools/table in its volleyball
+ * division and with its volleyball page (lib/registry/seed.ts `teamSeeds`; every path agrees
  * with the team's `canonicalUrl` in MaxPreps' team-context, read 2026-11-14, and tests/volleyball.test.ts pins
  * them). The order is each division's, alphabetical by slug.
  *
  * No si.com or VNN ids: the volleyball build reads neither.
  */
 
-import { WBAL_SOCCER_SEEDS } from '../soccer/wbal';
-import type { Seed } from '../seed';
-import { volleyballSeedOf } from './wcal';
+import { teamSeeds, type Seed } from '../seed';
 
-const FOOTHILL = ['harker', 'kings-academy', 'menlo', 'mercy-burlingame', 'notre-dame-belmont', 'presentation', 'sacred-heart-prep'];
-const SKYLINE = ['castilleja', 'crystal-springs', 'eastside', 'notre-dame-san-jose', 'pinewood', 'priory'];
-
-function seedsOf(slugs: readonly string[], division: Seed['division']): Seed[] {
-  return slugs.map((slug) => {
-    const seed = WBAL_SOCCER_SEEDS.find((s) => s.slug === slug);
-    if (!seed) throw new Error(`lib/registry/volleyball/wbal.ts: no WBAL school ${slug}`);
-    return volleyballSeedOf(seed, division);
-  });
-}
-
-export const WBAL_VOLLEYBALL_SEEDS: readonly Seed[] = [...seedsOf(FOOTHILL, 'foothill'), ...seedsOf(SKYLINE, 'skyline')];
+export const WBAL_VOLLEYBALL_SEEDS: readonly Seed[] = teamSeeds('volleyball', 'wbal', [
+  // ----- foothill (7) -----
+  { school: 'harker', division: 'foothill', sblive: '354602-harker-eagles' },
+  { school: 'kings-academy', division: 'foothill', sblive: '400762-kings-academy-knights' },
+  { school: 'menlo', division: 'foothill', sblive: '354636-menlo-school-knights' },
+  { school: 'mercy-burlingame', division: 'foothill', sblive: '354496-mercy-crusaders' },
+  { school: 'notre-dame-belmont', division: 'foothill', sblive: '361555-notre-dame-tigers' },
+  { school: 'presentation', division: 'foothill', sblive: '359174-presentation-panthers' },
+  { school: 'sacred-heart-prep', division: 'foothill', sblive: '354499-sacred-heart-prep-gators' },
+  // ----- skyline (6) -----
+  { school: 'castilleja', division: 'skyline', sblive: '354702-castilleja-gators' },
+  { school: 'crystal-springs', division: 'skyline', sblive: '400580-crystal-springs-uplands-gryphons' },
+  { school: 'eastside', division: 'skyline', sblive: '362143-eastside-college-prep-panthers' },
+  { school: 'notre-dame-san-jose', division: 'skyline', sblive: '359178-notre-dame-regents' },
+  { school: 'pinewood', division: 'skyline', sblive: '400951-pinewood-panthers' },
+  { school: 'priory', division: 'skyline', sblive: '354467-woodside-priory-panthers' },
+]);

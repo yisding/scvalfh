@@ -397407,7 +397407,12 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "variant",
+          "name": "Jing Yi Wang"
+        }
+      ],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -397419,8 +397424,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Jing Yi Wang",
+      "name": "Jingyi Wang",
       "names": [
+        "Jingyi Wang",
         "Jing Yi Wang"
       ],
       "stints": [

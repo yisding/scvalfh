@@ -1,45 +1,40 @@
 /**
- * data/field-hockey/schools.json (lib/schools/schools.ts): one campus address per registry school, keyed by slug, and the
- * game-address rules every Directions link and the game page's WHERE line share (lib/schools/venue.ts).
+ * A school's campus address (lib/schools/schools.ts, from the school table: lib/schools/table/), and the game-address
+ * rules every Directions link and the game page's WHERE line share (lib/schools/venue.ts).
  */
-
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
 import { getLeagueTournament } from '../lib/data';
-import { SCHOOL_ADDRESSES, loadSchools, schoolAddress } from '../lib/schools/schools';
+import { SCHOOL_ADDRESSES, schoolAddress } from '../lib/schools/schools';
+import { SCHOOLS, schoolTableProblems } from '../lib/schools/table';
 import { TEAMS } from '../lib/teams';
 import type { Game } from '../lib/types';
 import { addressLine, gameAddress } from '../lib/schools/venue';
 import { game } from './game-builder';
-import { REPO } from './helpers';
 
-const raw = JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'schools.json'), 'utf8')) as Record<string, unknown>;
-
-describe('data/field-hockey/schools.json', () => {
-  it('validates and holds exactly one record per registry school', () => {
-    expect(() => loadSchools(raw)).not.toThrow();
-    expect(Object.keys(SCHOOL_ADDRESSES).sort()).toEqual(TEAMS.map((t) => t.slug).sort());
+describe('a school’s address', () => {
+  it('is there for every registry team, and for every school of the table', () => {
+    for (const t of TEAMS) expect(schoolAddress(t.slug), t.slug).toBe(SCHOOL_ADDRESSES[t.slug]);
+    expect(Object.keys(SCHOOL_ADDRESSES).sort()).toEqual(SCHOOLS.map((s) => s.slug).sort());
+    expect(SCHOOLS.length).toBeGreaterThan(TEAMS.length);
   });
 
-  it('holds the addresses as MaxPreps gives them, ordinal suffixes lower-cased and ZIPs at five digits', () => {
-    for (const t of TEAMS) {
-      const a = schoolAddress(t.slug);
-      expect(a.street, t.slug).not.toMatch(/\d(ST|ND|RD|TH)\b/);
-      expect(a.postalCode, t.slug).toMatch(/^\d{5}$/);
+  it('is as MaxPreps gives it, ordinal suffixes lower-cased and ZIPs at five digits', () => {
+    for (const s of SCHOOLS) {
+      expect(s.address.street, s.slug).not.toMatch(/\d(ST|ND|RD|TH)\b/);
+      expect(s.address.postalCode, s.slug).toMatch(/^\d{5}$/);
     }
     expect(addressLine({ street: '1 Main St', city: 'Sunnyvale', region: 'CA', postalCode: '94087' })).toBe('1 Main St, Sunnyvale, CA 94087');
   });
 
-  it('refuses a malformed record and an unknown slug', () => {
-    const schools = raw.schools as Record<string, unknown>;
-    const bad = (patch: Record<string, unknown>) => ({ ...raw, schools: { ...schools, ...patch } });
-    expect(() => loadSchools(bad({ fremont: { street: '575 W. Fremont Avenue', city: 'Sunnyvale', region: 'CA', postalCode: '94087-1234' } })))
-      .toThrow(/data\/field-hockey\/schools.json failed validation:[\s\S]*five-digit ZIP/);
-    expect(() => loadSchools(bad({ fremont: { street: ' ', city: 'Sunnyvale', region: 'CA', postalCode: '94087' } })))
-      .toThrow(/data\/field-hockey\/schools.json failed validation/);
+  it('a malformed record is a named problem, and an unknown slug is refused', () => {
+    const fremont = SCHOOLS.find((s) => s.slug === 'fremont')!;
+    const withAddress = (patch: Partial<typeof fremont.address>) => [{ ...fremont, address: { ...fremont.address, ...patch } }];
+    expect(schoolTableProblems([fremont])).toEqual([]);
+    expect(schoolTableProblems(withAddress({ postalCode: '94087-1234' }))).toEqual(['fremont: address postalCode 94087-1234 is not a five-digit ZIP code']);
+    expect(schoolTableProblems(withAddress({ street: ' ' }))).toEqual(['fremont: address has no street']);
+    expect(schoolTableProblems(withAddress({ region: 'California' }))).toEqual(['fremont: address region California is not a two-letter state code']);
     expect(() => schoolAddress('not-a-school')).toThrow(/no record for not-a-school/);
   });
 });

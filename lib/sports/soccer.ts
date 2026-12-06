@@ -90,7 +90,7 @@ export const SOCCER = {
 } as const satisfies Sport;
 
 /** Girls varsity soccer, winter 2026-27. */
-export const SOCCER_GIRLS_2026 = {
+export const SOCCER_GIRLS_SEASON = {
   sport: SOCCER,
   gender: 'girls',
   primary: 'maxpreps',
@@ -99,6 +99,7 @@ export const SOCCER_GIRLS_2026 = {
   genderSport: 'girls,soccer',
   /** [V] leagues/{id}/v1 .year (SCVAL - De Anza, SCVAL - El Camino) */
   year: '26-27',
+  archive: '2025-26',
   /** [V] leagues/{id}/v1 .sportSeasonName */
   label: 'Girls Varsity Soccer Winter 26-27',
   term: 'Winter',

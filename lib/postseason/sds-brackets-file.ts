@@ -19,7 +19,7 @@ import { SdsBracketsSchema, type SdsBracketsDivision, type SdsBracketsFile } fro
 const bundledFile = process.env.SCVAL_SPORT === 'basketball' ? bundledFileBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledFileVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledFileValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledFileSoccer : bundledFileFieldHockey;
 
 function loadFile(): SdsBracketsFile {
-  return validateData('sds-brackets-2026', SdsBracketsSchema, bundledFile);
+  return validateData('sds-brackets', SdsBracketsSchema, bundledFile);
 }
 
 export const SDS_BRACKETS_FILE: SdsBracketsFile = loadFile();

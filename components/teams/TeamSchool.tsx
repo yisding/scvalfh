@@ -5,7 +5,7 @@ import type { Team } from '../../lib/types';
 
 /**
  * The team page's School block, in the rail before Other sports and Elsewhere: the school's campus street address
- * (data/<sport>/schools.json, the one the game pages' Directions links read: lib/schools/schools.ts) on two lines,
+ * (lib/schools/table, the one the game pages' Directions links read: lib/schools/schools.ts) on two lines,
  * then a Map link to it (Google Maps, as every Directions link is). Every registry school has an address
  * (lib/teams.ts throws at import on one without), so every team page has the block.
  *

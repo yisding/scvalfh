@@ -31,6 +31,7 @@ import path from 'node:path';
 
 import { ALL_DIVISIONS, getDivision, leagueOfDivision } from '../leagues';
 import { officialDocumentOf, officialFixtureId } from '../official/schema';
+import { SPORT_SEASONS, seasonSpan, seasonStartYear } from '../sports/seasons';
 import { isWithdrawnSchool, resolveOfficialName, resolveTeam, teamsInDivision } from '../teams';
 import type { DivisionId, Game, OfficialFixture, TeamSlug } from '../types';
 import { HttpClient, type HttpClientOptions } from './http';
@@ -51,8 +52,8 @@ export function scvalScheduleUrl(division: DivisionId): string {
 
 export const SCVAL_STANDINGS_INDEX = 'https://www.scval.com/standings/';
 
-/** The season the grids belong to. Sep–Oct dates are 2026 (SPEC §1.3). */
-export const SCVAL_GRID_YEAR = 2026;
+/** The year of the grids' dates, which print none: field hockey's season is September and October of the year it starts in (SPEC §1.3). */
+export const SCVAL_GRID_YEAR = seasonStartYear('field-hockey');
 
 /**
  * The 2025-26 end-of-season PDFs — the only source of prior-season data, because MaxPreps' league
@@ -562,13 +563,14 @@ export interface StandingsPdfLink {
 }
 
 /**
- * Poll https://www.scval.com/standings/ for a 2026-27 field hockey standings PDF. There is none as
+ * Poll https://www.scval.com/standings/ for the season's field hockey standings PDF (2026-27's by default: the
+ * season object's years, lib/sports/seasons.ts). There is none as
  * of 2026-09-29 (zero hrefs match 26-27), so the URL is discovered, never hardcoded (SPEC §1.3).
  * Filenames carry literal spaces and apostrophes and must be percent-encoded per segment.
  */
 export function findStandingsPdfLink(
   html: string,
-  season: { start: string; alt: string } = { start: '2026-27', alt: '26-27' },
+  season: { start: string; alt: string } = { start: seasonSpan('field-hockey'), alt: SPORT_SEASONS['field-hockey'].year },
 ): StandingsPdfLink | null {
   const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
   for (const href of hrefs) {

@@ -1,8 +1,11 @@
 /**
  * The proof that SCVAL is unchanged (SPEC §5.11 items 1 and 2, plus the §5.9 phase isolation case).
  *
- * Inputs were captured from `main` before any lib change (Stage 0, tests/golden/). If a test here
- * fails, the engine changed SCVAL: fix the engine, never the golden.
+ * The expected values (tests/golden/scval-committed.json) were captured from `main` before any lib change
+ * (Stage 0), when the site was SCVAL only. The games they were computed from are in the frozen snapshot of
+ * that day (tests/helpers.ts GOLDEN_SNAPSHOT): the Stage-0 snapshot as the v1 → v2 migration upgraded it,
+ * written out when the migration was removed. If a test here fails, the engine changed SCVAL: fix the engine,
+ * never the golden.
  */
 
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -17,8 +20,8 @@ import { buildSeason } from '../lib/snapshot/season-build';
 import { buildCrossCheck } from '../lib/standings/cross-check';
 import { computeStandings, divisionGames } from '../lib/standings/engine';
 import { playoffOutcomeLabel, statusBadge, statusLegend } from '../lib/standings/ladder';
-import { countsOf, migrateV1ToV2 } from '../lib/snapshot/snapshot-migrate';
-import { parseSnapshot } from '../lib/snapshot/snapshot-load';
+import { countsOf } from '../lib/snapshot/snapshot-migrate';
+import { loadSnapshot, parseSnapshot } from '../lib/snapshot/snapshot-load';
 import { stableStringify } from '../lib/stable-json';
 import type {
   Game,
@@ -30,7 +33,7 @@ import type {
 } from '../lib/types';
 import { teamsInLeague } from '../lib/teams';
 import { game } from './game-builder';
-import { REPO } from './helpers';
+import { GOLDEN_SNAPSHOT, REPO, readGoldenSnapshot } from './helpers';
 
 type DataModule = typeof import('../lib/data');
 
@@ -62,12 +65,20 @@ interface Golden {
 }
 
 const golden = readJson('tests/golden/scval-committed.json') as Golden;
-const v1Raw = readJson('tests/golden/snapshot-2026-10-02.v1.json') as { games: Game[]; standings: Standing[] };
 
 const SCVAL = divisionsOf('scval').map((d) => d.id);
 const isScval = (s: Standing) => SCVAL.includes(s.division);
 
-const migrated: Snapshot = parseSnapshot(migrateV1ToV2(readJson('tests/golden/snapshot-2026-10-02.v1.json')));
+/** The frozen snapshot as the file holds it, and as the site and the pipeline read it (brought up to the current config). */
+const stored: Snapshot = parseSnapshot(readGoldenSnapshot());
+const snapshot: Snapshot = loadSnapshot(readGoldenSnapshot());
+
+/** MaxPreps' own table rows as the file carries them: the engine's second input. */
+function reportedRows(s: Snapshot): Map<string, ReportedRecord> {
+  const reported = new Map<string, ReportedRecord>();
+  for (const r of s.standings) if (r.reported) reported.set(r.teamId, r.reported);
+  return reported;
+}
 
 const dir = mkdtempSync(path.join(tmpdir(), 'scvalfh-golden-'));
 function writeSnapshot(name: string, s: Snapshot): string {
@@ -94,35 +105,32 @@ function goldenDates(): string[] {
   return Object.keys(golden.phases).sort();
 }
 
-describe('golden: the engine on the v1 games before any migration (§13.4 step 2)', () => {
-  it('SCVAL rows of computeStandings(classifyGames(v1Games)) equal the golden rows', () => {
-    const v1Games = v1Raw.games.map((g) => ({
-      ...g,
-      contestTypes: { home: null, away: null },
-      postseason: null,
-      countsFor: null,
-    }));
-    const reported = new Map<string, ReportedRecord>();
-    for (const r of v1Raw.standings) if (r.reported) reported.set(r.teamId, r.reported);
-    const rows = computeStandings(classifyGames(v1Games), { reported }).filter(isScval);
+describe('golden: the engine on the frozen snapshot’s games (§13.4 step 2)', () => {
+  it('SCVAL rows of computeStandings(classifyGames(games)) equal the golden rows', () => {
+    // The file's own tags are cleared, so the classifier decides every game again: nothing below is read back
+    // from the rows the file stores.
+    const untagged = stored.games.map((g) => ({ ...g, postseason: null, countsFor: null }));
+    expect(untagged).toHaveLength(158);
+    const rows = computeStandings(classifyGames(untagged), { reported: reportedRows(stored) }).filter(isScval);
     expect(stableStringify(rows)).toBe(stableStringify(golden.standings));
   });
 });
 
-describe('golden item 1: the committed snapshot, migrated and parsed', () => {
-  it('SCVAL Standing rows are byte-identical', () => {
-    expect(migrated.schemaVersion).toBe(2);
-    expect(stableStringify(migrated.standings.filter(isScval))).toBe(stableStringify(golden.standings));
+describe('golden item 1: the frozen snapshot, stored and loaded', () => {
+  it('SCVAL Standing rows are byte-identical, in the file and after every upgrade loadSnapshot applies', () => {
+    expect(stored.schemaVersion).toBe(2);
+    expect(stableStringify(stored.standings.filter(isScval))).toBe(stableStringify(golden.standings));
+    expect(stableStringify(snapshot.standings.filter(isScval))).toBe(stableStringify(golden.standings));
   });
 
   it('cross-check rows are identical', () => {
-    expect(buildCrossCheck(migrated.standings.filter(isScval))).toEqual(golden.crossCheck);
-    expect(migrated.crossCheck).toEqual(golden.crossCheck);
+    expect(buildCrossCheck(snapshot.standings.filter(isScval))).toEqual(golden.crossCheck);
+    expect(snapshot.crossCheck).toEqual(golden.crossCheck);
   });
 
   it('the counted division games are the same contests', () => {
     for (const d of SCVAL) {
-      expect(divisionGames(migrated.games, d).map((g) => g.contestId).sort(), d).toEqual(
+      expect(divisionGames(snapshot.games, d).map((g) => g.contestId).sort(), d).toEqual(
         [...golden.divisionGames[d]].sort(),
       );
     }
@@ -145,10 +153,10 @@ describe('golden item 1: the committed snapshot, migrated and parsed', () => {
     }
   });
 
-  describe('through lib/data (SCVAL_SNAPSHOT = the migrated file)', () => {
+  describe('through lib/data (SCVAL_SNAPSHOT = the frozen file)', () => {
     let data: DataModule;
     beforeAll(async () => {
-      data = await loadData(writeSnapshot('migrated.json', migrated));
+      data = await loadData(GOLDEN_SNAPSHOT);
     });
 
     it('projection rows per division equal the golden projection', () => {
@@ -201,12 +209,10 @@ describe('golden §5.9: postseason games never stretch the SCVAL regular phase',
     expect(crossover.postseason?.kind).toBe('scval-crossover');
     expect(ccs.postseason).toEqual({ kind: 'ccs', leagueId: 'scval', via: 'contest-type-4' });
     expect(ccs.countsFor).toBeNull();
-    const games = [...migrated.games, crossover, ccs];
-    const standings = computeStandings(games, {
-      reported: new Map(migrated.standings.filter((s) => s.reported).map((s) => [s.teamId, s.reported!])),
-    });
+    const games = [...snapshot.games, crossover, ccs];
+    const standings = computeStandings(games, { reported: reportedRows(snapshot) });
     const augmented = parseSnapshot({
-      ...migrated,
+      ...snapshot,
       games,
       standings,
       crossCheck: buildCrossCheck(standings),
@@ -222,7 +228,7 @@ describe('golden §5.9: postseason games never stretch the SCVAL regular phase',
   });
 
   it('the un-augmented games still give the 123 golden phases', async () => {
-    const plain = await loadData(writeSnapshot('plain.json', migrated));
+    const plain = await loadData(GOLDEN_SNAPSHOT);
     for (const d of goldenDates()) {
       expect(plain.getSeasonPhase('scval', `${d}T19:00:00.000Z`), d).toBe(golden.phases[d]);
     }
@@ -292,10 +298,8 @@ describe('golden item 2: isolation from 100+ foreign-league games', () => {
   });
 
   it('leaves every SCVAL row byte-identical', () => {
-    const reported = new Map<string, ReportedRecord>();
-    for (const r of migrated.standings) if (r.reported) reported.set(r.teamId, r.reported);
-    const games = classifyGames([...migrated.games, ...foreignGames()]);
-    const rows = computeStandings(games, { reported }).filter(isScval);
+    const games = classifyGames([...snapshot.games, ...foreignGames()]);
+    const rows = computeStandings(games, { reported: reportedRows(snapshot) }).filter(isScval);
     expect(stableStringify(rows)).toBe(stableStringify(golden.standings));
     expect(buildCrossCheck(rows)).toEqual(golden.crossCheck);
     for (const d of SCVAL) {

@@ -67,7 +67,7 @@ describe.each(SPORTS)('%s: the 2025-26 brackets read whole', (sport) => {
   it('opens /history/2025-26 on the CCS championship, then the CIF State divisions, before any league', async () => {
     vi.stubEnv('SCVAL_SPORT', sport);
     vi.resetModules();
-    const { default: HistoryPage } = await import('../app/history/2025-26/page');
+    const { default: HistoryPage } = await import('../app/history/[season]/page');
     const html = renderToStaticMarkup(createElement(HistoryPage));
     const at = (id: string) => html.indexOf(`<section id="${id}"`);
     expect(at('ccs')).toBeGreaterThan(0);

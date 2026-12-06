@@ -21,13 +21,14 @@
  */
 
 import type { LeagueConfig } from '../shape';
+import { officialSchedulePath } from '../../sports/seasons';
 
 const SCVAL_WINTER = 'https://scval.com/winterSports/Winter_index.html';
 export const SCVAL_BASKETBALL_BYLAWS = 'https://scval.com/winterSports/23-24%20SCVAL%202%20Basketball%20By-Laws.pdf';
 const BYLAWS = 'SCVAL Basketball By-Laws (approved 3.23.23)';
 const DA_SCHEDULE = 'https://scval.com/winterSports/26-27%20SCVAL%20BB%20Schedule%20DA%20Boys%20Final%20Revised%205_4_26_1.pdf';
 const EC_SCHEDULE = 'https://scval.com/winterSports/26-27%20SCVAL%20BB%20Schedule%20EC%20Boys%20Final_revSep25.pdf';
-const BUNDLE = 'data/basketball/official/scval-2026.json';
+const BUNDLE = officialSchedulePath('basketball', 'scval');
 
 export const SCVAL_BASKETBALL: LeagueConfig = {
   id: 'scval', sectionId: 'ccs',
