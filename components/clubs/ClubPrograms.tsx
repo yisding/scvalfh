@@ -28,7 +28,9 @@ export function ClubPrograms({ programs, shared }: ClubProgramsProps) {
         {programs.map((p) => (
           <li key={p.key} className="min-w-0 border-b border-hairline py-1.5">
             <span className="block text-body font-semibold text-ink">{p.name}</span>
+            {' '}
             {p.detail ? <span className="block text-cell text-ink-2">{p.detail}</span> : null}
+            {p.detail && p.source ? ' ' : null}
             {p.source ? (
               <span className="block">
                 <ExternalLink href={p.source.url} className="sx-action">

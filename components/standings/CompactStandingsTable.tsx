@@ -114,7 +114,7 @@ export function CompactStandingsTable({
                       </Link>
                       {/* The star. aria-hidden: the link's own name already starts "Your team." */}
                       <span className="sx-pin-note" aria-hidden="true" hidden>
-                        Your team
+                        {' Your team '}
                       </span>
                     </span>
                   </span>

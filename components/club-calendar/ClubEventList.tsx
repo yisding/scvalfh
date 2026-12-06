@@ -32,7 +32,7 @@ export function ClubEventList({ events, as: Heading = 'h3' }: ClubEventListProps
         <li key={e.id} id={e.id} className="min-w-0 scroll-mt-24 border-b border-hairline py-3">
           <Heading className="m-0 text-body font-semibold text-ink">{e.name}</Heading>
           <p className="m-0 flex flex-wrap gap-x-3 text-cell text-ink">
-            <span>{e.kind}</span>
+            <span>{e.kind}</span>{' '}
             {e.dateTime ? <time dateTime={e.dateTime}>{e.when}</time> : <span>{e.when}</span>}
           </p>
           {e.dateNote ? <p className="m-0 text-cell text-ink-2">{e.dateNote}</p> : null}

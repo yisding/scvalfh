@@ -69,12 +69,12 @@ export function GameSourceLine({ model, className }: GameSourceLineProps) {
             <ExternalLink href={sheetUrl} className="sx-link">
               The Section&rsquo;s bracket sheet
             </ExternalLink>
-          ) : null}
+          ) : null}{' '}
           {sbliveUrl ? (
             <ExternalLink href={sbliveUrl} className="sx-link">
               si.com&rsquo;s page
             </ExternalLink>
-          ) : null}
+          ) : null}{' '}
           {maxprepsUrl ? (
             <ExternalLink href={maxprepsUrl} className="sx-link">
               MaxPreps&rsquo; page
@@ -109,7 +109,7 @@ export function SourceDisagreement({ model, className }: SourceDisagreementProps
             <ExternalLink href={conflict.sbliveUrl} className="sx-link">
               si.com&rsquo;s page
             </ExternalLink>
-          ) : null}
+          ) : null}{' '}
           {conflict.maxprepsUrl ? (
             <ExternalLink href={conflict.maxprepsUrl} className="sx-link">
               MaxPreps&rsquo; page

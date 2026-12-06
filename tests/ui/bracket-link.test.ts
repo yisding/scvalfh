@@ -186,6 +186,6 @@ describe('follow-ups: the day page and the division jumps (2026-11-03)', () => {
   it('draws a jump to each CCS division above the bracket when there are two', () => {
     if (!ids.includes('ccs-division-1') || !ids.includes('ccs-division-2')) return;
     const nav = playoffsHtml.slice(playoffsHtml.indexOf('aria-label="CCS divisions"'));
-    expect(nav, 'app/playoffs/page.tsx division jumps').toMatch(/^aria-label="CCS divisions"[^>]*>\s*<a href="#ccs-division-1"[^>]*>Division 1<\/a><a href="#ccs-division-2"[^>]*>Division 2<\/a>/);
+    expect(nav, 'app/playoffs/page.tsx division jumps').toMatch(/^aria-label="CCS divisions"[^>]*>\s*<a href="#ccs-division-1"[^>]*>Division 1<\/a> <a href="#ccs-division-2"[^>]*>Division 2<\/a>/);
   });
 });

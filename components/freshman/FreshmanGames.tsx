@@ -131,7 +131,7 @@ export function FreshmanTeamIndex({ teams, id, leagueShort }: { teams: readonly 
               <span className="sr-only"> {FRESHMAN_LEVEL.long} games</span>
             </Link>
             <span className="sx-pin-note" hidden>
-              Your team
+              {' Your team '}
             </span>
             <span className="sx-num ml-auto shrink-0 text-ink-2">{record ?? ''}</span>
           </li>

@@ -28,7 +28,7 @@ export function DateHeader({ date, count, dayHref, sticky = false, className }: 
   const words = (
     <>
       <span aria-hidden="true">{shortDate(date)}</span>
-      <span className="sr-only">{longDate(date)}</span>
+      <span className="sr-only"> {longDate(date)}</span>
     </>
   );
   return (

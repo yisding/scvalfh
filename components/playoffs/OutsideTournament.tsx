@@ -1,4 +1,5 @@
 import ExternalLink from '../ui/ExternalLink';
+import { spaced } from '../ui/spaced';
 import SectionHeader from '../ui/SectionHeader';
 import { GameList } from '../schedule/GameList';
 
@@ -61,11 +62,14 @@ export function OutsideTournament({ view, id, bracket, children, className }: Ou
         </div>
         <p className="sx-note">{view.note}</p>
         <p className="sx-linkrow">
-          {view.sources.map((s) => (
-            <ExternalLink key={s.href} href={s.href} className="sx-action">
-              {s.label}
-            </ExternalLink>
-          ))}
+          {/* Spaced for the page's plain text (a search snippet); the flex row draws no space. */}
+          {spaced(
+            view.sources.map((s) => (
+              <ExternalLink key={s.href} href={s.href} className="sx-action">
+                {s.label}
+              </ExternalLink>
+            )),
+          )}
         </p>
       </section>
       {children}

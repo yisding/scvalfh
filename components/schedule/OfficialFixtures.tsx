@@ -111,6 +111,7 @@ function FixtureRows({
                 {name(fixture.awaySlug, fixture.awayName)} at{' '}
                 {name(fixture.homeSlug, fixture.homeName)}
               </span>
+              {' '}
               {heading ? <span className="block text-cell text-ink-2">{heading}</span> : null}
             </span>
             <span className="sr-only">

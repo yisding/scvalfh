@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import Link from 'next/link';
 
 import { listWords } from '../../lib/format';
+import { spaced } from '../ui/spaced';
 import type { ClubIndexRow } from './club-view';
 
 /**
@@ -34,14 +35,16 @@ export function ClubList({ clubs }: ClubListProps) {
               <Link href={club.href} prefetch={false} className={NAME_LINK}>
                 {club.name}
               </Link>
+              {/* The spaces between the lines and parts are for the page's plain text (a search snippet); none
+                  is drawn (components/ui/spaced.ts). */}
+              {' '}
               {club.subline ? (
                 <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
-                  {club.subline.split(' · ').map((part) => (
-                    <span key={part}>{part}</span>
-                  ))}
+                  {spaced(club.subline.split(' · ').map((part) => <span key={part}>{part}</span>))}
                 </span>
               ) : null}
-              <span className="block text-cell text-ink">{club.countLine}</span>
+              {' '}
+              <span className="block text-cell text-ink">{club.countLine}</span>{' '}
               {club.schools.length > 0 ? (
                 <span className="block text-cell text-ink-2">Schools: {listWords(club.schools)}</span>
               ) : null}

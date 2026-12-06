@@ -164,7 +164,7 @@ export function PlayoffProjection({
                             {row.team.shortName}
                           </TeamRowLink>
                           <span className="sx-pin-note" aria-hidden="true" hidden>
-                            Your team
+                            {' Your team '}
                           </span>
                         </span>
                       </span>
@@ -181,6 +181,7 @@ export function PlayoffProjection({
                         link's sentence deliberately does not repeat it. It may wrap; a name may not. */}
                     <td className="min-w-40 py-1 text-left text-cell whitespace-normal text-ink-2 sm:min-w-60">
                       {head}
+                      {' '}
                       {tail !== null ? <span className="block text-ink-3">{tail}</span> : null}
                     </td>
                   </tr>

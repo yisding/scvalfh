@@ -88,18 +88,18 @@ function Team({
       data-won={decided ? wonAttr(side) : undefined}
       data-lost={decided ? lostAttr(side) : undefined}
     >
-      <SideCrest side={side} />
+      <SideCrest side={side} />{' '}
       {side.slug ? (
         <Link href={`/teams/${side.slug}`} prefetch={false} className="sx-game-name">
           {side.shortName}
         </Link>
       ) : (
         <span className="sx-game-name">{side.shortName}</span>
-      )}
+      )}{' '}
       {seed !== null && seed !== undefined ? <span className="sx-seed sx-num">#{seed}</span> : null}
       {side.slug ? (
         <span className="sx-pin-note" hidden>
-          Your team
+          {' Your team '}
         </span>
       ) : null}
     </span>
@@ -160,14 +160,18 @@ export function GameRow({
           className="sx-game-link"
           aria-label={`${display.sentence}${chipsSentence(display, showChips)}`}
         />
-        <GameStatus game={game} display={display} showDate={showDate} />
-        <Team side={display.away} which="away" seed={seeds?.away} decided={decided} />
-        {scores ? <Score side={display.away} which="away" decided={decided} /> : null}
-        <Team side={display.home} which="home" seed={seeds?.home} decided={decided} />
-        {scores ? <Score side={display.home} which="home" decided={decided} /> : null}
+        {/* The spaces between the grid's cells are for the page's plain text (a search snippet, a copied
+            row): "St. Ignatius 2 Mitty 1", never "St. Ignatius2Mitty1". The grid draws none of them; the
+            one before the note's link is drawn, and the link's margin allows for it. */}
+        <GameStatus game={game} display={display} showDate={showDate} />{' '}
+        <Team side={display.away} which="away" seed={seeds?.away} decided={decided} />{' '}
+        {scores ? <Score side={display.away} which="away" decided={decided} /> : null}{' '}
+        <Team side={display.home} which="home" seed={seeds?.home} decided={decided} />{' '}
+        {scores ? <Score side={display.home} which="home" decided={decided} /> : null}{' '}
         {hasNote ? (
           <span className="sx-game-note" data-decider={decider ? '' : undefined}>
             {meta ?? noteParts.join(', ')}
+            {noteLink ? ' ' : null}
             {noteLink ? (
               <Link href={noteLink.href} prefetch={false} className="sx-link">
                 {noteLink.label}

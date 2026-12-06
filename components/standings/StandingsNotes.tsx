@@ -358,6 +358,7 @@ export function StandingsNotes({
                     ) : (
                       row.matchup
                     )}
+                    {' '}
                     {row.sbliveNote ? <span className="block">{row.sbliveNote}</span> : null}
                   </li>
                 ))}

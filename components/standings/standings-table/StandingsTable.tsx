@@ -120,7 +120,7 @@ export function StandingsTable(props: StandingsTableProps) {
           </TeamRowLink>
           {/* The star. aria-hidden: the row link's own sentence already starts "Your team." */}
           <span className="sx-pin-note" aria-hidden="true" hidden>
-            Your team
+            {' Your team '}
           </span>
           {/* Only where the note it points at is printed: a rail table has no notes, so no mark. */}
           {face === 'full' && isFlagged(row, flagged) ? <FlagMark name={row.team.name} /> : null}

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Fragment } from 'react';
 
 import { getLeagueSummaries } from '../../lib/data';
 import { scoresDayHref } from '../../lib/home';
@@ -129,23 +130,26 @@ export function DateBar({ date, dates, today, gamesOn }: DateBarProps) {
                     /* The weekday instead once the reader's clock is past the snapshot's day (data-day-behind,
                        components/layout/day-behind.ts): a build no refresh has replaced must not call yesterday "Today". */
                     <>
-                      <span data-day-current-only="">Today</span>
+                      <span data-day-current-only="">Today</span>{' '}
                       <span data-day-behind-only="">{weekday}</span>
                     </>
                   ) : ahead !== null ? (
                     /* "Today" instead once the reader's Pacific date is this cell's (html[data-day-ahead="<ahead>"]). */
                     <>
-                      <span data-day-wd="">{weekday}</span>
+                      <span data-day-wd="">{weekday}</span>{' '}
                       <span data-day-td="">Today</span>
                     </>
                   ) : (
                     weekday
                   )}
+                  {/* The spaces keep the page's plain text (a search snippet) to "Thu Oct 29 7 games", not
+                      "ThuOct 297 games"; the cell is a flex column, which draws none of them. */}{' '}
                   <b>{monthDay(cell.date)}</b>
                   {counts.map(({ scope, count }) => (
-                    <small key={scope} data-scope={scope}>
-                      {count}
-                    </small>
+                    <Fragment key={scope}>
+                      {' '}
+                      <small data-scope={scope}>{count}</small>
+                    </Fragment>
                   ))}
                 </Link>
               </li>

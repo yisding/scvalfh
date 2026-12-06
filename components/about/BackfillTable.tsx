@@ -49,7 +49,7 @@ export function BackfillTable({ rows }: BackfillTableProps) {
               </Link>
             ) : (
               <span className="font-semibold">{row.label}</span>
-            )}
+            )}{' '}
             <time dateTime={row.dateKey} className="sx-num text-ink-2">
               {shortDate(row.dateKey)}
             </time>

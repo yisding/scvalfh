@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Fragment } from 'react';
 
 import ExternalLink from '../ui/ExternalLink';
 import { JerseyNumber } from '../ui/JerseyNumber';
@@ -42,10 +43,15 @@ function Facts({ facts }: { facts: RosterFact[] }) {
   return (
     <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
       {facts.map((fact, i) => (
-        <span key={i} className="whitespace-nowrap">
-          {fact.text}
-          {fact.elsewhere ? <ElsewhereMark /> : null}
-        </span>
+        <Fragment key={i}>
+          {/* For the page's plain text (a search snippet): "Junior Midfield", never "JuniorMidfield". The
+              line is a flex box, which draws no space between its items. */}
+          {' '}
+          <span className="whitespace-nowrap">
+            {fact.text}
+            {fact.elsewhere ? <ElsewhereMark /> : null}
+          </span>
+        </Fragment>
       ))}
     </span>
   );
@@ -61,16 +67,57 @@ export function Profiles({ row }: { row: Pick<RecruitingLineRow, 'name' | 'profi
   return (
     <span className="flex flex-wrap gap-x-4 text-cell text-ink-2">
       {row.profiles.map((profile) => (
-        <ExternalLink key={profile.url} href={profile.url} className="sx-action whitespace-nowrap">
-          {/* Wrapped: `.sx-action` is inline-flex, which would trim the space after the sr-only
-              name if it and the label were separate flex items ("Storey Lewis'sNCSA profile"). */}
-          <span>
-            <span className="sr-only">{row.name}&rsquo;s </span>
-            {profile.label}
-          </span>
-        </ExternalLink>
+        <Fragment key={profile.url}>
+          {/* A space between the links, for the page's plain text; the flex line draws none. */}
+          {' '}
+          <ExternalLink href={profile.url} className="sx-action whitespace-nowrap">
+            {/* Wrapped: `.sx-action` is inline-flex, which would trim the space after the sr-only
+                name if it and the label were separate flex items ("Storey Lewis'sNCSA profile"). */}
+            <span>
+              <span className="sr-only">{row.name}&rsquo;s </span>
+              {profile.label}
+            </span>
+          </ExternalLink>
+        </Fragment>
       ))}
     </span>
+  );
+}
+
+/**
+ * A roster item's lines under the name: the facts (a caller's own), then the commitment, club and profile lines,
+ * each a block. A space goes before each, for the page's plain text (a search snippet, a copied list): the lines
+ * are blocks, so the space is never drawn, but without it a crawler that reads the text without the layout runs
+ * one line into the next ("SophomoreDefenseDahlia Stanford's Hudl profile").
+ */
+export function RecruitingLines({ row, facts }: { row: RecruitingLineRow; facts: React.ReactNode }) {
+  return (
+    <>
+      {facts ? (
+        <>
+          {' '}
+          {facts}
+        </>
+      ) : null}
+      {row.commitment ? (
+        <>
+          {' '}
+          <Commitment row={row} />
+        </>
+      ) : null}
+      {row.clubs.length > 0 ? (
+        <>
+          {' '}
+          <Clubs row={row} />
+        </>
+      ) : null}
+      {row.profiles.length > 0 ? (
+        <>
+          {' '}
+          <Profiles row={row} />
+        </>
+      ) : null}
+    </>
   );
 }
 
@@ -157,6 +204,7 @@ function Coaches({ view }: { view: RosterView }) {
         {view.coaches.map((coach) => (
           <li key={coach.key} className="min-w-0">
             <span className="block text-body text-ink">{coach.name}</span>
+            {' '}
             {coach.role ? <span className="block text-cell text-ink-2">{coach.role}</span> : null}
           </li>
         ))}
@@ -303,6 +351,9 @@ export function TeamRoster({ view }: TeamRosterProps) {
                 <JerseyNumber number={row.jersey?.text ?? null} after={row.jersey?.elsewhere ? <ElsewhereMark /> : null} />
               </span>
             ) : null}
+            {/* The spaces between the item's parts and lines are for the page's plain text (a search
+                snippet): "Dahlia Stanford Sophomore Defense", never "Dahlia StanfordSophomoreDefense".
+                The item is a flex row and the lines are blocks, so none of them is drawn. */}{' '}
             <span className="min-w-0 flex-1">
               <span className="block text-body font-medium text-ink">
                 {row.name}
@@ -312,15 +363,12 @@ export function TeamRoster({ view }: TeamRosterProps) {
                     {' '}
                     <span className="text-cell font-semibold text-ink-2">
                       <span aria-hidden="true">C</span>
-                      <span className="sr-only">captain</span>
+                      <span className="sr-only"> captain</span>
                     </span>
                   </>
                 ) : null}
               </span>
-              {row.facts.length > 0 ? <Facts facts={row.facts} /> : null}
-              {row.commitment ? <Commitment row={row} /> : null}
-              {row.clubs.length > 0 ? <Clubs row={row} /> : null}
-              {row.profiles.length > 0 ? <Profiles row={row} /> : null}
+              <RecruitingLines row={row} facts={row.facts.length > 0 ? <Facts facts={row.facts} /> : null} />
             </span>
           </li>
         ))}

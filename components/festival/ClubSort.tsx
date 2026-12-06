@@ -36,13 +36,14 @@ export function ClubSort() {
 
   return (
     <div className="sx-js-only mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+      {/* The spaces between the options are for the page's plain text; the grid draws none. */}
       <div className="sx-seg" role="group" aria-label="Order of the clubs">
         <button type="button" className="sx-opt min-h-11" aria-pressed={order === 'az'} onClick={() => setOrder('az')}>
           A–Z
-        </button>
+        </button>{' '}
         <button type="button" className="sx-opt min-h-11" aria-pressed={order === 'win'} onClick={() => setOrder('win')}>
           Win rate
-        </button>
+        </button>{' '}
         <button type="button" className="sx-opt min-h-11" aria-pressed={order === 'teams'} onClick={() => setOrder('teams')}>
           Teams
         </button>

@@ -38,10 +38,11 @@ export function FollowClubButton({ slugs, name, event, className }: FollowClubBu
   const teams = slugs.length === 1 ? 'its team' : `all ${plural(slugs.length, 'team')}`;
   return (
     <span className={['sx-js-only inline-flex flex-wrap items-center gap-x-3', className].filter(Boolean).join(' ')}>
+      {' '}
       {all ? (
         <span className="sx-pinstate">
           <span className="sx-pin-note" aria-hidden="true" />
-          Following {teams}
+          Following {teams}{' '}
           <button type="button" onClick={() => save(false)} className="sx-link min-h-11">
             Unfollow all
             <span className="sr-only"> &mdash; {name}</span>
@@ -57,7 +58,7 @@ export function FollowClubButton({ slugs, name, event, className }: FollowClubBu
           Follow {teams}
           <span className="sr-only"> &mdash; {name}, saved in this browser only</span>
         </button>
-      )}
+      )}{' '}
       {failed ? (
         <span role="status" className="text-meta text-ink-2">
           This browser did not save that. Try again, or check that it allows this site to store data.
@@ -66,6 +67,8 @@ export function FollowClubButton({ slugs, name, event, className }: FollowClubBu
       {tooMany ? (
         <span className="text-meta text-ink-2">That would pass {FEST_FOLLOW_MAX} teams, the most this browser keeps.</span>
       ) : null}
+      {/* Spaces at both ends, for the page's plain text (a search snippet): the button's sr-only words would
+          otherwise run into whatever the host prints next. The box is inline-flex, which draws neither. */}{' '}
     </span>
   );
 }

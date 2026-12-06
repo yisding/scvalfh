@@ -63,7 +63,7 @@ function PlayerList({ title, players }: { title: string; players: HistoryPlayer[
           const line = awardLine(p);
           return (
             <div key={i} className="min-w-0 border-t border-divider px-2 py-2">
-              <span className="block text-body font-medium text-ink">{line.player}</span>
+              <span className="block text-body font-medium text-ink">{line.player}</span>{' '}
               <AwardMeta line={line} />
             </div>
           );
@@ -91,7 +91,8 @@ export function AwardsBlock({ awards, levelLabel }: AwardsBlockProps) {
               <dd className="m-0">
                 {o.winner ? (
                   <>
-                    <span className="block text-body font-semibold text-ink">{o.winner.player}</span>
+                    {/* The space is for the page's plain text (a search snippet); the lines are blocks. */}
+                    <span className="block text-body font-semibold text-ink">{o.winner.player}</span>{' '}
                     <AwardMeta line={o.winner} />
                   </>
                 ) : (

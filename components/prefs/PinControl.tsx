@@ -69,7 +69,7 @@ export function PinControl({
       {isPinned ? (
         <span className="sx-pinstate" data-pinned="true">
           <span className="sx-pin-note" aria-hidden="true" />
-          Your team
+          Your team{' '}
           <button type="button" onClick={() => toggle(slug, leagueId)} className="sx-link">
             Remove
             <span className="sr-only"> as your team &mdash; {team}</span>
@@ -87,7 +87,7 @@ export function PinControl({
           Make this my team
           <span className="sr-only"> &mdash; {team}, saved in this browser only</span>
         </button>
-      )}
+      )}{' '}
       {stalePin ? (
         <span className="text-meta text-ink-2">Your team is no longer in the data, so it was removed.</span>
       ) : (
@@ -95,6 +95,8 @@ export function PinControl({
           This replaces your team.
         </span>
       )}
+      {/* For the page's plain text (a search snippet): the next thing the host prints starts a new word. The box
+          is inline-flex, which draws no space. */}{' '}
     </span>
   );
 }

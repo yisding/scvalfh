@@ -56,7 +56,7 @@ function Cell({ cell }: { cell: LeaderCell }) {
   return (
     <>
       <span aria-hidden="true">{cell.text}</span>
-      <span className="sr-only">{cell.sr}</span>
+      <span className="sr-only"> {cell.sr}</span>
     </>
   );
 }
@@ -86,12 +86,16 @@ function Row({ board, row }: { board: LeaderBoard; row: LeaderRow }) {
               </span>
               {player ? row.name : team.shortName}
             </Link>
+            {/* The spaces before the small lines are for the page's plain text (a search snippet); each line
+                is a block, so a line break swallows the space. */}
+            {' '}
             {player ? (
               <>
                 <small>{team.shortName}</small>
                 {/* The grade and position the team page's roster prints ("Junior · Midfield"), only
                     the ones it has, on a line of their own: a board is about 350px wide at every
                     width, so after the school they would end in an ellipsis on most rows. */}
+                {row.facts.length > 0 ? ' ' : null}
                 {row.facts.length > 0 ? (
                   <small>
                     {row.facts.map((fact, i) => (
@@ -147,7 +151,7 @@ function BoardTable({ board, rows, caption, continued = false }: { board: Leader
           {board.columns.map((c, i) => (
             <th key={c.key} scope="col" className={i === board.rankedBy ? 'sx-col-key' : undefined}>
               <span aria-hidden="true">{c.label}</span>
-              <span className="sr-only">{c.title}</span>
+              <span className="sr-only"> {c.title}</span>
             </th>
           ))}
         </tr>
@@ -181,7 +185,7 @@ export function LeaderBoardTable({ board }: LeaderBoardTableProps) {
       {rest.length > 0 ? (
         <details className="sx-disclosure">
           <summary>
-            <span data-when="closed">Show all</span>
+            <span data-when="closed">Show all</span>{' '}
             <span data-when="open">Show fewer</span>
           </summary>
           <BoardTable board={board} rows={rest} caption={`${board.caption}, continued`} continued />

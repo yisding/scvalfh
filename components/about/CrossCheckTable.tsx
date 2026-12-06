@@ -67,9 +67,9 @@ export function CrossCheckTable({ groups, teamCount, emptyText = null }: CrossCh
               prefetch={false}
               className="sx-teamlink inline-flex min-h-7 min-w-0 items-center gap-2 text-body font-semibold text-ink pointer-coarse:min-h-11"
             >
-              <TeamMonogram team={team} size={24} />
+              <TeamMonogram team={team} size={24} />{' '}
               <span>{team.name}</span>
-            </Link>
+            </Link>{' '}
             {/* Every row of a team's group carries the same `url`, its division's MaxPreps standings
                 page, so it is linked once, on the team's own line. */}
             {rows[0] ? (

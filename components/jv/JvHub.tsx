@@ -78,7 +78,7 @@ export function JvTeamIndex({ teams, id, leagueShort }: { teams: readonly JvTeam
               <span className="sr-only">{LISTS_PLAYERS ? ` ${SECOND_LEVEL.short} games and roster` : ` ${SECOND_LEVEL.short} games`}</span>
             </Link>
             <span className="sx-pin-note" hidden>
-              Your team
+              {' Your team '}
             </span>
             <span className="sx-num ml-auto shrink-0 text-ink-2">{slotName ? `${slotName} ${SECOND_LEVEL.short}` : (record ?? '')}</span>
           </li>

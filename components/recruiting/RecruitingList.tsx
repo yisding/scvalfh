@@ -1,4 +1,6 @@
-import { Clubs, Commitment, Profiles } from '../teams/TeamRoster';
+import { Fragment } from 'react';
+
+import { RecruitingLines } from '../teams/TeamRoster';
 import type { RecruitingRow } from './recruiting-view';
 
 /**
@@ -20,18 +22,23 @@ export function RecruitingList({ rows }: RecruitingListProps) {
       {rows.map((row) => (
         <li key={row.key} className="min-w-0 border-b border-hairline py-1.5">
           <span className="block text-body font-semibold text-ink">{row.name}</span>
-          {row.facts.length > 0 ? (
-            <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
-              {row.facts.map((fact, i) => (
-                <span key={i} className="whitespace-nowrap">
-                  {fact}
+          {/* RecruitingLines puts a space before each line, and the facts get one between them, for the page's
+              plain text (a search snippet): the lines are blocks and the facts flex items, so none is drawn. */}
+          <RecruitingLines
+            row={row}
+            facts={
+              row.facts.length > 0 ? (
+                <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
+                  {row.facts.map((fact, i) => (
+                    <Fragment key={i}>
+                      {' '}
+                      <span className="whitespace-nowrap">{fact}</span>
+                    </Fragment>
+                  ))}
                 </span>
-              ))}
-            </span>
-          ) : null}
-          {row.commitment ? <Commitment row={row} /> : null}
-          {row.clubs.length > 0 ? <Clubs row={row} /> : null}
-          {row.profiles.length > 0 ? <Profiles row={row} /> : null}
+              ) : null
+            }
+          />
         </li>
       ))}
     </ul>

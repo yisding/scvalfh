@@ -160,7 +160,7 @@ describe('RegionSwitcher', () => {
       expect(b).toContain('class="sx-opt"');
     }
     // The buttons are DIRECT children of the switch (the scope stylesheet's `.sx-seg>` rules).
-    expect(html).toMatch(/class="sx-js-only sx-seg"><button\b[^>]*>NorCal<\/button><button\b[^>]*>SoCal<\/button>/);
+    expect(html).toMatch(/class="sx-js-only sx-seg"> <button\b[^>]*>NorCal<\/button> <button\b[^>]*>SoCal<\/button>/);
   });
 
   it('is a 44px target on touch: a 32px segment whose hit area reaches 6px above and below', () => {

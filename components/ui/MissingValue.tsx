@@ -22,7 +22,7 @@ export function MissingValue({ words, glyph }: MissingValueProps) {
   return (
     <>
       <span aria-hidden="true">{glyph ?? EM_DASH}</span>
-      <span className="sr-only">{words}</span>
+      <span className="sr-only"> {words}</span>
     </>
   );
 }

@@ -98,7 +98,10 @@ export function HistoryStandingsTable({ rows, caption, emptyLabel, hasOverall, c
                       ) : (
                         name
                       )}
-                      {first ? <span className="ml-2 text-cell font-normal text-ink-2">Champion</span> : null}
+                      {/* A space and ml-1 rather than ml-2 alone: the same gap, and the page's plain text (a search
+                          snippet) reads "St. Ignatius Champion", not "St. IgnatiusChampion". */}
+                      {first ? ' ' : null}
+                      {first ? <span className="ml-1 text-cell font-normal text-ink-2">Champion</span> : null}
                     </span>
                   </span>
                 </th>

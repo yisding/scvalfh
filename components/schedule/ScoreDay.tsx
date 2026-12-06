@@ -215,7 +215,7 @@ export function ScoreDay({ date, home = false, before }: ScoreDayProps) {
                 <p className="sx-empty">
                   {isToday ? (
                     <>
-                      <span data-day-current-only="">No games today.</span>
+                      <span data-day-current-only="">No games today.</span>{' '}
                       <span data-day-behind-only="">No games on {dayWords(date)}.</span>
                     </>
                   ) : (

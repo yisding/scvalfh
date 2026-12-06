@@ -179,7 +179,7 @@ describe('AwardsBlock', () => {
     const html = renderToStaticMarkup(createElement(AwardsBlock, { awards: deAnza.awards, levelLabel: 'Varsity' }));
     // Sophie Ghosh, Saint Ignatius, Midfield, 12 in the document.
     expect(html).toMatch(
-      /Sophie Ghosh<\/span><span[^>]*><a [^>]*>St\. Ignatius<\/a><span>\u00a0· <span class="whitespace-nowrap">Senior<\/span><\/span><span>\u00a0· <span class="whitespace-nowrap">Midfield<\/span><\/span><\/span>/,
+      /Sophie Ghosh<\/span> <span[^>]*><a [^>]*>St\. Ignatius<\/a><span>\u00a0· <span class="whitespace-nowrap">Senior<\/span><\/span><span>\u00a0· <span class="whitespace-nowrap">Midfield<\/span><\/span><\/span>/,
     );
     expect(html).not.toMatch(/\d(st|nd|rd|th)\sgrade/);
   });
@@ -202,7 +202,7 @@ describe('/history/2025-26 by region (app/history/[season]/page.tsx, DESIGN-soca
     }
     // A division's champion is row 1 of its varsity table, bold, with the plain label after the name: no card.
     const scval = sectionById(html, 'scval')!;
-    expect(scval, 'champion label').toMatch(/<a class="sx-rowlink" href="\/teams\/st-ignatius">St\. Ignatius<\/a><span class="[^"]*">Champion<\/span>/);
+    expect(scval, 'champion label').toMatch(/<a class="sx-rowlink" href="\/teams\/st-ignatius">St\. Ignatius<\/a> <span class="[^"]*">Champion<\/span>/);
     // An unavailable league says so in one plain line under its heading.
     expect(sectionById(html, 'pcal'), 'unavailable').toContain('<p class="sx-empty">No standings available</p>');
     expect(html, 'region control').toContain('data-region-option="socal"');

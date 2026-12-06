@@ -20,13 +20,14 @@ export function DroppedSection({ dropped }: { dropped: readonly DroppedContest[]
           {dropped.map((d) => (
             <li key={d.contestId} className="py-2 text-cell text-ink-2">
               <span className="flex flex-wrap items-baseline gap-x-3 text-body text-ink">
-                <span>{d.teams.join(' vs ') || 'Unknown teams'}</span>
+                <span>{d.teams.join(' vs ') || 'Unknown teams'}</span>{' '}
                 {d.dateKey ? (
                   <time dateTime={d.dateKey} className="sx-num text-ink-2">
                     {shortDate(d.dateKey)}
                   </time>
                 ) : null}
               </span>
+              {' '}
               <span className="block">
                 {DROP_REASON_WORDS[d.reason]}: {d.note}
               </span>

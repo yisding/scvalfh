@@ -79,7 +79,7 @@ function BoardSide({
           <TeamMonogram team={team} size={56} />
         ) : (
           <GhostMonogram name={side.name} size={56} title={outside} />
-        )}
+        )}{' '}
         <span className="min-w-0">
           {team ? (
             <Link href={`/teams/${team.slug}`} prefetch={false} className="sx-teamlink">
@@ -96,9 +96,12 @@ function BoardSide({
               </span>
             </>
           ) : null}
+          {/* A space before the block line, for the page's plain text ("El Capitan 2-4-0 Metro South Bay");
+              the line break swallows it, so none is drawn. Likewise between the board's grid cells. */}
+          {sub ? ' ' : null}
           {sub ? <small aria-hidden={team ? 'true' : undefined}>{sub}</small> : null}
         </span>
-      </span>
+      </span>{' '}
       {showScore ? (
         <span className="sx-num sx-sb-score" data-side={which} data-won={won} data-lost={lost} aria-hidden="true">
           {side.glyph}
@@ -124,7 +127,7 @@ export function ScoreBoard({ game, home, away, className }: ScoreBoardProps) {
     <div className={['sx-scoreboard', className].filter(Boolean).join(' ')}>
       <span className="sx-sb-status" aria-hidden="true">
         <BoardStatus game={game} display={display} />
-      </span>
+      </span>{' '}
       {/* The h1 takes the board's two columns (subgrid), so each score still sits at its row's end. */}
       <h1 className="col-span-full m-0 grid grid-cols-subgrid items-center gap-y-2 font-sans">
         <span className="sr-only">
@@ -132,7 +135,7 @@ export function ScoreBoard({ game, home, away, className }: ScoreBoardProps) {
           {display.sourceMark !== null ? ` ${sourceMarkWords(display.sourceMark)}.` : ''}{' '}
         </span>
         {/* Away before home, the same order as every list on the site. */}
-        <BoardSide side={display.away} teamId={game.away.teamId} which="away" meta={away} decided={decided} showScore={showScore} />
+        <BoardSide side={display.away} teamId={game.away.teamId} which="away" meta={away} decided={decided} showScore={showScore} />{' '}
         <BoardSide side={display.home} teamId={game.home.teamId} which="home" meta={home} decided={decided} showScore={showScore} />
       </h1>
     </div>

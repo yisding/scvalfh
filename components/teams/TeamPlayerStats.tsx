@@ -68,6 +68,8 @@ function Facts({ facts }: { facts: string[] | undefined }) {
   if (!facts || facts.length === 0) return null;
   return (
     <span className="block text-cell font-normal text-ink-2">
+      {/* Keeps the line off the name in the page's plain text (a search snippet); a line's start draws no space. */}
+      {' '}
       {facts.map((fact, i) => {
         const parts = fact.split(' / ');
         return (
@@ -125,7 +127,7 @@ export function StatsTable({ table, caption }: { table: StatTable; caption: stri
                 className="text-right @md:min-w-14"
               >
                 <span aria-hidden="true">{c.label}</span>
-                <span className="sr-only">{c.title}</span>
+                <span className="sr-only"> {c.title}</span>
               </th>
             ))}
           </tr>
@@ -295,6 +297,7 @@ export function TeamPlayerStats({ view }: TeamPlayerStatsProps) {
                               <Facts facts={g.facts} />
                             </span>
                           </span>
+                          {' '}
                           {g.flag ? <span className="block text-cell text-ink-2">{g.flag}</span> : null}
                         </th>
                         {goalieColumns.map((label) => (

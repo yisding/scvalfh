@@ -27,13 +27,16 @@ export function FestivalGameList({ games, id }: { games: readonly GameRowModel[]
           <li key={g.key} className="sx-game" data-fest-game={g.teamSlugs.join(' ')}>
             <div className="sx-game-grid">
               <div className="sx-game-status">
-                <span>{g.field}</span>
+                <span>{g.field}</span>{' '}
                 {g.statusWords ? <small {...(g.status === 'live' ? FEST_LIVE_ONLY : {})}>{g.statusWords}</small> : null}
               </div>
-              <Side side={g.sides[0]} at="away" live={g.status === 'live'} />
-              <Side side={g.sides[1]} at="home" live={g.status === 'live'} />
+              {/* The spaces between the grid's cells are for the page's plain text (a search snippet); the
+                  grid draws none of them. The one before "Finals" is drawn: the link's margin allows for it. */}{' '}
+              <Side side={g.sides[0]} at="away" live={g.status === 'live'} />{' '}
+              <Side side={g.sides[1]} at="home" live={g.status === 'live'} />{' '}
               <div className="sx-game-note">
                 {g.note}
+                {g.bracketHref ? ' ' : null}
                 {g.bracketHref ? (
                   <Link href={g.bracketHref} prefetch={false} className="sx-link">
                     Finals
@@ -68,7 +71,7 @@ function Side({ side, at, live }: { side: SideModel; at: 'away' | 'home'; live: 
               {side.team!.name}
             </Link>
             <span className="sx-pin-note" hidden>
-              Following
+              {' Following '}
             </span>
           </>
         ) : (
@@ -84,7 +87,7 @@ function Side({ side, at, live }: { side: SideModel; at: 'away' | 'home'; live: 
             ) : null}
           </span>
         )}
-      </div>
+      </div>{' '}
       {side.score !== undefined ? (
         <span className="sx-num sx-game-score" data-side={at} data-won={won} data-lost={lost} {...(live ? FEST_LIVE_ONLY : {})}>
           {side.score}

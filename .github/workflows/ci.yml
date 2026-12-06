@@ -192,6 +192,11 @@ jobs:
       - name: Assert copy honesty in the built pages
         run: pnpm assert:copy
 
+      # No built page runs two words together in its plain text, the text a search snippet and a
+      # copied selection get (scripts/text-runs.ts).
+      - name: Assert no run-together words in the built pages
+        run: pnpm assert:text-runs
+
       # Not repo dependencies: axe and a browser are needed by CI, not by the site, and the
       # BUILD-BRIEF's no-new-dependency rule is about what ships. The action installs them in a
       # directory of their own and points NODE_PATH at it (see .github/actions/install-axe).
@@ -462,6 +467,11 @@ jobs:
 
       - name: Assert copy honesty in the built pages
         run: pnpm assert:copy
+
+      # No built page runs two words together in its plain text, the text a search snippet and a
+      # copied selection get (scripts/text-runs.ts).
+      - name: Assert no run-together words in the built pages
+        run: pnpm assert:text-runs
 
       # This sport's Cloudflare Worker (Workers Builds deploys one per sport): built as the
       # cloudflare job builds field hockey's, and checked for every route packaged and for its own

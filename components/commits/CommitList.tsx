@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { SCHOOL_LINK, SchoolFace, SourcesLine } from '../clubs/ClubPlayers';
+import { spaced } from '../ui/spaced';
 import type { CommitRow } from './commit-view';
 
 /**
@@ -28,24 +29,39 @@ function Row({ row }: { row: CommitRow }) {
   return (
     <li id={row.anchor} className="sx-target min-w-0 border-b border-hairline py-1.5">
       <span className="block text-body font-semibold text-ink">{row.name}</span>
+      {' '}
       <span className="flex flex-wrap items-center gap-x-3 text-cell text-ink-2">
         {/* `prefetch={false}`: one link per row, to a static team page (tests/ui/prefetch-policy). */}
-        <Link href={row.school.href} prefetch={false} className={SCHOOL_LINK}>
-          <SchoolFace school={row.school} />
-        </Link>
-        {row.facts.map((fact, i) => (
-          <span key={i}>{fact}</span>
-        ))}
+        {spaced([
+          <Link key="school" href={row.school.href} prefetch={false} className={SCHOOL_LINK}>
+            <SchoolFace school={row.school} />
+          </Link>,
+          ...row.facts.map((fact, i) => <span key={i}>{fact}</span>),
+        ])}
       </span>
+      {' '}
       <span className="flex flex-wrap items-baseline gap-x-3 text-cell text-ink-2">
-        <span className="font-semibold text-ink">{row.college.name}</span>
-        {/* 'Vassar' beside 'Vassar College' says one thing twice; 'Cal' beside its full name does not. */}
-        {row.college.fullName && !row.college.fullName.startsWith(row.college.name) ? <span>{row.college.fullName}</span> : null}
-        <span className="whitespace-nowrap">{row.college.sport}</span>
-        <span className="whitespace-nowrap">{row.college.division}</span>
+        {spaced([
+          <span key="name" className="font-semibold text-ink">
+            {row.college.name}
+          </span>,
+          // 'Vassar' beside 'Vassar College' says one thing twice; 'Cal' beside its full name does not.
+          row.college.fullName && !row.college.fullName.startsWith(row.college.name) ? <span key="full">{row.college.fullName}</span> : null,
+          <span key="sport" className="whitespace-nowrap">
+            {row.college.sport}
+          </span>,
+          <span key="division" className="whitespace-nowrap">
+            {row.college.division}
+          </span>,
+        ])}
       </span>
       {/* Every row on this page is a commitment: the status is printed only when it adds a date or differs. */}
-      {row.status === 'Committed' ? null : <span className="block text-cell text-ink-2">{row.status}</span>}
+      {row.status === 'Committed' ? null : (
+        <>
+          {' '}
+          <span className="block text-cell text-ink-2">{row.status}</span>
+        </>
+      )}{' '}
       <SourcesLine name={row.name} sources={row.sources} />
     </li>
   );

@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { getTeamBySlug } from '../../lib/data';
 import TeamMonogram from '../ui/TeamMonogram';
+import { spaced } from '../ui/spaced';
 
 import BracketRounds from './BracketRounds';
 
@@ -104,7 +105,9 @@ function TieLine({ line, linkTeam }: { line: TieLineModel; linkTeam: boolean }) 
       data-won={line.result === 'won' ? '' : undefined}
       data-lost={line.result === 'lost' ? '' : undefined}
     >
-      {team ? <TeamMonogram team={team} size={24} /> : null}
+      {/* The spaces between the line's parts are for the page's plain text (a search snippet): "Mitty #6 1", not
+          "Mitty#61". The line is a flex row, which draws none of them. */}
+      {team ? <TeamMonogram team={team} size={24} /> : null}{' '}
       {team && linkTeam ? (
         // Pointer-only: the lines are hidden from a screen reader (the cell's sentence speaks), so the
         // link stays out of the tab order. `prefetch={false}`: a bracket is a dozen of these.
@@ -113,8 +116,8 @@ function TieLine({ line, linkTeam }: { line: TieLineModel; linkTeam: boolean }) 
         </Link>
       ) : (
         <span className={nameClass}>{line.name}</span>
-      )}
-      {line.seed !== null && line.seed !== undefined ? <span className="sx-seed sx-num">#{line.seed}</span> : null}
+      )}{' '}
+      {line.seed !== null && line.seed !== undefined ? <span className="sx-seed sx-num">#{line.seed}</span> : null}{' '}
       {line.score !== undefined ? <span className="sx-num sx-tie-score">{line.score}</span> : null}
     </div>
   );
@@ -143,7 +146,7 @@ function Tie({ tie, dense }: { tie: TieModel; dense: boolean }) {
       )}
       {/* Direct children of the cell (the upcoming grid places them), each hidden from a screen reader. */}
       <TieLine line={tie.lines[0]} linkTeam={!tie.href && !tie.link} />
-      <TieLine line={tie.lines[1]} linkTeam={!tie.href && !tie.link} />
+      <TieLine line={tie.lines[1]} linkTeam={!tie.href && !tie.link} />{' '}
       {upcoming && !timeBelow ? (
         <span className="sx-num sx-tie-time" aria-hidden="true">
           {tie.time ?? 'TBD'}
@@ -153,9 +156,23 @@ function Tie({ tie, dense }: { tie: TieModel; dense: boolean }) {
         // The note row is real text (a site, how the game was decided) and holds the extra links, which sit
         // above the cell's own link.
         <div className={upcoming ? 'sx-tie-note col-span-full flex-wrap py-1' : 'sx-tie-note flex-wrap py-1'}>
-          {timeBelow ? <span className="sx-num text-cell font-semibold text-ink">{tie.time ?? 'TBD'}</span> : null}
-          {tie.note ? <span className="min-w-0">{tie.note}</span> : null}
-          {tie.links ? <span className="relative flex flex-wrap gap-x-4">{tie.links}</span> : null}
+          {spaced([
+            timeBelow ? (
+              <span key="time" className="sx-num text-cell font-semibold text-ink">
+                {tie.time ?? 'TBD'}
+              </span>
+            ) : null,
+            tie.note ? (
+              <span key="note" className="min-w-0">
+                {tie.note}
+              </span>
+            ) : null,
+            tie.links ? (
+              <span key="links" className="relative flex flex-wrap gap-x-4">
+                {spaced(tie.links)}
+              </span>
+            ) : null,
+          ])}
         </div>
       ) : null}
     </div>

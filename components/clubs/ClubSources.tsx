@@ -27,7 +27,7 @@ function HostList({ links }: { links: ClubHostLink[] }) {
         <li key={link.url} className="flex min-w-0 flex-wrap items-baseline gap-x-3">
           <ExternalLink href={link.url} className="sx-action whitespace-normal">
             {link.label}
-          </ExternalLink>
+          </ExternalLink>{' '}
           <span className="text-cell text-ink-2">{link.host}</span>
         </li>
       ))}

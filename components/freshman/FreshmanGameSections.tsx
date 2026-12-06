@@ -5,6 +5,7 @@ import { addressLine, gameAddress } from '../../lib/schools/venue';
 import { GameLogRowBody, gameLogRowClass } from '../game-row/GameLogRow';
 import { DATA_CORRECTIONS_URL } from '../layout/site';
 import ExternalLink from '../ui/ExternalLink';
+import { spaced } from '../ui/spaced';
 import SectionHeader from '../ui/SectionHeader';
 
 import type { FreshmanGameModel } from './freshman-view';
@@ -73,6 +74,7 @@ export function FreshmanGameDetails({ model, className }: { model: FreshmanGameM
           <dt className="sr-only">Counts as</dt>
           <dd className="m-0">
             <span className="block">{FRESHMAN_LEVEL.longTitle} game</span>
+            {' '}
             <span className="block text-cell text-ink-2">In no varsity or JV record or table.</span>
           </dd>
         </div>
@@ -85,11 +87,14 @@ export function FreshmanGameDetails({ model, className }: { model: FreshmanGameM
       </dl>
       {buttons.length > 0 ? (
         <p className="mt-4 mb-0 flex flex-wrap gap-2">
-          {buttons.map((link) => (
-            <ExternalLink key={link.href} href={link.href} className="sx-btn" arrow={false}>
-              {link.label}
-            </ExternalLink>
-          ))}
+          {/* Spaced for the page's plain text (a search snippet); the flex row draws no space. */}
+          {spaced(
+            buttons.map((link) => (
+              <ExternalLink key={link.href} href={link.href} className="sx-btn" arrow={false}>
+                {link.label}
+              </ExternalLink>
+            )),
+          )}
         </p>
       ) : null}
       {pages.length > 0 ? (

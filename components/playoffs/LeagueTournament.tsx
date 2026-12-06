@@ -122,7 +122,7 @@ function SeedsTable({ view, leagueShort }: { view: TournamentView; leagueShort: 
                         {row.team.shortName}
                       </TeamRowLink>
                       <span className="sx-pin-note" aria-hidden="true" hidden>
-                        Your team
+                        {' Your team '}
                       </span>
                     </span>
                   </span>

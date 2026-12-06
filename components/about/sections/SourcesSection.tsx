@@ -4,6 +4,7 @@ import { independentsWords } from '../../layout/site';
 import { ScopeProse, SourcesProse } from '../../layout/site-prose';
 import ExternalLink from '../../ui/ExternalLink';
 import SectionHeader from '../../ui/SectionHeader';
+import { spaced } from '../../ui/spaced';
 import { capitalized } from '../../words/capitalized';
 import { listWords, numberWord, plural } from '../../../lib/format';
 import { getLeague, getSection, isIndependentLeague } from '../../../lib/leagues';
@@ -59,6 +60,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
         <div className={SOURCE}>
           <dt>
             <span className="block text-body font-semibold text-ink">MaxPreps</span>
+            {' '}
             <span className="block text-cell text-ink-2">Primary source</span>
           </dt>
           <dd className={WHAT}>
@@ -76,6 +78,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
               value that came from one, and its Sources row links each page behind those values and
               behind the coaches it names.
             </span>
+            {' '}
             <span className={LINKS}>
               <ExternalLink href={SOURCE_LINKS.maxpreps} className="sx-action whitespace-normal">
                 MaxPreps {SPORT.noun}
@@ -86,6 +89,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
         <div className={SOURCE}>
           <dt>
             <span className="block text-body font-semibold text-ink">High School on SI (si.com)</span>
+            {' '}
             <span className="block text-cell text-ink-2">Secondary: checks scores and fills some gaps</span>
           </dt>
           <dd className={WHAT}>
@@ -98,6 +102,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
               </a>
               . It is never used for league membership, records or the standings order.
             </span>
+            {' '}
             <span className={LINKS}>
               <ExternalLink href={SOURCE_LINKS.sblive} className="sx-action whitespace-normal">
                 si.com {SPORT.noun}
@@ -108,6 +113,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
         <div className={SOURCE}>
           <dt>
             <span className="block text-body font-semibold text-ink">cifsshome.org</span>
+            {' '}
             <span className="block text-cell text-ink-2">Cross-check only</span>
           </dt>
           <dd className={WHAT}>
@@ -120,6 +126,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
               </a>
               . Nothing from it is published as a score, record or standing.
             </span>
+            {' '}
             <span className={LINKS}>
               <ExternalLink href={SOURCE_LINKS.cifss} className="sx-action whitespace-normal">
                 cifsshome.org scores
@@ -133,7 +140,9 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
               <span className="block text-body font-semibold text-ink">
                 {isIndependentLeague(summary.id) ? summary.name : summary.shortName}
               </span>
+              {' '}
               <span className="block text-cell text-ink-2">{isIndependentLeague(summary.id) ? 'No league' : summary.name}</span>
+              {' '}
               <span className="block text-cell text-ink-2">{summary.section.shortName}</span>
             </dt>
             <dd className={WHAT}>
@@ -179,21 +188,25 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
                   ) : null}
                 </span>
               )}
+              {' '}
               <span className={LINKS}>
-                {config.links.map((l) => (
-                  <ExternalLink key={l.href} href={l.href} className="sx-action whitespace-normal">
-                    {l.label}
-                  </ExternalLink>
-                ))}
-                {/* Only a published schedule gets a link: a 'none' division (EAL) has none. */}
-                {config.divisions.map((d) =>
-                  d.official.mode === 'none' ? null : (
-                    <ExternalLink key={d.id} href={d.official.scheduleUrl} className="sx-action whitespace-normal">
-                      {officialSourceLabel(summary.shortName, d.official.source)}
-                      {summary.singleDivision ? '' : `, ${d.label}`}
+                {/* Spaced for the page's plain text (a search snippet); the flex row draws no space. Only a published
+                    schedule gets a link: a 'none' division (EAL) has none. */}
+                {spaced([
+                  ...config.links.map((l) => (
+                    <ExternalLink key={l.href} href={l.href} className="sx-action whitespace-normal">
+                      {l.label}
                     </ExternalLink>
+                  )),
+                  ...config.divisions.map((d) =>
+                    d.official.mode === 'none' ? null : (
+                      <ExternalLink key={d.id} href={d.official.scheduleUrl} className="sx-action whitespace-normal">
+                        {officialSourceLabel(summary.shortName, d.official.source)}
+                        {summary.singleDivision ? '' : `, ${d.label}`}
+                      </ExternalLink>
+                    ),
                   ),
-                )}
+                ])}
               </span>
             </dd>
           </div>
@@ -201,6 +214,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
         <div data-region-scope="norcal" className={SOURCE}>
           <dt>
             <span className="block text-body font-semibold text-ink">CIF-CCS</span>
+            {' '}
             <span className="block text-cell text-ink-2">Playoff dates &amp; format</span>
           </dt>
           <dd className={WHAT}>
@@ -213,6 +227,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
               </a>{' '}
               below.
             </span>
+            {' '}
             <span className={LINKS}>
               <ExternalLink href={SOURCE_LINKS.ccs} className="sx-action whitespace-normal">
                 CCS {SPORT.noun}
@@ -236,6 +251,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
             <div key={section.id} data-region-scope={section.region} className={SOURCE}>
               <dt>
                 <span className="block text-body font-semibold text-ink">CIF {section.name}</span>
+                {' '}
                 <span className="block text-cell text-ink-2">Rules &amp; postseason dates</span>
               </dt>
               <dd className={WHAT}>
@@ -247,10 +263,11 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
                   </a>{' '}
                   below.
                 </span>
+                {' '}
                 <span className={LINKS}>
                   <ExternalLink href={section.officialUrl} className="sx-action whitespace-normal">
                     {section.shortName} field hockey
-                  </ExternalLink>
+                  </ExternalLink>{' '}
                   {sources.map((href) => (
                     <ExternalLink key={href} href={href} className="sx-action whitespace-normal">
                       Field Hockey Guidelines (PDF)
@@ -279,6 +296,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
             <div key={section.id} data-region-scope={section.region} className={SOURCE}>
               <dt>
                 <span className="block text-body font-semibold text-ink">CIF {section.name}</span>
+                {' '}
                 <span className="block text-cell text-ink-2">Rules &amp; postseason</span>
               </dt>
               <dd className={WHAT}>
@@ -293,15 +311,16 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
                     ? ' MaxPreps does not get every one of its playoff games, so a playoff game MaxPreps has no contest or no score for takes the score the Section posts on its bracket sheet, marked † with the words “Score via the CIF San Diego Section”. Where MaxPreps has a final, its score stands.'
                     : ''}
                 </span>
+                {' '}
                 <span className={LINKS}>
                   <ExternalLink href={section.officialUrl} className="sx-action whitespace-normal">
                     {section.shortName} field hockey
-                  </ExternalLink>
+                  </ExternalLink>{' '}
                   {section.id === 'sds' ? (
                     <ExternalLink href={SDS_BRACKET_SHEET_URL} className="sx-action whitespace-normal">
                       {section.shortName} bracket sheet
                     </ExternalLink>
-                  ) : null}
+                  ) : null}{' '}
                   <ExternalLink href={section.rulesSource.url} className="sx-action whitespace-normal">
                     {`${section.rulesSource.name} (${section.rulesSource.format})`}
                   </ExternalLink>

@@ -327,7 +327,7 @@ describe('the /leaders page, over the committed data', () => {
     expect(html).not.toContain('<details open');
     const summaries = [...html.matchAll(/<summary>(.*?)<\/summary>/g)].map((m) => m[1].replace(/<[^>]+>/g, '|'));
     // Both states' words, one shown at a time (globals.css `[data-when]`).
-    for (const summary of summaries) expect(summary).toBe('|Show all||Show fewer|');
+    for (const summary of summaries) expect(summary).toBe('|Show all| |Show fewer|');
     // Every row of every board is in the DOM: five above the disclosure, the rest inside it.
     for (const r of view.regions) {
       for (const b of [...r.schools, ...r.players]) {

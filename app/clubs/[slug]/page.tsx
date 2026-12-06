@@ -183,9 +183,9 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
                 <Link href={e.href} prefetch={false} className="text-body font-semibold">
                   {e.name}
                 </Link>
+                {' '}
                 <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
-                  <span>{e.role}</span>
-                  <span>{e.when}</span>
+                  <span>{e.role}</span> <span>{e.when}</span>
                 </span>
               </li>
             ))}

@@ -75,8 +75,11 @@ export function ResultChip({ kind, size = 20, className }: ResultChipProps) {
       aria-label={CHIP_LABEL[kind]}
     >
       {/* The `⊘` / `↻` glyph is decorative: role="img" + aria-label carry the meaning, and
-          the written status label sits beside the chip in the row. */}
-      <span aria-hidden="true">{GLYPH[kind]}</span>
+          the written status label sits beside the chip in the row. The spaces around it are for
+          the page's plain text (a search snippet, a copied selection), so a strip of chips reads
+          "W L W", not "WLW", and the letter never runs into the words beside the chip; the chip
+          is a grid, which drops a space between its items, so nothing is drawn for them. */}{' '}
+      <span aria-hidden="true">{GLYPH[kind]}</span>{' '}
     </span>
   );
 }

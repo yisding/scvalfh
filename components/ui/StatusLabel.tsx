@@ -68,7 +68,7 @@ export function SourceMark({ display }: { display: Pick<GameDisplay, 'sourceMark
   return (
     <span className="text-micro font-semibold text-ink-3" title={words}>
       <span aria-hidden="true">&dagger;</span>
-      <span className="sr-only">{words}</span>
+      <span className="sr-only"> {words}</span>
     </span>
   );
 }
@@ -124,7 +124,7 @@ export function GameChips({
       {leagueTag ? (
         <>
           <span aria-hidden="true">{leagueTag}</span>
-          <span className="sr-only">{leagueTag} league game</span>
+          <span className="sr-only"> {leagueTag} league game</span>
         </>
       ) : null}
       {isNonLeague ? 'Non-league' : null}
@@ -132,7 +132,7 @@ export function GameChips({
         <>
           {leagueTag || isNonLeague ? ', ' : null}
           <span aria-hidden="true">{postseasonChipText(postseasonTag)}</span>
-          <span className="sr-only">{postseasonTag}</span>
+          <span className="sr-only"> {postseasonTag}</span>
         </>
       ) : null}
     </span>

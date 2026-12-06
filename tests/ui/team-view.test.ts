@@ -528,7 +528,7 @@ describe('/teams (app/teams/page.tsx)', () => {
     for (const [row, slug] of rows) {
       expect(row, `app/teams/page.tsx ${slug} logo`).toContain('<img');
       expect(row, `app/teams/page.tsx ${slug} link`).toMatch(new RegExp(`<a [^>]*href="/teams/${slug}"`));
-      expect(row, `app/teams/page.tsx ${slug} pin note`).toMatch(/<span[^>]* hidden=""[^>]*>Your team<\/span>/);
+      expect(row, `app/teams/page.tsx ${slug} pin note`).toMatch(/<span[^>]* hidden=""[^>]*> Your team <\/span>/);
     }
     // One group per league and one per division, each a wrapper the finder can hide.
     expect((html.match(/data-team-group=""/g) ?? []).length, 'app/teams/page.tsx data-team-group').toBe(

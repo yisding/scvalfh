@@ -19,6 +19,7 @@ export function TeamSchool({ team }: { team: Pick<Team, 'slug' | 'name'> }) {
       <h2 id="school-heading">School</h2>
       <address className="not-italic">
         <span className="block">{address.street}</span>
+        {' '}
         <span className="block">{`${address.city}, ${address.region} ${address.postalCode}`}</span>
       </address>
       <ul className="sx-linkrow">

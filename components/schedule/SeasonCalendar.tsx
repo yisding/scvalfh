@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Fragment } from 'react';
 
 import { longDate, parseLocal, weekdayIndex } from '../../lib/format';
 import { aheadOf } from '../layout/day-behind';
@@ -80,31 +81,39 @@ export function SeasonCalendar({ dates, current, today, className }: SeasonCalen
           <p id={`cal-${month.key}`} className="m-0 mb-1 text-lead text-ink">
             {month.caption}
           </p>
+          {/* A space between the cells, for the page's plain text (a search snippet): "12 13 14", not
+              "121314". The calendar is a grid, which draws none of them. */}
           <div className="sx-cal sx-num">
             {WEEKDAY_LETTERS.map((letter, i) => (
-              <span key={i} aria-hidden="true">
-                {letter}
-              </span>
+              <Fragment key={i}>
+                {' '}
+                <span aria-hidden="true">{letter}</span>
+              </Fragment>
             ))}
             {month.cells.map((date, i) =>
               date === null ? (
                 <span key={`pad-${i}`} aria-hidden="true" />
               ) : contestDays.has(date) ? (
                 // prefetch={false}: one of these per game day, each a whole static route.
-                <Link
-                  key={date}
-                  id={date}
-                  href={`/scores/${date}`}
-                  prefetch={false}
-                  aria-current={date === current ? 'date' : undefined}
-                  aria-label={longDate(date)}
-                  data-today={date === today ? '' : undefined}
-                  data-ahead-day={(today && aheadOf(date, today)) || undefined}
-                >
-                  {parseLocal(date).day}
-                </Link>
+                <Fragment key={date}>
+                  {' '}
+                  <Link
+                    id={date}
+                    href={`/scores/${date}`}
+                    prefetch={false}
+                    aria-current={date === current ? 'date' : undefined}
+                    aria-label={longDate(date)}
+                    data-today={date === today ? '' : undefined}
+                    data-ahead-day={(today && aheadOf(date, today)) || undefined}
+                  >
+                    {parseLocal(date).day}
+                  </Link>
+                </Fragment>
               ) : (
-                <span key={date}>{parseLocal(date).day}</span>
+                <Fragment key={date}>
+                  {' '}
+                  <span>{parseLocal(date).day}</span>
+                </Fragment>
               ),
             )}
           </div>

@@ -79,6 +79,8 @@ export function SectionHeader({
         {meta || link ? (
           <div className="sx-strip-end">
             {meta ? <span>{meta}</span> : null}
+            {/* For the page's plain text (a search snippet); the flex row draws no space. */}
+            {meta && link ? ' ' : null}
             {link}
           </div>
         ) : null}
