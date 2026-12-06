@@ -20,7 +20,8 @@
     "2026-11-28, after review (owner decision): each tie that cites a 2026 Power League roster (the 2025-26 club season) but read unknown or past from its other pages now reads current for 2025-26, showing the roster's team (14 ties: Emmeline Liao, Kat Minkevich, Jessica Jacobson, Rucha Patil, Gabriella Evans, Bella Flynn, Chayse Courtney, Kepafingo and Delfina Haungatau-Rios, Juli Pierre, Alex Dongnguyen, Amani Lee-Seyon, Isabella Saavedra and Elle Chang). Two read past for 2025-26 instead, because a 2026-27 tie at another club is current: Brooklyn Gipson's Vision tie (Legacy One since August 2026) and Abby Cardenas' Vision tie (Club 415 since October 2026), as Kitana Manalo's Tyrants tie was made past when the 2027 league showed her at SBND Elite.",
     "Round of 2026-12-06 (owner's request: add the local clubs of the NCVA league the site had no record for). The NCVA's 2027 Girls Power League registration list (TM2Sign's public API, api/public/team-registrations?filter[event_id]=2585; the API is described in docs/DATA-SOURCES.md §1.17) names 120 clubs, 34 of them with a record here. The 30 others whose registered address is in San Francisco, the Peninsula, the South Bay, the East Bay, Marin or the Central Coast each have a record now, written from the club's own site where one was found: South Bay 6 (Apex, SBND Elite, SpikeRight, StarTouch, Urban Volleyball Athletic Club, White Stone), Peninsula 4 (BRX, High Tide, Pacifica Ignite, Wink), San Francisco 2 (COV Team FB, SF Stars), East Bay 12 (Albany Berkeley Volleyball, Aura, Bay Area Eagles, Danville, Diablo Valley, East Bay Strike, Enspire, Infinite Training, Lakas, Oakland Rockstars, Stream Valley, Vibe), Marin 1 (Element), Central Coast 4 (805 Elite, Cove, Hive, Riptide), and Napa Storm, registered at an El Cerrito address but run in Napa (region elsewhere, so the league-roster rule does not treat it as a local club). A record's city is where the club's site says it is based or practises, which is not always the registered city (Diablo Valley: Walnut Creek, not its Concord P.O. box; Vibe: Walnut Creek, not Danville; Lakas: Hayward, not Fremont; Infinite Training: Pleasant Hill, not Hercules; Albany Berkeley Volleyball: Albany, not Hercules; Cove: Marina, not Carmel Valley). Three have no site of their own that could be read, and their record rests on the registration list: SBND Elite (a camp listing names a Sunny Ball ND Elite Volleyball Club at Notre Dame High School in San Jose; that it is the same club is an inference from the name), SF Stars, and COV Team FB (the site the list gives is a parked domain; a 2023 NCVA seeding list shows the same club code as COV Frisco Bay, which may be the Frisco Bay Volleyball Club of note 2). Oakland Rockstars' site is a page on a church's site. White Stone's and Stream Valley's sites refused a direct read and were read through a fetch service that returns a reading, not the page's text, so their figures want a second look. Apex, BRX, Bay Area Eagles and SBND Elite, without a record in note 2, have one now; no tie was added in this round. clubSlugs in data/volleyball/club-rosters.json maps 29 of the 30 (Pacifica Ignite has no team in the kept rosters).",
     "Ties at the new clubs, 2026-12-06 (owner's decision: add the roster matches the comparison reports at the clubs that got a record that day). pnpm compare-club-rosters:volleyball, run with the 30 new records, reported 24 rows whose name a kept NCVA roster lists at one of them and which pass the league-roster rule (README, \"Club rosters in the other sports\"): 17 varsity and 7 JV players. A 25th came up the same day, when the rosters built from the player registry gave a Cupertino JV player on White Stone U15 Power her class: 17 varsity and 8 JV in all, at Urban Volleyball Athletic Club 7, SBND Elite 6, White Stone 5, Lakas 3, Apex 2 and Bay Area Eagles 2 (the other 24 new clubs have none). Each is a tie on a roster alone (medium, current): 17 on a 2026 Power League roster (the 2025-26 club season) and 8 on a 2027 one (2026-27: SBND Elite's six and Apex's two). Every cited roster was re-read on TM2Sign the same day and still lists the name. Left as the comparison left them: the two Apex players' 2026 roster (Apex 17, the same club) and Mountain View Volleyball Club's 2026 roster that lists the name of the Los Altos JV player now on SBND Elite's 16 White (the later season's roster is the tie; no earlier-club tie was made). Not added: the 9 rows the comparison matches only under another form of the name, which are for a person to check one by one, and the 4 JV rows it matches at clubs that had a record before that day (Academy West, Stingray and Panda twice), which the registry-built rosters brought up and this round did not take up.",
-    "Four JV ties at clubs with an older record, 2026-12-06 (owner's request, after the round above: \"Add the four\"). The rosters built from the player registry gave four JV rows a class year, and with it pnpm compare-club-rosters:volleyball matches each on a kept 2026 Power League roster under the league-roster rule: two Cupertino players (Academy West 14 HP-1 at Academy; Stingray 14 Black at Stingray), a Los Gatos player and a Lynbrook player (both Panda 15-1). Each is a tie on a roster alone (medium, current, 2025-26); the three rosters were re-read on TM2Sign the same day and still list the four names. The comparison then reports no exact match that is not cited. Still not added: the 9 rows it matches only under another form of the name, which are for a person to check one by one."
+    "Four JV ties at clubs with an older record, 2026-12-06 (owner's request, after the round above: \"Add the four\"). The rosters built from the player registry gave four JV rows a class year, and with it pnpm compare-club-rosters:volleyball matches each on a kept 2026 Power League roster under the league-roster rule: two Cupertino players (Academy West 14 HP-1 at Academy; Stingray 14 Black at Stingray), a Los Gatos player and a Lynbrook player (both Panda 15-1). Each is a tie on a roster alone (medium, current, 2025-26); the three rosters were re-read on TM2Sign the same day and still list the four names. The comparison then reports no exact match that is not cited. The 9 rows it matches only under another form of the name were left for a person to check one by one (the next note).",
+    "Five ties under another form of the name, 2026-12-06 (owner's decision, by name, from the list of the 9 rows pnpm compare-club-rosters:volleyball matches only under another form of the name on a kept 2026 Power League roster). A middle name is the whole difference in three: Los Gatos' 'Olivia Reese Bill' is 'Olivia Bill' on Vision 14 Gold (a source added to her Vision tie, which the club's own roster page and her Hudl profile already place on that team; status and team unchanged), Mitty's 'Layla Marquez' is 'Layla Sofia Marquez' on MVVC G 14 Red (a new tie, past, 2025-26: her Vision tie is the 2026-27 season's), and Mercy Burlingame's 'Raya Katelyn Salazar' is 'Raya Salazar' on ENCORE 15 Red (new, current). Mt. Pleasant's 'Bella Dieguez' is 'Isabella Dieguez' on UVAC Urban Volleyball 14 Ryan (new, current), and Leigh's 'Suah Han' is 'Ashley (suah) Han' on Panda 14-1 (new, current). The four new ties rest on the roster alone (medium); each source names the roster's spelling (rosterName). The five rosters were re-read on TM2Sign the same day and still list the names. Not added, and being looked into for a second source: Crystal Springs' Ellie Lee ('Eleanor Lee', ENCORE 17 Navy Wolfpack), Piedmont Hills' Mary Ann Nguyen ('Mary-An Nguyen', Stingray 17 Black), Monta Vista's Mia Wang ('Miaoqi Wang', Panda 14-2) and Palo Alto's JV Elle Martin ('Elle Maslin', Academy West 15 HP-2)."
   ],
   "clubs": [
     {
@@ -6029,9 +6030,18 @@
           "statedSchool": "Los Gatos High School",
           "statedClassYear": 2030,
           "sourceDate": null
+        },
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248394/roster",
+          "kind": "league-roster",
+          "quote": "Vision 14 Gold (14s) | Bill, Olivia",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Olivia Bill"
         }
       ],
-      "basis": "The club-teams block (careerClubTeamsData) of her own MaxPreps career page, the page her Los Gatos (CA) roster row links, lists this club; the quote is the entry's fields as embedded in the page (read 2026-11-13, and again on the /bio/ page the same day, agreeing). Status current: the entry is marked year joined 2026 or later, or was last modified in 2026. The club's roster page lists her name on 14 GOLD with no school; her Hudl profile (the page lists Los Gatos High School's own volleyball team, so it names the school and the sport, class of 2030) lists the club team '14 Gold 25-26' of 'Vision Volleyball Club' for 2025 (the quote is the page's description line, preceded by its school team entry where the description names the club instead, then the club team entry's name, organization, sport and years joined with ' / '). Together the pages name the player, the club and her high school. The roster is the club's '2026 Team Rosters' page, i.e. the 2025-26 club season; its 2026-27 rosters are not posted. Nothing read suggests she has left, so status is current as of 2025-26. Her Hudl profile is on Los Gatos High School's own volleyball team (so the page names the school and the sport) and its team list has this club team; the quote joins that entry's team name, organization, sport and years with ' / ' (data fields of the page, read on 2026-11-13 by the sweep and again by an independent refuter). 2 entries for this club on the page; the latest is quoted."
+      "basis": "The club-teams block (careerClubTeamsData) of her own MaxPreps career page, the page her Los Gatos (CA) roster row links, lists this club; the quote is the entry's fields as embedded in the page (read 2026-11-13, and again on the /bio/ page the same day, agreeing). Status current: the entry is marked year joined 2026 or later, or was last modified in 2026. The club's roster page lists her name on 14 GOLD with no school; her Hudl profile (the page lists Los Gatos High School's own volleyball team, so it names the school and the sport, class of 2030) lists the club team '14 Gold 25-26' of 'Vision Volleyball Club' for 2025 (the quote is the page's description line, preceded by its school team entry where the description names the club instead, then the club team entry's name, organization, sport and years joined with ' / '). Together the pages name the player, the club and her high school. The roster is the club's '2026 Team Rosters' page, i.e. the 2025-26 club season; its 2026-27 rosters are not posted. Nothing read suggests she has left, so status is current as of 2025-26. Her Hudl profile is on Los Gatos High School's own volleyball team (so the page names the school and the sport) and its team list has this club team; the quote joins that entry's team name, organization, sport and years with ' / ' (data fields of the page, read on 2026-11-13 by the sweep and again by an independent refuter). 2 entries for this club on the page; the latest is quoted. 2026-12-06: 2026 NCVA Girls Power League (the 2025-26 club season): Vision 14 Gold (14s; the classes 2029 and 2030 its age group admits) lists 'Olivia Bill', the row's name ('Olivia Reese Bill') without its middle name, on the team the club's own roster page and her Hudl profile already give her for that season; it is added as a source on the owner's decision of the same day (a roster listing another form of the name); read from the kept copy and again on the live roster. The status and the team shown stay as her MaxPreps page gives them (Vision 15 Gold, joined 2026)."
     },
     {
       "playerId": "pe18a30ce95",
@@ -15118,6 +15128,27 @@
       "basis": "The club-teams block of her own MaxPreps career page (the page her roster row links) lists the club; Prep Dig or PrepVolleyball names her school and her club. Found in the 2026-11-14 round and read twice; current as of 2026-08-26."
     },
     {
+      "playerId": "p8df2a34a59",
+      "name": "Layla Marquez",
+      "club": "mountain-view-volleyball-club",
+      "clubTeam": "MVVC G 14 Red",
+      "status": "past",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/246365/roster",
+          "kind": "league-roster",
+          "quote": "MVVC G 14 Red (14s) | Marquez, Layla Sofia",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Layla Sofia Marquez"
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:volleyball over the kept copy, under another form of the name: 2026 NCVA Girls Power League (the 2025-26 club season): MVVC G 14 Red (14s; the classes 2029 and 2030 its age group admits) lists 'Layla Sofia Marquez', which is the row's name ('Layla Marquez') with a middle name and agrees with the row's class of 2030. No other tracked school has a player of either name, and no other club's roster that season lists one in that tier (rules 3 and 4). A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Read from the kept copy (data/volleyball/club-rosters.json) and again on the live roster the same day. Added on the owner's decision of 2026-12-06, who named this row among those to tie (the comparison leaves a match under another form of the name to a person). Status past, 2025-26 (the owner's decision of 2026-11-28 that a 2025-26 league roster dates a tie): the roster dates this tie to the 2025-26 club season, and her vision-volleyball-club tie, current as of 2026-08-26, is the 2026-27 season's."
+    },
+    {
       "playerId": "p103424fac3",
       "name": "Ella Simeoni",
       "club": "encore-volleyball-club",
@@ -23025,6 +23056,69 @@
         }
       ],
       "basis": "A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown (the league-roster rule, README \"Club rosters in the other sports\"). Found 2026-12-06 by pnpm compare-club-rosters:volleyball over the kept copy (data/volleyball/club-rosters.json), the day the club got its record: 2026 NCVA Girls Power League (the 2025-26 club season): Bay Area Eagles 14:1 (14s; the classes of 2029 and 2030 its age group admits) lists a player of this name, which agrees with the roster's class of 2030; no other tracked school has a player of the name and no other club's roster that season lists one. Re-read on the live roster the same day."
+    },
+    {
+      "playerId": "p728e428be9",
+      "name": "Raya Katelyn Salazar",
+      "club": "encore-volleyball-club",
+      "clubTeam": "ENCORE 15 Red",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/249035/roster",
+          "kind": "league-roster",
+          "quote": "ENCORE 15 Red (15s) | Salazar, Raya",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Raya Salazar"
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:volleyball over the kept copy, under another form of the name: 2026 NCVA Girls Power League (the 2025-26 club season): ENCORE 15 Red (15s; the classes 2028 and 2029 its age group admits) lists 'Raya Salazar', the row's name ('Raya Katelyn Salazar') without its middle name, and agrees with the row's class of 2029. No other tracked school has a player of either name, and no other club's roster that season lists one in that tier (rules 3 and 4). A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Read from the kept copy (data/volleyball/club-rosters.json) and again on the live roster the same day. Added on the owner's decision of 2026-12-06, who named this row among those to tie (the comparison leaves a match under another form of the name to a person)."
+    },
+    {
+      "playerId": "ped8f8cfb0f",
+      "name": "Bella Dieguez",
+      "club": "urban-volleyball-athletic-club",
+      "clubTeam": "UVAC Urban Volleyball 14 Ryan",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/249059/roster",
+          "kind": "league-roster",
+          "quote": "UVAC Urban Volleyball 14 Ryan (14s) | Dieguez, Isabella",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Isabella Dieguez"
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:volleyball over the kept copy, under another form of the name: 2026 NCVA Girls Power League (the 2025-26 club season): UVAC Urban Volleyball 14 Ryan (14s; the classes 2029 and 2030 its age group admits) lists 'Isabella Dieguez', the full form of the row's first name ('Bella Dieguez'), and agrees with the row's class of 2030. No other tracked school has a player of either name, and no other club's roster that season lists one in that tier (rules 3 and 4). A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Read from the kept copy (data/volleyball/club-rosters.json) and again on the live roster the same day. Added on the owner's decision of 2026-12-06, who named this row among those to tie (the comparison leaves a match under another form of the name to a person)."
+    },
+    {
+      "playerId": "p546e24dfcc",
+      "name": "Suah Han",
+      "club": "panda-volleyball-club",
+      "clubTeam": "Panda 14-1",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/scheduler-teams/248742/roster",
+          "kind": "league-roster",
+          "quote": "Panda 14-1 (14s) | Han, Ashley (suah)",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025-26",
+          "rosterName": "Ashley (suah) Han"
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:volleyball over the kept copy, under another form of the name: 2026 NCVA Girls Power League (the 2025-26 club season): Panda 14-1 (14s; the classes 2029 and 2030 its age group admits) lists 'Ashley (suah) Han', which gives the row's first name ('Suah Han') in brackets after another first name, and agrees with the row's class of 2030. No other tracked school has a player of either name, and no other club's roster that season lists one in that tier (rules 3 and 4). A league roster alone, which names no school: medium confidence, the club's location standing in for the hometown. Read from the kept copy (data/volleyball/club-rosters.json) and again on the live roster the same day. Added on the owner's decision of 2026-12-06, who named this row among those to tie (the comparison leaves a match under another form of the name to a person)."
     }
   ]
 }

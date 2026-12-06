@@ -2040,8 +2040,13 @@ by source. Counted from the files on 2026-11-14:
   Lakas 3, Apex 2, Bay Area Eagles 2; 17 on a 2026 Power League roster and 8 on a 2027 one. Every cited roster was
   re-read on TM2Sign and still lists the name. The 4 JV rows it matched at clubs that already had a record
   (Academy West 14 HP-1, Stingray 14 Black, Panda 15-1 twice; two Cupertino players, one Los Gatos, one Lynbrook)
-  were added later the same day at the owner's request, the same way, so no exact match is left uncited. Not
-  added: the 9 rows matched only under another form of the name. The 56 league clubs with no record are outside
+  were added later the same day at the owner's request, the same way, so no exact match is left uncited. Of
+  the 9 rows matched only under another form of the name, the owner chose five to tie: a middle name is the whole
+  difference for Olivia Reese Bill (Los Gatos; Vision 14 Gold, a source on the Vision tie she had), Layla Marquez
+  (Mitty; MVVC G 14 Red, a past tie beside her current Vision one) and Raya Katelyn Salazar (Mercy Burlingame;
+  ENCORE 15 Red); Bella Dieguez (Mt. Pleasant) is "Isabella" on UVAC's 14 Ryan and Suah Han (Leigh) "Ashley
+  (suah)" on Panda 14-1. Each source names the roster's spelling. The other four wait on a second source
+  (`clubs.json`'s note of the day names them). The 56 league clubs with no record are outside
   those regions: the Sacramento area 21, San Joaquin and Stanislaus counties and the foothills 13, Sonoma, Napa
   and Solano 6, Merced to Visalia 6, the North State 6, Northern Nevada 4.
 - **College commitments** (`commits.json`): **12 players at 10 schools, to 12 colleges** (counted 2026-11-25). From the
