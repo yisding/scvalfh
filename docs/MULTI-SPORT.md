@@ -820,9 +820,12 @@ tests and green on its own:
    `tests/fetch-club-rosters-ncva.test.ts` holds its file to the bytes the script wrote before the move, from
    made-up answers in `tests/fixtures/tm2sign/`; it still reads a team listed twice once by `club_team_id`, within
    one event: `normalize` drops that id and nothing joins on it, and reading by USAV code instead would keep 588
-   rosters of the 2026 league, not the 591 the ties cite, so the rule waits for a person; `HttpClient`'s rules
+   rosters of the 2026 league under other row ids, not the committed 591, among whose ids are the 147 the ties
+   cite, so the rule waits for a person; `HttpClient`'s rules
    replace the script's (a 4xx fails at once where every failure was retried, 1 s and 2 s between tries, a 15 s
-   timeout, starts a second apart); paging as corrected in §1.18 (only matches stop at 100 unpaged; the source's
+   timeout, starts a second apart, a retry's too: the client's gate spaces only each address's first try, so
+   `lib/sources/tm2sign.ts`'s `pacedFetch` wraps the fetch it is handed and spaces every attempt, and
+   `lib/sources/http.ts` is not changed); paging as corrected in §1.18 (only matches stop at 100 unpaged; the source's
    next-page address drops the filters; groups too come 20 to a page); no match of more than three sets exists in
    events 2136, 2147 or 2164, so that fixture is a 3-0 in three sets (the Premier League's 824778) and sets four
    and five are tested on an edited copy; a team row has no age-group field, so `normalize` gives its age group's
