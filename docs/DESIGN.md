@@ -5821,7 +5821,7 @@ volleyball build", "The home page and the high school season"). This section is 
 ### 40.6 Not built
 
 - The league's standings, its next day of play and last season's final standings on the hub; the age-group, team
-  and day pages; the reworked club page; the "not affiliated" and scope text; the refresh (pull requests 2 to 8).
+  and day pages; the reworked club page; the "not affiliated" and scope text; the refresh (pull requests 3 to 8; the source they read, pull request 2, is built: DATA-SOURCES §1.18).
 - The smoke and axe passes have still not been run in CI on the volleyball build. A local smoke run of the volleyball
   build on 2026-12-06 failed only the 44 lines it failed before this change (field hockey constants on
   /sitemap.xml, /standings and /playoffs).

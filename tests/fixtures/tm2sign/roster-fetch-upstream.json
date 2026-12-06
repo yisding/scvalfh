@@ -1,0 +1,352 @@
+{
+ "clock": "2026-12-06T12:00:00.000Z",
+ "previous": {
+  "clubSlugs": {
+   "tm2-Near Club": "near-club"
+  }
+ },
+ "responses": {
+  "https://tm2sign.com/api/public/scheduler-teams?filter[event_id]=2136": [
+   {
+    "id": 9003,
+    "event_id": 2136,
+    "event_division_id": 10252,
+    "event_registration_id": 79003,
+    "club_team_id": 501,
+    "alternate_identifier": "G16NEARC1NC",
+    "name": "Near Club 16 Black",
+    "club_name": "Near Club",
+    "state": "CA",
+    "region": "NC",
+    "starting_seed_number": 3,
+    "final_finish_position_number": 5,
+    "final_finish_note": null,
+    "general_note": null,
+    "created_at": "2025-08-19T18:10:46.000000Z",
+    "updated_at": "2026-05-03T21:32:57.000000Z",
+    "deleted_at": null,
+    "MODEL": "SchedulerTeam"
+   },
+   {
+    "id": 9001,
+    "event_id": 2136,
+    "event_division_id": 10256,
+    "event_registration_id": 79001,
+    "club_team_id": 502,
+    "alternate_identifier": "G17NEARC1NC",
+    "name": "Near Club 17 Black",
+    "club_name": "Near Club",
+    "state": "CA",
+    "region": "NC",
+    "starting_seed_number": 40,
+    "final_finish_position_number": 46,
+    "final_finish_note": null,
+    "general_note": null,
+    "created_at": "2025-08-19T18:10:46.000000Z",
+    "updated_at": "2026-05-03T21:32:57.000000Z",
+    "deleted_at": null,
+    "MODEL": "SchedulerTeam"
+   },
+   {
+    "id": 9007,
+    "event_id": 2136,
+    "event_division_id": 11649,
+    "event_registration_id": 79007,
+    "club_team_id": 502,
+    "alternate_identifier": "G17NEARC1NC",
+    "name": "Near Club 17 Black",
+    "club_name": "Near Club",
+    "state": "CA",
+    "region": "NC",
+    "starting_seed_number": 12,
+    "final_finish_position_number": null,
+    "final_finish_note": null,
+    "general_note": null,
+    "created_at": "2025-08-19T18:10:46.000000Z",
+    "updated_at": "2026-05-03T21:32:57.000000Z",
+    "deleted_at": null,
+    "MODEL": "SchedulerTeam"
+   },
+   {
+    "id": 9002,
+    "event_id": 2136,
+    "event_division_id": 10253,
+    "event_registration_id": null,
+    "club_team_id": null,
+    "alternate_identifier": "G15NEARC2NC",
+    "name": "Near Club 15 White",
+    "club_name": "Near Club",
+    "state": null,
+    "region": null,
+    "starting_seed_number": 88,
+    "final_finish_position_number": null,
+    "final_finish_note": null,
+    "general_note": null,
+    "created_at": "2025-08-19T18:10:46.000000Z",
+    "updated_at": "2026-05-03T21:32:57.000000Z",
+    "deleted_at": null,
+    "MODEL": "SchedulerTeam"
+   },
+   {
+    "id": 9004,
+    "event_id": 2136,
+    "event_division_id": 10252,
+    "event_registration_id": 79004,
+    "club_team_id": 701,
+    "alternate_identifier": "G16FARCL1SC",
+    "name": "Far Club 16 Blue",
+    "club_name": "Far Club",
+    "state": "CA",
+    "region": "SC",
+    "starting_seed_number": 9,
+    "final_finish_position_number": null,
+    "final_finish_note": null,
+    "general_note": null,
+    "created_at": "2025-08-19T18:10:46.000000Z",
+    "updated_at": "2026-05-03T21:32:57.000000Z",
+    "deleted_at": null,
+    "MODEL": "SchedulerTeam"
+   },
+   {
+    "id": 9005,
+    "event_id": 2136,
+    "event_division_id": 10251,
+    "event_registration_id": 79005,
+    "club_team_id": 504,
+    "alternate_identifier": "G18NEARC1NC",
+    "name": "Near Club 18 Black",
+    "club_name": "Near Club",
+    "state": "CA",
+    "region": "NC",
+    "starting_seed_number": 2,
+    "final_finish_position_number": 1,
+    "final_finish_note": null,
+    "general_note": null,
+    "created_at": "2025-08-19T18:10:46.000000Z",
+    "updated_at": "2026-05-03T21:32:57.000000Z",
+    "deleted_at": null,
+    "MODEL": "SchedulerTeam"
+   },
+   {
+    "id": 9006,
+    "event_id": 2136,
+    "event_division_id": 10254,
+    "event_registration_id": null,
+    "club_team_id": null,
+    "alternate_identifier": null,
+    "name": "Near Club 14 Late Entry",
+    "club_name": "Near Club",
+    "state": null,
+    "region": "NC",
+    "starting_seed_number": null,
+    "final_finish_position_number": null,
+    "final_finish_note": null,
+    "general_note": null,
+    "created_at": "2025-08-19T18:10:46.000000Z",
+    "updated_at": "2026-05-03T21:32:57.000000Z",
+    "deleted_at": null,
+    "MODEL": "SchedulerTeam"
+   },
+   {
+    "id": 9008,
+    "event_id": 2136,
+    "event_division_id": 10253,
+    "event_registration_id": null,
+    "club_team_id": null,
+    "alternate_identifier": "G15FARCL1SC",
+    "name": "Far Club 15 Blue",
+    "club_name": "Far Club",
+    "state": null,
+    "region": "",
+    "starting_seed_number": null,
+    "final_finish_position_number": null,
+    "final_finish_note": null,
+    "general_note": null,
+    "created_at": "2025-08-19T18:10:46.000000Z",
+    "updated_at": "2026-05-03T21:32:57.000000Z",
+    "deleted_at": null,
+    "MODEL": "SchedulerTeam"
+   },
+   {
+    "id": 9009,
+    "event_id": 2136,
+    "event_division_id": 10255,
+    "event_registration_id": 79009,
+    "club_team_id": 601,
+    "alternate_identifier": "G13OTHER1NC",
+    "name": "Other Club 13 Red",
+    "club_name": "Other Club",
+    "state": "CA",
+    "region": "NC",
+    "starting_seed_number": 61,
+    "final_finish_position_number": 60,
+    "final_finish_note": null,
+    "general_note": null,
+    "created_at": "2025-08-19T18:10:46.000000Z",
+    "updated_at": "2026-05-03T21:32:57.000000Z",
+    "deleted_at": null,
+    "MODEL": "SchedulerTeam"
+   },
+   {
+    "id": 9010,
+    "event_id": 2136,
+    "event_division_id": 10252,
+    "event_registration_id": 79010,
+    "club_team_id": 505,
+    "alternate_identifier": "B16NEARC1NC",
+    "name": "Near Club 16 Boys",
+    "club_name": "Near Club",
+    "state": "CA",
+    "region": "NC",
+    "starting_seed_number": null,
+    "final_finish_position_number": null,
+    "final_finish_note": null,
+    "general_note": null,
+    "created_at": "2025-08-19T18:10:46.000000Z",
+    "updated_at": "2026-05-03T21:32:57.000000Z",
+    "deleted_at": null,
+    "MODEL": "SchedulerTeam"
+   }
+  ],
+  "https://tm2sign.com/api/public/scheduler-teams/9001/roster": {
+   "players": [
+    {
+     "first_name": " Ada ",
+     "last_name": "Example",
+     "uniform_number": 1
+    },
+    {
+     "first_name": "Bea",
+     "last_name": " Sample ",
+     "uniform_number": 12
+    },
+    {
+     "first_name": "",
+     "last_name": " ",
+     "uniform_number": 99
+    },
+    {
+     "first_name": null,
+     "last_name": "Solo",
+     "uniform_number": 3
+    }
+   ],
+   "staff": [
+    {
+     "first_name": "Head",
+     "last_name": "Coach",
+     "position": "Head Coach",
+     "staff_position_sort": 1
+    }
+   ]
+  },
+  "https://tm2sign.com/api/public/scheduler-teams/9002/roster": {
+   "players": [],
+   "staff": []
+  },
+  "https://tm2sign.com/api/public/scheduler-teams/9003/roster": {
+   "players": [],
+   "staff": [
+    {
+     "first_name": "Head",
+     "last_name": "Coach",
+     "position": "Head Coach",
+     "staff_position_sort": 1
+    }
+   ]
+  },
+  "https://tm2sign.com/api/public/scheduler-teams/9009/roster": {
+   "players": [
+    {
+     "first_name": "Cy",
+     "last_name": "Placeholder",
+     "uniform_number": 7
+    }
+   ],
+   "staff": []
+  },
+  "https://tm2sign.com/api/public/scheduler-teams?filter[event_id]=2585": [
+   {
+    "id": 9102,
+    "event_id": 2585,
+    "event_division_id": 12192,
+    "event_registration_id": 79102,
+    "club_team_id": 502,
+    "alternate_identifier": "G18NEARC1NC",
+    "name": "Near Club 18 Black",
+    "club_name": "Near Club",
+    "state": "CA",
+    "region": "NC",
+    "starting_seed_number": null,
+    "final_finish_position_number": null,
+    "final_finish_note": null,
+    "general_note": null,
+    "created_at": "2025-08-19T18:10:46.000000Z",
+    "updated_at": "2026-05-03T21:32:57.000000Z",
+    "deleted_at": null,
+    "MODEL": "SchedulerTeam"
+   },
+   {
+    "id": 9101,
+    "event_id": 2585,
+    "event_division_id": 12196,
+    "event_registration_id": 79101,
+    "club_team_id": 503,
+    "alternate_identifier": "G14NEARC1NC",
+    "name": "Near Club 14 Black",
+    "club_name": "Near Club",
+    "state": "CA",
+    "region": "NC",
+    "starting_seed_number": null,
+    "final_finish_position_number": null,
+    "final_finish_note": null,
+    "general_note": null,
+    "created_at": "2025-08-19T18:10:46.000000Z",
+    "updated_at": "2026-05-03T21:32:57.000000Z",
+    "deleted_at": null,
+    "MODEL": "SchedulerTeam"
+   },
+   {
+    "id": 9103,
+    "event_id": 2585,
+    "event_division_id": 12197,
+    "event_registration_id": 79103,
+    "club_team_id": 506,
+    "alternate_identifier": "G13NEARC1NC",
+    "name": "Near Club 13 Black",
+    "club_name": "Near Club",
+    "state": "CA",
+    "region": "NC",
+    "starting_seed_number": null,
+    "final_finish_position_number": null,
+    "final_finish_note": null,
+    "general_note": null,
+    "created_at": "2025-08-19T18:10:46.000000Z",
+    "updated_at": "2026-05-03T21:32:57.000000Z",
+    "deleted_at": null,
+    "MODEL": "SchedulerTeam"
+   }
+  ],
+  "https://tm2sign.com/api/public/scheduler-teams/9101/roster": {
+   "players": [
+    {
+     "first_name": "Dee",
+     "last_name": "Example",
+     "uniform_number": 4
+    }
+   ],
+   "staff": [
+    {
+     "first_name": "Head",
+     "last_name": "Coach",
+     "position": "Head Coach",
+     "staff_position_sort": 1
+    }
+   ]
+  },
+  "https://tm2sign.com/api/public/scheduler-teams/9102/roster": {
+   "players": [],
+   "staff": []
+  }
+ }
+}

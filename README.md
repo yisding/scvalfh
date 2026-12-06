@@ -409,7 +409,9 @@ Flags on `fetch-data` (`pnpm fetch-data --help` prints them, as does the header 
 The fetch scripts (`fetch-data`, the other `fetch-*` scripts, `build-history` and
 `discover-season`) identify themselves with one descriptive User-Agent that carries a contact
 address (`POLITE_USER_AGENT` in `lib/sources/http.ts`; si.com, which refuses a non-browser one, gets
-a browser User-Agent instead). Set `SCVAL_CONTACT=<email>` in the scripts' environment to put your
+a browser User-Agent instead). The club-roster fetches are apart: volleyball's sends it (since
+2026-12-06, through `lib/sources/http.ts`), soccer's reads through a local browser, basketball's two send
+Node's default and field hockey's a browser's. Set `SCVAL_CONTACT=<email>` in the scripts' environment to put your
 own deployment's address there. Only the scripts read it, at fetch time: it is not a build-time
 file override, and the build and the site never use it.
 
@@ -1582,6 +1584,8 @@ data/                  the committed JSON the site is built from: data/<sport>/ 
                        files kept by person across sports (players.json, player-identity.json,
                        player-accounts.json, commitments.json)
 scripts/               the data refresh, the build assertions and dev tools
+                       (.ts run with tsx, .mjs with plain node, but for fetch-club-rosters-ncva.mjs, which
+                       imports lib/sources and so runs with tsx)
 ```
 
 Imports run `app/` → `components/` → `lib/`, never back up: nothing in `lib/` imports a component,
@@ -1632,13 +1636,13 @@ sport definition). The rest is grouped by domain:
 | `social/` | teams' (varsity and JV) and clubs' official Instagram accounts |
 | `crosscheck/` | the si.com backfill and the cross-checks against si.com and cifsshome.org (build-time only, but for the `cifss-notes` leaf /about prints) |
 | `official/` | the official-fixtures bundles and their matching (build-time only) |
-| `pipeline/`, `sources/` | the data refresh: the pipeline, its steps and row normalization, and the per-source fetchers and parsers (build-time only) |
+| `pipeline/`, `sources/` | the data refresh: the pipeline, its steps and row normalization, and the per-source fetchers and parsers, among them `sources/tm2sign.ts`, TM2Sign's public API for volleyball's club season (its addresses, paging and row normalization; the club-roster fetch reads through it) (build-time only) |
 
 There are no `index.ts` barrels: several `lib/` modules read a data file or assert their config when
 imported, and a barrel would run all of that (and pull in zod) for any one symbol. Three tests hold the
 boundaries: `tests/ui/client-boundary.test.ts` keeps every `'use client'` module to a short allowlist
-of client-safe `lib/` modules, `tests/build-only-boundary.test.ts` keeps `app/` and
-`components/` from reaching the build-time-only folders above, and `tests/data-boundary.test.ts`
+of client-safe `lib/` modules, `tests/build-only-boundary.test.ts` keeps `app/`,
+`components/` and `proxy.ts` (the Worker's request-time entry) from reaching the build-time-only folders above, and `tests/data-boundary.test.ts`
 freezes the list of `lib/` domain modules that import the `lib/data` snapshot singleton (it may
 shrink, never grow).
 
@@ -3014,7 +3018,7 @@ in the site**, since it names players on no tracked roster. A source probe of th
 event-wide public source of club rosters in each sport (DATA-SOURCES §1.17).
 
 ```bash
-pnpm fetch-club-rosters:volleyball      # data/volleyball/club-rosters.json (TM2Sign's public API; about 25 minutes)
+pnpm fetch-club-rosters:volleyball      # data/volleyball/club-rosters.json (TM2Sign's public API; about 20 minutes)
 pnpm fetch-club-rosters:basketball      # data/basketball/club-rosters.json (The Passport's public API; about 30 minutes)
 pnpm fetch-club-rosters:basketball-circuitstats  # adds the EYBL and UAA teams to it (Circuit Stats; about 15 seconds)
 pnpm fetch-club-rosters:field-hockey    # data/field-hockey/club-rosters.json (the clubs' own pages; about a minute)
@@ -3027,14 +3031,18 @@ fills; basketball in the spring) and compare again after a school's roster chang
 
 - **Girls volleyball: the NCVA Girls Power League (1,185 teams, 7,403 players).** The NCVA (USA Volleyball's
   Northern California region) runs its events on TM2Sign, whose public JSON API (`tm2sign.com/api/public/…`) lists
-  an event's teams and each team's roster with no login. Read: every NC-region girls team, 13s through 17s of the
+  an event's teams and each team's roster with no login. The fetch reads it one request at a time, a second apart,
+  with the site's User-Agent (`lib/sources/http.ts`); the package script runs it with `tsx` as the volleyball build,
+  which that User-Agent names, and the addresses and the reading of a list are `lib/sources/tm2sign.ts`'s
+  (DATA-SOURCES §1.17, §1.18). `--out <path>`, `--fetched-at <iso>` and `--dry-run` as the other fetch scripts take
+  them. Read: every NC-region girls team, 13s through 17s of the
   2026 league (event 2136, the 2025-26 club season, January to May 2026) and 14s through 18s of the 2027 league
   (event 2585, the 2026-27 season, from January 2027; 42 of its 594 teams had posted a roster
   by 2026-11-27). A roster gives a name and a jersey only, so a team carries the classes its age group admits
   (`classYears`: USA Volleyball's July 1 age definition and California's September 1 school cutoff make a 16s team of
   the 2026 league the classes of 2027 and 2028), and a row is compared on those; a player playing up on an older team
   is never matched. Where both leagues list a player at different clubs, the 2027 league's club is the one compared
-  (`clubSeason`). 34 of the TM2Sign clubs map to a record; RAGE VBC (Ripon) is not Belmont's Rage Westside, and
+  (`clubSeason`). 63 of the TM2Sign clubs map to a record; RAGE VBC (Ripon) is not Belmont's Rage Westside, and
   NCVC (Grass Valley) is not Morgan Hill's North Coast. AES (Advanced Event Systems), which also holds NorCal teams'
   rosters at national events, disallows this crawler by name in its robots.txt and was not read.
 - **Boys basketball: The Passport (667 teams, 5,685 players).** The Passport (Open Gym Premier's
@@ -3269,8 +3277,8 @@ test file should be of one kind only:
   files is not a test failure: `pnpm roster-drift` reports it (see "A refresh never holds data back silently").
 
 Beside those, a few suites hold the repository itself: the copy rules, the workflow files and the issue builders,
-the client and build-only import boundaries. Fixtures captured from real (offline) MaxPreps, si.com and league
-responses live under `tests/fixtures/`.
+the client and build-only import boundaries. Fixtures captured from real (offline) MaxPreps, si.com, league,
+TourneyMachine and TM2Sign responses live under `tests/fixtures/`.
 
 When you add a test, decide which kind it is first. If it would have to change because a team won a game, a coach
 edited a roster or a player committed, it is pinned to live data: build the input in the test or read a fixture.
