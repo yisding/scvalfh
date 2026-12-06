@@ -188,7 +188,7 @@ stale=$(grep -c 'so newer scores may be missing' "$tmp/b" || true)
 # league-tournament leagues, the clubs of data/field-hockey/clubs.json (every club has a page, one with no tied player
 # included), the National Hockey Festival's divisions, clubs and teams (lib/festival/festival.ts, as the pages read
 # data/field-hockey/festival.json: all 0 in a build without the festival, HAS_FESTIVAL), the own address of the page /
-# renders and whether the build has /club-season (lib/home.ts HOME_PAGE_PATH, HAS_CLUB_HUB), and each old URL segment of a game as `<segment> <the game's slug>`: every alias (`Game.aliases`,
+# renders and whether the build has /club-season (lib/home.ts HOME_PAGE_PATH; lib/sports/current.ts HAS_CLUB_HUB), and each old URL segment of a game as `<segment> <the game's slug>`: every alias (`Game.aliases`,
 # lib/game-urls.ts: a slug it had, and the id it was published at before slugs, a MaxPreps GUID or sblive-N,
 # cifsds-A-at-B, official-D-A-at-B), and for a schedule-only game (not stored, so nothing lists an alias for it)
 # its `official-` id segment where its slug is that id without the prefix, which is where proxy.ts sends it. A
