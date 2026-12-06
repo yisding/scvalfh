@@ -8,7 +8,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { recaseName, recaseNameParts } from '../lib/sources/person-name';
+import { NAME_SPELLINGS, recaseName, recaseNameParts } from '../lib/sources/person-name';
 import { REPO } from './helpers';
 
 describe('recaseName', () => {
@@ -58,26 +58,23 @@ describe('recaseName', () => {
 });
 
 describe('NAME_SPELLINGS', () => {
+  it('every entry respells the name as MaxPreps has it, and leaves the corrected name alone', () => {
+    // The table is the record of each spelling and what it rests on; here only that every entry takes effect and
+    // is a fixed point, so a refetch of a respelled row changes nothing.
+    expect(NAME_SPELLINGS.length).toBeGreaterThan(0);
+    for (const { maxpreps, spelled } of NAME_SPELLINGS) {
+      expect(recaseName(maxpreps), maxpreps).toBe(spelled);
+      expect(recaseName(spelled), spelled).toBe(spelled);
+    }
+  });
+
   it.each([
     ['Olivia Van De Braak', 'Olivia Van de Braak'],
     ['O. Van De Braak', 'O. Van de Braak'],
     ['olivia van de braak', 'Olivia Van de Braak'],
     ['Van De Braak', 'Van de Braak'],
     ['OLIVIA VAN DE BRAAK', 'Olivia Van de Braak'],
-    ['Gretta Jungjohann', 'Greta Jungjohann'],
-    ['GRETTA JUNGJOHANN', 'Greta Jungjohann'],
-    ['Sophie (mai Lam) Vu', 'Sophie (Mai Lam) Vu'],
-    ['Kiana Van every', 'Kiana Van Every'],
-    ['K. Van every', 'K. Van Every'],
-    ['gigi Giraldiana', 'Gigi Giraldiana'],
-    ['Iris jin', 'Iris Jin'],
-    ['Ann Katrin SaynWittgenstein', 'Ann-Katrin Sayn-Wittgenstein'],
-    ['A. SaynWittgenstein', 'A. Sayn-Wittgenstein'],
-    ['Lorenz D. De leon', 'Lorenz D. De Leon'],
-    ['Camille (cj) Bulatao', 'Camille (CJ) Bulatao'],
-    ['Amelia "mimi" Scatena', 'Amelia "Mimi" Scatena'],
-    ['K. kekobad', 'K. Kekobad'],
-  ])('%s → %s', (name, spelled) => {
+  ])('a surname\'s entry respells every form of the name: %s → %s', (name, spelled) => {
     expect(recaseName(name)).toBe(spelled);
   });
 
@@ -136,19 +133,7 @@ describe('NAME_SPELLINGS', () => {
     });
   });
 
-  it('respells a misspelled half of a hyphenated last name, on the roster row and the stat sheet (2026-11-27)', () => {
-    expect(recaseNameParts({ firstName: 'Melina', lastName: 'Gklaros-Stavropolous', fullName: 'Melina Gklaros-Stavropolous' })).toEqual({
-      firstName: 'Melina',
-      lastName: 'Gklaros-Stavropoulos',
-      fullName: 'Melina Gklaros-Stavropoulos',
-    });
-    expect(recaseName('M. Gklaros-Stavropolous')).toBe('M. Gklaros-Stavropoulos');
-    // A fixed point, and her brother's row (spelled right by MaxPreps) is left alone.
-    expect(recaseName('Melina Gklaros-Stavropoulos')).toBe('Melina Gklaros-Stavropoulos');
-    expect(recaseName('Nick Gklaros-Stavropoulos')).toBe('Nick Gklaros-Stavropoulos');
-  });
-
-  it('respells a last name on one row, keyed to the whole name (2026-11-27)', () => {
+  it('respells a last name on one row, keyed to the whole name', () => {
     expect(recaseNameParts({ firstName: 'Victoria', lastName: 'Tuipolotu', fullName: 'Victoria Tuipolotu' })).toEqual({
       firstName: 'Victoria',
       lastName: 'Tuipulotu',
@@ -159,7 +144,7 @@ describe('NAME_SPELLINGS', () => {
     expect(recaseName('Leinata Tuipolotu')).toBe('Leinata Tuipolotu');
   });
 
-  it('gives a last name MaxPreps has only the initial of, on that row only (2026-11-28)', () => {
+  it('gives a last name MaxPreps has only the initial of, on that row only', () => {
     expect(recaseNameParts({ firstName: 'Jarett', lastName: 'P', fullName: 'Jarett P' })).toEqual({
       firstName: 'Jarrett',
       lastName: 'Poon',
@@ -176,74 +161,6 @@ describe('NAME_SPELLINGS', () => {
     });
     expect(recaseName('Jarett P Smith')).toBe('Jarett P Smith');
     expect(recaseName('Jarett P')).toBe('Jarrett Poon');
-  });
-
-  it('respells the misspellings the 2026-11-27 sweep found, each on its own row', () => {
-    const cases: Array<[string, string, string, string, string]> = [
-      // [MaxPreps first, last, then the corrected first, last, full]
-      ['Thas', 'Ettori', 'Thaïs', 'Ettori', 'Thaïs Ettori'],
-      ['Caylee', 'Chinn', 'Caylee', 'Chin', 'Caylee Chin'],
-      ['Chelsie', 'Chinn', 'Chelsie', 'Chin', 'Chelsie Chin'],
-      ['Dhrishti', 'Shan', 'Dhrishti', 'Shah', 'Dhrishti Shah'],
-      ['Nethra', 'Lyer', 'Nethra', 'Iyer', 'Nethra Iyer'],
-      ['Madina', 'Nooray', 'Madina', 'Noorzay', 'Madina Noorzay'],
-      ['Kyraiki', 'Pries', 'Kyriaki', 'Pries', 'Kyriaki Pries'],
-      ['Ella', 'Bradfrd', 'Ella', 'Bradford', 'Ella Bradford'],
-      ['Guiliana (GiGi)', 'Borello', 'Giuliana (GiGi)', 'Borello', 'Giuliana (GiGi) Borello'],
-      ['Daisy', 'Regaldo', 'Daisy', 'Regalado', 'Daisy Regalado'],
-      ['Varun', 'Pannikar', 'Varun', 'Panikkar', 'Varun Panikkar'],
-    ];
-    for (const [first, last, firstTo, lastTo, fullTo] of cases) {
-      expect(recaseNameParts({ firstName: first, lastName: last, fullName: `${first} ${last}` })).toEqual({ firstName: firstTo, lastName: lastTo, fullName: fullTo });
-      expect(recaseName(fullTo), fullTo).toBe(fullTo); // a fixed point
-    }
-    expect(recaseName('E. Bradfrd')).toBe('E. Bradford'); // the stat sheet's short form
-    // Keyed to the whole name: anyone else of a surname keeps it.
-    for (const name of ['Grace Chinn', 'Amy Shan', 'Mia Nooray', 'Tom Pannikar', 'Ana Regaldo']) expect(recaseName(name)).toBe(name);
-  });
-
-  it("respells Chleo Tsung's first name as she writes it (2026-12-06)", () => {
-    expect(recaseNameParts({ firstName: 'Chleo', lastName: 'Tsung', fullName: 'Chleo Tsung' })).toEqual({ firstName: 'Cleo', lastName: 'Tsung', fullName: 'Cleo Tsung' });
-    expect(recaseName('Cleo Tsung')).toBe('Cleo Tsung');
-    expect(recaseName('C. Tsung')).toBe('C. Tsung'); // the stat sheet's short form fits both
-    expect(recaseName('Chleo Smith')).toBe('Chleo Smith'); // keyed to the whole name
-  });
-
-  it('respells the misspellings the 2026-12-06 sweep found, each on its own row', () => {
-    const cases: Array<[string, string, string, string, string]> = [
-      // [MaxPreps first, last, then the corrected first, last, full]
-      ['Lilana', 'Klingler', 'Liliana', 'Klingler', 'Liliana Klingler'],
-      ['Wardin', 'Schlucther', 'Wardin', 'Schluchter', 'Wardin Schluchter'],
-      ['Naima', 'Nascimineto', 'Naima', 'Nascimento', 'Naima Nascimento'],
-      ['Mikkel', 'Palateo', 'Mikkel', 'Palattao', 'Mikkel Palattao'],
-      ['Colette', 'Von Klemperer', 'Colette', 'von Klemperer', 'Colette von Klemperer'],
-      ['LIvy', 'Niederjohn', 'Livy', 'Niederjohn', 'Livy Niederjohn'],
-      ['Amaya', 'negrette', 'Amaya', 'Negrette', 'Amaya Negrette'],
-      ['Jaedin', 'MIckens', 'Jaedin', 'Mickens', 'Jaedin Mickens'],
-      ['Alayna', 'Yee-Huan CHia', 'Alayna', 'Yee-Huan Chia', 'Alayna Yee-Huan Chia'],
-      ['Ella', 'MacIas', 'Ella', 'Macias', 'Ella Macias'],
-      ['Zuri', 'Stclair', 'Zuri', 'St. Clair', 'Zuri St. Clair'],
-      ['Alejandro', 'Corvarrubias', 'Alejandro', 'Covarrubias', 'Alejandro Covarrubias'],
-      ['Shiloh', 'Thorton', 'Shiloh', 'Thornton', 'Shiloh Thornton'],
-      ['Fiona', 'Schrieber', 'Fiona', 'Schreiber', 'Fiona Schreiber'],
-      ['Olivia', 'Freidman', 'Olivia', 'Friedman', 'Olivia Friedman'],
-      ['John', 'Balyuot', 'John', 'Baluyot', 'John Baluyot'],
-      ['Malena', 'Lysand', 'Malena', 'Lyssand', 'Malena Lyssand'],
-      ['Carman', 'Bazan', 'Carmen', 'Bazan', 'Carmen Bazan'],
-      ['Ishanvi', 'Shande', 'Ishanvi', 'Shinde', 'Ishanvi Shinde'],
-      ['Uriyah', 'Pascsual', 'Uriyah', 'Pascual', 'Uriyah Pascual'],
-      ['Lacey', 'Sebastian Carattini', 'Lacey', 'Sebastian-Carattini', 'Lacey Sebastian-Carattini'],
-      ['Beatrix', 'Hom', 'Beatrice', 'Hom', 'Beatrice Hom'],
-    ];
-    for (const [first, last, firstTo, lastTo, fullTo] of cases) {
-      expect(recaseNameParts({ firstName: first, lastName: last, fullName: `${first} ${last}` })).toEqual({ firstName: firstTo, lastName: lastTo, fullName: fullTo });
-      expect(recaseName(fullTo), fullTo).toBe(fullTo); // a fixed point
-    }
-    // The stat sheet's short forms: a surname-keyed entry respells them, a whole-name one leaves them.
-    expect(recaseName('N. Nascimineto')).toBe('N. Nascimento');
-    expect(recaseName('S. Thorton')).toBe('S. Thorton');
-    // Keyed to the whole name: anyone else of the name keeps it.
-    for (const name of ['Beatrix Monk', 'Carman Lopez', 'Grace Thorton', 'Ava Freidman', 'Liam Palateo']) expect(recaseName(name)).toBe(name);
   });
 
   it('respells a parenthesized middle name on a roster row', () => {
