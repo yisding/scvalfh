@@ -506,6 +506,56 @@ high school team to her club team and back. The join already exists in the data 
 - *For the owner to weigh.* A club team's page puts a named player beside the court and hour of her team's next
   matches. A school's page does the same for its games, and both come from public pages.
 
+**One club page, and what the other sports get (proposed 2026-12-06; the owner asked, nothing decided).** Built as
+first planned, volleyball would have two pages for a club (`/clubs/<slug>` and the club's page in the event, as
+field hockey has `/clubs/sf-hawks` and `/festival/clubs/sf-hawks`), two lists of its teams (the "Teams and programs"
+read from its site, and the league's) and two lists of its players. The proposal is one home for each fact:
+
+- *The club's page is `/clubs/<slug>`, and the only one.* The event has no club pages of its own; its standings,
+  pools and schedule link here.
+- *The team is the unit, and a team has one page for its season*, under its club
+  (`/clubs/<slug>/<season>/<team>`), not one per event: the Power League dates, the tournaments and a qualifier are
+  one schedule to the family that follows the team. The join across events is the team's USAV code
+  (`G16RROCK2NC`), which is the same in every event of a season; the id in an event's feed is not. Field hockey's
+  festival and Shooting Star pages show the cost of the other way: the same team has a page in each.
+- *The club page, in order:* who the club is (as now); its teams this season from the league's feed, by age group,
+  each with its place, its next day of play and the tracked players on it (name and school; the grade, the status
+  words and the sources are on the team's page); then the tracked players with no team this season (last season's
+  team, an earlier club, a club a page only lists), in today's full rows; then the club's own programs, less the
+  team lists the feed now gives; then the sources.
+- *The season is said, not assumed.* A tie's team is last season's until this season's roster is posted: on
+  2026-12-06, 468 players are on a 2026 team and 6 on a 2027 one. Players sit under "2025-26 teams" until their
+  2027 roster is read, so a page never shows last year's team as this year's.
+- *`/clubs` stays the list of clubs with a record, by region*, each row gaining its teams in the league. The 56
+  league clubs with no record are counted in one line, not listed.
+- *The other sports take the same page, not a second design.* The page is one set of parts, and a part shows only
+  where a sport has the data: every sport has the club, its players and its sources; only volleyball has a feed
+  of results, so only volleyball has team pages, places and schedules. A team page with no results would hold
+  three to eight names and nothing else, so soccer and basketball get none until a league's results are read
+  (ECNL's on Athlete One and The Passport's are candidates, unprobed).
+- *Players by club team, across the board where the data carries it.* Counted on 2026-12-06 from each
+  `clubs.json` (current ties):
+
+  | Build | Largest club | Its players, teams | Ties with no team | By team? |
+  |---|---|---|---|---|
+  | Soccer | MVLA | 86 on 13 | 5 of 583 | Yes: about 7 a team, where today's list is 86 names by surname |
+  | Basketball | San Jose Spartans | 28 on 6 | 23 of 252 | Yes |
+  | Volleyball | Mountain View | 78 on 39 | 32 of 701 | By age group, then team: about 2 a team |
+  | Field hockey | SF Hawks | 36 on 4, 16 with none | 74 of 184 | Mostly no: one list, the team a fact on the row |
+
+  One rule for every build, so a reader can predict it: a club's players are grouped by team when at least two
+  thirds of them have one, and listed as now otherwise; teams run oldest first; a player with no team follows
+  under "No team named". In field hockey that groups Rush (15 players, all with a team) and leaves SF Hawks (20 of
+  36), HTC (14 of 27) and NorCal Impact (8 of 28) as they are. The soccer wording of a team (`components/words/club-team-words.ts`) already gives one shape to group on.
+- *The same grouping from the school's side.* A school's team page keeps the club line on each roster row (DESIGN
+  §17.4) and gains one summary above the roster's footnote: its players by club and team ("Vision 17 Blue 3 ·
+  MVVC G 16 Red 2"), each linking the club's page, or the team's where there is one. In every build with the
+  recruiting pages.
+- *Order.* Volleyball first, while its school season is over and a change to its pages disturbs no one; soccer and
+  basketball, whose seasons run to February and March, take the grouping once volleyball's has been read on real
+  pages; field hockey's festival club pages fold into `/clubs/<slug>` only if the owner wants it, since the
+  festival also lists clubs from other states that have no record here.
+
 **Order of work.**
 
 1. *Foundations (to mid December).* `lib/sources/tm2sign.ts` (addresses and a pure `normalize`, build-only) and
@@ -514,8 +564,8 @@ high school team to her club team and back. The join already exists in the data 
    (an empty file outside the volleyball build). A trimmed fixture captured from event 2136. The join of ties to
    teams, on the 2026 league, where 468 players already have one.
 2. *Pages (to Jan 2).* A hub; an age group's page (season standings, then each round's groups, pools and
-   brackets); a team's page (place, league points by round, matches by day with set scores, court and site); a
-   club's teams with their merged schedule, linked both ways with `/clubs/<slug>` through `clubSlugs`; a schedule
+   brackets); a team's page (place, league points by round, matches by day with set scores, court and site); the
+   club's page (whether a second one in the event or `/clubs/<slug>` reworked is "One club page" above); a schedule
    page per day of play. The players' links in both directions. A row in the More menu. A volleyball
    `/club-calendar` (listed under "Not done yet" above) from the events list and ncva.com, which can ship before
    any match exists.
