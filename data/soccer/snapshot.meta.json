@@ -7,13 +7,13 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0",
-  "contentHash": "554d1c5db2dd7446fa227c1cae33e39e0c8fcb4200d2479d530d9bed2b45f7e4",
+  "contentHash": "6cca3d9a0ec796d430034ba3e2df260d228a3f8837eddbfd951b4f3eefe4a1f3",
   "counts": {
     "byLeague": {
       "bval": {
         "backfilled": 2,
         "finals": 39,
-        "games": 265,
+        "games": 263,
         "leagueGames": 189,
         "teams": 26
       },
@@ -47,8 +47,8 @@
       },
       "scval": {
         "backfilled": 2,
-        "finals": 32,
-        "games": 167,
+        "finals": 33,
+        "games": 166,
         "leagueGames": 92,
         "teams": 15
       },
@@ -67,21 +67,21 @@
         "teams": 6
       }
     },
-    "finals": 133,
-    "games": 1000,
+    "finals": 134,
+    "games": 998,
     "leagueGames": 677,
     "mismatches": 16,
-    "pending": 10,
+    "pending": 7,
     "teams": 123
   },
   "crossCheck": {
-    "agreements": 37,
+    "agreements": 36,
     "backfilled": 7,
-    "compared": 96,
+    "compared": 82,
     "conflicts": 2,
     "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-06T14:38:59.663Z",
+  "fetchedAt": "2026-12-06T22:01:51.503Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -161,7 +161,7 @@
   "requests": {
     "maxpreps": 158,
     "official": 7,
-    "sblive": 48
+    "sblive": 47
   },
   "sources": [
     {
@@ -1235,11 +1235,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive milpitas games",
-      "rowCount": 17,
-      "status": "ok"
-    },
-    {
       "label": "sblive nueva games",
       "rowCount": 5,
       "status": "ok"
@@ -1266,7 +1261,7 @@
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1036,
+      "rowCount": 1037,
       "status": "ok"
     },
     {
@@ -1288,7 +1283,7 @@
   "today": "2026-12-06",
   "warnings": 44,
   "window": {
-    "firstGame": "2026-11-17T19:00:00",
+    "firstGame": "2026-11-19T15:30:00",
     "lastGame": "2027-02-17T18:30:00",
     "lastLeagueGame": "2027-02-17T18:30:00"
   }

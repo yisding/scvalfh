@@ -1,72 +1,6 @@
 {
-  "fetchedAt": "2026-12-06T14:38:59.663Z",
+  "fetchedAt": "2026-12-06T22:01:51.503Z",
   "fixtures": [
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Milpitas",
-              "name": "Milpitas",
-              "result": null,
-              "score": null,
-              "slug": "milpitas",
-              "teamId": "8ff5a211-5896-4289-9596-760a8179c34d"
-            },
-            "contestId": "1be24816-df80-4d93-9bb8-b44b2c3744ba",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-11-17",
-            "dateLocal": "2026-11-17T19:00:00",
-            "dateUtc": "2026-11-18T03:00:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "San Jose",
-              "name": "Piedmont Hills",
-              "result": null,
-              "score": null,
-              "slug": "piedmont-hills",
-              "teamId": "2bbd7758-7073-4238-9aaf-8d4d7360b6b1"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-12-01T08:33:05",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "score-pending",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/milpitas-vs-piedmont-hills-san-jose/11-17-2026/?c=1be24816-df80-4d93-9bb8-b44b2c3744ba",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/piedmont-hills-high-school-san-jose-ca/gamca4df35d1d?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=post"
-            },
-            "venue": {
-              "text": "Piedmont Hills HS"
-            }
-          },
-          "ref": "1be24816-df80-4d93-9bb8-b44b2c3744ba"
-        }
-      },
-      "id": "2026-11-17-milpitas-at-piedmont-hills",
-      "published": [
-        {
-          "contestId": "1be24816-df80-4d93-9bb8-b44b2c3744ba"
-        }
-      ]
-    },
     {
       "claims": {
         "maxpreps": {
@@ -2976,71 +2910,6 @@
         "maxpreps": {
           "game": {
             "away": {
-              "name": "Non Varsity Opponent",
-              "result": null,
-              "score": null,
-              "slug": null,
-              "teamId": "4fc9dcd1-3d2c-4d0a-998e-4340bac0ac02"
-            },
-            "contestId": "3b6d2403-22b8-45d3-87dd-449342808b3e",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-12-01",
-            "dateLocal": "2026-12-01T19:00:00",
-            "dateUtc": "2026-12-02T03:00:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "San Jose",
-              "name": "Piedmont Hills",
-              "result": null,
-              "score": null,
-              "slug": "piedmont-hills",
-              "teamId": "2bbd7758-7073-4238-9aaf-8d4d7360b6b1"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-12-02T07:29:52",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "score-pending",
-            "urls": {
-              "goFan": null,
-              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/non-varsity-opponent-intl-vs-piedmont-hills-san-jose-ca/12-1-2026/?c=3b6d2403-22b8-45d3-87dd-449342808b3e",
-              "nfhsStream": null
-            },
-            "venue": {
-              "text": "Piedmont Hills HS"
-            }
-          },
-          "ref": "3b6d2403-22b8-45d3-87dd-449342808b3e"
-        }
-      },
-      "id": "2026-12-01-name:nonvarsityopponent-at-piedmont-hills",
-      "published": [
-        {
-          "contestId": "3b6d2403-22b8-45d3-87dd-449342808b3e"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
               "city": "Morgan Hill",
               "name": "Oakwood",
               "result": "L",
@@ -4349,7 +4218,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-04T22:41:39",
+              "maxprepsModifiedOn": "2026-12-06T17:57:59",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -7073,7 +6942,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-05T21:19:42",
+              "maxprepsModifiedOn": "2026-12-06T18:47:26",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -8333,8 +8202,8 @@
             "away": {
               "city": "Cupertino",
               "name": "Homestead",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 1,
               "slug": "homestead",
               "teamId": "738a2432-7acb-4ad6-b041-115ec0f331c2"
             },
@@ -8347,13 +8216,13 @@
             "dateKey": "2026-12-05",
             "dateLocal": "2026-12-05T14:00:00",
             "dateUtc": "2026-12-06T00:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Honolulu",
               "name": "Kamehameha Kapalama",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 11,
               "slug": null,
               "teamId": "f9a78201-53fd-4ec5-a620-b919d0674414"
             },
@@ -8366,13 +8235,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-10-27T10:13:13",
+              "maxprepsModifiedOn": "2026-12-06T20:40:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/inter-state/soccer/girls/match/homestead-cupertino-ca-vs-kamehameha-kapalama-honolulu-hi/12-5-2026/?c=b67324ea-ae7b-451c-bef6-14197b70af24",
@@ -8762,7 +8631,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-05T22:25:57",
+              "maxprepsModifiedOn": "2026-12-06T21:28:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -9566,7 +9435,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T00:05:20",
+              "maxprepsModifiedOn": "2026-12-06T17:59:19",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -13346,7 +13215,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T08:29:57",
+              "maxprepsModifiedOn": "2026-12-06T14:58:21",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -13412,7 +13281,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T08:29:24",
+              "maxprepsModifiedOn": "2026-12-06T17:58:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -13807,7 +13676,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T08:30:18",
+              "maxprepsModifiedOn": "2026-12-06T20:29:51",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -17916,7 +17785,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T08:30:35",
+              "maxprepsModifiedOn": "2026-12-06T17:59:03",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -25440,7 +25309,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-04T20:13:00",
+              "maxprepsModifiedOn": "2026-12-06T19:28:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -27008,7 +26877,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-04T02:59:26",
+              "maxprepsModifiedOn": "2026-12-06T19:59:27",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -43243,7 +43112,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-18T17:58:30",
+              "maxprepsModifiedOn": "2026-12-06T17:29:45",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -48892,7 +48761,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T11:03:08",
+              "maxprepsModifiedOn": "2026-12-06T19:28:25",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -49949,7 +49818,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-04T18:02:31",
+              "maxprepsModifiedOn": "2026-12-06T19:59:16",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -50345,7 +50214,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-05T08:31:23",
+              "maxprepsModifiedOn": "2026-12-06T19:28:31",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -50708,7 +50577,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-04T18:29:45",
+              "maxprepsModifiedOn": "2026-12-06T19:28:20",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
