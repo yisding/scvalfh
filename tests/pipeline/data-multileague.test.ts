@@ -4,7 +4,8 @@
  * fixes the expected PCAL tables; the D2 corpus fills (6541425, 6543072 absent-fixture; 6499423
  * score-pending) are asserted here because they need the official step's unmatched fixtures and
  * the si.com step's backfill together. Every other si.com-sourced score would be a new,
- * uninvestigated input: the lists below are exact.
+ * uninvestigated input: the lists below are exact. This file is the one owner of the corpus run's PCAL and MCAL
+ * tables (tests/fetch-data.test.ts runs the same corpus through the CLI and holds what is the CLI's).
  *
  * Every assertion message names the module that produces the value, so a failure is routed to its
  * owner. The corpus's manifest names four leagues: the EAL (added later) is frozen "not fetched in this
@@ -15,11 +16,13 @@ import { readFileSync } from 'node:fs';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { loadSnapshot } from '../lib/snapshot/snapshot-load';
-import type { DivisionId, LeagueId, Snapshot, Standing } from '../lib/types';
-import { corpusSnapshotPath } from './helpers';
+import { ALL_DIVISIONS, LEAGUES } from '../../lib/leagues';
+import { readManifest } from '../../lib/pipeline/corpus';
+import { loadSnapshot } from '../../lib/snapshot/snapshot-load';
+import type { DivisionId, LeagueId, Snapshot, Standing } from '../../lib/types';
+import { corpusDir, corpusSnapshotPath } from '../helpers';
 
-type DataModule = typeof import('../lib/data');
+type DataModule = typeof import('../../lib/data');
 
 interface Variant {
   name: 'si.com' | '--no-sblive';
@@ -34,7 +37,7 @@ const variants: Variant[] = [];
 async function load(name: Variant['name'], file: string): Promise<Variant> {
   process.env.SCVAL_SNAPSHOT = file;
   vi.resetModules();
-  const data = (await import('../lib/data')) as DataModule;
+  const data = (await import('../../lib/data')) as DataModule;
   const snapshot = loadSnapshot(JSON.parse(readFileSync(file, 'utf8')) as unknown);
   return { name, file, snapshot, data };
 }
@@ -80,34 +83,24 @@ const MCAL_TABLE = [
 const MCAL_SEEDS = ['tamalpais', 'university-sf', 'redwood', 'marin-catholic', 'convent-sacred-heart', 'lick-wilmerding'];
 
 describe('both runs: the corpus leagues through lib/data', () => {
-  it('serve 102 teams, every corpus league fresh (the EAL, SoCal and the independents frozen), and the configured division tables', () => {
+  it('serve every registry team, every corpus league fresh (the others frozen), and the configured division tables', () => {
+    // The corpus was captured for the leagues its manifest names; the registry's size and its other leagues are the
+    // config's, read from it here so a school or a league added to the registry changes nothing in this test.
+    const inCorpus: readonly string[] = readManifest(corpusDir('all-2026-10-02')).leagues;
     for (const v of variants) {
-      expect(v.data.getCounts().teams, `lib/pipeline/steps/assemble.ts: teams [${v.name}]`).toBe(102);
+      expect(v.data.getCounts().teams, `lib/pipeline/steps/assemble.ts: teams [${v.name}]`).toBe(
+        ALL_DIVISIONS.reduce((n, d) => n + d.expectedTeams, 0),
+      );
       expect(
         v.data.getLeagueIds().map((l) => `${l}:${v.data.getLeagueHealth(l).state}`),
         `lib/pipeline/steps/standings.ts: LeagueHealth states [${v.name}]`,
-      ).toEqual([
-        'scval:fresh',
-        'bval:fresh',
-        'pcal:fresh',
-        'mcal:fresh',
-        'eal:frozen',
-        'sunset:frozen',
-        'city:frozen',
-        'north-county:frozen',
-        'metro:frozen',
-        'independents:frozen',
-      ]);
-      const shape = (['scval', 'bval', 'pcal', 'mcal', 'eal'] as const).map((l) =>
-        v.data.getLeagueSummary(l)!.divisions.map((d) => `${d.id}:${d.heading ?? '-'}:${v.data.getStandings(d.id).length}`),
-      );
-      expect(shape, `lib/data.ts getStandings [${v.name}]`).toEqual([
-        ['de-anza:De Anza:7', 'el-camino:El Camino:8'],
-        ['mt-hamilton:Mt. Hamilton:6', 'santa-teresa:Santa Teresa:6'],
-        ['pcal:-:7'],
-        ['marin-county:-:9'],
-        ['eal:-:6'],
-      ]);
+      ).toEqual(LEAGUES.map((l) => `${l.id}:${inCorpus.includes(l.id) ? 'fresh' : 'frozen'}`));
+      for (const l of LEAGUES) {
+        expect(
+          v.data.getLeagueSummary(l.id)!.divisions.map((d) => `${d.id}:${d.heading ?? '-'}:${v.data.getStandings(d.id).length}`),
+          `lib/data.ts getStandings [${v.name}] ${l.id}`,
+        ).toEqual(l.divisions.map((d) => `${d.id}:${l.divisions.length === 1 ? '-' : d.label}:${d.expectedTeams}`));
+      }
     }
   });
 

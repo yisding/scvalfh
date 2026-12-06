@@ -14,12 +14,10 @@
  * They are NOT a complete league, so tests/rosters-file.test.ts's rebuild check (which needs every
  * team of a league) leaves these leagues alone. The checks below cover the sample instead: the
  * parsers read the captures, the scripts build exactly what the parsers read (into a temp file
- * pinned to the captures, never the committed data/, which a refresh rewrites), the scripts' offline
- * mode handles a league whose captures are partly missing (per-team failure, carried forward, SCVAL
- * untouched), and the committed files hold only facts that stay true across refreshes. The
- * committed player stats are what the scheduled refresh just wrote and tests before committing, so
- * any status the schema allows passes there ('error' and 'pending' are honest states); coverage is
- * asserted on the files built from the captures.
+ * pinned to the captures), and the scripts' offline mode handles a league whose captures are partly
+ * missing (per-team failure, carried forward, the leagues outside the run untouched), over a previous
+ * file that is itself built from the captures. Nothing here reads the committed data/field-hockey
+ * files, which a refresh rewrites: what must hold of those is tests/refresh/live-data.test.ts.
  */
 
 import { copyFileSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs';
@@ -33,15 +31,11 @@ import { PlayerStatsFileSchema, type PlayerStatsFile } from '../lib/players/play
 import { RostersSchema, type Rosters } from '../lib/players/rosters-schema';
 import { parsePlayerStats, joinToRoster } from '../lib/sources/maxpreps-player-stats';
 import { parseRosterPage, parseRosterTable } from '../lib/sources/maxpreps-roster';
-import { TEAMS, getTeamBySlug } from '../lib/teams';
-import { FIXTURE_DIR, REPO, runScript } from './helpers';
+import { getTeamBySlug } from '../lib/teams';
+import { FIXTURE_DIR, runScript } from './helpers';
 
 const ROSTER_SAMPLE = ['leigh', 'greenfield', 'del-mar', 'stevenson', 'monterey', 'university-sf', 'marin-catholic'];
 const STATS_SAMPLE = ['leigh', 'stevenson', 'university-sf', 'marin-catholic', 'berkeley', 'del-mar', 'monterey'];
-
-/** The committed files: only facts that hold across refreshes are asserted against them. */
-const rostersFile = JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'rosters.json'), 'utf8')) as Rosters;
-const statsFile = JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'player-stats.json'), 'utf8')) as PlayerStatsFile;
 
 const html = (slug: string) => readFileSync(path.join(FIXTURE_DIR, `roster-${slug}.html`), 'utf8');
 const statsRaw = (slug: string): unknown =>
@@ -62,11 +56,11 @@ const OTHERS = 'bval,pcal,mcal,eal';
 const IN_RUN = new Set(OTHERS.split(','));
 const outsideRun = (slug: string) => !IN_RUN.has(leagueOf(slug));
 
-/** A directory holding only the sampled captures. */
-function sampleDir(prefix: 'roster' | 'stats') {
+/** A directory holding only the sampled captures, less the teams of `without`. */
+function sampleDir(prefix: 'roster' | 'stats', without: readonly string[] = []) {
   const dir = mkdtempSync(path.join(tmpdir(), `scvalfh-sample-${prefix}-`));
   const [slugs, ext] = prefix === 'roster' ? [ROSTER_SAMPLE, 'html'] : [STATS_SAMPLE, 'json'];
-  for (const s of slugs) copyFileSync(path.join(FIXTURE_DIR, `${prefix}-${s}.${ext}`), path.join(dir, `${prefix}-${s}.${ext}`));
+  for (const s of slugs.filter((x) => !without.includes(x))) copyFileSync(path.join(FIXTURE_DIR, `${prefix}-${s}.${ext}`), path.join(dir, `${prefix}-${s}.${ext}`));
   return dir;
 }
 const tmpFile = (name: string) => path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-sample-out-')), name);
@@ -77,7 +71,7 @@ const tmpFile = (name: string) => path.join(mkdtempSync(path.join(tmpdir(), 'scv
  * failed teams and still write the file. Built once; this is what the sampled checks compare to,
  * so none of them depends on what the scheduled refresh last committed.
  */
-let pinnedMemo: { rosters: Rosters; rostersPath: string; stats: PlayerStatsFile } | null = null;
+let pinnedMemo: { rosters: Rosters; rostersPath: string; stats: PlayerStatsFile; statsPath: string } | null = null;
 function pinned() {
   if (pinnedMemo) return pinnedMemo;
   const rostersPath = tmpFile('rosters.json');
@@ -88,6 +82,7 @@ function pinned() {
   if (st.status !== 1) throw new Error(`fetch-player-stats: expected exit 1, got ${st.status}: ${st.stderr}`);
   pinnedMemo = {
     rostersPath,
+    statsPath,
     rosters: RostersSchema.parse(JSON.parse(readFileSync(rostersPath, 'utf8')) as unknown),
     stats: PlayerStatsFileSchema.parse(JSON.parse(readFileSync(statsPath, 'utf8')) as unknown),
   };
@@ -205,17 +200,6 @@ describe('data/field-hockey/rosters.json, rebuilt from the sampled captures', ()
   });
 });
 
-describe('the committed data/field-hockey/rosters.json', () => {
-  it('has every other league covered: each team read at least once (ok, empty or carried forward), none pending', () => {
-    for (const t of TEAMS.filter((x) => x.league !== 'scval')) {
-      const row = rostersFile.teams.find((r) => r.slug === t.slug)!;
-      expect(['ok', 'empty', 'carried-forward'], t.slug).toContain(row.status);
-      expect(row.maxprepsTeamId, t.slug).toBe(t.id);
-    }
-    expect(RostersSchema.safeParse(rostersFile).success).toBe(true);
-  });
-});
-
 describe('player-stats rollups of BVAL, PCAL and MCAL teams', () => {
   it('read a tracked rollup, keep an untracked stat null, and join every row to the roster', () => {
     for (const slug of ['leigh', 'stevenson', 'university-sf', 'marin-catholic']) {
@@ -303,44 +287,43 @@ describe('data/field-hockey/player-stats.json, rebuilt from the sampled captures
   });
 });
 
-describe('the committed data/field-hockey/player-stats.json', () => {
-  it('holds a row for every other league\'s team, in any status the schema allows, under the registry id', () => {
-    // error (a team's first transient failure) and pending (no run covered it yet) are published
-    // states, not test failures: the refresh runs this suite before it commits the file.
-    expect(PlayerStatsFileSchema.safeParse(statsFile).success).toBe(true);
-    for (const t of TEAMS.filter((x) => x.league !== 'scval')) {
-      const row = statsFile.teams.find((r) => r.slug === t.slug)!;
-      expect(['ok', 'none', 'carried-forward', 'error', 'pending'], t.slug).toContain(row.status);
-      if (row.status === 'ok' || row.status === 'none') expect(row.maxprepsTeamId, t.slug).toBe(t.id);
-    }
-  });
-});
-
+/**
+ * A second run over the files the first one built (`pinned()`), of BVAL and the PCAL alone, a day later, with two of
+ * the captures gone. Every kind of row is in it: a team read again, a team read before whose capture is gone (carried
+ * forward: Leigh with its players, Del Mar with none), a team never read (still an error), and the leagues outside
+ * the run (the MCAL's rows, read or failed, the EAL's, and SCVAL's and SoCal's pending ones), kept as they were.
+ */
 describe('scripts offline over a partly captured league', () => {
-  const committedRoster = (slug: string) => rostersFile.teams.find((t) => t.slug === slug)!;
-  const committedStats = (slug: string) => statsFile.teams.find((t) => t.slug === slug)!;
+  const SECOND_RUN = new Set(['bval', 'pcal']);
+  const GONE = ['leigh', 'del-mar'];
+  const LATER = '2026-10-05T00:00:00.000Z';
   /** A row the run could read (ok, empty / none, or itself carried forward) is carried; error and pending are not. */
   const carriable = (status: string) => status !== 'error' && status !== 'pending';
-
-  it('fetch-rosters: reads the captured teams, carries forward the rest, leaves SCVAL and SoCal byte for byte', () => {
-    const dir = sampleDir('roster');
-    const out = tmpFile('rosters.json');
-    copyFileSync(path.join(REPO, 'data', 'field-hockey', 'rosters.json'), out);
-    const res = runScript('scripts/fetch-rosters.ts', ['--fixtures', dir, '--leagues', OTHERS, '--out', out, '--fetched-at', '2026-10-04T00:00:00.000Z']);
+  const secondRun = (script: string, prefix: 'roster' | 'stats', previous: string, rest: string[] = []) => {
+    const out = tmpFile(path.basename(previous));
+    copyFileSync(previous, out);
+    const res = runScript(script, ['--fixtures', sampleDir(prefix, GONE), '--leagues', [...SECOND_RUN].join(','), ...rest, '--out', out, '--fetched-at', LATER]);
     // Teams without a capture failed this run, so the exit code says so; the file is written anyway.
     expect(res.status, res.stderr).toBe(1);
-    const built = RostersSchema.parse(JSON.parse(readFileSync(out, 'utf8')) as unknown);
+    return JSON.parse(readFileSync(out, 'utf8')) as unknown;
+  };
+
+  it('fetch-rosters: reads the captured teams, carries forward the rest, leaves the other leagues byte for byte', () => {
+    const built = RostersSchema.parse(secondRun('scripts/fetch-rosters.ts', 'roster', pinned().rostersPath));
+    const seen = new Set<string>();
     for (const t of built.teams) {
-      const before = committedRoster(t.slug);
-      if (outsideRun(t.slug)) {
+      const before = rosterRow(t.slug);
+      if (!SECOND_RUN.has(leagueOf(t.slug))) {
         expect(t, t.slug).toEqual(before);
-      } else if (ROSTER_SAMPLE.includes(t.slug)) {
-        // Read from the capture, whatever the committed row held.
+        seen.add(`kept ${before.status}`);
+      } else if (ROSTER_SAMPLE.includes(t.slug) && !GONE.includes(t.slug)) {
+        // Read from the capture, whatever the earlier row held.
         const page = parseRoster(t.slug);
         expect(t.status, t.slug).toBe(page.players.length ? 'ok' : 'empty');
         expect(t.players, t.slug).toEqual(page.players);
-        expect(t.fetchedAt, t.slug).toBe('2026-10-04T00:00:00.000Z');
+        expect(t.fetchedAt, t.slug).toBe(LATER);
         expect(t.error, t.slug).toBeNull();
+        seen.add('read');
       } else if (carriable(before.status)) {
         // The failed fetch keeps the earlier rows (an empty roster stays empty), and its own stamp
         // says when they were read.
@@ -349,39 +332,42 @@ describe('scripts offline over a partly captured league', () => {
         expect(t.athleteCount, t.slug).toBe(before.athleteCount);
         expect(t.fetchedAt, t.slug).toBe(before.fetchedAt);
         expect(t.error, t.slug).toMatch(/ENOENT/);
+        seen.add(`carried ${before.status}`);
       } else {
         expect(t.status, t.slug).toBe('error');
         expect(t.players, t.slug).toEqual([]);
+        seen.add('failed again');
       }
     }
+    // The second run is built to hold every case; none of the branches above is skipped.
+    expect([...seen].sort()).toEqual(['carried empty', 'carried ok', 'failed again', 'kept error', 'kept ok', 'kept pending', 'read']);
   });
 
   it('fetch-player-stats: the same, joined to rosters pinned to the captures', () => {
-    const dir = sampleDir('stats');
-    const out = tmpFile('player-stats.json');
-    copyFileSync(path.join(REPO, 'data', 'field-hockey', 'player-stats.json'), out);
-    const res = runScript('scripts/fetch-player-stats.ts', ['--fixtures', dir, '--leagues', OTHERS, '--rosters', pinned().rostersPath, '--out', out, '--fetched-at', '2026-10-04T00:00:00.000Z']);
-    expect(res.status, res.stderr).toBe(1);
-    const built = PlayerStatsFileSchema.parse(JSON.parse(readFileSync(out, 'utf8')) as unknown);
+    const built = PlayerStatsFileSchema.parse(secondRun('scripts/fetch-player-stats.ts', 'stats', pinned().statsPath, ['--rosters', pinned().rostersPath]));
+    const seen = new Set<string>();
     for (const t of built.teams) {
-      const before = committedStats(t.slug);
-      if (outsideRun(t.slug)) {
+      const before = statsRow(t.slug);
+      if (!SECOND_RUN.has(leagueOf(t.slug))) {
         expect(t, t.slug).toEqual(before);
-      } else if (STATS_SAMPLE.includes(t.slug)) {
-        // Read from the capture, whatever the committed row held.
-        const want = statsRow(t.slug);
-        expect(t.status, t.slug).toBe(want.status);
-        expect({ ...t, fetchedAt: null }, t.slug).toEqual({ ...want, fetchedAt: null });
-        expect(t.fetchedAt, t.slug).toBe('2026-10-04T00:00:00.000Z');
+        seen.add(`kept ${before.status}`);
+      } else if (STATS_SAMPLE.includes(t.slug) && !GONE.includes(t.slug)) {
+        // Read from the capture again: the same row, under this run's stamp.
+        expect({ ...t, fetchedAt: null }, t.slug).toEqual({ ...before, fetchedAt: null });
+        expect(t.fetchedAt, t.slug).toBe(LATER);
+        seen.add('read');
       } else if (carriable(before.status)) {
-        // A team with no stats stays 'none' (the coach entered none); one with rows keeps them.
+        // A team with rows keeps them, and one MaxPreps had none for keeps none.
         expect(t.status, t.slug).toBe('carried-forward');
         expect(t.players, t.slug).toEqual(before.players);
         expect(t.fetchedAt, t.slug).toBe(before.fetchedAt);
         expect(t.error, t.slug).toMatch(/ENOENT/);
+        seen.add(`carried ${before.status}`);
       } else {
         expect(t.status, t.slug).toBe('error');
+        seen.add('failed again');
       }
     }
+    expect([...seen].sort()).toEqual(['carried none', 'carried ok', 'failed again', 'kept error', 'kept none', 'kept ok', 'kept pending', 'read']);
   });
 });

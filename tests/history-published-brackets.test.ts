@@ -5,8 +5,8 @@
  * /playoffs draws the current season's with (components/history/PublishedBracketsBlock.tsx).
  *
  * Each file is held to the contract (one tree per division, every game decided, every winner going on), each
- * build's page opens on the CCS block, before any league, with a champion row per CCS division, and the finals a
- * reader sees first are asserted literally: this is committed data, and the page prints it.
+ * build's page opens on the CCS block, before any league, with a champion row per CCS division, and a level game
+ * MaxPreps marks a winner of reads as drawn. No champion or score is repeated here: the files are the record.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -31,13 +31,6 @@ function read(sport: SportId) {
   );
 }
 
-/** Every CCS division of the championship, in the order the page lists its champions. */
-const CCS_DIVISIONS: Record<SportId, string[]> = {
-  volleyball: ['Open Division', 'Division 1', 'Division 2', 'Division 3', 'Division 4', 'Division 5'],
-  soccer: ['Division I', 'Division II', 'Division III', 'Division IV', 'Division V'],
-  basketball: ['Division I', 'Division II', 'Division III', 'Division IV', 'Division V'],
-};
-
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.resetModules();
@@ -47,8 +40,12 @@ describe.each(SPORTS)('%s: the 2025-26 brackets read whole', (sport) => {
   const file = read(sport);
   const brackets = file.published!.brackets as TournamentBracket[];
 
-  it('holds every CCS division, each with a champion, and only CIF State divisions a team of ours played in', () => {
-    expect(brackets.filter((b) => b.event === 'ccs').map((b) => b.name)).toEqual(CCS_DIVISIONS[sport]);
+  /** Every CCS division of the championship, in the order the page lists its champions. */
+  const ccsDivisions = brackets.filter((b) => b.event === 'ccs').map((b) => b.name);
+
+  it('holds the CCS divisions, each with a champion, and only CIF State divisions a team of ours played in', () => {
+    expect(ccsDivisions.length).toBeGreaterThan(0);
+    expect(new Set(ccsDivisions).size).toBe(ccsDivisions.length);
     for (const b of brackets) expect(publishedChampion(b), `${b.event} ${b.name}`).not.toBeNull();
     expect(brackets.filter((b) => b.event === 'cif').length).toBeGreaterThan(0);
     // No transcribed section or tournament: those are field hockey's.
@@ -77,7 +74,7 @@ describe.each(SPORTS)('%s: the 2025-26 brackets read whole', (sport) => {
     expect(at('ccs')).toBeLessThan(at('cif'));
     expect(at('cif')).toBeLessThan(at('scval'));
     const ccs = textOf(sectionById(html, 'ccs')!);
-    for (const name of CCS_DIVISIONS[sport]) expect(ccs).toContain(`${name} champion`);
+    for (const name of ccsDivisions) expect(ccs).toContain(`${name} champion`);
     expect(ccs).toContain('Brackets, seeds and results as MaxPreps had them on');
     // One jump row per block, each with its own name, and no id twice.
     expect(html).toContain('aria-label="CCS brackets"');
@@ -86,23 +83,7 @@ describe.each(SPORTS)('%s: the 2025-26 brackets read whole', (sport) => {
   });
 });
 
-describe('the finals a reader sees first', () => {
-  const champion = (sport: SportId, event: 'ccs' | 'cif', name: string) => {
-    const b = read(sport).published!.brackets.find((x) => x.event === event && x.name === name) as TournamentBracket;
-    const c = publishedChampion(b)!;
-    return `${c.name}: ${c.detail}`;
-  };
-
-  it('volleyball: Archbishop Mitty won the 2025 CCS Open Division', () => {
-    expect(champion('volleyball', 'ccs', 'Open Division')).toBe('Archbishop Mitty: Beat Saint Francis 3-0 in the final');
-    expect(champion('volleyball', 'ccs', 'Division 1')).toBe('Milpitas: Beat Menlo-Atherton 3-1 in the final');
-    expect(champion('volleyball', 'cif', 'Division III')).toBe('Academy of Our Lady of Peace: Beat Sequoia 3-0 in the final');
-  });
-
-  it('soccer: Los Gatos won the 2026 CCS Division I', () => {
-    expect(champion('soccer', 'ccs', 'Division I')).toBe('Los Gatos: Beat Saint Francis 4-3 in the final');
-  });
-
+describe('a level final score in a published bracket', () => {
   it('soccer: a level game MaxPreps marks a winner of reads as drawn, the tiebreak unreported, never "beat … 1–1"', async () => {
     vi.stubEnv('SCVAL_SPORT', 'soccer');
     vi.resetModules();
@@ -110,14 +91,10 @@ describe('the finals a reader sees first', () => {
     const brackets = read('soccer').published!.brackets as TournamentBracket[];
     const view = tournamentBracketsView(brackets.filter((b) => b.event === 'ccs'), [], '9999-12-31');
     const ties = view.brackets.flatMap((b) => b.rounds.flatMap((r) => r.ties));
-    const woodside = ties.find((t) => t.sentence.startsWith('Woodside'))!;
-    expect(woodside.sentence).toMatch(/^Woodside \(\d+\) and Palo Alto \(\d+\) drew 1–1; Woodside \(\d+\) went through\.$/);
-    expect(woodside.note).toBe('Tiebreak not reported');
+    const drawn = ties.filter((t) => / drew (\d+)–\1; /.test(t.sentence));
+    expect(drawn.length).toBeGreaterThan(0);
+    for (const t of drawn) expect(t.sentence).toMatch(/^.+ \(\d+\) and .+ \(\d+\) drew (\d+)–\1; .+ \(\d+\) went through\.$/);
+    expect(drawn.some((t) => t.note === 'Tiebreak not reported')).toBe(true);
     expect(ties.filter((t) => / beat .* (\d+)–\1\.$/.test(t.sentence))).toEqual([]);
-  });
-
-  it('basketball: Milpitas won the 2026 CCS Division I, Willow Glen Division II', () => {
-    expect(champion('basketball', 'ccs', 'Division I')).toBe('Milpitas: Beat Los Gatos 49-36 in the final');
-    expect(champion('basketball', 'ccs', 'Division II')).toBe('Willow Glen: Beat Saint Francis 47-44 in the final');
   });
 });

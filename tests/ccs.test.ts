@@ -16,6 +16,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { shiftDateKey } from '../lib/format';
 import {
   CCS_POLL_FROM,
   ccsPollingOpen,
@@ -127,9 +128,6 @@ describe('ccs: key-date confirmation', () => {
     const check = confirmKeyDates(events);
     expect(check.differences).toEqual([]);
     expect(check.confirmed).toBe(true);
-    expect(requireCcs().keyDates.quarterfinals).toBe('2026-11-07');
-    expect(requireCcs().keyDates.semifinals).toBe('2026-11-11');
-    expect(requireCcs().keyDates.finals).toBe('2026-11-14');
   });
 
   it('reports a difference instead of silently adopting the feed', () => {
@@ -167,7 +165,6 @@ describe('ccs: the tournament page, read per division and positively', () => {
   const body = (extra: string) => `<html><body>${'x'.repeat(3000)}${extra}</body></html>`;
 
   it('recognises the live page and reads both divisions as not published', () => {
-    expect(live.length).toBe(111_799);
     const read = readTournamentPage(live);
     expect(read.recognised).toBe(true);
     expect(read.divisions).toEqual([
@@ -195,7 +192,6 @@ describe('ccs: the tournament page, read per division and positively', () => {
   });
 
   it('does not recognise MaxPreps’ 403 body, so the pipeline carries the previous state instead of flipping it', () => {
-    expect(forbidden.length).toBe(6967);
     expect(forbidden).toMatch(/403 - Forbidden/);
     const read = readTournamentPage(forbidden);
     expect(read.recognised).toBe(false);
@@ -233,11 +229,11 @@ describe('ccs: the tournament page, read per division and positively', () => {
 });
 
 describe('ccs: season gate', () => {
-  it('stays closed through the league season and opens Oct 25', () => {
-    expect(CCS_POLL_FROM).toBe('2026-10-25');
-    expect(ccsPollingOpen('2026-09-29')).toBe(false);
-    expect(ccsPollingOpen('2026-10-24')).toBe(false);
-    expect(ccsPollingOpen('2026-10-25')).toBe(true);
-    expect(ccsPollingOpen('2026-11-07')).toBe(true);
+  it('stays closed through the league season and opens on its first day, before the quarterfinals', () => {
+    expect(ccsPollingOpen(shiftDateKey(CCS_POLL_FROM, -30))).toBe(false);
+    expect(ccsPollingOpen(shiftDateKey(CCS_POLL_FROM, -1))).toBe(false);
+    expect(ccsPollingOpen(CCS_POLL_FROM)).toBe(true);
+    expect(CCS_POLL_FROM < requireCcs().keyDates.quarterfinals).toBe(true);
+    expect(ccsPollingOpen(requireCcs().keyDates.quarterfinals)).toBe(true);
   });
 });

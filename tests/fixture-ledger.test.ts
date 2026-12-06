@@ -1,11 +1,10 @@
 /**
  * The fixture ledger (lib/fixtures/): this site's own record of a game, and the sources merged into it. The
  * ledger's shape rules (assertLedger), the slices each pipeline step reads (ledgerView), and every fixture checked
- * against the games the sources gave (ledgerProblems, over the committed snapshot).
+ * against the games the sources gave (ledgerProblems, over the snapshot as the 2026 season ended). What must hold of
+ * the snapshot a refresh just wrote is tests/refresh/field-hockey-data.test.ts. The pipeline's source ledger is
+ * another thing (tests/pipeline/ledger.test.ts).
  */
-
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
@@ -13,6 +12,7 @@ import { LEDGER, LEDGER_VIEW, assertLedger, fixtureKey, ledgerProblems, ledgerVi
 import type { CanonicalFixture, FixtureLedger } from '../lib/fixtures/shape';
 import type { Game } from '../lib/types';
 import { game, type GameSpec } from './game-builder';
+import { final2026SnapshotRaw } from './helpers';
 
 const FALLBROOK = 'fc8be1f8-e3e6-48dc-8b7a-eebc0f1f2ce0';
 const TIE = '9ecb5378-55b3-4163-a0cc-7c8fc039ff47';
@@ -28,21 +28,22 @@ const violation = (ledger: FixtureLedger): string => {
 };
 
 describe('the ledger: one fixture per game', () => {
-  it('states a game once: the Sep 11 tie carries its day and its result in one fixture', () => {
-    const f = LEDGER_VIEW.byContest.get(TIE)!;
-    expect(fixtureKey(f)).toBe('2026-09-11-cupertino-at-homestead');
-    expect(f.date?.source).toMatch(/Friday Sep 11/);
-    expect(f.result).toMatchObject({ goals: { homestead: 5, cupertino: 5 }, otPeriods: 1 });
-    expect(LEDGER.fixtures.filter((x) => x.sources.maxpreps === TIE)).toHaveLength(1);
+  it('states a game once: no contest is two fixtures’, and a fixture’s contest is found under its own id', () => {
+    const ids = LEDGER.fixtures.flatMap((f) => (f.sources.maxpreps ? [f.sources.maxpreps] : []));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const f of LEDGER.fixtures) {
+      if (f.sources.maxpreps) expect(LEDGER_VIEW.byContest.get(f.sources.maxpreps), fixtureKey(f)).toBe(f);
+    }
   });
 
   it('files a second MaxPreps row under the game it repeats, and a row that is no game under none', () => {
-    const f = LEDGER.fixtures.find((x) => fixtureKey(x) === '2026-10-06-torrey-pines-at-la-costa-canyon')!;
-    expect(Object.keys(f.sources.maxprepsDuplicates ?? {})).toEqual(['8c6b3f6a-4a53-4e4e-87c2-690b6b45d182']);
-    expect(LEDGER_VIEW.rejected['8c6b3f6a-4a53-4e4e-87c2-690b6b45d182']).toMatch(/second MaxPreps row/);
-    // The scrimmage is rejected outright: it is no fixture's duplicate.
-    expect(LEDGER.rejected['5c14da41-b4c8-412f-aff3-34c8b454af35']).toMatch(/scrimmage/);
-    expect(LEDGER_VIEW.byContest.has('5c14da41-b4c8-412f-aff3-34c8b454af35')).toBe(false);
+    // Both are dropped on sight (LEDGER_VIEW.rejected), and neither is any fixture's contest.
+    const duplicates = LEDGER.fixtures.flatMap((f) => Object.keys(f.sources.maxprepsDuplicates ?? {}));
+    for (const id of [...duplicates, ...Object.keys(LEDGER.rejected)]) {
+      expect(LEDGER_VIEW.rejected[id], id).toBeTruthy();
+      expect(LEDGER_VIEW.byContest.has(id), id).toBe(false);
+    }
+    expect(Object.keys(LEDGER_VIEW.rejected).sort()).toEqual([...duplicates, ...Object.keys(LEDGER.rejected)].sort());
   });
 
   it('reads as the slices the pipeline’s steps work on', () => {
@@ -121,11 +122,15 @@ describe('ledgerProblems: the ledger against what the sources gave', () => {
     expect(ledgerProblems([listed({ home: 'valley-center', away: 'fallbrook' })], view)[0]).toMatch(/is at Valley Center, and the fixture cites no source for its own host/);
   });
 
-  it('finds every fixture’s contest in the committed snapshot as the game the fixture states', () => {
-    const raw = JSON.parse(readFileSync(path.join(__dirname, '..', 'data', 'field-hockey', 'snapshot.json'), 'utf8')) as { games: Game[] };
+  it('finds every 2026 fixture’s contest in the season’s final snapshot as the game the fixture states', () => {
+    // tests/fixtures/field-hockey-2026-final. A fixture of a later season is not in it, and says nothing here.
+    const raw = final2026SnapshotRaw() as { fetchedAt: string; games: Game[] };
     expect(ledgerProblems(raw.games)).toEqual([]);
     const stored = new Set(raw.games.map((g) => g.contestId));
-    for (const id of LEDGER_VIEW.byContest.keys()) expect(stored.has(id), id).toBe(true);
+    const lastDay = raw.games.reduce((max, g) => (g.dateKey > max ? g.dateKey : max), '');
+    for (const [id, f] of LEDGER_VIEW.byContest) {
+      if (f.dateKey <= lastDay) expect(stored.has(id), id).toBe(true);
+    }
     // And no rejected or duplicate row is among the stored games.
     for (const id of Object.keys(LEDGER_VIEW.rejected)) expect(stored.has(id), id).toBe(false);
   });
