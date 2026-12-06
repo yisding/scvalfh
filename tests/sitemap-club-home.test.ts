@@ -8,8 +8,9 @@
  * which CI runs on the volleyball build.
  *
  * The 2026-27 season's guard, deleted at the rollover: the fixture is one season's (its game days, games, JV games
- * and archive address are the 2026-27 build's), so when the build rolls to 2027-28 this file and
- * tests/fixtures/volleyball/ are deleted (README, "Rolling a build to a new season", the home page step), and the
+ * and archive address are the 2026-27 build's), so when the build rolls to 2027-28 this file,
+ * tests/fixtures/volleyball/sitemap-before-club-home.json and that file's section of tests/fixtures/volleyball/README.md
+ * are deleted; the folder's history fixtures stay (README, "Rolling a build to a new season", the home page step). The
  * first test says so if they are forgotten. Nothing here reads the home switch (lib/sports/current.ts SPORT_HOME):
  * the sitemap and the prerender lists do not depend on it, so the build is loaded as committed.
  */
@@ -49,7 +50,7 @@ describe('the volleyball build’s addresses from before the club season’s hom
   it('is still the 2026-27 season the fixture was taken in', () => {
     expect(
       season,
-      'tests/sitemap-club-home.test.ts guards the December 2026 switch within the 2026-27 season; at the rollover delete it and tests/fixtures/volleyball/ (README, "Rolling a build to a new season")',
+      'tests/sitemap-club-home.test.ts guards the December 2026 switch within the 2026-27 season; at the rollover delete it, tests/fixtures/volleyball/sitemap-before-club-home.json and that file\'s section of tests/fixtures/volleyball/README.md; the folder\'s history fixtures stay (README, "Rolling a build to a new season")',
     ).toBe('26-27');
     expect(fails).toEqual([]);
   });
