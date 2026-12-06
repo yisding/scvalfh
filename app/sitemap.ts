@@ -36,7 +36,7 @@ import {
   getFestivalClubsFile,
 } from '../lib/festival/festival';
 import { UPCOMING_EVENT_IDS, UPCOMING_EVENTS } from '../lib/festival/upcoming-events';
-import { HAS_CLUB_CALENDAR, HAS_FESTIVAL, HAS_RECRUITING } from '../lib/sports/current';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_FESTIVAL, HAS_RECRUITING } from '../lib/sports/current';
 import { ARCHIVE_PATH } from '../lib/season';
 
 /**
@@ -72,7 +72,10 @@ import { ARCHIVE_PATH } from '../lib/season';
  * so it takes the latest of the four files' dates. The National Hockey Festival's pages (field hockey only, DESIGN §35)
  * take data/field-hockey/festival.json's `fetchedAt`, which the refresh moves only when the results change
  * (festivalContentKey); the club pages and the club index take the later of it and the curated clubs file's
- * `checkedOn`, since they are built from both.
+ * `checkedOn`, since they are built from both. The club season's hub (/club-season, volleyball's, DESIGN §40) and
+ * /club-calendar (field hockey's and volleyball's, each from its build's club-events.json) are hand research too:
+ * the calendar takes the day its events file was last checked, and the hub, which also lists the local clubs, the
+ * later of that day and the clubs file's.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(getFetchedAt());
@@ -93,6 +96,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: url('/'), lastModified, changeFrequency: 'daily', priority: 1 },
+    // The club season's hub (DESIGN §40), volleyball's: listed whichever page `/` renders, since it keeps its address
+    // when `/` goes back to the scores. Stamped with the later of the club events file's and the clubs file's days.
+    ...(HAS_CLUB_HUB
+      ? [
+          {
+            url: url('/club-season'),
+            lastModified: new Date(Math.max(Date.parse(getClubEventsLastChecked()), clubsStamp.getTime())),
+            changeFrequency: 'weekly' as const,
+            priority: 0.9,
+          },
+        ]
+      : []),
     { url: url('/standings'), lastModified, changeFrequency: 'daily', priority: 0.9 },
     { url: url('/schedule'), lastModified, changeFrequency: 'daily', priority: 0.8 },
     { url: url('/teams'), lastModified, changeFrequency: 'weekly', priority: 0.7 },

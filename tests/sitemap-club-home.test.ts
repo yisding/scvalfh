@@ -1,0 +1,98 @@
+/**
+ * Every high school address keeps its page when `/` becomes the club season's home (docs/MULTI-SPORT.md, "The home
+ * page and the high school season", owner, 2026-12-06; DESIGN §40): only `/` changes. The volleyball build's sitemap
+ * from before the switch is committed as tests/fixtures/volleyball/sitemap-before-club-home.json; this test holds
+ * every address on it but `/` to a prerendered page of the same kind now, by the prerender gates' own lists
+ * (scripts/lib/prerender-expectations.ts FIXED_PAGES and expectedFamilies), and holds today's sitemap to listing
+ * them all. The tie from those lists to the built files is `pnpm assert:prerender` and the Worker prerender check,
+ * which CI runs on the volleyball build.
+ *
+ * The 2026-27 season's guard, deleted at the rollover: the fixture is one season's (its game days, games, JV games
+ * and archive address are the 2026-27 build's), so when the build rolls to 2027-28 this file and
+ * tests/fixtures/volleyball/ are deleted (README, "Rolling a build to a new season", the home page step), and the
+ * first test says so if they are forgotten. Nothing here reads the home switch (lib/sports/current.ts SPORT_HOME):
+ * the sitemap and the prerender lists do not depend on it, so the build is loaded as committed.
+ */
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+
+import { REPO } from './helpers';
+import { restoreBuild, stubBuild } from './home-build';
+
+const FIXTURE: string[] = JSON.parse(
+  readFileSync(path.join(REPO, 'tests/fixtures/volleyball/sitemap-before-club-home.json'), 'utf8'),
+);
+
+describe('the volleyball build’s addresses from before the club season’s home', () => {
+  let season: string;
+  let listed: string[];
+  let fixed: readonly string[];
+  let families: ReturnType<typeof import('../scripts/lib/prerender-expectations').expectedFamilies>;
+  let fails: string[];
+
+  beforeAll(async () => {
+    stubBuild('volleyball');
+    const data = await import('../lib/data');
+    const sitemap = (await import('../app/sitemap')).default;
+    const expectations = await import('../scripts/lib/prerender-expectations');
+    season = data.getSnapshot().season.year;
+    listed = sitemap().map((e) => new URL(e.url).pathname);
+    fixed = expectations.FIXED_PAGES;
+    fails = [];
+    families = expectations.expectedFamilies(data.getSnapshot(), (msg) => fails.push(msg));
+  });
+
+  afterAll(restoreBuild);
+
+  it('is still the 2026-27 season the fixture was taken in', () => {
+    expect(
+      season,
+      'tests/sitemap-club-home.test.ts guards the December 2026 switch within the 2026-27 season; at the rollover delete it and tests/fixtures/volleyball/ (README, "Rolling a build to a new season")',
+    ).toBe('26-27');
+    expect(fails).toEqual([]);
+  });
+
+  it('is the sitemap from before the switch: / and /schedule, no club season or calendar page, no address twice', () => {
+    expect(FIXTURE).toContain('/');
+    expect(FIXTURE).toContain('/schedule');
+    expect(FIXTURE).not.toContain('/club-season');
+    expect(FIXTURE).not.toContain('/club-calendar');
+    expect(new Set(FIXTURE).size).toBe(FIXTURE.length);
+  });
+
+  it('is still listed, every address of it, with the club season’s hub and the club calendar beside it', () => {
+    const now = new Set(listed);
+    expect(FIXTURE.filter((p) => !now.has(p))).toEqual([]);
+    expect(listed).toContain('/club-season');
+    expect(listed).toContain('/club-calendar');
+  });
+
+  it('keeps / a page and the score view at /schedule, beside the hub', () => {
+    expect(fixed).toEqual(expect.arrayContaining(['index', 'schedule', 'club-season']));
+  });
+
+  it('holds every address but / to a prerendered page of the same kind', () => {
+    const redirected = new Set(families.redirectParams);
+    const within = (list: readonly string[], param: string) => list.includes(param);
+    const wrong: string[] = [];
+    for (const address of FIXTURE) {
+      if (address === '/') continue;
+      const parts = address.slice(1).split('/');
+      const [family, param, extra] = parts;
+      let ok: boolean;
+      if (fixed.includes(address.slice(1))) ok = true;
+      else if (parts.length === 2 && (family === 'standings' || family === 'schedule' || family === 'jv')) ok = within(families.leagueIds, param);
+      else if (parts.length === 2 && family === 'playoffs') ok = within(families.tournament, param);
+      else if (parts.length === 2 && family === 'teams') ok = within(families.slugs, param);
+      else if (parts.length === 2 && family === 'clubs') ok = within(families.clubSlugs, param);
+      else if (parts.length === 2 && family === 'scores') ok = within(families.dates, param);
+      else if (parts.length === 2 && family === 'game') ok = within(families.gameParams, param) && !redirected.has(param);
+      else if (parts.length === 3 && family === 'jv' && param === 'game') ok = within(families.jvGameParams, extra);
+      else ok = false;
+      if (!ok) wrong.push(address);
+    }
+    expect(wrong).toEqual([]);
+  });
+});
