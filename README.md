@@ -1998,11 +1998,14 @@ by source. Counted from the files on 2026-11-14:
   have no site of their own that could be read, so their records rest on the registration list; White Stone's and
   Stream Valley's sites could be read only through a fetch service, so their figures want a second look (the
   file's note of 2026-12-06 has each case). `clubSlugs` maps 29 of the 30 (Pacifica Ignite has no team in the
-  kept rosters). No tie was added: with the new records
-  `pnpm compare-club-rosters:volleyball` reports 24 roster matches at these clubs (17 varsity, 7 JV) that
-  `clubs.json` does not cite yet, for a person to read and add. The 56 league clubs with no record are outside
-  those regions: the Sacramento area 21, San Joaquin and Stanislaus counties and the foothills 13, Sonoma, Napa
-  and Solano 6, Merced to Visalia 6, the North State 6, Northern Nevada 4.
+  kept rosters). Ties, the same day (owner's decision): with the new records
+  `pnpm compare-club-rosters:volleyball` reported 24 roster matches at these clubs (17 varsity, 7 JV), and each
+  is now a tie on a roster alone (medium, current): Urban Volleyball Athletic Club 7, SBND Elite 6, White Stone 4,
+  Lakas 3, Apex 2, Bay Area Eagles 2; 16 on a 2026 Power League roster and 8 on a 2027 one. Every cited roster was
+  re-read on TM2Sign and still lists the name. The 10 rows matched only under another form of the name are not
+  added. The 56 league clubs with no record are outside those regions: the Sacramento area 21, San Joaquin and
+  Stanislaus counties and the foothills 13, Sonoma, Napa and Solano 6, Merced to Visalia 6, the North State 6,
+  Northern Nevada 4.
 - **College commitments** (`commits.json`): **12 players at 10 schools, to 12 colleges** (counted 2026-11-25). From the
   commitment round of 2026-11-25: Sophia Giles (The King's Academy) signed with Santa Clara in softball (Santa Clara's
   own release of 2026-11-11 names "Sophie Giles" with The King's Academy and her First Team All-WBAL volleyball season;
