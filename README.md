@@ -2755,15 +2755,23 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   rosters on birth years, 1 on Hudl), current for 2026-27, at Hillsdale (12), Woodside (12), Sacred Heart Cathedral
   (11), Presentation (8), Terra Nova (8), Scotts Valley (5) and five more schools. All medium but Sacred Heart
   Cathedral's Francesca Johnson (Bay Area Surf), a common name at a club far from the school, who is high on the
-  school's own article naming her, her class and the club (it reports her commitment to Duke, which
-  `data/commitments.json` does not hold yet). Hillsdale's Areya-Sol Garcia is tied to MVLA (current: the ECNL's
+  school's own article naming her, her class and the club (it reports her commitment to Duke, added to
+  `data/commitments.json` the same day at the owner's request: high, `asOf` 2025-08-30 from her claimed PrepSoccer
+  page, SoccerWire's page agreeing; Duke's record is new, Division I and ACC from NCAA.com's school page and the
+  ACC's standings, goduke.com answering HTTP 403). Hillsdale's Areya-Sol Garcia is tied to MVLA (current: the ECNL's
   2026-27 rosters) and to San Mateo County FC (past: its undated GotSport rosters). Left out as before: Taylor
   Williams, Alexia Ramirez and Johanna Hernandez. **Basketball, 34: 33 tied**, each player's own Passport record
   and team history read: 13 high (the record names the school, rule (a)), 17 medium on a hometown (rule (b)) and
   3 medium under rule (c) (Priory's Jack Lynch, Will Cook and Nathan Hoch at DM's Mavericks, records with no
   school and no hometown). **Left: Salinas' JV Brandon Medrano.** The roster's player is Soledad's (tied
   2026-11-27), whose row has since left Soledad's roster while a Brandon Medrano of the same class is on Salinas'
-  JV: one player who changed schools, or two, and no page read says which. **Field hockey, 10: 4 tied** (St.
+  JV: one player who changed schools, or two, and no page read says which. A further search the same day (the
+  owner asked) leaves it open: no Soledad team lists him in 2026-27 on MaxPreps or Hudl (MaxPreps' roster, carried
+  over from last season, still did on 2026-11-25 and no longer did on 2026-11-28), the Salinas JV row was made on
+  MaxPreps on 2026-11-28 and is not on Salinas' 2025-26 JV roster, and both are the class of 2029, which reads as a
+  transfer; but the two MaxPreps careers are separate, Hudl's Salinas JV roster has no such player, his
+  Hudl page and Passport record still end at Soledad, and no page names both schools or gives the Salinas row a
+  height or position to compare. **Field hockey, 10: 4 tied** (St.
   Ignatius' JV Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti, SF Hawks' current-players page); three
   ties another page had made gain the kept page (Bridget Schilb and Amelia Zedonis, NorCal Impact's directory;
   Jessica Long, SF Hawks' page); Natalie Jones, Julia Stone and Gabriella Jones stay left out, as on 2026-11-27.
