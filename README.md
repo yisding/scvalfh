@@ -2744,6 +2744,24 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   and two class years); Nueva's Ellie Kim (Burlingame SC's Eleanor Kim) stays left out, a common name with
   nothing found behind it. What the comparison lists under a player's own name (soccer 69, basketball 34, field
   hockey 10 that day, most of them rosters posted since the last pass) is not part of this round.
+- **Matches under the players' own names, 2026-12-06 (the owner asked for them the same day).** Each sport's list
+  of uncited matches was gone through under the rules above, every cited roster read again live.
+  **Soccer, 69 rows (66 players): 63 tied** (64 ties; 39 on an ECNL or ECNL RL roster, 24 on GotSport Rankings
+  rosters on birth years, 1 on Hudl), current for 2026-27, at Hillsdale (12), Woodside (12), Sacred Heart Cathedral
+  (11), Presentation (8), Terra Nova (8), Scotts Valley (5) and five more schools. All medium but Sacred Heart
+  Cathedral's Francesca Johnson (Bay Area Surf), a common name at a club far from the school, who is high on the
+  school's own article naming her, her class and the club (it reports her commitment to Duke, which
+  `data/commitments.json` does not hold yet). Hillsdale's Areya-Sol Garcia is tied to MVLA (current: the ECNL's
+  2026-27 rosters) and to San Mateo County FC (past: its undated GotSport rosters). Left out as before: Taylor
+  Williams, Alexia Ramirez and Johanna Hernandez. **Basketball, 34: 33 tied**, each player's own Passport record
+  and team history read: 13 high (the record names the school, rule (a)), 17 medium on a hometown (rule (b)) and
+  3 medium under rule (c) (Priory's Jack Lynch, Will Cook and Nathan Hoch at DM's Mavericks, records with no
+  school and no hometown). **Left: Salinas' JV Brandon Medrano.** The roster's player is Soledad's (tied
+  2026-11-27), whose row has since left Soledad's roster while a Brandon Medrano of the same class is on Salinas'
+  JV: one player who changed schools, or two, and no page read says which. **Field hockey, 10: 4 tied** (St.
+  Ignatius' JV Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti, SF Hawks' current-players page); three
+  ties another page had made gain the kept page (Bridget Schilb and Amelia Zedonis, NorCal Impact's directory;
+  Jessica Long, SF Hawks' page); Natalie Jones, Julia Stone and Gabriella Jones stay left out, as on 2026-11-27.
 - **PrepSoccer pages, 2026-12-03.** The same day an address probe of `prepsoccer.com/player/<first-last>[-N]/` for
   every varsity and JV row (2,250 rows; 2,352 addresses with the registry's other names, one request at a time; 141
   live) found 39 row-page pairs, for 36 players, whose school link leads to the row's own school in its own city;
