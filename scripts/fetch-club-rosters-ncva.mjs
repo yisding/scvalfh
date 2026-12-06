@@ -17,8 +17,8 @@
  * (name, club name, the USAV team code whose first letters give the age group, the team's USAV region), and
  * `api/public/scheduler-teams/<team>/roster` its players (first and last name, jersey) and staff. robots.txt
  * disallows the app's /app/event/ pages, not /api/public/. Read through lib/sources/http.ts (the site's
- * descriptive User-Agent, a 15 s timeout, retries on 429/5xx only), one request at a time, starts a second
- * apart, a retry's too (lib/sources/tm2sign.ts's `pacedFetch`); the addresses and the reading of a list are lib/sources/tm2sign.ts's. Run with tsx as the volleyball
+ * descriptive User-Agent, a 15 s timeout, three tries of a 429, a 5xx, a timeout or a dropped connection; any
+ * other 4xx, or an answer that is not JSON, fails at once), one request at a time, starts a second apart, a retry's too (lib/sources/tm2sign.ts's `pacedFetch`); the addresses and the reading of a list are lib/sources/tm2sign.ts's. Run with tsx as the volleyball
  * build, which `pnpm fetch-club-rosters:volleyball` does: the User-Agent names the build's site, so the entry
  * refuses any other. The file keeps its .mjs name, which is written into the file it writes.
  *

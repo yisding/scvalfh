@@ -4301,7 +4301,8 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   with players on 2026-11-27 (it starts Jan 9, 2027). 1,185 roster requests and 2 team lists, no 403 or 429.
   Since 2026-12-06 the fetch (`scripts/fetch-club-rosters-ncva.mjs`) goes through `lib/sources/http.ts`: the
   site's descriptive User-Agent (the command runs it as the volleyball build, which the User-Agent names), a 15 s
-  timeout, retries on 429/5xx only, one request at a time with starts a second apart, a retry's too (the module's
+  timeout, three tries of a 429, a 5xx, a timeout or a dropped connection (any other 4xx, or an answer that is not
+  JSON, fails at once), one request at a time with starts a second apart, a retry's too (the module's
   `pacedFetch` spaces every attempt; the client's own gate spaces only each address's first try); until then it sent Node's
   default User-Agent. Its addresses and its reading of a list and of a roster are `lib/sources/tm2sign.ts`'s
   (§1.18): `normalizeRoster` copies the players' two names and neither the staff nor a jersey. The requests are the
