@@ -1047,7 +1047,7 @@ export type SourceKind =
 
 export interface SourceStatus {
   id: SourceId;
-  /** NEW (always set by the v2 pipeline; absent on rows migrated from v1). */
+  /** Always set by the pipeline. Absent only on rows the SCVAL-only (v1) site wrote, which one test fixture still holds. */
   kind?: SourceKind;
   /** NEW. Which section/league/division/team the row is about. Absent = global. */
   scope?: { section?: SectionId; league?: LeagueId; division?: DivisionId; team?: TeamSlug };

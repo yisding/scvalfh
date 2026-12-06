@@ -3,8 +3,8 @@
  * module.
  *
  * The snapshot is loaded and validated ONCE at module scope: bundled into the server code at build
- * time, and a schema failure surfaces at import time rather than half-way through a render. A v1
- * file (written before the multi-league schema) is upgraded in memory by `loadSnapshot`.
+ * time, and a schema failure surfaces at import time rather than half-way through a render. A file
+ * written before a later change (a league added, a rule changed) is upgraded in memory by `loadSnapshot`.
  *
  * "Today" is ALWAYS derived from `snapshot.fetchedAt` in America/Los_Angeles — never from
  * Date.now() — so a build is reproducible and every "as of" label is honest (BUILD-BRIEF).

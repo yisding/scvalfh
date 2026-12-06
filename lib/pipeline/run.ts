@@ -433,7 +433,7 @@ export function parseRunArgs(argv: readonly string[], opts: ParseOptions): RunAr
   return args;
 }
 
-/** The previous snapshot at `file` through loadSnapshot (v1 migrated), or null when absent or unreadable. */
+/** The previous snapshot at `file` through loadSnapshot (an older file brought up to the current config), or null when absent or unreadable. */
 export function readPrevious(file: string, sink: LogSink = CONSOLE_SINK): Snapshot | null {
   if (!existsSync(file)) return null;
   try {
