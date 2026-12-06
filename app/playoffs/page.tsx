@@ -181,7 +181,7 @@ function TournamentLeagueSection({ league }: { league: LeagueSummary }) {
   const why =
     league.section.id === 'none' && note !== null
       ? note
-      : `The ${league.section.name} holds no field hockey championship, so the ${ps.name} is the ${league.shortName} postseason.`;
+      : `The ${league.section.name} holds no ${SPORT.noun} championship, so the ${ps.name} is the ${league.shortName} postseason.`;
   return (
     <section id={league.id} aria-labelledby={`${league.id}-heading`} className="sx-section sx-target">
       <SectionHeader kicker={league.shortName} id={`${league.id}-heading`} meta={ps.name} />
@@ -545,7 +545,7 @@ export default function PlayoffsPage() {
                   ))}
                   {ps.site ? (
                     <ExternalLink href={ps.site.url} className="sx-action">
-                      {`${league.section.shortName === 'NS' ? 'CIFNS' : league.section.shortName} field hockey on the NFHS Network`}
+                      {`${league.section.shortName === 'NS' ? 'CIFNS' : league.section.shortName} ${SPORT.noun} on the NFHS Network`}
                     </ExternalLink>
                   ) : null}
                 </p>

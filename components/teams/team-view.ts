@@ -76,7 +76,7 @@ import { winnerOf } from '../../lib/postseason/game-winner';
 import type { FormEntry } from '../ui/FormStrip';
 import { describeGame, tiebreakRuleOf } from '../ui/describe-game';
 import { maxPrepsLabel } from '../words/maxpreps-label';
-import { SPORT_AUDIENCE } from '../../lib/sports/current';
+import { SPORT, SPORT_AUDIENCE } from '../../lib/sports/current';
 import {
   fixtureOpponent,
   inOpenPairing,
@@ -502,7 +502,7 @@ export function leagueCopy(
           ? `The Section’s brackets and every result are on the playoffs page.`
           : drawn
             ? `The Section’s brackets are on the playoffs page; we list each playoff game as MaxPreps posts it.`
-            : `We will list a playoff game as soon as it is on the schedule; the Section posts its brackets on its field hockey page${when}.`,
+            : `We will list a playoff game as soon as it is on the schedule; the Section posts its brackets on its ${SPORT.noun} page${when}.`,
       };
     }
   }
