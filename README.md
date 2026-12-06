@@ -100,7 +100,12 @@ another day or host than MaxPreps has, a result from a better source, a game no 
 `lib/fixtures/`, the fixture ledger, with the sources' rows that are that game (docs/DATA-SOURCES.md §4.1). `lib/leagues.ts` assembles them into `LEAGUES` and holds the
 lookups (`getLeague`, `regionOf`, …) and `assertLeagues()`; the
 teams live in `lib/registry/{scval,bval,pcal,mcal,eal,sunset,city,north-county,metro,independents}.ts`, assembled
-by `lib/teams.ts`. The CCS holds a 16-team championship fed by SCVAL (7 berths), BVAL (4), PCAL (2)
+by `lib/teams.ts`. A registry file lists a league's teams as short entries (the school's slug, the division, and what
+is the team's own in that sport: its si.com team, an abbreviation or aliases that differ); what is the school's
+(MaxPreps id, names, mascot, city, colors, MaxPreps path, si.com school id, VNN site, campus address) is written once,
+in `lib/schools/table/` (one file per section; `lib/registry/seed.ts` `teamSeeds` joins the two, and
+`tests/school-table.test.ts` holds them together). To add a team for a school the table has, add one entry to the
+sport's registry file; for a new school, add its record to its section's table file first. The CCS holds a 16-team championship fed by SCVAL (7 berths), BVAL (4), PCAL (2)
 and three at-large berths; the NCS holds no field hockey championship, so MCAL's own six-team
 tournament is its postseason; the Northern Section's EAL postseason is the Super Regional (Oct
 30-31, the top six qualify, no format published; the NFHS Network lists its games at Pleasant Valley,
@@ -183,7 +188,7 @@ Per-league pages show their own region's league chips.
 | `/scores/[date]` | One day's scoreboard (one static page per date with a game; OG card per date), the regions kept apart: `#norcal` ("Northern California": its leagues in config order, each counting its league and postseason games apart, "MCAL · 1 postseason game"; then an event group for a postseason game no league owns, "CCS", "San Diego Section playoffs" or "Tournament of Champions", `#postseason-<slug>`; then its Non-league games), then, on a day that has one, `#between-regions` ("NorCal vs SoCal", shown in both views), then `#socal` (its repeated ids suffixed, `#non-league-socal`); a region with no game says so in one sentence. Then the day's JV games, one block per region (`#jv`, `#jv-socal`), kept apart from the varsity counts. The header counts each region when both have a game ("NorCal: 6 games" … "SoCal: 9 games") |
 | `/game/[id]` | One game's detail page (one static page per game; OG card per game), at the game's slug: `/game/2026-10-06-santa-catalina-at-greenfield` (the date, then away `at` home, `vs` at a neutral site, `-2` on a same-day rematch). See "Game URLs" under "Deploy notes". On a final, a Game stats section (`#game-stats-kicker`) shows each followed side's box score as its coach entered it on MaxPreps, where one did: scorers, assists, shots and goalkeeping (see "Player stats"). A game whose score came from si.com has an id like `sblive-123`; one that MaxPreps later published is a stub that links to it |
 | `/teams` | Teams and standings: all 102 teams, a search box, and each division's compact standings table, the independents' included (place, team, GP, W-L-T, PTS, the ladder line, a link to the full league table), grouped region → section → league → division. The search filters the tables' rows in place and searches both regions |
-| `/teams/[slug]` | One team's record, Elo rating (collapsed, `#elo`, with its place on its own region's board), the school's street address with a Map link (`#school`, from `data/<sport>/schools.json`), schedule, results, splits and postseason line, then the school's JV games (`#jv`, kept apart from the varsity counts; Santa Catalina's are York's, which plays its PCAL JV slot, each read from York's side, with York's JV table line), its player stats and roster, then its JV roster where one was found (`#jv-roster`) (102 pages, all nine leagues and the five independents; an independent's "league" figures are its games against the other four); a player a public page ties to a club gets a club line linking that club's page |
+| `/teams/[slug]` | One team's record, Elo rating (collapsed, `#elo`, with its place on its own region's board), the school's street address with a Map link (`#school`, from `lib/schools/table`), schedule, results, splits and postseason line, then the school's JV games (`#jv`, kept apart from the varsity counts; Santa Catalina's are York's, which plays its PCAL JV slot, each read from York's side, with York's JV table line), its player stats and roster, then its JV roster where one was found (`#jv-roster`) (102 pages, all nine leagues and the five independents; an independent's "league" figures are its games against the other four); a player a public page ties to a club gets a club line linking that club's page |
 | `/clubs` | "Which clubs do players here play for?" The 28 youth field hockey clubs by region, each region's section scoped to its half of the site under the NorCal/SoCal switcher; for each, how many players on the tracked varsity rosters a public page ties to it (current and earlier counted separately) and from which schools, then how a player is matched (`#how-matched`). All 102 teams' schools have been swept for clubs |
 | `/clubs/[slug]` | One club (28 pages, a club with no tied player included): what it is, the players from the tracked varsity rosters a public page ties to it, each with a status and the pages it rests on, its teams and programs, and its own roster pages, then the tournaments and leagues it hosts or its own pages list, each linking `/club-calendar` |
 | `/club-calendar` | "When and where do Northern California club teams play?" The club tournaments, league days and national events of `data/field-hockey/club-events.json`, as the organizers' own pages listed them on the day it was read (the header prints it): a league part-way through its season that day (`#under-way`), then one section per month with an event coming up (`#month-2026-12`; each event its own anchor, `#<event id>`), with its dates, place, who plays, host club and the clubs whose own pages list it, and links to the event page, its fixtures and results, and registration; then the recurring events whose next dates are not posted (`#not-announced`), where club fixtures are posted (`#where-posted`: the association calendars, tournament sites and the national events calendar), the events already over (`#earlier`) and how the list is made (`#how-made`). Field hockey only |
@@ -1669,7 +1674,6 @@ into its server code, each imported by its read module, so no server reads `data
 | `data/commitments.json` (every build's) | `lib/players/commits.ts` |
 | `data/field-hockey/ccs-bracket-2026.json` | `lib/postseason/ccs-bracket.ts` |
 | `data/field-hockey/sds-brackets-2026.json` | `lib/postseason/sds-bracket.ts` |
-| `data/field-hockey/schools.json` (each registry school's campus address, by slug) | `lib/schools/schools.ts` |
 | `data/field-hockey/instagram.json` (teams' and clubs' official Instagram accounts) | `lib/social/instagram.ts` |
 
 `data/field-hockey/claims.json` is not one of the seventeen, and neither is `data/<sport>/claims.json`. It is the
@@ -3404,7 +3408,7 @@ finals between registry teams in 2025-26 (114 with SCVAL alone) and 335 girls so
   volleyball's Santa Teresa had co-champions, Lincoln and Pioneer), and a team page says "tied for 2nd". JV is shown
   where the sheet ranks every JV team (basketball, volleyball), not where it ranks three (soccer).
 - **Addresses** for the fourteen schools field hockey does not have are MaxPreps' school fields
-  (`data/<sport>/schools.json`).
+  (`lib/schools/table`).
 
 ### PAL and SCCAL in the winter builds
 
@@ -3441,7 +3445,7 @@ between two members of one division inside its league play (`classification: 'me
   round robin (every team meets the other seven and three of them twice), so `gamesPerTeam` is `null`. First and
   second place are automatic (By-Laws Article I §108.2).
 - **Seeds**: a basketball seed for a school the soccer registry holds is that school's soccer seed on its basketball
-  page and its si.com boys basketball team (`lib/registry/basketball/from-soccer.ts`: si.com team ids are per sport,
+  page and its si.com boys basketball team (`lib/schools/table` holds the school, `lib/registry/basketball/` its team: si.com team ids are per sport,
   the school id is the school's). Names, mascots, cities and addresses are MaxPreps' school fields
   on each school's boys basketball schedule row; acronyms and colors its standings rows (read 2026-11-21). The
   mascot tiles are MaxPreps' (`pnpm fetch-mascots --only <slug>`).
@@ -3491,11 +3495,11 @@ league's own schedule, which is not copied.
   soccer champion is). Ties are broken head-to-head (§406, §406.B); the play-in and the later steps are not computed.
   Division ids are `psal-<division>`, since the PAL has a Bay. Oceana, the PAL's in 2025-26, is a PSAL team now, so
   the PAL's 2025-26 transcriptions list it under `formerMembers` and its rows link its page.
-- **Registries**: a basketball seed for a school the soccer registry holds is its soccer seed on its basketball page
-  (`lib/registry/basketball/from-soccer.ts`). Names, mascots, cities, acronyms, colors and paths are each team's own
+- **Registries**: a basketball seed for a school the soccer registry holds is the same school record on its basketball page
+  (`lib/schools/table`). Names, mascots, cities, acronyms, colors and paths are each team's own
   row of MaxPreps' schedule payloads (read 2026-11-25); Monterey Bay Academy and Cindy Avitia carry one color there, so
   their badges have the neutral placeholder pair. Thomas More, which MaxPreps calls "More", has the league's name.
-  Addresses are MaxPreps' school fields (`data/<sport>/schools.json`; Rancho San Juan's from the CDE school directory).
+  Addresses are MaxPreps' school fields (`lib/schools/table`; Rancho San Juan's from the CDE school directory).
 - **si.com**: every new team's si.com team id, games-page slug and school id, and its JV team's page
   (`lib/jv/jv-teams.ts`), read 2026-11-25 from each team's own games page, found through si.com's team search by name
   and city. si.com's PCAL and PSAL tables (`sblive.leagueSlugs`) are older alignments and serve the id harvest and the
@@ -3543,7 +3547,7 @@ soccer registry held 60 teams with them, 82 with the PAL and the SCCAL.
   documents (transcribed 2026-11-16; see "WCAL and WBAL last season"). Until then both cards were marked
   unavailable; an earlier version of the WBAL card said the site kept no standings archive, which was wrong and
   was corrected the same day.
-- **Addresses** for the nineteen schools are MaxPreps' school fields (`data/soccer/schools.json`), and the fourteen
+- **Addresses** for the nineteen schools are MaxPreps' school fields (`lib/schools/table`), and the fourteen
   schools no other registry holds have MaxPreps' mascot tiles in `public/mascots/`.
 
 ### WCAL and WBAL in the volleyball build

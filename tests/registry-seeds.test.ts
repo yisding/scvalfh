@@ -7,8 +7,9 @@
  * must equal the seed JSON (SPEC §3.1), except the documented differences:
  *   - `section` is derived from the league (ccs for scval/bval/pcal, ncs for mcal, ns for eal, ss for
  *     sunset and independents, sds for city/north-county/metro);
- *   - `sbliveSchoolId` for ten CCS schools comes from SPEC §3.2 (observed on si.com logo URLs),
- *     because the CCS seed predates that field;
+ *   - `sbliveSchoolId` is the school's, from lib/schools/table. The CCS seed predates that field, so for the
+ *     CCS schools it is SPEC §3.2's (ten, observed on si.com logo URLs) or the id another sport's registry
+ *     recorded for the same school (24, since the school table of 2026-12-06);
  *   - the seed's `officialCodes` live in LeagueConfig.officialCodes, never on a team;
  *   - the seed's `verified` / `notes` provenance blocks are not copied.
  */
@@ -30,6 +31,7 @@ import { PCAL_SEEDS } from '../lib/registry/pcal';
 import { SCVAL_SEEDS } from '../lib/registry/scval';
 import type { Seed } from '../lib/registry/seed';
 import { SUNSET_SEEDS } from '../lib/registry/sunset';
+import { findSchool } from '../lib/schools/table';
 import { TEAMS, getTeamBySlug } from '../lib/teams';
 import { REPO } from './helpers';
 
@@ -161,16 +163,25 @@ describe('registry seeds: lib/registry/* equals tests/fixtures/seeds/*.json', ()
     expect([...CITY_SEEDS, ...NORTH_COUNTY_SEEDS, ...METRO_SEEDS].every((s) => s.section === 'sds')).toBe(true);
   });
 
-  it('carries sbliveSchoolId only where observed (NCS, NS, SS and SDS seeds, or SPEC §3.2 for the CCS schools)', () => {
+  it("carries the school's sbliveSchoolId: the seed file's, SPEC §3.2's for ten CCS schools, else the school table's", () => {
+    const fromTableAlone: string[] = [];
     for (const json of ALL_JSON) {
       const seed = SEEDS.find((s) => s.slug === json.slug)!;
-      const expected = json.sbliveSchoolId ?? CCS_SCHOOL_IDS[json.slug];
+      const observed = json.sbliveSchoolId ?? CCS_SCHOOL_IDS[json.slug];
+      const school = findSchool(json.slug)!.sbliveSchoolId;
+      if (observed !== undefined) expect(school, json.slug).toBe(observed);
+      else if (school !== undefined && json.sbliveTeamId !== undefined) fromTableAlone.push(json.slug);
+      // A team with no si.com page carries no si.com id at all, the school's included.
+      const expected = json.sbliveTeamId === undefined ? undefined : school;
       expect(seed.sbliveSchoolId, json.slug).toBe(expected);
       expect(getTeamBySlug(json.slug)!.external.sbliveSchoolId, json.slug).toBe(expected);
     }
     for (const slug of Object.keys(CCS_SCHOOL_IDS)) {
       expect(CCS_JSON.find((j) => j.slug === slug)!.sbliveSchoolId, slug).toBeUndefined();
     }
+    // The ids field hockey's registry never recorded: each was read on si.com for the same school in another sport.
+    expect(fromTableAlone).toHaveLength(24);
+    expect(fromTableAlone.every((slug) => CCS_JSON.some((j) => j.slug === slug))).toBe(true);
   });
 
   it('keeps the seed officialCodes on the league, never on a team', () => {

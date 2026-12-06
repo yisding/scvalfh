@@ -49,9 +49,8 @@ import { VAL_SOCCER_SEEDS } from './registry/val-soccer/val';
 import type { Seed } from './registry/seed';
 import { SUNSET_SEEDS } from './registry/sunset';
 import { SLUG_PATTERN } from './schema-primitives';
-import { SCHOOL_ADDRESSES } from './schools/schools';
 import { MAXPREPS_WEB, SBLIVE_WEB } from './season';
-import { DATA_DIR, bySport } from './sports/current';
+import { bySport } from './sports/current';
 import type { DivisionId, GameSide, LeagueId, Team, TeamId } from './types';
 
 const MP = MAXPREPS_WEB;
@@ -462,11 +461,5 @@ function assertRegistry(): void {
     fail(`ACRONYM_COLLISIONS is [${ACRONYM_COLLISIONS.join(', ')}], expected [${EXPECTED_ACRONYM_COLLISIONS.join(', ')}]`);
   }
 
-  // 6. data/field-hockey/schools.json has one record per registry school, and none for a slug that is not a team
-  const teamSlugs = new Set(TEAMS.map((t) => t.slug));
-  const missing = TEAMS.filter((t) => !Object.hasOwn(SCHOOL_ADDRESSES, t.slug)).map((t) => t.slug);
-  if (missing.length) fail(`${DATA_DIR}/schools.json has no address for ${missing.join(', ')}`);
-  const extra = Object.keys(SCHOOL_ADDRESSES).filter((slug) => !teamSlugs.has(slug));
-  if (extra.length) fail(`${DATA_DIR}/schools.json has a record for ${extra.join(', ')}, which is not a registry team`);
 }
 assertRegistry();

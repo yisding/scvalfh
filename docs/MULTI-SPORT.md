@@ -81,7 +81,7 @@ byte-identical to the build before the seam.
 ## What is already cross-sport (keep)
 
 - **Schools.** A team id is MaxPreps' school id, so it is the same in every sport. A school's name,
-  short name, abbreviation, mascot, city, colors, address (`data/field-hockey/schools.json`), mascot tile, venue,
+  short name, abbreviation, mascot, city, colors, address (`lib/schools/table`), mascot tile, venue,
   si.com school id and VNN site id carry nothing sport-specific. The sport is chosen by the MaxPreps
   `sportSeasonId`. A si.com TEAM id is per sport (Homestead, si.com school 11004 in all three: field hockey
   458667, girls soccer 364703, boys basketball 155793), so each sport's registry records its own.
@@ -303,7 +303,8 @@ season").
 Athletic League and the Santa Cruz Coast Athletic League on both winter sites, and the WCAL and the WBAL on the
 basketball site too. `lib/league-config/{soccer,basketball}/{pal,sccal}.ts`, `lib/league-config/basketball/{wcal,wbal}.ts`
 and their registries add 22 soccer teams (82) and 38 basketball teams (79); a basketball seed for a school the soccer
-registry holds is that soccer seed on its basketball page (`lib/registry/basketball/from-soccer.ts`). Every new league
+registry holds is that soccer seed on its basketball page (`lib/registry/basketball/from-soccer.ts`, replaced on 2026-12-06 by
+the school table, `lib/schools/table`). Every new league
 is read by membership. /history/2025-26 marks the new leagues unavailable until their documents are transcribed
 (README, "PAL and SCCAL in the winter builds").
 

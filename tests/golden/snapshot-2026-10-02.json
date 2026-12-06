@@ -18791,6 +18791,7 @@
         "maxprepsTeamId": "1dc4836b-4daf-4573-b525-27b474bd5366",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/san-francisco/st-ignatius-college-preparatory-wildcats/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/456831-st-ignatius-wildcats/games",
+        "sbliveSchoolId": "161",
         "sbliveTeamId": "456831"
       },
       "id": "1dc4836b-4daf-4573-b525-27b474bd5366",
@@ -18828,6 +18829,7 @@
         "maxprepsTeamId": "de6d3780-e8f6-4a2a-93f2-b5d89499f9b0",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/mountain-view/saint-francis-lancers/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/457982-saint-francis-lancers/games",
+        "sbliveSchoolId": "2822",
         "sbliveTeamId": "457982"
       },
       "id": "de6d3780-e8f6-4a2a-93f2-b5d89499f9b0",
@@ -19041,6 +19043,7 @@
         "maxprepsTeamId": "0f63870a-34f3-4d5b-9dbf-653c8410f969",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/san-jose/archbishop-mitty-monarchs/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/464806-archbishop-mitty-monarchs/games",
+        "sbliveSchoolId": "31718",
         "sbliveTeamId": "464806"
       },
       "id": "0f63870a-34f3-4d5b-9dbf-653c8410f969",
@@ -19075,6 +19078,7 @@
         "maxprepsTeamId": "bdb0b593-ef7f-4c69-8c2a-e0a48c934ca7",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/los-gatos/los-gatos-wildcats/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458802-los-gatos-wildcats/games",
+        "sbliveSchoolId": "11857",
         "sbliveTeamId": "458802",
         "vnnIcsUrl": "https://mmboltapi.azurewebsites.net/api/v2/events/calendar/2634860/0/calendar.ics",
         "vnnSiteId": "2634860"
@@ -19112,6 +19116,7 @@
         "maxprepsTeamId": "a38a628c-c65f-487f-a65e-7264b6804ce0",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/palo-alto/palo-alto-vikings/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/480707-palo-alto-vikings/games",
+        "sbliveSchoolId": "12449",
         "sbliveTeamId": "480707",
         "vnnIcsUrl": "https://mmboltapi.azurewebsites.net/api/v2/events/calendar/2635290/0/calendar.ics",
         "vnnSiteId": "2635290"
@@ -19149,6 +19154,7 @@
         "maxprepsTeamId": "e1db3a4f-3bcf-4281-a574-d313212296a1",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/san-jose/presentation-panthers/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/457986-presentation-panthers/games",
+        "sbliveSchoolId": "2823",
         "sbliveTeamId": "457986"
       },
       "id": "e1db3a4f-3bcf-4281-a574-d313212296a1",
@@ -19218,6 +19224,7 @@
         "maxprepsTeamId": "12a470ab-e17d-4e5a-b74b-055d1f46d46b",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/saratoga/saratoga-falcons/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458805-saratoga-falcons/games",
+        "sbliveSchoolId": "11858",
         "sbliveTeamId": "458805"
       },
       "id": "12a470ab-e17d-4e5a-b74b-055d1f46d46b",
@@ -19252,6 +19259,7 @@
         "maxprepsTeamId": "d7c7f7a1-06be-44fb-a4a2-64599519aa4c",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/san-jose/lynbrook-vikings/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458669-lynbrook-vikings/games",
+        "sbliveSchoolId": "11005",
         "sbliveTeamId": "458669"
       },
       "id": "d7c7f7a1-06be-44fb-a4a2-64599519aa4c",
@@ -19286,6 +19294,7 @@
         "maxprepsTeamId": "405614ad-a015-4270-b527-18e899c90824",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/cupertino/monta-vista-matadors/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458672-monta-vista-matadors/games",
+        "sbliveSchoolId": "11006",
         "sbliveTeamId": "458672"
       },
       "id": "405614ad-a015-4270-b527-18e899c90824",
@@ -19320,6 +19329,7 @@
         "maxprepsTeamId": "c81780c9-d396-45a1-a7f9-0aae05905a97",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/san-jose/branham-bruins/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458510-branham-bruins/games",
+        "sbliveSchoolId": "10194",
         "sbliveTeamId": "458510"
       },
       "id": "c81780c9-d396-45a1-a7f9-0aae05905a97",
@@ -19355,6 +19365,7 @@
         "maxprepsTeamId": "773e862d-e186-44aa-b268-461b4064ce52",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458687-christopher-cougars/games",
+        "sbliveSchoolId": "11088",
         "sbliveTeamId": "458687"
       },
       "id": "773e862d-e186-44aa-b268-461b4064ce52",
@@ -19389,6 +19400,7 @@
         "maxprepsTeamId": "fa72c6cc-34dc-4bb4-a184-9c4efaa643d3",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/gilroy/gilroy-mustangs/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458690-gilroy-mustangs/games",
+        "sbliveSchoolId": "11090",
         "sbliveTeamId": "458690"
       },
       "id": "fa72c6cc-34dc-4bb4-a184-9c4efaa643d3",
@@ -19423,6 +19435,7 @@
         "maxprepsTeamId": "bd6662e8-a2ee-45ca-b0e8-dd03dec005c9",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/san-jose/leigh-longhorns/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458515-leigh-longhorns/games",
+        "sbliveSchoolId": "10197",
         "sbliveTeamId": "458515"
       },
       "id": "bd6662e8-a2ee-45ca-b0e8-dd03dec005c9",
@@ -19457,6 +19470,7 @@
         "maxprepsTeamId": "cb6e2cbf-71b1-4ef0-9c63-feef33010bf2",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/san-jose/leland-chargers/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/459053-leland-chargers/games",
+        "sbliveSchoolId": "12980",
         "sbliveTeamId": "459053"
       },
       "id": "cb6e2cbf-71b1-4ef0-9c63-feef33010bf2",
@@ -19491,6 +19505,7 @@
         "maxprepsTeamId": "e0d5f596-a80c-4142-9c2a-e2bee576fdc9",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/san-jose/willow-glen-rams/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/459057-willow-glen-rams/games",
+        "sbliveSchoolId": "12989",
         "sbliveTeamId": "459057"
       },
       "id": "e0d5f596-a80c-4142-9c2a-e2bee576fdc9",
@@ -19526,6 +19541,7 @@
         "maxprepsTeamId": "8c56113f-9229-43a2-a56e-4f8443494857",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/san-jose/del-mar-dons/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458513-del-mar-dons/games",
+        "sbliveSchoolId": "10196",
         "sbliveTeamId": "458513"
       },
       "id": "8c56113f-9229-43a2-a56e-4f8443494857",
@@ -19561,6 +19577,7 @@
         "maxprepsTeamId": "a52c60ac-fbe9-438f-b052-c1eba43afacd",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/morgan-hill/live-oak-acorns/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458848-live-oak-acorns/games",
+        "sbliveSchoolId": "12140",
         "sbliveTeamId": "458848"
       },
       "id": "a52c60ac-fbe9-438f-b052-c1eba43afacd",
@@ -19596,6 +19613,7 @@
         "maxprepsTeamId": "24d74484-a18f-450e-9f4a-ccbd5299bf1f",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/saratoga/prospect-panthers/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458517-prospect-panthers/games",
+        "sbliveSchoolId": "10198",
         "sbliveTeamId": "458517"
       },
       "id": "24d74484-a18f-450e-9f4a-ccbd5299bf1f",
@@ -19630,6 +19648,7 @@
         "maxprepsTeamId": "30d65e43-1478-45b5-90de-fd69689344f8",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/san-jose/silver-creek-raiders/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/547018-silver-creek-raiders/games",
+        "sbliveSchoolId": "10750",
         "sbliveTeamId": "547018"
       },
       "id": "30d65e43-1478-45b5-90de-fd69689344f8",
@@ -19668,6 +19687,7 @@
         "maxprepsTeamId": "01bf9fda-9b10-4f04-9eef-3195d7d501dc",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/morgan-hill/ann-sobrato-bulldogs/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458846-ann-sobrato-bulldogs/games",
+        "sbliveSchoolId": "12138",
         "sbliveTeamId": "458846"
       },
       "id": "01bf9fda-9b10-4f04-9eef-3195d7d501dc",
@@ -19703,6 +19723,7 @@
         "maxprepsTeamId": "1959d651-408f-4764-94a5-144cea89c499",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/campbell/westmont-warriors/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458520-westmont-warriors/games",
+        "sbliveSchoolId": "10199",
         "sbliveTeamId": "458520"
       },
       "id": "1959d651-408f-4764-94a5-144cea89c499",
@@ -19846,6 +19867,7 @@
         "maxprepsTeamId": "1ddbdf6d-84fd-4dfa-942f-f833193e2626",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458839-monterey-toreadores/games",
+        "sbliveSchoolId": "12098",
         "sbliveTeamId": "458839"
       },
       "id": "1ddbdf6d-84fd-4dfa-942f-f833193e2626",
@@ -19916,6 +19938,7 @@
         "maxprepsTeamId": "c3f83b47-6bab-4e25-ba49-9c3ffda74be8",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/monterey/santa-catalina-cougars/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/458109-santa-catalina-cougars/games",
+        "sbliveSchoolId": "3824",
         "sbliveTeamId": "458109"
       },
       "id": "c3f83b47-6bab-4e25-ba49-9c3ffda74be8",
@@ -19953,6 +19976,7 @@
         "maxprepsTeamId": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4",
         "maxprepsTeamUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/field-hockey/",
         "sbliveGamesUrl": "https://www.si.com/high-school/stats/california/field-hockey/teams/456854-stevenson-pirates/games",
+        "sbliveSchoolId": "227",
         "sbliveTeamId": "456854"
       },
       "id": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4",

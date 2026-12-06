@@ -203,8 +203,8 @@ function contentHash(file: string): string {
 let pipelineJsonMemo: string[] | null = null;
 
 /**
- * Every `.json` file in the runtime import closure of scripts/fetch-data.ts (data/field-hockey/schools.json, the
- * bracket files, …), sorted: the data the pipeline bundles rather than reads from the corpus.
+ * Every `.json` file in the runtime import closure of scripts/fetch-data.ts (the bracket files, the
+ * official fixtures, …), sorted: the data the pipeline bundles rather than reads from the corpus.
  */
 function pipelineJsonImports(): string[] {
   if (pipelineJsonMemo) return pipelineJsonMemo;
@@ -260,7 +260,7 @@ const corpusSnapshotMemo = new Map<string, string>();
  * once into os.tmpdir() and reused afterwards — by later calls in this process and by later test
  * files and runs. The cache key (corpusSnapshotKey) hashes the manifest, the run's extra flags, the
  * mtimes of lib/**, scripts/fetch-data.ts, scripts/cli.ts and data/field-hockey/official/**, the contents of
- * every JSON file the cron script imports (data/field-hockey/schools.json, the bracket files, …), pnpm-lock.yaml
+ * every JSON file the cron script imports (the bracket files, the official fixtures, …), pnpm-lock.yaml
  * and the corpus variants, and SCVAL_SPORT, so any change to the pipeline, its data or the corpus
  * rebuilds it. A test file that renders against a corpus points lib/data at it with
  * `stubCorpusSnapshot(corpus)` below (which stubs SCVAL_SNAPSHOT to this path and resets the module
