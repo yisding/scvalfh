@@ -2010,11 +2010,14 @@ by source. Counted from the files on 2026-11-14:
   Marin 3, elsewhere 2; 37 before 2026-12-06, see "The Power League's other local clubs" below) and
   **422 ties for 290 of the 876 varsity rows, at 48 of the 60 schools**: 94 current, 201
   listed (unknown) and 127 earlier; 101 players are tied to more than one club. The most ties: Vision 80, MVVC 73,
-  Academy 63, Panda 31, Red Rock 29, Encore 23, Stingray 20, City Beach 17. 9 clubs have no tied player. The ties
+  Academy 63, Panda 31, Red Rock 29, Encore 23, Stingray 20, City Beach 17. 9 clubs had no tied player at that
+  count; on 2026-12-06, 31 of the 67 have none, 24 of them among the 30 new ones. The ties
   rest on 656 source entries on 456 URLs (Hudl 324, NCSA 81, Prep Dig and PrepVolleyball 75, MaxPreps career pages
   63, SportsRecruits 59, club sites 37, school and local papers 16, a college release 1). Most come from the team
   list of a player's own Hudl page, which sits on her school's team; a club's own roster gives names only, so a
-  roster match counts only with a second page that names the player, the club and her school. Only the Peninsula
+  roster match counts only with a second page that names the player, the club and her school (the rule of that
+  count; since 2026-11-27 a league roster can make a medium tie alone at a local club, "Club rosters in the other
+  sports" below). Only the Peninsula
   and the South Bay were searched for every club (`SEARCHED_REGIONS`); /clubs says so of the others. JV players'
   clubs are not listed.
 - **The Power League's other local clubs (2026-12-06, owner's request).** The NCVA's 2027 Girls Power League
@@ -2065,10 +2068,10 @@ What the research did not reach, so that an absence here says little:
   the other juniors, and every ungraded row, were looked up on Prep Dig, PrepVolleyball and NCSA by name instead
   (and, at the SCVAL schools, on their school and local papers' own site search). The 20 WCAL and WBAL rows with no
   name (MaxPreps' "Player #N") could not be searched at all.
-- **Clubs with no record**, so their players' ties are not shown: Apex Volleyball Club (Pioneer players' pages name
-  it; no site or city found), Frisco Bay Volleyball Club (one NCSA page; not identified), and a few clubs named on
-  one page each (`clubs.json`'s notes list them). Absolute, Club 415, Rage Westside, SF Juniors and Kamikaze have
-  records since 2026-11-14.
+- **Clubs with no record**, so their players' ties are not shown: Frisco Bay Volleyball Club (one NCSA page; not
+  identified), and a few clubs named on one page each (`clubs.json`'s notes list them). Absolute, Club 415, Rage
+  Westside, SF Juniors and Kamikaze have records since 2026-11-14, and Apex Volleyball Club (San Jose) since
+  2026-12-06; the Pioneer players' pages that name Apex have not been read again for ties.
 - **Name-only roster matches.** About 60 players' exact names are on a club roster with no second page tying
   the name to the school; they are not listed.
 - **Private or bare pages.** 127 rostered players have only private Hudl profiles; about 880 live SportsRecruits
@@ -2741,7 +2744,8 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   (Harker) high, their records naming the school, the other five medium on a hometown. No record: Team Just Respect
   (its one match, Cupertino's Michael Wong, is a Dougherty Valley player), King Academy (a school), 209 BALLERZ and
   Sacramento Fury (away from the schools), the six note 7 lists; in volleyball, UVAC, White Stone, SBND Elite, Lakas,
-  Bay Area Eagles and Apex (no site of their own found, again on 2026-11-28 for the first two); in soccer, 1974 Newark
+  Bay Area Eagles and Apex (no site of their own found, again on 2026-11-28 for the first two; all six have a record
+  since 2026-12-06, "The Power League's other local clubs" above); in soccer, 1974 Newark
   FC (Newark, East Bay: no site of its own found), South Valley Chivas (Porterville) and Reno APEX (Nevada).
 - **Cleo Tsung (Aragon), 2026-12-06 (the owner's pointer).** MaxPreps lists her as "Chleo Tsung", so the
   2026-12-03 address probe tried only `chleo-tsung` (no page). Her claimed PrepSoccer page, `cleo-tsung`, links
