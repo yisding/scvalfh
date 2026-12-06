@@ -1,0 +1,170 @@
+{
+ "builtBy": "pnpm fetch-club-rosters:volleyball (scripts/fetch-club-rosters-ncva.mjs): the public team rosters of the NCVA Girls Power League, read from TM2Sign's public API (the NCVA's own event system). clubSlugs is kept by hand and carried over.",
+ "fetchedAt": "2026-12-06T12:00:00.000Z",
+ "season": "26-27",
+ "notes": [
+  "A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball's Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league's pages again. Never rendered: it names players who are on no tracked roster.",
+  "A TM2Sign roster gives each player's first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball's July 1 age definition and California's September 1 school cutoff), so a player playing up on an older team is never matched.",
+  "Kept per player: first and last name. Not kept: jerseys, staff, and the 2026 league's 18s and the 2027 league's 13s and younger, which hold no player in high school in 2026-27 (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only).",
+  "2026 NCVA Girls Power League (the 2025-26 club season): 4 teams read on 2026-12-06, 2 listing players.",
+  "2027 NCVA Girls Power League (the 2026-27 club season): 2 teams read on 2026-12-06, 1 listing players."
+ ],
+ "leagues": [
+  {
+   "id": "ncva-power-2026",
+   "name": "2026 NCVA Girls Power League (the 2025-26 club season)",
+   "eventId": 2136,
+   "url": "https://tm2sign.com/api/public/events/2136",
+   "clubSeason": "2025-26"
+  },
+  {
+   "id": "ncva-power-2027",
+   "name": "2027 NCVA Girls Power League (the 2026-27 club season)",
+   "eventId": 2585,
+   "url": "https://tm2sign.com/api/public/events/2585",
+   "clubSeason": "2026-27"
+  }
+ ],
+ "clubSlugs": {
+  "tm2-Near Club": "near-club"
+ },
+ "counts": {
+  "teams": 6,
+  "players": 5,
+  "hidden": 0,
+  "tooYoung": 0,
+  "emptyTeams": 3
+ },
+ "teams": [
+  {
+   "league": "ncva-power-2026",
+   "division": "17s",
+   "teamId": 9001,
+   "teamName": "Near Club 17 Black",
+   "clubId": "Near Club",
+   "clubName": "Near Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/9001/roster",
+   "classYears": [
+    2027
+   ],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Ada",
+     "lastName": "Example",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Bea",
+     "lastName": "Sample",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "",
+     "lastName": "Solo",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "15s",
+   "teamId": 9002,
+   "teamName": "Near Club 15 White",
+   "clubId": "Near Club",
+   "clubName": "Near Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/9002/roster",
+   "classYears": [
+    2028,
+    2029
+   ],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": []
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "16s",
+   "teamId": 9003,
+   "teamName": "Near Club 16 Black",
+   "clubId": "Near Club",
+   "clubName": "Near Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/9003/roster",
+   "classYears": [
+    2027,
+    2028
+   ],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": []
+  },
+  {
+   "league": "ncva-power-2026",
+   "division": "13s",
+   "teamId": 9009,
+   "teamName": "Other Club 13 Red",
+   "clubId": "Other Club",
+   "clubName": "Other Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/9009/roster",
+   "classYears": [
+    2030
+   ],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Cy",
+     "lastName": "Placeholder",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2027",
+   "division": "14s",
+   "teamId": 9101,
+   "teamName": "Near Club 14 Black",
+   "clubId": "Near Club",
+   "clubName": "Near Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/9101/roster",
+   "classYears": [
+    2030
+   ],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Dee",
+     "lastName": "Example",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "ncva-power-2027",
+   "division": "18s",
+   "teamId": 9102,
+   "teamName": "Near Club 18 Black",
+   "clubId": "Near Club",
+   "clubName": "Near Club",
+   "url": "https://tm2sign.com/api/public/scheduler-teams/9102/roster",
+   "classYears": [
+    2027
+   ],
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": []
+  }
+ ]
+}

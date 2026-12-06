@@ -1,7 +1,8 @@
 # TM2Sign captures (NCVA events, 2026-12-06)
 
 Eighteen answers of TM2Sign's public API (`https://tm2sign.com/api/public/`), the input of
-`tests/tm2sign.test.ts` (DATA-SOURCES §1.18). Each address was read once, on 2026-12-06 between 13:18 and 13:19
+`tests/tm2sign.test.ts` (DATA-SOURCES §1.18); the two made-up files at the end are
+`tests/fetch-club-rosters-ncva.test.ts`'s. Each address was read once, on 2026-12-06 between 13:18 and 13:19
 UTC, one request at a time with starts 1.2 s apart, under a generic client name, through
 `lib/sources/tm2sign.ts`'s own addresses and `tm2signJson`. The events are the 2026 Power League (2136), the
 2026 Premier League (2164) and the 2027 Power League (2585, not yet played). Each file is named for its call, its
@@ -75,3 +76,24 @@ fractional league score and a round a team did not play; a last page and the pag
 and off; the envelope's `next_page_url`, `first_page_url` and `path`, which drop the filters. No capture holds a
 fourth set: no match of events 2136, 2147 or 2164 has one (`filter[not_null]=position_one_score_four` counts 0
 in each, DATA-SOURCES §1.18), so sets four and five are tested on an edited copy.
+
+## The roster fetch's answers (made up)
+
+`roster-fetch-upstream.json` and `roster-fetch-expected.json` are not captures: no team, club or person in them
+is real. `tests/fetch-club-rosters-ncva.test.ts` drives `scripts/fetch-club-rosters-ncva.mjs` with them and
+holds it to the bytes it wrote before it moved onto `lib/sources/http.ts`'s `HttpClient` (2026-12-06).
+
+- `roster-fetch-upstream.json`: `clock` (the time the run is stamped with), `previous` (the file the run starts
+  from: its `clubSlugs`, which are carried over) and `responses` (an address → the body TM2Sign would answer).
+  Eight addresses, in the source's shapes: the unpaged team list of 2136, ten rows in the real key set and out of
+  id order (three kept NC teams, 9001, 9003 and 9009; 9002 with no region, of a club that has NC teams, kept;
+  9007, a second row of 9001's `club_team_id`, read once; 9004 of another region; 9005 an 18s of the 2026
+  league; 9006 with no code; 9008 with an empty region, of a club with no NC team; 9010 a boys' code); those
+  four teams' rosters (a name with spaces to trim, a blank row, a null first name, a `staff` entry, an empty
+  roster and one with no `players` key); the unpaged list of 2585 (9101 a 14s, 9102 an 18s, 9103 a 13s) and
+  its two kept teams' rosters.
+- `roster-fetch-expected.json`: what the script wrote from those answers as it stood before the move (last
+  changed in 660f7a2; run with plain node and its own `fetch` loop): `fetch` answered each address from
+  `responses` (404 elsewhere), the clock was held at `clock`, and a file holding `previous` stood where it
+  writes. It asked for the eight addresses in the order the test lists, and its file passes
+  `ClubRostersFileSchema`: 6 teams, 5 players, 3 empty teams.
