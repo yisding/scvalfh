@@ -4491,7 +4491,8 @@ built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
 - **Not looked at.** One look by a person at the NCVA's public results view for event 2136 (above); the Far
   Western weeks' and the Sierra qualifier's contents (only their place in the events list was read); what a
   forfeit or a withdrawn team looks like in a match.
-- **What it would take.** A `pnpm fetch-ncva` read into `data/volleyball/ncva-*.json` and pages built like
+- **What it would take.** A `pnpm fetch-ncva` read into season-named `data/volleyball/ncva-<event>-<season>.json`
+  files (MULTI-SPORT, "Season names") and pages built like
   `/festival`'s (DESIGN §35): one per age group (pools and brackets for each league day, then the season standings),
   one per team (its matches with set scores and its place after each round), the club pages (`/clubs/<slug>`) linking
   their teams through §1.17's `clubSlugs`, and the schedule by day, court site and time. Refreshed on league
