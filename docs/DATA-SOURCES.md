@@ -4294,10 +4294,12 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   `tm2sign.com/api/public/events?filter[company_id]=11&limit=100&page=N` (122 NCVA events; 2136 is the 2026 Girls
   Power League, 2585 the 2027), `api/public/scheduler-teams?filter[event_id]=<event>` (each team: id, name, club name,
   the USAV team code, `G16RROCK2NC`, whose first letters give the age group, region, finish; a team in two divisions
-  is listed twice with one `club_team_id`; the fetch reads such a team once, by that id within the event, and
-  §1.18 has why it joins nothing else) and `api/public/scheduler-teams/<team>/roster` (players' first and last
+  is listed twice; the fetch reads such a team once within the event, skipping a row whose USAV code it read in
+  another division or whose `club_team_id` it read already (2026-12-06; §1.18, "What identifies a team", has why
+  neither is a team alone)) and `api/public/scheduler-teams/<team>/roster` (players' first and last
   name and jersey; staff, never kept). robots.txt disallows `/app/event/` and the other app pages, not `/api/public/`.
-  The 2026 league: 591 NC-region girls teams 13s-17s read, 579 with players; the 2027 league: 594 teams 14s-18s, 42
+  The 2026 league: 591 NC-region girls teams 13s-17s read, 579 with players (588 kept since 2026-12-06: the three
+  second rows in "18/17 League" that have no `club_team_id`, whose rosters answered empty, are left out); the 2027 league: 594 teams 14s-18s, 42
   with players on 2026-11-27 (it starts Jan 9, 2027). 1,185 roster requests and 2 team lists, no 403 or 429.
   Since 2026-12-06 the fetch (`scripts/fetch-club-rosters-ncva.mjs`) goes through `lib/sources/http.ts`: the
   site's descriptive User-Agent (the command runs it as the volleyball build, which the User-Agent names), a 15 s
@@ -4542,9 +4544,14 @@ bullets marked "corrected" below.
   - *The row's `id` is one team in one division of one event.* It is the id in a roster's address (§1.17) and in
     every match. The 2026 league has 889 rows: 739 codes (next) and 15 rows with none. 130 codes are on more
     than one row, each with its own id: 128 are 17s and 18s teams with a row in "17 Championship" or "18
-    Championship" and one in "18/17 League" (five have three rows), and two are teams listed twice in their own
-    age group.
-  - *`alternate_identifier`, the USAV code (`G16RROCK2NC`), is the team within a season.* 874 of the league's 889
+    Championship" and one in "18/17 League" (five have three rows), and two are on two rows in their own
+    age group. Those two are not alike (2026-12-06, the rows of the 13s to 17s the roster fetch reads): TuoCo
+    Elite 13/14 and TuoCo Elite 14s are one code (`G14TUCVBNC`) on two teams, with their own `club_team_id`s and
+    rosters of ten players each with no name in common; and Danville 13 Mikey is one team under two codes
+    (`G13DANVB1NC` and `G13DANVC1NC`), one `club_team_id`, the same twelve players on both rosters. So a code is
+    not always one team even within one division, and one team can carry two codes.
+  - *`alternate_identifier`, the USAV code (`G16RROCK2NC`), is the team within a season*, but for the two cases
+    in the bullet above. 874 of the league's 889
     rows have one. Of Presidents Day's 342 teams, 170 carry a code that is also in
     the league, 169 of them under the same name (the other is a renamed 11s team). The code starts with the age
     group, so it changes every season.

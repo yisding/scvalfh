@@ -572,7 +572,9 @@ high school team to her club team and back. The join already exists in the data 
   citations are of a kept roster, and every one's club agrees with the tie's; the other is a 2024 league roster
   behind a past tie, which links nothing). A team with more than one row in an event has one USAV code: the event
   file keeps its row ids on one team, so any of them finds the page (all 147 cited 2026 teams have a code, and no
-  two cited ids are one team). A weekly
+  two cited ids are one team). Two exceptions were found on 2026-12-06 (DATA-SOURCES §1.18, "What identifies a
+  team"): one code on two teams in one division (TuoCo Elite 13/14 and 14s) and one team under two codes
+  (Danville 13 Mikey); item 3 below says what the event file does with each. A weekly
   report names a tie whose cited roster no longer lists the player (she changed teams), for a person to move.
 - *It widens which teams get a page.* A team with a tied player gets a page whatever its club. Ties are made only
   at clubs with a record in the local regions, so this adds none today.
@@ -720,9 +722,7 @@ December"). What the review changed:
   list), so the condition under "Decided", "if TM2Sign lists it", is met and it is among the tournaments.
 
 **Open for the owner (2026-12-06).** The Girls 18s Sierra National Qualifier (2584, Feb 26–28), on TM2Sign but not
-in the list of events under "Decided": in or out. The roster fetch's rule for a team listed twice (pull request
-2's departures: by USAV code instead of `club_team_id`, the kept file would go from 591 rosters to 588, none of
-them cited by a tie). And in the Cloudflare dashboard,
+in the list of events under "Decided": in or out. And in the Cloudflare dashboard,
 the build watch paths and the plan's real build allowance, before the Golden State Challenge (Jan 16).
 
 **Order of work.** The dates are targets: eight pull requests before the launch, across the holidays, is tight,
@@ -897,7 +897,12 @@ tests and green on its own:
    rosters of the 2026 league, not the committed 591: four of the committed rows would go (three second rows of
    17s teams that have no region and no `club_team_id`, read twice today, and one of two rows that share a code)
    and one row the rule skips today would come in (a 13s team whose `club_team_id` an earlier row also carries),
-   none of them among the 147 rosters the ties cite; the kept file would change, so the rule waits for a person; `HttpClient`'s rules
+   none of them among the 147 rosters the ties cite; the kept file would change, so the rule waits for a person
+   (settled the same day, owner: a row is skipped when its code was read in another division or its
+   `club_team_id` was read already. By code alone would have dropped TuoCo Elite 14s, another team under TuoCo
+   Elite 13/14's code, and read Danville 13 Mikey's one roster twice under its two codes; the combined rule drops
+   only the three empty "18/17 League" rows, so the kept 2026 league is 588 rosters, its players unchanged, and
+   the 2027 league is unchanged); `HttpClient`'s rules
    replace the script's (any 4xx but a 429 fails at once where every failure was retried; a 429, a 5xx, a timeout
    or a dropped connection gets three tries, about 1 s and then 2 s apart or the server's Retry-After (seconds only, capped at 30 s before the same ±20 % jitter, so at most about 36 s), a 15 s
    timeout, starts a second apart, a retry's too: the client's gate spaces only each address's first try, so
@@ -923,7 +928,10 @@ tests and green on its own:
    2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league's 14s to 18s committed as `data/volleyball/ncva-league-2025-26.json`, with `seasonFileNames` and
    `tests/season-names.test.ts` taught the new kind ("Season names" above), and the volleyball job in ci measuring
    its Worker against a line of its own. Tests: the schema's invariants (every
-   match's teams and pool exist, a team's row ids share its code, set points agree with sets won), the refusal to
+   match's teams and pool exist, a team's row ids share its code, set points agree with sets won), the two
+   exceptions to "a code is a team" (§1.18): a code on two rows of one division with two `club_team_id`s is two
+   teams, each by its row id as a code-less row is, and a club's team under two codes in one division (one
+   `club_team_id`) is two teams in the file until a person joins them; the fetch reports both kinds, the refusal to
    drop scored matches, that nothing is
    written before a public flag first turns on, and that a flag turned off leaves its results out of the file.
 4. *The join.* Ties to teams by cited row id, with the check above.

@@ -27,9 +27,15 @@
  * page and held to its count.
  *
  * Read: the girls teams of the NCVA region (region NC, or a team with no region of a club that has NC teams),
- * in the age groups that can hold a player in high school in 2026-27 (below). A team listed twice (in its
- * league division and a second one) is read once (by the source's `club_team_id`, within one event: the rule
- * the kept copy was first read by. That id joins nothing across events or seasons; DATA-SOURCES §1.18). Kept
+ * in the age groups that can hold a player in high school in 2026-27 (below). A team listed twice is read once,
+ * from its first row by id, within one event (DATA-SOURCES §1.18, "What identifies a team"):
+ *   - a row whose USAV code (`alternate_identifier`) was read in another division: a 17s or 18s team's second row,
+ *     in "18/17 League" beside its championship division (owner's decision, 2026-12-06: three such rows have no
+ *     `club_team_id`, and their rosters answer empty);
+ *   - a row whose `club_team_id` was read already, the rule the kept copy was first read by (a team entered twice
+ *     in its own age group under two codes, as Danville 13 Mikey is, one roster).
+ * Two rows of one code in one division with two `club_team_id`s are two teams, both read (TuoCo Elite 13/14 and
+ * 14s: one code, two rosters with no name in common). A row with no code is not read. Kept
  * per team: league, age group, name, club name, the roster's API address and the classes the age group admits;
  * per player: first and last name. Not kept: jerseys, staff, and any team id other than TM2Sign's. A roster is
  * read by lib/sources/tm2sign.ts's `normalizeRoster`, which copies the players' two names and nothing else. A
@@ -150,7 +156,9 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
   for (const league of LEAGUES) {
     const all = await teamRows(get, league.eventId);
     const ncClubs = new Set(all.filter((t) => t.region === 'NC').map((t) => t.club_name));
-    const seen = new Set();
+    /** @type {Map<string, number>} a code read → the division of its first row read */
+    const codeDivision = new Map();
+    const seenClubTeams = new Set();
     const wanted = [];
     for (const t of all.sort((a, b) => a.id - b.id)) {
       const age = usavAge(t.alternate_identifier);
@@ -158,9 +166,12 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
       if (!(t.region === 'NC' || ((t.region === null || t.region === '') && ncClubs.has(t.club_name)))) continue;
       const [first, last] = ageGroupClassYears(age, league.seasonEnd);
       if (last < SEASON_CLASSES.first || first > SEASON_CLASSES.last) continue;
-      const key = t.club_team_id ?? `id-${t.id}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
+      // Read once (see the header): a code read in another division, or a club_team_id read already.
+      const division = codeDivision.get(t.alternate_identifier);
+      if (division !== undefined && division !== t.event_division_id) continue;
+      if (t.club_team_id != null && seenClubTeams.has(t.club_team_id)) continue;
+      if (division === undefined) codeDivision.set(t.alternate_identifier, t.event_division_id);
+      if (t.club_team_id != null) seenClubTeams.add(t.club_team_id);
       wanted.push({ t, age, classYears: [first, last].filter((y) => y >= SEASON_CLASSES.first && y <= SEASON_CLASSES.last) });
     }
     let read = 0;

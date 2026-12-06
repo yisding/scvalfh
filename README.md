@@ -3029,7 +3029,7 @@ None of them is on a cron: run one when its club season turns over (volleyball i
 fills; basketball in the spring) and compare again after a school's roster changes. Each fetch carries `clubSlugs`
 (a source's club → its `clubs.json` record, kept by hand) over from the file it replaces.
 
-- **Girls volleyball: the NCVA Girls Power League (1,185 teams, 7,403 players).** The NCVA (USA Volleyball's
+- **Girls volleyball: the NCVA Girls Power League (1,182 teams, 7,403 players).** The NCVA (USA Volleyball's
   Northern California region) runs its events on TM2Sign, whose public JSON API (`tm2sign.com/api/public/…`) lists
   an event's teams and each team's roster with no login. The fetch reads it one request at a time, a second apart,
   with the site's User-Agent (`lib/sources/http.ts`); the package script runs it with `tsx` as the volleyball build,
