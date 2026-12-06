@@ -100,7 +100,12 @@ another day or host than MaxPreps has, a result from a better source, a game no 
 `lib/fixtures/`, the fixture ledger, with the sources' rows that are that game (docs/DATA-SOURCES.md §4.1). `lib/leagues.ts` assembles them into `LEAGUES` and holds the
 lookups (`getLeague`, `regionOf`, …) and `assertLeagues()`; the
 teams live in `lib/registry/{scval,bval,pcal,mcal,eal,sunset,city,north-county,metro,independents}.ts`, assembled
-by `lib/teams.ts`. The CCS holds a 16-team championship fed by SCVAL (7 berths), BVAL (4), PCAL (2)
+by `lib/teams.ts`. A registry file lists a league's teams as short entries (the school's slug, the division, and what
+is the team's own in that sport: its si.com team, an abbreviation or aliases that differ); what is the school's
+(MaxPreps id, names, mascot, city, colors, MaxPreps path, si.com school id, VNN site, campus address) is written once,
+in `lib/schools/table/` (one file per section; `lib/registry/seed.ts` `teamSeeds` joins the two, and
+`tests/school-table.test.ts` holds them together). To add a team for a school the table has, add one entry to the
+sport's registry file; for a new school, add its record to its section's table file first. The CCS holds a 16-team championship fed by SCVAL (7 berths), BVAL (4), PCAL (2)
 and three at-large berths; the NCS holds no field hockey championship, so MCAL's own six-team
 tournament is its postseason; the Northern Section's EAL postseason is the Super Regional (Oct
 30-31, the top six qualify, no format published; the NFHS Network lists its games at Pleasant Valley,
@@ -183,7 +188,7 @@ Per-league pages show their own region's league chips.
 | `/scores/[date]` | One day's scoreboard (one static page per date with a game; OG card per date), the regions kept apart: `#norcal` ("Northern California": its leagues in config order, each counting its league and postseason games apart, "MCAL · 1 postseason game"; then an event group for a postseason game no league owns, "CCS", "San Diego Section playoffs" or "Tournament of Champions", `#postseason-<slug>`; then its Non-league games), then, on a day that has one, `#between-regions` ("NorCal vs SoCal", shown in both views), then `#socal` (its repeated ids suffixed, `#non-league-socal`); a region with no game says so in one sentence. Then the day's JV games, one block per region (`#jv`, `#jv-socal`), kept apart from the varsity counts. The header counts each region when both have a game ("NorCal: 6 games" … "SoCal: 9 games") |
 | `/game/[id]` | One game's detail page (one static page per game; OG card per game), at the game's slug: `/game/2026-10-06-santa-catalina-at-greenfield` (the date, then away `at` home, `vs` at a neutral site, `-2` on a same-day rematch). See "Game URLs" under "Deploy notes". On a final, a Game stats section (`#game-stats-kicker`) shows each followed side's box score as its coach entered it on MaxPreps, where one did: scorers, assists, shots and goalkeeping (see "Player stats"). A game whose score came from si.com has an id like `sblive-123`; one that MaxPreps later published is a stub that links to it |
 | `/teams` | Teams and standings: all 102 teams, a search box, and each division's compact standings table, the independents' included (place, team, GP, W-L-T, PTS, the ladder line, a link to the full league table), grouped region → section → league → division. The search filters the tables' rows in place and searches both regions |
-| `/teams/[slug]` | One team's record, Elo rating (collapsed, `#elo`, with its place on its own region's board), the school's street address with a Map link (`#school`, from `data/<sport>/schools.json`), schedule, results, splits and postseason line, then the school's JV games (`#jv`, kept apart from the varsity counts; Santa Catalina's are York's, which plays its PCAL JV slot, each read from York's side, with York's JV table line), its player stats and roster, then its JV roster where one was found (`#jv-roster`) (102 pages, all nine leagues and the five independents; an independent's "league" figures are its games against the other four); a player a public page ties to a club gets a club line linking that club's page |
+| `/teams/[slug]` | One team's record, Elo rating (collapsed, `#elo`, with its place on its own region's board), the school's street address with a Map link (`#school`, from `lib/schools/table`), schedule, results, splits and postseason line, then the school's JV games (`#jv`, kept apart from the varsity counts; Santa Catalina's are York's, which plays its PCAL JV slot, each read from York's side, with York's JV table line), its player stats and roster, then its JV roster where one was found (`#jv-roster`) (102 pages, all nine leagues and the five independents; an independent's "league" figures are its games against the other four); a player a public page ties to a club gets a club line linking that club's page |
 | `/clubs` | "Which clubs do players here play for?" The 28 youth field hockey clubs by region, each region's section scoped to its half of the site under the NorCal/SoCal switcher; for each, how many players on the tracked varsity rosters a public page ties to it (current and earlier counted separately) and from which schools, then how a player is matched (`#how-matched`). All 102 teams' schools have been swept for clubs |
 | `/clubs/[slug]` | One club (28 pages, a club with no tied player included): what it is, the players from the tracked varsity rosters a public page ties to it, each with a status and the pages it rests on, its teams and programs, and its own roster pages, then the tournaments and leagues it hosts or its own pages list, each linking `/club-calendar` |
 | `/club-calendar` | "When and where do Northern California club teams play?" The club tournaments, league days and national events of `data/field-hockey/club-events.json`, as the organizers' own pages listed them on the day it was read (the header prints it): a league part-way through its season that day (`#under-way`), then one section per month with an event coming up (`#month-2026-12`; each event its own anchor, `#<event id>`), with its dates, place, who plays, host club and the clubs whose own pages list it, and links to the event page, its fixtures and results, and registration; then the recurring events whose next dates are not posted (`#not-announced`), where club fixtures are posted (`#where-posted`: the association calendars, tournament sites and the national events calendar), the events already over (`#earlier`) and how the list is made (`#how-made`). Field hockey only |
@@ -393,6 +398,7 @@ Flags on `fetch-data` (`pnpm fetch-data --help` prints them, as does the header 
 | `--capture <dir>` | live run that also records every response into a new corpus at `<dir>` |
 | `--leagues scval,bval` | fetch only these leagues; the others are carried from the previous snapshot, frozen |
 | `--accept-regression bval` | skip the finals-regression guard for these leagues, this run only |
+| `--discard-previous` | start from nothing when the previous snapshot cannot be loaded. Without it such a run stops and writes nothing, because it would carry no league forward and could not see a final that went missing. A previous snapshot of another season is never carried, with or without the flag |
 | `--out <path>`, `--dry-run`, `--fetched-at <iso>` | write elsewhere (the meta file and the claims file go beside it: `<name>.meta.json`, `<name>.claims.json`, or `claims.json` for a `snapshot.json`); validate and report without writing (captures included); pin the run's stamp |
 | `--force` | bypass the Aug 1 - Nov 28 season-window guard |
 | `--no-sblive`, `--sblive-full` | skip si.com; or also read every si.com team page (manual, never the cron default) |
@@ -1669,7 +1675,6 @@ into its server code, each imported by its read module, so no server reads `data
 | `data/commitments.json` (every build's) | `lib/players/commits.ts` |
 | `data/field-hockey/ccs-bracket-2026.json` | `lib/postseason/ccs-bracket.ts` |
 | `data/field-hockey/sds-brackets-2026.json` | `lib/postseason/sds-bracket.ts` |
-| `data/field-hockey/schools.json` (each registry school's campus address, by slug) | `lib/schools/schools.ts` |
 | `data/field-hockey/instagram.json` (teams' and clubs' official Instagram accounts) | `lib/social/instagram.ts` |
 
 `data/field-hockey/claims.json` is not one of the seventeen, and neither is `data/<sport>/claims.json`. It is the
@@ -3287,7 +3292,7 @@ is unread, and a later run asks only for those. 18 teams were still unread on 20
 ## Next-season bootstrap
 
 MaxPreps' season ids are **never hardcoded into more than one place** — they live in
-`FIELD_HOCKEY_GIRLS_2026` in `lib/sports/field-hockey.ts` (`lib/season.ts` derives its constants from
+`FIELD_HOCKEY_GIRLS_SEASON` in `lib/sports/field-hockey.ts` (`lib/season.ts` derives its constants from
 it, and `tests/sports.test.ts` pins each value), and the MaxPreps league ids (and every other league fact) in `lib/league-config/`; both
 are re-asserted on every `fetch-data` run. The season ids are global, but **MaxPreps' league ids change
 every season**: the nine leagues have 15 divisions and 14 MaxPreps league ids, because the San Diego
@@ -3308,7 +3313,7 @@ for a check by hand that each is still its league's only field hockey team), ass
 `leagues/{id}/v1`, reports whether a member of a null-table division (Valley) now carries a league,
 and prints a diff against the season constants and `lib/league-config/` plus a
 ready-to-paste constants block. **It never writes a file** — a human reviews the diff and edits
-`FIELD_HOCKEY_GIRLS_2026` in `lib/sports/field-hockey.ts` (and the values `tests/sports.test.ts` pins)
+`FIELD_HOCKEY_GIRLS_SEASON` in `lib/sports/field-hockey.ts` (and the values `tests/sports.test.ts` pins)
 and `lib/league-config/`, because a wrong season id would silently publish last
 year's table under this year's URL. The official schedules, by-laws and fixture files are
 re-transcribed by hand each season (see `docs/DATA-SOURCES.md`). So are the JV season id
@@ -3336,35 +3341,57 @@ league (`available`, or `unavailable` with the reason: PCAL, MCAL, EAL, Sunset, 
 Metro and the independents for 2025-26), and is committed
 to the repo, not regenerated by the cron.
 
-### What is named after the season
+### Rolling a build to a new season
 
-The steps above are field hockey's, and they were written before the other four builds existed. Nothing has rolled
-over yet, so this is an inventory, not a tested procedure: every place a season is written into a name, in every
-build. A rollover has to visit each one.
+Each build rolls on its own: field hockey and volleyball in August, the winter builds in November. Nothing has rolled
+over yet, so the steps below have been checked by tests, not by a real rollover.
 
-- **The season's constants**, one object per sport: `FIELD_HOCKEY_GIRLS_2026` (`lib/sports/field-hockey.ts`),
-  `SOCCER_GIRLS_2026`, `BASKETBALL_BOYS_2026`, `VOLLEYBALL_GIRLS_2026` and `VAL_SOCCER_GIRLS_2026` (the same
-  folder). `lib/season.ts` derives every label and id from the build's object. `pnpm discover-season` prints its
-  paste block for field hockey's.
-- **The season's snapshot**, `data/<sport>/snapshot.json`: one season per file. The refresh overwrites it, and the
-  bootstrap step aborts rather than write a season whose ids are not the constants'. Once the constants change, the
-  next refresh replaces the file, and the finished season's is left only in git history: copy it aside first if a
-  later page is to read it.
-- **Last season's results**, `data/<sport>/prior-season.json`: the ratings' starting point. After a rollover
-  "last season" is the one that just ended. `pnpm fetch-prior-season` reads it from MaxPreps for the four builds
-  MaxPreps carries; the VAL's file is an empty placeholder, and the script writes nothing in that build.
-- **Files with a year in their name**, each named in code. The pages' files are static imports (a Worker has no
-  filesystem, so a new file is a new import): `data/<sport>/ccs-bracket-<year>.json` and `sds-brackets-<year>.json`
-  (`lib/postseason/`), and the archive's `history-<season>.json` and `history-brackets-<season>.json`
-  (`lib/history/history.ts`). The pipeline's league schedules, `data/<sport>/official/<league>-<year>.json`, are
-  paths in each league's config (`lib/league-config/**`).
-- **The scripts that write those files** name the season too, so changing a config's path alone leaves its
-  generator writing last year's file: the schedule builders (`scripts/build-official-fixtures.ts`,
-  `build-scval-basketball-fixtures.ts`, `build-scval-volleyball-fixtures.ts`, `build-bval-winter-fixtures.ts`)
-  each hold their output path, their source files' names and, where they parse dates, the year; and
-  `scripts/build-history.ts` holds the archive's season, as above.
-- **The archive's route**, `app/history/2025-26/`: the season is the folder's name, and `/history/2025-26` is
-  written out in the pages that link it. A second archived season needs its own folder, or the route made dynamic.
+A season's years are written in one place per sport, the season object (`FIELD_HOCKEY_GIRLS_SEASON` in
+`lib/sports/field-hockey.ts`, and `SOCCER_GIRLS_SEASON`, `BASKETBALL_BOYS_SEASON`, `VOLLEYBALL_GIRLS_SEASON` and
+`VAL_SOCCER_GIRLS_SEASON` in the same folder): `year` ('26-27') is the season, `archive` ('2025-26') the finished
+season the archive page shows. `lib/season.ts` derives every label, id and the archive's address from the build's
+object, and `lib/sports/seasons.ts` computes what is named after a season from any sport's.
+
+1. **Change the season object**: `year`, the MaxPreps ids (`pnpm discover-season` prints field hockey's paste block;
+   see above) and the label. Leave `archive` alone until step 5.
+2. **Run `pnpm exec vitest run tests/season-names.test.ts`.** It fails at each place that still names the old
+   season, and those are the next steps.
+3. **The bracket files.** Add `data/<sport>/ccs-bracket-<year>.json` and `sds-brackets-<year>.json` for the new year
+   (an empty bracket until the section publishes one: see "Postseason bracket files"), delete the old year's, and
+   change the two imports of the sport in `lib/postseason/ccs-bracket.ts` and `lib/postseason/sds-brackets-file.ts`.
+   The pages' files are static imports, because a Worker has no filesystem and a bundler needs the name spelled out.
+4. **The leagues' schedules.** A league's transcribed schedule is `data/<sport>/official/<league>-<year>.json`. The
+   path is computed (`officialSchedulePath`), in the league's config and in the script that writes the file, so
+   after step 1 both name the new year's file; until it is written a refresh marks those divisions degraded and carries on. The documents are transcribed by
+   hand each season: the builders (`scripts/build-official-fixtures.ts`, `build-scval-basketball-fixtures.ts`,
+   `build-scval-volleyball-fixtures.ts`, `build-bval-winter-fixtures.ts`) still name their source captures, each
+   document's hash and its date corrections, which are that season's. Delete the old year's file once the new one
+   is written.
+5. **The archive**, when the finished season's standings are published: `scripts/build-history.ts` and its inputs
+   (`lib/sources/scval-pdf.ts` `SCVAL_HISTORY_PDFS`, `lib/sources/bval-sheet.ts` `BVAL_SEASON_SHEETS`,
+   `scripts/lib/history-*.ts`) name the season they read and need that season's documents. Write
+   `data/<sport>/history-<season>.json` and `history-brackets-<season>.json`, delete the old pair, change the
+   sport's imports in `lib/history/history.ts`, and set the season object's `archive`. The page is
+   `app/history/[season]/`, so its address follows `archive` (`/history/2026-27`), and every link to it reads
+   `ARCHIVE_PATH`. Two gate scripts cannot import that and write the address out: `scripts/a11y-axe.mjs` and
+   `scripts/smoke-server.sh`. The archive holds one season: the old address becomes a 404.
+6. **The season's dates and league facts**: each section's `seasonWindow` and key dates and each league's config
+   (`lib/league-config/**`; MaxPreps' league ids change every season), and the refresh workflow's months and, for
+   field hockey, `SEASON_START` / `SEASON_END` in `.github/workflows/update-data.yml`, which
+   `tests/workflows.test.ts` holds to the config's window. The fixture ledgers (`lib/fixtures/`) hold one season's
+   games and are checked against the window as they load, so empty them with the window.
+7. **Last season's results**, `data/<sport>/prior-season.json`: the ratings' starting point. `pnpm
+   fetch-prior-season` reads it from MaxPreps for the four builds MaxPreps carries; the VAL's file is an empty
+   placeholder, and the script writes nothing in that build.
+8. **The snapshot** needs no step. `data/<sport>/snapshot.json` holds one season. The first refresh after step 1
+   finds the finished season's file there, sees that its `season.year` is another season's, and starts from
+   nothing (`lib/pipeline/run.ts` `readPrevious`); the bootstrap step still aborts rather than write a season
+   whose ids are not the constants'. The finished season's file is then left only in git history: copy it aside
+   first if a later page is to read it.
+
+What the test in step 2 does not find, because it is a season's own research and not a name: the JV season id and
+the tournament page's path in the season object, the CCS bracket ids in `lib/league-config/sections.ts`, the
+festival and upcoming-event configs (`lib/festival/`), and the club-roster scripts' season constants.
 
 ### BVAL in the winter builds
 
@@ -3404,7 +3431,7 @@ finals between registry teams in 2025-26 (114 with SCVAL alone) and 335 girls so
   volleyball's Santa Teresa had co-champions, Lincoln and Pioneer), and a team page says "tied for 2nd". JV is shown
   where the sheet ranks every JV team (basketball, volleyball), not where it ranks three (soccer).
 - **Addresses** for the fourteen schools field hockey does not have are MaxPreps' school fields
-  (`data/<sport>/schools.json`).
+  (`lib/schools/table`).
 
 ### PAL and SCCAL in the winter builds
 
@@ -3441,7 +3468,7 @@ between two members of one division inside its league play (`classification: 'me
   round robin (every team meets the other seven and three of them twice), so `gamesPerTeam` is `null`. First and
   second place are automatic (By-Laws Article I §108.2).
 - **Seeds**: a basketball seed for a school the soccer registry holds is that school's soccer seed on its basketball
-  page and its si.com boys basketball team (`lib/registry/basketball/from-soccer.ts`: si.com team ids are per sport,
+  page and its si.com boys basketball team (`lib/schools/table` holds the school, `lib/registry/basketball/` its team: si.com team ids are per sport,
   the school id is the school's). Names, mascots, cities and addresses are MaxPreps' school fields
   on each school's boys basketball schedule row; acronyms and colors its standings rows (read 2026-11-21). The
   mascot tiles are MaxPreps' (`pnpm fetch-mascots --only <slug>`).
@@ -3491,11 +3518,11 @@ league's own schedule, which is not copied.
   soccer champion is). Ties are broken head-to-head (§406, §406.B); the play-in and the later steps are not computed.
   Division ids are `psal-<division>`, since the PAL has a Bay. Oceana, the PAL's in 2025-26, is a PSAL team now, so
   the PAL's 2025-26 transcriptions list it under `formerMembers` and its rows link its page.
-- **Registries**: a basketball seed for a school the soccer registry holds is its soccer seed on its basketball page
-  (`lib/registry/basketball/from-soccer.ts`). Names, mascots, cities, acronyms, colors and paths are each team's own
+- **Registries**: a basketball seed for a school the soccer registry holds is the same school record on its basketball page
+  (`lib/schools/table`). Names, mascots, cities, acronyms, colors and paths are each team's own
   row of MaxPreps' schedule payloads (read 2026-11-25); Monterey Bay Academy and Cindy Avitia carry one color there, so
   their badges have the neutral placeholder pair. Thomas More, which MaxPreps calls "More", has the league's name.
-  Addresses are MaxPreps' school fields (`data/<sport>/schools.json`; Rancho San Juan's from the CDE school directory).
+  Addresses are MaxPreps' school fields (`lib/schools/table`; Rancho San Juan's from the CDE school directory).
 - **si.com**: every new team's si.com team id, games-page slug and school id, and its JV team's page
   (`lib/jv/jv-teams.ts`), read 2026-11-25 from each team's own games page, found through si.com's team search by name
   and city. si.com's PCAL and PSAL tables (`sblive.leagueSlugs`) are older alignments and serve the id harvest and the
@@ -3543,7 +3570,7 @@ soccer registry held 60 teams with them, 82 with the PAL and the SCCAL.
   documents (transcribed 2026-11-16; see "WCAL and WBAL last season"). Until then both cards were marked
   unavailable; an earlier version of the WBAL card said the site kept no standings archive, which was wrong and
   was corrected the same day.
-- **Addresses** for the nineteen schools are MaxPreps' school fields (`data/soccer/schools.json`), and the fourteen
+- **Addresses** for the nineteen schools are MaxPreps' school fields (`lib/schools/table`), and the fourteen
   schools no other registry holds have MaxPreps' mascot tiles in `public/mascots/`.
 
 ### WCAL and WBAL in the volleyball build

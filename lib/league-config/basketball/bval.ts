@@ -16,11 +16,12 @@
  */
 
 import type { LeagueConfig } from '../shape';
+import { officialSchedulePath } from '../../sports/seasons';
 
 const BVAL_BASKETBALL = 'https://bval.org/boys-basketball/';
 export const BVAL_BASKETBALL_BYLAWS = 'https://docs.google.com/document/d/1w-3bl3JXEm95gqYUKTZIygVFAmQu_Dbe/edit';
 const BYLAWS = 'BVAL Basketball By-Laws (rev. 5/29/26)';
-const BUNDLE = 'data/basketball/official/bval-2026.json';
+const BUNDLE = officialSchedulePath('basketball', 'bval');
 const doc = (id: string) => `https://docs.google.com/document/d/${id}/edit`;
 const download = (id: string) => `https://drive.google.com/uc?export=download&id=${id}`;
 const MH = '1XR_3ocg9pQmhe7OByIuf1lE3jyCXXuXI';

@@ -828,7 +828,7 @@ export interface TournamentInput {
   ladderLine: { after: number; label: string } | null;
   /**
    * The final's fixed site from config (the host school's slug, venue, admission) with the site school's address
-   * from data/field-hockey/schools.json; omitted ⇒ the round
+   * from lib/schools/table; omitted ⇒ the round
    * shows no venue block and the final reads 'vs' (no host known). The slug makes the final 'at' when the site team
    * is a finalist (lib/postseason/postseason.ts fixedSiteHost).
    */

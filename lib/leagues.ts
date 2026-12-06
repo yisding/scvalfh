@@ -812,7 +812,7 @@ export function assertLeagues(): void {
         if (!ps.citations.pennant.trim()) fail(`${l.id}: citations.pennant names the title rule's source`);
         {
           const site = ps.finalSite;
-          // The address is the site school's (data/field-hockey/schools.json); lib/teams.ts checks the slug is a member.
+          // The address is the site school's (lib/schools/table); lib/teams.ts checks the slug is a member.
           // null: the league has published no site yet (the VAL's "TBD Field").
           if (site !== null) {
             if (!site.venue.trim()) fail(`${l.id}: finalSite needs a venue`);

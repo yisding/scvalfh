@@ -25,6 +25,7 @@ import { LEAGUE_IDS, TOURNAMENT_LEAGUE_IDS } from '../../lib/leagues';
 import { HAS_CLUB_CALENDAR, HAS_FESTIVAL, HAS_RECRUITING, IS_FIELD_HOCKEY } from '../../lib/sports/current';
 import { TEAMS } from '../../lib/teams';
 import type { Snapshot } from '../../lib/types';
+import { ARCHIVE_SEASON } from '../../lib/season';
 
 /** The pages with no params (`index` is `/`), by their prerendered file name without `.html`. */
 const ALL_FIXED_PAGES = [
@@ -35,7 +36,7 @@ const ALL_FIXED_PAGES = [
   'playoffs',
   'teams',
   'leaders',
-  'history/2025-26',
+  `history/${ARCHIVE_SEASON}`,
   'clubs',
   'club-calendar',
   'commits',
@@ -294,7 +295,7 @@ export function makeFamilyChecker(
     // each taking the root OG card; none at all in a build without the level.
     family('freshman', expected.freshmanLeagueIds, { og: false });
     family('freshman/game', expected.freshmanGameParams, { og: false });
-    family('history', ['2025-26'], { og: false });
+    family('history', [ARCHIVE_SEASON], { og: false });
     // One page per club of data/field-hockey/clubs.json, a club with no tied player included; no OG card (the
     // clubs pages take the root one), so no parity check either.
     family('clubs', expected.clubSlugs, { og: false });

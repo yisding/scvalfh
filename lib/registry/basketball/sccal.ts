@@ -8,22 +8,20 @@
  * Coast" boys basketball table (standings read 2026-11-21) hold the same six.
  *
  * They are the six schools of the soccer registry (lib/registry/soccer/sccal.ts), so each seed is that school's
- * soccer seed on its basketball page (lib/registry/basketball/from-soccer.ts).
+ * record of lib/schools/table on its basketball page.
  *
- * si.com: each school's boys basketball team (`basketballSeedsOf`'s third argument: team id, the `<id>-<slug>` of its
+ * si.com: each school's boys basketball team (each entry's `sblive`, the `<id>-<slug>` of its
  * games page and the school id in `team.school`), read 2026-11-21 from si.com's SCCAL boys basketball standings and
  * each team's own games page; never guessed. No VNN site ids (the school calendars are read for field hockey only).
  */
 
-import { SCCAL_SOCCER_SEEDS } from '../soccer/sccal';
-import type { Seed } from '../seed';
-import { basketballSeedsOf } from './from-soccer';
+import { teamSeeds, type Seed } from '../seed';
 
-export const SCCAL_BASKETBALL_SEEDS: readonly Seed[] = basketballSeedsOf(SCCAL_SOCCER_SEEDS, 'sccal', {
-  aptos: { teamId: '158915', slug: '158915-aptos-mariners', schoolId: '12438' },
-  harbor: { teamId: '160364', slug: '160364-harbor-pirates', schoolId: '13093' },
-  'san-lorenzo-valley': { teamId: '160195', slug: '160195-san-lorenzo-valley-cougars', schoolId: '13014' },
-  'santa-cruz': { teamId: '160369', slug: '160369-santa-cruz-cardinals', schoolId: '13094' },
-  'scotts-valley': { teamId: '160555', slug: '160555-scotts-valley-falcons', schoolId: '13187' },
-  soquel: { teamId: '160374', slug: '160374-soquel-knights', schoolId: '13095' },
-});
+export const SCCAL_BASKETBALL_SEEDS: readonly Seed[] = teamSeeds('basketball', 'sccal', [
+  { school: 'aptos', division: 'sccal', sblive: '158915-aptos-mariners' },
+  { school: 'harbor', division: 'sccal', sblive: '160364-harbor-pirates' },
+  { school: 'san-lorenzo-valley', division: 'sccal', sblive: '160195-san-lorenzo-valley-cougars' },
+  { school: 'santa-cruz', division: 'sccal', sblive: '160369-santa-cruz-cardinals' },
+  { school: 'scotts-valley', division: 'sccal', sblive: '160555-scotts-valley-falcons' },
+  { school: 'soquel', division: 'sccal', sblive: '160374-soquel-knights' },
+]);

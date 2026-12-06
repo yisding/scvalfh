@@ -50,6 +50,7 @@ import {
 import { readOverride, validateData } from '../data-file';
 import { listWords } from '../format';
 import { LEAGUE_IDS, getDivision, getLeague, getSection, isIndependentLeague } from '../leagues';
+import { ARCHIVE_SEASON } from '../season';
 import { getTeamBySlug } from '../teams';
 import type { DivisionId, LeagueId, SectionId, TeamSlug } from '../types';
 import { IS_FIELD_HOCKEY } from '../sports/current';
@@ -100,6 +101,11 @@ function load(): History {
 // Every build has the 2025-26 archive: field hockey's nine leagues and its independents, and SCVAL alone in the
 // soccer and basketball builds (data/<sport>/history-2025-26.json, from SCVAL's own PDFs).
 const history = load();
+// The page's address and every link to it are the season object's `archive` (lib/season.ts ARCHIVE_PATH), so a file
+// for another season would be served under the wrong year.
+if (history.season !== ARCHIVE_SEASON) {
+  throw new Error(`lib/history/history.ts: the archive file holds ${history.season}, and this build's archived season is ${ARCHIVE_SEASON} (the season object's \`archive\`)`);
+}
 
 export function getHistorySeason(): string {
   return history.season;

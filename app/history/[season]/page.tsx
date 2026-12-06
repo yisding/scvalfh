@@ -25,10 +25,11 @@ import { leagueChips } from '../../../components/layout/league-chips';
 import ScopeBar from '../../../components/prefs/ScopeBar';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../../components/layout/site';
 import { listWords } from '../../../lib/format';
+import { ARCHIVE_PATH, ARCHIVE_SEASON } from '../../../lib/season';
 import { SPORT, SPORT_SEASON } from '../../../lib/sports/current';
 
 /**
- * `/history/2025-26` (DESIGN §1.1, §3.9; SPEC §10.8; refresh spec §5.6) — last season's final standings: the
+ * `/history/[season]`, today `/history/2025-26` (DESIGN §1.1, §3.9; SPEC §10.8; refresh spec §5.6) — last season's final standings: the
  * title, the league row (`ScopeBar`, anchor tabs scoped by region, no Updated stamp: an archive does not
  * change), then one section per league (`#scval #bval #pcal #mcal #eal #sunset #city #north-county #metro
  * #independents`), each carrying its region's `data-region-scope` (DESIGN-socal §2.4).
@@ -76,9 +77,20 @@ export const metadata: Metadata = {
       ? ` ${UNAVAILABLE_SUBJECT} marked unavailable: we found no official ${SEASON} final standings.`
       : '') +
     (GROUPS_SENTENCE ? ` ${GROUPS_SENTENCE}` : ''),
-  alternates: { canonical: '/history/2025-26' },
-  openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title: PAGE_TITLE, url: '/history/2025-26' },
+  alternates: { canonical: ARCHIVE_PATH },
+  openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title: PAGE_TITLE, url: ARCHIVE_PATH },
 };
+
+/**
+ * Static: the one archived season (lib/season.ts ARCHIVE_SEASON, the season object's `archive`), and a 404 for any
+ * other. The page reads no param: the archive it renders is the build's, whose file lib/history/history.ts holds
+ * to that season.
+ */
+export const dynamicParams = false;
+
+export function generateStaticParams(): { season: string }[] {
+  return [{ season: ARCHIVE_SEASON }];
+}
 
 export default function HistoryPage() {
   // The league row: every league of the archive, each tab an anchor to its section; the lists are

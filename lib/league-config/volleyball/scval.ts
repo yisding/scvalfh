@@ -21,13 +21,14 @@
  */
 
 import type { LeagueConfig } from '../shape';
+import { officialSchedulePath } from '../../sports/seasons';
 
 const SCVAL_FALL = 'https://www.scval.com/fallSports/Fall_index.html';
 export const SCVAL_VOLLEYBALL_BYLAWS = 'https://www.scval.com/fallSports/1%2026-27%20SCVAL%20Volleyball%20Girls\'%20By-Laws.pdf';
 const BYLAWS = 'SCVAL Volleyball By-Laws - Girls’ (approved 1.22.26)';
 const DA_SCHEDULE = 'https://www.scval.com/fallSports/26-27%20SCVAL%20VB%20-%20G%20DA%20Final.pdf';
 const EC_SCHEDULE = 'https://www.scval.com/fallSports/26-27%20SCVAL%20VB%20-%20G%20EC%20Final.pdf';
-const BUNDLE = 'data/volleyball/official/scval-2026.json';
+const BUNDLE = officialSchedulePath('volleyball', 'scval');
 
 export const SCVAL_VOLLEYBALL: LeagueConfig = {
   id: 'scval', sectionId: 'ccs',

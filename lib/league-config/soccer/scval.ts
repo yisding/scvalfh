@@ -14,13 +14,14 @@
  */
 
 import type { LeagueConfig } from '../shape';
+import { officialSchedulePath } from '../../sports/seasons';
 
 const SCVAL_WINTER = 'https://scval.com/winterSports/Winter_index.html';
 export const SCVAL_SOCCER_BYLAWS = 'https://scval.com/winterSports/23-24%20%20SCVAL%202%20Soccer%20By-Laws_sept25.pdf';
 const BYLAWS = 'SCVAL Soccer By-Laws (approved 3.23.23)';
 const DA_SCHEDULE = 'https://scval.com/winterSports/26-27%20SCVAL%20Soccer%20Girls%20DA%20Schedule%20Final_sept17.pdf';
 const EC_SCHEDULE = 'https://scval.com/winterSports/26-27%20SCVAL%20Soccer%20Girls%20EC%20Schedule%20Final_sept17.pdf';
-const BUNDLE = 'data/soccer/official/scval-2026.json';
+const BUNDLE = officialSchedulePath('soccer', 'scval');
 
 export const SCVAL_SOCCER: LeagueConfig = {
   id: 'scval', sectionId: 'ccs',

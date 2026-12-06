@@ -44,13 +44,14 @@ import {
 } from '../lib/official/schema';
 import { assertDoubleRoundRobin } from '../lib/official/validate';
 import { IS_BASKETBALL } from '../lib/sports/current';
+import { officialSchedulePath, seasonStartYear } from '../lib/sports/seasons';
 import { resolveOfficialName } from '../lib/teams';
 import type { DivisionId } from '../lib/types';
 import { runCliIfMain } from './cli';
 
 const REPO = path.resolve(import.meta.dirname, '..');
 const SOURCE_DIR = path.join(REPO, 'tests', 'fixtures', 'official', 'source');
-const OUT = path.join(REPO, 'data', 'basketball', 'official', 'scval-2026.json');
+const OUT = path.join(REPO, officialSchedulePath('basketball', 'scval'));
 
 /** The day the two documents were read and transcribed. */
 export const TRANSCRIBED_ON = '2026-11-10';
@@ -69,7 +70,8 @@ export const SOURCES: ReadonlyArray<{ division: DivisionId; file: string; sha256
   },
 ];
 
-const YEAR = 2027;
+/** Every league game is in January or February, the year after the season's school year starts. */
+const YEAR = seasonStartYear('basketball') + 1;
 const MONTHS: Readonly<Record<string, number>> = { JANUARY: 1, FEBRUARY: 2 };
 const WEEKDAYS = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
 

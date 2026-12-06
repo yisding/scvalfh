@@ -185,9 +185,9 @@ describe('AwardsBlock', () => {
   });
 });
 
-describe('/history/2025-26 by region (app/history/2025-26/page.tsx, DESIGN-socal §2.4)', () => {
+describe('/history/2025-26 by region (app/history/[season]/page.tsx, DESIGN-socal §2.4)', () => {
   it('scopes each league section and pill by region, and names the Section as the SoCal documents’ publisher', async () => {
-    const { default: HistoryPage } = await import('../../app/history/2025-26/page');
+    const { default: HistoryPage } = await import('../../app/history/[season]/page');
     const html = renderToStaticMarkup(createElement(HistoryPage));
     for (const id of ['scval', 'bval', 'pcal', 'mcal', 'eal']) {
       expect(html, `#${id}`).toMatch(new RegExp(`<section id="${id}" data-region-scope="norcal"`));
@@ -227,7 +227,7 @@ describe('/history/2025-26 by region (app/history/2025-26/page.tsx, DESIGN-socal
   });
 
   it('opens on the 2025 postseason: the CCS, the San Diego Section and the Tournament of Champions, before any league', async () => {
-    const { default: HistoryPage } = await import('../../app/history/2025-26/page');
+    const { default: HistoryPage } = await import('../../app/history/[season]/page');
     const html = renderToStaticMarkup(createElement(HistoryPage));
     const at = (id: string) => html.indexOf(`<section id="${id}"`);
     expect(at('ccs')).toBeGreaterThan(0);
@@ -237,7 +237,7 @@ describe('/history/2025-26 by region (app/history/2025-26/page.tsx, DESIGN-socal
   });
 
   it('draws the 2025 Tournament of Champions as /playoffs draws the 2026 event, in SoCal, with no seed', async () => {
-    const { default: HistoryPage } = await import('../../app/history/2025-26/page');
+    const { default: HistoryPage } = await import('../../app/history/[season]/page');
     const html = renderToStaticMarkup(createElement(HistoryPage));
     expect(html).toMatch(/<section id="toc" data-region-scope="socal"/);
     // No tab of its own in the league row (its tabs are leagues): the Sunset's and the LA independents' sections link it.

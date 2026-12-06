@@ -137,6 +137,8 @@ export interface RunArgs {
   leagues: LeagueId[] | null;
   /** Skip the finals-regression guard for these leagues for this run only. */
   acceptRegression: LeagueId[];
+  /** Start from nothing when the previous snapshot cannot be loaded, where a run otherwise stops (run.ts readPrevious). */
+  discardPrevious: boolean;
   sblive: boolean;
   sbliveFull: boolean;
   official: boolean;

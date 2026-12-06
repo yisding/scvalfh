@@ -179,6 +179,12 @@ interface SportSeasonBase {
   /** The season's years as MaxPreps and the league sites print them ('26-27'). */
   readonly year: string;
   readonly term: SportTerm;
+  /**
+   * The finished season the site's archive holds, as a school year ('2025-26'): the last part of the archive's
+   * address (/history/2025-26) and of its two files' names (lib/sports/seasons.ts `seasonFileNames`). Written here
+   * rather than computed from `year`, so a season can roll before its archive is rebuilt for the one just ended.
+   */
+  readonly archive: string;
 }
 
 /**

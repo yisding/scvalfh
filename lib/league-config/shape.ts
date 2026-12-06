@@ -428,7 +428,7 @@ export type PostseasonConfig =
        * The final's fixed site: the host school's slug and short label (the bracket's "at Tamalpais"), the venue's
        * name, and the league's admission sentence with its source, or null when the league publishes none. The
        * street address (the Directions link on the bracket and on a finalist's Next card) is the site school's own
-       * record in data/field-hockey/schools.json, read through `slug`. MCAL: the play-off sheet and the General Rules admission
+       * record in lib/schools/table, read through `slug`. MCAL: the play-off sheet and the General Rules admission
        * table.
        */
       finalSite: {

@@ -8,6 +8,7 @@ import MoreMenu, { type MoreMenuLink } from './MoreMenu';
 import NavLink from './NavLink';
 import { navLeagueHrefs } from './nav-targets';
 import { DATA_CORRECTIONS_URL, NAV_LABELS } from './site';
+import { ARCHIVE_PATH } from '../../lib/season';
 
 /**
  * The phone bar (DESIGN §33). Four text tabs and a More sheet: Scores, Standings, Playoffs, Teams
@@ -76,7 +77,7 @@ export const TABS: ReadonlyArray<{ href: string; label: string }> = [
 export const MORE_LINKS: readonly MoreMenuLink[] = [
   { href: '/leaders', label: NAV_LABELS.leaders },
   { href: '/jv', label: NAV_LABELS.jv },
-  { href: '/history/2025-26', label: NAV_LABELS.history },
+  { href: ARCHIVE_PATH, label: NAV_LABELS.history },
   ...(HAS_FESTIVAL
     ? [
         { href: '/festival', label: 'Festival' },

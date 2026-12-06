@@ -116,7 +116,7 @@ export const BASKETBALL = {
 } as const satisfies Sport;
 
 /** Boys varsity basketball, winter 2026-27. */
-export const BASKETBALL_BOYS_2026 = {
+export const BASKETBALL_BOYS_SEASON = {
   sport: BASKETBALL,
   gender: 'boys',
   primary: 'maxpreps',
@@ -125,6 +125,7 @@ export const BASKETBALL_BOYS_2026 = {
   genderSport: 'boys,basketball',
   /** [V] leagues/{id}/v1 .year (Santa Clara Valley - De Anza, Santa Clara Valley - El Camino) */
   year: '26-27',
+  archive: '2025-26',
   /** [V] team-context .sportSeasonName, and Gunn's and Los Altos' school season lists */
   label: 'Boys Basketball Varsity Winter 26-27',
   term: 'Winter',

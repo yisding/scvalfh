@@ -9,6 +9,7 @@ import { getCommitments } from '../../../lib/players/commits';
 import { getRosters } from '../../../lib/players/rosters';
 import { IS_FIELD_HOCKEY } from '../../../lib/sports/current';
 import { getTeamBySlug } from '../../../lib/teams';
+import { ARCHIVE_PATH } from '../../../lib/season';
 
 /** The page's title, and its og:title too. */
 const PAGE_TITLE = 'NCFH.net Inaugural High School Field Hockey Awards';
@@ -226,7 +227,7 @@ export default function AwardsDraftPage() {
           player{' '}
           <P team="harvard-westlake" name="Margaux Schlumberger" /> led <T slug="harvard-westlake">Harvard-Westlake</T> to{' '}
           {/* The 2025 final is on the history page, the 2026 final on /playoffs. */}
-          <Link href="/history/2025-26#toc-bracket" prefetch={false}>
+          <Link href={`${ARCHIVE_PATH}#toc-bracket`} prefetch={false}>
             two consecutive
           </Link>{' '}
           <Link href="/playoffs#toc-final" prefetch={false}>

@@ -125,7 +125,11 @@ export interface ParsedDivision {
   games: Array<{ date: string; away: string; home: string; note: string | null }>;
 }
 
-export function parseDivisionText(division: DivisionId, text: string): ParsedDivision {
+/**
+ * `startYear` is the calendar year the season's school year starts in (lib/sports/seasons.ts `seasonStartYear`): the
+ * document prints no year, so a date from July on is that year's and an earlier one the next year's.
+ */
+export function parseDivisionText(division: DivisionId, text: string, startYear: number): ParsedDivision {
   const lines = text.split('\n').map((l) => l.trim()).filter((l) => l.length > 0);
   const out: ParsedDivision = { division, teams: [], noJv: [], revisedOn: null, games: [] };
   let state: 'preamble' | 'teams' | 'header' | 'body' = 'preamble';
@@ -150,7 +154,7 @@ export function parseDivisionText(division: DivisionId, text: string): ParsedDiv
     if (heading) {
       state = 'body';
       const month = MONTHS.indexOf(heading[2]) + 1;
-      const year = month >= 7 ? 2026 : 2027;
+      const year = month >= 7 ? startYear : startYear + 1;
       date = `${year}-${pad(month)}-${pad(Number(heading[3]))}`;
       const weekday = WEEKDAYS[new Date(`${date}T12:00:00Z`).getUTCDay()];
       if (weekday !== heading[1]) throw new Error(`${division}: "${line}" — ${date} is a ${weekday}`);

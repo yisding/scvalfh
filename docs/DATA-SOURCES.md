@@ -4387,7 +4387,7 @@ GENDER_SPORT       = "girls,fieldhockey"
 TEAM_LEVEL         = "Varsity"
 ```
 
-Defined once in `lib/sports/field-hockey.ts` (`FIELD_HOCKEY_GIRLS_2026`) and re-exported under these
+Defined once in `lib/sports/field-hockey.ts` (`FIELD_HOCKEY_GIRLS_SEASON`) and re-exported under these
 names by `lib/season.ts`; re-asserted on every fetch run (§5), never hardcoded elsewhere (bar the
 values `tests/sports.test.ts` pins). Everything that differs by league lives in `lib/league-config/`.
 
