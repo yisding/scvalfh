@@ -26,6 +26,7 @@ import { moreIsCurrent as defaultMoreIsCurrent } from '../../components/layout/M
 import { TOP_LINKS as DEFAULT_TOP } from '../../components/layout/TopNav';
 import { REPO } from '../helpers';
 import { restoreBuild, stubBuild } from '../home-build';
+import { stripTags } from './html-text';
 
 const SIX = ['Scores', 'Standings', 'Playoffs', 'Teams', 'Leaders', 'JV'];
 
@@ -103,7 +104,7 @@ function footerIndex(html: string): Array<{ href: string; label: string }> {
   if (!index) throw new Error('no footer index');
   return [...index[1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({
     href: m[1],
-    label: m[2].replace(/<[^>]+>/g, '').replace(/ \(opens in a new tab\)/, '').trim(),
+    label: stripTags(m[2], '').replace(/ \(opens in a new tab\)/, '').trim(),
   }));
 }
 
