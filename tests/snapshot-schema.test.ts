@@ -1,4 +1,3 @@
-
 import { describe, expect, it } from 'vitest';
 
 import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, SOURCES_MAX, budgetLabel } from '../lib/pipeline/steps/assemble';
@@ -18,9 +17,9 @@ import { game } from './game-builder';
 import { readGoldenSnapshot } from './helpers';
 
 /** The frozen 2026-10-02 snapshot, loaded: a real, valid v2 snapshot (deep copy on every call). */
-const MIGRATED = loadSnapshot(readGoldenSnapshot());
+const FROZEN = loadSnapshot(readGoldenSnapshot());
 function baseSnapshot(): Snapshot {
-  const s = structuredClone(MIGRATED);
+  const s = structuredClone(FROZEN);
   // Present on every live in-season run, and it carries a SECOND wall-clock stamp under a name
   // of its own. It belongs in the base fixture so the content-hash tests below actually see it.
   s.sbliveCrossCheck = {
@@ -66,7 +65,7 @@ function sbliveGame(over: Partial<Game> = {}): Game {
 describe('snapshot schema: accepts a real snapshot', () => {
   it('validates the migrated committed snapshot', () => {
     expect(() => parseSnapshot(baseSnapshot())).not.toThrow();
-    expect(MIGRATED.teams).toHaveLength(TEAMS.length);
+    expect(FROZEN.teams).toHaveLength(TEAMS.length);
   });
 
   it('loadSnapshot passes a loaded v2 file through unchanged', () => {
