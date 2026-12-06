@@ -342,18 +342,6 @@ describe('the field hockey Test step never lets a stats or JV file block the sna
   });
 });
 
-describe('the teamViews budget gates ci, never the data cron', () => {
-  it('ci.yml sets CI_GATE on its Test step', () => {
-    const test = stepBody(read('ci.yml'), 'Test');
-    expect(test).toContain('run: pnpm test');
-    expect(test).toMatch(/env:\s*\n\s*CI_GATE: '1'/);
-  });
-
-  it('no refresh sets CI_GATE', () => {
-    for (const text of [...REFRESHES.map((r) => r.yml), updateFestival, updateShootingStar]) expect(text).not.toMatch(/^\s*CI_GATE:/m);
-  });
-});
-
 describe('the VAL middle school soccer refresh', () => {
   it('reads no player: no roster, no player stats, no registry', () => {
     const val = REFRESHES.find((r) => r.sport === 'val-soccer')!;

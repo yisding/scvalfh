@@ -21,8 +21,8 @@ import { TEAMS } from '../lib/teams';
  * hockey's build and only around each event's dates, a section head pointing to the National Hockey Festival's
  * results and one to Shooting Star Thanksgiving's (components/home/FestivalNotice.tsx, DESIGN §35.8, §37).
  *
- * Imports are relative, never `@/` (README, "Local development"): tests/ui/home-view.test.ts renders
- * this page with `react-dom/server` under Vitest, which has no path alias.
+ * Imports are relative, never `@/` (README, "Local development"): tests/ui/schedule-view.test.ts and others render
+ * pages with `react-dom/server` under Vitest, which has no path alias.
  *
  * Static: "today" is the snapshot's own Pacific day (`getToday()`), never `Date.now()`, and there is
  * no `searchParams` in this signature.
@@ -44,7 +44,7 @@ export default function Home() {
         home
         before={
           <>
-            <FestivalNotice />
+            <FestivalNotice event="festival" />
             <FestivalNotice event="shootingstar" />
             <FindYourTeam index={getTeamSearchIndex()} />
           </>

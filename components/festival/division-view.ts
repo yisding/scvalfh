@@ -2,7 +2,6 @@ import { listWords, plural } from '../../lib/format';
 import {
   bracketColumns,
   byDayAndSlot,
-  festivalModel,
   finalsOf,
   gameRow,
   poolTable,
@@ -44,7 +43,7 @@ export interface DivisionViewModel {
   days: DayModel<GameRowModel>[];
 }
 
-export function buildDivisionView(slug: string, m: FestivalModel = festivalModel()): DivisionViewModel | null {
+export function buildDivisionView(slug: string, m: FestivalModel): DivisionViewModel | null {
   const division = m.divisionBySlug.get(slug);
   if (!division) return null;
   const games = m.file.games.filter((g) => g.divisionKey === division.key);

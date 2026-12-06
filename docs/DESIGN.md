@@ -5609,8 +5609,8 @@ to show. Owner decision, same day: ship a pre-event page for each now, and build
   them), the sitemap (stamped with `checkedOn`, weekly), the prerender expectations' fixed pages, smoke's sitemap check
   and the axe route list; another sport's build skips both routes (`HAS_FESTIVAL`). No home notice: §35.3's window
   opens a week before the first day, and the notice is the feed's.
-- **Tests.** tests/ui/upcoming-events.test.ts: the registry's dates, links and quotes (the printed dates and
-  divisions are in the quotes), the club-calendar join, the pages' status-first order and facts, no game, pool or tab
+- **Tests.** tests/ui/upcoming-events.test.ts: the registry's links and quotes (the printed divisions are in the
+  quotes), the club-calendar join, the pages' status-first order and facts, no game, pool or tab
   markup, metadata, More sheet, sitemap and prerender expectations; the soccer, volleyball and basketball tests hold
   the routes skipped there.
 

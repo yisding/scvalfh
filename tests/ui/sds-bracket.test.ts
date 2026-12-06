@@ -1,7 +1,7 @@
 /**
  * The San Diego Section's brackets on /playoffs (plan final-08, 2026-10-30): components/playoffs/sds-bracket-view.ts
  * (lib/postseason/sds-bracket.ts LiveBracketDivision → the shared BracketDivisionView), components/playoffs/SdsBracket.tsx (the
- * archive's drawer, HistoryBracket.tsx BracketView) and the `#sds-bracket` section of app/playoffs/page.tsx.
+ * shared drawer, components/playoffs/BracketView.tsx) and the `#sds-bracket` section of app/playoffs/page.tsx.
  *
  * Run against last season: the 2025 brackets in this season's file shape and the 26 San Diego playoff rows MaxPreps
  * posted (tests/fixtures/sds/brackets-2025.ts). The copy rules are checked on what renders: no seed word at all (the

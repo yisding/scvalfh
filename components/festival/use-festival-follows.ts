@@ -41,7 +41,7 @@ function stamp(list: readonly string[], event: FollowEventId): void {
 }
 
 /** Write the list (the work behind `set`, and the stale-slug cleanup): storage, then `<html>`, then subscribers. */
-export function writeFollows(list: readonly string[], event: FollowEventId = 'festival'): boolean {
+export function writeFollows(list: readonly string[], event: FollowEventId): boolean {
   if (!writeStored(FOLLOW_CONFIG[event].key, list.length > 0 ? list.join(' ') : null)) return false;
   stamp(list, event);
   // writeStored notified before the stamp; notify again so subscribers read the new attribute.
@@ -49,8 +49,8 @@ export function writeFollows(list: readonly string[], event: FollowEventId = 'fe
   return true;
 }
 
-/** The followed teams of one event (the festival's by default; each event keeps its own list, follow-script.ts). */
-export function useFestivalFollows(event: FollowEventId = 'festival'): FestivalFollows {
+/** The followed teams of one event (each event keeps its own list, follow-script.ts). */
+export function useFestivalFollows(event: FollowEventId): FestivalFollows {
   const ready = useIsHydrated();
   const key = FOLLOW_CONFIG[event].key;
   const raw = useStoredValue(key);

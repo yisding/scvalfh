@@ -3,8 +3,6 @@
  * Stage C builders hand to the pages (the built HTML is checked separately by
  * scripts/assert-copy.ts):
  *
- *   components/home/home-view.ts                  buildHomeView(): league panels, league cards, the
- *                                                 team views (one per registry team)
  *   components/standings/standings-page-view.ts   buildStandingsPageView(league) (division views
  *                                                 built by components/standings/standings-view.ts)
  *   components/teams/team-view.ts                 buildTeamPageView(slug)
@@ -18,8 +16,7 @@
  *     leagues: Sunset, City, North County, Metro): no "automatic
  *     qualifier", "at-large", "CCS Division", "CCS picture", no BerthMeter label ("holds <n> of
  *     16"), and "CCS" only in the `CCS playoffs (SCVAL, BVAL, PCAL) →` link or as a bare tag value;
- *  4. a missing score is never "0-0": no "0-0" in the model of a game that is not final, nor in
- *     the home "next" slates;
+ *  4. a missing score is never "0-0": no "0-0" in the model of a game that is not final;
  *  5. no division label on a single-division league ("PCAL Division", "MCAL Division",
  *     "Marin County Division", "EAL Division");
  *  6. "co-champion(s)" only once that league is past its regular phase (a config rule quoted in a
@@ -37,11 +34,10 @@
  * League-specific data comes from the offline corpora (SPEC §13.6: SCVAL_SNAPSHOT =
  * corpusSnapshotPath(...) before lib/data is imported), so a live fetch cannot move it. The
  * all-2026-10-02 corpus holds four leagues' data; the EAL is in it but frozen with no games of its
- * own. So a second collection runs over the EAL corpus (EAL_CORPUS, a fresh module graph): the home
- * EAL panel, card and pinned views, /standings/eal, /schedule/eal and the /playoffs EAL card as
+ * own. So a second collection runs over the EAL corpus (EAL_CORPUS, a fresh module graph): /standings/eal, /schedule/eal and the /playoffs EAL card as
  * rendered, the EAL team pages (view model and rendered page) and every game model, where the postseason line and kicker, the
  * 1 v 1 note, the missing banner and the membership note carry real EAL data. Every expect message
- * starts with the PRODUCING module, e.g. `components/home/home-view.ts: MCAL panel`, so the
+ * starts with the PRODUCING module, e.g. `components/teams/team-view.ts: team page tamalpais`, so the
  * orchestrator routes a failure to its owner.
  */
 
@@ -66,13 +62,11 @@ import { EAL_CORPUS, corpusSnapshotPath } from '../helpers';
 
 type Data = typeof import('../../lib/data');
 type Leagues = typeof import('../../lib/leagues');
-type Home = typeof import('../../components/home/home-view');
 type Standings = typeof import('../../components/standings/standings-page-view');
 type TeamView = typeof import('../../components/teams/team-view');
 type TeamsIndexView = typeof import('../../components/teams/teams-index-view');
 type GameView = typeof import('../../components/game/game-view');
 
-const HV = 'components/home/home-view.ts';
 const SPV = 'components/standings/standings-page-view.ts (via components/standings/standings-view.ts)';
 const TV = 'components/teams/team-view.ts';
 const TIV = 'components/teams/teams-index-view.ts';
@@ -83,7 +77,6 @@ const TP = 'app/teams/[slug]/page.tsx (rendered)';
 
 let data: Data;
 let leagues: Leagues;
-let home: ReturnType<Home['buildHomeView']>;
 let standings: Standings;
 let teamView: TeamView;
 let teamsIndexView: TeamsIndexView;
@@ -113,37 +106,18 @@ beforeAll(async () => {
   process.env.SCVAL_SNAPSHOT = corpusSnapshotPath('all-2026-10-02');
   data = await import('../../lib/data');
   leagues = await import('../../lib/leagues');
-  const h = await import('../../components/home/home-view');
   standings = await import('../../components/standings/standings-page-view');
   teamView = await import('../../components/teams/team-view');
   teamsIndexView = await import('../../components/teams/teams-index-view');
   gameView = await import('../../components/game/game-view');
-  home = h.buildHomeView();
   const sections = await import('../../lib/league-config/sections');
   markConfig(leagues.LEAGUES);
   markConfig(sections.SECTIONS);
   markConfig(sections.CCS);
   markSnapshot(data.getSnapshot());
 
-  const leagueOfSlug = new Map(data.getTeams().map((t) => [t.slug, t.league]));
   const leagueOfDivision = (d: string | null | undefined) => (d ? leagues.leagueOfDivision(d).id : null);
   const s: Subject[] = [];
-
-  for (const panel of home.panels) {
-    s.push({ producer: HV, label: `${panel.shortName} panel`, league: panel.id, value: panel });
-    s.push({ producer: HV, label: `${panel.shortName} panel next slate`, league: panel.id, value: panel.slate, unplayed: true });
-  }
-  for (const card of home.leagueCards) s.push({ producer: HV, label: `${card.shortName} league card`, league: card.id, value: card });
-  for (const tv of home.teamViews) {
-    const slug = tv.slug;
-    s.push({ producer: HV, label: `teamViews[${slug}]`, league: leagueOfSlug.get(slug) ?? null, value: tv });
-    s.push({ producer: HV, label: `teamViews[${slug}].next`, league: leagueOfSlug.get(slug) ?? null, value: tv.next, unplayed: true });
-  }
-  s.push({ producer: HV, label: 'status line', league: null, value: home.status });
-  // One "latest from every league" block and status line per region (DESIGN-socal §2.4).
-  for (const region of home.regions) {
-    s.push({ producer: HV, label: `${region.shortName} region (status, cards, latest)`, league: null, value: region });
-  }
 
   for (const id of data.getLeagueIds()) {
     const short = leagues.getLeague(id).shortName;
@@ -178,7 +152,6 @@ async function collectEal(): Promise<EalCorpus> {
   vi.resetModules();
   const d: Data = await import('../../lib/data');
   const l: Leagues = await import('../../lib/leagues');
-  const h = (await import('../../components/home/home-view')).buildHomeView();
   const sd: Standings = await import('../../components/standings/standings-page-view');
   const tv: TeamView = await import('../../components/teams/team-view');
   const gm: GameView = await import('../../components/game/game-view');
@@ -192,22 +165,8 @@ async function collectEal(): Promise<EalCorpus> {
   markSnapshot(d.getSnapshot());
 
   const ids = new Set(l.UNBRACKETED_LEAGUE_IDS);
-  const leagueOfSlug = new Map(d.getTeams().map((t) => [t.slug, t.league]));
   const leagueOfDivision = (div: string | null | undefined) => (div ? l.leagueOfDivision(div).id : null);
   const s: Subject[] = [];
-  for (const panel of h.panels.filter((p) => ids.has(p.id))) {
-    s.push({ producer: HV, label: `${panel.shortName} panel (EAL corpus)`, league: panel.id, value: panel });
-    s.push({ producer: HV, label: `${panel.shortName} panel next slate (EAL corpus)`, league: panel.id, value: panel.slate, unplayed: true });
-  }
-  for (const card of h.leagueCards.filter((c) => ids.has(c.id))) {
-    s.push({ producer: HV, label: `${card.shortName} league card (EAL corpus)`, league: card.id, value: card });
-  }
-  for (const view of h.teamViews) {
-    const league = leagueOfSlug.get(view.slug) ?? null;
-    if (!league || !ids.has(league)) continue;
-    s.push({ producer: HV, label: `teamViews[${view.slug}] (EAL corpus)`, league, value: view });
-    s.push({ producer: HV, label: `teamViews[${view.slug}].next (EAL corpus)`, league, value: view.next, unplayed: true });
-  }
   const playoffsHtml = renderToStaticMarkup(createElement(playoffsPage));
   for (const id of ids) {
     const short = l.getLeague(id).shortName;
@@ -335,7 +294,7 @@ describe('copy honesty over every league’s view models (SPEC §10.9)', () => {
   it('collects view models for every league from every producer', () => {
     expect(data.getLeagueIds().length, 'lib/data.ts: league ids').toBe(leagues.LEAGUES.length);
     for (const id of data.getLeagueIds()) {
-      for (const producer of [HV, SPV, TV]) {
+      for (const producer of [SPV, TV]) {
         expect(subjects.some((s) => s.producer === producer && s.league === id), `${producer}: no view model for ${id}`).toBe(true);
       }
     }
@@ -346,13 +305,11 @@ describe('copy honesty over every league’s view models (SPEC §10.9)', () => {
     const ids = eal.leagues.UNBRACKETED_LEAGUE_IDS;
     expect(ids.length, 'lib/leagues.ts: unbracketed leagues').toBeGreaterThan(0);
     for (const id of ids) {
-      for (const producer of [HV, SPV, TV, SP, PP, TP]) {
+      for (const producer of [SPV, TV, SP, PP, TP]) {
         expect(eal.subjects.some((s) => s.producer === producer && s.league === id), `${producer}: no ${id} view on the EAL corpus`).toBe(true);
       }
       const teams = eal.data.getTeams().filter((t) => t.league === id).length;
       expect(eal.subjects.filter((s) => s.producer === TV && s.league === id).length, `${TV}: ${id} team pages`).toBe(teams);
-      expect(eal.subjects.filter((s) => s.producer === HV && s.league === id && s.label.startsWith('teamViews[') && !s.unplayed).length,
-        `${HV}: ${id} pinned views`).toBe(teams);
       // The EAL corpus has finals counted, so the views carry real copy (not empty states).
       expect(eal.data.getGames().filter((g) => g.countsFor && eal.leagues.leagueOfDivision(g.countsFor).id === id && g.status === 'final').length,
         `${id}: counted league finals on the EAL corpus`).toBeGreaterThan(0);
@@ -381,11 +338,11 @@ describe('copy honesty over every league’s view models (SPEC §10.9)', () => {
     const ids = nonCcs();
     const allowed = 'CCS playoffs (SCVAL, BVAL, PCAL) →';
     const views = all().filter((s) => s.league && ids.has(s.league));
-    expect(views.length, `${HV}: no non-CCS view models collected`).toBeGreaterThan(10);
-    expect(eal.subjects.filter((s) => s.league && ids.has(s.league)).length, `${HV}: no EAL-corpus view models collected`).toBeGreaterThan(10);
-    // Control: the same walk DOES see CCS copy in a CCS league's panel, so a pass below is real.
-    const ccsPanel = subjects.find((s) => s.producer === HV && s.league && !ids.has(s.league) && s.label.endsWith(' panel'));
-    expect(ccsPanel && offenders(ccsPanel, (v) => /\bCCS\b/.test(v)).length, `${HV}: a CCS panel names CCS`).toBeGreaterThan(0);
+    expect(views.length, `${TV}: no non-CCS view models collected`).toBeGreaterThan(10);
+    expect(eal.subjects.filter((s) => s.league && ids.has(s.league)).length, `${TV}: no EAL-corpus view models collected`).toBeGreaterThan(10);
+    // Control: the same walk DOES see CCS copy in a CCS league's team pages, so a pass below is real.
+    const ccsPages = subjects.filter((s) => s.producer === TV && s.league && !ids.has(s.league));
+    expect(ccsPages.some((s) => offenders(s, (v) => /\bCCS\b/.test(v)).length > 0), `${TV}: a CCS team page names CCS`).toBe(true);
     for (const s of views) {
       expectNone(s, 'says "automatic qualifier"', (v) => !isUrl(v) && /automatic qualifier/i.test(v));
       expectNone(s, 'says "at-large"', (v) => !isUrl(v) && /at-large/i.test(v));
@@ -445,7 +402,7 @@ describe('copy honesty over every league’s view models (SPEC §10.9)', () => {
   it('no seed word in an unbracketed league’s views (its seeding is quoted, never applied)', () => {
     const ids = new Set([...leagues.UNBRACKETED_LEAGUE_IDS, ...eal.leagues.UNBRACKETED_LEAGUE_IDS]);
     const views = all().filter((s) => s.league && ids.has(s.league));
-    expect(views.length, `${HV}: no unbracketed-league views collected`).toBeGreaterThan(10);
+    expect(views.length, `${TV}: no unbracketed-league views collected`).toBeGreaterThan(10);
     for (const s of views) expectNone(s, 'prints a seed word', (v) => !isUrl(v) && SEED_CLAIM.test(v));
   });
 

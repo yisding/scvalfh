@@ -251,7 +251,7 @@ describe('a pool table with a full tie', () => {
   // DESIGN §35.5: teams level on points, wins, goal difference and goals for share a rank (TourneyMachine lists them
   // alphabetically); the table prints it "=1", read as "tied 1".
   it('prints the shared rank as "=1", and a plain rank for a team alone at its place', () => {
-    const base = poolTable(festivalModel(), FILE.divisions[0].pools[0].id);
+    const base = poolTable(festivalModel('festival'), FILE.divisions[0].pools[0].id);
     const pool = {
       ...base,
       rows: base.rows.map((r, i) => ({ ...r, rank: i < 2 ? 1 : i + 1, tied: i < 2 })),

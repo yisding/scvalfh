@@ -3,7 +3,6 @@ import { listWords, plural } from '../../lib/format';
 import {
   byDayAndSlot,
   clubHref,
-  festivalModel,
   placementPath,
   playingTeamIds,
   poolTable,
@@ -109,7 +108,7 @@ export function siblingClubs(m: FestivalModel, club: FestivalClub): ClubSiblingM
     .map((c) => ({ slug: c.slug, name: c.name, href: clubHref(c.slug, m.base), divisions: listWords(divisionsOf(m, c.teamIds)) }));
 }
 
-export function buildClubView(slug: string, m: FestivalModel = festivalModel(), site: SiteClubLookup = siteClubInfo): ClubViewModel | null {
+export function buildClubView(slug: string, m: FestivalModel, site: SiteClubLookup = siteClubInfo): ClubViewModel | null {
   const club = m.clubBySlug.get(slug);
   if (!club) return null;
   const info = club.siteClub ? site(club.siteClub) : null;

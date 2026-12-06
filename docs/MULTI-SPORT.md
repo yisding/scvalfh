@@ -41,6 +41,10 @@ page links the same school's page on each other site that covers it (`lib/sports
 |---|---|
 | `shape.ts` | Types only. `Sport` holds what all programs of a sport share: words, source identifiers, rating constants, stat lines. `SportSeason` holds one program's season and the MaxPreps ids it is read by. |
 | `field-hockey.ts` | `FIELD_HOCKEY` and `FIELD_HOCKEY_GIRLS_2026`. Every value moved here unchanged from the literal it replaced, keeping its citation. |
+| `soccer.ts`, `basketball.ts`, `volleyball.ts` | Each later sport's `Sport` and its SCVAL season (`SOCCER` and `SOCCER_GIRLS_2026`, and so on), in the same shape as field hockey's. |
+| `val-soccer.ts` | The VAL's middle school season. It reuses `SOCCER`; what differs is the season, which is read from the league's own site. |
+| `league-site.ts` | The URL of a level's schedule page on a league's own TeamSideline site, shared by the pipeline and the About page. |
+| `sites.ts` | The five sport sites and their production origins, for the links from one site to the others. |
 | `current.ts` | `SPORT_ID`, `SPORT` and `SPORT_SEASON`, the build's one switch point; `bySport`, the way every per-sport choice is made; `SPORT_FEATURES`, the pages a sport has beyond every build's (`HAS_RECRUITING`, `HAS_CLUB_CALENDAR`); `DATA_DIR` (`data/<sport>`); and the derived words `GENDER_NAME` ('Girls'), `PROGRAM_WORDS` ('girls varsity') and `SPORT_AUDIENCE` ('girls varsity field hockey'). |
 
 **Choosing among sports.** A value that differs by sport is `bySport({ 'field-hockey': …, soccer: …, basketball: …,
@@ -49,12 +53,17 @@ choice that has no value for it, never a silent fall into another sport's value 
 `IS_FIELD_HOCKEY ? … : IS_BASKETBALL ? … : soccer's` chains, whose last branch caught any sport not named). The
 `IS_*` flags stay for a check about one sport alone. The one exception is a bundled data file: its loader keeps a
 literal `process.env.SCVAL_SPORT === 'basketball' ? … : … : field hockey's` chain, because the bundler folds that
-and leaves the other sports' files out of the build, which a `bySport` record would not. `tests/sport-choices.test.ts`
-holds both rules: no multi-way `IS_*` chain anywhere, and every data chain names every sport, each branch its own
-file. Every sport's data is under `data/<sport>/` (field hockey's moved from `data/` on 2026-11-18); `data/` itself
-holds only those folders and the cross-sport player registry (`data/players.json`, `data/player-identity.json`).
+and leaves the other sports' files out of the build, which a `bySport` record would not. A file only field hockey
+has (the festival's four, the club calendar's) has no chain to sit in, so its loader tests the same literal,
+`(process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'`; gated on `IS_FIELD_HOCKEY` alone, those files
+shipped in every other sport's Worker (about 700 KB of it, until 2026-12-06). `tests/sport-choices.test.ts`
+holds the rules: no multi-way `IS_*` chain anywhere, every data chain names every sport, each branch its own
+file, and every module that imports a field hockey data file chooses on the literal. Every sport's data is under `data/<sport>/` (field hockey's moved from `data/` on 2026-11-18); `data/` itself
+holds only those folders and the files kept by person across sports (`data/players.json`,
+`data/player-identity.json`, `data/player-accounts.json`, `data/commitments.json`).
 
-All three are leaves, importing nothing but each other, and they are on the client-safe allowlist in
+`shape.ts`, `field-hockey.ts` and `current.ts` are leaves, importing nothing but each other and the other sports'
+definitions, and they are on the client-safe allowlist in
 `tests/ui/client-boundary.test.ts`. `lib/season.ts` derives its constants from the switch, keeping
 their names and values. So do:
 
@@ -148,6 +157,13 @@ byte-identical to the build before the seam.
   league data, not in a vocabulary object.
 
 ## Order of work
+
+This is the plan as it was written on 2026-11-04, before any second sport. Steps 1 and 6 are done, and so is the
+part of step 4 that put each sport's data under `data/<sport>/`. The four later sports were built ahead of steps 2,
+3 and 5 by switching whole modules on the sport (the sections below say how), so those steps describe a
+restructuring that has not happened: the registry and league config are still field hockey's at the root of `lib/`
+with each other sport's beside them, a school that plays several sports is still one seed per sport, and
+`holdsFieldHockeyChampionship` keeps its name in the snapshot.
 
 1. **The sport seam (done).** Sport identifiers, words, rating constants and stat lines are read from
    `lib/sports/current.ts`. No output changed.

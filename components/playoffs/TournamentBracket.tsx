@@ -1,6 +1,6 @@
-import { BracketView } from '../history/HistoryBracket';
 import ExternalLink from '../ui/ExternalLink';
 
+import { BracketView } from './BracketView';
 import type { TournamentBracketView } from './tournament-bracket-view';
 
 /**

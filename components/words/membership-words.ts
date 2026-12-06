@@ -10,7 +10,7 @@ import type { DivisionId, TeamSlug } from '../../lib/types';
  * leaves out (`maxprepsMissing`), and MaxPreps' table carries this division's name — its label or a
  * search alias, compared without case, spaces or punctuation, so MaxPreps' 'Eastern Athletic' is the
  * EAL's table, 'City - Western' is City Western's and 'Palomar' is Palomar's. That is the EAL case,
- * whose wording tests/ui/standings-view.test.ts pins byte for byte.
+ * whose wording tests/ui/standings-view.test.ts holds.
  *
  * The 2026-10-06 review found it printed where it is false: Newport Harbor is not in MaxPreps'
  * 2026-27 Sunset table (Sunset maxprepsMissing), Hilltop and Southwest are in no MaxPreps table for

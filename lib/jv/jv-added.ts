@@ -22,8 +22,6 @@ import { JV_OFFICIAL_WINDOW_DAYS } from './jv-official';
 
 export const ADDED_JV_PREFIX = 'added-jv:';
 
-export const isAddedJvContestId = (id: ContestId): boolean => id.startsWith(ADDED_JV_PREFIX);
-
 const sideOf = (team: Team): GameSide => ({ teamId: team.id, slug: team.slug, name: team.name, score: null, result: null });
 
 const pairKey = (a: string | null, b: string | null): string => [a ?? '', b ?? ''].sort().join('~');

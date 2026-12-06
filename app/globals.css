@@ -1196,35 +1196,6 @@
     .sx-tap:not(.sx-btn):hover { background: var(--sx-surface-2); }
   }
 
-  /* A disclosure chevron: turned when its <details> opens; a LEADING one points right while closed. */
-  details[open] > summary .sx-chevron { rotate: 180deg; }
-  .sx-chevron-lead { rotate: -90deg; }
-  details[open] > summary .sx-chevron-lead { rotate: 0deg; }
-
-  .sx-clamp-2 {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-  }
-
-  /* CSS-only tooltip: hover AND :focus-visible, and it never gates a value. `width: max-content`
-     capped at 14rem (a min-width would outrank the cap). The first seven marks anchor it to their
-     LEFT edge and the last seven to their RIGHT, so it opens inward and never widens the page. */
-  .sx-tip { position: relative; }
-  .sx-tip > .sx-tip-body {
-    position: absolute; bottom: 100%; left: 50%; translate: -50% -6px;
-    z-index: 2; width: max-content; min-width: 0; max-width: 14rem;
-    padding: 0.375rem 0.625rem;
-    background: var(--sx-text); color: var(--sx-bg);
-    font-size: var(--text-cell); line-height: 1.125rem;
-    opacity: 0; visibility: hidden;
-  }
-  .sx-tip:nth-child(-n+7) > .sx-tip-body { left: 0; translate: 0 -6px; }
-  .sx-tip:nth-last-child(-n+7) > .sx-tip-body { left: auto; right: 0; translate: 0 -6px; }
-  .sx-tip:hover > .sx-tip-body,
-  .sx-tip:focus-within > .sx-tip-body { opacity: 1; visibility: visible; }
-
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
@@ -1257,16 +1228,6 @@
   }
   @keyframes sx-sheet { from { opacity: 0; translate: 0 8px; } }
   @keyframes sx-fade { from { opacity: 0; } }
-}
-
-/* ── Unlayered on purpose: the game-page hero score must beat ScoreGlyph's `text-[2rem]` utility
-      WITHOUT changing that class string (tests/ui/rendered-never-00.test.ts matches it literally).
-      An unlayered rule outranks every @layer, utilities included. ScoreBoard wraps each of its
-      two glyphs in `<span class="sx-board-score">`; nothing else on the site uses that class. ── */
-.sx-board-score > .sx-num {
-  font-size: var(--text-display);
-  line-height: 1;
-  letter-spacing: 0;
 }
 
 /* ── Unlayered on purpose, to outrank Tailwind's `sr-only` utility: a visually hidden label keeps its
