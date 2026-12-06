@@ -820,8 +820,10 @@ tests and green on its own:
    `tests/fetch-club-rosters-ncva.test.ts` holds its file to the bytes the script wrote before the move, from
    made-up answers in `tests/fixtures/tm2sign/`; it still reads a team listed twice once by `club_team_id`, within
    one event: `normalize` drops that id and nothing joins on it, and reading by USAV code instead would keep 588
-   rosters of the 2026 league under other row ids, not the committed 591, among whose ids are the 147 the ties
-   cite, so the rule waits for a person; `HttpClient`'s rules
+   rosters of the 2026 league, not the committed 591: four of the committed rows would go (three second rows of
+   17s teams that have no region and no `club_team_id`, read twice today, and one of two rows that share a code)
+   and one row the rule skips today would come in (a 13s team whose `club_team_id` an earlier row also carries),
+   none of them among the 147 rosters the ties cite; the kept file would change, so the rule waits for a person; `HttpClient`'s rules
    replace the script's (a 4xx fails at once where every failure was retried, 1 s and 2 s between tries, a 15 s
    timeout, starts a second apart, a retry's too: the client's gate spaces only each address's first try, so
    `lib/sources/tm2sign.ts`'s `pacedFetch` wraps the fetch it is handed and spaces every attempt, and
