@@ -100,7 +100,7 @@ describe('params (app/game/[id]/page.tsx and opengraph-image.tsx via game-view.t
       expect(L.d.getGameBySlug(game.slug!)?.contestId, `lib/data.ts getGameBySlug ${game.slug}`).toBe(game.contestId);
       // The id, the URL before slugs, is no page: it is the game's alias. (The corpus is a pipeline run with no
       // previous snapshot, where nothing says a game was NOT published at its id, so each keeps it reachable:
-      // lib/pipeline/steps/assemble.ts gameUrlsOf. tests/game-aliases.test.ts follows the committed files' aliases.)
+      // lib/pipeline/steps/assemble.ts gameUrlsOf. tests/refresh/game-aliases.test.ts follows the committed files' aliases.)
       expect(params.has(L.ids.gameIdToParam(game.contestId)), `components/game/game-view.ts ${game.contestId}`).toBe(false);
       // (A schedule-only game is not stored, so it has none: proxy.ts sends its old official- URL to its slug.)
       if (game.contestId !== `official:${game.slug}`) {

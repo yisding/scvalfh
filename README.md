@@ -4352,7 +4352,7 @@ Two places answer the redirects, both built from the snapshot (`lib/game-aliases
   site's only request-time code, and its matcher runs it for those four URL shapes only: a slug starts with a date,
   so no page the site links to ever touches it.
 
-`tests/game-aliases.test.ts` follows every old URL of every sport's committed snapshot to its page, and
+`tests/refresh/game-aliases.test.ts` follows every old URL of every sport's committed snapshot to its page, and
 `scripts/smoke-server.sh` does the same against each of the three servers.
 
 Copy `.env.example` to `.env` (or set the same variables in the host's dashboard) and set

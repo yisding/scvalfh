@@ -2,7 +2,7 @@
  * lib/game-slug.ts and lib/game-urls.ts — a game's URL segment and the segments it had (SPEC §8.1): what a slug
  * says, which game keeps a shared one, what becomes an alias and whose it is, and the upgrade of a file written
  * before slugs. proxy.ts's matcher is held to `isLegacyGameParam` here. The table the servers answer from is
- * tests/game-aliases.test.ts. Last, lib/game-id.ts: a game id as the URL parameter a game page had before slugs.
+ * tests/refresh/game-aliases.test.ts. Last, lib/game-id.ts: a game id as the URL parameter a game page had before slugs.
  */
 
 import { describe, expect, it } from 'vitest';
