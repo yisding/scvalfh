@@ -249,7 +249,7 @@ describe('sectionById: one league\'s section of the history page', () => {
   type Attrs = (id: string) => string;
   const idFirst: Attrs = (id) => `id="${id}" aria-label="${id}" class="min-w-0"`;
   const idLast: Attrs = (id) => `class="min-w-0 lg:grid" aria-label="${id}" id="${id}"`;
-  /** A league section holding its division sections, as app/history/2025-26 renders it. */
+  /** A league section holding its division sections, as app/history/[season] renders it. */
   const league = (id: string, attrs: Attrs, divisionAttrs: Attrs, divisions: string[], tail: string) =>
     `<section ${attrs(id)}><h2>${id}</h2>` +
     divisions.map((d) => `<section ${divisionAttrs(d)}><p>${d}</p></section>`).join('') +
@@ -331,7 +331,7 @@ describe('historyPageProblems: the history page holds what the history data says
   const leagues = getHistoryLeagues();
   /** React's escaping of text: `&` and `'`. */
   const escaped = (text: string) => text.replace(/&/g, '&amp;').replace(/'/g, '&#x27;');
-  /** The page's <main>, as app/history/2025-26 renders it, with one league's section edited. */
+  /** The page's <main>, as app/history/[season] renders it, with one league's section edited. */
   const page = (edit: { id: string; omit?: boolean; dropDivision?: boolean; tail?: string } | null = null) =>
     '<main>' +
     leagues

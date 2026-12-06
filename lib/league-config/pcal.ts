@@ -1,6 +1,7 @@
 /** The Pacific Coast Athletic League (CCS): its LeagueConfig (SPEC §2.2), listed in LEAGUES by lib/leagues.ts. */
 
 import type { LeagueConfig } from './shape';
+import { officialSchedulePath } from '../sports/seasons';
 
 const PCAL_RULES = 'PCAL Sports Rules — Field Hockey (Jan 2022)';
 const PCAL_BYLAWS = 'PCAL By-laws (rev. May 2025)';
@@ -34,7 +35,7 @@ export const PCAL: LeagueConfig = {
       expectedTeams: 7, gamesPerTeam: 12,
       leaguePlay: { first: '2026-09-02', last: '2026-10-29' },
       official: {
-        source: 'pcal-pdf', mode: 'bundled', bundledFile: 'data/field-hockey/official/pcal-2026.json',
+        source: 'pcal-pdf', mode: 'bundled', bundledFile: officialSchedulePath('field-hockey', 'pcal'),
         scheduleUrl: 'https://pcalathletics.org/wp-content/pdf/PCAL-Field-Hockey.2026.FINAL_.pdf',
         revisionCheckUrl: 'https://pcalathletics.org/wp-content/pdf/PCAL-Field-Hockey.2026.FINAL_.pdf',
         bundledSha256: '6b99480a4a1b44b0eea2c352e81e93e14ca97e44cbcced0c131f188546b3d224',

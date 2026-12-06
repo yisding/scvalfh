@@ -5,8 +5,8 @@
  * leagues (and their two sections). Then "rules changed", "bracket games", "recorded results" and "championship
  * flag renamed", each under its own heading.
  *
- * Two files are cut up for it: the frozen 2026-10-02 snapshot (tests/helpers.ts GOLDEN_SNAPSHOT) and the
- * committed field hockey snapshot, both as loadSnapshot reads them today.
+ * Two files are cut up for it, both frozen and both as loadSnapshot reads them today: the 2026-10-02 snapshot
+ * (tests/helpers.ts GOLDEN_SNAPSHOT) and the finished 2026 season's (FINAL_2026_SNAPSHOT, `COMMITTED` below).
  */
 
 import { readFileSync } from 'node:fs';
@@ -39,7 +39,7 @@ import { computeStandings, divisionGames } from '../lib/standings/engine';
 import { TEAMS, teamsInLeague } from '../lib/teams';
 import type { Game, ReportedRecord, Snapshot, TeamId } from '../lib/types';
 import { game } from './game-builder';
-import { VARIANTS_DIR, readGoldenSnapshot } from './helpers';
+import { VARIANTS_DIR, final2026SnapshotRaw, readGoldenSnapshot } from './helpers';
 
 /**
  * The frozen 2026-10-02 snapshot as loadSnapshot reads it today: current by construction, so a file cut from it
@@ -277,31 +277,22 @@ describe('the "league added" upgrade for the four Southern California leagues an
     }
   });
 
-  it('loads the committed data/field-hockey/snapshot.json, whichever side of the amendment it was written on', () => {
-    const committed = JSON.parse(readFileSync(path.join(import.meta.dirname, '..', 'data', 'field-hockey', 'snapshot.json'), 'utf8')) as Snapshot;
-    const predates = lacksConfiguredLeagues(committed);
-    const loaded = loadSnapshot(committed);
+  it('loads the finished 2026 season\'s snapshot, which was written with all nine leagues', () => {
+    const final = final2026SnapshotRaw() as Snapshot;
+    expect(lacksConfiguredLeagues(final)).toBe(false);
+    const loaded = loadSnapshot(final);
     expect(loaded.teams).toHaveLength(102);
     expect(loaded.season.leagues.map((l) => l.id)).toEqual(LEAGUES.map((l) => l.id));
-    if (!predates) return;
-    // Written by the five-league site: NorCal stays byte-identical, and every game keeps its classification.
-    const n = committed.season.leagues.length;
-    expect(stableStringify(loaded.leagueHealth.slice(0, n))).toBe(stableStringify(committed.leagueHealth));
-    expect(stableStringify(loaded.standings.slice(0, committed.standings.length))).toBe(stableStringify(committed.standings));
-    expect(loaded.games.map((g) => [g.contestId, g.countsFor, g.postseason])).toEqual(
-      committed.games.map((g) => [g.contestId, g.countsFor, g.postseason]),
-    );
-    // Its NorCal–San Diego games gain their San Diego slugs.
-    const gained = loaded.games.filter((g, i) => (g.home.slug ?? null) !== (committed.games[i].home.slug ?? null)
-      || (g.away.slug ?? null) !== (committed.games[i].away.slug ?? null));
-    expect(gained.length).toBeGreaterThan(0);
-    for (const g of gained) expect([g.home.slug, g.away.slug].some((x) => x !== null && SOCAL_SLUGS.has(x)), g.contestId).toBe(true);
   });
 });
 
 // ---------------------------------------------------------------- "rules changed" (DESIGN §24.11)
 
-const COMMITTED = JSON.parse(readFileSync(path.join(import.meta.dirname, '..', 'data', 'field-hockey', 'snapshot.json'), 'utf8')) as Snapshot;
+/**
+ * The finished 2026 season as its last refresh wrote it (tests/helpers.ts FINAL_2026_SNAPSHOT): a frozen copy, so no
+ * refresh of data/field-hockey/snapshot.json can change what these tests read.
+ */
+const COMMITTED = final2026SnapshotRaw() as Snapshot;
 
 function reportedOf(s: Snapshot): Map<TeamId, ReportedRecord> {
   return new Map(s.standings.flatMap((r) => (r.reported ? [[r.teamId, r.reported] as const] : [])));
@@ -605,16 +596,15 @@ describe('the "championship flag renamed" upgrade (a v2 file written before 2026
     expect('holdsFieldHockeyChampionship' in renamed.season.sections[0]).toBe(false);
   });
 
-  it('every committed snapshot, whichever name it was written under, loads', () => {
-    for (const sport of ['field-hockey', 'soccer', 'basketball', 'volleyball', 'val-soccer']) {
-      const raw = JSON.parse(readFileSync(path.join(import.meta.dirname, '..', 'data', sport, 'snapshot.json'), 'utf8')) as unknown;
-      const renamed = hasLegacyChampionshipFlag(raw) ? renameChampionshipFlag(raw) : raw;
-      const sections = (renamed as { season: { sections: Array<Record<string, unknown>> } }).season.sections;
-      expect(sections.length, sport).toBeGreaterThan(0);
-      for (const s of sections) {
-        expect(typeof s.holdsChampionship, `${sport} ${String(s.id)}`).toBe('boolean');
-        expect('holdsFieldHockeyChampionship' in s, `${sport} ${String(s.id)}`).toBe(false);
-      }
+  it('the finished 2026 season\'s file, written under the old name, loads with the new one', () => {
+    // Each sport's committed snapshot is loaded by its own refresh's gate (tests/refresh/snapshot-file.test.ts).
+    const raw = final2026SnapshotRaw();
+    expect(hasLegacyChampionshipFlag(raw)).toBe(true);
+    const sections = loadSnapshot(raw).season.sections as unknown as Array<Record<string, unknown>>;
+    expect(sections.length).toBeGreaterThan(0);
+    for (const s of sections) {
+      expect(typeof s.holdsChampionship, String(s.id)).toBe('boolean');
+      expect('holdsFieldHockeyChampionship' in s, String(s.id)).toBe(false);
     }
   });
 });

@@ -8,6 +8,7 @@ import ThemeToggle from '../prefs/ThemeToggle';
 import LastUpdated from './LastUpdated';
 import { DATA_CORRECTIONS_URL, NAV_LABELS, SOURCE_LINE } from './site';
 import { OTHER_SPORT_SITES } from '../../lib/sports/sites';
+import { ARCHIVE_PATH } from '../../lib/season';
 
 /**
  * The footer that ends EVERY page (DESIGN §33; SPEC §6): the same navy band as the header. A site
@@ -40,7 +41,7 @@ const INDEX: ReadonlyArray<{ href: string; label: string }> = [
   { href: '/teams', label: NAV_LABELS.teams },
   { href: '/leaders', label: NAV_LABELS.leaders },
   { href: '/jv', label: NAV_LABELS.jv },
-  { href: '/history/2025-26', label: NAV_LABELS.history },
+  { href: ARCHIVE_PATH, label: NAV_LABELS.history },
   { href: '/about', label: NAV_LABELS.about },
 ];
 

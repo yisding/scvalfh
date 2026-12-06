@@ -9,11 +9,11 @@
  * An import-free leaf apart from the sport definitions, so client modules may reach it.
  */
 
-import { BASKETBALL_BOYS_2026 } from './basketball';
-import { FIELD_HOCKEY_GIRLS_2026 } from './field-hockey';
-import { SOCCER_GIRLS_2026 } from './soccer';
-import { VAL_SOCCER_GIRLS_2026 } from './val-soccer';
-import { VOLLEYBALL_GIRLS_2026 } from './volleyball';
+import { BASKETBALL_BOYS_SEASON } from './basketball';
+import { FIELD_HOCKEY_GIRLS_SEASON } from './field-hockey';
+import { SOCCER_GIRLS_SEASON } from './soccer';
+import { VAL_SOCCER_GIRLS_SEASON } from './val-soccer';
+import { VOLLEYBALL_GIRLS_SEASON } from './volleyball';
 
 /** The sports a build can cover, by `Sport.id`. */
 export const SPORT_IDS = ['field-hockey', 'soccer', 'basketball', 'volleyball', 'val-soccer'] as const;
@@ -50,17 +50,17 @@ export function bySport<T>(values: Readonly<Record<SportId, T>>): T {
 }
 
 export const SPORT_SEASON = bySport<
-  | typeof FIELD_HOCKEY_GIRLS_2026
-  | typeof SOCCER_GIRLS_2026
-  | typeof BASKETBALL_BOYS_2026
-  | typeof VOLLEYBALL_GIRLS_2026
-  | typeof VAL_SOCCER_GIRLS_2026
+  | typeof FIELD_HOCKEY_GIRLS_SEASON
+  | typeof SOCCER_GIRLS_SEASON
+  | typeof BASKETBALL_BOYS_SEASON
+  | typeof VOLLEYBALL_GIRLS_SEASON
+  | typeof VAL_SOCCER_GIRLS_SEASON
 >({
-  'field-hockey': FIELD_HOCKEY_GIRLS_2026,
-  soccer: SOCCER_GIRLS_2026,
-  basketball: BASKETBALL_BOYS_2026,
-  volleyball: VOLLEYBALL_GIRLS_2026,
-  'val-soccer': VAL_SOCCER_GIRLS_2026,
+  'field-hockey': FIELD_HOCKEY_GIRLS_SEASON,
+  soccer: SOCCER_GIRLS_SEASON,
+  basketball: BASKETBALL_BOYS_SEASON,
+  volleyball: VOLLEYBALL_GIRLS_SEASON,
+  'val-soccer': VAL_SOCCER_GIRLS_SEASON,
 });
 export const SPORT = SPORT_SEASON.sport;
 

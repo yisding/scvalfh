@@ -17,7 +17,7 @@ import type { TeamsidelineSportSeason } from './shape';
 import { SOCCER } from './soccer';
 
 /** Girls soccer in the Valley Athletic League, winter 2026-27 (VAL Season 3, Dec 7 - Feb 4). */
-export const VAL_SOCCER_GIRLS_2026 = {
+export const VAL_SOCCER_GIRLS_SEASON = {
   sport: SOCCER,
   gender: 'girls',
   primary: 'teamsideline',
@@ -28,6 +28,7 @@ export const VAL_SOCCER_GIRLS_2026 = {
   /** valleyal.org's program heading, "Girls' Soccer 26-27", on both pages. */
   label: "Girls' Soccer 26-27",
   year: '26-27',
+  archive: '2025-26',
   /** valleyal.org: "Season 3 (December - January) Winter - Boys' Volleyball, Girls' Soccer". */
   term: 'Winter',
   origin: 'https://valleyal.org',

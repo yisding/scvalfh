@@ -20,6 +20,7 @@ import { longDate, plural, shortDate } from '../../../lib/format';
 import { hasHistory } from '../../../lib/history/history';
 import { getLeague, leagueSportWords, standingsLabel } from '../../../lib/leagues';
 import { SPORT } from '../../../lib/sports/current';
+import { ARCHIVE_PATH, ARCHIVE_SEASON } from '../../../lib/season';
 
 /**
  * /standings/<league> — "Where do WE stand?" (SPEC §8.1, §10.3; DESIGN §33): one league's full
@@ -215,8 +216,8 @@ export default async function LeagueStandingsPage({ params }: PageProps<'/standi
               season to compare with (SPEC §8.1). */}
           {hasHistory(summary.id) ? (
             <li>
-              <Link href={`/history/2025-26#${summary.id}`} prefetch={false} className="sx-action">
-                2025-26 final standings
+              <Link href={`${ARCHIVE_PATH}#${summary.id}`} prefetch={false} className="sx-action">
+                {`${ARCHIVE_SEASON} final standings`}
               </Link>
             </li>
           ) : null}

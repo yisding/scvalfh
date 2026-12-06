@@ -15,11 +15,12 @@
  */
 
 import type { LeagueConfig } from '../shape';
+import { officialSchedulePath } from '../../sports/seasons';
 
 const BVAL_SOCCER = 'https://bval.org/girls-soccer/';
 export const BVAL_SOCCER_BYLAWS = 'https://docs.google.com/document/d/1uLAdiwHM0KwszXDN0rr-FOzpJA71I8wT/edit';
 const BYLAWS = 'BVAL Girls Soccer By-Laws (rev. 3/10/25)';
-const BUNDLE = 'data/soccer/official/bval-2026.json';
+const BUNDLE = officialSchedulePath('soccer', 'bval');
 const doc = (id: string) => `https://docs.google.com/document/d/${id}/edit`;
 const download = (id: string) => `https://drive.google.com/uc?export=download&id=${id}`;
 const MH = '1S22661CC2U9OcxRWoxzVW6ixLYax7d7y';

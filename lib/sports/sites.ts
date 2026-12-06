@@ -13,13 +13,8 @@
  * sport definitions.
  */
 
-import { BASKETBALL_BOYS_2026 } from './basketball';
 import { SPORT_ID, SPORT_IDS, type SportId } from './current';
-import { FIELD_HOCKEY_GIRLS_2026 } from './field-hockey';
-import type { SportSeason } from './shape';
-import { SOCCER_GIRLS_2026 } from './soccer';
-import { VAL_SOCCER_GIRLS_2026 } from './val-soccer';
-import { VOLLEYBALL_GIRLS_2026 } from './volleyball';
+import { SPORT_SEASONS } from './seasons';
 
 /**
  * Each sport's production origin, no trailing slash; null for a site with no production domain yet (none today),
@@ -33,13 +28,7 @@ export const SPORT_SITE_ORIGINS: Readonly<Record<SportId, string | null>> = {
   'val-soccer': 'https://mssoccer.ncfh.net',
 };
 
-const SEASONS: Readonly<Record<SportId, SportSeason>> = {
-  'field-hockey': FIELD_HOCKEY_GIRLS_2026,
-  soccer: SOCCER_GIRLS_2026,
-  basketball: BASKETBALL_BOYS_2026,
-  volleyball: VOLLEYBALL_GIRLS_2026,
-  'val-soccer': VAL_SOCCER_GIRLS_2026,
-};
+const SEASONS = SPORT_SEASONS;
 
 /**
  * The program as a title names it: 'Field Hockey' (a girls' sport only here, so the gender goes unsaid), 'Girls

@@ -75,7 +75,7 @@ export const FIELD_HOCKEY = {
 } as const satisfies Sport;
 
 /** Girls varsity field hockey, fall 2026. [V] marks a value read from a live response (lib/season.ts). */
-export const FIELD_HOCKEY_GIRLS_2026 = {
+export const FIELD_HOCKEY_GIRLS_SEASON = {
   sport: FIELD_HOCKEY,
   gender: 'girls',
   /** [V] only Varsity is verified end to end */
@@ -85,6 +85,7 @@ export const FIELD_HOCKEY_GIRLS_2026 = {
   genderSport: 'girls,fieldhockey',
   /** [V] leagues/{id}/v1 .year; team-context .year */
   year: '26-27',
+  archive: '2025-26',
   /** [V] leagues/{id}/v1 .sportSeasonName */
   label: 'Girls Varsity Field Hockey Fall 26-27',
   term: 'Fall',

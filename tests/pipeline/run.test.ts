@@ -413,12 +413,46 @@ describe('readPrevious', () => {
     expect(previous!.games.filter((g) => g.countsFor === 'sunset')).toHaveLength(current.length);
   });
 
-  it('warns and returns null for a file no upgrade can load', () => {
+  it('stops the run for a file of this season that no upgrade can load', () => {
     const file = tmpOut();
     writeFileSync(file, JSON.stringify({ ...written(), teams: [] }), 'utf8');
     const warns: string[] = [];
-    expect(readPrevious(file, { log: () => {}, warn: (line) => warns.push(line) })).toBeNull();
+    const read = () => readPrevious(file, { log: () => {}, warn: (line) => warns.push(line) });
+    expect(read).toThrow(RunAbort);
+    expect(read).toThrow(/^previous snapshot .* could not be loaded: .*--discard-previous/);
+    expect(warns).toEqual([]);
+  });
+
+  it('stops the run for a file that is not JSON', () => {
+    const file = tmpOut();
+    writeFileSync(file, '{"schemaVersion": 2, "games": [', 'utf8');
+    expect(() => readPrevious(file, SILENT_SINK)).toThrow(RunAbort);
+  });
+
+  it('with --discard-previous, warns and starts from nothing instead', () => {
+    const file = tmpOut();
+    writeFileSync(file, JSON.stringify({ ...written(), teams: [] }), 'utf8');
+    const warns: string[] = [];
+    expect(readPrevious(file, { log: () => {}, warn: (line) => warns.push(line) }, true)).toBeNull();
     expect(warns).toHaveLength(1);
-    expect(warns[0]).toMatch(/^WARN previous snapshot .* could not be loaded, so nothing is carried: /);
+    expect(warns[0]).toMatch(/^WARN previous snapshot .* could not be loaded and --discard-previous was given, so nothing is carried: /);
+    expect(parseRunArgs(['--discard-previous'], opts).discardPrevious).toBe(true);
+    expect(parseRunArgs([], opts).discardPrevious).toBe(false);
+  });
+
+  it('starts from nothing, with no warning, when the file is another season\'s', () => {
+    // The first run after a season object changes finds the finished season's snapshot at --out.
+    const last = written();
+    const file = tmpOut();
+    writeFileSync(file, JSON.stringify({ ...last, season: { ...last.season, year: '25-26' } }), 'utf8');
+    const lines: string[] = [];
+    const warns: string[] = [];
+    expect(readPrevious(file, { log: (line) => lines.push(line), warn: (line) => warns.push(line) })).toBeNull();
+    expect(warns).toEqual([]);
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatch(/^previous: .* is the 25-26 season's and this run is 26-27's, so it starts from nothing$/);
+    // Loadable or not: a file of another season is never this run's to repair.
+    writeFileSync(file, JSON.stringify({ ...last, teams: [], season: { ...last.season, year: '25-26' } }), 'utf8');
+    expect(readPrevious(file, SILENT_SINK)).toBeNull();
   });
 });

@@ -134,6 +134,7 @@ import {
 } from './copy-rules';
 import { ARCHIVE_LINES, PUBLIC_TERMS } from './public-terms';
 import { HAS_RECRUITING, SPORT, LISTS_PLAYERS } from '../lib/sports/current';
+import { ARCHIVE_SEASON } from '../lib/season';
 
 const APP = '.next/server/app';
 
@@ -284,7 +285,7 @@ for (const file of files) {
   }
   const quoted = builtFromClubs(file) && builtFromCommits(file) ? new Set<string>() : quotedUrls(html);
   const printsItself = builtFromClubs(file) ? undefined : citedBy(html, quoted);
-  const restatedLines = file === 'history/2025-26.html' ? ARCHIVE_LINES : undefined;
+  const restatedLines = file === `history/${ARCHIVE_SEASON}.html` ? ARCHIVE_LINES : undefined;
   for (const leak of affiliationLeaks(html, clubsFile, { printsItself, publicTerms: PUBLIC_TERMS, restatedLines })) {
     fail(file, `shows what data/field-hockey/clubs.json never renders: ${leak}`);
   }
@@ -431,7 +432,7 @@ for (const league of siteOrderedLeagues) {
 }
 
 // ---------------------------------------------------------------- /history/2025-26
-const historyFile = 'history/2025-26.html';
+const historyFile = `history/${ARCHIVE_SEASON}.html`;
 const historyPath = path.join(APP, historyFile);
 if (!existsSync(historyPath)) {
   fail(historyFile, 'not prerendered');

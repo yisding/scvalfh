@@ -14,6 +14,7 @@
  */
 
 import { SPORT_ID, type SportId } from '../sports/current';
+import { seasonStartYear } from '../sports/seasons';
 import type { DivisionId, LeagueId, OfficialFixture } from '../types';
 import { BVAL_DEFAULT_VARSITY, parseBvalScheduleText } from './bval-text';
 import { fixturesOf, parseDivisionText, parseGameTimes } from './bval-winter-text';
@@ -41,7 +42,7 @@ function bundleFixturesOf(division: DivisionId, text: string, sport: SportId): B
     });
   }
   if (sport === 'basketball' || sport === 'soccer' || sport === 'volleyball') {
-    return fixturesOf(times, parseDivisionText(division, text));
+    return fixturesOf(times, parseDivisionText(division, text, seasonStartYear(sport)));
   }
   throw new Error(`no BVAL schedule parser for ${sport}`);
 }

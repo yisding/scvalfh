@@ -71,7 +71,7 @@ beforeAll(async () => {
   const overview = (await import('../../app/standings/page')).default;
   const leagueSchedule = (await import('../../app/schedule/[league]/page')).default;
   const about = (await import('../../app/about/page')).default;
-  const history = (await import('../../app/history/2025-26/page')).default;
+  const history = (await import('../../app/history/[season]/page')).default;
   const params = { params: Promise.resolve({ league: LEAGUE }) } as never;
   standingsHtml = renderToStaticMarkup((await leagueStandings(params)) as ReactElement);
   overviewHtml = renderToStaticMarkup(createElement(overview));
@@ -382,7 +382,7 @@ describe('/history/2025-26#eal', () => {
     const section = byId(historyHtml, LEAGUE);
     const text = textOf(section);
     // The unavailable card is one plain line under the league's heading now (UI refresh, spec 5.6).
-    expect(text, 'app/history/2025-26/page.tsx #eal').toContain('No standings available');
+    expect(text, 'app/history/[season]/page.tsx #eal').toContain('No standings available');
     expect(section).toContain('<p class="sx-empty">No standings available</p>');
     expect(text).toContain('The EAL published no 2025-26 final standings of its own.');
     expect(text).toContain('its section’s field hockey page is cifns.org/sports/fh/index');

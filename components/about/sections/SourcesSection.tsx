@@ -8,7 +8,7 @@ import { capitalized } from '../../words/capitalized';
 import { listWords, numberWord, plural } from '../../../lib/format';
 import { getLeague, getSection, isIndependentLeague } from '../../../lib/leagues';
 import { SDS_BRACKET_SHEET_URL } from '../../../lib/league-config/sections';
-import { SOURCE_LINKS } from '../../../lib/season';
+import { ARCHIVE_PATH, SOURCE_LINKS } from '../../../lib/season';
 import { SPORT } from '../../../lib/sports/current';
 import { isQuotedLeague, leagueRef, rulesDocument, type AboutSources } from '../about-view';
 import { officialSourceLabel } from '../LeagueHealthCard';
@@ -319,7 +319,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
       </p>
       <p id="history-coverage">
         Last season ({archive.season}): the{' '}
-        <Link href="/history/2025-26" prefetch={false}>
+        <Link href={ARCHIVE_PATH} prefetch={false}>
           {archive.season} archive
         </Link>{' '}
         has final standings and all-league awards for{' '}

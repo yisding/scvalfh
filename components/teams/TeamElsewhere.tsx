@@ -8,6 +8,7 @@ import { getTeamInstagram, instagramUrl } from '../../lib/social/instagram';
 import { getTeamHudl } from '../../lib/streams/hudl-teams';
 import type { Team } from '../../lib/types';
 import type { TeamPageParts } from './team-page-view';
+import { ARCHIVE_PATH } from '../../lib/season';
 
 /**
  * The team page's Elsewhere block, last in the rail (DESIGN §33): one row of links to the team's
@@ -98,7 +99,7 @@ export function TeamElsewhere({
         <p className="sx-note">
           Last season ({getHistorySeason()}): {historyTied ? 'tied for ' : ''}{ordinal(history.row.place)} of {historySize} in {historyScope},{' '}
           <span className="whitespace-nowrap">{history.row.leagueRecord}.</span>{' '}
-          <Link href={`/history/2025-26#${history.division}`} prefetch={false} className="sx-link whitespace-nowrap">
+          <Link href={`${ARCHIVE_PATH}#${history.division}`} prefetch={false} className="sx-link whitespace-nowrap">
             {getHistorySeason()} standings
           </Link>
         </p>

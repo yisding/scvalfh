@@ -113,7 +113,7 @@ export const VOLLEYBALL = {
 } as const satisfies Sport;
 
 /** Girls varsity volleyball, fall 2026. */
-export const VOLLEYBALL_GIRLS_2026 = {
+export const VOLLEYBALL_GIRLS_SEASON = {
   sport: VOLLEYBALL,
   gender: 'girls',
   primary: 'maxpreps',
@@ -122,6 +122,7 @@ export const VOLLEYBALL_GIRLS_2026 = {
   genderSport: 'girls,volleyball',
   /** [V] each team context's `year` */
   year: '26-27',
+  archive: '2025-26',
   /** [V] each team context's `sportSeasonName` */
   label: 'Girls Volleyball Varsity Fall 26-27',
   term: 'Fall',

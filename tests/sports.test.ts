@@ -15,13 +15,13 @@ import { CIFSS_SEASON_FROM, CIFSS_SPORT_ID } from '../lib/sources/cifss';
 import { POLITE_USER_AGENT } from '../lib/sources/http';
 import { SBLIVE_GAME_PATH_PREFIX } from '../lib/sources/sblive';
 import { VNN_SUMMARY_RE } from '../lib/sources/vnn-ics';
-import { FIELD_HOCKEY, FIELD_HOCKEY_GIRLS_2026 } from '../lib/sports/field-hockey';
+import { FIELD_HOCKEY, FIELD_HOCKEY_GIRLS_SEASON } from '../lib/sports/field-hockey';
 import { GENDER_NAME, PROGRAM_WORDS, SPORT, SPORT_AUDIENCE, SPORT_SEASON, MAXPREPS_SPORT_SEASON } from '../lib/sports/current';
 
 describe('the current sport', () => {
   it('is girls varsity field hockey, fall 2026', () => {
     expect(SPORT).toBe(FIELD_HOCKEY);
-    expect(SPORT_SEASON).toBe(FIELD_HOCKEY_GIRLS_2026);
+    expect(SPORT_SEASON).toBe(FIELD_HOCKEY_GIRLS_SEASON);
     expect(SPORT_SEASON.sport).toBe(SPORT);
     expect(GENDER_NAME).toBe('Girls');
     expect(PROGRAM_WORDS).toBe('girls varsity');
