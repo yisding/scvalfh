@@ -6,7 +6,8 @@
  * a second soccer build read from the league's own site rather than MaxPreps), and next.config.ts and vite.config.ts inline the variable so the browser bundles, the
  * prerender and a Worker all read the same value. Any other value fails the build here.
  *
- * An import-free leaf apart from the sport definitions, so client modules may reach it.
+ * Server modules only: it imports every sport's definition, which a client bundle must not carry
+ * (tests/ui/client-boundary.test.ts); a client module gets a per-build fact as a prop.
  */
 
 import { BASKETBALL_BOYS_SEASON } from './basketball';
@@ -93,19 +94,27 @@ export const DATA_DIR = `data/${SPORT_ID}`;
  *   which lists no players (SPORT_LISTS_PLAYERS), does not, and renders each as a 404 and links to none of them.
  *   A recruiting build's data files may hold nothing yet (a file with no `notes` is a placeholder no research has
  *   filled), and the pages say so rather than report a search that was not made.
- * - `clubCalendar`: /club-calendar and the club pages' "Tournaments and leagues" section.
- *   data/field-hockey/club-events.json is field hockey's research alone, so every other build renders the page as a
- *   404 and links to it from nowhere.
+ * - `clubCalendar`: /club-calendar and the club pages' "Tournaments and leagues" section, from the build's own
+ *   data/<sport>/club-events.json: field hockey's, and volleyball's since 2026-12-06 (the NCVA's girls' events,
+ *   docs/DATA-SOURCES.md §1.18). Every other build renders the page as a 404 and links to it from nowhere.
  * - `festival`: /festival and its pages, the 2026 National Hockey Festival's results from TourneyMachine
  *   (data/field-hockey/festival.json, DESIGN §35). USA Field Hockey's event is field hockey's alone; every other
  *   build renders the pages as a 404, lists none of them in the sitemap and links to none.
+ * - `clubHub`: /club-season, the club season's hub (DESIGN §40): volleyball's. It is also what `/` renders while
+ *   SPORT_HOME is 'club-season'; the page keeps its address when `/` goes back to the scores. Every other build
+ *   renders it as a 404.
  */
-export const SPORT_FEATURES = bySport<{ readonly recruiting: boolean; readonly clubCalendar: boolean; readonly festival: boolean }>({
-  'field-hockey': { recruiting: true, clubCalendar: true, festival: true },
-  soccer: { recruiting: true, clubCalendar: false, festival: false },
-  basketball: { recruiting: true, clubCalendar: false, festival: false },
-  volleyball: { recruiting: true, clubCalendar: false, festival: false },
-  'val-soccer': { recruiting: false, clubCalendar: false, festival: false },
+export const SPORT_FEATURES = bySport<{
+  readonly recruiting: boolean;
+  readonly clubCalendar: boolean;
+  readonly festival: boolean;
+  readonly clubHub: boolean;
+}>({
+  'field-hockey': { recruiting: true, clubCalendar: true, festival: true, clubHub: false },
+  soccer: { recruiting: true, clubCalendar: false, festival: false, clubHub: false },
+  basketball: { recruiting: true, clubCalendar: false, festival: false, clubHub: false },
+  volleyball: { recruiting: true, clubCalendar: true, festival: false, clubHub: true },
+  'val-soccer': { recruiting: false, clubCalendar: false, festival: false, clubHub: false },
 });
 
 /**
@@ -132,6 +141,26 @@ export const HAS_CLUB_CALENDAR = SPORT_FEATURES.clubCalendar;
 
 /** /festival and its pages (SPORT_FEATURES.festival). */
 export const HAS_FESTIVAL = SPORT_FEATURES.festival;
+
+/** /club-season, the club season's hub (SPORT_FEATURES.clubHub). */
+export const HAS_CLUB_HUB = SPORT_FEATURES.clubHub;
+
+/**
+ * What `/` is in this build (docs/MULTI-SPORT.md, "The home page and the high school season", owner, 2026-12-06;
+ * DESIGN §40): the score day view ('scores': DESIGN §33, "Home is Scores") or the club season's hub ('club-season',
+ * the page of /club-season). Volleyball's is the hub from December 2026 until the build rolls to its next high school
+ * season in August, and setting it back is this one word (README, "Rolling a build to a new season"). lib/home.ts
+ * derives every address and rule that follows from it; a client module gets them as props.
+ */
+export type SportHome = 'scores' | 'club-season';
+export const SPORT_HOMES: Readonly<Record<SportId, SportHome>> = {
+  'field-hockey': 'scores',
+  soccer: 'scores',
+  basketball: 'scores',
+  volleyball: 'club-season',
+  'val-soccer': 'scores',
+};
+export const SPORT_HOME = bySport(SPORT_HOMES);
 
 /** 'Girls': the program's gender as MaxPreps and the schools' calendars capitalize it. */
 export const GENDER_NAME = `${SPORT_SEASON.gender.charAt(0).toUpperCase()}${SPORT_SEASON.gender.slice(1)}`;

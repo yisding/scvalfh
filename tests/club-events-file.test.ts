@@ -2,18 +2,20 @@
  * data/field-hockey/club-events.json (DESIGN §34): the committed file validates and every club it names is in
  * data/field-hockey/clubs.json; lib/players/club-events.ts serves it in calendar order; and a bad file — built in
  * memory from the real one, never written to disk — is refused with a message that names what is
- * wrong.
+ * wrong. Then volleyball's file (the NCVA's girls' events, since 2026-12-06), loaded under its own build, and a build
+ * with no file, which serves no events.
  */
 
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { ClubEventsFileSchema, lastDay, type ClubEventsFile } from '../lib/players/club-events-schema';
 import { getClubEvents, getClubEventsFile, getClubEventsFor, getClubEventsLastChecked, loadClubEvents } from '../lib/players/club-events';
 import { getClub } from '../lib/players/clubs';
 import { REPO } from './helpers';
+import { restoreBuild, stubBuild } from './home-build';
 
 const raw = JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'club-events.json'), 'utf8')) as ClubEventsFile;
 
@@ -108,5 +110,92 @@ describe('a bad file is refused', () => {
         });
       }),
     ).toThrow('sessions are in order, each once');
+  });
+});
+
+describe('data/volleyball/club-events.json, under the volleyball build', () => {
+  const vbRaw = JSON.parse(readFileSync(path.join(REPO, 'data', 'volleyball', 'club-events.json'), 'utf8')) as ClubEventsFile;
+  let events: typeof import('../lib/players/club-events');
+  let schema: typeof import('../lib/players/club-events-schema');
+  let clubs: typeof import('../lib/players/clubs');
+
+  beforeAll(async () => {
+    stubBuild('volleyball');
+    events = await import('../lib/players/club-events');
+    schema = await import('../lib/players/club-events-schema');
+    clubs = await import('../lib/players/clubs');
+  });
+
+  afterAll(restoreBuild);
+
+  /** A copy of volleyball's file, edited, loaded by volleyball's loader. */
+  function vbBad(edit: (f: ClubEventsFile) => void): () => ClubEventsFile {
+    const copy = structuredClone(vbRaw);
+    edit(copy);
+    return () => events.loadClubEvents(copy);
+  }
+
+  it('validates, and is the file the build serves, in calendar order', () => {
+    expect(schema.ClubEventsFileSchema.safeParse(vbRaw).success).toBe(true);
+    expect(events.getClubEventsFile().capturedAt).toBe(vbRaw.capturedAt);
+    const served = events.getClubEvents();
+    expect([...served.map((e) => e.id)].sort()).toEqual(vbRaw.events.map((e) => e.id).sort());
+    for (let i = 1; i < served.length; i++) {
+      const [a, b] = [served[i - 1], served[i]];
+      expect(a.start !== null && b.start !== null ? a.start <= b.start : b.start === null, `${a.id} before ${b.id}`).toBe(true);
+    }
+  });
+
+  it('names no club, so no club page gains an event (the file’s notes: the NCVA runs them all)', () => {
+    for (const e of vbRaw.events) {
+      expect(e.hostClub, e.id).toBeNull();
+      expect(e.clubs, e.id).toEqual([]);
+    }
+    expect(clubs.getClubSlugs().length).toBeGreaterThan(0);
+    for (const slug of clubs.getClubSlugs()) expect(events.getClubEventsFor(slug), slug).toEqual([]);
+  });
+
+  it('cites only ncva.com and TM2Sign’s public API, and links no registration or results page', () => {
+    const allowed = (url: string) => {
+      const u = new URL(url);
+      return u.hostname === 'ncva.com' || (u.hostname === 'tm2sign.com' && u.pathname.startsWith('/api/public/'));
+    };
+    for (const e of vbRaw.events) {
+      expect(allowed(e.url), e.url).toBe(true);
+      for (const s of e.sources) expect(allowed(s.url), `${e.id} ${s.url}`).toBe(true);
+      expect([e.fixturesUrl, e.registrationUrl], e.id).toEqual([null, null]);
+    }
+    for (const r of vbRaw.resources) expect(allowed(r.url), r.url).toBe(true);
+  });
+
+  it('dates the file by its capturedAt or a later check', () => {
+    expect(events.getClubEventsLastChecked() >= vbRaw.capturedAt).toBe(true);
+  });
+
+  it('refuses a duplicate id and a social-media source in this file too', () => {
+    expect(vbBad((f) => f.events.push({ ...f.events[0] }))).toThrow(`duplicate event id ${vbRaw.events[0].id}`);
+    expect(vbBad((f) => (f.events[0].sources[0].url = 'https://www.instagram.com/x'))).toThrow('social media is not a source');
+  });
+
+  it('names its own clubs file when an event names a club it does not have', () => {
+    expect(vbBad((f) => (f.events[0].clubs = ['no-such-club']))).toThrow(
+      `${vbRaw.events[0].id} names no-such-club, which is not a club in data/volleyball/clubs.json`,
+    );
+  });
+});
+
+describe('a build with no club calendar', () => {
+  let events: typeof import('../lib/players/club-events');
+
+  beforeAll(async () => {
+    stubBuild('soccer');
+    events = await import('../lib/players/club-events');
+  });
+
+  afterAll(restoreBuild);
+
+  it('serves no events', () => {
+    expect(events.getClubEvents()).toEqual([]);
+    expect(events.getClubEventsFile().resources).toEqual([]);
   });
 });

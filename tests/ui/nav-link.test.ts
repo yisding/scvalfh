@@ -5,6 +5,9 @@
  * breaks `aria-current`; the TARGET is `leagueHrefs[L] ?? href`, where L is the page's league
  * (`/standings|schedule|playoffs/<id>`, `/teams/<slug>`), else the remembered league, else none.
  * The static HTML always carries the index href.
+ *
+ * The home page is one link's own page, passed to NavLink as `exact` by the server bars (lib/home.ts homeExact): in
+ * this, the field hockey build, Scores. tests/ui/club-season-nav.test.ts holds the volleyball build both ways.
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -16,6 +19,7 @@ vi.mock('next/navigation', () => ({ usePathname: () => mockPath }));
 import { NavLink, isActive, navTarget, pageLeagueOf } from '../../components/layout/NavLink';
 import { navLeagueHrefs } from '../../components/layout/nav-targets';
 import { TOP_LINKS } from '../../components/layout/TopNav';
+import { homeExact } from '../../lib/home';
 import { LEAGUES as LEAGUE_LIST } from '../../lib/leagues';
 import { TEAMS } from '../../lib/teams';
 
@@ -32,6 +36,7 @@ function render(href: string, pathname: string): string {
       label: 'X',
       leagueHrefs: HREFS[href],
       slugLeague: SLUG_LEAGUE,
+      exact: homeExact(href),
     }),
   );
 }
@@ -82,12 +87,12 @@ describe('active state comes from the base href only', () => {
   it('exactly one of the six header links is lit on every kind of route', () => {
     const routes = ['/', '/schedule', '/schedule/scval', '/scores/2026-09-24', '/game/abc', '/standings', '/standings/mcal', '/playoffs', '/playoffs/mcal', '/teams', '/teams/leigh', '/leaders', '/jv', '/jv/scval'];
     for (const route of routes) {
-      const lit = TOP_LINKS.filter((l) => isActive(route, l.href, HREFS[l.href]));
+      const lit = TOP_LINKS.filter((l) => isActive(route, l.href, HREFS[l.href], l.exact));
       expect(lit.map((l) => l.label), route).toHaveLength(1);
     }
     // Footer-only pages light nothing in the header.
     for (const route of ['/about', '/history/2025-26']) {
-      expect(TOP_LINKS.filter((l) => isActive(route, l.href, HREFS[l.href])), route).toHaveLength(0);
+      expect(TOP_LINKS.filter((l) => isActive(route, l.href, HREFS[l.href], l.exact)), route).toHaveLength(0);
     }
   });
 
@@ -102,13 +107,20 @@ describe('active state comes from the base href only', () => {
     expect(render('/schedule#2026-09-24', '/')).toContain('aria-current="page"');
     // And nothing else is lit on `/`.
     for (const href of ['/standings', '/playoffs', '/teams', '/leaders', '/jv']) {
-      expect(isActive('/', href, HREFS[href]), href).toBe(false);
+      expect(isActive('/', href, HREFS[href], homeExact(href)), href).toBe(false);
     }
   });
 
   it('/teams#bval, a league target, still lights Teams as the page itself', () => {
     expect(render('/teams', '/teams')).toContain('aria-current="page"');
     expect(render('/teams', '/teams/leigh')).toContain('aria-current="true"');
+  });
+
+  it('the home page lights Scores only through its `exact`, which the bars pass', () => {
+    expect(homeExact('/schedule')).toEqual(['/']);
+    expect(TOP_LINKS.find((l) => l.href === '/schedule')?.exact).toEqual(['/']);
+    expect(isActive('/', '/schedule', HREFS['/schedule'])).toBe(false);
+    expect(isActive('/', '/schedule', HREFS['/schedule'], ['/'])).toBe(true);
   });
 
   it('a `/` href is active on / only (every path starts with "/")', () => {

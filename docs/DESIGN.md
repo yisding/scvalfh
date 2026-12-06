@@ -6,6 +6,9 @@
 > - **No live indicators (§39, 2026-12-03)**: the live board, the "Live" status and the live red described in
 >   this list were removed; a game in progress at the last refresh reads as a game still to play. §39 wins
 >   over the lines below where they mention them.
+> - **The club season's home on the volleyball build (§40, 2026-12-06)**: there `/` is the club season's hub, not
+>   the score view, until the build rolls to its next high school season in August; §40 wins over "Home is Scores"
+>   and the Chrome line below for that build.
 > - **Planes**: the page is white (`--sx-bg` = `--sx-surface` = `#ffffff`; dark a neutral charcoal
 >   `#121417`). A solid navy band (`--sx-band` `#0c1b33`; dark `#0c1c3a` with a 1px edge) is the header,
 >   the footer and the LIVE BOARD. A tint (`--sx-surface-2` `#f1f4f9` / `#1c1f24`) is used for group
@@ -25,21 +28,22 @@
 >   then the page title at 36–60px, used only where the title is the page's identity. Score pages have a
 >   visually hidden h1. No text under 12px. No uppercase styling, no letter-spacing.
 > - **Chrome**: the navy top bar holds the wordmark (the home link), Scores, Standings, Playoffs, Teams,
->   Leaders, JV and a team search (a field from 1024, a magnifier link to /teams below). The freshness
+>   Leaders, JV (and, in the volleyball build while the club season is home, Club season: §40) and a team search (a field from 1024, a magnifier link to /teams below). The freshness
 >   stamp, the "Report an error" pill, the theme button and the phone "See something missing?" bar left the
 >   header (§1.3, §7.15 superseded). "Updated 3:42 PM" is plain text beside the scores (the live board's
 >   head, else the league row); the long form is in the footer; a bordered notice under the bar appears
 >   only when the data is stale. Region is one segmented switch in the league row at every width, plus a
 >   text button in the footer and the More sheet. The theme follows the device, with one text button
 >   ("Dark mode" / "Light mode") in the footer and the More sheet. tests/ui/header-fit.test.ts proves the
->   header row fits for all three sports. Bar heights (48/64) and sticky offsets are unchanged.
+>   header row fits for every build. Bar heights (48/64) and sticky offsets are unchanged.
 > - **Phone bar**: five text cells on the page colour, Scores, Standings, Playoffs, Teams, More; each
 >   cell is its word plus an equal share of the spare width.
 > - **Selection**: bold + a 3px accent bar; unselected items are `--sx-text-2` (white on the band).
 > - **Home is Scores**: `/` is the score day view for today (date bar: 3 / 5 / 7 game days by its own
 >   width, step arrows, Calendar; then the day's games grouped under competition strips; the reader's
 >   league standings in a rail from 768). "Latest results" and "Next up" appear only when today has no
->   games. The separate home feed and its your-team strip are gone.
+>   games. The separate home feed and its your-team strip are gone. Not in the volleyball build from December
+>   2026 to its August rollover (§40): there the same view is `/schedule`.
 > - **Rows and tables**: one `GameRow`, one shape, three columns: a status slot (start time / Final / Live
 >   / Postponed), two team lines, the scores flush right. A list 44rem wide or more lays its rows in two
 >   or three columns. In a final the loser is grey. On a mouse team names link to teams and the row to
@@ -2389,7 +2393,7 @@ because a skeleton reads as real data.
 | **Pinned team removed from the snapshot** | `/`, `/teams/[slug]` | `MyTeamCard` catches the unknown slug, clears storage, renders `PinPrompt`, and says *"That team is no longer in the data."* |
 | **`localStorage` unavailable** | `/`, `PinControl`, `ThemeToggle` | Every access is in `try/catch`. Pin falls back to `PinPrompt` with the button hidden; the theme toggle still works for the session and simply doesn't persist. **The page is fully correct without storage.** |
 | **Snapshot stale** (> 36h) | every page | §7.15 — the footer stamp becomes body ink and reads *"Not updated since <date>, so newer scores may be missing. Why?"*; the top bar shows the pill *"Updated N days ago"*, linking to `/about#updates`. Neither shows when `getSitePhase() === 'complete'`. |
-| **Reader's day past the snapshot's** (no refresh landed since: one failed, or never ran, as on 2026-12-02) | `/`, `/schedule`, the date bar and calendar everywhere, the league schedule's rail | A blocking head script (components/layout/day-behind.ts) compares the reader's clock with the Pacific midnights the build baked in for the next eight days and stamps `<html data-day-behind data-day-ahead="k">` (k days past; 8 is more than a week). `/` and `/schedule` then open on the latest game day up to the reader's (`location.replace`, before first paint), and a click on a link to either (the wordmark, the Scores tab) goes there too; a link that means the snapshot's own day (the date bar, a "Next games" link) carries `data-keep-day` and is left alone. CSS alone moves the date bar's and calendar's "Today" to the cell k days later (`data-ahead-day`), relabels the snapshot's cell with its weekday, turns its "No games today." into "No games on <day>." when no game day has passed since (the snapshot's view then stays on `/`) and hides the league schedule's Today chip. No banner (owner decision, 2026-12-03): the header's 36-hour stale strip stays the one freshness alarm. Server-rendered text never changes, so nothing hydrates differently; without JavaScript the build's own words stand. An open tab relabels at midnight (one timer, and a check whenever it is shown again) but is never redirected. Not when `getSitePhase() === 'complete'`. A refresh that finds no new score on a new Pacific day still commits the snapshot (the update workflows compare `today` as well as `contentHash`), so a working refresh always moves the day. |
+| **Reader's day past the snapshot's** (no refresh landed since: one failed, or never ran, as on 2026-12-02) | `/`, `/schedule` (`/schedule` alone while `/` is the club season's home, §40), the date bar and calendar everywhere, the league schedule's rail | A blocking head script (components/layout/day-behind.ts) compares the reader's clock with the Pacific midnights the build baked in for the next eight days and stamps `<html data-day-behind data-day-ahead="k">` (k days past; 8 is more than a week). `/` and `/schedule` then open on the latest game day up to the reader's (`location.replace`, before first paint), and a click on a link to either (the wordmark, the Scores tab) goes there too; a link that means the snapshot's own day (the date bar, a "Next games" link) carries `data-keep-day` and is left alone. CSS alone moves the date bar's and calendar's "Today" to the cell k days later (`data-ahead-day`), relabels the snapshot's cell with its weekday, turns its "No games today." into "No games on <day>." when no game day has passed since (the snapshot's view then stays on `/`) and hides the league schedule's Today chip. No banner (owner decision, 2026-12-03): the header's 36-hour stale strip stays the one freshness alarm. Server-rendered text never changes, so nothing hydrates differently; without JavaScript the build's own words stand. An open tab relabels at midnight (one timer, and a check whenever it is shown again) but is never redirected. Not when `getSitePhase() === 'complete'`. A refresh that finds no new score on a new Pacific day still commits the snapshot (the update workflows compare `today` as well as `contentHash`), so a working refresh always moves the day. |
 | **A standings disagreement with MaxPreps** | `/standings`, `/about#cross-check` | A `⚑` on the row and a footnote: *"Fremont: we compute 1-4-0, MaxPreps shows 2-4-0 (MaxPreps ↗). We show our computation."* §9. |
 
 ---
@@ -3183,7 +3187,9 @@ question first, and the first club page in the sitemap is the longest (`/clubs/s
 
 ### 17.6 Not built, and deviations
 
-- **No nav item, and no nav lighting** on the clubs pages (the navigation is unchanged).
+- **No nav item, and no nav lighting** on the clubs pages (the navigation is unchanged). "Club season" is a header
+  item only in the volleyball build while the club season is its home (§40, 2026-12-06), and it is lit on `/` and
+  `/club-season` alone: the clubs pages and /club-calendar still light nothing in the header.
 - **No OG card.** The pages take the root card (`ROOT_OG_IMAGE`), so there is no page/image parity
   to assert for them.
 - **No per-row confidence mark.** Medium-confidence ties are explained in words on `/clubs#how-matched`,
@@ -5162,9 +5168,10 @@ NorCal: board → This week → CCS playoffs (intro) → Bracket → SCVAL, BVAL
 
 The high school season ends in November; the club season runs from December to July. The site
 gained one page for it: `/club-calendar`, the tournaments, league days and national events Northern
-California club teams play in, from `data/field-hockey/club-events.json` (research by hand on 2026-11-13, read
-from the organizers' own pages; `docs/DATA-SOURCES.md` §1.9, README "Club calendar"). Nothing
-refreshes it. Everything in §1-§32 still stands.
+California club teams play in, from the build's `data/<sport>/club-events.json`: field hockey's (research by hand
+on 2026-11-13, read from the organizers' own pages; `docs/DATA-SOURCES.md` §1.9) and, since 2026-12-06,
+volleyball's (the NCVA's girls' events, read from ncva.com and TM2Sign's public events list; §1.18; README "Club
+calendar"). Nothing refreshes either. Everything in §1-§32 still stands.
 
 ### 34.1 Where it fits, and why
 
@@ -5181,8 +5188,8 @@ refreshes it. Everything in §1-§32 still stands.
   in calendar order, then those with no dates posted, then those already over, latest first; each
   "Hosts", "On its schedule", "Hosted" or "Played", linking `/club-calendar#<event id>`), with a "Club
   calendar" header action.
-- **Field hockey's alone** (`HAS_CLUB_CALENDAR`): another sport's build renders it as a 404, though the club
-  pages are every high school build's (`HAS_RECRUITING`, since 2026-11-21), and the sitemap lists it only where
+- **Field hockey's and volleyball's** (`HAS_CLUB_CALENDAR`; volleyball's since 2026-12-06): every other build
+  renders it as a 404, though the club pages are every high school build's (`HAS_RECRUITING`, since 2026-11-21), and the sitemap lists it only where
   both are set.
 
 ### 34.2 The page
@@ -5211,7 +5218,11 @@ so the event's own links are the way to its schedule. Then, in order:
 **The split is the day the list was read, not the build's clock.** Field hockey builds run with the
 high school data refresh (August to December), so a split on the build instant would leave a
 January event "coming up" until August. The page prints the day instead, and every row carries its
-own dates.
+own dates. That matters more in the volleyball build, which keeps deploying through the club season: an event stays
+"coming up" until a person re-reads the file and moves its `capturedAt`. The page's three sport-specific phrases
+(the sport's name, "fields" or "sites", and where the list was read from) come from
+`components/club-calendar/calendar-words.ts` (2026-12-06), so volleyball's page names no other sport. Volleyball's
+club season hub (`/club-season`, §40) prints the same list of coming events.
 
 ### 34.3 Layout and accessibility
 
@@ -5669,3 +5680,148 @@ build nor the file's `fetchedAt` can say whether the refreshes are still running
 - **Now.** Both 2026 events are over and every game in both files is final (295 and 730), so no page carries a live
   word or the clock; tests/ui/festival-live.test.ts holds that, and the gating on edited copies of the file.
 
+## 40. The club season's home on the volleyball build (2026-12-06)
+
+The volleyball build's high school season ended with its last scheduled refresh on Nov 28; the area's club season
+runs January to May. The owner asked for club volleyball on the volleyball site and decided, on 2026-12-06, that `/`
+there becomes the club season's home from the first pull request until the build rolls to its next high school
+season in August, with every high school address keeping its page (docs/MULTI-SPORT.md, "Club volleyball on the
+volleyball build", "The home page and the high school season"). This section is that first pull request. It wins over
+§33's "Home is Scores" and its Chrome line in the volleyball build; the other four builds keep both as they were.
+
+### 40.1 The switch
+
+- **`SPORT_HOME`** (lib/sports/current.ts): `'scores'` in every build, `'club-season'` in volleyball's. It decides what
+  `/` renders and everything that follows from that, and nothing else. lib/home.ts spells it out once for every
+  server module (`HOME_IS_SCORES`, `HOME_IS_CLUB_SEASON`, `HOME_PAGE_PATH`, `canonicalPath`, `TODAY_SCORES_PATH`,
+  `scoresDayHref`, `homeExact`); a client module (NavLink, MoreMenu) gets what it needs as a prop, because it may not
+  import lib/sports/current.ts (tests/ui/client-boundary.test.ts). lib/home.ts throws in a build whose home is the club
+  season and which has no hub.
+- **`clubHub`** (`SPORT_FEATURES`, `HAS_CLUB_HUB`; volleyball's alone) says the page `/club-season` exists. It is a flag
+  of its own because the hub keeps its address after August, when `SPORT_HOME` goes back to `'scores'`; it is not
+  pull request 5's `clubLeague`. Every other build renders `/club-season` as a 404, and the sitemap and both prerender
+  gates expect it only where the flag is set.
+- **What follows the switch, and what follows the page.** The header link and the More sheet's first row follow
+  `SPORT_HOME`: in August the header is six links again and the row goes. `/club-season` stays a page, listed in the
+  sitemap and linked from `/club-calendar`'s link row ("Club season", wherever `HAS_CLUB_HUB`), so no link to it
+  breaks.
+- **The August undo** is the word in current.ts and one test line, volleyball's entry of `COMMITTED_HOME` in
+  tests/home-switch.test.ts (README, "Rolling a build to a new season", step 2). Every other test of the switch forces
+  it (tests/home-build.ts `stubBuild(sport, home)`, a `vi.doMock` of lib/sports/current.ts) and runs for both values,
+  so both states stay tested whichever is committed. tests/sitemap-club-home.test.ts and its fixture are the 2026-27
+  season's and are deleted at the rollover (40.5).
+
+### 40.2 The hub
+
+- **One body at two addresses.** components/club-season/pages/ClubSeasonPage.tsx, rendered by app/club-season/page.tsx
+  and, while the club season is home, by app/page.tsx. The page `/` renders is canonically `/` at both its addresses,
+  as `/schedule` is canonically `/` in a build whose home is Scores: while the club season is home `/club-season`'s
+  canonical and og:url are `/`; after August they are `/club-season` (`canonicalPath`). `/` keeps its WebSite JSON-LD
+  and its own root card (app/opengraph-image.tsx); `/club-season` takes the root card (`ROOT_OG_IMAGE`). The
+  installed app opens on `/` (`app/manifest.ts`, unchanged), so on the hub.
+- **Title and description** name the club season: "Club season 2026-27 — <wordmark>" (absolute, so both addresses
+  print the same `<title>`: the layout's template does not apply to app/page.tsx), and a description that counts the
+  leagues and tournaments and the local clubs and says "Unofficial."
+- **The h1** stays visually hidden and starts with the site name ("<site>, club season 2026-27"), as on every score
+  page. The hub has no date bar, so its visible title is the lit "Club season" header item (the More cell on a phone)
+  and its first section head.
+- **The outline**, in source order: h2 "High school season", then h2 "Season calendar" (an "Under way" strip and one
+  h3 strip per month, each event an h4 with its `id`, so `/#ncva-power-league-2027` works as on /club-calendar), then
+  h2 "Local clubs" (an h3 per area, each club a link to `/clubs/<slug>`). No level is skipped.
+- **The first block**, "High school season" (meta: the school season's name), links to the final scores
+  (`/schedule`, "Final scores" once the season is complete, "Scores" before), Standings, Playoffs and Teams, in the
+  header's order. It is the page's first `<section>` and carries `data-first`: after the hidden h1 it is not
+  `:first-child`, and without it the block would start 40px down instead of 20px. At 390×664 it ends near 200px; the
+  phone bar's top edge is at 611px.
+- **The calendar** is /club-calendar's view (components/club-calendar/calendar-view.ts): the events not over on the
+  day the list was read, never on the build's clock (§34.2); the section head prints that day and links
+  /club-calendar, which alone keeps the earlier events, where fixtures are posted and how the list is made.
+- **"Local clubs"** are the clubs of the build's clubs.json with a record in the local areas (`LOCAL_REGIONS`, moved
+  to lib/players/clubs-schema.ts beside `CLUB_REGIONS`): 65 in six areas on 2026-12-06. It is not the league's list,
+  which arrives with the league's feed (pull request 5), and the page does not call them the league's clubs.
+- **Nothing on it is a client component** (components/club-season/** holds no `'use client'`).
+
+### 40.3 The score view while the hub is home
+
+- **`/schedule` is today's score view** at its own address: canonical and og:url `/schedule`, the h1 "Scores, <day>",
+  and the first-visit "Find your team" block, which moves with the score view (app/schedule/page.tsx passes it as
+  ScoreDay's `before` only where `/` is not the score view).
+- **The links that meant today** go through `scoresDayHref` (lib/home.ts): the date bar's Today cell and its step
+  arrows (components/schedule/DayNav.tsx), the "Next games" links of ScoreDay.tsx and ScoresRegionBlock.tsx (two
+  sites) and `/standings/<league>`'s link to the next game day. The 404 page's "Scores" reads the same module's
+  `TODAY_SCORES_PATH`, the same address. Each points at `/` where home is Scores and at `/schedule` here.
+- **What read `/` as Scores.** NavLink's `SECTION_EXACT` is gone: the server bars pass `exact={['/']}` to the link
+  whose page the home page is (`homeExact`). The stale-day head script (components/layout/day-behind.ts, §8) acts on
+  `/schedule` alone (`dayAheadScript(…, homeIsScores)`; byte-for-byte as before where it is `true`); the volleyball
+  build emits none while its season is complete. /about's Privacy paragraph says the league choice is seen "on the
+  scores pages", not "on the home page".
+- **What this changed in the other four builds**, whose pages show what they showed:
+  - the error page's "Scores" link is `/schedule` in every build (it was `/`; the same view, canonically `/` there),
+    because app/error.tsx is a client module with no props and cannot read the switch;
+  - nothing else: their `/schedule` keeps its weight. app/schedule/page.tsx imports the first-visit block
+    (components/home/ScheduleFindYourTeam) with `await import()` only inside a branch folded on the literal
+    `process.env.SCVAL_SPORT === 'volleyball'`, because Next counts a client module a route's server modules import
+    statically as that route's, rendered or not: a static import cost field hockey's `/schedule` +9,517 B of
+    first-load JS for a block it never renders. Field hockey, built at 2026-12-06T12:00:00Z: `/schedule` first-load
+    JS 483,414 → 483,628 B (`/about` + 1,180 B, as before), with no block in it.
+- **The volleyball build**, same instant: `/schedule` first-load JS 482,627 → 492,358 B and HTML 493,302 → 524,967 B
+  (the block and its search index; 43.9 KB gzip of its 70.6 KB line); `/` 492,144 → 481,661 B of first-load JS and
+  44.2 → 20.7 KB of HTML gzip (the hub); `/club-season` 481,661 B of first-load JS, the same page's.
+- **`/` carries only the page it renders.** app/page.tsx imports the score view and its blocks
+  (components/home/HomeScoreDay.tsx) with `await import()` only inside a branch on the literal
+  `process.env.SCVAL_HOME`, which next.config.ts's `env` and vite.config.ts's `define` inline from SPORT_HOME
+  (lib/sports/current.ts SPORT_HOMES). With the static import the volleyball build's `/` weighed 492,358 B, `/schedule`'s
+  weight, for a "Find your team" chunk it never renders (10,697 B; found driving the built site, 2026-12-06). Field
+  hockey's `/` keeps the block: 493,145 B at 2026-12-06T12:00:00Z (`/about` 482,448 B). tests/home-switch.test.ts
+  holds the import.
+
+### 40.4 Chrome
+
+- **The header** gains "Club season" as its seventh and last link (after JV; tests/ui/tab-labels.test.ts needs the
+  first four to be the phone bar's tabs), while the club season is home. Scores, Standings, Playoffs, Teams, Leaders
+  and JV are unchanged and point where they pointed. The wordmark still leads to `/`, so to the club season. The
+  footer's index is unchanged: the plan adds the club season to the header and the More sheet only.
+- **What lights where.** Club season is lit on `/` and `/club-season`; Scores on `/schedule`, a day and a game. On a
+  phone no tab is lit on `/`: the More cell is (`moreIsCurrent`), as on `/club-season`. With the switch set back,
+  Scores is lit on `/` and the More cell on `/club-season`.
+- **The More sheet's first row** is the club season's, above the reader's team: BottomTabBar's `MORE_LEAD`, passed as
+  MoreMenu's `lead`; `MORE_LINKS` is unchanged. One selector lets it sit there: `.sx-more-sheet > ul > li[hidden] +
+  li` became `li[hidden]:first-child + li`, so with the hidden pinned row second the next row keeps the rule under the
+  club season's row; with no lead it matches what it matched.
+- **The tight header.** "Club season" is 87.39px (Public Sans 700 at 15px, measured in Chromium); a seventh link would
+  overflow the row by 70.59px at 768 and 26.59px at 1024. A header with more than six links carries `data-tight` and
+  is tighter from 768 to 1279: at 768 link padding 5px and nav margin 12px (712.59 of 720px); at 1024 link padding
+  10px and an 11rem search field (942.59 of 976px); from 1280 the normal padding and a 13rem field (1002.59 of
+  1136px). tests/ui/header-fit.test.ts proves the three sums. No other build carries `data-tight`.
+
+### 40.5 Gates and tests
+
+- tests/home-switch.test.ts: lib/home.ts's helpers for both homes; each build's committed home (`COMMITTED_HOME`);
+  the volleyball build's `/schedule` (canonical, first-visit block, Today cell) and /about's sentence with the home
+  forced each way; no hand-built today link left in app/ or components/. tests/home-build.ts is the helper that
+  forces it.
+- tests/ui/club-season.test.ts: the hub at both addresses with the home forced each way (outline, first block, one
+  link per local club, metadata, no client component), volleyball's /club-calendar and its copy rule, field
+  hockey's /club-calendar reading as before, and `/club-season` a 404 in another build. tests/ui/club-season-nav.test.ts:
+  the header, the phone bar, the More sheet's order and the footer with the home forced each way.
+  tests/ui/day-behind.test.ts, tests/ui/page-metadata.test.ts (field hockey's `/schedule` keeps canonical `/`),
+  tests/sport-pages.test.ts, tests/club-events-file.test.ts and tests/ui/header-fit.test.ts gained their cases.
+- tests/sitemap-club-home.test.ts holds every address of the volleyball build's sitemap from before the switch
+  (tests/fixtures/volleyball/sitemap-before-club-home.json, 1,960 addresses at 660f7a2) but `/` to a prerendered page
+  of the same kind, by the prerender gates' own lists. It lasts until the build rolls to 2027-28, when that season's
+  days, games and archive address leave the build; it is deleted then with its fixture.
+- `assert:budgets` gains first-load JS rows for `/schedule` (every build: `standings` + 24 KB where home is Scores,
+  `index` + 24 KB where it is the club season) and `/club-season` (`standings` + 24 KB, volleyball); the `/` lines
+  weigh the hub in volleyball. No multiplier moved.
+- The smoke run reads which page is canonically `/` from lib/home.ts (`HOME_PAGE_PATH`) and whether the hub exists
+  from lib/sports/current.ts (`HAS_CLUB_HUB`); the axe run aims its
+  score-view probes at `SCVAL_A11Y_SCORE_VIEW` (default `/`; `/schedule` for volleyball). Field hockey's runs, the
+  only ones CI makes, are unchanged.
+
+### 40.6 Not built
+
+- The league's standings, its next day of play and last season's final standings on the hub; the age-group, team
+  and day pages; the reworked club page; the "not affiliated" and scope text; the refresh (pull requests 2 to 8).
+- The smoke and axe passes have still not been run in CI on the volleyball build. A local smoke run of the volleyball
+  build on 2026-12-06 failed only the 44 lines it failed before this change (field hockey constants on
+  /sitemap.xml, /standings and /playoffs).

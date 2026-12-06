@@ -18,6 +18,7 @@ import PinnedTeamMarks from '../components/prefs/PinnedTeamMarks';
 import TwinMarks from '../components/layout/TwinMarks';
 import { getFetchedAt, getGameDates, getSitePhase, getTeams, getToday } from '../lib/data';
 import { getFestival } from '../lib/festival/festival';
+import { HOME_IS_SCORES } from '../lib/home';
 import { DEFAULT_REGION } from '../lib/league-config/sections';
 import { LEAGUE_IDS, regionOf } from '../lib/leagues';
 import { HAS_FESTIVAL } from '../lib/sports/current';
@@ -127,12 +128,14 @@ const FEST_HEAD_SCRIPT = HAS_FESTIVAL
 
 /**
  * The day-ahead head script (components/layout/day-behind.ts): once the reader's Pacific date is past the snapshot's,
- * the date bar's "Today" moves to the reader's day and `/` opens on the latest game day up to it, so a build a failed
- * refresh left up stops calling yesterday "Today". Not once every league's season is over: the updates stop on purpose
- * then, as the stale strip's do (LastUpdated.tsx).
+ * the date bar's "Today" moves to the reader's day and today's score view (lib/home.ts) opens on the latest game day up
+ * to it, so a build a failed refresh left up stops calling yesterday "Today". Not once every league's season is over:
+ * the updates stop on purpose then, as the stale strip's do (LastUpdated.tsx).
  */
 const DAY_AHEAD_SCRIPT =
-  getSitePhase() === 'complete' ? '' : dayAheadScript(aheadMidnights(getToday()), aheadTargets(getToday(), getGameDates()));
+  getSitePhase() === 'complete'
+    ? ''
+    : dayAheadScript(aheadMidnights(getToday()), aheadTargets(getToday(), getGameDates()), HOME_IS_SCORES);
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   const snapshotAt = getFetchedAt();
@@ -160,7 +163,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             right region and home panel first (CLS 0, no reordering). */}
         <script dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
         {/* ~1 KB, blocking: once the reader's Pacific day is past the snapshot's (no refresh has landed since),
-            stamps data-day-behind and data-day-ahead, moves "Today" to the reader's day and sends `/` there
+            stamps data-day-behind and data-day-ahead, moves "Today" to the reader's day and sends today's
+            score view there
             (components/layout/day-behind.ts). */}
         {DAY_AHEAD_SCRIPT ? <script dangerouslySetInnerHTML={{ __html: DAY_AHEAD_SCRIPT }} /> : null}
         {/* Unlayered on purpose: it must outrank every @layer, utilities included. Tailwind

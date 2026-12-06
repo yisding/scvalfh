@@ -177,13 +177,13 @@ Per-league pages show their own region's league chips.
 
 | Route | What it shows |
 |---|---|
-| `/` | The Scores page for today's Pacific date (DESIGN §33, "Home is Scores"): the score day view `/schedule` and `/scores/<date>` print (`components/schedule/ScoreDay.tsx`), with a date bar, a calendar of every game day and the region and league scopes. On a first visit, "Find your team" (one finder over every team) sits at the top; in field hockey's build, a notice links each club tournament around its dates |
+| `/` | The Scores page for today's Pacific date (DESIGN §33, "Home is Scores"): the score day view `/schedule` and `/scores/<date>` print (`components/schedule/ScoreDay.tsx`), with a date bar, a calendar of every game day and the region and league scopes. On a first visit, "Find your team" (one finder over every team) sits at the top; in field hockey's build, a notice links each club tournament around its dates. In the volleyball build, from December 2026 to its August rollover, `/` is instead the club season's hub, the page of `/club-season` (`SPORT_HOME` in `lib/sports/current.ts`; DESIGN §40) |
 | `/standings` | Every division as a compact full table, grouped region → section → league → division; `#norcal`, `#socal`, `#de-anza`, `#el-camino`, `#bval`, `#mcal`, `#ns`, `#eal`, `#ss`, `#sds`, `#sunset`, `#independents`, `#city`, `#north-county`, `#metro`, `#city-western`, `#palomar` and the other division anchors resolve with no JavaScript (`#independents` is the group's table of their games against each other). Kept for links; the nav's Teams page carries the same tables |
 | `/standings/[league]` | One league's full standings page (10 pages: `scval`, `bval`, `pcal`, `mcal`, `eal`, `sunset`, `city`, `north-county`, `metro`, `independents`), with PTS, W-L-T, GF/GA/GD, GP, games left and the most points a team can finish with (the Sunset and the independents, with no fixed schedule, show GP alone); a pill links its JV tables on `/jv`. `/standings/independents` is the group's table of their games against each other, with the group's note and the no-postseason card |
 | `/jv` | The JV hub: every league's JV tables (`#scval`, …; `#de-anza`, … in a multi-division league), computed and unofficial, each ranking its teams once enough of its JV league games have a score (before that it lists them unranked); under each league's tables its latest JV results, its next JV games, a link to its whole JV season and every school's JV team |
 | `/jv/[league]` | One league's whole JV season by date (one page per league): results, games with no score reported and games to come, a group per date (`#d-<date>`), including the dates only JV teams play |
 | `/jv/game/[id]` | One JV game's page (one static page per listed JV game; OG card per game), at the slug a varsity game of the same facts would have: `/jv/game/2026-09-15-los-gatos-at-santa-clara`. The JV competition (its JV table on `/jv`, or the league's JV season), the scoreboard with each JV team's record over its listed JV finals as of the game, the date (linking the day's `#jv` block, or the league's JV season on a JV-only date), what it counts for in words, the varsity game played beside it, the two JV teams' season series, on a final a Game stats section (`#game-stats-kicker`) with each school's JV box score where its coach entered one on MaxPreps, and the Details rail. See "JV game pages" under "JV games" |
-| `/schedule` | The Scores page for today, exactly like `/` (its canonical URL is `/`). The calendar gives every game day an `id="YYYY-MM-DD"`, so old `/schedule#YYYY-MM-DD` links keep landing; a league's whole season is `/schedule/<league>` |
+| `/schedule` | The Scores page for today, exactly like `/` (its canonical URL is `/`) in every build whose home is Scores; in volleyball's, while `/` is the club season's hub, it is its own canonical URL and carries "Find your team" on a first visit. The calendar gives every game day an `id="YYYY-MM-DD"`, so old `/schedule#YYYY-MM-DD` links keep landing; a league's whole season is `/schedule/<league>` |
 | `/schedule/[league]` | One league's whole season, filterable client-side (10 pages; `/schedule/independents` is "LA teams: schedule and results", every contest involving the independents; their games against each other count for their table) |
 | `/scores/[date]` | One day's scoreboard (one static page per date with a game; OG card per date), the regions kept apart: `#norcal` ("Northern California": its leagues in config order, each counting its league and postseason games apart, "MCAL · 1 postseason game"; then an event group for a postseason game no league owns, "CCS", "San Diego Section playoffs" or "Tournament of Champions", `#postseason-<slug>`; then its Non-league games), then, on a day that has one, `#between-regions` ("NorCal vs SoCal", shown in both views), then `#socal` (its repeated ids suffixed, `#non-league-socal`); a region with no game says so in one sentence. Then the day's JV games, one block per region (`#jv`, `#jv-socal`), kept apart from the varsity counts. The header counts each region when both have a game ("NorCal: 6 games" … "SoCal: 9 games") |
 | `/game/[id]` | One game's detail page (one static page per game; OG card per game), at the game's slug: `/game/2026-10-06-santa-catalina-at-greenfield` (the date, then away `at` home, `vs` at a neutral site, `-2` on a same-day rematch). See "Game URLs" under "Deploy notes". On a final, a Game stats section (`#game-stats-kicker`) shows each followed side's box score as its coach entered it on MaxPreps, where one did: scorers, assists, shots and goalkeeping (see "Player stats"). A game whose score came from si.com has an id like `sblive-123`; one that MaxPreps later published is a stub that links to it |
@@ -191,7 +191,8 @@ Per-league pages show their own region's league chips.
 | `/teams/[slug]` | One team's record, Elo rating (collapsed, `#elo`, with its place on its own region's board), the school's street address with a Map link (`#school`, from `lib/schools/table`), schedule, results, splits and postseason line, then the school's JV games (`#jv`, kept apart from the varsity counts; Santa Catalina's are York's, which plays its PCAL JV slot, each read from York's side, with York's JV table line), its player stats and roster, then its JV roster where one was found (`#jv-roster`) (102 pages, all nine leagues and the five independents; an independent's "league" figures are its games against the other four); a player a public page ties to a club gets a club line linking that club's page |
 | `/clubs` | "Which clubs do players here play for?" The 28 youth field hockey clubs by region, each region's section scoped to its half of the site under the NorCal/SoCal switcher; for each, how many players on the tracked varsity rosters a public page ties to it (current and earlier counted separately) and from which schools, then how a player is matched (`#how-matched`). All 102 teams' schools have been swept for clubs |
 | `/clubs/[slug]` | One club (28 pages, a club with no tied player included): what it is, the players from the tracked varsity rosters a public page ties to it, each with a status and the pages it rests on, its teams and programs, and its own roster pages, then the tournaments and leagues it hosts or its own pages list, each linking `/club-calendar` |
-| `/club-calendar` | "When and where do Northern California club teams play?" The club tournaments, league days and national events of `data/field-hockey/club-events.json`, as the organizers' own pages listed them on the day it was read (the header prints it): a league part-way through its season that day (`#under-way`), then one section per month with an event coming up (`#month-2026-12`; each event its own anchor, `#<event id>`), with its dates, place, who plays, host club and the clubs whose own pages list it, and links to the event page, its fixtures and results, and registration; then the recurring events whose next dates are not posted (`#not-announced`), where club fixtures are posted (`#where-posted`: the association calendars, tournament sites and the national events calendar), the events already over (`#earlier`) and how the list is made (`#how-made`). Field hockey only |
+| `/club-calendar` | "When and where do Northern California club teams play?" The club tournaments, league days and national events of `data/field-hockey/club-events.json`, as the organizers' own pages listed them on the day it was read (the header prints it): a league part-way through its season that day (`#under-way`), then one section per month with an event coming up (`#month-2026-12`; each event its own anchor, `#<event id>`), with its dates, place, who plays, host club and the clubs whose own pages list it, and links to the event page, its fixtures and results, and registration; then the recurring events whose next dates are not posted (`#not-announced`), where club fixtures are posted (`#where-posted`: the association calendars, tournament sites and the national events calendar), the events already over (`#earlier`) and how the list is made (`#how-made`). Field hockey and volleyball, each from its own `data/<sport>/club-events.json` (volleyball's since 2026-12-06: the NCVA's girls' events) |
+| `/club-season` | The club season's hub (DESIGN §40): "High school season" first (links to the final scores at `/schedule`, standings, playoffs and teams), then the season calendar (`/club-calendar`'s coming events, each its own anchor) and the local clubs by area, each linking its club page. `/` renders the same page while the club season is the build's home, and its canonical URL is then `/`. Volleyball only; a 404 elsewhere |
 | `/festival` | The 2026 National Hockey Festival (USA Field Hockey, Nov 26–28, Naples, Fla.), from TourneyMachine's public results (`data/field-hockey/festival.json`, refreshed while games are on; DESIGN §35): a status line from the data ("Day 2 of 3 · 143 of 295 games final"), "Your teams" (the teams you follow, saved in this browser only), the California teams (Northern, then Southern California), the latest results, what is up next, every division, the clubs and how the results are read. Times are venue time, labelled ET, with PT beside them in slot headings. Field hockey only |
 | `/festival/schedule` | Every festival game by day and time slot, with links to jump to each day, each slot headed in ET and PT; an "Only my teams" filter (no JavaScript shows every game) |
 | `/festival/clubs` | The clubs at the festival A–Z, the California clubs first (Northern, then Southern California), each with its hometown where known (this site's region for a California club), its teams, their combined record and the other festival clubs that are the same club here (HTC and HTC CA) |
@@ -211,19 +212,20 @@ Per-league pages show their own region's league chips.
 Every prerendered game, date, team and league page also has a generated `opengraph-image` route
 (the clubs pages take the site's root card), and the site publishes `sitemap.xml`, `robots.txt` and
 a web manifest (`app/sitemap.ts`, `app/robots.ts`, `app/manifest.ts`). The phone tab bar has five
-tabs (Home, Scores, Teams, Leaders, Playoffs) and the desktop nav seven links (Home, Schedule,
-Teams, Leaders, Playoffs, History, About): the standings live on the Teams page, and Teams stays lit
-on every `/standings` page. After hydration Scores, Teams and Playoffs follow the league you are
+cells (Scores, Standings, Playoffs, Teams, More) and the header six links (Scores, Standings, Playoffs, Teams,
+Leaders, JV; DESIGN §33). In the volleyball build, while the club season is its home, the header gains a seventh,
+"Club season", and the More sheet a first row for it, above the reader's team (DESIGN §40.4). After hydration Scores, Teams and Playoffs follow the league you are
 looking at or have chosen (Teams to that league's tables, `/teams#<league>`). `/clubs` is in
 neither: it is linked from `/teams`, from the Roster section of every team page and from `/about`.
-`/club-calendar` is not in the nav either: it is linked from `/clubs` and from every club page with an event.
+`/club-calendar` is not in the nav either: it is linked from `/clubs`, from every club page with an event and,
+in the volleyball build, from `/club-season`, which it links back.
 `/festival`, `/shootingstar`, `/winterescape` and `/sunshine` are rows of the phone bar's More sheet, and the home page points to the first two around their
 events' dates; each festival club this site has a club page for is linked from that page (field hockey only).
 Nor is `/commits`: it is linked from `/teams`, from `/about` and from the roster of every team page
 with a committed player. Nor is `/recruiting`: it is linked from `/teams`, `/clubs`, `/commits` and the roster of every
 team page with a listed player. The `/clubs`, `/clubs/[slug]`, `/commits` and `/recruiting` rows hold for every high
 school build, each from its own `data/<sport>/` files (volleyball since 2026-11-13, soccer and basketball since
-2026-11-21); the VAL's middle school build renders them as 404s, and `/club-calendar` is field hockey's alone.
+2026-11-21); the VAL's middle school build renders them as 404s, and `/club-calendar` is field hockey's and volleyball's.
 
 ## How data flows
 
@@ -1207,6 +1209,9 @@ first club page with no tied player.
 
 ### Club calendar
 
+Two builds have a club calendar (`HAS_CLUB_CALENDAR`), each from its own file: field hockey's
+`data/field-hockey/club-events.json` and, since 2026-12-06, volleyball's `data/volleyball/club-events.json` (below).
+The loader (`lib/players/club-events.ts`) folds the build's literal, so each file stays out of every other Worker.
 `data/field-hockey/club-events.json` holds the club tournaments, play days, leagues, pickup sessions and national
 events that Northern California club teams play in, for `/club-calendar` (DESIGN §34) and the
 "Tournaments and leagues" section of each club page. It is research by hand, read on 2026-11-13 from
@@ -1224,7 +1229,7 @@ and never rendered). `resources` are the standing pages where club fixtures are 
 Checked at load (`lib/players/club-events-schema.ts`, then `lib/players/club-events.ts`): unique ids;
 https only and never social media (the clubs file's banned hosts); at least one source per event; an
 end on or after the start, league days in order and inside the dates; an expected event with no dates
-and a "usually" line; and every club slug in `data/field-hockey/clubs.json`. A bad file fails `pnpm test` and the
+and a "usually" line; and every club slug in the build's `clubs.json`. A bad file fails `pnpm test` and the
 build.
 
 Coverage on 2026-11-13: **34 events** (1 under way, 16 coming up, 11 with no dates posted, 6 already
@@ -1245,6 +1250,24 @@ SF Hawks' tournament list, the NCFHA calendar, USA Field Hockey's events calenda
 Cal Cup's standings). What is left out, and why, is in the file's `notes`. To refresh it, re-read the
 pages its `sources` and `resources` cite (the SF Hawks list and the Stick Together calendar find most
 new events), edit the file by hand, move `capturedAt` to the day you read them, and run `pnpm test`.
+
+**Volleyball's file** (2026-12-06) holds the NCVA's girls' events of the 2026-27 club season that the plan lists
+(docs/MULTI-SPORT.md, "Club volleyball on the volleyball build"): **8 events** (the Girls' Power League with its 28
+days, the Premier League, the Golden State Challenge, Presidents Day, March Madness, the Girls' Far Western National
+Qualifier with its nine days in Reno, the Bid Tournament and the Sunset Cup) and **4 places** (the NCVA's calendar of
+events, its Power League and Premier League pages and its venues page). It was read by hand on 2026-12-06 from
+TM2Sign's public list of the NCVA's events (`https://tm2sign.com/api/public/events?filter[company_id]=11&limit=100`,
+pages 1 and 2, and events 2580 to 2582, which the list leaves out) and from ncva.com's calendar and each event's own
+page (`docs/DATA-SOURCES.md` §1.18). Its rules, in the file's `notes`: no club is named on an event (`hostClub` null,
+`clubs` empty: the NCVA runs them all), so no club page gains a "Tournaments and leagues" section; the NCVA's dates
+are `confirmed`, and `tentative` where its page and its TM2Sign listing disagree (the Premier League, whose league
+days are then left out); no `tm2sign.com/app/` address is read or linked, and no registration or results page is
+linked (each event's NCVA page carries them); the NCVA's boys' events, the Girls 18s Sierra National Qualifier (not
+on the owner's list) and the beach events are left out. Its rendered words keep to volleyball's copy rule (no
+"boys", no tie words, no other sport's name). To refresh it, re-read the NCVA pages it cites, TM2Sign's two list
+pages (`...&page=1` and `&page=2`: an event can move between them) and events 2580 to 2582, which the list leaves out
+(`api/public/events/<id>`), one request at a time, edit it by hand, move `capturedAt`, and run `pnpm test`. An event
+reads as coming up until `capturedAt` passes its first day, so re-read it once the Power League starts on Jan 9, 2027.
 
 ### College commitments
 
@@ -1554,6 +1577,7 @@ components/{ui,game-row,layout,metadata,prefs,words}/   shared across features (
 lib/                   data, config and engines; no React
 lib/sports/            the sport this build covers (current.ts) and its definition: ids, words,
                        rating constants, stat lines (docs/MULTI-SPORT.md)
+lib/home.ts            what `/` is in this build (SPORT_HOME), spelled out for every server module (DESIGN §40)
 data/                  the committed JSON the site is built from: data/<sport>/ per sport, and the
                        files kept by person across sports (players.json, player-identity.json,
                        player-accounts.json, commitments.json)
@@ -1568,7 +1592,7 @@ another's thing, on each other: a team page shows its JV and freshman blocks, a 
 a playoff game to its place in the bracket through `playoffs/bracket-link.ts`, and the archive draws
 its brackets with the one drawer (`playoffs/BracketView.tsx`).
 
-**`components/`.** Features: `about`, `club-calendar`, `clubs`, `commits`, `festival` (the two club
+**`components/`.** Features: `about`, `club-calendar`, `club-season` (`/club-season`, volleyball's), `clubs`, `commits`, `festival` (the two club
 tournaments, `/festival` and `/shootingstar`), `freshman`, `game`, `history`, `home`, `jv`,
 `leaders`, `playoffs`, `recruiting`, `schedule` (also `/scores/<date>`), `search` (the team finder),
 `standings`, `teams`. Shared folders:
@@ -1987,10 +2011,27 @@ What is volleyball's own (each from a document or a live response read 2026-11-1
   for a grade, and one El Camino JV row prints "7", stored with no grade), and the WCAL's and the WBAL's from
   their own documents ("WCAL and WBAL last season"). BVAL is marked unavailable, as in the winter builds.
 
-What it leaves out: si.com (the winter builds read it; this one does not yet), the VNN calendars, /club-calendar
-and the region toggle.
+What it leaves out: si.com (the winter builds read it; this one does not yet), the VNN calendars and the region
+toggle. /club-calendar is on since 2026-12-06 ("Club calendar").
+
+**The club season's home** (owner, 2026-12-06; DESIGN §40; docs/MULTI-SPORT.md, "Club volleyball on the volleyball
+build"). From December 2026 until the build rolls to its next high school season in August, volleyball's `/` is the
+club season's hub, not the score view: `SPORT_HOME` is `'club-season'` in `lib/sports/current.ts`, and
+`lib/home.ts` spells out what follows from it. The hub's own address is `/club-season` (`SPORT_FEATURES.clubHub`),
+which stays a page after August. It holds three blocks: "High school season" first (links to the final scores at
+`/schedule`, Standings, Playoffs and Teams), the season calendar (the coming events of the club calendar) and the
+local clubs by area. `/schedule` is today's score view at its own canonical address, with "Find your team" on a
+first visit, and every link that meant today's scores points there. The header gains "Club season" as a seventh
+link, on a tighter row from 768 to 1279px, and the More sheet a first row for it, above the reader's team. Every
+other address of the build keeps its page: `tests/sitemap-club-home.test.ts` holds every address of the sitemap
+from before the switch (`tests/fixtures/volleyball/sitemap-before-club-home.json`) but `/` to a prerendered page
+of the same kind. The test and its fixture last until the build rolls to 2027-28 ("Rolling a build to a new
+season", step 2). The hub's league blocks, the league's pages and the refresh are later pull requests of the plan.
+
 Not done yet: the hosting project and its domain, the CCS Volleyball Bylaws'
-allocation of the field, and the smoke and axe passes on this build.
+allocation of the field, and the smoke and axe passes on this build. Both scripts follow the home switch
+(`scripts/smoke-server.sh` reads it from `lib/home.ts`); to aim axe's score-view probes at the score view here, run
+it with `SCVAL_A11Y_SCORE_VIEW=/schedule`.
 
 ### Girls volleyball: recruiting
 
@@ -3406,21 +3447,35 @@ season the archive page shows. `lib/season.ts` derives every label, id and the a
 object, and `lib/sports/seasons.ts` computes what is named after a season from any sport's.
 
 1. **Change the season object**: `year`, the MaxPreps ids (`pnpm discover-season` prints field hockey's paste block;
-   see above) and the label. Leave `archive` alone until step 5.
-2. **Run `pnpm exec vitest run tests/season-names.test.ts`.** It fails at each place that still names the old
+   see above) and the label. Leave `archive` alone until step 6.
+2. **The home page** (volleyball only; the rollover of August 2027). Since December 2026 volleyball's `/` is the
+   club season's hub, not the score view (DESIGN §40). In the commit that makes step 1:
+   - set volleyball's `SPORT_HOME` to `'scores'` in `lib/sports/current.ts`, and volleyball's entry of
+     `COMMITTED_HOME` in `tests/home-switch.test.ts` to the same. That entry is the one test line that names the
+     committed value: every other test of the switch forces it (`tests/home-build.ts`), so both states stay
+     tested. With the word in `current.ts`, `/` is the score view again, the header loses "Club season" and the
+     More sheet its first row, `/schedule`'s canonical address is `/` again and "Find your team" is back on `/`.
+     `/club-season` stays a page at its own address (`SPORT_FEATURES.clubHub`), linked from `/club-calendar`;
+   - delete `tests/sitemap-club-home.test.ts`, `tests/fixtures/volleyball/sitemap-before-club-home.json` and that
+     file's section of `tests/fixtures/volleyball/README.md` (the folder's history fixtures stay). They hold every
+     address of the 2026-27 build to its page across the December switch, and that season's days, games and
+     archive address leave the build in steps 6 and 9, so the test fails at the rollover whatever the switch says.
+
+   To make the club season the home page again, set the two words to `'club-season'`. Nothing here decides when.
+3. **Run `pnpm exec vitest run tests/season-names.test.ts`.** It fails at each place that still names the old
    season, and those are the next steps.
-3. **The bracket files.** Add `data/<sport>/ccs-bracket-<year>.json` and `sds-brackets-<year>.json` for the new year
+4. **The bracket files.** Add `data/<sport>/ccs-bracket-<year>.json` and `sds-brackets-<year>.json` for the new year
    (an empty bracket until the section publishes one: see "Postseason bracket files"), delete the old year's, and
    change the two imports of the sport in `lib/postseason/ccs-bracket.ts` and `lib/postseason/sds-brackets-file.ts`.
    The pages' files are static imports, because a Worker has no filesystem and a bundler needs the name spelled out.
-4. **The leagues' schedules.** A league's transcribed schedule is `data/<sport>/official/<league>-<year>.json`. The
+5. **The leagues' schedules.** A league's transcribed schedule is `data/<sport>/official/<league>-<year>.json`. The
    path is computed (`officialSchedulePath`), in the league's config and in the script that writes the file, so
    after step 1 both name the new year's file; until it is written a refresh marks those divisions degraded and carries on. The documents are transcribed by
    hand each season: the builders (`scripts/build-official-fixtures.ts`, `build-scval-basketball-fixtures.ts`,
    `build-scval-volleyball-fixtures.ts`, `build-bval-winter-fixtures.ts`) still name their source captures, each
    document's hash and its date corrections, which are that season's. Delete the old year's file once the new one
    is written.
-5. **The archive**, when the finished season's standings are published: `scripts/build-history.ts` and its inputs
+6. **The archive**, when the finished season's standings are published: `scripts/build-history.ts` and its inputs
    (`lib/sources/scval-pdf.ts` `SCVAL_HISTORY_PDFS`, `lib/sources/bval-sheet.ts` `BVAL_SEASON_SHEETS`,
    `scripts/lib/history-*.ts`) name the season they read and need that season's documents. Write
    `data/<sport>/history-<season>.json` and `history-brackets-<season>.json`, delete the old pair, change the
@@ -3428,23 +3483,24 @@ object, and `lib/sports/seasons.ts` computes what is named after a season from a
    `app/history/[season]/`, so its address follows `archive` (`/history/2026-27`), and every link to it reads
    `ARCHIVE_PATH`. Two gate scripts cannot import that and write the address out: `scripts/a11y-axe.mjs` and
    `scripts/smoke-server.sh`. The archive holds one season: the old address becomes a 404.
-6. **The season's dates and league facts**: each section's `seasonWindow` and key dates and each league's config
+7. **The season's dates and league facts**: each section's `seasonWindow` and key dates and each league's config
    (`lib/league-config/**`; MaxPreps' league ids change every season), and the refresh workflow's months and, for
    field hockey, `SEASON_START` / `SEASON_END` in `.github/workflows/update-data.yml`, which
    `tests/workflows.test.ts` holds to the config's window. The fixture ledgers (`lib/fixtures/`) hold one season's
    games and are checked against the window as they load, so empty them with the window.
-7. **Last season's results**, `data/<sport>/prior-season.json`: the ratings' starting point. `pnpm
+8. **Last season's results**, `data/<sport>/prior-season.json`: the ratings' starting point. `pnpm
    fetch-prior-season` reads it from MaxPreps for the four builds MaxPreps carries; the VAL's file is an empty
    placeholder, and the script writes nothing in that build.
-8. **The snapshot** needs no step. `data/<sport>/snapshot.json` holds one season. The first refresh after step 1
+9. **The snapshot** needs no step. `data/<sport>/snapshot.json` holds one season. The first refresh after step 1
    finds the finished season's file there, sees that its `season.year` is another season's, and starts from
    nothing (`lib/pipeline/run.ts` `readPrevious`); the bootstrap step still aborts rather than write a season
    whose ids are not the constants'. The finished season's file is then left only in git history: copy it aside
    first if a later page is to read it.
 
-What the test in step 2 does not find, because it is a season's own research and not a name: the JV season id and
+What the test in step 3 does not find, because it is a season's own research and not a name: the JV season id and
 the tournament page's path in the season object, the CCS bracket ids in `lib/league-config/sections.ts`, the
-festival and upcoming-event configs (`lib/festival/`), and the club-roster scripts' season constants.
+festival and upcoming-event configs (`lib/festival/`), the club-roster scripts' season constants, and volleyball's
+home page switch and the sitemap fixture of step 2.
 
 ### BVAL in the winter builds
 

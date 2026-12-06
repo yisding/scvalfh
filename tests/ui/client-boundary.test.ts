@@ -13,7 +13,8 @@
  * Client-safe: lib/types (types), lib/season (a constants leaf), lib/sports/* (the sport definition it
  * derives from), lib/format, lib/game-id,
  * lib/search, lib/schools/mascots (the mascot tile sizes, a constants leaf); every other lib/ module
- * is banned (CLIENT_SAFE_LIB below).
+ * is banned (CLIENT_SAFE_LIB below). A client module gets a per-build fact as a prop (NavLink's and MoreMenu's
+ * `exact` from lib/home.ts, 2026-12-06).
  */
 import { readFileSync } from 'node:fs';
 import { builtinModules } from 'node:module';

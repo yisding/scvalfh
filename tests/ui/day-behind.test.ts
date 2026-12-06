@@ -1,7 +1,8 @@
 /**
  * The day-ahead head script (components/layout/day-behind.ts): once the reader's Pacific date is past the snapshot's,
  * `<html data-day-behind data-day-ahead="k">`, `/` and `/schedule` open on the latest game day up to the reader's,
- * and a click on a link to either goes there too.
+ * and a click on a link to either goes there too. While `/` is the club season's home (lib/home.ts HOME_IS_SCORES
+ * false, volleyball's build; DESIGN §40) only `/schedule` does.
  */
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
@@ -268,6 +269,48 @@ describe('the head script', () => {
     expect(() => dayAheadScript([1], ["2026-12-02');alert(1)//"])).toThrow();
     expect(SCRIPT).not.toContain('<');
     expect(SCRIPT.length).toBeLessThan(1400);
+  });
+});
+
+describe('the head script while `/` is the club season’s home (homeIsScores false)', () => {
+  const CLUB = dayAheadScript(M, aheadTargets(S, DATES), false);
+
+  it('is the script of a build whose home is Scores, byte for byte, when homeIsScores is true or left out', () => {
+    expect(dayAheadScript(M, aheadTargets(S, DATES), true)).toBe(SCRIPT);
+  });
+
+  it('is that script with its two `/` terms dropped, and nothing else changed', () => {
+    expect(SCRIPT).toContain("p=='/'||p=='/schedule'");
+    expect(SCRIPT).toContain("r=='/'||r=='/schedule'");
+    expect(CLUB).toBe(SCRIPT.replace("p=='/'||", '').replace("r=='/'||", ''));
+    expect(CLUB).not.toContain('<');
+    expect(CLUB.length).toBeLessThan(SCRIPT.length);
+  });
+
+  it('leaves `/` where it is, and still opens /schedule on the reader’s day', () => {
+    const home = load(noonAfter(1), '/', CLUB);
+    expect(Object.fromEntries(home.attrs)).toEqual({ 'data-day-behind': '', 'data-day-ahead': '1' });
+    expect(home.replaced).toEqual([]);
+    expect(load(noonAfter(1), '/schedule', CLUB).replaced).toEqual(['/scores/2026-12-02']);
+    expect(load(noonAfter(1), '/schedule/', CLUB).replaced).toEqual(['/scores/2026-12-02']);
+  });
+
+  it('lets a click on a link to `/` through, and still sends one to /schedule to the same day', () => {
+    const page = load(noonAfter(1), '/scores/2026-12-02', CLUB);
+    expect(page.click({ href: '/' })).toEqual({ prevented: false, stopped: false });
+    expect(page.click({ href: '/schedule' })).toEqual({ prevented: true, stopped: true });
+    expect(page.click({ href: '/schedule#2026-12-01' })).toEqual({ prevented: true, stopped: true });
+    expect(page.click({ href: '/schedule/' })).toEqual({ prevented: true, stopped: true });
+    expect(page.assigned).toEqual(Array(3).fill('/scores/2026-12-02'));
+  });
+
+  // The layout is the one place the build's home reaches the script, and the parameter defaults to true, so a dropped
+  // or hard-coded argument type-checks. Read from its source, as tests/ui/festival-follow.test.ts reads the festival's
+  // head script; tests/home-switch.test.ts holds HOME_IS_SCORES to SPORT_HOME in every build.
+  it('is given the build’s home by app/layout.tsx', () => {
+    const layout = readFileSync(path.join(REPO, 'app', 'layout.tsx'), 'utf8');
+    expect(layout).toContain("import { HOME_IS_SCORES } from '../lib/home';");
+    expect(layout).toContain('dayAheadScript(aheadMidnights(getToday()), aheadTargets(getToday(), getGameDates()), HOME_IS_SCORES)');
   });
 });
 

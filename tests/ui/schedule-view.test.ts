@@ -24,7 +24,7 @@ let data: Data;
 let server: Server;
 let Filters: typeof import('../../components/schedule/ScheduleFilters').ScheduleFilters;
 let renderLeague: (league: string) => Promise<string>;
-let renderIndex: () => string;
+let renderIndex: () => Promise<string>;
 
 beforeAll(async () => {
   process.env.SCVAL_SNAPSHOT = corpusSnapshotPath('all-2026-10-02');
@@ -36,7 +36,7 @@ beforeAll(async () => {
   const indexPage = (await import('../../app/schedule/page')).default;
   renderLeague = async (league) =>
     renderToStaticMarkup((await leaguePage({ params: Promise.resolve({ league }) } as never)) as ReactElement);
-  renderIndex = () => renderToStaticMarkup(createElement(indexPage));
+  renderIndex = async () => renderToStaticMarkup((await indexPage()) as ReactElement);
 }, 600_000);
 
 afterAll(() => {
@@ -150,8 +150,8 @@ describe('ScheduleFilters props', () => {
 });
 
 describe('/schedule: the Scores page for today (components/schedule/ScoreDay.tsx)', () => {
-  it('carries id=YYYY-MM-DD for every game day, each linking its day page, in the calendar', () => {
-    const html = renderIndex();
+  it('carries id=YYYY-MM-DD for every game day, each linking its day page, in the calendar', async () => {
+    const html = await renderIndex();
     for (const date of data.getGameDates()) {
       // The anchor IS the link to that day: an old /schedule#<date> link lands on it.
       const anchor = html.match(new RegExp(`<a\\b[^>]*\\sid="${date}"[^>]*>`))?.[0];
@@ -162,8 +162,8 @@ describe('/schedule: the Scores page for today (components/schedule/ScoreDay.tsx
     expect(ids.filter((id, i) => ids.indexOf(id) !== i), 'app/schedule/page.tsx duplicate ids').toEqual([]);
   });
 
-  it('is the day view for the snapshot’s own day: a hidden h1, the date bar with today selected, no date headline', () => {
-    const html = renderIndex();
+  it('is the day view for the snapshot’s own day: a hidden h1, the date bar with today selected, no date headline', async () => {
+    const html = await renderIndex();
     const today = data.getToday();
     expect(html.split('<h1').length - 1, 'one h1').toBe(1);
     expect(textOf(html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)![0]).trim()).toMatch(/^Scores, \w+day, \w+ \d+$/);
@@ -188,8 +188,8 @@ describe('/schedule: the Scores page for today (components/schedule/ScoreDay.tsx
     expect(listed).toEqual(new Set(data.getGames({ date: today }).map((g) => g.contestId)));
   });
 
-  it('keeps each region’s block apart and named, so the two copies never read the same with JS off', () => {
-    const html = renderIndex();
+  it('keeps each region’s block apart and named, so the two copies never read the same with JS off', async () => {
+    const html = await renderIndex();
     expect(html).toMatch(/<section id="norcal" data-region-scope="norcal" aria-labelledby="norcal-heading"/);
     expect(html).toMatch(/<section id="socal" data-region-scope="socal" aria-labelledby="socal-heading"/);
     expect(html).toMatch(/<h2 id="norcal-heading"[^>]*>Northern California<\/h2>/);
@@ -206,8 +206,8 @@ describe('/schedule: the Scores page for today (components/schedule/ScoreDay.tsx
     }
   });
 
-  it('renders the league row and the region control, and one scope per league in the list and the rail', () => {
-    const html = renderIndex();
+  it('renders the league row and the region control, and one scope per league in the list and the rail', async () => {
+    const html = await renderIndex();
     expect(html, 'app/schedule/page.tsx region control').toContain('data-region-option="socal"');
     expect(html).toContain('data-league-option="all"');
     // A flex or grid container is never itself region-scoped by a block that holds a jump target

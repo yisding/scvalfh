@@ -1,0 +1,333 @@
+/**
+ * The club season in the volleyball build (docs/MULTI-SPORT.md, "Club volleyball on the volleyball build", owner,
+ * 2026-12-06; DESIGN §34, §40): the club season's hub, /club-season, rendered at `/` while the build's home is the
+ * club season, and /club-calendar.
+ *
+ * The hub: one hidden h1 that starts with the site name, the "High school season" block first (its four links),
+ * then the season's calendar and the local clubs, nothing of a client component. `/` and /club-season print one
+ * title and description and are both canonically `/` while the hub is home; with the switch forced back to the
+ * scores, `/` is the score view again and /club-season is still the hub at its own canonical address, linked from
+ * /club-calendar. Another build renders it as a 404.
+ *
+ * /club-calendar is on there since 2026-12-06, from data/volleyball/club-events.json
+ * (the NCVA's girls' events, DATA-SOURCES §1.18): it renders, names its own sport and sources, and passes
+ * volleyball's copy rule (scripts/copy-rules.ts NO_TIES_SPORT_CLAIMS) in the unit run. Field hockey's page reads as it
+ * did: the two sentences whose sport words now come from components/club-calendar/calendar-words.ts are held to their
+ * old words here, and tests/ui/club-calendar-view.test.ts holds the rest of it, untouched.
+ *
+ * The volleyball build is loaded with the home page's switch forced each way (tests/home-build.ts): the calendar does
+ * not read it, so it reads the same whichever way the switch stands. Structural only: no event, date or count of the
+ * file is pinned here; tests/club-events-file.test.ts holds the file.
+ */
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+
+import ClubCalendarPage, { generateMetadata as fieldHockeyCalendarMetadata } from '../../app/club-calendar/page';
+import { restoreBuild, stubBuild } from '../home-build';
+import { textOf } from './html-text';
+
+describe.each(['club-season', 'scores'] as const)('/club-calendar in the volleyball build, home forced to %s', (home) => {
+  let html: string;
+  let meta: ReturnType<typeof import('../../app/club-calendar/page').generateMetadata>;
+  let file: ReturnType<typeof import('../../lib/players/club-events').getClubEventsFile>;
+  let rules: typeof import('../../scripts/copy-rules');
+  let checkedOn: string;
+
+  beforeAll(async () => {
+    stubBuild('volleyball', home);
+    const page = await import('../../app/club-calendar/page');
+    const events = await import('../../lib/players/club-events');
+    const view = await import('../../components/club-calendar/calendar-view');
+    rules = await import('../../scripts/copy-rules');
+    html = renderToStaticMarkup(createElement(page.default));
+    meta = page.generateMetadata();
+    file = events.getClubEventsFile();
+    checkedOn = view.buildClubCalendarView().checkedOn;
+  });
+
+  afterAll(restoreBuild);
+
+  it('describes itself as the volleyball club calendar, unofficial and incomplete', () => {
+    expect(meta.title).toBe('Club calendar');
+    expect(String(meta.description)).toContain('volleyball');
+    expect(String(meta.description)).toMatch(/ Unofficial and incomplete\.$/);
+    expect(meta.alternates?.canonical).toBe('/club-calendar');
+  });
+
+  it('renders every event as an anchor and every resource, and prints the day the list was read', () => {
+    expect(file.events.length).toBeGreaterThan(0);
+    expect(html).toContain(`As listed ${checkedOn}`);
+    for (const e of file.events) expect(html, e.id).toContain(`id="${e.id}"`);
+    for (const r of file.resources) expect(html, r.id).toContain(`href="${r.url.replace(/&/g, '&amp;')}"`);
+  });
+
+  it('says where its events were read from, and what changes, in its own words', () => {
+    const text = textOf(html);
+    expect(text).toContain('because dates and sites change.');
+    expect(text).toContain('was read from the NCVA’s own pages and its public list of events on TM2Sign, on ');
+    expect(text).not.toMatch(/field hockey/i);
+  });
+
+  it('passes the volleyball copy rule: no other build’s program, no tied game, no goal words', () => {
+    // The rule as the volleyball build reads it (OTHER_PROGRAMS: "boys", not "girls").
+    expect(rules.noTiesSportClaims('the boys’ season', [])).toHaveLength(1);
+    expect(rules.noTiesSportClaims('the girls’ season', [])).toEqual([]);
+    const shown = `${rules.visibleText(html)}\n${rules.attributeText(html)}`;
+    expect(rules.noTiesSportClaims(shown, [])).toEqual([]);
+    expect(rules.noTiesSportClaims(`${String(meta.title)}\n${String(meta.description)}`, [])).toEqual([]);
+  });
+
+  it('links the club season’s hub, whichever way the home switch stands', () => {
+    expect(html).toMatch(/<a[^>]*href="\/club-season"[^>]*>Club season<\/a>/);
+  });
+
+  it('shows no maintainer quote', () => {
+    for (const e of file.events) {
+      for (const s of e.sources) {
+        if (s.quote.length >= 40) expect(html, e.id).not.toContain(s.quote.replace(/&/g, '&amp;'));
+      }
+    }
+  });
+});
+
+describe('/club-calendar in the field hockey build', () => {
+  const text = textOf(renderToStaticMarkup(createElement(ClubCalendarPage)));
+
+  it('reads as it did where its words now come from calendar-words.ts', () => {
+    expect(text).toContain('because dates and fields change.');
+    expect(text).toContain('was read from its organizer’s own page, or from a club’s or a field hockey association’s page, on ');
+    expect(String(fieldHockeyCalendarMetadata().description)).toMatch(/^Northern California club field hockey tournaments, /);
+  });
+
+  it('has no link to a club season’s hub: field hockey has none', () => {
+    expect(renderToStaticMarkup(createElement(ClubCalendarPage))).not.toContain('href="/club-season"');
+  });
+});
+
+/** The text of every `<tag …>…</tag>` in `html`, in order (the hub's headings have no nested tag of their own kind). */
+function texts(html: string, tag: string): string[] {
+  return [...html.matchAll(new RegExp(`<${tag}[ >][\\s\\S]*?</${tag}>`, 'g'))].map((m) => textOf(m[0]).trim());
+}
+
+/** The hrefs of the links inside the first `<section …>` whose attributes contain `marker`. */
+function sectionHrefs(html: string, marker: string): string[] {
+  const start = html.indexOf(marker);
+  const section = html.slice(start, html.indexOf('</section>', start));
+  return [...section.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
+}
+
+describe.each(['club-season', 'scores'] as const)('the club season’s hub in the volleyball build, home forced to %s', (home) => {
+  let hub: string;
+  let routed: string;
+  let view: ReturnType<typeof import('../../components/club-season/club-season-view').buildClubSeasonView>;
+  let file: ReturnType<typeof import('../../lib/players/club-events').getClubEventsFile>;
+  let clubs: typeof import('../../lib/players/clubs');
+  let siteName: string;
+  let rules: typeof import('../../scripts/copy-rules');
+  let meta: import('next').Metadata;
+
+  beforeAll(async () => {
+    stubBuild('volleyball', home);
+    const pageModule = await import('../../components/club-season/pages/ClubSeasonPage');
+    const route = await import('../../app/club-season/page');
+    const viewModule = await import('../../components/club-season/club-season-view');
+    file = (await import('../../lib/players/club-events')).getClubEventsFile();
+    clubs = await import('../../lib/players/clubs');
+    siteName = (await import('../../components/layout/site')).SITE_NAME;
+    rules = await import('../../scripts/copy-rules');
+    hub = renderToStaticMarkup(createElement(pageModule.ClubSeasonPage));
+    routed = renderToStaticMarkup(createElement(route.default));
+    view = viewModule.buildClubSeasonView();
+    meta = route.generateMetadata();
+  });
+
+  afterAll(restoreBuild);
+
+  it('is the same page at /club-season', () => {
+    expect(routed).toBe(hub);
+  });
+
+  it('has one visually hidden h1, which starts with the site name', () => {
+    const h1s = [...hub.matchAll(/<h1[ >]/g)];
+    expect(h1s).toHaveLength(1);
+    expect(hub).toMatch(/<h1 class="sr-only">/);
+    expect(texts(hub, 'h1')[0].startsWith(siteName)).toBe(true);
+  });
+
+  it('opens on the way to the high school season: its first section, with the scores, standings, playoffs and teams', () => {
+    const first = /<section[^>]*>/.exec(hub)![0];
+    expect(first).toContain('aria-labelledby="high-school"');
+    expect(first).toContain('data-first=""');
+    expect(sectionHrefs(hub, 'aria-labelledby="high-school"')).toEqual(['/schedule', '/standings', '/playoffs', '/teams']);
+    expect(texts(hub, 'h2')[0]).toBe('High school season');
+  });
+
+  it('has three sections: the high school season, the season calendar and the local clubs', () => {
+    expect(texts(hub, 'h2')).toEqual(['High school season', 'Season calendar', 'Local clubs']);
+  });
+
+  it('prints every event not over on the day the list was read, each with its anchor, and links the calendar', () => {
+    const coming = file.events.filter((e) => {
+      const last = e.sessions.at(-1) ?? e.end ?? e.start;
+      return last === null || last >= file.capturedAt;
+    });
+    expect(coming.length).toBe(view.eventCount);
+    for (const e of coming) expect(hub, e.id).toContain(`id="${e.id}"`);
+    expect(hub).toContain('href="/club-calendar"');
+  });
+
+  it('links every local club once, and no club based elsewhere', () => {
+    const links = [...hub.matchAll(/href="\/clubs\/([^"]+)"/g)].map((m) => m[1]);
+    expect(links).toHaveLength(view.clubCount);
+    expect(new Set(links).size).toBe(links.length);
+    for (const slug of links) {
+      const club = clubs.getClub(slug)!;
+      expect(club, slug).toBeDefined();
+      expect(['san-francisco', 'peninsula', 'south-bay', 'central-coast', 'east-bay', 'marin'], slug).toContain(club.region);
+    }
+    for (const c of clubs.getClubs().filter((c) => c.region === 'elsewhere')) expect(links).not.toContain(c.slug);
+  });
+
+  it('has no id twice', () => {
+    const ids = [...hub.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
+
+  it('passes the volleyball copy rule, its title and description too', () => {
+    const shown = `${rules.visibleText(hub)}\n${rules.attributeText(hub)}`;
+    expect(rules.noTiesSportClaims(shown, [])).toEqual([]);
+    const title = (meta.title as { absolute: string }).absolute;
+    expect(rules.noTiesSportClaims(`${title}\n${String(meta.description)}`, [])).toEqual([]);
+  });
+
+  it('takes the root OG card at /club-season, canonically / while it is home and its own address after', () => {
+    const url = home === 'club-season' ? '/' : '/club-season';
+    expect(meta.alternates?.canonical).toBe(url);
+    expect(meta.openGraph?.url).toBe(url);
+    expect(meta.openGraph?.images).toBeDefined();
+    expect((meta.title as { absolute: string }).absolute).toContain('Club season');
+  });
+});
+
+describe('/ in the volleyball build with the club season home', () => {
+  let page: typeof import('../../app/page');
+  let hub: typeof import('../../components/club-season/pages/ClubSeasonPage');
+  let site: typeof import('../../components/layout/site');
+  let manifest: typeof import('../../app/manifest');
+  let current: typeof import('../../lib/sports/current');
+
+  beforeAll(async () => {
+    stubBuild('volleyball', 'club-season');
+    page = await import('../../app/page');
+    hub = await import('../../components/club-season/pages/ClubSeasonPage');
+    site = await import('../../components/layout/site');
+    manifest = await import('../../app/manifest');
+    current = await import('../../lib/sports/current');
+  });
+
+  afterAll(restoreBuild);
+
+  it('renders the hub, after the site’s WebSite JSON-LD', async () => {
+    const html = renderToStaticMarkup(await page.default());
+    const body = renderToStaticMarkup(createElement(hub.ClubSeasonPage));
+    expect(html.endsWith(body)).toBe(true);
+    expect(html.slice(0, html.length - body.length)).toMatch(/^<script type="application\/ld\+json">[\s\S]*"WebSite"/);
+  });
+
+  it('names the club season in its title and description, canonically /, with the root card as its own file image', () => {
+    const meta = page.metadata;
+    expect(meta).toEqual(hub.clubSeasonMetadata('/'));
+    const title = (meta.title as { absolute: string }).absolute;
+    expect(title).toContain('Club season');
+    expect(title.split(site.SITE_WORDMARK)).toHaveLength(2);
+    expect(String(meta.description)).toContain('club');
+    expect(String(meta.description)).toContain(current.SPORT.noun);
+    expect(meta.alternates?.canonical).toBe('/');
+    expect(meta.openGraph?.url).toBe('/');
+    expect(typeof meta.openGraph?.title).toBe('string');
+    expect(String(meta.openGraph?.title)).not.toContain(site.SITE_NAME);
+    expect((meta.openGraph as { siteName?: string }).siteName).toBe(site.SITE_NAME);
+    expect(meta.openGraph).not.toHaveProperty('images');
+  });
+
+  it('gives /club-season the same title and description', () => {
+    const own = hub.clubSeasonMetadata('/club-season');
+    expect(own.title).toEqual(page.metadata.title);
+    expect(own.description).toBe(page.metadata.description);
+    expect(own.alternates?.canonical).toBe('/');
+  });
+
+  it('is where the installed app opens', () => {
+    expect(manifest.default().start_url).toBe('/');
+  });
+});
+
+describe('/ in the volleyball build with the home forced back to the scores', () => {
+  let page: typeof import('../../app/page');
+  let siteName: string;
+
+  beforeAll(async () => {
+    stubBuild('volleyball', 'scores');
+    page = await import('../../app/page');
+    siteName = (await import('../../components/layout/site')).SITE_NAME;
+  });
+
+  afterAll(restoreBuild);
+
+  it('is the score view again, canonically /', async () => {
+    expect((page.metadata.title as { absolute: string }).absolute).toBe(`${siteName} Scores & Standings`);
+    expect(page.metadata.alternates?.canonical).toBe('/');
+    const html = renderToStaticMarkup(await page.default());
+    expect(html).toMatch(/<a [^>]*data-today=""/);
+    expect(html).toContain('id="find-your-team"');
+    expect(html).not.toContain('id="high-school"');
+  });
+});
+
+describe('the club season’s hub in another build', () => {
+  let hub: typeof import('../../components/club-season/pages/ClubSeasonPage');
+  let route: typeof import('../../app/club-season/page');
+
+  beforeAll(async () => {
+    stubBuild('soccer');
+    hub = await import('../../components/club-season/pages/ClubSeasonPage');
+    route = await import('../../app/club-season/page');
+  });
+
+  afterAll(restoreBuild);
+
+  it('is a 404 in the soccer build', () => {
+    expect(hub.clubSeasonMetadata('/club-season')).toEqual({ title: 'Page not found' });
+    expect(route.generateMetadata()).toEqual({ title: 'Page not found' });
+    let thrown: unknown;
+    try {
+      renderToStaticMarkup(createElement(route.default));
+    } catch (e) {
+      thrown = e;
+    }
+    expect(String((thrown as { digest?: string } | undefined)?.digest)).toMatch(/^NEXT_HTTP_ERROR_FALLBACK;404/);
+  });
+});
+
+describe('/ in the field hockey build', () => {
+  it('is still the Scores page', async () => {
+    const page = await import('../../app/page');
+    const { SITE_NAME } = await import('../../components/layout/site');
+    expect((page.metadata.title as { absolute: string }).absolute).toBe(`${SITE_NAME} Scores & Standings`);
+    const html = renderToStaticMarkup(await page.default());
+    expect(html).toMatch(/<a [^>]*data-today=""/);
+    expect(html).toContain('id="find-your-team"');
+  });
+});
+
+describe('components/club-season', () => {
+  it('holds no client component', async () => {
+    const { readdirSync, readFileSync } = await import('node:fs');
+    const path = await import('node:path');
+    const root = path.join(import.meta.dirname, '../../components/club-season');
+    const files = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f));
+    expect(files.length).toBeGreaterThan(0);
+    for (const f of files) expect(readFileSync(path.join(root, f), 'utf8'), f).not.toMatch(/^['"]use client['"]/m);
+  });
+});

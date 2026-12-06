@@ -66,9 +66,10 @@ describe('choices among sports', () => {
     expect(last.endsWith(suffix('field-hockey')), `the default → ${last}`).toBe(true);
   });
 
-  // A file only field hockey has (the festival's, the club calendar's) has no chain to sit in, and a gate on an
-  // imported flag (IS_FIELD_HOCKEY) is not folded: the file then ships in every other sport's Worker. Its loader
-  // tests the literal as well, `(process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'`.
+  // A file only field hockey has (the festival's), or only field hockey and one other build (the club calendar's,
+  // field hockey's and volleyball's), has no chain to sit in, and a gate on an imported flag (IS_FIELD_HOCKEY) is not
+  // folded: the file then ships in every other sport's Worker. Its loader tests the literal as well,
+  // `(process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'`.
   it('every module that imports a field hockey data file chooses on the literal process.env.SCVAL_SPORT', () => {
     const ungated = SOURCES.filter(({ text }) => {
       const c = code(text);

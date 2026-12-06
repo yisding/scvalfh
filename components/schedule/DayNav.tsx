@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { getLeagueSummaries } from '../../lib/data';
+import { scoresDayHref } from '../../lib/home';
 import { monthDay, shortDate } from '../../lib/format';
 import { REGIONS } from '../../lib/league-config/sections';
 import type { Game, LeagueId, RegionId } from '../../lib/types';
@@ -19,7 +20,8 @@ import { dateBarView, dayCountWords } from './scores-page-view';
  * A cell is three lines: the weekday ("Today" on the snapshot's own day; once the reader's Pacific date is past it,
  * that cell reads its weekday and the reader's day, when it is a cell, reads "Today": components/layout/day-behind.ts),
  * the date, and the number
- * of games that day in the reader's region. Today's cell links to `/`.
+ * of games that day in the reader's region. Today's cell links to today's score view (lib/home.ts TODAY_SCORES_PATH:
+ * `/`, or `/schedule` while `/` is the club season's home).
  *
  * The count follows the league tab, as the day's groups below do: one count line for the All tab
  * (`data-scope="none"`, the region's games) and one per league of the region (`data-scope="<league>"`,
@@ -48,10 +50,6 @@ export interface DateBarProps {
   gamesOn: (date: string) => readonly Game[];
 }
 
-function hrefOf(date: string, today: string): string {
-  return date === today ? '/' : `/scores/${date}`;
-}
-
 function Step({ to, today, next, region }: { to: string | null; today: string; next?: boolean; region?: RegionId }) {
   const words = next ? 'Next game day' : 'Previous game day';
   const glyph = next ? <ChevronRight /> : <ChevronLeft />;
@@ -72,7 +70,7 @@ function Step({ to, today, next, region }: { to: string | null; today: string; n
   return (
     <Link
       className="sx-iconbtn"
-      href={hrefOf(to, today)}
+      href={scoresDayHref(to, today)}
       prefetch={false}
       aria-label={`${words}, ${shortDate(to)}`}
       data-next={next ? '' : undefined}
@@ -101,7 +99,8 @@ export function DateBar({ date, dates, today, gamesOn }: DateBarProps) {
     ),
   }));
   return (
-    // data-keep-day: the cells and arrows that link `/` mean the snapshot's own day, never the reader's (day-behind.ts).
+    // data-keep-day: the cells and arrows that link today's score view mean the snapshot's own day, never the reader's
+    // (day-behind.ts).
     <nav className="sx-datebar sx-print-hide" data-sticky aria-label="Game days" data-keep-day="">
       {bars.map((bar) => (
         <Step key={bar.id} to={bar.view.previous} today={today} region={bar.region} />
@@ -120,7 +119,7 @@ export function DateBar({ date, dates, today, gamesOn }: DateBarProps) {
               <li key={`${bar.id}:${cell.date}`} data-far={cell.far ?? undefined} data-region-scope={bar.region}>
                 <Link
                   className="sx-day"
-                  href={hrefOf(cell.date, today)}
+                  href={scoresDayHref(cell.date, today)}
                   prefetch={false}
                   aria-current={cell.current ? 'date' : undefined}
                   data-today={cell.today ? '' : undefined}

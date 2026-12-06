@@ -6,6 +6,10 @@
  * page. One page per route family, its metadata read the way Next reads it (`metadata` or
  * `generateMetadata` with a real param), on the corpus snapshot. Then the league list the site's
  * descriptions build from config (leaguesBySectionWords): every league, in config order, whatever the config holds.
+ *
+ * Then "Home is Scores" in this, field hockey's, build: `/schedule` is canonically `/` (lib/home.ts). The volleyball
+ * build, where `/` is the club season's home, is tests/home-switch.test.ts's (and tests/ui/club-season.test.ts's):
+ * this file's corpus stub is field hockey's, so a volleyball block cannot live here.
  */
 
 import type { Metadata } from 'next';
@@ -96,6 +100,15 @@ describe('<title> (search results show about 60 characters of it)', () => {
       const text = typeof title === 'string' ? title : title && 'absolute' in title ? title.absolute : '';
       expect(text, `${path}: title`).toMatch(/field hockey/i);
     }
+  });
+});
+
+describe('Home is Scores (lib/home.ts; DESIGN §33)', () => {
+  it('/schedule, the page `/` renders, has `/` as its canonical and Open Graph address', async () => {
+    const meta = await read(await import('../../app/schedule/page'));
+    expect(meta.alternates?.canonical, 'app/schedule/page.tsx canonical').toBe('/');
+    expect(meta.openGraph?.url, 'app/schedule/page.tsx og:url').toBe('/');
+    expect((await import('../../app/page')).metadata.alternates?.canonical, 'app/page.tsx canonical').toBe('/');
   });
 });
 

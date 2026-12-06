@@ -12,8 +12,8 @@ import { PINNED_TEAM_KEY } from '../prefs/pinned-team-script';
 /**
  * The phone bar's fifth cell (DESIGN §33): a native `<details>` whose summary is the "More" tab and
  * whose panel is a sheet above the bar, over a scrim that covers the page and the header. The sheet
- * is ONE list: the reader's team (when one is pinned), the sections the four tabs do not hold, the
- * corrections thread, then the two preferences as rows ("Dark mode", "Switch to SoCal"). Under it,
+ * is ONE list: the club season's row (in the build whose home it is, DESIGN §40), the reader's team (when one is
+ * pinned), the sections the four tabs do not hold, the corrections thread, then the two preferences as rows ("Dark mode", "Switch to SoCal"). Under it,
  * the long Updated text.
  *
  * With no JavaScript it is a plain disclosure. With it, the sheet closes when the route changes, on
@@ -27,9 +27,13 @@ export interface MoreMenuLink {
   label: string;
   /** Opens in a new tab (the corrections thread). */
   external?: boolean;
+  /** Other paths that are the row's own page: `['/']` on the club season's row while it is home (lib/home.ts homeExact). */
+  exact?: readonly string[];
 }
 
 export interface MoreMenuProps {
+  /** A row above the reader's team: the club season's, in the build whose home it is (BottomTabBar MORE_LEAD). */
+  lead?: MoreMenuLink;
   links: readonly MoreMenuLink[];
   /** 'Updated Wed Nov 11, 1:03 PM PT' — formatted on the server. */
   stamp?: string;
@@ -45,16 +49,27 @@ export interface MoreMenuProps {
  * Routes the sheet's links lead to: on any of them the More tab is the lit one. /festival is listed in every build;
  * only field hockey's has the page (and the sheet's link to it), elsewhere it is a 404.
  */
-const MORE_ROUTES = ['/leaders', '/jv', '/history', '/about', '/clubs', '/club-calendar', '/commits', '/recruiting', '/festival', '/shootingstar', '/winterescape', '/sunshine'];
+const MORE_ROUTES = ['/club-season', '/leaders', '/jv', '/history', '/about', '/clubs', '/club-calendar', '/commits', '/recruiting', '/festival', '/shootingstar', '/winterescape', '/sunshine'];
 
 const under = (pathname: string, root: string) => pathname === root || pathname.startsWith(`${root}/`);
 
 const hasOwn = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
 
-export function MoreMenu({ links, stamp, teamNames, mascotBase = '/mascots/' }: MoreMenuProps) {
+/** Whether the More cell is the lit one: a route the sheet leads to, or the lead row's other own page (`/` for the club season's). */
+export function moreIsCurrent(pathname: string, lead?: MoreMenuLink): boolean {
+  return MORE_ROUTES.some((root) => under(pathname, root)) || (lead?.exact?.includes(pathname) ?? false);
+}
+
+/** A sheet row's aria-current: 'page' on its href or one of its `exact` paths, 'true' under its href. */
+export function moreRowCurrent(pathname: string, link: MoreMenuLink): 'page' | 'true' | undefined {
+  if (pathname === link.href || link.exact?.includes(pathname)) return 'page';
+  return under(pathname, link.href) ? 'true' : undefined;
+}
+
+export function MoreMenu({ lead, links, stamp, teamNames, mascotBase = '/mascots/' }: MoreMenuProps) {
   const pathname = usePathname() ?? '/';
   const details = useRef<HTMLDetailsElement>(null);
-  const onMoreRoute = MORE_ROUTES.some((root) => under(pathname, root));
+  const onMoreRoute = moreIsCurrent(pathname, lead);
   const hydrated = useIsHydrated();
   const stored = useStoredValue(PINNED_TEAM_KEY);
   // Only a slug the build knows: a stale pin names no team.
@@ -106,6 +121,15 @@ export function MoreMenu({ links, stamp, teamNames, mascotBase = '/mascots/' }: 
           </button>
         </div>
         <ul>
+          {/* The club season's row, above the reader's team, while it is the build's home (DESIGN §40). The sheet's
+              CSS keeps its rule under this row when the pinned row after it is hidden (globals.css, `li[hidden]:first-child`). */}
+          {lead ? (
+            <li>
+              <Link href={lead.href} prefetch={false} aria-current={moreRowCurrent(pathname, lead)}>
+                {lead.label}
+              </Link>
+            </li>
+          ) : null}
           {/* The reader's team. Ships hidden; shown once the pin has been read from storage. */}
           <li hidden={!pinned}>
             {pinned ? (
@@ -149,7 +173,7 @@ export function MoreMenu({ links, stamp, teamNames, mascotBase = '/mascots/' }: 
                 <Link
                   href={link.href}
                   prefetch={false}
-                  aria-current={pathname === link.href ? 'page' : under(pathname, link.href) ? 'true' : undefined}
+                  aria-current={moreRowCurrent(pathname, link)}
                 >
                   {link.label}
                 </Link>

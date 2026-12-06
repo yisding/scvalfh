@@ -69,6 +69,18 @@ export const CLUB_REGIONS = [
 export type ClubRegion = (typeof CLUB_REGIONS)[number];
 
 /**
+ * Where a club must be based for a league roster's class year to link (lib/players/club-rosters.ts rule 5), in soccer,
+ * basketball and volleyball: deliberately wide (owner decision, 2026-11-27). Club players travel: the East Bay's clubs (City Beach and Union
+ * Volleyball Academy in Fremont, Mustang, Lakeshow, Team Lillard) draw South Bay, Peninsula and San Francisco players,
+ * and Marin's (Absolute, Marin FC) San Francisco's and the Peninsula's. Until 2026-11-27 the list was San Francisco,
+ * the Peninsula, the South Bay and the Central Coast, the soccer schools' own areas, which left those clubs' matches
+ * unlinked. Sacramento, the North State and Southern California stay out. Field hockey has its own, wider still: a
+ * club in the school's half of the state (scripts/compare-club-rosters.ts). The club season's hub (/club-season,
+ * components/club-season/club-season-view.ts) lists the clubs based in these areas as the local clubs.
+ */
+export const LOCAL_REGIONS: readonly ClubRegion[] = ['san-francisco', 'peninsula', 'south-bay', 'central-coast', 'east-bay', 'marin'];
+
+/**
  * The half of the site (the NorCal/SoCal toggle, lib/league-config/sections.ts REGIONS) a club region sits in, which
  * /clubs scopes its region sections by. `elsewhere` is in neither, so it shows under both.
  */

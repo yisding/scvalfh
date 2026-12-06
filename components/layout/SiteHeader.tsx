@@ -13,7 +13,7 @@ import TopNav from './TopNav';
  * three things: the wordmark (the home link), the nav and the team search. The wordmark and the
  * search never shrink and the nav scrolls inside its own box if it must, so nothing in the row can
  * truncate or wrap at any width or text scale. tests/ui/header-fit.test.ts holds the measured widths
- * for all three sports. Every colour in it is a `--sx-band-*` token (app/globals.css `.sx-mast`).
+ * for every build, and for volleyball's seven links. Every colour in it is a `--sx-band-*` token (app/globals.css `.sx-mast`).
  *
  * The team search is a plain GET form to /teams (`?q=`), so it works with no script: the finder on
  * /teams reads `q` and filters. From 1024 it is a field; below that a 44px magnifier link to /teams,

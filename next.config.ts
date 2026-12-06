@@ -2,6 +2,7 @@ import type { NextConfig } from 'next';
 
 import { getGames } from './lib/data';
 import { renamedGameRedirects } from './lib/game-aliases';
+import { SPORT_HOME } from './lib/sports/current';
 
 /**
  * The site is static route families built from one JSON snapshot — pages `/`, `/standings`,
@@ -37,8 +38,10 @@ const nextConfig: NextConfig = {
    * The sport this build covers (lib/sports/current.ts; docs/MULTI-SPORT.md): `SCVAL_SPORT=soccer pnpm build`
    * builds the soccer site, anything unset builds field hockey. `env` inlines it into the browser bundles as
    * well as the server's, so a client component never reads a different sport from the page it hydrates.
+   * SCVAL_HOME is the build's SPORT_HOME, inlined so app/page.tsx's branch on it folds: the score view's script stays
+   * out of `/` where `/` is the club season's hub (DESIGN §40.3).
    */
-  env: { SCVAL_SPORT: process.env.SCVAL_SPORT || 'field-hockey' },
+  env: { SCVAL_SPORT: process.env.SCVAL_SPORT || 'field-hockey', SCVAL_HOME: SPORT_HOME },
   // Nothing about this site benefits from advertising the framework.
   poweredByHeader: false,
 

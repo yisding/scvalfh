@@ -22,7 +22,7 @@ import { gameAliasTable } from '../../lib/game-urls';
 import { getJvGameSlugs } from '../../lib/jv/jv';
 import { getFreshmanGameSlugs, hasFreshmanLevel } from '../../lib/freshman/freshman';
 import { LEAGUE_IDS, TOURNAMENT_LEAGUE_IDS } from '../../lib/leagues';
-import { HAS_CLUB_CALENDAR, HAS_FESTIVAL, HAS_RECRUITING, IS_FIELD_HOCKEY } from '../../lib/sports/current';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_FESTIVAL, HAS_RECRUITING, IS_FIELD_HOCKEY } from '../../lib/sports/current';
 import { TEAMS } from '../../lib/teams';
 import type { Snapshot } from '../../lib/types';
 import { ARCHIVE_SEASON } from '../../lib/season';
@@ -39,6 +39,7 @@ const ALL_FIXED_PAGES = [
   `history/${ARCHIVE_SEASON}`,
   'clubs',
   'club-calendar',
+  'club-season',
   'commits',
   'recruiting',
   'jv',
@@ -72,13 +73,15 @@ const FESTIVAL_PAGES: readonly string[] = [
 
 /**
  * The fixed pages this build prerenders: a route this sport's build does not have (lib/sports/current.ts
- * HAS_RECRUITING: every high school build, not the VAL's; HAS_CLUB_CALENDAR, HAS_FESTIVAL: field hockey; app/draft/awards: field hockey) is
+ * HAS_RECRUITING: every high school build, not the VAL's; HAS_CLUB_CALENDAR: field hockey and volleyball;
+ * HAS_CLUB_HUB: volleyball; HAS_FESTIVAL: field hockey; app/draft/awards: field hockey) is
  * a 404 there, which `next build` writes as a not-found page and vinext skips, so it is not expected.
  */
 export const FIXED_PAGES = ALL_FIXED_PAGES.filter(
   (p) =>
     (HAS_RECRUITING || !['clubs', 'commits', 'recruiting'].includes(p)) &&
     (HAS_CLUB_CALENDAR || p !== 'club-calendar') &&
+    (HAS_CLUB_HUB || p !== 'club-season') &&
     (HAS_FESTIVAL || !FESTIVAL_PAGES.includes(p)) &&
     (IS_FIELD_HOCKEY || p !== 'draft/awards') &&
     (hasFreshmanLevel() || p !== 'freshman'),
@@ -94,6 +97,8 @@ export const UNLISTED_PAGES: readonly string[] = ['draft/awards'];
 export const SKIPPED_ROUTES: readonly string[] = [
   ...(HAS_RECRUITING ? [] : ['/clubs', '/clubs/:slug', '/commits', '/recruiting']),
   ...(HAS_CLUB_CALENDAR ? [] : ['/club-calendar']),
+  // The club season's hub (DESIGN §40): volleyball's; any other build renders it as a 404.
+  ...(HAS_CLUB_HUB ? [] : ['/club-season']),
   ...(IS_FIELD_HOCKEY ? [] : ['/draft/awards']),
   // The National Hockey Festival (DESIGN §35): any other build renders the fixed pages as a 404 and has no params.
   ...(HAS_FESTIVAL
