@@ -84,7 +84,7 @@ export function buildSeason(games: readonly Game[]): Season {
       id: s.id,
       name: s.name,
       maxprepsSectionId: s.maxprepsSectionId,
-      holdsFieldHockeyChampionship: s.holdsFieldHockeyChampionship,
+      holdsChampionship: s.holdsChampionship,
     })),
     leagues,
     window: seasonWindowOf(games),

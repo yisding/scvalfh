@@ -118,7 +118,7 @@ byte-identical to the build before the seam.
   - Official documents, tiebreak chains and citations, ladders, berths and pairings.
   - The CCS block (16 teams, D1/D2, key dates), the Tournament of Champions, the San Diego Open/D1/D2
     sizes and `DATA_QUALITY`.
-  - Each section's field hockey overlay: `holdsFieldHockeyChampionship`, `rulesSource`, `shootout`,
+  - Each section's field hockey overlay: `holdsChampionship` (`holdsFieldHockeyChampionship` until 2026-12-06), `rulesSource`, `shootout`,
     `seasonWindow`, `noChampionshipNote`, `outsideTournament`.
 - **Official schedules.** `OFFICIAL_SOURCE_IDS`, `data/field-hockey/official/*`, the BVAL sheet ids and the SCVAL
   PDF grid year.
@@ -162,8 +162,8 @@ This is the plan as it was written on 2026-11-04, before any second sport. Steps
 part of step 4 that put each sport's data under `data/<sport>/`. The four later sports were built ahead of steps 2,
 3 and 5 by switching whole modules on the sport (the sections below say how), so those steps describe a
 restructuring that has not happened: the registry and league config are still field hockey's at the root of `lib/`
-with each other sport's beside them, a school that plays several sports is still one seed per sport, and
-`holdsFieldHockeyChampionship` keeps its name in the snapshot.
+with each other sport's beside them, and a school that plays several sports is still one seed per sport. (The
+rename in step 3 is done, as `holdsChampionship`, by an upgrade on load and no schema version: 2026-12-06.)
 
 1. **The sport seam (done).** Sport identifiers, words, rating constants and stat lines are read from
    `lib/sports/current.ts`. No output changed.
@@ -177,8 +177,9 @@ with each other sport's beside them, a school that plays several sports is still
    - Move `lib/league-config/` (minus the generic section fields), `lib/registry/` and the postseason
      instances under `lib/sports/field-hockey/`.
    - Split `SectionConfig` into a generic section and a per-sport overlay.
-   - Rename `holdsFieldHockeyChampionship` behind a snapshot schema migration (`schemaVersion` 3,
-     `lib/snapshot/snapshot-migrate.ts`).
+   - Rename `holdsFieldHockeyChampionship`. Done as `holdsChampionship`, without a `schemaVersion` bump: a file
+     under the old name is renamed on load (`renameChampionshipFlag`, `lib/snapshot/snapshot-migrate.ts`), and
+     each sport's next refresh writes the new one.
 4. **Per-sport data.**
    - Put each new sport's files under `data/<sport>/` behind a static import map
      (`lib/sports/<sport>/bundled.ts`), because a Worker has no filesystem.

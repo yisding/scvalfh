@@ -19,7 +19,7 @@ export const VAL_SOCCER_SECTIONS = [
     // MaxPreps carries none of the league's schools.
     maxprepsSectionId: null,
     // No section championship: the league's own playoffs end the season (postseason 'league-tournament').
-    holdsFieldHockeyChampionship: false,
+    holdsChampionship: false,
     // There is no section to link: the league's own rules page stands in, so no page takes the league's site
     // (valleyal.org, LeagueConfig.officialUrl) for a section's.
     officialUrl: VAL_RULES,

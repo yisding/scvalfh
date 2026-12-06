@@ -83,13 +83,13 @@ const TEAM_BY_SLUG = new Map<string, JvTeam>((file?.teams ?? []).map((t) => [t.s
 const SLUG_BY_ID: ReadonlyMap<ContestId, string> = assignGameSlugs(games, () => undefined);
 const GAME_BY_SLUG = new Map<string, Game>(games.map((g) => [SLUG_BY_ID.get(g.contestId) as string, g]));
 
-/** Whether this build covers the freshman level at all (girls soccer and boys basketball). */
 /** The sentence beside a freshman game whose MaxPreps final was level in a sport with no ties (lib/jv/jv-level-scores.ts), or null. */
 export function getFreshmanLevelScoreNote(game: Game): string | null {
   const entry: LevelScore | undefined = level.withheld.get(game.contestId);
   return entry ? levelScoreNote(game, entry, SPORT.noun) : null;
 }
 
+/** Whether this build covers the freshman level at all (girls soccer and boys basketball). */
 export function hasFreshmanLevel(): boolean {
   return file !== null;
 }

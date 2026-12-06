@@ -411,7 +411,7 @@ export const SeasonSchema = z.object({
       id: sectionId,
       name: z.string().min(1),
       maxprepsSectionId: z.string().min(1).nullable(),
-      holdsFieldHockeyChampionship: z.boolean(),
+      holdsChampionship: z.boolean(),
     }),
   ),
   leagues: z.array(

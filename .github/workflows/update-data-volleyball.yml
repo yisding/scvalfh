@@ -24,6 +24,9 @@
 # 2026-11-26).
 # The commit messages start "data: refresh volleyball". The push is what makes Cloudflare Workers Builds rebuild
 # and deploy the volleyball Worker (README "Cloudflare Workers").
+#
+# The job itself is update-data-sport.yml's, the one definition the soccer, basketball and volleyball refreshes
+# call: this file holds what is this sport's own (its crons, its manual input, the group and what it tells the job).
 
 name: update-data-volleyball
 
@@ -37,9 +40,10 @@ on:
         type: boolean
         default: false
 
+# What the called job may do: it can be given no more than this (a called workflow's token is its caller's).
 permissions:
   contents: write
-  # One issue per file group a run held back (see "Held-back issues").
+  # One issue per file group a run held back (update-data-sport.yml "Held-back issues").
   issues: write
 
 # Shared with update-data.yml: one refresh at a time on main, whichever sport.
@@ -49,282 +53,17 @@ concurrency:
 
 jobs:
   refresh:
-    runs-on: ubuntu-latest
     # 60 schedule feeds and nine league tables, the official revision checks, the CCS calendar and bracket
     # page; then 60 stats rollups (and a box score per new final) and 60 JV feeds.
-    timeout-minutes: 30
-
-    env:
-      SCVAL_SPORT: volleyball
-      # Where the steps that hold a file group back say why (scripts/held-back-issues.sh files it).
-      HELD_BACK_DIR: /tmp/held-back
-
-    steps:
-      - name: Check out
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 1
-
-      # pnpm BEFORE setup-node (see update-data.yml).
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      # Exit 1 only on a run abort (nothing written, the previous snapshot stays). The official SCVAL and
-      # BVAL fixtures are bundled (data/volleyball/official/), so no pdftotext is needed. --no-cifss: a season
-      # of girls volleyball is more than cifsshome.org's 60-page cap in every Section the cross-check reads
-      # (240 pages a run, and a report that is never complete), so the listing is not read.
-      - name: Fetch data
-        timeout-minutes: 15
-        env:
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '' }}
-        run: |
-          set -euo pipefail
-          args=(--no-sblive --no-vnn --no-cifss)
-          [ -n "$FORCE" ] && args+=(--force)
-          pnpm fetch-data "${args[@]}"
-
-      # Never fatal, as in update-data.yml: a stats outage must not cost the day's scores.
-      - name: Fetch player stats
-        id: stats
-        continue-on-error: true
-        timeout-minutes: 10
-        env:
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '' }}
-        run: |
-          set -euo pipefail
-          args=()
-          [ -n "$FORCE" ] && args+=(--force)
-          pnpm fetch-player-stats "${args[@]}"
-
-      # Never fatal either. MaxPreps' JV feeds only: the volleyball build reads no si.com page. The JV games the
-      # league's own schedule lists are not in this file: the build adds them from the snapshot (lib/jv/jv-official.ts).
-      - name: Fetch JV games
-        id: jv
-        continue-on-error: true
-        timeout-minutes: 10
-        env:
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '' }}
-        run: |
-          set -euo pipefail
-          args=(--no-sblive)
-          [ -n "$FORCE" ] && args+=(--force)
-          pnpm fetch-jv "${args[@]}"
-
-      # Never fatal. The varsity and JV roster pages (maxpreps.com/…/roster/ and …/jv/roster/): coaches post
-      # them in the first weeks of the season and edit them rarely, and nothing else re-reads them, so without
-      # this a roster posted after the site was set up would never appear. Each script leaves its file alone
-      # when nothing but its stamps would change, and keeps a team's previous rows when its page fails.
-      # Weekly (owner decision, 2026-11-13). The refresh itself is weekly now (2026-11-21), so every run reads them:
-      # the scheduled one (the Saturday '20 14 * 8-11 6' cron) and a manual one.
-      - name: Fetch rosters
-        id: rosters
-        continue-on-error: true
-        timeout-minutes: 10
-        run: |
-          set -uo pipefail
-          # Each script exits 1 when any team's page failed (it still writes its file, keeping that team's
-          # previous rows), so the JV pages are read whatever the varsity run said.
-          rc=0
-          pnpm fetch-rosters || rc=1
-          pnpm fetch-rosters --level jv || rc=1
-          # Read by the Held-back issues step: only a fetch that read every page may clear the rosters' issue.
-          if [ "$rc" = 0 ]; then echo "fetched=true" >> "$GITHUB_OUTPUT"; fi
-          exit "$rc"
-
-      # Never fatal. When the roster fetch changed a roster file, rebuild data/players.json from the new rosters and
-      # hold it to tests/players-registry.test.ts (scripts/refresh-player-registry.sh). A hand-curated
-      # data/player-identity.json entry the new rosters no longer support is curation drift: a warning, not a failure.
-      # When the build or the tests fail for another reason, the rosters and the registry go back to the committed
-      # ones and an error annotation says why, so main never holds rosters its registry refuses.
-      - name: Rebuild the player registry
-        id: registry
-        continue-on-error: true
-        timeout-minutes: 10
-        run: scripts/refresh-player-registry.sh volleyball
-
-      # The refresh gate, tests/refresh, with the job's SCVAL_SPORT (tests/refresh/sport.ts): every volleyball data file
-      # loads through its validating loader, its joins hold and its pages render, whatever the sources posted. Nothing
-      # else of the suite runs here; the tests of fixed logic run in ci.yml, where no refresh can fail them. When the
-      # gate fails, scripts/refresh-test.sh puts back the one file group it refuses (this run's JV games, stats or rosters with the registry)
-      # and keeps the others, so only a bad snapshot blocks the commit.
-      - name: Test
-        id: test
-        run: scripts/refresh-test.sh volleyball tests/refresh
-
-      # Never fatal. The curated files' records the new rosters no longer support (a departed player, a re-entered
-      # roster, a corrected grade): the loaders leave them out of the build instead of failing it
-      # (lib/players/roster-drift.ts), and this turns each into a warning on the run page, for a person to fix by hand.
-      - name: Report roster drift
-        continue-on-error: true
-        timeout-minutes: 5
-        run: pnpm -s roster-drift --github
-
-      - name: Commit the data that changed
-        id: commit
-        env:
-          REGISTRY: ${{ steps.registry.outcome }}
-        run: |
-          set -euo pipefail
-          # A registry step that did not succeed commits no rosters and no registry: one that failed has restored them
-          # already, and one its timeout killed could not (scripts/refresh-player-registry.sh).
-          registry="$(scripts/refresh-player-registry.sh --files)"
-          if [ "$REGISTRY" != "success" ]; then
-            git checkout -- data/volleyball/rosters.json data/volleyball/jv-rosters.json $registry
-          fi
-          # The snapshot changed when its contentHash did (update-data.yml explains why a plain diff
-          # never is quiet).
-          PREV="${RUNNER_TEMP:-/tmp}/previous-volleyball-meta.json"
-          git show HEAD:data/volleyball/snapshot.meta.json > "$PREV" 2>/dev/null || true
-          SNAPSHOT=$(node -e '
-            const fs = require("node:fs");
-            const read = (p) => {
-              try { return JSON.parse(fs.readFileSync(p, "utf8")); }
-              catch { return null; }
-            };
-            const next = read("data/volleyball/snapshot.meta.json");
-            const prev = read(process.argv[1]);
-            // A new Pacific day (`today`, the day of `fetchedAt`) is a change too, even when no score moved: the site
-            // "today" is the day of the snapshot (lib/data.ts getToday), so dropping it would leave the home page on
-            // yesterday until some score changed. At most one such commit a day.
-            const changed = !next?.contentHash || !prev?.contentHash || next.contentHash !== prev.contentHash
-              || next.today !== prev.today;
-            process.stdout.write(changed ? "true" : "false");
-          ' "$PREV")
-          if [ "$SNAPSHOT" != "true" ]; then
-            echo "no snapshot change — only the run timestamp moved, on the same Pacific day"
-            git checkout -- data/volleyball/snapshot.json data/volleyball/snapshot.meta.json
-            # The claims file rides with the snapshot; it may be new and untracked, so remove it then.
-            git checkout -- data/volleyball/claims.json 2>/dev/null || rm -f data/volleyball/claims.json
-          fi
-          if git diff --quiet -- data/volleyball/player-stats.json; then STATS=false; else STATS=true; fi
-          if git diff --quiet -- data/volleyball/jv.json; then JV=false; else JV=true; fi
-          if git diff --quiet -- data/volleyball/rosters.json data/volleyball/jv-rosters.json; then ROSTERS=false; else ROSTERS=true; fi
-          echo "snapshot=$SNAPSHOT" >> "$GITHUB_OUTPUT"
-          echo "stats=$STATS" >> "$GITHUB_OUTPUT"
-          echo "jv=$JV" >> "$GITHUB_OUTPUT"
-          echo "rosters=$ROSTERS" >> "$GITHUB_OUTPUT"
-          if [ "$SNAPSHOT" != "true" ] && [ "$STATS" != "true" ] && [ "$JV" != "true" ] && [ "$ROSTERS" != "true" ]; then
-            echo "nothing to commit"
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          DAY=$(node -e 'process.stdout.write(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date()))')
-          SUMMARY=$(node -e '
-            const meta = require("./data/volleyball/snapshot.meta.json");
-            const s = require("./data/volleyball/player-stats.json").counts;
-            const j = require("./data/volleyball/jv.json").counts;
-            const c = meta.counts;
-            process.stdout.write(`${c.games} games, ${c.finals} finals · ${s.players} players · JV ${j.games} games, ${j.finals} final`);
-          ')
-          # Nothing but the files below: snapshot.json, snapshot.meta.json and claims.json (which rides with the
-          # snapshot), player-stats.json, jv.json, rosters.json and jv-rosters.json, and the registry rebuilt from the
-          # rosters (data/players.json, each sport's player-index.json and the files filed by person it re-keys).
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$SNAPSHOT" = "true" ]; then
-            git add data/volleyball/snapshot.json data/volleyball/snapshot.meta.json
-            if [ -e data/volleyball/claims.json ]; then
-              git add data/volleyball/claims.json
-            fi
-          fi
-          if [ "$STATS" = "true" ]; then
-            git add data/volleyball/player-stats.json
-          fi
-          if [ "$JV" = "true" ]; then
-            git add data/volleyball/jv.json
-          fi
-          if [ "$ROSTERS" = "true" ]; then
-            git add data/volleyball/rosters.json data/volleyball/jv-rosters.json
-            # The registry rebuilt from them (the Rebuild the player registry step): data/players.json and each sport's
-            # row -> person index, and the files filed by person when the rebuild re-keyed them (a file that did not
-            # change adds nothing; the step warns which moved).
-            git add -- $registry
-          fi
-          git commit -m "data: refresh volleyball ${DAY} · ${SUMMARY}"
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-
-      # Rebase-then-push so a commit landed in between (another sport's refresh, a human) is not clobbered.
-      - name: Push
-        id: push
-        if: steps.commit.outputs.changed == 'true'
-        run: |
-          set -euo pipefail
-          registry="$(scripts/refresh-player-registry.sh --files)"
-          before="$(git rev-parse HEAD~1)"
-          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-          # The registry this commit carries was built before the rebase. When a commit it was rebased onto changed the
-          # registry's curation (a person editing data/player-identity.json, or a file filed by person, meanwhile), rebuild
-          # it over the rebased files
-          # and hold it to its tests again; when it no longer rebuilds, push the rest without the rosters and registry.
-          if git show --name-only --format= HEAD | grep -qx 'data/players.json' \
-            && ! git diff --quiet "$before" HEAD~1 -- data/player-identity.json $registry; then
-            if pnpm -s build-players --no-stamp \
-              && pnpm exec vitest run tests/players-registry.test.ts; then
-              git add -- $registry
-              git commit --amend --no-edit
-            else
-              # Hold back only the rosters and the registry built from them (main's copies stay); push the rest.
-              echo "::error title=Player registry (volleyball rosters held back)::main changed the registry's curation under this refresh and the registry no longer rebuilds over it; the rosters wait for the next run, the rest is pushed"
-              echo "rosters_held=true" >> "$GITHUB_OUTPUT"
-              if [ -n "${HELD_BACK_DIR:-}" ]; then
-                mkdir -p "$HELD_BACK_DIR"
-                echo "main changed the registry's curation (data/player-identity.json or a file filed by person) while this refresh ran, and the registry no longer rebuilt over it (pnpm build-players or tests/players-registry.test.ts)" > "$HELD_BACK_DIR/rosters.txt"
-              fi
-              held="$(git ls-tree -r --name-only HEAD~1 -- data/volleyball/rosters.json data/volleyball/jv-rosters.json $registry)"
-              [ -z "$held" ] || git checkout HEAD~1 -- $held
-              git commit -q --amend --no-edit --allow-empty
-              if git diff --quiet HEAD~1 HEAD; then
-                echo "nothing left to push without the rosters"
-                exit 0
-              fi
-            fi
-          fi
-          git push origin "HEAD:${GITHUB_REF_NAME}"
-
-      # Never fatal, and never failing the run (a failed run pushes nothing, so nothing deploys). A file group this
-      # run held back opens its issue, or updates the open one; a run that commits it again, or fetches it and the tests
-      # accept it unchanged, closes it (scripts/held-back-issues.sh). A refresh that keeps serving an old copy is never
-      # silent: the rosters waited a week behind a green run (2026-11-24 to 12-01) before anyone looked.
-      - name: Held-back issues
-        if: always() && steps.commit.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 5
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          HELD_STATS: ${{ steps.test.outputs.restored_stats == 'true' }}
-          HELD_JV: ${{ steps.test.outputs.restored_jv == 'true' }}
-          HELD_ROSTERS: ${{ steps.registry.outcome == 'failure' || steps.test.outputs.restored_rosters == 'true' || steps.push.outputs.rosters_held == 'true' }}
-          COMMITTED_STATS: ${{ steps.commit.outputs.stats == 'true' && steps.push.outcome == 'success' }}
-          COMMITTED_JV: ${{ steps.commit.outputs.jv == 'true' && steps.push.outcome == 'success' }}
-          COMMITTED_ROSTERS: ${{ steps.commit.outputs.rosters == 'true' && steps.push.outcome == 'success' && steps.push.outputs.rosters_held != 'true' }}
-          TRIED_STATS: ${{ steps.stats.outcome == 'success' && steps.commit.outputs.stats != 'true' }}
-          TRIED_JV: ${{ steps.jv.outcome == 'success' && steps.commit.outputs.jv != 'true' }}
-          TRIED_ROSTERS: ${{ steps.rosters.outputs.fetched == 'true' && steps.commit.outputs.rosters != 'true' }}
-        run: scripts/held-back-issues.sh volleyball stats jv rosters
-
-      - name: Summary
-        if: always()
-        run: |
-          {
-            echo "### update-data-volleyball"
-            echo ""
-            echo "- snapshot changed: \`${{ steps.commit.outputs.snapshot || 'false' }}\`"
-            echo "- player stats changed: \`${{ steps.commit.outputs.stats || 'false' }}\`"
-            echo "- player stats fetch: \`${{ steps.stats.outcome || 'skipped' }}\`"
-            echo "- JV games changed: \`${{ steps.commit.outputs.jv || 'false' }}\`"
-            echo "- JV games fetch: \`${{ steps.jv.outcome || 'skipped' }}\`"
-            echo "- rosters changed: \`${{ steps.commit.outputs.rosters || 'false' }}\`"
-            echo "- rosters fetch: \`${{ steps.rosters.outcome || 'skipped' }}\`"
-            echo "- player registry: \`${{ steps.registry.outcome || 'skipped' }}\`"
-            echo "- restored after failing the tests: JV \`${{ steps.test.outputs.restored_jv || 'false' }}\`, stats \`${{ steps.test.outputs.restored_stats || 'false' }}\`, rosters \`${{ steps.test.outputs.restored_rosters || 'false' }}\`"
-          } >> "$GITHUB_STEP_SUMMARY"
+    uses: ./.github/workflows/update-data-sport.yml
+    with:
+      sport: volleyball
+      force: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+      # No si.com page and no school calendar (both field hockey's sources). --no-cifss: a season of girls
+      # volleyball is more than cifsshome.org's 60-page cap in every Section the cross-check reads (240 pages a
+      # run, and a report that is never complete), so the listing is not read.
+      fetch_args: --no-sblive --no-vnn --no-cifss
+      # MaxPreps' JV feeds only: the volleyball build reads no si.com page.
+      jv_args: --no-sblive
+      # No freshman level, and no rosters_cron: the refresh is weekly itself (2026-11-21), so every run, the
+      # scheduled Saturday one and a manual one, reads the roster pages.

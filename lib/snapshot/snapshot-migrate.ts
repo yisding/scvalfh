@@ -37,7 +37,13 @@
  * stored as a tie with a result conflict; Tamalpais 3, Marin Catholic 1 was 0-0 and a 3-1 shootout. Runs after
  * `reclassify`, so it reads the current tags.
  *
- * All five return v2 JSON, NOT yet parsed: the caller (`loadSnapshot`) runs it through `parseSnapshot`.
+ * "Championship flag renamed" (v2 → v2, 2026-12-06). `season.sections[].holdsChampionship` was written as
+ * `holdsFieldHockeyChampionship` by every build, soccer's and basketball's included. A file written under the old
+ * name gets the key renamed on load (`hasLegacyChampionshipFlag` / `renameChampionshipFlag`); nothing else moves,
+ * and the next refresh writes the new name. No schemaVersion bump, as with the steps above: the upgrade is keyed
+ * on the old key being there.
+ *
+ * All of them return v2 JSON, NOT yet parsed: the caller (`loadSnapshot`) runs it through `parseSnapshot`.
  */
 
 import { ccsBracketGames, playoffGamesStale } from '../postseason/ccs-bracket';
@@ -301,6 +307,34 @@ export function migrateV1ToV2(raw: unknown): unknown {
     counts: countsOf(games, standings),
   };
   return out;
+}
+
+// ---------------------------------------------------------------- "championship flag renamed" (v2 → v2)
+
+const LEGACY_CHAMPIONSHIP_FLAG = 'holdsFieldHockeyChampionship';
+
+/** A v2 snapshot with a section still under the flag's old name (written before 2026-12-06). */
+export function hasLegacyChampionshipFlag(raw: unknown): boolean {
+  if (!isObject(raw) || raw.schemaVersion !== 2) return false;
+  const season = raw.season;
+  if (!isObject(season) || !Array.isArray(season.sections)) return false;
+  return season.sections.some((s) => isObject(s) && LEGACY_CHAMPIONSHIP_FLAG in s);
+}
+
+/**
+ * The same file with each section's `holdsFieldHockeyChampionship` as `holdsChampionship`, in the key's own place
+ * (so the file's key order changes in the name alone). A section that somehow holds both keeps the new one.
+ */
+export function renameChampionshipFlag(raw: unknown): unknown {
+  if (!hasLegacyChampionshipFlag(raw)) throw new Error('lib/snapshot/snapshot-migrate.ts: no section under the old championship flag');
+  const doc = raw as Json;
+  const season = doc.season as Json;
+  const sections = (season.sections as unknown[]).map((s) => {
+    if (!isObject(s) || !(LEGACY_CHAMPIONSHIP_FLAG in s)) return s;
+    if ('holdsChampionship' in s) return Object.fromEntries(Object.entries(s).filter(([k]) => k !== LEGACY_CHAMPIONSHIP_FLAG));
+    return Object.fromEntries(Object.entries(s).map(([k, v]) => [k === LEGACY_CHAMPIONSHIP_FLAG ? 'holdsChampionship' : k, v]));
+  });
+  return { ...doc, season: { ...season, sections } };
 }
 
 // ---------------------------------------------------------------- "league added" (v2 → v2)

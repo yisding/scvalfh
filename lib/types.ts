@@ -88,7 +88,8 @@ export interface SeasonSection {
   name: string;                       // 'Central Coast Section'
   /** null for a section MaxPreps does not know ('none'). */
   maxprepsSectionId: string | null;
-  holdsFieldHockeyChampionship: boolean;
+  /** In this build's sport (lib/league-config/shape.ts SectionConfig). */
+  holdsChampionship: boolean;
 }
 
 export interface SeasonDivision {

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The refreshes' last word on what they held back (update-data.yml and the update-data-<sport>.yml refreshes): one open
+# The refreshes' last word on what they held back (update-data.yml, update-data-val-soccer.yml and update-data-sport.yml, the other sports' job): one open
 # GitHub issue per file group a run held back, so a refresh that keeps serving an old copy is never silent.
 #
 #   scripts/held-back-issues.sh <sport> <group>...

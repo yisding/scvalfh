@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# The Test step of the soccer, basketball and volleyball refreshes (update-data-<sport>.yml): run the refresh gate on
-# what the run just fetched, and when it fails, find the one file group it refuses and put only that one back.
+# The Test step of the soccer, basketball and volleyball refreshes (their one job, update-data-sport.yml): run the
+# refresh gate on what the run just fetched, and when it fails, find the one file group it refuses and put only that
+# one back.
 #
 #   scripts/refresh-test.sh <sport> <test file or directory>...
 #
