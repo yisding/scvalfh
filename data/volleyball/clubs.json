@@ -17,7 +17,8 @@
     "Other forms of a name, 2026-11-28 (owner decision: tie a player a club roster lists under another form of the name, when everything else agrees; a class year one off is accepted when the player is very likely the same). The league-roster rule was run with each row's first name in its other forms (isAnotherFormOf in lib/players/club-rosters.ts), each roster source naming the roster's spelling in `rosterName`. New ties (medium, current, the 2026 Power League): Giudi Cusmano (Prospect, Tropical Touch, Giuditta), Alex Fair (Menlo, ENCORE, Alexandra), Giana Brooks (Mercy Burlingame, NorStar, Gianna), Dani Pokorny (Presentation, Legend, Danielle), Bella Jansen-Olliges (Sacred Heart Prep, ENCORE, Isabella), and on JV Emerella Wang (Homestead, Red Rock, Emerelle), Alex Ferris (Homestead, Panda, Alexandra), Stella Polyzos (Sacred Heart Cathedral, Slainte, Estelle) and Camila Colorado (Notre Dame Belmont, NorStar, Camilla). Ten ties other pages had made gain the roster: Emme Liao (NorStar), Kat Minkevich, Brooklyn Gipson and Abby Cardenas (Vision), Gabi Legault (Tropical Touch), Gabriella Evans (North Coast), Bella Flynn (City Beach), Juli Pierre (Academy), Alex Dongnguyen (Red Rock) and Izzy Saavedra (SF Tremors, a 16s team a year above her class). Left out: Mia Wang (Monta Vista; Panda's Miaoqi Wang) and Izabella Martinez (Eastside; Kalani's Isabella Martinez), common names with nothing else behind them. Every cited roster was re-read live the same day.",
     "Distinctive names one class year off, 2026-11-28 (owner decision: a class year one off is accepted when the player is very likely the same; the owner asked for the distinctive volleyball names). Of the 35 rows compare-club-rosters:volleyball left only for a class year one off, 18 have names that are not common; with the class year moved by one, each passes the rest of the rule, every one a player a year younger than her team's age group (playing up). New ties (medium, current, the 2026 Power League): Kathryn Gee (Cupertino, MVVC), Tayla Yip (Homestead, SF Tremors), Anna Scaria (Milpitas, MVVC), Yulissa Ting (Leigh, Academy), Lily Jensen-Pelletier (Notre Dame Belmont, Blue Banner), Saanvi Bharadwaj (Castilleja, Red Rock), Madyson Huynh (Notre Dame San Jose, Panda), and on JV Veida Huang (Lynbrook, Panda), Janielle Fan (Saratoga, Tropical Touch) and Annabelle Burk (Christopher, North Coast). Seven ties other pages had made gain the roster: Jessica Jacobson (Academy), Rucha Patil (MVVC), Chayse Courtney (Vision), Kepafingo and Delfina Haungatau-Rios (ENCORE), Elle Chang and Amani Lee-Seyon (Academy). Left out: Corrine Li (King's Academy JV, Panda), a common name, and the rows whose names are common (Natalie Baker, Yuna Kim, Vanessa Yang, Emily Gonzalez, Ava Sanchez, Megan Henry, Maggie Williams, Sofia Zamora and others) or whose club has no record. Every cited roster was re-read live the same day.",
     "MaxPreps a year behind, 2026-11-28 (owner's request: note where MaxPreps may not yet have updated a class year from last season). Of the players tied the same day a year younger than their team's age group, most have an independent page (Hudl, NCSA, SportsRecruits) giving the class MaxPreps' grade gives, or a 2025-26 row a grade lower, so they play up a year. Five have neither: Anna Scaria (Milpitas), Madyson Huynh (Notre Dame San Jose; only MaxPreps' own career page gives a class), and on JV Veida Huang (Lynbrook), Janielle Fan (Saratoga) and Annabelle Burk (Christopher). For them MaxPreps may still show last season's grade, and their bases say so. None carries a rosterBehind marker, which needs a page naming the school with the earlier class.",
-    "2026-11-28, after review (owner decision): each tie that cites a 2026 Power League roster (the 2025-26 club season) but read unknown or past from its other pages now reads current for 2025-26, showing the roster's team (14 ties: Emmeline Liao, Kat Minkevich, Jessica Jacobson, Rucha Patil, Gabriella Evans, Bella Flynn, Chayse Courtney, Kepafingo and Delfina Haungatau-Rios, Juli Pierre, Alex Dongnguyen, Amani Lee-Seyon, Isabella Saavedra and Elle Chang). Two read past for 2025-26 instead, because a 2026-27 tie at another club is current: Brooklyn Gipson's Vision tie (Legacy One since August 2026) and Abby Cardenas' Vision tie (Club 415 since October 2026), as Kitana Manalo's Tyrants tie was made past when the 2027 league showed her at SBND Elite."
+    "2026-11-28, after review (owner decision): each tie that cites a 2026 Power League roster (the 2025-26 club season) but read unknown or past from its other pages now reads current for 2025-26, showing the roster's team (14 ties: Emmeline Liao, Kat Minkevich, Jessica Jacobson, Rucha Patil, Gabriella Evans, Bella Flynn, Chayse Courtney, Kepafingo and Delfina Haungatau-Rios, Juli Pierre, Alex Dongnguyen, Amani Lee-Seyon, Isabella Saavedra and Elle Chang). Two read past for 2025-26 instead, because a 2026-27 tie at another club is current: Brooklyn Gipson's Vision tie (Legacy One since August 2026) and Abby Cardenas' Vision tie (Club 415 since October 2026), as Kitana Manalo's Tyrants tie was made past when the 2027 league showed her at SBND Elite.",
+    "Round of 2026-12-06 (owner's request: add the local clubs of the NCVA league the site had no record for). The NCVA's 2027 Girls Power League registration list (TM2Sign's public API, api/public/team-registrations for event 2585; docs/DATA-SOURCES.md §1.18) names 120 clubs, 34 of them with a record here. The 30 others whose registered address is in San Francisco, the Peninsula, the South Bay, the East Bay, Marin or the Central Coast each have a record now, written from the club's own site where one was found: South Bay 6 (Apex, SBND Elite, SpikeRight, StarTouch, Urban Volleyball Athletic Club, White Stone), Peninsula 4 (BRX, High Tide, Pacifica Ignite, Wink), San Francisco 2 (COV Team FB, SF Stars), East Bay 12 (Albany Berkeley Volleyball, Aura, Bay Area Eagles, Danville, Diablo Valley, East Bay Strike, Enspire, Infinite Training, Lakas, Oakland Rockstars, Stream Valley, Vibe), Marin 1 (Element), Central Coast 4 (805 Elite, Cove, Hive, Riptide), and Napa Storm, registered at an El Cerrito address but run in Napa (region elsewhere, so the league-roster rule does not treat it as a local club). A record's city is where the club's site says it is based or practises, which is not always the registered city (Diablo Valley: Walnut Creek, not its Concord P.O. box; Vibe: Walnut Creek, not Danville; Lakas: Hayward, not Fremont; Infinite Training: Pleasant Hill, not Hercules; Albany Berkeley Volleyball: Albany, not Hercules; Cove: Marina, not Carmel Valley). Three have no site of their own that could be read, and their record rests on the registration list: SBND Elite (a camp listing names a Sunny Ball ND Elite Volleyball Club at Notre Dame High School in San Jose; that it is the same club is an inference from the name), SF Stars, and COV Team FB (the site the list gives is a parked domain; a 2023 NCVA seeding list shows the same club code as COV Frisco Bay, which may be the Frisco Bay Volleyball Club of note 2). Oakland Rockstars' site is a page on a church's site. White Stone's and Stream Valley's sites refused a direct read and were read through a fetch service that returns a reading, not the page's text, so their figures want a second look. Apex, BRX, Bay Area Eagles and SBND Elite, without a record in note 2, have one now; no tie was added in this round. clubSlugs in data/volleyball/club-rosters.json maps 29 of the 30 (Pacifica Ignite has no team in the kept rosters)."
   ],
   "clubs": [
     {
@@ -2834,6 +2835,2117 @@
         }
       ],
       "checkedOn": "2026-11-14"
+    },
+    {
+      "slug": "white-stone-volleyball-club",
+      "name": "White Stone Volleyball Club",
+      "shortName": "White Stone",
+      "aliases": [
+        "White Stone",
+        "White Stone Volleyball",
+        "White Stone Volleyball For Community"
+      ],
+      "website": "https://whitestonevolleyball.com/",
+      "city": "Cupertino",
+      "region": "south-bay",
+      "youth": true,
+      "description": "White Stone Volleyball says it exists \"to help young athletes grow through the game of volleyball\" and holds practices and clinics at indoor school gyms in Cupertino and Santa Clara. For the 2027 season its site lists girls Power teams at U15, U14, U13 and U12 and a U12 Premier team, along with clinics, a fall youth league, summer camps and private training.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls Power teams: U15, U14, U13, U12",
+          "detail": "2027 season; NCVA Power League tournaments; 2-3 two-hour practices a week at an indoor gym in Cupertino or Santa Clara; club starts at the end of October, tournaments January to end of May; fee $6,500 plus $200 for uniforms",
+          "source": "https://whitestonevolleyball.com/clubs"
+        },
+        {
+          "name": "U12 Girls Premier team",
+          "detail": "2027 season; fee $3,800 plus $200 for uniforms",
+          "source": "https://whitestonevolleyball.com/clubs"
+        },
+        {
+          "name": "2026-2027 girls tryouts",
+          "detail": "15s: July 25, 2026 (makeup August 8); 13s and 12s: open gym October 8, 2026 at Lawson Middle School, tryout October 10 at St. Joseph Cupertino ($70), makeup October 11 ($50)",
+          "source": "https://whitestonevolleyball.com/clubs"
+        },
+        {
+          "name": "Girls fall youth league (5th-8th grade)",
+          "detail": "Tryouts August 8, 2026 at St. Joseph Cupertino, 8th/7th grade and 6th/5th grade groups; fee $1,000",
+          "source": "https://whitestonevolleyball.com/clubs"
+        },
+        {
+          "name": "Beginner and Advanced/Intermediate clinics",
+          "detail": "Fall and spring clinics from September 12, 2026 at gyms around Cupertino and Santa Clara; group and private lessons also offered",
+          "source": "https://whitestonevolleyball.com/clinics"
+        },
+        {
+          "name": "Summer Camp 2026",
+          "detail": "Beginner, Intermediate and Advanced sessions; dates, place and cost not given on the page",
+          "source": "https://whitestonevolleyball.com/summer-camp"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://whitestonevolleyball.com/",
+          "what": "home page: mission, practices and clinics at indoor gyms in Cupertino/Santa Clara schools, programs offered, menu"
+        },
+        {
+          "url": "https://whitestonevolleyball.com/clubs",
+          "what": "club teams: 2026-2027 tryout dates and places, 2027 girls Power and Premier teams, practices, fees, NCVA Power League"
+        },
+        {
+          "url": "https://whitestonevolleyball.com/clinics",
+          "what": "clinics: beginner and advanced/intermediate, start date, Cupertino/Santa Clara gyms, cities served"
+        },
+        {
+          "url": "https://whitestonevolleyball.com/summer-camp",
+          "what": "Summer Camp 2026: three session levels with sign-up forms"
+        },
+        {
+          "url": "https://whitestonevolleyball.com/schedule",
+          "what": "schedule page: lists clinics and the teams U15 Aquamarine, U15 Sapphire, U13 and U12"
+        },
+        {
+          "url": "https://whitestonevolleyball.com/contact-us",
+          "what": "contact form under the heading 'White Stone Volleyball For Community'; no address"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city and teams"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "spikeright-volleyball-club",
+      "name": "SpikeRight Volleyball Club",
+      "shortName": "SpikeRight",
+      "aliases": [
+        "SpikeRight",
+        "Spikeright"
+      ],
+      "website": "https://www.spikeright.com/",
+      "city": "San Jose",
+      "region": "south-bay",
+      "youth": true,
+      "description": "SpikeRight Volleyball Club, which also calls itself a youth volleyball academy, runs skill clinics, sports performance sessions, camps and club teams for boys and girls in 3rd to 9th grade, with tryouts and a camp at a school campus on Blackford Avenue in San Jose. It says its teams play NCVA Power League, NCVA Premier League and other local tournaments, and that it is working toward a local league of its own.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Club teams, 3rd-9th grade boys and girls",
+          "detail": "Tryouts December 12 at 3800 Blackford Ave, San Jose (no year printed); at least two team practices and one sports performance session a week, monthly tournaments; NCVA Power League, NCVA Premier League, local NCVA and other regional tournaments",
+          "source": "https://www.spikeright.com/teams"
+        },
+        {
+          "name": "Skill development clinics (subscription)",
+          "detail": "Beginner and intermediate groups, Saturdays 4:00pm and Sundays 5:40pm; $200 per four weeks for both days, $120 for one day",
+          "source": "https://www.spikeright.com/skill-development"
+        },
+        {
+          "name": "Sports performance (subscription)",
+          "detail": "Strength, conditioning, plyometric, speed and agility sessions, Wednesdays 7:00pm; $160 a month",
+          "source": "https://www.spikeright.com/sports-performance"
+        },
+        {
+          "name": "Winter Break Camp, 2nd-9th grade",
+          "detail": "December 21-24 and December 28-31, 1:00-4:00pm, $350 a week, at Stratford Preparatory Blackford, 3800 Blackford Avenue, San Jose (no year printed)",
+          "source": "https://www.spikeright.com/wintercamp"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.spikeright.com/",
+          "what": "home page: 'Why SpikeRight?', youth volleyball academy mission, programs menu (skill development, sports performance, teams, winter break camp)"
+        },
+        {
+          "url": "https://www.spikeright.com/about",
+          "what": "about: mission, aim of creating a local league, values, teams in local and national competitions"
+        },
+        {
+          "url": "https://www.spikeright.com/teams",
+          "what": "teams: 'SpikeRight Volleyball Club', 3rd-9th grade boys and girls, tryout date and address, NCVA Power and Premier League, what each team gets"
+        },
+        {
+          "url": "https://www.spikeright.com/skill-development",
+          "what": "skill clinics: levels, days, times and prices"
+        },
+        {
+          "url": "https://www.spikeright.com/sports-performance",
+          "what": "sports performance sessions: content, day, time and price"
+        },
+        {
+          "url": "https://www.spikeright.com/wintercamp",
+          "what": "winter break camp: dates, hours, grades, price, location on Blackford Avenue in San Jose"
+        },
+        {
+          "url": "https://www.spikeright.com/contact-8",
+          "what": "contact: email address at spikeright.com, contact form; no street address"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city and teams"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "urban-volleyball-athletic-club",
+      "name": "Urban Volleyball Athletic Club",
+      "shortName": "UVAC",
+      "aliases": [
+        "UVAC",
+        "Urban Volleyball",
+        "UVAC Urban Volleyball"
+      ],
+      "website": "https://urbanvolleyballac.com/",
+      "city": "San Jose",
+      "region": "south-bay",
+      "youth": true,
+      "description": "Urban Volleyball Athletic Club runs girls Power and Premier League club teams, boys club teams, camps, clinics and private lessons at the Berryessa Youth Center in San Jose. It says its teams compete in the NCVA league and/or the WCVBA league, and that its programs are open to boys and girls aged 6 to 17.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls Power League teams",
+          "detail": "Practice November to May (or July for teams that qualify for nationals), 2-3 times a week; 17 to 19 tournament days in the NCVA league and/or the WCVBA league; cost given as $3,600-$3,900",
+          "source": "https://urbanvolleyballac.com/programs/girls-club/"
+        },
+        {
+          "name": "Girls Premier League teams",
+          "detail": "Practice November to May, 2-3 times a week; 14 to 16 tournament days, mostly local, in the NCVA league and/or the WCVBA league",
+          "source": "https://urbanvolleyballac.com/programs/girls-club/"
+        },
+        {
+          "name": "2026-2027 girls tryouts",
+          "detail": "15s-18s near the end of July, 10s-14s in mid October; make-up tryout for 13-14s on October 18 at Berryessa Youth Center, 1970 Morrill Ave, San Jose; $40",
+          "source": "https://urbanvolleyballac.com/girls-tryouts/"
+        },
+        {
+          "name": "Girl's Advance Series Camp (ages 12-14 and 15-17)",
+          "detail": "Six-week session, one day a week, of advanced skills and tactical play",
+          "source": "https://urbanvolleyballac.com/programs/clinics/"
+        },
+        {
+          "name": "Girl's Pre-Season Workshop (ages 12-14 and 15-17)",
+          "detail": "Off-season training for experienced club team players before the regular season",
+          "source": "https://urbanvolleyballac.com/programs/clinics/"
+        },
+        {
+          "name": "Skill Training, all levels (boys and girls, ages 10-17)",
+          "detail": "Six-week session, one day a week, with beginner, intermediate and advanced courts",
+          "source": "https://urbanvolleyballac.com/programs/clinics/"
+        },
+        {
+          "name": "Spike Squad (ages 6-9)",
+          "detail": "Introductory program named on the camps and clinics page",
+          "source": "https://urbanvolleyballac.com/programs/clinics/"
+        },
+        {
+          "name": "Strength training and conditioning",
+          "detail": null,
+          "source": "https://urbanvolleyballac.com/programs/clinics/"
+        },
+        {
+          "name": "Private lessons",
+          "detail": "60-minute sessions; $50-75 an hour for one player, $35-70 an hour per person for two or more",
+          "source": "https://urbanvolleyballac.com/programs/private-lessons/"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://urbanvolleyballac.com/",
+          "what": "home page: club name, programs menu, address at 1970 Morrill Avenue, San Jose, news headlines"
+        },
+        {
+          "url": "https://urbanvolleyballac.com/about-us/",
+          "what": "about: mission and core values; no founding year"
+        },
+        {
+          "url": "https://urbanvolleyballac.com/about-us/facilities/",
+          "what": "facilities: Berryessa Youth Center, 1970 Morrill Ave, San Jose"
+        },
+        {
+          "url": "https://urbanvolleyballac.com/programs/girls-club/",
+          "what": "girls club: season calendar, Power and Premier League programs, NCVA and/or WCVBA league, cost"
+        },
+        {
+          "url": "https://urbanvolleyballac.com/programs/girls-club-registration/",
+          "what": "girls club registration: tryouts in July for 15 and above, October for 14 and under; pre-registration"
+        },
+        {
+          "url": "https://urbanvolleyballac.com/girls-tryouts/",
+          "what": "2026-2027 girls tryout schedule (make-up tryout), location, cost, FAQ on Power vs Premier and season length"
+        },
+        {
+          "url": "https://urbanvolleyballac.com/programs/clinics/",
+          "what": "camps and clinics: Spike Squad, skill training, girls and boys advance series camps, girls pre-season workshop, strength training; ages 6-17; all at Berryessa Youth Center"
+        },
+        {
+          "url": "https://urbanvolleyballac.com/programs/boys-club/",
+          "what": "boys club: Boys Power League for 5th to 12th grade, season calendar"
+        },
+        {
+          "url": "https://urbanvolleyballac.com/programs/private-lessons/",
+          "what": "private lessons: length and prices"
+        },
+        {
+          "url": "https://urbanvolleyballac.com/achievements/",
+          "what": "achievements: 2024 WCVBA girls 15-18s silver division and 2025 WCVBA boys 14U results"
+        },
+        {
+          "url": "https://urbanvolleyballac.com/resources/faq/",
+          "what": "FAQ: clinic days, tryout months, season length"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city and teams"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "apex-volleyball-club",
+      "name": "Apex Volleyball Club",
+      "shortName": "Apex",
+      "aliases": [
+        "Apex"
+      ],
+      "website": "https://www.apexvclub.com/",
+      "city": "San Jose",
+      "region": "south-bay",
+      "youth": true,
+      "description": "Apex Volleyball Club says it is a girls' volleyball club based in San Jose, established in 2021, with no practices or tournaments on Sundays. For 2026-27 it says it is building one 17/18s power team of girls aged 15 to 18, practising twice a week at a church gym on Bryan Avenue in San Jose.",
+      "founded": 2021,
+      "programs": [
+        {
+          "name": "17/18s power team (girls aged 15-18)",
+          "detail": "2026-27 season; practices twice a week, typically Mondays and Fridays, at 1447 Bryan Ave, San Jose; tentative tournaments NCVA Power League, President's Day, Golden State, Far Westerns (Reno), Golden Spike Grand Prix (Utah); tuition approximately $3,000",
+          "source": "https://www.apexvclub.com/home-1"
+        },
+        {
+          "name": "2026/27 open gyms and tryouts",
+          "detail": "Open gyms June 29 and July 17, 2026; tryouts July 24, 2026, 7:00-9:00pm, at a church gym at 1447 Bryan Ave, San Jose; $25 for each event",
+          "source": "https://www.apexvclub.com/tryouts"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.apexvclub.com/",
+          "what": "home page: girls' volleyball club based in San Jose, established in 2021, what the club offers, 2025/26 17s results"
+        },
+        {
+          "url": "https://www.apexvclub.com/home-1",
+          "what": "2026/27 season: one 17/18s power team, practice days and address, tentative tournaments, tuition"
+        },
+        {
+          "url": "https://www.apexvclub.com/tryouts",
+          "what": "2026/27 open gym and tryout dates, gym name and address (San Jose, CA 95118), cost"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city and teams (Apex Volleyball Club, registered on Bryan Ave, San Jose 95118; one team, Apex 18)"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "sbnd-elite",
+      "name": "SBND Elite",
+      "shortName": "ND Elite",
+      "aliases": [
+        "ND Elite",
+        "Sunny Ball ND Elite Volleyball Club",
+        "Sunny Ball NDE Volleyball Club"
+      ],
+      "website": null,
+      "city": "San Jose",
+      "region": "south-bay",
+      "youth": true,
+      "description": "No website of the club's own was found. The NCVA's 2027 Girls Power League registration list gives SBND Elite as a San Jose club with two 16s teams, and a listing for a volleyball camp held at Notre Dame High School in San Jose names a \"Sunny Ball ND Elite Volleyball Club\" among its staff's club affiliations.",
+      "founded": null,
+      "programs": [],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city and teams"
+        },
+        {
+          "url": "https://www.ussportscamps.com/volleyball/nike/nike-volleyball-camp-notre-dame-hs",
+          "what": "third-party camp listing for a camp at Notre Dame High School in San Jose: staff affiliations name 'Sunny Ball ND Elite Volleyball Club' and 'Sunny Ball NDE Volleyball Club'; no club website linked"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "startouch-sports",
+      "name": "StarTouch Sports",
+      "shortName": "StarTouch",
+      "aliases": [
+        "StarTouch Volleyball Club",
+        "StarTouch Volleyball",
+        "StarTouch"
+      ],
+      "website": "https://startouchsports.org/",
+      "city": "Sunnyvale",
+      "region": "south-bay",
+      "youth": true,
+      "description": "StarTouch Sports says it is a nonprofit in Sunnyvale that gives young players free coaching, with a focus on volleyball, through clinics, skills training and informal team play led by a coach and volunteer youth coaches. Its site reports a 14U team that finished 9th of 93 in the 2025-26 NCVA Girls Premier League.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Free volleyball clinics",
+          "detail": "Weekly summer sessions for beginners and intermediate players",
+          "source": "https://startouchsports.org/"
+        },
+        {
+          "name": "Skills development training",
+          "detail": "Skill-focused training led by coaches and volunteers",
+          "source": "https://startouchsports.org/"
+        },
+        {
+          "name": "Team play and friendly matches",
+          "detail": "Informal team play, scrimmages and friendly competitions; the site reports NCVA results for a 13U and a 14U team in 2025-26",
+          "source": "https://startouchsports.org/"
+        },
+        {
+          "name": "Volleyball open gyms",
+          "detail": "Free, Saturdays 4-6pm at the Columbia Neighborhood Center gym, 785 Morse Ave, Sunnyvale (flyer expired August 13, 2026)",
+          "source": "https://my.peachjar.com/district/5099/flyer/3075126?audienceId=53942"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://startouchsports.org/",
+          "what": "the club's one-page site: nonprofit model, free coaching, volleyball focus, what it offers, 2025-26 NCVA results, 'located in Sunnyvale, CA'"
+        },
+        {
+          "url": "https://my.peachjar.com/district/5099/flyer/3075126?audienceId=53942",
+          "what": "school-district flyer 'Startouch Volleyball Open Gyms' (rendered in a browser): gives startouchsports.org as the site, place, day, time and cost of the open gyms; expired August 13, 2026"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city and teams"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "wink-volleyball",
+      "name": "Wink Volleyball",
+      "shortName": "Wink",
+      "aliases": [
+        "WINK Volleyball",
+        "Wink Volleyball Club",
+        "WINKVB",
+        "Wink"
+      ],
+      "website": "https://winkvb.com/",
+      "city": "Burlingame",
+      "region": "peninsula",
+      "youth": true,
+      "description": "Wink Volleyball describes itself as a women-owned girls' club for U9-U16 players in Burlingame that trains only in its own two-court facility on Whitehorn Way. Its site lists Power League and Premier teams for the 2026-2027 season, plus skills classes, clinics and private training.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Power League teams, 12U-16U",
+          "detail": "2026-2027 club season: one 12U, three 13U, three 14U, one 15U and one 16U Power team; practices begin in November",
+          "source": "https://winkvb.com/teams"
+        },
+        {
+          "name": "Power program (per team page)",
+          "detail": "Early November to early May; 3 practices a week (2 weekdays and 1 weekend day); NCVA Power League (5 regional tournaments) and 2 USAV national qualifiers; strength and conditioning sessions; 15U tuition not yet published",
+          "source": "https://winkvb.com/teams/15-power"
+        },
+        {
+          "name": "13U Power, first team",
+          "detail": "Season tuition listed as $7,200 ($1,000 at signing on Oct 14, 2026, then 6 monthly payments)",
+          "source": "https://winkvb.com/teams/13-1"
+        },
+        {
+          "name": "Premier teams",
+          "detail": "2026-2027 club season: two 11U/12U Premier teams (one named as a 10s team) and one 13U/14U Premier team",
+          "source": "https://winkvb.com/teams"
+        },
+        {
+          "name": "Premier team, 11U/12U",
+          "detail": "2 practices a week; season tuition listed as $4,700",
+          "source": "https://winkvb.com/teams/11-2"
+        },
+        {
+          "name": "Premier team, 13U/14U",
+          "detail": "2 practices a week; season tuition listed as $5,700",
+          "source": "https://winkvb.com/teams/13-14-regional"
+        },
+        {
+          "name": "All Skills Programs and clinics",
+          "detail": "K-3rd, 4th-6th and 7th/8th grade All Skills Programs (girls and boys), a Hitting and Blocking Clinic and a Serve, Pass, and Defense Clinic (6th grade and above); December 2026 sessions at the Wink facility, $40 a session",
+          "source": "https://winkvb.com/programs"
+        },
+        {
+          "name": "Private training",
+          "detail": "1-on-1 and small-group sessions, open to club and non-club athletes, booked by request; listed 1:1 rates $120-$130 an hour",
+          "source": "https://winkvb.com/private-training"
+        }
+      ],
+      "rosterPages": [
+        "https://winkvb.com/teams/12-2",
+        "https://winkvb.com/teams/11-2",
+        "https://winkvb.com/teams/12-1",
+        "https://winkvb.com/teams/13-1",
+        "https://winkvb.com/teams/13-2",
+        "https://winkvb.com/teams/13-3",
+        "https://winkvb.com/teams/13-14-regional",
+        "https://winkvb.com/teams/14-1",
+        "https://winkvb.com/teams/14-2",
+        "https://winkvb.com/teams/14-3",
+        "https://winkvb.com/teams/15-power",
+        "https://winkvb.com/teams/16-1"
+      ],
+      "sources": [
+        {
+          "url": "https://winkvb.com/",
+          "what": "Home page (rendered in a browser; a plain fetch returns only a static summary): U9-U16 club volleyball in Burlingame, own private facility at 1221 Whitehorn Way, women-owned, programs overview, calendar"
+        },
+        {
+          "url": "https://winkvb.com/teams",
+          "what": "Teams page (rendered): 2026-2027 Power League and Premier teams by age group, practices begin in November, facility address, footer 'Wink Volleyball Club'"
+        },
+        {
+          "url": "https://winkvb.com/teams/15-power",
+          "what": "15U Power team page: roster not yet announced; Power program overview (season dates, practices, tournaments)"
+        },
+        {
+          "url": "https://winkvb.com/teams/13-1",
+          "what": "13U Power team page: 2026-27 roster section, practices, season tuition"
+        },
+        {
+          "url": "https://winkvb.com/teams/11-2",
+          "what": "11U/12U Premier team page: 2 practices a week, season tuition"
+        },
+        {
+          "url": "https://winkvb.com/teams/13-14-regional",
+          "what": "13U/14U Premier team page: 2 practices a week, season tuition"
+        },
+        {
+          "url": "https://winkvb.com/programs",
+          "what": "Programs page (rendered): All Skills Programs and clinics, dates, $40 sessions, location"
+        },
+        {
+          "url": "https://winkvb.com/private-training",
+          "what": "Private training: formats, rates, booking by request"
+        },
+        {
+          "url": "https://winkvb.com/about",
+          "what": "About page: women-owned, own private Burlingame facility, mission, NCVA Power League competitors (staff biographies not used)"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "brx-volleyball-club",
+      "name": "BRX Volleyball Club",
+      "shortName": "BRX",
+      "aliases": [
+        "BRX"
+      ],
+      "website": "https://www.brxvolleyballclub.com/",
+      "city": "South San Francisco",
+      "region": "peninsula",
+      "youth": true,
+      "description": "BRX Volleyball Club says its name stands for Build, Rise, Excel and that it trains at Bay Area Sports House (BASH) on Beacon Street in South San Francisco. Its site lists girls teams from 10s to 18s for the 2026/2027 season, a boys team, a 10-and-under program and skill clinics.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls teams, 10s-18s",
+          "detail": "2026/2027 season: 10 Purple, 11 Purple, 12 Purple, 12 Black, 13 Purple, 13 Black, 14 Purple, 15 Purple, 16 Purple, 17 Purple and 18 Purple",
+          "source": "https://www.brxvolleyballclub.com/blank-7"
+        },
+        {
+          "name": "Club Development Program (ages 11-18)",
+          "detail": "Described in the FAQ as the pathway for athletes seeking advanced training and competition; programs are held mainly at BASH, 147 Beacon St, South San Francisco; club fees vary by age group and team level",
+          "source": "https://www.brxvolleyballclub.com/blank-2"
+        },
+        {
+          "name": "BRX Next Generation (10 & Under)",
+          "detail": "Introductory program for boys and girls aged 10 and under; sessions listed at $55",
+          "source": "https://www.brxvolleyballclub.com/brx-next-generation-clinic"
+        },
+        {
+          "name": "Girls Hitting Clinic",
+          "detail": "Sessions listed at $85 (including a 10U/11U/12U group); 10-session package $850",
+          "source": "https://www.brxvolleyballclub.com/blank-5-1"
+        },
+        {
+          "name": "Girls skill clinics",
+          "detail": "Menu lists girls libero, hitting, setting, serving & passing and serving & defence clinics and an all skills clinic",
+          "source": "https://www.brxvolleyballclub.com/"
+        },
+        {
+          "name": "Clinics, Open Gym and Elite Lab",
+          "detail": "FAQ: clinics are open to athletes from any club; Open Gym is play with coach evaluation; Elite Lab combines sports psychology, athletic performance training and skill work",
+          "source": "https://www.brxvolleyballclub.com/blank-2"
+        }
+      ],
+      "rosterPages": [
+        "https://www.brxvolleyballclub.com/blank-8-2",
+        "https://www.brxvolleyballclub.com/blank-8",
+        "https://www.brxvolleyballclub.com/blank-8-1",
+        "https://www.brxvolleyballclub.com/blank-8-1-1",
+        "https://www.brxvolleyballclub.com/blank-8-1-2",
+        "https://www.brxvolleyballclub.com/blank-8-1-2-2",
+        "https://www.brxvolleyballclub.com/blank-8-1-2-1",
+        "https://www.brxvolleyballclub.com/blank-8-1-2-1-1",
+        "https://www.brxvolleyballclub.com/blank-8-1-2-1-1-1",
+        "https://www.brxvolleyballclub.com/blank-8-1-2-1-1-1-1",
+        "https://www.brxvolleyballclub.com/blank-8-1-2-1-1-1-2"
+      ],
+      "sources": [
+        {
+          "url": "https://www.brxvolleyballclub.com/",
+          "what": "Home page: BRX Volleyball Club, menu of girls and boys teams and clinics, location 147 Beacon St, South San Francisco, news items"
+        },
+        {
+          "url": "https://www.brxvolleyballclub.com/blank",
+          "what": "About page: meaning of BRX (Build, Rise, Excel), mission, trains at Bay Area Sports House (BASH) in South San Francisco"
+        },
+        {
+          "url": "https://www.brxvolleyballclub.com/brx-co-founders",
+          "what": "Founders page: founded by three volleyball professionals (no founding year given)"
+        },
+        {
+          "url": "https://www.brxvolleyballclub.com/blank-7",
+          "what": "Girls teams page: 2026/2027 season team list, 10 Purple to 18 Purple"
+        },
+        {
+          "url": "https://www.brxvolleyballclub.com/blank-2",
+          "what": "FAQ: programs offered (Next Generation, Club Development), ages, where programs are held, clinics, open gym, fees policy"
+        },
+        {
+          "url": "https://www.brxvolleyballclub.com/brx-next-generation-clinic",
+          "what": "BRX Next Generation (10 & under) program description and session price"
+        },
+        {
+          "url": "https://www.brxvolleyballclub.com/blank-5-1",
+          "what": "Girls Hitting Clinic description and prices"
+        },
+        {
+          "url": "https://www.brxvolleyballclub.com/blank-8",
+          "what": "11 Purple team page: public roster with jersey numbers (one of 11 girls team pages)"
+        },
+        {
+          "url": "https://www.brxvolleyballclub.com/boys-team",
+          "what": "Boys program page: one boys team (14-1) for 2026/2027"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "high-tide-volleyball-club",
+      "name": "High Tide Volleyball Club",
+      "shortName": "High Tide",
+      "aliases": [
+        "High Tide Volleyball",
+        "High Tide"
+      ],
+      "website": "https://www.hightidevb.com/",
+      "city": "Half Moon Bay",
+      "region": "peninsula",
+      "youth": true,
+      "description": "High Tide Volleyball Club is a Half Moon Bay club that says it is 'inspired by the tides of our coastal community' and holds its tryouts, clinics and open gyms at the Sea Crest School gym. Its site describes U11-U14 girls club teams for 2026-2027 and all-skills clinics and open gyms for girls and boys.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "U11-U14 girls club teams",
+          "detail": "2026-2027 tryouts Sunday October 11 with a makeup on October 12 at Sea Crest School Gymnasium, 901 Arnold Way, Half Moon Bay; $30; USAV/NCVA membership required; signing day October 14",
+          "source": "https://www.hightidevb.com/tryout-registration"
+        },
+        {
+          "name": "All-Skills Clinics, grades 5-8",
+          "detail": "Boys and girls; four 2026 fall clinics on Sundays, 4:30-6:00pm, August 16 to November 29, at Sea Crest Gym; $180-$200 per clinic",
+          "source": "https://www.hightidevb.com/clinic-registration"
+        },
+        {
+          "name": "Open gyms",
+          "detail": "Summer series on Wednesdays, July 15 to August 5, 6:00-8:00pm at Sea Crest Gym; girls and boys in grades 3-12; $25 pre-registered, $30 drop-in",
+          "source": "https://www.hightidevb.com/open-gym-registration1751746678801"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.hightidevb.com/",
+          "what": "Home page (title 'High Tide Volleyball | Competitive Volleyball Club | Half Moon Bay, CA'): club values, 2026 fall clinics, 2026-27 U11-U14 tryouts at Sea Crest Gym"
+        },
+        {
+          "url": "https://www.hightidevb.com/tryout-registration",
+          "what": "Tryout registration: 2026-2027 tryouts for U11-U14 girls teams, dates, location, cost, USAV/NCVA membership"
+        },
+        {
+          "url": "https://www.hightidevb.com/clinic-registration",
+          "what": "Clinic registration: all-skills clinics for grades 5-8, dates, location, prices"
+        },
+        {
+          "url": "https://www.hightidevb.com/open-gym-registration1751746678801",
+          "what": "Open gym registration: summer open gyms, dates, who, prices, location"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "pacifica-ignite-volleyball-club",
+      "name": "Pacifica Ignite Volleyball Club",
+      "shortName": "PIVC",
+      "aliases": [
+        "PIVC",
+        "Ignite"
+      ],
+      "website": "https://www.pacificaignitevbc.org/",
+      "city": "Pacifica",
+      "region": "peninsula",
+      "youth": true,
+      "description": "Pacifica Ignite Volleyball Club says it was founded in 2024 because there was a need for organized volleyball on the northern San Mateo County coast, and that it is sanctioned through the NCVA. Its home gym is PacBay School in Pacifica, with other practices at Elite Sports Center Annex in South San Francisco; it runs girls 'Flash' club teams, coed clinics and a boys program.",
+      "founded": 2024,
+      "programs": [
+        {
+          "name": "Girls Flash Season (NCVA/WCVBA power and premier teams)",
+          "detail": "January to May; practice 3 times a week, conditioning/strength and tournament travel; a pre-season runs from late October to December; tryouts in October",
+          "source": "https://www.pacificaignitevbc.org/page/show/8840969-girls-teams-clinics-etc-"
+        },
+        {
+          "name": "11-14U Girls Club Season",
+          "detail": "Registration link on the girls page; families who missed tryouts are asked to email the club",
+          "source": "https://www.pacificaignitevbc.org/page/show/8840969-girls-teams-clinics-etc-"
+        },
+        {
+          "name": "Girls Flash Jr Season",
+          "detail": "January to May; practice once a week and 2 tournaments (NCVA/WCVBA)",
+          "source": "https://www.pacificaignitevbc.org/page/show/8840969-girls-teams-clinics-etc-"
+        },
+        {
+          "name": "Fall programs: Fall Ball League, Embers and Sparks",
+          "detail": "Fall Ball League (all skills); Embers, a 6-session coed development program; Sparks, an 8-session program for K-2",
+          "source": "https://www.pacificaignitevbc.org/page/show/8840969-girls-teams-clinics-etc-"
+        },
+        {
+          "name": "Summer programs",
+          "detail": "Coed summer league, technical trainings for girls in grades 3-12, open gyms, summer camps for grades 1-8 and high school intensives for grades 9-12",
+          "source": "https://www.pacificaignitevbc.org/page/show/8840969-girls-teams-clinics-etc-"
+        },
+        {
+          "name": "Coed clinics for K-2 (Sparks) and grades 3-8 (Embers)",
+          "detail": "Registration open from the home page; drop-in passes available",
+          "source": "https://www.pacificaignitevbc.org/home"
+        },
+        {
+          "name": "Other trainings",
+          "detail": "Small groups and 1:1 sessions, open gyms, positional trainings",
+          "source": "https://www.pacificaignitevbc.org/page/show/8840969-girls-teams-clinics-etc-"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.pacificaignitevbc.org/home",
+          "what": "Home page: practice locations (PacBay School, Pacifica; Elite Sports Center Annex, South San Francisco), launched June 2024, coed clinics, program names"
+        },
+        {
+          "url": "https://www.pacificaignitevbc.org/aboutus",
+          "what": "About: founded in 2024, northern San Mateo County coast, sanctioned through NCVA, year-round program, mission and values"
+        },
+        {
+          "url": "https://www.pacificaignitevbc.org/page/show/8739738-pivc-programs",
+          "what": "Programs page: programs and clinics at varying skill levels, competitive tournament play, boys and girls programs"
+        },
+        {
+          "url": "https://www.pacificaignitevbc.org/page/show/8840969-girls-teams-clinics-etc-",
+          "what": "Girls teams and clinics page: seasonal roadmap (summer, fall, winter/spring), Girls Flash seasons, 11-14U girls club season"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "sf-stars",
+      "name": "SF Stars",
+      "shortName": null,
+      "aliases": [],
+      "website": null,
+      "city": "San Francisco",
+      "region": "san-francisco",
+      "youth": true,
+      "description": "A San Francisco club registered in the NCVA 2027 Girls Power League with one 15s team. No club website could be found, so nothing more is known from the club itself.",
+      "founded": null,
+      "programs": [],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city and teams"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "cov-team-fb",
+      "name": "COV Team FB",
+      "shortName": null,
+      "aliases": [
+        "COV Frisco Bay",
+        "Frisco Bay Volleyball Club",
+        "Frisco Bay VBC"
+      ],
+      "website": null,
+      "city": "San Francisco",
+      "region": "san-francisco",
+      "youth": true,
+      "description": "A San Francisco club registered in the NCVA 2027 Girls Power League as COV Team FB with one 12s team; a 2023 NCVA seeding list shows the same club code under the name COV Frisco Bay. The website given in the NCVA list no longer shows a club site, so nothing more could be read from the club itself.",
+      "founded": null,
+      "programs": [],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city and teams"
+        },
+        {
+          "url": "https://ncva.com/downloads/2023_gplq_seeding_11.pdf",
+          "what": "NCVA 2023 Girls Power League qualifier seeding, 11s: team 'COV Frisco Bay 11-1' (G11FRISC1NC), club name 'COV Frisco Bay'"
+        },
+        {
+          "url": "https://rankings.usclubrankings.com/vb/rankings/2022%2013%20National%20Ranking/teams/frisco-bay-vbc-13-1",
+          "what": "USClubRankings team page: 'Frisco Bay VBC- CA 13 - 1' of 'Frisco Bay Volleyball Club- CA', with NCVA events in 2022 and 2025"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "diablo-valley-volleyball-club",
+      "name": "Diablo Valley Volleyball Club",
+      "shortName": "Diablo",
+      "aliases": [
+        "Diablo",
+        "Diablo Volleyball",
+        "Diablo Volleyball Club",
+        "Diablo VBC"
+      ],
+      "website": "https://diablovolleyball.org/",
+      "city": "Walnut Creek",
+      "region": "east-bay",
+      "youth": true,
+      "description": "Diablo Valley Volleyball Club says it is a non-profit serving boys and girls in and around the Walnut Creek and Brentwood areas, and that it has run for over 30 years as \"one of the original girls volleyball clubs in Northern California\". It lists 2027 girls' Power and Premier teams from 11s to 18s, practising at school and community gyms in Walnut Creek and Brentwood; its mailing address is a P.O. box in Concord.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls Power teams, 12s-18s (2027)",
+          "detail": "Eleven teams: 18 Black, 17 Black, 16 Black, 16 Green, 15 Black, 15 Green, 15 Brentwood, 14 Black, 14 Green, 13 Black, 12 Black; all listed as Walnut Creek except 15 Brentwood (Brentwood)",
+          "source": "https://diablovolleyball.org/girls-teams/"
+        },
+        {
+          "name": "Girls Premier teams, 11s-16s (2027)",
+          "detail": "16 White, 15 White, 14 White, 13 Green, 12 Green and 11 Black (combined with 12 Green); all listed as Walnut Creek",
+          "source": "https://diablovolleyball.org/girls-teams/"
+        },
+        {
+          "name": "Girls tryouts",
+          "detail": "Tryouts for the 2026-2027 season have concluded; the page gives the 2026-2027 age definitions for 11s to 18s",
+          "source": "https://diablovolleyball.org/girls-tryout-info/"
+        },
+        {
+          "name": "Summer camps",
+          "detail": "2026 summer camps have concluded: youth camps, girls' and boys' high school camps, a Girls ELITE camp and a Brentwood camp",
+          "source": "https://diablovolleyball.org/summer-camps/"
+        },
+        {
+          "name": "Camps and clinics",
+          "detail": "Camps and clinics for all skill levels; no upcoming dates listed when read",
+          "source": "https://diablovolleyball.org/camps-clinics/"
+        },
+        {
+          "name": "Open gyms",
+          "detail": "$10 per player at Tice Valley Gym and Walnut Creek Intermediate; none scheduled when read",
+          "source": "https://diablovolleyball.org/open-gyms/"
+        },
+        {
+          "name": "Beach volleyball program",
+          "detail": "Program description only; no dates listed. The practice-locations page lists the Heather Farm Park sand courts in Walnut Creek",
+          "source": "https://diablovolleyball.org/beach/"
+        }
+      ],
+      "rosterPages": [
+        "https://diablovolleyball.org/girls-teams/"
+      ],
+      "sources": [
+        {
+          "url": "https://diablovolleyball.org/",
+          "what": "Home page: menu of girls' Power and Premier teams, boys' division, camps; mailing address P.O. Box 69, Concord, CA 94522"
+        },
+        {
+          "url": "https://diablovolleyball.org/about/",
+          "what": "About: non-profit serving the Walnut Creek and Brentwood areas, 'for over 30 years', member of USAV and NCVA"
+        },
+        {
+          "url": "https://diablovolleyball.org/girls/",
+          "what": "Girls division: 'one of the original girls volleyball clubs in Northern California', 'more than three decades'; past results"
+        },
+        {
+          "url": "https://diablovolleyball.org/girls-teams/",
+          "what": "2027 girls' Power and Premier teams with practice area (Walnut Creek or Brentwood)"
+        },
+        {
+          "url": "https://diablovolleyball.org/girls-tryout-info/",
+          "what": "2026-2027 tryouts concluded; age definitions"
+        },
+        {
+          "url": "https://diablovolleyball.org/practice-locations/",
+          "what": "Practice gyms in Walnut Creek (Tice Valley Gym, Walnut Creek Intermediate, Foothill Middle School, Heather Farm Park sand courts) and Brentwood (Heritage High School, Adams, Bristow and Old River schools)"
+        },
+        {
+          "url": "https://diablovolleyball.org/girls-16-green/",
+          "what": "A team page: 2027 tournament schedule, practice days, season cost; no player roster"
+        },
+        {
+          "url": "https://diablovolleyball.org/summer-camps/",
+          "what": "2026 summer camp sessions (concluded)"
+        },
+        {
+          "url": "https://diablovolleyball.org/camps-clinics/",
+          "what": "Camps and clinics overview"
+        },
+        {
+          "url": "https://diablovolleyball.org/open-gyms/",
+          "what": "Open gym price and locations"
+        },
+        {
+          "url": "https://diablovolleyball.org/beach/",
+          "what": "Beach volleyball program description"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "vibe-volleyball-club",
+      "name": "Vibe Volleyball Club",
+      "shortName": "Vibe",
+      "aliases": [
+        "Vibe VBC",
+        "Vibe",
+        "Vibe Volleyball"
+      ],
+      "website": "https://www.vbvibe.com/",
+      "city": "Walnut Creek",
+      "region": "east-bay",
+      "youth": true,
+      "description": "Vibe Volleyball Club says it is a non-profit offering club teams, development programs, camps and sand volleyball for players of all ages and skill levels, with its own gyms in Walnut Creek and Concord and rented gyms in Danville, Alamo and Orinda. For the 2026-27 season its site lists girls' teams in the 11s to 16s age groups.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls club teams, 11s-16s (2026-27)",
+          "detail": "25 teams listed as Power Elite, Power, Premier or Regional, practising two to three times a week in Walnut Creek, Danville, Alamo, Orinda or Concord; season fees from $3,600 (11s Premier/Regional) to $5,700-$6,700 (13s-16s Power Elite)",
+          "source": "https://www.vbvibe.com/club-season"
+        },
+        {
+          "name": "Girls tryouts (2026-27)",
+          "detail": "Tryouts complete; a supplemental tryout for 11s-14s was held October 13 at the Walnut Creek gym; the page says five 15s teams and four 16s teams were formed",
+          "source": "https://www.vbvibe.com/girls-tryouts-2026"
+        },
+        {
+          "name": "Juniors Development League (girls ages 9-12)",
+          "detail": "'Club-lite' six-month program from mid-November to early May, two practices a week in Walnut Creek, Concord or Alamo/Danville, five WCVBA tournaments from February to May; $2,450",
+          "source": "https://www.vbvibe.com/jrs-development-league"
+        },
+        {
+          "name": "Kids Court 'Super Futures' (ages 7-10)",
+          "detail": "22 weeks, Fridays 4-5pm, November 6 to April 23 at the Walnut Creek and Concord gyms; $495",
+          "source": "https://www.vbvibe.com/futures"
+        },
+        {
+          "name": "Winter development programs (9s-13s)",
+          "detail": "December 8 to end of February 2027, once a week in Walnut Creek, Alamo or Concord; $195-$295",
+          "source": "https://www.vbvibe.com/spring-development"
+        },
+        {
+          "name": "Fall Ball (10s-14s)",
+          "detail": "Eight-week program, August 17 to October 9, 2026 (concluded), in Walnut Creek, Concord, Alamo/Danville and Orinda; the page says 2027 should be similar",
+          "source": "https://www.vbvibe.com/fall-ball"
+        },
+        {
+          "name": "Summer clinics",
+          "detail": "Summer 2027 programs to be announced in April or May; 2026 sessions for ages 7 to 14s are shown as a guide",
+          "source": "https://www.vbvibe.com/summer-clinics2026"
+        },
+        {
+          "name": "Sand volleyball",
+          "detail": "Summer sessions (June 1 to July 31) at Northgate High School, Walnut Creek, and Moraga Commons; $700; optional CBVA tournaments",
+          "source": "https://www.vbvibe.com/sand-program"
+        },
+        {
+          "name": "Private lessons and conditioning",
+          "detail": null,
+          "source": "https://www.vbvibe.com/ourprograms"
+        }
+      ],
+      "rosterPages": [
+        "https://www.vbvibe.com/club-season"
+      ],
+      "sources": [
+        {
+          "url": "https://www.vbvibe.com/",
+          "what": "Home page: mission, programs menu, address 2640 Shadelands Drive, Walnut Creek, CA 94598"
+        },
+        {
+          "url": "https://www.vbvibe.com/aboutus",
+          "what": "About: non-profit, Walnut Creek and Concord facilities, rented gyms in Danville/Alamo and Orinda; practice locations with addresses"
+        },
+        {
+          "url": "https://www.vbvibe.com/ourprograms",
+          "what": "Programs overview: club season months, juniors development, seasonal sessions, Kids Court, sand, private lessons; programs for both girls and boys"
+        },
+        {
+          "url": "https://www.vbvibe.com/club-season",
+          "what": "2026/2027 club season: table of teams by age group, team type and practice location; season fees"
+        },
+        {
+          "url": "https://www.vbvibe.com/girls-tryouts-2026",
+          "what": "2026-27 girls' tryouts: complete, supplemental tryout, number of 15s and 16s teams"
+        },
+        {
+          "url": "https://www.vbvibe.com/jrs-development-league",
+          "what": "Juniors Development League details for 2026-27"
+        },
+        {
+          "url": "https://www.vbvibe.com/futures",
+          "what": "Kids Court program for ages 7-10"
+        },
+        {
+          "url": "https://www.vbvibe.com/spring-development",
+          "what": "Winter 2027 development sessions"
+        },
+        {
+          "url": "https://www.vbvibe.com/fall-ball",
+          "what": "Fall Ball 2026 sessions"
+        },
+        {
+          "url": "https://www.vbvibe.com/summer-clinics2026",
+          "what": "Summer clinics: 2027 to be announced, 2026 sessions listed"
+        },
+        {
+          "url": "https://www.vbvibe.com/sand-program",
+          "what": "Sand volleyball sessions"
+        },
+        {
+          "url": "https://www.vbvibe.com/contact-impact",
+          "what": "Contact: Walnut Creek address and phone"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "danville-volleyball-club",
+      "name": "Danville Volleyball Club",
+      "shortName": null,
+      "aliases": [
+        "Danville"
+      ],
+      "website": "https://www.danvillevolleyballclub.com/",
+      "city": "Danville",
+      "region": "east-bay",
+      "youth": true,
+      "description": "Danville Volleyball Club runs girls' club teams for 5th to 8th graders (11U-14U) and coed Minis and Juniors programs for 1st to 5th graders at The Athenian School in Danville. It says it will field three teams for 2026-2027 (12U, 13U and 14U) with local, drivable tournaments.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls club teams, 11U-14U (5th-8th grade), 2026-2027",
+          "detail": "Three teams (12U, 13U, 14U), described as power teams; season November to mid or late May; practices Mondays and Wednesdays 7-9pm at The Athenian School; about one tournament a month January to May; club fees $5,500-$6,200 plus a $510 apparel package",
+          "source": "https://www.danvillevolleyballclub.com/girls-summer-camps---tryouts"
+        },
+        {
+          "name": "Pre-tryout evaluations, open gyms and tryouts (11/12U, 13U, 14U)",
+          "detail": "Held at The Athenian School in September and October; the dated schedule still shown on the page is for October 2025",
+          "source": "https://www.danvillevolleyballclub.com/girls-summer-camps---tryouts"
+        },
+        {
+          "name": "Juniors program (3rd-5th grade, boys and girls)",
+          "detail": "Sundays 5:00-6:30pm at The Athenian School, in seasonal sessions; winter (December-January) and spring (February-May) 2027 registration open",
+          "source": "https://www.danvillevolleyballclub.com/juniors"
+        },
+        {
+          "name": "Minis program (1st and 2nd grade, boys and girls)",
+          "detail": "Sundays 5:00-6:15pm at The Athenian School, year-round, registration by individual dates",
+          "source": "https://www.danvillevolleyballclub.com/minis-coed-1st--2nd-grade"
+        },
+        {
+          "name": "Sunday skills camps (5th-8th grade girls)",
+          "detail": "Sundays 6:30-8:00pm at The Athenian School, August 16 to September 20; tryout preparation for 11U-14U",
+          "source": "https://www.danvillevolleyballclub.com/skills-camps-5th-8th"
+        },
+        {
+          "name": "Fall Ball (5th-8th grade, 11U-14U)",
+          "detail": "Page still shows the 2025 schedule: Tuesdays and Thursdays 7:00-8:45pm, August 12 to September 25, at The Athenian School",
+          "source": "https://www.danvillevolleyballclub.com/fall-ball"
+        },
+        {
+          "name": "Sunday positional and skills clinics (5th-8th grade)",
+          "detail": "Page still shows the 2025 schedule: all-skills, setter, hitter and DS/libero clinics on Sundays, August 10 to September 28",
+          "source": "https://www.danvillevolleyballclub.com/sunday-skills-clinics"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.danvillevolleyballclub.com/",
+          "what": "Home page: programs (Minis, Juniors, Fall Ball, skills camp, girls' club teams for 5th-8th grade), location The Athenian School, Danville"
+        },
+        {
+          "url": "https://www.danvillevolleyballclub.com/girls-summer-camps---tryouts",
+          "what": "Club teams: 2026-2027 pre-tryout events and tryouts, three teams, practices, tournaments, fees"
+        },
+        {
+          "url": "https://www.danvillevolleyballclub.com/juniors",
+          "what": "Juniors program for 3rd-5th grade (the address /club-program-overview redirects here)"
+        },
+        {
+          "url": "https://www.danvillevolleyballclub.com/minis-coed-1st--2nd-grade",
+          "what": "Minis program for 1st and 2nd grade"
+        },
+        {
+          "url": "https://www.danvillevolleyballclub.com/skills-camps-5th-8th",
+          "what": "Sunday skills camps for 5th-8th grade girls"
+        },
+        {
+          "url": "https://www.danvillevolleyballclub.com/fall-ball",
+          "what": "2025 Fall Ball schedule and description"
+        },
+        {
+          "url": "https://www.danvillevolleyballclub.com/sunday-skills-clinics",
+          "what": "2025 Sunday positional and skills clinics"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "lakas-volleyball-club",
+      "name": "Lakas Volleyball Club",
+      "shortName": "Lakas",
+      "aliases": [
+        "Lakas",
+        "Lakas Volleyball"
+      ],
+      "website": "https://www.lakasvb.com/",
+      "city": "Hayward",
+      "region": "east-bay",
+      "youth": true,
+      "description": "Lakas Volleyball says it was established in 2011 in Union City, first to prepare one high school's players for their seasons, and now takes high school and middle school athletes from across the Bay Area; \"lakas\" means \"strength\" in Tagalog. Its site gives a Hayward gym, House of Hustle, as its address and lists 2026-2027 girls' Elite, Power and Premier teams from 12s to 18s, plus a boys' program.",
+      "founded": 2011,
+      "programs": [
+        {
+          "name": "Girls club teams, 12s-18s (2026-2027)",
+          "detail": "Sixteen teams: 12s Power; 13s, 14s, 15s and 16s each with Elite, Power and Premier/Power 2; 17s Elite and Power; 18s Power",
+          "source": "https://www.lakasvb.com/girls-program1"
+        },
+        {
+          "name": "Team tiers: Elite, Power, Premier",
+          "detail": "Elite: practice three times a week from November 30, NCVA Power League and three national qualifiers; Power: twice a week, NCVA Power League; Premier: twice a week, NCVA Premier League",
+          "source": "https://www.lakasvb.com/girls-program1"
+        },
+        {
+          "name": "Girls tryouts, open gyms and fall ball (10U-14U)",
+          "detail": "Sign-up forms linked from the site menu: 10U-14U tryouts for the 2026-27 season, 11U-14U open gyms, girls' 11U-14U fall ball tryouts",
+          "source": "https://www.lakasvb.com/"
+        },
+        {
+          "name": "Camps and clinics",
+          "detail": "June clinics for 14 and under and for high school players (all skill levels); no year given",
+          "source": "https://www.lakasvb.com/girls-program"
+        }
+      ],
+      "rosterPages": [
+        "https://www.lakasvb.com/girls-program1",
+        "https://sportsrecruits.com/organization/lakas_vb"
+      ],
+      "sources": [
+        {
+          "url": "https://www.lakasvb.com/",
+          "what": "Home page: club motto, menu of girls' and boys' programs and tryout forms, address House of Hustle, 3532 Arden Rd, Hayward 94545"
+        },
+        {
+          "url": "https://www.lakasvb.com/general-2",
+          "what": "Our organization: established 2011 in Union City, meaning of the name, mission"
+        },
+        {
+          "url": "https://www.lakasvb.com/girls-program1",
+          "what": "Girls program: 2026-2027 season teams and tier details"
+        },
+        {
+          "url": "https://www.lakasvb.com/team-tiers",
+          "what": "Descriptions of Power, Premier and Elite teams"
+        },
+        {
+          "url": "https://www.lakasvb.com/club-volleyball",
+          "what": "General explainer on club volleyball; links to WCVBA, NCVA, AAU and JVA"
+        },
+        {
+          "url": "https://www.lakasvb.com/girls-program",
+          "what": "Camps and clinics: June clinic sign-up links"
+        },
+        {
+          "url": "https://www.lakasvb.com/contact",
+          "what": "Contact: House of Hustle, 3532 Arden Road, Hayward, CA 94545"
+        },
+        {
+          "url": "https://www.lakasvb.com/tournament-recap",
+          "what": "Tournament recaps from January to April 2026 (NCVA Power League qualifier, WCVBA league)"
+        },
+        {
+          "url": "https://sportsrecruits.com/organization/lakas_vb",
+          "what": "The club's SportsRecruits organization page: team list with athlete profiles"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "oakland-rockstars",
+      "name": "Oakland Rockstars",
+      "shortName": "Rockstars",
+      "aliases": [
+        "Oakland Rockstars Volleyball",
+        "Rockstars"
+      ],
+      "website": "https://www.oaklandfcc.org/volleyball",
+      "city": "Oakland",
+      "region": "east-bay",
+      "youth": true,
+      "description": "Oakland Rockstars is a youth volleyball program run at First Covenant Church of Oakland, in the Redwood Heights neighborhood; it says it is \"an affordable choice within Oakland city limits\", that its focus is volleyball rather than religion, and that financial assistance is available. For 2026-27 it lists five girls' teams from U13 to U15 and coed winter clinics.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls club teams, U13-U15 (2026-27)",
+          "detail": "Five teams: U13 Power, U14 Power, U13/U14 Premier and two U15 Power; late November to late May; 2-3 practices a week and 1-2 weekend tournaments a month January to May; $2,400-$3,400 depending on the team",
+          "source": "https://www.oaklandfcc.org/volleyball"
+        },
+        {
+          "name": "Coed winter clinics (Beginner and Intermediate)",
+          "detail": "December to February: Beginner on Thursdays 4-5:30pm (December 10 to February 11), Intermediate on Fridays 7-8:30pm (December 11 to February 12); $200 for eight sessions; not open to players on the 2026-27 teams",
+          "source": "https://www.oaklandfcc.org/volleyball"
+        },
+        {
+          "name": "Private coaching",
+          "detail": "One-on-one $50 an hour; small groups $25-$35 an hour per player",
+          "source": "https://www.oaklandfcc.org/volleyball"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.oaklandfcc.org/volleyball",
+          "what": "The club's page on the church's site: goal, 2026-27 girls' teams, winter clinics, private coaching, FAQ (gym at 4000 Redwood Road, Oakland; financial assistance)"
+        },
+        {
+          "url": "https://www.oaklandfcc.org/events/volleyball",
+          "what": "Church events entry 'Oakland Rockstars Volleyball: Open Gyms, Teams, and Clinics', linking to the page above; address 4000 Redwood Road, Oakland, CA 94619"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "bay-area-eagles-volleyball-club",
+      "name": "Bay Area Eagles Volleyball Club",
+      "shortName": "Bay Area Eagles",
+      "aliases": [
+        "Bay Area Eagles",
+        "BAE"
+      ],
+      "website": "https://bayareaeagles.com/",
+      "city": "San Leandro",
+      "region": "east-bay",
+      "youth": true,
+      "description": "Bay Area Eagles Volleyball Club says it trains players from age seven with local teams, camps, clinics and private lessons, and describes a \"supportive and family-style approach\". It lists two practice facilities, its own training facility in Oakland and Nothing But Net in San Leandro, and 2027 girls' Gold, Black and Red teams from 10s to 18s, plus a boys' program.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls club teams, 10s-18s (2027)",
+          "detail": "Seventeen teams: Gold at 10 through 18; Black at 14 and 16; Red at 12 through 17",
+          "source": "https://bayareaeagles.com/2027-teams"
+        },
+        {
+          "name": "Future Eagles Developmental Program (10U-16U)",
+          "detail": "November 14, 2026 to May 30, 2027; Saturdays and Sundays 3-5pm at the Oakland training facility; no travel commitment. Tuition is given as $1,500 on the program page and $2,500 on the camps/clinics page",
+          "source": "https://bayareaeagles.com/future-eagles-developmental-program"
+        },
+        {
+          "name": "December skill clinics (10U-18U)",
+          "detail": "Hitting, setting and libero clinics on December 27-30 at the Oakland training facility; $60 per two-hour session, free to current club athletes",
+          "source": "https://bayareaeagles.com/bay-area-eagles-december-skill-clinics"
+        },
+        {
+          "name": "Private lessons (one-on-one training)",
+          "detail": null,
+          "source": "https://bayareaeagles.com/campsclinics"
+        }
+      ],
+      "rosterPages": [
+        "https://bayareaeagles.com/2027-teams"
+      ],
+      "sources": [
+        {
+          "url": "https://bayareaeagles.com/",
+          "what": "Home page: programs from age seven, clinics, facilities (1680 14th St, Oakland; Nothing But Net, 590 Whitney St, San Leandro)"
+        },
+        {
+          "url": "https://bayareaeagles.com/about",
+          "what": "About: approach, mission and vision"
+        },
+        {
+          "url": "https://bayareaeagles.com/locations",
+          "what": "Practice facilities in Oakland and San Leandro"
+        },
+        {
+          "url": "https://bayareaeagles.com/2027-teams",
+          "what": "2027 girls' teams by Gold, Black and Red tiers"
+        },
+        {
+          "url": "https://bayareaeagles.com/campsclinics",
+          "what": "Camps/clinics: Future Eagles tuition ($2,500), private training"
+        },
+        {
+          "url": "https://bayareaeagles.com/future-eagles-developmental-program",
+          "what": "Future Eagles program (rendered in a browser): ages, dates, days, location, tuition ($1,500)"
+        },
+        {
+          "url": "https://bayareaeagles.com/bay-area-eagles-december-skill-clinics",
+          "what": "December skill clinics: ages, dates, price, location"
+        },
+        {
+          "url": "https://bayareaeagles.com/contact",
+          "what": "Contact page: program email addresses"
+        },
+        {
+          "url": "https://bayareaeagles.com/girls-program",
+          "what": "Girls program page (rendered in a browser): shows only 'No publicly visible products'"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "stream-valley-volleyball-club",
+      "name": "Stream Valley Volleyball Club",
+      "shortName": "Stream Valley",
+      "aliases": [
+        "Stream Valley Volleyball",
+        "Stream Valley"
+      ],
+      "website": "https://streamvalleyvc.com/",
+      "city": "San Ramon",
+      "region": "east-bay",
+      "youth": true,
+      "description": "Stream Valley Volleyball Club gives a San Ramon address and says it holds practices in Dublin, San Ramon and Pleasanton and will \"represent Tri-Valley in competition across Northern California\". For 2026-27 it says it fields seven girls' teams from 11/12s to 15s: Blue teams in the NCVA Power League and Green teams in the WCVBA Bay Area Regional League.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Girls club teams, U11-U15 (2026-27)",
+          "detail": "Seven teams: 11/12 Green, 12 Blue, 13 Green, 13 Blue, 14 Green, 14 Blue and 15; Blue teams play the NCVA Power League, Green teams the WCVBA Bay Area Regional League; season fee $3,799 (50 training sessions, 13 tournament days, uniforms)",
+          "source": "https://streamvalleyvc.com/volleyball-club-season"
+        },
+        {
+          "name": "Girls U11-U14 tryouts",
+          "detail": "October 10 (U11 and U12) and October 11 (U13 and U14) at Stager Gym, Dublin; first team practice October 20, 2026; tournaments January to May",
+          "source": "https://streamvalleyvc.com/girls-u11-u14-tryouts"
+        },
+        {
+          "name": "Girls U15 tryouts (2026/27)",
+          "detail": "Pre-tryout clinics July 21 and 23 at Stager Community Gym, Dublin; tryouts July 25 (the page names both Pine Valley Community Gym, San Ramon, and Stager Community Gym)",
+          "source": "https://streamvalleyvc.com/girls-u15-tryouts"
+        },
+        {
+          "name": "Youth Player Development Program (ages 9-13)",
+          "detail": "Saturdays 6-8pm from December 5, 2026 at Pine Valley Gymnasium; $150 per month; the page says 'girls and boys' in the text and 'Girls 9-13' in the title",
+          "source": "https://streamvalleyvc.com/youth-development"
+        },
+        {
+          "name": "Fall pre-season training 2026 (girls 10-14)",
+          "detail": "Nine weeks, Tuesdays and Thursdays from August 11 to October 8, 2026 (concluded); tentative locations Stager Community Gym, Dublin, and Hart Middle School, Pleasanton; $699",
+          "source": "https://streamvalleyvc.com/fall-pre-season"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://streamvalleyvc.com/",
+          "what": "Home page (read through a fetch service): San Ramon mailing address, practices in Dublin, San Ramon and Pleasanton, 2026-27 teams and leagues, menu of programs"
+        },
+        {
+          "url": "https://streamvalleyvc.com/stream-valley-volleyball",
+          "what": "About page: Tri-Valley, practice cities, teams and leagues"
+        },
+        {
+          "url": "https://streamvalleyvc.com/volleyball-club-season",
+          "what": "Club season: age groups U11-U15, NCVA and WCVBA, tournaments, season fee"
+        },
+        {
+          "url": "https://streamvalleyvc.com/girls-u11-u14-tryouts",
+          "what": "U11-U14 tryout dates and location; Blue and Green team descriptions"
+        },
+        {
+          "url": "https://streamvalleyvc.com/girls-u15-tryouts",
+          "what": "U15 tryouts and pre-tryout clinics for 2026/27"
+        },
+        {
+          "url": "https://streamvalleyvc.com/youth-development",
+          "what": "Youth development program: ages, day, start date, gym, fee"
+        },
+        {
+          "url": "https://streamvalleyvc.com/fall-pre-season",
+          "what": "Fall pre-season training 2026"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "napa-storm-volleyball-club",
+      "name": "Napa Storm Volleyball Club",
+      "shortName": "Napa Storm",
+      "aliases": [
+        "Napa Storm",
+        "Storm"
+      ],
+      "website": "https://www.napastorm.com/",
+      "city": "Napa",
+      "region": "elsewhere",
+      "youth": true,
+      "description": "Napa Storm Volleyball Club's site lists 15s-17s club teams, a non-travel Academy of weekend clinics for kindergarten to 10th grade held at Napa Valley College, and a two-day January camp for 5th-12th grade girls. It says its programs are open to athletes from any club or none.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "15s-17s club teams",
+          "detail": "Shown as a tile on the home page, with separate coaching-staff pages for 15s, 16s and 17s; no public team or roster page, and the tryouts page asks for a login",
+          "source": "https://www.napastorm.com/"
+        },
+        {
+          "name": "The Academy (K-10th grades)",
+          "detail": "Home-based, non-travel 'mini club season' of Saturday and Sunday clinics at Napa Valley College for beginner to intermediate players, ending with an in-house tournament; groups Sparks (K-2nd, free), Zaps (3rd-4th, $20 a session), Amps (5th-6th, $40) and Bolts (7th-10th, $40); 2027 Spring Academy registration 'coming soon'",
+          "source": "https://www.napastorm.com/academy"
+        },
+        {
+          "name": "Winter Volleyball Academy clinics (K-10th grades)",
+          "detail": "Sessions listed for October 31 and November 1, 8, 14 and 21 (no year printed)",
+          "source": "https://www.napastorm.com/"
+        },
+        {
+          "name": "Blizzard Ball Camp",
+          "detail": "Described as the second annual camp: January 2-3 (Saturday-Sunday, no year printed), 10am-3pm, for 5th-12th grade girls, beginner to advanced; sessions on serve and pass, setting and ball control, offense, and defense",
+          "source": "https://www.napastorm.com/camps"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.napastorm.com/",
+          "what": "Home page (rendered in a browser; SportsEngine site): menu, Winter Volleyball Academy session dates, '15s-17s Teams' and coaching-staff tiles, NCVA logo"
+        },
+        {
+          "url": "https://www.napastorm.com/academy",
+          "what": "The Academy page: location Napa Valley College, age groups, prices, weekend schedule, 'Napa Storm Volleyball Club' named as the organisation, programs open to athletes from any or no club"
+        },
+        {
+          "url": "https://www.napastorm.com/camps",
+          "what": "Camps page: Blizzard Ball Camp dates, ages and session plan"
+        },
+        {
+          "url": "https://www.napastorm.com/sitemap",
+          "what": "Site map: pages for home, coaching staff (15s, 16s, 17s), camps and the Academy; no teams or roster page"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city (El Cerrito) and teams (12, 14, 15, 16 and 17 Black)"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "albany-berkeley-volleyball",
+      "name": "Albany Berkeley Volleyball",
+      "shortName": "ABV",
+      "aliases": [
+        "ABV",
+        "Albany Berkeley Volleyball Club",
+        "ABV Flash",
+        "Flash"
+      ],
+      "website": "https://www.abvolleyball.org/",
+      "city": "Albany",
+      "region": "east-bay",
+      "youth": true,
+      "description": "Albany Berkeley Volleyball (ABV) says it promotes youth volleyball for 6th to 11th graders with programs meant to be accessible to families at an affordable cost, and that it completed its inaugural year in 2014. Its clinics, camp and Flash club teams use school gyms in Albany and El Cerrito.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Flash club teams: All-Star (17s), 15s, 14s and 13s",
+          "detail": "The site says all four teams have started their seasons and that experienced players in those age divisions can email about a roster spot",
+          "source": "https://www.abvolleyball.org/flash"
+        },
+        {
+          "name": "Flash LITE teams (boys and girls, ages 11-14)",
+          "detail": "Team-based program with a weekly time commitment, half-day local tournaments and a monthly price; practices start in November; waitlist open for a Saturday 9-11am team at El Cerrito High School for 12-13 year olds; session 2 sign-up in January 2027",
+          "source": "https://www.abvolleyball.org/"
+        },
+        {
+          "name": "Sunday clinics, Level 1 and Level 2",
+          "detail": "Level 1 for boys and girls aged 11-12, Level 2 for girls aged 13-15 (boys from 12); December 6, 13 and 20, 11:00am-12:30pm at El Cerrito High School; a Level 3 clinic for experienced girls aged 13-16 is also described",
+          "source": "https://www.abvolleyball.org/clinics"
+        },
+        {
+          "name": "Private lessons",
+          "detail": "One-on-one or small group, at El Cerrito High School and Korematsu Middle School after practices and clinics, arranged with coaches working as independent contractors",
+          "source": "https://www.abvolleyball.org/clinics"
+        },
+        {
+          "name": "Co-ed summer camp, Levels 1 and 2",
+          "detail": "July 27-31, 2026, ages 11-14, 9:00am-3:00pm at Albany High School; $180 a day or $850 for the week",
+          "source": "https://www.abvolleyball.org/camps"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.abvolleyball.org/",
+          "what": "Home page: what ABV is (6th-11th grade, inaugural year completed in 2014), Flash LITE recruiting and waitlist, update dated 11/24/2026"
+        },
+        {
+          "url": "https://www.abvolleyball.org/flash",
+          "what": "Club teams (Flash) page: All-Star (17s), 15s, 14s and 13s teams under way, Flash LITE sessions"
+        },
+        {
+          "url": "https://www.abvolleyball.org/clinics",
+          "what": "Clinics page: December Sunday clinic dates, levels, private lessons, and the four gym locations in Albany and El Cerrito"
+        },
+        {
+          "url": "https://www.abvolleyball.org/camps",
+          "what": "Camps 2026 page: co-ed summer camp dates, ages, fees and Albany High School address"
+        },
+        {
+          "url": "https://www.abvolleyball.org/local-clubs",
+          "what": "Other local clubs page: distances measured from ABV, with Albany and the Albany Berkeley area as the reference point"
+        },
+        {
+          "url": "https://www.abvolleyball.org/contact",
+          "what": "Contact page: contact form and club email at the abvolleyball.org domain"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "infinite-training-volleyball-club",
+      "name": "Infinite Training Volleyball Club",
+      "shortName": "ITVC",
+      "aliases": [
+        "ITVC",
+        "Infinite",
+        "Infinite Training"
+      ],
+      "website": "https://www.infinitetrainingvc.com/",
+      "city": "Pleasant Hill",
+      "region": "east-bay",
+      "youth": true,
+      "description": "Infinite Training Volleyball Club's site lists 15, 16 and 17 Power teams for 2026-27 that it says will play the NCVA Power League, with practices at Oak Park Christian Center in Pleasant Hill and Martinez Junior High in Martinez, and tryouts for 14s and younger in Pleasant Hill. The site's details are posted as flyer images rather than text.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "'26-'27 high school age teams: 17 Power, 16 Power, 15 Power",
+          "detail": "The site says all teams will compete in the NCVA Power League, Redwood Rumble, JVA Winter Classic or NCVA Golden State Challenge, Red Rock Rave or Shaka Classic (to be decided per team), the Far Western Qualifier in Reno, and the JVA West Coast Cup (14-16s)",
+          "source": "https://www.infinitetrainingvc.com/home"
+        },
+        {
+          "name": "Power teams practice schedule and fees",
+          "detail": "Start late November or early December (to be decided); two weeknight practices plus a Sunday individual position practice; locations Oak Park Christian Center, Pleasant Hill and Martinez Junior High, Martinez; total cost $3,200 with a $1,500 deposit",
+          "source": "https://www.infinitetrainingvc.com/page/show/9142850-2027-power-teams-season-overview"
+        },
+        {
+          "name": "Tryouts for 13s and 14s, and 12s and younger",
+          "detail": "Saturday October 10: 13s and 14s 8:30-10:30am, 12s and younger 11am-1pm; makeup Sunday October 11, 2-4pm; Oak Park Christian Center, 2073 Oak Park Blvd, Pleasant Hill (no year printed on the flyer)",
+          "source": "https://www.infinitetrainingvc.com/page/show/9494572-registration"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.infinitetrainingvc.com/home",
+          "what": "Home page (SportsEngine site rendered in a browser; content is flyer images): tryout flyer, '26-'27 high school age teams and their tournaments, note that 17s, 16s and 15s Power rosters are set, phone number, NCVA, USA Volleyball and JVA links"
+        },
+        {
+          "url": "https://www.infinitetrainingvc.com/page/show/9142850-2027-power-teams-season-overview",
+          "what": "2027 Power Teams Season overview page (flyer images): practice schedule and locations, player package, Power team fees"
+        },
+        {
+          "url": "https://www.infinitetrainingvc.com/page/show/9494572-registration",
+          "what": "Registration page (flyer image): tryout dates, age groups and Pleasant Hill address"
+        },
+        {
+          "url": "https://www.infinitetrainingvc.com/page/show/7488120-calendar",
+          "what": "Calendar page: empty December 2026 calendar, tag 'ITVC'"
+        },
+        {
+          "url": "https://www.abvolleyball.org/local-clubs",
+          "what": "Another club's list of local clubs: links infinitetrainingvc.com as 'Infinite Training', 'a newer club, currently practicing in Pleasant Hill and surrounding areas'"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, alias ITVC, registered city (Hercules) and teams (14, 15, 16 and 17 Power)"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "aura-volleyball-club",
+      "name": "Aura Volleyball Club",
+      "shortName": "Aura",
+      "aliases": [
+        "Aura",
+        "AURA Volleyball Club"
+      ],
+      "website": "https://www.auravolleyballclub.com/",
+      "city": "Hercules",
+      "region": "east-bay",
+      "youth": true,
+      "description": "Aura Volleyball Club describes itself as a non-profit whose mission is to empower youth through volleyball, and its staff page lists coaches for teams from 12U to 17U plus two boys' teams. A staff page refers to the City of Hercules and its surrounding cities; the site names no practice gym.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Club teams: Juniors, 12U, 13U, 14U Blue, 14U Purple (Power), 15U, 16U, 17U",
+          "detail": "Listed only as coach assignments on the staff page, which also lists Boys 15/16 and Boys 17/18 teams; the Tryouts page is empty",
+          "source": "https://www.auravolleyballclub.com/staff_pages/136118/meet-the-team-staff"
+        },
+        {
+          "name": "2026-27 season guides",
+          "detail": "Handbook and contract for players and parents, a 2026-2027 girls' player commitment form from the WCVBA, and a medical release form",
+          "source": "https://www.auravolleyballclub.com/"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.auravolleyballclub.com/",
+          "what": "Home page (Jersey Watch site rendered in a browser): mission statement, non-profit donation notice, 2026-27 season documents, contact email"
+        },
+        {
+          "url": "https://www.auravolleyballclub.com/staff_pages/136118/meet-the-team-staff",
+          "what": "Staff page: team names by coach assignment (12U to 17U, 14U Purple (Power), boys' teams), a mention of the City of Hercules and its surrounding cities, and of the club's inaugural season"
+        },
+        {
+          "url": "https://www.auravolleyballclub.com/documents/1fdcd9c8-3156-4998-89db-c74708a49a70",
+          "what": "Handbook and Contract PDF (updated June 1, 2026): mission, non-profit status, 2026-2027 season, accident insurance through the Junior Volleyball Association"
+        },
+        {
+          "url": "https://www.auravolleyballclub.com/documents/8d7056c9-f36c-4b67-941a-cec55367bb26",
+          "what": "Player commitment form PDF for the 2026-2027 girls club season, issued by the WCVBA (Rocklin, CA)"
+        },
+        {
+          "url": "https://www.auravolleyballclub.com/custom_pages/197717/tryouts",
+          "what": "Tryouts page: heading only, no content"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city (Hercules) and team (Aura 14)"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "east-bay-strike-volleyball-club",
+      "name": "East Bay Strike Volleyball Club",
+      "shortName": "EBS",
+      "aliases": [
+        "East Bay Strike",
+        "EBS",
+        "EBSVC",
+        "EBS Volleyball Club"
+      ],
+      "website": "https://www.ebsvolleyball.com/",
+      "city": "Martinez",
+      "region": "east-bay",
+      "youth": true,
+      "description": "East Bay Strike, also known as EBS, says it was established in 2024 with a mission to give athletes who are underrepresented and underserved in the East Bay community the chance to play volleyball. Its site shows 16s and 18s teams and its first tryouts for girls aged 11 to 14, and does not name the city where it practises.",
+      "founded": 2024,
+      "programs": [
+        {
+          "name": "11s-14s tryouts, 2026/27 club season",
+          "detail": "Described as the club's first-ever 11s-14s tryouts: Saturday 10 October 2026 for girls aged 11 to 14, doors open 10:30am at 'Cal Prep gym' (no address given)",
+          "source": "https://www.ebsvolleyball.com/announcements"
+        },
+        {
+          "name": "16s team",
+          "detail": "The site says its 16s team won its bracket at the Regional Championships at the end of the club's second season",
+          "source": "https://www.ebsvolleyball.com/announcements"
+        },
+        {
+          "name": "16s and 18s teams (photo galleries)",
+          "detail": "Galleries headed '2026 16s League Power Qualifier' and '2026 18s League Power Qualifier'",
+          "source": "https://www.ebsvolleyball.com/gallery"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.ebsvolleyball.com/",
+          "what": "Home page (Google Site on the club's own domain): contact email, phone and social handles"
+        },
+        {
+          "url": "https://www.ebsvolleyball.com/about-us",
+          "what": "About Us: established in 2024, also known as EBS, mission and values"
+        },
+        {
+          "url": "https://www.ebsvolleyball.com/announcements",
+          "what": "Announcements: first 11s-14s tryouts (flyer image: 10 October 2026, girls 11-14, Cal Prep gym), 16s result at the Regional Championships"
+        },
+        {
+          "url": "https://www.ebsvolleyball.com/gallery",
+          "what": "Gallery: headings for the 2026 16s and 18s League Power Qualifier"
+        },
+        {
+          "url": "https://www.ebsvolleyball.com/forms",
+          "what": "Forms: 2026-27 age definitions, NCVA 2026-27 Power League schedule, NCVA medical release, EBS 2026-27 player information sheet"
+        },
+        {
+          "url": "https://www.ebsvolleyball.com/staff",
+          "what": "Staff: roles of club director/head coach and club manager, whose first names match the NCVA team names"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, alias EBS, registered city (Martinez) and teams (18s, 16s, 14s)"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "enspire-volleyball-club",
+      "name": "Enspire Volleyball Club",
+      "shortName": "Enspire",
+      "aliases": [
+        "Enspire"
+      ],
+      "website": "https://enspirevolleyball.org/",
+      "city": "Pleasant Hill",
+      "region": "east-bay",
+      "youth": true,
+      "description": "Enspire Volleyball Club's site lists tryouts for its 2026-27 club season and a summer league for U13 to U15 players, held at the Pleasant Hill Adventist gym on Grayson Road in Pleasant Hill. The site has only a home page of events and a coaching team page.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "2026-27 club season: U11-U14 tryouts",
+          "detail": "Sunday October 11, 2026, 6:00-8:00pm, 796 Grayson Road, Pleasant Hill",
+          "source": "https://enspirevolleyball.org/"
+        },
+        {
+          "name": "2026-27 club season tryouts (July)",
+          "detail": "July 24 and 26, 2026, time to be decided, with early-bird registration",
+          "source": "https://enspirevolleyball.org/"
+        },
+        {
+          "name": "Enspire Summer League, U13-U15",
+          "detail": "Tryouts May 26-27, 2026, 7:30-9pm ($40); tentative season June 8 to August 1 with two practices a week at Pleasant Hill Adventist Gym, 796 Grayson Road, Pleasant Hill; local tournaments June 27, July 18 and August 1 (House of Hustle, Hayward; Encore, Redwood City); season $830",
+          "source": "https://enspirevolleyball.org/"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://enspirevolleyball.org/",
+          "what": "Home page (rendered in a browser): events list with 2026-27 club season tryouts, summer league details and the Pleasant Hill gym address"
+        },
+        {
+          "url": "https://enspirevolleyball.org/coaching-team",
+          "what": "Coaching Team page: four coaches, whose first names match two of the NCVA team names"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city (Pleasant Hill) and teams (13s, 14s, 15s, 17s)"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "cove-volleyball-club",
+      "name": "Cove Volleyball Club",
+      "shortName": "Cove",
+      "aliases": [
+        "Cove",
+        "The Cove",
+        "Cove Volleyball Club Monterey Bay"
+      ],
+      "website": "https://www.covevbc.com/",
+      "city": "Marina",
+      "region": "central-coast",
+      "youth": true,
+      "description": "Cove Volleyball Club describes itself as a new youth club for the 12U through 18U age groups that practises at the Otter Sports Center on the CSUMB campus in Marina. Its site says it is open to girls and boys and is operated by BlueZone Volley, a 501(c)(3) nonprofit.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Club teams, 12U-18U",
+          "detail": "2026-27 season; the site says tryouts are complete and some teams still have open roster spots; practices at the Otter Sports Center on the CSUMB campus, 2050 Inter-Garrison Rd, Marina; the club's 12U group takes players born 7/1/2014 and later",
+          "source": "https://www.covevbc.com/faqs"
+        },
+        {
+          "name": "Youth clinics",
+          "detail": "Named in the FAQ as a first step for players new to club volleyball; no dates on the site",
+          "source": "https://www.covevbc.com/faqs"
+        },
+        {
+          "name": "Private training",
+          "detail": "Indoor and beach private lessons and personal strength and conditioning training with club coaches; open to all athletes, with priority scheduling for current club athletes",
+          "source": "https://www.covevbc.com/private-training"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.covevbc.com/",
+          "what": "Home page: youth volleyball for 12U through 18U at CSUMB in Marina, new club, operated by BlueZone Volley (501(c)(3)), a 'Cove 14s' team named"
+        },
+        {
+          "url": "https://www.covevbc.com/faqs",
+          "what": "Tryouts and FAQ: girls and boys 12U-18U, 2026-27 age definitions, tryouts complete, practice location (Otter Sports Center, CSUMB, 2050 Inter-Garrison Rd, Marina), youth clinics, fees"
+        },
+        {
+          "url": "https://www.covevbc.com/contact",
+          "what": "Contact: 'where we practice' Otter Sports Center on the CSUMB campus, Marina, CA 93933; club email"
+        },
+        {
+          "url": "https://www.covevbc.com/private-training",
+          "what": "Private training: indoor and beach lessons, strength and conditioning"
+        },
+        {
+          "url": "https://covevolleyballclub.teamsidelinesite.com/programs",
+          "what": "The club's TeamSideline registration site, linked from 'Tryouts & Clinics' in the menu (rendered in a browser): no programs, locations or schedules listed when read"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city (Carmel Valley) and teams (Cove 12, Cove 14, Cove 18)"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "riptide-volleyball-club",
+      "name": "Riptide Volleyball Club",
+      "shortName": "Riptide",
+      "aliases": [
+        "Riptide"
+      ],
+      "website": "https://riptidevc831.com/",
+      "city": "Pacific Grove",
+      "region": "central-coast",
+      "youth": true,
+      "description": "Riptide Volleyball Club calls itself the Monterey Peninsula's longest-running volleyball club, saying it has served the area since 2013 under the names Faultline, Peninsula Starlings and now Riptide. It says its teams play in the NCVA Premier and Power leagues and practise twice a week in Seaside and Pacific Grove.",
+      "founded": 2013,
+      "programs": [
+        {
+          "name": "Club teams (NCVA Premier and Power leagues)",
+          "detail": "Practices twice a week (one weekday, one weekend day) in Seaside and Pacific Grove; multi-day tournaments in Sacramento, the Bay Area and Reno; fees $2,000-$3,000, not including travel; the site says the 26-27 season begins in early November",
+          "source": "https://riptidevc831.com/"
+        },
+        {
+          "name": "17U team",
+          "detail": "The site links a GameChanger livestream page for its 17U team (the link is labelled 2025 spring)",
+          "source": "https://riptidevc831.com/"
+        },
+        {
+          "name": "Beginners under 12",
+          "detail": "The site asks families of players under 12 to get in touch about what the club offers beginners; no details given",
+          "source": "https://riptidevc831.com/"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://riptidevc831.com/",
+          "what": "The club's one-page site: Monterey Peninsula club since 2013 under earlier names Faultline and Peninsula Starlings, NCVA Premier and Power leagues, practices in Seaside and Pacific Grove, fees, 17U team, contact phone and email"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city (Pacific Grove), club phone and team (Riptide - Haleigh, 17s)"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "hive-volleyball-club",
+      "name": "Hive Volleyball Club",
+      "shortName": "Hive",
+      "aliases": [
+        "Hive",
+        "Hive Volleyball",
+        "Hive VBC"
+      ],
+      "website": "https://hivevolleyballclub.com/",
+      "city": "Pacific Grove",
+      "region": "central-coast",
+      "youth": true,
+      "description": "Hive Volleyball Club calls itself 'a volleyball club for the Monterey Peninsula' and says it is a 501(c)(3) nonprofit with practice facilities on the Peninsula. It runs indoor travel teams (13U to 15U for 2026-27), K-5 'Little Bees' sessions, indoor clinics and year-round beach volleyball.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "Club teams, 2026-27",
+          "detail": "15U Elite, 14U Elite, 14U Power, 13U Elite and 13U Power",
+          "source": "https://hivevolleyballclub.com/activities/club-teams/"
+        },
+        {
+          "name": "Tryout registration (12U / 13U / 14U)",
+          "detail": "Online form with a $30 registration fee; no tryout dates on the page",
+          "source": "https://hivevolleyballclub.com/tryouts/"
+        },
+        {
+          "name": "Little Bees (grades K-5)",
+          "detail": "Saturdays at All Saints Day School (some weeks at other locations): K-3 from 12 to 2 pm, 4th-5th from 2 to 4 pm; $35 per Saturday; December 5 and 12 sessions listed",
+          "source": "https://hivevolleyballclub.com/littlebees/"
+        },
+        {
+          "name": "Indoor clinics",
+          "detail": "High School Prep, Middle School Prep (players going into 6th-8th grade) and Skill Training; the site says indoor training runs year-round",
+          "source": "https://hivevolleyballclub.com/activities/indoor-clinics/"
+        },
+        {
+          "name": "13U and 14U fall prep clinics",
+          "detail": "Seven weekly sessions September 12 to October 24, 13U 4-6 pm and 14U 6-8 pm, $40 each or $240 for all (no year printed; now past)",
+          "source": "https://hivevolleyballclub.com/fall-clinics/"
+        },
+        {
+          "name": "Beach volleyball",
+          "detail": "Year-round; advanced and intermediate group training at multiple locations, and beach competitions",
+          "source": "https://hivevolleyballclub.com/activities/beach-volleyball/"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://hivevolleyballclub.com/",
+          "what": "Home page: 'A volleyball club for the Monterey Peninsula', practice facilities on the Peninsula, Little Bees, programs, 501(c)(3) nonprofit, phone and email"
+        },
+        {
+          "url": "https://hivevolleyballclub.com/about-us/",
+          "what": "About: club approach, free open gyms and beach scrimmages, scholarships; embedded organisation data gives a Pacific Grove, CA 93950 address"
+        },
+        {
+          "url": "https://hivevolleyballclub.com/activities/club-teams/",
+          "what": "26-27 club teams: 15U Elite, 14U Elite, 14U Power, 13U Elite, 13U Power"
+        },
+        {
+          "url": "https://hivevolleyballclub.com/tryouts/",
+          "what": "12U / 13U / 14U tryout registration form, $30 fee"
+        },
+        {
+          "url": "https://hivevolleyballclub.com/littlebees/",
+          "what": "Little Bees K-5 registration: Saturdays at All Saints Day School, $35, session dates"
+        },
+        {
+          "url": "https://hivevolleyballclub.com/volleyball-programs",
+          "what": "Programs overview: Little Bees, clinics, club teams 12u-15u, beach"
+        },
+        {
+          "url": "https://hivevolleyballclub.com/activities/indoor-clinics/",
+          "what": "Clinics: High School Prep, Middle School Prep, Skill Training; an older Little Bees schedule (Sundays in Carmel, grades 3-5)"
+        },
+        {
+          "url": "https://hivevolleyballclub.com/fall-clinics/",
+          "what": "13U and 14U fall prep clinic registration: dates, times and prices"
+        },
+        {
+          "url": "https://hivevolleyballclub.com/activities/beach-volleyball/",
+          "what": "Beach volleyball: year-round group training at multiple locations, beach competitions"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city (Pacific Grove), phone and teams (13U Elite, 13U Power, 14U Elite, 14U Power, 15U Elite)"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "805-elite-volleyball-club",
+      "name": "805 Elite Volleyball Club",
+      "shortName": "805 Elite",
+      "aliases": [
+        "805 Elite",
+        "805 Elite Volleyball"
+      ],
+      "website": "https://www.805elitevolleyball.com/",
+      "city": "San Luis Obispo",
+      "region": "central-coast",
+      "youth": true,
+      "description": "805 Elite Volleyball Club says it was established in 2010 and serves young players on the Central Coast, with travel teams from ages 12 to 18 in San Luis Obispo County as well as semi-travel teams, non-travel sessions and skill training. Its National teams play in the NCVA Power League and its West Coast teams in WCVBA regional league play.",
+      "founded": 2010,
+      "programs": [
+        {
+          "name": "Travel teams, 2026-27",
+          "detail": "17 National, 16 National, 15 National, 15 West Coast, 14 National, 14 West Coast, 13 National and 12 National; teams train twice a week; National teams play the NCVA Power League (the 12 National team and West Coast teams play WCVBA regional league in the Bay Area), plus events such as Red Rock Rave, Far Westerns and Summer Soiree; schedules marked tentative",
+          "source": "https://www.805elitevolleyball.com/travel-teams"
+        },
+        {
+          "name": "12U-14U travel team tryouts",
+          "detail": "Sunday October 11 at Mission Prep Gym (682 Palm Street): 12U and 13U 8:15-9:45 am, 14U 10:00-11:30 am; pre-tryout clinic September 27; two tiers (National and West Coast) in 13s and 14s and one National team at 12s",
+          "source": "https://www.805elitevolleyball.com/tryout-information"
+        },
+        {
+          "name": "Semi-travel teams (12U, 13U, 14U)",
+          "detail": "Train once a week on Sundays for four months; tournaments in Ventura, San Luis Obispo and Fresno; schedule 'to be released soon'",
+          "source": "https://www.805elitevolleyball.com/semi-travel-teams"
+        },
+        {
+          "name": "Non-travel sessions",
+          "detail": "Coed drop-in skill sessions for kindergarten to 8th grade (K-3rd, 4th-6th, 7th-8th); fall sessions 'coming soon', earlier sessions closed",
+          "source": "https://www.805elitevolleyball.com/nontravel-sessions"
+        },
+        {
+          "name": "Skill training: small group and private lessons",
+          "detail": "Offered to players in the club's non-travel, skill session or travel/semi-travel programs",
+          "source": "https://www.805elitevolleyball.com/training-sessions"
+        },
+        {
+          "name": "Recruiting program",
+          "detail": "Help with college recruiting; the club recommends starting in the freshman year of high school",
+          "source": "https://www.805elitevolleyball.com/recruiting"
+        },
+        {
+          "name": "Beach training",
+          "detail": "Small-group summer beach training at the Cal Poly beach courts (undated page, not in the site menu)",
+          "source": "https://www.805elitevolleyball.com/beach-training"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://www.805elitevolleyball.com/",
+          "what": "Home page: 'Developing the most competitive teams in SLO County', non-travel, semi-travel, travel (ages 12 to 18) and skill training programs, club email"
+        },
+        {
+          "url": "https://www.805elitevolleyball.com/about",
+          "what": "About: established in 2010, serves youth on the Central Coast"
+        },
+        {
+          "url": "https://www.805elitevolleyball.com/travel-teams",
+          "what": "Travel teams and tentative 2026-27 tournament schedules by team (NCVA Power League, WCVBA, other events)"
+        },
+        {
+          "url": "https://www.805elitevolleyball.com/tryout-information",
+          "what": "2026-2027 12U-14U tryouts at Mission Prep Gym (682 Palm Street), National and West Coast tiers"
+        },
+        {
+          "url": "https://www.805elitevolleyball.com/practices",
+          "what": "Practice schedule by team, late November to January, at gyms listed as 'Mott', 'SLO Small' and 'SLO Big'"
+        },
+        {
+          "url": "https://www.805elitevolleyball.com/semi-travel-teams",
+          "what": "Semi-travel teams: Sundays, four months, 12U-14U"
+        },
+        {
+          "url": "https://www.805elitevolleyball.com/nontravel-sessions",
+          "what": "Non-travel coed sessions, kindergarten to 8th grade"
+        },
+        {
+          "url": "https://www.805elitevolleyball.com/training-sessions",
+          "what": "Small group and private lessons"
+        },
+        {
+          "url": "https://www.805elitevolleyball.com/recruiting",
+          "what": "Recruiting program"
+        },
+        {
+          "url": "https://www.805elitevolleyball.com/beach-training",
+          "what": "Beach program at Cal Poly beach courts (undated)"
+        },
+        {
+          "url": "https://www.805elitevolleyball.com/coaches",
+          "what": "Coaches page: confirms team names such as 12, 14, 16 and 17 National"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, registered city (San Luis Obispo) and teams (13 to 17 National)"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "slug": "element-volleyball-club",
+      "name": "Element Volleyball Club",
+      "shortName": "EVC",
+      "aliases": [
+        "EVC",
+        "Element",
+        "Element Volleyball"
+      ],
+      "website": "https://elementvolleyballclub.com/",
+      "city": "San Rafael",
+      "region": "marin",
+      "youth": true,
+      "description": "Element Volleyball Club describes itself as 'a competitive girls club volleyball program based in the North Bay' and gives a San Rafael contact address. Its site shows 14s and 17s teams for the 2027 season, tryouts from 11U to 18U, and clinics and open gyms for ages 11 to 14.",
+      "founded": null,
+      "programs": [
+        {
+          "name": "2027 season teams: 17s and 14s",
+          "detail": "Home page banners read '2027 17s Season - all spots filled' and '2027 14s Season - all spots filled'; another banner says the club is adding two teams for the 2027 club season",
+          "source": "https://elementvbclub.sportsengine-prelive.com/"
+        },
+        {
+          "name": "2026/27 season tryouts, 11U-14U",
+          "detail": "Listed for 10/11/2026; registration closed 10/15/2026",
+          "source": "https://elementvbclub.sportngin.com/register/form/594329997"
+        },
+        {
+          "name": "2026/27 season tryouts, 15U-18U",
+          "detail": "Registration closed 7/27/2026; a make-up tryout registration closed 10/26/2026",
+          "source": "https://elementvbclub.sportngin.com/register/form/622302306"
+        },
+        {
+          "name": "CYO Prep Clinics, 11s-14s",
+          "detail": "2026; registration closed 8/31/2026",
+          "source": "https://elementvbclub.sportngin.com/register/form/475717069"
+        },
+        {
+          "name": "Summer clinics and open gyms, ages 11-14",
+          "detail": "2026 summer; aimed at fundamental skills for new and returning players",
+          "source": "https://elementvbclub.sportsengine-prelive.com/"
+        }
+      ],
+      "rosterPages": [],
+      "sources": [
+        {
+          "url": "https://elementvbclub.sportsengine-prelive.com/",
+          "what": "Home page (elementvolleyballclub.com redirects here; read plain and in a browser): 2027 17s and 14s season banners, tryout and clinic links, NCVA links, 2026 summer clinics for ages 11-14"
+        },
+        {
+          "url": "https://elementvbclub.sportsengine-prelive.com/aboutus",
+          "what": "About EVC: 'a competitive girls club volleyball program based in the North Bay', club philosophy"
+        },
+        {
+          "url": "https://elementvbclub.sportsengine-prelive.com/elementresourcecenter",
+          "what": "Resource center and contact: 55 Mitchell Blvd, San Rafael, CA 94903; club email; NCVA Power League and events links"
+        },
+        {
+          "url": "https://elementvbclub.sportsengine-prelive.com/page/show/9578095-meet-evc-coaches",
+          "what": "Coaches page (confirms the club uses the short name EVC)"
+        },
+        {
+          "url": "https://elementvbclub.sportngin.com/register/form/594329997",
+          "what": "Registration 'EVC 2026/27 Season Tryouts 11u-14u', closed 10/15/2026"
+        },
+        {
+          "url": "https://elementvbclub.sportngin.com/register/form/622302306",
+          "what": "Registration 'EVC 2026/27 Season Tryouts 15u-18u', closed 7/27/2026"
+        },
+        {
+          "url": "https://elementvbclub.sportngin.com/register/form/459686267",
+          "what": "Registration 'MAKE UP - EVC 2026/27 Season Tryouts 15u - 18u', closed 10/26/2026"
+        },
+        {
+          "url": "https://elementvbclub.sportngin.com/register/form/475717069",
+          "what": "Registration '2026 CYO Prep Clinics 11-14s', closed 8/31/2026"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/team-registrations?filter[event_id]=2585",
+          "what": "NCVA 2027 Girls Power League registration list: club name, alias EVC, registered city (San Rafael) and team (EVC 16/17, 17s)"
+        }
+      ],
+      "checkedOn": "2026-12-06"
     }
   ],
   "memberships": [

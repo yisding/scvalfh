@@ -442,9 +442,10 @@ on (§1.18, "The switch that says results are public").
 
 **Decided (owner, 2026-12-06).**
 
-- The 30 clubs of the 2027 league registered in the local regions that had no record get one (README, "Girls
-  volleyball: recruiting", "The Power League's other local clubs"), so "local" below means every league club with a
-  record in `data/volleyball/clubs.json` in `LOCAL_REGIONS`.
+- The 30 clubs of the 2027 league registered in the local regions that had no record get one (done the same day:
+  README, "Girls volleyball: recruiting", "The Power League's other local clubs"; one of them, Napa Storm, turned
+  out to run in Napa). "Local" below means a league club with a record in `data/volleyball/clubs.json` in
+  `LOCAL_REGIONS`: 63 of the league's 120 clubs.
 - No permission step before launch ("Don't worry about the permission side"). The fetch still identifies itself
   and keeps to one request a second (below).
 - A player links both ways between her high school team and her club team ("Players between school and club"
@@ -452,9 +453,9 @@ on (§1.18, "The switch that says results are public").
 
 **Open, for the owner, each with a recommendation.**
 
-1. *Which teams get a page.* Recommended: the local clubs' teams (about 380 of the 601 registered in the 14s to 18s). The
-   whole league is fetched either way, because pools and standings need every opponent; a team with no page shows
-   as an opponent and in the tables, as a school outside the site's leagues does.
+1. *Which teams get a page.* Recommended: the local clubs' teams (about 375 of the 601 registered in the 14s to
+   18s). The whole league is fetched either way, because pools and standings need every opponent; a team with no
+   page shows as an opponent and in the tables, as a school outside the site's leagues does.
 2. *Age groups.* Recommended: 14s to 18s, the groups that can hold a high school player and that
    `pnpm fetch-club-rosters:volleyball` already reads. The league also has 10s to 13s (243 of its 844 registered teams).
 3. *Events.* Recommended: the Power League first; then the Premier League (2587), the one-off tournaments (Golden

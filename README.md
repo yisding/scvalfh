@@ -1974,8 +1974,9 @@ by source. Counted from the files on 2026-11-14:
   girls volleyball teams, NCSA through a headless browser for every school page and every named row by name,
   every varsity row's MaxPreps career page for the claimed flag, and a SportsRecruits address probe over every
   named varsity and JV row. Every Hudl and NCSA page was re-read by a second reader.
-- **Clubs** (`clubs.json`): **37 clubs** (South Bay 11, Peninsula 11, East Bay 4, Central Coast 4, San Francisco 4,
-  Marin 2, elsewhere 1) and **422 ties for 290 of the 876 varsity rows, at 48 of the 60 schools**: 94 current, 201
+- **Clubs** (`clubs.json`): **67 clubs** (South Bay 17, East Bay 16, Peninsula 15, Central Coast 8, San Francisco 6,
+  Marin 3, elsewhere 2; 37 before 2026-12-06, see "The Power League's other local clubs" below) and
+  **422 ties for 290 of the 876 varsity rows, at 48 of the 60 schools**: 94 current, 201
   listed (unknown) and 127 earlier; 101 players are tied to more than one club. The most ties: Vision 80, MVVC 73,
   Academy 63, Panda 31, Red Rock 29, Encore 23, Stingray 20, City Beach 17. 9 clubs have no tied player. The ties
   rest on 656 source entries on 456 URLs (Hudl 324, NCSA 81, Prep Dig and PrepVolleyball 75, MaxPreps career pages
@@ -1984,6 +1985,24 @@ by source. Counted from the files on 2026-11-14:
   roster match counts only with a second page that names the player, the club and her school. Only the Peninsula
   and the South Bay were searched for every club (`SEARCHED_REGIONS`); /clubs says so of the others. JV players'
   clubs are not listed.
+- **The Power League's other local clubs (2026-12-06, owner's request).** The NCVA's 2027 Girls Power League
+  registration list (docs/DATA-SOURCES.md §1.18) names 120 clubs, and 34 had a record. The 30 others registered in
+  San Francisco, the Peninsula, the South Bay, the East Bay, Marin or the Central Coast have one now, each written
+  from the club's own site where one was found: South Bay 6 (Apex, SBND Elite, SpikeRight, StarTouch, Urban
+  Volleyball Athletic Club, White Stone), Peninsula 4 (BRX, High Tide, Pacifica Ignite, Wink), San Francisco 2 (COV
+  Team FB, SF Stars), East Bay 12 (Albany Berkeley Volleyball, Aura, Bay Area Eagles, Danville, Diablo Valley, East
+  Bay Strike, Enspire, Infinite Training, Lakas, Oakland Rockstars, Stream Valley, Vibe), Marin 1 (Element) and
+  Central Coast 4 (805 Elite, Cove, Hive, Riptide). The thirtieth, Napa Storm, is registered in El Cerrito but runs
+  in Napa, so its region is `elsewhere` and the league-roster rule does not count it as local. A record's city is
+  where the club's site says it practises, not always its registered address. SBND Elite, SF Stars and COV Team FB
+  have no site of their own that could be read, so their records rest on the registration list; White Stone's and
+  Stream Valley's sites could be read only through a fetch service, so their figures want a second look (the
+  file's note of 2026-12-06 has each case). `clubSlugs` maps 29 of the 30 (Pacifica Ignite has no team in the
+  kept rosters). No tie was added: with the new records
+  `pnpm compare-club-rosters:volleyball` reports 24 roster matches at these clubs (17 varsity, 7 JV) that
+  `clubs.json` does not cite yet, for a person to read and add. The 56 league clubs with no record are outside
+  those regions: the Sacramento area 21, San Joaquin and Stanislaus counties and the foothills 13, Sonoma, Napa
+  and Solano 6, Merced to Visalia 6, the North State 6, Northern Nevada 4.
 - **College commitments** (`commits.json`): **12 players at 10 schools, to 12 colleges** (counted 2026-11-25). From the
   commitment round of 2026-11-25: Sophia Giles (The King's Academy) signed with Santa Clara in softball (Santa Clara's
   own release of 2026-11-11 names "Sophie Giles" with The King's Academy and her First Team All-WBAL volleyball season;
