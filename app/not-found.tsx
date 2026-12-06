@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { NAV_LABELS, OG_BASE } from '../components/layout/site';
+import { TODAY_SCORES_PATH } from '../lib/home';
 
 export const metadata: Metadata = {
   title: 'Page not found',
@@ -26,7 +27,8 @@ export default function NotFound() {
           the way on is three plain links, not a second set of buttons. */}
       <ul className="sx-linkrow">
         <li>
-          <Link href="/" prefetch={false} className="sx-action">
+          {/* Today's score view: `/`, or /schedule while `/` is the club season's home (lib/home.ts). */}
+          <Link href={TODAY_SCORES_PATH} prefetch={false} className="sx-action">
             {NAV_LABELS.scores}
           </Link>
         </li>
