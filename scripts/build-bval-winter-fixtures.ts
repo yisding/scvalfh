@@ -32,6 +32,7 @@ import {
 } from '../lib/official/schema';
 import { assertDoubleRoundRobin } from '../lib/official/validate';
 import { IS_BASKETBALL, IS_VOLLEYBALL, SPORT_ID } from '../lib/sports/current';
+import { officialSchedulePath, seasonStartYear } from '../lib/sports/seasons';
 import type { DivisionId } from '../lib/types';
 import { runCliIfMain } from './cli';
 
@@ -52,6 +53,8 @@ export interface WinterSource {
 
 interface WinterSport {
   out: string;
+  /** The calendar year the sport's school year starts in: the documents print dates without one. */
+  startYear: number;
   /** The day the documents were read, where it is not TRANSCRIBED_ON (volleyball: 2026-11-14; basketball: 2026-11-21; soccer: 2026-11-29). */
   transcribedOn?: string;
   /** The document's GAME TIMES line, 24h (lib/official/bval-winter-text.ts BVAL_WINTER_GAME_TIMES). */
@@ -61,7 +64,8 @@ interface WinterSport {
 
 export const WINTER: Readonly<Record<'basketball' | 'soccer' | 'volleyball', WinterSport>> = {
   basketball: {
-    out: 'data/basketball/official/bval-2026.json',
+    out: officialSchedulePath('basketball', 'bval'),
+    startYear: seasonStartYear('basketball'),
     // All four documents were read again on 2026-11-21, when West Valley's revision of 11/16/26 was transcribed.
     transcribedOn: '2026-11-21',
     defaults: BVAL_WINTER_GAME_TIMES.basketball,
@@ -73,7 +77,8 @@ export const WINTER: Readonly<Record<'basketball' | 'soccer' | 'volleyball', Win
     ],
   },
   soccer: {
-    out: 'data/soccer/official/bval-2026.json',
+    out: officialSchedulePath('soccer', 'bval'),
+    startYear: seasonStartYear('soccer'),
     // All three documents were read again on 2026-11-29, when Mt. Hamilton's re-issued 10/27/26 schedule was transcribed.
     transcribedOn: '2026-11-29',
     defaults: BVAL_WINTER_GAME_TIMES.soccer,
@@ -84,7 +89,8 @@ export const WINTER: Readonly<Record<'basketball' | 'soccer' | 'volleyball', Win
     ],
   },
   volleyball: {
-    out: 'data/volleyball/official/bval-2026.json',
+    out: officialSchedulePath('volleyball', 'bval'),
+    startYear: seasonStartYear('volleyball'),
     transcribedOn: '2026-11-14',
     defaults: BVAL_WINTER_GAME_TIMES.volleyball,
     sources: [
@@ -113,7 +119,7 @@ export function buildBundle(
     const config = getDivision(src.division);
     if (!hasOfficialDocument(config)) throw new Error(`${src.division} has no official document`);
     const text = readSource(src.file);
-    const parsed = parseDivisionText(src.division, text);
+    const parsed = parseDivisionText(src.division, text, sport.startYear);
     const times = parseGameTimes(text);
     if (times.varsity !== sport.defaults.varsity || times.jv !== sport.defaults.jv) {
       throw new Error(`${src.division}: GAME TIMES says varsity ${times.varsity}, JV ${times.jv}; the build's are ${sport.defaults.varsity}, ${sport.defaults.jv}`);

@@ -19,12 +19,12 @@ export interface FollowButtonProps {
   slug: string;
   /** 'San Francisco Hawks U16 (U16)': the team, as the button's accessible name ends. */
   name: string;
-  /** Which event's list (the festival's by default). */
-  event?: FollowEventId;
+  /** Which event's list: each event keeps its own (follow-script.ts). */
+  event: FollowEventId;
   className?: string;
 }
 
-export function FollowButton({ slug, name, event = 'festival', className }: FollowButtonProps) {
+export function FollowButton({ slug, name, event, className }: FollowButtonProps) {
   const { follows, ready, available, full, set } = useFestivalFollows(event);
   // A write the browser refused (storage that reads but will not save): said beside the control, which keeps its state.
   const [failed, setFailed] = useState(false);

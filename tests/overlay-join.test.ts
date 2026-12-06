@@ -195,27 +195,7 @@ describe('through a build: a record follows its person across a roster refresh',
     expect(overlayJoins(REPO, out.registry, out.overrides)).toBe(overlayJoins(REPO, buildSettledRegistry(REPO, BY, out.overrides).registry, out.overrides));
   });
 
-  it('MaxPreps corrected the spelling of her name: the record is still read, and a build rewrites its fullName', { timeout: 60_000 }, () => {
-    const lastName = `${found.row.lastName}e`;
-    const fullName = `${found.row.firstName} ${lastName}`;
-    const out = run(withRow((p) => ({ ...p, lastName, fullName })));
-    expect(out.drift).toEqual([]);
-    const now = out.squad.find((l) => l.playerId === playerId);
-    expect(shown(now)).toEqual({ ...shown(line), name: fullName });
-    expect(out.after).toMatchObject({ athleteId: found.record.athleteId, playerId, fullName });
-  });
-
-  it('the row is another player’s now, or gone: the record is drift, none of it is read, and it stays filed under her', { timeout: 90_000 }, () => {
-    const reused = run(withRow((p) => ({ ...p, firstName: 'Zzyzx', lastName: 'Quillfeather', fullName: 'Zzyzx Quillfeather', careerId: 'zz00zz00zz00z', careerProfileId: null, careerUrl: null })));
-    expect(reused.drift).toEqual([{ teamSlug: slug, name: found.record.fullName, key: found.record.athleteId, what: 'MaxPreps spells this player "Zzyzx Quillfeather"' }]);
-    const stranger = reused.squad.find((l) => l.name === 'Zzyzx Quillfeather')!;
-    expect(stranger.playerId).not.toBe(playerId);
-    expect(stranger.from.grade?.src).not.toBe('enrichment');
-    expect(reused.after).toEqual(found.record);
-
-    const dropped = run(withRow(() => null));
-    expect(dropped.drift).toEqual([{ teamSlug: slug, name: found.record.fullName, key: found.record.athleteId, what: `athleteId ${found.record.athleteId} is not a MaxPreps row of this team` }]);
-    expect(dropped.squad.some((l) => l.playerId === playerId)).toBe(false);
-    expect(dropped.after).toEqual(found.record);
-  });
+  // A corrected spelling, a row that is another player's now and a row that is gone are the same join on made-up rows
+  // above; a row that is gone is also followed through the loaders in tests/roster-drift.test.ts. One build here is
+  // enough to hold the join to the registry `pnpm build-players` really builds, and each costs seconds.
 });

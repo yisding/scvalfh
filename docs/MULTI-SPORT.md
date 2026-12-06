@@ -40,7 +40,11 @@ page links the same school's page on each other site that covers it (`lib/sports
 | File | What it holds |
 |---|---|
 | `shape.ts` | Types only. `Sport` holds what all programs of a sport share: words, source identifiers, rating constants, stat lines. `SportSeason` holds one program's season and the MaxPreps ids it is read by. |
-| `field-hockey.ts` | `FIELD_HOCKEY` and `FIELD_HOCKEY_GIRLS_2026`. Every value moved here unchanged from the literal it replaced, keeping its citation. |
+| `field-hockey.ts` | `FIELD_HOCKEY` and `FIELD_HOCKEY_GIRLS_SEASON`. Every value moved here unchanged from the literal it replaced, keeping its citation. |
+| `soccer.ts`, `basketball.ts`, `volleyball.ts` | Each later sport's `Sport` and its SCVAL season (`SOCCER` and `SOCCER_GIRLS_SEASON`, and so on), in the same shape as field hockey's. |
+| `val-soccer.ts` | The VAL's middle school season. It reuses `SOCCER`; what differs is the season, which is read from the league's own site. |
+| `league-site.ts` | The URL of a level's schedule page on a league's own TeamSideline site, shared by the pipeline and the About page. |
+| `sites.ts` | The five sport sites and their production origins, for the links from one site to the others. |
 | `current.ts` | `SPORT_ID`, `SPORT` and `SPORT_SEASON`, the build's one switch point; `bySport`, the way every per-sport choice is made; `SPORT_FEATURES`, the pages a sport has beyond every build's (`HAS_RECRUITING`, `HAS_CLUB_CALENDAR`); `DATA_DIR` (`data/<sport>`); and the derived words `GENDER_NAME` ('Girls'), `PROGRAM_WORDS` ('girls varsity') and `SPORT_AUDIENCE` ('girls varsity field hockey'). |
 
 **Choosing among sports.** A value that differs by sport is `bySport({ 'field-hockey': …, soccer: …, basketball: …,
@@ -49,12 +53,17 @@ choice that has no value for it, never a silent fall into another sport's value 
 `IS_FIELD_HOCKEY ? … : IS_BASKETBALL ? … : soccer's` chains, whose last branch caught any sport not named). The
 `IS_*` flags stay for a check about one sport alone. The one exception is a bundled data file: its loader keeps a
 literal `process.env.SCVAL_SPORT === 'basketball' ? … : … : field hockey's` chain, because the bundler folds that
-and leaves the other sports' files out of the build, which a `bySport` record would not. `tests/sport-choices.test.ts`
-holds both rules: no multi-way `IS_*` chain anywhere, and every data chain names every sport, each branch its own
-file. Every sport's data is under `data/<sport>/` (field hockey's moved from `data/` on 2026-11-18); `data/` itself
-holds only those folders and the cross-sport player registry (`data/players.json`, `data/player-identity.json`).
+and leaves the other sports' files out of the build, which a `bySport` record would not. A file only field hockey
+has (the festival's four, the club calendar's) has no chain to sit in, so its loader tests the same literal,
+`(process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'`; gated on `IS_FIELD_HOCKEY` alone, those files
+shipped in every other sport's Worker (about 700 KB of it, until 2026-12-06). `tests/sport-choices.test.ts`
+holds the rules: no multi-way `IS_*` chain anywhere, every data chain names every sport, each branch its own
+file, and every module that imports a field hockey data file chooses on the literal. Every sport's data is under `data/<sport>/` (field hockey's moved from `data/` on 2026-11-18); `data/` itself
+holds only those folders and the files kept by person across sports (`data/players.json`,
+`data/player-identity.json`, `data/player-accounts.json`, `data/commitments.json`).
 
-All three are leaves, importing nothing but each other, and they are on the client-safe allowlist in
+`shape.ts`, `field-hockey.ts` and `current.ts` are leaves, importing nothing but each other and the other sports'
+definitions, and they are on the client-safe allowlist in
 `tests/ui/client-boundary.test.ts`. `lib/season.ts` derives its constants from the switch, keeping
 their names and values. So do:
 
@@ -72,7 +81,7 @@ byte-identical to the build before the seam.
 ## What is already cross-sport (keep)
 
 - **Schools.** A team id is MaxPreps' school id, so it is the same in every sport. A school's name,
-  short name, abbreviation, mascot, city, colors, address (`data/field-hockey/schools.json`), mascot tile, venue,
+  short name, abbreviation, mascot, city, colors, address (`lib/schools/table`), mascot tile, venue,
   si.com school id and VNN site id carry nothing sport-specific. The sport is chosen by the MaxPreps
   `sportSeasonId`. A si.com TEAM id is per sport (Homestead, si.com school 11004 in all three: field hockey
   458667, girls soccer 364703, boys basketball 155793), so each sport's registry records its own.
@@ -109,7 +118,7 @@ byte-identical to the build before the seam.
   - Official documents, tiebreak chains and citations, ladders, berths and pairings.
   - The CCS block (16 teams, D1/D2, key dates), the Tournament of Champions, the San Diego Open/D1/D2
     sizes and `DATA_QUALITY`.
-  - Each section's field hockey overlay: `holdsFieldHockeyChampionship`, `rulesSource`, `shootout`,
+  - Each section's field hockey overlay: `holdsChampionship` (`holdsFieldHockeyChampionship` until 2026-12-06), `rulesSource`, `shootout`,
     `seasonWindow`, `noChampionshipNote`, `outsideTournament`.
 - **Official schedules.** `OFFICIAL_SOURCE_IDS`, `data/field-hockey/official/*`, the BVAL sheet ids and the SCVAL
   PDF grid year.
@@ -149,6 +158,13 @@ byte-identical to the build before the seam.
 
 ## Order of work
 
+This is the plan as it was written on 2026-11-04, before any second sport. Steps 1 and 6 are done, and so is the
+part of step 4 that put each sport's data under `data/<sport>/`. The four later sports were built ahead of steps 2,
+3 and 5 by switching whole modules on the sport (the sections below say how), so those steps describe a
+restructuring that has not happened: the registry and league config are still field hockey's at the root of `lib/`
+with each other sport's beside them, and a school that plays several sports is still one seed per sport. (The
+rename in step 3 is done, as `holdsChampionship`, by an upgrade on load and no schema version: 2026-12-06.)
+
 1. **The sport seam (done).** Sport identifiers, words, rating constants and stat lines are read from
    `lib/sports/current.ts`. No output changed.
 2. **Schools apart from teams.**
@@ -161,8 +177,9 @@ byte-identical to the build before the seam.
    - Move `lib/league-config/` (minus the generic section fields), `lib/registry/` and the postseason
      instances under `lib/sports/field-hockey/`.
    - Split `SectionConfig` into a generic section and a per-sport overlay.
-   - Rename `holdsFieldHockeyChampionship` behind a snapshot schema migration (`schemaVersion` 3,
-     `lib/snapshot/snapshot-migrate.ts`).
+   - Rename `holdsFieldHockeyChampionship`. Done as `holdsChampionship`, without a `schemaVersion` bump: a file
+     under the old name is renamed on load (`renameChampionshipFlag`, `lib/snapshot/snapshot-migrate.ts`), and
+     each sport's next refresh writes the new one.
 4. **Per-sport data.**
    - Put each new sport's files under `data/<sport>/` behind a static import map
      (`lib/sports/<sport>/bundled.ts`), because a Worker has no filesystem.
@@ -190,7 +207,7 @@ aside), and the field hockey tests, golden files and asserts pass as they were.
   `lib/sports/current.ts` (`SPORT_ID`, `IS_FIELD_HOCKEY`, `DATA_DIR`, `HAS_HISTORY`, `HAS_RECRUITING`, `HAS_CLUB_CALENDAR`).
   `next.config.ts` (`env`) and `vite.config.ts` (`define`) inline it, so the browser, the prerender and a
   Worker agree.
-- **The sport.** `lib/sports/soccer.ts` (`SOCCER`, `SOCCER_GIRLS_2026`), its MaxPreps ids read live.
+- **The sport.** `lib/sports/soccer.ts` (`SOCCER`, `SOCCER_GIRLS_SEASON`), its MaxPreps ids read live.
   `SportSeason` gained `hubPath` (the girls' hub is `/ca/soccer/girls/`; `/ca/soccer/` is the boys') and
   `hubSportSeasonId` (the hub's ssid is not the team season's, so the bootstrap step accepts exactly the one
   observed). The rating constants are field hockey's, not refitted.
@@ -241,7 +258,7 @@ The owner asked for a boys basketball site covering SCVAL, "the same as the othe
 data as possible. It is the third build (`SCVAL_SPORT=basketball`), switched module by module like soccer;
 where soccer could reuse field hockey's rules, basketball could not, so parts of step 5 landed with it.
 
-- **The sport.** `lib/sports/basketball.ts` (`BASKETBALL`, `BASKETBALL_BOYS_2026`), ids read live from the
+- **The sport.** `lib/sports/basketball.ts` (`BASKETBALL`, `BASKETBALL_BOYS_SEASON`), ids read live from the
   boys hub (`maxpreps.com/ca/basketball/`), Gunn's and Los Altos' season lists and both leagues. `current.ts`
   gained `IS_BASKETBALL`, and every `IS_FIELD_HOCKEY ? field hockey's : soccer's` data switch became
   three-way; `DATA_DIR` is `data/<sport>` for every sport but field hockey.
@@ -286,7 +303,8 @@ season").
 Athletic League and the Santa Cruz Coast Athletic League on both winter sites, and the WCAL and the WBAL on the
 basketball site too. `lib/league-config/{soccer,basketball}/{pal,sccal}.ts`, `lib/league-config/basketball/{wcal,wbal}.ts`
 and their registries add 22 soccer teams (82) and 38 basketball teams (79); a basketball seed for a school the soccer
-registry holds is that soccer seed on its basketball page (`lib/registry/basketball/from-soccer.ts`). Every new league
+registry holds is that soccer seed on its basketball page (`lib/registry/basketball/from-soccer.ts`, replaced on 2026-12-06 by
+the school table, `lib/schools/table`). Every new league
 is read by membership. /history/2025-26 marks the new leagues unavailable until their documents are transcribed
 (README, "PAL and SCCAL in the winter builds").
 
@@ -319,7 +337,7 @@ The owner asked for a volleyball site "like basketball and soccer", SCVAL and BV
 build (`SCVAL_SPORT=volleyball`), switched module by module like the other two, and the first of them made
 with its season already played, so the postseason code ran on real results the day it was built.
 
-- **The sport.** `lib/sports/volleyball.ts` (`VOLLEYBALL`, `VOLLEYBALL_GIRLS_2026`), ids read from the hub
+- **The sport.** `lib/sports/volleyball.ts` (`VOLLEYBALL`, `VOLLEYBALL_GIRLS_SEASON`), ids read from the hub
   (`maxpreps.com/ca/volleyball/`, the girls'), team contexts and the six leagues. `current.ts` gained
   `IS_VOLLEYBALL`; every data switch is four-way. `Sport.scoring.overtime` gained `'none'` and
   `Sport.stats.model` `'volleyball'`.

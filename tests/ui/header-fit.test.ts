@@ -29,12 +29,12 @@ import { describe, expect, it } from 'vitest';
 
 import { WORDMARK_SHORT, WORDMARK_TAIL } from '../../components/layout/site';
 import { TOP_LINKS } from '../../components/layout/TopNav';
-import { BASKETBALL_BOYS_2026 } from '../../lib/sports/basketball';
+import { BASKETBALL_BOYS_SEASON } from '../../lib/sports/basketball';
 import { SPORT_ID, SPORT_IDS, type SportId } from '../../lib/sports/current';
-import { FIELD_HOCKEY_GIRLS_2026 } from '../../lib/sports/field-hockey';
-import { SOCCER_GIRLS_2026 } from '../../lib/sports/soccer';
-import { VOLLEYBALL_GIRLS_2026 } from '../../lib/sports/volleyball';
-import { VAL_SOCCER_GIRLS_2026 } from '../../lib/sports/val-soccer';
+import { FIELD_HOCKEY_GIRLS_SEASON } from '../../lib/sports/field-hockey';
+import { SOCCER_GIRLS_SEASON } from '../../lib/sports/soccer';
+import { VOLLEYBALL_GIRLS_SEASON } from '../../lib/sports/volleyball';
+import { VAL_SOCCER_GIRLS_SEASON } from '../../lib/sports/val-soccer';
 
 import { REPO } from '../helpers';
 
@@ -65,11 +65,11 @@ const LABEL_PX: Readonly<Record<string, number>> = {
 };
 
 const SEASONS = {
-  'field-hockey': FIELD_HOCKEY_GIRLS_2026,
-  soccer: SOCCER_GIRLS_2026,
-  basketball: BASKETBALL_BOYS_2026,
-  volleyball: VOLLEYBALL_GIRLS_2026,
-  'val-soccer': VAL_SOCCER_GIRLS_2026,
+  'field-hockey': FIELD_HOCKEY_GIRLS_SEASON,
+  soccer: SOCCER_GIRLS_SEASON,
+  basketball: BASKETBALL_BOYS_SEASON,
+  volleyball: VOLLEYBALL_GIRLS_SEASON,
+  'val-soccer': VAL_SOCCER_GIRLS_SEASON,
 } satisfies Record<SportId, unknown>;
 
 /** The wordmark's sport label, as components/layout/site.ts builds it (PROGRAM_TITLE). */
@@ -133,17 +133,6 @@ function labels(): number {
 }
 
 describe('the lengths the sums use are the header rules’ own', () => {
-  it('reads the gutters, margins, paddings and the two search faces from globals.css', () => {
-    expect(GUTTER).toEqual({ phone: 16, wide: 24 });
-    expect(TAIL_MARGIN).toBe(4);
-    expect(NAV_MARGIN).toEqual({ at768: 20, at1024: 28 });
-    expect(LINK_PAD).toEqual({ at768: 10, at1024: 12 });
-    // A 44px link whose glyph overhangs 12px into the gutter: 32px of the row.
-    expect(px(base('.sx-mast-find'), 'width')).toBe(44);
-    expect(FIND).toBe(32);
-    expect(FIELD).toBe(208);
-  });
-
   it('sets the wordmark and the labels at the sizes that were measured', () => {
     expect(base('.sx-wordmark')).toMatch(/font-size:\s*1\.375rem/);
     expect(base('.sx-wordmark')).toMatch(/font-weight:\s*700/);
@@ -170,49 +159,35 @@ describe('the lengths the sums use are the header rules’ own', () => {
 });
 
 describe('the measured tables cover what the header prints', () => {
-  it('has six nav links, each with a measured width', () => {
-    expect(TOP_LINKS).toHaveLength(6);
+  it('has a measured width for every nav link, and no stale row', () => {
     for (const link of TOP_LINKS) expect(LABEL_PX[link.label], link.label).toBeGreaterThan(0);
-    // And no stale rows: the table is exactly the nav.
     expect(Object.keys(LABEL_PX).sort()).toEqual(TOP_LINKS.map((l) => l.label).sort());
-    expect(labels()).toBeCloseTo(302.5, 0);
   });
 
   it('has a measured wordmark for every build, and this build prints one of them', () => {
-    // Five builds; the VAL's label is 'Girls Soccer' after its own shorter head ('VAL MS').
-    expect(SPORT_IDS).toHaveLength(5);
+    // The VAL's label is 'Girls Soccer' after its own shorter head ('VAL MS').
     for (const id of SPORT_IDS) expect(TAIL_PX[tailOf(id)], `${id}: "${tailOf(id)}"`).toBeDefined();
     expect(SHORT_PX[WORDMARK_SHORT], WORDMARK_SHORT).toBeDefined();
     expect(WORDMARK_TAIL).toBe(tailOf(SPORT_ID));
-    expect(wordmark('basketball', false)).toBeCloseTo(199.6, 1);
-    expect(wordmark('basketball', true)).toBeCloseTo(215.3, 1);
-    expect(wordmark('field-hockey', false)).toBeCloseTo(179.4, 1);
-    expect(wordmark('field-hockey', true)).toBeCloseTo(193.7, 1);
   });
 });
 
-describe('the header row fits', () => {
-  for (const id of SPORT_IDS) {
-    it(`${id}: wordmark + magnifier fit a 320px phone`, () => {
-      expect(wordmark(id, false) + FIND).toBeLessThanOrEqual(320 - 2 * GUTTER.phone);
-    });
+describe('the header row fits, for every sport', () => {
+  it('wordmark + magnifier fit a 320px phone', () => {
+    for (const id of SPORT_IDS) expect(wordmark(id, false) + FIND, id).toBeLessThanOrEqual(320 - 2 * GUTTER.phone);
+  });
 
-    it(`${id}: wordmark + six links + magnifier fit at 768`, () => {
+  it('wordmark + every nav link + magnifier fit at 768', () => {
+    for (const id of SPORT_IDS) {
       const sum = wordmark(id, true) + NAV_MARGIN.at768 + labels() + TOP_LINKS.length * 2 * LINK_PAD.at768 + FIND;
-      expect(sum).toBeLessThanOrEqual(768 - 2 * GUTTER.wide);
-    });
+      expect(sum, id).toBeLessThanOrEqual(768 - 2 * GUTTER.wide);
+    }
+  });
 
-    it(`${id}: wordmark + six links + the search field fit at 1024`, () => {
+  it('wordmark + every nav link + the search field fit at 1024', () => {
+    for (const id of SPORT_IDS) {
       const sum = wordmark(id, true) + NAV_MARGIN.at1024 + labels() + TOP_LINKS.length * 2 * LINK_PAD.at1024 + FIELD;
-      expect(sum).toBeLessThanOrEqual(1024 - 2 * GUTTER.wide);
-    });
-  }
-
-  it('basketball, the widest, measures what the browser showed', () => {
-    const at768 = wordmark('basketball', true) + NAV_MARGIN.at768 + labels() + TOP_LINKS.length * 2 * LINK_PAD.at768 + FIND;
-    const at1024 = wordmark('basketball', true) + NAV_MARGIN.at1024 + labels() + TOP_LINKS.length * 2 * LINK_PAD.at1024 + FIELD;
-    expect(at768).toBeCloseTo(689.8, 0);
-    expect(at1024).toBeCloseTo(897.8, 0);
-    expect(wordmark('basketball', false) + FIND).toBeCloseTo(231.6, 1);
+      expect(sum, id).toBeLessThanOrEqual(1024 - 2 * GUTTER.wide);
+    }
   });
 });

@@ -6,9 +6,10 @@
  * Every other test file runs on field hockey (the default); this one sets the switch before importing
  * anything that reads it, as tests/soccer.test.ts does. Numbers are asserted on the captures in
  * tests/fixtures/basketball (its README says what each is: Palo Alto's 2025-26 sheets, restamped for this
- * season and anonymised), never on data/basketball/player-stats.json, which every refresh rewrites.
+ * season and anonymised) and on the one-game snapshot beside them, never on a file under data/basketball/, which
+ * every refresh rewrites. The script's `main` runs in this process (tests/support/run-main.ts).
  */
-import { cpSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -17,20 +18,13 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { GameModel } from '../components/game/game-view';
 import type { PlayerStatsFile, TeamPlayerStats } from '../lib/players/player-stats-schema';
 import type { Game, Snapshot } from '../lib/types';
-import { REPO, runScript } from './helpers';
+import { REPO } from './helpers';
+import { runMain } from './support/run-main';
 
 const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'basketball');
-/** The box score capture's placeholder contest id (tests/fixtures/basketball/README.md). */
+/** The contest id of the box score capture and of the fixture snapshot's one game (tests/fixtures/basketball/README.md). */
 const PLACEHOLDER = '00000000-0000-4000-8000-00000000b0c5';
 const PALO_ALTO_ID = 'a38a628c-c65f-487f-a65e-7264b6804ce0';
-/**
- * The provenance a game carries for its result (lib/types.ts), which an unplayed game has none of. Not `backfill`:
- * a game only si.com lists (an `sblive:` id) must keep it, and nothing reads a score back from it.
- */
-const RESULT_EVIDENCE = [
-  'scoreConflict', 'cifssScore', 'shootoutSource', 'boxScore', 'overtimeEvidence', 'adjudicated',
-  'resultCorrection', 'reportedWinner', 'resultConflict', 'overtimeNote',
-] as const satisfies readonly (keyof Game['provenance'])[];
 const capture = (name: string) => JSON.parse(readFileSync(path.join(FIXTURES, name), 'utf8')) as unknown;
 
 type Modules = {
@@ -46,15 +40,15 @@ type Modules = {
   elo: typeof import('../components/leaders/elo-board');
   adjusted: typeof import('../lib/ratings/adjusted-scoring');
   ratings: typeof import('../lib/ratings/ratings');
-  data: typeof import('../lib/data');
+  teams: typeof import('../lib/teams');
 };
 
 let m: Modules;
-/** data/basketball/snapshot.json with one Palo Alto game staged as an 81-42 final, and that game. */
+/** tests/fixtures/basketball/snapshot.json: one Palo Alto game, an 81-42 final, and no other; and that game. */
 let staged: { snapshot: Snapshot; game: Game; dir: string };
-/** scripts/fetch-player-stats.ts over the captures and the staged snapshot. */
+/** scripts/fetch-player-stats.ts over the captures and that snapshot. */
 let built: PlayerStatsFile;
-let run: ReturnType<typeof runScript>;
+let run: Awaited<ReturnType<typeof runMain>>;
 
 beforeAll(async () => {
   vi.stubEnv('SCVAL_SPORT', 'basketball');
@@ -72,54 +66,23 @@ beforeAll(async () => {
     elo: await import('../components/leaders/elo-board'),
     adjusted: await import('../lib/ratings/adjusted-scoring'),
     ratings: await import('../lib/ratings/ratings'),
-    data: await import('../lib/data'),
+    teams: await import('../lib/teams'),
   };
 
-  // Stage: a fixtures folder holding Palo Alto's captures under the id of one of its games in the
-  // current snapshot, a "no data" answer for every other team, and that snapshot with the game final.
-  const snapshot = structuredClone(m.data.getSnapshot()) as Snapshot;
-  const game = snapshot.games.find(
-    (g) => (g.home.slug === 'palo-alto' || g.away.slug === 'palo-alto') && g.home.teamId !== null && g.away.teamId !== null,
-  );
-  if (!game) throw new Error('tests/basketball-stats.test.ts: the snapshot lists no Palo Alto game to stage');
-  // Every other game is put back to unplayed, so the boards below hold whatever the live season has done:
-  // update-data-basketball.yml runs this file on each day's snapshot, and a real 82-point final or a second
-  // Palo Alto final would otherwise move the leaders this file pins.
-  for (const g of snapshot.games) {
-    Object.assign(g, { status: 'scheduled', decider: null, isOt: false, otPeriods: 0, isForfeit: false, forfeitBy: null, shootout: null });
-    Object.assign(g.home, { score: null, result: null });
-    Object.assign(g.away, { score: null, result: null });
-    delete g.result;
-    // And none of a played game's result evidence: the loader (lib/snapshot/snapshot-load.ts) records each game
-    // afresh from it, and `unadjudicated` puts MaxPreps' score back from `adjudicated` whatever the status, so an
-    // adjudicated final left a "scheduled" game carrying a score and failed validation (Saratoga at Gunn, 2026-12-03).
-    for (const key of RESULT_EVIDENCE) delete g.provenance[key];
-  }
-  const paloAlto = game.home.slug === 'palo-alto' ? game.home : game.away;
-  const opponent = game.home.slug === 'palo-alto' ? game.away : game.home;
-  Object.assign(game, { status: 'final', decider: 'REG', isForfeit: false, forfeitBy: null });
-  Object.assign(paloAlto, { score: 81, result: 'W' });
-  Object.assign(opponent, { score: 42, result: 'L' });
+  // Stage: a folder holding Palo Alto's captures, a "no data" answer for every other team of the registry, and the
+  // fixture snapshot, whose one game is the box score capture's.
+  const snapshot = JSON.parse(readFileSync(path.join(FIXTURES, 'snapshot.json'), 'utf8')) as Snapshot;
+  const [game] = snapshot.games;
   const dir = mkdtempSync(path.join(tmpdir(), 'scvalfh-basketball-stats-'));
-  for (const file of readdirSync(FIXTURES).filter((f) => f.endsWith('.json'))) {
-    const text = readFileSync(path.join(FIXTURES, file), 'utf8').replaceAll(PLACEHOLDER, game.contestId);
-    writeFileSync(path.join(dir, file.replace(PLACEHOLDER, game.contestId)), text);
-  }
-  for (const team of snapshot.teams) {
+  for (const file of readdirSync(FIXTURES).filter((f) => f.endsWith('.json'))) cpSync(path.join(FIXTURES, file), path.join(dir, file));
+  for (const team of m.teams.TEAMS) {
     if (team.slug !== 'palo-alto' && team.slug !== 'gunn') cpSync(path.join(FIXTURES, 'stats-gunn.json'), path.join(dir, `stats-${team.slug}.json`));
   }
-  // The standings of the staged games alone, as the pipeline would compute them.
-  const { computeStandings } = await import('../lib/standings/engine');
-  snapshot.standings = computeStandings(snapshot.games);
-  writeFileSync(path.join(dir, 'snapshot.json'), JSON.stringify(snapshot));
   staged = { snapshot, game, dir };
 
   const out = path.join(dir, 'player-stats.json');
-  run = runScript(
-    'scripts/fetch-player-stats.ts',
-    ['--fixtures', dir, '--snapshot', path.join(dir, 'snapshot.json'), '--out', out, '--fetched-at', '2026-12-01T16:00:00.000Z'],
-    { env: { ...process.env, SCVAL_SPORT: 'basketball' } },
-  );
+  const { main } = await import('../scripts/fetch-player-stats');
+  run = await runMain(main, ['--fixtures', dir, '--snapshot', path.join(dir, 'snapshot.json'), '--out', out, '--fetched-at', '2026-12-01T16:00:00.000Z']);
   if (run.status !== 0) throw new Error(`scripts/fetch-player-stats.ts exited ${run.status}\n${run.output}`);
   built = m.schema.PlayerStatsFileSchema.parse(JSON.parse(readFileSync(out, 'utf8')) as unknown);
 });
@@ -227,10 +190,11 @@ describe('parsePlayerStats on a basketball sheet', () => {
 
 describe('scripts/fetch-player-stats.ts on the basketball captures', () => {
   it('writes a valid file: Palo Alto read, every other team with no stats', () => {
-    expect(run.output).toMatch(/16 player stat lines on 1 of 133 teams · 1 box scores \(1 read this run\) · 0 team\(s\) failed/);
+    const teams = m.teams.TEAMS.length;
+    expect(run.output).toMatch(new RegExp(`16 player stat lines on 1 of ${teams} teams · 1 box scores \\(1 read this run\\) · 0 team\\(s\\) failed`));
     expect(run.output).not.toMatch(/goalkeepers/);
-    expect(built.counts).toMatchObject({ teams: 133, teamsWithStats: 1, players: 16, goalkeepers: 0, errors: 0 });
-    expect(built.teams.filter((t) => t.slug !== 'palo-alto').map((t) => t.status)).toEqual(Array(132).fill('none'));
+    expect(built.counts).toMatchObject({ teams, teamsWithStats: 1, players: 16, goalkeepers: 0, errors: 0 });
+    expect(built.teams.filter((t) => t.slug !== 'palo-alto').map((t) => t.status)).toEqual(Array(teams - 1).fill('none'));
     const team = paloAlto();
     expect(team.status).toBe('ok');
     expect(team.players).toHaveLength(16);

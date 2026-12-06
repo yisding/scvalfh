@@ -19,7 +19,7 @@
  * `legacyGameTarget` sends to that segment without its prefix: the game's slug, or (for one at a neutral site, whose
  * slug says `vs`) an alias next.config.ts redirects. (A schedule-only game called `…-2`, because a stored game of
  * its day and pair had the slug first, was never at an `official-` URL: lib/results/fixture-games.ts.)
- * tests/game-aliases.test.ts holds every answer to a page lib/data.ts has.
+ * tests/refresh/game-aliases.test.ts holds every answer to a page lib/data.ts has.
  */
 
 import bundledSnapshotFieldHockey from '../data/field-hockey/snapshot.json';

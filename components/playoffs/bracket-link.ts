@@ -12,7 +12,7 @@
  *   - a game of a championship MaxPreps publishes whole (volleyball's CCS divisions and the CIF State divisions our
  *     teams play in): its own card, `#ccs-division-1-<matchup>` / `#cif-division-iii-<matchup>`
  *     (components/playoffs/TournamentBrackets.tsx), 'CCS bracket' / 'CIF State bracket';
- *   - a San Diego Section game: its card, `#sds-<division>-<round>-<card>` (components/history/HistoryBracket.tsx
+ *   - a San Diego Section game: its card, `#sds-<division>-<round>-<card>` (components/playoffs/BracketView.tsx
  *     BracketView `idPrefix`), 'Section bracket';
  *   - a league tournament's game (MCAL): its slot, `#mcal-qf-1` (components/playoffs/LeagueTournament.tsx), 'MCAL
  *     bracket';

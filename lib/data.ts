@@ -3,8 +3,8 @@
  * module.
  *
  * The snapshot is loaded and validated ONCE at module scope: bundled into the server code at build
- * time, and a schema failure surfaces at import time rather than half-way through a render. A v1
- * file (written before the multi-league schema) is upgraded in memory by `loadSnapshot`.
+ * time, and a schema failure surfaces at import time rather than half-way through a render. A file
+ * written before a later change (a league added, a rule changed) is upgraded in memory by `loadSnapshot`.
  *
  * "Today" is ALWAYS derived from `snapshot.fetchedAt` in America/Los_Angeles — never from
  * Date.now() — so a build is reproducible and every "as of" label is honest (BUILD-BRIEF).
@@ -121,7 +121,7 @@ const bundledSnapshot = process.env.SCVAL_SPORT === 'basketball' ? bundledSnapsh
  *
  * SCVAL_SNAPSHOT still swaps in another file (tests, a --out build), read with node:fs when this
  * module loads. It needs a real filesystem: next start, vinext start, vitest and tsx, never a
- * Worker. Both paths go through `loadSnapshot`, so a v1 file is migrated in memory (SPEC §4.3).
+ * Worker. Both paths go through `loadSnapshot`, so an older file is brought up to the current config in memory.
  */
 function load(): Snapshot {
   // The box scores of the same commit weigh on each result (lib/results/box-evidence.ts): read as plain JSON here,

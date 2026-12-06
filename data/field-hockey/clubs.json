@@ -16,7 +16,9 @@
     "2026-11-13, a search of four schools (Sobrato, Cupertino, Lynbrook and Homestead; 116 players, 72 varsity and 44 JV) for field hockey club ties: each varsity row's MaxPreps club-teams block (all 72), the players' recruiting profiles, rendered where the club block is drawn by script, NCSA's school pages, the NorCal clubs' sites (Lightning, NorCal Impact, Infinity, SF Hawks, Fly, Pac Heights, Performance, SJ Khalsa, Stryker, Lions, Hayward Hawks, Golden Gate Rippers), MAX Field Hockey's club pages, the NFHCA watchlists and academic squad, USA Field Hockey's 2026 club championship all-stars, Stick Together, the SCVAL all-league PDF, the schools' papers and local papers, the NCFHA and BAFHA directories and about 25 web searches. No new tie: Junali Dutta's NorCal Impact tie gained her two SportsRecruits profiles (read rendered, twice). Not linked: Lightning's 2025 rosters, which list ten of these players (Cupertino's Allenah Watkins, Bailey Watson and Elizabeth Klinefelter, Lynbrook's Aashvi Gireesh, and Homestead's Sanae Nambu, Elle Correia, Emry Borges, Olivia Leyton Bravo, Aayati Vijayakar and JV Manreet Kaur) by name only, with no school or class year; Lightning's player pages answer with a verification check. Gabrielle Moll's SportsRecruits page also names Cowtown Field Hockey (Fort Worth, Texas), not a California club. No South Bay or Morgan Hill club missing from this file turned up. Not reached: Fly FHC's team rosters (a captcha), Cal Cup's 2026 rosters.",
     "2026-11-26, club ties for the players no sweep had reached (the 75 varsity rows MaxPreps added on 2026-11-13, and Marina’s and Newport Harbor’s 40 listed players): each row’s MaxPreps club-teams block (none lists a club), the players’ recruiting profiles’ club blocks, the clubs’ own roster pages (SF Hawks, NorCal Impact, RUSH’s player directory, HTC, Myto; Fly FHC publishes none), the NFHCA 2025 and 2026 watchlists, MAX Field Hockey, the federation sites and local news. Three ties, each re-opened by an independent refuter: Corning’s Aliza Thuemler to the Chico Hotshots (an Action News Now story, Aug 5, 2026), Convent’s Alexandra Dorf to SF Hawks (its current-players page, Class of 2029) and Mt. Carmel’s Aashi Gauba to HTC (the NFHCA 2026 watchlist and four of her own pages). Two more, Marina’s Anna Schwab and Newport Harbor’s Kate Shepherd to VCRD (each her own SportsRecruits page), are listed players with no MaxPreps row: they are in listedAffiliations (since 2026-11-26), named by team and listed name.",
     "2026-11-27, the kept copy of the California clubs' own roster pages (data/field-hockey/club-rosters.json, pnpm fetch-club-rosters:field-hockey: the SportsRecruits players lists of SF Hawks, Myto and HTC California, SF Hawks' current players, NorCal Impact's player directory, RUSH's Elite Performance Group and Lightning's rosters; 12 rosters, 145 players) compared with every varsity and JV row (pnpm compare-club-rosters:field-hockey). 45 matches were ties already citing the page, 12 ties already made on another page of the same club. Two new ties: Convent's Julia Ahlstrand and Marin Academy's JV Quinn Wintroub to SF Hawks (its current-players page). Not linked: Berkeley's Natalie Jones (SF Hawks, Class of 2028) and Julia Stone (Class of 2029), Helix's Gabriella Jones (Myto's Powerhouse U16) and Scripps Ranch's Lucy Miller (RUSH), common names on a roster that names no school, as with Gabriella Jones and Lucy Miller on 2026-10-06 (Lucy Miller linked the same day on the owner's decision: her tie says why); Sadie Baker, a name at Tamalpais and Lick-Wilmerding; six players on Lightning's 2025 rosters, which give no class year.",
-    "Other forms of a name, 2026-11-28: Beatrix Hom's SF Hawks tie gains SF Hawks' own current-players page, which lists her as Beatrice Hom, class of 2029 (the registry holds both names as hers). Samantha Ippolito and Abigail Karlander, listed by RUSH as Sammy and Abby, already cite their own RUSH directory pages."
+    "Other forms of a name, 2026-11-28: Beatrix Hom's SF Hawks tie gains SF Hawks' own current-players page, which lists her as Beatrice Hom, class of 2029 (the registry holds both names as hers). Samantha Ippolito and Abigail Karlander, listed by RUSH as Sammy and Abby, already cite their own RUSH directory pages.",
+    "Other forms of a name, 2026-12-06 (the owner asked for the other sports to be checked as volleyball's had been). pnpm compare-club-rosters:field-hockey listed 3 rows matched only under another form of the name. Tied: St. Ignatius' JV Josephine Connolly to SF Hawks, whose current-players page lists 'Josie Connolly' in the class of 2028 (read again the same day). The other two, Scripps Ranch's Samantha Ippolito and Torrey Pines' Abigail Karlander, were ties already citing their own pages in RUSH's player directory ('Sammy Ippolito', 'Abby Karlander'); the comparison called them ties without the roster because it looked only for the directory's own address. It now takes a page beneath the roster's page as citing it (lib/players/club-rosters.ts), which also settles the ten RUSH ties it listed that way under the players' own names. No row matched only under another form of the name is left.",
+    "Matches under the players' own names, 2026-12-06 (the owner asked for them after the other forms of a name). pnpm compare-club-rosters:field-hockey listed 10. Tied, 4, medium: St. Ignatius' JV Cora Gallagher and Lauren Chow (class of 2029) and Anna Shapiro and Zoe Shetti (2030) to SF Hawks, whose current-players page lists each under her class; with Josephine Connolly, five of the school's JV players are on the page. Three ties another page had made now cite the kept page too: Bridget Schilb (Mitty) and Amelia Zedonis (Davis), NorCal Impact's player directory (Amelia Zedonis's tie had one page, the NFHCA watchlist), and Jessica Long (Convent), SF Hawks' current-players page. Both pages were read again as served the same day. Left out as on 2026-10-06 and 2026-11-27, common names on a page that names no school: Berkeley's Natalie Jones and Julia Stone (SF Hawks) and Helix's Gabriella Jones (Myto)."
   ],
   "clubs": [
     {
@@ -3040,9 +3042,17 @@
           "statedSchool": "Mitty",
           "statedClassYear": null,
           "sourceDate": "2026-01-29"
+        },
+        {
+          "url": "https://norcalimpactfh.weebly.com/player-directory.html",
+          "kind": "club-site",
+          "quote": "Class of 2027 … Bridget Schilb | Graduation Year: 2027 | Position(s): Midfield, Forward",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
         }
       ],
-      "basis": "Three first-hand pages agree and each names the school: her own SportsRecruits profile (class 2027, Archbishop Mitty, 'I play for Norcal Impact'), the NorCal Impact club's own player profile page, and the NFHCA 2026 watchlist dated 2026-08-27 (Senior = 2027, matches roster grade 12). The club page also lists a 2023 Fly Field Hockey Club travel team, which is past and does not conflict. Current club is NorCal Impact. Both the club's own player profile and her own SportsRecruits profile (the site's existing linked profile) name Bridget Schilb, NorCal Impact and Archbishop Mitty, with class of 2027 matching roster grade 12. The club's 1/29/2026 blog lists her as a Mitty member as of Fall 2025. The profile lists 2025 Cal Cup and 2026 NXC selection with no end date, so it is current; the SR dateModified is a render timestamp shared by all profiles, so I did not use it as a date."
+      "basis": "Three first-hand pages agree and each names the school: her own SportsRecruits profile (class 2027, Archbishop Mitty, 'I play for Norcal Impact'), the NorCal Impact club's own player profile page, and the NFHCA 2026 watchlist dated 2026-08-27 (Senior = 2027, matches roster grade 12). The club page also lists a 2023 Fly Field Hockey Club travel team, which is past and does not conflict. Current club is NorCal Impact. Both the club's own player profile and her own SportsRecruits profile (the site's existing linked profile) name Bridget Schilb, NorCal Impact and Archbishop Mitty, with class of 2027 matching roster grade 12. The club's 1/29/2026 blog lists her as a Mitty member as of Fall 2025. The profile lists 2025 Cal Cup and 2026 NXC selection with no end date, so it is current; the SR dateModified is a render timestamp shared by all profiles, so I did not use it as a date. Since 2026-12-06 the tie also cites the club's player directory (the page pnpm compare-club-rosters:field-hockey keeps), which lists her under the Class of 2027 and links her own page; read as served that day."
     },
     {
       "playerId": "p563a338b20",
@@ -4640,9 +4650,17 @@
           "statedSchool": null,
           "statedClassYear": 2028,
           "sourceDate": null
+        },
+        {
+          "url": "https://sfyouthfieldhockey.com/current-players/",
+          "kind": "club-site",
+          "quote": "Class of 2028 … Jessica Long Midfield | #35",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
         }
       ],
-      "basis": "Her own live SportsRecruits profile (jessica_long4) names Convent of the Sacred Heart, class 2028 (roster grade 11, F/M) and the San Francisco Youth Field Hockey Club / San Francisco Hawks, with no end date; it was created Jan 2026 and says 'rising junior'. The club's SR U19 Hawks Blue page lists her at 2028, and the club's own current-players page links her card to this same profile."
+      "basis": "Her own live SportsRecruits profile (jessica_long4) names Convent of the Sacred Heart, class 2028 (roster grade 11, F/M) and the San Francisco Youth Field Hockey Club / San Francisco Hawks, with no end date; it was created Jan 2026 and says 'rising junior'. The club's SR U19 Hawks Blue page lists her at 2028, and the club's own current-players page links her card to this same profile. Since 2026-12-06 the tie also cites the club's own current-players page (the page pnpm compare-club-rosters:field-hockey keeps), which lists her under the Class of 2028; read as served that day."
     },
     {
       "playerId": "pf697e822a7",
@@ -4700,9 +4718,17 @@
           "statedSchool": "Davis Senior High School",
           "statedClassYear": 2028,
           "sourceDate": "2026-08-27"
+        },
+        {
+          "url": "https://norcalimpactfh.weebly.com/player-directory.html",
+          "kind": "club-site",
+          "quote": "Class of 2028, 2029 … Amelia Zedonis | Graduation Year: 2028 | Position(s): Defense",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
         }
       ],
-      "basis": "The 2026-08-27 NFHCA watchlist names Amelia Zedonis, Davis Senior High School, club NorCal Impact FHC, Junior (= 2028, matches grade 11). It is the only page: it names no club team, and no other source was kept for this tie. The roster has one Amelia Zedonis at Davis. The NFHCA's 2025 watchlist (2025-08-28) named D-City as her club; this newer row is why that tie is unknown, not current."
+      "basis": "The 2026-08-27 NFHCA watchlist names Amelia Zedonis, Davis Senior High School, club NorCal Impact FHC, Junior (= 2028, matches grade 11). It is the only page: it names no club team, and no other source was kept for this tie. The roster has one Amelia Zedonis at Davis. The NFHCA's 2025 watchlist (2025-08-28) named D-City as her club; this newer row is why that tie is unknown, not current. Since 2026-12-06 it is no longer the only page: the club's own player directory (the page pnpm compare-club-rosters:field-hockey keeps) lists Amelia Zedonis with graduation year 2028, read as served that day; the directory names no school."
     },
     {
       "playerId": "pf697e822a7",
@@ -7695,6 +7721,106 @@
         }
       ],
       "basis": "RUSH's own Elite Performance Group directory page for 'Lucy Miller' (last modified 2026-07-16) gives graduation year 2029, which agrees with her Scripps Ranch row's grade 10, and RUSH (Encinitas) is a San Diego club; the page names no school. On 2026-10-06 and again in the 2026-11-27 comparison with the kept club rosters (Found 2026-11-27 by pnpm compare-club-rosters:field-hockey) the tie was left out as a common name no page tied to the school. Linked on the owner's decision of 2026-11-27: the owner confirmed from her Instagram that she plays for RUSH and Scripps Ranch. Social media is never a source, so the page cited is RUSH's; the owner's confirmation is what ties it to this Lucy Miller. No other tracked school has a Lucy Miller this season (Redwood's graduated in 2026). Medium. Page read again 2026-11-27."
+    },
+    {
+      "playerId": "p4b7ac610b4",
+      "name": "Josephine Connolly",
+      "club": "sf-hawks",
+      "clubTeam": null,
+      "status": "current",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://sfyouthfieldhockey.com/current-players/",
+          "kind": "club-site",
+          "quote": "Class of 2028 … Josie Connolly Mid/Defense",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Only one page. The San Francisco Youth Field Hockey Club (SF Hawks) 'Current Players' page lists 'Josie Connolly' under the 'Class of 2028' heading, which agrees with her JV row's grade 11 at St. Ignatius (San Francisco), the school's own JV list naming her Josephine; Josie is a short form of Josephine (lib/players/nicknames.ts), and the club is based in San Francisco, so (c) is met by class year plus NorCal club. Found 2026-12-06 by pnpm compare-club-rosters:field-hockey over the kept copy (data/field-hockey/club-rosters.json), under another form of the name: no other tracked school has a player of either name and no other kept roster lists one; the page was read again as served the same day. Linked on the owner's decision of 2026-11-28 on other forms of a name. The page has no school and no date; it is the club's live 2025-26/2026-27 roster (class groups 2027-2031). Medium confidence."
+    },
+    {
+      "playerId": "pb72bb6aa7d",
+      "name": "Cora Gallagher",
+      "club": "sf-hawks",
+      "clubTeam": null,
+      "status": "current",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://sfyouthfieldhockey.com/current-players/",
+          "kind": "club-site",
+          "quote": "Class of 2029 … Cora Gallagher Mid/Forward | #44",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Only one page. The San Francisco Youth Field Hockey Club (SF Hawks) 'Current Players' page lists Cora Gallagher under the 'Class of 2029' heading, which agrees with her JV row's grade 10 at St. Ignatius (San Francisco), and the club is based in San Francisco, so (c) is met by class year plus NorCal club. Found 2026-12-06 by pnpm compare-club-rosters:field-hockey over the kept copy (data/field-hockey/club-rosters.json): no other tracked school has a player of the name and no other kept roster lists it; the page was read again as served the same day. Four St. Ignatius JV players are on the page together (Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti), with Josephine Connolly. The page has no school and no date; it is the club's live 2025-26/2026-27 roster (class groups 2027-2031). Medium confidence."
+    },
+    {
+      "playerId": "p875bd11622",
+      "name": "Lauren Chow",
+      "club": "sf-hawks",
+      "clubTeam": null,
+      "status": "current",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://sfyouthfieldhockey.com/current-players/",
+          "kind": "club-site",
+          "quote": "Class of 2029 … Lauren Chow Defense | #61",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Only one page. The San Francisco Youth Field Hockey Club (SF Hawks) 'Current Players' page lists Lauren Chow under the 'Class of 2029' heading, which agrees with her JV row's grade 10 at St. Ignatius (San Francisco), and the club is based in San Francisco, so (c) is met by class year plus NorCal club. Found 2026-12-06 by pnpm compare-club-rosters:field-hockey over the kept copy (data/field-hockey/club-rosters.json): no other tracked school has a player of the name and no other kept roster lists it; the page was read again as served the same day. Four St. Ignatius JV players are on the page together (Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti), with Josephine Connolly. The page has no school and no date; it is the club's live 2025-26/2026-27 roster (class groups 2027-2031). Medium confidence."
+    },
+    {
+      "playerId": "pc1a7fa43fc",
+      "name": "Anna Shapiro",
+      "club": "sf-hawks",
+      "clubTeam": null,
+      "status": "current",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://sfyouthfieldhockey.com/current-players/",
+          "kind": "club-site",
+          "quote": "Class of 2030 … Anna Shapiro Forward | #26",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Only one page. The San Francisco Youth Field Hockey Club (SF Hawks) 'Current Players' page lists Anna Shapiro under the 'Class of 2030' heading, which agrees with her JV row's grade 9 at St. Ignatius (San Francisco), and the club is based in San Francisco, so (c) is met by class year plus NorCal club. Found 2026-12-06 by pnpm compare-club-rosters:field-hockey over the kept copy (data/field-hockey/club-rosters.json): no other tracked school has a player of the name and no other kept roster lists it; the page was read again as served the same day. Four St. Ignatius JV players are on the page together (Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti), with Josephine Connolly. The page has no school and no date; it is the club's live 2025-26/2026-27 roster (class groups 2027-2031). Medium confidence."
+    },
+    {
+      "playerId": "pb3c94b840d",
+      "name": "Zoe Shetti",
+      "club": "sf-hawks",
+      "clubTeam": null,
+      "status": "current",
+      "asOf": null,
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://sfyouthfieldhockey.com/current-players/",
+          "kind": "club-site",
+          "quote": "Class of 2030 … Zoe Shetti Mid/Defense | #29",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Only one page. The San Francisco Youth Field Hockey Club (SF Hawks) 'Current Players' page lists Zoe Shetti under the 'Class of 2030' heading, which agrees with her JV row's grade 9 at St. Ignatius (San Francisco), and the club is based in San Francisco, so (c) is met by class year plus NorCal club. Found 2026-12-06 by pnpm compare-club-rosters:field-hockey over the kept copy (data/field-hockey/club-rosters.json): no other tracked school has a player of the name and no other kept roster lists it; the page was read again as served the same day. Four St. Ignatius JV players are on the page together (Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti), with Josephine Connolly. The page has no school and no date; it is the club's live 2025-26/2026-27 roster (class groups 2027-2031). Medium confidence."
     }
   ]
 }

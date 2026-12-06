@@ -5,7 +5,7 @@
  *
  * For scripts and tests only. The site does not read a capture: it reads the rosters `pnpm build-players` publishes
  * from the registry (data/<sport>/team-rosters.json, lib/players/rosters.ts), so no capture is bundled and no module
- * under app/ or components/ may reach this file (tests/players-registry.test.ts holds that). The schools' lists are
+ * under app/ or components/ may reach this file (tests/registry-internal.test.ts holds that). The schools' lists are
  * checked against this build's teams (lib/teams.ts), so read the sport SCVAL_SPORT names.
  */
 

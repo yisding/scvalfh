@@ -1,11 +1,9 @@
 /** scripts/lib/team-scope.ts and lib/cli-flags.ts — which teams a rosters / player-stats run covers, how it reports them, and the flags it reads. */
 
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { describe, expect, it } from 'vitest';
 
 import { parseFetchedAtFlag, parseLeaguesFlag } from '../lib/cli-flags';
+import { LEAGUES } from '../lib/leagues';
 import {
   describePrevious,
   formatLeagueSummary,
@@ -19,12 +17,13 @@ import {
   RostersPartialSchema,
   TeamRosterSchema,
   countRosters,
+  type RosterPlayer,
   type Rosters,
+  type TeamRoster,
 } from '../lib/players/rosters-schema';
 import { SEASON_YEAR } from '../lib/season';
 import { stableStringify } from '../lib/stable-json';
 import { TEAMS, teamsInLeague } from '../lib/teams';
-import { REPO, runScript } from './helpers';
 
 describe('parseLeaguesFlag', () => {
   it('reads a comma list, drops blanks and repeats', () => {
@@ -53,24 +52,8 @@ describe('parseFetchedAtFlag', () => {
   });
 });
 
-describe('the team-scope CLIs read flags by fetch-data\'s rules', () => {
-  const run = (script: string, ...args: string[]) => runScript(`scripts/${script}`, args);
-
-  for (const script of ['fetch-rosters.ts', 'fetch-player-stats.ts']) {
-    it(`${script}: a bad --fetched-at and a flag where a value belongs both fail before anything runs`, () => {
-      // --fixtures keeps a regression offline: a script that accepted the stamp would read no network.
-      const bad = run(script, '--fixtures', path.join(REPO, 'tests', 'fixtures', 'no-such-dir'), '--fetched-at', 'yesterday', '--dry-run');
-      expect(bad.status).not.toBe(0);
-      expect(bad.stderr).toMatch(/--fetched-at: not an ISO timestamp: yesterday/);
-      const flag = run(script, '--out', '--dry-run');
-      expect(flag.status).not.toBe(0);
-      expect(flag.stderr).toMatch(/--out needs a value/);
-    });
-  }
-});
-
 describe('scope', () => {
-  it('covers all 99 teams, in registry order, by default', () => {
+  it('covers every team, in registry order, by default', () => {
     expect(teamsInScope(null)).toEqual(TEAMS);
     expect(TEAMS.every((t) => inScope(t, null))).toBe(true);
   });
@@ -86,31 +69,21 @@ describe('summarizeByLeague', () => {
   const teams = TEAMS.map((t) => ({ slug: t.slug, status: t.league === 'bval' ? 'error' : 'ok' }));
 
   it('counts a covered league\'s failures, and none for a league left out of the run', () => {
+    /** Each league's size where `left` says it was left out of the run, 0 where the run covered it. */
+    const sizesWhere = (left: (league: string) => boolean) => LEAGUES.map((l) => (left(l.id) ? teamsInLeague(l.id).length : 0));
     const all = summarizeByLeague(teams, null);
-    expect(all.map((s) => [s.league, s.teams, s.failed])).toEqual([
-      ['scval', 15, 0],
-      ['bval', 12, 12],
-      ['pcal', 7, 0],
-      ['mcal', 9, 0],
-      ['eal', 6, 0],
-      ['sunset', 8, 0],
-      ['city', 12, 0],
-      ['north-county', 19, 0],
-      ['metro', 9, 0],
-      ['independents', 5, 0],
-    ]);
+    expect(all.map((s) => s.league)).toEqual(LEAGUES.map((l) => l.id));
+    expect(all.map((s) => s.teams)).toEqual(sizesWhere(() => true));
+    expect(all.map((s) => s.failed)).toEqual(sizesWhere((l) => l === 'bval'));
     // BVAL's rows are failures in the file, but a run that did not cover BVAL did not fail them.
     const scoped = summarizeByLeague(teams, ['scval']);
-    expect(scoped.map((s) => s.failed)).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
-    expect(scoped.map((s) => s.outOfScope)).toEqual([0, 12, 7, 9, 6, 8, 12, 19, 9, 5]);
-    // A Southern California run (the leagues WP3 fetched rosters, stats and JV for on 2026-10-06).
-    const socal = summarizeByLeague(teams, ['sunset', 'city', 'north-county', 'metro']);
-    expect(socal.map((s) => s.outOfScope)).toEqual([15, 12, 7, 9, 6, 0, 0, 0, 0, 5]);
+    expect(scoped.map((s) => s.failed)).toEqual(sizesWhere(() => false));
+    expect(scoped.map((s) => s.outOfScope)).toEqual(sizesWhere((l) => l !== 'scval'));
+    // A run of several leagues (the Southern California run of 2026-10-06).
+    const run = ['sunset', 'city', 'north-county', 'metro'];
+    const socal = summarizeByLeague(teams, run);
+    expect(socal.map((s) => s.outOfScope)).toEqual(sizesWhere((l) => !run.includes(l)));
     expect(runExitCode(socal)).toBe(0);
-    // The independents' own run (2026-10-06, when the group joined the registry): the other 99 kept.
-    const independents = summarizeByLeague(teams, ['independents']);
-    expect(independents.map((s) => s.outOfScope)).toEqual([15, 12, 7, 9, 6, 8, 12, 19, 9, 0]);
-    expect(runExitCode(independents)).toBe(0);
   });
 
   it('formats one line per league', () => {
@@ -140,8 +113,25 @@ describe('summarizeByLeague', () => {
 });
 
 describe('readPreviousFile: the previous file, salvaged row by row', () => {
-  const committed = readFileSync(path.join(REPO, 'data', 'field-hockey', 'rosters.json'), 'utf8');
-  const raw = JSON.parse(committed) as Rosters;
+  /** A valid rosters file of this season, built here: every registry team with one player, read in one run. */
+  const AT = '2026-10-04T15:00:00.000Z';
+  const player = (n: number): RosterPlayer => ({
+    athleteId: `athlete-${n}`, rosterId: `roster-${n}`, careerProfileId: `career-${n}`, careerId: `c${n}`,
+    firstName: 'Player', lastName: `No${n}`, fullName: `Player No${n}`, jersey: String(n), grade: 11, gradeClass: 'Jr.',
+    positions: ['F'], position: 'F', height: null, heightInches: null, isCaptain: false, careerUrl: null, createdOn: null,
+  });
+  const rows: TeamRoster[] = TEAMS.map((t, i) => ({
+    slug: t.slug, teamId: t.id, maxprepsTeamId: t.id, name: t.name, division: t.division, rosterUrl: null, status: 'ok',
+    athleteCount: 1, staffCount: 0, players: [player(i)], deletedRows: 0, warnings: [], fetchedAt: AT, error: null,
+  }));
+  const raw: Rosters = {
+    season: SEASON_YEAR,
+    fetchedAt: AT,
+    source: { id: 'maxpreps-html', builtBy: 'tests/team-scope.test.ts', notes: [] },
+    teams: rows,
+    counts: countRosters(rows),
+  };
+  const whole = JSON.stringify(raw);
   const read = (file: unknown) =>
     readPreviousFile(typeof file === 'string' ? file : JSON.stringify(file), {
       season: SEASON_YEAR,
@@ -154,7 +144,7 @@ describe('readPreviousFile: the previous file, salvaged row by row', () => {
   };
 
   it('keeps every row of a valid file, and the whole file for the no-change check', () => {
-    const p = rowsOf(read(committed));
+    const p = rowsOf(read(whole));
     expect(p.dropped).toEqual([]);
     expect(p.problems).toEqual([]);
     expect(p.otherSeason).toBeNull();

@@ -13,7 +13,8 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { DATA_QUALITY } from '../../lib/league-config/data-quality';
-import { ALL_DIVISIONS, LEAGUES, getDivision } from '../../lib/leagues';
+import { monthDay } from '../../lib/format';
+import { ALL_DIVISIONS, LEAGUES, getDivision, seasonWindowBounds } from '../../lib/leagues';
 import { RunAbort, resourcePath, type SnapshotMeta, type Transport } from '../../lib/pipeline/contract';
 import { loadCorpus } from '../../lib/pipeline/corpus';
 import { SILENT_SINK, emptyRunState } from '../../lib/pipeline/ledger';
@@ -28,7 +29,7 @@ import { stableStringify } from '../../lib/stable-json';
 import { FETCHABLE_TEAMS, TEAMS } from '../../lib/teams';
 import type { Snapshot } from '../../lib/types';
 import { game } from '../game-builder';
-import { REPO, corpusDir, variantDir } from '../helpers';
+import { GOLDEN_SNAPSHOT, REPO, corpusDir, final2026SnapshotRaw, variantDir } from '../helpers';
 import { NOOP_STEPS } from './support/noop-steps';
 import { runCorpus, snapshotOf, writeTempVariant } from './support/run-corpus';
 
@@ -91,17 +92,20 @@ describe('parseRunArgs (§7.12 flags)', () => {
 });
 
 describe('step 01: the season window', () => {
-  it('outside Aug 1 – Nov 28 it logs "out of season" and returns nothing to write; --force runs anyway', async () => {
-    for (const at of ['2026-07-15T20:00:00.000Z', '2026-12-15T20:00:00.000Z']) {
-      const run = await runCorpus({ corpus: 'scval', fetchedAt: at });
-      expect(run.result, at).toBeNull();
-      expect(run.ctx.logLines.join('\n')).toMatch(/out of season: .* is outside Aug 1 – Nov 28 Pacific/);
+  it('outside the sections’ window it logs "out of season" and returns nothing to write; --force runs anyway', async () => {
+    const { start, end } = seasonWindowBounds();
+    /** Noon Pacific, `days` from a day of the window. */
+    const at = (dateKey: string, days: number) => new Date(Date.parse(`${dateKey}T20:00:00.000Z`) + days * 86_400_000).toISOString();
+    for (const outside of [at(start, -14), at(end, 14)]) {
+      const run = await runCorpus({ corpus: 'scval', fetchedAt: outside });
+      expect(run.result, outside).toBeNull();
+      expect(run.ctx.logLines.join('\n')).toContain(`is outside ${monthDay(start)} – ${monthDay(end)} Pacific`);
       expect(run.ctx.logLines.some((l) => l.startsWith('maxpreps GET'))).toBe(false);
     }
-    for (const at of ['2026-08-15T20:00:00.000Z', '2026-11-15T20:00:00.000Z']) {
-      expect((await runCorpus({ corpus: 'scval', fetchedAt: at })).result, at).not.toBeNull();
+    for (const inside of [at(start, 14), at(end, -14)]) {
+      expect((await runCorpus({ corpus: 'scval', fetchedAt: inside })).result, inside).not.toBeNull();
     }
-    expect((await runCorpus({ corpus: 'scval', fetchedAt: '2026-12-15T20:00:00.000Z', extraArgs: ['--force'] })).result).not.toBeNull();
+    expect((await runCorpus({ corpus: 'scval', fetchedAt: at(end, 14), extraArgs: ['--force'] })).result).not.toBeNull();
   });
 });
 
@@ -303,11 +307,12 @@ describe('prepareRun and the outputs', () => {
     expect(existsSync(capture)).toBe(true);
   });
 
-  it('reads a v1 previous snapshot through loadSnapshot (migrated)', () => {
-    const args = parseRunArgs(['--fixtures', corpusDir('scval'), '--out', path.join(REPO, 'tests', 'golden', 'snapshot-2026-10-02.v1.json'), '--dry-run'], opts);
+  it('reads the previous snapshot through loadSnapshot (an older file, brought up to the current config)', () => {
+    const args = parseRunArgs(['--fixtures', corpusDir('scval'), '--out', GOLDEN_SNAPSHOT, '--dry-run'], opts);
     const prepared = prepareRun(args, SILENT_SINK);
     expect(prepared.ctx.previous?.schemaVersion).toBe(2);
-    // The v1 file migrates to v2 and gains the leagues it predates (the EAL): every registry team.
+    // The 2026-10-02 file has no game URLs; loadSnapshot adds them, so this is the loaded file and not the raw one.
+    expect(prepared.ctx.previous?.games.every((g) => typeof g.slug === 'string')).toBe(true);
     expect(prepared.ctx.previous?.teams.length).toBe(TEAMS.length);
     expect(prepared.ctx.previous?.season.leagues.map((l) => l.id)).toEqual(LEAGUES.map((l) => l.id));
   });
@@ -389,11 +394,12 @@ describe('steps 07-08 never abort the run', () => {
 });
 
 describe('readPrevious', () => {
-  const committed = () => JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'snapshot.json'), 'utf8')) as Snapshot;
+  /** A snapshot file as a run wrote it: the 2026 season's last (tests/fixtures/field-hockey-2026-final, frozen). */
+  const written = () => final2026SnapshotRaw() as Snapshot;
 
   it('carries a snapshot written under an earlier classification rule instead of starting from nothing (DESIGN §24.11)', () => {
-    // The committed file as the flag-based Sunset wrote it: its countsFor no longer match the rule.
-    const stale = committed();
+    // The file as the flag-based Sunset wrote it: its countsFor no longer match the rule.
+    const stale = written();
     stale.games = stale.games.map((g) => (g.leagueDivision === 'sunset' ? { ...g, countsFor: g.isLeague ? 'sunset' : null } : g));
     const file = tmpOut();
     writeFileSync(file, JSON.stringify(stale), 'utf8');
@@ -401,18 +407,52 @@ describe('readPrevious', () => {
     const previous = readPrevious(file, { log: () => {}, warn: (line) => warns.push(line) });
     expect(warns).toEqual([]);
     expect(previous).not.toBeNull();
-    // As the current rule counts them (the committed file may itself predate a rule; loadSnapshot reclassifies it).
-    const current = loadSnapshot(committed()).games.filter((g) => g.countsFor === 'sunset');
+    // As the current rule counts them (the file may itself predate a rule; loadSnapshot reclassifies it).
+    const current = loadSnapshot(written()).games.filter((g) => g.countsFor === 'sunset');
     expect(current.length).toBeGreaterThan(0);
     expect(previous!.games.filter((g) => g.countsFor === 'sunset')).toHaveLength(current.length);
   });
 
-  it('warns and returns null for a file no upgrade can load', () => {
+  it('stops the run for a file of this season that no upgrade can load', () => {
     const file = tmpOut();
-    writeFileSync(file, JSON.stringify({ ...committed(), teams: [] }), 'utf8');
+    writeFileSync(file, JSON.stringify({ ...written(), teams: [] }), 'utf8');
     const warns: string[] = [];
-    expect(readPrevious(file, { log: () => {}, warn: (line) => warns.push(line) })).toBeNull();
+    const read = () => readPrevious(file, { log: () => {}, warn: (line) => warns.push(line) });
+    expect(read).toThrow(RunAbort);
+    expect(read).toThrow(/^previous snapshot .* could not be loaded: .*--discard-previous/);
+    expect(warns).toEqual([]);
+  });
+
+  it('stops the run for a file that is not JSON', () => {
+    const file = tmpOut();
+    writeFileSync(file, '{"schemaVersion": 2, "games": [', 'utf8');
+    expect(() => readPrevious(file, SILENT_SINK)).toThrow(RunAbort);
+  });
+
+  it('with --discard-previous, warns and starts from nothing instead', () => {
+    const file = tmpOut();
+    writeFileSync(file, JSON.stringify({ ...written(), teams: [] }), 'utf8');
+    const warns: string[] = [];
+    expect(readPrevious(file, { log: () => {}, warn: (line) => warns.push(line) }, true)).toBeNull();
     expect(warns).toHaveLength(1);
-    expect(warns[0]).toMatch(/^WARN previous snapshot .* could not be loaded, so nothing is carried: /);
+    expect(warns[0]).toMatch(/^WARN previous snapshot .* could not be loaded and --discard-previous was given, so nothing is carried: /);
+    expect(parseRunArgs(['--discard-previous'], opts).discardPrevious).toBe(true);
+    expect(parseRunArgs([], opts).discardPrevious).toBe(false);
+  });
+
+  it('starts from nothing, with no warning, when the file is another season\'s', () => {
+    // The first run after a season object changes finds the finished season's snapshot at --out.
+    const last = written();
+    const file = tmpOut();
+    writeFileSync(file, JSON.stringify({ ...last, season: { ...last.season, year: '25-26' } }), 'utf8');
+    const lines: string[] = [];
+    const warns: string[] = [];
+    expect(readPrevious(file, { log: (line) => lines.push(line), warn: (line) => warns.push(line) })).toBeNull();
+    expect(warns).toEqual([]);
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatch(/^previous: .* is the 25-26 season's and this run is 26-27's, so it starts from nothing$/);
+    // Loadable or not: a file of another season is never this run's to repair.
+    writeFileSync(file, JSON.stringify({ ...last, teams: [], season: { ...last.season, year: '25-26' } }), 'utf8');
+    expect(readPrevious(file, SILENT_SINK)).toBeNull();
   });
 });

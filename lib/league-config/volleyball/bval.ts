@@ -17,11 +17,12 @@
  */
 
 import type { LeagueConfig } from '../shape';
+import { officialSchedulePath } from '../../sports/seasons';
 
 const BVAL_VOLLEYBALL = 'https://bval.org/girls-volleyball/';
 export const BVAL_VOLLEYBALL_BYLAWS = 'https://docs.google.com/document/d/1TnVHb_b8wdqCF1EQ0oLgoxSF2mwirJHL/edit';
 const BYLAWS = 'BVAL Girls Volleyball By-Laws (rev. 8/4/26)';
-const BUNDLE = 'data/volleyball/official/bval-2026.json';
+const BUNDLE = officialSchedulePath('volleyball', 'bval');
 const doc = (id: string) => `https://docs.google.com/document/d/${id}/edit`;
 const download = (id: string) => `https://drive.google.com/uc?export=download&id=${id}`;
 const MH = '183-sF9j6RwFgSSKszwbKi8dLB2lSlcio';

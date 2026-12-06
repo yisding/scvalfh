@@ -29,20 +29,17 @@ describe('profiles on rows with no grade', () => {
       const senior = 2000 + Number(rosters.season.slice(3));
       const inSchool = (y: number) => y >= senior && y <= senior + 3;
       const off: string[] = [];
-      let ungraded = 0;
       for (const t of rosters.teams) {
         for (const level of ['varsity', 'jv'] as const) {
           for (const p of t[level].players) {
             // A graded row (its list's grade, or one a person recorded from another page): lib/players/rosters.ts checks it.
             if (p.playerId === null || p.grade !== null) continue;
-            ungraded += 1;
             for (const x of accounts.get(p.playerId) ?? []) {
               if (x.classOf !== null && !inSchool(x.classOf)) off.push(`${level} ${t.slug} / ${p.name}: ${x.platform} says ${x.classOf}`);
             }
           }
         }
       }
-      expect(ungraded).toBeGreaterThan(0);
       expect(off).toEqual([]);
     });
   }

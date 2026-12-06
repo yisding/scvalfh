@@ -645,13 +645,13 @@ export function sectionBracketSentence(ps: SectionPlayoffsConfig, seedingDate: s
   if (drawn) return 'The Section has published its brackets; the brackets above are the Section’s, with results as MaxPreps posts them.';
   if (ps.bracketSheetUrl) return 'The Section has published its brackets; this site draws no bracket and projects no places.';
   if (seedingDate && today < seedingDate) {
-    return `The Section places teams at its ${seeding} seeding meeting and posts its brackets on its field hockey page afterwards; this site draws no bracket and projects no places.`;
+    return `The Section places teams at its ${seeding} seeding meeting and posts its brackets on its ${SPORT.noun} page afterwards; this site draws no bracket and projects no places.`;
   }
   // The day after the meeting it has happened (its hour is in no config field, so the day itself keeps the sentence above).
   if (seedingDate && today > seedingDate) {
-    return `The Section placed teams at its ${seeding} seeding meeting and posts its brackets on its field hockey page; this site draws no bracket and projects no places. Its playoff games appear on team pages and schedules as MaxPreps lists them.`;
+    return `The Section placed teams at its ${seeding} seeding meeting and posts its brackets on its ${SPORT.noun} page; this site draws no bracket and projects no places. Its playoff games appear on team pages and schedules as MaxPreps lists them.`;
   }
-  return `The Section posts its brackets on its field hockey page${seeding ? ` after its ${seeding} seeding meeting` : ''}; this site draws no bracket and projects no places. Its playoff games appear on team pages and schedules as MaxPreps lists them.`;
+  return `The Section posts its brackets on its ${SPORT.noun} page${seeding ? ` after its ${seeding} seeding meeting` : ''}; this site draws no bracket and projects no places. Its playoff games appear on team pages and schedules as MaxPreps lists them.`;
 }
 
 // ---------------------------------------------------------------- outside tournament (the Tournament of Champions)
@@ -828,7 +828,7 @@ export interface TournamentInput {
   ladderLine: { after: number; label: string } | null;
   /**
    * The final's fixed site from config (the host school's slug, venue, admission) with the site school's address
-   * from data/field-hockey/schools.json; omitted ⇒ the round
+   * from lib/schools/table; omitted ⇒ the round
    * shows no venue block and the final reads 'vs' (no host known). The slug makes the final 'at' when the site team
    * is a finalist (lib/postseason/postseason.ts fixedSiteHost).
    */

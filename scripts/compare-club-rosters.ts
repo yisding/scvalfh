@@ -42,6 +42,7 @@ import {
 } from '../lib/players/club-rosters';
 import { getClubsFile } from '../lib/players/clubs';
 import { CLUB_REGION_SITE_REGION, type ClubRegion } from '../lib/players/clubs-schema';
+import { nameKey } from '../lib/players/name-compare';
 import { regionOf } from '../lib/leagues';
 import { getTeamBySlug } from '../lib/teams';
 import { effectiveClassOf, getAllEnrichedRosters, getAllJvSquads, getRosterSeason, type MergedPlayer } from '../lib/players/rosters';
@@ -117,7 +118,8 @@ export function main(argv: readonly string[] = process.argv.slice(2)): number {
   }
   const file = validateData('club-rosters', ClubRostersFileSchema, JSON.parse(readFileSync(path.join(DATA_DIR, 'club-rosters.json'), 'utf8')));
   const rows = schoolRows();
-  const compared = compareClubRosters(file, rows, getClubsFile(), options);
+  const clubs = getClubsFile();
+  const compared = compareClubRosters(file, rows, clubs, options);
 
   console.log(`club rosters read ${file.fetchedAt}: ${file.counts.teams} teams, ${file.counts.players} players`);
   // A row can have a result in each tier (an ECNL and a GA roster): counted once here, once per tier below.
@@ -138,6 +140,17 @@ export function main(argv: readonly string[] = process.argv.slice(2)): number {
   const forms = compared.filter((r) => r.outcome === 'match' && r.tie !== 'linked' && r.nameForm === 'other');
   console.log(`\nMatches under another form of the name clubs.json does not cite yet (${forms.length}; check each, and name the roster's spelling on the source as rosterName):`);
   for (const r of forms) console.log(`${line(r, true)} [${r.tie}${r.tier === 'birth-years' ? ', on birth years' : ''}]${setAsideNote(r)}`);
+  // Roster rows a person has decided are not a player (clubs.json `notSame`): left out above, and said here so that
+  // a decision whose roster row has gone (a refetch dropped it) is seen.
+  const notSame = clubs.notSame ?? [];
+  if (notSame.length > 0) {
+    console.log(`\nRoster rows a person has ruled out (${notSame.length}; clubs.json notSame, not compared for that player):`);
+    for (const n of notSame) {
+      const team = file.teams.find((t) => t.url === n.url);
+      const kept = team?.players.some((p) => nameKey(rosterName(p)) === nameKey(n.rosterName)) ?? false;
+      console.log(`  ${n.name} (${n.playerId}) is not ${n.rosterName} of ${team ? (team.teamName.startsWith(team.clubName) ? team.teamName : `${team.clubName} ${team.teamName}`) : n.url}${kept ? '' : ' [no such row on the kept rosters any more]'}`);
+    }
+  }
   if (all) {
     for (const k of kinds) {
       console.log(`\n${k}:`);

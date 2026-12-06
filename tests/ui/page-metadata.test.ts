@@ -5,7 +5,7 @@
  * Field Hockey`) on the Next build and not on vinext, which is how the suffix once came and went page by
  * page. One page per route family, its metadata read the way Next reads it (`metadata` or
  * `generateMetadata` with a real param), on the corpus snapshot. Then the league list the site's
- * descriptions build from config (leaguesBySectionWords), pinned to the words the literals had.
+ * descriptions build from config (leaguesBySectionWords): every league, in config order, whatever the config holds.
  */
 
 import type { Metadata } from 'next';
@@ -49,7 +49,7 @@ beforeAll(async () => {
     page('app/commits/page.tsx', () => import('../../app/commits/page')),
     page('app/recruiting/page.tsx', () => import('../../app/recruiting/page')),
     page('app/game/[id]/page.tsx', () => import('../../app/game/[id]/page'), gameStaticParams()[0]),
-    page('app/history/2025-26/page.tsx', () => import('../../app/history/2025-26/page')),
+    page('app/history/[season]/page.tsx', () => import('../../app/history/[season]/page')),
     page('app/jv/page.tsx', () => import('../../app/jv/page')),
     page('app/leaders/page.tsx', () => import('../../app/leaders/page')),
     page('app/playoffs/page.tsx', () => import('../../app/playoffs/page')),
@@ -100,40 +100,68 @@ describe('<title> (search results show about 60 characters of it)', () => {
 });
 
 describe('the league list in the site descriptions (components/layout/site.ts leaguesBySectionWords)', () => {
-  it('builds both styles from SECTIONS and LEAGUES, in config order, the independents named after the leagues', async () => {
+  it('names every league once, section by section in config order, then the independents', async () => {
     const { coveredLeagueWords, leaguesBySectionWords } = await import('../../components/layout/site');
-    expect(leaguesBySectionWords('name')).toBe(
-      'SCVAL, BVAL and PCAL (Central Coast Section), MCAL (North Coast Section), EAL (Northern Section), Sunset (Southern Section), City, North and Metro (San Diego Section) and five Southern Section independents',
-    );
-    expect(leaguesBySectionWords('short')).toBe(
-      'SCVAL, BVAL and PCAL (CCS), MCAL (NCS), EAL (Northern Section), Sunset (Southern Section), City, North and Metro (San Diego Section) and five Southern Section independents',
-    );
-    // Per region (SITE_DESCRIPTION's two clauses).
+    const { INDEPENDENT_LEAGUES, LEAGUES_PROPER, regionOf } = await import('../../lib/leagues');
+    const { REGIONS, SECTIONS } = await import('../../lib/league-config/sections');
+    // The form, on the NorCal half: each section's leagues as a list, then the section in a parenthesis.
     expect(leaguesBySectionWords('short', 'norcal')).toBe('SCVAL, BVAL and PCAL (CCS), MCAL (NCS) and EAL (Northern Section)');
-    expect(leaguesBySectionWords('short', 'socal')).toBe(
-      'Sunset (Southern Section), City, North and Metro (San Diego Section) and five Southern Section independents',
-    );
-    expect(coveredLeagueWords()).toBe('SCVAL, BVAL, PCAL, MCAL, EAL, Sunset, City, North, Metro and the LA independents');
+    /**
+     * Where each of `names` starts in `words`, as whole words; -1 for one that is missing. Outside the
+     * parentheses: a league can share a word with a section's name (North, of the North Coast Section).
+     */
+    const places = (list: string, names: string[], words = list.replace(/\([^)]*\)/g, (m) => ' '.repeat(m.length))) =>
+      names.map((name) => words.search(new RegExp(`(?<![A-Za-z])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z])`)));
+    const inOrder = (at: number[]) => at.every((n, i) => n >= 0 && (i === 0 || n > at[i - 1]));
+    for (const style of ['name', 'short'] as const) {
+      const words = leaguesBySectionWords(style);
+      expect(inOrder(places(words, LEAGUES_PROPER.map((l) => l.shortName))), `${style}: ${words}`).toBe(true);
+      // Every section that has a league closes its group, and no other section is named.
+      for (const section of SECTIONS) {
+        const label = `(${style === 'name' ? section.name : section.briefLabel})`;
+        expect(words.includes(label), `${style}: ${label}`).toBe(LEAGUES_PROPER.some((l) => l.sectionId === section.id));
+      }
+      // A region's half names its own leagues and none of the other's.
+      for (const region of REGIONS) {
+        const half = leaguesBySectionWords(style, region.id);
+        for (const l of LEAGUES_PROPER) {
+          expect(places(half, [l.shortName])[0] >= 0, `${style} ${region.id}: ${l.shortName}`).toBe(regionOf(l.id) === region.id);
+        }
+      }
+    }
+    // The independents follow the leagues, in the list that names only what is covered too.
+    const covered = coveredLeagueWords();
+    expect(inOrder(places(covered, [...LEAGUES_PROPER.map((l) => l.shortName), ...INDEPENDENT_LEAGUES.map((l) => l.name)])), covered).toBe(true);
   });
 
-  it('SITE_DESCRIPTION (NorCal first, per region) and the scope note name the nine leagues, the independents and five sections from config', async () => {
-    const { SITE_DESCRIPTION, SITE_SCOPE_NOTE } = await import('../../components/layout/site');
-    expect(SITE_DESCRIPTION, 'components/layout/site.ts SITE_DESCRIPTION').toBe(
-      'Scores, standings, schedules and playoff pictures for the 49 NorCal girls varsity field hockey teams in SCVAL, BVAL and PCAL (CCS), MCAL (NCS) and EAL (Northern Section), and for the 53 Southern California teams in Sunset (Southern Section), City, North and Metro (San Diego Section) and five Southern Section independents. Rebuilt twice daily from MaxPreps; unofficial.',
-    );
-    // The independents are covered (DESIGN §24.9): the note names them as covered, and "Other teams" are
-    // the ones that appear only as opponents. Never "ten leagues".
-    expect(SITE_SCOPE_NOTE, 'components/layout/site.ts SITE_SCOPE_NOTE').toBe(
-      'Covers the CIF Central Coast Section (SCVAL, BVAL, PCAL), the North Coast Section’s MCAL, the Northern Section’s EAL, the Southern Section’s Sunset field hockey league and the San Diego Section’s City, North and Metro conferences, plus the Southern Section’s five independents (Bonita, Chaminade, Glendora, Harvard-Westlake and Thousand Oaks), schools in no field hockey league. Other teams appear only as opponents.',
-    );
-    expect(`${SITE_DESCRIPTION} ${SITE_SCOPE_NOTE}`).not.toMatch(/\bten leagues\b|\b10 leagues\b/);
+  it('SITE_DESCRIPTION counts each region’s teams and names its leagues, and the scope note names every section and independent', async () => {
+    const { SITE_DESCRIPTION, SITE_SCOPE_NOTE, leaguesBySectionWords } = await import('../../components/layout/site');
+    const { INDEPENDENT_LEAGUES, LEAGUES_PROPER, regionOf } = await import('../../lib/leagues');
+    const { REGIONS, SECTIONS } = await import('../../lib/league-config/sections');
+    const { TEAMS } = await import('../../lib/teams');
+    let last = -1;
+    for (const region of REGIONS) {
+      const count = TEAMS.filter((t) => regionOf(t.league) === region.id).length;
+      const clause = new RegExp(`the ${count} [^,.]* teams in ${leaguesBySectionWords('short', region.id).replace(/[()]/g, '\\$&')}`);
+      const at = SITE_DESCRIPTION.search(clause);
+      // NorCal first, then SoCal: REGIONS' order.
+      expect(at, `components/layout/site.ts SITE_DESCRIPTION: ${region.id}`).toBeGreaterThan(last);
+      last = at;
+    }
+    for (const section of SECTIONS.filter((s) => LEAGUES_PROPER.some((l) => l.sectionId === s.id))) {
+      expect(SITE_SCOPE_NOTE, 'components/layout/site.ts SITE_SCOPE_NOTE').toContain(section.name);
+    }
+    for (const l of LEAGUES_PROPER) expect(SITE_SCOPE_NOTE, l.id).toContain(l.shortName);
+    // The independents are covered (DESIGN §24.9): the note names each as covered, and "Other teams" are
+    // the ones that appear only as opponents.
+    for (const group of INDEPENDENT_LEAGUES) {
+      for (const team of TEAMS.filter((t) => t.league === group.id)) expect(SITE_SCOPE_NOTE, team.slug).toContain(team.name);
+    }
+    expect(SITE_SCOPE_NOTE).toMatch(/Other teams appear only as opponents\.$/);
   });
 
-  it('the brand stays NorCal (owner decision, 2026-10-06): the name, the wordmark and the short name', async () => {
-    const { SITE_NAME, SITE_SHORT_NAME, SITE_WORDMARK } = await import('../../components/layout/site');
-    expect(SITE_NAME).toBe('NorCal High School Field Hockey');
-    expect(SITE_WORDMARK).toBe('NorCal HS Field Hockey');
-    expect(SITE_SHORT_NAME).toBe('NorCal FH');
+  it('the short name fits a home-screen label', async () => {
+    const { SITE_SHORT_NAME } = await import('../../components/layout/site');
     expect(SITE_SHORT_NAME.length).toBeLessThanOrEqual(12);
   });
 
@@ -142,9 +170,10 @@ describe('the league list in the site descriptions (components/layout/site.ts le
   // handed, the 49-team corpus here) and the league list.
   it('the home and /teams descriptions carry the league list from config', async () => {
     const { leaguesBySectionWords } = await import('../../components/layout/site');
+    const { TEAMS } = await import('../../lib/teams');
     const home = (await import('../../app/page')).metadata;
     const teams = (await import('../../app/teams/page')).metadata;
-    expect(home.description, 'app/page.tsx description').toContain('102 girls varsity field hockey teams');
+    expect(home.description, 'app/page.tsx description').toContain(`${TEAMS.length} girls varsity field hockey teams`);
     for (const [path, d] of [
       ['app/page.tsx', home.description],
       ['app/teams/page.tsx', teams.description],

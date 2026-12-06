@@ -3,15 +3,21 @@
  * back and closed when a run commits it again (or fetches it and the tests accept it). Run against a stand-in `gh`.
  */
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 
 import { REPO } from './helpers';
 
 const SCRIPT = path.join(REPO, 'scripts', 'held-back-issues.sh');
+
+/** Each run's scratch directory, removed when the file is done. */
+const scratch: string[] = [];
+afterAll(() => {
+  for (const dir of scratch) rmSync(dir, { recursive: true, force: true });
+});
 
 /** A stand-in gh: logs each call; `issue list` finds $OPEN_NUMBER for a search naming $OPEN_TITLE; a body file is kept. */
 const FAKE_GH = `#!/usr/bin/env bash
@@ -29,6 +35,7 @@ exit 0
 
 function run(args: string[], env: Record<string, string>, opts: { openTitle?: string; reason?: [string, string] } = {}) {
   const dir = mkdtempSync(path.join(tmpdir(), 'held-back-issues-'));
+  scratch.push(dir);
   const bin = path.join(dir, 'bin');
   mkdirSync(bin);
   writeFileSync(path.join(bin, 'gh'), FAKE_GH);
@@ -118,7 +125,8 @@ describe('scripts/held-back-issues.sh', () => {
 });
 
 describe('the refreshes run it', () => {
-  const workflows = ['update-data', 'update-data-soccer', 'update-data-basketball', 'update-data-volleyball', 'update-data-val-soccer'];
+  // update-data-sport is the one job the soccer, basketball and volleyball refreshes call.
+  const workflows = ['update-data', 'update-data-sport', 'update-data-val-soccer'];
   for (const w of workflows) {
     it(`${w}: after the push, never fatal, with issues: write, and HELD_/COMMITTED_/TRIED_ for each group it names`, () => {
       const yml = readFileSync(path.join(REPO, '.github', 'workflows', `${w}.yml`), 'utf8');
@@ -132,10 +140,17 @@ describe('the refreshes run it', () => {
       expect(yml.indexOf('      - name: Push\n')).toBeLessThan(yml.indexOf('      - name: Held-back issues\n'));
       expect(step).toContain("if: always() && steps.commit.outcome == 'success'");
       expect(step).toContain('continue-on-error: true');
-      expect(step).toContain('GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}');
-      const m = /run: scripts\/held-back-issues\.sh ([\w-]+) ([\w ]+)\n/.exec(step);
-      expect(m, 'the run line').not.toBeNull();
-      for (const g of m![2].trim().split(' ')) {
+      // The run's own token: `github.token` in the called workflow, which has no `secrets` of its caller's to name.
+      expect(step).toContain(w === 'update-data-sport' ? 'GH_TOKEN: ${{ github.token }}' : 'GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}');
+      // The groups the step names: on its run line, or (the shared job, whose freshman group depends on the sport)
+      // in the array it builds.
+      const groups =
+        w === 'update-data-sport'
+          ? [...step.matchAll(/groups\+?=\((\w+(?: \w+)*)\)/g)].flatMap((g) => g[1].split(' '))
+          : (/run: scripts\/held-back-issues\.sh ([\w-]+) ([\w ]+)\n/.exec(step)?.[2] ?? '').trim().split(' ').filter(Boolean);
+      expect(groups.length, 'the groups the step names').toBeGreaterThan(0);
+      if (w === 'update-data-sport') expect(groups).toEqual(['stats', 'jv', 'freshman', 'rosters']);
+      for (const g of groups) {
         for (const k of ['HELD', 'COMMITTED', 'TRIED']) expect(step, `${k}_${g.toUpperCase()}`).toContain(`${k}_${g.toUpperCase()}: \${{ `);
       }
       // The steps whose outputs it reads have those ids.

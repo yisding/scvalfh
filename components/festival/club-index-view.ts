@@ -1,6 +1,6 @@
 import type { FestivalClub } from '../../lib/festival/festival';
 import { plural, recordString } from '../../lib/format';
-import { clubHref, festivalModel, teamRef, type FestivalModel, type TeamRef } from './festival-model';
+import { clubHref, teamRef, type FestivalModel, type TeamRef } from './festival-model';
 import { siblingClubs, type ClubSiblingModel } from './club-view';
 import { siteClubInfo, type SiteClubLookup } from './site-clubs';
 
@@ -120,7 +120,7 @@ export function byTeams(rows: ClubRowModel[]): ClubRowModel[] {
   return ordered;
 }
 
-export function buildClubIndexView(m: FestivalModel = festivalModel(), site: SiteClubLookup = siteClubInfo): ClubIndexViewModel {
+export function buildClubIndexView(m: FestivalModel, site: SiteClubLookup = siteClubInfo): ClubIndexViewModel {
   const norcal: ClubRowModel[] = [];
   const socal: ClubRowModel[] = [];
   const rest: ClubRowModel[] = [];

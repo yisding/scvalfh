@@ -22,36 +22,6 @@ export function PinNote({ text = 'Your team. ' }: { text?: string }) {
 }
 
 /**
- * The stretched row link of a team table: its hit area is exactly the row (the `<tr>` is
- * `position: relative`) and never overlaps a neighbour. Its accessible name is the pin note, then
- * the row's own sentence.
- *
- * `prefetch={false}` for the same reason as the nav (components/layout/NavLink.tsx) and the team
- * tiles: every team route is STATIC, and Next 16's default `auto` downloads a static route in full
- * the moment the link enters the viewport. SCVAL's fifteen rows in one viewport are fifteen whole
- * team pages — measured at 97 KB on the wire and 876 KB decoded, against a 35 KB document.
- * Navigation still fetches on click.
- */
-export function StretchedRowLink({
-  href,
-  label,
-  className = 'absolute inset-0',
-}: {
-  href: string;
-  label: string;
-  className?: string;
-}) {
-  return (
-    <Link href={href} prefetch={false} className={className}>
-      <span className="sr-only">
-        <PinNote />
-        {label}
-      </span>
-    </Link>
-  );
-}
-
-/**
  * A table row's team link (DESIGN §33): the visible name IS the link (`.sx-rowlink`: ink, underlined
  * on hover and focus), and its `::after` stretches over the positioned row, so the whole row is the
  * target and the keyboard ring is drawn around the row. The accessible name is `label`, the row's

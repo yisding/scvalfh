@@ -127,7 +127,7 @@ const FIELD_HOCKEY_SECTIONS = [
   {
     id: 'ccs', name: 'Central Coast Section', shortName: 'CCS', briefLabel: 'CCS', region: 'norcal',
     maxprepsSectionId: 'd9a9ef9c-db12-4669-888b-40ac8462a575',
-    holdsFieldHockeyChampionship: true,
+    holdsChampionship: true,
     officialUrl: 'https://cifccs.org/sports/fh/index',
     rulesSource: { name: 'CCS Field Hockey Bylaws 2026-27', url: CCS_BYLAWS_URL, format: 'PDF' },
     shootout: null,
@@ -142,7 +142,7 @@ const FIELD_HOCKEY_SECTIONS = [
   {
     id: 'ncs', name: 'North Coast Section', shortName: 'NCS', briefLabel: 'NCS', region: 'norcal',
     maxprepsSectionId: '89ae2e0f-e108-4054-9df3-329f0579f86d',
-    holdsFieldHockeyChampionship: false,
+    holdsChampionship: false,
     officialUrl: 'https://www.cifncs.org/',
     // The NCS publishes no field hockey rules document of its own (MCAL's handbook holds the league rules), so
     // its rules source is the Section's site, the page this config already links.
@@ -160,7 +160,7 @@ const FIELD_HOCKEY_SECTIONS = [
     maxprepsSectionId: '6249819d-12de-4bff-b0ab-38156006b001',
     // The "NSCIF Post Season Tournament" (the EAL's Super Regional, Oct 30-31) is on the Section's "Championship
     // Playoff Calendar": https://www.cifns.org/meetings-calendars/calendars/26-27_Playoff_Schedule.pdf
-    holdsFieldHockeyChampionship: true,
+    holdsChampionship: true,
     officialUrl: 'https://www.cifns.org/sports/fh/index',
     rulesSource: { name: 'Northern Section Field Hockey Guidelines 2026-28', url: NS_GUIDELINES_URL, format: 'PDF' },
     // §VII.E.4, varsity: one 10-minute sudden-victory period, then 1 v 1s until there is a winner.
@@ -187,7 +187,7 @@ const FIELD_HOCKEY_SECTIONS = [
     // state championship. MaxPreps sectionId from the Southern Section field hockey hub.
     id: 'ss', name: 'Southern Section', shortName: 'SS', briefLabel: 'Southern Section', region: 'socal',
     maxprepsSectionId: '8e11e7d4-d3fa-4e6f-827f-652c29439d27',
-    holdsFieldHockeyChampionship: false,
+    holdsChampionship: false,
     officialUrl: SS_FIELD_HOCKEY_URL,
     rulesSource: { name: 'CIF-SS Blue Book 2026-27, Article 200 (Field Hockey)', url: SS_BLUE_BOOK_FH_URL, format: 'PDF' },
     // Article 200 adopts the NFHS rules and says nothing on overtime; games between Sunset teams have ended level
@@ -207,7 +207,7 @@ const FIELD_HOCKEY_SECTIONS = [
     // from the San Diego Section field hockey hub.
     id: 'sds', name: 'San Diego Section', shortName: 'SDS', briefLabel: 'San Diego Section', region: 'socal',
     maxprepsSectionId: 'bab8c451-e991-413d-93ac-ee77067952a3',
-    holdsFieldHockeyChampionship: true,
+    holdsChampionship: true,
     officialUrl: SDS_FIELD_HOCKEY_URL,
     rulesSource: { name: 'CIF-SDS Green Book 2026-27, Bylaw 2000.1 (Field Hockey)', url: SDS_GREEN_BOOK_URL, format: 'Google Doc' },
     // The Green Book leaves the procedure to the preseason minutes (an unreadable Canva bulletin); the San Diego
@@ -270,7 +270,7 @@ const FIELD_HOCKEY_CCS: CcsConfig = {
     evaluationMeeting: '2026-11-19T16:00:00', endOfLeagueSeason: '2026-10-31',
   },
   highSeedHostsThrough: 'quarterfinals',
-  // CCS_BRACKET_URL is imported from lib/season.ts, which builds it from FIELD_HOCKEY_GIRLS_2026.ccsBracketPath (lib/sports/field-hockey.ts).
+  // CCS_BRACKET_URL is imported from lib/season.ts, which builds it from FIELD_HOCKEY_GIRLS_SEASON.ccsBracketPath (lib/sports/field-hockey.ts).
   bracketUrl: CCS_BRACKET_URL,
   tournament: {
     id: 'b97830de-ad65-4dc2-b4be-b76080093330',

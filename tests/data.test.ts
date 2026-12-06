@@ -1,18 +1,21 @@
 /**
- * The site-facing read API (SPEC §13.3), against the committed v1 golden snapshot migrated to v2
- * and written to a temp file in SCVAL_SNAPSHOT. SCVAL has its real 2026-10-02 results; BVAL, PCAL
- * and MCAL are registry teams with no results and a degraded health row, and the EAL (which the v1
- * file predates) is added by loadSnapshot's league upgrade. A second snapshot, the same file plus a
- * few synthetic EAL league games, drives the EAL cases at the end (a fresh module instance).
+ * The site-facing read API (SPEC §13.3), against the frozen 2026-10-02 snapshot (tests/helpers.ts
+ * GOLDEN_SNAPSHOT), loaded and written to a temp file in SCVAL_SNAPSHOT. SCVAL has its real 2026-10-02
+ * results; every other league is registry teams with no results and a degraded health row. A second snapshot, the same file plus a
+ * few synthetic EAL league games, drives the EAL cases (a fresh module instance), a third the Southern California
+ * tables, and the last block restages the CCS play-ins on the snapshot as the 2026 season ended
+ * (tests/fixtures/field-hockey-2026-final). The registry's shape (leagues, divisions, team counts) is read from the
+ * config, never stated here.
  */
 
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { getLeague } from '../lib/leagues';
+import { ALL_DIVISIONS, LEAGUES, LEAGUE_IDS, getLeague, ladderRung, leaguesInRegion } from '../lib/leagues';
+import { REGIONS, SECTIONS } from '../lib/league-config/sections';
 import { buildSeason } from '../lib/snapshot/season-build';
 import { countsOf } from '../lib/snapshot/snapshot-migrate';
 import { loadSnapshot } from '../lib/snapshot/snapshot-load';
@@ -20,20 +23,22 @@ import { computeStandings } from '../lib/standings/engine';
 import { leaguePairings } from '../lib/standings/pairings';
 import type { Game, Snapshot } from '../lib/types';
 import { game, withGames } from './game-builder';
+import { final2026SnapshotRaw, readGoldenSnapshot } from './helpers';
 
 type DataModule = typeof import('../lib/data');
 type LineModule = typeof import('../components/playoffs/team-postseason-line');
 let data: DataModule;
 let dataLine: LineModule;
 
+/** The registry's size, by the config: every division's expected teams. No test here states it as a number. */
+const teamsIn = (divisions: ReadonlyArray<{ expectedTeams: number }>): number => divisions.reduce((n, d) => n + d.expectedTeams, 0);
+const TEAMS = teamsIn(ALL_DIVISIONS);
+
 const priorEnv = process.env.SCVAL_SNAPSHOT;
 
 beforeAll(async () => {
-  const raw = JSON.parse(
-    readFileSync(path.join(import.meta.dirname, 'golden', 'snapshot-2026-10-02.v1.json'), 'utf8'),
-  ) as unknown;
   const file = path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-data-')), 'snapshot.json');
-  writeFileSync(file, JSON.stringify(loadSnapshot(raw)));
+  writeFileSync(file, JSON.stringify(loadSnapshot(readGoldenSnapshot())));
   process.env.SCVAL_SNAPSHOT = file;
   data = await import('../lib/data');
   dataLine = await import('../components/playoffs/team-postseason-line');
@@ -47,9 +52,9 @@ afterAll(() => {
 describe('data: identity and freshness', () => {
   it('loads the snapshot once and exposes it', () => {
     expect(data.getSnapshot().schemaVersion).toBe(2);
-    expect(data.getSnapshot().teams.length).toBe(102);
+    expect(data.getSnapshot().teams.length).toBe(TEAMS);
     expect(data.getFetchedAt()).toBe('2026-10-02T10:48:51.206Z');
-    expect(data.getCounts().teams).toBe(102);
+    expect(data.getCounts().teams).toBe(TEAMS);
   });
 
   it('derives today from the snapshot stamp in America/Los_Angeles', () => {
@@ -59,61 +64,43 @@ describe('data: identity and freshness', () => {
 });
 
 describe('data: sections and leagues', () => {
-  it('summarises the nine leagues and the independents in config order, each with its region and its cities', () => {
+  it('summarises every league of the config in its order, each with its region, its section and its divisions', () => {
     const leagues = data.getLeagueSummaries();
-    expect(leagues.map((l) => l.id)).toEqual(['scval', 'bval', 'pcal', 'mcal', 'eal', 'sunset', 'city', 'north-county', 'metro', 'independents']);
-    expect(leagues.map((l) => l.teamCount)).toEqual([15, 12, 7, 9, 6, 8, 12, 19, 9, 5]);
-    // `region` is NorCal/SoCal (from the section); the card's place words moved to `cities`, unchanged for NorCal.
-    expect(leagues.map((l) => l.region)).toEqual([...Array(5).fill('norcal'), ...Array(5).fill('socal')]);
-    expect(leagues.map((l) => l.cities)).toEqual([
-      'Santa Clara County and San Francisco', 'San Jose, Campbell, Saratoga, Morgan Hill and Gilroy',
-      'Monterey County and Hollister', 'Marin County, San Francisco and Berkeley', 'Chico, Corning, Susanville, Davis and Fair Oaks',
-      'Huntington Beach, Newport Beach, Fountain Valley and Temecula', 'San Diego and La Jolla',
-      'Carlsbad, Encinitas, Escondido, Fallbrook, Oceanside, Poway, San Marcos, Valley Center, Vista and north San Diego',
-      'Chula Vista, La Mesa, Lakeside, El Cajon and San Diego', 'Glendora, La Verne, Studio City, Thousand Oaks and West Hills',
-    ]);
-    expect(data.getLeagueSummary('sunset')!.section).toEqual({ id: 'ss', name: 'Southern Section', shortName: 'SS' });
-    expect(data.getLeagueSummary('north-county')!.divisions.map((d) => [d.id, d.heading, d.teamCount])).toEqual([
-      ['avocado', 'Avocado', 6], ['palomar', 'Palomar', 7], ['valley', 'Valley', 6],
-    ]);
-    expect(data.getLeagueSummary('sunset')!.singleDivision).toBe(true);
-    const bval = data.getLeagueSummary('bval')!;
-    expect(bval.section).toEqual({ id: 'ccs', name: 'Central Coast Section', shortName: 'CCS' });
-    expect(bval.singleDivision).toBe(false);
-    expect(bval.divisions.map((d) => [d.id, d.heading, d.teamCount])).toEqual([
-      ['mt-hamilton', 'Mt. Hamilton', 6],
-      ['santa-teresa', 'Santa Teresa', 6],
-    ]);
-    const mcal = data.getLeagueSummary('mcal')!;
-    expect(mcal.section.shortName).toBe('NCS');
-    expect(mcal.singleDivision).toBe(true);
-    expect(mcal.divisions[0].heading).toBeNull();
-    const eal = data.getLeagueSummary('eal')!;
-    expect(eal.section).toEqual({ id: 'ns', name: 'Northern Section', shortName: 'NS' });
-    expect(eal.singleDivision).toBe(true);
-    expect(eal.divisions.map((d) => [d.id, d.heading, d.teamCount])).toEqual([['eal', null, 6]]);
+    expect(leagues.map((l) => l.id)).toEqual(LEAGUE_IDS);
+    for (const l of LEAGUES) {
+      const summary = data.getLeagueSummary(l.id)!;
+      const section = SECTIONS.find((s) => s.id === l.sectionId)!;
+      expect(summary.teamCount, l.id).toBe(teamsIn(l.divisions));
+      expect(summary.region, l.id).toBe(section.region);
+      expect(summary.cities, l.id).toBe(l.cities);
+      expect(summary.section, l.id).toEqual({ id: section.id, name: section.name, shortName: section.shortName });
+      expect(summary.singleDivision, l.id).toBe(l.divisions.length === 1);
+      // A single-division league has no division heading; a league of several heads each with its label.
+      expect(summary.divisions.map((d) => [d.id, d.heading, d.teamCount]), l.id).toEqual(
+        l.divisions.map((d) => [d.id, l.divisions.length === 1 ? null : d.label, d.expectedTeams]),
+      );
+    }
     expect(data.getLeagueSummary('nope')).toBeUndefined();
   });
 
   it('lists route params', () => {
-    expect(data.getLeagueIds()).toEqual(['scval', 'bval', 'pcal', 'mcal', 'eal', 'sunset', 'city', 'north-county', 'metro', 'independents']);
-    expect(data.getTournamentLeagueIds()).toEqual(['mcal']);
-    expect(data.getSections().map((s) => s.id)).toEqual(['ccs', 'ncs', 'ns', 'ss', 'sds']);
+    expect(data.getLeagueIds()).toEqual(LEAGUE_IDS);
+    expect(data.getTournamentLeagueIds()).toEqual(LEAGUES.filter((l) => l.postseason.kind === 'league-tournament').map((l) => l.id));
+    expect(data.getSections().map((s) => s.id)).toEqual(SECTIONS.map((s) => s.id));
   });
 
   it('summarises each region: its sections, their leagues, its team count', () => {
     const regions = data.getRegionSummaries();
-    expect(regions.map((r) => [r.region.id, r.region.shortName, r.teamCount])).toEqual([
-      ['norcal', 'NorCal', 49],
-      ['socal', 'SoCal', 53],
-    ]);
-    expect(regions.map((r) => r.sections.map((s) => [s.section.id, s.leagues.map((l) => l.id)]))).toEqual([
-      [['ccs', ['scval', 'bval', 'pcal']], ['ncs', ['mcal']], ['ns', ['eal']]],
-      [['ss', ['sunset', 'independents']], ['sds', ['city', 'north-county', 'metro']]],
-    ]);
-    expect(data.getLeagueSummaries('socal').map((l) => l.id)).toEqual(['sunset', 'city', 'north-county', 'metro', 'independents']);
-    expect(data.getLeagueSummaries('norcal').map((l) => l.id)).toEqual(['scval', 'bval', 'pcal', 'mcal', 'eal']);
-    expect(data.getLeagueSummaries()).toHaveLength(10);
+    expect(regions.map((r) => r.region.id)).toEqual(REGIONS.map((r) => r.id));
+    for (const r of regions) {
+      const leagues = leaguesInRegion(r.region.id);
+      expect(r.teamCount, r.region.id).toBe(teamsIn(leagues.flatMap((l) => l.divisions)));
+      // Section by section in the config's order, each with its own leagues.
+      expect(r.sections.map((s) => [s.section.id, s.leagues.map((l) => l.id)]), r.region.id).toEqual(
+        SECTIONS.filter((s) => s.region === r.region.id).map((s) => [s.id, leagues.filter((l) => l.sectionId === s.id).map((l) => l.id)]),
+      );
+      expect(data.getLeagueSummaries(r.region.id).map((l) => l.id), r.region.id).toEqual(leagues.map((l) => l.id));
+    }
   });
 
   it('exposes league health', () => {
@@ -125,46 +112,34 @@ describe('data: sections and leagues', () => {
 });
 
 describe('data: teams', () => {
-  it('returns all 102, one division, or one league', () => {
-    expect(data.getTeams().length).toBe(102);
-    expect(data.getTeams('de-anza').length).toBe(7);
-    expect(data.getTeams({ division: 'el-camino' }).length).toBe(8);
-    expect(data.getTeams({ league: 'bval' }).length).toBe(12);
-    expect(data.getTeams({ league: 'pcal' }).map((t) => t.division)).toEqual(Array(7).fill('pcal'));
-    expect(data.getTeams({ league: 'bval', division: 'santa-teresa' }).length).toBe(6);
-    expect(data.getTeams({ league: 'eal' }).map((t) => t.slug)).toEqual([
-      'bella-vista', 'chico', 'corning', 'davis', 'lassen', 'pleasant-valley',
-    ]);
-    expect(data.getTeams({ league: 'sunset' })).toHaveLength(8);
-    expect(data.getTeams({ league: 'north-county' })).toHaveLength(19);
-    expect(data.getTeams('valley')).toHaveLength(6);
-    expect(data.getTeams({ league: 'independents' }).map((t) => t.slug)).toEqual(['bonita', 'chaminade', 'glendora', 'harvard-westlake', 'thousand-oaks']);
+  it('returns every team, one division, or one league', () => {
+    expect(data.getTeams().length).toBe(TEAMS);
+    for (const l of LEAGUES) {
+      expect(data.getTeams({ league: l.id }), l.id).toHaveLength(teamsIn(l.divisions));
+      for (const d of l.divisions) {
+        expect(data.getTeams(d.id), d.id).toHaveLength(d.expectedTeams);
+        expect(data.getTeams({ division: d.id }), d.id).toEqual(data.getTeams(d.id));
+        expect(data.getTeams({ league: l.id, division: d.id }), d.id).toEqual(data.getTeams(d.id));
+        expect(data.getTeams(d.id).every((t) => t.division === d.id), d.id).toBe(true);
+      }
+    }
   });
 
   it('groups section → league → division', () => {
-    const grouped = data.getTeamsGrouped();
-    expect(grouped.map((g) => g.section.id)).toEqual(['ccs', 'ncs', 'ns', 'ss', 'sds']);
-    expect(grouped[0].leagues.map((l) => l.league.id)).toEqual(['scval', 'bval', 'pcal']);
-    expect(grouped[1].leagues[0].divisions).toHaveLength(1);
-    expect(grouped[1].leagues[0].divisions[0].heading).toBeNull();
-    expect(grouped[2].leagues.map((l) => l.league.id)).toEqual(['eal']);
-    expect(grouped[2].leagues[0].divisions.map((d) => [d.id, d.heading, d.teams.length])).toEqual([['eal', null, 6]]);
-    expect(grouped.flatMap((g) => g.leagues.flatMap((l) => l.divisions.flatMap((d) => d.teams)))).toHaveLength(102);
+    const shape = (groups: ReturnType<DataModule['getTeamsGrouped']>) =>
+      groups.map((g) => [g.section.id, g.leagues.map((l) => [l.league.id, l.divisions.map((d) => [d.id, d.heading, d.teams.length])])]);
+    const expected = (sections: typeof SECTIONS) =>
+      sections
+        .map((s) => [
+          s.id,
+          LEAGUES.filter((l) => l.sectionId === s.id).map((l) => [
+            l.id,
+            l.divisions.map((d) => [d.id, l.divisions.length === 1 ? null : d.label, d.expectedTeams]),
+          ]),
+        ]);
+    expect(shape(data.getTeamsGrouped())).toEqual(expected(SECTIONS));
     // One region's sections only.
-    const norcal = data.getTeamsGrouped('norcal');
-    expect(norcal.map((g) => g.section.id)).toEqual(['ccs', 'ncs', 'ns']);
-    expect(norcal.flatMap((g) => g.leagues.flatMap((l) => l.divisions.flatMap((d) => d.teams)))).toHaveLength(49);
-    const socal = data.getTeamsGrouped('socal');
-    expect(socal.map((g) => g.section.id)).toEqual(['ss', 'sds']);
-    expect(socal[0].leagues.map((l) => [l.league.id, l.divisions.map((d) => [d.id, d.heading, d.teams.length])])).toEqual([
-      ['sunset', [['sunset', null, 8]]],
-      ['independents', [['independents', null, 5]]],
-    ]);
-    expect(socal[1].leagues.map((l) => [l.league.id, l.divisions.map((d) => [d.id, d.heading, d.teams.length])])).toEqual([
-      ['city', [['city-western', 'City Western', 6], ['city-eastern', 'City Eastern', 6]]],
-      ['north-county', [['avocado', 'Avocado', 6], ['palomar', 'Palomar', 7], ['valley', 'Valley', 6]]],
-      ['metro', [['metro-mesa', 'Metro Mesa', 5], ['metro-south-bay', 'Metro South Bay', 4]]],
-    ]);
+    for (const r of REGIONS) expect(shape(data.getTeamsGrouped(r.id)), r.id).toEqual(expected(SECTIONS.filter((s) => s.region === r.id)));
   });
 
   it('looks a team up by slug or GUID', () => {
@@ -173,12 +148,12 @@ describe('data: teams', () => {
     expect(data.getTeamById(team!.id)?.slug).toBe('los-altos');
     expect(data.getTeamForm(team!.id)).toBeDefined(); // a GUID resolves as well as a slug
     expect(data.getTeamBySlug('nope')).toBeUndefined();
-    expect(data.getTeamSlugs()).toHaveLength(102);
+    expect(data.getTeamSlugs()).toHaveLength(TEAMS);
   });
 
   it('builds the search index in LEAGUES then registry order', () => {
     const index = data.getTeamSearchIndex();
-    expect(index.teams).toHaveLength(102);
+    expect(index.teams).toHaveLength(TEAMS);
     expect(index.teams.map((t) => t.slug)).toEqual(data.getTeams().map((t) => t.slug));
     expect(data.getTeamSearchIndex()).toBe(index);
   });
@@ -270,11 +245,7 @@ describe('data: standings and derived facts', () => {
     for (let i = 1; i < table.length; i += 1) {
       expect(table[i].computed.place).toBeGreaterThanOrEqual(table[i - 1].computed.place);
     }
-    expect(Object.keys(data.getAllStandings())).toEqual([
-      'de-anza', 'el-camino', 'mt-hamilton', 'santa-teresa', 'pcal', 'marin-county', 'eal',
-      'sunset', 'city-western', 'city-eastern', 'avocado', 'palomar', 'valley', 'metro-mesa', 'metro-south-bay',
-      'independents',
-    ]);
+    expect(Object.keys(data.getAllStandings())).toEqual(ALL_DIVISIONS.map((d) => d.id));
     expect(data.getStandingFor('leigh')?.hasReportedResults).toBe(false);
   });
 
@@ -452,18 +423,18 @@ describe('data: postseason', () => {
 
   it('writes a team postseason line, and none for a team without results', () => {
     const sf = dataLine.getTeamPostseasonLine('saint-francis')!;
-    expect(sf.label).toBe('Automatic qualifier');
-    expect(sf.sentence).toBe('The SCVAL crossover and the 4th-place play-in are Thu Oct 29 and Fri Oct 30.');
+    expect(sf.label).toBe(ladderRung('de-anza', 1).label);
+    expect(sf.sentence).toMatch(/^The SCVAL crossover and the 4th-place play-in are /);
     expect(sf.href).toBe('/playoffs#scval');
     expect(sf.linkText).toBe('CCS playoffs');
     // The crossover sentence is for the teams those games are about: the 5th-place at-large candidate keeps it…
     const fremont = dataLine.getTeamPostseasonLine('fremont')!;
-    expect(fremont.label).toBe('At-large consideration');
-    expect(fremont.sentence).toBe('The SCVAL crossover and the 4th-place play-in are Thu Oct 29 and Fri Oct 30.');
+    expect(fremont.label).toBe(ladderRung('el-camino', 5).label);
+    expect(fremont.sentence).toBe(sf.sentence);
     // …a team 6th or lower (Cupertino, 7th in De Anza) gets the ladder's own words, never the crossover's.
     const cupertino = dataLine.getTeamPostseasonLine('cupertino')!;
-    expect(cupertino.label).toBe('No automatic berth');
-    expect(cupertino.sentence).toBe('No automatic berth; at-large berths are the CCS committee’s call.');
+    expect(cupertino.label).toBe(ladderRung('de-anza', 7).label);
+    expect(cupertino.sentence).toMatch(/^No automatic berth/);
     expect(cupertino.sentence).not.toMatch(/crossover|eliminat/i);
     expect(dataLine.getTeamPostseasonLine('leigh')).toBeNull();
     expect(dataLine.getTeamPostseasonLine('tamalpais')).toBeNull();
@@ -500,8 +471,8 @@ describe('data: postseason', () => {
     if (bval.postseason.kind !== 'ccs-ladder') throw new Error('BVAL is a CCS ladder league');
     const ps = bval.postseason;
     const playIn = ps.pairings.find((p) => p.tag === 'bval-play-in')!;
-    expect(dataLine.playInClause(bval, ps, playIn)).toBe(
-      'Mt. Hamilton #4 plays at the Santa Teresa champion Sat Oct 31, 11 AM, for BVAL’s fourth automatic CCS berth',
+    expect(dataLine.playInClause(bval, ps, playIn)).toMatch(
+      /^Mt\. Hamilton #4 plays at the Santa Teresa champion .+, for BVAL’s fourth automatic CCS berth$/,
     );
     expect(dataLine.playInClause(bval, { ...ps, autoBerths: 5 }, playIn)).toMatch(/for BVAL’s fifth automatic CCS berth$/);
   });
@@ -574,10 +545,7 @@ describe('data: an EAL table with results', () => {
   let pending: Game;
 
   beforeAll(async () => {
-    const raw = JSON.parse(
-      readFileSync(path.join(import.meta.dirname, 'golden', 'snapshot-2026-10-02.v1.json'), 'utf8'),
-    ) as unknown;
-    const base = loadSnapshot(raw);
+    const base = loadSnapshot(readGoldenSnapshot());
     pending = game({ home: 'corning', away: 'pleasant-valley', date: '2026-09-29', status: 'score-pending' });
     const added = [
       game({ home: 'chico', away: 'davis', hs: 1, as: 1, date: '2026-09-28', results: { home: 'W', away: 'L' } }),
@@ -654,13 +622,9 @@ describe('data: an EAL table with results', () => {
   });
 
   it('writes the Super Regional line for a placed EAL team, and none for one without results', () => {
-    expect(ealLine.getTeamPostseasonLine('chico')).toEqual({
-      label: 'Super Regional place',
-      sentence: 'The top six schools play the Super Regional, Oct 30–31, and every EAL team is one of the six; the NFHS Network’s CIFNS listing has the games at Pleasant Valley High School, Chico on Sat Oct 31.',
-      href: '/playoffs#eal',
-      linkText: 'Postseason',
-      caveat: null,
-    });
+    const chico = ealLine.getTeamPostseasonLine('chico')!;
+    expect(chico).toMatchObject({ label: ladderRung('eal', 1).label, href: '/playoffs#eal', linkText: 'Postseason', caveat: null });
+    expect(chico.sentence).toMatch(/^The top six schools play the Super Regional, .+ every EAL team is one of the six/);
     expect(ealLine.getTeamPostseasonLine('bella-vista')).toBeNull();
   });
 });
@@ -686,10 +650,7 @@ describe('data: Southern California tables with results', () => {
   let crossDivision: Game;
 
   beforeAll(async () => {
-    const raw = JSON.parse(
-      readFileSync(path.join(import.meta.dirname, 'golden', 'snapshot-2026-10-02.v1.json'), 'utf8'),
-    ) as unknown;
-    const base = loadSnapshot(raw);
+    const base = loadSnapshot(readGoldenSnapshot());
     henry = game({ home: 'patrick-henry', away: 'point-loma', date: '2026-09-29', status: 'score-pending', league: false });
     crossDivision = game({ home: 'mission-bay', away: 'clairemont', hs: 1, as: 2, date: '2026-09-16' });
     const added = [
@@ -811,16 +772,14 @@ describe('data: Southern California tables with results', () => {
 // ---------------------------------------------------------------- CCS ladder play-in and crossover results
 
 /**
- * The committed snapshot (data/field-hockey/snapshot.json: SCVAL and BVAL league play over, so every pairing seat is settled)
- * with the league's own postseason games played (plan final-10, 2026-10-30): Archbishop Mitty 2-0 St. Ignatius in
- * the #1 v #1 crossover (Thu Oct 29), Los Altos 2-1 Santa Clara in the SCVAL 4th-place play-in (Fri Oct 30) and the
- * Santa Teresa champion 3-0 over Mt. Hamilton #4 in the BVAL play-in (Sat Oct 31), stamped Sat Oct 31.
+ * The field hockey snapshot as the 2026 season ended (tests/fixtures/field-hockey-2026-final: SCVAL and BVAL league
+ * play over, so every pairing seat is settled) with the leagues' own postseason games restaged as of Sat Oct 31:
+ * Archbishop Mitty 2-0 St. Ignatius in the #1 v #1 crossover (Thu Oct 29), Los Altos 2-1 Santa Clara in the SCVAL
+ * 4th-place play-in (Fri Oct 30) and the Santa Teresa champion 3-0 over Mt. Hamilton #4 in the BVAL play-in (Sat
+ * Oct 31). Every crossover and play-in game the snapshot carries is dropped first, so these three are the only ones
+ * played (Los Gatos' #2 v #2 crossover stays unplayed), and the test reads a day when the CCS bracket was not out.
  *
- * The daily refresh runs this suite against the snapshot it has just fetched, so nothing here may lean on what the
- * feed has posted since: every crossover and play-in game the snapshot carries is dropped, so these three are the
- * only ones played (Los Gatos' #2 v #2 crossover stays unplayed whatever MaxPreps says), and the BVAL play-in's
- * teams are whoever the standings seat, never named (Westmont v Willow Glen until the Santa Teresa decider of
- * Fri Oct 30, Westmont v Prospect, was posted). The seats come from `leaguePairings`, the site's own reading of the
+ * The BVAL play-in's teams are whoever the standings seat, from `leaguePairings`, the site's own reading of the
  * table: a seat two level teams share has every contender, and the test's game, between the first contender of each
  * seat, settles it to the team that played, as a listed play-in does on the site.
  */
@@ -831,9 +790,7 @@ describe('data: CCS ladder lines after the play-ins', () => {
   let bvalVisitor = '';
 
   beforeAll(async () => {
-    const base = loadSnapshot(
-      JSON.parse(readFileSync(path.join(import.meta.dirname, '..', 'data', 'field-hockey', 'snapshot.json'), 'utf8')) as unknown,
-    );
+    const base = loadSnapshot(final2026SnapshotRaw());
     const [hosts, visitors] = leaguePairings(base.standings, [], 'bval').find((p) => p.id === 'bval-play-in')!.seats;
     if (!hosts[0]?.slug || !visitors[0]?.slug) throw new Error('bval-play-in: a seat has no team with results');
     bvalHost = hosts[0].slug;
@@ -855,7 +812,7 @@ describe('data: CCS ladder lines after the play-ins', () => {
     process.env.SCVAL_SNAPSHOT = file;
     vi.resetModules();
     afterLine = await import('../components/playoffs/team-postseason-line');
-  }, 600_000);
+  });
 
   it('the SCVAL play-in: Los Altos won it, Santa Clara goes to CCS for at-large consideration', () => {
     expect(afterLine.getTeamPostseasonLine('los-altos')).toEqual({

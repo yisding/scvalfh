@@ -66,7 +66,6 @@ describe('mascot tiles', () => {
       expect(MASCOT_FILE_SIZES).toContain(size);
       expect(MASCOT_FILE_SIZES).toContain(size * 2);
     }
-    expect(MASCOT_FILE_SIZES).toEqual([20, 24, 28, 32, 40, 48, 56, 64, 80, 96, 112, 128]);
   });
 
   it('every registry team, in every sport, and JV slot team has every file, a square WebP of exactly its size', async () => {

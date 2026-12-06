@@ -11,36 +11,32 @@
  * read 2026-11-21) also lists Woodside; the league config records the difference.
  *
  * They are the sixteen schools of the soccer registry (lib/registry/soccer/pal.ts), so each seed is that school's
- * soccer seed on its basketball page (lib/registry/basketball/from-soccer.ts).
+ * record of lib/schools/table on its basketball page.
  *
- * si.com: each school's boys basketball team (`basketballSeedsOf`'s third argument: team id, the `<id>-<slug>` of its
+ * si.com: each school's boys basketball team (each entry's `sblive`, the `<id>-<slug>` of its
  * games page and the school id in `team.school`), read 2026-11-21 from si.com's PAL Bay and Ocean boys basketball standings and
  * each team's own games page; never guessed. No VNN site ids (the school calendars are read for field hockey only).
  */
 
-import { PAL_SOCCER_SEEDS } from '../soccer/pal';
-import type { Seed } from '../seed';
-import { basketballSeedsOf } from './from-soccer';
+import { teamSeeds, type Seed } from '../seed';
 
-export const PAL_BASKETBALL_SEEDS: readonly Seed[] = [
-  ...basketballSeedsOf(PAL_SOCCER_SEEDS, 'bay', {
-    aragon: { teamId: '160227', slug: '160227-aragon-dons', schoolId: '13032' },
-    burlingame: { teamId: '160233', slug: '160233-burlingame-panthers', schoolId: '13033' },
-    carlmont: { teamId: '160610', slug: '160610-carlmont-scots', schoolId: '13207' },
-    'half-moon-bay': { teamId: '153887', slug: '153887-half-moon-bay-cougars', schoolId: '10167' },
-    hillsdale: { teamId: '160245', slug: '160245-hillsdale-fighting-knights', schoolId: '13035' },
-    'menlo-atherton': { teamId: '160616', slug: '160616-menloatherton-bears', schoolId: '13208' },
-    sequoia: { teamId: '160622', slug: '160622-sequoia-ravens', schoolId: '13210' },
-    woodside: { teamId: '160628', slug: '160628-woodside-wildcats', schoolId: '13212' },
-  }),
-  ...basketballSeedsOf(PAL_SOCCER_SEEDS, 'ocean', {
-    capuchino: { teamId: '160239', slug: '160239-capuchino-mustangs', schoolId: '13034' },
-    'el-camino-ssf': { teamId: '160843', slug: '160843-el-camino-colts', schoolId: '13315' },
-    jefferson: { teamId: '156818', slug: '156818-jefferson-grizzlies', schoolId: '11412' },
-    mills: { teamId: '160251', slug: '160251-mills-vikings', schoolId: '13036' },
-    'san-mateo': { teamId: '160257', slug: '160257-san-mateo-bearcats', schoolId: '13038' },
-    'south-san-francisco': { teamId: '160849', slug: '160849-south-san-francisco-warriors', schoolId: '13316' },
-    'terra-nova': { teamId: '156828', slug: '156828-terra-nova-tigers', schoolId: '11414' },
-    westmoor: { teamId: '156834', slug: '156834-westmoor-rams', schoolId: '11416' },
-  }),
-];
+export const PAL_BASKETBALL_SEEDS: readonly Seed[] = teamSeeds('basketball', 'pal', [
+  // ----- bay (8) -----
+  { school: 'aragon', division: 'bay', sblive: '160227-aragon-dons' },
+  { school: 'burlingame', division: 'bay', sblive: '160233-burlingame-panthers' },
+  { school: 'carlmont', division: 'bay', sblive: '160610-carlmont-scots' },
+  { school: 'half-moon-bay', division: 'bay', sblive: '153887-half-moon-bay-cougars' },
+  { school: 'hillsdale', division: 'bay', sblive: '160245-hillsdale-fighting-knights' },
+  { school: 'menlo-atherton', division: 'bay', sblive: '160616-menloatherton-bears' },
+  { school: 'sequoia', division: 'bay', sblive: '160622-sequoia-ravens' },
+  { school: 'woodside', division: 'bay', sblive: '160628-woodside-wildcats' },
+  // ----- ocean (8) -----
+  { school: 'capuchino', division: 'ocean', sblive: '160239-capuchino-mustangs' },
+  { school: 'el-camino-ssf', division: 'ocean', sblive: '160843-el-camino-colts' },
+  { school: 'jefferson', division: 'ocean', sblive: '156818-jefferson-grizzlies' },
+  { school: 'mills', division: 'ocean', sblive: '160251-mills-vikings' },
+  { school: 'san-mateo', division: 'ocean', sblive: '160257-san-mateo-bearcats' },
+  { school: 'south-san-francisco', division: 'ocean', sblive: '160849-south-san-francisco-warriors' },
+  { school: 'terra-nova', division: 'ocean', sblive: '156828-terra-nova-tigers' },
+  { school: 'westmoor', division: 'ocean', sblive: '156834-westmoor-rams' },
+]);

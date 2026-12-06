@@ -1,8 +1,10 @@
 /**
- * Team pages once the postseason is over (2026-11-16), on the committed snapshot (data/field-hockey/snapshot.json): every
- * team's postseason line, and the empty Next card under it, is read from the results and the snapshot's day, so a
- * data refresh moves them with no copy to edit by hand. The invariant here is what keeps that true: once a team's
- * postseason has had its last day, its line projects nothing, promises no game, and says no event "is under way".
+ * Team pages once the postseason is over, on the frozen end-of-season snapshot (tests/fixtures/field-hockey-2026-final,
+ * helpers.ts stubFinal2026Snapshot): every team's postseason line, and the empty Next card under it, is read from the
+ * results and the snapshot's day, so a data refresh moves them with no copy to edit by hand. The invariant here is
+ * what keeps that true: once a team's postseason has had its last day, its line projects nothing, promises no game,
+ * and says no event "is under way". The frozen snapshot is a finished season, so every case below always runs; no
+ * school is named, only what each kind of postseason must read like.
  *
  * - CCS and San Diego Section bracket teams read their finish ('CCS Division 1 champion', 'Lost in the CCS
  *   Division 2 semifinal', 'Won the Open Division final'), and a team that went out early ends with how its bracket
@@ -13,9 +15,9 @@
  *   (components/playoffs/tournament-bracket-view.ts eventFinish).
  * - The MCAL tournament's teams below the line read it in the past tense once it is complete.
  */
-import path from 'node:path';
+import { beforeAll, describe, expect, it } from 'vitest';
 
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { stubFinal2026Snapshot } from '../helpers';
 
 type Data = typeof import('../../lib/data');
 type Leagues = typeof import('../../lib/leagues');
@@ -23,7 +25,8 @@ type Teams = typeof import('../../lib/teams');
 type View = typeof import('../../components/teams/team-view');
 type Sections = typeof import('../../lib/league-config/sections');
 
-const priorEnv = process.env.SCVAL_SNAPSHOT;
+stubFinal2026Snapshot();
+
 let data: Data;
 let leagues: Leagues;
 let teams: Teams;
@@ -31,20 +34,12 @@ let view: View;
 let sections: Sections;
 
 beforeAll(async () => {
-  process.env.SCVAL_SNAPSHOT = path.resolve(__dirname, '../../data/field-hockey/snapshot.json');
-  vi.resetModules();
   data = await import('../../lib/data');
   leagues = await import('../../lib/leagues');
   teams = await import('../../lib/teams');
   view = await import('../../components/teams/team-view');
   sections = await import('../../lib/league-config/sections');
-});
-
-afterAll(() => {
-  if (priorEnv === undefined) delete process.env.SCVAL_SNAPSHOT;
-  else process.env.SCVAL_SNAPSHOT = priorEnv;
-  vi.resetModules();
-});
+}, 600_000);
 
 /** The last day of a league's postseason, by its kind. */
 function postseasonLastDay(leagueId: string): string {
@@ -63,22 +58,13 @@ function postseasonLastDay(leagueId: string): string {
   }
 }
 
-/** Every team whose league's postseason has had its last day on the snapshot's day. */
-function finishedTeams() {
-  const today = data.getToday();
-  return teams.TEAMS.filter((t) => today > postseasonLastDay(t.league));
-}
+describe('team pages after the postseason (the frozen 2026 snapshot)', () => {
+  it('is a finished season: every league’s postseason has had its last day', () => {
+    const today = data.getToday();
+    for (const league of leagues.LEAGUES) expect(today > postseasonLastDay(league.id), league.id).toBe(true);
+  });
 
-/**
- * True once every league's postseason is over on the snapshot's day. The update-data workflow runs this suite on the
- * snapshot it just wrote, so the season-end assertions below hold only then: in season they pass with nothing to
- * check, and never block a refresh.
- */
-const allOver = () => finishedTeams().length === teams.TEAMS.length;
-
-describe('team pages after the postseason (committed snapshot)', () => {
-  it('no finished team’s status projects, promises a game, or calls an event under way', () => {
-    const done = finishedTeams();
+  it('no team’s status projects, promises a game, or calls an event under way', () => {
     const stale = [
       /Projected from the table/,
       /\bis under way\b/,
@@ -93,7 +79,7 @@ describe('team pages after the postseason (committed snapshot)', () => {
       /\bfollows?,/,
     ];
     const problems: string[] = [];
-    for (const team of done) {
+    for (const team of teams.TEAMS) {
       const page = view.buildTeamPageView(team.slug)!;
       const line = page.postseasonLine;
       const card = page.nextCard;
@@ -106,30 +92,33 @@ describe('team pages after the postseason (committed snapshot)', () => {
   });
 
   it('each CCS division has one champion and one runner-up, and every other CCS team lost in a round or was not in the field', () => {
-    if (!allOver()) return;
     const ccs = teams.TEAMS.filter((t) => leagues.getLeague(t.league).postseason.kind === 'ccs-ladder');
-    const labels = ccs.map((t) => view.buildTeamPageView(t.slug)!.postseasonLine?.label ?? 'NULL');
+    const lines = ccs.map((t) => view.buildTeamPageView(t.slug)!.postseasonLine);
+    const labels = lines.map((line) => line?.label ?? 'NULL');
     for (const label of labels) {
       expect(label).toMatch(/^(CCS Division \d (champion|runner-up)|Lost in the CCS Division \d (quarterfinal|semifinal)|Not in the CCS field)$/);
     }
-    for (const division of ['CCS Division 1', 'CCS Division 2']) {
+    const divisions = new Set(labels.flatMap((l) => /CCS Division \d/.exec(l)?.[0] ?? []));
+    expect(divisions.size).toBeGreaterThan(0);
+    for (const division of divisions) {
       expect(labels.filter((l) => l === `${division} champion`), division).toHaveLength(1);
       expect(labels.filter((l) => l === `${division} runner-up`), division).toHaveLength(1);
+      // Two semifinals and four quarterfinals lose one team each: an eight-team bracket, whoever is in it.
+      expect(labels.filter((l) => l === `Lost in the ${division} semifinal`), division).toHaveLength(2);
+      expect(labels.filter((l) => l === `Lost in the ${division} quarterfinal`), division).toHaveLength(4);
     }
-    // Sixteen teams make the field (SCVAL 7, BVAL 4, PCAL 2, three at-large); the rest of the three leagues are out.
-    expect(labels.filter((l) => l !== 'Not in the CCS field')).toHaveLength(16);
-  });
-
-  it('an early exit ends with how its bracket finished, never a later round as still to come', () => {
-    if (!allOver()) return;
-    const line = view.buildTeamPageView('valley-christian')!.postseasonLine!;
-    expect(line.label).toBe('Lost in the CCS Division 1 quarterfinal');
-    expect(line.sentence).toMatch(/ won CCS Division 1\.$/);
+    // An early exit ends with how its bracket finished, never a later round as still to come.
+    const early = lines.filter((line) => line && /^Lost in the CCS Division \d/.test(line.label));
+    expect(early.length).toBeGreaterThan(0);
+    for (const line of early) {
+      const division = /CCS Division \d/.exec(line!.label)![0];
+      expect(line!.sentence, line!.label).toMatch(new RegExp(` won ${division}\\.$`));
+    }
   });
 
   it('San Diego Section teams read their finish, and never the word champion (DESIGN §24.5)', () => {
-    if (!allOver()) return;
     const sds = teams.TEAMS.filter((t) => leagues.getLeague(t.league).postseason.kind === 'section-playoffs');
+    expect(sds.length).toBeGreaterThan(0);
     for (const t of sds) {
       const line = view.buildTeamPageView(t.slug)!.postseasonLine!;
       expect(line.label, t.slug).toMatch(/^(Won the .+ final|Lost in the .+|Not in the San Diego Section playoffs)$/);
@@ -138,7 +127,6 @@ describe('team pages after the postseason (committed snapshot)', () => {
   });
 
   it('the Super Regional and the Tournament of Champions read each team’s finish', () => {
-    if (!allOver()) return;
     const eal = teams.TEAMS.filter((t) => t.league === 'eal').map((t) => view.buildTeamPageView(t.slug)!.postseasonLine!.label);
     expect(eal.filter((l) => l === 'Won the Super Regional')).toHaveLength(1);
     expect(eal.filter((l) => l === 'Runner-up in the Super Regional')).toHaveLength(1);
@@ -150,9 +138,18 @@ describe('team pages after the postseason (committed snapshot)', () => {
     for (const l of [...eal, ...toc]) expect(l).not.toMatch(/eliminat|seed/i);
   });
 
-  it('an MCAL team below the line reads the finished tournament in the past tense', () => {
-    if (!allOver()) return;
-    const line = view.buildTeamPageView('archie-williams')!.postseasonLine!;
-    expect(line.sentence).toBe('The six-team MCAL tournament was played without Archie Williams; its season ended with its last league game.');
+  it('a league-tournament team that played no tournament game reads the finished tournament in the past tense', () => {
+    const inTournament = new Set(
+      data.getGames().filter((g) => g.postseason?.kind === 'mcal-tournament').flatMap((g) => [g.home.slug, g.away.slug]),
+    );
+    const below = teams.TEAMS.filter(
+      (t) => leagues.getLeague(t.league).postseason.kind === 'league-tournament' && !inTournament.has(t.slug),
+    );
+    expect(below.length).toBeGreaterThan(0);
+    for (const team of below) {
+      const line = view.buildTeamPageView(team.slug)!.postseasonLine!;
+      expect(line.sentence, team.slug).toMatch(/^The \S+ .+ tournament was played without .+; its season ended with its last league game\.$/);
+      expect(line.sentence, team.slug).toContain(` was played without ${team.shortName};`);
+    }
   });
 });

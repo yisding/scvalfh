@@ -1,0 +1,70 @@
+/**
+ * The JV box scores of each sport's committed jv.json this run checks (./sport.ts): the JV lookup (lib/jv/jv.ts
+ * getJvGameStatsEntry) serves each to its side of its game, and the JV game page's Game stats section renders over
+ * them. Held for any number of box scores, none included.
+ */
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+
+import type { SportId } from '../../lib/sports/current';
+import { REFRESH_SPORTS } from './sport';
+
+async function load(sport: SportId) {
+  vi.stubEnv('SCVAL_SPORT', sport);
+  vi.resetModules();
+  return {
+    jv: await import('../../lib/jv/jv'),
+    statsView: await import('../../components/game/game-stats-view'),
+    sections: await import('../../components/jv/JvGameSections'),
+    gameView: await import('../../components/jv/jv-game-view'),
+  };
+}
+
+describe.each(REFRESH_SPORTS)('%s: the JV file’s box scores', (sport) => {
+  let m: Awaited<ReturnType<typeof load>>;
+
+  beforeAll(async () => {
+    m = await load(sport);
+  }, 120_000);
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it('serves every stored box score to its side of the game, and calls a school with no stats read unread', () => {
+    for (const t of m.jv.getJvFile().teams) {
+      for (const b of t.boxScores ?? []) {
+        expect(m.jv.getJvGameStatsEntry(b.contestId, t.slug).box).toBe(b);
+        expect(m.jv.getJvGameStatsEntry(b.contestId, t.slug).credits).toEqual([]);
+      }
+      if (t.stats?.status !== 'ok') expect(m.jv.getJvGameStatsEntry('no-such-contest', t.slug)).toMatchObject({ box: undefined, unread: true });
+      else expect(m.jv.getJvGameStatsEntry('no-such-contest', t.slug).unread).toBe(false);
+    }
+  });
+
+  it('shows a Game stats section on the JV game page of every listed final a side has a table for', () => {
+    const listed = new Map(m.jv.getJvGames().map((g) => [g.contestId, g]));
+    for (const t of m.jv.getJvFile().teams) {
+      for (const b of t.boxScores ?? []) {
+        const game = listed.get(b.contestId);
+        const slug = m.jv.getJvGameSlug(b.contestId);
+        if (!game || !slug || game.status !== 'final') continue;
+        if (game.home.slug !== t.slug && game.away.slug !== t.slug) continue;
+        const model = m.gameView.buildJvGameView(slug)!;
+        const view = m.statsView.buildGameStatsView(model, m.jv.getJvGameStatsEntry);
+        const html = renderToStaticMarkup(createElement(m.sections.JvGameStats, { model }));
+        if (model.scoreWithheld || !view) {
+          if (model.scoreWithheld) expect(html).toBe('');
+          continue;
+        }
+        expect(view.sides.map((s) => s.key)).toContain(t.slug);
+        expect(html).toContain('Game stats');
+        // A side's strip links the school's JV games, never its varsity season stats.
+        expect(html).toContain(`/teams/${t.slug}#jv`);
+        expect(html).not.toContain('#player-stats');
+      }
+    }
+  });
+});

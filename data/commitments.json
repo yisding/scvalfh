@@ -1,6 +1,6 @@
 {
   "builtBy": "Merged on 2026-11-26 from each build's data/<sport>/commits.json (each round as `rounds` records it), by person (data/players.json id). A college two files held is one record, with both files' programs and sources; a commitment two files held (Katarina Smith's, in field hockey and soccer) is one, the better-sourced record with the other's sources added.",
-  "capturedAt": "2026-12-03",
+  "capturedAt": "2026-12-06",
   "notes": [
     "Each person's college commitment, in any sport, under the person's registry id (data/players.json): a person has at most one. A build shows the commitments of the people on its varsity rosters this season, found through data/<sport>/player-index.json, so a two-sport player's commitment is on both builds' pages and stays with her from season to season.",
     "The research rules are each round's (`rounds`, README \"College commitments\"): official sources only, social media only as an official account's post, every commitment checked twice. `pnpm build-players` keeps the file keyed (an id the registry retires is rewritten to the one that stays, `name` to the official name); nothing else in it is ever written by a script."
@@ -32,8 +32,8 @@
       ]
     },
     "soccer": {
-      "builtBy": "Research by hand, 2026-11-21, for the girls soccer build: commitment lists (TopDrawerSoccer, SoccerWire, PrepSoccer), college athletics sites' news feeds, school and local papers, the clubs' commitment pages and the players' own SportsRecruits pages. Every quote checked against its page as served (or rendered, where the page is drawn by script) by the pass and again at assembly. Further rounds on 2026-11-25 over all four builds and on 2026-12-03 over the soccer and basketball rosters posted since (README and DATA-SOURCES §1.15), and on 2026-12-05 over Saint Francis’s list (README, \"Girls soccer and boys basketball: recruiting\").",
-      "capturedAt": "2026-12-05",
+      "builtBy": "Research by hand, 2026-11-21, for the girls soccer build: commitment lists (TopDrawerSoccer, SoccerWire, PrepSoccer), college athletics sites' news feeds, school and local papers, the clubs' commitment pages and the players' own SportsRecruits pages. Every quote checked against its page as served (or rendered, where the page is drawn by script) by the pass and again at assembly. Further rounds on 2026-11-25 over all four builds and on 2026-12-03 over the soccer and basketball rosters posted since (README and DATA-SOURCES §1.15), on 2026-12-05 over Saint Francis’s list (README, \"Girls soccer and boys basketball: recruiting\"), and one commitment added on 2026-12-06 from a school's own article read for a club tie.",
+      "capturedAt": "2026-12-06",
       "notes": [
         "Players on the tracked girls varsity soccer rosters a public page says have committed to, or signed with, a college team, in soccer or any other sport. The rules are field hockey's (README, \"College commitments\"): the page names the player, the college and the sport, and either names her high school or gives the roster's class year with a hometown in the school's own area (a row with no grade needs the school, with one exception below); offers, interests, visits and camps are not commitments; a social-media post counts only from an official college, school or club account (none is cited here).",
         "22 commitments: 19 soccer, 1 field hockey, 1 softball, 1 track and field; 1 signed; 9 high, 13 medium (counted 2026-11-25). Allison Park's (Illinois) is signed: the college's own signing release names her with her high school. Isabella Cain's row on Los Gatos' roster has no grade: her sources (TopDrawerSoccer) give class of 2028 and Los Gatos as her hometown but name no school, so her commitment is medium confidence. Kat Smith's is a field hockey commitment (Ithaca), on her soccer roster row.",
@@ -42,7 +42,8 @@
         "Removed 2026-11-25: Zuri Brandt's (Mitty) commitment to Washington, and Washington's college record with it. MaxPreps' Mitty roster of 2026-11-24 no longer lists Zuri Brandt (#20, grade 12) or Scarlett Martinez (#4, grade 11): 26 players on 2026-11-21, 24 on 2026-11-24, no other change. Hudl's 2026 Mitty varsity roster, read 2026-11-25, still lists both. The site shows only players on the MaxPreps rosters, so the record had been left out as roster drift; the owner decided to drop it (git history keeps it).",
         "On 2026-11-25 a commitment round over all four builds (field hockey, volleyball, soccer, basketball), every row as it stood that day, varsity and JV, by the same rules; docs/DATA-SOURCES.md §1.15 says what it read and did not. It added ten. Caelyn Dyer (William & Mary) and Jasmine Vemuri (Whitman), Notre Dame San Jose, whose roster was posted after the 2026-11-21 round: PrepSoccer's player pages name the school (high). Alina Decker (Menlo-Atherton, listed by MaxPreps as 'Decker Alina') to Brandeis in track and field, from the M-A Chronicle (medium, for the swapped name). Seven on the owner's ruling of 2026-11-25 that a page that ties a commitment to the player through her club alone (the club's own announcement, or a list or profile naming the club and not the school) counts when the row is already tied to that club in clubs.json; the Monterey Surf and MVLA pages cited are the clubs' own announcements, shown on their own sites from their own accounts (all medium, the basis of each naming the tie): Rebecca Iffla, Audrey Pfeiffer, Kenzie Willerer and Kaitlyn Gray, the leads left out on 2026-11-21, and Bailey Portillo, Samantha Torres and Sherlyn Farfan, from Monterey Surf's own page, tied once Monterey Surf's N1 rosters were kept the same day. New sources: the M-A Chronicle for Juliana Pandolfo (dated Nov 9), TopDrawerSoccer's roundups of Nov 16 and 23 for Kailani Bock and Delaney Kumer. Leads left out: three Saint Francis and one Menlo-Atherton signee and others named in college releases whose schools' rosters do not list them (Saint Francis' roster is empty).",
         "On 2026-12-03 a round over every soccer row, varsity and JV, after 39 schools' rosters were posted since 2026-11-25 (Crystal Springs, Leigh, Burlingame, Menlo School, Piedmont Hills, Aragon and others): TopDrawerSoccer's California search (2027 225, 2028 128) and 177 of its roundups, SoccerWire's tracker (2027 674, 2028 251), PrepSoccer's California list (173) and 26 live player pages, 26 club pages, every linked SportsRecruits and NCSA profile, and seven local papers. It added nine, all on rosters new since 2026-11-25. High: Ma'Lia Patolo (Crystal Springs) to UC Santa Barbara, Sophia Rodrigues (Mitty) to Oregon, Ella Vuong (Burlingame) to Columbia, Addi Bruni (Menlo School; 'Addison' on the pages) to UC Santa Barbara, and Kaia Gurdak (Pacific Collegiate, now on the varsity list) to Carleton from her own SportsRecruits page. Medium, under the club rule of 2026-11-25: Emi Lo (Aragon) to Brown, Amelia Warman (Menlo School) to Cornell, both through Bay Area Surf; Naina Rele (Mitty) to Penn State, from Los Gatos United's own post; Eva Sedillos (Carmel) to Minot State, from Monterey Surf's post and its repost of Minot State's own account. 31 commitments in all (28 soccer). Not kept: Sophia Norton (Piedmont Hills) to Cincinnati, a 2025 commitment her TopDrawerSoccer profile no longer shows, the college's signing release not naming her; namesakes at other schools.",
-        "2026-12-05, Saint Francis (Mountain View): the 21 players its team Instagram listed for 2026-27 (MaxPreps lists nobody), each searched on PrepSoccer, SoccerWire, TopDrawerSoccer, NCSA, SportsRecruits, Hudl, MVLA's, Bay Area Surf's and De Anza Force's commitment pages and the web. Seven commitments, all soccer: six high, Mehr Khera (Pittsburgh), Anneliese Braun, Tori Williams and Kiyomi Yoshimura (Texas), Sophia Malloy (Colorado), Lynn Byun (Arizona State); and one medium, Sophie McCarthy (Loyola Marymount). McCarthy's was left out of the first pass, when only her unclaimed PrepSoccer page stated it; the owner then pointed to MVLA's Facebook post, and the same post on MVLA's own commitments page (its #mvlacommits feed, page 2, dated 2025-11-04) ties it to her through her club team, so it was added that day (LMU's soccer program added to its college record)."
+        "2026-12-05, Saint Francis (Mountain View): the 21 players its team Instagram listed for 2026-27 (MaxPreps lists nobody), each searched on PrepSoccer, SoccerWire, TopDrawerSoccer, NCSA, SportsRecruits, Hudl, MVLA's, Bay Area Surf's and De Anza Force's commitment pages and the web. Seven commitments, all soccer: six high, Mehr Khera (Pittsburgh), Anneliese Braun, Tori Williams and Kiyomi Yoshimura (Texas), Sophia Malloy (Colorado), Lynn Byun (Arizona State); and one medium, Sophie McCarthy (Loyola Marymount). McCarthy's was left out of the first pass, when only her unclaimed PrepSoccer page stated it; the owner then pointed to MVLA's Facebook post, and the same post on MVLA's own commitments page (its #mvlacommits feed, page 2, dated 2025-11-04) ties it to her through her club team, so it was added that day (LMU's soccer program added to its college record).",
+        "2026-12-06, Sacred Heart Cathedral: Francesca Johnson to Duke, high, added at the owner's request. The school's own article (shcathletics.com, 2026-02-12, 'Johnson '27 Commits to Duke') was read that day for her Bay Area Surf club tie (data/soccer/clubs.json); her claimed PrepSoccer page (school, class of 2027, 'Duke Committed on08/30/2025') and SoccerWire's player page agree. Duke's record is new (Division I, Atlantic Coast Conference, from NCAA.com's school page and the ACC's 2026 women's soccer standings; goduke.com and the NCAA directory answered HTTP 403 and were not read). Not a round: nobody else on the rosters posted since 2026-12-03 was searched for a commitment that day."
       ]
     },
     "basketball": {
@@ -676,6 +677,36 @@
         }
       ],
       "checkedOn": "2026-11-03"
+    },
+    {
+      "slug": "duke",
+      "name": "Duke University",
+      "shortName": "Duke",
+      "city": "Durham",
+      "state": "NC",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "Atlantic Coast Conference",
+          "url": "https://goduke.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ncaa.com/schools/duke",
+          "what": "NCAA.com's school page (HTTP 200, read 2026-12-06): 'Division I - Durham, NC', Duke University, conference Atlantic Coast, nickname Blue Devils."
+        },
+        {
+          "url": "https://theacc.com/standings.aspx?path=wsoc",
+          "what": "The ACC's own '2026 Women's Soccer Standings - Atlantic Coast Conference' (HTTP 200, read 2026-12-06) lists Duke (4-2-4 in the conference, 14-3-5 overall)."
+        },
+        {
+          "url": "https://goduke.com/sports/womens-soccer",
+          "what": "Duke athletics' women's soccer page, the program's address. Not read: the site answered a plain request with HTTP 403 on 2026-12-06, and so did the NCAA directory's member list; the division and conference are from the two pages above."
+        }
+      ],
+      "checkedOn": "2026-12-06"
     },
     {
       "slug": "florida-tech",
@@ -5450,6 +5481,42 @@
         }
       ],
       "basis": "Club rule: Monterey Surf's own feed on its home page (as served; the captions are in the page's HTML) has two posts: the club's own ('verbal commitment … at Minot University!') and a repost of Minot State women's soccer's official account ('Welcome to Minot State, Eva Sedillos!'), which fixes the college as Minot State University. clubs.json ties this Carmel row to Monterey Surf N1 G2008/09 (GotSport roster, birth years 2008/09 admitting class 2027 = grade 12); no other tracked row has the name. No class year or date on the posts. Medium. Minot State's athletics feed (latest 200 stories) has no signing story. Roster new since 2026-11-25. Read twice in separate runs. Found by the commitment round of 2026-12-03 (the school's roster is new since 2026-11-25); every quote read on the pass's first read and again in two separate runs that day, the key pages again at assembly."
+    },
+    {
+      "playerId": "pc1c637f424",
+      "name": "Francesca Johnson",
+      "college": "duke",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2025-08-30",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://shcathletics.com/news/2026/2/12/girls-soccer-varsity-johnson-27-commits-to-duke.aspx",
+          "kind": "school-site",
+          "quote": "Johnson '27 Commits to Duke … SHC soccer player Francesca Johnson '27 recently committed to Duke University for Division I soccer. As a center forward for the Irish, Francesca offers her perspective on the game on and off the field.",
+          "statedSchool": "Sacred Heart Cathedral Preparatory (its own athletics site)",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-02-12"
+        },
+        {
+          "url": "https://prepsoccer.com/player/francesca-johnson/",
+          "kind": "other",
+          "quote": "Francesca Johnson is a 5'5\" Forward/Midfielder in the 2027 class. Johnson attends Sacred Heart Cathedral in California and plays club soccer for FC Bay Area Surf ECNL … Recruiting School Offer? Visit Offer graphic Duke Committed on08/30/2025",
+          "statedSchool": "Sacred Heart Cathedral",
+          "statedClassYear": 2027,
+          "sourceDate": "2025-08-30"
+        },
+        {
+          "url": "https://www.soccerwire.com/player/francesca-johnson/",
+          "kind": "other",
+          "quote": "Committed: Duke Women | Youth club: Bay Area Surf | Youth league: ECNL Girls | Francesca Johnson | graduation: 2027 | Location: CA, United States",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "High: the school's own athletics site reports it. Sacred Heart Cathedral's story of 2026-02-12, 'Johnson '27 Commits to Duke', names her, the class of 2027 and Duke University, and her club, Bay Area Surf (the club clubs.json ties this row to, on its ECNL G2008/09 roster). Her claimed PrepSoccer page names Sacred Heart Cathedral, the class of 2027 and Bay Area Surf, and its recruiting block reads 'Duke Committed on08/30/2025', the earliest date a source gives, so asOf is 2025-08-30; SoccerWire's player page ('Committed: Duke Women', Bay Area Surf, graduation 2027) agrees and names no school. She is on the school's 2026-27 varsity list (its own roster page; no grade there) and was a junior on its 2025-26 team, so a senior in the class of 2027. Committed, not signed: no Duke signing release for the 2027 class was found, and goduke.com answered plain requests with HTTP 403, so its news was not read. Added 2026-12-06 at the owner's request, after the school's article was read for her club tie that day; all three pages were read that day and their quotes checked again against the saved pages at assembly."
     }
   ]
 }

@@ -41,9 +41,8 @@ describe('normalizeQuery', () => {
 });
 
 describe('buildSearchIndex', () => {
-  it('holds the 102 teams in LEAGUES then registry order, with no league or division labels in team keys', () => {
+  it('holds every team in LEAGUES then registry order, with no league or division labels in team keys', () => {
     expect(INDEX.teams.map((t) => t.slug)).toEqual(TEAMS.map((t) => t.slug));
-    expect(INDEX.teams).toHaveLength(102);
     const labels = new Set(
       LEAGUES.flatMap((l) => [l.shortName, l.name, ...l.divisions.flatMap((d) => [d.label, ...d.searchAliases])])
         .map((s) => normalizeQuery(s).compact),
@@ -60,41 +59,27 @@ describe('buildSearchIndex', () => {
   });
 
   it('builds league and division groups', () => {
-    expect(INDEX.groups.map((g) => `${g.kind}:${g.id}`)).toEqual([
-      'league:scval', 'division:de-anza', 'division:el-camino',
-      'league:bval', 'division:mt-hamilton', 'division:santa-teresa',
-      'league:pcal', 'league:mcal', 'league:eal',
-      'league:sunset',
-      'league:city', 'division:city-western', 'division:city-eastern',
-      'league:north-county', 'division:avocado', 'division:palomar', 'division:valley',
-      'league:metro', 'division:metro-mesa', 'division:metro-south-bay',
-      'league:independents',
-    ]);
-    expect(INDEX.groups.find((g) => g.kind === 'league' && g.id === 'sunset')).toMatchObject({
-      label: 'Sunset', detail: 'Sunset field hockey league · SS · 8 teams', href: '/standings/sunset',
-    });
-    expect(INDEX.groups.find((g) => g.id === 'palomar')).toMatchObject({
-      label: 'Palomar', detail: 'North division · 7 teams', href: '/standings/north-county#palomar',
+    // A league, then its divisions when it has more than one.
+    expect(INDEX.groups.map((g) => `${g.kind}:${g.id}`)).toEqual(
+      LEAGUES.flatMap((l) => [`league:${l.id}`, ...(l.divisions.length > 1 ? l.divisions.map((d) => `division:${d.id}`) : [])]),
+    );
+    const teamsIn = (league: string) => TEAMS.filter((t) => t.league === league).length;
+    const teamsInDivision = (division: string) => TEAMS.filter((t) => t.division === division).length;
+    expect(INDEX.groups.find((g) => g.kind === 'league' && g.id === 'mcal')).toMatchObject({
+      label: 'MCAL', detail: `Marin County Athletic League · NCS · ${teamsIn('mcal')} teams`, href: '/standings/mcal',
     });
     // The North County Conference's short name is 'North' (2026-10-06); its full name still finds it.
     expect(INDEX.groups.find((g) => g.kind === 'league' && g.id === 'north-county')).toMatchObject({
-      label: 'North', detail: 'North County Conference · SDS · 19 teams', href: '/standings/north-county',
+      label: 'North', detail: `North County Conference · SDS · ${teamsIn('north-county')} teams`, href: '/standings/north-county',
     });
     expect(INDEX.groups.find((g) => g.kind === 'league' && g.id === 'independents')).toMatchObject({
-      label: 'LA', detail: 'LA independents · SS · 5 teams', href: '/standings/independents',
+      label: 'LA', detail: `LA independents · SS · ${teamsIn('independents')} teams`, href: '/standings/independents',
     });
-    expect(INDEX.groups.find((g) => g.kind === 'league' && g.id === 'metro')).toMatchObject({
-      label: 'Metro', detail: 'Metro Conference · SDS · 9 teams', href: '/standings/metro',
+    expect(INDEX.groups.find((g) => g.id === 'santa-teresa')).toMatchObject({
+      label: 'Santa Teresa', detail: `BVAL division · ${teamsInDivision('santa-teresa')} teams`, href: '/standings/bval#santa-teresa',
     });
-    const st = INDEX.groups.find((g) => g.id === 'santa-teresa')!;
-    expect(st).toMatchObject({ label: 'Santa Teresa', detail: 'BVAL division · 6 teams', href: '/standings/bval#santa-teresa' });
-    const mcal = INDEX.groups.find((g) => g.id === 'mcal')!;
-    expect(mcal).toMatchObject({
-      label: 'MCAL', detail: 'Marin County Athletic League · NCS · 9 teams', href: '/standings/mcal',
-    });
-    const eal = INDEX.groups.find((g) => g.kind === 'league' && g.id === 'eal')!;
-    expect(eal).toMatchObject({
-      label: 'EAL', detail: 'Eastern Athletic League · NS · 6 teams', href: '/standings/eal',
+    expect(INDEX.groups.find((g) => g.id === 'palomar')).toMatchObject({
+      label: 'Palomar', detail: `North division · ${teamsInDivision('palomar')} teams`, href: '/standings/north-county#palomar',
     });
     expect(INDEX.teams.find((t) => t.slug === 'davis')!.divisionLabel).toBeNull();
     expect(JSON.stringify(INDEX).toLowerCase()).not.toContain('gabilan');
@@ -142,8 +127,9 @@ describe('searchTeams — §9.2 regression cases', () => {
   it('"York" and "Wilcox" → not covered, exact keys only', () => {
     const r = searchTeams(INDEX, 'York');
     expect(r.teams).toEqual([]);
-    expect(r.notCovered.map((n) => n.reason)).toEqual(['York plays JV field hockey only, so it has no varsity results here.']);
-    expect(searchTeams(INDEX, 'wilcox').notCovered.map((n) => n.reason)).toEqual(['Wilcox is not fielding a varsity team in 2026.']);
+    // The note is the config's own sentence for the school (lib/league-config/data-quality.ts), whatever it says this season.
+    expect(r.notCovered.map((n) => [n.name, n.reason])).toEqual([['York', DATA_QUALITY.notCovered.find((n) => n.name === 'York')!.reason]]);
+    expect(searchTeams(INDEX, 'wilcox').notCovered.map((n) => n.name)).toEqual(['Wilcox']);
     expect(searchTeams(INDEX, 'yor').notCovered).toEqual([]);
     expect(searchTeams(INDEX, 'York School').notCovered).toHaveLength(1);
   });
@@ -151,7 +137,7 @@ describe('searchTeams — §9.2 regression cases', () => {
   it('"Red Bluff" → not covered (not fielding a varsity team), exact keys only', () => {
     const r = searchTeams(INDEX, 'Red Bluff');
     expect(r.teams).toEqual([]);
-    expect(r.notCovered.map((n) => n.reason)).toEqual(['Red Bluff is not fielding a varsity team in 2026.']);
+    expect(r.notCovered.map((n) => n.name)).toEqual(['Red Bluff']);
     expect(searchTeams(INDEX, 'Red Bluff Spartans').notCovered).toHaveLength(1);
     expect(searchTeams(INDEX, 'Red Bl').notCovered).toEqual([]);
   });
@@ -231,7 +217,7 @@ describe('searchTeams — §9.2 regression cases', () => {
     expect(slugs('monterey')).toEqual(['monterey', 'santa-catalina']);
   });
 
-  it('every one of the 99 names returns that team first', () => {
+  it('every team’s name returns that team first', () => {
     for (const t of TEAMS) expect(slugs(t.name)[0], t.name).toBe(t.slug);
   });
 
@@ -273,26 +259,13 @@ describe('searchTeams — the Southern California amendment', () => {
     }
   });
 
-  it('"River Valley", "North Salinas", "Notre Dame" → not covered: no 2026 varsity game', () => {
-    expect(searchTeams(INDEX, 'River Valley').notCovered.map((n) => n.reason)).toEqual([
-      'River Valley (Yuba City, Sac-Joaquin Section) has no 2026 varsity game on MaxPreps, so it has no page here.',
-    ]);
-    expect(searchTeams(INDEX, 'North Salinas').notCovered.map((n) => n.reason)).toEqual([
-      'North Salinas has no 2026 varsity game on MaxPreps, so it has no page here.',
-    ]);
-    expect(searchTeams(INDEX, 'Notre Dame').notCovered.map((n) => n.reason)).toEqual([
-      'Notre Dame (Salinas) has no 2026 varsity game on MaxPreps, so it has no page here.',
-    ]);
-  });
-
-  it('"Madison", "Santana", "Mayfair" → not covered: no 2026 varsity game', () => {
-    expect(searchTeams(INDEX, 'Madison').notCovered.map((n) => n.reason)).toEqual([
-      'Madison has no 2026 varsity game on MaxPreps or in the San Diego Section’s power rankings, so it has no page here.',
-    ]);
-    expect(searchTeams(INDEX, 'Santana Sultans').notCovered.map((n) => n.name)).toEqual(['Santana']);
-    expect(searchTeams(INDEX, 'Mayfair').notCovered.map((n) => n.reason)).toEqual([
-      'Mayfair has no 2026 varsity game on MaxPreps and is not on the Southern Section’s list of participating schools.',
-    ]);
+  it('"River Valley", "North Salinas", "Notre Dame", "Madison", "Santana", "Mayfair" → not covered: no varsity game this season', () => {
+    for (const [q, name] of [
+      ['River Valley', 'River Valley'], ['North Salinas', 'North Salinas'], ['Notre Dame', 'Notre Dame (Salinas)'],
+      ['Madison', 'Madison'], ['Santana Sultans', 'Santana'], ['Mayfair', 'Mayfair'],
+    ]) {
+      expect(searchTeams(INDEX, q).notCovered.map((n) => n.name), q).toEqual([name]);
+    }
     for (const q of ['Madison', 'Santana', 'Mayfair', 'Castle Park', 'Montgomery', 'Sweetwater']) expect(slugs(q), q).toEqual([]);
   });
 

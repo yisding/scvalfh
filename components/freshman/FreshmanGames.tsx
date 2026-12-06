@@ -39,11 +39,13 @@ export function TeamFreshmanGames({ view, slug }: { view: TeamFreshmanView; slug
     <>
       {/* The section spans the page from 1024: two columns of rows, read down then across. */}
       <ol className="sx-list lg:columns-2 lg:gap-x-10 [&>li]:break-inside-avoid">
-        {view.rows.map(({ game, href }) => (
+        {view.rows.map(({ game, differsNote, href }) => (
           <li key={game.contestId}>
             <Link href={href} prefetch={false} className={`sx-tap no-underline ${GAME_LOG_ROW_GRID}`}>
               <GameLogRowBody game={game} perspective={slug} showChips={false} />
             </Link>
+            {/* A withheld level final's sentence, as under a JV row (components/jv/TeamJvGames.tsx). */}
+            {differsNote ? <p className="sx-note mt-0 px-2 pb-2">{differsNote}</p> : null}
           </li>
         ))}
       </ol>

@@ -1,6 +1,7 @@
 /** The Marin County Athletic League (NCS): its LeagueConfig (SPEC §2.2), listed in LEAGUES by lib/leagues.ts. */
 
 import type { LeagueConfig } from './shape';
+import { officialSchedulePath } from '../sports/seasons';
 
 const MCAL_HB = 'MCAL Field Hockey Handbook (rev. 10/19/24)';
 const MCAL_TB = 'MCAL Tie-Breaking Criteria (rev. 3/26)';
@@ -33,7 +34,7 @@ export const MCAL: LeagueConfig = {
       expectedTeams: 9, gamesPerTeam: 16,
       leaguePlay: { first: '2026-08-24', last: '2026-10-22' },
       official: {
-        source: 'mcal-pdf', mode: 'bundled', bundledFile: 'data/field-hockey/official/mcal-2026.json',
+        source: 'mcal-pdf', mode: 'bundled', bundledFile: officialSchedulePath('field-hockey', 'mcal'),
         scheduleUrl: 'https://www.mcalsports.org/Schedules/Fall/FieldHockey_26.pdf',
         revisionCheckUrl: 'https://www.mcalsports.org/Schedules/Fall/FieldHockey_26.pdf',
         bundledSha256: 'aee4894e665be7aebbe37dcb9c14db37dcc5c177dfe7adca2586459eb4370319',

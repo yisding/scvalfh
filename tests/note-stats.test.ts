@@ -4,8 +4,10 @@
  * stat from counting twice (lib/sources/maxpreps-game-stats.ts).
  *
  * The rules are asserted on synthetic games, Homestead's real notes among them (Sep 28 – Oct 5),
- * so they hold whatever the next refresh brings; the committed data is checked only against rules
- * that every refresh must keep.
+ * so they hold whatever the next refresh brings. Two tests read committed files on purpose: every curated
+ * alias must name a player of the committed roster (lib/players/name-aliases.ts says why), and the fixture build of
+ * scripts/fetch-player-stats.ts reads the committed snapshot's notes. What a refresh must keep true of the
+ * committed files is in tests/refresh/note-stats.test.ts.
  */
 
 import { readFileSync } from 'node:fs';
@@ -28,7 +30,6 @@ import {
   type NoteSources,
   type ParsedNote,
 } from '../lib/players/note-stats';
-import { getAllPlayerStatsWithNotes, getPlayerStats } from '../lib/players/player-stats';
 import { FIELD_STAT_KEYS, GOALIE_STAT_KEYS, type PlayerStatLine, type TeamPlayerStats } from '../lib/players/player-stats-schema';
 import { getEnrichedTeamRoster } from '../lib/players/rosters';
 import { contestIdFromUrl, parseGameStats } from '../lib/sources/maxpreps-game-stats';
@@ -300,14 +301,6 @@ describe('NAME_ALIASES', () => {
       expect(roster.some((p) => p.fullName.toLowerCase() === a.written.toLowerCase()), a.written).toBe(false);
       expect(a.basis.length).toBeGreaterThan(0);
     }
-  });
-
-  it("ties Homestead's spellings to its committed roster's players", () => {
-    const roster = getEnrichedTeamRoster('homestead')!.players;
-    expect(resolveName('Emery Borges', 'homestead', roster)?.player.fullName).toBe('Emry Borges');
-    expect(resolveName('Emry Borges', 'homestead', roster)?.player.fullName).toBe('Emry Borges');
-    expect(resolveName('Gabby Molly', 'homestead', roster)?.player.fullName).toBe('Gabrielle Moll');
-    expect(resolveName('Lacey', 'homestead', roster)?.player.fullName).toBe('Lacey Sebastian-Carattini');
   });
 });
 
@@ -596,45 +589,5 @@ describe('the team page view', () => {
     const view = buildPlayerStatsView('homestead', [], homesteadStats())!;
     expect(view.notedGames).toEqual([]);
     expect(view.scoring!.rows.some((r) => r.noted)).toBe(false);
-  });
-});
-
-// ---------------------------------------------------------------- the committed data
-
-describe('the committed data', () => {
-  const games = getSnapshot().games;
-  const committed = { games, roster: (slug: TeamSlug) => getEnrichedTeamRoster(slug)?.players };
-
-  it('credits only finals of the team, each to one of its roster players, within every guard', () => {
-    for (const team of getAllPlayerStatsWithNotes()) {
-      const roster = getEnrichedTeamRoster(team.slug as TeamSlug)?.players ?? [];
-      const perGame = new Map<string, number>();
-      for (const c of team.noteCredits) {
-        const g = games.find((x) => x.contestId === c.contestId)!;
-        const side = g.home.slug === team.slug ? g.home : g.away;
-        expect(g.status, c.contestId).toBe('final');
-        expect(side.slug).toBe(team.slug);
-        expect(roster.some((p) => p.athleteId === c.athleteId && p.fullName === c.fullName), c.fullName).toBe(true);
-        perGame.set(c.contestId, (perGame.get(c.contestId) ?? 0) + c.goals);
-        expect(perGame.get(c.contestId)!, c.contestId).toBeLessThanOrEqual(side.score!);
-        // Never a stat the coach also entered for that game.
-        const entered = team.gameTotals?.find((r) => r.contestId === c.contestId);
-        for (const k of ['goals', 'assists', 'saves'] as const) if (entered && c[k] > 0) expect(entered[k], `${c.contestId} ${k}`).toBe(0);
-      }
-      // A team without notes keeps the footnote on goalkeeping figures as entered.
-      if (team.noteCredits.length === 0) {
-        const view = buildPlayerStatsView(team.slug as TeamSlug, [], team)!;
-        expect(view.goalkeepingEntered, team.slug).toBe(view.goalies.length > 0);
-      }
-      // MaxPreps' goals plus the noted ones never pass the goals the team has scored.
-      if (team.noteCredits.some((c) => c.goals > 0)) {
-        expect(team.totals.field.goals!, team.slug).toBeLessThanOrEqual(noteStatsFor(team.slug as TeamSlug, committed).goalsFor);
-      }
-    }
-  });
-
-  it('holds per-game totals only for teams a game note credits', () => {
-    const noted = teamsCreditedByNotes(committed);
-    for (const t of getPlayerStats().teams) if (t.gameTotals) expect(noted.has(t.slug as TeamSlug), t.slug).toBe(true);
   });
 });

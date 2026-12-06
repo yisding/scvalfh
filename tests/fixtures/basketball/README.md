@@ -17,8 +17,12 @@ MaxPreps' three stat responses for one boys basketball team, for `tests/basketba
 | `game-stats-palo-alto.json` | `team-season-game-stats/rollup/v1` | the per-game team table, four games |
 | `box-palo-alto-00000000-0000-4000-8000-00000000b0c5.json` | `team-contest-player-stats/v1` | one game's box score (a 81-42 win in which the entries add up to 78 points) |
 | `stats-gunn.json` | `team-season-player-stats/rollup/v1` | the HTTP 400 "No data was found" answer of a team with no stats |
+| `snapshot.json` | (built) | a basketball snapshot holding one game: Palo Alto's 81-42 final under the box score's contest id |
 
 The box score's contest id is a placeholder (`00000000-0000-4000-8000-00000000b0c5`), also in the first
-row of the per-game table: the test swaps it for a Palo Alto game of the current
-`data/basketball/snapshot.json`, which it stages as a final, so the fixtures do not depend on which
-games a data refresh lists.
+row of the per-game table and the id of `snapshot.json`'s one game, so the fixtures do not depend on which
+games a data refresh lists. `snapshot.json` is `data/basketball/snapshot.json` of 2026-12-05 with its games
+replaced by that one final (a Palo Alto game of that day's file, restamped with the placeholder id and
+scored 81-42), its standings computed from it, and its source rows, dropped rows and removals emptied; it
+loads through `lib/snapshot/snapshot-load.ts` like any snapshot. The test gives every other team of the
+registry the "no data" answer, so a team added to the registry needs no change here.

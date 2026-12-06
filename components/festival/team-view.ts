@@ -1,6 +1,5 @@
 import {
   divisionHref,
-  festivalModel,
   placementPath,
   poolTable,
   teamCard,
@@ -33,7 +32,7 @@ export interface TeamViewModel {
   club: ClubProfileModel;
 }
 
-export function buildTeamView(slug: string, m: FestivalModel = festivalModel(), site: SiteClubLookup = siteClubInfo): TeamViewModel | null {
+export function buildTeamView(slug: string, m: FestivalModel, site: SiteClubLookup = siteClubInfo): TeamViewModel | null {
   const team = m.teamBySlug.get(slug);
   if (!team) return null;
   const division = m.divisionByKey.get(team.divisionKey)!;

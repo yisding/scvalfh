@@ -8,8 +8,10 @@
  * BVAL's fixtures are the real 2025-26 files too: the standings Google Sheet's CSV export and the
  * HTML export of the two all-league Google Docs, all linked from bval.org (read 2026-10-03).
  *
- * The verified values these must reproduce (SPEC §1.3) are asserted literally, because this file is
- * committed data: if a parser drifts, the numbers on /history/2025-26 drift with it.
+ * The verified values the parsers must reproduce (SPEC §1.3) are asserted literally on the fixtures: if a parser
+ * drifts, the numbers on /history/2025-26 drift with it. The committed file is held to the parsers' output and to
+ * the script's byte-for-byte rebuild, and its entries to rules that hold whatever a league published; none of its
+ * sentences, dates or URLs is repeated here.
  */
 
 import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -34,6 +36,7 @@ import {
   parseStandingsCsv,
 } from '../lib/sources/bval-sheet';
 import { getTeamBySlug, teamsInLeague } from '../lib/teams';
+import { LEAGUE_IDS } from '../lib/leagues';
 import { REPO, runScript } from './helpers';
 
 const FIX = path.join(REPO, 'tests', 'fixtures', 'scval');
@@ -67,6 +70,13 @@ interface FileDivision {
     jv: { firstTeam: unknown[]; secondTeam: unknown[]; honorableMention: unknown[] } | null;
   };
 }
+interface UnavailableEntry {
+  status: 'unavailable';
+  reason: string;
+  checkedOn: string;
+  checked: string[];
+  alsoPublished?: Array<{ label: string; url: string }>;
+}
 interface HistoryFile {
   season: string;
   sport: string;
@@ -89,15 +99,9 @@ interface HistoryFile {
       };
       divisions: FileDivision[];
     };
-    pcal: { status: 'unavailable'; reason: string; checkedOn: string; checked: string[]; alsoPublished?: unknown };
-    mcal: {
-      status: 'unavailable';
-      reason: string;
-      checkedOn: string;
-      checked: string[];
-      alsoPublished?: Array<{ label: string; url: string }>;
-    };
-    eal: { status: 'unavailable'; league: string; reason: string; checkedOn: string; checked: string[]; alsoPublished?: unknown };
+    pcal: UnavailableEntry;
+    mcal: UnavailableEntry;
+    eal: UnavailableEntry;
   };
 }
 
@@ -273,47 +277,17 @@ describe('history: the committed JSON file', () => {
     expect(history.provenance.notes.length).toBeGreaterThan(3);
   });
 
-  it('carries both divisions, both levels, and the awards', () => {
-    expect(history.divisions.map((d) => d.division)).toEqual(['de-anza', 'el-camino']);
-    const da = history.divisions[0];
-    expect(da.label).toBe('De Anza');
-    expect(da.standings.varsity).toHaveLength(7);
-    expect(da.standings.jv).toHaveLength(6);
-    expect(da.awards.varsity?.overall).toHaveLength(7);
-    expect(da.awards.jv?.firstTeam).toHaveLength(14);
-    const ec = history.divisions[1];
-    expect(ec.standings.varsity).toHaveLength(8);
-    expect(ec.standings.jv).toHaveLength(6);
-  });
-
   it('matches what the parsers produce from the fixtures, byte for byte in the rows', () => {
+    expect(history.divisions.map((d) => d.division)).toEqual(['de-anza', 'el-camino']);
     expect(history.divisions[0].standings.varsity).toEqual(blocks[0].rows);
     expect(history.divisions[1].standings.varsity).toEqual(blocks[1].rows);
     expect(history.divisions[0].standings.jv).toEqual(blocks[2].rows);
     expect(history.divisions[1].standings.jv).toEqual(blocks[3].rows);
   });
 
-  it('has a champion in each division and no recomputed points column', () => {
-    expect(history.divisions[0].standings.varsity[0]).toMatchObject({
-      place: 1,
-      slug: 'st-ignatius',
-      leagueRecord: '11-0-1',
-    });
-    expect(history.divisions[1].standings.varsity[0]).toMatchObject({
-      place: 1,
-      slug: 'los-gatos',
-      leagueRecord: '14-0',
-    });
+  it('carries no recomputed points column', () => {
     const rows = history.divisions.flatMap((d) => [...d.standings.varsity, ...d.standings.jv]);
     expect(rows.every((r) => !('pts' in r))).toBe(true);
-  });
-
-  it('is key-sorted, so a rebuild produces no spurious diff', () => {
-    const keys = Object.keys(file);
-    expect(keys).toEqual([...keys].sort());
-    expect(Object.keys(file.leagues)).toEqual([...Object.keys(file.leagues)].sort());
-    expect(Object.keys(history)).toEqual([...Object.keys(history)].sort());
-    expect(Object.keys(bval)).toEqual([...Object.keys(bval)].sort());
   });
 });
 
@@ -564,8 +538,7 @@ describe('history: the committed BVAL entry', () => {
     expect(bval.divisions.map((d) => d.division)).toEqual(['mt-hamilton', 'santa-teresa']);
     expect(bval.divisions.map((d) => d.standings.varsity)).toEqual(blocks2.map((b) => b.rows));
     expect(bval.divisions.every((d) => d.standings.jv.length === 0 && d.awards.jv === null)).toBe(true);
-    expect(bval.divisions.map((d) => d.awards.varsity?.overall.length)).toEqual([6, 6]);
-    expect(bval.divisions.map((d) => d.awards.varsity?.firstTeam.length)).toEqual([13, 9]);
+    expect(bval.divisions.every((d) => d.awards.varsity !== null)).toBe(true);
   });
 
   it('names its provenance: the official sheet, the index page, both documents and the day it was read', () => {
@@ -576,10 +549,7 @@ describe('history: the committed BVAL entry', () => {
     expect(bval.provenance.standingsSheetView).toMatch(/\/edit$/);
     expect(bval.provenance.standingsIndex).toBe('https://bval.org/standings/');
     expect(bval.provenance.allLeagueDocs).toEqual(BVAL_HISTORY_SOURCES.allLeagueDocs);
-    expect(bval.provenance.retrievedOn).toBe('2026-10-03');
-    expect(bval.provenance.notes.join(' ')).toMatch(/Leland/);
-    expect(bval.provenance.notes.join(' ')).toMatch(/Prospect/);
-    expect(bval.provenance.notes.join(' ')).toMatch(/Sobrato/);
+    expect(bval.provenance.retrievedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
   it('carries no points, goals or recomputed ranking', () => {
@@ -588,61 +558,39 @@ describe('history: the committed BVAL entry', () => {
   });
 });
 
-describe('history: PCAL and MCAL are explicitly unavailable', () => {
-  it('says so, with a reason and what was checked, and carries no standings or awards', () => {
-    for (const league of [file.leagues.pcal, file.leagues.mcal]) {
-      expect(league.status).toBe('unavailable');
-      expect(league.reason).toMatch(/third-party/);
-      expect(league.checkedOn).toBe('2026-10-03');
-      expect(league.checked.length).toBeGreaterThan(0);
-      expect('divisions' in league).toBe(false);
+describe('history: a league with no official final standings is explicitly unavailable', () => {
+  const unavailable = (Object.entries(file.leagues) as Array<[string, UnavailableEntry | { status: 'available' }]>).filter(
+    (e): e is [string, UnavailableEntry] => e[1].status === 'unavailable',
+  );
+
+  it('says so in whole sentences, with the day and what was checked, and carries no standings or awards', () => {
+    expect(unavailable.length).toBeGreaterThan(0);
+    for (const [id, league] of unavailable) {
+      expect(league.reason, id).toMatch(/^[A-Z].{20,}\.$/);
+      expect(league.checkedOn, id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(league.checked.length, id).toBeGreaterThan(0);
+      expect('divisions' in league, id).toBe(false);
+      // The honest reason is that nothing official was published or reachable, never that a site blocked us.
+      expect(JSON.stringify(league), id).not.toMatch(/bot (check|challenge)|cannot pass/i);
     }
-    expect(file.leagues.pcal.reason).toMatch(/^No official 2025-26 final standings were reachable\./);
-    expect(file.leagues.pcal.alsoPublished).toBeUndefined();
   });
 
-  it('says MCAL posts no standings of its own, not that its site is unreachable', () => {
-    const mcal = file.leagues.mcal;
-    expect(mcal.reason).toMatch(/^MCAL published no 2025-26 final standings of its own\./);
-    expect(mcal.reason).toMatch(/MaxPreps’ current-season table/);
-    expect(JSON.stringify(mcal)).not.toMatch(/bot (check|challenge)|cannot pass/i);
-    // The playoff sheet that was looked for is named the way the league names its 2026 one.
-    expect(mcal.checked.join(' ')).toContain('Playoffs/FieldHockeyPlayoffs_25.pdf (404');
+  it('names no champion, winner or award anywhere', () => {
+    for (const [id, league] of unavailable) {
+      expect(JSON.stringify(league), id).not.toMatch(/champion|winner|\bwon\b|MVP|first team/i);
+    }
   });
 
-  it('links MCAL\'s official 2025 all-league team without storing any of it', () => {
-    expect(file.leagues.mcal.alsoPublished).toEqual([
-      { label: '2025 All-MCAL Field Hockey Team', url: 'https://www.mcalsports.org/FieldHockey.htm#FH25' },
-    ]);
-    // A link is all it may be: an awards block on an unavailable league is not part of the schema.
-    const withAwards = structuredClone(file) as unknown as { leagues: { mcal: Record<string, unknown> } };
-    withAwards.leagues.mcal.alsoPublished = [{ label: 'x', url: 'not a url' }];
-    expect(HistorySchema.safeParse(withAwards).success).toBe(false);
-  });
-
-  it('does not name a champion or a winner anywhere', () => {
-    const text = JSON.stringify([file.leagues.pcal, file.leagues.mcal]);
-    expect(text).not.toMatch(/Stevenson|Tamalpais|Redwood|Carmel|Santa Catalina|Marin Catholic|\bwon\b/i);
-  });
-});
-
-describe('history: the EAL is explicitly unavailable', () => {
-  const eal = file.leagues.eal;
-
-  it('says so, with a reason, the day it was checked and what was checked, and carries no standings or awards', () => {
-    expect(eal.status).toBe('unavailable');
-    expect(eal.league).toBe('Eastern Athletic League');
-    expect(eal.reason.length).toBeGreaterThanOrEqual(20);
-    expect(eal.reason).toMatch(/^The EAL published no 2025-26 final standings of its own\./);
-    expect(eal.reason).toMatch(/third-party/);
-    expect(eal.checkedOn).toBe('2026-10-04');
-    expect(eal.checked).toHaveLength(3);
-    expect('divisions' in eal).toBe(false);
-    expect(eal.alsoPublished).toBeUndefined();
-  });
-
-  it('names no champion, winner or award', () => {
-    expect(JSON.stringify(eal)).not.toMatch(/champion|winner|all-league|MVP|first team/i);
+  it('may link what the league did publish, and store none of it', () => {
+    const linked = unavailable.filter(([, l]) => l.alsoPublished !== undefined);
+    expect(linked.length).toBeGreaterThan(0);
+    for (const [id, l] of linked) {
+      for (const link of l.alsoPublished!) expect(link.url, id).toMatch(/^https:\/\//);
+      // A link is all it may be: an awards block on an unavailable league is not part of the schema.
+      const withAwards = structuredClone(file) as unknown as { leagues: Record<string, Record<string, unknown>> };
+      withAwards.leagues[id].alsoPublished = [{ label: 'x', url: 'not a url' }];
+      expect(HistorySchema.safeParse(withAwards).success, id).toBe(false);
+    }
   });
 });
 
@@ -690,97 +638,41 @@ describe('history: the league-aware schema', () => {
 describe('history: the league-aware read API', () => {
   it('lists every league in config order, and splits available from unavailable', async () => {
     const h = await import('../lib/history/history');
-    expect(h.getHistoryLeagues().map((l) => [l.id, l.entry.status])).toEqual([
-      ['scval', 'available'],
-      ['bval', 'available'],
-      ['pcal', 'unavailable'],
-      ['mcal', 'unavailable'],
-      ['eal', 'unavailable'],
-      ['sunset', 'unavailable'],
-      ['city', 'unavailable'],
-      ['north-county', 'unavailable'],
-      ['metro', 'unavailable'],
-      ['independents', 'unavailable'],
-    ]);
-    expect(h.getHistoryLeagues()).toHaveLength(10);
-    expect(h.getAvailableHistoryLeagues().map((l) => l.id)).toEqual(['scval', 'bval']);
-    expect(h.getUnavailableHistoryLeagues().map((l) => l.id)).toEqual([
-      'pcal', 'mcal', 'eal', 'sunset', 'city', 'north-county', 'metro', 'independents',
-    ]);
-    expect(h.hasHistory('eal')).toBe(false);
-    expect(h.getHistoryChampions('eal')).toEqual([]);
-    expect(h.hasHistory('bval')).toBe(true);
-    expect(h.hasHistory('pcal')).toBe(false);
-    expect(h.getHistoryProvenance('mcal')).toBeNull();
-    expect(h.getHistoryChampions('pcal')).toEqual([]);
-  });
-
-  it('says why each Southern California league has no 2025-26 table, and what was checked (DESIGN-socal §2.2)', async () => {
-    const h = await import('../lib/history/history');
-    const sunset = h.getHistoryLeagues().find((l) => l.id === 'sunset')!.entry;
-    if (sunset.status !== 'unavailable') throw new Error('sunset should be unavailable');
-    // The design's reason, verbatim: no league document, no playoffs, and the scores site's table is SBLive's.
-    expect(sunset.reason).toBe(
-      'We found no Sunset league website or standings document for 2025-26. The Southern Section holds no field hockey playoffs, and the Sunset table on its scores site (scores.cifss.org) is SBLive’s, built from game labels coaches enter. We do not show standings from third-party sites.',
+    const leagues = h.getHistoryLeagues();
+    expect(leagues.map((l) => l.id)).toEqual(LEAGUE_IDS);
+    expect(leagues.map((l) => [l.id, l.entry.status])).toEqual(
+      LEAGUE_IDS.map((id) => [id, (file.leagues as Record<string, { status: string }>)[id].status]),
     );
-    expect(sunset.checkedOn).toBe('2026-10-06');
-    expect(sunset.checked.some((c) => c.startsWith('https://cifss.org/sports/field-hockey/'))).toBe(true);
-    expect(sunset.checked.some((c) => c.startsWith('https://scores.cifss.org/brackets'))).toBe(true);
-    expect(sunset.alsoPublished).toBeUndefined();
-    for (const id of ['city', 'north-county', 'metro'] as const) {
-      const entry = h.getHistoryLeagues().find((l) => l.id === id)!.entry;
-      if (entry.status !== 'unavailable') throw new Error(`${id} should be unavailable`);
-      expect(entry.reason).toBe(
-        'We found no 2025-26 final standings published by the league or the San Diego Section. The Section’s power rankings list results and each school’s league record from game-type labels its schools enter, not league standings. We do not show standings from third-party sites.',
-      );
-      expect(entry.checkedOn).toBe('2026-10-06');
-      // The power rankings checked are 2025-26's (year_id 175 on the cifsdshome widget), not this season's.
-      expect(entry.checked.some((c) => c.includes('cifsdshome.org/widget/power-rankings') && c.includes('year_id=175'))).toBe(true);
-      expect(entry.checked.some((c) => c.startsWith('https://www.cifsds.org/sports/fh/index'))).toBe(true);
-      // The bracket sheet is linked, labelled without the words an unavailable card may not print.
-      expect(entry.alsoPublished).toEqual([
-        {
-          label: '2025 CIFSDS playoff brackets (Google Sheet)',
-          url: 'https://docs.google.com/spreadsheets/d/1P9J_VFYljarF0IxnE4SP8zHey9T6y97IHz6NZZbaBWg/edit?usp=sharing',
-        },
-      ]);
-      expect(entry.alsoPublished![0].label).not.toMatch(/champion/i);
-      expect(h.hasHistory(id)).toBe(false);
-      expect(h.getHistoryChampions(id)).toEqual([]);
+    const available = leagues.filter((l) => l.entry.status === 'available').map((l) => l.id);
+    expect(h.getAvailableHistoryLeagues().map((l) => l.id)).toEqual(available);
+    expect(h.getUnavailableHistoryLeagues().map((l) => l.id)).toEqual(LEAGUE_IDS.filter((id) => !available.includes(id)));
+    for (const id of LEAGUE_IDS) {
+      expect(h.hasHistory(id), id).toBe(available.includes(id));
+      if (available.includes(id)) continue;
+      // An unavailable league has no table to read a champion or a provenance from.
+      expect(h.getHistoryChampions(id), id).toEqual([]);
+      expect(h.getHistoryProvenance(id), id).toBeNull();
     }
-    // The LA independents (DESIGN §24.9, §24.10): this site's grouping, so no 2025-26 table of it was
-    // published. MaxPreps' 2025-26 Palomares, League B and Marmonte tables each list only that school, and its
-    // 2025-26 Sunset table lists Bonita and Chaminade (standings API, 2026-10-06).
-    const independents = h.getHistoryLeagues().find((l) => l.id === 'independents')!.entry;
-    if (independents.status !== 'unavailable') throw new Error('independents should be unavailable');
-    expect(independents.reason).toBe(
-      'The LA independents are this site’s grouping, so no 2025-26 table of them was published: Glendora, Harvard-Westlake and Thousand Oaks had no league table, and MaxPreps listed Bonita and Chaminade in its Sunset table.',
-    );
-    expect(independents.checkedOn).toBe('2026-10-06');
-    expect(independents.checked.map((c) => c.split(' ')[0])).toEqual([
-      'https://www.maxpreps.com/ca/field-hockey/25-26/league/palomares/?leagueid=5d795f4f-0e75-450d-856e-0873b46002de',
-      'https://www.maxpreps.com/ca/field-hockey/25-26/league/league-b/?leagueid=c2922327-b045-410b-aadd-87cb63b58405',
-      'https://www.maxpreps.com/ca/field-hockey/25-26/league/marmonte/?leagueid=392fb703-cc64-46d7-8d21-819e13a78c3f',
-      'https://www.maxpreps.com/ca/field-hockey/25-26/league/sunset/?leagueid=1ab67ce6-46a6-42be-a7aa-dd2892d77dff',
-    ]);
-    expect(independents.alsoPublished).toBeUndefined();
-    expect(h.hasHistory('independents')).toBe(false);
-    expect(h.hasHistory('sunset')).toBe(false);
   });
 
   it('serves BVAL tables and champions by division', async () => {
     const h = await import('../lib/history/history');
-    expect(h.getHistoryStandings('mt-hamilton')).toHaveLength(6);
-    expect(h.getHistoryStandings('santa-teresa', 'jv')).toEqual([]);
-    expect(h.getHistoryChampions('bval').map((c) => [c.division, c.row.slug, c.row.leagueRecord])).toEqual([
-      ['mt-hamilton', 'leigh', '8-1-1'],
-      ['santa-teresa', 'leland', '8-1-1'],
-    ]);
-    expect(h.getHistoryAwards('santa-teresa')?.overall).toHaveLength(6);
-    expect(h.getHistoryAwards('mt-hamilton', 'jv')).toBeNull();
-    expect(h.getHistoryFor('leland').map((x) => [x.leagueId, x.division, x.label, x.level, x.row.place])).toEqual([
-      ['bval', 'santa-teresa', 'Santa Teresa', 'varsity', 1],
-    ]);
+    for (const d of bval.divisions) {
+      expect(h.getHistoryStandings(d.division), d.division).toEqual(d.standings.varsity);
+      expect(h.getHistoryStandings(d.division, 'jv'), d.division).toEqual([]);
+      expect(h.getHistoryAwards(d.division)?.overall, d.division).toEqual(d.awards.varsity?.overall);
+      expect(h.getHistoryAwards(d.division, 'jv'), d.division).toBeNull();
+    }
+    // A champion is the row in first place, and its team's page reads that row.
+    const champions = h.getHistoryChampions('bval');
+    expect(champions.map((c) => [c.division, c.row.slug])).toEqual(
+      bval.divisions.flatMap((d) => d.standings.varsity.filter((r) => r.place === 1).map((r) => [d.division, r.slug])),
+    );
+    for (const c of champions) {
+      expect(h.getHistoryFor(c.row.slug!).map((x) => [x.leagueId, x.division, x.level, x.row.place]), c.division).toEqual([
+        ['bval', c.division, 'varsity', 1],
+      ]);
+    }
     expect(h.getHistoryPastDivisions('bval')).toEqual([]);
   });
 

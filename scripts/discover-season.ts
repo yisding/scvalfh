@@ -13,10 +13,10 @@
  *      through `team-context/v1` (or every team named by --teams)
  *   3. asserts `leagues/{leagueId}/v1`'s `sportSeasonId` and `year` agree with step 1
  *   4. matches each division by `maxprepsLeagueId`, guesses by `maxprepsName`, prints a DIFF against
- *      the season constants (lib/season.ts, derived from FIELD_HOCKEY_GIRLS_2026 in
+ *      the season constants (lib/season.ts, derived from FIELD_HOCKEY_GIRLS_SEASON in
  *      lib/sports/field-hockey.ts) and lib/league-config/, and a ready-to-paste block
  *
- * It NEVER writes a file. `FIELD_HOCKEY_GIRLS_2026` in `lib/sports/field-hockey.ts` (and the values
+ * It NEVER writes a file. `FIELD_HOCKEY_GIRLS_SEASON` in `lib/sports/field-hockey.ts` (and the values
  * tests/sports.test.ts pins) and `lib/league-config/` are edited by a human who has read the diff,
  * because a wrong season id would silently publish last year's table.
  *
@@ -291,7 +291,7 @@ export async function main(argv: readonly string[]): Promise<number> {
     }
   }
 
-  console.log('\n--- paste into FIELD_HOCKEY_GIRLS_2026 in lib/sports/field-hockey.ts (after checking every line) ---');
+  console.log('\n--- paste into FIELD_HOCKEY_GIRLS_SEASON in lib/sports/field-hockey.ts (after checking every line) ---');
   console.log(`  year: '${rows.find((r) => r.year)?.year ?? SEASON_YEAR}',`);
   console.log(`  label: '${sportSeasonName ?? SEASON_LABEL}',`);
   console.log(`  sportSeasonId: '${ssid}',`);

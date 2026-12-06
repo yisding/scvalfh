@@ -7,7 +7,8 @@
  *
  * Built by running the real pipeline over the corpus plus a temporary overlay that turns those
  * three contests into finals, with the real official (steps/official.ts) and si.com
- * (steps/sblive.ts) steps. Rebuild with `B1_REBUILD_VARIANTS=1 pnpm exec vitest run tests/pipeline/variants.test.ts`.
+ * (steps/sblive.ts) steps. Rebuild with `B1_REBUILD_VARIANTS=1 pnpm exec vitest run tests/pipeline/guards.test.ts`
+ * (the committed file is kept as first written, a four-league snapshot, for the loader's league-added upgrade).
  */
 
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -21,8 +22,8 @@ import { stableStringify } from '../../../lib/stable-json';
 import { REPO, VARIANTS_DIR, corpusDir } from '../../helpers';
 
 const CORPUS_ALL = corpusDir('all-2026-10-02');
-export const FINALS_REGRESSION_DIR = path.join(VARIANTS_DIR, 'finals-regression');
-export const FINALS_REGRESSION_PREVIOUS_AT = '2026-10-02T03:00:00.000Z';
+const FINALS_REGRESSION_DIR = path.join(VARIANTS_DIR, 'finals-regression');
+const FINALS_REGRESSION_PREVIOUS_AT = '2026-10-02T03:00:00.000Z';
 
 /** contestId → [home score, away score] made final in the previous snapshot. */
 export const REGRESSED_FINALS: Readonly<Record<string, readonly [number, number]>> = {

@@ -59,7 +59,13 @@ export interface SectionConfig {
   region: RegionId;
   /** MaxPreps' id of the section; null for a section MaxPreps does not know ('none', the VAL's place). */
   maxprepsSectionId: string | null;
-  holdsFieldHockeyChampionship: boolean;
+  /**
+   * Whether the section holds a championship in this build's sport (field hockey: the CCS, the Northern and the San
+   * Diego Sections do, the North Coast and Southern Sections do not). Stored in the snapshot's `season.sections`. A
+   * snapshot written before 2026-12-06 has it as `holdsFieldHockeyChampionship`, and keeps that key until its next
+   * refresh rewrites the file; lib/snapshot/snapshot-migrate.ts renames it on load.
+   */
+  holdsChampionship: boolean;
   officialUrl: string;
   /**
    * The document the section's field hockey rules are in, for copy that names it (/about, the footer):
@@ -422,7 +428,7 @@ export type PostseasonConfig =
        * The final's fixed site: the host school's slug and short label (the bracket's "at Tamalpais"), the venue's
        * name, and the league's admission sentence with its source, or null when the league publishes none. The
        * street address (the Directions link on the bracket and on a finalist's Next card) is the site school's own
-       * record in data/field-hockey/schools.json, read through `slug`. MCAL: the play-off sheet and the General Rules admission
+       * record in lib/schools/table, read through `slug`. MCAL: the play-off sheet and the General Rules admission
        * table.
        */
       finalSite: {

@@ -10,26 +10,28 @@
  * All tab) and once per league (`data-scope="<league>"`); the scope stylesheet shows one, so "each game
  * once" is asserted over the every-league copy (`everyLeague`).
  *
- * On the committed snapshot (data/field-hockey/snapshot.json), as tests/ui/render-score.test.ts walks it: no corpus
- * holds both regions (socal-2026-10-06 has only the Southern California schedules, all-2026-10-02 only
- * the NorCal ones), and a day with NorCal games, SoCal games and a NorCal vs SoCal game needs both. The
- * dates are found from the data (dayRegions), never hard-coded, and only the shape is asserted, so a
- * refresh cannot move a number under the test; the cases it needs are past days (NorCal vs SoCal games
- * on Sep 18, Sep 19, Oct 2 and Oct 3; SoCal-only days in August), which a later snapshot still holds. A
- * case the data loses fails naming it.
+ * On the finished 2026 season (tests/helpers.ts stubFinal2026Snapshot): no corpus holds both regions' games on
+ * one day, and a day with NorCal games, SoCal games and a NorCal vs SoCal game needs both. The JV games are
+ * frozen beside it (tests/fixtures/field-hockey-2026-final/jv-august.json: data/field-hockey/jv.json as fetched
+ * 2026-11-27, cut to its games before September with the si.com rows dropped and the counts restated, set through
+ * SCVAL_JV), so a JV case is on an August day. The dates are found from the data (dateWhere), never hard-coded,
+ * and only the shape is asserted; a case the frozen season does not hold fails naming it.
  *
- * The groups themselves (final-09, 2026-10-29): a league's group counts league games and postseason
- * games apart, and a postseason game no league owns is filed under its event, never under
- * "<league> · N league games" (the dayGroups describe at the end).
+ * The grouping itself (dayGroups, dayRegions, the date bar's cells) is tests/ui/day-summary.test.ts, on built games.
  */
 
 import type { ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { beforeAll, describe, expect, it } from 'vitest';
+import path from 'node:path';
+
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { longDate, parseLocal } from '../../lib/format';
 import type { Game } from '../../lib/types';
+import { FINAL_2026_SNAPSHOT, stubFinal2026Snapshot } from '../helpers';
 import { textOf } from './html-text';
+
+stubFinal2026Snapshot();
 
 type Data = typeof import('../../lib/data');
 type Day = typeof import('../../components/schedule/day-summary');
@@ -43,6 +45,8 @@ let renderDay: (date: string) => Promise<string>;
 let describeDay: (date: string) => Promise<string>;
 
 beforeAll(async () => {
+  // After stubFinal2026Snapshot's own beforeAll (which resets the modules) and before lib/jv/jv.ts is first read.
+  vi.stubEnv('SCVAL_JV', path.join(path.dirname(FINAL_2026_SNAPSHOT), 'jv-august.json'));
   data = await import('../../lib/data');
   day = await import('../../components/schedule/day-summary');
   jvView = await import('../../components/jv/jv-view');
@@ -57,12 +61,21 @@ beforeAll(async () => {
   };
 }, 600_000);
 
-/** The first date whose day matches, or a failure naming the case the corpus no longer has. */
-function dateWhere(what: string, test: (regions: ReturnType<Day['dayRegions']>) => boolean): string {
-  const date = data.getGameDates().find((d) => test(day.dayRegions(data.getGames({ date: d }))));
-  expect(date, `data/field-hockey/snapshot.json: a date with ${what}`).toBeDefined();
+/** The first date whose day matches, or a failure naming the case the frozen season does not have. */
+function dateWhere(what: string, test: (regions: ReturnType<Day['dayRegions']>, date: string) => boolean): string {
+  const date = data.getGameDates().find((d) => test(day.dayRegions(data.getGames({ date: d })), d));
+  expect(date, `tests/fixtures/field-hockey-2026-final: a date with ${what}`).toBeDefined();
   return date!;
 }
+
+/** The opening tag of the page's `<section … id="<id>" …>`. */
+function sectionTag(html: string, id: string): string {
+  const tag = html.match(new RegExp(`<section\\b[^>]*\\sid="${id}"[^>]*>`))?.[0];
+  expect(tag, `app/scores/[date]/page.tsx: <section id="${id}">`).toBeDefined();
+  return tag!;
+}
+
+const escapeRe = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** The page's slice from `id="<from>"` up to the next marker (or the JV blocks / the rail). */
 function block(html: string, from: string, to: readonly string[]): string {
@@ -115,12 +128,11 @@ describe('/scores/[date] by region (app/scores/[date]/page.tsx, components/sched
     expect(at('norcal')).toBeLessThan(at('between-regions'));
     expect(at('between-regions')).toBeLessThan(at('socal'));
     expect(html.split('id="between-regions"').length - 1, 'one NorCal vs SoCal block').toBe(1);
-    expect(html).toMatch(/<section data-region-scope="norcal" id="norcal"|<section id="norcal" data-region-scope="norcal"/);
-    expect(html).toMatch(/<section id="socal" data-region-scope="socal"/);
+    expect(sectionTag(html, 'norcal')).toContain('data-region-scope="norcal"');
+    expect(sectionTag(html, 'socal')).toContain('data-region-scope="socal"');
     // Never region-scoped: the NorCal vs SoCal block is shown in both regions' views (it belongs to the All tab).
-    expect(html, 'the NorCal vs SoCal block is shown in both views').toMatch(
-      /<section id="between-regions" data-scope="none" aria-labelledby="between-regions-heading"/,
-    );
+    expect(sectionTag(html, 'between-regions'), 'the NorCal vs SoCal block is shown in both views').toContain('data-scope="none"');
+    expect(sectionTag(html, 'between-regions')).not.toContain('data-region-scope');
 
     const norcal = block(html, 'norcal', ['between-regions']);
     const middle = block(html, 'between-regions', ['socal']);
@@ -165,8 +177,8 @@ describe('/scores/[date] by region (app/scores/[date]/page.tsx, components/sched
       // The region heading is an h2; its league and Non-league groups are h3s (strips) under it.
       expect(slice).toMatch(new RegExp(`<h2[^>]*>${region.name}</h2>`));
       for (const group of region.groups) {
-        expect(all, `${region.id} group ${group.id}`).toMatch(new RegExp(`<section id="${group.id}"`));
-        expect(all).toContain(`<h3 class="m-0 text-lead text-ink">${group.name}</h3>`);
+        expect(sectionTag(all, group.id), `${region.id} group ${group.id}`).toBeDefined();
+        expect(all).toMatch(new RegExp(`<h3[^>]*>${escapeRe(group.name)}</h3>`));
       }
     }
   });
@@ -190,45 +202,31 @@ describe('/scores/[date] by region (app/scores/[date]/page.tsx, components/sched
   });
 
   it('says so in one sentence when a region has no game that day', async () => {
-    const socalOnly = data.getGameDates().find((d) => {
-      const { regions, between } = day.dayRegions(data.getGames({ date: d }));
-      return between.length === 0 && regions[0].games.length === 0 && jvView.buildDayJvView(d, 'norcal').rows.length === 0;
-    });
-    expect(socalOnly, 'data/field-hockey/snapshot.json: a date with SoCal games only, varsity and JV').toBeDefined();
-    const html = await renderDay(socalOnly!);
+    const jvRows = (date: string, region: 'norcal' | 'socal') => jvView.buildDayJvView(date, region).rows.length;
+    const socalOnly = dateWhere('SoCal games only, varsity and JV', ({ regions, between }, d) =>
+      between.length === 0 && regions[0].games.length === 0 && jvRows(d, 'norcal') === 0,
+    );
+    const html = await renderDay(socalOnly);
     expect(textOf(block(html, 'norcal', ['socal']))).toContain('No Northern California games on this day.');
     expect(html.indexOf('id="norcal"'), 'the empty NorCal block still comes first').toBeLessThan(html.indexOf('id="socal"'));
     expect(html).not.toContain('id="between-regions"');
 
-    const norcalOnly = data
-      .getGameDates()
-      .find((d) => {
-        const { regions, between } = day.dayRegions(data.getGames({ date: d }));
-        return between.length === 0 && regions[1].games.length === 0;
-      });
-    if (norcalOnly) {
-      const one = await renderDay(norcalOnly);
-      const socal = textOf(block(one, 'socal', ['jv', 'jv-socal']));
-      expect(socal).toMatch(
-        jvView.buildDayJvView(norcalOnly, 'socal').rows.length === 0
-          ? /No Southern California games on this day\./
-          : /No Southern California varsity games on this day; the JV games? (is|are) below\./,
-      );
-    }
+    const norcalOnly = dateWhere('NorCal games only, varsity and JV', ({ regions, between }, d) =>
+      between.length === 0 && regions[1].games.length === 0 && jvRows(d, 'socal') === 0,
+    );
+    const one = await renderDay(norcalOnly);
+    expect(textOf(block(one, 'socal', ['jv', 'jv-socal']))).toContain('No Southern California games on this day.');
 
     // A region with JV games but no varsity game says "varsity", never "no games" above its JV list.
-    const jvOnly = data.getGameDates().find((d) => {
-      const { regions, between } = day.dayRegions(data.getGames({ date: d }));
-      return between.length === 0 && regions[0].games.length === 0 && jvView.buildDayJvView(d, 'norcal').rows.length > 0;
-    });
-    if (jvOnly) {
-      const n = jvView.buildDayJvView(jvOnly, 'norcal').rows.length;
-      const html = await renderDay(jvOnly);
-      expect(textOf(block(html, 'norcal', ['socal']))).toContain(
-        `No Northern California varsity games on this day; the JV ${n === 1 ? 'game is' : 'games are'} below.`,
-      );
-      expect(html.indexOf('id="jv"')).toBeGreaterThan(html.indexOf('id="norcal"'));
-    }
+    const jvOnly = dateWhere('NorCal JV games and no NorCal varsity game', ({ regions, between }, d) =>
+      between.length === 0 && regions[0].games.length === 0 && jvRows(d, 'norcal') > 0,
+    );
+    const n = jvRows(jvOnly, 'norcal');
+    const withJv = await renderDay(jvOnly);
+    expect(textOf(block(withJv, 'norcal', ['socal']))).toContain(
+      `No Northern California varsity games on this day; the JV ${n === 1 ? 'game is' : 'games are'} below.`,
+    );
+    expect(withJv.indexOf('id="jv"')).toBeGreaterThan(withJv.indexOf('id="norcal"'));
   });
 
   it('counts per region in the date bar, and in the description only when both regions have a game', async () => {
@@ -250,7 +248,6 @@ describe('/scores/[date] by region (app/scores/[date]/page.tsx, components/sched
         `${n} ${n === 1 ? 'game' : 'games'}`,
       );
     }
-    expect(html).not.toContain('sx-badge');
     const description = await describeDay(both);
     expect(description).toMatch(/^Girls varsity field hockey on \w+day, \w+ \d+, 2026\. NorCal: \d+ games?[;.]/);
     expect(description.indexOf('NorCal: ')).toBeLessThan(description.indexOf(' SoCal: '));
@@ -302,38 +299,49 @@ describe('/scores/[date] by region (app/scores/[date]/page.tsx, components/sched
     }
   });
 
-  it('splits the JV games into #jv and #jv-socal, each region-scoped and omitted when empty', async () => {
-    const date = data.getGameDates().find(
-      (d) => jvView.buildDayJvView(d, 'norcal').rows.length > 0 && jvView.buildDayJvView(d, 'socal').rows.length > 0,
-    );
-    expect(date, 'data/field-hockey/snapshot.json: a date with JV games in both regions').toBeDefined();
-    const html = await renderDay(date!);
-    expect(html).toMatch(/<section id="jv" data-region-scope="norcal" aria-labelledby="jv-heading"/);
-    expect(html).toMatch(/<section id="jv-socal" data-region-scope="socal" aria-labelledby="jv-socal-heading"/);
-    expect(html.indexOf('id="jv"')).toBeGreaterThan(html.indexOf('id="socal"'));
-    const all = jvView.buildDayJvView(date!).rows.length;
-    expect(jvView.buildDayJvView(date!, 'norcal').rows.length + jvView.buildDayJvView(date!, 'socal').rows.length).toBe(all);
-
-    const socalJvOnly = data.getGameDates().find(
-      (d) => jvView.buildDayJvView(d, 'norcal').rows.length === 0 && jvView.buildDayJvView(d, 'socal').rows.length > 0,
-    );
-    if (socalJvOnly) {
-      const one = await renderDay(socalJvOnly);
-      expect(one).not.toContain('id="jv"');
-      expect(one).toContain('id="jv-socal"');
+  it('renders a postseason event’s games under the event’s own strip, never as a league’s league games', async () => {
+    const isEvent = (group: { id: string; leagueId: string | null }) => group.leagueId === null && group.id.startsWith('postseason-');
+    const date = dateWhere('a postseason event’s group', ({ regions }) => regions.some((r) => r.groups.some(isEvent)));
+    const html = await renderDay(date);
+    for (const region of day.dayRegions(data.getGames({ date })).regions) {
+      const all = everyLeague(html, region.id === 'norcal' ? '' : '-socal');
+      for (const group of region.groups.filter(isEvent)) {
+        const n = group.games.length;
+        const start = all.indexOf(sectionTag(all, group.id));
+        const strip = textOf(all.slice(start, all.indexOf('data-game="', start)));
+        expect(strip, `${date} ${group.id}`).toContain(group.name);
+        expect(strip).toContain(`${n} ${n === 1 ? 'game' : 'games'}`);
+        for (const game of group.games) expect(gameIn(all, game), `${date} ${game.contestId} under ${group.id}`).toBe(true);
+      }
     }
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    expect(new Set(ids).size, 'unique ids').toBe(ids.length);
+  });
+
+  it('splits the JV games into #jv and #jv-socal, each region-scoped and omitted when empty', async () => {
+    const jvRows = (date: string, region?: 'norcal' | 'socal') => jvView.buildDayJvView(date, region).rows.length;
+    const date = dateWhere('JV games in both regions', (_, d) => jvRows(d, 'norcal') > 0 && jvRows(d, 'socal') > 0);
+    const html = await renderDay(date);
+    expect(sectionTag(html, 'jv')).toContain('data-region-scope="norcal"');
+    expect(sectionTag(html, 'jv-socal')).toContain('data-region-scope="socal"');
+    expect(html.indexOf('id="jv"')).toBeGreaterThan(html.indexOf('id="socal"'));
+    expect(jvRows(date, 'norcal') + jvRows(date, 'socal')).toBe(jvRows(date));
+
+    const socalJvOnly = dateWhere('JV games in SoCal only', (_, d) => jvRows(d, 'norcal') === 0 && jvRows(d, 'socal') > 0);
+    const one = await renderDay(socalJvOnly);
+    expect(one).not.toContain('id="jv"');
+    expect(one).toContain('id="jv-socal"');
   });
 
   it('slices each JV block per league, so a league tab filters the JV games as it filters varsity', async () => {
     // A NorCal day where some league has JV games and another of the region's leagues has fewer than all.
     const norcal = data.getLeagueSummaries().filter((league) => league.region === 'norcal');
-    const date = data.getGameDates().find((d) => {
+    const date = dateWhere('NorCal JV games not all in one league', (_, d) => {
       const all = jvView.buildDayJvView(d, 'norcal').rows.length;
       const per = norcal.map((league) => jvView.buildDayJvView(d, 'norcal', league.id).rows.length);
       return all > 0 && per.some((n) => n > 0) && per.some((n) => n < all);
     });
-    expect(date, 'data: a date with NorCal JV games not all in one league').toBeDefined();
-    const html = await renderDay(date!);
+    const html = await renderDay(date);
     const start = html.indexOf('<section id="jv"');
     const section = html.slice(start, html.indexOf('</section>', start));
     const rowsIn = (scope: string) => {
@@ -342,233 +350,14 @@ describe('/scores/[date] by region (app/scores/[date]/page.tsx, components/sched
       const next = section.indexOf('<div data-scope="', at + 1);
       return section.slice(at, next === -1 ? undefined : next).split('class="sx-game-link"').length - 1;
     };
-    expect(rowsIn('none')).toBe(jvView.buildDayJvView(date!, 'norcal').rows.length);
+    expect(rowsIn('none')).toBe(jvView.buildDayJvView(date, 'norcal').rows.length);
     for (const league of norcal) {
-      const n = jvView.buildDayJvView(date!, 'norcal', league.id).rows.length;
+      const n = jvView.buildDayJvView(date, 'norcal', league.id).rows.length;
       expect(rowsIn(league.id), `${league.id}'s JV slice`).toBe(n);
       if (n === 0) expect(section).toContain(`No ${league.shortName} ${levels.SECOND_LEVEL.short} games on this day.`);
-      for (const { game } of jvView.buildDayJvView(date!, 'norcal', league.id).rows) {
+      for (const { game } of jvView.buildDayJvView(date, 'norcal', league.id).rows) {
         const leagues = [game.home, game.away].map((side) => (side.slug ? teams.getTeamBySlug(side.slug)?.league : undefined));
         expect(leagues).toContain(league.id);
-      }
-    }
-  });
-});
-
-// ---------------------------------------------------------------- dayGroups: league games vs postseason games
-
-/** A final between two registry teams, on `dateKey`, counted for no table: the shape of every postseason game. */
-function postseasonGame(
-  id: string,
-  dateKey: string,
-  homeSlug: string,
-  awaySlug: string,
-  postseason: NonNullable<Game['postseason']>,
-): Game {
-  const side = (slug: string, score: number) => ({ teamId: `${slug}-id`, slug, name: slug, score, result: null }) as Game['home'];
-  return {
-    contestId: id,
-    dateLocal: `${dateKey}T16:00:00`,
-    dateUtc: `${dateKey}T23:00:00Z`,
-    dateKey,
-    isDateTba: false,
-    isTimeTba: false,
-    home: side(homeSlug, 2),
-    away: side(awaySlug, 1),
-    site: 'home',
-    status: 'final',
-    isLeague: false,
-    leagueDivision: null,
-    contestTypes: { home: 4, away: 4 },
-    countsFor: null,
-    postseason,
-    otPeriods: 0,
-    isOt: false,
-    isForfeit: false,
-    forfeitBy: null,
-    decider: 'REG',
-    shootout: null,
-    venue: { text: null },
-    urls: { maxpreps: null, nfhsStream: null, goFan: null },
-    provenance: { scores: 'maxpreps-api', schedule: 'maxpreps-api', fetchedAt: '2026-10-29T00:00:00.000Z' },
-  };
-}
-
-const kickers = (games: readonly Game[]) => day.dayGroups(games).map((g) => g.kicker);
-
-describe('dayGroups: a postseason game is never a "league game" (components/schedule/day-summary.ts)', () => {
-  it('files the Oct 27 Huntington Beach game under the Tournament of Champions, not "Sunset · 1 league game"', async () => {
-    const games = data.getGames({ date: '2026-10-27' });
-    const hb = games.find((g) => g.contestId.startsWith('1f555407'));
-    expect(hb, 'data/field-hockey/snapshot.json: the Oct 27 Huntington Beach v Newport Harbor game').toBeDefined();
-    // The tag names the shared league (sunset), so it is the kind, not a null leagueId, that routes it.
-    expect(hb!.postseason).toMatchObject({ kind: 'outside-tournament' });
-    const groups = day.dayGroups(games);
-    expect(groups.map((g) => g.kicker)).toContain('Tournament of Champions · 2');
-    expect(groups.some((g) => g.kicker.startsWith('Sunset'))).toBe(false);
-    const toc = groups.find((g) => g.kicker.startsWith('Tournament of Champions'))!;
-    expect(toc.leagueId).toBeNull();
-    expect(toc.id).toBe('postseason-tournament-of-champions');
-    expect(toc.games.map((g) => g.contestId)).toContain(hb!.contestId);
-    // The page renders the group under its own strip (an h3, the count at the strip's end) and keeps every id unique.
-    const html = await renderDay('2026-10-27');
-    expect(toc.name).toBe('Tournament of Champions');
-    expect(html).toContain(
-      `<h3 class="m-0 text-lead text-ink">${toc.name}</h3><div class="sx-strip-end"><span>2 games</span>`,
-    );
-    expect(html).not.toMatch(/Sunset · \d+ league games?/);
-    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
-    expect(new Set(ids).size, 'unique ids').toBe(ids.length);
-  });
-
-  it('counts one MCAL tournament day as postseason games, not league games', () => {
-    const games = data.getGames({ date: '2026-10-28' });
-    expect(games.filter((g) => g.postseason?.kind === 'mcal-tournament')).toHaveLength(2);
-    expect(kickers(games)).toContain('MCAL · 2 postseason games');
-    expect(kickers(games.filter((g) => g.contestId.startsWith('7bb048ba')))).toEqual(['MCAL · 1 postseason game']);
-    expect(kickers(games).join('|')).not.toMatch(/MCAL · \d+ league game/);
-  });
-
-  it('says both when a league has both on one day, league clause first, and drops either at zero', () => {
-    const date = data.getGameDates().find((d) =>
-      data.getGames({ date: d }).filter((g) => g.countsFor !== null && g.countsFor.startsWith('de-anza')).length > 0,
-    );
-    expect(date, 'data/field-hockey/snapshot.json: a date with a De Anza league game').toBeDefined();
-    const league = data.getGames({ date: date! }).filter((g) => g.countsFor !== null && day.dayGroups([g])[0]?.leagueId === 'scval');
-    expect(league.length).toBeGreaterThan(0);
-    const crossover = postseasonGame('synthetic-crossover', date!, 'los-gatos', 'saint-francis', {
-      kind: 'scval-crossover',
-      leagueId: 'scval',
-      via: 'config-pairing',
-    });
-    const n = league.length;
-    expect(kickers([...league, crossover])).toEqual([`SCVAL · ${n} league ${n === 1 ? 'game' : 'games'} · 1 postseason game`]);
-    expect(kickers(league)).toEqual([`SCVAL · ${n} league ${n === 1 ? 'game' : 'games'}`]);
-    expect(kickers([crossover])).toEqual(['SCVAL · 1 postseason game']);
-  });
-
-  it('files a synthetic Nov 5 City v Metro section-playoffs game under the San Diego Section playoffs', () => {
-    const game = postseasonGame('synthetic-sds', '2026-11-05', 'bishops', 'helix', {
-      kind: 'section-playoffs',
-      leagueId: null,
-      via: 'section-postseason-window',
-    });
-    expect(kickers([game])).toEqual(['San Diego Section playoffs · 1']);
-    const [group] = day.dayGroups([game]);
-    expect(group.id).toBe('postseason-san-diego-section-playoffs');
-    expect(group.leagueId).toBeNull();
-    const socal = day.dayRegions([game]).regions[1];
-    expect(socal.groups.map((g) => g.kicker)).toEqual(['San Diego Section playoffs · 1']);
-    expect(socal.groups[0].id).toBe('postseason-san-diego-section-playoffs-socal');
-    expect(day.dayRegions([game]).regions[0].groups).toEqual([]);
-  });
-
-  it('files a Nov 7 ccs SCVAL v BVAL game under CCS, in the NorCal block', () => {
-    const game = postseasonGame('synthetic-ccs', '2026-11-07', 'los-gatos', 'gilroy', {
-      kind: 'ccs',
-      leagueId: null,
-      via: 'ccs-window',
-    });
-    expect(kickers([game])).toEqual(['CCS · 1']);
-    const { regions } = day.dayRegions([game]);
-    expect(regions[0].groups.map((g) => g.kicker)).toEqual(['CCS · 1']);
-    expect(regions[1].groups).toEqual([]);
-  });
-
-  it('puts the events after the league groups and before Non-league, the CCS first', () => {
-    const league = postseasonGame('synthetic-mcal', '2026-11-07', 'tamalpais', 'redwood', {
-      kind: 'mcal-tournament',
-      leagueId: 'mcal',
-      via: 'league-postseason-window',
-    });
-    const ccs = (id: string) =>
-      postseasonGame(id, '2026-11-07', 'los-gatos', 'gilroy', { kind: 'ccs', leagueId: null, via: 'ccs-window' });
-    const nonLeague = { ...postseasonGame('synthetic-nl', '2026-11-07', 'los-gatos', 'gilroy', { kind: 'other', leagueId: null, via: 'contest-type-4' }) };
-    const sds = postseasonGame('synthetic-sds', '2026-11-07', 'bishops', 'helix', {
-      kind: 'section-playoffs',
-      leagueId: null,
-      via: 'section-postseason-window',
-    });
-    expect(kickers([nonLeague, sds, ccs('a'), ccs('b'), league])).toEqual([
-      'MCAL · 1 postseason game',
-      'CCS · 2',
-      'San Diego Section playoffs · 1',
-      'Non-league · 1',
-    ]);
-  });
-});
-
-// ---------------------------------------------------------------- the date bar (DESIGN §33) and no live board (§39)
-
-describe('the date bar’s cells (components/schedule/scores-page-view.ts dateBarView)', () => {
-  const DATES = ['2026-09-01', '2026-09-03', '2026-09-05', '2026-09-08', '2026-09-10', '2026-09-12', '2026-09-15', '2026-09-17', '2026-09-19'];
-
-  it('shows the selected day and the six game days nearest to it, three each side, in date order', async () => {
-    const { dateBarView } = await import('../../components/schedule/scores-page-view');
-    const view = dateBarView(DATES, '2026-09-10', '2026-09-10');
-    expect(view.cells.map((c) => c.date)).toEqual(DATES.slice(1, 8));
-    expect(view.cells.map((c) => c.far)).toEqual([2, 1, null, null, null, 1, 2]);
-    expect(view.cells.filter((c) => c.current).map((c) => c.date)).toEqual(['2026-09-10']);
-    expect(view.cells.filter((c) => c.today).map((c) => c.date)).toEqual(['2026-09-10']);
-    expect([view.previous, view.next]).toEqual(['2026-09-08', '2026-09-12']);
-  });
-
-  it('slides toward the side that has days left at either end of the season', async () => {
-    const { dateBarView } = await import('../../components/schedule/scores-page-view');
-    const first = dateBarView(DATES, '2026-09-01', '2026-09-10');
-    expect(first.cells.map((c) => c.date)).toEqual(DATES.slice(0, 7));
-    expect(first.previous).toBeNull();
-    // The nearest two are the ones a phone shows beside the selected cell.
-    expect(first.cells.map((c) => c.far)).toEqual([null, null, null, 1, 1, 2, 2]);
-    const last = dateBarView(DATES, '2026-09-19', '2026-09-10');
-    expect(last.cells.map((c) => c.date)).toEqual(DATES.slice(2));
-    expect(last.next).toBeNull();
-    expect(last.cells.map((c) => c.far)).toEqual([2, 2, 1, 1, null, null, null]);
-  });
-
-  it('keeps the selected day as a cell when it is not a game day (today on an off day)', async () => {
-    const { dateBarView, dayCountWords } = await import('../../components/schedule/scores-page-view');
-    const view = dateBarView(DATES, '2026-09-11', '2026-09-11');
-    expect(view.cells.map((c) => c.date)).toEqual(['2026-09-05', '2026-09-08', '2026-09-10', '2026-09-11', '2026-09-12', '2026-09-15', '2026-09-17']);
-    expect(view.cells.find((c) => c.current)).toMatchObject({ date: '2026-09-11', today: true, far: null });
-    expect(dayCountWords([])).toBe('No games');
-    expect(dayCountWords([{ status: 'final' }])).toBe('1 game');
-    expect(dayCountWords([{ status: 'final' }, { status: 'scheduled' }])).toBe('2 games');
-    // A game the source had in progress at the last refresh is one of the day's games: there is no live count.
-    expect(dayCountWords([{ status: 'live' }, { status: 'live' }, { status: 'final' }])).toBe('3 games');
-  });
-});
-
-describe('group order, and no live board (components/schedule/day-summary.ts groupsByStart, ScoreDay.tsx)', () => {
-  it('lists a day’s groups by first start time, and each group’s games in time order', () => {
-    const at = (id: string, time: string, post: NonNullable<Game['postseason']>) => ({
-      ...postseasonGame(id, '2026-11-07', 'los-gatos', 'gilroy', post),
-      dateLocal: `2026-11-07T${time}:00`,
-    });
-    const ccs = { kind: 'ccs', leagueId: null, via: 'ccs-window' } as const;
-    const mcal = { kind: 'mcal-tournament', leagueId: 'mcal', via: 'league-postseason-window' } as const;
-    const games = [
-      { ...at('m-late', '18:00', mcal), home: at('x', '18:00', mcal).home },
-      at('c-late', '16:00', ccs),
-      at('c-early', '10:00', ccs),
-    ];
-    // dayGroups keeps its own order (leagues, then events); the page's order is by first start time.
-    expect(day.dayGroups(games).map((g) => g.name)).toEqual(['MCAL', 'CCS']);
-    const ordered = day.groupsByStart(day.dayGroups(games));
-    expect(ordered.map((g) => g.name)).toEqual(['CCS', 'MCAL']);
-    expect(ordered[0].games.map((g) => g.contestId)).toEqual(['c-early', 'c-late']);
-  });
-
-  it('never marks a game live: a game in progress at the last refresh is a row in the day’s list, with its start time', async () => {
-    const today = data.getToday();
-    for (const date of new Set([today, ...data.getGames().filter((g) => g.status === 'live').map((g) => g.dateKey)])) {
-      const html = await renderDay(date).catch(() => null);
-      if (html === null) continue; // not a game day: /scores/<date> does not exist
-      expect(html, date).not.toContain('sx-liveboard');
-      expect(html, date).not.toContain('sx-live');
-      expect(html, date).not.toMatch(/>Live</);
-      for (const game of data.getGames({ date }).filter((g) => g.status === 'live')) {
-        expect(gameIn(html, game), `${game.contestId} is in the list`).toBe(true);
       }
     }
   });

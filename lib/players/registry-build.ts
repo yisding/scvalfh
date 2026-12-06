@@ -857,6 +857,20 @@ export function buildRegistry(input: BuildInput, { onDrift = () => {} }: BuildOp
     });
     heirOf.set(p.id, claimants[0]);
   }
+  // A person's `sameAs` reaches a player no source lists any more. It ties a name on one school's lists to a career
+  // at another (a player who changed schools); when the first school has dropped her row before the join was made,
+  // there is no row there to join, only the previous registry's record of her. That record's heir is the career's
+  // player, so her stint there stays with her (marked `gone`, below) and her id is not left to a ghost.
+  for (const e of liveSameAs) {
+    if (e.careerId === undefined) continue;
+    const to = owner.get(`mp:${e.careerId}`);
+    if (!to) continue;
+    for (const p of prevPlayers) {
+      if (heirOf.has(p.id)) continue;
+      const named = p.names.some((n) => nameKey(n) === nameKey(e.name));
+      if (named && p.stints.some((s) => s.sport === e.sport && s.team === e.team) && couldBe(to, p)) heirOf.set(p.id, to);
+    }
+  }
   const inherited = new Map<Draft, Player[]>();
   for (const p of prevPlayers) {
     const d = heirOf.get(p.id);

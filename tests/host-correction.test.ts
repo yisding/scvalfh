@@ -3,17 +3,16 @@
  * the visitor has its sides swapped, in the pipeline and in the snapshot loader, with MaxPreps' host kept.
  */
 
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { describe, expect, it } from 'vitest';
 
-import { getSnapshot } from '../lib/data';
 import { LEDGER_VIEW } from '../lib/fixtures/ledger';
 import { applyHostCorrection, swapSides } from '../lib/results/host-correction';
+import { schoolAddress } from '../lib/schools/schools';
 import { gameAddress } from '../lib/schools/venue';
+import { loadSnapshot } from '../lib/snapshot/snapshot-load';
 import type { Game } from '../lib/types';
 import { game } from './game-builder';
+import { final2026SnapshotRaw } from './helpers';
 
 const FINAL = '8f8d3fe5-f112-4d22-a5a6-44e027ada681';
 
@@ -67,22 +66,27 @@ describe('applyHostCorrection', () => {
   });
 });
 
-describe('the ledger’s hosts, against the committed snapshot', () => {
-  const raw = JSON.parse(readFileSync(path.join(__dirname, '..', 'data', 'field-hockey', 'snapshot.json'), 'utf8')) as { games: Game[] };
+describe('the ledger’s hosts, against the snapshot as the 2026 season ended', () => {
+  // tests/fixtures/field-hockey-2026-final: a host the ledger records for a later season's game is not in it.
+  const raw = final2026SnapshotRaw() as { games: Game[] };
+  const stored = new Set(raw.games.map((g) => g.contestId));
+  const hosts = Object.entries(LEDGER_VIEW.hosts).filter(([id]) => stored.has(id));
 
-  it('each names a stored contest and one of its two schools', () => {
-    for (const [id, o] of Object.entries(LEDGER_VIEW.hosts)) {
-      const g = raw.games.find((x) => x.contestId === id);
-      expect(g, id).toBeDefined();
-      expect([g!.home.slug, g!.away.slug], id).toContain(o.home);
+  it('each names one of its contest’s two schools', () => {
+    expect(hosts.length).toBeGreaterThan(0);
+    for (const [id, o] of hosts) {
+      const g = raw.games.find((x) => x.contestId === id)!;
+      expect([g.home.slug, g.away.slug], id).toContain(o.home);
     }
   });
 
-  it('the 2026 MCAL final loads at Redwood: Tamalpais 1 at Redwood 2, with its address and MaxPreps’ host kept', () => {
-    const g = getSnapshot().games.find((x) => x.contestId === FINAL)!;
-    expect([g.away.slug, g.away.score, g.home.slug, g.home.score, g.site]).toEqual(['tamalpais', 1, 'redwood', 2, 'home']);
-    expect(g.result?.winner).toBe('home');
-    expect(g.provenance.hostCorrection?.maxprepsHome).toBe('tamalpais');
-    expect(gameAddress(g)?.address.city).toBe('Larkspur');
+  it('each loads at the school the ledger names, with MaxPreps’ host kept and the host’s own address', () => {
+    const loaded = loadSnapshot(raw).games;
+    for (const [id, o] of hosts) {
+      const g = loaded.find((x) => x.contestId === id)!;
+      expect([g.home.slug, g.site], id).toEqual([o.home, 'home']);
+      expect(g.provenance.hostCorrection?.maxprepsHome, id).toBe(g.away.slug);
+      expect(gameAddress(g)?.address, id).toEqual(schoolAddress(o.home));
+    }
   });
 });

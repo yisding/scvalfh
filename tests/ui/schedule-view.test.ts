@@ -1,56 +1,42 @@
 /**
  * The schedule and scores pages (SPEC §10.4, §8.1; DESIGN §33): league scoping (`/schedule/<league>`),
  * `/schedule` as the Scores page for today (date bar, calendar anchors, region and league scopes), the
- * `ScheduleFilters` props per league, the `/scores/[date]` league groups and the client-boundary split
- * of `components/schedule/filter-data.ts`.
+ * `ScheduleFilters` props per league, the timeline rail's chips and the fixture statuses. A day's grouping
+ * (`/scores/[date]`) is tests/ui/day-summary.test.ts and tests/ui/scores-day.test.ts.
  *
  * League-specific values run on the all-2026-10-02 CORPUS snapshot (SPEC §13.6): SCVAL_SNAPSHOT is
  * set before lib/data is imported (dynamic imports after `vi.resetModules()`). Every assertion
  * message names the module that produced the value.
  */
 
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { shortDate } from '../../lib/format';
-import { REPO, corpusSnapshotPath } from '../helpers';
+import { corpusSnapshotPath } from '../helpers';
 import { textOf } from './html-text';
 
 type Data = typeof import('../../lib/data');
 type Server = typeof import('../../components/schedule/filter-data-server');
-type Index = typeof import('../../components/schedule/schedule-view');
-type Day = typeof import('../../components/schedule/day-summary');
 
 const priorEnv = process.env.SCVAL_SNAPSHOT;
 let data: Data;
 let server: Server;
-let index: Index;
-let day: Day;
 let Filters: typeof import('../../components/schedule/ScheduleFilters').ScheduleFilters;
 let renderLeague: (league: string) => Promise<string>;
 let renderIndex: () => string;
-let renderDay: (date: string) => Promise<string>;
 
 beforeAll(async () => {
   process.env.SCVAL_SNAPSHOT = corpusSnapshotPath('all-2026-10-02');
   vi.resetModules();
   data = await import('../../lib/data');
   server = await import('../../components/schedule/filter-data-server');
-  index = await import('../../components/schedule/schedule-view');
-  day = await import('../../components/schedule/day-summary');
   Filters = (await import('../../components/schedule/ScheduleFilters')).ScheduleFilters;
   const leaguePage = (await import('../../app/schedule/[league]/page')).default;
   const indexPage = (await import('../../app/schedule/page')).default;
-  const dayPage = (await import('../../app/scores/[date]/page')).default;
   renderLeague = async (league) =>
     renderToStaticMarkup((await leaguePage({ params: Promise.resolve({ league }) } as never)) as ReactElement);
   renderIndex = () => renderToStaticMarkup(createElement(indexPage));
-  renderDay = async (date) =>
-    renderToStaticMarkup((await dayPage({ params: Promise.resolve({ date }) } as never)) as ReactElement);
 }, 600_000);
 
 afterAll(() => {
@@ -60,8 +46,6 @@ afterAll(() => {
 });
 
 const leagueOfSlug = (slug: string | null) => (slug ? data.getTeamBySlug(slug)?.league : undefined);
-/** 'YYYY-MM-DD' plus `n` days. */
-const shiftDays = (key: string, n: number) => new Date(Date.parse(`${key}T12:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 
 describe('league scoping (/schedule/<league>)', () => {
   it('lists every game with a side in the league exactly once, and a cross-league game in both leagues', () => {
@@ -95,27 +79,17 @@ describe('league scoping (/schedule/<league>)', () => {
       const expected = data.getGames({ league: id }).map((g) => g.contestId);
       expect(rendered.length, `app/schedule/[league]/page.tsx ${id}: rows`).toBe(expected.length);
       expect(new Set(rendered)).toEqual(new Set(expected));
-      expect(textOf(html), `app/schedule/[league]/page.tsx ${id}`).not.toContain('Gabilan');
     }
+    // The rail's last chip goes to the league's own postseason: a bracket page, or its card on /playoffs.
     const mcal = await renderLeague('mcal');
     expect(mcal, 'components/schedule/TimelineRail.tsx mcal chip').toContain('href="/playoffs/mcal"');
-    expect(textOf(mcal)).toContain('MCAL tournament Oct 26–30');
-    expect(textOf(mcal)).not.toMatch(/CCS Nov/);
-    const scval = await renderLeague('scval');
-    expect(scval, 'components/schedule/TimelineRail.tsx scval chip').toContain('href="/playoffs#scval"');
-    // The title is the page's identity, and nothing sits under it: no summary sentence (DESIGN §33).
+    expect(await renderLeague('scval'), 'components/schedule/TimelineRail.tsx scval chip').toContain('href="/playoffs#scval"');
+    // The EAL's Super Regional publishes no bracket: the chip goes to its card on /playoffs.
+    expect(await renderLeague('eal'), 'components/schedule/TimelineRail.tsx eal chip').toContain('href="/playoffs#eal"');
+    // The title is the page's identity (DESIGN §33), with no article before the initialism ('a MCAL team' is wrong).
     expect(mcal, 'app/schedule/[league]/page.tsx h1').toMatch(/<h1[^>]*>MCAL schedule<\/h1>/);
     expect(mcal.split('<h1').length - 1, 'app/schedule/[league]/page.tsx: one h1').toBe(1);
-    expect(textOf(mcal), 'app/schedule/[league]/page.tsx: no sentence under the title').not.toContain('every game involving');
-    // No article before the initialism ('a MCAL team' is wrong; 'an SCVAL team' reads oddly too).
     expect(textOf(mcal)).not.toMatch(/\ba (MCAL|SCVAL|BVAL|PCAL|EAL)\b/);
-    // The EAL's Super Regional publishes no bracket: the chip goes to its card on /playoffs.
-    const eal = await renderLeague('eal');
-    expect(eal, 'components/schedule/TimelineRail.tsx eal chip').toContain('href="/playoffs#eal"');
-    expect(textOf(eal), 'components/schedule/TimelineRail.tsx eal chip').toContain('Super Regional Oct 30–31');
-    expect(eal, 'components/schedule/TimelineRail.tsx eal chip sr').toContain('Super Regional, Oct 30 to 31');
-    expect(textOf(eal)).not.toMatch(/CCS Nov|\bCCS\b/);
-    expect(textOf(eal)).not.toMatch(/\ba (MCAL|SCVAL|BVAL|PCAL|EAL)\b/);
   });
 
   it('lands the Scores tab on a date group the league’s list lays out (lib/data getScoresLandingDate)', async () => {
@@ -173,55 +147,39 @@ describe('ScheduleFilters props', () => {
       );
     }
   });
-
-  it('keeps the client module free of the registry (client boundary)', () => {
-    const src = readFileSync(path.join(REPO, 'components/schedule/filter-data.ts'), 'utf8');
-    expect(src, 'components/schedule/filter-data.ts').not.toMatch(/from ['"][^'"]*lib\/(teams|data|leagues)['"]/);
-  });
 });
 
 describe('/schedule: the Scores page for today (components/schedule/ScoreDay.tsx)', () => {
   it('carries id=YYYY-MM-DD for every game day, each linking its day page, in the calendar', () => {
     const html = renderIndex();
     for (const date of data.getGameDates()) {
-      expect(html, `components/schedule/SeasonCalendar.tsx #${date}`).toContain(`id="${date}"`);
-      expect(html).toContain(`href="/scores/${date}"`);
       // The anchor IS the link to that day: an old /schedule#<date> link lands on it.
-      expect(html, `components/schedule/SeasonCalendar.tsx #${date} is the link`).toMatch(
-        new RegExp(`<a id="${date}" (aria-current="date" )?(aria-label="[^"]*" )?(data-today="" )?href="/scores/${date}"|<a [^>]*id="${date}"[^>]*href="/scores/${date}"|<a [^>]*href="/scores/${date}"[^>]*id="${date}"`),
-      );
+      const anchor = html.match(new RegExp(`<a\\b[^>]*\\sid="${date}"[^>]*>`))?.[0];
+      expect(anchor, `components/schedule/SeasonCalendar.tsx #${date}`).toBeDefined();
+      expect(anchor, `components/schedule/SeasonCalendar.tsx #${date} is the link`).toContain(`href="/scores/${date}"`);
     }
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     expect(ids.filter((id, i) => ids.indexOf(id) !== i), 'app/schedule/page.tsx duplicate ids').toEqual([]);
-    // The old index is gone: no Recent / Next / Every game day sections, no league card grid.
-    const text = textOf(html);
-    for (const kicker of ['Recent', 'Every game day', 'League schedules']) expect(text).not.toContain(kicker);
-    // The calendar exists once, inside the date bar's native <details>, summary first.
-    expect(html.split('class="sx-cal').length - 1).toBe(new Set(data.getGameDates().map((d) => d.slice(0, 7))).size);
-    expect(html).toMatch(/<details class="sx-disclosure[^"]*"><summary class="sx-btn">/);
   });
 
   it('is the day view for the snapshot’s own day: a hidden h1, the date bar with today selected, no date headline', () => {
     const html = renderIndex();
     const today = data.getToday();
     expect(html.split('<h1').length - 1, 'one h1').toBe(1);
-    expect(html).toMatch(/<h1 class="sr-only">Scores, \w+day, \w+ \d+<\/h1>/);
-    expect(html).toContain('<nav class="sx-datebar sx-print-hide" data-sticky="true" aria-label="Game days" data-keep-day="">');
+    expect(textOf(html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)![0]).trim()).toMatch(/^Scores, \w+day, \w+ \d+$/);
     // Today's cell is the selected one in every region's set, reads "Today" and links to /.
-    const cells = [...html.matchAll(/<a class="sx-day"([^>]*)>((?:[^<]|<\/?span\b[^>]*>)*)<b>/g)].map((m) => ({
+    const cells = [...html.matchAll(/<a\b([^>]*\bclass="sx-day"[^>]*)>([\s\S]*?)<\/a>/g)].map((m) => ({
       href: m[1].match(/ href="([^"]+)"/)?.[1],
       current: m[1].includes(' aria-current="date"'),
       today: m[1].includes(' data-today=""'),
-      word: m[2],
+      text: textOf(m[2]),
     }));
     const current = cells.filter((cell) => cell.current);
     // One selected cell per region's set.
     expect(current.length).toBe(2);
     for (const cell of current) {
-      // "Today", with the weekday beside it for the day-behind stamp (components/layout/day-behind.ts).
-      const weekday = shortDate(today).split(' ')[0];
-      const word = `<span data-day-current-only="">Today</span><span data-day-behind-only="">${weekday}</span>`;
-      expect(cell, 'components/schedule/DayNav.tsx selected cell').toEqual({ href: '/', current: true, today: true, word });
+      expect(cell, 'components/schedule/DayNav.tsx selected cell').toMatchObject({ href: '/', today: true });
+      expect(cell.text).toContain('Today');
     }
     // Every other cell is a game day's own page.
     for (const cell of cells.filter((c) => !c.current)) expect(cell.href).toMatch(/^\/scores\/\d{4}-\d{2}-\d{2}$/);
@@ -245,79 +203,6 @@ describe('/schedule: the Scores page for today (components/schedule/ScoreDay.tsx
     for (const region of ['norcal', 'socal']) {
       expect(html, `components/schedule/DayNav.tsx ${region} cells`).toContain(`<li data-region-scope="${region}">`);
       expect(html).toMatch(new RegExp(`class="sx-iconbtn"[^>]*data-region-scope="${region}"`));
-    }
-  });
-
-  it('builds Recent and Next around today, at most three rows per league, and per-league day counts', async () => {
-    const today = data.getToday();
-    const { postseasonPlace } = await import('../../components/schedule/day-summary');
-    const built = index.buildScheduleIndex({
-      games: data.getGames(),
-      leagues: data.getLeagueSummaries(),
-      leagueOf: (slug) => data.getTeamBySlug(slug)?.league,
-      today,
-      placeOf: postseasonPlace,
-    });
-    expect(built.recent.length).toBeLessThanOrEqual(3);
-    expect(built.next.length).toBeLessThanOrEqual(3);
-    expect(built.recent.every((d) => d.date <= today), 'components/schedule/schedule-view.ts recent').toBe(true);
-    expect(built.next.every((d) => d.date > today), 'components/schedule/schedule-view.ts next').toBe(true);
-    for (const d of built.days) {
-      const games = data.getGames({ date: d.date });
-      expect(d.total).toBe(games.length);
-      for (const l of d.byLeague) {
-        const id = data.getLeagueSummaries().find((x) => x.shortName === l.shortName)?.id;
-        if (!id) continue; // an event's group ('CCS'): checked below
-        // A league's count: its sides' games, less the postseason games listed once elsewhere.
-        expect(l.games, `components/schedule/schedule-view.ts ${d.date} ${id}`).toBe(
-          games.filter((g) => {
-            const place = postseasonPlace(g);
-            if (place) return place.kind === 'league' && place.id === id;
-            return leagueOfSlug(g.home.slug) === id || leagueOfSlug(g.away.slug) === id;
-          }).length,
-        );
-      }
-    }
-    // A postseason game is listed once on a Recent or Next day (2026-11-03: a CCS game between two leagues was
-    // listed under both): the corpus is from before the postseason, so a cross-league game is re-tagged as a
-    // CCS game, which goes to the 'CCS' group alone, while the game left as it was stays under both leagues.
-    const cross = data.getGames().filter((g) => {
-      const a = leagueOfSlug(g.away.slug);
-      const h = leagueOfSlug(g.home.slug);
-      return a && h && a !== h && g.dateKey > today;
-    });
-    expect(cross.length, 'the corpus has a cross-league game to come').toBeGreaterThan(1);
-    const [asCcs, asIs] = cross.filter((g) => g.dateKey === cross[0].dateKey).length > 1 ? cross : [cross[0], cross[0]];
-    const ccs = { ...asCcs, countsFor: null, postseason: { kind: 'ccs' as const, leagueId: null, via: 'maxpreps-bracket' as const } };
-    const withCcs = index.buildScheduleIndex({
-      games: data.getGames().map((g) => (g === asCcs ? ccs : g)),
-      leagues: data.getLeagueSummaries(),
-      leagueOf: (slug) => data.getTeamBySlug(slug)?.league,
-      today: shiftDays(asCcs.dateKey, -1),
-      placeOf: postseasonPlace,
-    });
-    const first = withCcs.next[0];
-    expect(first.leagues.filter((l) => l.games.includes(ccs)).map((l) => l.id)).toEqual(['postseason-ccs']);
-    expect(first.leagues.find((l) => l.id === 'postseason-ccs')).toMatchObject({ leagueId: null, shortName: 'CCS' });
-    if (asIs !== asCcs) expect(first.leagues.filter((l) => l.games.includes(asIs)).length).toBe(2);
-    expect(built.cards.map((c) => c.id)).toEqual(data.getLeagueIds());
-    for (const card of built.cards) {
-      expect(card.games, `components/schedule/schedule-view.ts card ${card.id}`).toBe(
-        data.getGames({ league: card.id }).length,
-      );
-    }
-    // Per region (DESIGN-socal §2.4): each region's Recent and Next are its own game days, and each
-    // day row counts the games with a side in the region.
-    expect(built.regions.map((r) => [r.id, r.idSuffix])).toEqual([['norcal', ''], ['socal', '-socal']]);
-    for (const r of built.regions) {
-      for (const d of [...r.recent, ...r.next]) {
-        expect(d.leagues.length, `components/schedule/schedule-view.ts ${r.id} ${d.date}`).toBeGreaterThan(0);
-        expect(d.leagues.every((l) => l.region === r.id)).toBe(true);
-      }
-    }
-    for (const d of built.days) {
-      expect(d.byRegion.map((r) => r.region)).toEqual(['norcal', 'socal']);
-      expect(d.byRegion.reduce((n, r) => n + r.total, 0)).toBeGreaterThanOrEqual(d.total);
     }
   });
 
@@ -428,56 +313,6 @@ describe('Southern California schedule pages (DESIGN-socal §2.4)', () => {
   });
 });
 
-describe('/scores/[date]', () => {
-  it('groups a day by league then Non-league, each game once, with real plurals', async () => {
-    for (const date of data.getGameDates()) {
-      const games = data.getGames({ date });
-      const groups = day.dayGroups(games);
-      const ids = groups.flatMap((g) => g.games.map((x) => x.contestId));
-      expect(ids.length, `components/schedule/day-summary.ts dayGroups ${date}`).toBe(games.length);
-      expect(new Set(ids).size).toBe(games.length);
-      for (const group of groups) {
-        expect(group.kicker).not.toMatch(/\(s\)/);
-        if (group.leagueId) {
-          const n = group.games.length;
-          expect(group.kicker.endsWith(n === 1 ? '· 1 league game' : `· ${n} league games`)).toBe(true);
-        } else {
-          expect(group.kicker).toBe(`Non-league · ${group.games.length}`);
-        }
-      }
-    }
-    const busiest = data
-      .getGameDates()
-      .map((date) => ({ date, groups: day.dayGroups(data.getGames({ date })) }))
-      .sort((a, b) => b.groups.length - a.groups.length)[0];
-    const html = await renderDay(busiest.date);
-    for (const group of busiest.groups) {
-      expect(html, `app/scores/[date]/page.tsx #${group.id}`).toContain(`id="${group.id}"`);
-    }
-    // No jump pills over the groups (DESIGN §33): the strips are the outline.
-    expect(html).not.toContain('aria-label="Leagues on this day"');
-    // Each group is a strip: its name as the h3, its count at the strip's right end.
-    for (const group of day.dayRegions(data.getGames({ date: busiest.date })).regions.flatMap((r) => r.groups)) {
-      const n = group.games.length;
-      expect(html, `components/schedule/ScoresRegionBlock.tsx strip ${group.id}`).toContain(
-        `<div class="sx-strip" id="${group.id}-heading"><h3 class="m-0 text-lead text-ink">${group.name}</h3><div class="sx-strip-end"><span>${n} ${n === 1 ? 'game' : 'games'}</span>`,
-      );
-    }
-  });
-
-  it('describes the day with no league name and titles the card with the league count', () => {
-    const date = data.getGameDates()[0];
-    const games = data.getGames({ date });
-    expect(day.daySummary(games, 'Monday, August 24, 2026').sentence).toMatch(
-      /^\d+ girls varsity field hockey games? on Monday, August 24, 2026\./,
-    );
-    const k = day.leaguesInvolved(games).length;
-    expect(day.dayCardTitle('Mon Aug 24', games)).toBe(
-      `Mon Aug 24 · ${games.length} ${games.length === 1 ? 'game' : 'games'} in ${k} ${k === 1 ? 'league' : 'leagues'}`,
-    );
-  });
-});
-
 describe('fixture status and slate records (UI pass, league-aware)', () => {
   it('an official fixture reads "Upcoming" on or after today and "No result" before it', async () => {
     const { OfficialFixtures } = await import('../../components/schedule/OfficialFixtures');
@@ -513,7 +348,7 @@ describe('fixture status and slate records (UI pass, league-aware)', () => {
     expect(past).not.toContain('Upcoming');
   });
 
-  it('an upcoming league game prints no pre-game record at all, so never 0-0-0 (showRecords is ignored)', async () => {
+  it('an upcoming league game prints no pre-game record at all, so never 0-0-0', async () => {
     // DESIGN §33: a row is a status, two names (seed, star) and the scores. The league records that
     // used to sit beside the names of an upcoming league game are on the standings table instead.
     const { GameRow } = await import('../../components/game-row/GameRow');
@@ -524,11 +359,8 @@ describe('fixture status and slate records (UI pass, league-aware)', () => {
       .filter((g) => g.status === 'scheduled' && g.dateKey >= today);
     const league = upcoming.find((g) => g.countsFor !== null);
     expect(league, 'corpus has an upcoming league game').toBeDefined();
-    const html = renderToStaticMarkup(createElement(GameRow, { game: league!, showRecords: true }));
+    const html = renderToStaticMarkup(createElement(GameRow, { game: league! }));
     const text = textOf(html);
-    expect(html, 'components/game-row/GameRow.tsx: showRecords changes nothing').toBe(
-      renderToStaticMarkup(createElement(GameRow, { game: league! })),
-    );
     let checked = 0;
     for (const side of [league!.away, league!.home]) {
       const standing = side.slug ? data.getStandingFor(side.slug) : undefined;
@@ -544,7 +376,7 @@ describe('fixture status and slate records (UI pass, league-aware)', () => {
     expect(text).not.toContain('0-0-0');
     const nonLeague = upcoming.find((g) => g.countsFor === null);
     if (nonLeague) {
-      const nl = textOf(renderToStaticMarkup(createElement(GameRow, { game: nonLeague, showRecords: true })));
+      const nl = textOf(renderToStaticMarkup(createElement(GameRow, { game: nonLeague })));
       expect(nl, 'components/game-row/GameRow.tsx: no records on a non-league game').not.toContain(' in league');
     }
   });

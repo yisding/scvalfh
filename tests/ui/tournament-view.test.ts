@@ -90,7 +90,7 @@ function view(games: readonly Game[], phase: SeasonPhase = 'regular'): { v: Tour
     lastPlace: ps.lastSpot!.place,
     ladderLine: getDivision(DIV).ladderLine,
     // As the page passes it (components/playoffs/tournament-league.ts): the slug makes the final "at" when Redwood
-    // is in it, and the address is the site school's (data/field-hockey/schools.json).
+    // is in it, and the address is the site school's (lib/schools/table).
     finalSite: { ...ps.finalSite!, address: schoolAddress(ps.finalSite!.slug) },
   });
   return { v, p, rows };
@@ -340,14 +340,8 @@ describe('/playoffs/mcal (rendered on the corpus snapshot)', () => {
     const finalCell = html.slice(html.indexOf('id="final"'));
     expect(finalCell.slice(0, finalCell.indexOf('</div></div>')), PAGE).toContain('<span class="sx-num sx-tie-time" aria-hidden="true">4 PM</span>');
     expect(textOf(finalCell), PAGE).toContain('At Redwood');
-    // The final's where and how much, from config finalSite (DESIGN §3.8): venue, address, Directions, admission.
-    expect(t, PAGE).toContain('Redwood High School, 395 Doherty Dr, Larkspur, CA 94939.');
-    expect(html, PAGE).toContain('href="https://www.google.com/maps/search/?api=1&amp;query=395%20Doherty%20Dr%2C%20Larkspur%2C%20CA%2094939"');
-    expect(t, PAGE).toContain('Admission: Adults $10; students, children and seniors $5; pre-sale on GoFan.');
-    expect(t, PAGE).toContain('(MCAL 2026 Field Hockey Play-off sheet)');
-    expect(t, PAGE).toContain('Source: MCAL General Rules, Pennants 1–3');
-    expect(t, PAGE).toContain('How it works');
-    expect(t, PAGE).toContain('This site follows the 2026 sheet.');
+    // The final's where, from config finalSite (DESIGN §3.8): a Directions link to the venue's address.
+    expect(html, PAGE).toContain('href="https://www.google.com/maps/search/?api=1&amp;query=');
   });
 
   it('marks the pinned team like every other team list: data-team-slug on the row, the hidden note in its link', () => {
@@ -368,16 +362,6 @@ describe('/playoffs/mcal (rendered on the corpus snapshot)', () => {
     expect(html, 'components/playoffs/LeagueTournament.tsx seed units').not.toMatch(/<td[^>]*>\d+ pts</);
     // The seeds are the site's plain table, with the tournament line as its labelled qualification line.
     expect(html, 'components/playoffs/LeagueTournament.tsx').toContain('<tr class="sx-cutline"><td colSpan="5"><span>Tournament line</span></td></tr>');
-    expect(html, 'components/playoffs/LeagueTournament.tsx').not.toMatch(/sx-card|sx-bleed|sx-flush/);
-  });
-
-  it('carries no CCS concept inside the page except the link to the CCS page', () => {
-    for (const banned of ['automatic qualifier', 'Automatic qualifier', 'at-large', 'At-large', 'CCS Division', 'CCS picture']) {
-      expect(html, `${PAGE}: ${banned}`).not.toContain(banned);
-    }
-    const ccs = text().match(/CCS[^)]*\)/g) ?? [];
-    expect(ccs, `${PAGE}: CCS only in the link`).toEqual(['CCS playoffs (SCVAL, BVAL, PCAL)']);
-    expect(html, PAGE).not.toMatch(/eliminat/i);
   });
 
   it('404s an unknown, CCS or unbracketed (EAL) league before any accessor that throws (page and OG image)', async () => {

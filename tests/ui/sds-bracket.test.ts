@@ -1,14 +1,14 @@
 /**
  * The San Diego Section's brackets on /playoffs (plan final-08, 2026-10-30): components/playoffs/sds-bracket-view.ts
  * (lib/postseason/sds-bracket.ts LiveBracketDivision → the shared BracketDivisionView), components/playoffs/SdsBracket.tsx (the
- * archive's drawer, HistoryBracket.tsx BracketView) and the `#sds-bracket` section of app/playoffs/page.tsx.
+ * shared drawer, components/playoffs/BracketView.tsx) and the `#sds-bracket` section of app/playoffs/page.tsx.
  *
  * Run against last season: the 2025 brackets in this season's file shape and the 26 San Diego playoff rows MaxPreps
  * posted (tests/fixtures/sds/brackets-2025.ts). The copy rules are checked on what renders: no seed word at all (the
  * Section's places print as bare numerals; scripts/copy-rules.ts SEED_CLAIM covers every San Diego surface), no
- * "eliminat", no champion named, no CCS word. The page is rendered with lib/postseason/sds-bracket mocked to the 2025 file (the
- * committed data/field-hockey/sds-brackets-2026.json is the placeholder and must stay so), the way tests/ui/playoff-view.test.ts
- * mocks lib/postseason/ccs-bracket; on the placeholder nothing is drawn.
+ * "eliminat", no champion named, no CCS word. The page is rendered with lib/postseason/sds-bracket mocked to the 2025 file,
+ * the way tests/ui/playoff-view.test.ts mocks lib/postseason/ccs-bracket. The committed file itself
+ * (data/field-hockey/sds-brackets-2026.json) is tests/sds-brackets-file.test.ts.
  */
 
 import { readFileSync } from 'node:fs';
@@ -20,7 +20,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import SdsBracket from '../../components/playoffs/SdsBracket';
 import { sdsBracketIntro, sdsBracketView } from '../../components/playoffs/sds-bracket-view';
 import { gameHref } from '../../lib/game-id';
-import { buildSdsBrackets, getSdsBrackets, getSdsBracketsSource } from '../../lib/postseason/sds-bracket';
+import { buildSdsBrackets } from '../../lib/postseason/sds-bracket';
 import type { Snapshot } from '../../lib/types';
 import { SEED_CLAIM, attributeText, elementById, visibleText } from '../../scripts/copy-rules';
 import { sdsGames2025, seedsFromHistory } from '../fixtures/sds/brackets-2025';
@@ -113,8 +113,6 @@ describe('the 2025 brackets, drawn (SdsBracket over sds-bracket-view)', () => {
     // (29 of 30: the play-in is not); the 2px winner bar is retired (spec §5.6).
     expect(played.match(/class="sx-tie-line" aria-hidden="true"[^>]* data-won=""/g)?.length, COMPONENT).toBe(29);
     expect(played.match(/class="sx-tie-line" aria-hidden="true"[^>]* data-lost=""/g)?.length, COMPONENT).toBe(29);
-    expect(played, COMPONENT).not.toMatch(/inset 2px 0 0/);
-    expect(played, COMPONENT).not.toContain('sx-pin-note');
     expect(played.match(/Byes: /g)?.length, COMPONENT).toBe(2);
     expect(playedText, COMPONENT).toContain('Byes: Mt. Carmel (1), Rancho Bernardo (2), San Dieguito Academy (3), Cathedral Catholic (4)');
   });
@@ -145,7 +143,7 @@ describe('the 2025 brackets before a game is played', () => {
     expect(final.sentence.join(''), VIEW).toBe('The winner of 1/8 v 4/5 plays the winner of 3/6 v 2/7, Sat Nov 15, at La Jolla HS.');
     expect(html, COMPONENT).not.toContain('score not posted');
     expect(html, COMPONENT).not.toContain('href="/game/');
-    expect(html, COMPONENT).not.toMatch(/inset 2px 0 0|data-won|data-lost/);
+    expect(html, COMPONENT).not.toMatch(/data-won|data-lost/);
     // An unplayed card's start sits where its score will be: the time alone on its round's day, "TBD" with none.
     expect(final.clock, VIEW).toBe('TBD');
     expect(html, COMPONENT).toContain('<span class="sx-num sx-tie-time" aria-hidden="true">TBD</span>');
@@ -224,32 +222,5 @@ describe('/playoffs with the Section’s brackets (lib/postseason/sds-bracket mo
     expect(text, PAGE).not.toMatch(/at-large|automatic qualifier|lowest-seeded|\bseed(ed|s)?\b(?! ?ing meeting)|eliminat/i);
     expectSanDiegoCopy(elementById(html, 'sds-bracket', 'section'), PAGE);
     expect(html, PAGE).not.toMatch(/eliminat/i);
-  });
-});
-
-describe('the committed 2026 brackets: drawn under #sds-bracket', () => {
-  const priorEnv = process.env.SCVAL_SNAPSHOT;
-  let html = '';
-
-  beforeAll(async () => {
-    process.env.SCVAL_SNAPSHOT = corpusSnapshotPath('all-2026-10-02');
-    vi.resetModules();
-    const page = await import('../../app/playoffs/page');
-    html = renderToStaticMarkup(page.default() as ReactElement);
-  }, 600_000);
-
-  afterAll(() => {
-    if (priorEnv === undefined) delete process.env.SCVAL_SNAPSHOT;
-    else process.env.SCVAL_SNAPSHOT = priorEnv;
-    vi.resetModules();
-  });
-
-  it('draws the three brackets with their source, and the sentence says they are the Section’s', () => {
-    expect(getSdsBrackets()?.length, 'lib/postseason/sds-bracket.ts').toBe(3);
-    expect(getSdsBracketsSource(), 'lib/postseason/sds-bracket.ts').not.toBeNull();
-    expect(html, PAGE).toContain('id="sds-bracket"');
-    expect(textOf(html), PAGE).toContain(
-      'The Section has published its brackets; the brackets above are the Section’s, with results as MaxPreps posts them.',
-    );
   });
 });

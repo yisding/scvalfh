@@ -63,6 +63,17 @@
  * roster row is another form of. A row with no grade never takes its class year from such a roster row. The tie
  * names the roster's spelling on its source (`rosterName`, lib/players/clubs-schema.ts).
  *
+ * Ruled out by a person (added 2026-12-06). A roster row a person has decided is not a player (clubs.json
+ * `notSame`: her registry id, the roster's page and the name it lists) is left out for that player, under her own
+ * name or another form of it, and no longer counts as a row she could claim; every other row is compared as before.
+ * Crystal Springs' Ellie Lee is an Elizabeth, so ENCORE's "Eleanor Lee" is not her.
+ *
+ * A player's own page in a club directory (added 2026-12-06). A tie cites a roster when a source is the roster's
+ * page or the player's own page beneath it: RUSH's player directory gives each player a page under the directory's
+ * address that ends in her name as the directory lists it, and the ties cite those, so the comparison no longer
+ * calls them ties without the roster. Any page beneath a kept directory is the roster's word, not a second page's
+ * (rule 4), and clubs.json refuses a `notSame` entry for a roster one of the player's ties cites that way.
+ *
  * Hudl (added 2026-11-26). A club that keeps a team on Hudl (Almaden FC's GA teams, OV Toros FC's U15G
  * Black) has a roster there for the season ("2026-2027"), listing the players this season's team
  * carries, many with a class year, where GotSport Rankings lists everyone a team has carried. Such a team
@@ -75,7 +86,7 @@
 import { z } from 'zod';
 
 import { slugId } from '../schema-primitives';
-import type { ClubRegion, ClubsView } from './clubs-schema';
+import { pageBeneath, type ClubRegion, type ClubsView } from './clubs-schema';
 import { editDistance, nameKey, nameTokens, slipApart } from './name-compare';
 import { givenForms } from './nicknames';
 
@@ -273,6 +284,9 @@ export const ClubRostersFileSchema = z
 export type ClubRosterPlayer = z.infer<typeof ClubRosterPlayerSchema>;
 export type ClubRosterTeam = z.infer<typeof ClubRosterTeamSchema>;
 export type ClubRostersFile = z.infer<typeof ClubRostersFileSchema>;
+
+/** The last part of a page's path ("…/elite-performance-group/ann-lee/" is "ann-lee"), without a query or a fragment. */
+const lastSegment = (url: string): string => url.replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').at(-1) ?? '';
 
 /** The key clubSlugs maps a team's club by: GotSport's and Hudl's club ids are their own series, apart from Athlete One's. */
 export const clubKey = (team: Pick<ClubRosterTeam, 'clubId' | 'url'>): string => {
@@ -549,11 +563,17 @@ export interface ClubRosterCompareOptions {
 export function compareClubRosters(
   file: ClubRostersFile,
   rows: readonly SchoolRow[],
-  clubs: Pick<ClubsView, 'clubs' | 'affiliations'> & Partial<Pick<ClubsView, 'jvAffiliations'>>,
+  clubs: Pick<ClubsView, 'clubs' | 'affiliations'> & Partial<Pick<ClubsView, 'jvAffiliations' | 'notSame'>>,
   options: ClubRosterCompareOptions = {},
 ): CompareRow[] {
   const isLocal = options.isLocal ?? ((region: ClubRegion) => LOCAL_REGIONS.includes(region));
+  // Roster rows a person has decided are not a player (clubs.json `notSame`): never hers, under any form of the name.
+  const notSame = new Set((clubs.notSame ?? []).map((n) => `${n.playerId}\n${n.url}\n${nameKey(n.rosterName)}`));
+  const ruledOut = (r: SchoolRow, h: RosterHit): boolean =>
+    r.playerId !== null && notSame.has(`${r.playerId}\n${h.team.url}\n${nameKey(rosterName(h.player))}`);
   const keptPages = new Set(file.teams.map((t) => t.url));
+  // A page beneath a kept directory page is the roster's too (a player's own page in a club directory), not another page's word.
+  const keptDirectories = [...keptPages].filter((url) => url.endsWith('/'));
   const byName = new Map<string, RosterHit[]>();
   for (const team of file.teams) {
     if (team.supersededBy !== undefined) continue; // its Hudl roster is compared instead
@@ -582,7 +602,11 @@ export function compareClubRosters(
     const tie = tiesOf(r).find((a) => a.club === club);
     if (!tie) return 'new';
     const pages = new Set(agreeing.map((h) => h.team.url));
-    return tie.sources.some((s) => pages.has(s.url)) ? 'linked' : 'tie-without-roster';
+    // A club's directory lists each player with a page of her own beneath it (RUSH's player directory): a tie
+    // that cites her page there cites the roster (2026-12-06). Her own page only: the one whose address ends in
+    // the name the roster lists her under, so another player's page or any other page beneath the directory does not.
+    const cites = (url: string) => pages.has(url) || agreeing.some((h) => pageBeneath(url, h.team.url) && lastSegment(url) === nameTokens(rosterName(h.player)).join('-'));
+    return tie.sources.some((s) => cites(s.url)) ? 'linked' : 'tie-without-roster';
   };
   // A team's birth years: a GotSport team's own; for a row with no class year on another team, the team's
   // own (Hudl's) or its name's (ECNL's).
@@ -630,7 +654,7 @@ export function compareClubRosters(
       ...(index.last.get(k.surname) ?? []),
       ...(index.surname.get(k.last) ?? []),
     ]);
-    return [...candidates].filter((h) => nameKey(rosterName(h.player)) !== key && isAnotherFormOf(row.fullName, rosterName(h.player)));
+    return [...candidates].filter((h) => nameKey(rosterName(h.player)) !== key && !ruledOut(row, h) && isAnotherFormOf(row.fullName, rosterName(h.player)));
   };
   // Who a roster row is another form of. A row that shares its surname (a nickname, a spelling of the first
   // name, a middle name) comes before one that shares only the first name and has a surname a slip apart: where
@@ -710,7 +734,7 @@ export function compareClubRosters(
       }
       const byOtherPage = new Set(
         tiesOf(row)
-          .filter((a) => a.sources.some((s) => s.kind !== LEAGUE_ROSTER_KIND && !keptPages.has(s.url)))
+          .filter((a) => a.sources.some((s) => s.kind !== LEAGUE_ROSTER_KIND && !keptPages.has(s.url) && !keptDirectories.some((page) => pageBeneath(s.url, page))))
           .map((a) => `slug:${a.club}`),
       );
       const picked = [...new Set(kept.map(clubOf))].filter((c) => byOtherPage.has(c));
@@ -730,7 +754,7 @@ export function compareClubRosters(
 
   for (const row of rows) {
     const key = nameKey(row.fullName);
-    const named = key === '' ? [] : (byName.get(key) ?? []);
+    const named = key === '' ? [] : (byName.get(key) ?? []).filter((h) => !ruledOut(row, h));
     const other = otherOf.get(row) ?? [];
     for (const tier of ['class-year', 'birth-years'] as const) {
       const same = named.filter((h) => teamTier(h.team) === tier);

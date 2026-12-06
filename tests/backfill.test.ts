@@ -12,8 +12,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { BACKFILL_TEAM_PAGE_CAP, cleanSbliveRows, eligibleItems, isIdResolved, planBackfill, scoreboardCoverage, type BackfillInput } from '../lib/crosscheck/backfill';
-import { dayDiff, scoreSentence, shiftDateKey } from '../lib/format';
-import { LEDGER_VIEW } from '../lib/fixtures/ledger';
+import { scoreSentence } from '../lib/format';
 import { getDivision } from '../lib/leagues';
 import { FixtureMissing, TransportError, resourcePath, type ResourceKey, type RunContext } from '../lib/pipeline/contract';
 import { unknownFixtureMoves } from '../lib/pipeline/steps/official';
@@ -23,9 +22,9 @@ import { loadSnapshot, parseSnapshot } from '../lib/snapshot/snapshot-load';
 import { getTeamBySlug } from '../lib/teams';
 import type { DivisionId, Game, OfficialFixture, Snapshot, SourceStatus } from '../lib/types';
 import { game } from './game-builder';
-import { REPO, corpusDir } from './helpers';
+import { REPO, corpusDir, readGoldenSnapshot } from './helpers';
 import { testRunArgs } from './pipeline/support/run-args';
-import { applyBackfill } from './support/list-steps';
+import { applyBackfill } from './support/checked-decisions';
 
 const TODAY = '2026-10-02';
 const AT = '2026-10-02T15:00:00.000Z';
@@ -103,15 +102,6 @@ function nonFinalsNeverScored(games: readonly Game[]): void {
     }
   }
 }
-
-describe('backfill: dates', () => {
-  it('counts whole days and shifts date keys', () => {
-    expect(dayDiff('2026-09-04', '2026-09-05')).toBe(1);
-    expect(dayDiff('2026-09-30', '2026-10-01')).toBe(1);
-    expect(dayDiff('2026-10-01', '2026-09-17')).toBe(-14);
-    expect(shiftDateKey('2026-10-02', -14)).toBe('2026-09-18');
-  });
-});
 
 describe('backfill rule 2: an official fixture MaxPreps has no contest for', () => {
   it('publishes si.com’s Final as a new sblive: game, oriented by the fixture, and the fixture leaves unmatched', () => {
@@ -337,45 +327,42 @@ describe('backfill rule 2: an official fixture MaxPreps has no contest for', () 
   });
 
   it('looks for a league fixture the ledger links to its own fixture on that fixture’s day, with its host', () => {
-    // The link the ledger held from 2026-10-22 to 2026-11-15: Homestead at Cupertino, officially Sep 9, taken as
-    // played Oct 13 at Homestead until MaxPreps listed the Sep 11 tie. The ledger has no such fixture now, so the
-    // test puts that one back for its own run.
-    const moves = LEDGER_VIEW.moves as Record<string, { dateKey: string; home: string; source: string }>;
-    moves['de-anza:2026-09-09:homestead@cupertino'] = {
-      dateKey: '2026-10-13',
-      home: 'homestead',
-      source: 'si.com and the NFHS Network both have it on Oct 13 at Homestead.',
-    };
-    try {
-      const today = '2026-10-22';
-      const f = fixture('de-anza', '2026-09-09', 'homestead', 'cupertino');
-      const leg2 = game({ home: 'homestead', away: 'cupertino', date: '2026-10-05', hs: 1, as: 1, official: { fixtureId: 'de-anza:2026-10-05:cupertino@homestead' } });
-      const junk = sb('2026-09-11', ['homestead', 5], ['cupertino', 5], { sbliveGameId: '6762239' });
-      const row = sb('2026-10-13', ['cupertino', 0], ['homestead', 3], { sbliveGameId: '6575658', dateIso: '2026-10-13T16:45:00.000-07:00' });
-      expect(eligibleItems([leg2], [f], today).map((i) => `${i.kind} ${i.date}`)).toEqual(['absent-fixture 2026-10-13']);
-
-      const res = applyBackfill(input({ games: [leg2], unmatched: [f], sblive: [junk, row], today }));
-      expect(res.unmatched).toEqual([]);
-      const g = res.games.find((x) => x.contestId === 'sblive:6575658')!;
-      expect(g).toMatchObject({
+    // A link the ledger once held, given to the run as its `moves`: Homestead at Cupertino, officially Sep 9, taken
+    // as played Oct 13 at Homestead.
+    const moves = {
+      'de-anza:2026-09-09:homestead@cupertino': {
         dateKey: '2026-10-13',
-        dateLocal: '2026-10-13T16:45:00',
-        official: { scheduledDate: '2026-09-09', fixtureId: f.id, pass: 'rescheduled' },
-      });
-      expect(g.home).toMatchObject({ slug: 'homestead', score: 3, result: 'W' });
-      expect(g.away).toMatchObject({ slug: 'cupertino', score: 0, result: 'L' });
-      expect(g.provenance.backfill?.note).toBe(
-        'MaxPreps has no contest for this SCVAL fixture (official date Sep 9), so the score is si.com’s. si.com and the NFHS Network both have it on Oct 13 at Homestead.',
-      );
-      expect(res.rows.map((r) => r.label)).toEqual(['Cupertino at Homestead']);
+        home: 'homestead',
+        source: 'si.com and the NFHS Network both have it on Oct 13 at Homestead.',
+      },
+    };
+    const today = '2026-10-22';
+    const f = fixture('de-anza', '2026-09-09', 'homestead', 'cupertino');
+    const leg2 = game({ home: 'homestead', away: 'cupertino', date: '2026-10-05', hs: 1, as: 1, official: { fixtureId: 'de-anza:2026-10-05:cupertino@homestead' } });
+    const junk = sb('2026-09-11', ['homestead', 5], ['cupertino', 5], { sbliveGameId: '6762239' });
+    const row = sb('2026-10-13', ['cupertino', 0], ['homestead', 3], { sbliveGameId: '6575658', dateIso: '2026-10-13T16:45:00.000-07:00' });
+    expect(eligibleItems([leg2], [f], today, moves).map((i) => `${i.kind} ${i.date}`)).toEqual(['absent-fixture 2026-10-13']);
+    // With no link, the fixture is looked for on its official day.
+    expect(eligibleItems([leg2], [f], today, {}).map((i) => `${i.kind} ${i.date}`)).toEqual(['absent-fixture 2026-09-09']);
 
-      // Carried on a run that read no si.com data.
-      const carried = applyBackfill(input({ games: [leg2], unmatched: [f], today, previous: previousWith([g]), sbliveFailed: true }));
-      expect(carried.games.map((x) => x.contestId)).toEqual([leg2.contestId, 'sblive:6575658']);
-      expect(carried.unmatched).toEqual([]);
-    } finally {
-      delete moves['de-anza:2026-09-09:homestead@cupertino'];
-    }
+    const res = applyBackfill(input({ games: [leg2], unmatched: [f], sblive: [junk, row], today, moves }));
+    expect(res.unmatched).toEqual([]);
+    const g = res.games.find((x) => x.contestId === 'sblive:6575658')!;
+    expect(g).toMatchObject({
+      dateKey: '2026-10-13',
+      dateLocal: '2026-10-13T16:45:00',
+      official: { scheduledDate: '2026-09-09', fixtureId: f.id, pass: 'rescheduled' },
+    });
+    expect(g.home).toMatchObject({ slug: 'homestead', score: 3, result: 'W' });
+    expect(g.away).toMatchObject({ slug: 'cupertino', score: 0, result: 'L' });
+    // The note ends with the link's own source.
+    expect(g.provenance.backfill?.note).toMatch(/\(official date Sep 9\), so the score is si\.com’s\. si\.com and the NFHS Network both have it on Oct 13 at Homestead\.$/);
+    expect(res.rows.map((r) => r.label)).toEqual(['Cupertino at Homestead']);
+
+    // Carried on a run that read no si.com data.
+    const carried = applyBackfill(input({ games: [leg2], unmatched: [f], today, moves, previous: previousWith([g]), sbliveFailed: true }));
+    expect(carried.games.map((x) => x.contestId)).toEqual([leg2.contestId, 'sblive:6575658']);
+    expect(carried.unmatched).toEqual([]);
   });
 
   it('flags a linked league fixture id that names no fixture of a division that was read (a typo moves nothing)', () => {
@@ -386,8 +373,6 @@ describe('backfill rule 2: an official fixture MaxPreps has no contest for', () 
     expect(unknownFixtureMoves([other], moves)).toEqual([moved.id]);
     // A division not read this run (its PDF failed) is not judged.
     expect(unknownFixtureMoves([fixture('el-camino', '2026-09-10', 'saratoga', 'mitty')], moves)).toEqual([]);
-    // The ledger's own links (none since 2026-11-15) flag nothing.
-    expect(unknownFixtureMoves([other])).toEqual([]);
     expect(unknownFixtureMoves([other], { 'de-anza:2026-09-09:homestead@cupertin': {} })).toEqual(['de-anza:2026-09-09:homestead@cupertin']);
   });
 });
@@ -609,7 +594,7 @@ describe('backfill: a level si.com score in a 1 v 1 league (EAL)', () => {
     expect(g.home).toMatchObject({ score: 2, result: 'W' });
     expect(g.away).toMatchObject({ score: 1, result: 'L' });
     expect(scoreSentence(g)).not.toMatch(/1 v 1/);
-    const s = loadSnapshot(JSON.parse(readFileSync(path.join(import.meta.dirname, 'golden', 'snapshot-2026-10-02.v1.json'), 'utf8')));
+    const s = loadSnapshot(readGoldenSnapshot());
     expect(() => parseSnapshot({ ...s, games: [...s.games, g], counts: { ...s.counts, games: s.games.length + 1 } })).not.toThrow();
 
     // Rule 4b (stamped, as above): the decider follows MaxPreps' overtime count.
@@ -794,8 +779,7 @@ describe('backfill rule 8: planBackfill', () => {
     expect(scoreboardCoverage([sb('2026-09-05', ['greenfield', 0], ['santa-catalina', 1])])('greenfield~santa-catalina', '2026-09-04')).toBe(true);
   });
 
-  it('stops at the cap of 8 pages; the rest wait for the next run', () => {
-    expect(BACKFILL_TEAM_PAGE_CAP).toBe(8);
+  it('stops at the cap on team pages; the rest wait for the next run', () => {
     // Ten disjoint score-pending pairs across leagues: ten pages would be needed.
     const pairs: Array<[string, string]> = [
       ['branham', 'christopher'], ['gilroy', 'leigh'], ['leland', 'willow-glen'], ['del-mar', 'live-oak'], ['prospect', 'silver-creek'],
@@ -803,8 +787,8 @@ describe('backfill rule 8: planBackfill', () => {
     ];
     const games = pairs.map(([home, away]) => game({ home, away, date: '2026-09-29', status: 'score-pending' }));
     const plan = planBackfill({ games, unmatched: [], today: TODAY }, () => false);
-    expect(plan.teamPagesNeeded).toHaveLength(8);
-    expect(plan.deferred).toHaveLength(2);
+    expect(plan.teamPagesNeeded).toHaveLength(BACKFILL_TEAM_PAGE_CAP);
+    expect(plan.deferred).toHaveLength(pairs.length - BACKFILL_TEAM_PAGE_CAP);
     expect(planBackfill({ games, unmatched: [], today: TODAY }, () => false, 3).teamPagesNeeded).toHaveLength(3);
     // Everything on the scoreboard: no pages at all.
     expect(planBackfill({ games, unmatched: [], today: TODAY }, () => true).teamPagesNeeded).toEqual([]);

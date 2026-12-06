@@ -480,7 +480,7 @@ export function buildAboutView(): AboutView {
   const playoffs = getPlayoffs();
   const field = getCcsField();
   const tournamentIds = new Set(getTournamentLeagueIds());
-  const ncs = sections.find((s) => !s.holdsFieldHockeyChampionship);
+  const ncs = sections.find((s) => !s.holdsChampionship);
   // Leagues whose postseason is an unbracketed tournament (EAL's Super Regional), and the sections
   // that hold them: each gets a source card and a Postseason paragraph of its own.
   const unbracketed = leagues.filter((l) => UNBRACKETED_LEAGUE_IDS.includes(l.id));

@@ -100,7 +100,12 @@ another day or host than MaxPreps has, a result from a better source, a game no 
 `lib/fixtures/`, the fixture ledger, with the sources' rows that are that game (docs/DATA-SOURCES.md §4.1). `lib/leagues.ts` assembles them into `LEAGUES` and holds the
 lookups (`getLeague`, `regionOf`, …) and `assertLeagues()`; the
 teams live in `lib/registry/{scval,bval,pcal,mcal,eal,sunset,city,north-county,metro,independents}.ts`, assembled
-by `lib/teams.ts`. The CCS holds a 16-team championship fed by SCVAL (7 berths), BVAL (4), PCAL (2)
+by `lib/teams.ts`. A registry file lists a league's teams as short entries (the school's slug, the division, and what
+is the team's own in that sport: its si.com team, an abbreviation or aliases that differ); what is the school's
+(MaxPreps id, names, mascot, city, colors, MaxPreps path, si.com school id, VNN site, campus address) is written once,
+in `lib/schools/table/` (one file per section; `lib/registry/seed.ts` `teamSeeds` joins the two, and
+`tests/school-table.test.ts` holds them together). To add a team for a school the table has, add one entry to the
+sport's registry file; for a new school, add its record to its section's table file first. The CCS holds a 16-team championship fed by SCVAL (7 berths), BVAL (4), PCAL (2)
 and three at-large berths; the NCS holds no field hockey championship, so MCAL's own six-team
 tournament is its postseason; the Northern Section's EAL postseason is the Super Regional (Oct
 30-31, the top six qualify, no format published; the NFHS Network lists its games at Pleasant Valley,
@@ -172,18 +177,18 @@ Per-league pages show their own region's league chips.
 
 | Route | What it shows |
 |---|---|
-| `/` | "What just happened in my league, and when is my team's next game?" Find-your-team on a first visit (one finder over all 102, a card grid per region), then one panel per league of the region shown: latest scores, mini standings, next games, teams and the postseason card (the independents' mini standings are headed "Table" and count their games against each other, and their card's link is their schedule). In the postseason weeks each region's "This week in the postseason" strip (`#this-week`, `#this-week-socal`; at most 8 rows of games and dated events from two days back to a week ahead, outside every league panel) sits above the latest results |
+| `/` | The Scores page for today's Pacific date (DESIGN §33, "Home is Scores"): the score day view `/schedule` and `/scores/<date>` print (`components/schedule/ScoreDay.tsx`), with a date bar, a calendar of every game day and the region and league scopes. On a first visit, "Find your team" (one finder over every team) sits at the top; in field hockey's build, a notice links each club tournament around its dates |
 | `/standings` | Every division as a compact full table, grouped region → section → league → division; `#norcal`, `#socal`, `#de-anza`, `#el-camino`, `#bval`, `#mcal`, `#ns`, `#eal`, `#ss`, `#sds`, `#sunset`, `#independents`, `#city`, `#north-county`, `#metro`, `#city-western`, `#palomar` and the other division anchors resolve with no JavaScript (`#independents` is the group's table of their games against each other). Kept for links; the nav's Teams page carries the same tables |
 | `/standings/[league]` | One league's full standings page (10 pages: `scval`, `bval`, `pcal`, `mcal`, `eal`, `sunset`, `city`, `north-county`, `metro`, `independents`), with PTS, W-L-T, GF/GA/GD, GP, games left and the most points a team can finish with (the Sunset and the independents, with no fixed schedule, show GP alone); a pill links its JV tables on `/jv`. `/standings/independents` is the group's table of their games against each other, with the group's note and the no-postseason card |
 | `/jv` | The JV hub: every league's JV tables (`#scval`, …; `#de-anza`, … in a multi-division league), computed and unofficial, each ranking its teams once enough of its JV league games have a score (before that it lists them unranked); under each league's tables its latest JV results, its next JV games, a link to its whole JV season and every school's JV team |
 | `/jv/[league]` | One league's whole JV season by date (one page per league): results, games with no score reported and games to come, a group per date (`#d-<date>`), including the dates only JV teams play |
 | `/jv/game/[id]` | One JV game's page (one static page per listed JV game; OG card per game), at the slug a varsity game of the same facts would have: `/jv/game/2026-09-15-los-gatos-at-santa-clara`. The JV competition (its JV table on `/jv`, or the league's JV season), the scoreboard with each JV team's record over its listed JV finals as of the game, the date (linking the day's `#jv` block, or the league's JV season on a JV-only date), what it counts for in words, the varsity game played beside it, the two JV teams' season series, on a final a Game stats section (`#game-stats-kicker`) with each school's JV box score where its coach entered one on MaxPreps, and the Details rail. See "JV game pages" under "JV games" |
-| `/schedule` | A light index: league cards, recent and next game days per region, and one "every game day" list (its game rows region-scoped) whose `#YYYY-MM-DD` rows keep old date links working |
+| `/schedule` | The Scores page for today, exactly like `/` (its canonical URL is `/`). The calendar gives every game day an `id="YYYY-MM-DD"`, so old `/schedule#YYYY-MM-DD` links keep landing; a league's whole season is `/schedule/<league>` |
 | `/schedule/[league]` | One league's whole season, filterable client-side (10 pages; `/schedule/independents` is "LA teams: schedule and results", every contest involving the independents; their games against each other count for their table) |
 | `/scores/[date]` | One day's scoreboard (one static page per date with a game; OG card per date), the regions kept apart: `#norcal` ("Northern California": its leagues in config order, each counting its league and postseason games apart, "MCAL · 1 postseason game"; then an event group for a postseason game no league owns, "CCS", "San Diego Section playoffs" or "Tournament of Champions", `#postseason-<slug>`; then its Non-league games), then, on a day that has one, `#between-regions` ("NorCal vs SoCal", shown in both views), then `#socal` (its repeated ids suffixed, `#non-league-socal`); a region with no game says so in one sentence. Then the day's JV games, one block per region (`#jv`, `#jv-socal`), kept apart from the varsity counts. The header counts each region when both have a game ("NorCal: 6 games" … "SoCal: 9 games") |
 | `/game/[id]` | One game's detail page (one static page per game; OG card per game), at the game's slug: `/game/2026-10-06-santa-catalina-at-greenfield` (the date, then away `at` home, `vs` at a neutral site, `-2` on a same-day rematch). See "Game URLs" under "Deploy notes". On a final, a Game stats section (`#game-stats-kicker`) shows each followed side's box score as its coach entered it on MaxPreps, where one did: scorers, assists, shots and goalkeeping (see "Player stats"). A game whose score came from si.com has an id like `sblive-123`; one that MaxPreps later published is a stub that links to it |
 | `/teams` | Teams and standings: all 102 teams, a search box, and each division's compact standings table, the independents' included (place, team, GP, W-L-T, PTS, the ladder line, a link to the full league table), grouped region → section → league → division. The search filters the tables' rows in place and searches both regions |
-| `/teams/[slug]` | One team's record, Elo rating (collapsed, `#elo`, with its place on its own region's board), the school's street address with a Map link (`#school`, from `data/<sport>/schools.json`), schedule, results, splits and postseason line, then the school's JV games (`#jv`, kept apart from the varsity counts; Santa Catalina's are York's, which plays its PCAL JV slot, each read from York's side, with York's JV table line), its player stats and roster, then its JV roster where one was found (`#jv-roster`) (102 pages, all nine leagues and the five independents; an independent's "league" figures are its games against the other four); a player a public page ties to a club gets a club line linking that club's page |
+| `/teams/[slug]` | One team's record, Elo rating (collapsed, `#elo`, with its place on its own region's board), the school's street address with a Map link (`#school`, from `lib/schools/table`), schedule, results, splits and postseason line, then the school's JV games (`#jv`, kept apart from the varsity counts; Santa Catalina's are York's, which plays its PCAL JV slot, each read from York's side, with York's JV table line), its player stats and roster, then its JV roster where one was found (`#jv-roster`) (102 pages, all nine leagues and the five independents; an independent's "league" figures are its games against the other four); a player a public page ties to a club gets a club line linking that club's page |
 | `/clubs` | "Which clubs do players here play for?" The 28 youth field hockey clubs by region, each region's section scoped to its half of the site under the NorCal/SoCal switcher; for each, how many players on the tracked varsity rosters a public page ties to it (current and earlier counted separately) and from which schools, then how a player is matched (`#how-matched`). All 102 teams' schools have been swept for clubs |
 | `/clubs/[slug]` | One club (28 pages, a club with no tied player included): what it is, the players from the tracked varsity rosters a public page ties to it, each with a status and the pages it rests on, its teams and programs, and its own roster pages, then the tournaments and leagues it hosts or its own pages list, each linking `/club-calendar` |
 | `/club-calendar` | "When and where do Northern California club teams play?" The club tournaments, league days and national events of `data/field-hockey/club-events.json`, as the organizers' own pages listed them on the day it was read (the header prints it): a league part-way through its season that day (`#under-way`), then one section per month with an event coming up (`#month-2026-12`; each event its own anchor, `#<event id>`), with its dates, place, who plays, host club and the clubs whose own pages list it, and links to the event page, its fixtures and results, and registration; then the recurring events whose next dates are not posted (`#not-announced`), where club fixtures are posted (`#where-posted`: the association calendars, tournament sites and the national events calendar), the events already over (`#earlier`) and how the list is made (`#how-made`). Field hockey only |
@@ -197,7 +202,7 @@ Per-league pages show their own region's league chips.
 | `/winterescape`, `/sunshine` | The NFHCA Winter Escape Showcase (Jan 15–17, 2027, Sanford, Fla.) and USA Field Hockey's Sunshine Showcase (Jan 22–24, 2027, Kissimmee, Fla.) before their schedules are posted: dates, place, divisions and format from the organizers' pages, each fact quoted (`lib/festival/upcoming-events.ts`, DESIGN §38). They become the `/festival` family of pages once TourneyMachine has the schedule. Field hockey only |
 | `/commits` | "Who here has committed to play in college, and where?" The players on the tracked varsity rosters (all 102 teams' have been swept) a public page says have committed to (or signed with) a college team, in field hockey or any other sport, split NorCal/SoCal by the region toggle, each region by class year (`#norcal-class-2027`), each with the college, the sport, its level and the pages it rests on, then that region's colleges (`#norcal-colleges`); then how a commitment is matched (`#how-matched`). A team page's roster links each committed player's row |
 | `/recruiting` | "Who here has a recruiting profile, a club or a college commitment?" Every school's recruiting data on one page, under the NorCal/SoCal switcher: region → league (`#scval`, …) → school (`#<team slug>`), each listed player with the commitment line, club line and recruiting-profile links their team page's roster shows (the same rows and words), then how the page is built (`#how-matched`). Only schools with a listed player appear: a school with none is not named or counted. Every team roster with a listed player links its school's block |
-| `/playoffs` | "Playoffs", one block per region, each opening with "Where every league stands" (`#board-norcal`, `#board-socal`: one row per postseason with what it is and its next dated item, linking its section) and "This week in the postseason" (`#this-week-norcal`, `#this-week-socal`: the region's postseason games and dated events from two days back to a week ahead, at most 12 rows, each linking its game page or block). Every league has a section of the same shape (DESIGN §32). `#norcal`: the CCS intro and `#bracket` under it (one path per proven CCS division, "CCS Division 1" and "CCS Division 2", from the games MaxPreps lists, with seeds and pairing cards from `data/field-hockey/ccs-bracket-2026.json`; before seeding, one sentence), then `#scval #bval #pcal` (each league's crossover and play-in cards first, `#<league>-pairings`, with their results, then its division tables), the at-large berths, the key dates with each round's site in the CCS calendar's words, `#mcal` (the tournament's next round or champion, linking `/playoffs/mcal`) and `#eal` (the Super Regional's dates, the top-six rule, the listed site and streams, the Guidelines and the results by day as MaxPreps posts them; no bracket). `#socal`: the San Diego Section playoffs (the qualification rule, the round dates (`#sds-round-dates`) and links to the Section's brackets sheet, the officials' calendar and the Section's field hockey page; `#sds-bracket`, the Section's published brackets with MaxPreps' results, from `data/field-hockey/sds-brackets-2026.json`; never a projected place or a seed word), with `#city`, `#north-county` and `#metro` cards giving each team's playoff division (I or II), and a `#sunset` card (with the Tournament of Champions, `#toc`, the postseason for both the Sunset and the LA independents) and an `#independents` card pointing to it |
+| `/playoffs` | "Playoffs", one block per region. Every league has a section of the same shape (DESIGN §32). `#norcal`: the CCS intro and `#bracket` under it (one path per proven CCS division, "CCS Division 1" and "CCS Division 2", from the games MaxPreps lists, with seeds and pairing cards from `data/field-hockey/ccs-bracket-2026.json`; before seeding, one sentence), then `#scval #bval #pcal` (each league's crossover and play-in cards first, `#<league>-pairings`, with their results, then its division tables), the at-large berths, the key dates with each round's site in the CCS calendar's words, `#mcal` (the tournament's next round or champion, linking `/playoffs/mcal`) and `#eal` (the Super Regional's dates, the top-six rule, the listed site and streams, the Guidelines and the results by day as MaxPreps posts them; no bracket). `#socal`: the San Diego Section playoffs (the qualification rule, the round dates (`#sds-round-dates`) and links to the Section's brackets sheet, the officials' calendar and the Section's field hockey page; `#sds-bracket`, the Section's published brackets with MaxPreps' results, from `data/field-hockey/sds-brackets-2026.json`; never a projected place or a seed word), with `#city`, `#north-county` and `#metro` cards giving each team's playoff division (I or II), and a `#sunset` card (with the Tournament of Champions, `#toc`, the postseason for both the Sunset and the LA independents) and an `#independents` card pointing to it |
 | `/playoffs/[league]` | League tournaments: `/playoffs/mcal` is the MCAL six-team tournament (the only league that has a bracket; `/playoffs/eal`, `/playoffs/sunset`, `/playoffs/city` and `/playoffs/independents` are 404s). Once it is under way it reads the results, the bracket before the seeds: a `#headline` block ("Next" with the next round, "3 Redwood at 1 Tamalpais", or "Champion"), each seed's outcome in the Status column, the winner of each decided game marked, the final's venue, Directions link and admission, and the same headline in its title and OG card |
 | `/leaders` | Season leaders per region (`#schools`, `#players` for NorCal; `#schools-socal`, `#players-socal` for SoCal; and one anchor per board, suffixed the same way): the schools with the best overall and league records, the most goals per game (raw and Elo-adjusted, `#adjusted-goals`) and fewest allowed, the most clean sheets and, last, the highest Elo rating (top 10, `#elo-rating` / `#elo-rating-socal`; one rating scale across all nine leagues and the five independents, who are on every SoCal board, league record included), from every final in the snapshot; then the players with the most points (raw and Elo-adjusted, `#adjusted-points`), assists, saves and clean sheets, from the coaches' MaxPreps stats (top 10, opening to 25) |
 | `/history/2025-26` | Opens on the postseason, before any league. Field hockey: the 2025 CCS bracket (`#ccs`, NorCal: each division's champion, then `#ccs-division-1` and `#ccs-division-2`), the San Diego Section's (`#sds`, SoCal) and the 2025 Tournament of Champions (`#toc`, SoCal, laid out as `/playoffs` lays out the 2026 event: its dates in the heading, `#toc-bracket` with the third-place game as a card under the final, unseeded; the Sunset and LA cards link it). Then the prior-season final standings by league (`#scval #bval #pcal #mcal #eal #sunset #city #north-county #metro #independents`): SCVAL (official PDFs, 15 teams) and BVAL (official sheet, 12 teams) as record-only tables plus all-league awards; the other seven leagues shown as unavailable, with the reason, and the independents' card saying they had no league table in 2025-26 either. (The soccer, basketball and volleyball builds: the 2025-26 CCS championship, `#ccs` (every division's champion, then every division's bracket, drawn as `/playoffs` draws the current season's), and every CIF State division's NorCal regional and state final, `#cif`, both read whole from MaxPreps' tournament pages into `data/<sport>/history-brackets-2025-26.json` `published`; then SCVAL's two divisions, `#de-anza #el-camino`, varsity and JV final standings and the all-league teams; in the soccer and volleyball builds the WCAL's (`#wcal`) and the WBAL's (`#foothill #skyline`) likewise, from their own documents; and BVAL marked unavailable.) |
@@ -305,7 +310,7 @@ tests; its `SEASON_START` and `SEASON_END` are held to the sections' windows by
 `lib/league-config/sections.ts`; `fetch-player-stats` imports the same function): a run outside it exits without
 writing anything. Right after `fetch-data` it runs `pnpm fetch-player-stats` (all 102 teams; see
 "Player stats" below) and then `pnpm fetch-jv` (see "JV games" below), each allowed to fail without
-stopping the run. It runs the test suite against what it just wrote; if the suite fails, it tests
+stopping the run. It runs the refresh tests (`tests/refresh`; see "Tests") against what it just wrote; if they fail, it tests
 again without this run's `data/field-hockey/jv.json`, then (keeping the new JV file) without this run's
 `data/field-hockey/player-stats.json`, and only then without either, so a JV or stats file the tests refuse never
 blocks the snapshot commit and never costs the other file's refresh (the job Summary says when a file
@@ -314,7 +319,7 @@ was restored). It then commits `data/field-hockey/snapshot.json` +
 in one commit; `data/field-hockey/claims.json` goes with the snapshot, and when only the run's timestamp moved it is
 reverted with it. The commit is what triggers
 your hosting provider's rebuild — that's the entire point of the job, so it deliberately does not
-carry `[skip ci]`. The job fails, and commits nothing, only on a run abort or when the test suite still
+carry `[skip ci]`. The job fails, and commits nothing, only on a run abort or when the refresh tests still
 fails after this run's JV and stats files are restored; a frozen or partial
 league still publishes (with its reasons on the site). After a successful run it opens or updates
 one issue per official schedule revised upstream and one per league frozen in this run and the
@@ -322,9 +327,7 @@ previous one, never more than one open issue per title.
 
 A manual **Run workflow** (`workflow_dispatch`) takes the same switches as inputs: `force` (run
 outside the season window), `skip_sblive` (`--no-sblive`), `leagues` (`--leagues`) and
-`accept_regression` (`--accept-regression`, for a finals drop you have checked is real). Its test
-step does not set `CI_GATE`, so the home page's teamViews budget only warns there; `ci.yml` sets
-`CI_GATE` and fails past 121 KiB (the 102 views measured 110,556 bytes on 2026-10-06).
+`accept_regression` (`--accept-regression`, for a finals drop you have checked is real).
 
 For this to work on a deployed copy of this repo:
 1. **Push the repo to GitHub** with Actions enabled.
@@ -395,6 +398,7 @@ Flags on `fetch-data` (`pnpm fetch-data --help` prints them, as does the header 
 | `--capture <dir>` | live run that also records every response into a new corpus at `<dir>` |
 | `--leagues scval,bval` | fetch only these leagues; the others are carried from the previous snapshot, frozen |
 | `--accept-regression bval` | skip the finals-regression guard for these leagues, this run only |
+| `--discard-previous` | start from nothing when the previous snapshot cannot be loaded. Without it such a run stops and writes nothing, because it would carry no league forward and could not see a final that went missing. A previous snapshot of another season is never carried, with or without the flag |
 | `--out <path>`, `--dry-run`, `--fetched-at <iso>` | write elsewhere (the meta file and the claims file go beside it: `<name>.meta.json`, `<name>.claims.json`, or `claims.json` for a `snapshot.json`); validate and report without writing (captures included); pin the run's stamp |
 | `--force` | bypass the Aug 1 - Nov 28 season-window guard |
 | `--no-sblive`, `--sblive-full` | skip si.com; or also read every si.com team page (manual, never the cron default) |
@@ -461,8 +465,7 @@ shape:
 
 **Run `pnpm test` before committing a bracket file.** The suite runs the files' tests (wrong counts, a repeated
 or out-of-league school, seeds 9-16, a play-in on an 8-team field, rounds outside the playoffs' dates and an Open
-Division school outside Division I are refused), a bad file fails the build, and the data cron's own Test step
-gates its commit on the suite. A filled San Diego file draws the Section's brackets on `/playoffs#sds-bracket`
+Division school outside Division I are refused) and a bad file fails the build. A filled San Diego file draws the Section's brackets on `/playoffs#sds-bracket`
 with MaxPreps' results joined to them; a filled CCS file puts seeds and pairing cards on `/playoffs#bracket`. The
 CCS bracket's games come from the team feeds either way: MaxPreps' bracket fields on a row (`Game.bracket`) and
 the CCS tournament id tag it `ccs`, and `playoffs.games` is derived from the tagged games (`docs/DATA-SOURCES.md`
@@ -1036,7 +1039,10 @@ keeps **no freshman tables** (owner decision, 2026-11-25). On 2026-11-25 MaxPrep
 games for 20 of the 123 schools (the PAL, the WCAL, the WBAL and three SCVAL schools) and 453 boys basketball
 freshman games for 75 of the 133, in every league.
 
-The pages (`components/freshman/`, built on the JV lists' rows and kept as plain as the level's data):
+The pages (`components/freshman/`, built on the JV lists' rows and kept as plain as the level's data). What the two
+levels' lists work out the same way (a list's days, the hub's two windows and its row cap, a team's next game, a
+list's counts) is one module that knows neither level, `components/levels/level-list-view.ts`; each level passes it
+its own games and its own row builder:
 
 - **`/freshman`, the hub** (`app/freshman/page.tsx`): what the level is and where it comes from (`#about`), then one
   section per league with a listed freshman game: its latest results and next games (the JV hub's windows: the last
@@ -1549,24 +1555,28 @@ lib/                   data, config and engines; no React
 lib/sports/            the sport this build covers (current.ts) and its definition: ids, words,
                        rating constants, stat lines (docs/MULTI-SPORT.md)
 data/                  the committed JSON the site is built from: data/<sport>/ per sport, and the
-                       cross-sport player registry (players.json, player-identity.json)
+                       files kept by person across sports (players.json, player-identity.json,
+                       player-accounts.json, commitments.json)
 scripts/               the data refresh, the build assertions and dev tools
 ```
 
 Imports run `app/` → `components/` → `lib/`, never back up: nothing in `lib/` imports a component,
-and no feature folder imports a route. Inside `components/`, features build on the shared folders,
-with two deliberate exceptions: `metadata/` draws each feature's OG card and JSON-LD, so it reads
-those features' view models, and `game-row/` links a playoff game to its place in the bracket
-through `playoffs/bracket-link.ts`.
+and no feature folder imports a route. Inside `components/`, the shared folders import no feature,
+with one deliberate exception: `metadata/` draws each feature's OG card and JSON-LD, so it reads the
+game's and the standings' view models. Features build on the shared folders and, where one page shows
+another's thing, on each other: a team page shows its JV and freshman blocks, a day's game list links
+a playoff game to its place in the bracket through `playoffs/bracket-link.ts`, and the archive draws
+its brackets with the one drawer (`playoffs/BracketView.tsx`).
 
-**`components/`.** Features: `about`, `clubs`, `commits`, `game`, `history`, `home`, `jv`,
+**`components/`.** Features: `about`, `club-calendar`, `clubs`, `commits`, `festival` (the two club
+tournaments, `/festival` and `/shootingstar`), `freshman`, `game`, `history`, `home`, `jv`,
 `leaders`, `playoffs`, `recruiting`, `schedule` (also `/scores/<date>`), `search` (the team finder),
 `standings`, `teams`. Shared folders:
 
 | Folder | Holds |
 |---|---|
 | `ui/` | presentational building blocks used by several features (chips, strips, the stretched team-row link and its pin note) and `describe-game.ts`, the game rows' view model |
-| `game-row/` | the faces of one game in a list: `GameRow` (the phone row), `GameCard`, `GameLine` (one line) and `GameLogRow` (a team's log and the season series), and the summary pieces they share |
+| `game-row/` | the faces of one game in a list: `GameRow` (a day's row) and `GameLogRow` (a team's log and the season series), and the summary pieces they share |
 | `layout/` | the page chrome: header, nav, tab bar, page header, attribution, site constants, the league chips' targets |
 | `metadata/` | what crawlers and link previews see: the OG and icon image renderers (kebab-case, like Next's own `opengraph-image.tsx`) and JSON-LD |
 | `prefs/` | the remembered league, theme and pinned team: the inline `<head>` scripts that apply them before paint, the client hooks that read them and the controls that change them (league and region switchers, theme toggle, pin) |
@@ -1665,7 +1675,6 @@ into its server code, each imported by its read module, so no server reads `data
 | `data/commitments.json` (every build's) | `lib/players/commits.ts` |
 | `data/field-hockey/ccs-bracket-2026.json` | `lib/postseason/ccs-bracket.ts` |
 | `data/field-hockey/sds-brackets-2026.json` | `lib/postseason/sds-bracket.ts` |
-| `data/field-hockey/schools.json` (each registry school's campus address, by slug) | `lib/schools/schools.ts` |
 | `data/field-hockey/instagram.json` (teams' and clubs' official Instagram accounts) | `lib/social/instagram.ts` |
 
 `data/field-hockey/claims.json` is not one of the seventeen, and neither is `data/<sport>/claims.json`. It is the
@@ -1718,8 +1727,8 @@ would pass, only slower and heavier.
 
 Imports are relative everywhere (`app/`, `components/`, `lib/`, `scripts/`, `tests/`), never the
 `@/` alias that `tsconfig.json` declares: Vitest has no path alias (`vitest.config.mts`), and the
-tests import pages, view builders and route modules directly (tests/ui/home-view.test.ts renders
-`app/page.tsx` with `react-dom/server`), so a module that resolves only through `@/` fails the
+tests import pages, view builders and route modules directly (tests/ui/schedule-view.test.ts renders
+`app/schedule/page.tsx` with `react-dom/server`), so a module that resolves only through `@/` fails the
 moment a test reaches it.
 
 `.github/workflows/ci.yml` runs on every push to `main` and every PR. The `gates` job runs typecheck, lint,
@@ -2038,10 +2047,25 @@ by source. Counted from the files on 2026-11-14:
   `pnpm compare-club-rosters:volleyball` reports 25 roster matches at these clubs (17 varsity, 8 JV), and each
   is now a tie on a roster alone (medium, current): Urban Volleyball Athletic Club 7, SBND Elite 6, White Stone 5,
   Lakas 3, Apex 2, Bay Area Eagles 2; 17 on a 2026 Power League roster and 8 on a 2027 one. Every cited roster was
-  re-read on TM2Sign and still lists the name. Not added: the 9 rows matched only under another form of the name,
-  and 4 JV rows matched at clubs that already had a record (Academy West, Stingray, Panda twice). The 56 league clubs with no record are outside those regions: the Sacramento area 21, San Joaquin and
-  Stanislaus counties and the foothills 13, Sonoma, Napa and Solano 6, Merced to Visalia 6, the North State 6,
-  Northern Nevada 4.
+  re-read on TM2Sign and still lists the name. The 4 JV rows it matched at clubs that already had a record
+  (Academy West 14 HP-1, Stingray 14 Black, Panda 15-1 twice; two Cupertino players, one Los Gatos, one Lynbrook)
+  were added later the same day at the owner's request, the same way, so no exact match is left uncited. Of
+  the 9 rows matched only under another form of the name, the owner chose five to tie: a middle name is the whole
+  difference for Olivia Reese Bill (Los Gatos; Vision 14 Gold, a source on the Vision tie she had), Layla Marquez
+  (Mitty; MVVC G 14 Red, a past tie beside her current Vision one) and Raya Katelyn Salazar (Mercy Burlingame;
+  ENCORE 15 Red); Bella Dieguez (Mt. Pleasant) is "Isabella" on UVAC's 14 Ryan and Suah Han (Leigh) "Ashley
+  (suah)" on Panda 14-1. A sixth, Mia Wang (Monta Vista), is "Miaoqi Wang" on Panda 14-2: no page read joins
+  the two names, and the tie rests on the owner's confirmation that they are one player. Each source names the
+  roster's spelling. Of the last three, the owner then settled two: Mary-An Nguyen (Piedmont Hills) is tied to
+  Stingray 17 Black, and the site now spells her as the club and her 2025-26 MaxPreps page do, where this season's
+  MaxPreps roster has "Mary Ann" (`NAME_SPELLINGS`, with a `parts` mapping since the two differ in word count; the
+  stored rows respelled); and Ellie Lee (Crystal Springs) is not the "Eleanor Lee" of ENCORE 17 Navy Wolfpack: she
+  is an Elizabeth, her SportsRecruits page (linked the same day) is titled so, and the roster row is ruled out for
+  her in `clubs.json`'s new `notSame` list, which `compare-club-rosters` reads (below, "Club rosters"). Palo Alto's
+  JV Elle Martin ("Elle Maslin", Academy West 15 HP-2) is the one left, and reads as two girls (`clubs.json`'s
+  note of the day). The 56 league clubs with no record are outside
+  those regions: the Sacramento area 21, San Joaquin and Stanislaus counties and the foothills 13, Sonoma, Napa
+  and Solano 6, Merced to Visalia 6, the North State 6, Northern Nevada 4.
 - **College commitments** (`commits.json`): **12 players at 10 schools, to 12 colleges** (counted 2026-11-25). From the
   commitment round of 2026-11-25: Sophia Giles (The King's Academy) signed with Santa Clara in softball (Santa Clara's
   own release of 2026-11-11 names "Sophie Giles" with The King's Academy and her First Team All-WBAL volleyball season;
@@ -2447,7 +2471,16 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   nickname is weaker than a name. A row's own name always comes first; a roster row a tracked row is named as is
   never offered to another row at that school; a roster row two schools' rows could claim is `name-at-two-schools`
   (a row of the same last name comes before one whose last name is only close); and a row with no grade never takes
-  its class year from a roster that does not name it.
+  its class year from a roster that does not name it. **Since 2026-12-06** a person can rule a roster row out for
+  a player: an entry in `clubs.json`'s `notSame` (her `playerId` and `name`, the roster page's `url`, the
+  `rosterName` it lists and a `basis`) keeps that row from being compared with her, under her own name or another
+  form of it, and the report lists the entries at its end, marking one whose row the kept rosters no longer hold.
+  The list is never rendered (it names a person on no tracked roster), `pnpm build-players` keeps its ids and
+  names current as it does the memberships', and the file refuses an entry for a roster one of her ties cites.
+  The same day a tie came to cite a roster when a source is the roster's page **or the player's own page beneath
+  it**: a club directory (RUSH's) gives each player a page under its address that ends in her name as the directory
+  lists it, and the ties cite those. Any page beneath a kept directory is the roster's word, not a second page's
+  (rule 4), and a `notSame` entry is refused for a roster a tie cites that way.
 - **Linking is by hand.** `pnpm compare-club-rosters` reads and reports only; each match it lists names the roster
   pages it rests on (two clubs' GA teams share a name, such as "GA 08/09"). A tie goes in `clubs.json`'s
   `memberships` under the player's registry id (`playerId`, from `data/soccer/player-index.json` or `data/players.json`;
@@ -2461,7 +2494,7 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   that roster alone. **Status: a tie that a club roster read this season lists is `current` for 2026-27**, an ECNL
   or a GotSport roster (owner decision, 2026-11-25; until then a GotSport roster, which gives no date, left a tie
   `unknown`, and 50 ties moved that day). `clubSlugs` in the kept file maps a league club to its `clubs.json` record and is kept by hand; a club
-  with no entry is compared but never linked. `tests/club-rosters.test.ts` fails if a `league-roster` source, varsity
+  with no entry is compared but never linked. `tests/club-rosters-file.test.ts` fails if a `league-roster` source, varsity
   or JV, cites a team page the kept copy does not have, or one whose roster no longer lists the player with that class
   year (on a GA team, with a class year the team's birth years admit), so re-check those ties after a refetch.
 - **Linked on 2026-11-22**, over the 32 varsity and the JV rosters posted that day: **96 ties cite a roster**, at
@@ -2564,7 +2597,7 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   with GA 08/09 and 0 with 09/10; U17 10 with 09/10). A Hudl team keeps the GA age group's birth years and is compared
   in the class-year tier, as an ECNL team is: a row's class year when it has one, else the team's birth years. The
   GotSport roster of the same team stays in the file with `supersededBy` and is no longer compared; a tie still
-  citing it may not be current (`tests/club-rosters.test.ts`). The tie's `clubTeam` keeps the GotSport page's name of
+  citing it may not be current (`tests/club-rosters-file.test.ts`). The tie's `clubTeam` keeps the GotSport page's name of
   the same team ("GA 09/10"), which gives its birth years, as Hudl's age group does not (a club page prints "GA
   G2009/10"). **Linked:** 23 Almaden ties gain the Hudl roster and read current for 2026-27 (17 citing a GotSport GA
   roster now cite Hudl's instead; Rebecca Guting, Kristen Honer, the Benak sisters, Hayden Casey, Aashi Ahuja and
@@ -2699,6 +2732,51 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   and Grace Walker, Emily Cheng and Emily Zheng); `compare-club-rosters` still lists the four. The other sports'
   lists (basketball 14, volleyball 9, field hockey 2 on 2026-12-03, three of them ties another page made that would
   gain the roster) were not gone through in this round. `clubs.json`'s notes have each.
+- **Other forms of a name, the other sports, 2026-12-06 (the owner asked, after volleyball's).** Each sport's list
+  of rows matched only under another form of the name was gone through, every roster read again live.
+  **Basketball, 13: 11 tied**, each player's own Passport record read (a middle name or initial the whole
+  difference for Josh Williams, Ian Lee, Jayden Berania, Elijah Lim, Noah Harris, Andrew Su and Julian Martinez;
+  MaxPreps' middle initial for Dominic P. Pedrano and Daniel S. Saldana, high, their records naming Rancho San
+  Juan; Eli Ali as Elijah; Darius Festejo Rivera as Darius Rivera), six of them on a team other players of the
+  school are tied to; **2 ruled out** in `notSame` (Live Oak's JV Eli Hernandez, whose namesake's record names Ann
+  Sobrato; Nueva's JV Ian Hong and an Ian Wong, two surnames). **Field hockey, 3: 1 tied** (St. Ignatius' JV
+  Josephine Connolly, SF Hawks' "Josie"); the other two (Samantha Ippolito, Abigail Karlander) were ties that cite
+  the player's own page in RUSH's directory, which the comparison now counts as citing the roster (a page beneath
+  the roster's page; ten more RUSH ties under the players' own names went from `tie-without-roster` to linked with
+  them). **Soccer, 4: 1 tied** (Scotts Valley's Jessi Dunn, the Jessica Dunn of Valley United's N1 G2008 White,
+  the name MaxPreps gives her too); **2 ruled out** in `notSame` (Half Moon Bay's JV Emily Bartolo Santos and Bay
+  Area Surf's Emmily Santos, an El Cerrito player; San Mateo's Emily Cheng and MVLA's Emily Zheng, two surnames
+  and two class years); Nueva's Ellie Kim (Burlingame SC's Eleanor Kim) stays left out, a common name with
+  nothing found behind it. What the comparison lists under a player's own name (soccer 69, basketball 34, field
+  hockey 10 that day, most of them rosters posted since the last pass) is not part of this round.
+- **Matches under the players' own names, 2026-12-06 (the owner asked for them the same day).** Each sport's list
+  of uncited matches was gone through under the rules above, every cited roster read again live.
+  **Soccer, 69 rows (66 players): 63 tied** (64 ties; 39 on an ECNL or ECNL RL roster, 24 on GotSport Rankings
+  rosters on birth years, 1 on Hudl), current for 2026-27, at Hillsdale (12), Woodside (12), Sacred Heart Cathedral
+  (11), Presentation (8), Terra Nova (8), Scotts Valley (5) and five more schools. All medium but Sacred Heart
+  Cathedral's Francesca Johnson (Bay Area Surf), a common name at a club far from the school, who is high on the
+  school's own article naming her, her class and the club (it reports her commitment to Duke, added to
+  `data/commitments.json` the same day at the owner's request: high, `asOf` 2025-08-30 from her claimed PrepSoccer
+  page, SoccerWire's page agreeing; Duke's record is new, Division I and ACC from NCAA.com's school page and the
+  ACC's standings, goduke.com answering HTTP 403). Hillsdale's Areya-Sol Garcia is tied to MVLA (current: the ECNL's
+  2026-27 rosters) and to San Mateo County FC (past: its undated GotSport rosters). Left out as before: Taylor
+  Williams, Alexia Ramirez and Johanna Hernandez. **Basketball, 34: 33 tied**, each player's own Passport record
+  and team history read: 13 high (the record names the school, rule (a)), 17 medium on a hometown (rule (b)) and
+  3 medium under rule (c) (Priory's Jack Lynch, Will Cook and Nathan Hoch at DM's Mavericks, records with no
+  school and no hometown). **Left: Salinas' JV Brandon Medrano.** The roster's player is Soledad's (tied
+  2026-11-27), whose row has since left Soledad's roster while a Brandon Medrano of the same class is on Salinas'
+  JV: one player who changed schools, or two, and no page read says which. A further search the same day (the
+  owner asked) leaves it open: no Soledad team lists him in 2026-27 on MaxPreps or Hudl (MaxPreps' roster, carried
+  over from last season, still did on 2026-11-25 and no longer did on 2026-11-28), the Salinas JV row was made on
+  MaxPreps on 2026-11-28 and is not on Salinas' 2025-26 JV roster, and both are the class of 2029, which reads as a
+  transfer; but the two MaxPreps careers are separate, Hudl's Salinas JV roster has no such player, his
+  Hudl page and Passport record still end at Soledad, and no page names both schools or gives the Salinas row a
+  height or position to compare. **The owner then decided it: a transfer.** The two registry records are joined in
+  `data/player-identity.json` (`sameAs`), so his Salinas Valley Kings tie and Hudl page are on Salinas' JV row.
+  **Field hockey, 10: 4 tied** (St.
+  Ignatius' JV Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti, SF Hawks' current-players page); three
+  ties another page had made gain the kept page (Bridget Schilb and Amelia Zedonis, NorCal Impact's directory;
+  Jessica Long, SF Hawks' page); Natalie Jones, Julia Stone and Gabriella Jones stay left out, as on 2026-11-27.
 - **PrepSoccer pages, 2026-12-03.** The same day an address probe of `prepsoccer.com/player/<first-last>[-N]/` for
   every varsity and JV row (2,250 rows; 2,352 addresses with the registry's other names, one request at a time; 141
   live) found 39 row-page pairs, for 36 players, whose school link leads to the row's own school in its own city;
@@ -3087,7 +3165,8 @@ School among them), every cited page read again live the same day:
     height, so his Overfelt 2025-26 and Hollister 2026-27 stints are joined in `data/player-identity.json` and he is
     tied to South Bay H2G.
   - Not linked: Brandon Medrano (Salinas JV), whose Passport record and Hudl page are Soledad's player of the name,
-    already tied to Salinas Valley Kings; nothing ties that player to Salinas.
+    already tied to Salinas Valley Kings; nothing ties that player to Salinas (joined on 2026-12-06, the owner's
+    decision: above).
   - Jordan Rice (Carlmont) to Team Esface (high, undated), from the Prep Hoops page that gave his commitment.
 
 ### Soccer and basketball: last season's commitments
@@ -3126,19 +3205,34 @@ juniors, 64 sophomores and 7 ungraded rows. Recall is partial (each file's `note
 
 ## Tests
 
-`pnpm test` runs the full Vitest suite: snapshot-schema validation, standings/tiebreak arithmetic
-against synthetic and fixture data (including a golden proof that SCVAL's tables are byte-identical
-to the single-league site's), the si.com backfill rules, the official-schedule matcher, PDF-grid
-parsing,
-the "never render a missing score as 0-0" rule across every `GameRow` variant and every non-final
-game page, and playoff-projection edge cases (shared 3rd, the Oct 30 play-in/crossover, unnamed
-rounds). Beside those, `tests/pipeline/` runs the fetch pipeline over the recorded corpora (end to
-end and every variant), `tests/ui/` covers the view models and rendered pages, the data-file
-validators check `data/field-hockey/rosters.json`, `data/field-hockey/player-stats.json`, `data/field-hockey/jv.json` (with the JV merge
-rules and an offline `fetch-jv` run over `tests/fixtures/jv`), `data/field-hockey/clubs.json`,
-`data/commitments.json` and `data/player-accounts.json`, and further suites pin the copy rules, the workflow files and the
-update-data issue builder, the scoped typecheck's globs and the legacy-import guard. Fixtures
-captured from real (offline) MaxPreps/SCVAL responses live under `tests/fixtures/`.
+`pnpm test` runs the full Vitest suite, and a pull request's `ci` run holds it. It has three kinds of test, and a
+test file should be of one kind only:
+
+- **Logic over fixtures.** Standings and tiebreak arithmetic, the si.com backfill rules, the official-schedule
+  matcher, PDF-grid parsing, the "never render a missing score as 0-0" rule, playoff projection, the parsers and the
+  fetch pipeline over recorded corpora (`tests/pipeline/`, `tests/claims/`), and the view models and rendered pages
+  (`tests/ui/`). They read `tests/fixtures/`, `tests/golden/` or objects built in the test, never the live `data/`
+  files, so no refresh and no curation edit can fail them. A test that needs a finished season's state (playoff
+  games, a bracket, a section final) reads `tests/fixtures/field-hockey-2026-final/snapshot.json`, the field hockey
+  snapshot as the 2026 season ended (`stubFinal2026Snapshot()` and `final2026SnapshotRaw()` in `tests/helpers.ts`;
+  `jv-august.json` beside it is that season's August JV games, for a test that needs both).
+- **The refresh gate, `tests/refresh/`.** What must be true of a committed data file whatever the sources posted: it
+  loads through its validating loader, its joins hold, its pages render. This directory is all a data refresh runs
+  on the files it just fetched (`vitest run tests/refresh` with the job's `SCVAL_SPORT`; a full run checks every
+  sport), so a test here names no player, team, count or date of one season, and passes on an early-season file with
+  no finals and no stats. The roster refreshes also run `tests/players-registry.test.ts` on the registry they
+  rebuild. `tests/refresh/sport.ts` has the contract.
+- **Checks of hand-kept files.** The curated files (`clubs.json`, `commitments.json`, `player-accounts.json`,
+  the Instagram and Hudl files, the league config) are held to rules their schemas cannot state. They run in `ci`
+  only, where the pull request that edits a file is the one that fails. What a roster refresh makes stale in those
+  files is not a test failure: `pnpm roster-drift` reports it (see "A refresh never holds data back silently").
+
+Beside those, a few suites hold the repository itself: the copy rules, the workflow files and the issue builders,
+the client and build-only import boundaries. Fixtures captured from real (offline) MaxPreps, si.com and league
+responses live under `tests/fixtures/`.
+
+When you add a test, decide which kind it is first. If it would have to change because a team won a game, a coach
+edited a roster or a player committed, it is pinned to live data: build the input in the test or read a fixture.
 
 ## The player registry
 
@@ -3219,7 +3313,10 @@ name at two schools, never in the same season, with class years each school's se
 in `data/player-identity.json` with `sameAs` (the earlier school's name to the later one's career, or with `isTeam`
 to a name on the other school's lists) or `notSame` with `otherTeam`. Three were answered on 2026-11-26 (Kiley
 McGibben, Sacred Heart Prep to Menlo; Thais Ross, Los Altos to Mountain View; Ella Claveran, Presentation to
-Mitty); four are left (Josiah Olmos, Derrick Jones, Esha Singh, Reagan Connors).
+Mitty); four are left (Josiah Olmos, Derrick Jones, Esha Singh, Reagan Connors). Since 2026-12-06 a `sameAs` to a
+career also reaches a player whose old school has dropped her row (nothing lists her there any more, so there is no
+row to join): the previous registry's record of her goes to the career's player, her stint at the old school kept
+and marked `gone`, one id kept and the other a former id (Brandon Medrano, Soledad to Salinas, the owner's decision).
 
 Players are matched on MaxPreps' career id, or on an identical name inside one team, and never on a
 nickname or a near spelling: those, and anything else the rules would not decide alone, are listed under
@@ -3248,7 +3345,7 @@ is unread, and a later run asks only for those. 18 teams were still unread on 20
 ## Next-season bootstrap
 
 MaxPreps' season ids are **never hardcoded into more than one place** — they live in
-`FIELD_HOCKEY_GIRLS_2026` in `lib/sports/field-hockey.ts` (`lib/season.ts` derives its constants from
+`FIELD_HOCKEY_GIRLS_SEASON` in `lib/sports/field-hockey.ts` (`lib/season.ts` derives its constants from
 it, and `tests/sports.test.ts` pins each value), and the MaxPreps league ids (and every other league fact) in `lib/league-config/`; both
 are re-asserted on every `fetch-data` run. The season ids are global, but **MaxPreps' league ids change
 every season**: the nine leagues have 15 divisions and 14 MaxPreps league ids, because the San Diego
@@ -3269,20 +3366,24 @@ for a check by hand that each is still its league's only field hockey team), ass
 `leagues/{id}/v1`, reports whether a member of a null-table division (Valley) now carries a league,
 and prints a diff against the season constants and `lib/league-config/` plus a
 ready-to-paste constants block. **It never writes a file** — a human reviews the diff and edits
-`FIELD_HOCKEY_GIRLS_2026` in `lib/sports/field-hockey.ts` (and the values `tests/sports.test.ts` pins)
+`FIELD_HOCKEY_GIRLS_SEASON` in `lib/sports/field-hockey.ts` (and the values `tests/sports.test.ts` pins)
 and `lib/league-config/`, because a wrong season id would silently publish last
 year's table under this year's URL. The official schedules, by-laws and fixture files are
 re-transcribed by hand each season (see `docs/DATA-SOURCES.md`). So are the JV season id
 (`jvSportSeasonId` in `lib/sports/field-hockey.ts`, which `discover-season` does not print) and the
 postseason pieces: the MaxPreps tournament page's path (`ccsBracketPath` in `lib/sports/field-hockey.ts`),
 the CCS tournament and division bracket ids (`CCS.tournament` in `lib/league-config/sections.ts`, from
-that page's URL keys), and two new owner files, `data/ccs-bracket-<year>.json` and `data/sds-brackets-<year>.json`,
-which the imports in `lib/postseason/ccs-bracket.ts` and `lib/postseason/sds-bracket.ts` name (see "Postseason bracket files").
+that page's URL keys), and two new owner files, `data/field-hockey/ccs-bracket-<year>.json` and
+`data/field-hockey/sds-brackets-<year>.json`, which the imports in `lib/postseason/ccs-bracket.ts` and
+`lib/postseason/sds-brackets-file.ts` name (see "Postseason bracket files").
 
 Once a season is finished, its final standings are only available from each league's own
 end-of-season documents (a MaxPreps league URL's year segment is cosmetic and always serves the
-current season). Run `pnpm build-history` once, by hand, after they are published, to generate
-`data/history-<season>.json`: SCVAL from the two PDFs on `https://www.scval.com/standings/`, BVAL
+current season). `pnpm build-history` was run once, by hand, after 2025-26's were published, and generated
+`data/field-hockey/history-2025-26.json` (`data/<sport>/history-2025-26.json` with `SCVAL_SPORT` set to soccer,
+basketball or volleyball; the VAL build's archive is not this script's, which refuses that build). The script is
+2025-26's: its inputs and its default output name that season, so another season's archive needs both changed
+(`--out` only moves the file). SCVAL from the two PDFs on `https://www.scval.com/standings/`, BVAL
 from the Google Sheet and the two all-league documents linked from `https://bval.org/standings/`
 and `https://bval.org/all-league/` (`pnpm build-history --from tests/fixtures/scval --bval-from
 tests/fixtures/bval --retrieved-on 2026-10-03` rebuilds the committed file offline; `--retrieved-on`
@@ -3292,6 +3393,58 @@ recomputed points, since neither source has game-level data to recompute from), 
 league (`available`, or `unavailable` with the reason: PCAL, MCAL, EAL, Sunset, City, North County,
 Metro and the independents for 2025-26), and is committed
 to the repo, not regenerated by the cron.
+
+### Rolling a build to a new season
+
+Each build rolls on its own: field hockey and volleyball in August, the winter builds in November. Nothing has rolled
+over yet, so the steps below have been checked by tests, not by a real rollover.
+
+A season's years are written in one place per sport, the season object (`FIELD_HOCKEY_GIRLS_SEASON` in
+`lib/sports/field-hockey.ts`, and `SOCCER_GIRLS_SEASON`, `BASKETBALL_BOYS_SEASON`, `VOLLEYBALL_GIRLS_SEASON` and
+`VAL_SOCCER_GIRLS_SEASON` in the same folder): `year` ('26-27') is the season, `archive` ('2025-26') the finished
+season the archive page shows. `lib/season.ts` derives every label, id and the archive's address from the build's
+object, and `lib/sports/seasons.ts` computes what is named after a season from any sport's.
+
+1. **Change the season object**: `year`, the MaxPreps ids (`pnpm discover-season` prints field hockey's paste block;
+   see above) and the label. Leave `archive` alone until step 5.
+2. **Run `pnpm exec vitest run tests/season-names.test.ts`.** It fails at each place that still names the old
+   season, and those are the next steps.
+3. **The bracket files.** Add `data/<sport>/ccs-bracket-<year>.json` and `sds-brackets-<year>.json` for the new year
+   (an empty bracket until the section publishes one: see "Postseason bracket files"), delete the old year's, and
+   change the two imports of the sport in `lib/postseason/ccs-bracket.ts` and `lib/postseason/sds-brackets-file.ts`.
+   The pages' files are static imports, because a Worker has no filesystem and a bundler needs the name spelled out.
+4. **The leagues' schedules.** A league's transcribed schedule is `data/<sport>/official/<league>-<year>.json`. The
+   path is computed (`officialSchedulePath`), in the league's config and in the script that writes the file, so
+   after step 1 both name the new year's file; until it is written a refresh marks those divisions degraded and carries on. The documents are transcribed by
+   hand each season: the builders (`scripts/build-official-fixtures.ts`, `build-scval-basketball-fixtures.ts`,
+   `build-scval-volleyball-fixtures.ts`, `build-bval-winter-fixtures.ts`) still name their source captures, each
+   document's hash and its date corrections, which are that season's. Delete the old year's file once the new one
+   is written.
+5. **The archive**, when the finished season's standings are published: `scripts/build-history.ts` and its inputs
+   (`lib/sources/scval-pdf.ts` `SCVAL_HISTORY_PDFS`, `lib/sources/bval-sheet.ts` `BVAL_SEASON_SHEETS`,
+   `scripts/lib/history-*.ts`) name the season they read and need that season's documents. Write
+   `data/<sport>/history-<season>.json` and `history-brackets-<season>.json`, delete the old pair, change the
+   sport's imports in `lib/history/history.ts`, and set the season object's `archive`. The page is
+   `app/history/[season]/`, so its address follows `archive` (`/history/2026-27`), and every link to it reads
+   `ARCHIVE_PATH`. Two gate scripts cannot import that and write the address out: `scripts/a11y-axe.mjs` and
+   `scripts/smoke-server.sh`. The archive holds one season: the old address becomes a 404.
+6. **The season's dates and league facts**: each section's `seasonWindow` and key dates and each league's config
+   (`lib/league-config/**`; MaxPreps' league ids change every season), and the refresh workflow's months and, for
+   field hockey, `SEASON_START` / `SEASON_END` in `.github/workflows/update-data.yml`, which
+   `tests/workflows.test.ts` holds to the config's window. The fixture ledgers (`lib/fixtures/`) hold one season's
+   games and are checked against the window as they load, so empty them with the window.
+7. **Last season's results**, `data/<sport>/prior-season.json`: the ratings' starting point. `pnpm
+   fetch-prior-season` reads it from MaxPreps for the four builds MaxPreps carries; the VAL's file is an empty
+   placeholder, and the script writes nothing in that build.
+8. **The snapshot** needs no step. `data/<sport>/snapshot.json` holds one season. The first refresh after step 1
+   finds the finished season's file there, sees that its `season.year` is another season's, and starts from
+   nothing (`lib/pipeline/run.ts` `readPrevious`); the bootstrap step still aborts rather than write a season
+   whose ids are not the constants'. The finished season's file is then left only in git history: copy it aside
+   first if a later page is to read it.
+
+What the test in step 2 does not find, because it is a season's own research and not a name: the JV season id and
+the tournament page's path in the season object, the CCS bracket ids in `lib/league-config/sections.ts`, the
+festival and upcoming-event configs (`lib/festival/`), and the club-roster scripts' season constants.
 
 ### BVAL in the winter builds
 
@@ -3331,7 +3484,7 @@ finals between registry teams in 2025-26 (114 with SCVAL alone) and 335 girls so
   volleyball's Santa Teresa had co-champions, Lincoln and Pioneer), and a team page says "tied for 2nd". JV is shown
   where the sheet ranks every JV team (basketball, volleyball), not where it ranks three (soccer).
 - **Addresses** for the fourteen schools field hockey does not have are MaxPreps' school fields
-  (`data/<sport>/schools.json`).
+  (`lib/schools/table`).
 
 ### PAL and SCCAL in the winter builds
 
@@ -3368,7 +3521,7 @@ between two members of one division inside its league play (`classification: 'me
   round robin (every team meets the other seven and three of them twice), so `gamesPerTeam` is `null`. First and
   second place are automatic (By-Laws Article I §108.2).
 - **Seeds**: a basketball seed for a school the soccer registry holds is that school's soccer seed on its basketball
-  page and its si.com boys basketball team (`lib/registry/basketball/from-soccer.ts`: si.com team ids are per sport,
+  page and its si.com boys basketball team (`lib/schools/table` holds the school, `lib/registry/basketball/` its team: si.com team ids are per sport,
   the school id is the school's). Names, mascots, cities and addresses are MaxPreps' school fields
   on each school's boys basketball schedule row; acronyms and colors its standings rows (read 2026-11-21). The
   mascot tiles are MaxPreps' (`pnpm fetch-mascots --only <slug>`).
@@ -3418,11 +3571,11 @@ league's own schedule, which is not copied.
   soccer champion is). Ties are broken head-to-head (§406, §406.B); the play-in and the later steps are not computed.
   Division ids are `psal-<division>`, since the PAL has a Bay. Oceana, the PAL's in 2025-26, is a PSAL team now, so
   the PAL's 2025-26 transcriptions list it under `formerMembers` and its rows link its page.
-- **Registries**: a basketball seed for a school the soccer registry holds is its soccer seed on its basketball page
-  (`lib/registry/basketball/from-soccer.ts`). Names, mascots, cities, acronyms, colors and paths are each team's own
+- **Registries**: a basketball seed for a school the soccer registry holds is the same school record on its basketball page
+  (`lib/schools/table`). Names, mascots, cities, acronyms, colors and paths are each team's own
   row of MaxPreps' schedule payloads (read 2026-11-25); Monterey Bay Academy and Cindy Avitia carry one color there, so
   their badges have the neutral placeholder pair. Thomas More, which MaxPreps calls "More", has the league's name.
-  Addresses are MaxPreps' school fields (`data/<sport>/schools.json`; Rancho San Juan's from the CDE school directory).
+  Addresses are MaxPreps' school fields (`lib/schools/table`; Rancho San Juan's from the CDE school directory).
 - **si.com**: every new team's si.com team id, games-page slug and school id, and its JV team's page
   (`lib/jv/jv-teams.ts`), read 2026-11-25 from each team's own games page, found through si.com's team search by name
   and city. si.com's PCAL and PSAL tables (`sblive.leagueSlugs`) are older alignments and serve the id harvest and the
@@ -3470,7 +3623,7 @@ soccer registry held 60 teams with them, 82 with the PAL and the SCCAL.
   documents (transcribed 2026-11-16; see "WCAL and WBAL last season"). Until then both cards were marked
   unavailable; an earlier version of the WBAL card said the site kept no standings archive, which was wrong and
   was corrected the same day.
-- **Addresses** for the nineteen schools are MaxPreps' school fields (`data/soccer/schools.json`), and the fourteen
+- **Addresses** for the nineteen schools are MaxPreps' school fields (`lib/schools/table`), and the fourteen
   schools no other registry holds have MaxPreps' mascot tiles in `public/mascots/`.
 
 ### WCAL and WBAL in the volleyball build
@@ -4366,7 +4519,7 @@ Two places answer the redirects, both built from the snapshot (`lib/game-aliases
   site's only request-time code, and its matcher runs it for those four URL shapes only: a slug starts with a date,
   so no page the site links to ever touches it.
 
-`tests/game-aliases.test.ts` follows every old URL of every sport's committed snapshot to its page, and
+`tests/refresh/game-aliases.test.ts` follows every old URL of every sport's committed snapshot to its page, and
 `scripts/smoke-server.sh` does the same against each of the three servers.
 
 Copy `.env.example` to `.env` (or set the same variables in the host's dashboard) and set
@@ -4400,6 +4553,12 @@ Copy `.env.example` to `.env` (or set the same variables in the host's dashboard
   `update-data-basketball.yml` refreshes `data/basketball/` Nov–Mar (6:07 and 15:07 UTC, after the other two,
   in the same concurrency group), and ci's `basketball` job builds and asserts the site on every PR. No domain
   is chosen in the repo.
+- **One refresh job for three sports.** `update-data-soccer.yml`, `update-data-basketball.yml` and
+  `update-data-volleyball.yml` each hold what is the sport's own (its crons, its manual input, the shared
+  concurrency group) and call `update-data-sport.yml` for the job, passing the sport, the sources it does not
+  read, whether it has a freshman level and the cron that reads rosters. Until 2026-12-06 each
+  held a copy of the job. Field hockey's refresh (`update-data.yml`) and the VAL's (`update-data-val-soccer.yml`)
+  are different jobs and stay whole.
 - **The National Hockey Festival.** `update-data-festival.yml` commits `data/field-hockey/festival.json` up to
   three times an hour while the festival's games are on (Nov 26-28, 2026; see "The festival refresh"). Only the
   field hockey build reads it, so only that project rebuilds.
@@ -4576,7 +4735,7 @@ on every push to `main`, the refreshes' data commits included. Each build report
 and deploy commands, each Worker's `SCVAL_SPORT` and `SITE_URL`, and the account's credentials are set
 there (Workers & Pages → the Worker → Settings → Build), not in this repo, so a build failure is read
 there. Builds do not wait for `ci`: what keeps a red commit off `main` is the pull request's own `ci`
-run, and a refresh runs the suite before it pushes. A build that fails leaves the last good version
+run, and a refresh runs `tests/refresh` before it pushes. A build that fails leaves the last good version
 serving; the next push to `main` builds again.
 
 A GitHub Actions deploy (`deploy-cloudflare.yml`, which waited for a green `ci` on `main` and let only

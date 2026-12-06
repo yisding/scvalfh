@@ -60,6 +60,8 @@ beforeAll(async () => {
 }, 600_000);
 
 const ccsLog = (lines: readonly string[] | undefined) => (lines ?? []).filter((l) => l.startsWith('  ccs'));
+/** The log's one CCS line gives the cause and what became of the previous state (the wording is the step's own). */
+const expectOneLine = (lines: readonly string[] | undefined, says: RegExp) => expect(ccsLog(lines), STEP).toEqual([expect.stringMatching(says)]);
 
 describe('CCS not read this run: the previous snapshot’s bracket and calendar are carried', () => {
   it('--leagues mcal (no CCS league in the run) keeps a published bracket and the confirmed calendar', async () => {
@@ -68,13 +70,11 @@ describe('CCS not read this run: the previous snapshot’s bracket and calendar 
     expect(snapshot.playoffs!.divisionsPublished, STEP).toEqual(PREVIOUS_DIVISIONS);
     expect(snapshot.playoffs!.ccsCalendar, STEP).toEqual([EVENT]);
     expect(snapshot.playoffs!.keyDatesConfirmed, STEP).toBe(true);
-    expect(ccsLog(run.result?.logLines), STEP).toEqual([
-      '  ccs: skipped (no CCS league in this run) — carried bracket/calendar state from the previous snapshot',
-    ]);
+    expectOneLine(run.result?.logLines, /skipped \(no CCS league in this run\).* carried /);
     // The ledger rows are unchanged: CCS was not queried.
-    expect(snapshot.sources.filter((s) => s.scope?.section === 'ccs').map((s) => [s.label, s.status, s.error])).toEqual([
-      ['ccs calendar', 'skipped', 'no CCS league in this run'],
-      ['ccs bracket', 'skipped', 'no CCS league in this run'],
+    expect(snapshot.sources.filter((s) => s.scope?.section === 'ccs').map((s) => [s.label, s.status])).toEqual([
+      ['ccs calendar', 'skipped'],
+      ['ccs bracket', 'skipped'],
     ]);
   });
 
@@ -84,7 +84,7 @@ describe('CCS not read this run: the previous snapshot’s bracket and calendar 
     expect(snapshot.playoffs!.divisionsPublished, STEP).toBeUndefined();
     expect(snapshot.playoffs!.ccsCalendar, STEP).toBeUndefined();
     expect(snapshot.playoffs!.keyDatesConfirmed, STEP).toBeUndefined();
-    expect(ccsLog(run.result?.logLines), STEP).toEqual(['  ccs: skipped (no CCS league in this run) — nothing to carry']);
+    expectOneLine(run.result?.logLines, /skipped \(no CCS league in this run\).* nothing to carry/);
   });
 
   it('--no-ccs keeps them too', async () => {
@@ -92,25 +92,21 @@ describe('CCS not read this run: the previous snapshot’s bracket and calendar 
     expect(snapshot.playoffs!.bracketPublished, STEP).toBe(true);
     expect(snapshot.playoffs!.ccsCalendar, STEP).toEqual([EVENT]);
     expect(snapshot.playoffs!.keyDatesConfirmed, STEP).toBe(true);
-    expect(ccsLog(run.result?.logLines), STEP).toEqual([
-      '  ccs: skipped (--no-ccs) — carried bracket/calendar state from the previous snapshot',
-    ]);
+    expectOneLine(run.result?.logLines, /skipped \(--no-ccs\).* carried /);
   });
 
   it('the season gate keeps them (a full run on the corpus date, before requireCcs().pollFrom)', async () => {
     const { snapshot, run } = await snapshotOf({ previous });
     expect(snapshot.playoffs!.bracketPublished, STEP).toBe(true);
     expect(snapshot.playoffs!.ccsCalendar, STEP).toEqual([EVENT]);
-    expect(ccsLog(run.result?.logLines)[0], STEP).toMatch(/^ {2}ccs: skipped \(season gate: .*\) — carried bracket\/calendar state/);
+    expectOneLine(run.result?.logLines, /skipped \(season gate: .*\).* carried /);
   });
 
   it('gate open but neither resource in the corpus: both carried', async () => {
     const { snapshot, run } = await snapshotOf({ previous, fetchedAt: POLL_OPEN });
     expect(snapshot.playoffs!.bracketPublished, STEP).toBe(true);
     expect(snapshot.playoffs!.ccsCalendar, STEP).toEqual([EVENT]);
-    expect(ccsLog(run.result?.logLines), STEP).toEqual([
-      '  ccs: calendar not in corpus, bracket not in corpus — carried bracket/calendar state from the previous snapshot',
-    ]);
+    expectOneLine(run.result?.logLines, /calendar not in corpus, bracket not in corpus.* carried /);
   });
 });
 
@@ -137,8 +133,8 @@ describe('CCS read this run: what was read is published', () => {
       ['ccs bracket', 'ok', 0],
     ]);
     const lines = ccsLog(run.result?.logLines);
-    expect(lines.some((l) => l.startsWith('  ccs calendar: 5 events')), STEP).toBe(true);
-    expect(lines, STEP).toContain('  ccs bracket: Division 1 not published · Division 2 not published');
+    expect(lines.some((l) => /calendar: 5 events/.test(l)), STEP).toBe(true);
+    expect(lines.some((l) => /bracket: .*Division 1 not published.*Division 2 not published/.test(l)), STEP).toBe(true);
     expect(lines.some((l) => l.includes('carried')), STEP).toBe(false);
   });
 
@@ -153,7 +149,7 @@ describe('CCS read this run: what was read is published', () => {
     expect(snapshot.playoffs!.bracketPublished, STEP).toBe(true);
     expect(snapshot.playoffs!.divisionsPublished, STEP).toEqual({ 'Division 1': true, 'Division 2': false });
     expect(snapshot.sources.find((s) => s.label === 'ccs bracket')?.rowCount, STEP).toBe(1);
-    expect(ccsLog(run.result?.logLines), STEP).toContain('  ccs bracket: Division 1 PUBLISHED · Division 2 not published');
+    expect(ccsLog(run.result?.logLines).some((l) => /bracket: .*Division 1 PUBLISHED.*Division 2 not published/.test(l)), STEP).toBe(true);
   });
 
   it('a 403 body (200 to the transport, not the bracket page) carries the previous bracket state and says so', async () => {
@@ -168,9 +164,7 @@ describe('CCS read this run: what was read is published', () => {
     const bracket = snapshot.sources.find((s) => s.label === 'ccs bracket');
     expect(bracket?.status).toBe('error');
     expect(bracket?.error).toMatch(/^page not recognised: /);
-    const lines = ccsLog(run.result?.logLines);
-    expect(lines.some((l) => l.startsWith('  ccs bracket: page not recognised (') && l.endsWith(') — carried bracket state from the previous snapshot')), STEP).toBe(true);
-    expect(lines, STEP).toContain('  ccs: bracket page not recognised — carried bracket state from the previous snapshot');
+    expect(ccsLog(run.result?.logLines).some((l) => /bracket page not recognised.* carried bracket state/.test(l)), STEP).toBe(true);
   });
 
   it('a failed bracket page carries only the bracket; the calendar read this run wins', async () => {
@@ -180,8 +174,6 @@ describe('CCS read this run: what was read is published', () => {
     expect(snapshot.playoffs!.ccsCalendar?.length, STEP).toBe(5);
     const bracket = snapshot.sources.find((s) => s.label === 'ccs bracket');
     expect(bracket?.status).toBe('error');
-    expect(ccsLog(run.result?.logLines), STEP).toContain(
-      '  ccs: bracket page failed — carried bracket state from the previous snapshot',
-    );
+    expect(ccsLog(run.result?.logLines).some((l) => /bracket page failed.* carried bracket state/.test(l)), STEP).toBe(true);
   });
 });

@@ -1,5 +1,5 @@
 import { plural } from '../../lib/format';
-import { byDayAndSlot, festivalModel, finalsOf, gameRow, type DayModel, type FestivalModel, type GameRowModel } from './festival-model';
+import { byDayAndSlot, finalsOf, gameRow, type DayModel, type FestivalModel, type GameRowModel } from './festival-model';
 
 /**
  * /festival/schedule (DESIGN §35 §6): every game of every division, by day and time slot. Each row carries the
@@ -14,7 +14,7 @@ export interface ScheduleViewModel {
   facts: string;
 }
 
-export function buildScheduleView(m: FestivalModel = festivalModel()): ScheduleViewModel {
+export function buildScheduleView(m: FestivalModel): ScheduleViewModel {
   const finals = finalsOf(m.file.games);
   return {
     days: byDayAndSlot(m.file.games, (g) => gameRow(m, g)),

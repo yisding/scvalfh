@@ -6,7 +6,9 @@
  * game's row changes.
  *
  * Numbers are asserted on the captures in tests/fixtures/maxpreps (player-captures.json says what
- * each is); the committed file is held only to the contract, since every refresh rewrites it.
+ * each is). The committed file, which every refresh rewrites, is held to its contract in
+ * tests/refresh/live-data.test.ts. The script's `main` runs in this process (tests/support/run-main.ts); its run as
+ * a CLI is tests/player-stats-file.test.ts's.
  */
 
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -15,8 +17,6 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { getSnapshot } from '../lib/data';
-import { getBoxScore, getPlayerStats } from '../lib/players/player-stats';
 import {
   BoxScoreSchema,
   PlayerStatsFileSchema,
@@ -28,8 +28,9 @@ import { boxScoreUrl, toBoxScore } from '../lib/sources/maxpreps-box-score';
 import { parseGameRows } from '../lib/sources/maxpreps-game-stats';
 import { parsePlayerStats } from '../lib/sources/maxpreps-player-stats';
 import { getTeamBySlug } from '../lib/teams';
-import type { TeamSlug } from '../lib/types';
-import { FIXTURE_DIR, runScript } from './helpers';
+import { main } from '../scripts/fetch-player-stats';
+import { FIXTURE_DIR } from './helpers';
+import { runMain } from './support/run-main';
 
 const readCapture = (name: string) => JSON.parse(readFileSync(path.join(FIXTURE_DIR, name), 'utf8')) as unknown;
 const PALO_ALTO = getTeamBySlug('palo-alto')!.id;
@@ -112,7 +113,13 @@ describe('a box score', () => {
     untracked.players[0].field = { ...untracked.players[0].field, gameWinningGoals: 1 };
     expect(BoxScoreSchema.safeParse(untracked).success).toBe(false);
 
-    const team = structuredClone(getPlayerStats().teams.find((t) => t.status === 'ok')!);
+    // A team whose stats were read, with one stat line: the least a team with box scores holds.
+    const team = {
+      slug: 'davis', teamId: DAVIS, name: getTeamBySlug('davis')!.name, maxprepsTeamId: DAVIS, statsUrl: null, status: 'ok', lastUpdated: null,
+      tracked: { field: [], goalkeeping: [] }, totals: { field: {}, goalkeeping: {} },
+      players: [{ careerId: null, careerUrl: null, athleteId: null, fullName: 'A. Player', shortName: 'A. Player', jersey: null, onRoster: false, field: null, goalkeeping: null }],
+      warnings: [], fetchedAt: '2026-10-24T21:00:00.000Z', error: null,
+    };
     expect(TeamPlayerStatsSchema.safeParse({ ...team, games: [box] }).success).toBe(true);
     expect(TeamPlayerStatsSchema.safeParse({ ...team, games: [box, box] }).success).toBe(false);
     const none = { ...team, status: 'none', players: [], games: [box] };
@@ -120,34 +127,17 @@ describe('a box score', () => {
   });
 });
 
-describe('box scores in data/field-hockey/player-stats.json', () => {
-  it('are served by contest and team, and hold only a final of that team', () => {
-    const games = new Map(getSnapshot().games.map((g) => [g.contestId, g]));
-    for (const t of getPlayerStats().teams) {
-      for (const box of t.games ?? []) {
-        expect(getBoxScore(box.contestId, t.slug as TeamSlug)).toBe(box);
-        const game = games.get(box.contestId);
-        // A box score is read only for a final in the run's snapshot; a later snapshot can only
-        // have dropped the game (a contest MaxPreps deleted), never made it another team's.
-        if (game) expect([game.home.slug, game.away.slug], `${t.slug} ${box.contestId}`).toContain(t.slug);
-      }
-    }
-  });
-});
-
 describe('scripts/fetch-player-stats.ts and box scores', () => {
   const tmp = () => mkdtempSync(path.join(tmpdir(), 'scvalfh-box-'));
-  function build(fixtures: string, out: string, fetchedAt: string): PlayerStatsFile {
-    const res = runScript('scripts/fetch-player-stats.ts', [
-      '--fixtures', fixtures, '--leagues', 'scval', '--out', out, '--fetched-at', fetchedAt,
-    ]);
+  async function build(fixtures: string, out: string, fetchedAt: string): Promise<PlayerStatsFile> {
+    const res = await runMain(main, ['--fixtures', fixtures, '--leagues', 'scval', '--out', out, '--fetched-at', fetchedAt]);
     expect(res.status, res.output).toBe(0);
     return PlayerStatsFileSchema.parse(JSON.parse(readFileSync(out, 'utf8')) as unknown);
   }
   const paloAlto = (f: PlayerStatsFile) => f.teams.find((t) => t.slug === 'palo-alto')!;
 
-  it("reads a box score for each of the team's captured finals, against its row's digest", () => {
-    const built = build(FIXTURE_DIR, path.join(tmp(), 'player-stats.json'), '2026-10-24T21:00:00.000Z');
+  it("reads a box score for each of the team's captured finals, against its row's digest", async () => {
+    const built = await build(FIXTURE_DIR, path.join(tmp(), 'player-stats.json'), '2026-10-24T21:00:00.000Z');
     const rows = parseGameRows(readCapture('game-stats-palo-alto.json'));
     const games = paloAlto(built).games!;
     expect(games.map((g) => g.contestId)).toEqual(PALO_ALTO_BOXES);
@@ -158,12 +148,12 @@ describe('scripts/fetch-player-stats.ts and box scores', () => {
     expect(fremont.warnings.filter((w) => w.includes('box score'))).toEqual([]);
   });
 
-  it('keeps a stored box score while its row is unchanged, and reads it again once the row moves', () => {
+  it('keeps a stored box score while its row is unchanged, and reads it again once the row moves', async () => {
     const dir = tmp();
     const fixtures = path.join(dir, 'fixtures');
     cpSync(FIXTURE_DIR, fixtures, { recursive: true });
     const out = path.join(dir, 'player-stats.json');
-    const first = paloAlto(build(fixtures, out, '2026-10-24T21:00:00.000Z')).games!;
+    const first = paloAlto(await build(fixtures, out, '2026-10-24T21:00:00.000Z')).games!;
 
     // The box score changes upstream but its row does not: the stored one is kept, with no call.
     const id = PALO_ALTO_BOXES[2];
@@ -172,7 +162,7 @@ describe('scripts/fetch-player-stats.ts and box scores', () => {
     const renumbered = readFileSync(boxFile, 'utf8').replaceAll('{"value":"15","href":null', '{"value":"51","href":null');
     expect(renumbered).not.toBe(readFileSync(boxFile, 'utf8'));
     writeFileSync(boxFile, renumbered);
-    const kept = paloAlto(build(fixtures, out, '2026-10-24T22:00:00.000Z')).games!;
+    const kept = paloAlto(await build(fixtures, out, '2026-10-24T22:00:00.000Z')).games!;
     expect(kept).toEqual(first);
 
     // Its row moves: the box score is read again.
@@ -183,7 +173,7 @@ describe('scripts/fetch-player-stats.ts and box scores', () => {
     const row = table.data.groups[0].subgroups[0].stats.rows.find((r) => r.columns[1].href?.includes(id))!;
     row.columns[0].value = `${row.columns[0].value ?? ''}Z`;
     writeFileSync(tableFile, JSON.stringify(table));
-    const reread = paloAlto(build(fixtures, out, '2026-10-24T23:00:00.000Z')).games!;
+    const reread = paloAlto(await build(fixtures, out, '2026-10-24T23:00:00.000Z')).games!;
     const before = first.find((g) => g.contestId === id)!;
     const after = reread.find((g) => g.contestId === id)!;
     expect(after.rowKey).not.toBe(before.rowKey);
@@ -196,13 +186,13 @@ describe('scripts/fetch-player-stats.ts and box scores', () => {
     writeFileSync(boxFile, '{"status":500}');
     row.columns[0].value = `${row.columns[0].value ?? ''}Z`;
     writeFileSync(tableFile, JSON.stringify(table));
-    const failed = paloAlto(build(fixtures, out, '2026-10-25T00:00:00.000Z'));
+    const failed = paloAlto(await build(fixtures, out, '2026-10-25T00:00:00.000Z'));
     expect(failed.games!.find((g) => g.contestId === id)).toEqual(after);
     expect(failed.warnings.some((w) => w.startsWith(`box score ${id} not read`) && w.endsWith('the previous one is kept'))).toBe(true);
 
     // A per-game table answering "No data" for a team with season stats keeps every box score.
     writeFileSync(tableFile, '{"status":400,"message":"No data was found for this request.","data":null}');
-    const emptied = paloAlto(build(fixtures, out, '2026-10-25T01:00:00.000Z'));
+    const emptied = paloAlto(await build(fixtures, out, '2026-10-25T01:00:00.000Z'));
     expect(emptied.games).toEqual(failed.games);
     expect(emptied.warnings).toContain('box scores: per-game table not read (the per-game table lists no game); the previous box scores are kept');
     rmSync(dir, { recursive: true, force: true });

@@ -2,19 +2,20 @@ import { EN_DASH, leagueClock, leagueClockPT, renderScore, shortDate } from '../
 import { gameHref } from '../../lib/game-id';
 import type { LiveBracketCard, LiveBracketDivision, LiveBracketRound, LiveBracketSlot } from '../../lib/postseason/sds-bracket';
 import { getTeamBySlug } from '../../lib/teams';
+import { capitalized } from '../words/capitalized';
+
 import {
   isTbdSide,
   type BracketCardView,
   type BracketDivisionView,
   type BracketRoundView,
   type BracketSideView,
-} from '../history/bracket-view';
-import { capitalized } from '../words/capitalized';
+} from './bracket-division-view';
 
 /**
  * The San Diego Section's published brackets as the shared bracket model (plan final-08, 2026-10-30): lib/postseason/sds-bracket.ts
- * LiveBracketDivision → components/history/bracket-view.ts BracketDivisionView, drawn on /playoffs#sds-bracket by
- * components/playoffs/SdsBracket.tsx with the archive's drawer (HistoryBracket.tsx BracketView). Pure, so
+ * LiveBracketDivision → bracket-division-view.ts BracketDivisionView, drawn on /playoffs#sds-bracket by
+ * components/playoffs/SdsBracket.tsx with the shared drawer (BracketView.tsx). Pure, so
  * tests/ui/sds-bracket.test.ts reads every word it prints.
  *
  * The words, all of them SEED_CLAIM-clean (scripts/copy-rules.ts; the ban covers every San Diego surface, and the

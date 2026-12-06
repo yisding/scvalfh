@@ -1,8 +1,6 @@
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { describe, expect, it } from 'vitest';
 
+import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, SOURCES_MAX, budgetLabel } from '../lib/pipeline/steps/assemble';
 import { snapshotContentHash } from '../lib/snapshot/snapshot-hash';
 import { SnapshotSchema } from '../lib/snapshot/snapshot-invariants';
 import { loadSnapshot, parseSnapshot } from '../lib/snapshot/snapshot-load';
@@ -16,14 +14,12 @@ import {
 import { TEAMS } from '../lib/teams';
 import type { Game, Snapshot } from '../lib/types';
 import { game } from './game-builder';
+import { readGoldenSnapshot } from './helpers';
 
-const V1_PATH = path.join(import.meta.dirname, 'golden', 'snapshot-2026-10-02.v1.json');
-const readV1 = (): unknown => JSON.parse(readFileSync(V1_PATH, 'utf8'));
-
-/** The committed v1 golden, upgraded: a real, valid v2 snapshot (deep copy on every call). */
-const MIGRATED = loadSnapshot(readV1());
+/** The frozen 2026-10-02 snapshot, loaded: a real, valid v2 snapshot (deep copy on every call). */
+const FROZEN = loadSnapshot(readGoldenSnapshot());
 function baseSnapshot(): Snapshot {
-  const s = structuredClone(MIGRATED);
+  const s = structuredClone(FROZEN);
   // Present on every live in-season run, and it carries a SECOND wall-clock stamp under a name
   // of its own. It belongs in the base fixture so the content-hash tests below actually see it.
   s.sbliveCrossCheck = {
@@ -69,18 +65,20 @@ function sbliveGame(over: Partial<Game> = {}): Game {
 describe('snapshot schema: accepts a real snapshot', () => {
   it('validates the migrated committed snapshot', () => {
     expect(() => parseSnapshot(baseSnapshot())).not.toThrow();
-    expect(MIGRATED.teams).toHaveLength(TEAMS.length);
-    expect(MIGRATED.teams).toHaveLength(102);
+    expect(FROZEN.teams).toHaveLength(TEAMS.length);
   });
 
-  it('loadSnapshot upgrades v1 and passes v2 through', () => {
-    const v2 = loadSnapshot(readV1());
+  it('loadSnapshot passes a loaded v2 file through unchanged', () => {
+    const v2 = loadSnapshot(readGoldenSnapshot());
     expect(v2.schemaVersion).toBe(2);
     expect(loadSnapshot(JSON.parse(JSON.stringify(v2)))).toEqual(v2);
   });
 
-  it('parseSnapshot refuses a v1 file (only loadSnapshot migrates)', () => {
-    expect(() => parseSnapshot(readV1())).toThrow(/snapshot failed validation/);
+  it('refuses a file with no schemaVersion (the SCVAL-only site wrote those; nothing upgrades one now)', () => {
+    const unversioned: Record<string, unknown> = readGoldenSnapshot();
+    delete unversioned.schemaVersion;
+    expect(() => parseSnapshot(unversioned)).toThrow(/snapshot failed validation[^]*schemaVersion/);
+    expect(() => loadSnapshot(unversioned)).toThrow(/snapshot failed validation[^]*schemaVersion/);
   });
 });
 
@@ -588,5 +586,19 @@ describe('snapshotContentHash', () => {
     ) as unknown as Snapshot;
     expect(Object.keys(reordered)).not.toEqual(Object.keys(a));
     expect(snapshotContentHash(a)).toBe(snapshotContentHash(reordered));
+  });
+});
+
+// The budgets were raised deliberately for the Southern California amendment (DESIGN-socal §2.2): a
+// change to them is a decision, so it is pinned here, with the labels printed from the constants.
+// tests/refresh/snapshot-file.test.ts holds the committed field hockey file to them.
+describe('the snapshot budgets', () => {
+  it('are 3.2 MB (warn 2.4 MB) and 280 source rows', () => {
+    expect([SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, SOURCES_MAX]).toEqual([3_200_000, 2_400_000, 280]);
+    expect([budgetLabel(SNAPSHOT_MAX_BYTES), budgetLabel(SNAPSHOT_WARN_BYTES), budgetLabel(1_600_000)]).toEqual([
+      '3.2 MB',
+      '2.4 MB',
+      '1.6 MB',
+    ]);
   });
 });

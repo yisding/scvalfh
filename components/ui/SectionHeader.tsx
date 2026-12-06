@@ -6,7 +6,7 @@ import Link from 'next/link';
  * - default, a SECTION head (`.sx-kicker`): the heading (an h2 is 22px in the condensed face, from
  *   the base rule), an optional fact beside it, and an optional action link pushed to the right.
  *   There is no rule above or below it: space separates sections, lines only separate rows. The
- *   `kicker` prop and the `.sx-kicker` / `.sx-kicker-rule` names are historical (tests assert them).
+ *   `kicker` prop and the `.sx-kicker` / `.sx-kicker-rule` names are historical.
  * - `strip`, a GROUP head inside a section (`.sx-strip`): a 36px tint strip with the name at the
  *   left (15px/700) and, together at the right end, the fact (`meta`: "Semifinals", "3 games") and
  *   one link (`action`: "Bracket"). For a competition on a day, a division's table in a rail or an

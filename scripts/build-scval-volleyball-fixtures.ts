@@ -36,13 +36,14 @@ import {
 } from '../lib/official/schema';
 import { assertDoubleRoundRobin } from '../lib/official/validate';
 import { IS_VOLLEYBALL } from '../lib/sports/current';
+import { officialSchedulePath, seasonStartYear } from '../lib/sports/seasons';
 import { resolveOfficialName } from '../lib/teams';
 import type { DivisionId } from '../lib/types';
 import { runCliIfMain } from './cli';
 
 const REPO = path.resolve(import.meta.dirname, '..');
 const SOURCE_DIR = path.join(REPO, 'tests', 'fixtures', 'official', 'source');
-const OUT = path.join(REPO, 'data', 'volleyball', 'official', 'scval-2026.json');
+const OUT = path.join(REPO, officialSchedulePath('volleyball', 'scval'));
 
 /** The day the two documents were read and transcribed. */
 export const TRANSCRIBED_ON = '2026-11-14';
@@ -61,7 +62,7 @@ export const SOURCES: ReadonlyArray<{ division: DivisionId; file: string; sha256
   },
 ];
 
-const YEAR = 2026;
+const YEAR = seasonStartYear('volleyball');
 const MONTHS: Readonly<Record<string, number>> = { SEPTEMBER: 9, OCTOBER: 10 };
 const WEEKDAYS = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
 

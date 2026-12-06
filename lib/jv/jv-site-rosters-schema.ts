@@ -10,6 +10,8 @@
 import { z } from 'zod';
 
 import { dateKey, httpUrl } from '../schema-primitives';
+import { SPORT_ID } from '../sports/current';
+import { seasonSpan } from '../sports/seasons';
 import { getTeamBySlug } from '../teams';
 
 export const JvSiteRosterPlayerSchema = z
@@ -40,7 +42,8 @@ export const JvSiteRosterSchema = z
     readUrl: httpUrl.nullable(),
     /** The page a reader opens to see the same list (Lick-Wilmerding's serves http only); null as `readUrl` is. */
     pageUrl: httpUrl.nullable(),
-    season: z.literal('2026-27'),
+    /** The build's season as a school year ('2026-27'): a list transcribed for another year is refused. */
+    season: z.literal(seasonSpan(SPORT_ID)),
     /** One sentence: how the list is known to be this season's. */
     seasonEvidence: z.string().min(1),
     checkedOn: dateKey,

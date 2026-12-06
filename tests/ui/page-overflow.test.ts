@@ -71,11 +71,8 @@ describe('no sideways page scroll', () => {
     expect(CSS).toContain('.sx-table tbody tr { position: relative; }');
   });
 
-  it('has no old card left to wrap inside, and still wraps a link set in a paragraph', () => {
-    // The pages dropped `.sx-card` (integration pass, 2026-11-12), so the flattened card and the two
-    // rules that let text wrap inside it are gone together. A sentence-long `.sx-action` set in a
-    // paragraph still wraps: /playoffs' NFHS link is wider than a 320px phone.
-    expect(CSS).not.toMatch(/\.sx-card\b/);
-    expect(CSS).toContain('p > .sx-action { white-space: normal; }');
+  it('wraps a link set in a paragraph', () => {
+    // A sentence-long `.sx-action` set in a paragraph wraps: /playoffs' NFHS link is wider than a 320px phone.
+    expect(CSS).toMatch(/(^|\})\s*p > \.sx-action \{[^}]*white-space:\s*normal/m);
   });
 });

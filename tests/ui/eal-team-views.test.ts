@@ -379,14 +379,15 @@ describe('/teams on the EAL corpus', () => {
     );
     expect(after.slice(0, after.indexOf(note)), 'app/teams/page.tsx note directly under the heading').not.toContain('<ul');
     expect(textOf(html).split(note).length - 1, 'app/teams/page.tsx note appears once').toBe(1);
+    // The view's group carries the config's note, and a league whose config has none carries none.
     const groups = eal.ti.buildTeamsByLeague().flatMap((s) => s.leagues);
-    // The EAL and the Sunset (a field hockey grouping, not the all-sports league of that name) carry one.
-    expect(groups.filter((g) => g.membershipNote).map((g) => g.league.id), 'components/teams/teams-index-view.ts groups').toEqual(['eal', 'sunset', 'independents']);
-    // Nine leagues and the LA independents' group (DESIGN §24.9).
-    expect(groups.length, 'components/teams/teams-index-view.ts nine league groups and the independents').toBe(10);
+    expect(groups.find((g) => g.league.id === 'eal')?.membershipNote, 'components/teams/teams-index-view.ts eal').toBe(note);
+    for (const g of groups) {
+      expect(g.membershipNote ?? null, `components/teams/teams-index-view.ts ${g.league.id}`).toBe(eal.l.getLeague(g.league.id).membershipNote ?? null);
+    }
   });
 
-  it('lists the six EAL teams, keeps the alignment sentence in the view, and carries no seed word', () => {
+  it('lists every EAL team, keeps the alignment sentence in the view, and carries no seed word', () => {
     const html = eal.renderIndex();
     const text = textOf(html);
     // The provenance lede is /about's now (DESIGN §33); the sentence itself is still the view's.
@@ -394,10 +395,11 @@ describe('/teams on the EAL corpus', () => {
       'the EAL publishes none, so its six teams are the ones MaxPreps lists in its EAL table, less Red Bluff, which is not fielding a varsity team in 2026.',
     );
     expect(text, 'app/teams/page.tsx: no lede under the title').not.toContain('the EAL publishes none');
-    for (const team of eal.d.getTeams({ league: 'eal' })) {
+    const teams = eal.d.getTeams({ league: 'eal' });
+    expect(teams.length, 'lib/teams.ts: the EAL has teams').toBeGreaterThan(0);
+    for (const team of teams) {
       expect(html, `app/teams/page.tsx ${team.slug}`).toContain(`<li data-team-slug="${team.slug}" data-team-tile="${team.slug}"`);
     }
-    expect(eal.d.getTeams({ league: 'eal' }), 'the EAL has six').toHaveLength(6);
     expect(text, 'app/teams/page.tsx').not.toMatch(/\b(\d+(st|nd|rd|th)|No\. ?\d+|top|first|second) seed(ed)?\b/i);
   });
 });

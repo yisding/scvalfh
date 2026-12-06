@@ -150,7 +150,7 @@ unchanged: 5 teams ok (95 players: Bella Vista 19, Chico 20, Davis 19, Lassen 15
 (Davis 2, Lassen 4, Pleasant Valley 1). The file then held 49 teams and 840 players (538 with a
 grade, 47 captains). Seven of the 28 new pages are kept as fixtures
 (`tests/fixtures/maxpreps/roster-{leigh,greenfield,del-mar,stevenson,monterey,
-university-sf,marin-catholic}.html`, tested by `tests/maxpreps-leagues.test.ts`). The adapter throws
+university-sf,marin-catholic}.html`, tested by `tests/rosters-other-leagues.test.ts`). The adapter throws
 on any positional drift (a failed team keeps its previous rows or is `error`, never a guessed row).
 A team's `status` says what its `players[]` are: `ok` (read this run), `empty` (page read, MaxPreps
 lists nobody), `carried-forward` (this run failed; the previous file's rows, with their own
@@ -2050,7 +2050,7 @@ by the player registry (m). No page reads it. **[V] 2026-11-14.**
 `pnpm build-players` (`scripts/build-players.ts`; the rules are `lib/players/registry-build.ts`, the reading
 of each file `lib/players/registry-sources.ts`). One record per person across every sport that lists players and
 every season the repository holds. **Internal: no page reads it**, nothing under `app/` or `components/` may import
-it (`tests/players-registry.test.ts`), and it is read from disk, never bundled. (The `playerId` values in the roster
+it (`tests/registry-internal.test.ts`), and it is read from disk, never bundled. (The `playerId` values in the roster
 overlays, the files filed by person and each sport's player index do travel in the server bundle; no page prints
 one, and the 2026-11-14 build's HTML and RSC payloads contain none.)
 - **It names people the repository did not name before.** The 2025-26 stat sheets (l2) add about 770 players
@@ -2748,8 +2748,8 @@ the untested plan the paragraph carried since the preseason).
   published MaxPreps page into `data/field-hockey/ccs-bracket-2026.json` (each division numbered 1-8; contract and
   rationale in `lib/postseason/ccs-bracket-schema.ts`; placeholder `{ "season": "2026-27", "retrievedOn": null, "source":
   null, "divisions": [] }`, so `getCcsSeeds()` is null and no seed is printed) and runs `pnpm test` before
-  committing it: `tests/ccs-bracket-file.test.ts` refuses a wrong count, a repeated or non-CCS team, seeds
-  9-16 or the divisions out of order, and the data cron's own Test step gates its commit on the suite.
+  committing it: `tests/ccs-bracket.test.ts` refuses a wrong count, a repeated or non-CCS team, seeds
+  9-16 or the divisions out of order.
 - **Whole brackets, where the site names no CCS division of its own** (volleyball; read 2026-11-14). A
   published bracket block on a MaxPreps tournament page lists every matchup: each school's id, name and seed,
   each side's result, the contest's id, an unplayed game's start, and the ids of the matchup that feeds each
@@ -4534,7 +4534,7 @@ GENDER_SPORT       = "girls,fieldhockey"
 TEAM_LEVEL         = "Varsity"
 ```
 
-Defined once in `lib/sports/field-hockey.ts` (`FIELD_HOCKEY_GIRLS_2026`) and re-exported under these
+Defined once in `lib/sports/field-hockey.ts` (`FIELD_HOCKEY_GIRLS_SEASON`) and re-exported under these
 names by `lib/season.ts`; re-asserted on every fetch run (§5), never hardcoded elsewhere (bar the
 values `tests/sports.test.ts` pins). Everything that differs by league lives in `lib/league-config/`.
 
@@ -4936,7 +4936,7 @@ classification evidence says it is a league game. This is decided once, in the p
 The normalized TypeScript model (`Team`, `Game`, `Standing`, `Snapshot`, `LeagueHealth`,
 `SourceId` etc.) lives in `lib/types.ts`; the snapshot is Zod-validated in
 `lib/snapshot/snapshot-schema.ts`, with the config cross-checks in `lib/snapshot/snapshot-invariants.ts` and the
-load path in `lib/snapshot/snapshot-load.ts` (schema version 2; a version-1 single-league file migrates in memory, a
+load path in `lib/snapshot/snapshot-load.ts` (schema version 2; a
 version-2 file written before a configured league existed gains that league on load, DESIGN §22.7, and a
 version-2 file whose games no longer classify under the current rules or registry (a `countsFor`, a
 `leagueDivision` or a `postseason` tag that differs from what the config gives today) is reclassified on load,
@@ -5014,7 +5014,7 @@ played); they are dropped and are no fixture's.
 `assertLedger` runs at import: a fixture is two registry teams on a day of a season; a contest, a league fixture
 and a (day, pair) are each in the ledger once; every fact is cited; a result names the fixture's own two teams.
 `ledgerProblems` checks the other way, against the games a run (or the committed snapshot,
-`tests/ledger.test.ts`) holds: a fixture whose linked contest is another pair, another day or another host than
+`tests/fixture-ledger.test.ts`) holds: a fixture whose linked contest is another pair, another day or another host than
 it states is reported in the run log and not applied.
 
 Who reads the ledger. The pipeline reads it once, as the editor's claims (`lib/claims/editor.ts`, the one module under
@@ -5222,27 +5222,17 @@ snapshot and claims file; a rule-2 game MaxPreps lists later), through `scripts/
 `HEAD`, a temporary git worktree) and on the working tree. It prints one line per run and file and exits 1 when any
 `snapshot.json` or `snapshot.meta.json` differs; the claims file is not compared.
 
-The tests, in `tests/claims/`. `shadow.test.ts` (and `shadow-volleyball.test.ts` for the volleyball build) runs every
-corpus, with and without a previous run (claims read from the file and seeded from the snapshot), every variant and
-the carry cases with `SCVAL_STAGE_TRACE=1`, which has each stage record what it read and published (`StageTrace`,
-`ctx.trace`; off in every real run). It compares five of those records with the rule the stage ran before the claims
-existed, kept in `support/legacy.ts` and `support/shadow.ts`, over the same input and reading the previous snapshot
-where the pipeline reads claims: at `maxpreps`, the games, their order and the contests carried against step 06 with
-the previous snapshot's games carried (a game's slug, aliases and `contentChangedAt` left out); at `official`, each
-division carried from the official claims against `carryOfficialForward` over the previous snapshot; at `sblive`, with
-no si.com data read, the disagreements carried against the previous snapshot's; at `sdsSheet`, the rows of the tabs
-not read or read with warnings against the rows read back from the previous snapshot's games; at `classify`, the view
-against `classifyGames` and `settleLevelFinal` over the game list (the volleyball file checks the first four). Every
-other comparison is of the view the run published against what the stage recorded, and the official and si.com stages
-against the games their steps returned: the `vnn`, `guards` and `results` stages and si.com's fills (rules 2 to 4) are
-compared with no earlier rule. That the pipeline publishes what it published before the claims rests on the tests that
-predate them, which call the rules through the list forms in `tests/support/list-steps.ts` (used only by tests), and
-on `pnpm claims-diff --rev <commit>`. `resolve.test.ts` holds the pure-resolve property; `claims-alone.test.ts` that a
+The tests, in `tests/claims/`. While the claims were being introduced, a shadow test ran every corpus and compared
+each stage with a copy, kept in the tests, of the rule the stage ran before the claims existed. The migration is done
+and that test and its copies are retired. That the pipeline publishes what it should rests on the corpus tests, which
+call the rules through the list forms in `tests/support/list-steps.ts` (used only by tests), and on
+`pnpm claims-diff --rev <commit>`. `official.test.ts` still reads one stage's record with `SCVAL_STAGE_TRACE=1`
+(`StageTrace`, `ctx.trace`; off in every real run). `resolve.test.ts` holds the pure-resolve property; `claims-alone.test.ts` that a
 run given only a claims file publishes the games written with it (caveat 5); `carry-fold.test.ts` that every MaxPreps
 game of a snapshot is its fixture's claims folded; `frozen.test.ts` that a frozen league keeps its MaxPreps claims;
 `supersede.test.ts` that a contest taking over another source's game joins its fixture; `empty-editor.test.ts` the
 ledger boundary of §4.1; `boundary.test.ts` that the site and the snapshot loader do not reach `lib/claims/`; and
-`committed.test.ts` that each committed claims file parses, is written as the pipeline writes it and is for its sport,
+`tests/refresh/claims-committed.test.ts`, which every refresh runs, that each committed claims file parses, is written as the pipeline writes it and is for its sport,
 and, when its `fetchedAt` is its snapshot's, gives every MaxPreps game of the snapshot a claim.
 
 **In the workflows.** The update-data workflows (`update-data.yml` and the soccer, basketball and volleyball ones)

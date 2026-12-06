@@ -12,7 +12,7 @@
  *    same days, with each round's site ("at Home Sites" through the semifinals, "CCS Finals at Neutral Sites").
  *    The feed names Oct 31 "D1-D5 Quarterfinals" and Nov 3 "Open Quarterfinals & D1-D5 1st Round", the two
  *    rounds the other way round from the Playoff Calendar; the Playoff Calendar's order is used.
- *  - MaxPreps' tournament page (VOLLEYBALL_GIRLS_2026.ccsBracketPath), read 2026-11-14: one bracket block each
+ *  - MaxPreps' tournament page (VOLLEYBALL_GIRLS_SEASON.ccsBracketPath), read 2026-11-14: one bracket block each
  *    for the Open Division and Divisions 1-5, all six published.
  *  - SCVAL Volleyball By-Laws Article V §1-§2: SCVAL's automatic berths (De Anza 1-3, El Camino 1).
  *  - BVAL Girls Volleyball By-Laws §3.5: BVAL's (Mt. Hamilton 1-3, the Santa Teresa and Almaden Valley
@@ -34,7 +34,7 @@ export const VOLLEYBALL_SECTIONS = [
     id: 'ccs', name: 'Central Coast Section', shortName: 'CCS', briefLabel: 'CCS', region: 'norcal',
     maxprepsSectionId: 'd9a9ef9c-db12-4669-888b-40ac8462a575',
     // The CCS holds a girls volleyball championship: an Open Division and Divisions 1-5 (CCS_PLAYOFF_CALENDAR).
-    holdsFieldHockeyChampionship: true,
+    holdsChampionship: true,
     officialUrl: CCS_VOLLEYBALL_CALENDAR,
     rulesSource: { name: 'CCS 2026-27 Playoff Calendar', url: CCS_PLAYOFF_CALENDAR, format: 'PDF' },
     shootout: null,

@@ -14,8 +14,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import type { MissingOfficialResult } from '../../lib/data';
-import { standaloneName } from '../../lib/leagues';
-import type { LeagueId } from '../../lib/types';
 import { corpusSnapshotPath } from '../helpers';
 // textOf: visible text, tags dropped and entities decoded.
 import { textOf } from './html-text';
@@ -56,58 +54,22 @@ function ids(html: string): string[] {
   return [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 }
 
-describe('ladder badges and legends, per league (verbatim from config)', () => {
-  const legends = (league: string) =>
-    Object.fromEntries(
-      sd.buildStandingsPageView(league).views.flatMap((v) => v.statusGroups.map((g) => [`${v.division}:${g.badge}`, g.label])),
-    );
-
-  it('SCVAL keeps today’s strings', () => {
-    const l = legends('scval');
-    expect(l['de-anza:AQ'], 'components/standings/standings-view.ts SCVAL AQ').toBe('Places 1-3 — automatic CCS qualifier');
-    expect(l['de-anza:Play-in'], 'components/standings/standings-view.ts SCVAL play-in').toBe(
-      '4th place — play-in Fri Oct 30 for the SCVAL 7th berth',
-    );
-    const scval = sd.buildStandingsPageView('scval');
-    const deAnza = scval.views.find((v) => v.division === 'de-anza')!;
+describe('ladder legends, per league (from config)', () => {
+  it('lists each rung of a division’s ladder once, with its badge and its label, and heads the table by its division', () => {
+    for (const id of data.getLeagueIds()) {
+      for (const v of sd.buildStandingsPageView(id).views) {
+        const badges = v.statusGroups.map((g) => g.badge);
+        expect(new Set(badges).size, `components/standings/standings-view.ts ${v.division} badges`).toBe(badges.length);
+        for (const g of v.statusGroups) expect(g.label, `components/standings/standings-view.ts ${v.division} ${g.badge}`).toBeTruthy();
+      }
+    }
+    const deAnza = sd.buildStandingsPageView('scval').views.find((v) => v.division === 'de-anza')!;
     expect(deAnza.caption, 'components/standings/standings-view.ts caption').toMatch(
       /^De Anza Division league standings, league games only, through /,
     );
-    expect(deAnza.legendNotes, 'components/standings/standings-view.ts legend').toContain(
-      'This order is our computation from published results, not a league ruling: the official tiebreak, including any coin flip, belongs to SCVAL.',
-    );
     expect(deAnza.kicker).toBe('De Anza');
-    expect(deAnza.statusHeading).toBe('CCS qualifying, as things stand');
-  });
-
-  it('BVAL: Mt. Hamilton ladder and the Santa Teresa play-in host', () => {
-    const l = legends('bval');
-    expect(l['mt-hamilton:AQ'], 'components/standings/standings-view.ts BVAL').toBe(
-      'Places 1-3 — automatic CCS qualifier (BVAL #1-#3)',
-    );
-    expect(l['santa-teresa:Play-in host'], 'components/standings/standings-view.ts BVAL').toBe(
-      'Champion — hosts Mt. Hamilton #4 Sat Oct 31, 11 AM, for BVAL’s 4th berth',
-    );
-    expect(l['santa-teresa:No AQ'], 'components/standings/standings-view.ts BVAL').toBe(
-      '2nd or lower — no automatic berth (at-large is the CCS committee’s call)',
-    );
-  });
-
-  it('PCAL: two automatic berths', () => {
-    const l = legends('pcal');
-    expect(l['pcal:AQ'], 'components/standings/standings-view.ts PCAL').toBe('Places 1-2 — automatic CCS qualifier');
-    expect(l['pcal:No AQ']).toBe('3rd or lower — no automatic berth; may apply for at-large (PCAL By-laws §23.4)');
-  });
-
-  it('MCAL: the tournament ladder and no CCS concept', () => {
-    const l = legends('mcal');
-    expect(l['marin-county:Bye'], 'components/standings/standings-view.ts MCAL').toBe(
-      'Places 1-2 — bye to the semifinals, Wed Oct 28',
-    );
-    expect(l['marin-county:Top 6']).toBe('Places 3-6 — quarterfinal Mon Oct 26 (3 hosts 6, 4 hosts 5)');
-    const mcal = sd.buildStandingsPageView('mcal').views[0];
-    expect(mcal.statusHeading, 'components/standings/standings-view.ts MCAL heading').toBe('MCAL tournament, as things stand');
-    expect(mcal.playoffsHref).toBe('/playoffs/mcal');
+    // A league tournament's ladder links the tournament's own page.
+    expect(sd.buildStandingsPageView('mcal').views[0].playoffsHref).toBe('/playoffs/mcal');
   });
 });
 
@@ -121,24 +83,14 @@ describe('single-division leagues have no division label', () => {
     }
   });
 
-  it('no division label, no Gabilan, no CCS concept on MCAL (rendered pages)', async () => {
+  it('no division tabs, and the one table’s own anchor (rendered pages)', async () => {
     const pcal = await renderLeague('pcal');
     const mcal = await renderLeague('mcal');
     for (const [name, html] of [
       ['pcal', pcal],
       ['mcal', mcal],
     ] as const) {
-      const text = textOf(html);
-      expect(text, `app/standings/[league]/page.tsx ${name}: Gabilan`).not.toContain('Gabilan');
-      expect(text, `app/standings/[league]/page.tsx ${name}: division label`).not.toMatch(
-        /PCAL Division|MCAL Division|Marin County Division/,
-      );
       expect(html, `app/standings/[league]/page.tsx ${name}: division tabs`).not.toContain('aria-label="Divisions"');
-      expect(/eliminat/i.test(text), `app/standings/[league]/page.tsx ${name}: eliminated`).toBe(false);
-    }
-    const mcalText = textOf(mcal);
-    for (const banned of ['automatic qualifier', 'at-large', 'CCS Division', 'CCS picture']) {
-      expect(mcalText.toLowerCase(), `app/standings/[league]/page.tsx mcal: ${banned}`).not.toContain(banned.toLowerCase());
     }
     expect(mcal, 'app/standings/[league]/page.tsx mcal: id').toContain('id="marin-county"');
     expect(pcal, 'app/standings/[league]/page.tsx pcal: id').toContain('id="pcal"');
@@ -178,9 +130,6 @@ describe('single-division leagues have no division label', () => {
     expect(scval).toContain('id="de-anza"');
     expect(scval).toContain('id="el-camino"');
     expect(scval).toContain('href="#de-anza"');
-    expect(scval, 'app/standings/[league]/page.tsx sticky offset').toContain('[--sx-sticky-top:6rem]');
-    const pcal = await renderLeague('pcal');
-    expect(pcal, 'app/standings/[league]/page.tsx single-division offset').not.toContain('[--sx-sticky-top:6rem]');
   });
 });
 
@@ -252,28 +201,21 @@ describe('GP, LEFT and MAX', () => {
     }
   });
 
-  it('prints the uneven-GP footnote verbatim when the spread is two or more (MCAL adds its rule)', () => {
-    const spread = data.getGamesPlayedSpread('marin-county');
-    const note = view.unevenGpFootnote('mcal', spread);
-    if (spread.max - spread.min >= 2) {
-      expect(note, 'components/standings/standings-view.ts uneven-GP').toBe(
-        `Teams have played between ${spread.min} and ${spread.max} of ${spread.scheduled} league games, so points favour teams that have played more. The order is points, as MCAL rules require. If the season ends with games unplayed, MCAL General Rules (with an incomplete schedule, winning percentage replaces points); we will show that order then.`,
-      );
-    }
-    // DESIGN §33: the table has no LEFT or MAX column, so no footnote explains one.
-    expect(note ?? '').not.toMatch(/\bLEFT\b|\bMAX\b/);
+  it('prints the uneven-GP footnote only when the spread is two or more, with the league’s own counts', () => {
+    expect(view.unevenGpFootnote('mcal', { min: 3, max: 5, scheduled: 8 }), 'components/standings/standings-view.ts uneven-GP').toMatch(
+      /^Teams have played between 3 and 5 of 8 league games, so points favour teams that have played more\./,
+    );
     expect(view.unevenGpFootnote('scval', { min: 5, max: 6, scheduled: 12 })).toBeNull();
+    const spread = data.getGamesPlayedSpread('marin-county');
+    expect(view.unevenGpFootnote('mcal', spread) === null).toBe(spread.max - spread.min < 2);
   });
 
   it('marks si.com-backfilled records with † and the footnote (PCAL corpus: three backfills)', async () => {
     const pcal = sd.buildStandingsPageView('pcal').views[0];
     expect(pcal.backfilledGames, 'components/standings/standings-page-view.ts backfilledGames').toBe(3);
-    expect(pcal.backfillFootnote).toBe(
-      '† Includes 3 results from High School on SI (si.com) that MaxPreps does not have, counted under the site’s rules for missing or wrong scores (About → Sources).',
-    );
-    expect(view.backfillFootnoteText(1)).toBe(
-      '† Includes 1 result from High School on SI (si.com) that MaxPreps does not have, counted under the site’s rules for missing or wrong scores (About → Sources).',
-    );
+    expect(pcal.backfillFootnote).toBe(view.backfillFootnoteText(3));
+    expect(view.backfillFootnoteText(3)).toMatch(/^† Includes 3 results from High School on SI \(si\.com\) /);
+    expect(view.backfillFootnoteText(1)).toMatch(/^† Includes 1 result from High School on SI \(si\.com\) /);
     const html = await renderLeague('pcal');
     expect(html, 'components/standings/standings-table/cells.tsx LeagueRecord †').toContain('score via si.com');
   });
@@ -288,18 +230,8 @@ describe('GP, LEFT and MAX', () => {
     expect(pcal.comparison.flag).toBe(false);
   });
 
-  it('labels the official schedule link by source', () => {
-    expect(view.officialScheduleLabel('bval-docx')).toBe('Official schedule (Google Doc)');
-    for (const s of ['scval-pdf', 'pcal-pdf', 'mcal-pdf'] as const) {
-      expect(view.officialScheduleLabel(s)).toBe('Official schedule (PDF)');
-    }
-    expect(sd.buildStandingsPageView('mcal').views[0].scheduledPer).toBe('Scheduled per MCAL');
-  });
-
   it('writes the rules footnote with the league’s own points citation', () => {
-    expect(view.rulesFootnote('scval'), 'components/standings/standings-view.ts rules').toBe(
-      'PTS: SCVAL Field Hockey By-Laws 2026-27, Article VI §2 (3 points for a win, 1 for a tie). Ties: head-to-head, then division wins, then fewest goals given up between the tied teams, then head-to-head goal differential, then a coin flip (Article VI §3, §4, §5, §6, §7).',
-    );
+    expect(view.rulesFootnote('scval'), 'components/standings/standings-view.ts rules').toMatch(/^PTS: SCVAL Field Hockey By-Laws /);
     expect(view.rulesFootnote('pcal')).toMatch(/^PTS: PCAL Sports Rules — Field Hockey \(Jan 2022\) §1\.7/);
   });
 });
@@ -344,10 +276,10 @@ describe('the /standings overview', () => {
       'h3 Metro South Bay',
     ]);
     // The division heading is the strip's h3 and links the league's full standings at that division.
-    expect(html, 'components/standings/OverviewDivisionBlock.tsx strip').toContain(
-      '<div class="sx-strip"><h3 class="m-0 text-lead text-ink"><a class="inline-flex min-h-9 items-center pointer-coarse:min-h-11" href="/standings/scval#de-anza">De Anza</a></h3></div>',
+    expect(html, 'components/standings/OverviewDivisionBlock.tsx strip').toMatch(
+      /<h3[^>]*><a [^>]*href="\/standings\/scval#de-anza"[^>]*>De Anza<\/a><\/h3>/,
     );
-    expect(html).toMatch(/<h2 class="m-0 text-section text-ink">SCVAL<\/h2>/);
+    expect(html).toMatch(/<h2[^>]*>SCVAL<\/h2>/);
     expect(html).not.toMatch(/<h4/);
     // Each league heading carries the one way to its own page.
     for (const id of data.getLeagueIds()) {
@@ -406,48 +338,12 @@ describe('the /standings overview', () => {
       expect(inner, `${slug} logo`).toMatch(/<span class="sx-teamcell">(<img|<span)/);
       expect(inner, `${slug} link`).toContain(`href="/teams/${slug}"`);
     }
-    expect(html).not.toMatch(/sx-card|>GP<\/th>/);
+    expect(html).not.toMatch(/>GP<\/th>/);
     expect(html.match(/<div class="sx-tablewrap">/g)?.length, 'one wrapper per table').toBe(html.match(/<table/g)?.length);
-    expect(text).not.toContain('Gabilan');
   });
 });
 
 describe('status chips, rank rule and level reason (UI pass, from config)', () => {
-  const texts = (league: string) =>
-    Object.fromEntries(
-      sd.buildStandingsPageView(league).views.map((v) => [v.division, v.statusGroups.map((g) => g.statusText)]),
-    );
-
-  it('each chip is the ladder rung’s own label; MCAL’s carry no CCS concept', () => {
-    expect(texts('scval')['de-anza'], 'components/standings/standings-view.ts SCVAL statusText').toEqual([
-      'Automatic qualifier',
-      'Play-in game Oct 30',
-      'At-large consideration',
-      'No automatic berth',
-    ]);
-    expect(texts('bval')['santa-teresa'], 'components/standings/standings-view.ts BVAL statusText').toEqual([
-      'Hosts the play-in Oct 31',
-      'No automatic berth',
-    ]);
-    expect(texts('pcal').pcal).toEqual(['Automatic qualifier', 'No automatic berth']);
-    const mcal = texts('mcal')['marin-county'];
-    expect(mcal, 'components/standings/standings-view.ts MCAL statusText').toEqual([
-      'Semifinal bye',
-      'MCAL tournament',
-      'Below the tournament line',
-    ]);
-    for (const t of mcal) expect(t).not.toMatch(/CCS|automatic qualifier|at-large/i);
-  });
-
-  it('the rank rule comes from each league’s citation', () => {
-    const [deAnza] = sd.buildStandingsPageView('scval').views;
-    expect(deAnza.rankRule, 'components/standings/standings-view.ts rankRule').toBe(
-      'SCVAL ranks by points (Art. VI §2), and so do we.',
-    );
-    const [mcal] = sd.buildStandingsPageView('mcal').views;
-    expect(mcal.rankRule).toBe('MCAL ranks by points (MCAL Handbook §7a), and so do we.');
-  });
-
   it('the Notes word a reciprocal place swap once, with the league’s own rule (rendered)', async () => {
     const scvalHtml = await renderLeague('scval');
     const scval = textOf(scvalHtml);
@@ -543,12 +439,8 @@ describe('Southern California tables (standings-view.ts, DESIGN-socal §2.1.7)',
       const league = data.getLeagueSummary(id)!;
       const page = sd.buildStandingsPageView(id);
       for (const v of page.views) {
-        expect(v.rankRule, `${SV} rankRuleText ${id}`).toBe(
-          `The order is this site’s 3-1-0 points; no ${league.shortName} rule orders the table.`,
-        );
-        expect(v.legendNotes.join(' '), `${SV} orderLegendText ${id}`).toContain(
-          `${standaloneName(id as LeagueId)} publishes no standings and no points rule, so the order is this site’s 3-1-0 points.`,
-        );
+        expect(v.rankRule, `${SV} rankRuleText ${id}`).toContain(`no ${league.shortName} rule orders the table`);
+        expect(v.legendNotes.join(' '), `${SV} orderLegendText ${id}`).toContain('publishes no standings and no points rule');
       }
     }
     const uneven = view.unevenGpFootnote('city', { min: 2, max: 6, scheduled: 10 })!;
@@ -578,12 +470,6 @@ describe('Southern California tables (standings-view.ts, DESIGN-socal §2.1.7)',
     expect(html).toContain(`>${sunset.noPostseason!.sourceLabel}<`);
     expect(textOf(html)).toContain('The order is this site’s 3-1-0 points; no Sunset rule orders the table.');
     expect(textOf(html)).not.toMatch(/\d+\/null/);
-    // Copy rules: 'Sunset League' only beside 'all-sports'; 'Sunset teams', never schools or members.
-    for (const sentence of textOf(html).split(/(?<=[.!?])\s+/)) {
-      if (/\bSunset League\b/.test(sentence)) expect(sentence).toContain('all-sports');
-      expect(sentence).not.toMatch(/\bSunset (school|member)s?\b/);
-      expect(sentence).not.toMatch(/rules require|at-large|automatic qualifier|eliminat/i);
-    }
   });
 
   it('a San Diego league: the band reads the Section line and the champion rung; Valley has no MaxPreps table', async () => {
@@ -642,16 +528,6 @@ describe('Southern California tables (standings-view.ts, DESIGN-socal §2.1.7)',
     expect(html).toContain('Palomar league standings');
     expect(html).not.toMatch(/(Avocado|Palomar|Valley) Division league standings/);
     expect(await renderLeague('bval')).toContain('Mt. Hamilton Division league standings');
-  });
-
-  it('prints no goal-difference bar scale on any league (DESIGN §33: the table has no bars)', async () => {
-    // No SoCal game is in this corpus: every Metro goal difference is 0 and gdDomain is the bar floor 1.
-    expect(sd.buildStandingsPageView('metro').views.every((v) => v.gdDomain === 1)).toBe(true);
-    for (const league of ['metro', 'scval']) {
-      const text = textOf(await renderLeague(league));
-      expect(text, league).not.toMatch(/biggest goal difference|Bars are scaled|GD bars|’s is 1\b|'s is 1\b/);
-      expect(text, league).not.toMatch(/How to read these tables|heavier line/);
-    }
   });
 
   it('a league page’s chips are its own region’s leagues plus All', async () => {

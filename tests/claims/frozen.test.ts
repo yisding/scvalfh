@@ -16,21 +16,17 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { claimsFileText, parseClaimsText } from '../../lib/claims/file';
 import type { ClaimsFile } from '../../lib/claims/types';
 import { GUID_RE } from '../../lib/game-id';
-import type { PipelineSteps } from '../../lib/pipeline/contract';
-import { stepOfficial } from '../../lib/pipeline/steps/official';
-import { stepSblive } from '../../lib/pipeline/steps/sblive';
 import { loadSnapshot } from '../../lib/snapshot/snapshot-load';
 import type { Snapshot } from '../../lib/types';
 import { variantDir } from '../helpers';
 import { snapshotOf } from '../pipeline/support/run-corpus';
+import { STEPS, maxprepsRefs } from './support/fixtures';
 
-const STEPS: PipelineSteps = { official: stepOfficial, sblive: stepSblive };
 /** The Leigh at Gilroy game of 9/17, a BVAL league final in the previous snapshot and in the corpus's feeds. */
 const LISTED = 'd5522657-4790-463d-9466-a50bfe4470f0';
 /** The id the previous snapshot publishes that game under: MaxPreps has re-keyed it since. */
 const REKEYED = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
 
-const maxprepsRefs = (claims: ClaimsFile) => new Set(claims.fixtures.flatMap((f) => (f.claims.maxpreps ? [f.claims.maxpreps.ref] : [])));
 const publishedGuids = (snapshot: Snapshot) => new Set(snapshot.games.filter((g) => GUID_RE.test(g.contestId)).map((g) => g.contestId));
 
 function previousWithRekeyedGame(): Snapshot {

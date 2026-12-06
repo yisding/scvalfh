@@ -486,7 +486,7 @@ export function assertLeagues(): void {
       if (event.entrants.length < 2) fail(`${s.id}.outsideTournament ${event.id}: needs at least two entrants`);
       if (new Set(event.entrants).size !== event.entrants.length) fail(`${s.id}.outsideTournament ${event.id}: an entrant is listed twice`);
       if (!event.name.trim() || !event.note.trim() || !event.organizer.trim()) fail(`${s.id}.outsideTournament ${event.id}: needs a name, an organizer and a note`);
-      if (s.holdsFieldHockeyChampionship) fail(`${s.id}: an outside tournament belongs to a section with no championship of its own`);
+      if (s.holdsChampionship) fail(`${s.id}: an outside tournament belongs to a section with no championship of its own`);
       for (const l of LEAGUES) {
         if (l.sectionId === s.id && l.postseason.kind !== 'no-postseason') {
           fail(`${s.id}.outsideTournament ${event.id}: ${l.id} has a postseason of its own, so its games cannot be read as the tournament's`);
@@ -812,7 +812,7 @@ export function assertLeagues(): void {
         if (!ps.citations.pennant.trim()) fail(`${l.id}: citations.pennant names the title rule's source`);
         {
           const site = ps.finalSite;
-          // The address is the site school's (data/field-hockey/schools.json); lib/teams.ts checks the slug is a member.
+          // The address is the site school's (lib/schools/table); lib/teams.ts checks the slug is a member.
           // null: the league has published no site yet (the VAL's "TBD Field").
           if (site !== null) {
             if (!site.venue.trim()) fail(`${l.id}: finalSite needs a venue`);

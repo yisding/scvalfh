@@ -96,11 +96,7 @@ const scoreboard = (teams: Array<{ name: string; image: string | null }>) =>
   });
 
 describe('sblive identity: the resolver, step by step', () => {
-  it('lists exactly the eleven statewide namesakes', () => {
-    expect([...STATEWIDE_AMBIGUOUS].sort()).toEqual([
-      'davis', 'delnorte', 'granitehills', 'losaltos', 'marina', 'missionvista', 'sanmarcos', 'santaclara',
-      'southwest', 'university', 'westview',
-    ]);
+  it('finds a statewide namesake by its normalized name', () => {
     expect(STATEWIDE_AMBIGUOUS.has(normalizeTeamKey('Los Altos High School'))).toBe(true);
   });
 
@@ -282,7 +278,7 @@ describe('sblive identity: the captured si.com pages', () => {
     expect(namesakes.map((r) => r.sbliveTeamId).sort()).toEqual(['456804', '458731', '458756']);
     expect(namesakes.every((r) => r.slug === null)).toBe(true);
     // These three Southern California league pages (si.com's Pacific Coast, Hacienda and Tri-County
-    // Athletic) list 22 teams, none of them one of our 99: no Sunset team and no San Diego Section
+    // Athletic) list 22 teams, none of them one of ours: no Sunset team and no San Diego Section
     // team plays in those leagues, so adding the SoCal registry changes nothing here.
     expect(refs).toHaveLength(22);
     expect(refs.filter((r) => r.slug !== null)).toEqual([]);
@@ -336,7 +332,7 @@ describe('sblive identity: the captured si.com pages', () => {
 
   it('scoreboards: the Southern California sides resolve to our teams through their logo ids', () => {
     const sides = [...parseScoresPage(read('scores-2026-09-23.html')), ...parseScoresPage(read('scores-2026-09-30.html'))].flatMap((g) => g.sides);
-    const socal = new Set(TEAMS.slice(49).map((t) => t.slug));
+    const socal = new Set(TEAMS.filter((t) => t.section === 'ss' || t.section === 'sds').map((t) => t.slug));
     const ours = sides.filter((s) => s.slug !== null && socal.has(s.slug));
     // Every SoCal side on the two captured scoreboards that resolves does so by a si.com id.
     expect(ours.length).toBeGreaterThan(0);

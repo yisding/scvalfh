@@ -44,7 +44,7 @@ describe('the time notes', () => {
 
 describe('the division texts', () => {
   it('reads Mt. Hamilton boys basketball: its seven teams, 42 games and the revision date', () => {
-    const parsed = parseDivisionText('mt-hamilton', source('bval-basketball-boys-mt-hamilton-2026.txt'));
+    const parsed = parseDivisionText('mt-hamilton', source('bval-basketball-boys-mt-hamilton-2026.txt'), 2026);
     expect(parsed.teams).toEqual(['CHRISTOPHER', 'EVERGREEN VALLEY', 'LEIGH', 'PIONEER', 'SANTA TERESA', 'WESTMONT', 'WILLOW GLEN']);
     expect(parsed.games).toHaveLength(42);
     expect(parsed.games[0]).toEqual({ date: '2027-01-06', away: 'Willow Glen', home: 'Santa Teresa', note: null });
@@ -52,7 +52,7 @@ describe('the division texts', () => {
   });
 
   it('reads West Valley girls soccer: a note touching the name, and Gunderson with no JV team', () => {
-    const parsed = parseDivisionText('west-valley', source('bval-soccer-girls-west-valley-2026.txt'));
+    const parsed = parseDivisionText('west-valley', source('bval-soccer-girls-west-valley-2026.txt'), 2026);
     expect(parsed.games).toHaveLength(90);
     expect(parsed.noJv).toEqual(['GUNDERSON']);
     expect(parsed.games.find((g) => g.away === 'Independence' && g.home === 'Yerba Buena')?.note).toBe('4p/6p');

@@ -1,7 +1,12 @@
 /**
- * v1 → v2 in memory (SPEC §4.3): the committed SCVAL-only snapshot keeps loading. And the "league
- * added" upgrade (v2 → v2): a file written before the EAL existed keeps loading too, and so does a
- * NorCal file written before the Sunset and the three San Diego leagues (and their two sections).
+ * The upgrades a stored v2 file gets in memory when it is loaded (lib/snapshot/snapshot-migrate.ts), each tried
+ * on a file put back to how one from before the change looked. The "league added" upgrade: a file written before
+ * the EAL existed keeps loading, and so does a NorCal file written before the Sunset and the three San Diego
+ * leagues (and their two sections). Then "rules changed", "bracket games", "recorded results" and "championship
+ * flag renamed", each under its own heading.
+ *
+ * Two files are cut up for it, both frozen and both as loadSnapshot reads them today: the 2026-10-02 snapshot
+ * (tests/helpers.ts GOLDEN_SNAPSHOT) and the finished 2026 season's (FINAL_2026_SNAPSHOT, `COMMITTED` below).
  */
 
 import { readFileSync } from 'node:fs';
@@ -13,19 +18,19 @@ import { sideOutcome } from '../lib/format';
 import { ccsBracketGames } from '../lib/postseason/ccs-bracket';
 import { isUnsettledLevelFinal, settleLevelFinal } from '../lib/postseason/level-final';
 import { requireCcs } from '../lib/league-config/sections';
-import { LEAGUES, leaguesInRegion } from '../lib/leagues';
+import { LEAGUES, leagueOfDivision, leaguesInRegion } from '../lib/leagues';
 import { buildSeason } from '../lib/snapshot/season-build';
 import {
   addConfiguredLeagues,
   countsOf,
-  isSnapshotV1,
+  hasLegacyChampionshipFlag,
   lacksConfiguredLeagues,
-  migrateV1ToV2,
   needsPlayoffGames,
   needsReclassification,
+  needsRecordedResults,
   rebuildPlayoffGames,
   reclassify,
-  needsRecordedResults,
+  renameChampionshipFlag,
 } from '../lib/snapshot/snapshot-migrate';
 import { loadSnapshot, parseSnapshot } from '../lib/snapshot/snapshot-load';
 import { stableStringify } from '../lib/stable-json';
@@ -34,185 +39,45 @@ import { computeStandings, divisionGames } from '../lib/standings/engine';
 import { TEAMS, teamsInLeague } from '../lib/teams';
 import type { Game, ReportedRecord, Snapshot, TeamId } from '../lib/types';
 import { game } from './game-builder';
-import { VARIANTS_DIR } from './helpers';
+import { VARIANTS_DIR, final2026SnapshotRaw, readGoldenSnapshot } from './helpers';
 
-const GOLDEN = path.join(import.meta.dirname, 'golden');
-const readV1 = (): Record<string, unknown> =>
-  JSON.parse(readFileSync(path.join(GOLDEN, 'snapshot-2026-10-02.v1.json'), 'utf8')) as Record<string, unknown>;
-const golden = JSON.parse(readFileSync(path.join(GOLDEN, 'scval-committed.json'), 'utf8')) as {
-  standings: unknown[];
-};
+/**
+ * The frozen 2026-10-02 snapshot as loadSnapshot reads it today: current by construction, so a file cut from it
+ * below is stale in the one way its test names.
+ */
+const frozen: Snapshot = loadSnapshot(readGoldenSnapshot());
 
-const v1 = readV1();
-const v1Games = v1.games as Array<Game & { official?: { scheduledDate: string } }>;
-const migrated: Snapshot = parseSnapshot(migrateV1ToV2(readV1()));
-const SCVAL = ['de-anza', 'el-camino'];
+/** A file with its `schemaVersion` taken off: none of the upgrades is for one (the SCVAL-only site wrote those). */
+function unversioned(file: object): Record<string, unknown> {
+  const out: Record<string, unknown> = { ...file };
+  delete out.schemaVersion;
+  return out;
+}
 
-describe('isSnapshotV1', () => {
-  it('recognises v1 and nothing else', () => {
-    expect(isSnapshotV1(readV1())).toBe(true);
-    expect(isSnapshotV1(migrated)).toBe(false);
-    expect(isSnapshotV1(null)).toBe(false);
-    expect(isSnapshotV1({ season: { leagues: [] } })).toBe(false);
-    expect(() => migrateV1ToV2(migrated)).toThrow(/not a v1 snapshot/);
+describe('the frozen 2026-10-02 snapshot (the file the stale files below are cut from)', () => {
+  it('is a v2 file of its date (no game URLs, no recorded results), and nothing is left to upgrade once loaded', () => {
+    const raw = readGoldenSnapshot();
+    expect(raw.schemaVersion).toBe(2);
+    expect(parseSnapshot(raw).games.every((g) => g.slug === undefined)).toBe(true);
+    expect(needsRecordedResults(raw)).toBe(true);
+    expect(frozen.games.every((g) => typeof g.slug === 'string')).toBe(true);
+    expect(hasLegacyChampionshipFlag(frozen)).toBe(false);
+    expect(lacksConfiguredLeagues(frozen)).toBe(false);
+    expect(needsReclassification(frozen)).toBe(false);
+    expect(needsRecordedResults(frozen)).toBe(false);
+    expect(needsPlayoffGames(frozen)).toBe(false);
   });
 
-  it('does not mutate its input', () => {
-    const raw = readV1();
-    const before = JSON.stringify(raw);
-    migrateV1ToV2(raw);
-    expect(JSON.stringify(raw)).toBe(before);
-  });
-});
-
-describe('migrateV1ToV2 on the committed v1 golden', () => {
-  it('parses as v2 with the 102-team registry, in registry order', () => {
-    expect(migrated.schemaVersion).toBe(2);
-    expect(migrated.teams.map((t) => t.id)).toEqual(TEAMS.map((t) => t.id));
-    expect(migrated.teams).toHaveLength(102);
-    expect(migrated.standings).toHaveLength(102);
-    expect(migrated.fetchedAt).toBe(v1.fetchedAt);
+  it('holds the whole registry, with results for the SCVAL alone', () => {
+    expect(frozen.teams.map((t) => t.id)).toEqual(TEAMS.map((t) => t.id));
+    expect(frozen.season.leagues.map((l) => l.id)).toEqual(LEAGUES.map((l) => l.id));
+    expect(frozen.games).toHaveLength(158);
+    expect(frozen.games.filter((g) => g.countsFor !== null).every((g) => leagueOfDivision(g.countsFor!).id === 'scval')).toBe(true);
+    expect(frozen.leagueHealth.filter((h) => h.state !== 'degraded').map((h) => h.leagueId)).toEqual(['scval']);
   });
 
-  it('keeps the SCVAL standings rows byte-identical', () => {
-    expect(stableStringify(migrated.standings.filter((s) => SCVAL.includes(s.division)))).toBe(
-      stableStringify(golden.standings),
-    );
-  });
-
-  it('gives every new team a "no results reported" row, listed last', () => {
-    for (const s of migrated.standings.filter((r) => !SCVAL.includes(r.division))) {
-      expect(s.hasReportedResults, s.slug).toBe(false);
-      expect(s.computed.gp, s.slug).toBe(0);
-      expect(s.reported).toBeNull();
-      // NorCal rows say 'results reported'; a 'site'-ordered SoCal row says 'games counted' (lib/standings/engine.ts
-      // tiebreakNote: SoCal copy avoids the word 'results').
-      expect(s.tiebreak.note, s.slug).toMatch(
-        /^No (division|league) (results reported|games counted) for /,
-      );
-    }
-    const leigh = migrated.standings.find((s) => s.slug === 'leigh')!;
-    expect(leigh.tiebreak.note).toMatch(/^No division results reported for Leigh, so it is listed last; Mt\. Hamilton order/);
-    const carmel = migrated.standings.find((s) => s.slug === 'carmel')!;
-    expect(carmel.tiebreak.note).toMatch(/^No league results reported for Carmel, so it is listed last; PCAL order/);
-  });
-
-  it('re-resolves sides: Leigh now carries slug leigh', () => {
-    const before = v1Games.filter((g) => g.home.name === 'Leigh' || g.away.name === 'Leigh');
-    expect(before.length).toBeGreaterThan(0);
-    for (const g of before) {
-      expect([g.home.slug, g.away.slug]).not.toContain('leigh');
-      const after = migrated.games.find((m) => m.contestId === g.contestId)!;
-      const side = after.home.name === 'Leigh' ? after.home : after.away;
-      expect(side.slug).toBe('leigh');
-      expect(after.leagueDivision).toBeNull(); // an SCVAL opponent: never same-division
-    }
-    // A San Diego opponent is a registry side now too, in no table with its SCVAL opponent.
-    const scripps = migrated.games.filter((g) => g.home.name === 'Scripps Ranch' || g.away.name === 'Scripps Ranch');
-    expect(scripps.length).toBeGreaterThan(0);
-    for (const g of scripps) {
-      expect([g.home.slug, g.away.slug]).toContain('scripps-ranch');
-      expect([g.leagueDivision, g.countsFor]).toEqual([null, null]);
-    }
-  });
-
-  it('adds placeholders, then classifies exactly as the pipeline does', () => {
-    for (const g of migrated.games) {
-      expect(g.contestTypes).toEqual({ home: null, away: null });
-      expect(g.postseason).toBeNull();
-      expect(g.countsFor).toBe(g.isLeague ? g.leagueDivision : null);
-    }
-  });
-
-  it('upgrades the official stamps', () => {
-    const stamped = migrated.games.filter((g) => g.official);
-    expect(stamped).toHaveLength(v1Games.filter((g) => g.official).length);
-    for (const g of stamped) {
-      const o = g.official!;
-      expect(o.division).toBe(g.leagueDivision);
-      expect(o.source).toBe('scval-pdf');
-      expect(o.fixtureId).toBe(`${o.division}:${o.scheduledDate}:${g.away.slug}@${g.home.slug}`);
-      expect(o.pass).toBe(o.scheduledDate === g.dateKey ? 'same-date' : 'rescheduled');
-    }
-    expect(stamped.filter((g) => g.official!.pass === 'rescheduled')).toHaveLength(4);
-  });
-
-  it('upgrades the unmatched fixtures', () => {
-    expect(migrated.officialFixtures).toEqual([
-      {
-        id: 'de-anza:2026-09-09:homestead@cupertino', league: 'scval', division: 'de-anza',
-        dateKey: '2026-09-09', time: null, awayName: 'HOMESTEAD', homeName: 'CUPERTINO',
-        awaySlug: 'homestead', homeSlug: 'cupertino', source: 'scval-pdf',
-      },
-      {
-        id: 'de-anza:2026-10-05:cupertino@homestead', league: 'scval', division: 'de-anza',
-        dateKey: '2026-10-05', time: null, awayName: 'CUPERTINO', homeName: 'HOMESTEAD',
-        awaySlug: 'cupertino', homeSlug: 'homestead', source: 'scval-pdf',
-      },
-    ]);
-  });
-
-  it('builds the season from config with per-league windows', () => {
-    expect(migrated.season.sections.map((s) => s.id)).toEqual(['ccs', 'ncs', 'ns', 'ss', 'sds']);
-    expect(migrated.season.leagues.map((l) => [l.id, l.postseasonKind])).toEqual([
-      ['scval', 'ccs-ladder'], ['bval', 'ccs-ladder'], ['pcal', 'ccs-ladder'], ['mcal', 'league-tournament'],
-      ['eal', 'unbracketed-tournament'], ['sunset', 'no-postseason'], ['city', 'section-playoffs'],
-      ['north-county', 'section-playoffs'], ['metro', 'section-playoffs'], ['independents', 'no-postseason'],
-    ]);
-    const scval = migrated.season.leagues[0].window;
-    expect(scval.lastGame).toBe('2026-10-28T18:00:00');
-    expect(migrated.season.window.firstGame).toBe('2026-08-24T16:00:00');
-  });
-
-  it('rebuilds the CCS block from config', () => {
-    expect(migrated.playoffs!.keyDates.endOfLeagueSeason).toBe('2026-10-31');
-    expect('crossover' in migrated.playoffs!.keyDates).toBe(false);
-    expect(migrated.playoffs!.format.ccsDivisions).toEqual([
-      { name: 'Division 1', seeds: [1, 8] },
-      { name: 'Division 2', seeds: [9, 16] },
-    ]);
-    expect(migrated.playoffs!.format.autoQualifiers).toEqual({ scval: 7, bval: 4, pcal: 2, atLarge: 3, total: 16 });
-    expect(migrated.playoffs!.bracketPublished).toBe(false);
-  });
-
-  it('gives SCVAL a fresh health row with real counted finals; the others degraded with the reason', () => {
-    expect(migrated.leagueHealth.map((h) => h.leagueId)).toEqual(LEAGUES.map((l) => l.id));
-    const [scval, ...others] = migrated.leagueHealth;
-    expect(scval.state).toBe('fresh');
-    expect(scval.lastFreshAt).toBe(migrated.fetchedAt);
-    expect(scval.teamFeeds).toEqual({ total: 15, ok: 15, carried: 0, failed: 0 });
-    for (const d of scval.divisions) {
-      expect(d.countedFinals).toBe(divisionGames(migrated.games, d.divisionId).length);
-      expect(d.countedFinals).toBeGreaterThan(0);
-      expect(d.classification).toBe('contest-type');
-      expect(d.reportedRows).toBe(d.divisionId === 'de-anza' ? 7 : 8);
-    }
-    for (const h of others) {
-      const short = LEAGUES.find((l) => l.id === h.leagueId)!.shortName;
-      expect(h.state).toBe('degraded');
-      expect(h.lastFreshAt).toBeNull();
-      expect(h.reasons).toEqual([
-        h.leagueId === 'independents'
-          ? 'No data for the LA independents in this snapshot yet: it was written before they were added.'
-          : `No ${short} data in this snapshot yet: it was written before ${short} was added.`,
-      ]);
-      for (const d of h.divisions) {
-        expect(d.countedFinals).toBe(0);
-        expect(d.previousCountedFinals).toBeNull();
-      }
-    }
-  });
-
-  it('starts the new lists empty and recomputes the counts', () => {
-    expect(migrated.dropped).toEqual([]);
-    expect(migrated.supersededGames).toEqual({});
-    expect(migrated.sbliveCrossCheck?.backfilled).toEqual([]);
-    expect(migrated.counts.teams).toBe(102);
-    expect(migrated.counts.games).toBe(migrated.games.length);
-    expect(migrated.counts.leagueGames).toBe(migrated.games.filter((g) => g.countsFor !== null).length);
-    expect(Object.keys(migrated.counts.byLeague)).toEqual(LEAGUES.map((l) => l.id));
-    expect(migrated.counts.byLeague.scval.games).toBe(migrated.games.length);
-    expect(migrated.counts.byLeague.bval.leagueGames).toBe(0);
+  it('loads to the same snapshot a second time', () => {
+    expect(loadSnapshot(JSON.parse(JSON.stringify(frozen)))).toEqual(frozen);
   });
 });
 
@@ -220,7 +85,7 @@ describe('migrateV1ToV2 on the committed v1 golden', () => {
 
 const EAL_SLUGS = new Set(teamsInLeague('eal').map((t) => t.slug));
 
-/** The migrated golden as a four-league v2 file would have it: every EAL entry stripped. */
+/** The frozen snapshot as a four-league v2 file would have it: every EAL entry stripped. */
 function withoutEal(full: Snapshot): Snapshot {
   const s = structuredClone(full);
   const unslug = (g: Game): Game => ({
@@ -248,16 +113,16 @@ function withoutEal(full: Snapshot): Snapshot {
 }
 
 describe('the "league added" upgrade (a v2 file written before the EAL existed)', () => {
-  const full = migrateV1ToV2(readV1()) as Snapshot;
+  const full = structuredClone(frozen);
   const stripped = withoutEal(full);
 
   it('recognises a v2 file whose leagues are a proper, in-order subsequence of the config', () => {
     expect(stripped.season.leagues.map((l) => l.id)).toEqual(['scval', 'bval', 'pcal', 'mcal', 'sunset', 'city', 'north-county', 'metro', 'independents']);
-    // The golden has two Bella Vista games: the stripped file holds them as name-only opponents.
+    // The frozen snapshot has two Bella Vista games: the stripped file holds them as name-only opponents.
     expect(stripped.games.filter((g) => g.home.name === 'Bella Vista' || g.away.name === 'Bella Vista')).toHaveLength(2);
     expect(lacksConfiguredLeagues(stripped)).toBe(true);
     expect(lacksConfiguredLeagues(full)).toBe(false);
-    expect(lacksConfiguredLeagues(readV1())).toBe(false);
+    expect(lacksConfiguredLeagues(unversioned(stripped))).toBe(false);
     expect(lacksConfiguredLeagues(null)).toBe(false);
     const reordered = { ...stripped, season: { ...stripped.season, leagues: [...stripped.season.leagues].reverse() } };
     expect(lacksConfiguredLeagues(reordered)).toBe(false);
@@ -360,7 +225,7 @@ function withoutSoCal(full: Snapshot): Snapshot {
 }
 
 describe('the "league added" upgrade for the four Southern California leagues and their two sections', () => {
-  const full = migrateV1ToV2(readV1()) as Snapshot;
+  const full = structuredClone(frozen);
   const norcal = withoutSoCal(full);
 
   it('recognises the five-league NorCal file and round-trips it to the nine-league snapshot', () => {
@@ -412,31 +277,22 @@ describe('the "league added" upgrade for the four Southern California leagues an
     }
   });
 
-  it('loads the committed data/field-hockey/snapshot.json, whichever side of the amendment it was written on', () => {
-    const committed = JSON.parse(readFileSync(path.join(import.meta.dirname, '..', 'data', 'field-hockey', 'snapshot.json'), 'utf8')) as Snapshot;
-    const predates = lacksConfiguredLeagues(committed);
-    const loaded = loadSnapshot(committed);
+  it('loads the finished 2026 season\'s snapshot, which was written with all nine leagues', () => {
+    const final = final2026SnapshotRaw() as Snapshot;
+    expect(lacksConfiguredLeagues(final)).toBe(false);
+    const loaded = loadSnapshot(final);
     expect(loaded.teams).toHaveLength(102);
     expect(loaded.season.leagues.map((l) => l.id)).toEqual(LEAGUES.map((l) => l.id));
-    if (!predates) return;
-    // Written by the five-league site: NorCal stays byte-identical, and every game keeps its classification.
-    const n = committed.season.leagues.length;
-    expect(stableStringify(loaded.leagueHealth.slice(0, n))).toBe(stableStringify(committed.leagueHealth));
-    expect(stableStringify(loaded.standings.slice(0, committed.standings.length))).toBe(stableStringify(committed.standings));
-    expect(loaded.games.map((g) => [g.contestId, g.countsFor, g.postseason])).toEqual(
-      committed.games.map((g) => [g.contestId, g.countsFor, g.postseason]),
-    );
-    // Its NorCal–San Diego games gain their San Diego slugs.
-    const gained = loaded.games.filter((g, i) => (g.home.slug ?? null) !== (committed.games[i].home.slug ?? null)
-      || (g.away.slug ?? null) !== (committed.games[i].away.slug ?? null));
-    expect(gained.length).toBeGreaterThan(0);
-    for (const g of gained) expect([g.home.slug, g.away.slug].some((x) => x !== null && SOCAL_SLUGS.has(x)), g.contestId).toBe(true);
   });
 });
 
 // ---------------------------------------------------------------- "rules changed" (DESIGN §24.11)
 
-const COMMITTED = JSON.parse(readFileSync(path.join(import.meta.dirname, '..', 'data', 'field-hockey', 'snapshot.json'), 'utf8')) as Snapshot;
+/**
+ * The finished 2026 season as its last refresh wrote it (tests/helpers.ts FINAL_2026_SNAPSHOT): a frozen copy, so no
+ * refresh of data/field-hockey/snapshot.json can change what these tests read.
+ */
+const COMMITTED = final2026SnapshotRaw() as Snapshot;
 
 function reportedOf(s: Snapshot): Map<TeamId, ReportedRecord> {
   return new Map(s.standings.flatMap((r) => (r.reported ? [[r.teamId, r.reported] as const] : [])));
@@ -478,7 +334,7 @@ describe('the "rules changed" upgrade (a v2 file written under the flag-based Su
   it('recognises a file whose games no longer classify as written, and nothing else', () => {
     expect(needsReclassification(flagged)).toBe(true);
     expect(needsReclassification(CURRENT)).toBe(false);
-    expect(needsReclassification(readV1())).toBe(false);
+    expect(needsReclassification(unversioned(flagged))).toBe(false);
     expect(needsReclassification(null)).toBe(false);
     expect(needsReclassification({ ...CURRENT, games: 'nope' })).toBe(false);
     expect(() => reclassify(CURRENT)).toThrow(/need reclassifying/);
@@ -577,7 +433,7 @@ describe('the "bracket games" upgrade (playoffs.games derived from the tags, 202
     const { stale } = withQuarterfinal();
     expect(needsPlayoffGames(stale)).toBe(true);
     expect(needsPlayoffGames(COMMITTED)).toBe(false);
-    expect(needsPlayoffGames(readV1())).toBe(false);
+    expect(needsPlayoffGames(unversioned(stale))).toBe(false);
     expect(needsPlayoffGames(null)).toBe(false);
     expect(needsPlayoffGames({ ...COMMITTED, playoffs: 'nope' })).toBe(false);
     expect(() => rebuildPlayoffGames(COMMITTED)).toThrow(/need rebuilding/);
@@ -688,5 +544,67 @@ describe('the "recorded results" upgrade: a level postseason final marked W and 
     for (const g of [regular, unmarked, forfeit]) expect(isUnsettledLevelFinal(g), g.contestId).toBe(false);
     expect(settleLevelFinal(regular)).toBe(regular);
     expect(sideOutcome(regular, 'home')).toBe('T');
+  });
+});
+
+describe('the "championship flag renamed" upgrade (a v2 file written before 2026-12-06)', () => {
+  /** `frozen` as every build wrote it until then: each section's flag under field hockey's name, in its own place. */
+  function legacy(full: Snapshot): Record<string, unknown> {
+    const sections = full.season.sections.map((s) =>
+      Object.fromEntries(Object.entries(s).map(([k, v]) => [k === 'holdsChampionship' ? 'holdsFieldHockeyChampionship' : k, v])),
+    );
+    return { ...structuredClone(full), season: { ...structuredClone(full.season), sections } };
+  }
+
+  it('is not asked of a current file, a file with no schemaVersion or anything that is not a snapshot', () => {
+    expect(hasLegacyChampionshipFlag(frozen)).toBe(false);
+    expect(hasLegacyChampionshipFlag(unversioned(legacy(frozen)))).toBe(false);
+    expect(hasLegacyChampionshipFlag(null)).toBe(false);
+    expect(hasLegacyChampionshipFlag({ schemaVersion: 2 })).toBe(false);
+    expect(() => renameChampionshipFlag(frozen)).toThrow(/no section under the old championship flag/);
+  });
+
+  it('the schema refuses the old name, so the file loads only through the upgrade', () => {
+    const old = legacy(frozen);
+    expect(hasLegacyChampionshipFlag(old)).toBe(true);
+    expect(() => parseSnapshot(old)).toThrow(/snapshot failed validation/);
+    expect(() => loadSnapshot(old)).not.toThrow();
+  });
+
+  it('renames the key where it stands and moves nothing else: the upgraded file is the current one, byte for byte', () => {
+    const old = legacy(frozen);
+    const before = JSON.stringify(old);
+    const renamed = renameChampionshipFlag(old);
+    expect(JSON.stringify(renamed)).toBe(JSON.stringify(frozen));
+    // Pure: the input is not edited.
+    expect(JSON.stringify(old)).toBe(before);
+    expect(loadSnapshot(old)).toEqual(loadSnapshot(structuredClone(frozen)));
+  });
+
+  it('keeps the values each section had', () => {
+    const loaded = loadSnapshot(legacy(frozen));
+    expect(loaded.season.sections.map((s) => [s.id, s.holdsChampionship])).toEqual(frozen.season.sections.map((s) => [s.id, s.holdsChampionship]));
+    expect(loaded.season.sections.some((s) => 'holdsFieldHockeyChampionship' in s)).toBe(false);
+  });
+
+  it('a section holding both names keeps the new one', () => {
+    const both = legacy(frozen);
+    const sections = (both.season as { sections: Array<Record<string, unknown>> }).sections;
+    sections[0] = { ...sections[0], holdsChampionship: !sections[0].holdsFieldHockeyChampionship };
+    const renamed = renameChampionshipFlag(both) as { season: { sections: Array<Record<string, unknown>> } };
+    expect(renamed.season.sections[0].holdsChampionship).toBe(sections[0].holdsChampionship);
+    expect('holdsFieldHockeyChampionship' in renamed.season.sections[0]).toBe(false);
+  });
+
+  it('the finished 2026 season\'s file, written under the old name, loads with the new one', () => {
+    // Each sport's committed snapshot is loaded by its own refresh's gate (tests/refresh/snapshot-file.test.ts).
+    const raw = final2026SnapshotRaw();
+    expect(hasLegacyChampionshipFlag(raw)).toBe(true);
+    const sections = loadSnapshot(raw).season.sections as unknown as Array<Record<string, unknown>>;
+    expect(sections.length).toBeGreaterThan(0);
+    for (const s of sections) {
+      expect(typeof s.holdsChampionship, String(s.id)).toBe('boolean');
+      expect('holdsFieldHockeyChampionship' in s, String(s.id)).toBe(false);
+    }
   });
 });
