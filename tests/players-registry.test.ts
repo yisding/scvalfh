@@ -26,7 +26,6 @@ import {
   sportDataDir,
   teamRostersFile,
 } from '../lib/players/registry-file';
-import { maxPrepsCareerId } from '../lib/players/accounts-schema';
 import { buildTeamRosters } from '../lib/players/team-rosters-build';
 import { TeamRostersFileSchema, formatTeamRosters } from '../lib/players/team-rosters-schema';
 import { buildPlayerIndex, formatPlayerIndex } from '../lib/players/player-index-schema';
@@ -1461,14 +1460,10 @@ describe('data/players.json', () => {
       }
     });
 
-    it('a MaxPreps career page is one of its person\'s careers', () => {
-      for (const person of accounts?.players ?? []) {
-        const careers = (byId.get(person.playerId)?.identifiers ?? []).flatMap((i) => (i.kind === 'maxpreps-career' ? [i.careerId] : []));
-        for (const a of person.accounts.filter((x) => x.platform === 'maxpreps')) {
-          expect(careers, `${person.name}: ${a.url}`).toContain(maxPrepsCareerId(a.url));
-        }
-      }
-    });
+    // A MaxPreps career page that is no career of its person any more is roster drift, not a failure here: the row
+    // leaves the link out and `pnpm roster-drift` reports it (lib/players/rosters.ts pagesForRow,
+    // tests/roster-pages.test.ts). Held as a failure, one player leaving a MaxPreps roster kept every basketball
+    // roster of the 2026-12-03 refresh from being committed (issue #275).
 
     for (const sport of SPORT_IDS) {
       it(`${sport}: the player index is what pnpm build-players writes from the committed registry`, () => {

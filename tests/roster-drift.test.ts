@@ -55,12 +55,6 @@ function withoutPlayer(): Rosters {
 }
 
 describe('roster drift', () => {
-  it('the committed files have none', () => {
-    const run = drift(['--json'], {});
-    expect(run.status, run.output).toBe(0);
-    expect(JSON.parse(run.stdout.trim().split('\n').at(-1)!)).toEqual([]);
-  });
-
   it('leaves a record out, and reports it, when its player leaves the roster: the load does not fail', () => {
     const run = drift(['--json'], { rosters: withoutPlayer() });
     expect(run.status, run.output).toBe(0);

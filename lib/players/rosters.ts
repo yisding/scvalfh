@@ -48,8 +48,9 @@ import {
   type RosterCoach,
   type RosterEnrichment,
 } from './rosters-schema';
+import { maxPrepsCareerId } from './accounts-schema';
 import { accountsOfPerson, assertPlayerIndexSeason, isCareerPage } from './player-index';
-import { reportDrift } from './roster-drift';
+import { reportDrift, type RosterDrift } from './roster-drift';
 import {
   ROSTER_LIST_SOURCES,
   TeamRostersFileSchema,
@@ -336,6 +337,43 @@ export function classYearAgrees(season: string, p: GradedRow, stated: number): b
   return behind !== null && stated === classOf(season, behind);
 }
 
+/**
+ * Which of a person's recruiting pages her row shows, and the drift of each it leaves out. A page stating a class
+ * year the row's grade does not agree with is left out. So is a MaxPreps career page that is not the page of a career
+ * MaxPreps lists on this varsity row: the roster stopped listing the player under that career, or the link was never
+ * hers. Both are drift (lib/players/roster-drift.ts), reported and never a failed load, so a roster refresh that
+ * drops one player costs that player's link and nothing else. A JV row never shows a career page, which is the rule
+ * (SQUADS below) and no drift.
+ */
+export function pagesForRow(a: {
+  season: string;
+  teamSlug: string;
+  level: SquadLevel;
+  row: GradedRow & Pick<MergedPlayer, 'fullName'>;
+  playerId: string;
+  /** The MaxPreps careers of the row's own MaxPreps rows. */
+  careers: readonly string[];
+  accounts: readonly PlayerProfile[];
+}): { profiles: PlayerProfile[]; drift: RosterDrift[] } {
+  const drift: RosterDrift[] = [];
+  const leftOut = (what: string) => drift.push({ file: 'player-accounts', teamSlug: a.teamSlug, who: a.row.fullName, key: a.playerId, what, leftOut: 'field' });
+  const profiles = a.accounts.filter((x) => {
+    if (x.platform === 'maxpreps') {
+      if (a.level === 'jv') return false;
+      if (!a.careers.some((c) => isCareerPage(x.url, c))) {
+        leftOut(`MaxPreps career page ${maxPrepsCareerId(x.url) ?? x.url} is not a career MaxPreps lists on this roster row`);
+        return false;
+      }
+    }
+    if (x.classOf !== null && !classYearAgrees(a.season, a.row, x.classOf)) {
+      leftOut(`${x.platform} profile says class of ${x.classOf}, the ${a.level === 'jv' ? 'JV list' : 'roster'} shows grade ${a.row.grade}`);
+      return false;
+    }
+    return true;
+  });
+  return { profiles, drift };
+}
+
 // ---------------------------------------------------------------- the files
 
 const file: TeamRostersFile = validateData('team-rosters', TeamRostersFileSchema, readOverride(MODULE, 'SCVAL_TEAM_ROSTERS', bundledTeamRosters));
@@ -520,21 +558,9 @@ const SQUADS: ReadonlyMap<string, Loaded> = (() => {
       for (const p of out.get(t.slug)![level].players) {
         if (p.playerId === null || home.get(p.playerId) !== p) continue;
         const careers = file.teams.find((x) => x.slug === t.slug)![level].players.find((l) => l.key === p.key)?.maxpreps?.careerIds ?? [];
-        p.profiles = accountsOfPerson(p.playerId).filter((x) => {
-          if (x.platform === 'maxpreps' && (level === 'jv' || !careers.some((c) => isCareerPage(x.url, c)))) return false;
-          if (x.classOf !== null && !classYearAgrees(file.season, p, x.classOf)) {
-            reportDrift({
-              file: 'player-accounts',
-              teamSlug: t.slug,
-              who: p.fullName,
-              key: p.playerId as string,
-              what: `${x.platform} profile says class of ${x.classOf}, the ${level === 'jv' ? 'JV list' : 'roster'} shows grade ${p.grade}`,
-              leftOut: 'field',
-            });
-            return false;
-          }
-          return true;
-        });
+        const shown = pagesForRow({ season: file.season, teamSlug: t.slug, level, row: p, playerId: p.playerId, careers, accounts: accountsOfPerson(p.playerId) });
+        p.profiles = shown.profiles;
+        shown.drift.forEach(reportDrift);
       }
     }
   }
