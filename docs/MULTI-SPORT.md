@@ -447,6 +447,8 @@ on (§1.18, "The switch that says results are public").
   record in `data/volleyball/clubs.json` in `LOCAL_REGIONS`.
 - No permission step before launch ("Don't worry about the permission side"). The fetch still identifies itself
   and keeps to one request a second (below).
+- A player links both ways between her high school team and her club team ("Players between school and club"
+  below).
 
 **Open, for the owner, each with a recommendation.**
 
@@ -459,29 +461,67 @@ on (§1.18, "The switch that says results are public").
    State Challenge 2578, Presidents Day 2589, March Madness 2588, Bid Tournament 2586, Sunset Cup 2579) and the
    Far Western qualifier if TM2Sign lists it. Events on AES stay links (its robots.txt disallows the crawler).
    The NCVA's boys' events are out: the build is the girls' season.
-4. *Naming players.* Recommended: teams and clubs only at launch. Later, perhaps: on a club team's page, the
-   tracked high school players already tied to that team on `/clubs/<slug>` (475 ties cite a league roster by its
-   team id, so the link needs no new matching). `data/volleyball/club-rosters.json` stays unrendered either way.
+4. *New ties from a league roster.* Recommended: keep them a person's decision, as now
+   (`pnpm compare-club-rosters:volleyball` reports, a person adds the tie), but run the roster fetch and the
+   comparison weekly from mid December to February, when the 2027 rosters fill. The other choice is to let the
+   comparison write the ties that pass every rule; the two-way link works the same on either.
 5. *The home page from January.* Recommended: a notice above the scores for the length of the club season, as
    `FestivalNotice` does for an event's days. Without it the home page opens on Nov 28 and "No games today." until
    August.
 6. *Last season's league.* Recommended: publish the finished 2026 league as a record. It is the real-data test of
    every page, and the pages are then not empty before Jan 9.
 
+**Players between school and club (owner, 2026-12-06).** A player on a tracked roster can be followed from her
+high school team to her club team and back. The join already exists in the data and needs no new matching:
+
+- *The key is the league's own team id.* A tie made from a league roster cites that roster's address
+  (`…/scheduler-teams/<id>/roster`, source kind `league-roster`), and `<id>` is the team's id in the event's feed.
+  A helper beside `rosterSource` (`lib/players/club-rosters.ts`, which already tells a TM2Sign roster address by
+  `TM2_TEAM`) reads the id; the event file keeps each team's ids; the build joins the two into
+  `playerId → club teams` and `club team → playerIds`. The free-text `clubTeam` ("Vision 17 Blue") is never
+  matched by name: the same name is another team a season later.
+- *One link per season.* A team's id belongs to one event, so a tie's 2026 roster links last season's team and
+  its 2027 roster this season's. On 2026-12-06, 468 players' ties cite a 2026 league roster (136 teams) and 6 a
+  2027 one (3 teams): 42 of the 594 rosters of the 2027 league's 14s to 18s had players on 2026-11-27. So the 2027
+  links arrive as the rosters fill and the ties are added (decision 4), not on the day the pages ship.
+- *Two levels, so a link never waits on a roster.* A current tie to a club that plays the event links the club's
+  page in the event (through `clubSlugs`, no roster needed); a tie that cites one of the event's rosters links
+  the team's page.
+- *School to club.* On the team page's roster row and on `/recruiting`, the club line gains the team link
+  (today it links `/clubs/<slug>` only). Later, on a school's team page, a block of its players by club team.
+- *Club to school.* On a club team's page, "Players from tracked high school rosters" (the heading
+  `/clubs/<slug>` uses): the roster's spelling of the name, school and grade, linking the row's anchor on the
+  school's team page (`#player-…`, `components/teams/player-anchors.ts`). The club's page in the event counts
+  them by team.
+- *What stays as it is.* Only players on a tracked roster are named, by `/clubs/<slug>`'s rule for varsity and JV
+  rows; the list is never called the team's roster, and a page's title and description name no player. The pages
+  read the ties in `clubs.json`, never `club-rosters.json`, which stays unrendered and outside the bundle.
+- *Checks.* A test holds every cited team id to a team of the right club in the event file (today: 474 of 475
+  cited ids are in the kept rosters, and every one's club agrees with the tie's). A team listed in two age groups
+  has two ids and one `club_team_id`: the event file keeps both ids on one team, so either finds the page. A weekly
+  report names a tie whose cited roster no longer lists the player (she changed teams), for a person to move.
+- *It widens decision 1.* A team with a tied player gets a page whatever its club. Ties are made only at clubs
+  with a record in the local regions, so this adds none today.
+- *For the owner to weigh.* A club team's page puts a named player beside the court and hour of her team's next
+  matches. A school's page does the same for its games, and both come from public pages.
+
 **Order of work.**
 
 1. *Foundations (to mid December).* `lib/sources/tm2sign.ts` (addresses and a pure `normalize`, build-only) and
    `scripts/fetch-ncva.ts` on `HttpClient` with `POLITE_USER_AGENT` (the roster fetch sends Node's default
    User-Agent; move it over). `lib/ncva/`: the event registry, the zod schema with its invariants, the loader
-   (an empty file outside the volleyball build). A trimmed fixture captured from event 2136.
+   (an empty file outside the volleyball build). A trimmed fixture captured from event 2136. The join of ties to
+   teams, on the 2026 league, where 468 players already have one.
 2. *Pages (to Jan 2).* A hub; an age group's page (season standings, then each round's groups, pools and
    brackets); a team's page (place, league points by round, matches by day with set scores, court and site); a
    club's teams with their merged schedule, linked both ways with `/clubs/<slug>` through `clubSlugs`; a schedule
-   page per day of play. A row in the More menu. A volleyball `/club-calendar` (listed under "Not done yet" above)
-   from the events list and ncva.com, which can ship before any match exists.
+   page per day of play. The players' links in both directions. A row in the More menu. A volleyball
+   `/club-calendar` (listed under "Not done yet" above) from the events list and ncva.com, which can ship before
+   any match exists.
 3. *Launch (the week of Jan 4).* When event 2585's flag turns on: the first fetch, the workflow's crons derived
    from the posted schedule, the home notice.
-4. *From January.* The tournaments and the Premier League; decision 4's player links if wanted.
+4. *From January.* The tournaments and the Premier League; the weekly roster fetch and comparison, so the 2027
+   teams gain their players.
 5. *After May 23.* The league stays as the season's record, as the festival pages do.
 
 **Requirements.**
@@ -498,7 +538,8 @@ on (§1.18, "The switch that says results are public").
   - The feed gives a court's site by name only; a small sourced table gives each site its city.
   - Times are Pacific; daylight saving starts on Mar 14, 2027, mid-season, which the cron derivation must handle.
 - *Privacy and copy.*
-  - No player is named from a club roster, and no coach, official or staff member at all (DESIGN §17.2).
+  - No player is named from a club roster alone: only one already tied on a tracked roster ("Players between school
+    and club"). No coach, official or staff member is named at all (DESIGN §17.2).
   - The volleyball copy rules ban "boys", the other sports' names and tie words (`NO_TIES_SPORT_CLAIMS`). Team and
     club names need the exemption festival's get (`EVENT_NAMES` in `scripts/assert-copy.ts`), and a pool match
     that ends one set each, if the league has them, needs a word that is not "tie".
