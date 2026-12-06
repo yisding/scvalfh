@@ -453,13 +453,13 @@ and WBAL in the volleyball build", "Girls volleyball: recruiting").
 Not done yet: a refit of the rating constants on finished seasons; the CCS Volleyball Bylaws' allocation;
 BVAL's 2025-26 standings; "match" for "game" in the site's own copy; the
 smoke and axe passes on the volleyball build; the volleyball programs' own Instagram
-accounts. The club season has a plan, and its first pull request is built: the next section.
+accounts. The club season has a plan, and its first two pull requests are built: the next section.
 
 ## Club volleyball on the volleyball build (plan, 2026-12-06)
 
 The owner asked for a plan to bring the area's club volleyball onto volleyball.ncfh.net, for the months after the
-high school season (the build's last scheduled refresh was Nov 28; the club season runs January to May). **Only the first pull
-request is built** (2026-12-06: the club season's home; "Ready to build", item 1). Nothing else below is. The source and what was read from it are DATA-SOURCES §1.18; the map of what the plan reuses is
+high school season (the build's last scheduled refresh was Nov 28; the club season runs January to May). **Only the first two pull
+requests are built** (2026-12-06: the club season's home and the source; "Ready to build", items 1 and 2). Nothing else below is. The source and what was read from it are DATA-SOURCES §1.18; the map of what the plan reuses is
 DESIGN §35 (`/festival`), §17 (clubs) and §39 (live indicators: none on the season sites, gated ones on the
 tournament pages).
 
@@ -671,11 +671,13 @@ requests under "Ready to build".
    high school season ("The home page and the high school season" above). It needs nothing from the fetcher.
    (Done, 2026-12-06; its departures are under "Ready to build", item 1.)
 2. *Foundations (to mid December; 2 to 4).* `lib/sources/tm2sign.ts` (addresses and a pure `normalize`,
-   build-only) and `scripts/fetch-ncva.ts` on `HttpClient` with `POLITE_USER_AGENT` (the roster fetch sends Node's
-   default User-Agent; move it over). `lib/ncva/`: the event registry, the zod schema with its invariants, the
+   build-only) and `scripts/fetch-ncva.ts` on `HttpClient` with `POLITE_USER_AGENT` (the roster fetch sent Node's
+   default User-Agent; it is moved over). `lib/ncva/`: the event registry, the zod schema with its invariants, the
    loader (an empty file outside the volleyball build). A trimmed fixture captured from event 2136. The join of
    ties to teams, on the 2026 league, where 492 players already have one. The weekly roster fetch and comparison
    start with it in mid December and run to February ("Decided" above), so the 2027 teams gain their players.
+   (The source and the roster fetch's move are done, 2026-12-06; their departures are under "Ready to build",
+   item 2. `scripts/fetch-ncva.ts` and the rest of this step are not.)
 3. *Pages (to Jan 2; 5 to 7).* The hub's league blocks; an age group's page (season standings, then each
    round's groups, pools and brackets, a bracket drawn from the matches' tracking labels, §1.18); a team's page
    (place, league points by round, matches by day with set scores, court and site); a schedule page per day of
@@ -701,8 +703,8 @@ requests under "Ready to build".
     feed has no pool table: a pool's wins, losses and sets are counted from its matches, and its order of finish
     is shown only where the source states it (the round's standings, or the next bracket's labels once they name
     teams).
-  - The number of sets is read from each match (best of three in the league; the Premier League has longer
-    ones).
+  - The number of sets is read from each match (best of three, or three sets all played under the source's second
+    scoring method; no match read holds a fourth set, §1.18, "Sets").
   - Officials and staff are dropped. A team's work (officiating) assignments are kept as each match's work team id
     and not shown.
   - A team's slug does not change during a season: follow lists store it. It is made from the USAV code, not the
@@ -810,9 +812,30 @@ tests and green on its own:
    National Qualifier (TM2Sign 2584), a girls' event not on the list under "Events", and links no registration or
    results page.
 2. *The source.* `lib/sources/tm2sign.ts` (addresses, paging, a pure `normalize`), and the roster fetch moved onto
-   `HttpClient` and `POLITE_USER_AGENT`. No page changes.
+   `HttpClient` and `POLITE_USER_AGENT`. No page changes. **Done, 2026-12-06** (DATA-SOURCES §1.18 and §1.17),
+   with these departures: the roster script keeps its name and `.mjs` (its path is in the `builtBy` line it
+   writes) and is run with `tsx` as the volleyball build, whose site `POLITE_USER_AGENT` names, and its entry
+   refuses another build; it keeps its one unpaged team list per league, which the source answers whole, and reads
+   it page by page only if that changes, so its requests are the same 1,187 and
+   `tests/fetch-club-rosters-ncva.test.ts` holds its file to the bytes the script wrote before the move, from
+   made-up answers in `tests/fixtures/tm2sign/`; it still reads a team listed twice once by `club_team_id`, within
+   one event: `normalize` drops that id and nothing joins on it, and reading by USAV code instead would keep 588
+   rosters of the 2026 league, not the 591 the ties cite, so the rule waits for a person; `HttpClient`'s rules
+   replace the script's (a 4xx fails at once where every failure was retried, 1 s and 2 s between tries, a 15 s
+   timeout, starts a second apart); paging as corrected in §1.18 (only matches stop at 100 unpaged; the source's
+   next-page address drops the filters; groups too come 20 to a page); no match of more than three sets exists in
+   events 2136, 2147 or 2164, so that fixture is a 3-0 in three sets (the Premier League's 824778) and sets four
+   and five are tested on an edited copy; a team row has no age-group field, so `normalize` gives its age group's
+   id and the age its code starts with; the module also holds the reading of one JSON answer and the paging loop,
+   each handed the caller's client, so it still opens no connection; the boundary test did not walk the Worker's
+   entry, `proxy.ts`, and now does; the module also reads a roster (`normalizeRoster`: the players' names, never
+   the staff), and the fetch builds its players from it; `normalize` drops what this plan drops and leaves a
+   team's seed, finish, region, state and registration id unread, not dropped, for the pull request that needs
+   one; the captures are in `tests/fixtures/tm2sign/`, eighteen answers of events 2136, 2164 and 2585, the
+   officials' slots removed, no roster among them, read under a generic client name; and no event was read whole:
+   that is item 3's first run.
 3. *The event file.* `lib/ncva/` (registry, schema, loader), `scripts/fetch-ncva.ts`, a trimmed fixture from event
-   2136, and the 2026 league committed as `data/volleyball/ncva-league-2025-26.json`, with `seasonFileNames` and
+   2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league committed as `data/volleyball/ncva-league-2025-26.json`, with `seasonFileNames` and
    `tests/season-names.test.ts` taught the new kind ("Season names" above). Tests: the schema's invariants (every
    match's teams and pool exist, a team's row ids share its code, set points agree with sets won), the refusal to
    drop scored matches, that a day read upserts its day and removes no other day's match, that nothing is

@@ -178,8 +178,8 @@ export const ClubRosterTeamSchema = z
     birthYears: z.array(z.number().int().min(2000).max(2030)).min(1).optional(),
     /**
      * The classes the team's age group admits, on a roster that gives no class year and whose age group is
-     * not a birth year (a TM2Sign volleyball team: USA Volleyball's July 1 age definition, README "Girls
-     * volleyball: club rosters"; a Circuit Stats basketball team: its circuit's grade-based age group and the
+     * not a birth year (a TM2Sign volleyball team: USA Volleyball's July 1 age definition, README "Club
+     * rosters in the other sports"; a Circuit Stats basketball team: its circuit's grade-based age group and the
      * class below it, README "Club rosters in the other sports"); its rows are compared on these.
      */
     classYears: z.array(z.number().int().min(2020).max(2040)).min(1).optional(),
