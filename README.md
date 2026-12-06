@@ -1539,7 +1539,7 @@ result each note names. A third soccer round requested likely handles as profile
 kept 38 more whose profile places them at the school, and the owner placed or gave sixteen more, two of them on 2026-11-28; on 2026-12-05 the owner replaced Aptos's guessed account and on 2026-12-06 gave Westmont's and Sacred Heart Prep's; profiles turned down are kept in the file's `rejected` list: DATA-SOURCES §1.10). Most of these schools' sites
 link only the school's or the athletics department's account, and a profile that does not say which
 school it is ("Fremont Girls Soccer", "MVHS Girls Volleyball") is left out unless a page of the school's
-links it, the profile links the school's own page, or the site's owner confirms it (its note says so). Each note says whether its profile was opened in a browser.
+links it, the profile links the school's own page, or the site's owner confirms it (its note says so).
 
 ### Hudl TV broadcasts
 
