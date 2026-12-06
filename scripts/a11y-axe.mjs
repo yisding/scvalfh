@@ -547,13 +547,13 @@ for (const theme of ['light', 'dark']) {
           }));
           if (stamp.league !== run.league || stamp.pin !== run.pin || stamp.region !== run.region) {
             failRun(
-              `/ (${run.label}) ${tag}`,
+              `${SCORE_VIEW} (${run.label}) ${tag}`,
               `stamped data-league=${stamp.league} data-pin=${stamp.pin} data-region=${stamp.region}, ` +
                 `expected ${run.league} / ${run.pin} / ${run.region}`,
               log,
             );
           }
-          await check(page, `/ (${run.label}) ${tag}`, log);
+          await check(page, `${SCORE_VIEW} (${run.label}) ${tag}`, log);
           await page.close();
         }
         await ctx.close();
@@ -760,7 +760,7 @@ for (const width of [320, 360, 390]) {
     const m = await measureLayout(width, height);
     if (!m) continue;
     console.log(
-      `layout: / (first visit) at ${width}×${height}: fold ${m.fold}px; region switch ${spanWords(m.region)}; ` +
+      `layout: ${SCORE_VIEW} (first visit) at ${width}×${height}: fold ${m.fold}px; region switch ${spanWords(m.region)}; ` +
         `${m.chips} league tabs in ${m.chipRows} row(s), bottom ${m.switcherBottom ?? '—'}px; ` +
         `"Find your team" ${spanWords(m.block)}, its search field ${spanWords(m.field)} ` +
         `(${m.fieldAbove ? 'above' : 'not above'} the fold); sideways overflow ${m.overflow}px`,
