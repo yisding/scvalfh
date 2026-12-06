@@ -529,9 +529,10 @@ the first pull request ("The home page and the high school season" below).
 - *New ties from a league roster stay a person's decision*, as now (`pnpm compare-club-rosters:volleyball`
   reports, a person adds the tie), and the roster fetch and the comparison run weekly from mid December to
   February, when the 2027 rosters fill. The comparison does not write ties itself; the two-way link would work the
-  same if it did. On 2026-12-06 the owner settled all but one of the 13 rows then waiting (#290): the 4 JV rows at
+  same if it did. On 2026-12-06 the owner settled the 13 rows then waiting (#290, and the last one after it): the 4 JV rows at
   clubs with an older record were tied; of the 9 matched only under another form of the name, 7 were tied and 1
-  was ruled out in `clubs.json`'s new `notSame` list; the ninth, Palo Alto's JV Elle Martin, is the one left.
+  was ruled out in `clubs.json`'s new `notSame` list; the ninth, Palo Alto's JV Elle Martin ("Elle Maslin"), was
+  ruled out the same way later that day, so none is waiting.
 - *The home page is the club season's, from now* (owner, 2026-12-06; this replaces the notice above the scores
   first planned). In the volleyball build `/` becomes the club season's home in the first pull request, before
   the league's pages exist, and stays so until the build rolls to its next high school season in August. The high
@@ -721,7 +722,7 @@ December"). What the review changed:
 **Open for the owner (2026-12-06).** The Girls 18s Sierra National Qualifier (2584, Feb 26–28), on TM2Sign but not
 in the list of events under "Decided": in or out. The roster fetch's rule for a team listed twice (pull request
 2's departures: by USAV code instead of `club_team_id`, the kept file would go from 591 rosters to 588, none of
-them cited by a tie). Palo Alto's JV Elle Martin, the one comparison row left. And in the Cloudflare dashboard,
+them cited by a tie). And in the Cloudflare dashboard,
 the build watch paths and the plan's real build allowance, before the Golden State Challenge (Jan 16).
 
 **Order of work.** The dates are targets: eight pull requests before the launch, across the holidays, is tight,

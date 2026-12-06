@@ -2107,8 +2107,8 @@ by source. Counted from the files on 2026-11-14:
   stored rows respelled); and Ellie Lee (Crystal Springs) is not the "Eleanor Lee" of ENCORE 17 Navy Wolfpack: she
   is an Elizabeth, her SportsRecruits page (linked the same day) is titled so, and the roster row is ruled out for
   her in `clubs.json`'s new `notSame` list, which `compare-club-rosters` reads (below, "Club rosters"). Palo Alto's
-  JV Elle Martin ("Elle Maslin", Academy West 15 HP-2) is the one left, and reads as two girls (`clubs.json`'s
-  note of the day). The 56 league clubs with no record are outside
+  JV Elle Martin ("Elle Maslin", Academy West 15 HP-2), the one left, reads as two girls and is ruled out the same
+  way, on the owner's decision of the same day (`notSame`'s second entry). The 56 league clubs with no record are outside
   those regions: the Sacramento area 21, San Joaquin and Stanislaus counties and the foothills 13, Sonoma, Napa
   and Solano 6, Merced to Visalia 6, the North State 6, Northern Nevada 4.
 - **College commitments** (`commits.json`): **12 players at 10 schools, to 12 colleges** (counted 2026-11-25). From the
