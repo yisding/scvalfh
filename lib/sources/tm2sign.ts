@@ -275,3 +275,589 @@ export async function tm2signJson(http: Pick<HttpClient, 'text'>, url: string): 
     );
   }
 }
+
+// ---------------------------------------------------------------- normalized values
+
+/** An event (`events/<id>`). */
+export interface Tm2Event {
+  /** The source's event id (2136: the 2026 Power League). */
+  id: number;
+  /** Its name as the source gives it. */
+  name: string;
+  /** Its days as the source lists them (`event_dates`, YYYY-MM-DD, Pacific). */
+  dates: string[];
+  /** `schedulerEventProfile.is_result_lookup_public_view_enabled`, as read: results are public only while true. */
+  resultsPublic: boolean;
+}
+
+/** An age group of an event ("16", "18 Championship", "18/17 League"): an `event-divisions` row. */
+export interface Tm2Division {
+  /** The age group's id (`event_division_id` on every other row). */
+  id: number;
+  /** Its name ("16 Championship"). */
+  name: string;
+  /** Its short name ("16"). */
+  abbreviation: string;
+  /** `division_dates`: the days it plays (YYYY-MM-DD, Pacific). */
+  dates: string[];
+  /** `view_order`, the source's own order of its age groups. */
+  order: number;
+}
+
+/** A round of an age group ("League 1"): a `scheduler-rounds` row. */
+export interface Tm2Round {
+  /** The round's id. */
+  id: number;
+  /** The age group it is of. */
+  divisionId: number;
+  /** Its name ("Qualifier Round 1"). */
+  name: string;
+  /** Its short name ("R1"), the `R1` of a friendly label. */
+  abbreviation: string;
+  /** `round_order`. */
+  order: number;
+  /** The round's own `is_result_lookup_public_view_enabled`, as read. */
+  resultsPublic: boolean;
+  /** `is_league_standings_round`, as read: whether the round counts toward the league standings. */
+  isLeagueStandingsRound: boolean;
+}
+
+/** A group of a round ("Group 1"): a `scheduler-groups` row. */
+export interface Tm2Group {
+  /** The group's id. */
+  id: number;
+  /** The round it is of. */
+  roundId: number;
+  /** The age group it is of. */
+  divisionId: number;
+  /** Its name ("Group 1"). */
+  name: string;
+  /** Its short name ("G1"). */
+  abbreviation: string;
+  /** `group_order`. */
+  order: number;
+}
+
+/** A pool or a bracket of a group: a `scheduler-pool-brackets` row. */
+export interface Tm2PoolBracket {
+  /** The pool's or bracket's id (`scheduler_pool_bracket_id` on a match). */
+  id: number;
+  /** The group it is of. */
+  groupId: number;
+  /** The round it is of. */
+  roundId: number;
+  /** The age group it is of. */
+  divisionId: number;
+  /** `type`. */
+  kind: 'pool' | 'bracket';
+  /** Its name ("Pool 1", "Crossover Bracket 1"). */
+  name: string;
+  /** Its short name ("P1", "b1"). */
+  abbreviation: string;
+  /** `friendly_label` ("11R1G1P1"): what a tracking label points at. */
+  label: string;
+  /** `pool_bracket_order`. */
+  order: number;
+  /** `number_of_teams`. */
+  teams: number;
+  /** `is_all_pool_style_matches_completed`, as read: no rank is shown before it. */
+  complete: boolean;
+  /** `winner_finishes_position_number`, or null. */
+  winnerFinishes: number | null;
+}
+
+/** A court of an event: a `scheduler-courts` row. */
+export interface Tm2Court {
+  /** The court's id (`scheduler_court_id` on a match). */
+  id: number;
+  /** Its name ("SMEC 16"). */
+  name: string;
+  /** Its short name ("CT 25"). */
+  abbreviation: string;
+  /** Its site (`schedulerCourtLocation`): a name only; the feed gives no city. */
+  site: { id: number; name: string };
+}
+
+/** A team row: one team in one age group of one event (a `scheduler-teams` row). */
+export interface Tm2Team {
+  /** The row's id: one team in one age group of one event; the id in a roster's address and in every match. */
+  id: number;
+  /** The age group the row is entered in (`event_division_id`): the row has no age-group field of its own. */
+  divisionId: number;
+  /** Its name as the source gives it. */
+  name: string;
+  /** `club_name`. */
+  club: string;
+  /** The USAV code (`alternate_identifier`, "G16RROCK2NC"): the team within a season. Null where the row has none. */
+  code: string | null;
+  /** The age the code starts with (`usavAge`), or null. */
+  age: number | null;
+}
+
+/** One seat of a match: position one or position two. */
+export interface Tm2MatchSide {
+  /** The team's row id, or null while the seat is not filled. */
+  teamId: number | null;
+  /** `_seed_number`, as given (801258's position two: 19). */
+  seed: number | null;
+  /** `_seed_root_number`, as given (801258's position two: 3, in a pool of three). */
+  poolSeed: number | null;
+  /** Where the seat's team comes from ("16R3G1P1-1st", "16R3G1B1M1*W"): what a bracket is drawn from. Null where the source gives none. */
+  trackingLabel: string | null;
+  /** `_match_set_wins`, or null before a result. */
+  setsWon: number | null;
+}
+
+/** A match: a `scheduler-matches` row. */
+export interface Tm2Match {
+  /** The match's id. */
+  id: number;
+  /** The age group it is of. */
+  divisionId: number;
+  /** The round it is of. */
+  roundId: number;
+  /** The group it is of. */
+  groupId: number;
+  /** The pool or bracket it is of. */
+  poolBracketId: number;
+  /** `pool_bracket_type`. */
+  kind: 'pool' | 'bracket';
+  /** The court it is on. */
+  courtId: number;
+  /** Its start, an instant (UTC, `2026-01-31T16:00:00Z`). */
+  start: string;
+  /** Its end, an instant. */
+  end: string;
+  /** `friendly_label` ("16R1G1P1M1"). */
+  label: string;
+  /** Position one, then position two: the source's order; a club match has no host. */
+  sides: [Tm2MatchSide, Tm2MatchSide];
+  /** Each set played, in order, as [position one's points, position two's]: as many as the match holds, never assumed to be two or three. Empty before a result. 0 is a score. */
+  sets: Array<[number, number]>;
+  /** The winner's row id, or null before a result. */
+  winnerTeamId: number | null;
+  /** The loser's row id, or null before a result. */
+  loserTeamId: number | null;
+  /** `is_split`, as read. */
+  isSplit: boolean;
+  /** `is_tiebreaker`, as read. */
+  isTiebreaker: boolean;
+  /** The team that works (officiates) the match (`work_team_scheduler_team_id`): kept, shown by no page. */
+  workTeamId: number | null;
+}
+
+/** One team's line of an age group's league standings. */
+export interface Tm2Standing {
+  /** The team's row id. */
+  teamId: number;
+  /** The team's `place`, as given; null where the source gives none. */
+  place: number | null;
+  /** Its total `league_score` (not always whole: 1341.75), as given; null where the source gives none. */
+  leagueScore: number | null;
+  /** Its finish in each round it played, by round id ascending; a round it did not play is absent. `leagueScore` is null outside a standings round. */
+  rounds: Array<{ roundId: number; groupId: number; finish: number | null; leagueScore: number | null }>;
+}
+
+/** An age group's league standings (`event-divisions/<id>/league-standings`). */
+export interface Tm2DivisionStandings {
+  /** The age group. */
+  divisionId: number;
+  /** Its teams, by place (none last), then by row id. */
+  rows: Tm2Standing[];
+}
+
+/** One player of a roster: her two names as the roster spells them, trimmed. Nothing else of a roster is read. */
+export interface Tm2RosterPlayer {
+  firstName: string;
+  lastName: string;
+}
+
+/** What a whole read of one event holds: each call's body or rows, as parsed JSON. No roster: the event file holds none. */
+export interface Tm2Raw {
+  /** `events/<id>`. */
+  event: unknown;
+  /** `event-divisions`. */
+  divisions: unknown;
+  /** `scheduler-rounds`, every age group's rows together. */
+  rounds: unknown;
+  /** `scheduler-groups`, every page's rows. */
+  groups: unknown;
+  /** `scheduler-pool-brackets`, every row. */
+  poolBrackets: unknown;
+  /** `scheduler-courts`, every row. */
+  courts: unknown;
+  /** `scheduler-teams`, every row. */
+  teams: unknown;
+  /** `scheduler-matches`, every row. */
+  matches: unknown;
+  /** `league-standings`, by age group. */
+  standings: ReadonlyArray<{ divisionId: number; rows: unknown }>;
+}
+
+/** A whole read of one event as plain typed values: every list by id, the standings by age group. */
+export interface Tm2Normalized {
+  event: Tm2Event;
+  divisions: Tm2Division[];
+  rounds: Tm2Round[];
+  groups: Tm2Group[];
+  poolBrackets: Tm2PoolBracket[];
+  courts: Tm2Court[];
+  teams: Tm2Team[];
+  matches: Tm2Match[];
+  standings: Tm2DivisionStandings[];
+}
+
+// ---------------------------------------------------------------- upstream shape
+// Only the fields read are declared; required unless nullable. Typed from the rows the captures were cut from
+// (tests/fixtures/tm2sign/README.md): a key none of them lacked is required, and a value none of them held null is
+// not nullable, but where the plan says "or null" (a seat not yet filled, a match not yet played) it is allowed.
+
+const int = z.number().int();
+const nullableInt = int.nullable();
+const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const kind = z.enum(['pool', 'bracket']);
+
+const EventSchema = z.looseObject({
+  id: int,
+  name: z.string().min(1),
+  event_dates: z.array(isoDay),
+  timezone: z.string(),
+  schedulerEventProfile: z.looseObject({ event_id: int, is_result_lookup_public_view_enabled: z.boolean() }),
+});
+
+const DivisionSchema = z.looseObject({
+  id: int,
+  event_id: int,
+  name: z.string().min(1),
+  abbreviation: z.string(),
+  division_dates: z.array(isoDay),
+  view_order: int,
+});
+
+const RoundSchema = z.looseObject({
+  id: int,
+  event_id: int,
+  event_division_id: int,
+  name: z.string().min(1),
+  abbreviation: z.string(),
+  round_order: int,
+  is_result_lookup_public_view_enabled: z.boolean(),
+  is_league_standings_round: z.boolean(),
+});
+
+const GroupSchema = z.looseObject({
+  id: int,
+  event_id: int,
+  scheduler_round_id: int,
+  event_division_id: int,
+  name: z.string().min(1),
+  abbreviation: z.string(),
+  group_order: int,
+});
+
+const PoolBracketSchema = z.looseObject({
+  id: int,
+  event_id: int,
+  scheduler_group_id: int,
+  scheduler_round_id: int,
+  event_division_id: int,
+  name: z.string().min(1),
+  abbreviation: z.string(),
+  friendly_label: z.string(),
+  type: kind,
+  number_of_teams: int,
+  pool_bracket_order: int,
+  is_all_pool_style_matches_completed: z.boolean(),
+  winner_finishes_position_number: nullableInt,
+});
+
+const CourtSchema = z.looseObject({
+  id: int,
+  event_id: int,
+  name: z.string().min(1),
+  abbreviation: z.string(),
+  schedulerCourtLocation: z.looseObject({ id: int, name: z.string().min(1) }),
+});
+
+const TeamSchema = z.looseObject({
+  id: int,
+  event_id: int,
+  event_division_id: int,
+  name: z.string().min(1),
+  club_name: z.string(),
+  alternate_identifier: z.string().nullable(),
+});
+
+const SET_NUMBERS = ['one', 'two', 'three', 'four', 'five'] as const;
+const scoreFields = Object.fromEntries(
+  (['one', 'two'] as const).flatMap((side) => SET_NUMBERS.map((n) => [`position_${side}_score_${n}`, nullableInt] as const)),
+) as Record<`position_${'one' | 'two'}_score_${(typeof SET_NUMBERS)[number]}`, typeof nullableInt>;
+
+const MatchSchema = z.looseObject({
+  id: int,
+  event_id: int,
+  event_division_id: int,
+  scheduler_round_id: int,
+  scheduler_group_id: int,
+  scheduler_pool_bracket_id: int,
+  scheduler_court_id: int,
+  start_time: int,
+  end_time: int,
+  timezone: z.string(),
+  friendly_label: z.string(),
+  pool_bracket_type: kind,
+  is_split: z.boolean(),
+  is_tiebreaker: z.boolean(),
+  position_one_scheduler_team_id: nullableInt,
+  position_two_scheduler_team_id: nullableInt,
+  position_one_seed_number: nullableInt,
+  position_two_seed_number: nullableInt,
+  position_one_seed_root_number: nullableInt,
+  position_two_seed_root_number: nullableInt,
+  position_one_tracking_label: z.string().nullable(),
+  position_two_tracking_label: z.string().nullable(),
+  position_one_match_set_wins: nullableInt,
+  position_two_match_set_wins: nullableInt,
+  ...scoreFields,
+  winning_scheduler_team_id: nullableInt,
+  losing_scheduler_team_id: nullableInt,
+  work_team_scheduler_team_id: nullableInt,
+});
+
+const StandingSchema = z.looseObject({
+  team_id: int,
+  place: nullableInt,
+  league_score: z.number().nullable(),
+  // PHP writes an empty map as `[]`: not seen, allowed.
+  rounds: z.union([
+    z.record(z.string(), z.looseObject({ group_id: int, finish: nullableInt, league_score: z.number().nullable() })),
+    z.array(z.never()).length(0),
+  ]),
+});
+
+const RosterSchema = z.looseObject({
+  players: z
+    .array(z.looseObject({ first_name: z.string().nullable().optional(), last_name: z.string().nullable().optional() }))
+    .nullable()
+    .optional(),
+});
+
+// ---------------------------------------------------------------- normalize
+
+/** Unix seconds as the repository writes an instant: UTC, no milliseconds. */
+function instant(seconds: number): string {
+  return new Date(seconds * 1000).toISOString().replace(/\.000Z$/, 'Z');
+}
+
+/**
+ * A list's rows, parsed, each of `eventId` and none listed twice, by id: the rule every list of one event is read by.
+ * A row of another event is what a read of the unfiltered table gives.
+ */
+function eventRows<S extends z.ZodType<{ id: number; event_id: number }>>(what: string, schema: S, rows: unknown, eventId: number): Array<z.infer<S>> {
+  const parsed = z.array(schema).parse(rows);
+  const seen = new Set<number>();
+  for (const row of parsed) {
+    if (row.event_id !== eventId) fail(`${what} ${row.id} is of event ${row.event_id}, not ${eventId}: was the filter read?`);
+    if (seen.has(row.id)) fail(`${what} ${row.id} is listed twice`);
+    seen.add(row.id);
+  }
+  return [...parsed].sort((a, b) => a.id - b.id);
+}
+
+/** An event (`events/<id>`): its name, days and public flag. Fails on another time zone. */
+export function normalizeEvent(raw: unknown): Tm2Event {
+  const e = EventSchema.parse(raw);
+  if (e.timezone !== TM2_TIME_ZONE) fail(`event ${e.id} is in ${e.timezone}, not ${TM2_TIME_ZONE}`);
+  if (e.schedulerEventProfile.event_id !== e.id) fail(`event ${e.id}'s scheduler profile is of event ${e.schedulerEventProfile.event_id}`);
+  return { id: e.id, name: e.name, dates: [...e.event_dates], resultsPublic: e.schedulerEventProfile.is_result_lookup_public_view_enabled };
+}
+
+/** An event's age groups (`event-divisions`), by id. */
+export function normalizeDivisions(rows: unknown, eventId: number): Tm2Division[] {
+  return eventRows('division', DivisionSchema, rows, eventId).map((d) => ({
+    id: d.id,
+    name: d.name,
+    abbreviation: d.abbreviation,
+    dates: [...d.division_dates],
+    order: d.view_order,
+  }));
+}
+
+/** An event's rounds (`scheduler-rounds`, every age group's together), by id, each flag as read. */
+export function normalizeRounds(rows: unknown, eventId: number): Tm2Round[] {
+  return eventRows('round', RoundSchema, rows, eventId).map((r) => ({
+    id: r.id,
+    divisionId: r.event_division_id,
+    name: r.name,
+    abbreviation: r.abbreviation,
+    order: r.round_order,
+    resultsPublic: r.is_result_lookup_public_view_enabled,
+    isLeagueStandingsRound: r.is_league_standings_round,
+  }));
+}
+
+/** An event's groups (`scheduler-groups`), by id. */
+export function normalizeGroups(rows: unknown, eventId: number): Tm2Group[] {
+  return eventRows('group', GroupSchema, rows, eventId).map((g) => ({
+    id: g.id,
+    roundId: g.scheduler_round_id,
+    divisionId: g.event_division_id,
+    name: g.name,
+    abbreviation: g.abbreviation,
+    order: g.group_order,
+  }));
+}
+
+/** An event's pools and brackets (`scheduler-pool-brackets`), by id. */
+export function normalizePoolBrackets(rows: unknown, eventId: number): Tm2PoolBracket[] {
+  return eventRows('pool or bracket', PoolBracketSchema, rows, eventId).map((p) => ({
+    id: p.id,
+    groupId: p.scheduler_group_id,
+    roundId: p.scheduler_round_id,
+    divisionId: p.event_division_id,
+    kind: p.type,
+    name: p.name,
+    abbreviation: p.abbreviation,
+    label: p.friendly_label,
+    order: p.pool_bracket_order,
+    teams: p.number_of_teams,
+    complete: p.is_all_pool_style_matches_completed,
+    winnerFinishes: p.winner_finishes_position_number,
+  }));
+}
+
+/** An event's courts (`scheduler-courts`), by id, each with its site's id and name. */
+export function normalizeCourts(rows: unknown, eventId: number): Tm2Court[] {
+  return eventRows('court', CourtSchema, rows, eventId).map((c) => ({
+    id: c.id,
+    name: c.name,
+    abbreviation: c.abbreviation,
+    site: { id: c.schedulerCourtLocation.id, name: c.schedulerCourtLocation.name },
+  }));
+}
+
+/**
+ * An event's team rows (`scheduler-teams`), by id: row id, age group, name, club and USAV code (an empty code is
+ * none). A team in two age groups stays two rows. `club_team_id` is never read (header, "Dropped on purpose").
+ */
+export function normalizeTeams(rows: unknown, eventId: number): Tm2Team[] {
+  return eventRows('team', TeamSchema, rows, eventId).map((t) => {
+    const code = t.alternate_identifier === '' ? null : t.alternate_identifier;
+    return { id: t.id, divisionId: t.event_division_id, name: t.name, club: t.club_name, code, age: usavAge(code) };
+  });
+}
+
+/** A match's sets, one to five in order: a set is there when either side has points; one side alone, or a gap, fails. */
+function setsOf(m: z.infer<typeof MatchSchema>): Array<[number, number]> {
+  const sets: Array<[number, number]> = [];
+  for (const [i, n] of SET_NUMBERS.entries()) {
+    const one = m[`position_one_score_${n}`];
+    const two = m[`position_two_score_${n}`];
+    if (one === null && two === null) continue;
+    if (one === null || two === null) return fail(`match ${m.id} has one side's points in set ${i + 1}`);
+    if (sets.length !== i) return fail(`match ${m.id} has set ${i + 1} but not set ${i}`);
+    sets.push([one, two]);
+  }
+  return sets;
+}
+
+/**
+ * An event's matches (`scheduler-matches`), by id: times as instants, both seats, every set's points as the match
+ * holds them, winner, loser, flags as read and the work team's id. The officials' slots and `is_published` are never
+ * read. Fails on another time zone and on a set with one side's points or after a missing one.
+ */
+export function normalizeMatches(rows: unknown, eventId: number): Tm2Match[] {
+  return eventRows('match', MatchSchema, rows, eventId).map((m) => {
+    if (m.timezone !== TM2_TIME_ZONE) fail(`match ${m.id} is in ${m.timezone}, not ${TM2_TIME_ZONE}`);
+    const side = (p: 'one' | 'two'): Tm2MatchSide => ({
+      teamId: m[`position_${p}_scheduler_team_id`],
+      seed: m[`position_${p}_seed_number`],
+      poolSeed: m[`position_${p}_seed_root_number`],
+      trackingLabel: m[`position_${p}_tracking_label`],
+      setsWon: m[`position_${p}_match_set_wins`],
+    });
+    return {
+      id: m.id,
+      divisionId: m.event_division_id,
+      roundId: m.scheduler_round_id,
+      groupId: m.scheduler_group_id,
+      poolBracketId: m.scheduler_pool_bracket_id,
+      kind: m.pool_bracket_type,
+      courtId: m.scheduler_court_id,
+      start: instant(m.start_time),
+      end: instant(m.end_time),
+      label: m.friendly_label,
+      sides: [side('one'), side('two')],
+      sets: setsOf(m),
+      winnerTeamId: m.winning_scheduler_team_id,
+      loserTeamId: m.losing_scheduler_team_id,
+      isSplit: m.is_split,
+      isTiebreaker: m.is_tiebreaker,
+      workTeamId: m.work_team_scheduler_team_id,
+    };
+  });
+}
+
+/** An age group's league standings: by place (none last), then row id; each team's rounds by round id. */
+export function normalizeStandings(rows: unknown, divisionId: number): Tm2DivisionStandings {
+  id(divisionId, 'a division id');
+  const parsed = z.array(StandingSchema).parse(rows);
+  const seen = new Set<number>();
+  const out = parsed.map((s): Tm2Standing => {
+    if (seen.has(s.team_id)) fail(`standing of team ${s.team_id} is listed twice (division ${divisionId})`);
+    seen.add(s.team_id);
+    const rounds = Array.isArray(s.rounds)
+      ? []
+      : Object.entries(s.rounds).map(([key, r]) => ({
+          roundId: /^[1-9]\d*$/.test(key) ? Number(key) : fail(`standing of team ${s.team_id} has a round ${key}, not a round id`),
+          groupId: r.group_id,
+          finish: r.finish,
+          leagueScore: r.league_score,
+        }));
+    rounds.sort((a, b) => a.roundId - b.roundId);
+    return { teamId: s.team_id, place: s.place, leagueScore: s.league_score, rounds };
+  });
+  out.sort((a, b) => (a.place ?? Number.POSITIVE_INFINITY) - (b.place ?? Number.POSITIVE_INFINITY) || a.teamId - b.teamId);
+  return { divisionId, rows: out };
+}
+
+/**
+ * A roster's players, in the roster's order: each name trimmed (none given reads as ''), a row with both names
+ * blank left out. Its `staff` and the players' `uniform_number` are never copied. A ZodError on an answer that
+ * is not a roster. Not part of `normalize`: only the roster fetch reads rosters.
+ */
+export function normalizeRoster(raw: unknown): Tm2RosterPlayer[] {
+  const parsed = RosterSchema.parse(raw);
+  return (parsed.players ?? [])
+    .map((p) => ({ firstName: (p.first_name ?? '').trim(), lastName: (p.last_name ?? '').trim() }))
+    .filter((p) => p.firstName !== '' || p.lastName !== '');
+}
+
+/**
+ * A whole read of one event as plain typed values. Pure; throws `tm2sign: …` on a read it cannot give faithfully
+ * (a row of another event, a row listed twice, a set with one side's points, another time zone), and a ZodError
+ * on a field that is missing or of another type, so a refresh fails and the committed file stays as it was. What
+ * the rows say of each other (a match's teams and pool exist, a team's rows share its code) is the event file's
+ * schema to hold, not this function's.
+ */
+export function normalize(raw: Tm2Raw): Tm2Normalized {
+  const event = normalizeEvent(raw.event);
+  const seen = new Set<number>();
+  const standings = raw.standings.map((s) => {
+    if (seen.has(s.divisionId)) fail(`the standings of division ${s.divisionId} are given twice`);
+    seen.add(s.divisionId);
+    return normalizeStandings(s.rows, s.divisionId);
+  });
+  standings.sort((a, b) => a.divisionId - b.divisionId);
+  return {
+    event,
+    divisions: normalizeDivisions(raw.divisions, event.id),
+    rounds: normalizeRounds(raw.rounds, event.id),
+    groups: normalizeGroups(raw.groups, event.id),
+    poolBrackets: normalizePoolBrackets(raw.poolBrackets, event.id),
+    courts: normalizeCourts(raw.courts, event.id),
+    teams: normalizeTeams(raw.teams, event.id),
+    matches: normalizeMatches(raw.matches, event.id),
+    standings,
+  };
+}
