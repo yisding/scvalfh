@@ -18,14 +18,16 @@ import { buildSeason } from '../lib/snapshot/season-build';
 import {
   addConfiguredLeagues,
   countsOf,
+  hasLegacyChampionshipFlag,
   isSnapshotV1,
   lacksConfiguredLeagues,
   migrateV1ToV2,
   needsPlayoffGames,
   needsReclassification,
+  needsRecordedResults,
   rebuildPlayoffGames,
   reclassify,
-  needsRecordedResults,
+  renameChampionshipFlag,
 } from '../lib/snapshot/snapshot-migrate';
 import { loadSnapshot, parseSnapshot } from '../lib/snapshot/snapshot-load';
 import { stableStringify } from '../lib/stable-json';
@@ -688,5 +690,68 @@ describe('the "recorded results" upgrade: a level postseason final marked W and 
     for (const g of [regular, unmarked, forfeit]) expect(isUnsettledLevelFinal(g), g.contestId).toBe(false);
     expect(settleLevelFinal(regular)).toBe(regular);
     expect(sideOutcome(regular, 'home')).toBe('T');
+  });
+});
+
+describe('the "championship flag renamed" upgrade (a v2 file written before 2026-12-06)', () => {
+  /** `migrated` as every build wrote it until then: each section's flag under field hockey's name, in its own place. */
+  function legacy(full: Snapshot): Record<string, unknown> {
+    const sections = full.season.sections.map((s) =>
+      Object.fromEntries(Object.entries(s).map(([k, v]) => [k === 'holdsChampionship' ? 'holdsFieldHockeyChampionship' : k, v])),
+    );
+    return { ...structuredClone(full), season: { ...structuredClone(full.season), sections } };
+  }
+
+  it('is not asked of a current file, a v1 file or anything that is not a snapshot', () => {
+    expect(hasLegacyChampionshipFlag(migrated)).toBe(false);
+    expect(hasLegacyChampionshipFlag(readV1())).toBe(false);
+    expect(hasLegacyChampionshipFlag(null)).toBe(false);
+    expect(hasLegacyChampionshipFlag({ schemaVersion: 2 })).toBe(false);
+    expect(() => renameChampionshipFlag(migrated)).toThrow(/no section under the old championship flag/);
+  });
+
+  it('the schema refuses the old name, so the file loads only through the upgrade', () => {
+    const old = legacy(migrated);
+    expect(hasLegacyChampionshipFlag(old)).toBe(true);
+    expect(() => parseSnapshot(old)).toThrow(/snapshot failed validation/);
+    expect(() => loadSnapshot(old)).not.toThrow();
+  });
+
+  it('renames the key where it stands and moves nothing else: the upgraded file is the current one, byte for byte', () => {
+    const old = legacy(migrated);
+    const before = JSON.stringify(old);
+    const renamed = renameChampionshipFlag(old);
+    expect(JSON.stringify(renamed)).toBe(JSON.stringify(migrated));
+    // Pure: the input is not edited.
+    expect(JSON.stringify(old)).toBe(before);
+    expect(loadSnapshot(old)).toEqual(loadSnapshot(structuredClone(migrated)));
+  });
+
+  it('keeps the values each section had', () => {
+    const loaded = loadSnapshot(legacy(migrated));
+    expect(loaded.season.sections.map((s) => [s.id, s.holdsChampionship])).toEqual(migrated.season.sections.map((s) => [s.id, s.holdsChampionship]));
+    expect(loaded.season.sections.some((s) => 'holdsFieldHockeyChampionship' in s)).toBe(false);
+  });
+
+  it('a section holding both names keeps the new one', () => {
+    const both = legacy(migrated);
+    const sections = (both.season as { sections: Array<Record<string, unknown>> }).sections;
+    sections[0] = { ...sections[0], holdsChampionship: !sections[0].holdsFieldHockeyChampionship };
+    const renamed = renameChampionshipFlag(both) as { season: { sections: Array<Record<string, unknown>> } };
+    expect(renamed.season.sections[0].holdsChampionship).toBe(sections[0].holdsChampionship);
+    expect('holdsFieldHockeyChampionship' in renamed.season.sections[0]).toBe(false);
+  });
+
+  it('every committed snapshot, whichever name it was written under, loads', () => {
+    for (const sport of ['field-hockey', 'soccer', 'basketball', 'volleyball', 'val-soccer']) {
+      const raw = JSON.parse(readFileSync(path.join(import.meta.dirname, '..', 'data', sport, 'snapshot.json'), 'utf8')) as unknown;
+      const renamed = hasLegacyChampionshipFlag(raw) ? renameChampionshipFlag(raw) : raw;
+      const sections = (renamed as { season: { sections: Array<Record<string, unknown>> } }).season.sections;
+      expect(sections.length, sport).toBeGreaterThan(0);
+      for (const s of sections) {
+        expect(typeof s.holdsChampionship, `${sport} ${String(s.id)}`).toBe('boolean');
+        expect('holdsFieldHockeyChampionship' in s, `${sport} ${String(s.id)}`).toBe(false);
+      }
+    }
   });
 });

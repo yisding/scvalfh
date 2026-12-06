@@ -221,14 +221,14 @@ describe('leagues: ids and helpers (SPEC §2.3)', () => {
 
   it('adds the Southern Section (no playoffs) and the San Diego Section (its own playoffs)', () => {
     expect(getSection('ss')).toMatchObject({
-      name: 'Southern Section', shortName: 'SS', holdsFieldHockeyChampionship: false,
+      name: 'Southern Section', shortName: 'SS', holdsChampionship: false,
       maxprepsSectionId: '8e11e7d4-d3fa-4e6f-827f-652c29439d27',
       officialUrl: 'https://cifss.org/sports/field-hockey/',
       seasonWindow: { start: '2026-08-01', end: '2026-11-07' },
       noChampionshipNote: 'The Tournament of Champions, run by the Los Angeles Field Hockey Association, is the postseason for the Sunset and the LA independents; the CIF Southern Section and CIF hold no field hockey championship (Blue Book Bylaw 2011.1 and 3500.2).',
     });
     expect(getSection('sds')).toMatchObject({
-      name: 'San Diego Section', shortName: 'SDS', holdsFieldHockeyChampionship: true,
+      name: 'San Diego Section', shortName: 'SDS', holdsChampionship: true,
       maxprepsSectionId: 'bab8c451-e991-413d-93ac-ee77067952a3',
       officialUrl: 'https://www.cifsds.org/sports/fh/index',
       seasonWindow: { start: '2026-08-01', end: '2026-11-28' },
@@ -263,7 +263,7 @@ describe('leagues: ids and helpers (SPEC §2.3)', () => {
     expect(findDivision('gabilan')).toBeUndefined();
     expect(leagueOfDivision('pcal').id).toBe('pcal');
     expect(divisionsOf('scval').map((d) => d.id)).toEqual(['de-anza', 'el-camino']);
-    expect(getSection('ncs').holdsFieldHockeyChampionship).toBe(false);
+    expect(getSection('ncs').holdsChampionship).toBe(false);
   });
 
   it('the MCAL final has a venue, an address and the league’s admission line', () => {
@@ -312,7 +312,7 @@ describe('leagues: ids and helpers (SPEC §2.3)', () => {
     expect(sectionOf('pcal').id).toBe('ccs');
     expect(sectionOf('eal').id).toBe('ns');
     expect(getSection('ns')).toMatchObject({
-      name: 'Northern Section', shortName: 'NS', holdsFieldHockeyChampionship: true,
+      name: 'Northern Section', shortName: 'NS', holdsChampionship: true,
       officialUrl: 'https://www.cifns.org/sports/fh/index', noChampionshipNote: null,
     });
     expect(getDivision('eal').leagueId).toBe('eal');

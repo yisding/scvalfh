@@ -36,7 +36,7 @@ export const SOCCER_SECTIONS = [
     id: 'ccs', name: 'Central Coast Section', shortName: 'CCS', briefLabel: 'CCS', region: 'norcal',
     maxprepsSectionId: 'd9a9ef9c-db12-4669-888b-40ac8462a575',
     // The CCS holds a girls soccer championship in five divisions (CCS_SOCCER_REPORT).
-    holdsFieldHockeyChampionship: true,
+    holdsChampionship: true,
     officialUrl: CCS_SOCCER_INDEX,
     rulesSource: { name: 'CCS Soccer Committee report, March 11, 2026', url: CCS_SOCCER_REPORT, format: 'PDF' },
     shootout: null,

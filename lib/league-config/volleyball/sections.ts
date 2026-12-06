@@ -34,7 +34,7 @@ export const VOLLEYBALL_SECTIONS = [
     id: 'ccs', name: 'Central Coast Section', shortName: 'CCS', briefLabel: 'CCS', region: 'norcal',
     maxprepsSectionId: 'd9a9ef9c-db12-4669-888b-40ac8462a575',
     // The CCS holds a girls volleyball championship: an Open Division and Divisions 1-5 (CCS_PLAYOFF_CALENDAR).
-    holdsFieldHockeyChampionship: true,
+    holdsChampionship: true,
     officialUrl: CCS_VOLLEYBALL_CALENDAR,
     rulesSource: { name: 'CCS 2026-27 Playoff Calendar', url: CCS_PLAYOFF_CALENDAR, format: 'PDF' },
     shootout: null,

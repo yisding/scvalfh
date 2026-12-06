@@ -35,7 +35,7 @@ export const BASKETBALL_SECTIONS = [
     id: 'ccs', name: 'Central Coast Section', shortName: 'CCS', briefLabel: 'CCS', region: 'norcal',
     maxprepsSectionId: 'd9a9ef9c-db12-4669-888b-40ac8462a575',
     // The CCS holds a boys basketball championship: an Open Division and Divisions 1-5 (CCS_PLAYOFF_CALENDAR).
-    holdsFieldHockeyChampionship: true,
+    holdsChampionship: true,
     officialUrl: CCS_BASKETBALL_CALENDAR,
     rulesSource: { name: 'CCS 2026-27 Playoff Calendar', url: CCS_PLAYOFF_CALENDAR, format: 'PDF' },
     shootout: null,
