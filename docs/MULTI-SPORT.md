@@ -480,8 +480,10 @@ on (§1.18, "The switch that says results are public").
 4. *New ties from a league roster.* Recommended: keep them a person's decision, as now
    (`pnpm compare-club-rosters:volleyball` reports, a person adds the tie), but run the roster fetch and the
    comparison weekly from mid December to February, when the 2027 rosters fill. The other choice is to let the
-   comparison write the ties that pass every rule; the two-way link works the same on either. Waiting on 2026-12-06:
-   4 JV rows it matches at clubs with an older record and 9 it matches only under another form of the name.
+   comparison write the ties that pass every rule; the two-way link works the same on either. On 2026-12-06 the
+   owner settled all but one of the rows then waiting (#290: the 4 JV rows at clubs with an older record, 7 of the
+   9 matched only under another form of the name, and one of those ruled out in `clubs.json`'s new `notSame`
+   list); Palo Alto's JV Elle Martin is the one left.
 5. *The home page from January.* Recommended: a notice above the scores for the length of the club season, as
    `FestivalNotice` does for an event's days. Without it the home page opens on Nov 28 and "No games today." until
    August.
@@ -563,7 +565,7 @@ read from its site, and the league's) and two lists of its players. Instead, one
   |---|---|---|---|---|
   | Soccer | MVLA | 86 on 13 | 5 of 583 | Yes: about 7 a team, where today's list is 86 names by surname |
   | Basketball | San Jose Spartans | 28 on 6 | 23 of 252 | Yes |
-  | Volleyball | Mountain View | 78 on 39 | 32 of 726 | By age group, then team: about 2 a team |
+  | Volleyball | Mountain View | 78 on 39 | 32 of 736 | By age group, then team: about 2 a team |
   | Field hockey | SF Hawks | 36 on 4, 16 with none | 74 of 184 | Mostly no: one list, the team a fact on the row |
 
   One rule for every build, so a reader can predict it: a club's players are grouped by team when at least two
