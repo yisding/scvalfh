@@ -426,7 +426,109 @@ and WBAL in the volleyball build", "Girls volleyball: recruiting").
 Not done yet: a refit of the rating constants on finished seasons; the CCS Volleyball Bylaws' allocation;
 BVAL's 2025-26 standings; "match" for "game" in the site's own copy; the
 smoke and axe passes on the volleyball build; a volleyball club calendar; the volleyball programs' own Instagram
-accounts.
+accounts. The club season has a plan and no code: the next section.
+
+## Club volleyball on the volleyball build (plan, 2026-12-06)
+
+The owner asked for a plan to bring the area's club volleyball onto volleyball.ncfh.net, for the months after the
+high school season (the build's last scheduled refresh was Nov 28; the club season runs January to May). **Nothing
+below is built.** The source and what was read from it are DATA-SOURCES §1.18; the map of what the plan reuses is
+DESIGN §35 (`/festival`), §17 (clubs) and §39 (no live indicators).
+
+**What it is.** A club-season section in the volleyball build only, behind a new `clubSeason` flag in
+`SPORT_FEATURES` (`lib/sports/current.ts`), starting with the NCVA Girls Power League (TM2Sign event 2585, Jan 9 –
+May 23, 2027, 28 days of play). It is built like `/festival`: an event registry, one committed JSON file per event,
+thin route files round shared page bodies, a refresh workflow that runs on days of play only. It does not reuse
+festival's schema, which holds goals, ties, Eastern time and TourneyMachine's bracket boxes; volleyball needs sets
+and set points, Pacific time, and rounds that hold groups that hold pools and brackets. The fetcher and the pages
+are built on last season's finished league (event 2136) and go live when the NCVA turns the 2027 league's results
+on (§1.18, "The switch that says results are public").
+
+**Decided (owner, 2026-12-06).**
+
+- The 30 clubs of the 2027 league registered in the local regions that had no record get one (README, "Girls
+  volleyball: recruiting", "The Power League's other local clubs"), so "local" below means every league club with a
+  record in `data/volleyball/clubs.json` in `LOCAL_REGIONS`.
+- No permission step before launch ("Don't worry about the permission side"). The fetch still identifies itself
+  and keeps to one request a second (below).
+
+**Open, for the owner, each with a recommendation.**
+
+1. *Which teams get a page.* Recommended: the local clubs' teams (about 380 of the 601 registered in the 14s to 18s). The
+   whole league is fetched either way, because pools and standings need every opponent; a team with no page shows
+   as an opponent and in the tables, as a school outside the site's leagues does.
+2. *Age groups.* Recommended: 14s to 18s, the groups that can hold a high school player and that
+   `pnpm fetch-club-rosters:volleyball` already reads. The league also has 10s to 13s (243 of its 844 registered teams).
+3. *Events.* Recommended: the Power League first; then the Premier League (2587), the one-off tournaments (Golden
+   State Challenge 2578, Presidents Day 2589, March Madness 2588, Bid Tournament 2586, Sunset Cup 2579) and the
+   Far Western qualifier if TM2Sign lists it. Events on AES stay links (its robots.txt disallows the crawler).
+   The NCVA's boys' events are out: the build is the girls' season.
+4. *Naming players.* Recommended: teams and clubs only at launch. Later, perhaps: on a club team's page, the
+   tracked high school players already tied to that team on `/clubs/<slug>` (475 ties cite a league roster by its
+   team id, so the link needs no new matching). `data/volleyball/club-rosters.json` stays unrendered either way.
+5. *The home page from January.* Recommended: a notice above the scores for the length of the club season, as
+   `FestivalNotice` does for an event's days. Without it the home page opens on Nov 28 and "No games today." until
+   August.
+6. *Last season's league.* Recommended: publish the finished 2026 league as a record. It is the real-data test of
+   every page, and the pages are then not empty before Jan 9.
+
+**Order of work.**
+
+1. *Foundations (to mid December).* `lib/sources/tm2sign.ts` (addresses and a pure `normalize`, build-only) and
+   `scripts/fetch-ncva.ts` on `HttpClient` with `POLITE_USER_AGENT` (the roster fetch sends Node's default
+   User-Agent; move it over). `lib/ncva/`: the event registry, the zod schema with its invariants, the loader
+   (an empty file outside the volleyball build). A trimmed fixture captured from event 2136.
+2. *Pages (to Jan 2).* A hub; an age group's page (season standings, then each round's groups, pools and
+   brackets); a team's page (place, league points by round, matches by day with set scores, court and site); a
+   club's teams with their merged schedule, linked both ways with `/clubs/<slug>` through `clubSlugs`; a schedule
+   page per day of play. A row in the More menu. A volleyball `/club-calendar` (listed under "Not done yet" above)
+   from the events list and ncva.com, which can ship before any match exists.
+3. *Launch (the week of Jan 4).* When event 2585's flag turns on: the first fetch, the workflow's crons derived
+   from the posted schedule, the home notice.
+4. *From January.* The tournaments and the Premier League; decision 4's player links if wanted.
+5. *After May 23.* The league stays as the season's record, as the festival pages do.
+
+**Requirements.**
+
+- *Data.*
+  - Nothing is published for an event or a round whose public flag is off. If a flag turns off after launch, the
+    committed file stays and the job fails where it can be seen.
+  - The NCVA's own order, finishes and league points are printed (a fractional score as given); no tiebreak is
+    recomputed, and a pool shows no rank until the source says it is complete (festival's rule, DESIGN §35).
+  - Officials and staff are dropped. A team's work (officiating) assignments are kept only if the owner wants them
+    shown.
+  - A team's slug does not change during a season: follow lists store it. A team's id is per event, so last
+    season's team and this season's are two records.
+  - The feed gives a court's site by name only; a small sourced table gives each site its city.
+  - Times are Pacific; daylight saving starts on Mar 14, 2027, mid-season, which the cron derivation must handle.
+- *Privacy and copy.*
+  - No player is named from a club roster, and no coach, official or staff member at all (DESIGN §17.2).
+  - The volleyball copy rules ban "boys", the other sports' names and tie words (`NO_TIES_SPORT_CLAIMS`). Team and
+    club names need the exemption festival's get (`EVENT_NAMES` in `scripts/assert-copy.ts`), and a pool match
+    that ends one set each, if the league has them, needs a word that is not "tie".
+  - The NCVA, USA Volleyball and TM2Sign join the "Unofficial, not affiliated" text; the scope note
+    (`SITE_SCOPE_NOTE`), the site description and /about say the site also follows the club season.
+  - Every page says "Scores as of …, from the NCVA's results on TM2Sign". No live indicator (DESIGN §39).
+- *Refresh and deploy.*
+  - `update-data-ncva.yml`, on days of play only, its crons printed by a script and held to it by
+    `tests/workflows.test.ts`, as festival's are.
+  - On a day of play: the day's matches by `filter[date]` (under ten requests) every 10 to 15 minutes, and one
+    whole-event read that night. Midweek: one daily check for a newly posted round.
+  - A write that would drop scored matches is refused. Festival leans on TourneyMachine's version stamp, which
+    this feed does not have.
+  - Every push to `main` builds all five Workers. Festival's refresh did that for three days; 28 days of play is
+    another scale, so the Cloudflare build allowance is checked first, or builds are limited by path.
+- *Gates.*
+  - `assert:prerender` (an entry per route family in `scripts/lib/prerender-expectations.ts`), the sitemap, the
+    smoke and axe samples, `tests/data-boundary.test.ts` and `tests/build-only-boundary.test.ts`.
+  - `assert:budgets`: a day's 400 matches will not fit a schedule page, so a day's page shows the local teams'
+    matches and the age groups' pages hold the full lists.
+  - /about's Privacy section counts what the browser stores; a follow list for the club season changes the count.
+  - README, DESIGN (a new section), DATA-SOURCES §1.18 and this file.
+
+**Not yet verified** (§1.18): how a bracket's matches say who advances where; whether any call gives a pool's
+table; whether the Premier League and the tournaments have the Power League's shape; whether a pool match can end
+one set each; and one look by a person at the NCVA's public results view for event 2136.
 
 ## Middle school girls soccer: the VAL (2026-11-21)
 
