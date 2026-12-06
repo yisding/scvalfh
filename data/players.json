@@ -35,16 +35,16 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 236,
+    "classOfConflicts": 235,
     "multiSeason": 1274,
     "multiSport": 100,
     "nameOnly": 688,
     "observations": 18755,
-    "players": 9089,
+    "players": 9088,
     "review": 90,
     "stintConflicts": 147,
     "stints": 11159,
-    "withCareer": 8401
+    "withCareer": 8400
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -192055,35 +192055,25 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
+      "classOf": 2029,
       "classOfConflicts": [
         {
-          "classOf": 2029,
-          "kind": "hudl",
+          "classOf": 2030,
           "level": "varsity",
           "season": "26-27",
           "sport": "basketball",
-          "src": "enrichment",
-          "team": "soledad",
-          "url": "https://www.hudl.com/profile/23521902"
-        },
-        {
-          "classOf": 2029,
-          "kind": "hudl",
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "basketball",
-          "src": "profile",
-          "team": "soledad",
-          "url": "https://www.hudl.com/profile/23521902"
+          "src": "maxpreps-roster",
+          "team": "soledad"
         }
       ],
-      "formerIds": [],
+      "formerIds": [
+        "pcc2ef3d8f1"
+      ],
       "id": "p600a5ba80c",
       "identifiers": [
         {
-          "careerId": "dmlb2b9b073rb",
-          "careerProfileId": "d6147699-2f6a-4c0f-8ac0-cbd7a8231a59",
+          "careerId": "qdeumuob8gc88",
+          "careerProfileId": "6ec4f5be-144e-43e4-bae7-f8dcbd5252b8",
           "kind": "maxpreps-career"
         }
       ],
@@ -192092,6 +192082,28 @@
         "Brandon Medrano"
       ],
       "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "10",
+          "level": "jv",
+          "name": "Brandon Medrano",
+          "observations": [
+            {
+              "athleteId": "985894d3-97ef-4db9-a503-a98dbaa018ce",
+              "grade": 10,
+              "jersey": "10",
+              "name": "Brandon Medrano",
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "salinas"
+        },
         {
           "captain": false,
           "conflicts": [
@@ -400849,48 +400861,6 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "mills"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pcc2ef3d8f1",
-      "identifiers": [
-        {
-          "careerId": "qdeumuob8gc88",
-          "careerProfileId": "6ec4f5be-144e-43e4-bae7-f8dcbd5252b8",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Brandon Medrano",
-      "names": [
-        "Brandon Medrano"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "10",
-          "level": "jv",
-          "name": "Brandon Medrano",
-          "observations": [
-            {
-              "athleteId": "985894d3-97ef-4db9-a503-a98dbaa018ce",
-              "grade": 10,
-              "jersey": "10",
-              "name": "Brandon Medrano",
-              "src": "maxpreps-jv-roster"
-            }
-          ],
-          "positions": [],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "salinas"
         }
       ]
     },

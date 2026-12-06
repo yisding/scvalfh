@@ -2477,6 +2477,10 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   form of it, and the report lists the entries at its end, marking one whose row the kept rosters no longer hold.
   The list is never rendered (it names a person on no tracked roster), `pnpm build-players` keeps its ids and
   names current as it does the memberships', and the file refuses an entry for a roster one of her ties cites.
+  The same day a tie came to cite a roster when a source is the roster's page **or the player's own page beneath
+  it**: a club directory (RUSH's) gives each player a page under its address that ends in her name as the directory
+  lists it, and the ties cite those. Any page beneath a kept directory is the roster's word, not a second page's
+  (rule 4), and a `notSame` entry is refused for a roster a tie cites that way.
 - **Linking is by hand.** `pnpm compare-club-rosters` reads and reports only; each match it lists names the roster
   pages it rests on (two clubs' GA teams share a name, such as "GA 08/09"). A tie goes in `clubs.json`'s
   `memberships` under the player's registry id (`playerId`, from `data/soccer/player-index.json` or `data/players.json`;
@@ -2728,6 +2732,51 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   and Grace Walker, Emily Cheng and Emily Zheng); `compare-club-rosters` still lists the four. The other sports'
   lists (basketball 14, volleyball 9, field hockey 2 on 2026-12-03, three of them ties another page made that would
   gain the roster) were not gone through in this round. `clubs.json`'s notes have each.
+- **Other forms of a name, the other sports, 2026-12-06 (the owner asked, after volleyball's).** Each sport's list
+  of rows matched only under another form of the name was gone through, every roster read again live.
+  **Basketball, 13: 11 tied**, each player's own Passport record read (a middle name or initial the whole
+  difference for Josh Williams, Ian Lee, Jayden Berania, Elijah Lim, Noah Harris, Andrew Su and Julian Martinez;
+  MaxPreps' middle initial for Dominic P. Pedrano and Daniel S. Saldana, high, their records naming Rancho San
+  Juan; Eli Ali as Elijah; Darius Festejo Rivera as Darius Rivera), six of them on a team other players of the
+  school are tied to; **2 ruled out** in `notSame` (Live Oak's JV Eli Hernandez, whose namesake's record names Ann
+  Sobrato; Nueva's JV Ian Hong and an Ian Wong, two surnames). **Field hockey, 3: 1 tied** (St. Ignatius' JV
+  Josephine Connolly, SF Hawks' "Josie"); the other two (Samantha Ippolito, Abigail Karlander) were ties that cite
+  the player's own page in RUSH's directory, which the comparison now counts as citing the roster (a page beneath
+  the roster's page; ten more RUSH ties under the players' own names went from `tie-without-roster` to linked with
+  them). **Soccer, 4: 1 tied** (Scotts Valley's Jessi Dunn, the Jessica Dunn of Valley United's N1 G2008 White,
+  the name MaxPreps gives her too); **2 ruled out** in `notSame` (Half Moon Bay's JV Emily Bartolo Santos and Bay
+  Area Surf's Emmily Santos, an El Cerrito player; San Mateo's Emily Cheng and MVLA's Emily Zheng, two surnames
+  and two class years); Nueva's Ellie Kim (Burlingame SC's Eleanor Kim) stays left out, a common name with
+  nothing found behind it. What the comparison lists under a player's own name (soccer 69, basketball 34, field
+  hockey 10 that day, most of them rosters posted since the last pass) is not part of this round.
+- **Matches under the players' own names, 2026-12-06 (the owner asked for them the same day).** Each sport's list
+  of uncited matches was gone through under the rules above, every cited roster read again live.
+  **Soccer, 69 rows (66 players): 63 tied** (64 ties; 39 on an ECNL or ECNL RL roster, 24 on GotSport Rankings
+  rosters on birth years, 1 on Hudl), current for 2026-27, at Hillsdale (12), Woodside (12), Sacred Heart Cathedral
+  (11), Presentation (8), Terra Nova (8), Scotts Valley (5) and five more schools. All medium but Sacred Heart
+  Cathedral's Francesca Johnson (Bay Area Surf), a common name at a club far from the school, who is high on the
+  school's own article naming her, her class and the club (it reports her commitment to Duke, added to
+  `data/commitments.json` the same day at the owner's request: high, `asOf` 2025-08-30 from her claimed PrepSoccer
+  page, SoccerWire's page agreeing; Duke's record is new, Division I and ACC from NCAA.com's school page and the
+  ACC's standings, goduke.com answering HTTP 403). Hillsdale's Areya-Sol Garcia is tied to MVLA (current: the ECNL's
+  2026-27 rosters) and to San Mateo County FC (past: its undated GotSport rosters). Left out as before: Taylor
+  Williams, Alexia Ramirez and Johanna Hernandez. **Basketball, 34: 33 tied**, each player's own Passport record
+  and team history read: 13 high (the record names the school, rule (a)), 17 medium on a hometown (rule (b)) and
+  3 medium under rule (c) (Priory's Jack Lynch, Will Cook and Nathan Hoch at DM's Mavericks, records with no
+  school and no hometown). **Left: Salinas' JV Brandon Medrano.** The roster's player is Soledad's (tied
+  2026-11-27), whose row has since left Soledad's roster while a Brandon Medrano of the same class is on Salinas'
+  JV: one player who changed schools, or two, and no page read says which. A further search the same day (the
+  owner asked) leaves it open: no Soledad team lists him in 2026-27 on MaxPreps or Hudl (MaxPreps' roster, carried
+  over from last season, still did on 2026-11-25 and no longer did on 2026-11-28), the Salinas JV row was made on
+  MaxPreps on 2026-11-28 and is not on Salinas' 2025-26 JV roster, and both are the class of 2029, which reads as a
+  transfer; but the two MaxPreps careers are separate, Hudl's Salinas JV roster has no such player, his
+  Hudl page and Passport record still end at Soledad, and no page names both schools or gives the Salinas row a
+  height or position to compare. **The owner then decided it: a transfer.** The two registry records are joined in
+  `data/player-identity.json` (`sameAs`), so his Salinas Valley Kings tie and Hudl page are on Salinas' JV row.
+  **Field hockey, 10: 4 tied** (St.
+  Ignatius' JV Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti, SF Hawks' current-players page); three
+  ties another page had made gain the kept page (Bridget Schilb and Amelia Zedonis, NorCal Impact's directory;
+  Jessica Long, SF Hawks' page); Natalie Jones, Julia Stone and Gabriella Jones stay left out, as on 2026-11-27.
 - **PrepSoccer pages, 2026-12-03.** The same day an address probe of `prepsoccer.com/player/<first-last>[-N]/` for
   every varsity and JV row (2,250 rows; 2,352 addresses with the registry's other names, one request at a time; 141
   live) found 39 row-page pairs, for 36 players, whose school link leads to the row's own school in its own city;
@@ -3116,7 +3165,8 @@ School among them), every cited page read again live the same day:
     height, so his Overfelt 2025-26 and Hollister 2026-27 stints are joined in `data/player-identity.json` and he is
     tied to South Bay H2G.
   - Not linked: Brandon Medrano (Salinas JV), whose Passport record and Hudl page are Soledad's player of the name,
-    already tied to Salinas Valley Kings; nothing ties that player to Salinas.
+    already tied to Salinas Valley Kings; nothing ties that player to Salinas (joined on 2026-12-06, the owner's
+    decision: above).
   - Jordan Rice (Carlmont) to Team Esface (high, undated), from the Prep Hoops page that gave his commitment.
 
 ### Soccer and basketball: last season's commitments
@@ -3263,7 +3313,10 @@ name at two schools, never in the same season, with class years each school's se
 in `data/player-identity.json` with `sameAs` (the earlier school's name to the later one's career, or with `isTeam`
 to a name on the other school's lists) or `notSame` with `otherTeam`. Three were answered on 2026-11-26 (Kiley
 McGibben, Sacred Heart Prep to Menlo; Thais Ross, Los Altos to Mountain View; Ella Claveran, Presentation to
-Mitty); four are left (Josiah Olmos, Derrick Jones, Esha Singh, Reagan Connors).
+Mitty); four are left (Josiah Olmos, Derrick Jones, Esha Singh, Reagan Connors). Since 2026-12-06 a `sameAs` to a
+career also reaches a player whose old school has dropped her row (nothing lists her there any more, so there is no
+row to join): the previous registry's record of her goes to the career's player, her stint at the old school kept
+and marked `gone`, one id kept and the other a former id (Brandon Medrano, Soledad to Salinas, the owner's decision).
 
 Players are matched on MaxPreps' career id, or on an identical name inside one team, and never on a
 nickname or a near spelling: those, and anything else the rules would not decide alone, are listed under

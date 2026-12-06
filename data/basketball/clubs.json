@@ -14,7 +14,9 @@
     "2026-11-27, the owner's decision: the area a club may be based in for a league roster to link (rule 5, LOCAL_REGIONS) is the whole Bay Area (San Francisco, the Peninsula, the South Bay, the East Bay and Marin) and the Central Coast, in every sport. Under it St. Ignatius' Noah Kirsch-Lopez and Huck Lemmer link to Lakeshow (East Bay): each player's own Passport record gives the class of 2028 and a San Francisco hometown and lists the Lakeshow team (medium). On a second decision the same day the hometown test on the player's own record (for a record that names no school) was widened to the same area: a hometown in the Bay Area (San Francisco, San Mateo, Santa Clara, Alameda, Contra Costa and Marin counties) or on the Central Coast (Santa Cruz, Monterey, San Benito), where it had been the school's county or one bordering it. It changed one tie: St. Ignatius' Anthony Otis (hometown Richmond), whose Bay City tie gains its 17U 3SGB roster and reads current. The other players it had kept out are at programs with no record here (Team California, NBC Bulls 2028, SDS Unlimited, Evolve Performance, Flight Academy, King Academy) or on two programs' rosters; Milpitas' Deren Cayabyab (Elk Grove) stays out.",
     "2026-11-27, the owner's decision: a program with no site of its own may take The Passport's public program record (api.the-passport.com/api/programs/public/<n>: a CLUB, with its city; its director and contact fields are not recorded) as its club record. Nine of the programs note 7 lists as having no record now have one: South Bay Snipers (San Jose), Pacifica Basketball Club (Pacifica), South Bay Reapers (Gilroy), Cali Legends (Seaside), Salinas Valley Kings (Gonzales), NBC Bulls (San Jose; The Passport's NBC BULLS 2028), SF Work Hard Play Hard (San Francisco; its listed website whphbasketball.com does not resolve), MVP Magic (Oakland) and MBA Triple Threat (Gilroy), each with its teams at the events of data/basketball/club-rosters.json. Their matches, under the same tests on each player's own Passport record (note 8, widened in note 9), made 40 ties (14 high, 26 medium), every roster and record re-read the same day. Still no record: Wolfpack Zeta, All-In-Elite, No Limit Basketball, Fierce Basketball, Bay Area Lakers and Team California (note 7). The page ties note 5 lists for South Bay Snipers, South Bay Reapers and Work Hard Play Hard were not re-made.",
     "Other forms of a name, 2026-11-28 (owner decision: tie a player a club roster lists under another form of the name, when everything else agrees; a class year one off is accepted when the player is very likely the same). The league-roster rule was run with each row's first name in its other forms (isAnotherFormOf in lib/players/club-rosters.ts), each roster source names the roster's spelling in `rosterName`, and each player's own Passport record was read as for the other ties: Ani Menon (Monta Vista, HoopRight, Anirudh), Ben Camhi (Westmont, South Bay H2G, Benjamin), Ranvi Sinha (Leland, South Bay Snipers, Ranvijay), Nick Gklaros-Stavropoulos (Mitty, Team Lillard, Nicky), Grant Coblin (St. Ignatius, Bay City, Grantham) and Ben Wu (Pinewood, Bay Area Impact, Benjamin), medium on a Bay Area hometown; Tim Ofa (Lincoln, South Bay H2G, Timote), high, his record naming Lincoln High School; Max Grudin (Priory, as Maxwell), high, his record naming Woodside Priory, to Lakeshow (15U 3SSB, July 2026, current) and DM's Mavericks (16U, May 2026, unknown), his class year (2028, as his Hudl page says) the grade above MaxPreps' stale one, which the roster overlay already marks rosterBehind. Left out: Eli Hernandez (Live Oak JV), whose Passport record names Ann Sobrato High School. Every roster and record was read live the same day. Added later the same day, on a sweep of Cupertino's ten varsity players: Nathaniel Limarga (Cupertino, HoopRight 16U George, as Nate), medium on a Cupertino hometown; Nate was not in the nickname table, so the comparison had not offered him: lib/players/nicknames.ts now holds nate (Nathaniel, Nathan), which made no other match in any sport. The sweep found no club page for Jarrett Poon, Diego Aguilar, Jason Yang or Vignesh Reddy (the kept Passport rosters, web searches by name and school, and Jarrett Poon's two MaxPreps career pages, neither with a club block), and The Passport's Michael Wong is still the Dougherty Valley player.",
-    "Club records added 2026-11-28 (the owner asked for records for clubs without one, where it makes sense): for the programs whose rosters list a tracked player the league-roster rule had left only for want of a record, each player's own Passport record was read first, and a program got a record only where a tie would follow. Evolve Performance (Oakland), Flight Academy Basketball (Daly City), SDS Unlimited (Fremont), Ronin (San Jose), F.O.A (Salinas) and East Bay Athletics (Oakland) have no site of their own (searched the same day), so their Passport program records are their club records (owner decision 2026-11-27); Top Flight Elite Basketball's is written from its own site (topflightelite.com, Campbell). Ties, one each: Hagios Jerome (Bellarmine) to Evolve Performance and Kabir Bhatia (Harker) to Ronin, high, their records naming the school; Zayden Vibat (Sacred Heart Cathedral) to Flight Academy, Kaleb Wubet (Harker) to SDS Unlimited, Ezra Vasquez (Rancho San Juan) to F.O.A, Lucas Min (BASIS Silicon Valley) to East Bay Athletics and Cyrus Bahar (Pinewood JV) to Top Flight Elite, medium on a Bay Area or Central Coast hometown. No record: Team Just Respect (San Ramon), whose one matched player, Cupertino's Michael Wong, is a Dougherty Valley player; King Academy (a school, not a club); 209 BALLERZ (Stockton) and Sacramento Fury (no city), away from the schools; and those note 7 lists (Wolfpack Zeta, All-In-Elite, No Limit, Fierce, Bay Area Lakers, Team California)."
+    "Club records added 2026-11-28 (the owner asked for records for clubs without one, where it makes sense): for the programs whose rosters list a tracked player the league-roster rule had left only for want of a record, each player's own Passport record was read first, and a program got a record only where a tie would follow. Evolve Performance (Oakland), Flight Academy Basketball (Daly City), SDS Unlimited (Fremont), Ronin (San Jose), F.O.A (Salinas) and East Bay Athletics (Oakland) have no site of their own (searched the same day), so their Passport program records are their club records (owner decision 2026-11-27); Top Flight Elite Basketball's is written from its own site (topflightelite.com, Campbell). Ties, one each: Hagios Jerome (Bellarmine) to Evolve Performance and Kabir Bhatia (Harker) to Ronin, high, their records naming the school; Zayden Vibat (Sacred Heart Cathedral) to Flight Academy, Kaleb Wubet (Harker) to SDS Unlimited, Ezra Vasquez (Rancho San Juan) to F.O.A, Lucas Min (BASIS Silicon Valley) to East Bay Athletics and Cyrus Bahar (Pinewood JV) to Top Flight Elite, medium on a Bay Area or Central Coast hometown. No record: Team Just Respect (San Ramon), whose one matched player, Cupertino's Michael Wong, is a Dougherty Valley player; King Academy (a school, not a club); 209 BALLERZ (Stockton) and Sacramento Fury (no city), away from the schools; and those note 7 lists (Wolfpack Zeta, All-In-Elite, No Limit, Fierce, Bay Area Lakers, Team California).",
+    "Other forms of a name, 2026-12-06 (the owner asked for the other sports to be checked as volleyball's had been; the rule is the owner's of 2026-11-28). pnpm compare-club-rosters:basketball listed 13 rows matched only under another form of the name; each roster was read again live, and each player's own Passport record. Tied, 11, each league-roster source naming the roster's spelling as rosterName: a middle name or initial the whole difference for Josh Williams (Homestead; San Jose Spartans 16U 300 Elite, 'Joshua Everett'), Ian Lee (Leigh; South Bay Snipers 16U Jimmy, 'Ian J', the team of four Leigh teammates), Jayden Berania (Westmoor; Bay Area Rebels 16U, 'Jayden Mikael'), Elijah Lim and Noah Harris (Oakwood; SBB Rebels 14U Black, 'Elijah B' and 'Noah B', the team of three Oakwood teammates), Andrew Su (Design Tech; Bay Area Impact 16U Black, 'Andrew Y') and Julian Martinez (Branham JV; Top Flight Elite 14U Red, 'Julian Adrian', a common name with only the class year and a San Jose hometown behind it); MaxPreps' middle initial for Dominic P. Pedrano and Daniel S. Saldana (Rancho San Juan; F.O.A 17U), both high, their records naming the school; Eli Ali (Priory; DM's Mavericks 16U, 'Elijah'); and Darius Festejo Rivera (Mills; Flight Academy Basketball 17U, 'Darius Rivera', his record giving no city). Ruled out, 2 (notSame, the list pnpm compare-club-rosters reads since that day): Live Oak's JV Eli Hernandez is not the Elijah Hernandez of Bay Area Hurricanes 15U, whose record names Ann Sobrato High School (left out for that on 2026-11-28); Nueva's JV Ian Hong is not the Ian Wong of BMG 14U Prospects (two surnames). No row matched only under another form of the name is left.",
+    "Matches under the players' own names, 2026-12-06 (the owner asked for them after the other forms of a name). pnpm compare-club-rosters:basketball listed 34, from the high school rosters posted since 2026-12-03 (Branham, Gilroy, Monterey, Priory, Stratford, Los Gatos' JV among them). Every roster was read again live and each player's own Passport record and team history, under the rules of 2026-11-27 and 2026-12-03. Tied, 33 (23 varsity, 10 JV). High, 13, the record naming the row's school (rule (a)): Owen Ikeda-Lee and Daven Stetson (Branham; Bay Area Hurricanes 16U), Mark and Michael Cisneros (Gilroy; MBA Triple Threat 16U), Andrew Sayson (Overfelt; Shark City Hoops 15U), Elijah Eoff and Jamaal Jones (Monterey; Cali Legends), Petr Vedishchev and Aryan Kohly (Stratford; HoopRight 15U Colin), Noah Jafroodi (Los Gatos JV; Hurricanes 15U), Faris Bashiti and Kyler Malinowski (Los Gatos JV; HoopRight 15U Colin) and Andrew Okada (King's Academy JV; Team Esface 14U 8th Blazers). Medium, 17, a record with no high school and a hometown in the Bay Area or on the Central Coast (rule (b)): Senai Mussie (Pioneer; South Bay H2G), Jackson Short (Branham; Hurricanes), Alejandro Covarrubias (Live Oak; South Bay Reapers, the team of three Live Oak teammates), Noel Perez (Gilroy; MBA Triple Threat), Marcus Guo (Priory; DM's Mavericks), Ranveer Singh (South San Francisco; Bay Area Rebels), Nolan Alexander, Elijah Salto and Logan Faatuai (Monterey; Cali Legends), Riley De Jesus (Mountain View Academy; Ballerz United), Sean Zhang (Stratford; HoopRight), Emerson Friberg and Gavin Zeng (Los Gatos JV; Hurricanes), Lucas Hansen (King's Academy JV; Ballerz United), Kai Yee (Half Moon Bay JV; Flight Academy), Caleb Martin (Sequoia JV; Team Esface) and Azariah Girma (Hollister JV; MBA Triple Threat). Medium, 3, a record with no school and no hometown (rule (c): a schoolmate on the club team, and the club in the school's own town): Priory's Jack Lynch, Will Cook and Nathan Hoch at DM's Mavericks (Portola Valley). Left, 1: Salinas' JV Brandon Medrano. The roster's Brandon Medrano is the Soledad player (his record names Soledad; tied 2026-11-27), whose row has since left Soledad's roster while a Brandon Medrano of the same class (2029) is on Salinas' JV; his Hudl page still ends at Soledad in 2025-26. One player who changed schools or two players: nothing read says, so nothing was tied, joined or ruled out. Searched further the same day, at the owner's request, and still open. For one player who changed schools: no Soledad team lists a Brandon Medrano in 2026-27 (MaxPreps' varsity roster, 10 players, and its empty JV roster; Hudl's varsity roster, 13, and JV roster, 5), Soledad's 2026-27 MaxPreps roster, carried over from last season, still listed him on 2026-11-25 (grade 9, #20) and no longer did on 2026-11-28; Salinas' JV row was made on MaxPreps on 2026-11-28 and is not on Salinas' 2025-26 JV roster; both are the class of 2029. Against calling it: the two MaxPreps careers are separate (Soledad's: 2025-26 varsity, #20, F, 6'0\"; Salinas': 2026-27 JV, #10, no height or position), which is also what a coach typing in a transferred player leaves; Hudl's 2026-27 Salinas JV roster (9 players) has no Brandon Medrano and the Soledad player's Hudl page shows no 2026-27 team; his Passport record (6'0\", Soledad, CA; last changed 2026-08-15) still names Soledad; two web searches found no article or page naming him at either school this season. No page names both schools or gives the Salinas row a height, position or number to compare, so nothing was tied on the pages alone. The owner then decided it (2026-12-06): one player who changed schools. The two registry records are joined in data/player-identity.json (sameAs, Soledad's name to the Salinas career; the registry build now lets such a join reach a record whose row the old school has dropped), so his Salinas Valley Kings tie and his Hudl page are on Salinas' JV row, and the comparison lists no uncited match."
   ],
   "clubs": [
     {
@@ -6716,7 +6718,7 @@
           "sourceDate": null
         }
       ],
-      "basis": "Found 2026-11-27 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Memorial Day Challenge 2026 (2026-05-23, Oakland): Salinas Valley Kings 16U Elite (16U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/139839, and its team history) names the school ('Soledad'), the class of 2029 and a hometown of Soledad, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read twice and the record once, the same day."
+      "basis": "Found 2026-11-27 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Memorial Day Challenge 2026 (2026-05-23, Oakland): Salinas Valley Kings 16U Elite (16U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/139839, and its team history) names the school ('Soledad'), the class of 2029 and a hometown of Soledad, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read twice and the record once, the same day. Since 2026-12-06 the tie is on Salinas' JV row: Soledad dropped his row and a Brandon Medrano of the same class joined Salinas' 2026-27 JV, and the owner decided they are one player who changed schools (data/player-identity.json sameAs; no page names both schools). The record still names Soledad."
     },
     {
       "playerId": "p8e42e41dbc",
@@ -8827,6 +8829,1305 @@
         }
       ],
       "basis": "Prep Hoops player page (server HTML) names Jordan Rice, class of 2027, who attends Carlmont (linked to the Prep Hoops team page titled \"Carlmont High School Basketball | Belmont, CA | Prep Hoops\", the right city) and \"plays club basketball for Team Esface\". The class year agrees with the roster (grade 12). The page gives no date for the club line (only the profile's creation date, May 20, 2025), so the status is unknown. Found 2026-12-03 by the commitment round (Carlmont's roster is new since 2026-11-25) and read again at assembly; he is on no kept Passport roster."
+    },
+    {
+      "playerId": "p5cf9e1444b",
+      "name": "Josh Williams",
+      "club": "san-jose-spartans",
+      "clubTeam": "San Jose Spartans 16U 300 Elite",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11334/teams/45028/roster",
+          "kind": "league-roster",
+          "quote": "San Jose Spartans 16U 300 Elite (16U) | Joshua Everett Williams | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26",
+          "rosterName": "Joshua Everett Williams"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/30773",
+          "kind": "other",
+          "quote": "graduationYear 2028; address Sunnyvale, CA",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json), under another form of the name: 3Stripes Gold West Regional I & II 2026 (2026-04-10): San Jose Spartans 16U 300 Elite (16U, class of 2028) lists 'Joshua Everett Williams', which agrees with the row's class of 2028; a middle name is the whole difference, and Josh is a short form of Joshua. The roster's height of 72 inches is MaxPreps' 6'0\", and his Homestead teammate Camden Maylard is tied to the same team from the same roster. No other tracked school has a player of either name, and no other club's kept roster lists one. The player's own Passport record (players/by-player-number/30773) names no school and gives the class of 2028 and a hometown of Sunnyvale, CA, in the school's area: medium (rule (b), as widened 2026-11-27). Linked on the owner's decision of 2026-11-28 on other forms of a name. The roster and the record were read live the same day."
+    },
+    {
+      "playerId": "p8866b4a9a5",
+      "name": "Ian Lee",
+      "club": "south-bay-snipers",
+      "clubTeam": "South Bay Snipers 16U Jimmy",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11222/teams/47102/roster",
+          "kind": "league-roster",
+          "quote": "South Bay Snipers 16U Jimmy (16U) | Ian J Lee | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26",
+          "rosterName": "Ian J Lee"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/58949",
+          "kind": "other",
+          "quote": "graduationYear 2028; address San Jose, CA",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json), under another form of the name: G365 NorCal Clash 2026 (2026-04-25, Oakland): South Bay Snipers 16U Jimmy (16U, class of 2028) lists 'Ian J Lee', which agrees with the row's class of 2028; a middle initial is the whole difference. The name is a common one, and what stands behind it is the team: four of his Leigh teammates (Sahr Joe, Evan Samsalovic, William Ryken and Marco Cabezas) are tied to this team from the same roster. No other tracked school has a player of either name, and no other club's kept roster lists one. The player's own Passport record (players/by-player-number/58949) names no school and gives the class of 2028 and a hometown of San Jose, CA, in the school's area: medium (rule (b), as widened 2026-11-27). Linked on the owner's decision of 2026-11-28 on other forms of a name. The roster and the record were read live the same day."
+    },
+    {
+      "playerId": "pfb9dcb4e6c",
+      "name": "Eli Ali",
+      "club": "pvbc-mavericks",
+      "clubTeam": "DM's Mavericks 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11193/teams/48035/roster",
+          "kind": "league-roster",
+          "quote": "DM's Mavericks 16U (16U) | Elijah Ali | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26",
+          "rosterName": "Elijah Ali"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/65870",
+          "kind": "other",
+          "quote": "graduationYear 2028; address East Palo Alto, CA",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json), under another form of the name: G365 Memorial Day Challenge 2026 (2026-05-23, Oakland): DM's Mavericks 16U (16U, class of 2028) lists 'Elijah Ali', which agrees with the row's class of 2028; Eli is a short form of Elijah. His Priory teammate Max Grudin is tied to the same team from the same roster. No other tracked school has a player of either name, and no other club's kept roster lists one. The player's own Passport record (players/by-player-number/65870) names no school and gives the class of 2028 and a hometown of East Palo Alto, CA, in the school's area: medium (rule (b), as widened 2026-11-27). Linked on the owner's decision of 2026-11-28 on other forms of a name. The roster and the record were read live the same day."
+    },
+    {
+      "playerId": "p3b97247a89",
+      "name": "Darius Festejo Rivera",
+      "club": "flight-academy-basketball",
+      "clubTeam": "Flight Academy Basketball 17U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11159/teams/45020/roster",
+          "kind": "league-roster",
+          "quote": "Flight Academy Basketball 17U (17U) | Darius Rivera | Class of 2027",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2025-26",
+          "rosterName": "Darius Rivera"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/24093",
+          "kind": "other",
+          "quote": "graduationYear 2027; address CA (no city)",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json), under another form of the name: Breakthrough Rise to the Top Norcal 2026 (2026-05-16, Oakland): Flight Academy Basketball 17U (17U, class of 2027) lists 'Darius Rivera', which agrees with the row's class of 2027; the roster leaves out the first of his two surnames, as MaxPreps' stat sheet shortens him to 'D. Festejo Rivera'. No other tracked school has a player of either name, and no other club's kept roster lists one. The player's own Passport record (players/by-player-number/24093) names no school and gives the class of 2027 and no city (its team history is of San Francisco and Peninsula programs), so the tie rests on the league-roster rule alone, the class year and a club near the school: medium. Linked on the owner's decision of 2026-11-28 on other forms of a name. The roster and the record were read live the same day."
+    },
+    {
+      "playerId": "pa204af7936",
+      "name": "Jayden Berania",
+      "club": "bay-area-rebels",
+      "clubTeam": "Bay Area Rebels 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11221/teams/41370/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Rebels 16U (16U) | Jayden Mikael Berania | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26",
+          "rosterName": "Jayden Mikael Berania"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/75464",
+          "kind": "other",
+          "quote": "graduationYear 2028; address Daly City, CA",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json), under another form of the name: G365 The Mayhem 2026 (2026-03-14, Oakland): Bay Area Rebels 16U (16U, class of 2028) lists 'Jayden Mikael Berania', which agrees with the row's class of 2028; a middle name is the whole difference. Two of his Westmoor teammates (Nathan Aung and Jordan Juan) are tied to this team from the same roster. No other tracked school has a player of either name, and no other club's kept roster lists one. The player's own Passport record (players/by-player-number/75464) names no school and gives the class of 2028 and a hometown of Daly City, CA, in the school's area: medium (rule (b), as widened 2026-11-27). Linked on the owner's decision of 2026-11-28 on other forms of a name. The roster and the record were read live the same day."
+    },
+    {
+      "playerId": "p3ef5198ff3",
+      "name": "Elijah Lim",
+      "club": "sbb-rebels",
+      "clubTeam": "SBB Rebels 14U Black",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11159/teams/41855/roster",
+          "kind": "league-roster",
+          "quote": "SBB Rebels 14U Black (14U) | Elijah B Lim | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26",
+          "rosterName": "Elijah B Lim"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/71206",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Morgan Hill, CA",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json), under another form of the name: Breakthrough Rise to the Top Norcal 2026 (2026-05-16, Oakland): SBB Rebels 14U Black (14U, class of 2030) lists 'Elijah B Lim', which agrees with the row's class of 2030; a middle initial is the whole difference. Three of his Oakwood teammates (Owen Rockich, Nicholas Kranz and Silas Morrison) are tied to this team from the same roster. No other tracked school has a player of either name, and no other club's kept roster lists one. The player's own Passport record (players/by-player-number/71206) names no school and gives the class of 2030 and a hometown of Morgan Hill, CA, in the school's area: medium (rule (b), as widened 2026-11-27). Linked on the owner's decision of 2026-11-28 on other forms of a name. The roster and the record were read live the same day."
+    },
+    {
+      "playerId": "p19a841fcae",
+      "name": "Dominic P. Pedrano",
+      "club": "foa-basketball",
+      "clubTeam": "F.O.A 17U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11225/teams/49877/roster",
+          "kind": "league-roster",
+          "quote": "F.O.A 17U (17U) | Dominic Pedrano | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26",
+          "rosterName": "Dominic Pedrano"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/146021",
+          "kind": "other",
+          "quote": "graduationYear 2028; address Salinas, CA; academicInfo.school \"Rancho San Juan\"",
+          "statedSchool": "Rancho San Juan",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json), under another form of the name: G365 Summer Slam 2026 (2026-07-25, Oakland): F.O.A 17U (17U, class of 2028) lists 'Dominic Pedrano', which agrees with the row's class of 2028; MaxPreps' middle initial is the whole difference. His Rancho San Juan teammate Ezra Vasquez is tied to the same team from the same roster. No other tracked school has a player of either name, and no other club's kept roster lists one. The player's own Passport record (players/by-player-number/146021) names the school (\"Rancho San Juan\") and gives the class of 2028 and a hometown of Salinas, CA: high. Linked on the owner's decision of 2026-11-28 on other forms of a name. The roster and the record were read live the same day."
+    },
+    {
+      "playerId": "pfbc059e711",
+      "name": "Daniel S. Saldana",
+      "club": "foa-basketball",
+      "clubTeam": "F.O.A 17U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11225/teams/49877/roster",
+          "kind": "league-roster",
+          "quote": "F.O.A 17U (17U) | Daniel Saldana | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26",
+          "rosterName": "Daniel Saldana"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/146029",
+          "kind": "other",
+          "quote": "graduationYear 2028; address Salinas, CA; academicInfo.school \"Rancho San Juan high school\"",
+          "statedSchool": "Rancho San Juan high school",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json), under another form of the name: G365 Summer Slam 2026 (2026-07-25, Oakland): F.O.A 17U (17U, class of 2028) lists 'Daniel Saldana', which agrees with the row's class of 2028; MaxPreps' middle initial is the whole difference. His Rancho San Juan teammate Ezra Vasquez is tied to the same team from the same roster. No other tracked school has a player of either name, and no other club's kept roster lists one. The player's own Passport record (players/by-player-number/146029) names the school (\"Rancho San Juan high school\") and gives the class of 2028 and a hometown of Salinas, CA: high. Linked on the owner's decision of 2026-11-28 on other forms of a name. The roster and the record were read live the same day."
+    },
+    {
+      "playerId": "p13dd121c81",
+      "name": "Andrew Su",
+      "club": "bay-area-impact",
+      "clubTeam": "Bay Area Impact 16U Black",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/50800/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Impact 16U Black (16U) | Andrew Y Su | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27",
+          "rosterName": "Andrew Y Su"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/70019",
+          "kind": "other",
+          "quote": "graduationYear 2029; address Burlingame, CA",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json), under another form of the name: G365 Capital Clash 2026 (2026-10-24, Roseville): Bay Area Impact 16U Black (16U, class of 2029) lists 'Andrew Y Su', which agrees with the row's class of 2029; a middle initial is the whole difference. His Design Tech teammate Makai Chin is tied to the club's 15U Black. No other tracked school has a player of either name, and no other club's kept roster lists one. The player's own Passport record (players/by-player-number/70019) names no school and gives the class of 2029 and a hometown of Burlingame, CA, in the school's area: medium (rule (b), as widened 2026-11-27). Linked on the owner's decision of 2026-11-28 on other forms of a name. The roster and the record were read live the same day."
+    },
+    {
+      "playerId": "p2f09363210",
+      "name": "Julian Martinez",
+      "club": "top-flight-elite",
+      "clubTeam": "Top Flight Elite 14U Red",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11319/teams/47038/roster",
+          "kind": "league-roster",
+          "quote": "Top Flight Elite 14U Red (14U) | Julian Adrian Martinez | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26",
+          "rosterName": "Julian Adrian Martinez"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/81310",
+          "kind": "other",
+          "quote": "graduationYear 2030; address San Jose, CA",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json), under another form of the name: G365 Sactown Swish 2026 (2026-05-30, Roseville): Top Flight Elite 14U Red (14U, class of 2030) lists 'Julian Adrian Martinez', which agrees with the row's class of 2030; a middle name is the whole difference. The name is a common one and no teammate or second page stands behind it: the tie rests on the class year, the San Jose hometown and the club, as a tie under his own name would. No other tracked school has a player of either name, and no other club's kept roster lists one. The player's own Passport record (players/by-player-number/81310) names no school and gives the class of 2030 and a hometown of San Jose, CA, in the school's area: medium (rule (b), as widened 2026-11-27). Linked on the owner's decision of 2026-11-28 on other forms of a name. The roster and the record were read live the same day."
+    },
+    {
+      "playerId": "pe94d080c6d",
+      "name": "Noah Harris",
+      "club": "sbb-rebels",
+      "clubTeam": "SBB Rebels 14U Black",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11159/teams/41855/roster",
+          "kind": "league-roster",
+          "quote": "SBB Rebels 14U Black (14U) | Noah B Harris | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26",
+          "rosterName": "Noah B Harris"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/56122",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Morgan Hill, CA",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json), under another form of the name: Breakthrough Rise to the Top Norcal 2026 (2026-05-16, Oakland): SBB Rebels 14U Black (14U, class of 2030) lists 'Noah B Harris', which agrees with the row's class of 2030; a middle initial is the whole difference. Three of his Oakwood teammates (Owen Rockich, Nicholas Kranz and Silas Morrison) are tied to this team from the same roster. No other tracked school has a player of either name, and no other club's kept roster lists one. The player's own Passport record (players/by-player-number/56122) names no school and gives the class of 2030 and a hometown of Morgan Hill, CA, in the school's area: medium (rule (b), as widened 2026-11-27). Linked on the owner's decision of 2026-11-28 on other forms of a name. The roster and the record were read live the same day."
+    },
+    {
+      "playerId": "p431324b22e",
+      "name": "Senai Mussie",
+      "club": "south-bay-h2g",
+      "clubTeam": "South Bay H2G 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11334/teams/44995/roster",
+          "kind": "league-roster",
+          "quote": "South Bay H2G 16U (16U) | Senai Mussie | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/58024",
+          "kind": "other",
+          "quote": "graduationYear 2028; address San Jose, CA; team history: South Bay H2G (South Bay H2G 16U)",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): 3Stripes Gold West Regional I & II 2026 (2026-04-10, Anaheim / Ladera Ranch / Oakland / Avondale): South Bay H2G 16U (16U, class of 2028) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2028 and a hometown of San Jose, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p7af4f3818a",
+      "name": "Owen Ikeda-Lee",
+      "club": "bay-area-hurricanes",
+      "clubTeam": "Bay Area Hurricanes 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11368/teams/40697/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Hurricanes 16U (16U) | Owen Ikeda-Lee | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/142003",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Branham High School'; graduationYear 2028; address San Jose, CA; team history: Bay Area Hurricanes (Bay Area Hurricanes 16U)",
+          "statedSchool": "Branham High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): The Stage Summer Spotlight 2026 (2026-07-18, Oakland): Bay Area Hurricanes 16U (16U, class of 2028) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/142003, and its team history) names the school ('Branham High School'), the class of 2028 and a hometown of San Jose, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pe758f54887",
+      "name": "Daven Stetson",
+      "club": "bay-area-hurricanes",
+      "clubTeam": "Bay Area Hurricanes 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11368/teams/40697/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Hurricanes 16U (16U) | daven stetson | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/87861",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Branham High School'; graduationYear 2028; address San Jose, CA; team history: Bay Area Hurricanes (Bay Area Hurricanes 16U; Bay Area Hurricanes 15U)",
+          "statedSchool": "Branham High School",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): The Stage Summer Spotlight 2026 (2026-07-18, Oakland): Bay Area Hurricanes 16U (16U, class of 2028) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/87861, and its team history) names the school ('Branham High School'), the class of 2028 and a hometown of San Jose, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pee55b58b76",
+      "name": "Jackson Short",
+      "club": "bay-area-hurricanes",
+      "clubTeam": "Bay Area Hurricanes 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11368/teams/40697/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Hurricanes 16U (16U) | Jackson Short | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/87360",
+          "kind": "other",
+          "quote": "graduationYear 2028; address San Jose, CA; team history: Bay Area Hurricanes (Bay Area Hurricanes 16U; Bay Area Hurricanes 15U)",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): The Stage Summer Spotlight 2026 (2026-07-18, Oakland): Bay Area Hurricanes 16U (16U, class of 2028) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2028 and a hometown of San Jose, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p64ad250fa2",
+      "name": "Alejandro Covarrubias",
+      "club": "south-bay-reapers",
+      "clubTeam": "South Bay Reapers 15U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11251/teams/44147/roster",
+          "kind": "league-roster",
+          "quote": "South Bay Reapers 15U (15U) | Alejandro Covarrubias | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/113448",
+          "kind": "other",
+          "quote": "graduationYear 2029; address Morgan Hill, CA; team history: South Bay Reapers (South Bay Reapers 15U; South Bay Reapers 16U; South Bay Reapers 14U)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): The Stage The Preview NorCal 2026 (2026-03-21, Oakland): South Bay Reapers 15U (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2029 and a hometown of Morgan Hill, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pe750573e64",
+      "name": "Mark Cisneros",
+      "club": "mba-triple-threat",
+      "clubTeam": "MBA Triple Threat 16U MBA Triple Threat",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/52051/roster",
+          "kind": "league-roster",
+          "quote": "MBA Triple Threat 16U MBA Triple Threat (16U) | Mark Cisneros | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/117366",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Gilroy High School'; graduationYear 2029; address Gilroy, CA; team history: MBA Triple Threat (MBA Triple Threat 16U MBA Triple Threat; MBA Triple Threat 15U)",
+          "statedSchool": "Gilroy High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): MBA Triple Threat 16U MBA Triple Threat (16U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/117366, and its team history) names the school ('Gilroy High School'), the class of 2029 and a hometown of Gilroy, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p1a93408c08",
+      "name": "Michael Cisneros",
+      "club": "mba-triple-threat",
+      "clubTeam": "MBA Triple Threat 16U MBA Triple Threat",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/52051/roster",
+          "kind": "league-roster",
+          "quote": "MBA Triple Threat 16U MBA Triple Threat (16U) | Michael Cisneros | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/117367",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Gilroy High School'; graduationYear 2029; address Gilroy, CA; team history: MBA Triple Threat (MBA Triple Threat 16U MBA Triple Threat; MBA Triple Threat 15U)",
+          "statedSchool": "Gilroy High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): MBA Triple Threat 16U MBA Triple Threat (16U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/117367, and its team history) names the school ('Gilroy High School'), the class of 2029 and a hometown of Gilroy, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pd2164d776f",
+      "name": "Noel Perez",
+      "club": "mba-triple-threat",
+      "clubTeam": "MBA Triple Threat 15U",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/52052/roster",
+          "kind": "league-roster",
+          "quote": "MBA Triple Threat 15U (15U) | Noel Perez | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/52051/roster",
+          "kind": "league-roster",
+          "quote": "MBA Triple Threat 16U MBA Triple Threat (16U) | Noel Perez | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/117415",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Gilroy, CA; team history: MBA Triple Threat (MBA Triple Threat 15U; MBA Triple Threat 16U MBA Triple Threat; MBA Triple Threat 14U)",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): MBA Triple Threat 15U (15U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. 1 more of the club's rosters list the player too (MBA Triple Threat 16U MBA Triple Threat). The player's own Passport record names no high school; it gives the class of 2030 and a hometown of Gilroy, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The rosters were read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p35849c5022",
+      "name": "Andrew Sayson",
+      "club": "shark-city-hoops",
+      "clubTeam": "Shark City Hoops 15U Shark City Hoops",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11193/teams/27681/roster",
+          "kind": "league-roster",
+          "quote": "Shark City Hoops 15U Shark City Hoops (15U) | andrew sayson | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/140308",
+          "kind": "other",
+          "quote": "academicInfo.school: 'overfelt high school'; graduationYear 2029; address San Jose, CA; team history: Shark City Hoops (Shark City Hoops 15U Shark City Hoops)",
+          "statedSchool": "overfelt high school",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Memorial Day Challenge 2026 (2026-05-23, Oakland): Shark City Hoops 15U Shark City Hoops (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/140308, and its team history) names the school ('overfelt high school'), the class of 2029 and a hometown of San Jose, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pefb8a81b69",
+      "name": "Jack Lynch",
+      "club": "pvbc-mavericks",
+      "clubTeam": "DM's Mavericks 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11193/teams/48035/roster",
+          "kind": "league-roster",
+          "quote": "DM's Mavericks 16U (16U) | Jack Lynch | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/140420",
+          "kind": "other",
+          "quote": "graduationYear 2028; no address; team history: DM's Mavericks (DM's Mavericks 16U)",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Memorial Day Challenge 2026 (2026-05-23, Oakland): DM's Mavericks 16U (16U, class of 2028) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/140420) names no school and no hometown; it gives the class of 2028 and lists the club's team. Rule (c) (owner decision 2026-12-03) is met both ways: his Priory teammates Eli Ali and Marcus Guo are on this roster with him, and the club (Portola Valley) is in the school's own town, the name on no other tracked school's rosters; medium. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pf79114e56e",
+      "name": "Will Cook",
+      "club": "pvbc-mavericks",
+      "clubTeam": "DM's Mavericks 15U Mavericks",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11193/teams/26463/roster",
+          "kind": "league-roster",
+          "quote": "DM's Mavericks 15U Mavericks (15U) | Will Cook | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/140367",
+          "kind": "other",
+          "quote": "graduationYear 2029; no address; team history: DM's Mavericks (DM's Mavericks 15U Mavericks)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Memorial Day Challenge 2026 (2026-05-23, Oakland): DM's Mavericks 15U Mavericks (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/140367) names no school and no hometown; it gives the class of 2029 and lists the club's team. Rule (c) (owner decision 2026-12-03) is met both ways: his Priory teammate Nathan Hoch is on this roster with him, and the club (Portola Valley) is in the school's own town, the name on no other tracked school's rosters; medium. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pe7c2a00251",
+      "name": "Marcus Guo",
+      "club": "pvbc-mavericks",
+      "clubTeam": "DM's Mavericks 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11193/teams/48035/roster",
+          "kind": "league-roster",
+          "quote": "DM's Mavericks 16U (16U) | Marcus Guo | Class of 2028",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/66325",
+          "kind": "other",
+          "quote": "graduationYear 2028; address Mountain View, CA; team history: DM's Mavericks (DM's Mavericks 16U)",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Memorial Day Challenge 2026 (2026-05-23, Oakland): DM's Mavericks 16U (16U, class of 2028) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2028 and a hometown of Mountain View, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p40905474d5",
+      "name": "Nathan Hoch",
+      "club": "pvbc-mavericks",
+      "clubTeam": "DM's Mavericks 16U",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11472/teams/51300/roster",
+          "kind": "league-roster",
+          "quote": "DM's Mavericks 16U (16U) | Nathan Hoch | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/140362",
+          "kind": "other",
+          "quote": "graduationYear 2029; no address; team history: DM's Mavericks (DM's Mavericks 16U; DM's Mavericks 15U Mavericks)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 King of the Town 2026 (2026-09-12, Oakland): DM's Mavericks 16U (16U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/140362) names no school and no hometown; it gives the class of 2029 and lists the club's team. Rule (c) (owner decision 2026-12-03) is met both ways: his Priory teammate Will Cook was on the club's 15U Mavericks roster with him in May 2026 (G365 Memorial Day Challenge), and the club (Portola Valley) is in the school's own town, the name on no other tracked school's rosters; medium. His spring 2026 team was the club's 15U Mavericks. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p368f2bc95b",
+      "name": "Ranveer Singh",
+      "club": "bay-area-rebels",
+      "clubTeam": "Bay Area Rebels 16U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11221/teams/41370/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Rebels 16U (16U) | Ranveer Singh | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/74573",
+          "kind": "other",
+          "quote": "graduationYear 2029; address South San Francisco, CA; team history: Bay Area Rebels (Bay Area Rebels 16U; Bay Area Rebels 15U; Bay Area Rebels 14U; Bay Area Rebels 13U)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 The Mayhem 2026 (2026-03-14, Oakland): Bay Area Rebels 16U (16U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2029 and a hometown of South San Francisco, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p5afd00ac1a",
+      "name": "Elijah Eoff",
+      "club": "cali-legends",
+      "clubTeam": "Cali Legends 15U Eoff",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/44221/roster",
+          "kind": "league-roster",
+          "quote": "Cali Legends 15U Eoff (15U) | Elijah Eoff | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/44222/roster",
+          "kind": "league-roster",
+          "quote": "Cali Legends 17U Vaughn (17U) | Elijah Eoff | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/68812",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Monterey High School'; graduationYear 2029; address Seaside, CA; team history: Cali Legends (Cali Legends 15U Eoff; Cali Legends 17U Vaughn; Cali Legends 15U; Cali Legends 14U Black; Cali Legends 13U Cali Legends; Cali Legends 14U Cali Legends)",
+          "statedSchool": "Monterey High School",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): NorCal For the Love of the Game Hoops in the Sun 2026 (2026-07-03, Oakland): Cali Legends 15U Eoff (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. 1 more of the club's rosters list the player too (Cali Legends 17U Vaughn). The player's own Passport record (players/by-player-number/68812, and its team history) names the school ('Monterey High School'), the class of 2029 and a hometown of Seaside, CA, and lists the club's team; high (rule (a), the player's own record). The rosters were read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pe4ef9b2901",
+      "name": "Jamaal Jones",
+      "club": "cali-legends",
+      "clubTeam": "Cali Legends 17U Vaughn",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/44222/roster",
+          "kind": "league-roster",
+          "quote": "Cali Legends 17U Vaughn (17U) | Jamaal Jones | Class of 2027",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/129903",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Monterey highschool'; graduationYear 2027; address Monterey, CA; team history: Cali Legends (Cali Legends 17U Vaughn)",
+          "statedSchool": "Monterey highschool",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): NorCal For the Love of the Game Hoops in the Sun 2026 (2026-07-03, Oakland): Cali Legends 17U Vaughn (17U, class of 2027) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/129903, and its team history) names the school ('Monterey highschool'), the class of 2027 and a hometown of Monterey, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pc4761f275a",
+      "name": "Nolan Alexander",
+      "club": "cali-legends",
+      "clubTeam": "Cali Legends 17U Vaughn",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/44222/roster",
+          "kind": "league-roster",
+          "quote": "Cali Legends 17U Vaughn (17U) | Nolan Alexander | Class of 2027",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/69980",
+          "kind": "other",
+          "quote": "graduationYear 2027; address Monterey, CA; team history: Cali Legends (Cali Legends 17U Vaughn; Cali Legends 16U; Cali Legends 15U Cali Legends 15u Black)",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): NorCal For the Love of the Game Hoops in the Sun 2026 (2026-07-03, Oakland): Cali Legends 17U Vaughn (17U, class of 2027) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2027 and a hometown of Monterey, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pcc373c034c",
+      "name": "Elijah Salto",
+      "club": "cali-legends",
+      "clubTeam": "Cali Legends 15U Eoff",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/44221/roster",
+          "kind": "league-roster",
+          "quote": "Cali Legends 15U Eoff (15U) | Elijah Salto | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/44222/roster",
+          "kind": "league-roster",
+          "quote": "Cali Legends 17U Vaughn (17U) | Elijah Salto | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/41939",
+          "kind": "other",
+          "quote": "graduationYear 2029; address Gonzales, CA; team history: Cali Legends (Cali Legends 15U Eoff; Cali Legends 17U Vaughn; Cali Legends 14U Black)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): NorCal For the Love of the Game Hoops in the Sun 2026 (2026-07-03, Oakland): Cali Legends 15U Eoff (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. 1 more of the club's rosters list the player too (Cali Legends 17U Vaughn). The player's own Passport record names no high school; it gives the class of 2029 and a hometown of Gonzales, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The rosters were read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p5ea6daa6ac",
+      "name": "Logan Faatuai",
+      "club": "cali-legends",
+      "clubTeam": "Cali Legends 14U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/49340/roster",
+          "kind": "league-roster",
+          "quote": "Cali Legends 14U (14U) | Logan Faatuai | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/events/11357/teams/44222/roster",
+          "kind": "league-roster",
+          "quote": "Cali Legends 17U Vaughn (17U) | Logan Faatuai | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/46340",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Seaside, CA; team history: Cali Legends (Cali Legends 14U; Cali Legends 17U Vaughn)",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): NorCal For the Love of the Game Hoops in the Sun 2026 (2026-07-03, Oakland): Cali Legends 14U (14U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. 1 more of the club's rosters list the player too (Cali Legends 17U Vaughn). The player's own Passport record names no high school; it gives the class of 2030 and a hometown of Seaside, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The rosters were read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p63e694ca78",
+      "name": "Riley De Jesus",
+      "club": "ballerz-united",
+      "clubTeam": "Ballerz United 15U BALLERZ UNITED SELECT",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11417/teams/50795/roster",
+          "kind": "league-roster",
+          "quote": "Ballerz United 15U BALLERZ UNITED SELECT (15U) | Riley De Jesus | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/118410",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Fremont, CA; team history: Ballerz United (Ballerz United 15U BALLERZ UNITED SELECT; Ballerz United 14U Select)",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): NorCal For the Love of the Game Labor Day Classic 2026 (2026-09-05, Oakland): Ballerz United 15U BALLERZ UNITED SELECT (15U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2030 and a hometown of Fremont, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p41a5296c04",
+      "name": "Sean Zhang",
+      "club": "hoopright",
+      "clubTeam": "HoopRight 14U matt",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11193/teams/42221/roster",
+          "kind": "league-roster",
+          "quote": "HoopRight 14U matt (14U) | Sean Zhang | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/43201",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Sunnyvale, CA; team history: HoopRight (HoopRight 14U matt; HoopRight 13U Matt; HoopRight 11U Red)",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Memorial Day Challenge 2026 (2026-05-23, Oakland): HoopRight 14U matt (14U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2030 and a hometown of Sunnyvale, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pa9578e547f",
+      "name": "Petr Vedishchev",
+      "club": "hoopright",
+      "clubTeam": "HoopRight 15U Colin",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/52620/roster",
+          "kind": "league-roster",
+          "quote": "HoopRight 15U Colin (15U) | Petr Vedishchev | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/147028",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Stratford Preparatory'; graduationYear 2030; address San Jose, CA; team history: HoopRight (HoopRight 15U Colin; HoopRight 16U George)",
+          "statedSchool": "Stratford Preparatory",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): HoopRight 15U Colin (15U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/147028, and its team history) names the school ('Stratford Preparatory'), the class of 2030 and a hometown of San Jose, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p9d4f251d61",
+      "name": "Aryan Kohly",
+      "club": "hoopright",
+      "clubTeam": "HoopRight 15U Colin",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/52620/roster",
+          "kind": "league-roster",
+          "quote": "HoopRight 15U Colin (15U) | Aryan Kohly | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/85720",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Stratford Prep Blackford'; graduationYear 2030; address San Jose, CA; team history: HoopRight (HoopRight 15U Colin; HoopRight 14U Colin; HoopRight 14U matt; HoopRight 13U Colin; HoopRight 13U Matt)",
+          "statedSchool": "Stratford Prep Blackford",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): HoopRight 15U Colin (15U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/85720, and its team history) names the school ('Stratford Prep Blackford'), the class of 2030 and a hometown of San Jose, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p02ed9cc7c1",
+      "name": "Noah Jafroodi",
+      "club": "bay-area-hurricanes",
+      "clubTeam": "Bay Area Hurricanes 15U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11368/teams/46059/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Hurricanes 15U (15U) | Noah Jafroodi | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/133790",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Los Gatos high school'; graduationYear 2029; address Los Gatos, CA; team history: Bay Area Hurricanes (Bay Area Hurricanes 15U)",
+          "statedSchool": "Los Gatos high school",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): The Stage Summer Spotlight 2026 (2026-07-18, Oakland): Bay Area Hurricanes 15U (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/133790, and its team history) names the school ('Los Gatos high school'), the class of 2029 and a hometown of Los Gatos, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pe6a82697df",
+      "name": "Emerson Friberg",
+      "club": "bay-area-hurricanes",
+      "clubTeam": "Bay Area Hurricanes 15U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11368/teams/46059/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Hurricanes 15U (15U) | Emerson Friberg | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/events/11368/teams/40697/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Hurricanes 16U (16U) | Emerson Friberg | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/85232",
+          "kind": "other",
+          "quote": "academicInfo.school: 'fisher middle school'; graduationYear 2029; address Los Gatos, CA; team history: Bay Area Hurricanes (Bay Area Hurricanes 15U; Bay Area Hurricanes 16U)",
+          "statedSchool": "fisher middle school",
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): The Stage Summer Spotlight 2026 (2026-07-18, Oakland): Bay Area Hurricanes 15U (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. 1 more of the club's rosters list the player too (Bay Area Hurricanes 16U). The player's own Passport record names no high school (it lists 'fisher middle school', a school from before high school, which names no high school); it gives the class of 2029 and a hometown of Los Gatos, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. His team history also lists All-In-Elite's 15U (Rocklin, a program with no record here) until April 2026, when the Hurricanes' begins. The rosters were read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p931487bd28",
+      "name": "Gavin Zeng",
+      "club": "bay-area-hurricanes",
+      "clubTeam": "Bay Area Hurricanes 15U",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11368/teams/46059/roster",
+          "kind": "league-roster",
+          "quote": "Bay Area Hurricanes 15U (15U) | Gavin Zeng | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/44433",
+          "kind": "other",
+          "quote": "graduationYear 2029; address Los Gatos, CA; team history: Bay Area Hurricanes (Bay Area Hurricanes 15U)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): The Stage Summer Spotlight 2026 (2026-07-18, Oakland): Bay Area Hurricanes 15U (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2029 and a hometown of Los Gatos, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p2571546157",
+      "name": "Faris Bashiti",
+      "club": "hoopright",
+      "clubTeam": "HoopRight 15U Colin",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/52620/roster",
+          "kind": "league-roster",
+          "quote": "HoopRight 15U Colin (15U) | Faris Bashiti | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/43881",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Los Gatos High School'; graduationYear 2030; address Los Gatos, CA; team history: HoopRight (HoopRight 15U Colin; HoopRight 14U Colin; HoopRight 17U Colin; HoopRight 14U Wan; HoopRight 13U Colin; HoopRight 12U Black; HoopRight 11U Black)",
+          "statedSchool": "Los Gatos High School",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): HoopRight 15U Colin (15U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/43881, and its team history) names the school ('Los Gatos High School'), the class of 2030 and a hometown of Los Gatos, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pe328db2624",
+      "name": "Kyler Malinowski",
+      "club": "hoopright",
+      "clubTeam": "HoopRight 15U Colin",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/52620/roster",
+          "kind": "league-roster",
+          "quote": "HoopRight 15U Colin (15U) | Kyler Malinowski | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/114919",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Los Gatos High School'; graduationYear 2030; address Los Gatos, CA; team history: HoopRight (HoopRight 15U Colin)",
+          "statedSchool": "Los Gatos High School",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): HoopRight 15U Colin (15U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/114919, and its team history) names the school ('Los Gatos High School'), the class of 2030 and a hometown of Los Gatos, CA, and lists the club's team; high (rule (a), the player's own record). The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pfc03ff7074",
+      "name": "Lucas Hansen",
+      "club": "ballerz-united",
+      "clubTeam": "Ballerz United 15U BALLERZ UNITED CIRCUIT",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11417/teams/50793/roster",
+          "kind": "league-roster",
+          "quote": "Ballerz United 15U BALLERZ UNITED CIRCUIT (15U) | Lucas Hansen | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/104125",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Santa Clara, CA; team history: Ballerz United (Ballerz United 15U BALLERZ UNITED CIRCUIT; Ballerz United 14U Select; Ballerz United 14U; Ballerz United 15U Ballerz United HS)",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): NorCal For the Love of the Game Labor Day Classic 2026 (2026-09-05, Oakland): Ballerz United 15U BALLERZ UNITED CIRCUIT (15U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2030 and a hometown of Santa Clara, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p402cbfe028",
+      "name": "Andrew Okada",
+      "club": "team-esface",
+      "clubTeam": "Team Esface 14U 8th Blazers",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11223/teams/42304/roster",
+          "kind": "league-roster",
+          "quote": "Team Esface 14U 8th Blazers (14U) | Andrew Okada | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/135294",
+          "kind": "other",
+          "quote": "academicInfo.school: 'The King’s Academy'; graduationYear 2030; address Menlo Park, CA; team history: Team Esface (Team Esface 14U 8th Blazers)",
+          "statedSchool": "The King’s Academy",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Gold Rush 2026 (2026-06-06, Oakland): Team Esface 14U 8th Blazers (14U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record (players/by-player-number/135294, and its team history) names the school ('The King’s Academy'), the class of 2030 and a hometown of Menlo Park, CA, and lists the club's team; high (rule (a), the player's own record). The record's grade is 8th: the school has a junior high, and he is on its JV roster as a freshman. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "p3358a3e7b7",
+      "name": "Kai Yee",
+      "club": "flight-academy-basketball",
+      "clubTeam": "Flight Academy Basketball 14U Gray",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11159/teams/44940/roster",
+          "kind": "league-roster",
+          "quote": "Flight Academy Basketball 14U Gray (14U) | Kai Yee | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/128896",
+          "kind": "other",
+          "quote": "academicInfo.school: 'Cuhna middle school'; graduationYear 2030; address Moss Beach, CA; team history: Flight Academy Basketball (Flight Academy Basketball 14U Gray)",
+          "statedSchool": "Cuhna middle school",
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): Breakthrough Rise to the Top Norcal 2026 (2026-05-16, Oakland): Flight Academy Basketball 14U Gray (14U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school (it lists 'Cuhna middle school', a school from before high school, which names no high school); it gives the class of 2030 and a hometown of Moss Beach, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "paaae953f38",
+      "name": "Caleb Martin",
+      "club": "team-esface",
+      "clubTeam": "Team Esface 14U 8th Blazers",
+      "status": "current",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11223/teams/42304/roster",
+          "kind": "league-roster",
+          "quote": "Team Esface 14U 8th Blazers (14U) | Caleb Martin | Class of 2030",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2025-26"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/87880",
+          "kind": "other",
+          "quote": "graduationYear 2030; address Redwood City, CA; team history: Team Esface (Team Esface 14U 8th Blazers; Team Esface 13U Hitters/Black 2)",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Gold Rush 2026 (2026-06-06, Oakland): Team Esface 14U 8th Blazers (14U, class of 2030) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2030 and a hometown of Redwood City, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-06."
+    },
+    {
+      "playerId": "pb22e25885e",
+      "name": "Azariah Girma",
+      "club": "mba-triple-threat",
+      "clubTeam": "MBA Triple Threat 16U MBA Triple Threat",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://api.the-passport.com/api/events/11227/teams/52051/roster",
+          "kind": "league-roster",
+          "quote": "MBA Triple Threat 16U MBA Triple Threat (16U) | Azariah Girma | Class of 2029",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://api.the-passport.com/api/players/by-player-number/117409",
+          "kind": "other",
+          "quote": "graduationYear 2029; address Hollister, CA; team history: MBA Triple Threat (MBA Triple Threat 16U MBA Triple Threat; MBA Triple Threat 15U)",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Found 2026-12-06 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): G365 Capital Clash 2026 (2026-10-24, Roseville): MBA Triple Threat 16U MBA Triple Threat (16U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2029 and a hometown of Hollister, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. His spring 2026 team was South Bay H2G's 15U (the 2025-26 club season), which the comparison sets aside for the 2026-27 season's club. The roster was read again live with the record and its team history, 2026-12-06."
+    }
+  ],
+  "notSame": [
+    {
+      "playerId": "p1fe047caf6",
+      "name": "Eli Hernandez",
+      "rosterName": "Elijah Hernandez",
+      "url": "https://api.the-passport.com/api/events/11368/teams/46059/roster",
+      "basis": "Live Oak's JV Eli Hernandez is not the Elijah Hernandez of Bay Area Hurricanes 15U (The Stage Summer Spotlight 2026): that player's own Passport record (players/by-player-number/132160) names Ann Sobrato High School, the other public high school in Morgan Hill. First left out on 2026-11-28 for that reason; ruled out on 2026-12-06, when the list was added, after the roster and the record were read again live."
+    },
+    {
+      "playerId": "p0e0c9b61fb",
+      "name": "Ian Hong",
+      "rosterName": "Ian Wong",
+      "url": "https://api.the-passport.com/api/events/11226/teams/49837/roster",
+      "basis": "Nueva's JV Ian Hong is not the Ian Wong of BMG 14U Prospects (G365 The Crown 2026): Hong and Wong are two surnames, not two spellings of one, and the comparison offers the pair only because they are a letter apart. The roster player's own Passport record (players/by-player-number/43188) is Ian Wong throughout (four programs), of Sunnyvale, and names no school. Ruled out on 2026-12-06 after the roster and the record were read live; nothing found joins the two."
     }
   ]
 }
