@@ -447,14 +447,25 @@
     .sx-wordmark { font-size: 1.5rem; }
     .sx-wordmark-tail { font-size: 0.9375rem; }
     .sx-mast-nav { display: block; }
+    /* A seventh nav link (volleyball's "Club season", while the club season is home; DESIGN §40): the row is tighter
+       from 768 to 1279 so it still fits (tests/ui/header-fit.test.ts). */
+    .sx-mast-nav[data-tight] { margin-left: 0.75rem; }
+    .sx-mast-nav[data-tight] .sx-navtop { padding-inline: 0.3125rem; }
   }
   @media (min-width: 64rem) {
     .sx-mast-nav { margin-left: 1.75rem; }
     .sx-navtop { padding-inline: 0.75rem; }
     .sx-mast-search { display: block; }
     .sx-mast-find { display: none; }
+    .sx-mast-nav[data-tight] { margin-left: 1.75rem; }
+    .sx-mast-nav[data-tight] .sx-navtop { padding-inline: 0.625rem; }
+    .sx-mast-nav[data-tight] ~ .sx-mast-end .sx-mast-search > input { width: 11rem; }
   }
-  @media (min-width: 80rem) { .sx-mast-row { padding-inline: 2rem; } }
+  @media (min-width: 80rem) {
+    .sx-mast-row { padding-inline: 2rem; }
+    .sx-mast-nav[data-tight] .sx-navtop { padding-inline: 0.75rem; }
+    .sx-mast-nav[data-tight] ~ .sx-mast-end .sx-mast-search > input { width: 13rem; }
+  }
   /* /teams has its own search field directly under the title; the header's would be a second one. */
   html:has([data-teams-page]) .sx-mast-search { visibility: hidden; }
   /* width-hold: the label reserves its 700-weight width so the selected state never moves a neighbour */
@@ -1065,7 +1076,7 @@
   .sx-more-head > .sx-btn { min-height: 2.75rem; }
   .sx-more-sheet > ul { margin: 0; padding: 0 1rem; list-style: none; }
   .sx-more-sheet > ul > li + li { border-top: 1px solid var(--sx-border); }
-  .sx-more-sheet > ul > li[hidden] + li { border-top: 0; }   /* no pinned team: the list starts at its first link */
+  .sx-more-sheet > ul > li[hidden]:first-child + li { border-top: 0; }   /* no pinned team and no row above it: the list starts at its first link */
   .sx-more-sheet > ul > li > a > svg { flex: none; }
   .sx-more-sheet > ul > li > :is(a, button) { appearance: none; display: flex; align-items: center; gap: 0.625rem; width: 100%; min-height: 3rem; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 1rem; font-weight: 500; text-align: left; color: var(--sx-text); text-decoration: none; }
   .sx-more-sheet > ul > li > a[aria-current] { font-weight: 700; }

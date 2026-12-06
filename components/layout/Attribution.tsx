@@ -7,6 +7,7 @@ import ThemeToggle from '../prefs/ThemeToggle';
 
 import LastUpdated from './LastUpdated';
 import { DATA_CORRECTIONS_URL, NAV_LABELS, SOURCE_LINE } from './site';
+import { TOP_LINKS } from './TopNav';
 import { OTHER_SPORT_SITES } from '../../lib/sports/sites';
 import { ARCHIVE_PATH } from '../../lib/season';
 
@@ -34,13 +35,9 @@ export interface AttributionProps {
   className?: string;
 }
 
+/** The header's links in its order (with volleyball's "Club season" while it is home, DESIGN §40), then History and About. */
 const INDEX: ReadonlyArray<{ href: string; label: string }> = [
-  { href: '/schedule', label: NAV_LABELS.scores },
-  { href: '/standings', label: NAV_LABELS.standings },
-  { href: '/playoffs', label: NAV_LABELS.playoffs },
-  { href: '/teams', label: NAV_LABELS.teams },
-  { href: '/leaders', label: NAV_LABELS.leaders },
-  { href: '/jv', label: NAV_LABELS.jv },
+  ...TOP_LINKS.map(({ href, label }) => ({ href, label })),
   { href: ARCHIVE_PATH, label: NAV_LABELS.history },
   { href: '/about', label: NAV_LABELS.about },
 ];

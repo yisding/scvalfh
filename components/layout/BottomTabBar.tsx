@@ -1,5 +1,6 @@
 import { getFetchedAt, getScoresLandingDate } from '../../lib/data';
 import { formatStamp } from '../../lib/format';
+import { HOME_IS_CLUB_SEASON, homeExact } from '../../lib/home';
 import { LEAGUE_IDS } from '../../lib/leagues';
 import { HAS_FESTIVAL } from '../../lib/sports/current';
 import type { LeagueId, TeamSlug } from '../../lib/types';
@@ -13,9 +14,11 @@ import { ARCHIVE_PATH } from '../../lib/season';
 /**
  * The phone bar (DESIGN §33). Four text tabs and a More sheet: Scores, Standings, Playoffs, Teams
  * (the same four sections, in the same order, as the start of the header nav), then `<MoreMenu />`
- * with the reader's team, Leaders, JV, History, the Festival (field hockey), About, the corrections thread and the two
- * preferences. The wordmark is Home, and home is the Scores page, so on `/` the Scores cell is the
- * selected one. No icons.
+ * with the club season's row (in the build whose home it is, DESIGN §40), then the reader's team, Leaders, JV,
+ * History, the Festival (field hockey), About, the corrections thread and the two preferences. The wordmark is Home,
+ * and the home page lights the cell whose page it is (lib/home.ts homeExact): the Scores cell where home is the
+ * Scores page; where it is the club season's hub no tab is lit on `/` and the More cell is, since its sheet's first
+ * row is the club season's. No icons.
  *
  * The bar is 52px tall plus the safe-area inset, on the page colour (it is not a band). Each cell is
  * as wide as its word plus an equal share of the spare width, so the gaps between the five words are
@@ -69,6 +72,11 @@ export const TABS: ReadonlyArray<{ href: string; label: string }> = [
   { href: '/teams', label: NAV_LABELS.teams },
 ];
 
+/** The More sheet's first row, above the reader's team: the club season's, while it is this build's home (DESIGN §40). */
+export const MORE_LEAD: MoreMenuLink | undefined = HOME_IS_CLUB_SEASON
+  ? { href: '/club-season', label: NAV_LABELS.clubSeason, exact: homeExact('/club-season') }
+  : undefined;
+
 /**
  * The More sheet's links, in the footer index's order. Every route here is in MoreMenu's MORE_ROUTES. The National
  * Hockey Festival's results (field hockey, HAS_FESTIVAL; DESIGN §35) sit after History: a sheet row, not a tab or a
@@ -94,7 +102,7 @@ export const MORE_LINKS: readonly MoreMenuLink[] = [
 export interface BottomTabBarProps {
   /** `{ slug: league }` for every team (the same map the prefs script embeds). */
   slugLeague?: Readonly<Record<TeamSlug, LeagueId>>;
-  /** `{ slug: short name }` for every team: the More sheet's first row names the reader's pinned team. */
+  /** `{ slug: short name }` for every team: the More sheet's row for the reader's pinned team names it. */
   teamNames?: Readonly<Record<TeamSlug, string>>;
 }
 
@@ -112,11 +120,14 @@ export function BottomTabBar({ slugLeague, teamNames }: BottomTabBarProps) {
               label={tab.label}
               leagueHrefs={tab.href === '/schedule' ? scores.leagueHrefs : hrefs[tab.href]}
               slugLeague={hrefs[tab.href] ? slugLeague : undefined}
+              // TABS' own href, not the dated one: `/` is the Scores tab's page only where home is Scores.
+              exact={homeExact(tab.href)}
             />
           </li>
         ))}
         <li>
           <MoreMenu
+            lead={MORE_LEAD}
             links={MORE_LINKS}
             stamp={`Updated ${formatStamp(getFetchedAt())}`}
             teamNames={teamNames}
