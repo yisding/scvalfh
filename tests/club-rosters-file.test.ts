@@ -27,6 +27,7 @@ import {
 } from '../lib/players/club-rosters';
 import { nameKey } from '../lib/players/name-compare';
 import { recaseName } from '../lib/sources/person-name';
+import { eventUrl, rosterTeamId, rosterUrl } from '../lib/sources/tm2sign';
 import { clubsViewOf, publishedRosters } from './helpers';
 
 const json = (rel: string): unknown => JSON.parse(readFileSync(rel, 'utf8'));
@@ -78,6 +79,16 @@ for (const { sport, sources } of SPORTS) {
         expect(slugs.has(slug), slug).toBe(true);
       }
     });
+    if (sport === 'volleyball') {
+      it('holds TM2Sign\'s addresses as lib/sources/tm2sign.ts writes them', () => {
+        for (const t of file.teams) {
+          expect(t.url, t.teamName).toBe(rosterUrl(t.teamId as number));
+          expect(rosterTeamId(t.url), t.teamName).toBe(t.teamId);
+        }
+        for (const l of file.leagues) if (l.eventId !== undefined) expect(l.url, l.id).toBe(eventUrl(l.eventId));
+        expect(file.leagues.filter((l) => l.eventId !== undefined).length).toBeGreaterThan(0);
+      });
+    }
     if (sport === 'soccer') return;
 
     it('backs every tie that cites a kept roster: the page is in the copy, at the tie\'s club, and lists the player with that class year', () => {
