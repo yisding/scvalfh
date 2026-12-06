@@ -13,7 +13,6 @@ import path from 'node:path';
 
 import { describe, expect, it, vi } from 'vitest';
 
-import { readRosterCapture } from '../lib/players/roster-captures';
 import { MaxPrepsClient, NEXT_DATA_RE } from '../lib/sources/maxpreps';
 import {
   fetchPlayerStats,
@@ -32,6 +31,7 @@ import {
   type FieldStatKey,
   type GoalieStatKey,
 } from '../lib/players/player-stats-schema';
+import { RostersSchema } from '../lib/players/rosters-schema';
 import { recaseName } from '../lib/sources/person-name';
 import { SPORT_SEASON_ID } from '../lib/season';
 import { TEAMS as REGISTRY, teamsInLeague } from '../lib/teams';
@@ -42,7 +42,10 @@ const TEAMS = teamsInLeague('scval');
 
 const raw = (slug: string): unknown =>
   JSON.parse(readFileSync(path.join(FIXTURE_DIR, `stats-${slug}.json`), 'utf8')) as unknown;
-const CAPTURE = readRosterCapture();
+/** The rosters as captured with the stats pages (2026-10): frozen, so a later respelling on MaxPreps cannot move a join. */
+const CAPTURE = RostersSchema.parse(
+  JSON.parse(readFileSync(path.join(FIXTURE_DIR, 'rosters-from-captures.json'), 'utf8')) as unknown,
+);
 const rosterOf = (slug: string) => CAPTURE.teams.find((t) => t.slug === slug)!;
 const parse = (slug: string) =>
   parsePlayerStats(raw(slug), { expectedTeamId: rosterOf(slug).maxprepsTeamId! });
@@ -175,9 +178,7 @@ describe('parsePlayerStats over the captures', () => {
       for (const l of lines) {
         expect(l.onRoster, `${team.slug} ${l.shortName}`).toBe(true);
         const last = l.shortName.split(' ').slice(1).join(' ');
-        // The captures are of 2026-10-02; MaxPreps has since respelled one name the roster now carries (2026-12-05).
-        const respelled: Record<string, string> = { 'saint-francis N. Lagenfeld': 'Langenfeld' };
-        expect(l.fullName, `${team.slug} ${l.shortName}`).toContain(respelled[`${team.slug} ${l.shortName}`] ?? last);
+        expect(l.fullName, `${team.slug} ${l.shortName}`).toContain(last);
       }
     }
   });
@@ -477,7 +478,6 @@ describe('teamStatsPageUrl', () => {
 describe('pendingPlayerStats', () => {
   it('is a valid, claim-free entry for every registry team of every league', () => {
     const teams = REGISTRY.map((t) => pendingPlayerStats(t));
-    expect(teams).toHaveLength(102);
     for (const t of teams) {
       expect(t.status).toBe('pending');
       expect(t.players).toEqual([]);

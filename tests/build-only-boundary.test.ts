@@ -13,8 +13,8 @@
  * the fix is to give that value a leaf home (lib/season.ts, lib/format.ts, a small module beside its
  * writer), not to allow the edge here. No edge is allowed today.
  *
- * One `it` per module under app/ and components/, named by its path, as tests/ui/client-boundary.test.ts
- * does, walking the same import graph (tests/import-graph.ts); a failure prints the chain.
+ * One walk over every module under app/ and components/, on the import graph tests/ui/client-boundary.test.ts
+ * walks too (tests/import-graph.ts); a failure lists each offending module with its chain.
  */
 import path from 'node:path';
 
@@ -63,10 +63,11 @@ describe('build-only boundary: no app/ or components/ module reaches lib/sources
     expect(chain?.at(-1)).toMatch(/^lib\/(sources|crosscheck)\//);
   });
 
-  for (const file of SITE_MODULES) {
-    it(repoPath(file, ROOT), () => {
+  it('no site module reaches build-only code', () => {
+    const offenders = SITE_MODULES.flatMap((file) => {
       const chain = bannedChain(file, ROOT, resolve);
-      expect(chain, chain ? `build-only code reached: ${chain.join(' → ')}` : '').toBeNull();
+      return chain ? [chain.join(' → ')] : [];
     });
-  }
+    expect(offenders).toEqual([]);
+  });
 });

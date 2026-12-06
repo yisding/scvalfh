@@ -332,9 +332,9 @@ export interface FeedRead {
 
 /**
  * A per-stage trace for tests: with SCVAL_STAGE_TRACE=1 (PipelineContext.trace) each stage records what it read and
- * what it published, and the run records the view it published after each stage. tests/claims/support/shadow.ts checks
- * the records against the rules the stages ran before the claims existed, which read the previous snapshot; the
- * records hold what only a step sees (the rows read, each source's read). Off in every real run.
+ * what it published, and the run records the view it published after each stage. The
+ * records hold what only a step sees (the rows read, each source's read); tests/claims/official.test.ts reads the
+ * official stage's. Off in every real run.
  */
 export type StageTrace =
   | {

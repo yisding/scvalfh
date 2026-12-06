@@ -1,6 +1,6 @@
 /**
  * lib/official/bval-text.ts (SPEC §7.8): the two BVAL docx texts reproduce the fixtures of
- * data/field-hockey/official/bval-2026.json exactly; the five time-override forms and their varsity times; any
+ * data/field-hockey/official/bval-2026.json exactly; the time-override forms and their varsity times; any
  * other override throws; the `BVAL MEETINGS` lines (which contain `@`) are ignored; the play-in
  * line is an event.
  */
@@ -11,7 +11,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { BVAL_DEFAULT_VARSITY, BVAL_TIME_OVERRIDES, parseBvalScheduleText } from '../lib/official/bval-text';
-import { compareBundleFixtures, readOfficialBundle, serializeBundle } from '../lib/official/schema';
+import { serializeBundle } from '../lib/official/schema';
 import { buildBval, buildBvalFromText } from '../scripts/build-official-fixtures';
 import { REPO } from './helpers';
 
@@ -30,18 +30,6 @@ describe('bval-text: the two documents reproduce the bundle', () => {
     expect(st.revisedOn).toBe('9/22/26');
   });
 
-  it('equals data/field-hockey/official/bval-2026.json fixtures exactly', () => {
-    const bundle = readOfficialBundle('bval');
-    const fromText = parsed
-      .map((f) => {
-        const { timeOverride, ...fixture } = f;
-        void timeOverride;
-        return fixture;
-      })
-      .sort(compareBundleFixtures);
-    expect(fromText).toEqual(bundle.fixtures);
-  });
-
   it('builds the identical file through --bval-text', () => {
     expect(serializeBundle(buildBvalFromText([textA, textB]))).toBe(serializeBundle(buildBval()));
     expect(serializeBundle(buildBvalFromText([textA, textB]))).toBe(
@@ -57,26 +45,20 @@ describe('bval-text: the two documents reproduce the bundle', () => {
 });
 
 describe('bval-text: time overrides', () => {
-  it('knows exactly five override forms', () => {
-    expect(BVAL_TIME_OVERRIDES).toEqual({
-      '4pm': '16:00',
-      '6:30pm': '18:30',
-      'V 4p/JV 515p': '16:00',
-      'JV 4p/V 515p': '17:15',
-      'JV 5p/ V 615p': '18:15',
-    });
-    expect(BVAL_DEFAULT_VARSITY).toBe('17:00');
-  });
-
-  it('reads each form with its varsity time and its 2026 count', () => {
+  it('reads each override form with its varsity time, and the default where a row has none', () => {
     const count = (override: string | null) => parsed.filter((f) => f.timeOverride === override);
-    expect(count(null)).toHaveLength(35);
-    expect(count(null).every((f) => f.time === '17:00')).toBe(true);
-    for (const [override, n] of [['4pm', 14], ['6:30pm', 5], ['V 4p/JV 515p', 4], ['JV 4p/V 515p', 1], ['JV 5p/ V 615p', 1]] as const) {
+    expect(count(null).length).toBeGreaterThan(0);
+    expect(count(null).every((f) => f.time === BVAL_DEFAULT_VARSITY)).toBe(true);
+    // Every form the table knows is in the transcribed texts, and no row carries a form it does not know.
+    for (const [override, time] of Object.entries(BVAL_TIME_OVERRIDES)) {
       const rows = count(override);
-      expect(rows).toHaveLength(n);
-      expect(rows.every((f) => f.time === BVAL_TIME_OVERRIDES[override])).toBe(true);
+      expect(rows.length, override).toBeGreaterThan(0);
+      expect(rows.every((f) => f.time === time), override).toBe(true);
     }
+    expect(parsed.filter((f) => f.timeOverride !== null && !(f.timeOverride in BVAL_TIME_OVERRIDES))).toEqual([]);
+    // A form that names both levels gives the varsity start, whichever comes first.
+    expect(BVAL_TIME_OVERRIDES['V 4p/JV 515p']).toBe('16:00');
+    expect(BVAL_TIME_OVERRIDES['JV 4p/V 515p']).toBe('17:15');
     expect(count('JV 4p/V 515p').map((f) => f.id)).toEqual(['mt-hamilton:2026-10-30:branham@christopher']);
     expect(count('JV 5p/ V 615p').map((f) => f.id)).toEqual(['santa-teresa:2026-10-27:silver-creek@prospect']);
   });

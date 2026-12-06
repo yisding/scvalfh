@@ -3,6 +3,9 @@
  * results (plan final-07, 2026-10-29). Run against last season: the 2025 brackets in this season's file
  * shape and the 26 San Diego playoff rows MaxPreps posted (tests/fixtures/sds/brackets-2025.ts). Every joined
  * card's winner must be the one the Section's sheet records (data/field-hockey/history-brackets-2025-26.json).
+ *
+ * lib/postseason/sds-final-links.ts — a final's stream and tickets from the bracket file onto its game where the
+ * game has none, on the same 2025 file with links added.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -10,16 +13,21 @@ import { describe, expect, it } from 'vitest';
 import { getHistoryBrackets } from '../lib/history/history';
 import {
   buildSdsBrackets,
-  getSdsBrackets,
-  getSdsBracketsSource,
   type LiveBracketCard,
   type LiveBracketDivision,
   type LiveBracketSlot,
 } from '../lib/postseason/sds-bracket';
 import { winnerOf } from '../lib/postseason/game-winner';
+import { SDS_BRACKETS_FILE } from '../lib/postseason/sds-brackets-file';
+import { withSdsFinalLinks } from '../lib/postseason/sds-final-links';
+import type { Game } from '../lib/types';
 import { SEED_CLAIM } from '../scripts/copy-rules';
 import { sdsGames2025, sdsPlayIn2025, seedsFromHistory } from './fixtures/sds/brackets-2025';
 import { game } from './game-builder';
+import { stubFinal2026Snapshot } from './helpers';
+
+// The one test that reads the site's games (the last one) reads the finished 2026 season, not the committed snapshot.
+stubFinal2026Snapshot();
 
 const file = seedsFromHistory('sds');
 const games = sdsGames2025();
@@ -229,9 +237,75 @@ describe('what never joins', () => {
   });
 });
 
-describe('the committed 2026 brackets', () => {
-  it('draws the Section’s three brackets, sourced to its sheet', () => {
-    expect(getSdsBrackets()?.map((d) => d.id)).toEqual(['open', 'division-1', 'division-2']);
-    expect(getSdsBracketsSource()?.url).toBe('https://docs.google.com/spreadsheets/d/1A8tsHqwGiRLD5EBSnCFoAAK5Qg13v6wQlen3HEGspeU/edit');
+describe('withSdsFinalLinks: a final’s stream and tickets from the bracket file', () => {
+  /** The 2025 file with a stream and a ticket page on each division's Final, as the owner copies them in. */
+  const linked = structuredClone(file);
+  for (const d of linked.divisions) {
+    const r = d.rounds.at(-1)!;
+    r.stream = `https://www.nfhsnetwork.com/events/cifsds/gam${d.id.length}a`;
+    r.tickets = `https://gofan.co/event/${d.id.length}?schoolId=CIFSD`;
+  }
+  const d1 = linked.divisions.find((d) => d.id === 'division-1')!;
+  const final = d1.rounds.at(-1)!;
+  const side = (slug: string) => ({ teamId: slug, slug, name: slug, score: null, result: null });
+  const outsider = linked.divisions.find((d) => d.id !== 'division-1')!.seeds[0].slug;
+
+  /** A game of two Division I teams on the Final's date, as the Section's sheet lists it (no MaxPreps contest, no links). */
+  function finalGame(over: Partial<Game> = {}): Game {
+    return {
+      contestId: 'cifsds:a-at-b',
+      dateKey: final.date,
+      isDateTba: false,
+      status: 'scheduled',
+      home: side(d1.seeds[0].slug),
+      away: side(d1.seeds[1].slug),
+      urls: { maxpreps: null, nfhsStream: null, goFan: null },
+      ...over,
+    } as Game;
+  }
+
+  it('fills the final’s stream and tickets where the game has none', () => {
+    const [g] = withSdsFinalLinks([finalGame()], linked);
+    expect(g.urls.nfhsStream).toBe(final.stream);
+    expect(g.urls.goFan).toBe(final.tickets);
+    expect(g.urls.maxpreps).toBeNull();
+  });
+
+  it('keeps a link the game already has (MaxPreps first)', () => {
+    const own = 'https://www.nfhsnetwork.com/events/cifsds/gam0000000000?maxpreps=maxpreps';
+    const [g] = withSdsFinalLinks([finalGame({ urls: { maxpreps: null, nfhsStream: own, goFan: null } })], linked);
+    expect(g.urls.nfhsStream).toBe(own);
+    expect(g.urls.goFan).toBe(final.tickets);
+  });
+
+  it('leaves every other game as it is', () => {
+    const others = [
+      finalGame({ dateKey: d1.rounds.at(-2)!.date }), // the same pair on another day
+      finalGame({ away: side(outsider) as Game['away'] }), // a team of another division
+      finalGame({ status: 'postponed' }),
+    ];
+    const out = withSdsFinalLinks(others, linked);
+    out.forEach((g, i) => expect(g).toBe(others[i]));
+  });
+
+  it('a file with no links changes nothing', () => {
+    const g = finalGame();
+    expect(withSdsFinalLinks([g], file)[0]).toBe(g);
+  });
+
+  it('the site’s games carry the links on each final of the finished 2026 season', async () => {
+    // lib/data applies the committed bracket file to the snapshot it serves (here the frozen 2026 one). A season
+    // whose bracket file no longer matches that snapshot lists no final, and this holds nothing.
+    const { getGames } = await import('../lib/data');
+    for (const d of SDS_BRACKETS_FILE.divisions) {
+      const r = d.rounds.at(-1)!;
+      if (r.stream === undefined || r.tickets === undefined) continue;
+      const teams = new Set<string>(d.seeds.map((s) => s.slug));
+      const listed = getGames({ date: r.date }).filter((g) => teams.has(g.home.slug ?? '') && teams.has(g.away.slug ?? ''));
+      for (const g of listed) {
+        expect(g.urls.nfhsStream, g.contestId).toBeTruthy();
+        expect(g.urls.goFan, g.contestId).toBeTruthy();
+      }
+    }
   });
 });

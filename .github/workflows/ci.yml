@@ -5,7 +5,7 @@
 # honesty) before it serves it.
 #
 # This is deliberately separate from update-data.yml, which refreshes data/field-hockey/snapshot.json on a
-# schedule and runs only `pnpm test` on the snapshot it just wrote. That job must stay narrow — it
+# schedule and runs only tests/refresh on the snapshot it just wrote. That job must stay narrow — it
 # commits to the default branch — while this one must fail loudly on anything a human changed.
 #
 # The a11y job runs axe-core against the real production build over one page of every route
@@ -58,7 +58,8 @@
 # every route prerendered (the Worker's prerender is vinext's: there is no separate vinext Node build of a sport but
 # field hockey), the weight budgets, copy honesty. The typecheck, lint and test suite are sport-independent
 # (tests/soccer.test.ts, tests/basketball*.test.ts, tests/volleyball.test.ts and tests/val-soccer.test.ts load each
-# sport's configuration and data, and the VAL's pipeline runs offline there), so gates runs them once. The smoke and
+# sport's configuration, tests/refresh loads every sport's data, and the VAL's pipeline runs offline in
+# tests/pipeline), so gates runs them once. The smoke and
 # axe passes are not run on these builds yet: scripts/smoke-server.sh and scripts/a11y-axe.mjs name field hockey's
 # leagues, regions and pages.
 

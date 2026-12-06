@@ -3,6 +3,9 @@
  * MaxPreps first. Run against last season: the 2025 sheet's 27 results (tests/fixtures/sds/sheet-2025/) over the
  * 26 San Diego playoff rows MaxPreps posted in 2025 (tests/fixtures/sds/brackets-2025.ts), which lack four of
  * the bracket's games: the Division II play-in, two Division II first-round games and a quarterfinal.
+ *
+ * Each scenario goes through `run`, which holds decideSdsSheet (the decisions) and applySdsSheetResults (the games
+ * built from them) to what must be true whatever the scenario; a scenario then asserts its own decisions and games.
  */
 
 import { readFileSync } from 'node:fs';
@@ -15,15 +18,15 @@ import { keepUnread, staleTab } from '../lib/pipeline/steps/sds-sheet';
 import { describeGame } from '../components/ui/describe-game';
 import { datesAtLocal } from '../lib/format';
 import { SnapshotSchema } from '../lib/snapshot/snapshot-invariants';
-import { getSnapshot } from '../lib/data';
+import { loadSnapshot } from '../lib/snapshot/snapshot-load';
 import { buildSdsBrackets } from '../lib/postseason/sds-bracket';
 import { sdsDivisionTeams } from '../lib/postseason/sds-brackets-file';
-import { sheetResultsFromGames } from '../lib/postseason/sds-sheet-results';
+import { decideSdsSheet, sheetResultsFromGames, type SdsSheetApplyInput } from '../lib/postseason/sds-sheet-results';
 import { GameSchema } from '../lib/snapshot/snapshot-schema';
 import { parseSdsBracketTab, type SdsSheetResult } from '../lib/sources/sds-bracket-sheet';
 import type { Game, Snapshot } from '../lib/types';
 import { SDS_2025_WINDOW, sdsGames2025, seedsFromHistory } from './fixtures/sds/brackets-2025';
-import { REPO } from './helpers';
+import { REPO, final2026SnapshotRaw } from './helpers';
 import { applySdsSheetResults } from './support/list-steps';
 
 const file = seedsFromHistory('sds');
@@ -37,24 +40,80 @@ const results: SdsSheetResult[] = file.divisions.flatMap((d) => {
   return read.results;
 });
 
-const apply = (games: readonly Game[], rs: readonly SdsSheetResult[] = results) =>
-  applySdsSheetResults({ games, results: rs, file, windowFirst: SDS_2025_WINDOW.first, sheetUrl: SHEET, fetchedAt: AT });
-
 const maxpreps = sdsGames2025();
-const applied = apply(maxpreps);
+const input = (games: readonly Game[], extra: Partial<SdsSheetApplyInput> = {}): SdsSheetApplyInput => ({
+  games,
+  results,
+  file,
+  windowFirst: SDS_2025_WINDOW.first,
+  sheetUrl: SHEET,
+  fetchedAt: AT,
+  ...extra,
+});
+
+/**
+ * decideSdsSheet and applySdsSheetResults on one input, checked for what they must hold whatever the scenario: the
+ * input is left as it was, an existing game with no decision is returned as the same object, a `cifsds:` game of an
+ * earlier run is dropped and decided again (never duplicated), and the result is sorted by date then contest id with
+ * the published games included. The known values are each scenario's own assertions.
+ */
+function run(i: SdsSheetApplyInput) {
+  const before = structuredClone(i);
+  const d = decideSdsSheet(i);
+  const whole = applySdsSheetResults(i);
+  expect(i).toEqual(before);
+  const mine = i.games.filter((g) => !g.contestId.startsWith('cifsds:'));
+  expect(whole.games).toHaveLength(mine.length + d.added.length + d.listed.length);
+  expect(new Set(whole.games.map((g) => g.contestId)).size).toBe(whole.games.length);
+  for (const g of mine) {
+    const out = whole.games.find((o) => o.contestId === g.contestId);
+    if (d.decisions.has(g.contestId)) expect(out).not.toBe(g);
+    else expect(out).toBe(g);
+  }
+  const keys = whole.games.map((g) => `${g.dateKey}|${g.contestId}`);
+  expect(keys).toEqual([...keys].sort((a, b) => a.localeCompare(b)));
+  return { d, whole };
+}
+
+/** The sheet's results `rs` applied to `games`, through `run`'s checks. */
+const apply = (games: readonly Game[], rs: readonly SdsSheetResult[] = results) => run(input(games, { results: rs })).whole;
+
+/** The full 2025 sheet over the 2025 MaxPreps rows (module scope, so not through `run`: the first test runs it). */
+const applied = applySdsSheetResults(input(maxpreps));
+
+/** A MaxPreps contest as it stands before its score is posted. */
+const unscored = (g: Game): Game => ({
+  ...g,
+  status: 'scheduled',
+  home: { ...g.home, score: null, result: null },
+  away: { ...g.away, score: null, result: null },
+  decider: null,
+  otPeriods: 0,
+  isOt: false,
+});
+const delNorteMiraMesa = maxpreps.find((g) => g.home.slug === 'del-norte' && g.away.slug === 'mira-mesa')!;
+const withGame = (contest: Game) => maxpreps.map((g) => (g.contestId === contest.contestId ? contest : g));
+const FOUR_ABSENT = [
+  'cifsds:granite-hills-at-helix',
+  'cifsds:westview-at-bonita-vista',
+  'cifsds:helix-at-rancho-buena-vista',
+  'cifsds:rancho-buena-vista-at-olympian',
+];
 
 describe('the 2025 playoffs', () => {
   it('adds the four games MaxPreps never posted, and agrees with it on the other 23', () => {
-    expect(applied.added.map((g) => g.contestId).sort()).toEqual([
-      'cifsds:granite-hills-at-helix',
-      'cifsds:helix-at-rancho-buena-vista',
-      'cifsds:rancho-buena-vista-at-olympian',
-      'cifsds:westview-at-bonita-vista',
-    ]);
+    const { d, whole } = run(input(maxpreps));
+    expect(whole).toEqual(applied);
+    expect(applied.added.map((g) => g.contestId)).toEqual(FOUR_ABSENT);
+    expect(applied.added.every((g) => g.status === 'final')).toBe(true);
     expect(applied.agreed).toBe(23);
     expect(applied.filled).toEqual([]);
     expect(applied.disagreements).toEqual([]);
     expect(applied.games).toHaveLength(maxpreps.length + 4);
+    // Nothing is decided for a contest MaxPreps has.
+    expect(d.decisions.size).toBe(0);
+    expect(d.steps).toEqual([]);
+    expect(d.listed).toEqual([]);
   });
 
   it('writes a sheet game as a valid snapshot game, the better place hosting, with its overtime and its source', () => {
@@ -105,9 +164,15 @@ describe('the 2025 playoffs', () => {
 
 describe('MaxPreps first', () => {
   it('writes the sheet’s score onto a MaxPreps contest that has none (rule 2), keeping its id', () => {
-    const target = maxpreps.find((g) => g.home.slug === 'del-norte' && g.away.slug === 'mira-mesa')!;
-    const pending: Game = { ...target, status: 'scheduled', home: { ...target.home, score: null, result: null }, away: { ...target.away, score: null, result: null }, decider: null, otPeriods: 0, isOt: false };
-    const out = apply(maxpreps.map((g) => (g.contestId === target.contestId ? pending : g)));
+    const target = delNorteMiraMesa;
+    const { d, whole: out } = run(input(withGame(unscored(target))));
+    expect([...d.decisions.keys()]).toEqual([target.contestId]);
+    const decision = d.decisions.get(target.contestId)!;
+    expect(decision).toMatchObject({ kind: 'score', rule: 'score-pending', fetchedAt: AT, sheetUrl: SHEET });
+    expect(decision.kind === 'score' && decision.result).toMatchObject({ winner: 'del-norte', loser: 'mira-mesa', winnerGoals: 1, loserGoals: 0, otPeriods: 1 });
+    expect(d.agreed).toBe(22);
+    expect(d.added.map((g) => g.contestId)).toEqual(FOUR_ABSENT);
+    // Del Norte hosts: the sheet's 1-0 (OT) lands home 1, away 0.
     expect(out.filled.map((g) => g.contestId)).toEqual([target.contestId]);
     const filled = out.games.find((g) => g.contestId === target.contestId)!;
     expect(filled).toMatchObject({
@@ -125,8 +190,10 @@ describe('MaxPreps first', () => {
   it('keeps a MaxPreps final the sheet disagrees with, and says so (rule 1)', () => {
     const target = maxpreps.find((g) => g.home.slug === 'point-loma' && g.away.slug === 'otay-ranch')!;
     const off: Game = { ...target, home: { ...target.home, score: 6 } };
-    const out = apply(maxpreps.map((g) => (g.contestId === target.contestId ? off : g)));
-    expect(out.games.find((g) => g.contestId === target.contestId)).toEqual(off);
+    const { d, whole: out } = run(input(withGame(off)));
+    expect(d.decisions.size).toBe(0);
+    expect(d.agreed).toBe(22);
+    expect(out.games.find((g) => g.contestId === target.contestId)).toBe(off);
     expect(out.disagreements).toEqual([expect.stringContaining(`${target.contestId} (2025-11-05): MaxPreps has Otay Ranch 0, Point Loma 6`)]);
   });
 
@@ -135,7 +202,7 @@ describe('MaxPreps first', () => {
     expect(helixGames).toHaveLength(2);
     const target = maxpreps.find((g) => g.home.slug === 'del-norte' && g.away.slug === 'bonita-vista')!;
     const postponed: Game = { ...target, status: 'postponed', home: { ...target.home, score: null, result: null }, away: { ...target.away, score: null, result: null }, decider: null };
-    const out = apply(maxpreps.map((g) => (g.contestId === target.contestId ? postponed : g)));
+    const out = apply(withGame(postponed));
     expect(out.added.map((g) => g.contestId)).toContain('cifsds:bonita-vista-at-del-norte');
   });
 });
@@ -145,31 +212,14 @@ describe('the sheet’s games with no score yet', () => {
   it('lists a game MaxPreps has not posted, with the sheet’s time, the better place hosting', () => {
     const out = apply(maxpreps, []);
     expect(out.listed).toEqual([]);
-    const listed = applySdsSheetResults({
-      games: maxpreps,
-      results: [],
-      fixtures: [{ ...at('2025-11-12', '19:00'), teams: ['mira-mesa', 'del-norte'] }],
-      today: '2025-11-10',
-      file,
-      windowFirst: SDS_2025_WINDOW.first,
-      sheetUrl: SHEET,
-      fetchedAt: AT,
-    });
+    const fixtures = [{ ...at('2025-11-12', '19:00'), teams: ['mira-mesa', 'del-norte'] as ['mira-mesa', 'del-norte'] }];
+    const listed = run(input(maxpreps, { results: [], fixtures, today: '2025-11-10' })).whole;
     // MaxPreps has Del Norte v Mira Mesa on Nov 12: nothing is listed and its time stays MaxPreps'.
     expect(listed.listed).toEqual([]);
     expect(listed.timed).toEqual([]);
 
     const without = maxpreps.filter((g) => !(g.home.slug === 'del-norte' && g.away.slug === 'mira-mesa'));
-    const fresh = applySdsSheetResults({
-      games: without,
-      results: [],
-      fixtures: [{ ...at('2025-11-12', '19:00'), teams: ['mira-mesa', 'del-norte'] }],
-      today: '2025-11-10',
-      file,
-      windowFirst: SDS_2025_WINDOW.first,
-      sheetUrl: SHEET,
-      fetchedAt: AT,
-    });
+    const fresh = run(input(without, { results: [], fixtures, today: '2025-11-10' })).whole;
     expect(fresh.listed).toHaveLength(1);
     const g = fresh.listed[0];
     expect(GameSchema.safeParse(g).success).toBe(true);
@@ -184,75 +234,32 @@ describe('the sheet’s games with no score yet', () => {
       provenance: { scores: 'cifsds-sheet', schedule: 'cifsds-sheet', sectionSheet: { rule: 'absent-game' } },
     });
     // Its day passed with no score posted: score pending.
-    const later = applySdsSheetResults({
-      games: without,
-      results: [],
-      fixtures: [{ ...at('2025-11-12', '19:00'), teams: ['mira-mesa', 'del-norte'] }],
-      today: '2025-11-13',
-      file,
-      windowFirst: SDS_2025_WINDOW.first,
-      sheetUrl: SHEET,
-      fetchedAt: AT,
-    });
-    expect(later.listed[0].status).toBe('score-pending');
+    const later = run(input(without, { results: [], fixtures, today: '2025-11-13' }));
+    expect(later.whole.listed[0].status).toBe('score-pending');
+    expect(later.d.decisions.size).toBe(0);
+    expect(later.d.added).toEqual([]);
   });
 
   it('lists nothing when MaxPreps has the pair on another date, or with none (update-data, 2026-11-14)', () => {
     // Two teams meet once in the playoffs: MaxPreps' contest for the pair is the fixture, whatever its date says.
-    const target = maxpreps.find((g) => g.home.slug === 'del-norte' && g.away.slug === 'mira-mesa')!;
-    const scheduled: Game = {
-      ...target,
-      status: 'scheduled',
-      home: { ...target.home, score: null, result: null },
-      away: { ...target.away, score: null, result: null },
-      decider: null,
-      otPeriods: 0,
-      isOt: false,
-    };
-    const run = (contest: Game) =>
-      applySdsSheetResults({
-        games: maxpreps.map((g) => (g.contestId === target.contestId ? contest : g)),
-        results: [],
-        fixtures: [{ ...at('2025-11-12', '19:00'), teams: ['mira-mesa', 'del-norte'] }],
-        today: '2025-11-10',
-        file,
-        windowFirst: SDS_2025_WINDOW.first,
-        sheetUrl: SHEET,
-        fetchedAt: AT,
-      });
+    const scheduled = unscored(delNorteMiraMesa);
+    const withContest = (contest: Game) =>
+      run(input(withGame(contest), { results: [], fixtures: [{ ...at('2025-11-12', '19:00'), teams: ['mira-mesa', 'del-norte'] }], today: '2025-11-10' })).whole;
     const farOff = { ...scheduled, ...datesAtLocal('2025-11-20', '16:00') };
-    expect(run(farOff).listed, 'a date MaxPreps has not moved yet').toEqual([]);
-    expect(run(farOff).games.filter((g) => g.contestId.startsWith('cifsds:mira-mesa'))).toEqual([]);
-    expect(run({ ...scheduled, isDateTba: true }).listed, 'no date yet').toEqual([]);
+    expect(withContest(farOff).listed, 'a date MaxPreps has not moved yet').toEqual([]);
+    expect(withContest(farOff).games.filter((g) => g.contestId.startsWith('cifsds:mira-mesa'))).toEqual([]);
+    expect(withContest({ ...scheduled, isDateTba: true }).listed, 'no date yet').toEqual([]);
     // A postponed row is no contest: the sheet's game is listed.
-    expect(run({ ...farOff, status: 'postponed' }).listed.map((g) => g.contestId)).toEqual(['cifsds:mira-mesa-at-del-norte']);
+    expect(withContest({ ...farOff, status: 'postponed' }).listed.map((g) => g.contestId)).toEqual(['cifsds:mira-mesa-at-del-norte']);
   });
 
   it('times a MaxPreps contest that has none, on the same date, and only that', () => {
-    const target = maxpreps.find((g) => g.home.slug === 'del-norte' && g.away.slug === 'mira-mesa')!;
-    const tba: Game = {
-      ...target,
-      status: 'scheduled',
-      isTimeTba: true,
-      dateLocal: `${target.dateKey}T16:00:00`,
-      home: { ...target.home, score: null, result: null },
-      away: { ...target.away, score: null, result: null },
-      decider: null,
-      otPeriods: 0,
-      isOt: false,
-    };
-    const games = maxpreps.map((g) => (g.contestId === target.contestId ? tba : g));
-    const run = (date: string) =>
-      applySdsSheetResults({
-        games,
-        results: [],
-        fixtures: [{ ...at(date, '19:00'), teams: ['del-norte', 'mira-mesa'] }],
-        file,
-        windowFirst: SDS_2025_WINDOW.first,
-        sheetUrl: SHEET,
-        fetchedAt: AT,
-      });
-    const timed = run(target.dateKey);
+    const target = delNorteMiraMesa;
+    const tba: Game = { ...unscored(target), isTimeTba: true, dateLocal: `${target.dateKey}T16:00:00` };
+    const on = (date: string) => run(input(withGame(tba), { results: [], fixtures: [{ ...at(date, '19:00'), teams: ['del-norte', 'mira-mesa'] }] }));
+    const { d, whole: timed } = on(target.dateKey);
+    expect(d.steps).toEqual([{ contestId: target.contestId, decision: { kind: 'time', time: '19:00', sheetUrl: SHEET } }]);
+    expect(d.added).toEqual([]);
     expect(timed.timed.map((g) => g.contestId)).toEqual([target.contestId]);
     expect(timed.games.find((g) => g.contestId === target.contestId)).toMatchObject({
       dateLocal: `${target.dateKey}T19:00:00`,
@@ -261,7 +268,7 @@ describe('the sheet’s games with no score yet', () => {
     });
     expect(timed.listed).toEqual([]);
     // A different date on the sheet: MaxPreps' date stands and the time is not guessed.
-    expect(run('2025-11-11').timed).toEqual([]);
+    expect(on('2025-11-11').whole.timed).toEqual([]);
   });
 
   it('turns a listed game final with the same id once its result is posted', () => {
@@ -275,16 +282,17 @@ describe('the sheet’s games with no score yet', () => {
 
 describe('a corrected sheet score', () => {
   it('replaces the score an earlier run wrote onto a carried MaxPreps contest, even when the winner changes', () => {
-    const target = maxpreps.find((g) => g.home.slug === 'del-norte' && g.away.slug === 'mira-mesa')!;
-    const pending: Game = { ...target, status: 'scheduled', home: { ...target.home, score: null, result: null }, away: { ...target.away, score: null, result: null }, decider: null, otPeriods: 0, isOt: false };
-    const first = apply(maxpreps.map((g) => (g.contestId === target.contestId ? pending : g)));
+    const target = delNorteMiraMesa;
+    const first = apply(withGame(unscored(target)));
     // The contest comes back carried with the sheet's 1-0 Del Norte; the sheet now says Mira Mesa won 2-1.
     const corrected = results.map((r) =>
       r.winner === 'del-norte' && r.loser === 'mira-mesa'
         ? { ...r, winner: 'mira-mesa', loser: 'del-norte', winnerGoals: 2, loserGoals: 1, otPeriods: 0, scoreText: '2-1' }
         : r,
     );
-    const second = apply(first.games, corrected);
+    const { d, whole: second } = run(input(first.games, { results: corrected }));
+    expect([...d.decisions.keys()]).toEqual([target.contestId]);
+    expect(d.decisions.get(target.contestId)).toMatchObject({ kind: 'score', result: { winner: 'mira-mesa', winnerGoals: 2, loserGoals: 1 } });
     expect(second.games.find((g) => g.contestId === target.contestId)).toMatchObject({
       home: { slug: 'del-norte', score: 1, result: 'L' },
       away: { slug: 'mira-mesa', score: 2, result: 'W' },
@@ -292,6 +300,28 @@ describe('a corrected sheet score', () => {
       provenance: { scores: 'cifsds-sheet' },
     });
     expect(second.disagreements).toEqual([]);
+  });
+
+  it('a result the sheet repeats for one pair is a step each, and the last one stands', () => {
+    const target = delNorteMiraMesa;
+    const r = results.find((x) => x.winner === 'del-norte' && x.loser === 'mira-mesa')!;
+    const { d, whole } = run(input(withGame(unscored(target)), { results: [r, { ...r, winnerGoals: 5, scoreText: '5-0' }] }));
+    expect(d.steps.map((s) => [s.contestId, s.decision.kind])).toEqual([[target.contestId, 'score'], [target.contestId, 'score']]);
+    expect(d.steps.map((s) => s.decision.kind === 'score' && s.decision.result.winnerGoals)).toEqual([1, 5]);
+    expect(d.decisions.size).toBe(1);
+    expect(d.decisions.get(target.contestId)).toBe(d.steps[1].decision);
+    const out = whole.games.find((g) => g.contestId === target.contestId)!;
+    expect([out.home.score, out.away.score]).toEqual([5, 0]);
+    expect(whole.filled).toHaveLength(2);
+  });
+
+  it('a cifsds: game of an earlier run is dropped and decided again', () => {
+    const without = maxpreps.filter((g) => g.contestId !== delNorteMiraMesa.contestId);
+    const earlier = apply(without).games;
+    expect(earlier.filter((g) => g.contestId.startsWith('cifsds:'))).toHaveLength(5);
+    const { d } = run(input(earlier));
+    expect(d.added.map((g) => g.contestId)).toEqual([...FOUR_ABSENT, 'cifsds:mira-mesa-at-del-norte']);
+    expect(d.decisions.size).toBe(0);
   });
 });
 
@@ -333,18 +363,14 @@ describe('review follow-ups', () => {
     expect(datesAtLocal('2026-11-06', '17:00')).toMatchObject({ dateLocal: '2026-11-06T17:00:00', dateUtc: '2026-11-07T01:00:00Z', isTimeTba: false });
   });
 
-  it('accepts a cifsds: game superseded by a MaxPreps contest in the snapshot', () => {
-    const snapshot = getSnapshot();
+  it('accepts a cifsds: game, and an added (official:) game, superseded by a MaxPreps contest in the snapshot', () => {
+    // A whole valid snapshot to hold the map: the finished 2026 season's (tests/fixtures/field-hockey-2026-final).
+    const snapshot = loadSnapshot(final2026SnapshotRaw());
     const to = snapshot.games.find((g) => !g.contestId.includes(':'))!.contestId;
-    const out = SnapshotSchema.safeParse({ ...snapshot, supersededGames: { 'cifsds:del-norte-at-torrey-pines-x': to } });
-    expect(out.success ? [] : out.error.issues.map((i) => i.message)).toEqual([]);
-  });
-
-  it('accepts an added game (official:) superseded by a MaxPreps contest in the snapshot', () => {
-    const snapshot = getSnapshot();
-    const to = snapshot.games.find((g) => !g.contestId.includes(':'))!.contestId;
-    const out = SnapshotSchema.safeParse({ ...snapshot, supersededGames: { 'official:2026-11-24-santa-teresa-at-cupertino': to } });
-    expect(out.success ? [] : out.error.issues.map((i) => i.message)).toEqual([]);
+    for (const from of ['cifsds:del-norte-at-torrey-pines-x', 'official:2026-11-24-santa-teresa-at-cupertino']) {
+      const out = SnapshotSchema.safeParse({ ...snapshot, supersededGames: { [from]: to } });
+      expect(out.success ? [] : out.error.issues.map((i) => i.message), from).toEqual([]);
+    }
   });
 });
 

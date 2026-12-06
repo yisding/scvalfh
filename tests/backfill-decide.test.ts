@@ -1,140 +1,21 @@
 /**
- * The decide/apply split of lib/crosscheck/backfill.ts and lib/crosscheck/crosscheck.ts. `applyBackfill` and
- * `reconcile` (tests/support/list-steps.ts) are decide + apply, so this file does not compare one with the other. Every
- * scenario tests/backfill.test.ts and tests/crosscheck.test.ts build runs here again with both functions wrapped, and
- * each call checks properties of the decisions themselves (listed in `checkBackfill` and `checkReconcile`): what a
- * decision does to its game, that the rule-2 games are the fixtures they consume, in the order the decision says, and
- * that decide leaves its input alone. The direct cases at the end pin decisions to known values. Those files are
- * imported, not copied, so a scenario added there is checked here too.
+ * The decide/apply split of lib/crosscheck/backfill.ts and lib/crosscheck/crosscheck.ts: decisions on known inputs,
+ * pinned to known values. What holds of every decision (what it does to its game, the order of the games it creates,
+ * that decide leaves its input alone) is checked on every scenario of tests/backfill.test.ts and
+ * tests/crosscheck.test.ts, which call the two composed functions through tests/support/checked-decisions.ts.
  */
 
-import { afterAll, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import type { BackfillInput } from '../lib/crosscheck/backfill';
-import type { ReconcileOptions } from '../lib/crosscheck/crosscheck';
+import { applyBackfillDecision, decideBackfill, type BackfillInput } from '../lib/crosscheck/backfill';
+import { applyReconcile, decideReconcile } from '../lib/crosscheck/crosscheck';
 import { getDivision } from '../lib/leagues';
 import type { SbliveGame } from '../lib/sources/sblive';
 import { getTeamBySlug } from '../lib/teams';
-import type { Game, OfficialFixture } from '../lib/types';
+import type { OfficialFixture } from '../lib/types';
 import { game } from './helpers';
 
-const calls = { backfill: 0, backfillDecided: 0, backfillCreated: 0, reconcile: 0, reconcileDecided: 0 };
-
-/** The data part of a backfill input: `consulted` is a function, so it is left out of the snapshot. */
-function backfillData(input: BackfillInput) {
-  return structuredClone({
-    games: input.games,
-    unmatched: input.unmatched,
-    sblive: input.sblive,
-    today: input.today,
-    previous: input.previous,
-    sbliveFailed: input.sbliveFailed,
-    fetchedAt: input.fetchedAt,
-    moves: input.moves,
-  });
-}
-
-const realBackfill = await vi.importActual<typeof import('../lib/crosscheck/backfill')>('../lib/crosscheck/backfill');
-const realCrosscheck = await vi.importActual<typeof import('../lib/crosscheck/crosscheck')>('../lib/crosscheck/crosscheck');
-
-/** Properties of a backfill decision that hold in every scenario; `result` is the composed result, checked only against these. */
-function checkBackfill(input: BackfillInput, decided: ReturnType<typeof realBackfill.decideBackfill>, result: ReturnType<typeof import('./support/list-steps').applyBackfill>) {
-  const ids = new Set(input.games.map((g) => g.contestId));
-  // A decision names an existing game, and a game it names comes out final, with si.com's score, url and a backfill note.
-  for (const [id, decision] of decided.byContestId) {
-    expect(ids.has(id), id).toBe(true);
-    const i = input.games.findIndex((g) => g.contestId === id);
-    const out = result.games[i];
-    expect(out.contestId).toBe(id);
-    expect(out.status).toBe('final');
-    expect(out.provenance.scores).toBe('sblive');
-    if (decision.kind === 'override') {
-      expect(out.home.score).toBe(decision.score.home);
-      expect(out.away.score).toBe(decision.score.away);
-      expect(out.provenance.backfill?.rule).toBe(decision.rule);
-      expect(out.urls.sblive).toBe(decision.row.url);
-    } else {
-      expect(out.home.score).toBe(decision.published.home.score);
-      expect(out.urls.sblive).toBe(decision.published.sbliveUrl);
-    }
-  }
-  // The rule-2 games are appended after the existing games, in `created` order, this run's fills before the carried
-  // ones, each a new contest for a fixture that was unmatched and no longer is.
-  expect(result.games.slice(0, input.games.length).map((g) => g.contestId)).toEqual(input.games.map((g) => g.contestId));
-  expect(result.games.slice(input.games.length).map((g) => g.contestId)).toEqual(decided.created.map((c) => c.game.contestId));
-  const carriedFlags = decided.created.map((c) => c.carried);
-  expect(carriedFlags).toEqual([...carriedFlags].sort((a, b) => Number(a) - Number(b)));
-  expect(new Set(result.games.map((g) => g.contestId)).size).toBe(result.games.length);
-  expect(decided.consumed).toStrictEqual(decided.created.map((c) => c.fixture));
-  for (const c of decided.created) {
-    expect(ids.has(c.game.contestId)).toBe(false);
-    expect(input.unmatched).toContain(c.fixture);
-    expect(result.unmatched).not.toContain(c.fixture);
-    expect(c.game.official?.fixtureId).toBe(c.fixture.id);
-    expect(c.game.status).toBe('final');
-  }
-  expect(result.unmatched).toHaveLength(input.unmatched.length - decided.created.length);
-  // A game with no decision is the same object; a carried game is the previous snapshot's own.
-  input.games.forEach((g, i) => {
-    if (!decided.byContestId.has(g.contestId)) expect(result.games[i]).toBe(g);
-    else expect(result.games[i]).not.toBe(g);
-  });
-  decided.created.forEach((c, i) => {
-    if (c.carried) expect(result.games[input.games.length + i]).toBe(c.game);
-  });
-}
-
-/** Properties of a reconcile decision: a decided game gains exactly the conflict, nothing else; the rest are untouched. */
-function checkReconcile(games: readonly Game[], decided: ReturnType<typeof realCrosscheck.decideReconcile>, result: ReturnType<typeof import('./support/list-steps').reconcile>) {
-  expect(result.games).toHaveLength(games.length);
-  for (const [id, decision] of decided.byContestId) {
-    const i = games.findIndex((g) => g.contestId === id);
-    expect(i, id).toBeGreaterThanOrEqual(0);
-    const out = result.games[i];
-    expect(out.provenance.scoreConflict).toEqual(decision.scoreConflict);
-    // MaxPreps' scores stand (D2 rule 5: a plain disagreement is published, never resolved).
-    expect(out.home.score).toBe(games[i].home.score);
-    expect(out.away.score).toBe(games[i].away.score);
-    expect(out.status).toBe(games[i].status);
-  }
-}
-
-vi.mock('./support/list-steps', async (importOriginal) => {
-  const real = await importOriginal<typeof import('./support/list-steps')>();
-  const applyBackfill: typeof real.applyBackfill = (input) => {
-    const result = real.applyBackfill(input);
-    calls.backfill += 1;
-
-    const before = backfillData(input);
-    const decided = realBackfill.decideBackfill(input);
-    expect(backfillData(input)).toStrictEqual(before);
-
-    checkBackfill(input, decided, result);
-    calls.backfillDecided += decided.byContestId.size;
-    calls.backfillCreated += decided.created.length;
-    return result;
-  };
-  const reconcile = (games: readonly Game[], sbliveGames: readonly SbliveGame[], opts: ReconcileOptions) => {
-    const result = real.reconcile(games, sbliveGames, opts);
-    calls.reconcile += 1;
-
-    const before = structuredClone({ games, sbliveGames, opts });
-    const decided = realCrosscheck.decideReconcile(games, sbliveGames, opts);
-    expect(structuredClone({ games, sbliveGames, opts })).toStrictEqual(before);
-
-    checkReconcile(games, decided, result);
-    calls.reconcileDecided += decided.byContestId.size;
-    return result;
-  };
-  return { ...real, applyBackfill, reconcile };
-});
-
-// Every describe block of these files runs here, through the wrapped functions above.
-await import('./backfill.test');
-await import('./crosscheck.test');
-
 describe('the decisions themselves, on known inputs', () => {
-  const { decideBackfill, applyBackfillDecision } = realBackfill;
   const sbSide = (slug: string, score: number) => {
     const t = getTeamBySlug(slug)!;
     return { name: t.name, sbliveTeamId: t.external.sbliveTeamId ?? null, slug, via: 'team-id' as const, score };
@@ -203,7 +84,7 @@ describe('the decisions themselves, on known inputs', () => {
   it('reconcile: a plain disagreement is a decision on that game only, carrying si.com’s numbers', () => {
     const agree = game({ home: 'los-altos', away: 'cupertino', hs: 4, as: 0, date: '2026-09-23' });
     const differ = game({ home: 'homestead', away: 'saint-francis', hs: 0, as: 7, date: '2026-09-24' });
-    const d = realCrosscheck.decideReconcile(
+    const d = decideReconcile(
       [agree, differ],
       [sbRow('11', '2026-09-23', ['los-altos', 4], ['cupertino', 0]), sbRow('12', '2026-09-24', ['homestead', 1], ['saint-francis', 7])],
       { sbliveFetchedAt: '2026-09-29T15:00:00.000Z' },
@@ -212,21 +93,6 @@ describe('the decisions themselves, on known inputs', () => {
     expect(d.byContestId.get(differ.contestId)?.scoreConflict.sblive).toEqual({ home: 1, away: 7 });
     expect(d.report.agreements).toBe(1);
     expect(d.report.conflicts).toHaveLength(1);
-    expect(realCrosscheck.applyReconcile(agree, undefined)).toBe(agree);
-  });
-});
-
-describe('decide/apply split coverage', () => {
-  afterAll(() => {
-    // The imported scenarios reached the wrappers, with decisions of every kind to compare.
-    expect(calls.backfill).toBeGreaterThan(30);
-    expect(calls.backfillDecided).toBeGreaterThan(10);
-    expect(calls.backfillCreated).toBeGreaterThan(3);
-    expect(calls.reconcile).toBeGreaterThan(5);
-    expect(calls.reconcileDecided).toBeGreaterThan(3);
-  });
-
-  it('runs the composed functions through the wrappers', () => {
-    expect(calls.backfill + calls.reconcile).toBeGreaterThan(0);
+    expect(applyReconcile(agree, undefined)).toBe(agree);
   });
 });

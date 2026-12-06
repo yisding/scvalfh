@@ -25,10 +25,12 @@ describe('data/field-hockey/schools.json', () => {
   });
 
   it('holds the addresses as MaxPreps gives them, ordinal suffixes lower-cased and ZIPs at five digits', () => {
-    expect(schoolAddress('fremont')).toEqual({ street: '575 W. Fremont Avenue', city: 'Sunnyvale', region: 'CA', postalCode: '94087' });
-    expect(schoolAddress('st-ignatius').street).toBe('2001 37th Ave');
-    expect(schoolAddress('redwood').postalCode).toBe('94939');
-    expect(addressLine(schoolAddress('la-jolla'))).toBe('750 Nautilus St, La Jolla, CA 92037');
+    for (const t of TEAMS) {
+      const a = schoolAddress(t.slug);
+      expect(a.street, t.slug).not.toMatch(/\d(ST|ND|RD|TH)\b/);
+      expect(a.postalCode, t.slug).toMatch(/^\d{5}$/);
+    }
+    expect(addressLine({ street: '1 Main St', city: 'Sunnyvale', region: 'CA', postalCode: '94087' })).toBe('1 Main St, Sunnyvale, CA 94087');
   });
 
   it('refuses a malformed record and an unknown slug', () => {

@@ -9,7 +9,7 @@
  *    publication lacks publishes from its claims.
  */
 
-import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -19,17 +19,13 @@ import { claimsFileText, claimsPathOf, parseClaimsText } from '../../lib/claims/
 import type { ClaimsFile } from '../../lib/claims/types';
 import { LEDGER, LEDGER_VIEW } from '../../lib/fixtures/ledger';
 import { GUID_RE } from '../../lib/game-id';
-import type { PipelineSteps } from '../../lib/pipeline/contract';
 import { SILENT_SINK } from '../../lib/pipeline/ledger';
 import { parseRunArgs, prepareRun, runPipeline } from '../../lib/pipeline/run';
-import { stepOfficial } from '../../lib/pipeline/steps/official';
-import { stepSblive } from '../../lib/pipeline/steps/sblive';
-import { loadSnapshot } from '../../lib/snapshot/snapshot-load';
 import type { Game, Snapshot } from '../../lib/types';
 import { REPO, corpusDir, variantDir } from '../helpers';
 import { snapshotOf, writeTempVariant } from '../pipeline/support/run-corpus';
+import { STEPS, allCorpusSchedule as schedule, asWritten, maxprepsRefs } from './support/fixtures';
 
-const STEPS: PipelineSteps = { official: stepOfficial, sblive: stepSblive };
 const CORPUS = corpusDir('all-2026-10-02');
 const FIRST = '2026-10-02T15:00:00.000Z';
 const LATER = '2026-10-03T15:00:00.000Z';
@@ -37,7 +33,6 @@ const LATER = '2026-10-03T15:00:00.000Z';
 const STE_GRE_0921 = 'f999e2b1-aa11-4c04-925a-da2c5bd56fff';
 const REKEYED = '22222222-3333-4444-8555-666666666666';
 
-const schedule = (slug: string) => readFileSync(path.join(CORPUS, 'maxpreps', 'schedule', `${slug}.json`), 'utf8');
 const carriedLine = (lines: readonly string[]) => lines.find((l) => l.startsWith('  carried forward '));
 
 /** A schedule feed with `contestId`'s rows removed, or marked Deleted. */
@@ -48,16 +43,6 @@ function withoutContest(slug: string, contestId: string, how: 'gone' | 'deleted'
     : feed.data.map((r) => (r.contest.contestId === contestId ? { ...r, calculatedFields: { ...r.calculatedFields, contestState: 1 } } : r));
   return JSON.stringify({ ...feed, data });
 }
-
-/** What the next run reads back: the snapshot and the claims file as written. */
-function asWritten(run: { snapshot: Snapshot; claims: ClaimsFile }): { previous: Snapshot; claims: ClaimsFile } {
-  return {
-    previous: loadSnapshot(JSON.parse(JSON.stringify(run.snapshot)) as unknown),
-    claims: parseClaimsText(claimsFileText(run.claims)),
-  };
-}
-
-const maxprepsRefs = (claims: ClaimsFile) => new Set(claims.fixtures.flatMap((f) => (f.claims.maxpreps ? [f.claims.maxpreps.ref] : [])));
 
 let first: { snapshot: Snapshot; claims: ClaimsFile };
 beforeAll(async () => {

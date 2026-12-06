@@ -1,8 +1,10 @@
 /**
- * data/soccer/club-rosters.json (the kept copy of the ECNL and ECNL Regional League team rosters, and of
- * Girls Academy's GotSport and Hudl rosters) and the league-roster rule that compares it with the high school
- * rosters (lib/players/club-rosters.ts).
- * Reads the soccer files from disk, whatever sport the run is for.
+ * The league-roster rule that compares a sport's kept club rosters (data/<sport>/club-rosters.json) with the high
+ * school rosters (lib/players/club-rosters.ts), on made-up rosters: what counts as a match, a name two clubs or two
+ * schools carry, a team compared on its birth years or its age group's classes, a file holding two club seasons,
+ * and each sport's own idea of a club near enough; and the fetchers' parsers. The soccer and volleyball files on
+ * disk are read only for the shape of a file and of a club record. The committed files themselves are checked in
+ * tests/club-rosters-file.test.ts.
  */
 
 import { readFileSync } from 'node:fs';
@@ -26,140 +28,15 @@ import {
   type SchoolRow,
 } from '../lib/players/club-rosters';
 import type { ClubsView } from '../lib/players/clubs-schema';
-import { nameKey } from '../lib/players/name-compare';
-import { clubsViewOf, publishedRosters } from './helpers';
+import { circuitClassYears, isPlaceholder, parseTeamList, parseTeamPage, splitName } from '../scripts/fetch-club-rosters-circuitstats.mjs';
+import { ageGroupClassYears } from '../scripts/fetch-club-rosters-ncva.mjs';
+import { clubsViewOf } from './helpers';
 
 const json = (rel: string): unknown => JSON.parse(readFileSync(rel, 'utf8'));
 const file = ClubRostersFileSchema.parse(json('data/soccer/club-rosters.json'));
 
 /** data/soccer/clubs.json as the soccer pages read it. Built off disk because this run may be any sport's. */
 const clubs = clubsViewOf('soccer');
-
-/**
- * The class years a soccer row admits this season, by team and person: its grade's and, where a person marked its
- * list a season behind (a `listBehind` conflict), the one that list's own grade would mean.
- */
-function soccerClassYears(): Map<string, number[]> {
-  const end = 2000 + Number(file.season.slice(3));
-  const out = new Map<string, number[]>();
-  for (const t of publishedRosters('soccer').teams) {
-    for (const p of [...t.varsity.players, ...t.jv.players]) {
-      if (p.playerId === null) continue;
-      const grades = [...(p.grade === null ? [] : [p.grade]), ...p.conflicts.filter((c) => c.field === 'grade' && c.listBehind).map((c) => Number(c.other))];
-      const key = `${t.slug} ${p.playerId}`;
-      if (grades.length > 0) out.set(key, [...(out.get(key) ?? []), ...grades.map((g) => end + 12 - g)]);
-    }
-  }
-  return out;
-}
-
-describe('data/soccer/club-rosters.json', () => {
-  it('holds the three ECNL leagues, Girls Academy and NorCal Premier\'s two, and only players who can be in high school this season', () => {
-    expect(file.leagues.map((l) => l.id)).toEqual(['ecnl', 'ecnl-rl', 'ecnl-rl-golden-state', 'ga', 'n1', 'norcal-fall']);
-    expect(file.season).toBe(clubs.season);
-    const last = 2000 + Number(file.season.slice(3)) + 3; // this season's freshmen
-    for (const t of file.teams) {
-      for (const p of t.players) if (p.gradYear !== null) expect(p.gradYear).toBeLessThanOrEqual(last);
-      if (t.birthYears) expect(birthYearClassYears(t.birthYears).first, t.teamName).toBeLessThanOrEqual(last);
-    }
-  });
-
-  it('compares a GotSport team (Girls Academy, NorCal Premier) on its birth years: a Rankings roster, no class year', () => {
-    const gotsport = new Set(['ga', 'n1', 'norcal-fall']);
-    for (const id of gotsport) expect(file.teams.some((t) => t.league === id && rosterSource(t) === 'gotsport'), id).toBe(true);
-    for (const t of file.teams.filter((x) => gotsport.has(x.league) && rosterSource(x) !== 'hudl')) {
-      expect(t.url, t.teamName).toMatch(/^https:\/\/rankings\.gotsport\.com\/teams\/\d+\/roster$/);
-      expect(teamTier(t), t.teamName).toBe('birth-years');
-      expect(t.birthYears, t.teamName).toBeDefined();
-      expect(t.players.every((p) => p.gradYear === null)).toBe(true);
-    }
-    for (const t of file.teams.filter((x) => !gotsport.has(x.league))) expect(t.birthYears).toBeUndefined();
-  });
-
-  it('keeps a team from Hudl where the club keeps it there, and the GotSport roster it replaces as superseded (2026-11-26)', () => {
-    const hudl = file.teams.filter((t) => rosterSource(t) === 'hudl');
-    expect(hudl.map((t) => `${t.league} ${t.teamName}`)).toEqual([
-      'ga AFC U18 GA',
-      'ga AFC U17 GA',
-      'ga AFC U16 GA',
-      'ga AFC U15 GA',
-      'ga AFC U14 GA',
-      'norcal-fall OV Toros FC U15G Black',
-    ]);
-    for (const t of hudl) {
-      expect(teamTier(t)).toBe('class-year');
-      expect(t.birthYears, t.teamName).toBeDefined();
-      expect(file.clubSlugs[clubKey(t)]).toBe(t.clubName === 'Almaden FC' ? 'almaden-fc' : 'ov-toros-fc');
-      // Each replaces the club's GotSport roster of the same age group, which says so.
-      const replaced = file.teams.filter((g) => g.supersededBy === t.url);
-      expect(replaced.map((g) => [rosterSource(g), g.clubName, g.division, g.birthYears]), t.teamName).toEqual([['gotsport', t.clubName, t.division, t.birthYears]]);
-    }
-    expect(file.teams.filter((t) => t.supersededBy !== undefined)).toHaveLength(hudl.length);
-    // Rebecca Guting (Los Altos, class of 2028) is on the U17 team with her class year.
-    const u17 = hudl.find((t) => t.teamName === 'AFC U17 GA')!;
-    expect(u17.players.find((p) => rosterName(p) === 'Rebecca Guting')?.gradYear).toBe(2028);
-  });
-
-  it('keeps nothing but a name, a class year, a position and the roster label for a player', () => {
-    const keys = new Set(file.teams.flatMap((t) => t.players.flatMap((p) => Object.keys(p))));
-    expect([...keys].sort()).toEqual(['firstName', 'gradYear', 'lastName', 'playerType', 'position']);
-  });
-
-  it('maps a league club only to a club clubs.json has a record for', () => {
-    const slugs = new Set(clubs.clubs.map((c) => c.slug));
-    const clubIds = new Set(file.teams.map((t) => clubKey(t)));
-    for (const [id, slug] of Object.entries(file.clubSlugs)) {
-      expect(clubIds.has(id), `club id ${id}`).toBe(true);
-      expect(slugs.has(slug), slug).toBe(true);
-    }
-  });
-
-  it('backs every league-roster source in clubs.json, varsity and JV: the team page is in the copy and lists the player with that class year (or, on a GA team, one its birth years admit)', () => {
-    const tieByUrl = (url: string) => [...clubs.affiliations, ...(clubs.jvAffiliations ?? [])].filter((a) => a.sources.some((s) => s.url === url));
-    // A superseded GotSport roster is not the season's: a tie still citing it is not current on it.
-    for (const t of file.teams.filter((x) => x.supersededBy !== undefined)) {
-      for (const a of tieByUrl(t.url)) expect(a.status, `${a.teamSlug} / ${a.fullName} cites ${t.teamName} (${t.url}), superseded by ${t.supersededBy}`).not.toBe('current');
-    }
-    const teamByUrl = new Map(file.teams.map((t) => [t.url, t]));
-    const classYears = soccerClassYears();
-    const cited = [...clubs.affiliations, ...(clubs.jvAffiliations ?? [])].flatMap((a) =>
-      a.sources.filter((s) => s.kind === LEAGUE_ROSTER_KIND).map((s) => ({ a, s })),
-    );
-    expect(cited.length).toBeGreaterThan(0);
-    expect(cited.some(({ a }) => (clubs.jvAffiliations ?? []).includes(a))).toBe(true);
-    for (const { a, s } of cited) {
-      const label = `${a.teamSlug} / ${a.fullName} (${a.club})`;
-      const team = teamByUrl.get(s.url);
-      expect(team, `${label}: ${s.url} is not a team in the kept copy`).toBeDefined();
-      expect(file.clubSlugs[clubKey(team!)], label).toBe(a.club);
-      // A roster that lists her under another form of her name (a nickname's full form, a spelling) names it on the source.
-      if (s.rosterName !== undefined) expect(isAnotherFormOf(a.fullName, s.rosterName), `${label}: ${s.rosterName} is not another form of ${a.fullName}`).toBe(true);
-      const listedAs = s.rosterName ?? a.fullName;
-      const listed = team!.players.some((p) => nameKey(rosterName(p)) === nameKey(listedAs) && p.gradYear === s.statedClassYear);
-      expect(listed, `${label}: the kept roster of ${team!.teamName} does not list her with class year ${s.statedClassYear}`).toBe(true);
-      expect(s.statedSchool).toBeNull();
-      if (rosterSource(team!) === 'hudl') {
-        // The season's roster: its quote names the team and the season, and a row with no class year is one the team's birth years admit.
-        expect(s.quote.startsWith(team!.teamName) && s.quote.includes('Season 2026-2027 | '), label).toBe(true);
-        expect(s.sourceDate, label).toBe('2026-27');
-        const years = classYears.get(`${a.teamSlug} ${a.playerId}`);
-        if (s.statedClassYear === null && years !== undefined) {
-          expect(years.some((y) => birthYearsAdmit(team!.birthYears!, y)), `${label}: ${team!.teamName} admits no class of ${years.join(' or ')}`).toBe(true);
-        }
-      } else if (team!.birthYears) {
-        // The GotSport page states no class year; the tie's player's must be one the team's birth years admit.
-        expect(s.statedClassYear, label).toBeNull();
-        expect(s.quote.startsWith(`${team!.teamName} | `), label).toBe(true);
-        expect(a.confidence === 'medium' || a.sources.some((x) => x.kind !== LEAGUE_ROSTER_KIND), label).toBe(true);
-        // A row MaxPreps no longer lists is roster drift (left out, kept on purpose): it has no grade to check.
-        const years = classYears.get(`${a.teamSlug} ${a.playerId}`);
-        if (years !== undefined) {
-          expect(years.some((y) => birthYearsAdmit(team!.birthYears!, y)), `${label}: ${team!.teamName} (born ${team!.birthYears!.join('/')}) admits no class of ${years.join(' or ')}`).toBe(true);
-        }
-      }
-    }
-  });
-});
 
 describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026-11-28)', () => {
   it('takes a nickname, a short form, a slip of the pen or a middle name, with the same last name', () => {
@@ -312,21 +189,6 @@ describe('compareClubRosters (the league-roster rule)', () => {
         ] as ClubsView['affiliations'],
       };
       expect(forms(teams, [r], linked)).toEqual(['gunn / Addi Bruni: other match (linked) [Addison Bruni]']);
-    });
-
-    it('offers the roster row of every tie in clubs.json that names a roster spelling', () => {
-      // The soccer files as they are: a tie made on a roster's other spelling rests on a row the comparison
-      // shows, whatever it then makes of it (a class year one off and a name another school has are left to a
-      // person, and the tie's basis tells). A row MaxPreps has since respelled as the roster does is its own name's.
-      const named = [...clubs.affiliations, ...(clubs.jvAffiliations ?? [])].filter((a) => a.sources.some((s) => s.rosterName !== undefined));
-      expect(named.length).toBeGreaterThan(0);
-      const rows: SchoolRow[] = named.map((a) => ({ level: 'varsity', teamSlug: a.teamSlug, playerId: a.playerId, fullName: a.fullName, classYear: null }));
-      const compared = compareClubRosters(file, rows, clubs);
-      for (const a of named) {
-        const found = compared.filter((r) => r.row.playerId === a.playerId && r.row.teamSlug === a.teamSlug);
-        const cited = new Set(a.sources.filter((s) => s.rosterName !== undefined).map((s) => s.url));
-        expect(found.some((r) => r.hits.some((h) => cited.has(h.team.url))), `${a.teamSlug} / ${a.fullName}: the comparison does not offer the roster row her tie names`).toBe(true);
-      }
     });
   });
 
@@ -552,5 +414,164 @@ describe('compareClubRosters (the league-roster rule)', () => {
     expect(outcome(teams, [r], tie(LEAGUE_ROSTER_KIND, 'https://app.athleteone.com/public/event/1/schedules-standings/team/99/1'))).toEqual([
       'Ann Lee: match (tie-without-roster)',
     ]);
+  });
+});
+
+describe('the league-roster rule, as the other sports use it', () => {
+  const base: ClubRostersFile = {
+    builtBy: 'test',
+    fetchedAt: '2026-11-27T00:00:00.000Z',
+    season: '26-27',
+    notes: [],
+    leagues: [
+      { id: 'ncva-power-2026', name: '2026', eventId: 2136, url: 'https://tm2sign.com/api/public/events/2136', clubSeason: '2025-26' },
+      { id: 'ncva-power-2027', name: '2027', eventId: 2585, url: 'https://tm2sign.com/api/public/events/2585', clubSeason: '2026-27' },
+    ],
+    clubSlugs: { 'tm2-Near Club': 'near', 'tm2-Other Club': 'near-two', 'tm2-Far Club': 'far' },
+    counts: { teams: 0, players: 0, hidden: 0, tooYoung: 0, emptyTeams: 0 },
+    teams: [],
+  };
+  const tm2 = (id: number, league: string, club: string, classYears: number[], names: Array<[string, string]>): ClubRostersFile['teams'][number] => ({
+    league,
+    division: '16s',
+    teamId: id,
+    teamName: `${club} 16`,
+    clubId: club,
+    clubName: club,
+    url: `https://tm2sign.com/api/public/scheduler-teams/${id}/roster`,
+    classYears,
+    hidden: 0,
+    tooYoung: 0,
+    players: names.map(([firstName, lastName]) => ({ firstName, lastName, gradYear: null, position: null, playerType: null })),
+  });
+  const withTeams = (teams: ClubRostersFile['teams']): ClubRostersFile => ({
+    ...base,
+    teams,
+    counts: { ...base.counts, teams: teams.length, players: teams.reduce((n, t) => n + t.players.length, 0) },
+  });
+  const club = (slug: string, region: ClubsView['clubs'][number]['region']) => ({ ...clubsViewOf('volleyball').clubs[0], slug, region });
+  const clubs = { clubs: [club('near', 'south-bay'), club('near-two', 'peninsula'), club('far', 'sacramento')], affiliations: [] as ClubsView['affiliations'] };
+  const row = (fullName: string, classYear: number | null, teamSlug = 'gunn'): SchoolRow => ({ level: 'varsity', teamSlug, playerId: `${teamSlug}-${fullName}`, fullName, classYear });
+  const outcomes = (file: ClubRostersFile, rows: SchoolRow[], options = {}) =>
+    compareClubRosters(file, rows, clubs, options).map((r) => `${r.row.fullName}: ${r.outcome}${r.tie ? ` (${r.tie})` : ''} ${r.hits.map((h) => h.club).join(',')}`.trim());
+
+  it('reads a USA Volleyball age group as two classes (July 1 age definition, September 1 school cutoff)', () => {
+    expect(ageGroupClassYears(16, 2026)).toEqual([2027, 2028]);
+    expect(ageGroupClassYears(17, 2026)).toEqual([2026, 2027]);
+    expect(ageGroupClassYears(14, 2027)).toEqual([2030, 2031]);
+  });
+
+  it('compares a TM2Sign row on its age group\'s classes, in the class-year tier, and never a player playing up', () => {
+    const file = withTeams([tm2(1, 'ncva-power-2026', 'Near Club', [2027, 2028], [['Ann', 'Lee'], ['Bea', 'Ray']])]);
+    expect(rosterSource(file.teams[0])).toBe('tm2');
+    expect(teamTier(file.teams[0])).toBe('class-year');
+    expect(clubKey(file.teams[0])).toBe('tm2-Near Club');
+    expect(outcomes(file, [row('Ann Lee', 2028), row('Bea Ray', 2029)])).toEqual(['Ann Lee: match (new) near', 'Bea Ray: class-year-differs near']);
+  });
+
+  it('matches a player on the latest club season\'s roster when an older season lists her at another club', () => {
+    const file = withTeams([
+      tm2(1, 'ncva-power-2026', 'Far Club', [2027, 2028], [['Ann', 'Lee']]),
+      tm2(2, 'ncva-power-2027', 'Near Club', [2028, 2029], [['Ann', 'Lee']]),
+    ]);
+    const [r] = compareClubRosters(file, [row('Ann Lee', 2028)], clubs);
+    expect([r.outcome, r.hits.map((h) => h.club), r.setAside.map((h) => h.club)]).toEqual(['match', ['near'], ['far']]);
+    // Two clubs in the same season are still two clubs.
+    const same = withTeams([
+      tm2(1, 'ncva-power-2027', 'Other Club', [2028, 2029], [['Ann', 'Lee']]),
+      tm2(2, 'ncva-power-2027', 'Near Club', [2028, 2029], [['Ann', 'Lee']]),
+    ]);
+    expect(compareClubRosters(same, [row('Ann Lee', 2028)], clubs).map((x) => x.outcome)).toEqual(['several-clubs']);
+  });
+
+  it('asks the sport which clubs are near enough', () => {
+    const file = withTeams([tm2(1, 'ncva-power-2026', 'Far Club', [2027, 2028], [['Ann', 'Lee']])]);
+    expect(outcomes(file, [row('Ann Lee', 2028)])).toEqual(['Ann Lee: club-elsewhere far']);
+    expect(outcomes(file, [row('Ann Lee', 2028)], { isLocal: () => true })).toEqual(['Ann Lee: match (new) far']);
+  });
+
+  it('counts the whole Bay Area and the Central Coast as near the schools, in every sport (owner decision, 2026-11-27)', () => {
+    const file = withTeams([tm2(1, 'ncva-power-2026', 'Far Club', [2027, 2028], [['Ann', 'Lee']])]);
+    // The default rule 5 (no sport option) takes an East Bay or Marin club, and not a Sacramento one.
+    for (const region of ['east-bay', 'marin'] as const) {
+      expect(compareClubRosters(file, [row('Ann Lee', 2028)], { ...clubs, clubs: [club('far', region)] }).map((r) => r.outcome), region).toEqual(['match']);
+    }
+    expect(compareClubRosters(file, [row('Ann Lee', 2028)], { ...clubs, clubs: [club('far', 'sacramento')] }).map((r) => r.outcome)).toEqual(['club-elsewhere']);
+  });
+
+  it('tells each source by its page', () => {
+    const at = (url: string) => rosterSource({ url });
+    expect(at('https://api.the-passport.com/api/events/11222/teams/40618/roster')).toBe('passport');
+    expect(at('https://nfhca.sportsrecruits.com/organization/San_Francisco_Youth_FHC/u16_hawks_blue')).toBe('sportsrecruits');
+    expect(at('https://nfhca.sportsrecruits.com/organization/San_Francisco_Youth_FHC/embed/?type=players&teamid=all')).toBe('sportsrecruits');
+    expect(at('https://sfyouthfieldhockey.com/current-players/')).toBe('club-site');
+    expect(at('https://tm2sign.com/api/public/scheduler-teams/245850/roster')).toBe('tm2');
+    expect(at('https://rankings.gotsport.com/teams/145734/roster')).toBe('gotsport');
+    expect(at('https://www.circuitstats.com/eybl/u15/team/oakland-soldiers')).toBe('circuitstats');
+    expect(at('https://www.circuitstats.com/uaa/u15/session2/team/canada-elite-west')).toBe('circuitstats');
+  });
+
+  const circuit = (slug: string, classYears: number[] | undefined, names: Array<[string, string]>): ClubRostersFile['teams'][number] => ({
+    league: 'circuitstats-eybl-u16',
+    division: '16U',
+    teamId: slug,
+    teamName: `${slug} EYBL 16U`,
+    clubId: slug,
+    clubName: slug,
+    url: `https://www.circuitstats.com/eybl/u16/team/${slug}`,
+    classYears,
+    hidden: 0,
+    tooYoung: 0,
+    players: names.map(([firstName, lastName]) => ({ firstName, lastName, gradYear: null, position: null, playerType: null })),
+  });
+  const circuitFile = (teams: ClubRostersFile['teams']): ClubRostersFile => ({
+    ...withTeams(teams),
+    leagues: [{ id: 'circuitstats-eybl-u16', name: 'Nike EYBL 16U', url: 'https://www.circuitstats.com/eybl/u16/teams', clubSeason: '2025-26' }],
+    clubSlugs: { 'circuitstats-near-club': 'near' },
+  });
+
+  it('reads a grade-based circuit age group as its class and the one below it (2026 17U: 2027 and 2028)', () => {
+    expect(circuitClassYears(17, 2026)).toEqual([2027, 2028]);
+    expect(circuitClassYears(16, 2026)).toEqual([2028, 2029]);
+    expect(circuitClassYears(15, 2026)).toEqual([2029, 2030]);
+  });
+
+  it('compares a Circuit Stats row on its age group\'s classes, keyed by the team\'s slug, and refuses one without them', () => {
+    const file = circuitFile([circuit('near-club', [2028, 2029], [['Ann', 'Lee'], ['Bea', 'Ray']])]);
+    expect(ClubRostersFileSchema.safeParse(file).success).toBe(true);
+    expect(clubKey(file.teams[0])).toBe('circuitstats-near-club');
+    expect(teamTier(file.teams[0])).toBe('class-year');
+    expect(outcomes(file, [row('Ann Lee', 2029), row('Bea Ray', 2027)])).toEqual(['Ann Lee: match (new) near', 'Bea Ray: class-year-differs near']);
+    const t = file.teams[0];
+    expect(ClubRostersFileSchema.safeParse(circuitFile([{ ...t, classYears: undefined }])).success).toBe(false);
+    expect(ClubRostersFileSchema.safeParse(circuitFile([{ ...t, players: [{ ...t.players[0], gradYear: 2028 }] }])).success).toBe(false);
+  });
+
+  it('reads Circuit Stats\' team lists and team pages', () => {
+    const list =
+      '<a class="t-card" href="/eybl/u15/team/oakland-soldiers"><div class="t-rank">#8 &nbsp;14W–5L</div><div class="t-name">Oakland Soldiers</div><div class="t-meta">8 players</div></a>' +
+      '<a class="t-card" href="/eybl/u15/team/st-marys"><div class="t-rank">#9</div><div class="t-name">St. Mary&#8217;s</div><div class="t-meta">1 players</div></a>';
+    expect(parseTeamList(list)).toEqual([
+      { path: '/eybl/u15/team/oakland-soldiers', slug: 'oakland-soldiers', name: 'Oakland Soldiers' },
+      { path: '/eybl/u15/team/st-marys', slug: 'st-marys', name: 'St. Mary’s' },
+    ]);
+    expect(() => parseTeamList('<html><body>Something went wrong</body></html>')).toThrow();
+    expect(() => parseTeamPage('<html><body>Something went wrong</body></html>')).toThrow();
+    expect(parseTeamPage('<table class="box-table"><tbody><tr><td>Team Avg</td></tr></tbody></table>')).toEqual([]);
+    const page =
+      '<table class="box-table"><tbody><tr><td class="sc"><a class="player-link" href="/player/judah-van-ewijk-eybl-u15">Judah Van Ewijk</a></td><td>13</td></tr>' +
+      '<tr><td class="sc"><a class="player-link" href="/player/place-place-eybl-u16">place place</a></td></tr><tr><td>Team Avg</td></tr></tbody>';
+    expect(parseTeamPage(page)).toEqual(['Judah Van Ewijk', 'place place']);
+    expect(parseTeamPage(page).filter((n) => !isPlaceholder(n))).toEqual(['Judah Van Ewijk']);
+    expect(splitName('Judah Van Ewijk')).toEqual({ firstName: 'Judah', lastName: 'Van Ewijk' });
+  });
+
+  it('refuses a TM2Sign roster without its age group\'s classes, or with a class year on a row', () => {
+    const t = tm2(1, 'ncva-power-2026', 'Near Club', [2027, 2028], [['Ann', 'Lee']]);
+    const parse = (teams: ClubRostersFile['teams']) => ClubRostersFileSchema.safeParse(withTeams(teams)).success;
+    expect(parse([t])).toBe(true);
+    expect(parse([{ ...t, classYears: undefined }])).toBe(false);
+    expect(parse([{ ...t, players: [{ ...t.players[0], gradYear: 2027 }] }])).toBe(false);
+    expect(parse([{ ...t, url: 'https://tm2sign.com/app/event/2136/team/1' }])).toBe(false); // a named host, but no team page of it
   });
 });

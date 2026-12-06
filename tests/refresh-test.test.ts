@@ -1,18 +1,24 @@
 /**
- * scripts/refresh-test.sh, the Test step of the soccer, basketball and volleyball refreshes: run in a scratch git
- * repository with a stand-in `pnpm` on PATH whose tests fail while a named file holds this run's content, so each
- * case can say which file group the tests refuse.
+ * scripts/refresh-test.sh, the Test step of the soccer, basketball and volleyball refreshes (which pass it tests/refresh,
+ * the refresh gate): run in a scratch git repository with a stand-in `pnpm` on PATH whose tests fail while a named file
+ * holds this run's content, so each case can say which file group the tests refuse.
  */
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 
 import { REPO } from './helpers';
 
 const SCRIPT = path.join(REPO, 'scripts', 'refresh-test.sh');
+
+/** Each run's scratch directory, removed when the file is done. */
+const scratch: string[] = [];
+afterAll(() => {
+  for (const dir of scratch) rmSync(dir, { recursive: true, force: true });
+});
 
 /** A stand-in pnpm: `exec vitest` fails while any file named in $BAD (space-separated) still says "new". */
 const FAKE_PNPM = `#!/usr/bin/env bash
@@ -43,6 +49,7 @@ type Group = keyof typeof FILES;
  */
 function run(changed: Group[], bad: string[] | 'always') {
   const dir = mkdtempSync(path.join(tmpdir(), 'refresh-test-'));
+  scratch.push(dir);
   const bin = path.join(dir, '.bin');
   mkdirSync(bin);
   mkdirSync(path.join(dir, 'data', 'soccer'), { recursive: true });
@@ -59,7 +66,7 @@ function run(changed: Group[], bad: string[] | 'always') {
   const out = path.join(dir, 'out');
   writeFileSync(calls, '');
   writeFileSync(out, '');
-  const res = spawnSync('bash', [SCRIPT, 'soccer', 'tests/soccer.test.ts', 'tests/jv-hub.test.ts'], {
+  const res = spawnSync('bash', [SCRIPT, 'soccer', 'tests/refresh'], {
     cwd: dir,
     encoding: 'utf8',
     env: {
@@ -69,6 +76,8 @@ function run(changed: Group[], bad: string[] | 'always') {
       GITHUB_OUTPUT: out,
       BAD: bad === 'always' ? 'always' : bad.join(' '),
       HELD_BACK_DIR: path.join(dir, 'held-back'),
+      // The script's own mktemp files land in the scratch directory, and go with it.
+      TMPDIR: path.join(dir, '.bin'),
     },
   });
   const read = (rel: string) => readFileSync(path.join(dir, rel), 'utf8');
@@ -81,7 +90,7 @@ describe('scripts/refresh-test.sh', () => {
   it('runs the named tests once, and restores nothing, when they pass', () => {
     const r = run(['jv', 'stats', 'rosters'], []);
     expect(r.status, r.stdout).toBe(0);
-    expect(r.runs).toEqual(['pnpm exec vitest run tests/soccer.test.ts tests/jv-hub.test.ts']);
+    expect(r.runs).toEqual(['pnpm exec vitest run tests/refresh']);
     expect(r.outputs).toEqual([]);
     expect(['jv', 'stats', 'rosters'].every((g) => r.isNew(g as Group))).toBe(true);
   });
@@ -99,7 +108,7 @@ describe('scripts/refresh-test.sh', () => {
   it('says why it held a group back in $HELD_BACK_DIR/<group>.txt (the held-back issue quotes it), and nothing for the others', () => {
     const r = run(['jv', 'stats', 'rosters'], ['data/soccer/rosters.json']);
     expect(r.status, r.stdout).toBe(0);
-    expect(r.read('held-back/rosters.txt')).toContain("the soccer tests (tests/soccer.test.ts tests/jv-hub.test.ts) failed with this run's rosters");
+    expect(r.read('held-back/rosters.txt')).toContain("the soccer tests (tests/refresh) failed with this run's rosters");
     expect(r.read('held-back/rosters.txt')).toContain('FAIL because of data/soccer/rosters.json');
     for (const g of ['jv', 'stats']) expect(r.held(g), g).toBe(false);
   });

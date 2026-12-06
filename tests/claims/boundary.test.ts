@@ -4,8 +4,8 @@
  * the snapshot loader (lib/snapshot/snapshot-load.ts, snapshot-migrate.ts) reaches lib/claims/ through its runtime
  * imports, no site module names the claims file, and lib/claims/ never loads the site's data loader.
  *
- * Walks the same import graph as tests/build-only-boundary.test.ts (tests/import-graph.ts); a failure prints the
- * chain. A type-only import vanishes at compile time and is allowed.
+ * Walks the same import graph as tests/build-only-boundary.test.ts (tests/import-graph.ts); each rule is one test
+ * that lists every module breaking it, with the chain. A type-only import vanishes at compile time and is allowed.
  *
  * And the ledger boundary (docs/DATA-SOURCES.md §4.1): the pipeline is to read the fixture ledger only as the editor's
  * claims (lib/claims/editor.ts), never LEDGER_VIEW, EXCLUSIONS or LEDGER themselves. The pipeline-side modules that still
@@ -20,6 +20,14 @@ import { describe, expect, it } from 'vitest';
 
 import { REPO as ROOT } from '../helpers';
 import { bannedChain, repoPath, resolveFile, runtimeImports, sourceFiles, specifierBase, stripComments, type Target } from '../import-graph';
+
+/** The chain from each of `files` that reaches a banned module, as `a → b → banned`; empty when none does. */
+function chainsFrom(files: readonly string[], resolve: (spec: string, fromFile: string) => Target): string[] {
+  return files.flatMap((file) => {
+    const chain = bannedChain(file, ROOT, resolve);
+    return chain ? [chain.join(' → ')] : [];
+  });
+}
 
 /** A specifier that lands in lib/claims/ is banned; the rest of the repo is walked. */
 function toClaims(spec: string, fromFile: string): Target {
@@ -68,46 +76,36 @@ describe('the site and the snapshot loader never reach lib/claims/', () => {
     expect(chain?.at(-1)).toMatch(/^lib\/claims\//);
   });
 
-  for (const file of [...SITE_MODULES, ...LOADER_MODULES]) {
-    it(repoPath(file, ROOT), () => {
-      const chain = bannedChain(file, ROOT, toClaims);
-      expect(chain, chain ? `lib/claims reached: ${chain.join(' → ')}` : '').toBeNull();
-    });
-  }
+  it('no site or loader module does', () => {
+    expect(chainsFrom([...SITE_MODULES, ...LOADER_MODULES], toClaims)).toEqual([]);
+  });
 });
 
 describe('no site or loader module names the claims file', () => {
-  // A path built for readFileSync is invisible to the import graph; the file's name is not. A path assembled from
-  // parts ('claims' + '.json', path.join(dir, 'claims', ...)) is caught by forbidding the bare word `claims` in
-  // these files outside comments: none of them uses it today, so there is no false positive to allow for.
+  // A path built for readFileSync is invisible to the import graph; the file's name is not. The scan looks, outside
+  // comments, for the name whole or as a string of its own ('claims' + '.json', path.join(dir, 'claims', ...)); the
+  // word in a sentence a page shows ("claims the title") is not the file.
   const NAMING = [...SITE_MODULES, ...LOADER_MODULES, path.join(ROOT, 'lib', 'data-file.ts')];
-  const naming = (src: string) => /claims/i.test(stripComments(src));
+  const naming = (src: string) => /claims\.json|(['"`])claims\1/.test(stripComments(src));
 
-  it('the scan sees a whole name, a name in parts, and a path join, and ignores a comment', () => {
+  it('the scan sees a whole name, a name in parts, and a path join, and ignores a comment and a sentence', () => {
     expect(naming("readFileSync(join(dir, 'claims.json'))")).toBe(true);
     expect(naming("const f = 'claims' + '.json';")).toBe(true);
-    expect(naming("path.join(dir, `${'cla' + 'ims'}.json`)")).toBe(false); // split inside the word: out of reach, and nothing does it
-    expect(naming('const claimsPath = x;')).toBe(true);
+    expect(naming('path.join(dir, "claims", name)')).toBe(true);
     expect(naming('// the claims file is not read here\nconst a = 1;')).toBe(false);
     expect(naming('/* claims.json */ const a = 1;')).toBe(false);
+    expect(naming("const headline = 'Los Gatos claims the title';")).toBe(false);
   });
 
-  for (const file of NAMING) {
-    it(repoPath(file, ROOT), () => {
-      const text = readFileSync(file, 'utf8');
-      expect(text.includes('claims.json')).toBe(false);
-      expect(naming(text), 'the word "claims" outside a comment').toBe(false);
-    });
-  }
+  it('no module does', () => {
+    expect(NAMING.filter((file) => naming(readFileSync(file, 'utf8'))).map((file) => repoPath(file, ROOT))).toEqual([]);
+  });
 });
 
 describe('lib/claims/ never loads lib/data.ts', () => {
-  for (const file of CLAIMS_MODULES) {
-    it(repoPath(file, ROOT), () => {
-      const chain = bannedChain(file, ROOT, toSiteData);
-      expect(chain, chain ? `lib/data reached: ${chain.join(' → ')}` : '').toBeNull();
-    });
-  }
+  it('no module of it does', () => {
+    expect(chainsFrom(CLAIMS_MODULES, toSiteData)).toEqual([]);
+  });
 });
 
 /** The pipeline-side folders: what the cron runs to build the snapshot. */

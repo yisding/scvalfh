@@ -305,7 +305,7 @@ tests; its `SEASON_START` and `SEASON_END` are held to the sections' windows by
 `lib/league-config/sections.ts`; `fetch-player-stats` imports the same function): a run outside it exits without
 writing anything. Right after `fetch-data` it runs `pnpm fetch-player-stats` (all 102 teams; see
 "Player stats" below) and then `pnpm fetch-jv` (see "JV games" below), each allowed to fail without
-stopping the run. It runs the test suite against what it just wrote; if the suite fails, it tests
+stopping the run. It runs the refresh tests (`tests/refresh`; see "Tests") against what it just wrote; if they fail, it tests
 again without this run's `data/field-hockey/jv.json`, then (keeping the new JV file) without this run's
 `data/field-hockey/player-stats.json`, and only then without either, so a JV or stats file the tests refuse never
 blocks the snapshot commit and never costs the other file's refresh (the job Summary says when a file
@@ -314,7 +314,7 @@ was restored). It then commits `data/field-hockey/snapshot.json` +
 in one commit; `data/field-hockey/claims.json` goes with the snapshot, and when only the run's timestamp moved it is
 reverted with it. The commit is what triggers
 your hosting provider's rebuild — that's the entire point of the job, so it deliberately does not
-carry `[skip ci]`. The job fails, and commits nothing, only on a run abort or when the test suite still
+carry `[skip ci]`. The job fails, and commits nothing, only on a run abort or when the refresh tests still
 fails after this run's JV and stats files are restored; a frozen or partial
 league still publishes (with its reasons on the site). After a successful run it opens or updates
 one issue per official schedule revised upstream and one per league frozen in this run and the
@@ -459,8 +459,7 @@ shape:
 
 **Run `pnpm test` before committing a bracket file.** The suite runs the files' tests (wrong counts, a repeated
 or out-of-league school, seeds 9-16, a play-in on an 8-team field, rounds outside the playoffs' dates and an Open
-Division school outside Division I are refused), a bad file fails the build, and the data cron's own Test step
-gates its commit on the suite. A filled San Diego file draws the Section's brackets on `/playoffs#sds-bracket`
+Division school outside Division I are refused) and a bad file fails the build. A filled San Diego file draws the Section's brackets on `/playoffs#sds-bracket`
 with MaxPreps' results joined to them; a filled CCS file puts seeds and pairing cards on `/playoffs#bracket`. The
 CCS bracket's games come from the team feeds either way: MaxPreps' bracket fields on a row (`Game.bracket`) and
 the CCS tournament id tag it `ccs`, and `playoffs.games` is derived from the tagged games (`docs/DATA-SOURCES.md`
@@ -2463,7 +2462,7 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   that roster alone. **Status: a tie that a club roster read this season lists is `current` for 2026-27**, an ECNL
   or a GotSport roster (owner decision, 2026-11-25; until then a GotSport roster, which gives no date, left a tie
   `unknown`, and 50 ties moved that day). `clubSlugs` in the kept file maps a league club to its `clubs.json` record and is kept by hand; a club
-  with no entry is compared but never linked. `tests/club-rosters.test.ts` fails if a `league-roster` source, varsity
+  with no entry is compared but never linked. `tests/club-rosters-file.test.ts` fails if a `league-roster` source, varsity
   or JV, cites a team page the kept copy does not have, or one whose roster no longer lists the player with that class
   year (on a GA team, with a class year the team's birth years admit), so re-check those ties after a refetch.
 - **Linked on 2026-11-22**, over the 32 varsity and the JV rosters posted that day: **96 ties cite a roster**, at
@@ -2566,7 +2565,7 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   with GA 08/09 and 0 with 09/10; U17 10 with 09/10). A Hudl team keeps the GA age group's birth years and is compared
   in the class-year tier, as an ECNL team is: a row's class year when it has one, else the team's birth years. The
   GotSport roster of the same team stays in the file with `supersededBy` and is no longer compared; a tie still
-  citing it may not be current (`tests/club-rosters.test.ts`). The tie's `clubTeam` keeps the GotSport page's name of
+  citing it may not be current (`tests/club-rosters-file.test.ts`). The tie's `clubTeam` keeps the GotSport page's name of
   the same team ("GA 09/10"), which gives its birth years, as Hudl's age group does not (a club page prints "GA
   G2009/10"). **Linked:** 23 Almaden ties gain the Hudl roster and read current for 2026-27 (17 citing a GotSport GA
   roster now cite Hudl's instead; Rebecca Guting, Kristen Honer, the Benak sisters, Hayden Casey, Aashi Ahuja and
@@ -3128,19 +3127,34 @@ juniors, 64 sophomores and 7 ungraded rows. Recall is partial (each file's `note
 
 ## Tests
 
-`pnpm test` runs the full Vitest suite: snapshot-schema validation, standings/tiebreak arithmetic
-against synthetic and fixture data (including a golden proof that SCVAL's tables are byte-identical
-to the single-league site's), the si.com backfill rules, the official-schedule matcher, PDF-grid
-parsing,
-the "never render a missing score as 0-0" rule across every `GameRow` variant and every non-final
-game page, and playoff-projection edge cases (shared 3rd, the Oct 30 play-in/crossover, unnamed
-rounds). Beside those, `tests/pipeline/` runs the fetch pipeline over the recorded corpora (end to
-end and every variant), `tests/ui/` covers the view models and rendered pages, the data-file
-validators check `data/field-hockey/rosters.json`, `data/field-hockey/player-stats.json`, `data/field-hockey/jv.json` (with the JV merge
-rules and an offline `fetch-jv` run over `tests/fixtures/jv`), `data/field-hockey/clubs.json`,
-`data/commitments.json` and `data/player-accounts.json`, and further suites pin the copy rules, the workflow files and the
-update-data issue builder, the scoped typecheck's globs and the legacy-import guard. Fixtures
-captured from real (offline) MaxPreps/SCVAL responses live under `tests/fixtures/`.
+`pnpm test` runs the full Vitest suite, and a pull request's `ci` run holds it. It has three kinds of test, and a
+test file should be of one kind only:
+
+- **Logic over fixtures.** Standings and tiebreak arithmetic, the si.com backfill rules, the official-schedule
+  matcher, PDF-grid parsing, the "never render a missing score as 0-0" rule, playoff projection, the parsers and the
+  fetch pipeline over recorded corpora (`tests/pipeline/`, `tests/claims/`), and the view models and rendered pages
+  (`tests/ui/`). They read `tests/fixtures/`, `tests/golden/` or objects built in the test, never the live `data/`
+  files, so no refresh and no curation edit can fail them. A test that needs a finished season's state (playoff
+  games, a bracket, a section final) reads `tests/fixtures/field-hockey-2026-final/snapshot.json`, the field hockey
+  snapshot as the 2026 season ended (`stubFinal2026Snapshot()` and `final2026SnapshotRaw()` in `tests/helpers.ts`;
+  `jv-august.json` beside it is that season's August JV games, for a test that needs both).
+- **The refresh gate, `tests/refresh/`.** What must be true of a committed data file whatever the sources posted: it
+  loads through its validating loader, its joins hold, its pages render. This directory is all a data refresh runs
+  on the files it just fetched (`vitest run tests/refresh` with the job's `SCVAL_SPORT`; a full run checks every
+  sport), so a test here names no player, team, count or date of one season, and passes on an early-season file with
+  no finals and no stats. The roster refreshes also run `tests/players-registry.test.ts` on the registry they
+  rebuild. `tests/refresh/sport.ts` has the contract.
+- **Checks of hand-kept files.** The curated files (`clubs.json`, `commitments.json`, `player-accounts.json`,
+  the Instagram and Hudl files, the league config) are held to rules their schemas cannot state. They run in `ci`
+  only, where the pull request that edits a file is the one that fails. What a roster refresh makes stale in those
+  files is not a test failure: `pnpm roster-drift` reports it (see "A refresh never holds data back silently").
+
+Beside those, a few suites hold the repository itself: the copy rules, the workflow files and the issue builders,
+the client and build-only import boundaries. Fixtures captured from real (offline) MaxPreps, si.com and league
+responses live under `tests/fixtures/`.
+
+When you add a test, decide which kind it is first. If it would have to change because a team won a game, a coach
+edited a roster or a player committed, it is pinned to live data: build the input in the test or read a fixture.
 
 ## The player registry
 
@@ -4368,7 +4382,7 @@ Two places answer the redirects, both built from the snapshot (`lib/game-aliases
   site's only request-time code, and its matcher runs it for those four URL shapes only: a slug starts with a date,
   so no page the site links to ever touches it.
 
-`tests/game-aliases.test.ts` follows every old URL of every sport's committed snapshot to its page, and
+`tests/refresh/game-aliases.test.ts` follows every old URL of every sport's committed snapshot to its page, and
 `scripts/smoke-server.sh` does the same against each of the three servers.
 
 Copy `.env.example` to `.env` (or set the same variables in the host's dashboard) and set
@@ -4578,7 +4592,7 @@ on every push to `main`, the refreshes' data commits included. Each build report
 and deploy commands, each Worker's `SCVAL_SPORT` and `SITE_URL`, and the account's credentials are set
 there (Workers & Pages → the Worker → Settings → Build), not in this repo, so a build failure is read
 there. Builds do not wait for `ci`: what keeps a red commit off `main` is the pull request's own `ci`
-run, and a refresh runs the suite before it pushes. A build that fails leaves the last good version
+run, and a refresh runs `tests/refresh` before it pushes. A build that fails leaves the last good version
 serving; the next push to `main` builds again.
 
 A GitHub Actions deploy (`deploy-cloudflare.yml`, which waited for a green `ci` on `main` and let only

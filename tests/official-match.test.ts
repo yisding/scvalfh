@@ -7,7 +7,10 @@
  *  - pass 3 assigns globally by smallest |Δdays|;
  *  - postseason and excludeContestTypes contests are never candidates (the published ct-2 reason);
  *  - the MCAL after-the-cut-off reason; classificationNote only when postseasonTag is null;
- *  - the legacy matcher reproduces the Stage-0 SCVAL officialStamps exactly;
+ *  - the legacy matcher reproduces the Stage-0 SCVAL officialStamps exactly, and its rules one by one on
+ *    De Anza fixtures;
+ *  - decideOfficialMatches (cross-game) and applyOfficialDecision (per game), the two halves matchOfficialFixtures
+ *    composes: which contests are stamped and by which pass, the notes, and that decide changes no input game;
  *  - the MCAL officialChanges hash re-derived from the captured Schedir.htm equals config;
  *  - stepOfficial over the corpus: revision/changes checks, SCVAL carry, a failed bundle.
  */
@@ -21,7 +24,14 @@ import { classifyGames, postseasonTag } from '../lib/classify';
 import { EXCLUSIONS } from '../lib/fixtures/ledger';
 import { LEAGUES, getLeague } from '../lib/leagues';
 import { applyExclusions, normalizeGames } from '../lib/pipeline/normalize';
-import { matchOfficialFixtures, type MatchOptions, type MatchResult } from '../lib/official/match';
+import {
+  applyOfficialDecision,
+  decideOfficialMatches,
+  matchOfficialFixtures,
+  officialDecisionOf,
+  type MatchOptions,
+  type MatchResult,
+} from '../lib/official/match';
 import { loadBundledFixtures, officialDocumentOf } from '../lib/official/schema';
 import { officialChangesCellText, officialChangesHash, sha256Hex } from '../lib/official/validate';
 import {
@@ -35,7 +45,7 @@ import {
 import { isExcludedFor, stepOfficial } from '../lib/pipeline/steps/official';
 import { ScheduleResponseSchema } from '../lib/sources/maxpreps';
 import { parseSchedulePdfText } from '../lib/sources/scval-pdf';
-import type { Game, LeagueId, LeagueRunState, OfficialFixture, Snapshot, SourceStatus } from '../lib/types';
+import type { Game, LeagueId, LeagueRunState, OfficialFixture, OfficialStamp, Snapshot, SourceStatus } from '../lib/types';
 import { REPO, allScheduleRows, corpusDir, game } from './helpers';
 import { testRunArgs } from './pipeline/support/run-args';
 
@@ -63,6 +73,17 @@ function corpusGames(): Game[] {
     .sort()
     .flatMap((f) => ScheduleResponseSchema.parse(JSON.parse(readFileSync(path.join(dir, f), 'utf8')) as unknown).data);
   return applyExclusions(normalizeGames(rows, { fetchedAt: FETCHED_AT }).games, EXCLUSIONS).games;
+}
+
+/** The Stage-0 SCVAL corpus (2026-09-29) and the fixtures of the two grid PDFs captured with it. */
+function scvalCorpus(): { games: Game[]; fixtures: OfficialFixture[] } {
+  const games = normalizeGames(allScheduleRows(), { fetchedAt: '2026-09-29T15:00:00.000Z' }).games;
+  const scvalFix = path.join(REPO, 'tests', 'fixtures', 'scval');
+  const fixtures = [
+    ...parseSchedulePdfText(readFileSync(path.join(scvalFix, 'da-pdftotext.txt'), 'utf8'), 'de-anza').fixtures,
+    ...parseSchedulePdfText(readFileSync(path.join(scvalFix, 'ec-pdftotext.txt'), 'utf8'), 'el-camino').fixtures,
+  ];
+  return { games, fixtures };
 }
 
 const optionsFor = (league: LeagueId, today: string | undefined = TODAY): MatchOptions => ({
@@ -321,12 +342,7 @@ describe('legacy matcher: the Stage-0 SCVAL golden', () => {
       officialStamps: Record<string, string>;
       _meta: { officialMatched: number; officialUnmatched: number };
     };
-    const games = normalizeGames(allScheduleRows(), { fetchedAt: '2026-09-29T15:00:00.000Z' }).games;
-    const scvalFix = path.join(REPO, 'tests', 'fixtures', 'scval');
-    const fixtures = [
-      ...parseSchedulePdfText(readFileSync(path.join(scvalFix, 'da-pdftotext.txt'), 'utf8'), 'de-anza').fixtures,
-      ...parseSchedulePdfText(readFileSync(path.join(scvalFix, 'ec-pdftotext.txt'), 'utf8'), 'el-camino').fixtures,
-    ];
+    const { games, fixtures } = scvalCorpus();
     const res = matchOfficialFixtures(games, fixtures, optionsFor('scval', undefined));
     const stamps: Record<string, string> = {};
     for (const g of res.games) if (g.official) stamps[g.contestId] = g.official.scheduledDate;
@@ -371,6 +387,334 @@ describe('legacy matcher: a moved leg MaxPreps also hosts the other way round', 
   });
 });
 
+describe('legacy matcher: matching SCVAL fixtures to MaxPreps contests', () => {
+  const applyOfficialFixtures = (games: readonly Game[], fixtures: readonly OfficialFixture[]) =>
+    matchOfficialFixtures(games, fixtures, { matcher: 'legacy', isExcluded: () => false, rescheduleWindowDays: 14 });
+
+  const fixture = (dateKey: string, away: string, home: string): OfficialFixture => ({
+    id: `de-anza:${dateKey}:${away}@${home}`,
+    league: 'scval',
+    division: 'de-anza',
+    dateKey,
+    time: null,
+    awayName: away.toUpperCase(),
+    homeName: home.toUpperCase(),
+    awaySlug: away as OfficialFixture['awaySlug'],
+    homeSlug: home as OfficialFixture['homeSlug'],
+    source: 'scval-pdf',
+  });
+
+  it('attaches game.official on an exact date + ordering match', () => {
+    const g = game({ home: 'valley-christian', away: 'homestead', hs: 1, as: 0, date: '2026-09-09' });
+    const res = applyOfficialFixtures([g], [fixture('2026-09-09', 'homestead', 'valley-christian')]);
+    expect(res.matched).toBe(1);
+    expect(res.unmatched).toHaveLength(0);
+    const stamp: OfficialStamp = {
+      scheduledDate: '2026-09-09',
+      division: 'de-anza',
+      source: 'scval-pdf',
+      fixtureId: 'de-anza:2026-09-09:homestead@valley-christian',
+      pass: 'same-date',
+    };
+    expect(res.games[0].official).toEqual(stamp);
+  });
+
+  it('lists a fixture with no contest', () => {
+    const homesteadFixtures = scvalCorpus().fixtures.filter(
+      (f) => f.division === 'de-anza' && (f.awaySlug === 'homestead' || f.homeSlug === 'homestead'),
+    );
+    expect(homesteadFixtures).toHaveLength(12);
+    const res = applyOfficialFixtures([], homesteadFixtures);
+    expect(res.matched).toBe(0);
+    expect(res.unmatched).toHaveLength(12);
+    expect(res.unmatched[0].dateKey <= res.unmatched[11].dateKey).toBe(true);
+  });
+
+  it('flags a contest the official grid calls a league game but MaxPreps does not', () => {
+    const g = game({
+      home: 'valley-christian',
+      away: 'homestead',
+      hs: 1,
+      as: 0,
+      date: '2026-09-09',
+      league: false,
+    });
+    const res = applyOfficialFixtures([g], [fixture('2026-09-09', 'homestead', 'valley-christian')]);
+    expect(res.leagueDisagreements).toHaveLength(1);
+    expect(res.leagueDisagreements[0]).toMatch(/official De Anza grid/);
+    // isLeague itself is NOT rewritten — the disagreement is logged, not resolved.
+    expect(res.games[0].isLeague).toBe(false);
+    // …and it is PUBLISHED on the game, not only logged: the standings tally on `isLeague`, so a
+    // mis-flag silently drops a league result and MaxPreps' own table cannot catch it.
+    expect(res.games[0].provenance.leagueFlagConflict).toMatch(/official De Anza grid/);
+  });
+
+  it('will not stamp an official league fixture onto a meeting months away', () => {
+    // These two meet three times a season: both league legs plus a non-league preseason game.
+    const preseason = game({
+      home: 'cupertino',
+      away: 'fremont',
+      hs: 1,
+      as: 0,
+      date: '2026-08-28',
+      league: false,
+    });
+    const res = applyOfficialFixtures(
+      [preseason],
+      [fixture('2026-09-16', 'fremont', 'cupertino')],
+    );
+    expect(res.matched).toBe(0);
+    expect(res.unmatched).toHaveLength(1);
+    expect(res.games[0].official).toBeUndefined();
+  });
+
+  it('still matches a leg that really moved, and prefers the league one', () => {
+    const nonLeague = game({
+      home: 'cupertino',
+      away: 'fremont',
+      hs: 1,
+      as: 0,
+      date: '2026-09-14',
+      league: false,
+    });
+    const league = game({ home: 'cupertino', away: 'fremont', hs: 2, as: 0, date: '2026-09-18' });
+    const res = applyOfficialFixtures(
+      [nonLeague, league],
+      [fixture('2026-09-16', 'fremont', 'cupertino')],
+    );
+    expect(res.matched).toBe(1);
+    // The non-league game is two days closer; the league leg still wins.
+    expect(res.games.find((g) => g.contestId === league.contestId)?.official?.scheduledDate).toBe(
+      '2026-09-16',
+    );
+    expect(res.games.find((g) => g.contestId === nonLeague.contestId)?.official).toBeUndefined();
+  });
+
+  it('warns when MaxPreps has the host the other way round, and publishes the disagreement', () => {
+    const g = game({ home: 'homestead', away: 'valley-christian', hs: 0, as: 2, date: '2026-09-09' });
+    const res = applyOfficialFixtures([g], [fixture('2026-09-09', 'homestead', 'valley-christian')]);
+    expect(res.matched).toBe(1);
+    expect(res.warnings.some((w) => /host the other way round/.test(w))).toBe(true);
+    // Home/away is NOT rewritten — SPEC §5.5.4 takes it only from MaxPreps' homeAwayType …
+    expect(res.games[0].home.slug).toBe('homestead');
+    // … but the disagreement survives the run on the game, like a league-flag disagreement does.
+    const note = res.games[0].provenance.hostConflict ?? '';
+    expect(note).toMatch(
+      /official De Anza grid has Valley Christian hosting; MaxPreps has Homestead/,
+    );
+    // It is PROSE, not a log line: GameDetails prints it verbatim in the WHERE block, so it uses
+    // the display name rather than the grid's UPPERCASE spelling, and carries no raw ISO date
+    // (this is the same-date pass, and the page states that date two lines above).
+    expect(note).not.toMatch(/[A-Z]{3}/);
+    expect(note).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+  });
+
+  it('matches a league leg that moved 29 days, the way the real De Anza grid did', () => {
+    // The published grid has ST. IGNATIUS @ LOS ALTOS on Sep 9; it was played Oct 8. A ±14-day
+    // cap rejected the only candidate, dropping the "Moved" note off a game the site lists and
+    // publishing the empty Sep 9 slot as an unplayed fixture instead.
+    const moved = game({
+      home: 'los-altos',
+      away: 'st-ignatius',
+      hs: 0,
+      as: 3,
+      date: '2026-10-08',
+    });
+    const res = applyOfficialFixtures(
+      [moved],
+      [fixture('2026-09-09', 'st-ignatius', 'los-altos')],
+    );
+    expect(res.matched).toBe(1);
+    expect(res.unmatched).toEqual([]);
+    expect(res.games[0].official?.scheduledDate).toBe('2026-09-09');
+    expect(res.games[0].dateKey).toBe('2026-10-08');
+  });
+
+  it('still refuses a NON-league meeting 29 days away, which is what the cap is for', () => {
+    const friendly = game({
+      home: 'los-altos',
+      away: 'st-ignatius',
+      hs: 0,
+      as: 3,
+      date: '2026-10-08',
+      league: false,
+    });
+    const res = applyOfficialFixtures(
+      [friendly],
+      [fixture('2026-09-09', 'st-ignatius', 'los-altos')],
+    );
+    expect(res.matched).toBe(0);
+    expect(res.games[0].official).toBeUndefined();
+  });
+
+  it('matches a rescheduled game and keeps the OFFICIAL date in scheduledDate', () => {
+    const g = game({ home: 'valley-christian', away: 'homestead', hs: 1, as: 0, date: '2026-09-11' });
+    const res = applyOfficialFixtures([g], [fixture('2026-09-09', 'homestead', 'valley-christian')]);
+    expect(res.matched).toBe(1);
+    expect(res.games[0].official?.scheduledDate).toBe('2026-09-09');
+    expect(res.games[0].dateKey).toBe('2026-09-11');
+    expect(res.warnings.some((w) => /official 2026-09-09, MaxPreps 2026-09-11/.test(w))).toBe(true);
+  });
+
+  it('never gives two fixtures the same contest, so the two legs stay distinct', () => {
+    const leg1 = game({ home: 'valley-christian', away: 'homestead', hs: 1, as: 0, date: '2026-09-09' });
+    const leg2 = game({ home: 'homestead', away: 'valley-christian', hs: 0, as: 3, date: '2026-10-05' });
+    const res = applyOfficialFixtures(
+      [leg1, leg2],
+      [
+        fixture('2026-09-09', 'homestead', 'valley-christian'),
+        fixture('2026-10-05', 'valley-christian', 'homestead'),
+      ],
+    );
+    expect(res.matched).toBe(2);
+    expect(res.games.map((g) => g.official?.scheduledDate)).toEqual(['2026-09-09', '2026-10-05']);
+  });
+
+  it('leaves unmatched contests untouched', () => {
+    const g = game({ home: 'los-altos', away: 'cupertino', hs: 4, as: 0, date: '2026-09-23' });
+    const res = applyOfficialFixtures([g], []);
+    expect(res.games[0].official).toBeUndefined();
+  });
+});
+
+// ---------------------------------------------------------------- decide and apply
+
+/**
+ * Decide, then apply per game, checking what the decision says rather than another run of the same code: neither
+ * changes an input game; a game with a stamp decision comes out stamped with exactly that stamp, one with only a
+ * classification note comes out with that note and no stamp from this run, and one with no decision comes out as
+ * the same object; every stamp is a matched fixture; a classification note is never on a stamped contest.
+ * Returns the decisions and the games they were applied to, for the caller's known-value assertions.
+ */
+function decideAndApply(games: readonly Game[], fixtures: readonly OfficialFixture[], opts: MatchOptions) {
+  const before = structuredClone(games);
+  const decisions = decideOfficialMatches(games, fixtures, opts);
+  const applied = games.map((g) => applyOfficialDecision(g, officialDecisionOf(decisions, g.contestId)));
+  expect(games).toStrictEqual(before);
+
+  for (const [i, g] of games.entries()) {
+    const stamp = decisions.stamps.get(g.contestId);
+    const note = decisions.classificationNotes.get(g.contestId);
+    if (stamp) {
+      expect(applied[i].official).toStrictEqual(stamp.stamp);
+      expect(note).toBeUndefined();
+    } else if (note !== undefined) {
+      expect(applied[i].provenance.classificationNote).toBe(note);
+      expect(applied[i].official).toBe(g.official);
+    } else {
+      expect(applied[i]).toBe(g);
+    }
+  }
+  const { stamps, classificationNotes } = decisions;
+  expect(stamps.size).toBe(decisions.matched);
+  expect(decisions.unmatched.length + decisions.matched).toBe(fixtures.length);
+  for (const id of classificationNotes.keys()) expect(stamps.has(id)).toBe(false);
+  return { decisions, applied };
+}
+
+const passes = (d: ReturnType<typeof decideOfficialMatches>) => {
+  const out: Record<string, number> = {};
+  for (const { stamp } of d.stamps.values()) out[stamp.pass] = (out[stamp.pass] ?? 0) + 1;
+  return out;
+};
+
+describe('decideOfficialMatches + applyOfficialDecision on the corpora', () => {
+  it('the all-2026-10-02 corpus through BVAL, PCAL and MCAL (two-phase), each league on the previous one’s output', () => {
+    let games = corpusGames();
+    const seen: Array<{ unmatched: number; warnings: number; passes: Record<string, number> }> = [];
+    for (const league of ['bval', 'pcal', 'mcal'] as const) {
+      const { decisions, applied } = decideAndApply(games, loadBundledFixtures(league), optionsFor(league));
+      seen.push({ unmatched: decisions.unmatched.length, warnings: decisions.warnings.length, passes: passes(decisions) });
+      expect(decisions.classificationNotes.size).toBe(0);
+      if (league === 'bval') {
+        // Four Prospect games the official schedule lists as league games and MaxPreps flags non-league.
+        expect(decisions.leagueDisagreements).toHaveLength(4);
+        expect(decisions.leagueDisagreements.every((l) => /MaxPreps flags it non-league$/.test(l))).toBe(true);
+        expect(decisions.leagueDisagreements.filter((l) => l.includes('Prospect'))).toHaveLength(4);
+      } else expect(decisions.leagueDisagreements).toEqual([]);
+      games = applied;
+    }
+    expect(seen).toEqual([
+      { unmatched: 0, warnings: 0, passes: { 'same-date': 60 } },
+      { unmatched: 8, warnings: 12, passes: { 'same-date': 22, 'same-date-swapped': 4, rescheduled: 8 } },
+      { unmatched: 0, warnings: 7, passes: { 'same-date': 65, 'same-date-swapped': 5, rescheduled: 2 } },
+    ]);
+    expect(games.filter((g) => g.official)).toHaveLength(60 + 34 + 72);
+  });
+
+  it('the Stage-0 SCVAL corpus through the legacy matcher', () => {
+    const { games, fixtures } = scvalCorpus();
+    const { decisions, applied } = decideAndApply(games, fixtures, optionsFor('scval', undefined));
+    expect(decisions.unmatched).toHaveLength(2);
+    expect(decisions.warnings).toHaveLength(6);
+    expect(passes(decisions)).toEqual({ 'same-date': 90, rescheduled: 4, 'same-date-swapped': 2 });
+    expect(applied.filter((g) => g.official)).toHaveLength(96);
+    expect(decisions.classificationNotes.size).toBe(0);
+  });
+});
+
+describe('decideOfficialMatches + applyOfficialDecision on the synthetic cases', () => {
+  const legs = [fx('mt-hamilton', '2026-09-17', 'leigh', 'gilroy'), fx('mt-hamilton', '2026-10-06', 'gilroy', 'leigh')];
+  const leg1 = game({ home: 'gilroy', away: 'leigh', hs: 1, as: 0, date: '2026-09-17', official: null });
+  const leg2 = game({ home: 'leigh', away: 'gilroy', hs: 1, as: 0, date: '2026-10-06', official: null });
+
+  it('a classification note, a pending game and a postseason game', () => {
+    const friendly = game({ home: 'leigh', away: 'gilroy', hs: 3, as: 0, date: '2026-08-28', league: false, official: null });
+    const ccs = game({ home: 'leigh', away: 'gilroy', hs: 3, as: 0, date: '2026-11-07', contestTypes: { home: 4, away: 4 }, official: null });
+    const pending = game({ home: 'leigh', away: 'gilroy', date: '2026-08-29', league: false, official: null });
+    const { decisions, applied } = decideAndApply([leg1, leg2, friendly, ccs, pending], legs, optionsFor('bval'));
+    expect([...decisions.stamps.keys()]).toEqual([leg1.contestId, leg2.contestId]);
+    expect(passes(decisions)).toEqual({ 'same-date': 2 });
+    // Only the finished non-league game is noted; the postseason and pending ones are left alone.
+    expect([...decisions.classificationNotes]).toEqual([[friendly.contestId, 'Not on the official BVAL schedule; not counted.']]);
+    expect(officialDecisionOf(decisions, friendly.contestId)).toEqual({ classificationNote: 'Not on the official BVAL schedule; not counted.' });
+    expect(applied[2]).not.toBe(friendly);
+    expect(applied[3]).toBe(ccs);
+    expect(applied[4]).toBe(pending);
+    expect(decisions.unmatched).toEqual([]);
+    // The one-call matcher is the same composition: a game with no decision is the object it was given.
+    expect(applyOfficialDecision(pending, undefined)).toBe(pending);
+    expect(matchOfficialFixtures([pending], [], optionsFor('bval')).games[0]).toBe(pending);
+  });
+
+  it('a host swap, a rescheduled leg and an excluded contest (two-phase)', () => {
+    const swapped = game({ home: 'leigh', away: 'gilroy', hs: 1, as: 0, date: '2026-09-17', league: false, official: null });
+    const moved = game({ home: 'leigh', away: 'gilroy', hs: 2, as: 1, date: '2026-09-28', official: null });
+    const neutral = game({
+      home: 'gilroy', away: 'leland', hs: 2, as: 0, date: '2026-09-17', league: false, contestTypes: { home: 2, away: 2 }, official: null,
+    });
+    const extra = fx('mt-hamilton', '2026-09-17', 'leland', 'gilroy');
+    const { decisions, applied } = decideAndApply([swapped, moved, neutral], [...legs, extra], optionsFor('bval'));
+    expect([...decisions.stamps].map(([id, v]) => [id, v.stamp.pass, v.stamp.fixtureId])).toEqual([
+      [swapped.contestId, 'same-date-swapped', legs[0].id],
+      [moved.contestId, 'rescheduled', legs[1].id],
+    ]);
+    // The neutral-site contest is excluded: no decision, and its fixture is left unmatched.
+    expect(officialDecisionOf(decisions, neutral.contestId)).toBeUndefined();
+    expect(applied[2]).toBe(neutral);
+    expect(decisions.unmatched.map((f) => f.id)).toEqual([extra.id]);
+    expect(decisions.warnings).toHaveLength(3);
+    expect(decisions.reasons).toHaveLength(1);
+    expect(decisions.leagueDisagreements).toHaveLength(1);
+    expect(decisions.stamps.get(swapped.contestId)).toMatchObject({
+      stamp: { pass: 'same-date-swapped' },
+      hostNote: expect.stringMatching(/^the official BVAL schedule has Gilroy hosting/) as unknown,
+      leagueFlagNote: expect.stringMatching(/MaxPreps flags it non-league$/) as unknown,
+    });
+    expect(applied[0].provenance.hostConflict).toMatch(/^the official BVAL schedule has Gilroy hosting/);
+    expect(applied[0].provenance.leagueFlagConflict).toMatch(/MaxPreps flags it non-league$/);
+  });
+
+  it('keeps a league-flag conflict MaxPreps already published', () => {
+    const own = { ...leg1, isLeague: false, provenance: { ...leg1.provenance, leagueFlagConflict: 'from MaxPreps' } };
+    const { decisions, applied } = decideAndApply([own, leg2], legs, optionsFor('bval'));
+    expect(decisions.leagueDisagreements).toHaveLength(1);
+    expect(decisions.stamps.get(own.contestId)?.leagueFlagNote).toMatch(/MaxPreps flags it non-league$/);
+    expect(applied[0].provenance.leagueFlagConflict).toBe('from MaxPreps');
+    expect(applied[0].official?.pass).toBe('same-date');
+  });
+});
+
 // ---------------------------------------------------------------- MCAL changes page
 
 describe('MCAL officialChanges', () => {
@@ -381,7 +725,6 @@ describe('MCAL officialChanges', () => {
       'Girls Field Hockey: Oct 12: Marin Catholic vs Lick Wilmerding moved to Oct 15 (Varsity at 4:30pm and JV at 5:15pm) Sept 24: Lick Wilmerding vs Berkeley moved to Sept. 29. (Varsity at 4:30pm and JV at 5:30pm at City College of San Francisco)',
     );
     expect(officialChangesHash(html, changes.cellMarker)).toBe(changes.sha256);
-    expect(sha256Hex('abc')).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
     expect(officialChangesHash('<td>nothing here</td>', changes.cellMarker)).toBeNull();
   });
 

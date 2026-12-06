@@ -1,25 +1,25 @@
 /**
  * JV games: the si.com JV id map, the si.com JV page parser, the MaxPreps-first merge
- * (lib/jv/jv-merge.ts), the committed data/field-hockey/jv.json, the views, and scripts/fetch-jv.ts run offline
- * over the PCAL captures in tests/fixtures/jv (README there).
+ * (lib/jv/jv-merge.ts), the file's contract (lib/jv/jv-schema.ts) and scripts/fetch-jv.ts run offline over the PCAL
+ * captures in tests/fixtures/jv (README there). The contract and the script are held on a file built from those
+ * captures, made once; the script's `main` runs in this process (tests/support/run-main.ts) and one test spawns it.
  *
- * The scheduled refresh runs this suite over the file it just wrote, so the checks on the
- * COMMITTED file accept every status the schema allows; coverage is asserted on files built from
- * the captures.
+ * What every sport's committed jv.json must hold, and what its pages add up to, is tests/refresh/'s
+ * (live-data.test.ts, jv-hub.test.ts).
  */
 
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
-import { buildDayJvView, buildTeamJvView, jvDiffersNote } from '../components/jv/jv-view';
-import { getJvCorrections, getJvFile, getJvGamesForTeam, getJvMerge, getJvTables, getJvTeam } from '../lib/jv/jv';
+import { buildTeamJvView, jvDiffersNote } from '../components/jv/jv-view';
+import { getJvCorrections, getJvGamesForTeam, getJvMerge, getJvTables } from '../lib/jv/jv';
 import { JV_CORRECTIONS, applyJvCorrections } from '../lib/jv/jv-corrections';
 import { JV_FILL_NOTE, mergeJv } from '../lib/jv/jv-merge';
 import { JV_SCHOOL_SITES, mergeJvSchoolSites, schoolSiteResults, type JvSchoolSite } from '../lib/jv/jv-school-sites';
-import { JV_TEAM_COUNT, JvFileSchema, countJv, jvContentKey, type JvFile, type JvSbliveRow } from '../lib/jv/jv-schema';
+import { JvFileSchema, countJv, jvContentKey, type JvFile, type JvSbliveRow } from '../lib/jv/jv-schema';
 import {
   JV_OUTSIDE_TEAMS,
   JV_SBLIVE_PATHS,
@@ -31,11 +31,39 @@ import {
 import { combineJvCopies, parseJvTeamGamesPage, type JvSbliveCopy } from '../lib/sources/sblive-jv';
 import { TEAMS, getTeamBySlug } from '../lib/teams';
 import type { Game } from '../lib/types';
+import { main } from '../scripts/fetch-jv';
 import { game } from './game-builder';
 import { REPO, runScript } from './helpers';
+import { runMain } from './support/run-main';
 
 const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'jv');
 const PCAL = TEAMS.filter((t) => t.league === 'pcal').map((t) => t.slug);
+
+const BUILT_AT = '2026-10-05T19:52:00.000Z';
+/** scripts/fetch-jv.ts over `fixtures` for `leagues`, in this process: its exit code and what it printed. */
+const fetchJv = (out: string, fetchedAt: string, opts: { fixtures?: string; leagues?: string } = {}) =>
+  runMain(main, ['--fixtures', opts.fixtures ?? FIXTURES, '--leagues', opts.leagues ?? 'pcal', '--out', out, '--fetched-at', fetchedAt]);
+const tmpOut = () => path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-jv-')), 'jv.json');
+
+/** The file the script builds from the PCAL captures at BUILT_AT: what the run printed, the file as written, and parsed. */
+let builtRun: Awaited<ReturnType<typeof fetchJv>>;
+let builtText: string;
+let built: JvFile;
+
+beforeAll(async () => {
+  const out = tmpOut();
+  builtRun = await fetchJv(out, BUILT_AT);
+  expect(builtRun.status, builtRun.output).toBe(0);
+  builtText = readFileSync(out, 'utf8');
+  built = JvFileSchema.parse(JSON.parse(builtText));
+});
+
+/** A fresh copy of that build, for a test to run the script over as its previous file. */
+function builtCopy(): string {
+  const out = tmpOut();
+  writeFileSync(out, builtText);
+  return out;
+}
 
 /** A JV game as MaxPreps' feed builds one: no table, no postseason, no official stamp. */
 function jvGame(spec: Parameters<typeof game>[0]): Game {
@@ -78,9 +106,8 @@ describe('the si.com JV team map', () => {
   it('gives each school its own JV id, never a varsity one', () => {
     const ids = TEAMS.map((t) => jvSbliveTeamId(t.slug)).filter((id): id is string => id !== null);
     expect(new Set(ids).size).toBe(ids.length);
-    // 48 NorCal JV ids read 2026-10-05, the 53 Southern California ones read 2026-10-06, and Marin
-    // Academy's, read 2026-11-03 (it had no si.com page before).
-    expect(ids).toHaveLength(102);
+    // The NorCal JV ids were read 2026-10-05, the Southern California ones 2026-10-06, and Marin Academy's
+    // 2026-11-03 (it had no si.com page before).
     const varsity = new Set(TEAMS.map((t) => t.external.sbliveTeamId));
     for (const id of ids) expect(varsity.has(id)).toBe(false);
     expect(jvSbliveTeamId('marin-academy')).toBe('575146');
@@ -564,80 +591,34 @@ describe('mergeJvSchoolSites: a school’s own athletics site, after MaxPreps an
   });
 });
 
-describe('data/field-hockey/jv.json', () => {
-  const raw = JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'jv.json'), 'utf8')) as JvFile;
-
-  it('validates and is what the read API serves', () => {
-    const parsed = JvFileSchema.safeParse(raw);
-    expect(parsed.success, parsed.success ? '' : JSON.stringify(parsed.error.issues.slice(0, 5))).toBe(true);
-    expect(getJvFile().fetchedAt).toBe(raw.fetchedAt);
-    expect(JV_TEAM_COUNT).toBe(TEAMS.length);
-    expect(raw.teams.map((t) => t.slug)).toEqual(TEAMS.map((t) => t.slug));
-    for (const t of TEAMS) expect(getJvTeam(t.slug)?.teamId).toBe(t.id);
-  });
-
-  it('lets no JV game count for a varsity table or a postseason, in the file or after the merge', () => {
-    for (const g of getJvMerge().games) {
-      expect(g.countsFor).toBeNull();
-      expect(g.postseason).toBeNull();
-    }
-  });
-
+describe('the JV file’s contract, on the build from the PCAL captures', () => {
   it('refuses a stranger, a missing team, a si.com game and wrong counts', () => {
-    const short = structuredClone(raw);
+    expect(built.teams.map((t) => [t.slug, t.teamId])).toEqual(TEAMS.map((t) => [t.slug, t.id]));
+    const short = structuredClone(built);
     short.teams.pop();
     short.counts = countJv(short.teams, short.games, short.sblive);
     expect(JvFileSchema.safeParse(short).success).toBe(false);
-    const sb = structuredClone(raw);
-    if (sb.games[0]) sb.games[0].contestId = 'sblive:1';
-    expect(JvFileSchema.safeParse(sb).success).toBe(raw.games.length === 0);
-    const counts = structuredClone(raw);
+    const stranger = structuredClone(built);
+    stranger.teams[0].slug = 'not-a-school';
+    expect(JvFileSchema.safeParse(stranger).success).toBe(false);
+    const sb = structuredClone(built);
+    sb.games[0].contestId = 'sblive:1';
+    expect(JvFileSchema.safeParse(sb).success).toBe(false);
+    const counts = structuredClone(built);
     counts.counts.games += 1;
     expect(JvFileSchema.safeParse(counts).success).toBe(false);
   });
 
   it('ignores fetchedAt and error in its content key', () => {
-    const later = structuredClone(raw);
+    const later = structuredClone(built);
     later.fetchedAt = '2099-01-01T00:00:00.000Z';
-    expect(jvContentKey(later)).toBe(jvContentKey(raw));
-  });
-});
-
-describe('the JV views', () => {
-  it('lists a school’s JV games oldest first, with what was played and what is to come', () => {
-    const slug = TEAMS.find((t) => getJvGamesForTeam(t.slug).length > 0)?.slug;
-    expect(slug).toBeDefined();
-    const view = buildTeamJvView(slug!)!;
-    expect(view.rows.map((r) => r.game.dateLocal)).toEqual([...view.rows.map((r) => r.game.dateLocal)].sort());
-    expect(view.played).toBe(view.rows.filter((r) => r.game.status === 'final').length);
-    // The header's counts (played · to come · no score) add up to the rows listed under it.
-    for (const t of TEAMS) {
-      const v = buildTeamJvView(t.slug);
-      if (!v) continue;
-      expect(v.played + v.toCome + v.noScore, `components/jv/jv-view.ts ${t.slug}`).toBe(v.rows.length);
-    }
-    expect(view.sbliveScores).toBe(view.rows.filter((r) => r.game.provenance.scores === 'sblive').length);
-    expect(buildTeamJvView('not-a-school')).toBeNull();
-  });
-
-  it('gives a day its JV games and nothing from another day', () => {
-    const date = getJvMerge().games[0]?.dateKey;
-    if (!date) return;
-    for (const r of buildDayJvView(date).rows) expect(r.game.dateKey).toBe(date);
+    expect(jvContentKey(later)).toBe(jvContentKey(built));
   });
 });
 
 describe('scripts/fetch-jv.ts, offline over the PCAL captures', () => {
-  const fetchedAt = '2026-10-05T19:52:00.000Z';
-  const run = (out: string, ...extra: string[]) =>
-    runScript('scripts/fetch-jv.ts', ['--fixtures', FIXTURES, '--leagues', 'pcal', '--out', out, '--fetched-at', fetchedAt, ...extra]);
-
   it('builds a valid file: PCAL read from both sources, every other league pending', () => {
-    const out = path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-jv-')), 'jv.json');
-    const r = run(out);
-    expect(r.status, r.output).toBe(0);
-    const file = JvFileSchema.parse(JSON.parse(readFileSync(out, 'utf8')));
-    for (const t of file.teams) {
+    for (const t of built.teams) {
       if (PCAL.includes(t.slug)) {
         expect(t.maxpreps.status).toBe('ok');
         expect(t.sblive.status).toBe('ok');
@@ -645,25 +626,20 @@ describe('scripts/fetch-jv.ts, offline over the PCAL captures', () => {
         expect(t.maxpreps.status).toBe('pending');
       }
     }
-    expect(file.games.length).toBeGreaterThan(0);
-    expect(file.sblive.length).toBeGreaterThan(0);
-    const merged = mergeJv({ games: file.games, sblive: file.sblive, today: '2026-10-05', fetchedAt });
+    expect(built.games.length).toBeGreaterThan(0);
+    expect(built.sblive.length).toBeGreaterThan(0);
+    const merged = mergeJv({ games: built.games, sblive: built.sblive, today: '2026-10-05', fetchedAt: BUILT_AT });
     // PCAL's JV scores are mostly on si.com: it fills and adds games MaxPreps has no score for.
     expect(merged.filled.length + merged.added.length).toBeGreaterThan(0);
-    expect(r.stdout).toMatch(/PCAL {3}7 teams · 7 ok/);
+    expect(builtRun.stdout).toMatch(/PCAL {3}7 teams · 7 ok/);
   });
 
-  it('leaves an unchanged file as it was, and carries a failed school’s rows forward', () => {
-    const dir = mkdtempSync(path.join(tmpdir(), 'scvalfh-jv-'));
-    const out = path.join(dir, 'jv.json');
-    expect(run(out).status).toBe(0);
-    const first = readFileSync(out, 'utf8');
-    const again = runScript('scripts/fetch-jv.ts', [
-      '--fixtures', FIXTURES, '--leagues', 'pcal', '--out', out, '--fetched-at', '2026-10-06T05:00:00.000Z',
-    ]);
+  it('leaves an unchanged file as it was, and carries a failed school’s rows forward', async () => {
+    const out = builtCopy();
+    const again = await fetchJv(out, '2026-10-06T05:00:00.000Z');
     expect(again.status).toBe(0);
     expect(again.stdout).toContain('no change since');
-    expect(readFileSync(out, 'utf8')).toBe(first);
+    expect(readFileSync(out, 'utf8')).toBe(builtText);
 
     // A fixture directory missing Carmel's MaxPreps capture: Carmel's games are carried.
     const partial = mkdtempSync(path.join(tmpdir(), 'scvalfh-jv-fx-'));
@@ -673,28 +649,23 @@ describe('scripts/fetch-jv.ts, offline over the PCAL captures', () => {
         writeFileSync(path.join(partial, name), readFileSync(path.join(FIXTURES, name)));
       }
     }
-    const failed = runScript('scripts/fetch-jv.ts', [
-      '--fixtures', partial, '--leagues', 'pcal', '--out', out, '--fetched-at', '2026-10-06T05:00:00.000Z',
-    ]);
+    const failed = await fetchJv(out, '2026-10-06T05:00:00.000Z', { fixtures: partial });
     expect(failed.status).toBe(1);
     const file = JvFileSchema.parse(JSON.parse(readFileSync(out, 'utf8')));
     const carmel = file.teams.find((t) => t.slug === 'carmel')!;
     expect(carmel.maxpreps.status).toBe('carried-forward');
-    expect(carmel.maxpreps.fetchedAt).toBe(fetchedAt);
-    const before = JvFileSchema.parse(JSON.parse(first));
+    expect(carmel.maxpreps.fetchedAt).toBe(BUILT_AT);
     const ids = (f: JvFile) => f.games.filter((g) => g.home.slug === 'carmel' || g.away.slug === 'carmel').map((g) => g.contestId).sort();
-    expect(ids(file)).toEqual(ids(before));
+    expect(ids(file)).toEqual(ids(built));
   });
 
   // The whole-file schema wants one row per registry team, in registry order, so it fails whenever the
   // registry grows. A `--leagues` run must still carry every team outside it from that file, row by
   // row (scripts/lib/team-scope.ts readPreviousFile), as fetch-rosters and fetch-player-stats do; it once
   // dropped every such team to 'pending' with no games.
-  it('salvages a previous file that fails the whole-file schema row by row, carrying the teams outside the run', () => {
-    const dir = mkdtempSync(path.join(tmpdir(), 'scvalfh-jv-'));
-    const out = path.join(dir, 'jv.json');
-    expect(run(out).status).toBe(0);
-    const before = JvFileSchema.parse(JSON.parse(readFileSync(out, 'utf8')));
+  it('salvages a previous file that fails the whole-file schema row by row, carrying the teams outside the run', async () => {
+    const out = tmpOut();
+    const before = built;
     // A file written before Southwest (the last registry team) was in the registry, and with one bad
     // PCAL row (a teamId that is not the registry's): two different reasons it is not whole.
     const older = structuredClone(before);
@@ -707,9 +678,7 @@ describe('scripts/fetch-jv.ts, offline over the PCAL captures', () => {
     // A Metro-only run over an empty capture directory: the Metro feeds fail (exit 1 on its own), and
     // PCAL is outside the run.
     const empty = mkdtempSync(path.join(tmpdir(), 'scvalfh-jv-fx-'));
-    const r = runScript('scripts/fetch-jv.ts', [
-      '--fixtures', empty, '--leagues', 'metro', '--out', out, '--fetched-at', '2026-10-06T05:00:00.000Z',
-    ]);
+    const r = await fetchJv(out, '2026-10-06T05:00:00.000Z', { fixtures: empty, leagues: 'metro' });
     expect(r.status, r.output).toBe(1);
     expect(r.output).toMatch(/WARN previous .*jv\.json: 1 row\(s\) do not validate/);
     const file = JvFileSchema.parse(JSON.parse(readFileSync(out, 'utf8')));
@@ -728,8 +697,9 @@ describe('scripts/fetch-jv.ts, offline over the PCAL captures', () => {
     expect(r.stdout).toContain('PCAL   7 teams · not in this run · 6 kept as they were · 1 pending, previous row dropped (stevenson)');
   });
 
+  // The one spawned run: the script as the workflow starts it.
   it('fetches and writes nothing out of season unless forced', () => {
-    const out = path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-jv-')), 'jv.json');
+    const out = tmpOut();
     const r = runScript('scripts/fetch-jv.ts', ['--fixtures', FIXTURES, '--leagues', 'pcal', '--out', out, '--fetched-at', '2026-07-01T19:00:00.000Z']);
     expect(r.status).toBe(0);
     expect(r.stdout).toContain('out of season');

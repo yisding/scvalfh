@@ -225,7 +225,7 @@ export const EXCLUSIONS = { ghostTeamIds: DATA_QUALITY.ghostTeamIds, rejected: L
 /**
  * The fixtures whose linked MaxPreps contest, among `games` as published (after the ledger's date and host are
  * applied), is not the game the fixture states: other teams, another day, or the other school at home. One line
- * each, for the run log and a test over the committed snapshot. A fixture whose contest is not among `games` says
+ * each, for the run log and a test over a finished season's snapshot (tests/fixture-ledger.test.ts). A fixture whose contest is not among `games` says
  * nothing here (another league's run, or a contest MaxPreps has since removed).
  */
 export function ledgerProblems(games: readonly Game[], view: Pick<LedgerView, 'byContest'> = LEDGER_VIEW): string[] {

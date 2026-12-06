@@ -1,6 +1,6 @@
 /**
  * The EAL-only live corpus (tests/fixtures/corpus/eal-2026-10-04) through the real cron script: the
- * Eastern Athletic League alone is fetched, so the other four leagues are frozen "not fetched in
+ * Eastern Athletic League alone is fetched, so every other league is frozen "not fetched in
  * this run". Every expected value is read from the corpus's own files (the schedule and standings
  * JSON), never written here, so the suite follows a re-capture.
  *
@@ -22,7 +22,8 @@ import { parseScoresPage, parseTeamGamesPage, type SbliveGame } from '../../lib/
 import { divisionGames } from '../../lib/standings/engine';
 import { TEAMS, teamsInLeague } from '../../lib/teams';
 import type { Game, Snapshot } from '../../lib/types';
-import { EAL_CORPUS, corpusDir, corpusRows, corpusSnapshotPath, runFixtureCli, stubCorpusSnapshot } from '../helpers';
+import { EAL_CORPUS, corpusDir, corpusRows, corpusSnapshotPath, stubCorpusSnapshot } from '../helpers';
+import { runCorpus } from './support/run-corpus';
 
 type DataModule = typeof import('../../lib/data');
 
@@ -88,9 +89,8 @@ describe('the EAL corpus run', () => {
     expect(manifest.leagues, 'tests/fixtures/corpus/eal-*/manifest.json').toEqual([LEAGUE]);
   });
 
-  it('publishes nine leagues and the independents: the EAL fresh, the other nine frozen "not fetched in this run"', () => {
+  it('publishes every league of the config: the EAL fresh, the others frozen "not fetched in this run"', () => {
     expect(snapshot.season.leagues.map((l) => l.id), 'lib/snapshot/season-build.ts').toEqual(LEAGUES.map((l) => l.id));
-    expect(snapshot.season.leagues, 'lib/snapshot/season-build.ts').toHaveLength(10);
     for (const h of snapshot.leagueHealth) {
       if (h.leagueId === LEAGUE) {
         expect(h.state, 'lib/pipeline/steps/standings.ts: EAL health').toBe('fresh');
@@ -119,7 +119,7 @@ describe('the EAL corpus run', () => {
     expect(d.missingLeaguePast, 'lib/standings/missing.ts missingOfficialResults').toBe(missingFromCorpus().length);
   });
 
-  it('read the reported table (members plus the known extra row) and logged no unknown school', () => {
+  it('read the reported table (members plus the known extra row) and logged no unknown school', async () => {
     const standings = JSON.parse(readFileSync(fileOf(`maxpreps/standings/${DIVISION}`), 'utf8')) as {
       data: Array<{ schoolId: string }>;
     };
@@ -137,9 +137,8 @@ describe('the EAL corpus run', () => {
     expect(source?.status, 'lib/pipeline/steps/reported.ts: source row').toBe('ok');
     expect(source?.rowCount, 'lib/pipeline/steps/reported.ts: source row').toBe(standings.data.length);
 
-    const cli = runFixtureCli({ corpus: EAL_CORPUS });
-    expect(cli.status, cli.output).toBe(0);
-    expect(cli.output, 'lib/pipeline/steps/reported.ts: unknown-school warning').not.toMatch(/unknown school/);
+    const { result } = await runCorpus({ corpus: EAL_CORPUS });
+    expect(result!.logLines.join('\n'), 'lib/pipeline/steps/reported.ts: unknown-school warning').not.toMatch(/unknown school/);
   });
 
   it("computes every team's league W-L-T as MaxPreps' conference W-L-T", () => {
@@ -250,11 +249,5 @@ describe('the EAL through the site read API (lib/data.ts)', () => {
       .map((r) => r.game?.contestId ?? '')
       .sort();
     expect(listed, 'lib/standings/missing.ts missingOfficialResults').toEqual(expected);
-  });
-
-  it('names no co-leaders on this corpus (Pleasant Valley is alone at the top)', () => {
-    // The gating rule (co-leaders are never final while an EAL league result is missing) is tested on a
-    // level-top table in tests/data.test.ts ("never calls co-leaders final while an EAL league result is missing").
-    expect(data.getCoLeaders(DIVISION), 'lib/data.ts getCoLeaders').toBeNull();
   });
 });

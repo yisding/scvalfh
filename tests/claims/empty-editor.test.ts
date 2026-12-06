@@ -12,14 +12,11 @@
 import { describe, expect, it } from 'vitest';
 
 import { EMPTY_LEDGER, LEDGER, LEDGER_VIEW } from '../../lib/fixtures/ledger';
-import type { PipelineSteps } from '../../lib/pipeline/contract';
-import { stepOfficial } from '../../lib/pipeline/steps/official';
-import { stepSblive } from '../../lib/pipeline/steps/sblive';
 import type { Snapshot } from '../../lib/types';
 import { type CorpusName } from '../helpers';
 import { snapshotOf } from '../pipeline/support/run-corpus';
+import { STEPS } from './support/fixtures';
 
-const STEPS: PipelineSteps = { official: stepOfficial, sblive: stepSblive };
 /** A day the corpora's ledger facts are all due: the editor's listings are published from their day on. */
 const LATE = '2026-11-07T15:00:00.000Z';
 

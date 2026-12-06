@@ -59,7 +59,7 @@ const NORCAL = 'norcal';
 /**
  * The selected league tab: ink, weight 700 and a 3px accent bar — the same look globals.css gives
  * `:is(.sx-tab, .sx-league-chip, .sx-opt):is([aria-pressed="true"], …)`, so the pre-paint state and
- * the hydrated one match. Change the two together (and tests/ui/scope-css.test.ts).
+ * the hydrated one match. Change the two together.
  */
 const SELECTED = 'color:var(--sx-text);font-weight:700;box-shadow:inset 0 -3px 0 var(--sx-accent)';
 /**

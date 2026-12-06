@@ -670,8 +670,6 @@ describe('MCAL: lib/postseason/postseason sixthPlaceRule agrees with the engine 
   });
 });
 
-// ---------------------------------------------------------------- ladders, pairings, cross-check
-
 // ---------------------------------------------------------------- EAL (points for the title, no tiebreak)
 
 describe('EAL: 1 v 1 wins, points, and no tiebreak', () => {

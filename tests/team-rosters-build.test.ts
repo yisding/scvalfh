@@ -201,6 +201,12 @@ describe('who a row is', () => {
     const named = build({ varsity: [stand], records: [record(stand, { name: cite({ value: 'Ana Lima', firstName: 'Ana', lastName: 'Lima' }) })] }).varsity.players[0];
     expect(named).toMatchObject({ name: 'Ana Lima', firstName: 'Ana', lastName: 'Lima', jersey: '11', from: { name: { src: 'enrichment', kind: 'news', url: NEWS } } });
     expect(named.playerId).not.toBeNull();
+
+    // A name is for the stand-in only: a row MaxPreps names keeps its name, and the build says the record's was left out.
+    const real = row('Ana Lima');
+    const renamed = build({ varsity: [real], records: [record(real, { name: cite({ value: 'Ann Other', firstName: 'Ann', lastName: 'Other' }) })] });
+    expect(renamed.varsity.players[0]).toMatchObject({ name: 'Ana Lima', from: { name: { src: 'maxpreps-roster' } } });
+    expect(renamed.unplaced).toEqual(['Ana Lima: name would overwrite a MaxPreps name']);
   });
 
   it('a name two rows of a school list share under two numbers names neither of them', () => {
@@ -255,6 +261,11 @@ describe('what a line shows', () => {
     const plain = build({ varsity: [elsewhere], records: [{ ...behind(), athleteId: elsewhere.athleteId }] }).varsity.players[0];
     expect(plain.grade).toBe(9);
     expect(plain.conflicts).toEqual([{ field: 'grade', kept: '9', other: '12', src: 'enrichment', kind: 'news', url: NEWS }]);
+
+    // A grade the list does not show is not last season's grade: the marker is left out, and the build says so.
+    const blank = row('Ana Lima');
+    const unmarked = build({ varsity: [blank], records: [{ ...behind(), athleteId: blank.athleteId }] });
+    expect(unmarked.unplaced).toEqual(["Ana Lima: rosterBehind says MaxPreps shows last season's grade, but MaxPreps shows no grade"]);
   });
 
   it("a value a person marked as right is shown in place of the list's, which becomes the disagreement, while the list shows what it was marked against", () => {

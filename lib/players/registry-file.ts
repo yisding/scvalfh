@@ -3,7 +3,7 @@
  *
  * For scripts and tests only. The registry is internal: it is never imported into a bundle, so
  * nothing here is `import`ed JSON, and no module under app/ or components/ may reach this file
- * (tests/players-registry.test.ts holds that). Every sport's files are read in one go, whatever
+ * (tests/registry-internal.test.ts holds that). Every sport's files are read in one go, whatever
  * SCVAL_SPORT is, because a person is one person in every sport.
  */
 

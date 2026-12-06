@@ -2,12 +2,12 @@
  * lib/game-slug.ts and lib/game-urls.ts — a game's URL segment and the segments it had (SPEC §8.1): what a slug
  * says, which game keeps a shared one, what becomes an alias and whose it is, and the upgrade of a file written
  * before slugs. proxy.ts's matcher is held to `isLegacyGameParam` here. The table the servers answer from is
- * tests/game-aliases.test.ts.
+ * tests/refresh/game-aliases.test.ts. Last, lib/game-id.ts: a game id as the URL parameter a game page had before slugs.
  */
 
 import { describe, expect, it } from 'vitest';
 
-import { gameHref } from '../lib/game-id';
+import { gameHref, gameIdToParam, paramToGameId } from '../lib/game-id';
 import { GAME_SLUG_RE, baseGameSlug, gameSlug, slugifyName } from '../lib/game-slug';
 import {
   addGameUrls,
@@ -301,5 +301,35 @@ describe('proxy.ts matcher', () => {
     ]) {
       expect(matches(param), param).toBe(isLegacyGameParam(param));
     }
+  });
+});
+
+describe('lib/game-id.ts: game ids and their legacy URL params', () => {
+  it('leaves a MaxPreps GUID_A unchanged', () => {
+    expect(gameIdToParam(GUID_A)).toBe(GUID_A);
+    expect(paramToGameId(GUID_A)).toBe(GUID_A);
+  });
+
+  it("maps a si.com-only id's ':' to '-' and back", () => {
+    expect(gameIdToParam('sblive:123')).toBe('sblive-123');
+    expect(paramToGameId('sblive-123')).toBe('sblive:123');
+  });
+
+  it("maps a San Diego bracket sheet id's ':' to '-' and back", () => {
+    expect(gameIdToParam('cifsds:la-jolla-country-day-at-mission-bay')).toBe('cifsds-la-jolla-country-day-at-mission-bay');
+    expect(paramToGameId('cifsds-la-jolla-country-day-at-mission-bay')).toBe('cifsds:la-jolla-country-day-at-mission-bay');
+  });
+
+  it('round-trips every kind', () => {
+    for (const id of [GUID_A, 'sblive:6541425', 'sblive:0', 'cifsds:del-norte-at-torrey-pines']) {
+      expect(paramToGameId(gameIdToParam(id))).toBe(id);
+    }
+  });
+
+  it('leaves anything else alone', () => {
+    expect(gameIdToParam('sblive:abc')).toBe('sblive:abc');
+    expect(paramToGameId('sblive-abc')).toBe('sblive-abc');
+    expect(gameIdToParam('cifsds:no-pair')).toBe('cifsds:no-pair');
+    expect(paramToGameId('cifsds-no-pair')).toBe('cifsds-no-pair');
   });
 });

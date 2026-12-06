@@ -483,16 +483,14 @@ describe('buildLeagueTournament', () => {
     // A two-goal result never carries the generic caveat, which is why config can source one.
     const two = game(TM, AW, 3, 1, '2026-10-30', { postseason: true });
     expect(mayHideShootout(two)).toBe(false);
-    const sourced: Game = { ...two, contestId: '7bb048ba-9e33-4ad1-a743-2348c6637602' };
-    const ps = MCAL.postseason;
-    if (ps.kind !== 'league-tournament') throw new Error('MCAL runs a tournament');
-    expect(ps.resultNotes[sourced.contestId]).toMatch(/^Level 0–0 after two overtimes; Tamalpais won the shootout 3–1/);
+    const sourced: Game = { ...two, contestId: 'a-contest-config-has-a-note-for' };
+    const resultNotes = { [sourced.contestId]: 'Level 0–0 after two overtimes; Tamalpais won the shootout 3–1 (the league’s sheet).' };
     const seeds = seedsFromStandings(rows, MCAL);
     const bracket = [finalGame([{ seed: 1, slug: TM }, { seed: 3, slug: AW }], MCAL)];
     expect(matchTournamentGames([reg], bracket)[0].note).toBe(SHOOTOUT_NOTE);
     expect(matchTournamentGames([ot], bracket)[0].note).toBeNull();
     expect(matchTournamentGames([two], bracket)[0].note).toBeNull();
-    expect(matchTournamentGames([sourced], bracket, ps.resultNotes)[0].note).toBe(ps.resultNotes[sourced.contestId]);
+    expect(matchTournamentGames([sourced], bracket, resultNotes)[0].note).toBe(resultNotes[sourced.contestId]);
     expect(seeds).toHaveLength(6);
   });
 

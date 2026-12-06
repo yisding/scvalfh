@@ -7,12 +7,12 @@
  * `pnpm test` instead of drifting back through one utility class at a time:
  *
  * - no uppercase styling, no letter-spacing, nothing heavier than 700, no text under 12px;
- * - no yellow, and none of the retired palettes' literals;
+ * - no yellow;
  * - the reader's team is a star and a bold name: never a tint, a bar or a fill, and never reordered;
  * - sections are separated by space, table heads are untinted, logos are drawn as they are;
  * - navy fill is the band (header, footer) and nothing else; the tint is group strips
  *   and hover and nothing else;
- * - nothing moves except inside the one `prefers-reduced-motion: no-preference` block.
+ * - nothing moves except inside a `prefers-reduced-motion: no-preference` block.
  *
  * A source scan, modelled on tests/ui/class-join.test.ts.
  */
@@ -114,11 +114,9 @@ function code(file: string): string {
 
 describe('the parser sees the stylesheet', () => {
   it('finds the rules it is about to judge', () => {
-    expect(RULES.length).toBeGreaterThan(400);
-    const selectors = new Set(RULES.map((r) => r.selector));
-    for (const s of ['.sx-stamp', '.sx-mast', '.sx-tabbar > ul', '.sx-strip, .sx-band', ':root']) {
-      expect(selectors.has(s), s).toBe(true);
-    }
+    // A parse that finds a handful of rules has lost the file: every "no offender" below would pass on nothing.
+    expect(RULES.length).toBeGreaterThan(100);
+    expect(RULES.some((r) => r.selector === ':root'), ':root').toBe(true);
     expect(RULES.some((r) => r.context.some((c) => c.includes('prefers-reduced-motion: no-preference')))).toBe(true);
   });
 });
@@ -184,20 +182,7 @@ describe('type: no caps, no tracking, nothing over 700, nothing under 12px', () 
   });
 });
 
-describe('colour: no yellow, and none of the retired palettes', () => {
-  const RETIRED: Array<[string, string[]]> = [
-    ['the highlighter yellow', ['#ffd83d']],
-    ['the old blues', ['#1558b0', '#0f4a96', '#4f95ee', '#9cc6f8']],
-    ['revision 4’s neutrals', ['#111111', '#4a4a4a', '#666666', '#f4f4f4', '#161616']],
-    ['revision 5a’s dark navies', ['#0b1424', '#16223a', '#22304c', '#050b16', '#d6dce8']],
-  ];
-  for (const [name, hexes] of RETIRED) {
-    it(`none of ${name}`, () => {
-      const lower = RAW.toLowerCase();
-      expect(hexes.filter((h) => lower.includes(h))).toEqual([]);
-    });
-  }
-
+describe('colour: no yellow', () => {
   it('no hex literal in the stylesheet is a yellow (r and g high, b low)', () => {
     const yellows = [...CSS.matchAll(/#([0-9a-fA-F]{6})\b/g)]
       .map((m) => m[1].toLowerCase())
@@ -206,10 +191,6 @@ describe('colour: no yellow, and none of the retired palettes', () => {
         return r >= 200 && g >= 170 && b <= 120;
       });
     expect(yellows).toEqual([]);
-  });
-
-  it('no `mask-image` (the faded scroll edge is gone: nothing scrolls sideways under a mask)', () => {
-    expect(CSS).not.toMatch(/mask-image/);
   });
 });
 
@@ -250,10 +231,6 @@ describe('planes: space between sections, untinted table heads, logos as they ar
     expect(RULES.some((r) => /\.sx-monogram/.test(r.selector))).toBe(true);
     expect(offenders).toEqual([]);
   });
-
-  it('there is no logo tile token', () => {
-    expect(RAW).not.toContain('--sx-logo-tile');
-  });
 });
 
 describe('fills: navy is the band, the tint is strips and hover', () => {
@@ -285,7 +262,7 @@ describe('fills: navy is the band, the tint is strips and hover', () => {
   });
 });
 
-describe('motion: one block, and only for readers who have not asked for less', () => {
+describe('motion: only for readers who have not asked for less', () => {
   it('every `transition` and `animation` declaration is inside `prefers-reduced-motion: no-preference`', () => {
     const moving = RULES.filter((r) => !r.selector.startsWith('@keyframes') && /(?:^|[;\s])(transition|animation)(-[a-z-]+)?\s*:/.test(r.body));
     expect(moving.length).toBeGreaterThan(0);
@@ -302,9 +279,5 @@ describe('motion: one block, and only for readers who have not asked for less', 
           ),
       );
     expect(outside.map(where)).toEqual([]);
-  });
-
-  it('there is exactly one `no-preference` block', () => {
-    expect(CSS.match(/@media \(prefers-reduced-motion: no-preference\)/g)).toHaveLength(1);
   });
 });

@@ -8,8 +8,7 @@
  * HTML (round headers, each team's seed, score and `?c=<contestId>` link), but no published page has ever
  * been captured, so a parser would be written blind; MaxPreps' schedule feeds give the game, the division
  * and `bracketIsPublished`, never a seed. The owner copies the 16 seeds in once (about ten minutes) and runs
- * `pnpm test` before committing — the suite runs tests/ccs-bracket-file.test.ts, and the data cron's own
- * Test step gates its commit on the suite. Until then the file is the placeholder `{ season, retrievedOn:
+ * `pnpm test` before committing — the suite runs tests/ccs-bracket.test.ts. Until then the file is the placeholder `{ season, retrievedOn:
  * null, source: null, divisions: [] }` and the bracket prints no seed (getCcsSeeds() is null). A pipeline
  * seed parser is a follow-up (P2), and this file is its switch: when a parser lands, the owner file wins
  * while it is non-empty.

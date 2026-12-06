@@ -3,15 +3,21 @@
  * back and closed when a run commits it again (or fetches it and the tests accept it). Run against a stand-in `gh`.
  */
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 
 import { REPO } from './helpers';
 
 const SCRIPT = path.join(REPO, 'scripts', 'held-back-issues.sh');
+
+/** Each run's scratch directory, removed when the file is done. */
+const scratch: string[] = [];
+afterAll(() => {
+  for (const dir of scratch) rmSync(dir, { recursive: true, force: true });
+});
 
 /** A stand-in gh: logs each call; `issue list` finds $OPEN_NUMBER for a search naming $OPEN_TITLE; a body file is kept. */
 const FAKE_GH = `#!/usr/bin/env bash
@@ -29,6 +35,7 @@ exit 0
 
 function run(args: string[], env: Record<string, string>, opts: { openTitle?: string; reason?: [string, string] } = {}) {
   const dir = mkdtempSync(path.join(tmpdir(), 'held-back-issues-'));
+  scratch.push(dir);
   const bin = path.join(dir, 'bin');
   mkdirSync(bin);
   writeFileSync(path.join(bin, 'gh'), FAKE_GH);
