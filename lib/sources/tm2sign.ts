@@ -298,7 +298,8 @@ export const TM2_SPACING_MS = 1000;
  * `text()` call, but its retries run inside that one call after their backoff alone (1 s ±20 % for the first), so
  * the retry, and the request after it, could start under a second after the one before. A retry still waits its
  * backoff first, then this. Calls take their turns in the order they are made, and each turn counts from when the
- * call before it was really sent, so a wait that ends late does not shorten the next gap. `sleep` and `now` are the
+ * call before it was really sent, so a wait that ends late does not shorten the next gap, and a wait that ends
+ * early is waited out. `sleep` and `now` are the
  * test seams (`now` is a monotonic clock, `performance.now`, so a moved wall clock changes no wait); the wait runs
  * inside the client's 15 s timeout, which it shortens by up to the second.
  */
@@ -317,9 +318,9 @@ export function pacedFetch(
     // answer is boxed so the turn ends when the call is sent, not when it is answered.
     const mine = turn.then(async () => {
       const due = sent + spacingMs;
-      const wait = due - now();
-      if (wait > 0) await sleep(wait);
-      sent = Math.max(now(), due);
+      // A timer can fire a little early (Node's counts whole milliseconds), so the clock is read again after each wait.
+      for (let wait = due - now(); wait > 0; wait = due - now()) await sleep(wait);
+      sent = now();
       return { answer: fetchImpl(input, init) };
     });
     turn = mine.then(

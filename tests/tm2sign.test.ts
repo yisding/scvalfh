@@ -294,13 +294,34 @@ describe('the paced fetch', () => {
 
   it('sends calls made together one after another, a second apart', async () => {
     const c = clocked();
-    // The clock stands still while the three are made: each takes its slot then, so the waits, begun together,
-    // end a second and two seconds on.
-    const waits: number[] = [];
-    const paced = pacedFetch(c.fetchImpl, { sleep: async (ms) => void waits.push(ms), now: c.now });
+    // The three are made at the same moment: each waits its turn, then a second from the one before.
+    const paced = pacedFetch(c.fetchImpl, { sleep: c.sleep, now: c.now });
     await Promise.all(['a', 'b', 'c'].map((u) => paced(u)));
-    expect(c.starts.map(([u]) => u)).toEqual(['a', 'b', 'c']);
-    expect(waits).toEqual([1000, 2000]);
+    expect(c.starts).toEqual([
+      ['a', 5000],
+      ['b', 6000],
+      ['c', 7000],
+    ]);
+    expect(c.slept).toEqual([1000, 1000]);
+  });
+
+  it('waits out a wait that ends early, so no gap is under the second', async () => {
+    const c = clocked();
+    // The first wait ends 0.6 ms early, as a timer that counts whole milliseconds can.
+    let early = 0.6;
+    const waits: number[] = [];
+    const sleep = async (ms: number) => {
+      waits.push(ms);
+      c.tick(ms - early);
+      early = 0;
+    };
+    const paced = pacedFetch(c.fetchImpl, { sleep, now: c.now });
+    await Promise.all(['a', 'b', 'c'].map((u) => paced(u)));
+    expect(waits).toHaveLength(3);
+    expect(waits[0]).toBe(1000);
+    expect(waits[1]).toBeCloseTo(0.6, 6);
+    expect(waits[2]).toBe(1000);
+    for (let i = 1; i < c.starts.length; i += 1) expect(c.starts[i][1] - c.starts[i - 1][1]).toBeGreaterThanOrEqual(TM2_SPACING_MS);
   });
 
   it('counts each gap from when the call before was really sent, so a wait that ends late shortens none', async () => {
