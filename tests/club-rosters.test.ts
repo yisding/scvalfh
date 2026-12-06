@@ -432,6 +432,14 @@ describe('compareClubRosters (the league-roster rule)', () => {
     expect(outcome(teams, [r], tie(LEAGUE_ROSTER_KIND, 'https://app.athleteone.com/public/event/1/schedules-standings/team/99/1'))).toEqual([
       'Ann Lee: match (tie-without-roster)',
     ]);
+    // A club directory lists each player with a page of her own beneath it: a tie citing that page cites the roster.
+    const directory = [{ ...teams[0], url: 'https://club.example.org/player-directory/' }];
+    const under = (url: string) =>
+      compareClubRosters({ ...rosters(directory), clubSlugs: { [clubKey(directory[0])]: 'near' } }, [r], tie('club-site', url)).map((x) => `${x.outcome} (${x.tie})`);
+    expect(under('https://club.example.org/player-directory/elite/ann-lee/')).toEqual(['match (linked)']);
+    expect(under('https://club.example.org/news/ann-lee/')).toEqual(['match (tie-without-roster)']);
+    // Only beneath a page that is a directory: an address that merely starts the same is another page.
+    expect(outcome(teams, [r], tie(LEAGUE_ROSTER_KIND, `${teams[0].url}0`))).toEqual(['Ann Lee: match (tie-without-roster)']);
   });
 });
 

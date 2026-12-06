@@ -68,6 +68,10 @@
  * name or another form of it, and no longer counts as a row she could claim; every other row is compared as before.
  * Crystal Springs' Ellie Lee is an Elizabeth, so ENCORE's "Eleanor Lee" is not her.
  *
+ * A player's own page in a club directory (added 2026-12-06). A tie cites a roster when a source is the roster's
+ * page or a page beneath it: RUSH's player directory gives each player a page of her own under the directory's
+ * address, and the ties cite those, so the comparison no longer calls them ties without the roster.
+ *
  * Hudl (added 2026-11-26). A club that keeps a team on Hudl (Almaden FC's GA teams, OV Toros FC's U15G
  * Black) has a roster there for the season ("2026-2027"), listing the players this season's team
  * carries, many with a class year, where GotSport Rankings lists everyone a team has carried. Such a team
@@ -591,7 +595,10 @@ export function compareClubRosters(
     const tie = tiesOf(r).find((a) => a.club === club);
     if (!tie) return 'new';
     const pages = new Set(agreeing.map((h) => h.team.url));
-    return tie.sources.some((s) => pages.has(s.url)) ? 'linked' : 'tie-without-roster';
+    // A club's directory lists each player with a page of her own beneath it (RUSH's player directory): a tie
+    // that cites her page there cites the roster (2026-12-06).
+    const cites = (url: string) => pages.has(url) || [...pages].some((page) => page.endsWith('/') && url.startsWith(page));
+    return tie.sources.some((s) => cites(s.url)) ? 'linked' : 'tie-without-roster';
   };
   // A team's birth years: a GotSport team's own; for a row with no class year on another team, the team's
   // own (Hudl's) or its name's (ECNL's).

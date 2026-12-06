@@ -148,7 +148,7 @@ export function main(argv: readonly string[] = process.argv.slice(2)): number {
     for (const n of notSame) {
       const team = file.teams.find((t) => t.url === n.url);
       const kept = team?.players.some((p) => nameKey(rosterName(p)) === nameKey(n.rosterName)) ?? false;
-      console.log(`  ${n.name} (${n.playerId}) is not ${n.rosterName} of ${team ? `${team.clubName} ${team.teamName}` : n.url}${kept ? '' : ' [no such row on the kept rosters any more]'}`);
+      console.log(`  ${n.name} (${n.playerId}) is not ${n.rosterName} of ${team ? (team.teamName.startsWith(team.clubName) ? team.teamName : `${team.clubName} ${team.teamName}`) : n.url}${kept ? '' : ' [no such row on the kept rosters any more]'}`);
     }
   }
   if (all) {

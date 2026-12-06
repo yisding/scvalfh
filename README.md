@@ -2472,6 +2472,8 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   form of it, and the report lists the entries at its end, marking one whose row the kept rosters no longer hold.
   The list is never rendered (it names a person on no tracked roster), `pnpm build-players` keeps its ids and
   names current as it does the memberships', and the file refuses an entry for a roster one of her ties cites.
+  The same day a tie came to cite a roster when a source is the roster's page **or a page beneath it**: a club
+  directory (RUSH's) gives each player a page of her own under its address, and the ties cite those.
 - **Linking is by hand.** `pnpm compare-club-rosters` reads and reports only; each match it lists names the roster
   pages it rests on (two clubs' GA teams share a name, such as "GA 08/09"). A tie goes in `clubs.json`'s
   `memberships` under the player's registry id (`playerId`, from `data/soccer/player-index.json` or `data/players.json`;
@@ -2723,6 +2725,23 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   and Grace Walker, Emily Cheng and Emily Zheng); `compare-club-rosters` still lists the four. The other sports'
   lists (basketball 14, volleyball 9, field hockey 2 on 2026-12-03, three of them ties another page made that would
   gain the roster) were not gone through in this round. `clubs.json`'s notes have each.
+- **Other forms of a name, the other sports, 2026-12-06 (the owner asked, after volleyball's).** Each sport's list
+  of rows matched only under another form of the name was gone through, every roster read again live.
+  **Basketball, 13: 11 tied**, each player's own Passport record read (a middle name or initial the whole
+  difference for Josh Williams, Ian Lee, Jayden Berania, Elijah Lim, Noah Harris, Andrew Su and Julian Martinez;
+  MaxPreps' middle initial for Dominic P. Pedrano and Daniel S. Saldana, high, their records naming Rancho San
+  Juan; Eli Ali as Elijah; Darius Festejo Rivera as Darius Rivera), six of them on a team other players of the
+  school are tied to; **2 ruled out** in `notSame` (Live Oak's JV Eli Hernandez, whose namesake's record names Ann
+  Sobrato; Nueva's JV Ian Hong and an Ian Wong, two surnames). **Field hockey, 3: 1 tied** (St. Ignatius' JV
+  Josephine Connolly, SF Hawks' "Josie"); the other two (Samantha Ippolito, Abigail Karlander) were ties that cite
+  the player's own page in RUSH's directory, which the comparison now counts as citing the roster (a page beneath
+  the roster's page; ten more RUSH ties under the players' own names went from `tie-without-roster` to linked with
+  them). **Soccer, 4: 1 tied** (Scotts Valley's Jessi Dunn, the Jessica Dunn of Valley United's N1 G2008 White,
+  the name MaxPreps gives her too); **2 ruled out** in `notSame` (Half Moon Bay's JV Emily Bartolo Santos and Bay
+  Area Surf's Emmily Santos, an El Cerrito player; San Mateo's Emily Cheng and MVLA's Emily Zheng, two surnames
+  and two class years); Nueva's Ellie Kim (Burlingame SC's Eleanor Kim) stays left out, a common name with
+  nothing found behind it. What the comparison lists under a player's own name (soccer 69, basketball 34, field
+  hockey 10 that day, most of them rosters posted since the last pass) is not part of this round.
 - **PrepSoccer pages, 2026-12-03.** The same day an address probe of `prepsoccer.com/player/<first-last>[-N]/` for
   every varsity and JV row (2,250 rows; 2,352 addresses with the registry's other names, one request at a time; 141
   live) found 39 row-page pairs, for 36 players, whose school link leads to the row's own school in its own city;
