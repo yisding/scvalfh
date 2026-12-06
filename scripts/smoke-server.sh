@@ -20,14 +20,14 @@
 # page but a 308 to that slug, with its OG image, and is kept out of the sitemap), and data/field-hockey/clubs.json's count of /clubs/<slug> (DESIGN §17; no
 # OG card of its own, so none is fetched), and in the field hockey build the National Hockey Festival's three fixed pages and
 # data/field-hockey/festival.json's count of /festival/<division>, /festival/clubs/<club> and /festival/teams/<team>
-# (DESIGN §35; the root OG card, so none is fetched); the old anchors resolve without JavaScript (/standings
+# (DESIGN §35; the root OG card, so none is fetched), and /club-season in the build that has it (DESIGN §40); the old anchors resolve without JavaScript (/standings
 # #de-anza #el-camino and the other section/league/division ids, the two region wrappers #norcal
 # #socal and the Southern California sections, leagues and divisions (DESIGN-socal §2.4) and the Southern
 # Section independents' block #independents (DESIGN §24.9), /standings/scval,
 # /standings/bval, /playoffs #scval #bval #pcal #eal (the EAL's Super Regional card) #key-dates and
 # the SoCal cards #sunset #city #north-county #metro #independents, a /schedule row per game day); every page the sitemap
 # lists answers 200 with its own content (a <main>, one <h1>
-# and the canonical URL of that path) and the next.config headers() cache rule, as do the metadata
+# and the canonical URL of that path, the bare origin for the page / renders) and the next.config headers() cache rule, as do the metadata
 # routes and Route Handlers, whose images must be real PNGs of the declared size; hashed assets keep
 # the immutable cache (a stylesheet, a script chunk and a font; a missing one is a no-store 404);
 # the manifest names the site and its icons and robots.txt allows everything; an unknown URL, or an unknown param in
@@ -111,10 +111,12 @@ from_build() {
 }
 # page PATH — a prerendered page, with real content of its own: a <main>, exactly one <h1>, and the
 # canonical URL of PATH (so a 200 carrying an empty shell or another route's HTML fails).
-# One page is canonically another: /schedule renders the same score day as / since the 2026-11-12
-# refresh (components/schedule/ScoreDay.tsx), so its canonical URL is the bare origin.
+# One page is canonically another: the page / renders has an address of its own, and its canonical URL there is
+# the bare origin (lib/home.ts HOME_PAGE_PATH, read into $home_page with the facts below, before any page() call):
+# /schedule, the same score day as / since the 2026-11-12 refresh (components/schedule/ScoreDay.tsx), or
+# /club-season in a build whose home is the club season (DESIGN §40), where /schedule is canonically itself.
 page() {
-  local want="${1%/}"; [ "$1" != /schedule ] || want=""
+  local want="${1%/}"; [ "$1" != "${home_page:-/schedule}" ] || want=""
   expect "$1" 200 text/html "$public"
   from_build "$1"
   grep -qF '<main' "$tmp/b" || fail "$1" "no <main> in the body"
@@ -185,7 +187,8 @@ stale=$(grep -c 'so newer scores may be missing' "$tmp/b" || true)
 # one the server was built from), never from the server: games, distinct game dates, teams, leagues,
 # league-tournament leagues, the clubs of data/field-hockey/clubs.json (every club has a page, one with no tied player
 # included), the National Hockey Festival's divisions, clubs and teams (lib/festival/festival.ts, as the pages read
-# data/field-hockey/festival.json: all 0 in a build without the festival, HAS_FESTIVAL), and each old URL segment of a game as `<segment> <the game's slug>`: every alias (`Game.aliases`,
+# data/field-hockey/festival.json: all 0 in a build without the festival, HAS_FESTIVAL), the own address of the page /
+# renders and whether the build has /club-season (lib/home.ts HOME_PAGE_PATH, HAS_CLUB_HUB), and each old URL segment of a game as `<segment> <the game's slug>`: every alias (`Game.aliases`,
 # lib/game-urls.ts: a slug it had, and the id it was published at before slugs, a MaxPreps GUID or sblive-N,
 # cifsds-A-at-B, official-D-A-at-B), and for a schedule-only game (not stored, so nothing lists an alias for it)
 # its `official-` id segment where its slug is that id without the prefix, which is where proxy.ts sends it. A
@@ -195,7 +198,8 @@ facts=$(node_modules/.bin/tsx -e '
   import { getSnapshot } from "./lib/data";
   import { gameIdToParam as param } from "./lib/game-id";
   import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs } from "./lib/festival/festival";
-  import { HAS_FESTIVAL } from "./lib/sports/current";
+  import { HOME_PAGE_PATH } from "./lib/home";
+  import { HAS_CLUB_HUB, HAS_FESTIVAL } from "./lib/sports/current";
   // The snapshot as the site loads it: lib/data.ts adds a game for each official fixture and each
   // configured game the feeds lack, and every one of them has a page.
   const s = getSnapshot();
@@ -203,7 +207,8 @@ facts=$(node_modules/.bin/tsx -e '
   console.log([s.games.length, new Set(s.games.map((g) => g.dateKey)).size, s.teams.length, s.season.leagues.length,
     s.season.leagues.filter((l) => l.postseasonKind === "league-tournament").length, clubs.length,
     ...(HAS_FESTIVAL ? [festivalDivisionSlugs().length, festivalClubSlugs().length, festivalTeamSlugs().length] : [0, 0, 0]),
-    ...(HAS_FESTIVAL ? [festivalDivisionSlugs("shootingstar").length, festivalClubSlugs("shootingstar").length, festivalTeamSlugs("shootingstar").length] : [0, 0, 0])].join(" "));
+    ...(HAS_FESTIVAL ? [festivalDivisionSlugs("shootingstar").length, festivalClubSlugs("shootingstar").length, festivalTeamSlugs("shootingstar").length] : [0, 0, 0]),
+    HOME_PAGE_PATH, HAS_CLUB_HUB ? 1 : 0].join(" "));
   console.log(s.season.leagues.filter((l) => l.postseasonKind === "league-tournament").map((l) => l.id).join(" "));
   const old = new Map<string, string>();
   for (const g of s.games) {
@@ -213,7 +218,7 @@ facts=$(node_modules/.bin/tsx -e '
   for (const g of s.games) old.delete(g.slug!);
   for (const [segment, slug] of old) console.log(segment + " " + slug);')
 read -r n_games n_dates n_teams n_leagues n_tournaments n_clubs n_fest_divisions n_fest_clubs n_fest_teams \
-  n_star_divisions n_star_clubs n_star_teams <<< "$(sed -n 1p <<< "$facts")"
+  n_star_divisions n_star_clubs n_star_teams home_page has_hub <<< "$(sed -n 1p <<< "$facts")"
 aliases=$(sed -n '3,$p' <<< "$facts")
 
 # Every page the sitemap lists: the fixed routes (plus a few per-league pages by name), and each
@@ -246,6 +251,12 @@ if [ "$n_star_divisions" != 0 ]; then
   done
 elif grep -qE '^/shootingstar(/|$)' <<< "$paths"; then
   fail /sitemap.xml "lists a /shootingstar page in a build without it"
+fi
+# The club season's hub (DESIGN §40), in the build that has it (SPORT_FEATURES.clubHub), whichever page / renders.
+if [ "$has_hub" = 1 ]; then
+  grep -qxF /club-season <<< "$paths" || fail /sitemap.xml "does not list /club-season"
+elif grep -qxF /club-season <<< "$paths"; then
+  fail /sitemap.xml "lists /club-season in a build without the page"
 fi
 # The January 2027 events' pre-event pages (DESIGN §38), in the same build.
 if [ "$n_fest_divisions" != 0 ]; then

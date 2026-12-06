@@ -29,9 +29,10 @@
  *     sources through axe with no player rows (/clubs/pac-heights today). In field hockey, the National Hockey
  *     Festival's /festival, /festival/schedule and /festival/clubs, and the sitemap's first division, club and
  *     team page of it (DESIGN §35).
- *  2. `/` once per remembered league: an init script sets localStorage['scvalfh.league'] to each
+ *  2. Today's score view (SCORE_VIEW: `/`, or `/schedule` for a build whose home is the club season) once per
+ *     remembered league: an init script sets localStorage['scvalfh.league'] to each
  *     league id of data/field-hockey/snapshot.json (plus 'city', so a SoCal league runs even on a snapshot written
- *     before the SoCal leagues were added) and to 'all' (the no-league run is `/` in 1), once with
+ *     before the SoCal leagues were added) and to 'all' (the no-league run is the same page in 1: `/` or `/schedule`), once with
  *     only scvalfh.pinnedTeam = 'tamalpais', and the region runs (DESIGN-socal §2.4): scvalfh.region =
  *     'socal' alone (the SoCal first-visit view), and with a NorCal pin (the pin kept, no league from
  *     it). axe skips `display:none` subtrees, so each league’s blocks and each region are checked only in
@@ -42,18 +43,18 @@
  *  3. `/teams` with "mar" typed into the finder (the filtered list and the live region), and with
  *     "la jolla" typed under the default (NorCal) region: the /teams lift must show the SoCal team's
  *     tile (rendered, not display:none) while the finder searches.
- *  4. A keyboard probe on `/` with no stored league: Tab to the BVAL tab of the league row, press
+ *  4. A keyboard probe on today's score view with no stored league: Tab to the BVAL tab of the league row, press
  *     Enter: it is pressed, the page is stamped data-league="bval", the first-visit block
  *     ([data-scope="none"]) is hidden, any [data-scope="bval"] block is rendered and focus is still on
  *     the tab or inside a [data-scope="bval"] block (WCAG 2.4.3; SPEC §8.2). And the region probe: Tab
  *     to the "SoCal" button of the region switch (in the league row at every width), press Enter: it
  *     is pressed, the page is stamped data-region="socal" and a [data-region-scope="socal"] element is
  *     rendered.
- *  5. The fold on `/` at 390×664 and 390×844 (DESIGN §33: the first score or game row within 300px
+ *  5. The fold on today's score view at 390×664 and 390×844 (DESIGN §33: the first score or game row within 300px
  *     of the top), measured and PRINTED (`fold:` lines): where the first score and the first game row
  *     start, how many game rows end above the fold, and for a pinned reader where that team's first
  *     row (its game, or its one-line team row) starts. A miss is reported, not failed.
- *  6. The first-visit `/` (no stored league) at 320, 360 and 390 px wide: the region switch, the
+ *  6. The first-visit score view (no stored league) at 320, 360 and 390 px wide: the region switch, the
  *     league tabs (All plus one per league of the region) and the "Find your team" block, measured and
  *     PRINTED (`layout:` lines): where the region switch sits, how many rows the league tabs wrap to,
  *     where the block and its search field sit, and whether the field is above the fold at 664 and
@@ -74,6 +75,12 @@ import { availableParallelism } from 'node:os';
 
 const require = createRequire(import.meta.url);
 const BASE = process.env.SCVAL_BASE_URL ?? 'http://127.0.0.1:3117';
+/**
+ * Today's score view, where runs 2 and 4-6 load (DESIGN §40): `/` wherever home is Scores, `/schedule` in a build
+ * whose home is the club season (lib/home.ts TODAY_SCORES_PATH; this script runs on plain node and reads no
+ * TypeScript, so the volleyball build's run sets SCVAL_A11Y_SCORE_VIEW=/schedule). Run 1's ROUTES keep `/` either way.
+ */
+const SCORE_VIEW = process.env.SCVAL_A11Y_SCORE_VIEW ?? '/';
 /**
  * How many page loads of 1-3 run at once. axe's own run (color-contrast above all) is most of each
  * load's time and it is browser CPU, so one page per core: on a 4-core machine 16 loads took 12.4 s
@@ -529,9 +536,9 @@ for (const theme of ['light', 'dark']) {
     }
 
     for (const run of runs) {
-      jobs.push({ label: `/ (${run.label}) ${tag}`, run: async (log) => {
+      jobs.push({ label: `${SCORE_VIEW} (${run.label}) ${tag}`, run: async (log) => {
         const ctx = await newContext({ theme, width, storage: run.storage });
-        const page = await open(ctx, '/', log);
+        const page = await open(ctx, SCORE_VIEW, log);
         if (page) {
           const stamp = await page.evaluate(() => ({
             league: document.documentElement.getAttribute('data-league'),
@@ -559,9 +566,9 @@ for (const context of sharedContexts) await context.close();
 
 // ---------------------------------------------------------------- 4: keyboard: the league row
 {
-  const label = 'keyboard: / (no stored league) Tab to the BVAL tab, Enter';
+  const label = `keyboard: ${SCORE_VIEW} (no stored league) Tab to the BVAL tab, Enter`;
   const ctx = await newContext({ width: 390, height: 844 });
-  const page = await open(ctx, '/');
+  const page = await open(ctx, SCORE_VIEW);
   if (page) {
     const selector = '[role="group"][aria-label="Your league"] button[data-league-option="bval"]';
     await page.waitForFunction((sel) => document.querySelector(sel)?.disabled === false, selector, { timeout: 5000 })
@@ -609,9 +616,9 @@ for (const context of sharedContexts) await context.close();
 
 // ---------------------------------------------------------------- 4b: keyboard: the region switcher
 {
-  const label = 'keyboard: / (no stored region) Tab to "SoCal", Enter';
+  const label = `keyboard: ${SCORE_VIEW} (no stored region) Tab to "SoCal", Enter`;
   const ctx = await newContext({ width: 390, height: 844 });
-  const page = await open(ctx, '/');
+  const page = await open(ctx, SCORE_VIEW);
   if (page) {
     const selector = '[role="group"][aria-label="Region"] button[data-region-option="socal"]';
     await page.waitForFunction((sel) => document.querySelector(sel)?.disabled === false, selector, { timeout: 5000 })
@@ -654,7 +661,7 @@ for (const context of sharedContexts) await context.close();
  */
 async function measureFold(storage, height) {
   const ctx = await newContext({ width: 390, height, storage });
-  const page = await open(ctx, '/');
+  const page = await open(ctx, SCORE_VIEW);
   let out = null;
   if (page) {
     out = await page.evaluate(() => {
@@ -707,7 +714,7 @@ for (const run of foldRuns) {
  */
 async function measureLayout(width, height) {
   const ctx = await newContext({ width, height });
-  const page = await open(ctx, '/');
+  const page = await open(ctx, SCORE_VIEW);
   let out = null;
   if (page) {
     await page.waitForFunction(() => document.querySelector('[role="group"][aria-label="Your league"] button:not([disabled])') != null, null, { timeout: 5000 })
