@@ -257,6 +257,116 @@ export const NAME_SPELLINGS: readonly { maxpreps: string; spelled: string; basis
     spelled: 'Amelia "Mimi" Scatena',
     basis: 'Amelia "Mimi" Scatena (Mission Bay field hockey): a word typed without its capital, in an otherwise cased name; capitalized at the site owner\'s request (2026-11-25).',
   },
+  {
+    maxpreps: "Lilana Klingler",
+    spelled: "Liliana Klingler",
+    basis: "Liliana Klingler (Mercy Burlingame soccer): MaxPreps' soccer roster drops a letter ('Lilana'); her volleyball roster and stat sheet under the same MaxPreps career, WBAL's 2025-26 all-league list and Mercy's Hudl soccer team page write 'Liliana'. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Wardin Schlucther",
+    spelled: "Wardin Schluchter",
+    basis: "Wardin Schluchter (Pinewood basketball, JV): MaxPreps' JV roster writes 'Schlucther'; its own varsity roster and stat sheet write 'Schluchter' (same #21, grade 10). Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Nascimineto",
+    spelled: "Nascimento",
+    basis: "Naima Nascimento (Carmel soccer): MaxPreps' soccer roster and stat sheet write 'Nascimineto'; her field hockey roster and stat sheet at the same school write 'Nascimento' (both grade 12). Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the surname alone, which no one else has, so the stat sheet's 'N. Nascimineto' is respelled too.",
+  },
+  {
+    maxpreps: "Mikkel Palateo",
+    spelled: "Mikkel Palattao",
+    basis: "Mikkel Palattao (King's Academy basketball): MaxPreps' roster writes 'Palateo'; the San Jose Spartans 17U Passport roster and his own verified Passport player record (The King's Academy, class of 2027) write 'Palattao'. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Von Klemperer",
+    spelled: "von Klemperer",
+    basis: "Colette (Coco) von Klemperer (Los Gatos field hockey): MaxPreps capitalizes 'Von'; her own NCSA page ('My name is Colette (Coco) von Klemperer'), Los Gatos' JV list and her club roster write a lowercase 'von'. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings.",
+  },
+  {
+    maxpreps: "LIvy Niederjohn",
+    spelled: "Livy Niederjohn",
+    basis: "Livy Niederjohn (Presentation soccer): a stray capital ('LIvy') in MaxPreps' roster. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Amaya negrette",
+    spelled: "Amaya Negrette",
+    basis: "Amaya Negrette (El Camino soccer): a word typed without its capital, in an otherwise cased name. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Jaedin MIckens",
+    spelled: "Jaedin Mickens",
+    basis: "Jaedin Mickens (MacDonald basketball): a stray capital ('MIckens') in MaxPreps' roster; its own 2025-26 stat sheet and his career address write 'Mickens'. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Alayna Yee-Huan CHia",
+    spelled: "Alayna Yee-Huan Chia",
+    basis: "Alayna Yee-Huan Chia (King's Academy volleyball, JV): a stray capital ('CHia') in MaxPreps' JV roster. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Ella MacIas",
+    spelled: "Ella Macias",
+    basis: "Ella Macias (Los Gatos field hockey): a stray capital ('MacIas') in MaxPreps' roster; Los Gatos' JV list writes 'Macias'. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Stclair",
+    spelled: "St. Clair",
+    basis: "Zuri St. Clair (Helix field hockey): MaxPreps writes 'Stclair'; the school's 2025-26 and 2026-27 rosters write 'StClair' and her SportsRecruits page 'St.Clair'; the site owner confirmed a two-word last name, 'St. Clair' (2026-12-06). Keyed to the surname, which no one else in the repository has, so the roster row's last name is respelled with its full name.",
+  },
+  {
+    maxpreps: "Alejandro Corvarrubias",
+    spelled: "Alejandro Covarrubias",
+    basis: "Alejandro Covarrubias (Live Oak basketball): MaxPreps' roster and stat sheet write 'Corvarrubias'; the South Bay Reapers 15U Passport roster writes 'Covarrubias'. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Shiloh Thorton",
+    spelled: "Shiloh Thornton",
+    basis: "Shiloh Thornton (Christopher volleyball): MaxPreps' roster and stat sheet write 'Thorton'; her NCSA page writes 'Thornton'. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Fiona Schrieber",
+    spelled: "Fiona Schreiber",
+    basis: "Fiona Schreiber (Chico field hockey): MaxPreps' rosters write 'Schrieber'; her Hudl page writes 'Schreiber' (#13 on both). Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Olivia Freidman",
+    spelled: "Olivia Friedman",
+    basis: "Olivia Friedman (Lick-Wilmerding field hockey): MaxPreps' roster and stat sheet write 'Freidman'; the school's own roster writes 'Friedman'. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "John Balyuot",
+    spelled: "John Baluyot",
+    basis: "John Baluyot (Oak Grove basketball): MaxPreps' 2026-27 roster writes 'Balyuot'; its own 2025-26 stat sheet writes 'John Baluyot'. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Malena Lysand",
+    spelled: "Malena Lyssand",
+    basis: "Malena Lyssand (Homestead field hockey, JV): MaxPreps' field hockey JV roster writes 'Lysand'; her soccer JV roster and two GotSport club rosters write 'Lyssand'. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Carman Bazan",
+    spelled: "Carmen Bazan",
+    basis: "Carmen Bazan (Presentation soccer): MaxPreps' roster writes 'Carman'; two Force ECNL RL rosters list Carmen Bazan, class of 2028. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Ishanvi Shande",
+    spelled: "Ishanvi Shinde",
+    basis: "Ishanvi Shinde (Silver Creek soccer): MaxPreps' roster writes 'Shande'; Almaden FC's AFC U15 GA Hudl roster writes 'Shinde' (class of 2030). Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Uriyah Pascsual",
+    spelled: "Uriyah Pascual",
+    basis: "Uriyah Pascual (Yerba Buena basketball): MaxPreps' roster writes 'Pascsual' (an earlier row of his 'Pacual'), each a slip of 'Pascual'. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
+  {
+    maxpreps: "Sebastian Carattini",
+    spelled: "Sebastian-Carattini",
+    basis: "Lacey Sebastian-Carattini (Homestead field hockey): MaxPreps drops the hyphen; SCVAL's 2025-26 all-league list writes 'Sebastian-Carattini'. Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the surname, which no one else has, so the roster row's last name is respelled with its full name.",
+  },
+  {
+    maxpreps: "Beatrix Hom",
+    spelled: "Beatrice Hom",
+    basis: "Beatrice Hom (St. Ignatius field hockey): MaxPreps writes 'Beatrix'; SI's own roster and the 2025-26 all-league list write 'Beatrice', and the site owner confirmed it (2026-12-06). Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
+  },
 ];
 
 const words = (name: string) => name.split(/\s+/).filter(Boolean);

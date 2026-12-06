@@ -209,6 +209,43 @@ describe('NAME_SPELLINGS', () => {
     expect(recaseName('Chleo Smith')).toBe('Chleo Smith'); // keyed to the whole name
   });
 
+  it('respells the misspellings the 2026-12-06 sweep found, each on its own row', () => {
+    const cases: Array<[string, string, string, string, string]> = [
+      // [MaxPreps first, last, then the corrected first, last, full]
+      ['Lilana', 'Klingler', 'Liliana', 'Klingler', 'Liliana Klingler'],
+      ['Wardin', 'Schlucther', 'Wardin', 'Schluchter', 'Wardin Schluchter'],
+      ['Naima', 'Nascimineto', 'Naima', 'Nascimento', 'Naima Nascimento'],
+      ['Mikkel', 'Palateo', 'Mikkel', 'Palattao', 'Mikkel Palattao'],
+      ['Colette', 'Von Klemperer', 'Colette', 'von Klemperer', 'Colette von Klemperer'],
+      ['LIvy', 'Niederjohn', 'Livy', 'Niederjohn', 'Livy Niederjohn'],
+      ['Amaya', 'negrette', 'Amaya', 'Negrette', 'Amaya Negrette'],
+      ['Jaedin', 'MIckens', 'Jaedin', 'Mickens', 'Jaedin Mickens'],
+      ['Alayna', 'Yee-Huan CHia', 'Alayna', 'Yee-Huan Chia', 'Alayna Yee-Huan Chia'],
+      ['Ella', 'MacIas', 'Ella', 'Macias', 'Ella Macias'],
+      ['Zuri', 'Stclair', 'Zuri', 'St. Clair', 'Zuri St. Clair'],
+      ['Alejandro', 'Corvarrubias', 'Alejandro', 'Covarrubias', 'Alejandro Covarrubias'],
+      ['Shiloh', 'Thorton', 'Shiloh', 'Thornton', 'Shiloh Thornton'],
+      ['Fiona', 'Schrieber', 'Fiona', 'Schreiber', 'Fiona Schreiber'],
+      ['Olivia', 'Freidman', 'Olivia', 'Friedman', 'Olivia Friedman'],
+      ['John', 'Balyuot', 'John', 'Baluyot', 'John Baluyot'],
+      ['Malena', 'Lysand', 'Malena', 'Lyssand', 'Malena Lyssand'],
+      ['Carman', 'Bazan', 'Carmen', 'Bazan', 'Carmen Bazan'],
+      ['Ishanvi', 'Shande', 'Ishanvi', 'Shinde', 'Ishanvi Shinde'],
+      ['Uriyah', 'Pascsual', 'Uriyah', 'Pascual', 'Uriyah Pascual'],
+      ['Lacey', 'Sebastian Carattini', 'Lacey', 'Sebastian-Carattini', 'Lacey Sebastian-Carattini'],
+      ['Beatrix', 'Hom', 'Beatrice', 'Hom', 'Beatrice Hom'],
+    ];
+    for (const [first, last, firstTo, lastTo, fullTo] of cases) {
+      expect(recaseNameParts({ firstName: first, lastName: last, fullName: `${first} ${last}` })).toEqual({ firstName: firstTo, lastName: lastTo, fullName: fullTo });
+      expect(recaseName(fullTo), fullTo).toBe(fullTo); // a fixed point
+    }
+    // The stat sheet's short forms: a surname-keyed entry respells them, a whole-name one leaves them.
+    expect(recaseName('N. Nascimineto')).toBe('N. Nascimento');
+    expect(recaseName('S. Thorton')).toBe('S. Thorton');
+    // Keyed to the whole name: anyone else of the name keeps it.
+    for (const name of ['Beatrix Monk', 'Carman Lopez', 'Grace Thorton', 'Ava Freidman', 'Liam Palateo']) expect(recaseName(name)).toBe(name);
+  });
+
   it('respells a parenthesized middle name on a roster row', () => {
     expect(
       recaseNameParts({ firstName: 'Sophie (mai Lam)', lastName: 'Vu', fullName: 'Sophie (mai Lam) Vu' }),
