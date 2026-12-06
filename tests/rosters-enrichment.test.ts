@@ -875,7 +875,7 @@ describe('recruiting profiles', () => {
     expect(found.map((r) => `${r.slug} ${r.p.fullName}`).sort()).toEqual([
       'glendora Evalina MacLennan',
       'greenfield Evelyn Jaimes',
-      'los-gatos Colette Von Klemperer',
+      'los-gatos Colette von Klemperer',
       'monta-vista Ruhee Bhatnagar',
       'saint-francis Abby Scharrenberg',
       'saint-francis Carolyn Cordoni',

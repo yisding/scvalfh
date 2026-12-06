@@ -277,7 +277,7 @@ describe('buildClubsIndexView (/clubs)', () => {
     // 36 with Convent's Julia Ahlstrand and Marin Academy's JV Quinn Wintroub (the kept club rosters, 2026-11-27).
     expect(line('sf-hawks')).toBe('36 current players');
     // 26 varsity since Beatrix Monk's Los Gatos row moved to varsity (2026-11-16) and her tie with it, and the two
-    // Los Gatos JV ties (Casey Moorehouse, Colette Von Klemperer).
+    // Los Gatos JV ties (Casey Moorehouse, Colette von Klemperer).
     expect(line('norcal-impact')).toBe('28 current players');
     expect(line('fly-fhc')).toBe('14 players: 5 current, 9 earlier or not known to be current');
     expect(line('infinity')).toBe('9 players: 2 current, 7 earlier or not known to be current');
