@@ -71,8 +71,12 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
   let out: string;
   let seeded: string;
   let slept: number[];
+  /** A clock only the injected sleep moves: the pacing's and the starts' recorded below. */
+  let clock: number;
+  const now = () => clock;
   const sleep = async (ms: number) => {
     slept.push(ms);
+    clock += ms;
   };
 
   beforeEach(() => {
@@ -81,6 +85,7 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
     seeded = JSON.stringify(fx.previous);
     writeFileSync(out, seeded);
     slept = [];
+    clock = 1_000_000;
     vi.spyOn(console, 'log').mockImplementation(() => {});
   });
 
@@ -90,17 +95,18 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
 
   /**
    * TM2Sign as the script sees it: the fixture's answers, with `overrides` in front (a list of answers is given
-   * one per request, the last repeating). Records every request and the most in flight at once; 404 elsewhere.
+   * one per request, the last repeating). Records every request, with its start on the test's clock, and the most
+   * in flight at once; 404 elsewhere.
    */
   function upstream(overrides: Record<string, Answer | Answer[]> = {}) {
-    const calls: Array<{ url: string; userAgent: string | undefined; accept: string | undefined }> = [];
+    const calls: Array<{ url: string; at: number; userAgent: string | undefined; accept: string | undefined }> = [];
     const asked = new Map<string, number>();
     let inFlight = 0;
     let peak = 0;
     const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
       const headers = init?.headers as Record<string, string> | undefined;
-      calls.push({ url, userAgent: headers?.['user-agent'], accept: headers?.accept });
+      calls.push({ url, at: now(), userAgent: headers?.['user-agent'], accept: headers?.accept });
       inFlight += 1;
       peak = Math.max(peak, inFlight);
       try {
@@ -122,7 +128,7 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
   }
 
   const run = (fetchImpl: typeof fetch, extra: string[] = []) =>
-    main(['--out', out, '--fetched-at', fx.clock, ...extra], fetchImpl, sleep);
+    main(['--out', out, '--fetched-at', fx.clock, ...extra], fetchImpl, sleep, now);
 
   it('writes the bytes the script wrote before the move, from the same answers', async () => {
     const { fetchImpl } = upstream();
@@ -144,9 +150,10 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
     expect(calls.every((c) => c.userAgent === POLITE_USER_AGENT)).toBe(true);
     expect(calls.every((c) => c.accept === 'application/json')).toBe(true);
     expect(peak()).toBe(1);
-    // The gate's start-to-start second: one wait before each request after the first, none longer than it.
-    expect(slept).toHaveLength(REQUESTS.length - 1);
-    expect(slept.every((ms) => ms > 0 && ms <= 1000)).toBe(true);
+    // Start to start, a second: on a clock only the waits move, one wait of the whole second before each request
+    // after the first. HttpClient's default (500 ms) or no pacing at all fails here.
+    expect(slept).toEqual(REQUESTS.slice(1).map(() => 1000));
+    expect(calls.slice(1).map((c, i) => c.at - calls[i].at)).toEqual(REQUESTS.slice(1).map(() => 1000));
   });
 
   it('makes the same requests on --dry-run and leaves the file as it was', async () => {
@@ -204,6 +211,23 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
     expect(await run(fetchImpl)).toBe(0);
     expect(calls.filter((c) => c.url === url)).toHaveLength(2);
     expect(readFileSync(out, 'utf8')).toBe(EXPECTED);
+  });
+
+  it('starts a retry, and the request after it, a second after the one before, on the shortest backoff', async () => {
+    // Jitter at its lowest: the client's first backoff is 800 ms, and its gate alone would let the retry out then
+    // and the next address at once after it.
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    const url = rosterUrl(9002);
+    const { fetchImpl, calls } = upstream({ [url]: [{ status: 503 }, { json: fx.responses[url] }] });
+    expect(await run(fetchImpl)).toBe(0);
+    const urls = calls.map((c) => c.url);
+    const retry = urls.lastIndexOf(url);
+    expect(urls.slice(retry - 1, retry + 2)).toEqual([url, url, rosterUrl(9003)]);
+    expect(slept).toContain(800);
+    const gaps = calls.slice(1).map((c, i) => c.at - calls[i].at);
+    expect(gaps.every((ms) => ms >= 1000), String(gaps)).toBe(true);
+    expect(gaps[retry - 1]).toBe(1000);
+    expect(gaps[retry]).toBe(1000);
   });
 
   it('fails at once on a 404, naming the address, and writes nothing', async () => {

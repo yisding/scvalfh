@@ -42,7 +42,7 @@ rows: every kept row is as received, but for the keys removed below.
 - `scheduler-matches-2164-824778-2026-12-06T1319Z.json`:
   `scheduler-matches?filter[event_id]=2164&filter[id]=824778&page=1`, an envelope of the one row (`filter[id]`
   narrows the list): 824778, 3-0 in three sets all played (`scheduler_scoring_method_id` 2), its seats'
-  tracking labels the string `Unavailable`. The module builds no `filter[id]` address (no call of the plan's
+  tracking labels the string `Unavailable`, which `normalize` reads as no label. The module builds no `filter[id]` address (no call of the plan's
   needs one); the capture put the filter in before the page.
 - `scheduler-courts-2136-p2-2026-12-06T1319Z.json`: `scheduler-courts?filter[event_id]=2136&page=2`, an envelope
   (page 2 of 12, 236 courts, 20 to a page); 3 of its 20 rows kept: 32892 and 32893 (the kept 2136 matches'

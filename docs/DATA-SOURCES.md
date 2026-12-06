@@ -4301,7 +4301,8 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   with players on 2026-11-27 (it starts Jan 9, 2027). 1,185 roster requests and 2 team lists, no 403 or 429.
   Since 2026-12-06 the fetch (`scripts/fetch-club-rosters-ncva.mjs`) goes through `lib/sources/http.ts`: the
   site's descriptive User-Agent (the command runs it as the volleyball build, which the User-Agent names), a 15 s
-  timeout, retries on 429/5xx only, one request at a time with starts a second apart; until then it sent Node's
+  timeout, retries on 429/5xx only, one request at a time with starts a second apart, a retry's too (the module's
+  `pacedFetch` spaces every attempt; the client's own gate spaces only each address's first try); until then it sent Node's
   default User-Agent. Its addresses and its reading of a list and of a roster are `lib/sources/tm2sign.ts`'s
   (§1.18): `normalizeRoster` copies the players' two names and neither the staff nor a jersey. The requests are the
   same (a team list with no `page`, which answers every row: 889 for the 2026 league on 2026-12-06, then each
@@ -4511,7 +4512,9 @@ bullets marked "corrected" below.
   round 3, group 1, pool 1, and `16R3G1B1M1*W` (or `*L`) the winner (or loser) of that bracket's match 1. The
   label's first part is the `friendly_label` of the pool or match it points at. A four-team bracket read whole:
   M1 and M2 take the pools' finishers, M3 the two winners and M4 the two losers. A first-round pool match carries
-  no label (`null`); corrected 2026-12-06: a later round's pool match carries both when its seats are filled from an
+  no label: `null`, or the string `Unavailable` in both seats (the Premier League 2164: 30 of the 100 matches on
+  its page 4, ids from 825063, and 824778; `null` on its pages 5 and 26), which points at nothing and which
+  `normalize` reads as `null` like the other; corrected 2026-12-06: a later round's pool match carries both when its seats are filled from an
   earlier round (801294, `11R2G1P1M1`: `11R1G1B1M2*W` and `11R1G1P6-2nd`; 48 of the league's first 100 matches).
   697 of the 16s' 1,522 matches are bracket matches.
 - **A pool's record comes from its matches (2026-12-06).** `scheduler-pool-brackets/<id>` answers the one record
@@ -4557,7 +4560,7 @@ bullets marked "corrected" below.
   name, days and public flag; an age group's, round's (with its public flag and `is_league_standings_round`),
   group's, pool's or bracket's and court's (with its site) ids, names and order; a team's row id, age group, name,
   club and USAV code; a match's start and end as instants, court, round, group, pool or bracket, both seats (team,
-  seeds, tracking label, sets won), every set's points as the match holds them, winner and loser, `is_split`,
+  seeds, tracking label, the placeholder `Unavailable` as none, sets won), every set's points as the match holds them, winner and loser, `is_split`,
   `is_tiebreaker`, `friendly_label` and its work team's id; a team's place, league score and finish in each round.
   `normalizeRoster` gives a roster's players, two names each (§1.17). **Dropped on purpose** (the plan's list): a
   match's four officials' slots, a roster's staff, `is_published` (not the visibility flag, above) and a team's

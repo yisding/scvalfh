@@ -20,6 +20,7 @@ import { HttpError, type HttpResponse } from '../lib/sources/http';
 import {
   MAX_PAGES,
   NCVA_COMPANY_ID,
+  TM2_SPACING_MS,
   courtsUrl,
   divisionsUrl,
   eventUrl,
@@ -38,6 +39,7 @@ import {
   normalizeRounds,
   normalizeStandings,
   normalizeTeams,
+  pacedFetch,
   parseListPage,
   poolBracketsUrl,
   readPaged,
@@ -243,6 +245,52 @@ describe('paging', () => {
     const pages = envelopes(rowsOf(45));
     pages[2] = { ...pages[2], data: rowsOf(3) };
     await expect(readPaged(urlOf, pagedGet(pages).get)).rejects.toThrow(`tm2sign: ${urlOf(1)} gave 43 rows of the 45 it counts`);
+  });
+});
+
+describe('the paced fetch', () => {
+  /** A fetch that records each start on a clock only the injected sleep moves. */
+  function clocked() {
+    let clock = 5_000;
+    const starts: Array<[string, number]> = [];
+    const slept: number[] = [];
+    const sleep = async (ms: number) => {
+      slept.push(ms);
+      clock += ms;
+    };
+    const fetchImpl = (async (input: RequestInfo | URL) => {
+      starts.push([String(input), clock]);
+      return new Response('[]');
+    }) as typeof fetch;
+    return { starts, slept, sleep, now: () => clock, tick: (ms: number) => (clock += ms), fetchImpl };
+  }
+
+  it('starts each call a second after the one before began, and the first at once', async () => {
+    const c = clocked();
+    const paced = pacedFetch(c.fetchImpl, { sleep: c.sleep, now: c.now });
+    expect(TM2_SPACING_MS).toBe(1000);
+    await paced('a');
+    c.tick(300); // an answer, or a backoff, that took 300 ms
+    await paced('b');
+    c.tick(2500); // longer than the second: no wait
+    await paced('c');
+    expect(c.starts).toEqual([
+      ['a', 5000],
+      ['b', 6000],
+      ['c', 8500],
+    ]);
+    expect(c.slept).toEqual([700]);
+  });
+
+  it('sends calls made together one after another, a second apart', async () => {
+    const c = clocked();
+    // The clock stands still while the three are made: each takes its slot then, so the waits, begun together,
+    // end a second and two seconds on.
+    const waits: number[] = [];
+    const paced = pacedFetch(c.fetchImpl, { sleep: async (ms) => void waits.push(ms), now: c.now });
+    await Promise.all(['a', 'b', 'c'].map((u) => paced(u)));
+    expect(c.starts.map(([u]) => u)).toEqual(['a', 'b', 'c']);
+    expect(waits).toEqual([1000, 2000]);
   });
 });
 
@@ -519,6 +567,9 @@ describe('normalize', () => {
     const allPlayed = oneMatch(threeNil);
     expect(allPlayed.sets).toHaveLength(3);
     expect(allPlayed.sides.map((s) => s.setsWon)).toEqual([3, 0]);
+    // Its seats carry the placeholder `Unavailable`, which points at nothing: read as no label.
+    expect([threeNil.position_one_tracking_label, threeNil.position_two_tracking_label]).toEqual(['Unavailable', 'Unavailable']);
+    expect(allPlayed.sides.map((s) => s.trackingLabel)).toEqual([null, null]);
     // No match read holds a fourth set (DATA-SOURCES §1.18): sets four and five on an edited copy.
     const five = oneMatch({
       ...threeNil,
@@ -567,6 +618,12 @@ describe('normalize', () => {
     expect(bracket.workTeamId).toBe(248667);
     const firstRound = oneMatch(matchRow(rows, 801259));
     expect(firstRound.sides.map((s) => s.trackingLabel)).toEqual([null, null]);
+    // Only the exact placeholder is read as none; a label that merely contains the word is kept.
+    const row = matchRow(rows, 801259);
+    expect(oneMatch({ ...row, position_one_tracking_label: 'Unavailable', position_two_tracking_label: 'unavailable' }).sides.map((s) => s.trackingLabel)).toEqual([
+      null,
+      'unavailable',
+    ]);
     expect(firstRound.label).toBe('11R1G1P1M2');
     expect(firstRound.workTeamId).toBe(249667);
   });
@@ -661,6 +718,10 @@ describe('normalize', () => {
     expect(normalizeStandings(placeless, 10252).rows.map((r) => r.teamId)).toEqual([248400, 246624, 246390]);
     const twice = capture('league-standings-10252') as Row[];
     expect(() => normalizeStandings([...twice, twice[0]], 10252)).toThrow('is listed twice');
+    const badKey = capture('league-standings-10252') as Row[];
+    const keyed = badKey[0].rounds as Record<string, unknown>;
+    badKey[0].rounds = { ...keyed, x: keyed['21180'] };
+    expect(() => normalizeStandings(badKey, 10252)).toThrow('has a round x, not a round id');
   });
 
   it('refuses a row of another event, a row listed twice, another time zone and a row missing a field', () => {
@@ -676,6 +737,10 @@ describe('normalize', () => {
     );
     const event = capture('event-2136') as Row;
     expect(() => normalizeEvent({ ...event, timezone: 'UTC' })).toThrow('tm2sign: event 2136 is in UTC, not America/Los_Angeles');
+    const profile = event.schedulerEventProfile as Row;
+    expect(() => normalizeEvent({ ...event, schedulerEventProfile: { ...profile, event_id: 2164 } })).toThrow(
+      "tm2sign: event 2136's scheduler profile is of event 2164",
+    );
     const noStart: Row = { ...rows[0] };
     delete noStart.start_time;
     expect(() => normalizeMatches([noStart], 2136)).toThrow();
@@ -718,6 +783,9 @@ describe('normalize', () => {
     expect(() => normalize({ ...raw, standings: [...raw.standings, { divisionId: 10252, rows: [] }] })).toThrow(
       'tm2sign: the standings of division 10252 are given twice',
     );
+    // Standings come out by division id, whatever the order they were read in.
+    const twoDivisions = normalize({ ...raw, standings: [{ divisionId: 10258, rows: [] }, ...raw.standings] });
+    expect(twoDivisions.standings.map((s) => s.divisionId)).toEqual([10252, 10258]);
     // A list read from another event's filter is refused here too.
     expect(() => normalize({ ...raw, teams: captureRows('scheduler-teams-2164-p22') })).toThrow('is of event 2164, not 2136');
   });

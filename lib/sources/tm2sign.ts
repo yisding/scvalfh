@@ -3,7 +3,8 @@
  * DATA-SOURCES §1.18 and §1.17): the address of every call the plan reads, how a list is paged, and the pure
  * normalization of its rows into plain typed values. scripts/fetch-club-rosters-ncva.mjs reads team lists and
  * rosters through it; the event file's fetch (pull request 3 of the plan) will read the rest. Nothing here opens a
- * connection: the two functions that read (`tm2signJson`, `readPaged`) are handed the caller's client.
+ * connection: the two functions that read (`tm2signJson`, `readPaged`) are handed the caller's client, and
+ * `pacedFetch` wraps the caller's fetch so every attempt, a retry too, starts a second after the one before.
  *
  * The API, as read on 2026-12-06 (events 2136, 2147, 2164 and 2585):
  *   - With `page=N` every list answers a Laravel envelope (`current_page`, `data`, `last_page`, `per_page`,
@@ -21,7 +22,9 @@
  *   - An unplayed set is `null`; 0 is a score (match 801295: 25-0). An unplayed match has null winner, loser, set
  *     counts and points (2164's 818038). No match holds a fourth set; the fields run to `_score_five`, and a 3-0
  *     is three sets all played under scoring method 2 (2164's 824778).
- *   - A pool match carries tracking labels too when its seats come from an earlier round (801294).
+ *   - A pool match carries tracking labels too when its seats come from an earlier round (801294). A first-round
+ *     pool seat carries `null` or the string `Unavailable` (2164: 30 of the 100 matches on page 4, ids from
+ *     825063, and 824778; `null` on pages 5 and 26); normalize gives null for both.
  *   - A team row has no age-group field (its `event_division_id`, and the code's `G16`); a row with no code also
  *     has null `region`, `state`, `club_team_id` and `event_registration_id` (2164's 271806).
  *   - The events list leaves `schedulerEventProfile` out (the key is absent); `events/<id>` carries it and no
@@ -53,7 +56,7 @@
 
 import { z } from 'zod';
 
-import type { HttpClient } from './http';
+import { type HttpClient, sleepReal } from './http';
 
 const API = 'https://tm2sign.com/api/public';
 
@@ -65,6 +68,8 @@ export const NCVA_COMPANY_ID = 11;
 export const UNPAGED_MATCH_ROWS = 100;
 /** No filtered list read so far is longer (the 2026 league's matches are 89 pages): past this, the filter was not read. */
 export const MAX_PAGES = 500;
+/** The tracking label a seat that comes from nowhere sometimes carries instead of null (2164's 824778). */
+const UNAVAILABLE_LABEL = 'Unavailable';
 
 const fail = (message: string): never => {
   throw new Error(`tm2sign: ${message}`);
@@ -276,6 +281,35 @@ export async function tm2signJson(http: Pick<HttpClient, 'text'>, url: string): 
   }
 }
 
+/** The least time between the starts of two requests to TM2Sign, retries included: one request a second. */
+export const TM2_SPACING_MS = 1000;
+
+/**
+ * `fetchImpl` paced so every call starts at least `spacingMs` after the one before it began. Handed to HttpClient
+ * as its `fetchImpl`, it paces each attempt, retries included: HttpClient's own gate spaces the start of each
+ * `text()` call, but its retries run inside that one call after their backoff alone (1 s ±20 % for the first), so
+ * the retry, and the request after it, could start under a second after the one before. A retry still waits its
+ * backoff first, then this. Each call takes its slot when it is made, so calls made together go out in turn.
+ * `sleep` and `now` are the test seams; the wait runs inside the client's 15 s timeout, which it shortens by up to
+ * the second.
+ */
+export function pacedFetch(
+  fetchImpl: typeof fetch,
+  opts: { spacingMs?: number; sleep?: (ms: number) => Promise<void>; now?: () => number } = {},
+): typeof fetch {
+  const spacingMs = opts.spacingMs ?? TM2_SPACING_MS;
+  const sleep = opts.sleep ?? sleepReal;
+  const now = opts.now ?? Date.now;
+  let next = Number.NEGATIVE_INFINITY;
+  return (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const start = Math.max(now(), next);
+    next = start + spacingMs;
+    const wait = start - now();
+    if (wait > 0) await sleep(wait);
+    return fetchImpl(input, init);
+  }) as typeof fetch;
+}
+
 // ---------------------------------------------------------------- normalized values
 
 /** An event (`events/<id>`). */
@@ -402,7 +436,10 @@ export interface Tm2MatchSide {
   seed: number | null;
   /** `_seed_root_number`, as given (801258's position two: 3, in a pool of three). */
   poolSeed: number | null;
-  /** Where the seat's team comes from ("16R3G1P1-1st", "16R3G1B1M1*W"): what a bracket is drawn from. Null where the source gives none. */
+  /**
+   * Where the seat's team comes from ("16R3G1P1-1st", "16R3G1B1M1*W"): what a bracket is drawn from. Null where the
+   * source gives none, or gives the placeholder `Unavailable`.
+   */
   trackingLabel: string | null;
   /** `_match_set_wins`, or null before a result. */
   setsWon: number | null;
@@ -761,10 +798,16 @@ function setsOf(m: z.infer<typeof MatchSchema>): Array<[number, number]> {
   return sets;
 }
 
+/** A seat's tracking label as read, the placeholder `Unavailable` (a seat that comes from nowhere) as null. */
+function trackingLabel(label: string | null): string | null {
+  return label === UNAVAILABLE_LABEL ? null : label;
+}
+
 /**
  * An event's matches (`scheduler-matches`), by id: times as instants, both seats, every set's points as the match
- * holds them, winner, loser, flags as read and the work team's id. The officials' slots and `is_published` are never
- * read. Fails on another time zone and on a set with one side's points or after a missing one.
+ * holds them, winner, loser, flags as read, the tracking labels (the placeholder `Unavailable` as null) and the
+ * work team's id. The officials' slots and `is_published` are never read. Fails on another time zone and on a set
+ * with one side's points or after a missing one.
  */
 export function normalizeMatches(rows: unknown, eventId: number): Tm2Match[] {
   return eventRows('match', MatchSchema, rows, eventId).map((m) => {
@@ -773,7 +816,7 @@ export function normalizeMatches(rows: unknown, eventId: number): Tm2Match[] {
       teamId: m[`position_${p}_scheduler_team_id`],
       seed: m[`position_${p}_seed_number`],
       poolSeed: m[`position_${p}_seed_root_number`],
-      trackingLabel: m[`position_${p}_tracking_label`],
+      trackingLabel: trackingLabel(m[`position_${p}_tracking_label`]),
       setsWon: m[`position_${p}_match_set_wins`],
     });
     return {

@@ -18,7 +18,7 @@
  * `api/public/scheduler-teams/<team>/roster` its players (first and last name, jersey) and staff. robots.txt
  * disallows the app's /app/event/ pages, not /api/public/. Read through lib/sources/http.ts (the site's
  * descriptive User-Agent, a 15 s timeout, retries on 429/5xx only), one request at a time, starts a second
- * apart; the addresses and the reading of a list are lib/sources/tm2sign.ts's. Run with tsx as the volleyball
+ * apart, a retry's too (lib/sources/tm2sign.ts's `pacedFetch`); the addresses and the reading of a list are lib/sources/tm2sign.ts's. Run with tsx as the volleyball
  * build, which `pnpm fetch-club-rosters:volleyball` does: the User-Agent names the build's site, so the entry
  * refuses any other. The file keeps its .mjs name, which is written into the file it writes.
  *
@@ -53,9 +53,11 @@ import { fileURLToPath } from 'node:url';
 import { parseFetchedAtFlag } from '../lib/cli-flags';
 import { HttpClient } from '../lib/sources/http';
 import {
+  TM2_SPACING_MS,
   UNPAGED_MATCH_ROWS,
   eventUrl,
   normalizeRoster,
+  pacedFetch,
   parseListPage,
   readPaged,
   rosterUrl,
@@ -123,16 +125,20 @@ async function teamRows(get, eventId) {
 /**
  * @param {readonly string[]} argv
  * @param {typeof fetch} [fetchImpl] the test seam (HttpClient's)
- * @param {(ms: number) => Promise<void>} [sleep] the test seam for the client's pacing and backoff
+ * @param {(ms: number) => Promise<void>} [sleep] the test seam for the pacing and the client's backoff
+ * @param {() => number} [now] the test seam for the pacing's clock (Date.now)
  * @returns {Promise<number>}
  */
-export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined) {
+export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined, now = undefined) {
   const args = parseArgs(argv);
   if (args.help) {
     console.log(USAGE);
     return 0;
   }
-  const http = new HttpClient({ concurrency: 1, spacingMs: 1000, onLog: (line) => console.log(line), fetchImpl, ...(sleep ? { sleep } : {}) });
+  // The pacing is the paced fetch's, which spaces every attempt a second apart, retries included; the client's
+  // own gate would space only the first try of each address, so it is left at 0, one request at a time.
+  const paced = pacedFetch(fetchImpl, { spacingMs: TM2_SPACING_MS, ...(sleep ? { sleep } : {}), ...(now ? { now } : {}) });
+  const http = new HttpClient({ concurrency: 1, spacingMs: 0, onLog: (line) => console.log(line), fetchImpl: paced, ...(sleep ? { sleep } : {}) });
   /** @param {string} url */
   const get = (url) => tm2signJson(http, url);
   // Each read is the clock's, as before, unless --fetched-at pins it.
