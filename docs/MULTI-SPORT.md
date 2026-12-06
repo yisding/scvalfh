@@ -703,13 +703,31 @@ December"). What the review changed:
   - *The repository is public*, so GitHub Actions' standard runners cost nothing. That is the lever: a build made
     there spends no Cloudflare build minute.
   - *The options, least work first.*
-    1. *Finish the watch paths* (the dashboard, no code). The four other Workers leave out `data/val-soccer/`, as
-       they already leave out soccer's and basketball's folders (each build picks its own sport's copy of a data
-       file and refuses another's: `lib/players/player-index.ts` and its siblings), and the NCVA files
-       (`data/volleyball/ncva-*`, which the plan's loader leaves empty outside the volleyball build); every Worker
-       leaves out `docs/**`, `README.md` and `tests/**`, which no build reads. A tournament commit then builds one
-       Worker, not five. It helps today (a VAL refresh builds five Workers twice a day for one site), but a
-       tournament day is still about 40 builds.
+    1. *Finish the watch paths* (pull request #300, then the dashboard). Every Worker builds on everything (`*`)
+       but `docs/*`, `tests/*`, `.github/*`, the root's Markdown (`README.md`, `AGENTS.md`, `CLAUDE.md`) and the
+       other four sports' whole data folders: each build renders only its own sport's copy of a data file, chosen by
+       the literal `process.env.SCVAL_SPORT` the build replaces (17 modules, `lib/players/player-index.ts` and its
+       siblings). So no NCVA-only exclusion is needed: the volleyball folder is out of the other four Workers whole.
+       The shared files at `data/` itself stay in. `scripts/build-watch-paths.ts` is the record
+       (`pnpm -s watch-paths` prints the lines to paste), and `tests/build-watch-paths.test.ts` holds it to the code.
+       It walks the build's imports from app/, components/, proxy.ts, cloudflare.config.ts and the two configs. It
+       fails on any import of an excluded path, whether it names the file or a folder whose index it loads. It also
+       fails on any use of a sport's data that a build other than that sport's would evaluate, which it checks by
+       parsing the `SCVAL_SPORT` conditions around each use, not by looking for the text. Learned in the review:
+       - every build still bundles and parses all five sports' data files (static imports, counted in the Worker
+         gzip line), so a broken file in another sport's folder fails any build. The paths change when a site
+         rebuilds, never what it bundles;
+       - only a refresh that writes just `data/<sport>/` (scores, schedules) builds one Worker. The weekly roster
+         refresh writes `data/players.json`, the person-filed files and every sport's rosters
+         (`scripts/refresh-player-registry.sh`), so it builds all five, as it should;
+       - the paths live only in Cloudflare (Workers & Pages → the Worker → Settings → Build → Build watch paths, or
+         the Builds API's `path_includes`/`path_excludes`, which needs a user-owned token), never in the repository.
+         Excludes apply first. `*` matches zero or more characters, and whether it crosses `/` is not documented. A
+         push of 20 commits or more, of 3,000 files or more, or of none builds every Worker regardless;
+       - a Workers Build's check run is posted already finished (0s), so a build's length must be read in the
+         dashboard.
+       A tournament commit then builds one Worker, not five. It helps today (a VAL refresh builds five Workers twice
+       a day for one site), but a tournament day is still about 40 builds.
     2. *Fewer, cheaper commits.* Commit only when a shown fact changed (festival's content key: scores, standings,
        the schedule, never the read's time); every 15 minutes rather than 10; a window from the day's first
        posted match to an hour after its last; later, perhaps, only when a pool or bracket with a local team
@@ -759,8 +777,8 @@ December"). What the review changed:
 - *Events.* The Girls Far Western qualifier is on TM2Sign as 2580, 2581 and 2582 (§1.18; missing from the events
   list), so the condition under "Decided", "if TM2Sign lists it", is met and it is among the tournaments.
 
-**Open for the owner (2026-12-06).** In the Cloudflare dashboard: the build watch paths of option 1 (now), and the
-real build allowance and one Workers Build's time. For option 3, before the Golden State Challenge (Jan 16): a
+**Open for the owner (2026-12-06).** Merge pull request #300, then paste `pnpm -s watch-paths` into each Worker's build
+watch paths in the Cloudflare dashboard (option 1, now; the two change together); read the real build allowance and one Workers Build's time. For option 3, before the Golden State Challenge (Jan 16): a
 Cloudflare API token that can edit Workers and the account id, as repository secrets, and the volleyball Worker's
 build settings. The Sierra qualifier is in (owner, 2026-12-06).
 
