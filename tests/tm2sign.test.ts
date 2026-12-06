@@ -1,10 +1,15 @@
 /**
  * lib/sources/tm2sign.ts: TM2Sign's public API as the NCVA's events use it (DATA-SOURCES §1.18 and §1.17). The
  * addresses are held to the exact strings the roster fetch has sent and data/volleyball/club-rosters.json cites;
- * paging and the JSON reader run against pages and clients built in the test.
+ * paging and the JSON reader run against pages and clients built in the test. The captures (tests/fixtures/tm2sign/,
+ * its README) are eighteen answers of the source read once on 2026-12-06, trimmed, the officials' slots removed:
+ * their envelopes hold the source's own counts, and every key in them is scanned for a person's details.
  *
  * No test here touches the network or reads the clock.
  */
+
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
@@ -30,8 +35,20 @@ import {
   tm2signJson,
   usavAge,
 } from '../lib/sources/tm2sign';
+import { REPO } from './helpers';
 
 const API = 'https://tm2sign.com/api/public';
+
+const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'tm2sign');
+/** A capture's file: its call and ids, then the minute (UTC) it was read. */
+const CAPTURE = /^(.+)-\d{4}-\d{2}-\d{2}T\d{4}Z\.json$/;
+
+/** The capture named `stem`, parsed afresh on each call, so a test may edit its copy. */
+function capture(stem: string): unknown {
+  const files = readdirSync(FIXTURES).filter((f) => CAPTURE.exec(f)?.[1] === stem);
+  if (files.length !== 1) throw new Error(`no single capture ${stem}: ${files.join(', ')}`);
+  return JSON.parse(readFileSync(path.join(FIXTURES, files[0]), 'utf8')) as unknown;
+}
 
 describe('addresses', () => {
   it('writes every call the plan reads exactly, brackets as they are', () => {
@@ -251,5 +268,80 @@ describe('the JSON reader', () => {
     expect(err).toBeInstanceOf(Error);
     expect((err as Error).message).toBe(`tm2sign: ${url}: HTTP 400`);
     expect((err as Error).cause).toBe(thrown);
+  });
+});
+
+describe('the captures', () => {
+  it('give the page, last page, count and page size the source answered', () => {
+    const numbers = (stem: string) => {
+      const { page, lastPage, total, perPage } = parseListPage(capture(stem));
+      return { page, lastPage, total, perPage };
+    };
+    expect(numbers('events-11-p2')).toEqual({ page: 2, lastPage: 2, total: 122, perPage: 100 });
+    expect(numbers('scheduler-groups-2136-p1')).toEqual({ page: 1, lastPage: 17, total: 322, perPage: 20 });
+    expect(numbers('scheduler-pool-brackets-2136-10258-p1')).toEqual({ page: 1, lastPage: 5, total: 100, perPage: 20 });
+    expect(numbers('scheduler-matches-2136-p1')).toEqual({ page: 1, lastPage: 89, total: 8896, perPage: 100 });
+    expect(numbers('scheduler-matches-2136-date-p5')).toEqual({ page: 5, lastPage: 5, total: 412, perPage: 100 });
+    expect(numbers('scheduler-matches-2164-p1')).toEqual({ page: 1, lastPage: 30, total: 2911, perPage: 100 });
+    expect(numbers('scheduler-matches-2164-824778')).toEqual({ page: 1, lastPage: 1, total: 1, perPage: 100 });
+    expect(numbers('scheduler-courts-2136-p2')).toEqual({ page: 2, lastPage: 12, total: 236, perPage: 20 });
+    expect(numbers('scheduler-teams-2136-p1')).toEqual({ page: 1, lastPage: 45, total: 889, perPage: 20 });
+    expect(numbers('scheduler-teams-2164-p22')).toEqual({ page: 22, lastPage: 22, total: 427, perPage: 20 });
+    // A page past the last answers 200, empty, with the same counts.
+    expect(parseListPage(capture('scheduler-matches-2136-date-p6'))).toEqual({ rows: [], page: 6, lastPage: 5, total: 412, perPage: 100 });
+  });
+
+  it('read with no page, answer a bare array', () => {
+    for (const stem of [
+      'event-divisions-2136',
+      'scheduler-rounds-10252',
+      'scheduler-pool-brackets-2136-10258',
+      'scheduler-teams-2136',
+      'league-standings-10252',
+    ]) {
+      const answer = parseListPage(capture(stem));
+      expect(answer.page, stem).toBeNull();
+      expect(answer.rows.length, stem).toBeGreaterThan(0);
+    }
+  });
+
+  it('hold the envelope\'s own addresses, which drop the filters: no page address is taken from the source', () => {
+    const page = capture('scheduler-matches-2136-p1') as Record<string, unknown>;
+    expect(page.next_page_url).toBe(`${API}/scheduler-matches?page=2`);
+    expect(page.first_page_url).toBe(`${API}/scheduler-matches?page=1`);
+    expect(page.path).toBe(`${API}/scheduler-matches`);
+    expect((capture('scheduler-teams-2136-p1') as Record<string, unknown>).next_page_url).toBe(`${API}/scheduler-teams?page=2`);
+    expect((capture('scheduler-matches-2136-date-p5') as Record<string, unknown>).next_page_url).toBeNull();
+  });
+
+  it('hold the event\'s public flag on and off, and no flag on a row of the events list', () => {
+    const flag = (stem: string) =>
+      ((capture(stem) as Record<string, unknown>).schedulerEventProfile as Record<string, unknown>).is_result_lookup_public_view_enabled;
+    expect(flag('event-2136')).toBe(true);
+    expect(flag('event-2585')).toBe(false);
+    const listed = parseListPage(capture('events-11-p2')).rows as Array<Record<string, unknown>>;
+    expect(listed.map((r) => r.id)).toEqual([2585, 2587]);
+    for (const row of listed) expect(Object.keys(row)).not.toContain('schedulerEventProfile');
+  });
+
+  it('hold no official, staff member, phone number, user id, e-mail address, person\'s name or account', () => {
+    const files = readdirSync(FIXTURES).filter((f) => CAPTURE.test(f));
+    // Walked, so the scan cannot pass on an empty directory.
+    expect(files.length).toBeGreaterThan(10);
+    const keys = new Set<string>();
+    const walk = (value: unknown): void => {
+      if (Array.isArray(value)) {
+        for (const v of value) walk(v);
+      } else if (value !== null && typeof value === 'object') {
+        for (const [k, v] of Object.entries(value)) {
+          keys.add(k);
+          walk(v);
+        }
+      }
+    };
+    for (const f of files) walk(JSON.parse(readFileSync(path.join(FIXTURES, f), 'utf8')));
+    // An events row keeps its `stripe_description` and a venue its `stripe_location_id`, which name no account.
+    expect([...keys].filter((k) => /official|staff|phone|user_id|email|first_name|last_name|stripe_account/i.test(k))).toEqual([]);
+    expect(keys).toContain('position_one_scheduler_team_id');
   });
 });
