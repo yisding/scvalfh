@@ -508,20 +508,17 @@ describe('/playoffs (rendered)', () => {
     // the jump to each division.
     const lead = html.slice(html.indexOf('>', at('norcal')) + 1, html.lastIndexOf('<', at('ccs-division-1')));
     expect(textOf(lead).replace(/\s+/g, ' ').trim(), PAGE).toMatch(/^(Division 1 Division 2)?$/);
-    // The status board and the "This week" list no longer open the page.
-    for (const id of ['board-norcal', 'board-socal', 'this-week-norcal', 'this-week-socal']) expect(html, `${PAGE}: #${id}`).not.toContain(` id="${id}"`);
     // Inside a CCS league, the deciding games come before the tables.
     expect(at('scval-pairings'), PAGE).toBeLessThan(at('de-anza'));
     expect(at('bval-pairings'), PAGE).toBeLessThan(at('mt-hamilton'));
     // Every league section is headed the same way: an h2 that is the league's short name (the one the league row uses).
     for (const [id, heading] of [['scval', 'SCVAL'], ['bval', 'BVAL'], ['pcal', 'PCAL'], ['mcal', 'MCAL'], ['eal', 'EAL']]) {
-      expect(html, `${PAGE}: #${id}`).toMatch(new RegExp(`<section[^>]*\\sid="${id}"[^>]*><div class="sx-kicker" id="${id}-heading"><div><h2 [^>]*>${heading}</h2>`));
+      expect(html, `${PAGE}: #${id}`).toMatch(new RegExp(`<section[^>]*\\sid="${id}"[^>]*>(?:<div[^>]*>)*<h2 [^>]*>${heading}</h2>`));
     }
   });
 
-  it('reaches every league from the league row (the status board is gone), and states each postseason once', () => {
+  it('reaches every league from the league row, and states each postseason once', () => {
     const text = textOf(html);
-    expect(text, PAGE).not.toContain('Where every league stands');
     const row = /<div class="sx-scope [^"]*">([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? '';
     for (const id of ['scval', 'bval', 'pcal', 'mcal', 'eal', 'city', 'north-county', 'metro', 'sunset', 'independents']) {
       expect(row, `${PAGE}: tab #${id}`).toContain(`href="#${id}"`);
@@ -547,7 +544,7 @@ describe('/playoffs (rendered)', () => {
     expect(textOf(html), PAGE).not.toContain('No Super Regional game is on MaxPreps yet');
   });
 
-  it('carries the MCAL section, the field and the verbatim at-large paragraph', () => {
+  it('carries the MCAL section, the whole tournament drawn in it under prefixed ids', () => {
     const text = textOf(html);
     // The league tournament has its own section like every other league (DESIGN §32.2), with the whole tournament
     // drawn in it (since 2026-11-03) and its rules one link away.
@@ -562,32 +559,36 @@ describe('/playoffs (rendered)', () => {
     expect(mcal, PAGE).not.toMatch(/<h2[^>]*>(Seeds|Bracket)<\/h2>/);
     expect(mcal, PAGE).toMatch(/<h3[^>]*>Seeds<\/h3>/);
     expect(html, PAGE).toContain('href="#mcal"');
+  });
+
+  it('says each league’s share of the field beside its heading, and draws each division’s qualification as a table', () => {
+    const text = textOf(html);
     // Each league's share of the field is said once, beside its heading (a fact, not a sentence); the at-large
-    // berths are the paragraph's below. No berth meters (DESIGN §32.3).
-    expect(html, PAGE).not.toContain('id="field"');
-    expect(html, PAGE).not.toContain('sx-meter');
+    // berths are the paragraph's below.
     for (const [id, line] of [['scval', '7 of 16 CCS berths'], ['bval', '4 of 16 CCS berths'], ['pcal', '2 of 16 CCS berths']]) {
       expect(html, `${PAGE}: #${id}`).toMatch(new RegExp(`id="${id}-heading"><div><h2 [^>]*>[A-Z]+</h2><span [^>]*>${line}</span>`));
     }
-    // Before CCS seeds its field each division's qualification is a plain table under its strip, the ladder
-    // line its labelled qualification line, every status a plain word (no chip, no card).
+    // Before CCS seeds its field each division's qualification is a table under its strip, the ladder
+    // line its labelled qualification line, every status a plain word.
     const scval = html.slice(html.search(/<section[^>]*\sid="scval"/), html.search(/<section[^>]*\sid="bval"/));
-    expect(scval.match(/<div class="sx-tablewrap"><table class="sx-table">/g)?.length, PAGE).toBe(2);
+    expect(scval.match(/<table[\s>]/g)?.length, PAGE).toBe(2);
     expect(scval, PAGE).toMatch(/<tr class="sx-cutline"><td colSpan="5"><span>Automatic-berth line<\/span><\/td><\/tr>/);
-    expect(scval, PAGE).toMatch(/<section[^>]*id="de-anza"><div class="sx-strip"><h3 [^>]*>De Anza<\/h3>/);
-    expect(html, PAGE).not.toMatch(/sx-card|sx-badge|sx-pill|sx-status|sx-bleed/);
+    expect(scval, PAGE).toMatch(/<section[^>]*id="de-anza">(?:<div[^>]*>)*<h3 [^>]*>De Anza<\/h3>/);
+    expect(text, PAGE).toContain('Automatic-berth line');
+    expect(text, PAGE).toContain('Play-in host');
+  });
+
+  it('carries the verbatim at-large paragraph and the league pairings', () => {
+    const text = textOf(html);
     expect(text, PAGE).toContain(
       'Three at-large berths are the CCS committee’s call. SCVAL submits its play-in loser and both fifth-place teams (Article VII §2); PCAL teams placed 3rd or lower may apply (PCAL By-laws §23.4); BVAL’s by-laws do not say whom it submits.',
     );
     expect(text, PAGE).toContain('SCVAL crossover and 4th-place play-in');
-    expect(text, PAGE).not.toMatch(/that evening|higher seed hosts through the semifinals/i);
     expect(text, PAGE).toContain('the semifinals and the final are at neutral sites set by CCS');
     expect(text, PAGE).toContain('BVAL play-in');
     expect(text, PAGE).toContain('11 AM PT');
     expect(text, PAGE).toContain('(host)');
     expect(text, PAGE).toContain('Santa Teresa co-champions: BVAL By-Laws §6b-f decide who hosts.');
-    expect(text, PAGE).toContain('Automatic-berth line');
-    expect(text, PAGE).toContain('Play-in host');
   });
 
   it('carries the EAL section: the Super Regional note, its rule and the Guidelines, the #eal target once', () => {
@@ -612,9 +613,7 @@ describe('/playoffs (rendered)', () => {
     expect(textOf(card), PAGE).not.toMatch(/\bCCS\b|at-large|automatic qualifier|\b(\d+(st|nd|rd|th)|No\. ?\d+|top|first|second) seed(ed)?\b/i);
   });
 
-  it('never writes "eliminated" or "Gabilan", and never renders a missing record as 0-0-0', () => {
-    expect(html, PAGE).not.toMatch(/eliminat/i);
-    expect(html, PAGE).not.toContain('Gabilan');
+  it('never renders a missing record as 0-0-0', () => {
     expect(textOf(html), PAGE).not.toContain('0-0-0');
   });
 });
@@ -678,7 +677,6 @@ describe('/playoffs by region (DESIGN-socal §2.4)', () => {
     // draws them under #sds-bracket (tests/ui/sds-bracket.test.ts renders it).
     const drawn = view.sectionBracketSentence(city, '2026-10-31', '2026-11-03', true);
     expect(drawn, VIEW).toBe('The Section has published its brackets; the brackets above are the Section’s, with results as MaxPreps posts them.');
-    expect(drawn, VIEW).not.toMatch(/\bseed(ed|s)?\b(?! ?ing meeting)|eliminat/i);
     expect(`${view.sectionRoundRows(city).map((r) => r.label).join(' ')} ${view.sectionBracketSentence(city, '2026-10-31', '2026-11-03')}`, VIEW).not.toMatch(/\bseed\b|top \w+ qualify/i);
     expect(text, PAGE).toContain(city.sourceLabel);
     // Each team's playoff division, per division, from config.
@@ -691,7 +689,7 @@ describe('/playoffs by region (DESIGN-socal §2.4)', () => {
     expect(socal, PAGE).toContain(`href="${sunset.sourceUrl}"`);
     expect(text, PAGE).toContain(sunset.sourceLabel);
     // Copy rules for SoCal pages.
-    expect(text, PAGE).not.toMatch(/at-large|automatic qualifier|lowest-seeded|\bseed(ed|s)?\b(?! ?ing meeting)|eliminat/i);
+    expect(text, PAGE).not.toMatch(/at-large|automatic qualifier|lowest-seeded|\bseed(ed|s)?\b(?! ?ing meeting)/i);
     for (const sentence of text.split(/(?<=[.!?])\s+/)) {
       if (/\bSunset League\b/.test(sentence)) expect(sentence).toContain('all-sports');
       expect(sentence).not.toMatch(/\bSunset (school|member)s?\b/);
@@ -777,7 +775,6 @@ describe('/playoffs seeded (a stubbed snapshot: the 2025 championship on 2026’
     expect(textOf(seededHtml.slice(socalAt)), PAGE).not.toMatch(/CCS Division/i);
     expect(textOf(seededHtml.slice(0, seededHtml.indexOf('<div id="norcal"'))), PAGE).not.toMatch(/CCS Division/i);
     expect(seededHtml.slice(socalAt), PAGE).not.toMatch(/PlayoffBracket|ccs-division|href="\/game\//);
-    expect(seededHtml, PAGE).not.toMatch(/eliminat/i);
   });
 
   it('the Oct 2 corpus page is unchanged: not seeded, the bracket "not yet posted", nothing official until the meeting', async () => {

@@ -6,7 +6,8 @@
  *   - the same rows as the team pages: every listed player is a row of that school's roster view
  *     with at least one of the three lines, and every such row is listed, under its own school;
  *   - only schools with a listed player appear: a school with nobody listed is not named, linked
- *     or counted anywhere on the page, and a league with no listed school has no section or chip;
+ *     or counted anywhere on the page, and a league with no listed school has no section or chip
+ *     (held on rosters this file makes up, so it does not depend on which schools the files leave out);
  *   - regions: each region's leagues sit in that region's `data-region-scope` block, under the switcher;
  *   - privacy: nothing data/field-hockey/clubs.json or data/commitments.json keeps but never renders reaches the
  *     page, and the metadata names no player;
@@ -16,7 +17,7 @@
 
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import AboutPage from '../../app/about/page';
 import ClubsPage from '../../app/clubs/page';
@@ -24,7 +25,13 @@ import CommitsPage from '../../app/commits/page';
 import RecruitingPage, { metadata } from '../../app/recruiting/page';
 import TeamPage from '../../app/teams/[slug]/page';
 import TeamsPage from '../../app/teams/page';
-import { buildRecruitingView, ledeWords, regionSummary, schoolMeta } from '../../components/recruiting/recruiting-view';
+import {
+  buildRecruitingView,
+  ledeWords,
+  regionSummary,
+  schoolMeta,
+  type RecruitingView,
+} from '../../components/recruiting/recruiting-view';
 import { buildRosterView } from '../../components/teams/roster-view';
 import { getClubsFile } from '../../lib/players/clubs';
 import { getCommitsFile } from '../../lib/players/commits';
@@ -161,22 +168,9 @@ describe('/recruiting, rendered', () => {
     expect(commitmentLeaks(html, getCommitsFile(), { publicTerms: PUBLIC_TERMS })).toEqual([]);
   });
 
-  it('never names, links or anchors a school with nobody listed', () => {
-    const listedSlugs = new Set(view.regions.flatMap((r) => r.leagues).flatMap((l) => l.schools.map((s) => s.slug)));
-    const unlisted = TEAMS.filter((t) => !listedSlugs.has(t.slug));
-    expect(unlisted.length).toBeGreaterThan(0);
-    for (const t of unlisted) {
-      expect(html, t.slug).not.toContain(`id="${t.slug}"`);
-      expect(html, t.slug).not.toContain(`/teams/${t.slug}"`);
-      expect(html, t.slug).not.toContain(`/teams/${t.slug}#`);
-    }
+  it('prints no "nothing found" line and no league membership note', () => {
     expect(textOf(html)).not.toMatch(/nothing found|no recruiting profile, club or commitment found|no varsity roster/i);
-    // Nor by name: never a text of its own (a heading, a list), and no league membership note, each of
-    // which names or counts all its league's schools. Matched as whole text, since a school's name can
-    // be a player's first name (Marina), and skipped inside a listed school's (Carmel in Mt. Carmel).
-    const listedNames = TEAMS.filter((t) => listedSlugs.has(t.slug)).map((t) => t.name);
-    for (const t of unlisted.filter((u) => !listedNames.some((n) => n.includes(u.name))))
-      expect(html, t.name).not.toMatch(new RegExp(`>[^<]*\\b${t.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b(?! [A-Z])[^<]*<`));
+    // A membership note names or counts all of its league's schools, listed here or not.
     for (const l of view.regions.flatMap((r) => r.leagues)) {
       const note = getLeague(l.id as never).membershipNote;
       if (note) expect(textOf(html), l.id).not.toContain(note);
@@ -192,18 +186,90 @@ describe('/recruiting, rendered', () => {
   });
 });
 
+/**
+ * The rule that a school with nobody listed is not named, on rosters this file makes up: two schools of the registry
+ * have one player with a profile each, and every other school has a roster of players with nothing to list. So the
+ * rule is held on the same page whichever schools the committed files happen to leave out.
+ */
+describe('/recruiting over two listed schools', () => {
+  const LISTED = [TEAMS[0], TEAMS[TEAMS.length - 1]];
+  const listedSlugs = new Set<string>(LISTED.map((t) => t.slug));
+  const unlisted = TEAMS.filter((t) => !listedSlugs.has(t.slug));
+  /** As React escapes a text node. */
+  const escaped = (text: string) => text.replace(/&/g, '&amp;').replace(/'/g, '&#x27;');
+  let fixtureView: RecruitingView;
+  let fixtureHtml: string;
+
+  beforeAll(async () => {
+    const row = (key: string, name: string, profiles: { label: string; url: string }[]) => ({
+      key,
+      name,
+      facts: [{ text: '11', elsewhere: false }],
+      profiles,
+      clubs: [],
+      commitment: null,
+    });
+    vi.resetModules();
+    vi.doMock('../../components/teams/roster-view', async (original) => ({
+      ...(await original<typeof import('../../components/teams/roster-view')>()),
+      buildRosterView: (slug: string) => ({
+        rows: listedSlugs.has(slug)
+          ? [row('a', 'Ada Example', [{ label: 'NCSA profile', url: `https://example.com/${slug}` }]), row('b', 'Bea Example', [])]
+          : [row('c', 'Cy Example', [])],
+      }),
+    }));
+    vi.doMock('../../components/jv/jv-roster-view', async (original) => ({
+      ...(await original<typeof import('../../components/jv/jv-roster-view')>()),
+      buildTeamJvRosterView: () => null,
+    }));
+    fixtureView = (await import('../../components/recruiting/recruiting-view')).buildRecruitingView();
+    fixtureHtml = renderToStaticMarkup(createElement((await import('../../app/recruiting/page')).default));
+  });
+
+  afterAll(() => {
+    vi.doUnmock('../../components/teams/roster-view');
+    vi.doUnmock('../../components/jv/jv-roster-view');
+    vi.resetModules();
+  });
+
+  it('lists the two schools, one player each, and no league but theirs', () => {
+    const leagues = fixtureView.regions.flatMap((r) => r.leagues);
+    const schools = leagues.flatMap((l) => l.schools);
+    expect(schools.map((s) => s.slug).sort()).toEqual([...listedSlugs].sort());
+    for (const s of schools) expect(s.rows.map((r) => r.name)).toEqual(['Ada Example']);
+    expect(fixtureView.counts).toMatchObject({ players: 2, schools: 2, withProfile: 2, committed: 0 });
+    expect(leagues.length).toBeLessThanOrEqual(2);
+  });
+
+  it('never names, links or anchors a school with nobody listed', () => {
+    for (const t of LISTED) {
+      expect(fixtureHtml, t.slug).toContain(`id="${t.slug}"`);
+      expect(fixtureHtml, t.slug).toContain(`href="/teams/${t.slug}#roster"`);
+    }
+    // The school strips are the page's only h3s: one per listed school, and none of another.
+    const strips = [...fixtureHtml.matchAll(/<h3[^>]*>([^<]*)<\/h3>/g)].map((m) => m[1]);
+    expect(strips.sort()).toEqual(LISTED.map((t) => escaped(t.name)).sort());
+    for (const t of unlisted) {
+      expect(fixtureHtml, t.slug).not.toContain(`id="${t.slug}"`);
+      expect(fixtureHtml, t.slug).not.toContain(`/teams/${t.slug}"`);
+      expect(fixtureHtml, t.slug).not.toContain(`/teams/${t.slug}#`);
+    }
+    // Nor a player with nothing to list, at a listed school or at another.
+    expect(fixtureHtml).not.toContain('Bea Example');
+    expect(fixtureHtml).not.toContain('Cy Example');
+  });
+});
+
 describe('the pages that link /recruiting', () => {
   it('a team page with a listed player links its school’s block; one with none does not', async () => {
     const schools = view.regions.flatMap((r) => r.leagues).flatMap((l) => l.schools);
-    const withRows = schools[0];
-    expect(await renderTeam(withRows.slug)).toContain(`href="/recruiting#${withRows.slug}"`);
+    for (const s of schools.slice(0, 1)) expect(await renderTeam(s.slug)).toContain(`href="/recruiting#${s.slug}"`);
     // A school whose only rows are its own list's (MaxPreps lists nobody) links it too.
     const listOnly = schools.filter((s) => buildRosterView(s.slug)!.record === 'school');
-    expect(listOnly.map((s) => s.slug)).toEqual(['newport-harbor']);
     for (const s of listOnly) expect(await renderTeam(s.slug), s.slug).toContain(`href="/recruiting#${s.slug}"`);
     const listedSlugs = new Set(schools.map((s) => s.slug));
-    const without = TEAMS.find((t) => !listedSlugs.has(t.slug))!;
-    expect(await renderTeam(without.slug)).not.toContain('href="/recruiting');
+    const without = TEAMS.find((t) => !listedSlugs.has(t.slug));
+    if (without) expect(await renderTeam(without.slug)).not.toContain('href="/recruiting');
   });
 
   it('/teams, /clubs and /commits link it', () => {

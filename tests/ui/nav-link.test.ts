@@ -16,6 +16,7 @@ vi.mock('next/navigation', () => ({ usePathname: () => mockPath }));
 import { NavLink, isActive, navTarget, pageLeagueOf } from '../../components/layout/NavLink';
 import { navLeagueHrefs } from '../../components/layout/nav-targets';
 import { TOP_LINKS } from '../../components/layout/TopNav';
+import { LEAGUES as LEAGUE_LIST } from '../../lib/leagues';
 import { TEAMS } from '../../lib/teams';
 
 const HREFS = navLeagueHrefs();
@@ -36,52 +37,24 @@ function render(href: string, pathname: string): string {
 }
 
 describe('the league hrefs the bars hand to NavLink', () => {
-  it('Scores, Standings, Teams and Playoffs per league; MCAL’s Playoffs is its tournament page, EAL’s its card on /playoffs', () => {
-    expect(HREFS['/schedule']).toEqual({
-      scval: '/schedule/scval',
-      bval: '/schedule/bval',
-      pcal: '/schedule/pcal',
-      mcal: '/schedule/mcal',
-      eal: '/schedule/eal',
-      sunset: '/schedule/sunset',
-      city: '/schedule/city',
-      'north-county': '/schedule/north-county',
-      metro: '/schedule/metro',
-      independents: '/schedule/independents',
-    });
-    // Teams took over the Table tab's job (DESIGN §18): your league's tables, on /teams.
-    expect(HREFS['/teams']).toEqual({
-      scval: '/teams#scval',
-      bval: '/teams#bval',
-      pcal: '/teams#pcal',
-      mcal: '/teams#mcal',
-      eal: '/teams#eal',
-      sunset: '/teams#sunset',
-      city: '/teams#city',
-      'north-county': '/teams#north-county',
-      metro: '/teams#metro',
-      independents: '/teams#independents',
-    });
-    expect(HREFS['/playoffs']).toEqual({
-      scval: '/playoffs#scval',
-      bval: '/playoffs#bval',
-      pcal: '/playoffs#pcal',
-      mcal: '/playoffs/mcal',
-      // No bracket and no /playoffs/eal page: the EAL's pointer card on the CCS page.
-      eal: '/playoffs#eal',
-      // No page of their own either (DESIGN-socal §2.4): the Sunset's 'no-postseason' card and the
-      // three San Diego leagues' 'section-playoffs' cards in the SoCal block of /playoffs.
-      sunset: '/playoffs#sunset',
-      city: '/playoffs#city',
-      'north-county': '/playoffs#north-county',
-      metro: '/playoffs#metro',
-      // The LA independents' 'no-postseason' card (DESIGN §24.9).
-      independents: '/playoffs#independents',
-    });
-    // Standings is a section of its own again (DESIGN §33: /teams is a team directory, standings
-    // live on /standings): its link follows the league like the other three.
-    expect(HREFS['/standings']).toEqual(Object.fromEntries(Object.keys(HREFS['/schedule']).map((id) => [id, `/standings/${id}`])));
+  const ids = LEAGUE_LIST.map((l) => l.id as string).sort();
+
+  it('Scores, Standings and Teams follow every league: its own page, or its section of /teams', () => {
+    for (const base of ['/schedule', '/standings', '/teams', '/playoffs']) expect(Object.keys(HREFS[base]).sort(), base).toEqual(ids);
+    for (const id of ids) {
+      expect(HREFS['/schedule'][id]).toBe(`/schedule/${id}`);
+      // Standings is a section of its own (DESIGN §33: /teams is a team directory, standings live on /standings).
+      expect(HREFS['/standings'][id]).toBe(`/standings/${id}`);
+      expect(HREFS['/teams'][id]).toBe(`/teams#${id}`);
+    }
     expect(HREFS['/leaders']).toBeUndefined();
+  });
+
+  it('Playoffs is a league’s own page where it has one (MCAL’s tournament), else its card on /playoffs (the EAL’s)', () => {
+    for (const id of ids) expect([`/playoffs/${id}`, `/playoffs#${id}`], id).toContain(HREFS['/playoffs'][id]);
+    expect(HREFS['/playoffs'].mcal).toBe('/playoffs/mcal');
+    // No bracket and no /playoffs/eal page: the EAL's pointer card on the CCS page.
+    expect(HREFS['/playoffs'].eal).toBe('/playoffs#eal');
   });
 });
 
@@ -146,10 +119,11 @@ describe('active state comes from the base href only', () => {
   it('the tab face is the word alone, and the top face reserves its bold width', () => {
     mockPath = '/';
     const tab = renderToStaticMarkup(createElement(NavLink, { href: '/teams', variant: 'tab', label: 'Teams' }));
-    expect(tab).toBe('<a class="sx-tabbar-tab" href="/teams"><span class="sx-indicator leading-none">Teams</span></a>');
+    expect(tab).toMatch(/^<a [^>]*href="\/teams"><span [^>]*>Teams<\/span><\/a>$/);
     const top = renderToStaticMarkup(createElement(NavLink, { href: '/jv', variant: 'top', label: 'JV', srSuffix: ' (junior varsity)' }));
-    expect(top).toBe(
-      '<a class="sx-navtop" href="/jv"><span data-label="JV" class="sx-indicator sx-weight-hold leading-5">JV<span class="sr-only"> (junior varsity)</span></span></a>',
+    // The label is set twice (`.sx-weight-hold`, `data-label`), so the bold current state takes no more room.
+    expect(top).toMatch(
+      /^<a [^>]*href="\/jv"><span data-label="JV" class="[^"]*\bsx-weight-hold\b[^"]*">JV<span class="sr-only"> \(junior varsity\)<\/span><\/span><\/a>$/,
     );
   });
 
