@@ -242,7 +242,7 @@ async function collectEal(): Promise<EalCorpus> {
 /**
  * Every object reachable from the league config (lib/leagues.ts). A view model that embeds a
  * config object BY REFERENCE (e.g. `model.league.rules`) carries config, not copy the builder
- * wrote; config strings are tests/leagues.test.ts's business, so the walk skips them.
+ * wrote; config strings are tests/league-copy-rules.test.ts's business, so the walk skips them.
  */
 const configObjects = new Set<unknown>();
 function markConfig(value: unknown): void {

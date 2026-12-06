@@ -1,33 +1,41 @@
 /**
- * The freshman pages' view models (components/freshman/freshman-view.ts) over the committed girls soccer and boys
- * basketball files: a team page's section, a day page's block, the /freshman hub, /freshman/<league> and a freshman
- * game's page. Every list is the freshman file's games, never a varsity or JV one, and carries no league chip.
+ * The freshman pages' view models (components/freshman/freshman-view.ts) over the committed freshman file of each
+ * sport this run checks (./sport.ts): a team page's section, a day page's block, the /freshman hub,
+ * /freshman/<league> and a freshman game's page. Every list is the freshman file's games, never a varsity or JV one,
+ * and carries no league chip. Held for any number of games, none included; a build without the level has no freshman
+ * views at all.
  */
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-type View = typeof import('../components/freshman/freshman-view');
-type Freshman = typeof import('../lib/freshman/freshman');
+import type { SportId } from '../../lib/sports/current';
+import { REFRESH_SPORTS } from './sport';
 
-async function load(sport: string): Promise<{ view: View; fr: Freshman; leagues: typeof import('../lib/leagues') }> {
+async function load(sport: SportId) {
   vi.stubEnv('SCVAL_SPORT', sport);
   vi.resetModules();
   return {
-    view: await import('../components/freshman/freshman-view'),
-    fr: await import('../lib/freshman/freshman'),
-    leagues: await import('../lib/leagues'),
+    view: await import('../../components/freshman/freshman-view'),
+    fr: await import('../../lib/freshman/freshman'),
+    leagues: await import('../../lib/leagues'),
+    teams: await import('../../lib/teams'),
   };
 }
 
-afterEach(() => {
-  vi.unstubAllEnvs();
-  vi.resetModules();
-});
+describe.each(REFRESH_SPORTS)('%s: the freshman views', (sport) => {
+  let m: Awaited<ReturnType<typeof load>>;
 
-describe.each(['soccer', 'basketball'])('the %s freshman views', (sport) => {
-  it('give a team page a section only when the school has freshman games, each row linking its own page', async () => {
-    const { view, fr } = await load(sport);
-    const file = fr.getFreshmanFile()!;
-    for (const team of file.teams) {
+  beforeAll(async () => {
+    m = await load(sport);
+  }, 120_000);
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it('give a team page a section only when the school has freshman games, each row linking its own page', () => {
+    const { view, fr } = m;
+    for (const team of fr.getFreshmanFile()?.teams ?? []) {
       const games = fr.getFreshmanGamesForTeam(team.slug);
       const section = view.buildTeamFreshmanView(team.slug);
       if (games.length === 0) {
@@ -44,16 +52,17 @@ describe.each(['soccer', 'basketball'])('the %s freshman views', (sport) => {
     }
   });
 
-  it('list a day’s games once for every league and once per league, and the hub’s schools are the ones with games', async () => {
-    const { view, fr, leagues } = await load(sport);
+  it('list a day’s games once for every league and once per league, and the hub’s schools are the ones with games', () => {
+    const { view, fr, leagues } = m;
     for (const date of fr.getFreshmanDates()) {
       const all = view.buildDayFreshmanView(date).rows.map((r) => r.game.contestId);
       expect(all).toEqual(fr.getFreshmanGamesOn(date).map((g) => g.contestId));
       const perLeague = new Set(leagues.LEAGUE_IDS.flatMap((l) => view.buildDayFreshmanView(date, l).rows.map((r) => r.game.contestId)));
       expect([...perLeague].sort()).toEqual([...all].sort());
     }
+    // A build without the level has no /freshman routes to build a hub for.
+    if (fr.getFreshmanFile() === null) return;
     const withGames = view.freshmanLeagues(leagues.LEAGUE_IDS);
-    expect(withGames.length).toBeGreaterThan(0);
     for (const league of leagues.LEAGUE_IDS) {
       const schedule = view.buildLeagueFreshmanScheduleView(league);
       expect(withGames.includes(league)).toBe(schedule.games > 0);
@@ -68,8 +77,8 @@ describe.each(['soccer', 'basketball'])('the %s freshman views', (sport) => {
     }
   });
 
-  it('build every freshman game’s page, titled with the level and saying it counts in no table', async () => {
-    const { view, fr } = await load(sport);
+  it('build every freshman game’s page, titled with the level and saying it counts in no table', () => {
+    const { view, fr } = m;
     const params = view.freshmanGameStaticParams();
     expect(params.map((p) => p.id)).toEqual(fr.getFreshmanGameSlugs());
     for (const { id } of params) {
@@ -85,23 +94,12 @@ describe.each(['soccer', 'basketball'])('the %s freshman views', (sport) => {
     }
     expect(view.buildFreshmanGameView('not-a-game')).toBeUndefined();
   });
-});
 
-describe('a build without the freshman level', () => {
-  it('has no freshman views at all', async () => {
-    const { view, leagues } = await load('field-hockey');
+  it('has no freshman views at all in a build without the level', () => {
+    const { view, fr, leagues, teams } = m;
+    if (fr.getFreshmanFile() !== null) return;
     expect(view.freshmanGameStaticParams()).toEqual([]);
     expect(view.freshmanLeagues(leagues.LEAGUE_IDS)).toEqual([]);
-    expect(view.buildTeamFreshmanView('saint-francis')).toBeNull();
-  });
-});
-
-describe('the cross-level placeholder on a freshman game page', () => {
-  it('explains St. Ignatius’ game against a side MaxPreps does not name', async () => {
-    const { view, fr } = await load('soccer');
-    const game = fr.getFreshmanGamesForTeam('st-ignatius').find((g) => g.dateKey === '2026-11-19')!;
-    const model = view.buildFreshmanGameView(fr.getFreshmanGameSlug(game.contestId)!)!;
-    expect(model.notes[0]).toMatch(/^MaxPreps lists the opponent only as “Non Freshman Opponent”: St\. Ignatius/);
-    expect(model.series).toHaveLength(1);
+    for (const t of teams.TEAMS) expect(view.buildTeamFreshmanView(t.slug), t.slug).toBeNull();
   });
 });

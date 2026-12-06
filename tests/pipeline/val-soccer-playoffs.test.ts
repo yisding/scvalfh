@@ -10,13 +10,13 @@ import path from 'node:path';
 
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import type { Game } from '../lib/types';
-import { REPO } from './helpers';
+import type { Game } from '../../lib/types';
+import { REPO } from '../helpers';
 
 let g1: Game;
-let bracketLink: typeof import('../components/playoffs/bracket-link');
-let bracketPlace: typeof import('../components/playoffs/bracket-place');
-let data: typeof import('../lib/data');
+let bracketLink: typeof import('../../components/playoffs/bracket-link');
+let bracketPlace: typeof import('../../components/playoffs/bracket-place');
+let data: typeof import('../../lib/data');
 
 /** The corpus page with G1's seats ('4th' at home, '5th' away) filled with two teams. */
 function seededPage(): string {
@@ -32,16 +32,16 @@ function seededPage(): string {
 beforeAll(async () => {
   vi.stubEnv('SCVAL_SPORT', 'val-soccer');
   vi.resetModules();
-  const support = await import('./pipeline/support/run-corpus');
+  const support = await import('./support/run-corpus');
   const variant = support.writeTempVariant({ 'teamsideline/schedule/main': { rel: 'teamsideline/schedule/main.html', body: seededPage() } });
   const { snapshot } = await support.snapshotOf({ corpus: 'val-soccer-2026-11-21', variants: [variant] });
   const file = path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-val-')), 'snapshot.json');
   writeFileSync(file, JSON.stringify(snapshot));
   vi.stubEnv('SCVAL_SNAPSHOT', file);
   vi.resetModules();
-  data = await import('../lib/data');
-  bracketLink = await import('../components/playoffs/bracket-link');
-  bracketPlace = await import('../components/playoffs/bracket-place');
+  data = await import('../../lib/data');
+  bracketLink = await import('../../components/playoffs/bracket-link');
+  bracketPlace = await import('../../components/playoffs/bracket-place');
   const found = data.getSnapshot().games.find((g) => g.contestId === 'teamsideline:731407-g1');
   if (!found) throw new Error('the seeded G1 row published no game');
   g1 = found;

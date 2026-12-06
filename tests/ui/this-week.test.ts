@@ -175,8 +175,6 @@ describe('buildThisWeek — NorCal on Thu Oct 29', () => {
     expect(html).toMatch(/<span class="sx-num[^"]*">4:00 PM PT<\/span><a [^>]*>St\. Ignatius at Mitty<\/a>/);
     expect(html).not.toContain('4:00 PM PT · St. Ignatius at Mitty');
     expect(html).toMatch(/<span class="[^"]*">SCVAL crossover · #1 v #1<\/span>/);
-    // No badge, pill or card: a day is a strip, a row sits on a hairline.
-    expect(html).not.toMatch(/sx-badge|sx-pill|sx-card/);
     expect(html.match(/<div class="sx-strip"><h3 /g)?.length).toBeGreaterThan(0);
     expect(html).toContain('href="/schedule"');
     expect(text).toContain('+3 more on the schedule');

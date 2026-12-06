@@ -19,6 +19,7 @@ import {
 import { getTeamSearchIndex } from '../../lib/data';
 import { pinLabel } from '../../components/words/pin-label';
 import { searchTeams } from '../../lib/search';
+import { TEAMS } from '../../lib/teams';
 
 import { decodeEntities, stripTags } from './html-text';
 
@@ -84,8 +85,8 @@ describe('TeamFinder initial markup', () => {
 });
 
 describe('TeamFinder wiring to lib/search.ts', () => {
-  it('has the 102-team index', () => {
-    expect(index.teams).toHaveLength(102);
+  it('indexes every registry team', () => {
+    expect(index.teams).toHaveLength(TEAMS.length);
   });
 
   it('filter mode matches every team searchTeams matches, in its order, and lists none itself', () => {
