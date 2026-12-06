@@ -1,8 +1,7 @@
 /**
  * The team card's postseason copy (SPEC §10.5): one label, one sentence, a link and the honesty line for a
  * team's postseason, by its league's postseason kind. Read by the team view (components/teams/team-view.ts,
- * which wraps it in its pairing- and bracket-aware lines) and the home page's pinned cards (components/home/team-card.ts);
- * its phase lead (components/home/phase-lead.ts) uses `playInClause`. Server-only: it reads the snapshot through lib/data.
+ * which wraps it in its pairing- and bracket-aware lines). Server-only: it reads the snapshot through lib/data.
  */
 
 import { getGames, getLeaguePairings, getLeagueTournament, getStandingFor, getToday } from '../../lib/data';

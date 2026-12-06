@@ -171,5 +171,3 @@ export const UPCOMING_EVENTS: Readonly<Record<UpcomingEventId, UpcomingEventInfo
   },
 };
 
-/** Whether a path is one of these events' pages (the More sheet lights its tab on them). */
-export const UPCOMING_EVENT_BASES: readonly string[] = UPCOMING_EVENT_IDS.map((id) => UPCOMING_EVENTS[id].base);

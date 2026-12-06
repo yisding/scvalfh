@@ -1,8 +1,8 @@
 /**
  * A team's schedule, read for what comes next: the crossover or play-in it is seated in that MaxPreps has not
  * listed yet, its next official-only fixture and that fixture's opponent, and the predicates that split its games
- * into played ("Last") and still to come ("Next"). Shared by the team page (team-view.ts) and the home page's
- * pinned card (components/home/team-card.ts). Server-only: it reads the snapshot through lib/data.
+ * into played ("Last") and still to come ("Next"). Read by the team page (team-view.ts). Server-only: it reads the
+ * snapshot through lib/data.
  */
 
 import { getLeaguePairings, getStandingContext, getTeamBySlug } from '../../lib/data';

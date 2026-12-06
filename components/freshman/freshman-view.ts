@@ -22,7 +22,6 @@ import {
   recordString,
   shiftDateKey,
   shortDate,
-  sideOutcome,
   timeOfDayPT,
 } from '../../lib/format';
 import {
@@ -39,6 +38,7 @@ import {
   getFreshmanLevelScoreNote,
 } from '../../lib/freshman/freshman';
 import { getLeague } from '../../lib/leagues';
+import { finalsRecord } from '../../lib/results/finals-record';
 import { SPORT } from '../../lib/sports/current';
 import { getTeamBySlug, teamsInLeague } from '../../lib/teams';
 import type { Game, GameSide, LeagueId, Outcome, Team, TeamSlug } from '../../lib/types';
@@ -79,16 +79,7 @@ function inLeague(game: Game, league: LeagueId): boolean {
 
 /** A team's record over its listed freshman finals ('3-1', '2-0-1'); null before the first. */
 function recordOf(games: readonly Game[], teamId: string): string | null {
-  const t = { w: 0, l: 0, t: 0 };
-  for (const g of games) {
-    if (g.status !== 'final') continue;
-    const mine = g.home.teamId === teamId ? 'home' : g.away.teamId === teamId ? 'away' : null;
-    if (mine === null) continue;
-    const outcome = sideOutcome(g, mine);
-    if (outcome === 'W') t.w += 1;
-    else if (outcome === 'L') t.l += 1;
-    else if (outcome === 'T') t.t += 1;
-  }
+  const t = finalsRecord(games, teamId);
   return t.w + t.l + t.t === 0 ? null : recordString(t);
 }
 

@@ -173,8 +173,8 @@ describe('the head script', () => {
 
 describe('the followed-team stylesheet', () => {
   const slugs = festivalTeamSlugs();
-  const marks = buildFestivalFollowCss(slugs);
-  const cards = buildFestivalFollowCss(slugs, { marks: false, cards: true });
+  const marks = buildFestivalFollowCss(slugs, { event: 'festival' });
+  const cards = buildFestivalFollowCss(slugs, { marks: false, cards: true, event: 'festival' });
 
   it('is one @layer base block (it must beat preflight’s important [hidden] rule in that layer)', () => {
     for (const css of [marks, cards]) {
@@ -200,8 +200,8 @@ describe('the followed-team stylesheet', () => {
   });
 
   it('refuses a slug that is not a CSS identifier', () => {
-    expect(() => buildFestivalFollowCss(['ok', 'u16"]{x}'])).toThrow(/not a CSS identifier/);
-    expect(() => buildFestivalFollowCss(['9-lives'])).toThrow(/not a CSS identifier/);
+    expect(() => buildFestivalFollowCss(['ok', 'u16"]{x}'], { event: 'festival' })).toThrow(/not a CSS identifier/);
+    expect(() => buildFestivalFollowCss(['9-lives'], { event: 'festival' })).toThrow(/not a CSS identifier/);
   });
 
   // 118 teams: 9,239 B for the marks and 9,173 B for the cards on 2026-11-26 (1,255 and 1,214 B gzip), about 78 B

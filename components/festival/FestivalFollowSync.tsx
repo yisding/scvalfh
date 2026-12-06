@@ -12,7 +12,7 @@ import { useFestivalFollows, writeFollows } from './use-festival-follows';
  * the festival layout, which passes the slugs: the head script cannot carry them (it runs on every page of the
  * site). Renders nothing.
  */
-export function FestivalFollowSync({ knownSlugs, event = 'festival' }: { knownSlugs: readonly string[]; event?: FollowEventId }) {
+export function FestivalFollowSync({ knownSlugs, event }: { knownSlugs: readonly string[]; event: FollowEventId }) {
   const { follows, ready, available } = useFestivalFollows(event);
   const stale = ready && available && follows.some((s) => !knownSlugs.includes(s));
   // Writing to localStorage is the external-system sync an effect is for; no React state is set here.

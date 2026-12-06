@@ -23,7 +23,6 @@ import bundledShootingStar from '../../data/field-hockey/shootingstar.json';
 import bundledShootingStarClubs from '../../data/field-hockey/shootingstar-clubs.json';
 import { validateData } from '../data-file';
 import { getClub } from '../players/clubs';
-import { IS_FIELD_HOCKEY } from '../sports/current';
 import { FESTIVAL_EVENTS, type FestivalEventId } from './events';
 import { FestivalClubsFileSchema, type FestivalClubsFile } from './festival-clubs-schema';
 import { automaticClubName, clubMatchText, displayTeamName, matchesPrefix, slugify, uniqueSlug } from './festival-names';
@@ -98,24 +97,23 @@ const EMPTY: FestivalFile = {
 
 const EMPTY_CLUBS: FestivalClubsFile = { checkedOn: '1970-01-01', sources: [], clubs: [] };
 
-/** An event's file, validated, in field hockey's build; the empty festival in any other. */
-function bundledFile(raw: unknown): FestivalFile {
-  return IS_FIELD_HOCKEY ? loadFestival(raw) : EMPTY;
-}
+/**
+ * Each event's file, validated, in field hockey's build; the empty festival in any other. The test is the literal
+ * `process.env.SCVAL_SPORT`, which both builds replace with the sport's name (next.config.ts `env`, vite.config.ts
+ * `define`), and not lib/sports/current.ts IS_FIELD_HOCKEY: the bundler folds the literal and leaves the four files
+ * (about 1 MB of JSON) out of every other sport's Worker, as the per-sport loaders' chains do for their files
+ * (tests/sport-choices.test.ts). A flag imported from another module is not folded, so the files shipped.
+ */
+const FILES: Readonly<Record<FestivalEventId, FestivalFile>> =
+  (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'
+    ? { festival: loadFestival(bundled), shootingstar: loadFestival(bundledShootingStar) }
+    : { festival: EMPTY, shootingstar: EMPTY };
 
-/** An event's clubs file, validated against data/field-hockey/clubs.json, in field hockey's build only. */
-function bundledClubsFile(raw: unknown): FestivalClubsFile {
-  return IS_FIELD_HOCKEY ? loadFestivalClubs(raw) : EMPTY_CLUBS;
-}
-
-const FILES: Readonly<Record<FestivalEventId, FestivalFile>> = {
-  festival: bundledFile(bundled),
-  shootingstar: bundledFile(bundledShootingStar),
-};
-const CLUBS_FILES: Readonly<Record<FestivalEventId, FestivalClubsFile>> = {
-  festival: bundledClubsFile(bundledClubs),
-  shootingstar: bundledClubsFile(bundledShootingStarClubs),
-};
+/** Each event's clubs file, validated against data/field-hockey/clubs.json, in field hockey's build only. */
+const CLUBS_FILES: Readonly<Record<FestivalEventId, FestivalClubsFile>> =
+  (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'
+    ? { festival: loadFestivalClubs(bundledClubs), shootingstar: loadFestivalClubs(bundledShootingStarClubs) }
+    : { festival: EMPTY_CLUBS, shootingstar: EMPTY_CLUBS };
 
 /** The whole file of an event (the festival's by default). */
 export function getFestival(event: FestivalEventId = 'festival'): FestivalFile {

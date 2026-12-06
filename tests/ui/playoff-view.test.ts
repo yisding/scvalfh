@@ -538,9 +538,8 @@ describe('/playoffs (rendered)', () => {
   });
 
   it('renders no "This week" strip and no Super Regional results block on Oct 2, far from any postseason game', () => {
-    // components/playoffs/this-week.ts: the window (two days back, a week ahead) holds no tagged game and no
-    // config event on the corpus's day, so neither strip renders (no empty box); the EAL card's results block
-    // waits for the Super Regional's first day (Oct 30).
+    // The "This week" strip is no longer on the page; the EAL card's results block waits for the Super Regional's
+    // first day (Oct 30).
     expect(html, PAGE).not.toContain('id="this-week-norcal"');
     expect(html, PAGE).not.toContain('id="this-week-socal"');
     expect(textOf(html), PAGE).not.toContain('This week in the postseason');

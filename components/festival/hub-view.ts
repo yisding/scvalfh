@@ -4,7 +4,6 @@ import {
   byDayAndSlot,
   clubHref,
   divisionHref,
-  festivalModel,
   finalsOf,
   gameRow,
   latestAndNext,
@@ -183,7 +182,7 @@ function californiaClub(m: FestivalModel, club: FestivalClub, info: ReturnType<S
   };
 }
 
-export function buildHubView(m: FestivalModel = festivalModel(), site: SiteClubLookup = siteClubInfo): HubViewModel {
+export function buildHubView(m: FestivalModel, site: SiteClubLookup = siteClubInfo): HubViewModel {
   const { tournament, games, teams, fetchedAt } = m.file;
   const { text, complete } = statusLine(m);
   const { latest, next } = latestAndNext(m.file);
@@ -233,7 +232,7 @@ export interface FestivalChromeModel {
   tabs: { id: string; href: string; label: string }[];
 }
 
-export function buildChrome(m: FestivalModel = festivalModel()): FestivalChromeModel {
+export function buildChrome(m: FestivalModel): FestivalChromeModel {
   const { tournament, fetchedAt } = m.file;
   return {
     name: tournament.name,

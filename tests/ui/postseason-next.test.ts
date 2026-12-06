@@ -8,7 +8,7 @@
  *
  * - The SCVAL play-in reads "SCVAL play-in" (chip, game page), the crossover "SCVAL crossover"
  *   (lib/postseason/postseason-round-label.ts through describe-game postseasonTagOf).
- * - A team seated in a play-in MaxPreps has not listed gets that game as Next (team page and home card), never "no
+ * - A team seated in a play-in MaxPreps has not listed gets that game as Next (team page), never "no
  *   more games", even with a later game listed (the test gives the Mt. Hamilton #4 visitor, Willow Glen in 2026, a non-league game on Tue Nov 3); the empty state names the seeding meeting's day and the team's own played crossover.
  * - The team page's "CCS playoffs →" goes to `/playoffs#<league>-pairings` while the team has a pairing to play.
  */
@@ -26,14 +26,12 @@ import { writeTempSnapshot } from '../helpers';
 
 type Data = typeof import('../../lib/data');
 type TeamView = typeof import('../../components/teams/team-view');
-type TeamCard = typeof import('../../components/home/team-card');
 type Describe = typeof import('../../components/ui/describe-game');
 type GameView = typeof import('../../components/game/game-view');
 
 const priorEnv = process.env.SCVAL_SNAPSHOT;
 let data: Data;
 let teamView: TeamView;
-let teamCard: TeamCard;
 let describeGame: Describe;
 let gameView: GameView;
 
@@ -109,7 +107,6 @@ beforeAll(async () => {
   vi.resetModules();
   data = await import('../../lib/data');
   teamView = await import('../../components/teams/team-view');
-  teamCard = await import('../../components/home/team-card');
   describeGame = await import('../../components/ui/describe-game');
   gameView = await import('../../components/game/game-view');
 }, 600_000);
@@ -130,11 +127,6 @@ describe('the round label of a CCS league crossover-day game', () => {
     expect(gameView.buildGameViewOf(PLAY_IN_ID)?.contextLabel, 'components/game/game-view.ts').toBe('SCVAL play-in');
     expect(gameView.buildGameViewOf(CROSSOVER_ID)?.contextLabel).toBe('SCVAL crossover');
   });
-
-  it('the home card of a team in the play-in names it', () => {
-    const losAltos = teamCard.buildTeamViews().find((v) => v.slug === 'los-altos')!;
-    expect(losAltos.next?.kindLabel, 'components/home/team-card.ts kindLabel').toBe('SCVAL play-in');
-  });
 });
 
 describe('Next for a team seated in a play-in MaxPreps has not listed', () => {
@@ -154,20 +146,6 @@ describe('Next for a team seated in a play-in MaxPreps has not listed', () => {
     expect(v.nextCard.dateLabel).toBe('Sat Oct 31');
     // The Santa Teresa champion today (alone, or level co-champions named with "or").
     expect(v.nextCard.opponentName).toBe(bvalHost);
-  });
-
-  it('the home card shows it too, and only teams with one carry the field', () => {
-    const views = teamCard.buildTeamViews();
-    const wg = views.find((v) => v.slug === bvalVisitor)!;
-    expect(wg.next).toBeNull();
-    expect(wg.pairingNext).toMatchObject({
-      when: 'Sat Oct 31 · 11 AM PT',
-      note: 'From the BVAL tables today; MaxPreps has not listed this game yet.',
-      href: '/playoffs#bval-pairings',
-    });
-    expect(wg.pairingNext!.title).toBe(`BVAL play-in at ${bvalHost}`);
-    expect(views.find((v) => v.slug === 'mitty')!.pairingNext).toBeUndefined();
-    expect(views.filter((v) => v.pairingNext).length).toBeLessThanOrEqual(2);
   });
 
   it('the empty state names the seeding meeting and the team’s own played crossover', () => {

@@ -120,8 +120,8 @@ export function buildFestivalModel(
 
 const committed = new Map<FestivalEventId, FestivalModel>();
 
-/** The model of an event's committed files (the festival's by default), built once per event. */
-export function festivalModel(event: FestivalEventId = 'festival'): FestivalModel {
+/** The model of an event's committed files, built once per event. */
+export function festivalModel(event: FestivalEventId): FestivalModel {
   let m = committed.get(event);
   if (!m) {
     m = buildFestivalModel(getFestival(event), { clubs: festivalClubs(event), clubOfTeam: festivalClubOfTeam(event) }, FESTIVAL_EVENTS[event]);
@@ -133,10 +133,10 @@ export function festivalModel(event: FestivalEventId = 'festival'): FestivalMode
 // ---------------------------------------------------------------- hrefs and refs
 
 export const FESTIVAL_HREF = '/festival';
-/** An event's pages, under its base (FESTIVAL_HREF by default; FestivalModel.base). */
-export const divisionHref = (slug: string, base: string = FESTIVAL_HREF) => `${base}/${slug}`;
-export const teamHref = (slug: string, base: string = FESTIVAL_HREF) => `${base}/teams/${slug}`;
-export const clubHref = (slug: string, base: string = FESTIVAL_HREF) => `${base}/clubs/${slug}`;
+/** An event's pages, under its base (FestivalModel.base: FESTIVAL_HREF, or Shooting Star's). */
+export const divisionHref = (slug: string, base: string) => `${base}/${slug}`;
+export const teamHref = (slug: string, base: string) => `${base}/teams/${slug}`;
+export const clubHref = (slug: string, base: string) => `${base}/clubs/${slug}`;
 /** A placement game's anchor on its division page: 'game-b3' (game numbers are unique within a division). */
 export const gameAnchor = (number: string) => `game-${number.toLowerCase()}`;
 
