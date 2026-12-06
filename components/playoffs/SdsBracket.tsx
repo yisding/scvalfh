@@ -1,9 +1,9 @@
 import type { LiveBracketDivision } from '../../lib/postseason/sds-bracket';
 import { SEASON_CALENDAR_YEAR } from '../../lib/season';
-import { BracketView } from '../history/HistoryBracket';
 import ExternalLink from '../ui/ExternalLink';
 import SectionHeader from '../ui/SectionHeader';
 
+import { BracketView } from './BracketView';
 import { sdsBracketIntro, sdsBracketView } from './sds-bracket-view';
 
 /**
@@ -16,7 +16,7 @@ import { sdsBracketIntro, sdsBracketView } from './sds-bracket-view';
  * this component.
  *
  * Each division is a section under its own h2 ('Open Division', 'Division I', 'Division II', the field's
- * size beside it) drawn by the shared drawer (components/history/HistoryBracket.tsx BracketView →
+ * size beside it) drawn by the shared drawer (BracketView.tsx →
  * components/playoffs/Bracket.tsx), then one line under the last: where the brackets come from, the day
  * they were read, the sheet's link. The words are components/playoffs/sds-bracket-view.ts's: bare
  * numerals, never a seed word (scripts/copy-rules.ts SEED_CLAIM covers every San Diego surface), no
