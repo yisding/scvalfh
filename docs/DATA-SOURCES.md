@@ -3279,7 +3279,9 @@ On 2026-11-15 the owner gave four San Diego Section accounts: San Marcos `smhs_f
 page, and Canyon Hills' was not opened, so those three rest on the owner's word, as the note of each says. The owner also gave Archbishop Mitty's account, `amhsfh`, which replaces
 `mittyfieldhockey` (found by search on 2026-11-13), on the owner's word.
 
-On 2026-11-27 the owner gave Saratoga's, `togafieldhockey` ("Saratoga Field Hockey"; it names no city).
+On 2026-11-27 the owner gave Saratoga's, `togafieldhockey` ("Saratoga Field Hockey"; it names no city). On 2026-12-05
+the owner gave Del Mar's, `donsfieldhockey` (the school's teams are the Dons), which the BVAL guessing round had
+missed; Instagram refused the request that day, so it rests on the owner's word.
 
 **The other builds** (`data/soccer/`, `data/basketball/`, `data/volleyball/instagram.json`, 2026-11-14):
 the same method and rule for that build's program, the girls soccer, boys basketball or girls
@@ -3358,7 +3360,10 @@ not affiliated with the school; kept on the owner's word) and Monta Vista `mvgir
 Monta Vista Girl Soccer!"), which the guessing round had found but filed under Mountain View and never opened.
 MacDonald's followed, `condors_girlsoccer` ("Run by girls soccer team managers. Go condors!"): 64 of 123,
 every SCVAL soccer team. On 2026-11-28 the owner kept San Mateo's `sanmateogirlssoccer` and Notre Dame Belmont's
-`ndbsoccer`, as with the other team accounts whose bios say the school does not run them: 66 of 123.
+`ndbsoccer`, as with the other team accounts whose bios say the school does not run them: 66 of 123. On
+2026-12-05 the owner gave Aptos's, `aptoshighgirlssoccer`, in place of `aptossoccer` (kept by the guessing
+round, now rejected as a different account); on 2026-12-06, Westmont's `westmont_soccer` and Sacred Heart Prep's
+`shpwsoc`, neither opened, on the owner's word: 68 of 123.
 
 The owner also gave the six SCVAL volleyball accounts the rounds had not found: Los Altos `losaltosvolleyball`,
 Fremont `fremont.girlsvb`, Lynbrook `lynbrook.volleyball`, MacDonald `condorgirlsvb` ("Unofficial … Not affiliated
@@ -3372,7 +3377,7 @@ school's, `northsalinas_soccer` the boys', and `vchs_girlssoccer` and `nmcgirlss
 **Rejected profiles.** From this round on, a profile checked and turned down is kept in the file's `rejected`
 list (handle, the team it was checked for, why, the day), so a later round need not check it again. It is
 never linked, and a handle cannot be both a record and rejected (invariant 5 of `lib/social/instagram.ts`).
-Soccer's list holds 56: this round's, and the earlier soccer rounds' named above. The other builds'
+Soccer's list holds 57: this round's, the earlier soccer rounds' named above, and `aptossoccer` (2026-12-05). The other builds'
 files have none yet.
 
 ### 1.11 VOLLEYBALL RECRUITING — profiles, clubs and commitments (`data/volleyball/*.json`)
