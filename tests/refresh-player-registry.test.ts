@@ -131,7 +131,9 @@ describe('scripts/refresh-player-registry.sh', () => {
     expect(files).toContain('data/players.json');
     expect(files).toEqual(expect.arrayContaining(['data/player-accounts.json', 'data/commitments.json', 'data/soccer/clubs.json']));
     const curated = (f: string) => f === 'data/player-accounts.json' || f === 'data/commitments.json' || /^data\/[\w-]+\/clubs\.json$/.test(f);
-    expect(files.filter((f) => !f.endsWith('/player-index.json') && f !== 'data/players.json' && !curated(f))).toEqual([]);
+    // The rosters as the pages show them are built with the registry, so they ride with it.
+    expect(files).toEqual(expect.arrayContaining(['data/soccer/team-rosters.json', 'data/field-hockey/team-rosters.json']));
+    expect(files.filter((f) => !f.endsWith('/player-index.json') && !f.endsWith('/team-rosters.json') && f !== 'data/players.json' && !curated(f))).toEqual([]);
     expect(spawnSync('bash', [SCRIPT, '--files'], { cwd: tmpdir(), encoding: 'utf8' }).status).toBe(1);
   });
 

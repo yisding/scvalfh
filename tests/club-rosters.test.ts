@@ -25,53 +25,30 @@ import {
   type ClubRostersFile,
   type SchoolRow,
 } from '../lib/players/club-rosters';
-import type { ClubAffiliation, ClubsFile, ClubsView } from '../lib/players/clubs-schema';
+import type { ClubsView } from '../lib/players/clubs-schema';
 import { nameKey } from '../lib/players/name-compare';
+import { clubsViewOf, publishedRosters } from './helpers';
 
 const json = (rel: string): unknown => JSON.parse(readFileSync(rel, 'utf8'));
 const file = ClubRostersFileSchema.parse(json('data/soccer/club-rosters.json'));
 
-/**
- * data/soccer/clubs.json as the soccer pages read it (lib/players/clubs.ts): each membership on its person's MaxPreps
- * row this season (data/soccer/player-index.json), varsity before JV. Built here because this run may be any sport's.
- */
-const clubs: Pick<ClubsView, 'season' | 'clubs' | 'affiliations' | 'jvAffiliations'> = (() => {
-  const disk = json('data/soccer/clubs.json') as ClubsFile;
-  const index = json('data/soccer/player-index.json') as { season: string; rows: Array<[string, string, 'varsity' | 'jv', string | null, string]> };
-  const rowsOf = new Map<string, Array<{ team: string; level: string; athleteId: string; name: string }>>();
-  for (const [id, team, level, athleteId, name] of index.rows) {
-    if (athleteId !== null) rowsOf.set(id, [...(rowsOf.get(id) ?? []), { team, level, athleteId, name }]);
-  }
-  const affiliations: ClubAffiliation[] = [];
-  const jvAffiliations: ClubAffiliation[] = [];
-  for (const { playerId, name, ...tie } of disk.memberships) {
-    void name;
-    const rows = rowsOf.get(playerId) ?? [];
-    const row = rows.find((r) => r.level === 'varsity') ?? rows.find((r) => r.level === 'jv');
-    if (!row) continue;
-    (row.level === 'varsity' ? affiliations : jvAffiliations).push({ teamSlug: row.team, athleteId: row.athleteId, playerId, fullName: row.name, ...tie });
-  }
-  return { season: index.season, clubs: disk.clubs, affiliations, jvAffiliations };
-})();
+/** data/soccer/clubs.json as the soccer pages read it. Built off disk because this run may be any sport's. */
+const clubs = clubsViewOf('soccer');
 
-/** The class year a soccer row's grade gives this season, and the one a `rosterBehind` conflict corrects it to, by team and athlete. */
+/**
+ * The class years a soccer row admits this season, by team and person: its grade's and, where a person marked its
+ * list a season behind (a `listBehind` conflict), the one that list's own grade would mean.
+ */
 function soccerClassYears(): Map<string, number[]> {
-  type Row = { athleteId: string | null; grade: number | null };
   const end = 2000 + Number(file.season.slice(3));
   const out = new Map<string, number[]>();
-  const add = (slug: string, id: string | null, grade: number | null) => {
-    if (id === null || grade === null) return;
-    const key = `${slug} ${id}`;
-    out.set(key, [...(out.get(key) ?? []), end + 12 - grade]);
-  };
-  for (const f of ['data/soccer/rosters.json', 'data/soccer/jv-rosters.json']) {
-    for (const t of (json(f) as { teams: Array<{ slug: string; players: Row[] }> }).teams) for (const p of t.players) add(t.slug, p.athleteId, p.grade);
-  }
-  const overlay = json('data/soccer/rosters-enrichment.json') as {
-    teams: Array<{ slug: string; players: Array<{ athleteId: string; conflicts: Array<{ field: string; rosterBehind?: boolean; other: unknown }> }> }>;
-  };
-  for (const t of overlay.teams) {
-    for (const p of t.players) for (const c of p.conflicts) if (c.field === 'grade' && c.rosterBehind) add(t.slug, p.athleteId, Number(c.other));
+  for (const t of publishedRosters('soccer').teams) {
+    for (const p of [...t.varsity.players, ...t.jv.players]) {
+      if (p.playerId === null) continue;
+      const grades = [...(p.grade === null ? [] : [p.grade]), ...p.conflicts.filter((c) => c.field === 'grade' && c.listBehind).map((c) => Number(c.other))];
+      const key = `${t.slug} ${p.playerId}`;
+      if (grades.length > 0) out.set(key, [...(out.get(key) ?? []), ...grades.map((g) => end + 12 - g)]);
+    }
   }
   return out;
 }
@@ -165,7 +142,7 @@ describe('data/soccer/club-rosters.json', () => {
         // The season's roster: its quote names the team and the season, and a row with no class year is one the team's birth years admit.
         expect(s.quote.startsWith(team!.teamName) && s.quote.includes('Season 2026-2027 | '), label).toBe(true);
         expect(s.sourceDate, label).toBe('2026-27');
-        const years = classYears.get(`${a.teamSlug} ${a.athleteId}`);
+        const years = classYears.get(`${a.teamSlug} ${a.playerId}`);
         if (s.statedClassYear === null && years !== undefined) {
           expect(years.some((y) => birthYearsAdmit(team!.birthYears!, y)), `${label}: ${team!.teamName} admits no class of ${years.join(' or ')}`).toBe(true);
         }
@@ -175,7 +152,7 @@ describe('data/soccer/club-rosters.json', () => {
         expect(s.quote.startsWith(`${team!.teamName} | `), label).toBe(true);
         expect(a.confidence === 'medium' || a.sources.some((x) => x.kind !== LEAGUE_ROSTER_KIND), label).toBe(true);
         // A row MaxPreps no longer lists is roster drift (left out, kept on purpose): it has no grade to check.
-        const years = classYears.get(`${a.teamSlug} ${a.athleteId}`);
+        const years = classYears.get(`${a.teamSlug} ${a.playerId}`);
         if (years !== undefined) {
           expect(years.some((y) => birthYearsAdmit(team!.birthYears!, y)), `${label}: ${team!.teamName} (born ${team!.birthYears!.join('/')}) admits no class of ${years.join(' or ')}`).toBe(true);
         }
@@ -243,7 +220,7 @@ describe('compareClubRosters (the league-roster rule)', () => {
   const row = (fullName: string, classYear: number | null, teamSlug = 'gunn', level: SchoolRow['level'] = 'varsity'): SchoolRow => ({
     level,
     teamSlug,
-    athleteId: `${teamSlug}-${fullName}`,
+    playerId: `${teamSlug}-${fullName}`,
     fullName,
     classYear,
   });
@@ -328,7 +305,7 @@ describe('compareClubRosters (the league-roster rule)', () => {
           {
             ...clubs.affiliations[0],
             teamSlug: r.teamSlug,
-            athleteId: r.athleteId,
+            playerId: r.playerId,
             club: 'near',
             sources: [{ ...clubs.affiliations[0].sources[0], kind: LEAGUE_ROSTER_KIND, url: teams[0].url, rosterName: 'Addison Bruni' }],
           },
@@ -343,10 +320,10 @@ describe('compareClubRosters (the league-roster rule)', () => {
       // person, and the tie's basis tells). A row MaxPreps has since respelled as the roster does is its own name's.
       const named = [...clubs.affiliations, ...(clubs.jvAffiliations ?? [])].filter((a) => a.sources.some((s) => s.rosterName !== undefined));
       expect(named.length).toBeGreaterThan(0);
-      const rows: SchoolRow[] = named.map((a) => ({ level: 'varsity', teamSlug: a.teamSlug, athleteId: a.athleteId, fullName: a.fullName, classYear: null }));
+      const rows: SchoolRow[] = named.map((a) => ({ level: 'varsity', teamSlug: a.teamSlug, playerId: a.playerId, fullName: a.fullName, classYear: null }));
       const compared = compareClubRosters(file, rows, clubs);
       for (const a of named) {
-        const found = compared.filter((r) => r.row.athleteId === a.athleteId && r.row.teamSlug === a.teamSlug);
+        const found = compared.filter((r) => r.row.playerId === a.playerId && r.row.teamSlug === a.teamSlug);
         const cited = new Set(a.sources.filter((s) => s.rosterName !== undefined).map((s) => s.url));
         expect(found.some((r) => r.hits.some((h) => cited.has(h.team.url))), `${a.teamSlug} / ${a.fullName}: the comparison does not offer the roster row her tie names`).toBe(true);
       }
@@ -420,7 +397,7 @@ describe('compareClubRosters (the league-roster rule)', () => {
   it('takes, of several clubs, the one a page other than a league roster ties the row to (2026-11-26)', () => {
     const teams = [team(1, 10, [['Ann', 'Lee', 2028]]), team(3, 30, [['Ann', 'Lee', 2028]]), team(3, 31, [['Ann', 'Lee', 2028]])];
     const r = row('Ann Lee', 2028);
-    const tieTo = (club: string, kind: string) => ({ ...clubs.affiliations[0], teamSlug: r.teamSlug, athleteId: r.athleteId, club, sources: [{ ...clubs.affiliations[0].sources[0], kind }] });
+    const tieTo = (club: string, kind: string) => ({ ...clubs.affiliations[0], teamSlug: r.teamSlug, playerId: r.playerId, club, sources: [{ ...clubs.affiliations[0].sources[0], kind }] });
     const withTies = (...ties: ReturnType<typeof tieTo>[]) => ({ ...tied, affiliations: ties as ClubsView['affiliations'] });
     const one = compareClubRosters(rosters(teams), [r], withTies(tieTo('near', 'ncsa')));
     expect(one.map((x) => [x.outcome, x.tie, x.hits.map((h) => h.team.teamId), x.setAside.map((h) => h.team.teamId)])).toEqual([['match', 'tie-without-roster', [10], [30, 31]]]);
@@ -565,7 +542,7 @@ describe('compareClubRosters (the league-roster rule)', () => {
     const r = row('Ann Lee', 2028);
     const tie = (kind: string, url = teams[0].url) => ({
       ...tied,
-      affiliations: [{ ...clubs.affiliations[0], teamSlug: r.teamSlug, athleteId: r.athleteId, club: 'near', sources: [{ ...clubs.affiliations[0].sources[0], kind, url }] }] as ClubsView['affiliations'],
+      affiliations: [{ ...clubs.affiliations[0], teamSlug: r.teamSlug, playerId: r.playerId, club: 'near', sources: [{ ...clubs.affiliations[0].sources[0], kind, url }] }] as ClubsView['affiliations'],
     });
     expect(outcome(teams, [r], tie('ncsa', 'https://www.ncsasports.org/womens-soccer-recruiting/california/x/ann-lee'))).toEqual(['Ann Lee: match (tie-without-roster)']);
     expect(outcome(teams, [r], tie(LEAGUE_ROSTER_KIND))).toEqual(['Ann Lee: match (linked)']);

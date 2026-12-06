@@ -30,7 +30,7 @@ import {
 } from '../lib/players/note-stats';
 import { getAllPlayerStatsWithNotes, getPlayerStats } from '../lib/players/player-stats';
 import { FIELD_STAT_KEYS, GOALIE_STAT_KEYS, type PlayerStatLine, type TeamPlayerStats } from '../lib/players/player-stats-schema';
-import { getTeamRoster } from '../lib/players/rosters';
+import { getEnrichedTeamRoster } from '../lib/players/rosters';
 import { contestIdFromUrl, parseGameStats } from '../lib/sources/maxpreps-game-stats';
 import { getTeamBySlug } from '../lib/teams';
 import type { Game, TeamSlug } from '../lib/types';
@@ -295,7 +295,7 @@ describe('resolveName', () => {
 describe('NAME_ALIASES', () => {
   it("names a player on the team's committed roster, and never shadows another player's real name", () => {
     for (const a of NAME_ALIASES) {
-      const roster = getTeamRoster(a.team)?.players ?? [];
+      const roster = getEnrichedTeamRoster(a.team)?.players ?? [];
       expect(roster.filter((p) => p.fullName === a.fullName), `${a.team}: ${a.fullName}`).toHaveLength(1);
       expect(roster.some((p) => p.fullName.toLowerCase() === a.written.toLowerCase()), a.written).toBe(false);
       expect(a.basis.length).toBeGreaterThan(0);
@@ -303,11 +303,11 @@ describe('NAME_ALIASES', () => {
   });
 
   it("ties Homestead's spellings to its committed roster's players", () => {
-    const roster = getTeamRoster('homestead')!.players;
+    const roster = getEnrichedTeamRoster('homestead')!.players;
     expect(resolveName('Emery Borges', 'homestead', roster)?.player.fullName).toBe('Emry Borges');
     expect(resolveName('Emry Borges', 'homestead', roster)?.player.fullName).toBe('Emry Borges');
     expect(resolveName('Gabby Molly', 'homestead', roster)?.player.fullName).toBe('Gabrielle Moll');
-    expect(resolveName('Lacey', 'homestead', roster)?.player.fullName).toBe('Lacey Sebastian Carattini');
+    expect(resolveName('Lacey', 'homestead', roster)?.player.fullName).toBe('Lacey Sebastian-Carattini');
   });
 });
 
@@ -513,7 +513,7 @@ describe('parseGameStats', () => {
 
   it('is read by scripts/fetch-player-stats.ts for the teams whose finals carry stat notes', () => {
     const file = buildFixturePlayerStats();
-    const noted = teamsCreditedByNotes({ games: getSnapshot().games, roster: (slug) => getTeamRoster(slug)?.players });
+    const noted = teamsCreditedByNotes({ games: getSnapshot().games, roster: (slug) => getEnrichedTeamRoster(slug)?.players });
     const homestead = file.teams.find((t) => t.slug === 'homestead')!;
     if (noted.has('homestead')) expect(homestead.gameTotals).toEqual(parseGameStats(capture));
     for (const t of file.teams) if (t.gameTotals) expect(noted.has(t.slug as TeamSlug), t.slug).toBe(true);
@@ -603,11 +603,11 @@ describe('the team page view', () => {
 
 describe('the committed data', () => {
   const games = getSnapshot().games;
-  const committed = { games, roster: (slug: TeamSlug) => getTeamRoster(slug)?.players };
+  const committed = { games, roster: (slug: TeamSlug) => getEnrichedTeamRoster(slug)?.players };
 
   it('credits only finals of the team, each to one of its roster players, within every guard', () => {
     for (const team of getAllPlayerStatsWithNotes()) {
-      const roster = getTeamRoster(team.slug as TeamSlug)?.players ?? [];
+      const roster = getEnrichedTeamRoster(team.slug as TeamSlug)?.players ?? [];
       const perGame = new Map<string, number>();
       for (const c of team.noteCredits) {
         const g = games.find((x) => x.contestId === c.contestId)!;

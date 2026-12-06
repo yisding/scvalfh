@@ -19,10 +19,11 @@ import {
   rostersContentKey,
   type Rosters,
 } from '../lib/players/rosters-schema';
-import { getRosters, getTeamRoster, sortedPlayers } from '../lib/players/rosters';
+import { getEnrichedTeamRoster, getRosters, sortedPlayers } from '../lib/players/rosters';
 import { jerseyOf, pendingRoster } from '../lib/sources/maxpreps-roster';
 import { JV_SPORT_SEASON_ID, SPORT_SEASON_ID } from '../lib/season';
 import { TEAMS, teamsInLeague } from '../lib/teams';
+import type { TeamSlug } from '../lib/types';
 import { rosterFailureAnnotations } from '../scripts/fetch-rosters';
 import { FIXTURE_DIR, REPO, runScript } from './helpers';
 
@@ -111,7 +112,7 @@ describe('data/field-hockey/rosters.json', () => {
 
   it('every SCVAL team was read, nothing carried forward, nothing failed', () => {
     for (const team of teamsInLeague('scval')) {
-      const t = getTeamRoster(team.slug)!;
+      const t = raw.teams.find((x) => x.slug === team.slug)!;
       expect(['ok', 'empty'], team.slug).toContain(t.status);
     }
   });
@@ -559,18 +560,27 @@ describe('scripts/fetch-rosters.ts over a previous file that is not valid whole'
 });
 
 describe('lib/players/rosters.ts', () => {
-  it('serves the bundled file', () => {
-    expect(getRosters().counts).toEqual(raw.counts);
-    expect(getTeamRoster('st-ignatius')!.players.length).toBe(23);
+  it('serves the rosters built from the file (data/field-hockey/team-rosters.json), one squad per team it reads', () => {
+    expect(getRosters().teams.map((t) => t.slug).sort()).toEqual(raw.teams.map((t) => t.slug).sort());
+    expect(getRosters().season).toBe(raw.season);
+    expect(getRosters().maxprepsReadAt).toBe(raw.fetchedAt);
+    expect(getEnrichedTeamRoster('st-ignatius')!.players.length).toBe(23);
+    // MaxPreps' own read of each team's page is what the squad's MaxPreps list says of it.
+    for (const t of raw.teams) {
+      const served = getEnrichedTeamRoster(t.slug as TeamSlug)!;
+      expect(served.status, t.slug).toBe(t.status);
+      expect(served.rosterUrl, t.slug).toBe(t.rosterUrl);
+      expect(served.fetchedAt, t.slug).toBe(t.fetchedAt);
+    }
   });
 
   it('sorts a numbered roster by jersey, blanks last, and a names-only roster by last name', () => {
-    const si = sortedPlayers(getTeamRoster('st-ignatius')!).map((p) => p.jersey);
+    const si = sortedPlayers(getEnrichedTeamRoster('st-ignatius')!).map((p) => p.jersey);
     expect(si.slice(0, 3)).toEqual(['1', '2', '3']);
-    const mitty = sortedPlayers(getTeamRoster('mitty')!);
+    const mitty = sortedPlayers(getEnrichedTeamRoster('mitty')!);
     expect(mitty.at(-1)!.jersey).toBeNull();
     expect(mitty[0].jersey).not.toBeNull();
-    const lg = sortedPlayers(getTeamRoster('los-gatos')!).map((p) => p.lastName ?? p.fullName);
+    const lg = sortedPlayers(getEnrichedTeamRoster('los-gatos')!).map((p) => p.lastName ?? p.fullName);
     expect([...lg].sort((a, b) => a.localeCompare(b))).toEqual(lg);
   });
 });

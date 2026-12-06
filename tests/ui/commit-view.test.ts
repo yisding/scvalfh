@@ -343,10 +343,10 @@ describe('the roster’s commitment line', () => {
   it('appears on exactly the committed players’ rows, linking their row on /commits', () => {
     for (const team of TEAMS) {
       const roster = buildRosterView(team.slug)!;
-      const committed = new Set(getCommitments().filter((c) => c.teamSlug === team.slug).map((c) => c.athleteId));
+      const committed = new Set(getCommitments().filter((c) => c.teamSlug === team.slug).map((c) => c.playerId));
       for (const row of roster.rows) {
         if (committed.has(row.key)) {
-          const c = getCommitments().find((x) => x.teamSlug === team.slug && x.athleteId === row.key)!;
+          const c = getCommitments().find((x) => x.teamSlug === team.slug && x.playerId === row.key)!;
           expect(row.commitment).toEqual(playerCommitLine(team.slug, row.key));
           expect(row.commitment!.college.href).toBe(`/commits#${commitAnchor(c)}`);
           expect(row.commitment!.label).toBe(c.status === 'signed' ? 'Signed' : 'Committed');
@@ -363,8 +363,8 @@ describe('the roster’s commitment line', () => {
     }
   });
 
-  it('is null for a row with no athleteId', () => {
-    expect(playerCommitLine('st-ignatius', null)).toBeNull();
+  it('is null for a person no commitment names', () => {
+    expect(playerCommitLine('st-ignatius', 'p0000000000')).toBeNull();
   });
 });
 

@@ -275,7 +275,8 @@ Saint Francis's 24 names are exactly the school's **2025-26** roster. Useful onl
 cross-check (17/17 for Los Altos, 13/13 for Cupertino).
 
 **Beyond MaxPreps — school athletics sites (`data/field-hockey/rosters-enrichment.json`).** The overlay has one
-entry per registry team (102), joined on `slug + athleteId`; its rules below hold for every league.
+entry per registry team (102); a record joins its row on `slug + athleteId` under the row's `fullName`, else the row
+its `playerId`'s person is on (`lib/players/overlay-join.ts`, since 2026-12-05); its rules below hold for every league.
 SCVAL was swept on 2026-10-02 and BVAL, PCAL and MCAL on 2026-10-03 (the second sweep's tables
 follow the SCVAL one). The six EAL entries, added 2026-10-04, hold **recruiting profiles only** (the
 "Players' own recruiting pages" sweep below, run the same day): no coaches or sources, and each
@@ -303,8 +304,12 @@ and school-paper game stories naming 14 Fountain Valley and 3 Bonita Vista playe
 roster and not recorded; those ten entries are unchanged. A `listed` player may carry `profiles` (the same
 PlayerProfileSchema, at most one per platform and sport, never a MaxPreps page). With no grade to check a class
 year against, a page is linked only when it names the player and the school; the 2026-11-26 sweep linked 15 for
-13 of the 40 (rosters-enrichment.json, its last file note). A listed player's club tie is in `clubs.json`
-`listedAffiliations` (§1.1j2, "Listed players' ties"): Anna Schwab and Kate Shepherd, both VCRD. The
+13 of the 40 (rosters-enrichment.json, its last file note). A listed player's club tie is a membership like any
+other (§1.1j2, "Listed players' ties"): Anna Schwab and Kate Shepherd, both VCRD. Since 2026-12-05 a `listed` list is
+the team's roster while MaxPreps lists nobody (its *list of record*: README, "The rosters the pages read"), each
+player an ordinary roster row, and a listed player may carry the number, grade, height and captain's mark her list
+gives. A person may also name the school's list as a team's list of record while MaxPreps does list the team
+(`listOfRecord`, with its `basis`), where MaxPreps' roster is the worse one; none is set today. The
 coaches and sources found for such a team still show under its empty state. Where a coach left
 MaxPreps blank, the school's own public roster often is not. A one-off sweep on 2026-10-02 (16
 teams; official athletics sites, one roster PDF, two school papers, MaxPreps career and JV pages)
@@ -381,9 +386,13 @@ articles; MaxPreps career, 2025-26 and JV roster pages for Live Oak, Berkeley an
 Lick-Wilmerding's roster; SportsRecruits, NCSA and Hudl profiles). All held: no record was dropped
 for being wrong. The only thing removed was the 33 low-confidence prior-season positions described above.
 
-Rules of the overlay, enforced by `lib/players/rosters-schema.ts` and re-checked against the base file in
-`lib/players/rosters.ts` at load: it joins on `slug + athleteId` (MaxPreps rows only — a school-only name is
-counted, never added); it fills a field **only where MaxPreps is null**; where a source disagrees
+Rules of the overlay, enforced by `lib/players/rosters-schema.ts` and applied when `pnpm build-players` builds the
+rosters the pages read (`lib/players/team-rosters-build.ts`, since 2026-12-05; what the overlay says that the lists
+no longer support is published as roster drift, never thrown): it joins on `slug + athleteId`, or by its `playerId` when MaxPreps has reissued or respelled that row (MaxPreps rows only — a
+school-only name is counted, never added, unless the school's list is the team's list of record); it fills a field
+**only where the list is null**, unless a person marked the conflict `preferred` (any field, with a note; the page's
+value is then shown and the list's printed as the disagreement, while MaxPreps still shows the value it was marked
+against); where a source disagrees
 with MaxPreps (SCVAL: 9 numbers, 1 position, 1 grade; BVAL, PCAL and MCAL: 2 grades) MaxPreps stays and the disagreement is stored under
 `conflicts`, which also hold, with `kept: null`, the sources of a grade left blank because they
 disagree with each other (17 entries for 8 BVAL, PCAL and MCAL players), and, since 2026-11-21, a grade conflict
@@ -1163,19 +1172,19 @@ new season). It is never pruned automatically.
 
 *Ties by person (since 2026-11-26).* The file holds every tie as a `membership`: the person's registry id
 (`playerId`, `data/players.json`) and her official name, then the club and the rest of what an affiliation was. It
-names no roster row. `data/field-hockey/player-index.json` (written by `pnpm build-players`) says which person each
-of this season's rows is, and `lib/players/clubs.ts` serves each membership as the tie of her row: an `affiliation`
-on her varsity row, else a `listedAffiliation` on her row of a school's own varsity list, else a `jvAffiliation` on
-her JV row, named as the row is. A person on no field hockey row this season keeps her ties, shown nowhere (not
+names no roster row. `data/field-hockey/team-rosters.json` (written by `pnpm build-players`) names every row of
+this season's squads by its person, and `lib/players/clubs.ts` serves each membership as the tie of her row: an
+`affiliation` on her row of her team's varsity squad (whichever list that squad is read from), else a
+`jvAffiliation` on her row of its JV squad, named as the row is. A person on no field hockey row this season keeps her ties, shown nowhere (not
 drift); a season rollover re-keys nothing. Before, the three lists named a row (team slug and MaxPreps' per-season
 athleteId, or the listed name), and a new season's rows lost them. The pages are as they were: current and earlier
 clubs are both shown.
 
 *Listed players' ties.* Players on a team's `listed` roster (`rosters-enrichment.json` otherRosters: a team MaxPreps
 lists nobody for, whose own site lists its varsity) are registry people since 2026-11-26 (a `school-roster`
-sighting per name), so their ties are memberships like any other. `lib/players/clubs.ts` keys each as her listed
-row is (`listedPlayerKey`, "listed:Anna Schwab", never written to a file) while the team page shows the list, and
-serves it with `affiliations`: the club pages and counts list her, and her listed row shows the club line. Once
+sighting per name), so their ties are memberships like any other. Since 2026-12-05 her row of the school's list is
+an ordinary varsity row, keyed by her person, and `lib/players/clubs.ts` serves her tie with `affiliations` as it
+does anyone's: the club pages and counts list her, and her row shows the club line. Once
 MaxPreps lists the team, her MaxPreps row is her (joined by name) and the tie moves with her. Two: Marina's Anna
 Schwab and Newport Harbor's Kate Shepherd, both VCRD, each from her own SportsRecruits page, re-opened by an
 independent refuter (2026-11-26).
@@ -2217,18 +2226,26 @@ one, and the 2026-11-14 build's HTML and RSC payloads contain none.)
 - **Filed by person (since 2026-11-26).** A person's recruiting pages (`data/player-accounts.json`), club ties
   (each sport's `clubs.json` `memberships`) and college commitment (`data/commitments.json`) are filed under her
   registry id, not under a roster row, so nothing needs re-keying at a rollover or when she changes school, squad
-  or sport. `pnpm build-players` writes `data/<sport>/player-index.json` with the registry: which person each of
-  this season's rows is (a MaxPreps row by `athleteId`, a school's own varsity or JV list by name; a stint no
-  source lists any more is no row; only the people something is filed under, to keep each build's bundle small),
-  and what the pages show of those people's pages. The loaders find people
-  through it, and it is held to be what a build writes (`tests/players-registry.test.ts`). The build also keeps
+  or sport. `pnpm build-players` writes two files per sport with the registry. `data/<sport>/team-rosters.json`
+  (since 2026-12-05) is the rosters the pages read: each team's varsity and JV squad, read from a list of record
+  (MaxPreps where it lists anyone, else the school's list; for JV the fuller list; or the one a person names in the
+  overlay's `listOfRecord`), every row named by its person, with the other sources' fills and disagreements
+  (README, "The rosters the pages read"). `data/<sport>/player-index.json` is what the pages show of those people's
+  recruiting pages, and the people something is filed under whom no roster lists any more. The loaders find people
+  through them, and both are held to be what a build writes (`tests/players-registry.test.ts`). The build also keeps
   the person-filed files keyed: an id it retires (two records found to be one person) is rewritten to the one
   that stayed, and every `name` to the official one. A page's class year is a statement about its person, added
   to her latest stint (in the page's sport where she has one there), so it still counts in `classOf`.
-- **`playerId` in the roster overlay.** `data/<sport>/rosters-enrichment.json` joins to a roster row by team and
-  MaxPreps' per-season `athleteId`; `pnpm build-players` writes each record's `playerId` beside that key (the
-  row's player, never a `gone` stint's). The site does not read it. A file is rewritten only when an id in it
-  changes.
+- **`playerId` in the roster overlay.** A record of `data/<sport>/rosters-enrichment.json` is about a person. It
+  joins the row its `athleteId` names while that row still has the record's `fullName`, and `pnpm build-players`
+  writes that row's player beside the key as `playerId` (never a `gone` stint's). Since 2026-12-05 a record whose
+  row MaxPreps reissued or respelled follows its `playerId` to the row the registry reads her from
+  (`lib/players/overlay-join.ts`): to the row she owns, or, while a refresh is read and the registry has not seen
+  the new rows, to the one unowned row with her career or name; never to a row that is another person's. The build
+  then rewrites the record's `athleteId` and `fullName` to that row and keeps the `playerId`; a record that joins
+  no row is left as it is, under her current id. The build runs again on its own result when that changes which
+  rows the records join, so one run settles. The site does not read `playerId`. A file is rewritten only when a
+  key in it changes.
 - **Changing schools (since 2026-11-26).** A name is never joined across schools by rule. `possible-transfer`
   lists one name at two schools never in the same season, with class years that do not contradict and that each
   school's seasons can hold (a graduate, or a player in eighth grade the other season, is two people). A person
@@ -4333,115 +4350,6 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   NorCal Impact's Player Directory, RUSH's Elite Performance Group directory (each profile's graduation year, 21
   profiles) and Lightning's two SportsEngine rosters (its 2025 Fall Season; names only). About 30 requests. MAX Field
   Hockey's California club pages, which give a high school, were mined on 2026-11-16 (§1.1j2) and not re-copied.
-
-### 1.18 NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings (probed, not yet fetched)
-
-Probed 2026-12-05, one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round. The
-question: once the high school volleyball season is over, is there enough public data to follow Northern California
-girls club volleyball through its season, as `/festival` follows a field hockey event (§1.16)? Answer: yes, for the
-NCVA's own events; nothing reads it yet. §1.17's roster fetch already uses the same API. Probed again on 2026-12-06
-(about 30 requests, the same way), which settled the questions marked "2026-12-06" below; the plan built on this is
-docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
-
-- **Where.** The NCVA (USA Volleyball's Northern California region) runs its leagues and tournaments on TM2Sign
-  (company 11). robots.txt disallows `/app/event/`, `/app/events/`, `/app/admin/`, `/app/company/` and `/app/club/`,
-  not `/api/public/`. The calls below were found in the TM2Sign app's own bundle (`/app/js/app.<hash>.js` and its
-  chunks: its results views are `results.courtGrid`, `results.poolBracket`, `results.leagueStandings`,
-  `results.finalFinishes` and `results.team`) and then requested directly. curl needs `-g` for the brackets.
-- **The 2026-27 calendar** (`api/public/events?filter[company_id]=11&limit=100&page=N`, two pages, 2026-12-05). Girls:
-  the 2027 Girls Power League (event 2585, Jan 9 – May 23, 2027: Jan 9–10, 23–24, 30–31, Feb 6–7, 20–21, 27–28,
-  Mar 6–7, 13–14, 20–21, 27–28, Apr 3–4, May 1–2, 15–16, 22–23), the Golden State Challenge (2578, Jan 16–18),
-  the Premier League (2587, Jan 23 – May 23), Presidents Day (2589, Feb 13–15), March Madness (2588, Mar 6–7), the
-  Bid Tournament (2586, May 8–9) and the Sunset Cup (2579, May 29–31). Boys: the Boys Far Western National Qualifier
-  (2583, Dec 12–13, 2026, Capital Sports Center, McClellan). The Power League's listed venues include the San Jose
-  and Santa Clara convention centers and San Mateo Event Center; the Premier League's, Sporthouse and LEMO U in
-  Redwood City. The Girls Far Western National Qualifier (Reno-Sparks Convention Center, Apr 9–11, 16–18 and 23–25,
-  2027; registration deadline Feb 1) is on ncva.com's calendar (`ncva.com/events/`, `ncva.com/farwestern/`) and was
-  not found in the TM2Sign list. The NCVA says dates and sites can change. 2026-12-06: last season's qualifiers were
-  TM2Sign events (the Girls Far Western's three weeks, 2169, 2170 and 2171, Apr 10 – 26, 2026; the Sierra National
-  Qualifier, 2149), as were its one-off tournaments (California Kickstart 2146, California Kickoff 2139, Presidents
-  Day 2147, March Madness 2150, Golden State Classic 2148, Sunset Cup 2533) and its Premier League (2164, Jan 11 –
-  May 17, 2026), so the 2027 Far Western will probably be listed nearer its date.
-- **What last season's league holds** (event 2136, the 2026 Girls Power League, Jan 10 – May 10, 2026, finished):
-  - `api/public/event-divisions?filter[event_id]=<event>`: 9 age groups ("18 Championship", "17 Championship",
-    "16" … "11", "18/17 League"), each with its own dates.
-  - `api/public/scheduler-matches?filter[event_id]=<event>`: 8,896 matches, each with its start and end time
-    (Unix seconds, `timezone` America/Los_Angeles), court, round, group, pool or bracket, both teams and their seeds,
-    the winner and loser, sets won and lost (`position_one_match_set_wins`…) and every set's points
-    (`position_one_score_one` … `_five`; 25–10, 25–20 on the first match read), its work team and its officials'
-    slots. `&filter[event_division_id]=<id>` narrows it to one age group (alone, without `event_id`, it answers a 302
-    to the home page). 2026-12-06: a filter the API does not allow answers 400 with the list of those it does: `id`,
-    `event_id`, `event_division_id`, `company_id`, `scheduler_pool_bracket_id`, `pool_bracket_type`, `is_tiebreaker`,
-    `team_id`, `not_null` and `date` (so not `scheduler_round_id`). Two were tried with `event_id`:
-    `&filter[date]=2026-01-31` gave that day's 412 matches (5 pages), and `&filter[team_id]=<scheduler team id>` one
-    team's season, 35 rows over 7 days: the 26 matches it played and the 9 it worked (`work_team_scheduler_team_id`).
-    A match also carries `is_locked`, `is_split`, `is_tiebreaker`, `friendly_label` ("16R1G1P1M1": age group, round,
-    group, pool, match), `completed_time` and `score_sheet_printed_time`.
-  - `api/public/scheduler-pool-brackets?filter[event_id]=<event>`: each pool or bracket, its team count, format,
-    scoring method, tiebreak procedure, whether its pool matches are all complete, and where its winner finishes.
-  - `api/public/scheduler-groups?filter[event_id]=<event>`: groups within a round ("Seeds 1-18"), with pool and
-    bracket team counts.
-  - `api/public/scheduler-rounds?filter[event_division_id]=<id>` (`event_id` alone answers 422): an age group's
-    rounds in order ("Qualifier Round A", "Qualifier Round B", "League 1", "League 2", "League 3", "PRL Round 1",
-    "PRL Round 2" for the 11s), each with `is_league_standings_round` and `is_result_lookup_public_view_enabled`
-    (true on every round read). The 16s (division 10252, 128 teams, 1,522 matches): "Qualifier Round 1" and
-    "Qualifier Round 2", "League 1" to "League 3" (the three standings rounds), then "Region Championships Round 1"
-    to "Round 3".
-  - `api/public/event-divisions/<id>/league-standings`: each team's finish in every round, its league points per
-    standings round (300, 450, 600…; not always whole: 441.75 for a sixth place), its total `league_score` and its
-    `place`. It names a team by its scheduler team id only.
-  - `api/public/scheduler-courts?filter[event_id]=<event>`: 236 courts, each named ("Sporthouse 1") and tied to a
-    site (`schedulerCourtLocation`: 24 sites, from San Jose CC South Hall, Santa Clara Convention Center and San Mateo
-    Event Center to Sporthouse, LEMO U and Capital Sports Center; `venue_id` was null, so a site's city comes from
-    the event's `venues`), with a `livestream_url` field (null on the site read).
-  - `api/public/scheduler-teams?filter[event_id]=<event>`: each entry's name, club, USAV code and age group (§1.17).
-- **Pagination.** Lists come 100 at a time. With no `page`, the first 100 come as a bare array; with `page=N`
-  (`page=1` included), a Laravel envelope (`current_page`, `data`, `last_page`, `total`, `next_page_url`). `limit`
-  had no effect on matches (`limit=1000` still gave 100). A whole season is about 90
-  match pages plus a dozen other calls: about two minutes at one request a second. 2026-12-06: with `page=1`,
-  `scheduler-teams`, `scheduler-courts` and `scheduler-pool-brackets` came 20 to a page (843 teams in 43 pages, 236
-  courts in 12, the 16s' 434 pools and brackets in 22) and matches 100; and one league day is 5 match pages with
-  `filter[date]`, so a refresh on a day of play is under ten requests, not the whole season.
-- **The 2027 league on 2026-12-05.** 843 teams are registered (10s through 18s, by their USAV codes; §1.17 read the 594 of 14s
-  through 18s on 2026-11-27), but its age groups, rounds and matches are not yet public (`event-divisions` and
-  `scheduler-matches` answer `[]`). The 2026 league's schedule was in place well before its Jan 10 start (its pools
-  were created in September 2025), so the 2027 one should appear before Jan 9; until then a fetcher can only be
-  built and tested on event 2136. 2026-12-06: the 16s' first pools were created on 2026-01-26, the Monday before
-  their first day (Jan 31), and the courts in September 2025, so a round's pools may appear only days before it is
-  played. The 2027 league was still empty, though each `scheduler-teams` row already names an `event_division_id`
-  (12192, 12193, …).
-- **The switch that says results are public (2026-12-06).** `api/public/events/<id>` gives the event's
-  `schedulerEventProfile.is_result_lookup_public_view_enabled`: `true` for the finished 2026 league (2136), `false`
-  for the 2027 league (2585) on 2026-12-06. Each round has a flag of the same name. A fetcher should publish an
-  event only while its flag is on, and a round only while its own is; when the 2027 flag turns on is when the site
-  can go live. The events list does not carry the profile (`null` on every row), so it is one request per event.
-- **The registration list (2026-12-06).** `api/public/team-registrations?filter[event_id]=2585` answers every
-  registration in one array (844 rows, 1.2 MB; other names tried, `event-registrations`, `clubs` and
-  `events/<id>/teams`, are 404). Each row has `team_meta` (the team's name, `age_group`, `usav_identifier`, rank in
-  its club) and `club_meta`: the club's name, alias, USAV club code, website where it gave one, and its registered
-  address with city, zip and coordinates. It also holds a phone number and user ids, which nothing here keeps. The
-  registered address is sometimes a mailing address away from where the club plays (Napa Storm's is in El Cerrito,
-  Albany Berkeley Volleyball Club's in Hercules). The 844 rows are 120 clubs; README, "Girls volleyball: recruiting",
-  has which of them have a record.
-- **`is_published` is not the visibility flag.** All 100 matches on the first page carry `is_published: false`, though
-  finished, scored and locked (`is_locked: true`), while the event and the round both say results are public (the
-  bullet above) and the API serves them to anyone. So it reads as a scoresheet or printing flag, and the event's and
-  round's flags are the ones to honour. Not yet done: one look by a person at the NCVA's public results view for
-  event 2136, to see that it shows the same set scores (the app's `/app/event/` pages are disallowed to a crawler).
-- **What it does not give.** No player statistics: a club roster is a name and a jersey (§1.17), so a club tracker
-  has no kills, digs or aces. Out-of-region national qualifiers and national championships are on AES, whose
-  robots.txt names ClaudeBot under `Disallow: /` (§1.17), and are out of reach. Only the Power League (2136, 2585)
-  was probed in depth; the Premier League (2587) and the one-off tournaments (Golden State Challenge, Presidents
-  Day, March Madness, Bid, Sunset Cup) are on the same system and should have the same structure, unconfirmed.
-  Also unconfirmed on 2026-12-06: how a bracket's matches say who advances where (whether one can be drawn or only
-  listed), whether any call gives a pool's table (the standings call gives a team's finish in a round, not its
-  record), and whether a pool match can end one set each (`is_split`).
-- **What it would take.** A `pnpm fetch-ncva` read into `data/volleyball/ncva-*.json` and pages built like
-  `/festival`'s (DESIGN §35): one per age group (pools and brackets for each league day, then the season standings),
-  one per team (its matches with set scores and its place after each round), the club pages (`/clubs/<slug>`) linking
-  their teams through §1.17's `clubSlugs`, and the schedule by day, court site and time. Refreshed on league
-  weekends only, like the festival workflows. The plan, with its requirements and the decisions still open, is
-  docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
 
 ### 1.6 Rejected sources (one line each)
 

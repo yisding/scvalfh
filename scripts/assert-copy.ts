@@ -178,7 +178,7 @@ const builtFromClubs = (file: string) =>
   file.startsWith('teams/') ||
   file === 'recruiting.html' ||
   file === 'about.html';
-const clubSourceUrls = [...new Set([...clubsFile.affiliations, ...clubsFile.listedAffiliations].flatMap((a) => a.sources.map((s) => s.url)))];
+const clubSourceUrls = [...new Set(clubsFile.affiliations.flatMap((a) => a.sources.map((s) => s.url)))];
 /**
  * Every `"http…"` string of a page, quotes stripped: what `html.includes(`"${url}"`)` finds, for a URL that
  * starts with http and holds no `"` (every source URL), read in one pass rather than one search per URL.
@@ -540,7 +540,7 @@ console.log(
     `${nonCcsPages.length} non-CCS pages checked inside <main>; ${CARD_LEAGUE_IDS.length} /playoffs card(s) ` +
     `and ${cardLeaguePages} pages of their leagues checked for seed words; ` +
     `${siteOrderedPages} pages of the ${siteOrderedLeagues.length} site-ordered leagues checked for "rules require"; ` +
-    `the quotes and bases of ${clubsFile.affiliations.length + clubsFile.listedAffiliations.length} club affiliations and ${commitsFile.commitments.length} ` +
+    `the quotes and bases of ${clubsFile.affiliations.length} club affiliations and ${commitsFile.commitments.length} ` +
     `college commitments looked for on every page`,
 );
 if (problems.length) {

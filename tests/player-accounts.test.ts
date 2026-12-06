@@ -6,9 +6,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { AccountSchema, AccountsFileSchema, maxPrepsCareerId, type AccountsFile } from '../lib/players/accounts-schema';
-import { accountsOfPerson, isCareerPage, rowsOfPerson } from '../lib/players/player-index';
+import { accountsOfPerson, isCareerPage } from '../lib/players/player-index';
 import { readAccountsFile } from '../lib/players/registry-file';
-import { getAllEnrichedRosters } from '../lib/players/rosters';
+import { getAllEnrichedRosters, getAllJvSquads } from '../lib/players/rosters';
 import { REPO } from './helpers';
 
 const file = readAccountsFile(REPO)!;
@@ -111,8 +111,11 @@ describe('what this build shows of them', () => {
 
   it('names a page\'s sport only when the page does not show the player in this build\'s', () => {
     const named = (a: AccountsFile['players'][number]['accounts'][number]) => a.sports !== undefined && !a.sports.includes('field-hockey');
+    // The people a list of this build names this season: its squads' rows, and those a list that is not the list of record names.
+    const here = new Set([...getAllEnrichedRosters(), ...getAllJvSquads()].flatMap((t) => t.players.map((x) => x.playerId)));
+    expect(here.size).toBeGreaterThan(1000);
     for (const p of file.players) {
-      if (rowsOfPerson(p.playerId).length === 0) continue;
+      if (!here.has(p.playerId)) continue;
       const shown = accountsOfPerson(p.playerId);
       expect(shown.map((x) => x.url)).toEqual(p.accounts.map((a) => a.url));
       p.accounts.forEach((a, i) => expect(shown[i].sport !== undefined, a.url).toBe(named(a)));

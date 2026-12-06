@@ -1,12 +1,12 @@
 {
   "counts": {
-    "errors": 7,
+    "errors": 8,
     "goalkeepers": 0,
-    "players": 329,
+    "players": 340,
     "teams": 123,
-    "teamsWithStats": 39
+    "teamsWithStats": 40
   },
-  "fetchedAt": "2026-12-05T14:46:10.388Z",
+  "fetchedAt": "2026-12-05T22:05:43.180Z",
   "season": "26-27",
   "source": {
     "builtBy": "scripts/fetch-player-stats.ts",
@@ -24,7 +24,7 @@
   "teams": [
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "1fbe99b3-77a6-42a3-8376-5432ae6eb13a",
@@ -297,7 +297,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "99773bdc-dae5-4010-bfc9-85c97c4e76b1",
@@ -557,7 +557,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "0c7e31fe-6df9-4ebd-a4e3-c1aa27ddca9c",
@@ -590,7 +590,7 @@
           ]
         }
       ],
-      "lastUpdated": "2026-12-02T14:25:23",
+      "lastUpdated": "2026-12-05T12:24:15",
       "maxprepsTeamId": "0279f2de-d5ce-484d-b210-2286ded42058",
       "name": "Los Altos",
       "players": [
@@ -601,7 +601,7 @@
           "field": {
             "assists": null,
             "gameWinningGoals": null,
-            "gamesPlayed": 1,
+            "gamesPlayed": 2,
             "goals": null,
             "minutes": 40,
             "points": null,
@@ -641,7 +641,7 @@
       "teamId": "0279f2de-d5ce-484d-b210-2286ded42058",
       "totals": {
         "field": {
-          "gamesPlayed": 1,
+          "gamesPlayed": 2,
           "minutes": 80
         },
         "goalkeeping": {}
@@ -659,12 +659,13 @@
         "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
         "Field Stats / Field Stats (2): ignored unknown column YellowCards",
         "Field Stats / Field Stats (2): ignored unknown column RedCards",
-        "ignored stats group \"Goaltending\""
+        "ignored stats group \"Goaltending\"",
+        "box score ee35dd2a-83ed-4e72-8a73-4e29fdeab3e8: its per-game row has stats but MaxPreps lists no player for the game"
       ]
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "bdb0b593-ef7f-4c69-8c2a-e0a48c934ca7",
       "name": "Los Gatos",
@@ -685,7 +686,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "69be74bb-f7e5-4dc8-8f00-dc0d07a5d194",
@@ -1238,7 +1239,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a38a628c-c65f-487f-a65e-7264b6804ce0",
       "name": "Palo Alto",
@@ -1259,7 +1260,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "d67d7799-7be2-4925-8a59-e31f97291d3e",
@@ -1812,7 +1813,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "97ffffbe-54ba-4c25-86bb-41332627f64e",
       "name": "Cupertino",
@@ -1833,7 +1834,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "093a25a6-9b02-40e4-9de8-115d8a7ffbd8",
@@ -1983,7 +1984,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "3cfad5c3-848a-4863-8a28-cef2f01ef0fe",
@@ -2022,6 +2023,36 @@
             "field": [
               "goals",
               "assists",
+              "points"
+            ],
+            "goalkeeping": []
+          },
+          "warnings": [
+            "Field Stats: ignored unknown column CornerKicks",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksMade",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
+            "Field Stats / Field Stats (2): ignored unknown column YellowCards",
+            "Field Stats / Field Stats (2): ignored unknown column RedCards",
+            "ignored stats group \"Goaltending\""
+          ]
+        },
+        {
+          "contestId": "d353983e-01c4-46a3-901c-ef8a91d55090",
+          "players": [
+            {
+              "field": {
+                "goals": 1,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "4",
+              "name": "Olivia Ford"
+            }
+          ],
+          "rowKey": "85faede1",
+          "tracked": {
+            "field": [
+              "goals",
               "points"
             ],
             "goalkeeping": []
@@ -2120,7 +2151,7 @@
           ]
         }
       ],
-      "lastUpdated": "2026-12-03T22:03:09",
+      "lastUpdated": "2026-12-05T13:57:07",
       "maxprepsTeamId": "d7c7f7a1-06be-44fb-a4a2-64599519aa4c",
       "name": "Lynbrook",
       "players": [
@@ -2129,12 +2160,12 @@
           "careerId": "6bbk3i59h5l55",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/lynbrook-vikings/athletes/sandhya-kumar/?careerid=6bbk3i59h5l55",
           "field": {
-            "assists": 1,
+            "assists": 2,
             "gameWinningGoals": null,
-            "gamesPlayed": 1,
+            "gamesPlayed": 2,
             "goals": 0,
             "minutes": null,
-            "points": 1,
+            "points": 2,
             "shots": null,
             "shotsOnGoal": null
           },
@@ -2151,10 +2182,10 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
-            "goals": 2,
+            "gamesPlayed": 3,
+            "goals": 3,
             "minutes": null,
-            "points": 4,
+            "points": 6,
             "shots": null,
             "shotsOnGoal": null
           },
@@ -2171,7 +2202,7 @@
           "field": {
             "assists": 1,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 3,
             "goals": 0,
             "minutes": null,
             "points": 1,
@@ -2211,7 +2242,7 @@
           "field": {
             "assists": 2,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 3,
             "goals": 1,
             "minutes": null,
             "points": 4,
@@ -2231,7 +2262,7 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 3,
             "goals": 1,
             "minutes": null,
             "points": 2,
@@ -2251,7 +2282,7 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 3,
             "goals": 1,
             "minutes": null,
             "points": 2,
@@ -2263,6 +2294,26 @@
           "jersey": "9",
           "onRoster": true,
           "shortName": "A. Liao"
+        },
+        {
+          "athleteId": "53518f87-0d4f-45cd-9be9-b42b29addcdf",
+          "careerId": "22v09bm1g1mcc",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/lynbrook-vikings/athletes/ellie-torres-guiang/?careerid=22v09bm1g1mcc",
+          "field": {
+            "assists": 0,
+            "gameWinningGoals": null,
+            "gamesPlayed": 3,
+            "goals": 1,
+            "minutes": null,
+            "points": 2,
+            "shots": null,
+            "shotsOnGoal": null
+          },
+          "fullName": "Ellie Torres-Guiang",
+          "goalkeeping": null,
+          "jersey": "18",
+          "onRoster": true,
+          "shortName": "E. Torres-Guiang"
         }
       ],
       "slug": "lynbrook",
@@ -2271,10 +2322,10 @@
       "teamId": "d7c7f7a1-06be-44fb-a4a2-64599519aa4c",
       "totals": {
         "field": {
-          "assists": 6,
-          "gamesPlayed": 2,
-          "goals": 7,
-          "points": 20
+          "assists": 7,
+          "gamesPlayed": 3,
+          "goals": 9,
+          "points": 25
         },
         "goalkeeping": {}
       },
@@ -2298,7 +2349,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "69890515-0a8d-4a73-b798-b6ed4fe4d2ef",
       "name": "MacDonald",
@@ -2319,7 +2370,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "84bef7f7-50cf-4282-a61e-ded5a085fbd6",
@@ -3166,7 +3217,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "405614ad-a015-4270-b527-18e899c90824",
       "name": "Monta Vista",
@@ -3187,7 +3238,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "12a470ab-e17d-4e5a-b74b-055d1f46d46b",
       "name": "Saratoga",
@@ -3237,7 +3288,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "a2d5a94c-08cd-4f0e-b701-c3f71e6187d8",
@@ -3603,7 +3654,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "fa72c6cc-34dc-4bb4-a184-9c4efaa643d3",
       "name": "Gilroy",
@@ -3624,7 +3675,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": "2026-12-01T21:36:16",
       "maxprepsTeamId": "bd6662e8-a2ee-45ca-b0e8-dd03dec005c9",
       "name": "Leigh",
@@ -3653,7 +3704,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "05ad1c57-d5ad-4ddb-93d3-088c4e36f9a9",
@@ -3742,7 +3793,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "f2abd70a-5c23-4ad2-a10a-09e19733ba91",
@@ -3982,7 +4033,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "dd1fc5bd-c075-4fe3-86dc-70112b7e6217",
       "name": "Pioneer",
@@ -4003,7 +4054,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1959d651-408f-4764-94a5-144cea89c499",
       "name": "Westmont",
@@ -4024,7 +4075,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "7d97784f-6ea9-4325-8819-7ba44b67dad3",
@@ -4401,7 +4452,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "773e862d-e186-44aa-b268-461b4064ce52",
       "name": "Christopher",
@@ -4422,7 +4473,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "554a6e7c-06b6-473a-9461-9f155294d249",
       "name": "Evergreen Valley",
@@ -4443,7 +4494,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "23723b27-4092-4f9b-8f32-892896c67a84",
       "name": "Lincoln",
@@ -4464,7 +4515,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a52c60ac-fbe9-438f-b052-c1eba43afacd",
       "name": "Live Oak",
@@ -4485,7 +4536,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "b5c6ef6d-8399-41f6-99b5-2b536ea2b71a",
       "name": "Oak Grove",
@@ -4527,7 +4578,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "074b05b7-582d-4929-9b07-0dbda6bb945e",
@@ -4649,7 +4700,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "01bf9fda-9b10-4f04-9eef-3195d7d501dc",
       "name": "Ann Sobrato",
@@ -4670,28 +4721,248 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
-      "lastUpdated": null,
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
+      "games": [
+        {
+          "contestId": "093a25a6-9b02-40e4-9de8-115d8a7ffbd8",
+          "players": [
+            {
+              "field": {
+                "assists": 1,
+                "points": 1
+              },
+              "goalkeeping": null,
+              "jersey": "8",
+              "name": "Jazmine Turcios"
+            },
+            {
+              "field": {
+                "goals": 1,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "7",
+              "name": "Emi Enriquez"
+            }
+          ],
+          "rowKey": "d31c1aea",
+          "tracked": {
+            "field": [
+              "goals",
+              "assists",
+              "points"
+            ],
+            "goalkeeping": []
+          },
+          "warnings": [
+            "Field Stats: ignored unknown column CornerKicks",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksMade",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
+            "Field Stats / Field Stats (2): ignored unknown column YellowCards",
+            "Field Stats / Field Stats (2): ignored unknown column RedCards",
+            "ignored stats group \"Goaltending\""
+          ]
+        },
+        {
+          "contestId": "be3621f7-9552-46fc-b79f-5f57056697b3",
+          "players": [
+            {
+              "field": {
+                "assists": 1,
+                "points": 1
+              },
+              "goalkeeping": null,
+              "jersey": "9",
+              "name": "Yzabella Mora"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "goals": 1,
+                "points": 3
+              },
+              "goalkeeping": null,
+              "jersey": "8",
+              "name": "Jazmine Turcios"
+            },
+            {
+              "field": {
+                "assists": 2,
+                "goals": 2,
+                "points": 6
+              },
+              "goalkeeping": null,
+              "jersey": "4",
+              "name": "Jennifer Lopez"
+            },
+            {
+              "field": {
+                "goals": 3,
+                "points": 6
+              },
+              "goalkeeping": null,
+              "jersey": "5",
+              "name": "Elah Vilchis"
+            }
+          ],
+          "rowKey": "fa28f3e8",
+          "tracked": {
+            "field": [
+              "goals",
+              "assists",
+              "points"
+            ],
+            "goalkeeping": []
+          },
+          "warnings": [
+            "Field Stats: ignored unknown column CornerKicks",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksMade",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
+            "Field Stats / Field Stats (2): ignored unknown column YellowCards",
+            "Field Stats / Field Stats (2): ignored unknown column RedCards",
+            "ignored stats group \"Goaltending\""
+          ]
+        }
+      ],
+      "lastUpdated": "2026-12-05T08:41:08",
       "maxprepsTeamId": "847b67d2-64a0-459a-b726-484e88392ba6",
       "name": "Andrew Hill",
-      "players": [],
+      "players": [
+        {
+          "athleteId": "eff304a2-10bc-4bbc-8618-6ddce45d28e0",
+          "careerId": "nj7lm33g3qi33",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/hill-falcons/athletes/yzabella-mora/?careerid=nj7lm33g3qi33",
+          "field": {
+            "assists": 1,
+            "gameWinningGoals": null,
+            "gamesPlayed": 1,
+            "goals": 0,
+            "minutes": null,
+            "points": 1,
+            "shots": null,
+            "shotsOnGoal": null
+          },
+          "fullName": "Yzabella Mora",
+          "goalkeeping": null,
+          "jersey": "9",
+          "onRoster": true,
+          "shortName": "Y. Mora"
+        },
+        {
+          "athleteId": "e8913f7e-80e9-41a0-a18f-eebb817dd509",
+          "careerId": "sfcrrtmp1h955",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/hill-falcons/athletes/jazmine-turcios/?careerid=sfcrrtmp1h955",
+          "field": {
+            "assists": 2,
+            "gameWinningGoals": null,
+            "gamesPlayed": 2,
+            "goals": 1,
+            "minutes": null,
+            "points": 4,
+            "shots": null,
+            "shotsOnGoal": null
+          },
+          "fullName": "Jazmine Turcios",
+          "goalkeeping": null,
+          "jersey": "8",
+          "onRoster": true,
+          "shortName": "J. Turcios"
+        },
+        {
+          "athleteId": "2aaa71f8-9b5d-4d43-ab26-a3681bd8f71e",
+          "careerId": "l2rr5qmb99822",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/hill-falcons/athletes/jennifer-lopez/?careerid=l2rr5qmb99822",
+          "field": {
+            "assists": 2,
+            "gameWinningGoals": null,
+            "gamesPlayed": 1,
+            "goals": 2,
+            "minutes": null,
+            "points": 6,
+            "shots": null,
+            "shotsOnGoal": null
+          },
+          "fullName": "Jennifer Lopez",
+          "goalkeeping": null,
+          "jersey": "4",
+          "onRoster": true,
+          "shortName": "J. Lopez"
+        },
+        {
+          "athleteId": "9ddc71c7-f033-4ac2-9e51-c4fc2c40b20c",
+          "careerId": "pn41t7mc9ibff",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/hill-falcons/athletes/elah-vilchis/?careerid=pn41t7mc9ibff",
+          "field": {
+            "assists": 0,
+            "gameWinningGoals": null,
+            "gamesPlayed": 1,
+            "goals": 3,
+            "minutes": null,
+            "points": 6,
+            "shots": null,
+            "shotsOnGoal": null
+          },
+          "fullName": "Elah Vilchis",
+          "goalkeeping": null,
+          "jersey": "5",
+          "onRoster": true,
+          "shortName": "E. Vilchis"
+        },
+        {
+          "athleteId": "de456ec4-9a94-4bc9-bb97-7f1d919ceb4b",
+          "careerId": "qs5p77bv7faaa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/hill-falcons/athletes/emi-enriquez/?careerid=qs5p77bv7faaa",
+          "field": {
+            "assists": 0,
+            "gameWinningGoals": null,
+            "gamesPlayed": 1,
+            "goals": 1,
+            "minutes": null,
+            "points": 2,
+            "shots": null,
+            "shotsOnGoal": null
+          },
+          "fullName": "Emi Enriquez",
+          "goalkeeping": null,
+          "jersey": "7",
+          "onRoster": true,
+          "shortName": "E. Enriquez"
+        }
+      ],
       "slug": "andrew-hill",
       "statsUrl": "https://www.maxpreps.com/ca/san-jose/hill-falcons/soccer/girls/winter/stats/",
-      "status": "none",
+      "status": "ok",
       "teamId": "847b67d2-64a0-459a-b726-484e88392ba6",
       "totals": {
-        "field": {},
+        "field": {
+          "assists": 5,
+          "gamesPlayed": 2,
+          "goals": 7,
+          "points": 19
+        },
         "goalkeeping": {}
       },
       "tracked": {
-        "field": [],
+        "field": [
+          "gamesPlayed",
+          "goals",
+          "assists",
+          "points"
+        ],
         "goalkeeping": []
       },
-      "warnings": []
+      "warnings": [
+        "Field Stats: ignored unknown column CornerKicks",
+        "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksMade",
+        "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
+        "Field Stats / Field Stats (2): ignored unknown column YellowCards",
+        "Field Stats / Field Stats (2): ignored unknown column RedCards",
+        "ignored stats group \"Goaltending\""
+      ]
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "8032d4dc-fdce-49c2-adfb-4ca2eb7d65ae",
@@ -5137,7 +5408,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "aa94942a-3659-42ea-8c1a-463de8693f1f",
       "name": "Gunderson",
@@ -5158,7 +5429,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "cc0ff3fc-6740-4c9e-92bd-88b2387ef7a0",
@@ -5308,7 +5579,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "f0fce34f-ad2a-43af-9d22-3672ae34f237",
       "name": "James Lick",
@@ -5329,7 +5600,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1c9b4d85-17ea-4aa4-8665-0fb4da2d465d",
       "name": "Mt. Pleasant",
@@ -5350,7 +5621,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "0b17ff04-9ed6-40b5-b645-94877c9f9d2f",
@@ -5897,7 +6168,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "ecd894da-ee66-49f8-aae4-211235e7972b",
@@ -6081,7 +6352,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "aede8bb3-d592-4aaf-949a-dd3f8fbe3b62",
       "name": "San Jose",
@@ -6102,7 +6373,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "5eb2ef69-5d2d-472e-984c-6a3f586b064e",
@@ -6194,7 +6465,7 @@
       "name": "Yerba Buena",
       "players": [
         {
-          "athleteId": null,
+          "athleteId": "f0511636-8525-43d9-8e96-3ad7ce3fee16",
           "careerId": "07pi3lh8bogh1",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/yerba-buena-warriors/athletes/ashley-moreno/?careerid=07pi3lh8bogh1",
           "field": {
@@ -6207,14 +6478,14 @@
             "shots": null,
             "shotsOnGoal": null
           },
-          "fullName": "A. Moreno",
+          "fullName": "Ashley Moreno",
           "goalkeeping": null,
           "jersey": "10",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "A. Moreno"
         },
         {
-          "athleteId": null,
+          "athleteId": "d31281aa-95ec-4675-8104-193fc37e37fb",
           "careerId": "jcui8lsia7go8",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/yerba-buena-warriors/athletes/jaslene-alvarado/?careerid=jcui8lsia7go8",
           "field": {
@@ -6227,14 +6498,14 @@
             "shots": 1,
             "shotsOnGoal": null
           },
-          "fullName": "J. Alvarado",
+          "fullName": "Jaslene Alvarado",
           "goalkeeping": null,
           "jersey": "7",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "J. Alvarado"
         },
         {
-          "athleteId": null,
+          "athleteId": "27285fff-a819-4f88-a60c-d06cac85ab87",
           "careerId": "7dn9uv3mcvbp9",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/yerba-buena-warriors/athletes/kaycee-landa/?careerid=7dn9uv3mcvbp9",
           "field": {
@@ -6247,14 +6518,14 @@
             "shots": 2,
             "shotsOnGoal": null
           },
-          "fullName": "K. Landa",
+          "fullName": "Kaycee Landa",
           "goalkeeping": null,
           "jersey": "2",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "K. Landa"
         },
         {
-          "athleteId": null,
+          "athleteId": "dd977929-6476-4c28-95e1-5528b434be5b",
           "careerId": "c4lleaku7vgue",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/yerba-buena-warriors/athletes/denise-cruz-nanez/?careerid=c4lleaku7vgue",
           "field": {
@@ -6267,14 +6538,14 @@
             "shots": 2,
             "shotsOnGoal": null
           },
-          "fullName": "D. Cruz Nanez",
+          "fullName": "Denise Cruz Nanez",
           "goalkeeping": null,
           "jersey": "40",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "D. Cruz Nanez"
         },
         {
-          "athleteId": null,
+          "athleteId": "2847cf3d-a765-441e-8e17-df8abcd9bfb6",
           "careerId": "b8pvvrtu9be00",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/yerba-buena-warriors/athletes/emily-gonzalez/?careerid=b8pvvrtu9be00",
           "field": {
@@ -6287,14 +6558,14 @@
             "shots": 2,
             "shotsOnGoal": null
           },
-          "fullName": "E. Gonzalez",
+          "fullName": "Emily Gonzalez",
           "goalkeeping": null,
           "jersey": "22",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "E. Gonzalez"
         },
         {
-          "athleteId": null,
+          "athleteId": "9532e96c-6eba-4a3a-bcf2-b1145a69d497",
           "careerId": "f9s0h3927gucc",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/yerba-buena-warriors/athletes/angeles-mendoza/?careerid=f9s0h3927gucc",
           "field": {
@@ -6307,10 +6578,10 @@
             "shots": 3,
             "shotsOnGoal": null
           },
-          "fullName": "A. Mendoza",
+          "fullName": "Angeles Mendoza",
           "goalkeeping": null,
           "jersey": "37",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "A. Mendoza"
         }
       ],
@@ -6344,18 +6615,12 @@
         "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
         "Field Stats / Field Stats (2): ignored unknown column YellowCards",
         "Field Stats / Field Stats (2): ignored unknown column RedCards",
-        "ignored stats group \"Goaltending\"",
-        "A. Moreno has stats but is not on the MaxPreps roster",
-        "J. Alvarado has stats but is not on the MaxPreps roster",
-        "K. Landa has stats but is not on the MaxPreps roster",
-        "D. Cruz Nanez has stats but is not on the MaxPreps roster",
-        "E. Gonzalez has stats but is not on the MaxPreps roster",
-        "A. Mendoza has stats but is not on the MaxPreps roster"
+        "ignored stats group \"Goaltending\""
       ]
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "4f3f7ee5-a7b7-40ac-b08e-6ffadcc9491b",
@@ -7049,7 +7314,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "ea81d3e5-b4ae-4673-afda-207b10865ffe",
       "name": "Archbishop Riordan",
@@ -7070,7 +7335,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1806a4eb-3371-4e7c-a755-835229bc515e",
       "name": "Sacred Heart Cathedral",
@@ -7091,7 +7356,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "de6d3780-e8f6-4a2a-93f2-b5d89499f9b0",
       "name": "Saint Francis",
@@ -7112,7 +7377,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1dc4836b-4daf-4573-b525-27b474bd5366",
       "name": "St. Ignatius",
@@ -7133,7 +7398,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "8abd428e-cb77-412d-8e8d-129fe78cea74",
@@ -7177,6 +7442,92 @@
             }
           ],
           "rowKey": "ae44b724",
+          "tracked": {
+            "field": [
+              "goals",
+              "assists",
+              "points"
+            ],
+            "goalkeeping": []
+          },
+          "warnings": [
+            "Field Stats: ignored unknown column CornerKicks",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksMade",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
+            "Field Stats / Field Stats (2): ignored unknown column YellowCards",
+            "Field Stats / Field Stats (2): ignored unknown column RedCards",
+            "ignored stats group \"Goaltending\""
+          ]
+        },
+        {
+          "contestId": "d9c0c114-495b-4dec-8e12-338e878ed48e",
+          "players": [
+            {
+              "field": {
+                "assists": 1,
+                "goals": 1,
+                "points": 3
+              },
+              "goalkeeping": null,
+              "jersey": null,
+              "name": "Audrey Pfeiffer"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "points": 1
+              },
+              "goalkeeping": null,
+              "jersey": null,
+              "name": "Tanisha Rameshkumar"
+            },
+            {
+              "field": {
+                "goals": 1,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": null,
+              "name": "Alessia Costa"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "points": 1
+              },
+              "goalkeeping": null,
+              "jersey": null,
+              "name": "Kenzie Willerer"
+            },
+            {
+              "field": {
+                "goals": 3,
+                "points": 6
+              },
+              "goalkeeping": null,
+              "jersey": null,
+              "name": "Jessica Geborski"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "points": 1
+              },
+              "goalkeeping": null,
+              "jersey": null,
+              "name": "Allison Mu"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "points": 1
+              },
+              "goalkeeping": null,
+              "jersey": null,
+              "name": "Tatum Hadfield"
+            }
+          ],
+          "rowKey": "32f0a95a",
           "tracked": {
             "field": [
               "goals",
@@ -7262,7 +7613,7 @@
           ]
         }
       ],
-      "lastUpdated": "2026-12-03T20:09:07",
+      "lastUpdated": "2026-12-05T13:14:11",
       "maxprepsTeamId": "8a8c04d2-5606-44cf-9993-34db55474240",
       "name": "Valley Christian",
       "players": [
@@ -7271,12 +7622,12 @@
           "careerId": "1vndsa75vbmsc",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/valley-christian-warriors/athletes/audrey-pfeiffer/?careerid=1vndsa75vbmsc",
           "field": {
-            "assists": 1,
+            "assists": 2,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
-            "goals": 3,
+            "gamesPlayed": 3,
+            "goals": 4,
             "minutes": null,
-            "points": 7,
+            "points": 10,
             "shots": null,
             "shotsOnGoal": null
           },
@@ -7291,12 +7642,12 @@
           "careerId": "h644jght1a7aa",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/valley-christian-warriors/athletes/tanisha-rameshkumar/?careerid=h644jght1a7aa",
           "field": {
-            "assists": 1,
+            "assists": 2,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 3,
             "goals": 2,
             "minutes": null,
-            "points": 5,
+            "points": 6,
             "shots": null,
             "shotsOnGoal": null
           },
@@ -7353,10 +7704,10 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 1,
-            "goals": 1,
+            "gamesPlayed": 2,
+            "goals": 2,
             "minutes": null,
-            "points": 2,
+            "points": 4,
             "shots": null,
             "shotsOnGoal": null
           },
@@ -7367,9 +7718,9 @@
           "shortName": "A. Costa"
         },
         {
-          "athleteId": "769f8fa8-353c-4a9f-bfe4-b0b3b3930899",
-          "careerId": "h0fsi5ulo7f00",
-          "careerUrl": "https://www.maxpreps.com/ca/san-jose/valley-christian-warriors/athletes/jessica-geborski/?careerid=h0fsi5ulo7f00",
+          "athleteId": "e3c2c5f1-14d1-4032-8e68-3b6ffbef375e",
+          "careerId": "f7ti03a4qs700",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/valley-christian-warriors/athletes/kenzie-willerer/?careerid=f7ti03a4qs700",
           "field": {
             "assists": 1,
             "gameWinningGoals": null,
@@ -7380,11 +7731,51 @@
             "shots": null,
             "shotsOnGoal": null
           },
+          "fullName": "Kenzie Willerer",
+          "goalkeeping": null,
+          "jersey": null,
+          "onRoster": true,
+          "shortName": "K. Willerer"
+        },
+        {
+          "athleteId": "769f8fa8-353c-4a9f-bfe4-b0b3b3930899",
+          "careerId": "h0fsi5ulo7f00",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/valley-christian-warriors/athletes/jessica-geborski/?careerid=h0fsi5ulo7f00",
+          "field": {
+            "assists": 1,
+            "gameWinningGoals": null,
+            "gamesPlayed": 2,
+            "goals": 3,
+            "minutes": null,
+            "points": 7,
+            "shots": null,
+            "shotsOnGoal": null
+          },
           "fullName": "Jessica Geborski",
           "goalkeeping": null,
           "jersey": null,
           "onRoster": true,
           "shortName": "J. Geborski"
+        },
+        {
+          "athleteId": "34770d32-8eab-4f53-85eb-ead2c0666792",
+          "careerId": "jq8ufuot9kfsc",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/valley-christian-warriors/athletes/allison-mu/?careerid=jq8ufuot9kfsc",
+          "field": {
+            "assists": 1,
+            "gameWinningGoals": null,
+            "gamesPlayed": 1,
+            "goals": 0,
+            "minutes": null,
+            "points": 1,
+            "shots": null,
+            "shotsOnGoal": null
+          },
+          "fullName": "Allison Mu",
+          "goalkeeping": null,
+          "jersey": null,
+          "onRoster": true,
+          "shortName": "A. Mu"
         },
         {
           "athleteId": "7bda9462-326d-45a0-b6c4-f77a784c71bc",
@@ -7405,6 +7796,26 @@
           "jersey": null,
           "onRoster": true,
           "shortName": "M. McDougall"
+        },
+        {
+          "athleteId": "4a1eddca-0eee-4ae6-ae18-355bda19321b",
+          "careerId": "pi4ls186bb2j3",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/valley-christian-warriors/athletes/tatum-hadfield/?careerid=pi4ls186bb2j3",
+          "field": {
+            "assists": 1,
+            "gameWinningGoals": null,
+            "gamesPlayed": 1,
+            "goals": 0,
+            "minutes": null,
+            "points": 1,
+            "shots": null,
+            "shotsOnGoal": null
+          },
+          "fullName": "Tatum Hadfield",
+          "goalkeeping": null,
+          "jersey": null,
+          "onRoster": true,
+          "shortName": "T. Hadfield"
         }
       ],
       "slug": "valley-christian",
@@ -7413,10 +7824,10 @@
       "teamId": "8a8c04d2-5606-44cf-9993-34db55474240",
       "totals": {
         "field": {
-          "assists": 4,
-          "gamesPlayed": 2,
-          "goals": 8,
-          "points": 20
+          "assists": 9,
+          "gamesPlayed": 3,
+          "goals": 13,
+          "points": 35
         },
         "goalkeeping": {}
       },
@@ -7440,7 +7851,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "65205c0e-02f1-4b46-8b8a-e310b62d1249",
       "name": "Castilleja",
@@ -7461,7 +7872,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "67c08b6d-5f06-432a-a783-aee8b2a7a939",
       "name": "Crystal Springs Uplands",
@@ -7482,7 +7893,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9",
       "name": "The King’s Academy",
@@ -7503,7 +7914,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "2d4d38c1-2fea-4593-9493-b334e689d246",
@@ -7717,7 +8128,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "6ffd5704-345e-4ec2-bfa4-0aff6800306b",
       "name": "Notre Dame Belmont",
@@ -7738,7 +8149,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "e1db3a4f-3bcf-4281-a574-d313212296a1",
       "name": "Presentation",
@@ -7759,7 +8170,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "27d82a51-2b44-492e-b2cf-114730027de3",
       "name": "Sacred Heart Prep",
@@ -7780,7 +8191,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "aabdd1c5-8378-485d-91d3-75827048bf70",
       "name": "Eastside College Prep",
@@ -7801,7 +8212,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "8c578d8d-b5c7-4f3a-a428-6ed79089ccaa",
       "name": "Harker",
@@ -7822,7 +8233,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "5425a880-9125-4ac4-940c-6f878c548a68",
@@ -8061,7 +8472,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "e5d23742-6a32-47e1-b752-d16dfcf77119",
       "name": "Notre Dame San Jose",
@@ -8082,7 +8493,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "ac9c9167-10bf-4859-bc74-7eb0f69517c6",
       "name": "Pinewood",
@@ -8103,7 +8514,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "b22f99e1-f106-4b39-8d64-35983d4da891",
       "name": "Priory",
@@ -8124,8 +8535,77 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
+        {
+          "contestId": "71a2e89a-d55b-414b-81df-354eb63e5769",
+          "players": [
+            {
+              "field": {
+                "goals": 1,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "5",
+              "name": "Justine Corti"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "goals": 3,
+                "points": 7
+              },
+              "goalkeeping": null,
+              "jersey": "10",
+              "name": "Emi Lo"
+            },
+            {
+              "field": {
+                "goals": 2,
+                "points": 4
+              },
+              "goalkeeping": null,
+              "jersey": "17",
+              "name": "Tessa Matthews"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "points": 1
+              },
+              "goalkeeping": null,
+              "jersey": "3",
+              "name": "Lauren Lawry"
+            },
+            {
+              "field": {
+                "assists": 1,
+                "goals": 2,
+                "points": 5
+              },
+              "goalkeeping": null,
+              "jersey": "30",
+              "name": "Cleo Tsung"
+            }
+          ],
+          "rowKey": "e4dd9850",
+          "tracked": {
+            "field": [
+              "goals",
+              "assists",
+              "points"
+            ],
+            "goalkeeping": []
+          },
+          "warnings": [
+            "Field Stats: ignored unknown column CornerKicks",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksMade",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
+            "Field Stats / Field Stats (2): ignored unknown column YellowCards",
+            "Field Stats / Field Stats (2): ignored unknown column RedCards",
+            "ignored stats group \"Goaltending\""
+          ]
+        },
         {
           "contestId": "c3380d77-e270-4df4-87d4-a9b07215886f",
           "players": [
@@ -8166,7 +8646,7 @@
               },
               "goalkeeping": null,
               "jersey": "30",
-              "name": "Chleo Tsung"
+              "name": "Cleo Tsung"
             },
             {
               "field": {
@@ -8197,21 +8677,41 @@
           ]
         }
       ],
-      "lastUpdated": "2026-12-03T20:09:14",
+      "lastUpdated": "2026-12-05T12:34:05",
       "maxprepsTeamId": "ea49685b-2ffd-4ba3-80c5-d4c1ce3a8fa9",
       "name": "Aragon",
       "players": [
+        {
+          "athleteId": "e3a805a8-b691-414f-95d9-fb62a6130f88",
+          "careerId": "99jrkva1cseg0",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/justine-corti/?careerid=99jrkva1cseg0",
+          "field": {
+            "assists": 0,
+            "gameWinningGoals": null,
+            "gamesPlayed": 1,
+            "goals": 1,
+            "minutes": null,
+            "points": 2,
+            "shots": null,
+            "shotsOnGoal": null
+          },
+          "fullName": "Justine Corti",
+          "goalkeeping": null,
+          "jersey": "5",
+          "onRoster": true,
+          "shortName": "J. Corti"
+        },
         {
           "athleteId": "d933eb42-caa3-46f6-b24a-933d9998ff64",
           "careerId": "pdo29jm690hsc",
           "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/emi-lo/?careerid=pdo29jm690hsc",
           "field": {
-            "assists": 2,
+            "assists": 3,
             "gameWinningGoals": null,
-            "gamesPlayed": 1,
-            "goals": 3,
+            "gamesPlayed": 2,
+            "goals": 6,
             "minutes": null,
-            "points": 8,
+            "points": 15,
             "shots": null,
             "shotsOnGoal": null
           },
@@ -8228,10 +8728,10 @@
           "field": {
             "assists": 1,
             "gameWinningGoals": null,
-            "gamesPlayed": 1,
-            "goals": 1,
+            "gamesPlayed": 2,
+            "goals": 3,
             "minutes": null,
-            "points": 3,
+            "points": 7,
             "shots": null,
             "shotsOnGoal": null
           },
@@ -8240,6 +8740,26 @@
           "jersey": "17",
           "onRoster": true,
           "shortName": "T. Matthews"
+        },
+        {
+          "athleteId": "8e1f6c02-0526-4e7e-98ba-82e27216be8f",
+          "careerId": "oejh9irjjj8cc",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/lauren-lawry/?careerid=oejh9irjjj8cc",
+          "field": {
+            "assists": 1,
+            "gameWinningGoals": null,
+            "gamesPlayed": 1,
+            "goals": 0,
+            "minutes": null,
+            "points": 1,
+            "shots": null,
+            "shotsOnGoal": null
+          },
+          "fullName": "Lauren Lawry",
+          "goalkeeping": null,
+          "jersey": "3",
+          "onRoster": true,
+          "shortName": "L. Lawry"
         },
         {
           "athleteId": "6d837a7e-a3e4-45e5-b7ee-2baad09cdb0f",
@@ -8266,16 +8786,16 @@
           "careerId": "8g17msf0eak22",
           "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/chleo-tsung/?careerid=8g17msf0eak22",
           "field": {
-            "assists": 1,
+            "assists": 2,
             "gameWinningGoals": null,
-            "gamesPlayed": 1,
-            "goals": 3,
+            "gamesPlayed": 2,
+            "goals": 5,
             "minutes": null,
-            "points": 7,
+            "points": 12,
             "shots": null,
             "shotsOnGoal": null
           },
-          "fullName": "Chleo Tsung",
+          "fullName": "Cleo Tsung",
           "goalkeeping": null,
           "jersey": "30",
           "onRoster": true,
@@ -8308,10 +8828,10 @@
       "teamId": "ea49685b-2ffd-4ba3-80c5-d4c1ce3a8fa9",
       "totals": {
         "field": {
-          "assists": 4,
-          "gamesPlayed": 2,
-          "goals": 10,
-          "points": 24
+          "assists": 7,
+          "gamesPlayed": 3,
+          "goals": 18,
+          "points": 43
         },
         "goalkeeping": {}
       },
@@ -8335,7 +8855,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "e7e9de5f-0d5a-4d23-9e65-def42bf5ebbc",
       "name": "Burlingame",
@@ -8356,7 +8876,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "74939af2-b0e3-417e-8e46-2222fbb6d0eb",
       "name": "Carlmont",
@@ -8377,7 +8897,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "fb747c6f-7019-4f7c-bfde-e7412e2627b6",
       "name": "Hillsdale",
@@ -8398,7 +8918,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "1fbe99b3-77a6-42a3-8376-5432ae6eb13a",
@@ -8641,7 +9161,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "2f946069-e32d-4680-8027-3a77cdb0f2a1",
       "name": "Sequoia",
@@ -8662,7 +9182,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a35649f4-23d3-4986-bf27-8b517521d021",
       "name": "Woodside",
@@ -8683,7 +9203,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "410b7fd0-8dfd-4912-9563-468206e7e75a",
       "name": "Capuchino",
@@ -8704,7 +9224,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "f78ab2a3-b319-43a1-9bc4-29b19ec87189",
       "name": "El Camino",
@@ -8746,7 +9266,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "c88b0d9e-48e6-4dc5-86b0-274410c5823a",
       "name": "Jefferson",
@@ -8788,7 +9308,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "7e44d244-0d86-457a-bd06-711b25452171",
@@ -8906,7 +9426,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "4bd3309b-73f2-4f94-bfc1-632440acefc3",
       "name": "South San Francisco",
@@ -8927,7 +9447,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "304497f1-e4c3-4a80-9d16-6956beb97d63",
@@ -9335,7 +9855,7 @@
       "name": "Terra Nova",
       "players": [
         {
-          "athleteId": null,
+          "athleteId": "e7d46383-d592-460f-87f0-232ca369b288",
           "careerId": "2dfmo4o6h3155",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/mckenna-shih/?careerid=2dfmo4o6h3155",
           "field": {
@@ -9348,14 +9868,14 @@
             "shots": null,
             "shotsOnGoal": null
           },
-          "fullName": "M. Shih",
+          "fullName": "McKenna Shih",
           "goalkeeping": null,
           "jersey": "6",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "M. Shih"
         },
         {
-          "athleteId": null,
+          "athleteId": "edec287a-292f-4418-81fc-99ca8e2e67f0",
           "careerId": "f55b0hc0uc4aa",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/lily-farmer/?careerid=f55b0hc0uc4aa",
           "field": {
@@ -9368,14 +9888,14 @@
             "shots": 2,
             "shotsOnGoal": 3
           },
-          "fullName": "L. Farmer",
+          "fullName": "Lily Farmer",
           "goalkeeping": null,
           "jersey": "2",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "L. Farmer"
         },
         {
-          "athleteId": null,
+          "athleteId": "1a575bd2-ab40-42cb-a8e8-6f03b5d8f1cf",
           "careerId": "gcub18fsoeoi2",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/juliet-long/?careerid=gcub18fsoeoi2",
           "field": {
@@ -9388,14 +9908,14 @@
             "shots": null,
             "shotsOnGoal": null
           },
-          "fullName": "J. Long",
+          "fullName": "Juliet Long",
           "goalkeeping": null,
           "jersey": "13",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "J. Long"
         },
         {
-          "athleteId": null,
+          "athleteId": "113c73ba-73f1-41c7-bc33-a39cc3848852",
           "careerId": "36bc30umi2v99",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/aleah-mcarthur/?careerid=36bc30umi2v99",
           "field": {
@@ -9408,14 +9928,14 @@
             "shots": 2,
             "shotsOnGoal": 3
           },
-          "fullName": "A. McArthur",
+          "fullName": "Aleah McArthur",
           "goalkeeping": null,
           "jersey": "11",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "A. McArthur"
         },
         {
-          "athleteId": null,
+          "athleteId": "1909da4d-5e4d-40d1-b57d-7a5e0a07459e",
           "careerId": "lb4e17411pvqa",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/jolie-pancoast/?careerid=lb4e17411pvqa",
           "field": {
@@ -9428,14 +9948,14 @@
             "shots": null,
             "shotsOnGoal": null
           },
-          "fullName": "J. Pancoast",
+          "fullName": "Jolie Pancoast",
           "goalkeeping": null,
           "jersey": "12",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "J. Pancoast"
         },
         {
-          "athleteId": null,
+          "athleteId": "eb3969db-2602-4901-b6e4-53794a895160",
           "careerId": "l0afbgbe666td",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/geneva-chan/?careerid=l0afbgbe666td",
           "field": {
@@ -9448,14 +9968,14 @@
             "shots": 4,
             "shotsOnGoal": 2
           },
-          "fullName": "G. Chan",
+          "fullName": "Geneva Chan",
           "goalkeeping": null,
           "jersey": "19",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "G. Chan"
         },
         {
-          "athleteId": null,
+          "athleteId": "893f4a79-ecad-4546-b4d7-5f52fb4d8a74",
           "careerId": "2dfe21n91jok4",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/brynn-mathews/?careerid=2dfe21n91jok4",
           "field": {
@@ -9468,14 +9988,14 @@
             "shots": 2,
             "shotsOnGoal": 0
           },
-          "fullName": "B. Mathews",
+          "fullName": "Brynn Mathews",
           "goalkeeping": null,
           "jersey": "1",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "B. Mathews"
         },
         {
-          "athleteId": null,
+          "athleteId": "f81c6d2e-af89-4d05-a595-e1a1bf664ff9",
           "careerId": "5fv9mn8ilc6vf",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/jasmine-adam/?careerid=5fv9mn8ilc6vf",
           "field": {
@@ -9488,14 +10008,14 @@
             "shots": null,
             "shotsOnGoal": null
           },
-          "fullName": "J. Adam",
+          "fullName": "Jasmine Adam",
           "goalkeeping": null,
           "jersey": "10",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "J. Adam"
         },
         {
-          "athleteId": null,
+          "athleteId": "ffa688f0-97d0-424c-a310-5cb7720f0118",
           "careerId": "es8ge97kgp8n7",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/camila-dahlberg/?careerid=es8ge97kgp8n7",
           "field": {
@@ -9508,14 +10028,14 @@
             "shots": null,
             "shotsOnGoal": null
           },
-          "fullName": "C. Dahlberg",
+          "fullName": "Camila Dahlberg",
           "goalkeeping": null,
           "jersey": "16",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "C. Dahlberg"
         },
         {
-          "athleteId": null,
+          "athleteId": "f3f81265-9e44-4801-8ff0-584735518514",
           "careerId": "eoqfnv31uqqff",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/kyla-bailey/?careerid=eoqfnv31uqqff",
           "field": {
@@ -9528,14 +10048,14 @@
             "shots": 0,
             "shotsOnGoal": 0
           },
-          "fullName": "K. Bailey",
+          "fullName": "Kyla Bailey",
           "goalkeeping": null,
           "jersey": "24",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "K. Bailey"
         },
         {
-          "athleteId": null,
+          "athleteId": "09fe1c49-1bca-4a6a-91f4-579cc88375f8",
           "careerId": "cmdd4gfv1dji2",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/morgan-mathews/?careerid=cmdd4gfv1dji2",
           "field": {
@@ -9548,14 +10068,14 @@
             "shots": null,
             "shotsOnGoal": null
           },
-          "fullName": "M. Mathews",
+          "fullName": "Morgan Mathews",
           "goalkeeping": null,
           "jersey": "4",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "M. Mathews"
         },
         {
-          "athleteId": null,
+          "athleteId": "46ca3021-eab8-4b83-bf04-747ae2d306ec",
           "careerId": "p1p0qv71ualrb",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/daniela-guterres/?careerid=p1p0qv71ualrb",
           "field": {
@@ -9568,14 +10088,14 @@
             "shots": 7,
             "shotsOnGoal": 6
           },
-          "fullName": "D. Guterres",
+          "fullName": "Daniela Guterres",
           "goalkeeping": null,
           "jersey": "7",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "D. Guterres"
         },
         {
-          "athleteId": null,
+          "athleteId": "d5d1a29b-e109-4e51-8d41-a7a3fb986eae",
           "careerId": "rqpeh2h2chsue",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/nina-alexiev/?careerid=rqpeh2h2chsue",
           "field": {
@@ -9588,14 +10108,14 @@
             "shots": 2,
             "shotsOnGoal": 2
           },
-          "fullName": "N. Alexiev",
+          "fullName": "Nina Alexiev",
           "goalkeeping": null,
           "jersey": "15",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "N. Alexiev"
         },
         {
-          "athleteId": null,
+          "athleteId": "bdb3ac22-7975-4817-837f-22ddc61addf7",
           "careerId": "bcshq2si6s3o8",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/laney-wilson/?careerid=bcshq2si6s3o8",
           "field": {
@@ -9608,14 +10128,14 @@
             "shots": 7,
             "shotsOnGoal": 2
           },
-          "fullName": "L. Wilson",
+          "fullName": "Laney Wilson",
           "goalkeeping": null,
           "jersey": "17",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "L. Wilson"
         },
         {
-          "athleteId": null,
+          "athleteId": "b6afa8a5-9742-43de-ae02-2036cabb6b2e",
           "careerId": "fek2r8712s7rb",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/natalia-mutti/?careerid=fek2r8712s7rb",
           "field": {
@@ -9628,14 +10148,14 @@
             "shots": 2,
             "shotsOnGoal": 0
           },
-          "fullName": "N. Mutti",
+          "fullName": "Natalia Mutti",
           "goalkeeping": null,
           "jersey": "8",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "N. Mutti"
         },
         {
-          "athleteId": null,
+          "athleteId": "faa0f32f-5e1c-4f25-9eeb-412959525d30",
           "careerId": "thk322l7m3vqa",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/ava-annino/?careerid=thk322l7m3vqa",
           "field": {
@@ -9648,14 +10168,14 @@
             "shots": 2,
             "shotsOnGoal": 0
           },
-          "fullName": "A. Annino",
+          "fullName": "Ava Annino",
           "goalkeeping": null,
           "jersey": "9",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "A. Annino"
         },
         {
-          "athleteId": null,
+          "athleteId": "4a92e6ad-9adb-4c0f-9648-c61bcce0108a",
           "careerId": "8eqlqc9o70fg0",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/claire-moore/?careerid=8eqlqc9o70fg0",
           "field": {
@@ -9668,14 +10188,14 @@
             "shots": 3,
             "shotsOnGoal": 2
           },
-          "fullName": "C. Moore",
+          "fullName": "Claire Moore",
           "goalkeeping": null,
           "jersey": "22",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "C. Moore"
         },
         {
-          "athleteId": null,
+          "athleteId": "a14615f3-df5e-4784-93ae-99494898c0bb",
           "careerId": "g2sl92teeihj3",
           "careerUrl": "https://www.maxpreps.com/ca/pacifica/terra-nova-tigers/athletes/milana-rosales/?careerid=g2sl92teeihj3",
           "field": {
@@ -9688,10 +10208,10 @@
             "shots": 0,
             "shotsOnGoal": 1
           },
-          "fullName": "M. Rosales",
+          "fullName": "Milana Rosales",
           "goalkeeping": null,
           "jersey": "18",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "M. Rosales"
         }
       ],
@@ -9729,30 +10249,12 @@
         "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
         "Field Stats / Field Stats (2): ignored unknown column YellowCards",
         "Field Stats / Field Stats (2): ignored unknown column RedCards",
-        "ignored stats group \"Goaltending\"",
-        "M. Shih has stats but is not on the MaxPreps roster",
-        "L. Farmer has stats but is not on the MaxPreps roster",
-        "J. Long has stats but is not on the MaxPreps roster",
-        "A. McArthur has stats but is not on the MaxPreps roster",
-        "J. Pancoast has stats but is not on the MaxPreps roster",
-        "G. Chan has stats but is not on the MaxPreps roster",
-        "B. Mathews has stats but is not on the MaxPreps roster",
-        "J. Adam has stats but is not on the MaxPreps roster",
-        "C. Dahlberg has stats but is not on the MaxPreps roster",
-        "K. Bailey has stats but is not on the MaxPreps roster",
-        "M. Mathews has stats but is not on the MaxPreps roster",
-        "D. Guterres has stats but is not on the MaxPreps roster",
-        "N. Alexiev has stats but is not on the MaxPreps roster",
-        "L. Wilson has stats but is not on the MaxPreps roster",
-        "N. Mutti has stats but is not on the MaxPreps roster",
-        "A. Annino has stats but is not on the MaxPreps roster",
-        "C. Moore has stats but is not on the MaxPreps roster",
-        "M. Rosales has stats but is not on the MaxPreps roster"
+        "ignored stats group \"Goaltending\""
       ]
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "d4260a64-7216-4919-8a8f-678899199df8",
       "name": "Westmoor",
@@ -9773,7 +10275,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "ebb8c443-1d2c-41d8-b859-67bce76d43b2",
       "name": "Aptos",
@@ -9794,7 +10296,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "f0378a8c-c57d-4759-a27b-d53843f786a5",
       "name": "Harbor",
@@ -9815,7 +10317,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "14334429-2277-499a-bd4f-9d3a35284757",
@@ -10182,7 +10684,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1773c871-ed53-4aae-8f45-9fa13cb9836a",
       "name": "Santa Cruz",
@@ -10203,7 +10705,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "c8de7f52-432f-47f9-8f35-ad84707bc67b",
@@ -10265,7 +10767,7 @@
       "name": "Scotts Valley",
       "players": [
         {
-          "athleteId": null,
+          "athleteId": "8b3c7a6a-a3c6-422b-8b01-af41ddab7a2b",
           "careerId": "shaft55jeaq55",
           "careerUrl": "https://www.maxpreps.com/ca/scotts-valley/scotts-valley-falcons/athletes/sawyer-mccormick/?careerid=shaft55jeaq55",
           "field": {
@@ -10278,14 +10780,14 @@
             "shots": null,
             "shotsOnGoal": null
           },
-          "fullName": "S. McCormick",
+          "fullName": "Sawyer McCormick",
           "goalkeeping": null,
           "jersey": "2",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "S. McCormick"
         },
         {
-          "athleteId": null,
+          "athleteId": "d0faca1b-d751-4dfa-9f6e-9a082ad9f458",
           "careerId": "u9msbq86g3prb",
           "careerUrl": "https://www.maxpreps.com/ca/scotts-valley/scotts-valley-falcons/athletes/carmella-iles/?careerid=u9msbq86g3prb",
           "field": {
@@ -10298,14 +10800,14 @@
             "shots": null,
             "shotsOnGoal": null
           },
-          "fullName": "C. Iles",
+          "fullName": "Carmella Iles",
           "goalkeeping": null,
           "jersey": "3",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "C. Iles"
         },
         {
-          "athleteId": null,
+          "athleteId": "99c0efd6-6d41-4963-acc3-b0fc6f92bd89",
           "careerId": "985v0ue1plgh1",
           "careerUrl": "https://www.maxpreps.com/ca/scotts-valley/scotts-valley-falcons/athletes/vivian-chomentowski/?careerid=985v0ue1plgh1",
           "field": {
@@ -10318,10 +10820,10 @@
             "shots": null,
             "shotsOnGoal": null
           },
-          "fullName": "V. Chomentowski",
+          "fullName": "Vivian Chomentowski",
           "goalkeeping": null,
           "jersey": "5",
-          "onRoster": false,
+          "onRoster": true,
           "shortName": "V. Chomentowski"
         }
       ],
@@ -10355,15 +10857,12 @@
         "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
         "Field Stats / Field Stats (2): ignored unknown column YellowCards",
         "Field Stats / Field Stats (2): ignored unknown column RedCards",
-        "ignored stats group \"Goaltending\"",
-        "S. McCormick has stats but is not on the MaxPreps roster",
-        "C. Iles has stats but is not on the MaxPreps roster",
-        "V. Chomentowski has stats but is not on the MaxPreps roster"
+        "ignored stats group \"Goaltending\""
       ]
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "4f3f7ee5-a7b7-40ac-b08e-6ffadcc9491b",
@@ -10736,7 +11235,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "783e6de8-bd47-447c-9a87-3923e84f99e0",
       "name": "Everett Alvarez",
@@ -10757,7 +11256,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "68b81abc-e547-473f-8a6d-5f97785e5c32",
@@ -10907,7 +11406,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "00cbd17a-6f62-450d-99b7-1b16bd639a08",
@@ -11575,7 +12074,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "eddcc26a-1a48-4c33-a8e9-7cd666f7d42a",
       "name": "Pacific Collegiate",
@@ -11595,7 +12094,7 @@
       "warnings": []
     },
     {
-      "error": null,
+      "error": "player stats: Field Stats / M. Ruiz: steals is 0 here, undefined in another table",
       "fetchedAt": "2026-12-05T14:46:10.388Z",
       "games": [
         {
@@ -11790,7 +12289,7 @@
       ],
       "slug": "rancho-san-juan",
       "statsUrl": "https://www.maxpreps.com/ca/salinas/rancho-san-juan-trailblazers/soccer/girls/winter/stats/",
-      "status": "ok",
+      "status": "carried-forward",
       "teamId": "df328832-de09-4e7a-b24a-aff523ff6aa5",
       "totals": {
         "field": {
@@ -11819,7 +12318,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": "2026-12-02T21:08:07",
       "maxprepsTeamId": "1f152b3b-38dc-4d34-b260-9663dc3006a4",
       "name": "Salinas",
@@ -11848,7 +12347,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "78ab1d8a-38ee-4c32-a9a5-ea05afd088a4",
       "name": "Watsonville",
@@ -11869,7 +12368,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "67ecee2b-27a0-4bb1-af2c-0eefe9197f9a",
       "name": "Alisal",
@@ -11890,7 +12389,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "123c710a-30d4-412a-9c24-5f416a580b21",
@@ -12074,7 +12573,7 @@
               "field": {},
               "goalkeeping": null,
               "jersey": "17",
-              "name": "N. Nascimineto"
+              "name": "N. Nascimento"
             }
           ],
           "rowKey": "cbca1cfe",
@@ -12361,11 +12860,11 @@
             "shots": null,
             "shotsOnGoal": null
           },
-          "fullName": "Naima Nascimineto",
+          "fullName": "Naima Nascimento",
           "goalkeeping": null,
           "jersey": "17",
           "onRoster": true,
-          "shortName": "N. Nascimineto"
+          "shortName": "N. Nascimento"
         }
       ],
       "slug": "carmel",
@@ -12401,7 +12900,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "70349fdc-e308-4fc1-a1f1-883abf3d596a",
@@ -13181,7 +13680,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "7c4ac7f0-0134-4f8c-8d00-6d2c6ec223fd",
@@ -13512,7 +14011,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "42da7c92-54e6-4c5a-9bd7-c62a5ff40f8d",
       "name": "Pajaro Valley",
@@ -13533,7 +14032,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "c50a20b1-8a8d-4958-aab0-79ddb7e50c59",
@@ -14040,7 +14539,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "50512411-8e12-4f6a-b3b8-598a3d2381e6",
@@ -14319,7 +14818,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "0bb5dbd8-6792-415b-8118-196ee0132b56",
       "name": "Greenfield",
@@ -14340,7 +14839,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "0539f031-d94b-48f4-bd7f-7f9374edacb8",
       "name": "King City",
@@ -14382,7 +14881,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34",
       "name": "North Salinas",
@@ -14403,7 +14902,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "60056ef5-2669-4996-a008-841205be0a6f",
@@ -15161,7 +15660,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "c8520624-627b-4936-a892-fdc7ccdefea7",
       "name": "Seaside",
@@ -15182,7 +15681,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "340cc25b-8dce-4532-a929-4b8358283933",
       "name": "Anzar",
@@ -15203,7 +15702,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a474e593-af4b-4140-92d5-ec9221920834",
       "name": "Marina",
@@ -15224,7 +15723,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "7fc8780b-014e-4870-a43f-e2f444a853bc",
       "name": "Monterey Bay Academy",
@@ -15266,7 +15765,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "c3f83b47-6bab-4e25-ba49-9c3ffda74be8",
       "name": "Santa Catalina",
@@ -15287,7 +15786,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "6d65925e-66af-471f-b5d9-ccb35f534eff",
       "name": "St. Francis",
@@ -15308,7 +15807,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "e9a91bc8-5999-4321-9e21-d6cdc8aafcb2",
       "name": "York",
@@ -15350,7 +15849,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "ccd2acd7-1720-4166-bcf3-cdd292bbdb36",
       "name": "Design Tech",
@@ -15371,7 +15870,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1d8a7dd7-de9b-48f0-8ac9-69bdef86e0f3",
       "name": "KIPP San Jose Collegiate",
@@ -15392,7 +15891,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "games": [
         {
           "contestId": "36f62164-b782-40a9-b6c2-d29585e40901",
@@ -15482,7 +15981,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "96a51c1e-ee84-4714-a22a-f8dd898b5789",
       "name": "Oceana",
@@ -15503,7 +16002,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "32102f3d-6d77-4ed8-abad-27f4e864d72e",
       "name": "The Nueva School",
@@ -15524,7 +16023,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "4c310f02-1ea4-4c58-95a6-cd632c9c055b",
       "name": "Thomas More",
@@ -15545,7 +16044,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "2b6a30cf-2b1d-4cee-92b8-da73dd638fe8",
       "name": "ACE Charter",
@@ -15566,7 +16065,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "4db6f5a7-a1c2-4dbc-bf61-2dd36a9e0865",
       "name": "Cindy Avitia",
@@ -15587,7 +16086,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1f690420-95b8-4d69-8130-ba161d4ef703",
       "name": "KIPP Esperanza",
@@ -15608,7 +16107,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "4953d6fd-9e58-4bbe-9210-7f34b8bcbac5",
       "name": "KIPP Navigate College Prep",
@@ -15629,7 +16128,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "fdc893f7-899d-4fef-87c7-225a20013de7",
       "name": "Summit Preparatory",
@@ -15650,7 +16149,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "71f8a5a3-7d91-4b95-9d41-3b0fbdcf1d82",
       "name": "Summit Shasta",
@@ -15671,7 +16170,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-05T14:46:10.388Z",
+      "fetchedAt": "2026-12-05T22:05:43.180Z",
       "lastUpdated": null,
       "maxprepsTeamId": "03aa8fd2-9ca7-4853-bd33-9391806cd3c3",
       "name": "Summit Tahoma",

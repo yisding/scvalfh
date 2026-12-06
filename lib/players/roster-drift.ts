@@ -1,7 +1,8 @@
 /**
  * Roster drift: what a hand-curated overlay says that the MaxPreps roster no longer supports.
  *
- * data/<sport>/rosters-enrichment.json joins to the roster rows by team slug and MaxPreps athleteId;
+ * data/<sport>/rosters-enrichment.json joins to the roster rows by team slug and MaxPreps athleteId, and by the
+ * record's person where MaxPreps has reissued or respelled the row (lib/players/overlay-join.ts);
  * data/player-accounts.json, data/<sport>/clubs.json and data/commitments.json name a person, whom
  * data/<sport>/player-index.json finds on this season's rows. Their loaders check every record against the row it
  * joins to (a class year a page states against the row's grade, above all). data/player-identity.json names MaxPreps careers and players' names, which the

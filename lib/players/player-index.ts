@@ -1,16 +1,13 @@
 /**
- * The read API for data/<sport>/player-index.json (lib/players/player-index-schema.ts): which person each of
- * this season's roster rows is. Every module that shows something filed under a person (her recruiting pages,
- * her club ties, her college commitment) goes through here from a row to the person, or back.
+ * The read API for data/<sport>/player-index.json (lib/players/player-index-schema.ts): the recruiting pages of the
+ * people on this sport's rosters, by person, and the people something is filed under whom no roster lists any more.
+ * Which row a person is on is lib/players/rosters.ts' to say: every roster line names its person.
  *
  * Imported so the build bundles it, for the reason lib/players/rosters.ts gives: a Worker has no project
  * filesystem. Validated once at module scope. `SCVAL_PLAYER_INDEX` swaps in another file through node:fs
- * (Node only), as `SCVAL_ROSTERS` does for the rosters.
+ * (Node only).
  *
- * The file is rewritten by `pnpm build-players` with the registry. Until it is, a row a roster refresh has
- * just added is nobody here (nothing filed under a person shows on it), which is the worst a stale index
- * does: it never names the wrong person, because a MaxPreps row is looked up by its own athleteId and a
- * school list's row by its own name.
+ * The file is rewritten by `pnpm build-players` with the registry and the rosters.
  */
 
 import bundledFieldHockey from '../../data/field-hockey/player-index.json';
@@ -19,14 +16,11 @@ import bundledVolleyball from '../../data/volleyball/player-index.json';
 import bundledSoccer from '../../data/soccer/player-index.json';
 import bundledValSoccer from '../../data/val-soccer/player-index.json';
 import { readOverride, validateData } from '../data-file';
-import { nameKey } from './name-compare';
 import { maxPrepsCareerId, type JvResearch } from './accounts-schema';
-import { PlayerIndexFileSchema, asRow, type PlayerIndexFile, type PlayerIndexRow } from './player-index-schema';
+import { PlayerIndexFileSchema, type PlayerIndexFile } from './player-index-schema';
 import type { CommitSport } from './commits-schema';
 import type { PlayerProfile, ProfilePlatform } from './rosters-schema';
 import { SPORT_ID } from '../sports/current';
-
-export type { PlayerIndexRow } from './player-index-schema';
 
 /** This build's copy (data/<sport>/: lib/sports/current.ts DATA_DIR). */
 const bundled = process.env.SCVAL_SPORT === 'basketball' ? bundledBasketball : process.env.SCVAL_SPORT === 'volleyball' ? bundledVolleyball : process.env.SCVAL_SPORT === 'val-soccer' ? bundledValSoccer : process.env.SCVAL_SPORT === 'soccer' ? bundledSoccer : bundledFieldHockey;
@@ -36,46 +30,7 @@ const MODULE = 'lib/players/player-index.ts';
 const file: PlayerIndexFile = validateData('player-index', PlayerIndexFileSchema, readOverride(MODULE, 'SCVAL_PLAYER_INDEX', bundled));
 if (file.sport !== SPORT_ID) throw new Error(`player-index is ${file.sport}'s, this build is ${SPORT_ID}'s`);
 
-const ROWS: readonly PlayerIndexRow[] = file.rows.map(asRow);
-const BY_ATHLETE = new Map(ROWS.flatMap((r) => (r.athleteId === null ? [] : [[`${r.team} ${r.athleteId}`, r] as const])));
-/** `<team> <level> <nameKey>` → the person, for every name a school list or a MaxPreps page gives at that level. */
-const BY_NAME = (() => {
-  const out = new Map<string, string | null>();
-  for (const r of ROWS) {
-    const k = `${r.team} ${r.level} ${nameKey(r.name)}`;
-    const had = out.get(k);
-    // A name two people answer to names neither.
-    out.set(k, had === undefined || had === r.playerId ? r.playerId : null);
-  }
-  return out;
-})();
-const BY_PLAYER = new Map<string, PlayerIndexRow[]>();
-for (const r of ROWS) BY_PLAYER.set(r.playerId, [...(BY_PLAYER.get(r.playerId) ?? []), r]);
-for (const rows of BY_PLAYER.values()) rows.sort((a, b) => Number(a.athleteId === null) - Number(b.athleteId === null) || Number(a.level === 'jv') - Number(b.level === 'jv'));
-
 const GONE = new Map(file.gone);
-const HOMES = new Map(file.homes.map(([id, team, athleteId]) => [id, `${team} ${athleteId ?? ''}`]));
-
-/**
- * Where a person goes on this season's rows: her varsity MaxPreps row, else her row of a school's own varsity list,
- * else her JV MaxPreps row (the index names it, for a person with several rows: the one under her official name);
- * null when she has none. A person MaxPreps lists twice has one home, and her club ties, commitment and recruiting
- * pages all show there (a MaxPreps career page on its own career's row: lib/players/rosters.ts).
- */
-export function homeRow(playerId: string): PlayerIndexRow | null {
-  const rows = rowsOfPerson(playerId);
-  const chosen = HOMES.get(playerId);
-  if (chosen !== undefined) {
-    const home = rows.find((r) => `${r.team} ${r.athleteId ?? ''}` === chosen);
-    if (home) return home;
-  }
-  return (
-    rows.find((r) => r.athleteId !== null && r.level === 'varsity') ??
-    rows.find((r) => r.athleteId === null && r.level === 'varsity') ??
-    rows.find((r) => r.athleteId !== null && r.level === 'jv') ??
-    null
-  );
-}
 
 /** The team a person had a row on this season that no source lists any more, when she has no row now; else null. */
 export function goneFrom(playerId: string): string | null {
@@ -97,26 +52,11 @@ export function assertPlayerIndexSeason(season: string): void {
   }
 }
 
-/** The person a MaxPreps roster row (varsity or JV page) is, by its team and athleteId. */
-export function personOfRow(team: string, athleteId: string | null): string | null {
-  return athleteId === null ? null : (BY_ATHLETE.get(`${team} ${athleteId}`)?.playerId ?? null);
-}
-
-/** The person a name on the team's `level` lists is (a school's list, or a MaxPreps page's spelling), when one person is. */
-export function personOfName(team: string, level: 'varsity' | 'jv', name: string): string | null {
-  return BY_NAME.get(`${team} ${level} ${nameKey(name)}`) ?? null;
-}
-
-/** A person's rows this season in this sport: MaxPreps rows first, varsity before JV. */
-export function rowsOfPerson(playerId: string): readonly PlayerIndexRow[] {
-  return BY_PLAYER.get(playerId) ?? [];
-}
-
 /**
  * A person's recruiting pages (data/player-accounts.json) as this build links them (lib/players/rosters-schema.ts
  * PlayerProfile): a page that shows her in this build's sport names no sport, any other names the first it shows
  * her in. In the file's order; [] for most people. The checks against a row (class year, MaxPreps career) are the
- * caller's: lib/players/rosters.ts and lib/jv/jv-profiles.ts.
+ * caller's: lib/players/rosters.ts.
  */
 export function accountsOfPerson(playerId: string | null): PlayerProfile[] {
   if (playerId === null) return [];

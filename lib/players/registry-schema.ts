@@ -40,6 +40,7 @@ import { z } from 'zod';
 
 import { playerId } from '../schema-primitives';
 import { SPORT_IDS } from '../sports/current';
+import { OBSERVATION_SOURCES, type ObservationSource } from './observation-sources';
 
 /** A MaxPreps season year: "26-27". */
 export const seasonYear = z.string().regex(/^\d{2}-\d{2}$/, 'expected a season year like 26-27');
@@ -55,29 +56,7 @@ export { playerId };
 export const PLAYER_LEVELS = ['varsity', 'jv', 'freshman'] as const;
 export type PlayerLevel = (typeof PLAYER_LEVELS)[number];
 
-/** Where an observation was read. The order is the precedence a stint's fields are resolved by. */
-export const OBSERVATION_SOURCES = [
-  /** the school's MaxPreps varsity roster page (data/field-hockey/rosters.json) */
-  'maxpreps-roster',
-  /** the school's MaxPreps JV roster page (data/field-hockey/jv-rosters.json) */
-  'maxpreps-jv-roster',
-  /** another public source, recorded in data/field-hockey/rosters-enrichment.json; `kind` and `url` say which */
-  'enrichment',
-  /**
-   * the school's own varsity list, for a team MaxPreps lists nobody for (data/<sport>/rosters-enrichment.json
-   * otherRosters `listed`: Marina's and Newport Harbor's field hockey sites); `url` is the page
-   */
-  'school-roster',
-  /** the school's own JV list (data/field-hockey/jv-rosters-school-sites.json) */
-  'school-jv-roster',
-  /** the team's MaxPreps season stat sheet (data/field-hockey/player-stats.json, data/field-hockey/prior-players.json) */
-  'maxpreps-stats',
-  /** a league's all-league list (data/history-<season>.json) */
-  'all-league',
-  /** the player's own recruiting page: states a class year, nothing else */
-  'profile',
-] as const;
-export type ObservationSource = (typeof OBSERVATION_SOURCES)[number];
+export { OBSERVATION_SOURCES, type ObservationSource };
 
 const text = z.string().min(1);
 
@@ -116,6 +95,18 @@ export const ObservationSchema = z
      * (data/field-hockey/rosters-enrichment.json `conflicts`). It never decides a field, and is always a conflict.
      */
     rejected: z.literal(true).optional(),
+    /**
+     * With `rejected`, on a grade: the page shows that the roster's own grade is last season's (the overlay's
+     * `rosterBehind`), so this grade is the player's real one. The team's roster says which of the two it shows
+     * (lib/players/team-rosters-build.ts).
+     */
+    behind: z.literal(true).optional(),
+    /**
+     * With `rejected`: a person marked this statement as the right one where the roster's list is not (the overlay's
+     * `preferred`), and the list still shows the value it was marked against. The team's roster shows it in place of
+     * the list's own (lib/players/team-rosters-build.ts); it decides nothing in the registry.
+     */
+    preferred: z.literal(true).optional(),
   })
   .strict();
 

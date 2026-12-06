@@ -7,19 +7,19 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0",
-  "contentHash": "13108db60fd7bd86fd85ef20a595688953bdc1e8a36c982fad07738314eb84e5",
+  "contentHash": "7a808c9babdd76218297dd39d76b700a2be8643f509ca191d96cabee4cd8c1c6",
   "counts": {
     "byLeague": {
       "bval": {
         "backfilled": 1,
-        "finals": 30,
+        "finals": 32,
         "games": 264,
         "leagueGames": 189,
         "teams": 26
       },
       "pal": {
         "backfilled": 0,
-        "finals": 24,
+        "finals": 25,
         "games": 166,
         "leagueGames": 111,
         "teams": 16
@@ -27,14 +27,14 @@
       "pcal": {
         "backfilled": 3,
         "finals": 35,
-        "games": 220,
+        "games": 219,
         "leagueGames": 110,
         "teams": 27
       },
       "psal": {
         "backfilled": 0,
-        "finals": 9,
-        "games": 112,
+        "finals": 11,
+        "games": 113,
         "leagueGames": 75,
         "teams": 14
       },
@@ -46,42 +46,42 @@
         "teams": 6
       },
       "scval": {
-        "backfilled": 2,
-        "finals": 23,
-        "games": 168,
+        "backfilled": 1,
+        "finals": 27,
+        "games": 167,
         "leagueGames": 92,
         "teams": 15
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 21,
+        "finals": 24,
         "games": 126,
         "leagueGames": 52,
         "teams": 13
       },
       "wcal": {
-        "backfilled": 1,
-        "finals": 11,
+        "backfilled": 0,
+        "finals": 12,
         "games": 53,
         "leagueGames": 19,
         "teams": 6
       }
     },
-    "finals": 108,
-    "games": 999,
+    "finals": 115,
+    "games": 998,
     "leagueGames": 677,
-    "mismatches": 14,
-    "pending": 9,
+    "mismatches": 12,
+    "pending": 12,
     "teams": 123
   },
   "crossCheck": {
-    "agreements": 27,
-    "backfilled": 5,
-    "compared": 99,
+    "agreements": 25,
+    "backfilled": 4,
+    "compared": 78,
     "conflicts": 1,
-    "sbliveOnlyScored": 3
+    "sbliveOnlyScored": 2
   },
-  "fetchedAt": "2026-12-05T14:39:34.627Z",
+  "fetchedAt": "2026-12-05T21:59:08.059Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -98,11 +98,8 @@
       "finalsDelta": 0,
       "id": "bval",
       "missingPast": 0,
-      "reasons": [
-        "BVAL revised the Mt. Hamilton schedule after our copy (revised 10/27/26); official dates may be out of date.",
-        "BVAL revised the West Valley schedule after our copy (revised 11/5/26); official dates may be out of date."
-      ],
-      "state": "partial"
+      "reasons": [],
+      "state": "fresh"
     },
     {
       "backfilled": 0,
@@ -163,8 +160,8 @@
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 158,
-    "official": 5,
-    "sblive": 47
+    "official": 7,
+    "sblive": 45
   },
   "sources": [
     {
@@ -448,14 +445,14 @@
       "status": "ok"
     },
     {
-      "label": "BVAL · Mt. Hamilton official schedule (bundled copy)",
+      "label": "BVAL · Mt. Hamilton official schedule (live document)",
       "rowCount": 56,
       "status": "ok"
     },
     {
       "label": "BVAL · Mt. Hamilton official schedule revision check",
       "rowCount": null,
-      "status": "stale"
+      "status": "ok"
     },
     {
       "label": "BVAL · Santa Teresa official schedule (bundled copy)",
@@ -468,14 +465,14 @@
       "status": "ok"
     },
     {
-      "label": "BVAL · West Valley official schedule (bundled copy)",
+      "label": "BVAL · West Valley official schedule (live document)",
       "rowCount": 90,
       "status": "ok"
     },
     {
       "label": "BVAL · West Valley official schedule revision check",
       "rowCount": null,
-      "status": "stale"
+      "status": "ok"
     },
     {
       "label": "wcal league metadata",
@@ -1228,16 +1225,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive kipp-san-jose games",
-      "rowCount": 4,
-      "status": "ok"
-    },
-    {
-      "label": "sblive los-altos games",
-      "rowCount": 22,
-      "status": "ok"
-    },
-    {
       "label": "sblive milpitas games",
       "rowCount": 17,
       "status": "ok"
@@ -1264,12 +1251,12 @@
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1027,
+      "rowCount": 1034,
       "status": "ok"
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 168,
+      "rowCount": 170,
       "status": "ok"
     },
     {
@@ -1284,7 +1271,7 @@
     }
   ],
   "today": "2026-12-05",
-  "warnings": 45,
+  "warnings": 43,
   "window": {
     "firstGame": "2026-11-17T19:00:00",
     "lastGame": "2027-02-17T18:30:00",

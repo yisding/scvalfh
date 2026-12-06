@@ -2889,7 +2889,7 @@
     },
     {
       "playerId": "p09a52fdf52",
-      "name": "Jaedin MIckens",
+      "name": "Jaedin Mickens",
       "accounts": [
         {
           "platform": "hudl",
@@ -11743,18 +11743,6 @@
           ],
           "classOf": 2028,
           "note": "On Woodside Priory School's own boys basketball team on Hudl (Priory Varsity Basketball, 2024 - Present); the page states class of 2028, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 Hudl team-roster sweep; re-read at assembly."
-        },
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/max-grudin/?careerid=pmvf9vdp26l22",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2029,
-          "note": null
         }
       ]
     },
@@ -13797,6 +13785,27 @@
           ],
           "classOf": 2027,
           "note": "NCSA Women's Soccer profile naming Leland High School (San Jose, CA); class of 2027 agrees with the roster. Found by the 2026-11-21 NCSA name lookup; two separate loads agree."
+        }
+      ]
+    },
+    {
+      "playerId": "p2d2a6d435c",
+      "name": "Shaan Gill",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29069740",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Oakwood High School's own boys basketball team on Hudl (Oakwood High School Girls Varsity Basketball (2024 - 2025)); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (grade 11, last season's: the row carries a grade conflict marked rosterBehind). Hudl files Oakwood's only basketball team under the name 'Girls Varsity Basketball', but as a boys team, and its rosters hold the boys. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -22000,7 +22009,7 @@
     },
     {
       "playerId": "p47019ee1ef",
-      "name": "Fiona Schrieber",
+      "name": "Fiona Schreiber",
       "accounts": [
         {
           "platform": "hudl",
@@ -47144,24 +47153,6 @@
       ]
     },
     {
-      "playerId": "p9d97473ad8",
-      "name": "Kieran Cassidy",
-      "accounts": [
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/kieran-cassidy/?careerid=qjso5msd25haa",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2029,
-          "note": null
-        }
-      ]
-    },
-    {
       "playerId": "p9da4205ade",
       "name": "Michael Richert",
       "accounts": [
@@ -48999,24 +48990,6 @@
       ]
     },
     {
-      "playerId": "pa2ec70578d",
-      "name": "Michael Hildebrandt",
-      "accounts": [
-        {
-          "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/michael-hildebrandt/?careerid=kq5pa0g8ebb11",
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": null,
-          "note": null
-        }
-      ]
-    },
-    {
       "playerId": "pa2ee312285",
       "name": "Spencer Radunich",
       "accounts": [
@@ -49738,7 +49711,7 @@
     },
     {
       "playerId": "pa5d3691015",
-      "name": "Mikkel Palateo",
+      "name": "Mikkel Palattao",
       "accounts": [
         {
           "platform": "maxpreps",
@@ -50468,27 +50441,6 @@
           ],
           "classOf": 2028,
           "note": null
-        }
-      ]
-    },
-    {
-      "playerId": "pa8b6a01fab",
-      "name": "Shaan Gill",
-      "accounts": [
-        {
-          "platform": "hudl",
-          "url": "https://www.hudl.com/profile/29069740",
-          "sports": [
-            "basketball"
-          ],
-          "linkedBy": [
-            {
-              "build": "basketball",
-              "list": "varsity"
-            }
-          ],
-          "classOf": 2027,
-          "note": "On Oakwood High School's own boys basketball team on Hudl (Oakwood High School Girls Varsity Basketball (2024 - 2025)); the page states class of 2027, a grade above the one MaxPreps' 2026-27 roster still shows (grade 11, last season's: the row carries a grade conflict marked rosterBehind). Hudl files Oakwood's only basketball team under the name 'Girls Varsity Basketball', but as a boys team, and its rosters hold the boys. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -56654,7 +56606,7 @@
     },
     {
       "playerId": "pbf6f933950",
-      "name": "Zuri StClair",
+      "name": "Zuri St. Clair",
       "accounts": [
         {
           "platform": "sportsrecruits",
@@ -59670,7 +59622,7 @@
     },
     {
       "playerId": "pc9b22f4c01",
-      "name": "Shiloh Thorton",
+      "name": "Shiloh Thornton",
       "accounts": [
         {
           "platform": "ncsa",
@@ -64654,7 +64606,7 @@
     },
     {
       "playerId": "pdb8635c3d4",
-      "name": "Tomas Jiminez Borbon",
+      "name": "Tomas Jimenez Borbon",
       "accounts": [
         {
           "platform": "hudl",
@@ -67718,6 +67670,27 @@
       ]
     },
     {
+      "playerId": "pe73f2becb6",
+      "name": "Cleo Tsung",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/cleo-tsung/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Aragon (its school link leads to the team page titled \"Aragon High School Soccer | San Mateo, CA | Prep Soccer\"); class of 2030 agrees with the roster's grade 9. The page writes \"Cleo Tsung\", MaxPreps' roster \"Chleo\"; the owner confirmed Cleo (lib/sources/person-name.ts NAME_SPELLINGS). The address probe of 2026-12-03 tried only MaxPreps' spelling; the owner's pointer of 2026-12-05, read twice, 2026-12-05 and 2026-12-06."
+        }
+      ]
+    },
+    {
       "playerId": "pe7471465c6",
       "name": "Ashley Nguyen",
       "accounts": [
@@ -67869,7 +67842,7 @@
     },
     {
       "playerId": "pe7c2a00251",
-      "name": "William Guo",
+      "name": "Marcus Guo",
       "accounts": [
         {
           "platform": "maxpreps",

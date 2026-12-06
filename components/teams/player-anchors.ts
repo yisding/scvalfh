@@ -10,15 +10,16 @@
  * roster file's order, which does not move when the page's display order does. The ids the team
  * page already uses for its sections are never handed out.
  *
- * Keyed by athleteId, which a stat line carries for its player's roster row; a JV player has no row
- * on the varsity roster, so no anchor.
+ * Keyed by the row's own key and by every MaxPreps athleteId the row answers to (a player MaxPreps lists twice
+ * is one row): a stat line carries the athleteId of its player's roster row. A JV player has no row on the
+ * varsity roster, so no anchor.
  */
 
 import { gradeWord } from '../../lib/format';
 import type { MergedPlayer } from '../../lib/players/rosters';
-import { positionWords } from '../words/position-words';
+import { positionFromText, positionWords } from '../words/position-words';
 
-export type AnchorPlayer = Pick<MergedPlayer, 'athleteId' | 'fullName' | 'level'>;
+export type AnchorPlayer = Pick<MergedPlayer, 'key' | 'athleteIds' | 'fullName'>;
 
 /** The team page's own `player-…` ids, which no player's anchor may take. */
 const RESERVED = ['player-stats', 'player-stats-heading'];
@@ -34,11 +35,18 @@ function nameSlug(name: string): string {
 }
 
 /** The grade and position(s) the team page's roster prints for a player ("Senior", "Forward / Midfield"), only those it has. */
-export function playerFacts(p: Pick<MergedPlayer, 'grade' | 'positions'>): string[] {
+export function playerFacts(p: Pick<MergedPlayer, 'grade' | 'positions' | 'positionsInWords'>): string[] {
   const facts: string[] = [];
   if (p.grade !== null) facts.push(gradeWord(p.grade));
-  if (p.positions.length > 0) facts.push(positionWords(p.positions));
+  const position = rowPositionWords(p);
+  if (position !== null) facts.push(position);
   return facts;
+}
+
+/** A row's position(s) in the site's words: MaxPreps' codes, or a school list's own words read through the same vocabulary. */
+export function rowPositionWords(p: Pick<MergedPlayer, 'positions' | 'positionsInWords'>): string | null {
+  if (p.positions.length === 0) return null;
+  return p.positionsInWords ? (positionFromText(p.positions.join(' / ')) ?? p.positions.join(' / ')) : positionWords(p.positions);
 }
 
 /** What a stat line joined to a varsity roster row reads from it: the row's `id` and its grade and position. */
@@ -47,28 +55,29 @@ export interface RosterEntry {
   facts: string[];
 }
 
-/** athleteId → the roster row's anchor and facts, for every varsity player of one team. */
-export function rosterEntries(players: readonly (AnchorPlayer & Pick<MergedPlayer, 'grade' | 'positions'>)[]): ReadonlyMap<string, RosterEntry> {
+/** athleteId → the roster row's anchor and facts, for every varsity player of one team MaxPreps lists. */
+export function rosterEntries(players: readonly (AnchorPlayer & Pick<MergedPlayer, 'grade' | 'positions' | 'positionsInWords'>)[]): ReadonlyMap<string, RosterEntry> {
   const anchors = playerAnchors(players);
   return new Map(
     players.flatMap((p) => {
-      const anchor = p.athleteId === null ? undefined : anchors.get(p.athleteId);
-      return anchor === undefined ? [] : [[p.athleteId!, { anchor, facts: playerFacts(p) }] as const];
+      const anchor = anchors.get(p.key);
+      return anchor === undefined ? [] : p.athleteIds.map((id) => [id, { anchor, facts: playerFacts(p) }] as const);
     }),
   );
 }
 
-/** athleteId → the roster row's `id`, for every varsity player of one team. */
+/** The roster row's `id` for every varsity player of one team, by the row's key and by each of its athleteIds. */
 export function playerAnchors(players: readonly AnchorPlayer[]): ReadonlyMap<string, string> {
   const used = new Set(RESERVED);
   const anchors = new Map<string, string>();
   for (const p of players) {
-    if (p.level === 'jv' || p.athleteId === null || anchors.has(p.athleteId)) continue;
+    if (anchors.has(p.key)) continue;
     const base = `player-${nameSlug(p.fullName) || 'unnamed'}`;
     let id = base;
     for (let n = 2; used.has(id); n += 1) id = `${base}-${n}`;
     used.add(id);
-    anchors.set(p.athleteId, id);
+    anchors.set(p.key, id);
+    for (const athleteId of p.athleteIds) if (!anchors.has(athleteId)) anchors.set(athleteId, id);
   }
   return anchors;
 }

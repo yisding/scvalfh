@@ -41,7 +41,6 @@ import {
   type ClubRegion,
 } from '../../lib/players/clubs';
 import { CLUB_REGIONS, CLUB_REGION_SITE_REGION, clubSiteKey } from '../../lib/players/clubs-schema';
-import { nameKey } from '../../lib/players/name-compare';
 import { getRosters } from '../../lib/players/rosters';
 import { SPORT_ID } from '../../lib/sports/current';
 import type { RegionId, TeamSlug } from '../../lib/types';
@@ -281,27 +280,19 @@ export function trackedRostersWords(trackedTeams: number): string {
 }
 
 /**
- * A roster row's club line, as groups in the order current, listed (unknown), earlier (past).
- * [] for a row without a MaxPreps athleteId or a player no source ties to a club — most rows.
+ * A roster row's club line, as groups in the order current, listed (unknown), earlier (past), by the row's
+ * person. [] for a player no source ties to a club: most rows.
  */
-export function playerClubGroups(teamSlug: TeamSlug, athleteId: string | null): RosterClubGroup[] {
-  if (athleteId === null) return [];
-  return clubGroups(getPlayerClubs(teamSlug, athleteId));
+export function playerClubGroups(teamSlug: TeamSlug, playerId: string): RosterClubGroup[] {
+  return clubGroups(getPlayerClubs(teamSlug, playerId));
 }
 
 /**
- * A JV roster row's club line (components/jv/jv-roster-view.ts), in playerClubGroups' groups and words. The JV list
- * names a player as its source spells her, so her ties are found by name: the tie's spelling, or the
- * row's other one. [] for a JV player no source ties to a club.
+ * A JV roster row's club line (components/jv/jv-roster-view.ts), in playerClubGroups' groups and words, by the
+ * row's person. [] for a JV player no source ties to a club.
  */
-export function jvPlayerClubGroups(teamSlug: TeamSlug, name: string): RosterClubGroup[] {
-  const key = nameKey(name);
-  const ties = getJvClubAffiliations().filter((a) => {
-    if (a.teamSlug !== teamSlug) return false;
-    const row = getAffiliatedPlayer(a);
-    return nameKey(a.fullName) === key || (row.sourceName !== null && nameKey(row.sourceName) === key);
-  });
-  return clubGroups(ties);
+export function jvPlayerClubGroups(teamSlug: TeamSlug, playerId: string): RosterClubGroup[] {
+  return clubGroups(getJvClubAffiliations().filter((a) => a.teamSlug === teamSlug && a.playerId === playerId));
 }
 
 function clubGroups(ties: readonly ClubAffiliation[]): RosterClubGroup[] {
@@ -446,7 +437,7 @@ export function buildClubsIndexView(): ClubsIndexView {
   );
 
   const tied = [...getVarsityClubAffiliations(), ...file.jvAffiliations];
-  const playerCount = new Set(tied.map((a) => `${a.teamSlug} ${a.athleteId}`)).size;
+  const playerCount = new Set(tied.map((a) => `${a.teamSlug} ${a.playerId}`)).size;
   const schoolCount = new Set(tied.map((a) => a.teamSlug)).size;
   const withPlayers = rows
     .map((r) => r.row)
@@ -659,7 +650,7 @@ function playerRow(a: ClubAffiliation, club: Club, jv: boolean): ClubPlayerRow {
   const seen = new Set<string>();
   const sources = a.sources.filter((s) => (seen.has(s.url) ? false : (seen.add(s.url), true)));
   return {
-    key: `${jv ? 'jv-' : ''}${a.teamSlug}-${a.athleteId}`,
+    key: `${jv ? 'jv-' : ''}${a.teamSlug}-${a.playerId}`,
     name: row.fullName,
     school: { name: schoolName(a.teamSlug), href: `/teams/${a.teamSlug}#${jv ? 'jv-roster' : 'roster'}`, slug: a.teamSlug },
     facts: [jv ? 'JV' : null, row.grade !== null ? gradeWord(row.grade) : null, clubTeamWords(a)].filter((f): f is string => f !== null),

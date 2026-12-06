@@ -42,7 +42,7 @@ import { leagueHeading } from '../../lib/leagues';
 import { getRosterEnrichment, getRosters } from '../../lib/players/rosters';
 import type { RegionId, TeamSlug } from '../../lib/types';
 import { buildTeamJvRosterView, type JvRosterRow } from '../jv/jv-roster-view';
-import { buildRosterView, type RosterRow, type RosterView } from '../teams/roster-view';
+import { buildRosterView, type RosterRow } from '../teams/roster-view';
 import { plural } from '../words/plural';
 
 /** A roster row with something to show here: its commitment, clubs and profiles, as the team page has them. */
@@ -143,22 +143,6 @@ function jvRecruitingRow(row: JvRosterRow): RecruitingRow {
   };
 }
 
-/**
- * A row of a school's own varsity list (otherRosters `listed`, shown while MaxPreps lists nobody): its commitment,
- * clubs and profiles as the team page has them, and the one fact the list gives, a position.
- */
-function listedRecruitingRow(row: RosterView['listedRows'][number]): RecruitingRow {
-  return {
-    key: `listed-${row.key}`,
-    name: row.name,
-    jv: false,
-    facts: row.position ? [row.position] : [],
-    commitment: row.commitment,
-    clubs: row.clubs,
-    profiles: row.profiles,
-  };
-}
-
 const hasAny = (row: Pick<RosterRow, 'commitment' | 'clubs' | 'profiles'>) =>
   row.commitment !== null || row.clubs.length > 0 || row.profiles.length > 0;
 
@@ -242,7 +226,6 @@ export function buildRecruitingView(): RecruitingView {
           const view = buildRosterView(team.slug);
           const rows = [
             ...(view?.rows ?? []).filter(hasAny).map(recruitingRow),
-            ...(view?.listedRows ?? []).filter(hasAny).map(listedRecruitingRow),
             ...(buildTeamJvRosterView(team.slug)?.rows ?? []).filter((r) => r.profiles.length > 0 || r.clubs.length > 0).map(jvRecruitingRow),
           ];
           if (rows.length === 0) continue;

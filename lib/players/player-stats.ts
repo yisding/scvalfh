@@ -32,7 +32,7 @@ import {
   type PlayerStatsFile,
   type TeamPlayerStats,
 } from './player-stats-schema';
-import { getTeamRoster, placeholderNames } from './rosters';
+import { getEnrichedTeamRoster, placeholderNames } from './rosters';
 import type { TeamSlug } from '../types';
 
 /** This build's copy (data/<sport>/: lib/sports/current.ts DATA_DIR). */
@@ -143,7 +143,7 @@ export function getGameStatsEntry(contestId: string, slug: TeamSlug): GameStatsE
 
 /** The committed snapshot's games and rosters, for lib/players/note-stats.ts. */
 function noteSources(): NoteSources {
-  return { games: getSnapshot().games, roster: (slug) => getTeamRoster(slug)?.players };
+  return { games: getSnapshot().games, roster: (slug) => getEnrichedTeamRoster(slug)?.players };
 }
 
 /**
