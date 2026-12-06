@@ -1,87 +1,87 @@
 {
   "cifssCrossCheck": {
-    "agreements": 30,
+    "agreements": 35,
     "cifssOnlyScored": 0,
-    "compared": 31,
+    "compared": 36,
     "conflicts": 1,
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0",
-  "contentHash": "1f42724d1d350ec7312fa6281269bece8e509d4a66fcc66f49ef0d559b1c45fd",
+  "contentHash": "ea96545291382fd7e10b3ef20a9edff92aa97b52c7b8685db9da06ff8b8a7804",
   "counts": {
     "byLeague": {
       "bval": {
         "backfilled": 0,
-        "finals": 66,
-        "games": 326,
+        "finals": 73,
+        "games": 327,
         "leagueGames": 136,
         "teams": 26
       },
       "pal": {
         "backfilled": 0,
-        "finals": 36,
+        "finals": 43,
         "games": 227,
         "leagueGames": 110,
         "teams": 16
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 51,
+        "finals": 58,
         "games": 311,
         "leagueGames": 153,
         "teams": 31
       },
       "psal": {
         "backfilled": 0,
-        "finals": 41,
-        "games": 283,
+        "finals": 47,
+        "games": 285,
         "leagueGames": 104,
         "teams": 23
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 18,
+        "finals": 20,
         "games": 85,
         "leagueGames": 29,
         "teams": 6
       },
       "scval": {
         "backfilled": 0,
-        "finals": 33,
+        "finals": 38,
         "games": 215,
         "leagueGames": 98,
         "teams": 15
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 22,
+        "finals": 24,
         "games": 126,
         "leagueGames": 40,
         "teams": 8
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 17,
-        "games": 110,
+        "finals": 24,
+        "games": 111,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 197,
-    "games": 1410,
+    "finals": 229,
+    "games": 1414,
     "leagueGames": 726,
     "mismatches": 2,
-    "pending": 20,
+    "pending": 19,
     "teams": 133
   },
   "crossCheck": {
-    "agreements": 51,
+    "agreements": 77,
     "backfilled": 0,
-    "compared": 148,
-    "conflicts": 2,
-    "sbliveOnlyScored": 9
+    "compared": 136,
+    "conflicts": 0,
+    "sbliveOnlyScored": 2
   },
-  "fetchedAt": "2026-12-05T22:15:23.857Z",
+  "fetchedAt": "2026-12-06T15:32:10.981Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -161,7 +161,7 @@
   "requests": {
     "maxpreps": 172,
     "official": 7,
-    "sblive": 47
+    "sblive": 46
   },
   "sources": [
     {
@@ -441,7 +441,7 @@
     },
     {
       "label": "mt-pleasant schedule",
-      "rowCount": 21,
+      "rowCount": 22,
       "status": "ok"
     },
     {
@@ -541,7 +541,7 @@
     },
     {
       "label": "valley-christian schedule",
-      "rowCount": 33,
+      "rowCount": 34,
       "status": "ok"
     },
     {
@@ -626,7 +626,7 @@
     },
     {
       "label": "carlmont schedule",
-      "rowCount": 27,
+      "rowCount": 29,
       "status": "ok"
     },
     {
@@ -821,7 +821,7 @@
     },
     {
       "label": "monte-vista-christian schedule",
-      "rowCount": 30,
+      "rowCount": 31,
       "status": "ok"
     },
     {
@@ -1061,7 +1061,7 @@
     },
     {
       "label": "kipp-navigate schedule",
-      "rowCount": 21,
+      "rowCount": 22,
       "status": "ok"
     },
     {
@@ -1071,7 +1071,7 @@
     },
     {
       "label": "east-palo-alto-academy schedule",
-      "rowCount": 19,
+      "rowCount": 20,
       "status": "ok"
     },
     {
@@ -1206,7 +1206,7 @@
     },
     {
       "label": "sblive 2327-wcal scoreboard 2026-12-05",
-      "rowCount": 6,
+      "rowCount": 7,
       "status": "ok"
     },
     {
@@ -1300,8 +1300,8 @@
       "status": "ok"
     },
     {
-      "label": "sblive gonzales games",
-      "rowCount": 23,
+      "label": "sblive el-camino-ssf games",
+      "rowCount": 21,
       "status": "ok"
     },
     {
@@ -1315,18 +1315,13 @@
       "status": "ok"
     },
     {
-      "label": "sblive woodside games",
-      "rowCount": 25,
-      "status": "ok"
-    },
-    {
       "label": "cifsshome.org Central Coast Section field hockey",
       "rowCount": 69,
       "status": "ok"
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 216,
+      "rowCount": 218,
       "status": "ok"
     },
     {
@@ -1360,8 +1355,8 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-05",
-  "warnings": 26,
+  "today": "2026-12-06",
+  "warnings": 24,
   "window": {
     "firstGame": "2026-11-16T18:30:00",
     "lastGame": "2027-02-16T19:30:00",
