@@ -450,6 +450,11 @@ on (§1.18, "The switch that says results are public").
   and keeps to one request a second (below).
 - A player links both ways between her high school team and her club team ("Players between school and club"
   below).
+- One page per club, and the same page in every build ("One club page" below): "the one club page proposal is the
+  direction".
+- Soccer and basketball take the grouping of a club's players by team in mid-season, not after it.
+- The 24 roster matches the comparison reports at the 30 new clubs are added as ties now, in a pull request of
+  their own.
 
 **Open, for the owner, each with a recommendation.**
 
@@ -506,10 +511,10 @@ high school team to her club team and back. The join already exists in the data 
 - *For the owner to weigh.* A club team's page puts a named player beside the court and hour of her team's next
   matches. A school's page does the same for its games, and both come from public pages.
 
-**One club page, and what the other sports get (proposed 2026-12-06; the owner asked, nothing decided).** Built as
-first planned, volleyball would have two pages for a club (`/clubs/<slug>` and the club's page in the event, as
+**One club page, and what the other sports get (owner, 2026-12-06: this is the direction).** Built as first
+planned, volleyball would have two pages for a club (`/clubs/<slug>` and the club's page in the event, as
 field hockey has `/clubs/sf-hawks` and `/festival/clubs/sf-hawks`), two lists of its teams (the "Teams and programs"
-read from its site, and the league's) and two lists of its players. The proposal is one home for each fact:
+read from its site, and the league's) and two lists of its players. Instead, one home for each fact:
 
 - *The club's page is `/clubs/<slug>`, and the only one.* The event has no club pages of its own; its standings,
   pools and schedule link here.
@@ -552,9 +557,9 @@ read from its site, and the league's) and two lists of its players. The proposal
   MVVC G 16 Red 2"), each linking the club's page, or the team's where there is one. In every build with the
   recruiting pages.
 - *Order.* Volleyball first, while its school season is over and a change to its pages disturbs no one; soccer and
-  basketball, whose seasons run to February and March, take the grouping once volleyball's has been read on real
-  pages; field hockey's festival club pages fold into `/clubs/<slug>` only if the owner wants it, since the
-  festival also lists clubs from other states that have no record here.
+  basketball take the grouping in mid-season (owner, 2026-12-06), once volleyball's has been read on real pages;
+  field hockey's festival club pages fold into `/clubs/<slug>` only if the owner wants it, since the festival also
+  lists clubs from other states that have no record here.
 
 **Order of work.**
 
@@ -565,8 +570,8 @@ read from its site, and the league's) and two lists of its players. The proposal
    teams, on the 2026 league, where 468 players already have one.
 2. *Pages (to Jan 2).* A hub; an age group's page (season standings, then each round's groups, pools and
    brackets); a team's page (place, league points by round, matches by day with set scores, court and site); the
-   club's page (whether a second one in the event or `/clubs/<slug>` reworked is "One club page" above); a schedule
-   page per day of play. The players' links in both directions. A row in the More menu. A volleyball
+   club's page, which is `/clubs/<slug>` reworked ("One club page" above), and the grouping of its players by
+   team in every build; a schedule page per day of play. The players' links in both directions. A row in the More menu. A volleyball
    `/club-calendar` (listed under "Not done yet" above) from the events list and ncva.com, which can ship before
    any match exists.
 3. *Launch (the week of Jan 4).* When event 2585's flag turns on: the first fetch, the workflow's crons derived
