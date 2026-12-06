@@ -1,7 +1,8 @@
 /**
- * data/field-hockey/instagram.json (lib/social/instagram.ts): the committed file loads and keeps every invariant, the
- * soccer, basketball and volleyball files parse, and a bad file — built in memory from the real one, never
- * written to disk — is refused at load with a message naming the list, the slug and what is wrong.
+ * data/field-hockey/instagram.json (lib/social/instagram.ts): the committed file loads (which is every invariant: the
+ * loader refuses a file that breaks one), the soccer, basketball and volleyball files parse, and a bad file — built in
+ * memory from the real one, never written to disk — is refused at load with a message naming the list, the slug and
+ * what is wrong.
  */
 
 import { readFileSync } from 'node:fs';
@@ -9,9 +10,6 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { getClub } from '../lib/players/clubs';
-import { isBannedHost } from '../lib/players/clubs-schema';
-import { isHttpsUrl } from '../lib/schema-primitives';
 import {
   InstagramFileSchema,
   getClubInstagram,
@@ -21,7 +19,6 @@ import {
   loadInstagram,
   type InstagramFile,
 } from '../lib/social/instagram';
-import { getTeamBySlug } from '../lib/teams';
 import { REPO } from './helpers';
 
 const raw = JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'instagram.json'), 'utf8')) as InstagramFile;
@@ -33,23 +30,6 @@ describe('data/field-hockey/instagram.json', () => {
   it('loads, with at least one team and one club account', () => {
     expect(file.teams.length).toBeGreaterThan(0);
     expect(file.clubs.length).toBeGreaterThan(0);
-  });
-
-  it('names only registry teams and data/field-hockey/clubs.json clubs, each once', () => {
-    for (const a of file.teams) expect(getTeamBySlug(a.slug), a.slug).toBeDefined();
-    for (const a of file.clubs) expect(getClub(a.slug), a.slug).toBeDefined();
-    expect(new Set(file.teams.map((a) => `${a.slug} ${a.level}`)).size).toBe(file.teams.length);
-    const handles = [...file.teams, ...file.clubs].map((a) => a.handle);
-    expect(new Set(handles).size).toBe(handles.length);
-    expect(new Set(file.clubs.map((a) => a.slug)).size).toBe(file.clubs.length);
-  });
-
-  it('cites, where it cites one, an https page that is not social media', () => {
-    for (const a of [...file.teams, ...file.clubs]) {
-      if (a.foundAt === null) continue;
-      expect(isHttpsUrl(a.foundAt), a.slug).toBe(true);
-      expect(isBannedHost(a.foundAt), a.slug).toBe(false);
-    }
   });
 
   it('serves each account by slug, and a profile address per handle', () => {

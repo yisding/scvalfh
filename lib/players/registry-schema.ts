@@ -3,7 +3,7 @@
  * sport and season this repository holds.
  *
  * Internal data. No page reads it and no module under app/ or components/ may import it
- * (tests/players-registry.test.ts holds that): it is read by scripts and tests through
+ * (tests/registry-internal.test.ts holds that): it is read by scripts and tests through
  * lib/players/registry-file.ts, from disk.
  *
  * Three layers:

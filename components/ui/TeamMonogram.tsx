@@ -41,14 +41,6 @@ export const LETTER_SIZE: Record<NonNullable<TeamMonogramProps['size']>, number>
   64: 22,
 };
 
-/**
- * The tile's corner: a quarter of its side, so a 24px row tile is 6px and a 64px hero is 16px, the
- * `border-radius: 25%` `.sx-monogram` draws (app/globals.css).
- */
-export function monogramRadius(size: number): number {
-  return Math.round(size / 4);
-}
-
 export function TeamMonogram({
   team,
   size = 24,

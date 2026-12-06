@@ -1,13 +1,11 @@
 /**
  * lib/jv/jv-official.ts: the league's own JV schedule as JV games. Synthetic slots over two registry schools
- * (the default build's: Los Altos and Homestead, both De Anza), with listed games made from a real JV row so every field a
- * reader touches is there.
+ * (the default build's: Los Altos and Homestead, both De Anza), with listed games made from a built game
+ * (tests/game-builder.ts) so every field a reader touches is there and no committed data file is read.
  */
 import { describe, expect, it } from 'vitest';
 
-import { getJvFile } from '../lib/jv/jv';
 import {
-  JV_OFFICIAL_WINDOW_DAYS,
   OFFICIAL_JV_PREFIX,
   isOfficialJvContestId,
   jvSlotsOf,
@@ -18,10 +16,11 @@ import {
 import { classifyJvGames, withJvClassification } from '../lib/jv/jv-standings';
 import { getTeamBySlug } from '../lib/teams';
 import type { Game, OfficialFixture } from '../lib/types';
+import { game as builtGame } from './game-builder';
 
 const HOME = getTeamBySlug('los-altos')!;
 const AWAY = getTeamBySlug('homestead')!;
-const TEMPLATE = getJvFile().games.find((g) => g.home.slug && g.away.slug)!;
+const TEMPLATE = builtGame({ home: HOME.slug, away: AWAY.slug, official: null });
 const FETCHED_AT = '2026-11-10T14:00:00.000Z';
 
 function listed(id: string, dateKey: string, opts: { swap?: boolean; timeTba?: boolean; final?: [number, number] } = {}): Game {
@@ -90,7 +89,6 @@ describe('mergeJvOfficial', () => {
       expect(out, dateKey).toMatchObject({ matched: 1, moved: 0, added: [] });
       expect(out.games).toEqual([game]);
     }
-    expect(JV_OFFICIAL_WINDOW_DAYS).toBe(3);
   });
 
   it('gives a listed game on the slot’s date the schedule’s time when its own is TBA, and never rewrites a final', () => {

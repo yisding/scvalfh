@@ -1,8 +1,9 @@
 /**
- * The soccer build (SCVAL_SPORT=soccer; docs/MULTI-SPORT.md): its sport, its one league and registry, its data
- * files and its CCS block, read through the same modules a soccer build loads. Every other test file runs on
- * field hockey (the default); this one sets the switch before importing anything that reads it, and vitest
- * runs each test file in its own module graph, so field hockey's tests never see it.
+ * The soccer build (SCVAL_SPORT=soccer; docs/MULTI-SPORT.md): its sport, its leagues and registry, its CCS block and
+ * its official schedule, read through the same modules a soccer build loads. This file sets the switch before
+ * importing anything that reads it, and vitest runs each test file in its own module graph, so field hockey's tests
+ * never see it. Nothing here reads a file a refresh writes: what the committed data must hold is
+ * tests/refresh/live-data.test.ts's, and the pages the build has are tests/sport-pages.test.ts's.
  */
 import { readFileSync } from 'node:fs';
 
@@ -14,20 +15,7 @@ type Modules = {
   leagues: typeof import('../lib/leagues');
   teams: typeof import('../lib/teams');
   sections: typeof import('../lib/league-config/sections');
-  data: typeof import('../lib/data');
   official: typeof import('../lib/official/schema');
-  playerStats: typeof import('../lib/players/player-stats');
-  jv: typeof import('../lib/jv/jv');
-  rosters: typeof import('../lib/players/rosters');
-  clubs: typeof import('../lib/players/clubs');
-  clubsSchema: typeof import('../lib/players/clubs-schema');
-  commits: typeof import('../lib/players/commits');
-  jvProfiles: typeof import('../lib/jv/jv-profiles');
-  clubView: typeof import('../components/clubs/club-view');
-  commitView: typeof import('../components/commits/commit-view');
-  recruitingView: typeof import('../components/recruiting/recruiting-view');
-  expectations: typeof import('../scripts/lib/prerender-expectations');
-  copyRules: typeof import('../scripts/copy-rules');
 };
 
 let m: Modules;
@@ -41,21 +29,7 @@ beforeAll(async () => {
     leagues: await import('../lib/leagues'),
     teams: await import('../lib/teams'),
     sections: await import('../lib/league-config/sections'),
-    data: await import('../lib/data'),
     official: await import('../lib/official/schema'),
-    // Each validates its bundled data/soccer/ file at import (update-data-soccer.yml runs this file on what it fetched).
-    playerStats: await import('../lib/players/player-stats'),
-    jv: await import('../lib/jv/jv'),
-    rosters: await import('../lib/players/rosters'),
-    clubs: await import('../lib/players/clubs'),
-    clubsSchema: await import('../lib/players/clubs-schema'),
-    commits: await import('../lib/players/commits'),
-    jvProfiles: await import('../lib/jv/jv-profiles'),
-    clubView: await import('../components/clubs/club-view'),
-    commitView: await import('../components/commits/commit-view'),
-    recruitingView: await import('../components/recruiting/recruiting-view'),
-    expectations: await import('../scripts/lib/prerender-expectations'),
-    copyRules: await import('../scripts/copy-rules'),
   };
 });
 
@@ -98,7 +72,6 @@ describe('SCVAL girls soccer', () => {
       'cupertino', 'fremont', 'lynbrook', 'macdonald', 'milpitas', 'monta-vista', 'saratoga', 'wilcox',
     ]);
     expect(m.teams.teamsInLeague('scval')).toHaveLength(15);
-    expect(m.teams.TEAMS).toHaveLength(123);
   });
 
   it('aligns BVAL’s 26 schools as its three girls division schedules do', () => {
@@ -269,21 +242,7 @@ describe('SCVAL girls soccer', () => {
   });
 });
 
-describe('the soccer data files', () => {
-  it('bundles a soccer snapshot of the registry’s teams', () => {
-    const snapshot = m.data.getSnapshot();
-    expect(snapshot.season.genderSport).toBe('girls,soccer');
-    expect(snapshot.season.sportSeasonId).toBe(m.current.MAXPREPS_SPORT_SEASON?.sportSeasonId);
-    expect(snapshot.teams.map((t) => t.slug)).toEqual(m.teams.TEAMS.map((t) => t.slug));
-  });
-
-  it('loads the player stats, JV games and rosters of the same teams', () => {
-    const slugs = m.teams.TEAMS.map((t) => t.slug).sort();
-    expect(m.playerStats.getPlayerStats().teams.map((t) => t.slug).sort()).toEqual(slugs);
-    expect(m.jv.getJvFile().teams.map((t) => t.slug).sort()).toEqual(slugs);
-    expect(m.rosters.getRosters().teams.map((t) => t.slug).sort()).toEqual(slugs);
-  });
-
+describe('the SCVAL girls soccer official schedule', () => {
   it('transcribes each official schedule as a double round robin inside its league-play window', () => {
     const bundle = m.official.OfficialBundleSchema.parse(
       JSON.parse(readFileSync('data/soccer/official/scval-2026.json', 'utf8')),
@@ -302,175 +261,6 @@ describe('the soccer data files', () => {
       if (division.official.mode === 'bundled') {
         expect(bundle.documents.find((d) => d.division === division.id)?.sha256).toBe(division.official.bundledSha256);
       }
-    }
-  });
-});
-
-describe('the soccer recruiting pages (data/soccer/{clubs,rosters-enrichment}.json, data/commitments.json and data/player-accounts.json; switched on 2026-11-21)', () => {
-  // Written to hold both while the files are placeholders and after the 2026-11-21 round fills them: no counts.
-  it('has the recruiting pages and no club calendar', () => {
-    expect([m.current.HAS_RECRUITING, m.current.HAS_CLUB_CALENDAR]).toEqual([true, false]);
-    expect(m.expectations.FIXED_PAGES).toEqual(expect.arrayContaining(['clubs', 'commits', 'recruiting']));
-    expect(m.expectations.FIXED_PAGES).not.toContain('club-calendar');
-    expect(m.expectations.SKIPPED_ROUTES).toContain('/club-calendar');
-    expect(m.expectations.SKIPPED_ROUTES).not.toContain('/clubs');
-    expect(m.expectations.SKIPPED_ROUTES).not.toContain('/clubs/:slug');
-  });
-
-  it('has no National Hockey Festival: its pages are skipped and none is expected (DESIGN §35)', () => {
-    expect(m.current.HAS_FESTIVAL).toBe(false);
-    expect(m.expectations.FIXED_PAGES.filter((p) => p === 'festival' || p.startsWith('festival/'))).toEqual([]);
-    expect(m.expectations.SKIPPED_ROUTES).toEqual(
-      expect.arrayContaining([
-        '/festival',
-        '/festival/schedule',
-        '/festival/clubs',
-        '/festival/clubs/:club',
-        '/festival/teams/:team',
-        '/festival/:division',
-      ]),
-    );
-    // This build writes the fixed festival pages as 404s in festival/, the division pages' folder: they are no
-    // division page, so the empty festival family still passes.
-    const fails: string[] = [];
-    const checker = m.expectations.makeFamilyChecker(['festival/schedule.html', 'festival/clubs.html'], {
-      cardSuffix: '/opengraph-image.body',
-      fail: (msg) => fails.push(msg),
-    });
-    checker.family('festival', [], { og: false });
-    checker.family('festival/clubs', [], { og: false });
-    expect(fails).toEqual([]);
-  });
-
-  it('has no Shooting Star Thanksgiving either: its pages are skipped and none is expected (DESIGN §37)', () => {
-    expect(m.expectations.FIXED_PAGES.filter((p) => p === 'shootingstar' || p.startsWith('shootingstar/'))).toEqual([]);
-    expect(m.expectations.SKIPPED_ROUTES).toEqual(
-      expect.arrayContaining([
-        '/shootingstar',
-        '/shootingstar/schedule',
-        '/shootingstar/clubs',
-        '/shootingstar/clubs/:club',
-        '/shootingstar/teams/:team',
-        '/shootingstar/:division',
-      ]),
-    );
-    const fails: string[] = [];
-    const checker = m.expectations.makeFamilyChecker(['shootingstar/schedule.html', 'shootingstar/clubs.html'], {
-      cardSuffix: '/opengraph-image.body',
-      fail: (msg) => fails.push(msg),
-    });
-    checker.family('shootingstar', [], { og: false });
-    checker.family('shootingstar/clubs', [], { og: false });
-    expect(fails).toEqual([]);
-  });
-
-  it('has no Winter Escape or Sunshine Showcase page either (DESIGN §38)', () => {
-    expect(m.expectations.FIXED_PAGES.filter((p) => p === 'winterescape' || p === 'sunshine')).toEqual([]);
-    expect(m.expectations.SKIPPED_ROUTES).toEqual(expect.arrayContaining(['/winterescape', '/sunshine']));
-  });
-
-  it('loads the clubs through the validating loader: every tie joins its row (varsity, or the JV list) of a club in the file', () => {
-    const file = m.clubs.getClubsFile();
-    expect(file.season).toBe(m.rosters.getRosters().season);
-    for (const a of [...file.affiliations, ...file.jvAffiliations]) {
-      expect(m.clubs.getClub(a.club), a.club).toBeDefined();
-      expect(m.clubs.getAffiliatedPlayer(a).fullName).toBe(a.fullName);
-    }
-    // A JV tie joins its person's row on the school's JV squad: every membership of a person who is on a JV squad
-    // this season and on no varsity one (data/soccer/team-rosters.json) is served, none left out as drift.
-    const raw = JSON.parse(readFileSync('data/soccer/clubs.json', 'utf8')) as { memberships: Array<{ playerId: string }> };
-    type Squads = Record<'varsity' | 'jv', { players: Array<{ playerId: string | null }> }>;
-    const published = JSON.parse(readFileSync('data/soccer/team-rosters.json', 'utf8')) as { teams: Squads[] };
-    const on = (level: 'varsity' | 'jv') => new Set(published.teams.flatMap((t) => t[level].players.map((p) => p.playerId)));
-    const [varsity, jv] = [on('varsity'), on('jv')];
-    const onJv = raw.memberships.filter((t) => jv.has(t.playerId) && !varsity.has(t.playerId));
-    expect(onJv.length).toBeGreaterThan(0);
-    expect(file.jvAffiliations).toHaveLength(onJv.length);
-    // Shown: the JV roster's club line (her person's) and the club page, each JV player marked JV. Held to the data,
-    // never to named players: a player who moves up to varsity takes her ties to her varsity row (Branham's Samantha
-    // Erickson, 2026-12-01), and a refresh must not fail over it.
-    const groups = (team: string, playerId: string) => m.clubView.jvPlayerClubGroups(team as never, playerId);
-    expect(groups('branham', 'p0000000000')).toEqual([]);
-    for (const a of file.jvAffiliations) {
-      const shown = groups(a.teamSlug, a.playerId).flatMap((g) => g.clubs.map((c) => `${g.status} ${c.slug}`));
-      expect(shown, `${a.teamSlug} / ${a.fullName}`).toContain(`${a.status} ${a.club}`);
-    }
-    for (const club of new Set(file.jvAffiliations.map((a) => a.club))) {
-      const page = m.clubView.buildClubPageView(club)!;
-      const jvRows = page.groups.flatMap((g) => g.rows).filter((r) => r.facts[0] === 'JV');
-      const tied = [...new Set(file.jvAffiliations.filter((a) => a.club === club).map((a) => a.fullName))].sort();
-      expect([...new Set(jvRows.map((r) => r.name))].sort(), club).toEqual(tied);
-      for (const r of jvRows) expect(r.school.href).toMatch(/#jv-roster$/);
-    }
-    expect(m.clubView.rostersWords()).toBe('varsity rosters and JV lists');
-    // The areas searched for every club in the 2026-11-21 round (lib/players/clubs.ts): not the Central Coast.
-    expect(m.clubs.SEARCHED_REGIONS).toEqual(['san-francisco', 'peninsula', 'south-bay']);
-    for (const r of m.clubs.SEARCHED_REGIONS) expect(m.clubsSchema.CLUB_REGIONS).toContain(r);
-  });
-
-  it('names no area as searched, and dates nothing, while the clubs file is a placeholder', () => {
-    const view = m.clubView.buildClubsIndexView();
-    expect(view.researched).toBe(m.clubs.getClubsFile().notes.length > 0 || view.clubCount > 0);
-    if (!view.researched) {
-      expect(view.regionsWithoutClubsSentence).toBeNull();
-      expect(view.regionsNotSearchedSentence).toBeNull();
-      expect(view.lede).toMatch(/No club is listed yet\.$/);
-    }
-    if (view.clubCount === 0) expect(view.regions).toEqual([]);
-  });
-
-  it('names a sport on a commitment or a profile only when it is not soccer', () => {
-    expect(m.commitView.ledeWords(41, [])).toContain('soccer or any other');
-    for (const c of m.commits.getCommitments()) {
-      expect(m.commitView.playerCommitLine(c.teamSlug, c.playerId)!.sport).toBe(c.sport === 'soccer' ? null : m.commitView.SPORT_WORDS[c.sport]);
-    }
-    const profiles = [
-      ...m.rosters.getAllEnrichedRosters().flatMap((t) => t.players.flatMap((p) => p.profiles)),
-      ...m.jvProfiles.getJvProfilesFile().teams.flatMap((t) => t.players.flatMap((p) => p.profiles)),
-    ];
-    expect(profiles.every((p) => p.sport !== 'soccer')).toBe(true);
-  });
-
-  it('serves the commitment of a player only her school’s list names on her row, linked to her /commits row and listed on /recruiting', () => {
-    // Held to the data: a team's roster is its school's list only while MaxPreps lists nobody for it (or a person
-    // chose the list), and its commitments follow its rows, so a refresh must not fail over a school MaxPreps starts listing.
-    const schools = m.recruitingView.buildRecruitingView().regions.flatMap((r) => r.leagues.flatMap((l) => l.schools));
-    const bySchoolList = new Set(m.rosters.getAllEnrichedRosters().filter((t) => t.record === 'school').map((t) => t.slug as string));
-    const onListRows = m.commits.getCommitments().filter((c) => m.commits.getCommittedPlayer(c).athleteIds.length === 0);
-    for (const c of onListRows) {
-      const who = `${c.teamSlug} / ${c.fullName}`;
-      // Her row is a row of her team's list of record, keyed by her person like any other row.
-      expect(bySchoolList.has(c.teamSlug), who).toBe(true);
-      expect(m.commits.getCommittedPlayer(c)).toMatchObject({ key: c.playerId, playerId: c.playerId, fullName: c.fullName, level: 'varsity' });
-      // A valid id on /commits, which her row's line links.
-      expect(m.commitView.commitAnchor(c), who).toBe(`${c.teamSlug}-${c.playerId}`);
-      expect(m.commitView.playerCommitLine(c.teamSlug, c.playerId)!.college.href, who).toBe(`/commits#${m.commitView.commitAnchor(c)}`);
-      // /recruiting shows her row with the commitment.
-      const row = schools.find((s) => s.slug === c.teamSlug)?.rows.find((r) => r.key === c.playerId);
-      expect(row?.commitment ?? null, who).not.toBeNull();
-    }
-    // Saint Francis (2026-12-05): its own list, posted by its team Instagram, while MaxPreps lists nobody.
-    if (!bySchoolList.has('saint-francis')) return;
-    const sf = onListRows.filter((c) => c.teamSlug === 'saint-francis');
-    expect(sf.map((c) => [c.fullName, c.college, m.commits.commitClassOf(c)]).sort()).toEqual([
-      ['Anneliese Braun', 'texas', 2028],
-      ['Kiyomi Yoshimura', 'texas', 2028],
-      ['Lynn Byun', 'arizona-state', 2028],
-      ['Mehr Khera', 'pittsburgh', 2027],
-      ['Sophia Malloy', 'colorado', 2028],
-      ['Sophie McCarthy', 'loyola-marymount', 2027],
-      ['Tori Williams', 'texas', 2028],
-    ]);
-    const school = schools.find((s) => s.slug === 'saint-francis')!;
-    expect(school.rows.filter((r) => r.commitment !== null).map((r) => r.name).sort()).toEqual(sf.map((c) => c.fullName).sort());
-    expect(school.rows.every((r) => !r.jv)).toBe(true);
-  });
-
-  it('lists only players the files tie to a club, a commitment or a profile on /recruiting', () => {
-    const view = m.recruitingView.buildRecruitingView();
-    for (const region of view.regions) {
-      for (const league of region.leagues) for (const school of league.schools) expect(school.rows.length).toBeGreaterThan(0);
-      if (region.leagues.length === 0) expect(region.summary).toMatch(/no player is listed yet\.$/);
     }
   });
 });

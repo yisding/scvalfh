@@ -31,15 +31,15 @@ export interface FestivalFollowCssOptions {
   marks?: boolean;
   /** The "Your teams" cards and their empty state: the hub's own sheet (no other page carries them). */
   cards?: boolean;
-  /** Which event's `<html>` attribute the rules key off (the festival's by default). */
-  event?: FollowEventId;
+  /** Which event's `<html>` attribute the rules key off. */
+  event: FollowEventId;
 }
 
-export function buildFestivalFollowCss(slugs: readonly string[], opts: FestivalFollowCssOptions = {}): string {
+export function buildFestivalFollowCss(slugs: readonly string[], opts: FestivalFollowCssOptions): string {
   for (const slug of slugs) {
     if (!IDENT.test(slug)) throw new Error(`follow-css: "${slug}" is not a CSS identifier`);
   }
-  const FEST_FOLLOW_ATTR = FOLLOW_CONFIG[opts.event ?? 'festival'].attr;
+  const FEST_FOLLOW_ATTR = FOLLOW_CONFIG[opts.event].attr;
   const on = (slug: string, hook: string) => `[${FEST_FOLLOW_ATTR}~=${slug}] [${hook}=${slug}]`;
   const rules: string[] = [];
   if (opts.marks ?? true) {

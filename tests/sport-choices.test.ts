@@ -53,11 +53,9 @@ describe('choices among sports', () => {
   );
 
   it('finds the bundled-data chains', () => {
-    // lib/data.ts alone holds two; every loader of a per-sport file holds at least one. (Since 2026-11-26 the
-    // commitments and the recruiting pages are one file for every build, data/commitments.json and
-    // data/player-accounts.json, and each build's data/<sport>/player-index.json has a chain of its own. Since
-    // 2026-12-05 the pages read one roster file, data/<sport>/team-rosters.json, where three loaders read a capture each.)
-    expect(chains.length).toBeGreaterThanOrEqual(18);
+    // lib/data.ts alone holds two, and every loader of a per-sport file at least one. No count is held: loaders are
+    // merged and split, and the check below reads whatever chains there are.
+    expect(chains.length).toBeGreaterThan(0);
   });
 
   it.each(chains.map((c) => [c.file, c.chain] as const))('%s: names every sport, each branch its own file', (_file, chain) => {
@@ -66,6 +64,17 @@ describe('choices among sports', () => {
     for (const b of branches) expect(b.value.endsWith(suffix(b.sport as SportId)), `${b.sport} → ${b.value}`).toBe(true);
     const last = chain.slice(chain.lastIndexOf(':') + 1).trim();
     expect(last.endsWith(suffix('field-hockey')), `the default → ${last}`).toBe(true);
+  });
+
+  // A file only field hockey has (the festival's, the club calendar's) has no chain to sit in, and a gate on an
+  // imported flag (IS_FIELD_HOCKEY) is not folded: the file then ships in every other sport's Worker. Its loader
+  // tests the literal as well, `(process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'`.
+  it('every module that imports a field hockey data file chooses on the literal process.env.SCVAL_SPORT', () => {
+    const ungated = SOURCES.filter(({ text }) => {
+      const c = code(text);
+      return /from '[^']*data\/field-hockey\/[^']+\.json'/.test(c) && !c.includes('process.env.SCVAL_SPORT');
+    }).map((s) => s.file);
+    expect(ungated).toEqual([]);
   });
 });
 

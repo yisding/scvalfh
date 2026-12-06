@@ -28,7 +28,6 @@ export const DIFF_ABBR: string = S.diffAbbr;
 /** 'goals for', 'goals against', 'goal differential' (or the points words), lower case. */
 export const FOR_WORDS: string = S.forWords;
 export const AGAINST_WORDS: string = S.againstWords;
-export const DIFF_WORDS: string = S.diffWords;
 /** 'goal difference' / 'point difference': the shorter noun some legends use. */
 export const DIFFERENCE_WORDS = `${S.unit} difference`;
 /** The record column's head: 'W-L-T', or 'W-L' where no game ends level. */
@@ -39,11 +38,6 @@ export const RECORD_NOUN_WORDS = S.allowsTies ? 'win-loss-tie' : 'win-loss';
 export const RECORD_SLASH_WORDS = S.allowsTies ? 'win/loss/tie' : 'win/loss';
 /** A record with nothing played yet: '0-0-0' / '0-0'. */
 export const EMPTY_RECORD = S.allowsTies ? '0-0-0' : '0-0';
-
-/** `n` of what a team scores: '1 goal', '3 points'. */
-export function scoreCount(n: number): string {
-  return `${n} ${n === 1 ? S.unit : S.units}`;
-}
 
 /**
  * Whether totals run to three digits and a difference to four glyphs ('+112'): a sport that scores points.

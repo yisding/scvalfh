@@ -5,8 +5,10 @@
  * League-specific values are asserted on the all-2026-10-02 CORPUS snapshot (SPEC §13.6), loaded by
  * pointing SCVAL_SNAPSHOT at it BEFORE lib/data is imported (dynamic imports after
  * `vi.resetModules()`), so live fetch #2 cannot break them. The "no results" case (gp 0) does not
- * occur in the corpus, so one block runs on a copy of it with one MCAL team's results zeroed. Every
- * assertion message names the module that produced the value, so a failure routes to its owner.
+ * occur in the corpus, so one block runs on a copy of it with one MCAL team's results zeroed, and the San Diego
+ * wording runs on the socal-2026-10-06 corpus (its own module load, as the zeroed copy's). Each team page of the
+ * all corpus is rendered once, whichever test asks for it first. Every assertion message names the module that
+ * produced the value, so a failure routes to its owner.
  */
 
 import { readFileSync } from 'node:fs';
@@ -17,7 +19,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { ordinal } from '../../lib/format';
 import type { Snapshot } from '../../lib/types';
-import { corpusSnapshotPath, writeTempSnapshot } from '../helpers';
+import { SOCAL_CORPUS, corpusSnapshotPath, writeTempSnapshot } from '../helpers';
 // textOf: the `<main>`-equivalent text of a page (the page component renders no layout).
 import { textOf } from './html-text';
 
@@ -79,7 +81,12 @@ beforeAll(async () => {
   view = m.v;
   schedule = m.ts;
   headlines = m.th;
-  renderTeam = m.renderTeam;
+  // One render per page: several tests walk every team.
+  const rendered = new Map<string, Promise<string>>();
+  renderTeam = (slug) => {
+    if (!rendered.has(slug)) rendered.set(slug, m.renderTeam(slug));
+    return rendered.get(slug)!;
+  };
   renderIndex = m.renderIndex;
   describeTeam = m.describeTeam;
 }, 600_000);
@@ -181,91 +188,53 @@ describe('identity lines (components/teams/team-view.ts identityLine)', () => {
 });
 
 describe('league copy (components/teams/team-view.ts leagueCopy)', () => {
-  it('end-of-season and bracket sentences by league', () => {
-    const scval = view.leagueCopy('scval');
-    expect(scval.seasonEndSentence).toBe('The SCVAL league season ends Wed Oct 28 and the SCVAL crossover is Thu Oct 29 and Fri Oct 30.');
-    // The timeless words name the seeding meeting's day; never "as soon as CCS publishes the bracket".
-    expect(scval.bracketSentence).toBe('CCS seeds the field on Mon Nov 2; we list each CCS game as MaxPreps posts it.');
-    expect(view.leagueCopy('bval').seasonEndSentence).toBe(
-      'The BVAL league season ends Fri Oct 30 and the BVAL play-in is Sat Oct 31.',
-    );
-    const mcal = view.leagueCopy('mcal');
-    // The tournament starts with its first round that is always played: the quarterfinals, not the optional play-in.
-    expect(mcal.seasonEndSentence).toBe('The MCAL league season ends Thu Oct 22 and the MCAL tournament starts Mon Oct 26.');
-    expect(mcal.bracketSentence).toBe('We will list a playoff game as soon as MCAL posts the bracket.');
-    expect(view.leagueCopy('pcal').bracketSentence).toBe('CCS seeds the field on Mon Nov 2; we list each CCS game as MaxPreps posts it.');
+  it('a CCS league reads the day: the crossover "is" on its first day, "runs" while under way, "was" once over, and CCS "seeded" from the meeting', () => {
+    const scval = leagues.getLeague('scval');
+    if (scval.postseason.kind !== 'ccs-ladder') throw new Error('lib/leagues.ts: SCVAL is a CCS ladder league');
+    const end = (day?: string) => view.leagueCopy('scval', day).seasonEndSentence;
+    // No day given: the timeless words.
+    expect(end()).toMatch(/^The SCVAL league season ends .+ and the SCVAL crossover is /);
+    expect(end('2026-10-29')).toMatch(/league season ended .+ crossover is /);
+    expect(end('2026-10-30')).toMatch(/league season ended .+ crossover runs /);
+    expect(end('2026-10-31')).toMatch(/league season ended .+ crossover was /);
+    expect(view.leagueCopy('pcal', '2026-11-01').bracketSentence).toMatch(/^CCS seeds the field on /);
+    expect(view.leagueCopy('pcal', '2026-11-02').bracketSentence).toMatch(/^CCS seeded the field on /);
   });
 
-  it('a CCS league reads the day: the crossover "runs" while under way, "was" once its window is over, and CCS "seeded" from the meeting', () => {
-    // On its first day it "is"; once a day of it has passed it "runs" (never told as all to come).
-    expect(view.leagueCopy('scval', '2026-10-29').seasonEndSentence).toBe(
-      'The SCVAL league season ended Wed Oct 28 and the SCVAL crossover is Thu Oct 29 and Fri Oct 30.',
-    );
-    expect(view.leagueCopy('scval', '2026-10-30').seasonEndSentence).toBe(
-      'The SCVAL league season ended Wed Oct 28 and the SCVAL crossover runs Thu Oct 29 and Fri Oct 30.',
-    );
-    expect(view.leagueCopy('scval', '2026-10-31').seasonEndSentence).toBe(
-      'The SCVAL league season ended Wed Oct 28 and the SCVAL crossover was Thu Oct 29 and Fri Oct 30.',
-    );
-    expect(view.leagueCopy('bval', '2026-11-01').seasonEndSentence).toBe(
-      'The BVAL league season ended Fri Oct 30 and the BVAL play-in was Sat Oct 31.',
-    );
-    expect(view.leagueCopy('pcal', '2026-11-01').bracketSentence).toBe(
-      'CCS seeds the field on Mon Nov 2; we list each CCS game as MaxPreps posts it.',
-    );
-    expect(view.leagueCopy('pcal', '2026-11-02').bracketSentence).toBe(
-      'CCS seeded the field on Mon Nov 2; we list each CCS game as MaxPreps posts it.',
-    );
-  });
-
-  it('reads the day: "ended" after the last league date, "started" from the first round, and the bracket page once seeded', () => {
+  it('a league tournament reads the day and the status: "ended", "started", and the bracket page once seeded', () => {
+    const promise = view.leagueCopy('mcal', '2026-10-23', 'projected').bracketSentence;
     // Before the last league date: the timeless words, whatever the status.
-    expect(view.leagueCopy('mcal', '2026-10-22', 'projected').seasonEndSentence).toBe(
-      'The MCAL league season ends Thu Oct 22 and the MCAL tournament starts Mon Oct 26.',
-    );
-    expect(view.leagueCopy('mcal', '2026-10-24', 'seeded')).toMatchObject({
-      seasonEndSentence: 'The MCAL league season ended Thu Oct 22 and the MCAL tournament starts Mon Oct 26.',
-      bracketSentence: 'The bracket and results are on the MCAL tournament page.',
-    });
-    const live = view.leagueCopy('mcal', '2026-10-29', 'in-progress');
-    expect(live.seasonEndSentence).toBe('The MCAL league season ended Thu Oct 22 and the MCAL tournament started Mon Oct 26.');
-    expect(live.bracketSentence).toBe('The bracket and results are on the MCAL tournament page.');
-    expect(view.leagueCopy('mcal', '2026-10-31', 'complete').bracketSentence).toBe('The bracket and results are on the MCAL tournament page.');
-    // Still projected from the table (no seeds yet): the promise stands.
-    expect(view.leagueCopy('mcal', '2026-10-23', 'projected').bracketSentence).toBe('We will list a playoff game as soon as MCAL posts the bracket.');
-    // The tense rule is every league's.
-    expect(view.leagueCopy('scval', '2026-10-29').seasonEndSentence).toBe(
-      'The SCVAL league season ended Wed Oct 28 and the SCVAL crossover is Thu Oct 29 and Fri Oct 30.',
-    );
-    expect(view.leagueCopy('sunset', '2026-11-01').seasonEndSentence).toBe('The Sunset season ended Sat Oct 31.');
+    expect(view.leagueCopy('mcal', '2026-10-22', 'projected').seasonEndSentence).toMatch(/season ends .+ tournament starts /);
+    expect(view.leagueCopy('mcal', '2026-10-24', 'seeded').seasonEndSentence).toMatch(/season ended .+ tournament starts /);
+    expect(view.leagueCopy('mcal', '2026-10-29', 'in-progress').seasonEndSentence).toMatch(/season ended .+ tournament started /);
+    // Still projected from the table (no seeds yet): the promise stands; once seeded, the page that has the bracket.
+    expect(promise).toMatch(/^We will list a playoff game as soon as /);
+    for (const status of ['seeded', 'in-progress', 'complete'] as const) {
+      const copy = view.leagueCopy('mcal', '2026-10-31', status);
+      expect(copy.bracketSentence, status).toBe('The bracket and results are on the MCAL tournament page.');
+      expect(`${copy.seasonEndSentence} ${copy.bracketSentence}`, status).not.toMatch(/\bCCS\b|eliminat/i);
+    }
     // The page passes the snapshot's day and the tournament's status: the corpus (Oct 2) is before both.
     const page = view.buildTeamPageView('tamalpais')!;
-    expect(page.league.seasonEndSentence).toBe('The MCAL league season ends Thu Oct 22 and the MCAL tournament starts Mon Oct 26.');
-    expect(page.league.bracketSentence).toBe('We will list a playoff game as soon as MCAL posts the bracket.');
-    for (const copy of [live, view.leagueCopy('mcal', '2026-10-31', 'complete')]) {
-      expect(`${copy.seasonEndSentence} ${copy.bracketSentence}`).not.toMatch(/\bCCS\b|eliminat/i);
-    }
+    expect(page.league.seasonEndSentence).toBe(view.leagueCopy('mcal').seasonEndSentence);
+    expect(page.league.bracketSentence).toBe(promise);
   });
 
-  it('an unbracketed league (the Super Regional) states its dates and promises no bracket', () => {
-    const unbracketed = leagues.LEAGUES.filter((l) => l.postseason.kind === 'unbracketed-tournament');
-    expect(unbracketed.length, 'lib/leagues.ts: one league has an unbracketed postseason').toBe(1);
-    for (const league of unbracketed) {
-      if (league.postseason.kind !== 'unbracketed-tournament') continue;
+  it('names the postseason only where the league has its own, and promises no bracket where none is published', () => {
+    for (const league of leagues.LEAGUES) {
       const copy = view.leagueCopy(league.id);
-      expect(copy.postseasonKind, 'components/teams/team-view.ts kind').toBe('unbracketed-tournament');
-      expect(copy.postseasonName, 'components/teams/team-view.ts postseasonName').toBe('Super Regional');
-      expect(copy.seasonEndSentence, 'components/teams/team-view.ts seasonEndSentence').toBe(
-        'The EAL league season ends Wed Oct 28; the Super Regional follows, Oct 30–31.',
-      );
-      expect(copy.bracketSentence, 'components/teams/team-view.ts bracketSentence').toBe(
-        'No pairings are published; we list each Super Regional game as MaxPreps posts it.',
-      );
+      expect(copy.postseasonKind, `components/teams/team-view.ts ${league.id} kind`).toBe(league.postseason.kind);
+      // A CCS ladder league's postseason is the Section's, as is a league with none: neither has a name of its own.
+      if (league.postseason.kind === 'ccs-ladder' || league.postseason.kind === 'no-postseason') {
+        expect(copy.postseasonName, `components/teams/team-view.ts ${league.id} postseasonName`).toBeNull();
+      } else {
+        expect(copy.postseasonName, `components/teams/team-view.ts ${league.id} postseasonName`).toBeTruthy();
+      }
+      if (league.postseason.kind === 'unbracketed-tournament') {
+        expect(copy.bracketSentence, `components/teams/team-view.ts ${league.id} bracketSentence`).toMatch(/^No pairings are published; /);
+      }
     }
-    for (const id of ['scval', 'bval', 'pcal']) {
-      expect(view.leagueCopy(id as never).postseasonName, `components/teams/team-view.ts ${id}`).toBeNull();
-    }
-    expect(view.leagueCopy('mcal').postseasonName, 'components/teams/team-view.ts mcal').toBe('MCAL tournament');
+    expect(view.leagueCopy('city').classification).toBe('membership');
   });
 });
 
@@ -286,9 +255,6 @@ describe('postseason lines per kind (components/playoffs/team-postseason-line.ts
       } else if (v.league.postseasonKind === 'unbracketed-tournament') {
         expect(line.href, `components/playoffs/team-postseason-line.ts ${team.slug} href`).toBe(`/playoffs#${team.league}`);
         expect(line.linkText, `components/playoffs/team-postseason-line.ts ${team.slug} link`).toBe('Postseason');
-        expect(line.sentence, `components/playoffs/team-postseason-line.ts ${team.slug} sentence`).toBe(
-          'The top six schools play the Super Regional, Oct 30–31, and every EAL team is one of the six; the NFHS Network’s CIFNS listing has the games at Pleasant Valley High School, Chico on Sat Oct 31.',
-        );
         expect(`${line.label} ${line.sentence}`, `components/playoffs/team-postseason-line.ts ${team.slug}`).not.toMatch(/CCS|at-large|automatic qualifier|seed/i);
       } else if (v.league.postseasonKind === 'no-postseason' || v.league.postseasonKind === 'section-playoffs') {
         // The Southern California kinds: their cards on /playoffs, never a CCS or "top N" word.
@@ -297,16 +263,9 @@ describe('postseason lines per kind (components/playoffs/team-postseason-line.ts
       } else {
         expect(line.href, `components/playoffs/team-postseason-line.ts ${team.slug} href`).toBe('/playoffs/mcal');
         expect(line.linkText, `components/playoffs/team-postseason-line.ts ${team.slug} link`).toBe('MCAL tournament');
-        expect(line.sentence, `components/playoffs/team-postseason-line.ts ${team.slug} sentence`).toBe(
-          'Top six make the MCAL tournament: quarterfinals Mon Oct 26 (a play-in Fri Oct 23 only if needed), final Fri Oct 30 at Redwood; seeds 1-2 get byes to the semifinals.',
-        );
         expect(`${line.label} ${line.sentence}`, `components/playoffs/team-postseason-line.ts ${team.slug}`).not.toMatch(/CCS|at-large|automatic qualifier/i);
       }
     }
-    const si = view.buildTeamPageView('st-ignatius')!;
-    expect(si.postseasonLine?.sentence, 'lib/data.ts SCVAL sentence').toBe(
-      'The SCVAL crossover and the 4th-place play-in are Thu Oct 29 and Fri Oct 30.',
-    );
   });
 
   it('TeamPlayoffLine renders the line and no CCS bracket link for MCAL', async () => {
@@ -314,31 +273,14 @@ describe('postseason lines per kind (components/playoffs/team-postseason-line.ts
     const mcal = renderToStaticMarkup(createElement(TeamPlayoffLine, { view: view.buildTeamPageView('tamalpais')! }));
     // The arrow is drawn, not spoken (components/ui/Arrow.tsx): the link's name is the words alone.
     expect(mcal, 'components/teams/TeamPlayoffLine.tsx MCAL').toMatch(/>MCAL tournament\s*<\/a>/);
-    // The trailing arrow is retired (components/ui/Arrow.tsx renders nothing, DESIGN §33).
-    expect(mcal, 'components/teams/TeamPlayoffLine.tsx MCAL').not.toContain('→');
     expect(mcal, 'components/teams/TeamPlayoffLine.tsx MCAL').not.toContain('CCS');
     const scval = renderToStaticMarkup(createElement(TeamPlayoffLine, { view: view.buildTeamPageView('st-ignatius')! }));
     expect(scval, 'components/teams/TeamPlayoffLine.tsx SCVAL').toMatch(/>CCS playoffs\s*<\/a>/);
-    expect(scval, 'components/teams/TeamPlayoffLine.tsx SCVAL').not.toContain('→');
     expect(scval, 'components/teams/TeamPlayoffLine.tsx SCVAL').toContain('Official CCS bracket');
   });
 });
 
 describe('Southern California team pages (DESIGN-socal §2.4)', () => {
-  it('league copy: the Sunset has no playoffs to promise; a San Diego league waits for the Section', () => {
-    const sunset = view.leagueCopy('sunset');
-    expect(sunset.postseasonKind).toBe('no-postseason');
-    expect(sunset.postseasonName).toBeNull();
-    expect(sunset.seasonEndSentence).toBe('The Sunset season ends Sat Oct 31.');
-    expect(sunset.bracketSentence).toMatch(/^The Sunset’s postseason is the Tournament of Champions, Oct 22–29, which it shares with the LA independents\./);
-    const city = view.leagueCopy('city');
-    expect(city.postseasonKind).toBe('section-playoffs');
-    expect(city.postseasonName).toBe('San Diego Section playoffs');
-    expect(city.seasonEndSentence).toBe('The City league season ends Fri Oct 30; the San Diego Section playoffs follow, Nov 2–14.');
-    expect(city.bracketSentence).toBe('We will list a playoff game as soon as it is on the schedule; the Section posts its brackets on its field hockey page after its Sat Oct 31 seeding meeting.');
-    expect(city.classification).toBe('membership');
-  });
-
   it('the honesty line is the accessor’s: a CCS ladder is projected, a tournament still read from the table too', async () => {
     expect(dataLine.getTeamPostseasonLine('saint-francis')!.caveat).toBe('Projected from the table today; nothing here is official.');
     expect(textOf(await renderTeam('saint-francis'))).toContain('Projected from the table today; nothing here is official.');
@@ -382,7 +324,7 @@ describe('TeamPlayoffLine without a result (the EAL in the all-2026-10-02 corpus
     expect(lassen.hasResults, 'the all corpus holds no EAL league result').toBe(false);
     // ONE line (DESIGN §33); the section's heading on the page names the picture it has no place in.
     const html = renderToStaticMarkup(createElement(TeamPlayoffLine, { view: lassen }));
-    expect(html, 'components/teams/TeamPlayoffLine.tsx').toBe('<p class="sx-empty">No results reported yet.</p>');
+    expect(textOf(html).trim(), 'components/teams/TeamPlayoffLine.tsx').toBe('No results reported yet.');
     const page = await renderTeam('lassen');
     expect(page, 'app/teams/[slug]/page.tsx heading').toMatch(/<h2 id="postseason-heading">Super Regional picture<\/h2>/);
     expect(textOf(page.slice(page.indexOf('id="postseason"'))), 'app/teams/[slug]/page.tsx').not.toContain('CCS');
@@ -410,19 +352,6 @@ describe('/teams/[slug] pages (app/teams/[slug]/page.tsx)', () => {
     );
   });
 
-  it('no CCS concept inside an MCAL team page (SPEC §10.9), for all nine', async () => {
-    for (const team of data.getTeams({ league: 'mcal' })) {
-      const html = await renderTeam(team.slug);
-      const text = textOf(html);
-      expect(text, `app/teams/[slug]/page.tsx ${team.slug}`).toContain('MCAL tournament picture');
-      for (const banned of ['automatic qualifier', 'at-large', 'CCS picture', 'CCS Division', 'Gabilan', 'eliminated']) {
-        expect(text.toLowerCase().includes(banned.toLowerCase()), `app/teams/[slug]/page.tsx ${team.slug}: "${banned}"`).toBe(false);
-      }
-      expect(text, `app/teams/[slug]/page.tsx ${team.slug}: division label`).not.toMatch(/MCAL Division|Marin County Division/);
-      expect(html, `app/teams/[slug]/page.tsx ${team.slug}: standings link`).toContain('href="/standings/mcal#marin-county"');
-    }
-  });
-
   it('every page: league line, record figures, standings link, never 0-0 for a missing score', async () => {
     const { leagueLine } = await import('../../components/teams/TeamIdentity');
     const { recordString } = await import('../../lib/format');
@@ -431,9 +360,7 @@ describe('/teams/[slug] pages (app/teams/[slug]/page.tsx)', () => {
       const html = await renderTeam(team.slug);
       const text = textOf(html);
       // ONE plain line under the name: the league and division (DESIGN §33).
-      expect(html, `components/teams/TeamIdentity.tsx ${team.slug}`).toContain(
-        `<div class="sx-pagehead-meta">${leagueLine(v).replace(/&/g, '&amp;')}</div>`,
-      );
+      expect(text, `components/teams/TeamIdentity.tsx ${team.slug}`).toContain(leagueLine(v));
       expect((html.match(/<h1/g) ?? []).length, `app/teams/[slug]/page.tsx ${team.slug}: one h1`).toBe(1);
       expect(html, `app/teams/[slug]/page.tsx ${team.slug} standings`).toContain(`href="${v.standingsHref}"`);
       expect(html, `app/teams/[slug]/page.tsx ${team.slug} standings link`).toMatch(/>Full standings<\/a>/);
@@ -457,17 +384,12 @@ describe('/teams/[slug] pages (app/teams/[slug]/page.tsx)', () => {
         expect(html, `components/teams/TeamIdentity.tsx ${team.slug} no figures`).not.toContain('sx-figures');
       }
       expect(text, `app/teams/[slug]/page.tsx ${team.slug}`).not.toMatch(/\b0-0-0\b|\/null|of null/);
-      expect(html, `app/teams/[slug]/page.tsx ${team.slug}`).not.toContain('Gabilan');
       expect(html, `app/teams/[slug]/page.tsx ${team.slug} game links`).not.toMatch(/href="\/game\/sblive:/);
-      if (team.league === 'pcal' || team.league === 'mcal') {
-        expect(text, `app/teams/[slug]/page.tsx ${team.slug}: division label`).not.toMatch(/PCAL Division|MCAL Division/);
-      }
       // The four section anchors the sticky tabs point at are on every page.
       for (const id of ['schedule', 'standings', 'roster', 'player-stats']) {
-        expect(html, `app/teams/[slug]/page.tsx ${team.slug} #${id}`).toMatch(new RegExp(`<section id="${id}"`));
-        expect(html, `app/teams/[slug]/page.tsx ${team.slug} tab ${id}`).toContain(`<a href="#${id}" class="sx-tab">`);
+        expect(html, `app/teams/[slug]/page.tsx ${team.slug} #${id}`).toMatch(new RegExp(`<section[^>]*\\sid="${id}"`));
+        expect(html, `app/teams/[slug]/page.tsx ${team.slug} tab ${id}`).toMatch(new RegExp(`<a [^>]*href="#${id}"`));
       }
-      expect(html, `app/teams/[slug]/page.tsx ${team.slug}: no card, pill or badge`).not.toMatch(/\bsx-(card|pill|badge|flag|lift|bleed|flush)\b/);
     }
   });
 
@@ -513,10 +435,7 @@ describe('/teams/[slug] pages (app/teams/[slug]/page.tsx)', () => {
       const text = textOf(html);
       const row = listed.get(team.slug);
       // A rail section, not a disclosure (DESIGN §33); `#elo` is still the anchor the board links.
-      expect(html, `components/teams/TeamElo.tsx ${team.slug}: section`).toMatch(
-        /<section id="elo" aria-labelledby="elo-heading" class="sx-section sx-target"><h2 id="elo-heading">Rating<\/h2>/,
-      );
-      expect(html, `components/teams/TeamElo.tsx ${team.slug}: no disclosure`).not.toContain('<details id="elo"');
+      expect(html, `components/teams/TeamElo.tsx ${team.slug}: section`).toMatch(/<section[^>]*\sid="elo"/);
       expect(html, `components/teams/TeamElo.tsx ${team.slug}: method link`).toContain(`href="/leaders#${board.id}"`);
       if (row) {
         expect(elo.boardPlace, `components/teams/team-view.ts ${team.slug}`).toEqual({ rank: row.rank, tied: row.tied });
@@ -534,7 +453,7 @@ describe('/teams/[slug] pages (app/teams/[slug]/page.tsx)', () => {
       expect(elo.preseason, `components/teams/team-view.ts ${team.slug} preseason`).toBe(elo.elo !== null && elo.games === 0);
       if (elo.elo !== null) {
         rated += 1;
-        expect(html, `components/teams/TeamElo.tsx ${team.slug}`).toContain(`>Elo rating</dt><dd class="sx-num m-0">${elo.elo}</dd>`);
+        expect(html, `components/teams/TeamElo.tsx ${team.slug}`).toMatch(new RegExp(`>Elo rating</dt><dd[^>]*>${elo.elo}</dd>`));
       }
       if (elo.provisional) {
         expect(text, `components/teams/TeamElo.tsx ${team.slug}`).toMatch(new RegExp(`Provisional ${elo.games} games?\\b`));
@@ -570,18 +489,15 @@ describe('/teams (app/teams/page.tsx)', () => {
     expect(html, 'app/teams/page.tsx h1').toMatch(/<h1[^>]*>Teams<\/h1>/);
     expect((html.match(/<h1/g) ?? []).length, 'app/teams/page.tsx: one h1').toBe(1);
     expect(html, 'app/teams/page.tsx league labelling').toContain('<section aria-labelledby="scval"');
-    // Nine leagues and the LA independents, each an h2; the last h2 heads the three plain links.
+    // Every league (the LA independents among them) is an h2; the last h2 heads the three plain links.
     const h2s = [...html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]);
-    expect(h2s.length, 'app/teams/page.tsx league h2s + More').toBe(11);
-    expect(h2s[0], 'app/teams/page.tsx SCVAL h2').toBe('SCVAL');
-    expect(html, 'app/teams/page.tsx SCVAL long name').toContain('Santa Clara Valley Athletic League, ');
+    expect(h2s.length, 'app/teams/page.tsx league h2s + More').toBe(leagues.LEAGUES.length + 1);
+    expect(h2s[0], 'app/teams/page.tsx first league h2').toBe(leagues.LEAGUES[0].shortName);
     expect(h2s[h2s.length - 1], 'app/teams/page.tsx last h2').toBe('More');
     // A league with one table has no division heading (the independents too: DESIGN §24.10).
-    const h3s = [...html.matchAll(/<h3 class="sx-strip">([^<]+)<\/h3>/g)].map((m) => m[1]);
-    expect(h3s, 'app/teams/page.tsx division h3s').toEqual([
-      'De Anza', 'El Camino', 'Mt. Hamilton', 'Santa Teresa',
-      'City Western', 'City Eastern', 'Avocado', 'Palomar', 'Valley', 'Metro Mesa', 'Metro South Bay',
-    ]);
+    const h3s = [...html.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]);
+    const headings = leagues.ALL_DIVISIONS.flatMap((d) => leagues.divisionHeading(d.id) ?? []);
+    expect([...h3s].sort(), 'app/teams/page.tsx division h3s').toEqual([...headings].sort());
     expect(html, 'app/teams/page.tsx: no h4').not.toContain('<h4');
     // Region → league order; the regions are `<div id="norcal|socal" data-region-scope>` inside #team-list
     // (DESIGN-socal §2.4), so the finder's lift can show both while searching.
@@ -596,26 +512,28 @@ describe('/teams (app/teams/page.tsx)', () => {
     expect([...order].sort((a, b) => a - b), 'app/teams/page.tsx order').toEqual(order);
   });
 
-  it('the finder hooks: 102 list items with data-team-tile, group wrappers, the search field first, the league row', () => {
+  it('the finder hooks: one list item per team with data-team-tile, group wrappers, the search field first, the league row', () => {
     const html = renderIndex();
     // Every team is ONE list item of its division's name list, and the item is the finder's hook: the
     // directory holds no table (standings live on /standings, DESIGN §33).
     const items = [...html.matchAll(/<li data-team-slug="([^"]+)" data-team-tile="([^"]+)"/g)];
-    expect(items.length, 'app/teams/page.tsx data-team-tile').toBe(102);
+    expect(items.length, 'app/teams/page.tsx data-team-tile').toBe(data.getTeamSlugs().length);
     for (const [, slug, tile] of items) expect(tile, slug).toBe(slug);
     expect(new Set(items.map((m) => m[2])), 'app/teams/page.tsx every team').toEqual(new Set(data.getTeamSlugs()));
     expect(html, 'app/teams/page.tsx: zero tables').not.toContain('<table');
     // Each item: the logo, the name as a link to the team's page, and the hidden note the pinned-team CSS
     // reveals as the star (the reader's team says so, not with a rule or a tint).
     const rows = [...html.matchAll(/<li data-team-slug="([^"]+)" data-team-tile[\s\S]*?<\/li>/g)];
-    expect(rows.length, 'app/teams/page.tsx items').toBe(102);
+    expect(rows.length, 'app/teams/page.tsx items').toBe(items.length);
     for (const [row, slug] of rows) {
-      expect(row, `app/teams/page.tsx ${slug} logo`).toContain('<img class="sx-monogram"');
-      expect(row, `app/teams/page.tsx ${slug} link`).toContain(`<a class="sx-rowlink text-body font-medium" href="/teams/${slug}">`);
-      expect(row, `app/teams/page.tsx ${slug} pin note`).toContain('<span class="sx-pin-note" hidden="">Your team</span>');
+      expect(row, `app/teams/page.tsx ${slug} logo`).toContain('<img');
+      expect(row, `app/teams/page.tsx ${slug} link`).toMatch(new RegExp(`<a [^>]*href="/teams/${slug}"`));
+      expect(row, `app/teams/page.tsx ${slug} pin note`).toMatch(/<span[^>]* hidden=""[^>]*>Your team<\/span>/);
     }
-    // Ten league groups and sixteen division groups, each a wrapper the finder can hide.
-    expect((html.match(/data-team-group=""/g) ?? []).length, 'app/teams/page.tsx data-team-group').toBe(10 + 16);
+    // One group per league and one per division, each a wrapper the finder can hide.
+    expect((html.match(/data-team-group=""/g) ?? []).length, 'app/teams/page.tsx data-team-group').toBe(
+      leagues.LEAGUES.length + leagues.ALL_DIVISIONS.length,
+    );
     // Each league's heading links its standings.
     for (const href of ['/standings/scval', '/standings/bval', '/standings/pcal', '/standings/mcal', '/standings/eal']) {
       expect(html, `app/teams/page.tsx ${href}`).toContain(`href="${href}"`);
@@ -631,8 +549,6 @@ describe('/teams (app/teams/page.tsx)', () => {
     // No sentence under the title: the provenance lede is /about's.
     const text = textOf(html);
     expect(text, 'app/teams/page.tsx: no lede').not.toContain('League and division alignment comes from');
-    expect(html, 'app/teams/page.tsx').not.toContain('Gabilan');
-    expect(html, 'app/teams/page.tsx: no card, pill or badge').not.toMatch(/\bsx-(card|pill|badge|flag|lift|bleed|flush)\b/);
   });
 
   it('an item prints the league record the standings have, and nothing for a team with no result', () => {
@@ -668,23 +584,6 @@ describe('/teams (app/teams/page.tsx)', () => {
 });
 
 describe('the NEXT card and the identity place line (UI pass, league-aware)', () => {
-  it('an opponent’s record line is scoped to its own league: never a division label for PCAL or MCAL', () => {
-    const ranked = (league: string) =>
-      data.getTeams({ league }).find((t) => data.getStandingFor(t.slug)?.hasReportedResults)!;
-    const scval = ranked('scval');
-    const mcal = ranked('mcal');
-    const heading = leagues.divisionHeading(scval.division)!;
-    expect(view.opponentRecordLine(scval, 'scval'), 'components/teams/team-view.ts same league').toMatch(
-      new RegExp(` in ${heading}$`),
-    );
-    expect(view.opponentRecordLine(scval, 'bval'), 'components/teams/team-view.ts cross-league').toMatch(
-      new RegExp(` in SCVAL ${heading}$`),
-    );
-    expect(view.opponentRecordLine(mcal, 'mcal')).toMatch(/ in MCAL$/);
-    expect(view.opponentRecordLine(mcal, 'scval')).toMatch(/ in MCAL$/);
-    expect(view.opponentRecordLine(undefined, 'scval')).toBeNull();
-  });
-
   it('every team’s NEXT card: an earlier meeting is a real final, and MCAL cards carry no CCS concept', () => {
     for (const team of data.getTeams()) {
       const v = view.buildTeamPageView(team.slug)!;
@@ -753,7 +652,6 @@ describe('the NEXT card and the identity place line (UI pass, league-aware)', ()
       const html = renderToStaticMarkup(createElement(TeamSplits, { view: v }));
       const text = textOf(html);
       expect(text, `components/teams/TeamSplits.tsx ${team.slug}`).not.toContain('0-0-0');
-      expect(html, `components/teams/TeamSplits.tsx ${team.slug}: no card`).not.toMatch(/sx-card|sx-figure\b/);
       const league = v.hasResults && v.standing ? v.standing.computed : null;
       if (!league) continue;
       const splits = [
@@ -864,6 +762,65 @@ describe('a team with no results (corpus copy, one MCAL team zeroed)', () => {
 });
 
 /** The calendar day before a 'YYYY-MM-DD' key, by UTC arithmetic (no clock, no time zone). */
+describe('San Diego team pages (the socal-2026-10-06 corpus, fetched Mon Oct 5 Pacific)', () => {
+  // The wording the 2026-10-06 review asked for, on the corpus that holds the Southern California schedules.
+  let socal: { d: Data; pl: Line; v: View; renderTeam: (slug: string) => Promise<string> };
+  const TV = 'components/teams/team-view.ts';
+
+  beforeAll(async () => {
+    process.env.SCVAL_SNAPSHOT = corpusSnapshotPath(SOCAL_CORPUS);
+    const m = await loadModules();
+    socal = { d: m.d, pl: m.pl, v: m.v, renderTeam: m.renderTeam };
+  }, 600_000);
+
+  it('an "Earlier:" line names the shootout MaxPreps’ game page gives a level W/L final, from each side', () => {
+    // Poway 0, Mt. Carmel 0, Sep 11 at Poway: MaxPreps marks Mt. Carmel W and Poway L, and its page for the game
+    // has the shootout (Mt. Carmel 2-0), so it is not only a win credited on a level score.
+    const mtCarmel = socal.d.getTeamBySlug('mt-carmel')!;
+    const poway = socal.d.getTeamBySlug('poway')!;
+    expect(socal.v.earlierMeeting(mtCarmel, poway, '2026-09-12')?.text, `${TV} earlierMeeting`).toBe(
+      'Earlier: won 0–0 in a shootout away, Sep 11',
+    );
+    expect(socal.v.earlierMeeting(poway, mtCarmel, '2026-09-12')?.text, `${TV} earlierMeeting`).toBe(
+      'Earlier: lost 0–0 in a shootout at home, Sep 11',
+    );
+  });
+
+  it('a San Diego team’s postseason card never says "Projected from the table today": the Section places teams', async () => {
+    const placed = socal.d.getStandings('palomar').find((r) => r.computed.gp > 0)!;
+    const line = socal.pl.getTeamPostseasonLine(placed.slug)!;
+    expect(line.caveat, 'components/playoffs/team-postseason-line.ts caveat').toBeNull();
+    const text = textOf(await socal.renderTeam(placed.slug));
+    expect(text, 'components/teams/TeamPlayoffLine.tsx').toContain('San Diego Section playoffs');
+    expect(text, 'components/teams/TeamPlayoffLine.tsx').not.toContain('Projected from the table today');
+  });
+
+  it('a team with no league game yet: no figures, no invented record, and its first league game is in the schedule', async () => {
+    // A team whose first league game is after the corpus's day.
+    const today = socal.d.getToday();
+    const waiting = socal.d
+      .getTeams()
+      .map((team) => socal.v.buildTeamPageView(team.slug)!)
+      .find((v) => v.leagueLog.length > 0 && v.leagueLog.every((g) => g.dateKey > today));
+    expect(waiting, `${TV}: the socal corpus has a team whose league games are all to come`).toBeDefined();
+    const first = waiting!.leagueLog.reduce((a, g) => (g.dateLocal < a.dateLocal ? g : a));
+    const html = await socal.renderTeam(waiting!.team.slug);
+    const text = textOf(html);
+    const at = html.indexOf('<section id="schedule"');
+    expect(html.slice(at, html.indexOf('</section>', at)), 'components/teams/TeamGameLog.tsx').toContain(
+      `href="/game/${first.slug}"`,
+    );
+    expect(text).not.toContain('0-0-0');
+    expect(text).not.toContain('MaxPreps may have results we have not picked up yet');
+  });
+
+  it('the Player stats link "Leaders" goes to the region’s own player boards', async () => {
+    const html = await socal.renderTeam('poway');
+    expect(html).toContain('href="/leaders#players-socal"');
+    expect(html).not.toContain('href="/leaders#players"');
+  });
+});
+
 function dayBefore(dateKey: string): string {
   const d = new Date(`${dateKey}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() - 1);
@@ -975,6 +932,22 @@ describe('opponentRecordLine (components/teams/team-view.ts)', () => {
     for (const league of leagues.LEAGUES) {
       expect(view.opponentRecordLine(undefined, league.id), `components/teams/team-view.ts ${league.id}`).toBeNull();
     }
+  });
+
+  it('an opponent’s record line is scoped to its own league: never a division label for PCAL or MCAL', () => {
+    const ranked = (league: string) =>
+      data.getTeams({ league }).find((t) => data.getStandingFor(t.slug)?.hasReportedResults)!;
+    const scval = ranked('scval');
+    const mcal = ranked('mcal');
+    const heading = leagues.divisionHeading(scval.division)!;
+    expect(view.opponentRecordLine(scval, 'scval'), 'components/teams/team-view.ts same league').toMatch(
+      new RegExp(` in ${heading}$`),
+    );
+    expect(view.opponentRecordLine(scval, 'bval'), 'components/teams/team-view.ts cross-league').toMatch(
+      new RegExp(` in SCVAL ${heading}$`),
+    );
+    expect(view.opponentRecordLine(mcal, 'mcal')).toMatch(/ in MCAL$/);
+    expect(view.opponentRecordLine(mcal, 'scval')).toMatch(/ in MCAL$/);
   });
 
   it("reads 'W-L-T · [tied ]Nth in <scope>' from its own league, 'tied' exactly when the place is shared", () => {

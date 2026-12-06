@@ -17,7 +17,7 @@ import type { SbliveGame, SbliveSide } from '../lib/sources/sblive';
 import { resolveTeam } from '../lib/teams';
 import type { BackfillRow, Game, SbliveCrossCheck, SbliveOnlyRow } from '../lib/types';
 import { game } from './helpers';
-import { applyBackfill, reconcile } from './support/list-steps';
+import { applyBackfill, reconcile } from './support/checked-decisions';
 
 function side(ref: string, score: number | null, via: SbliveSide['via'] = 'team-id'): SbliveSide {
   const team = resolveTeam(ref);

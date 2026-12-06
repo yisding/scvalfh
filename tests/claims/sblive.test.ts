@@ -7,7 +7,6 @@
  */
 
 import { readFileSync } from 'node:fs';
-import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
@@ -18,19 +17,18 @@ import { conflictsFromSnapshot, decisionsFromSbliveStep, storedConflictsOf, stor
 import { ClaimStore } from '../../lib/claims/store';
 import type { ClaimsFile } from '../../lib/claims/types';
 import { earlierFillsOf } from '../../lib/crosscheck/backfill';
-import { stepOfficial } from '../../lib/pipeline/steps/official';
-import { stepSblive } from '../../lib/pipeline/steps/sblive';
 import { loadSnapshot } from '../../lib/snapshot/snapshot-load';
 import type { Game, Snapshot } from '../../lib/types';
-import { REPO, corpusDir, corpusSnapshotPath } from '../helpers';
-import { snapshotOf, writeTempVariant } from '../pipeline/support/run-corpus';
+import { corpusSnapshotPath, final2026SnapshotRaw } from '../helpers';
+import { snapshotOf } from '../pipeline/support/run-corpus';
 import { resolveSbliveStage } from '../support/list-steps';
+import { STEPS, asWritten, catalinaContestVariant } from './support/fixtures';
 
-const committed = loadSnapshot(JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'snapshot.json'), 'utf8')) as unknown);
+/** The 2026 season's last snapshot (tests/fixtures/field-hockey-2026-final, frozen): a finished season, playoffs included. */
+const final2026 = loadSnapshot(final2026SnapshotRaw());
 const own = loadSnapshot(JSON.parse(readFileSync(corpusSnapshotPath('all-2026-10-02'), 'utf8')) as unknown);
-const editor = ledgerEditor(committed.fetchedAt).view;
+const editor = ledgerEditor(final2026.fetchedAt).view;
 const NOW = '2026-11-16T15:00:00.000Z';
-const STEPS = { official: stepOfficial, sblive: stepSblive };
 const seeded = (snapshot: Snapshot) => ClaimStore.fromFile(claimsFromSnapshot(snapshot, editor));
 const isSblive = (g: Pick<Game, 'contestId'>) => g.contestId.startsWith('sblive:');
 /** What a game shows from si.com. */
@@ -39,7 +37,7 @@ const shown = (s: Snapshot) => s.games.filter((g) => g.provenance.backfill || g.
 
 describe('the si.com claims', () => {
   it.each([
-    ['the committed snapshot', committed],
+    ['the 2026 season’s last snapshot', final2026],
     ['the all corpus’s own output', own],
   ])('seeded from %s, hold the fills and disagreements it shows', (_label, snapshot) => {
     const store = seeded(snapshot);
@@ -53,8 +51,8 @@ describe('the si.com claims', () => {
   });
 
   it('keep each rule-2 game on a fixture of its own, with the official row it consumed', () => {
-    const store = seeded(committed);
-    const rule2 = committed.games.filter(isSblive);
+    const store = seeded(final2026);
+    const rule2 = final2026.games.filter(isSblive);
     expect(rule2.length).toBeGreaterThan(0);
     for (const g of rule2) {
       const f = store.get(fixtureOfContest(store, g.contestId) as string);
@@ -127,10 +125,9 @@ describe('a run that reads no si.com data', () => {
 
   it('a file run and a seeded run agree, and the claims the first writes carry the next', async () => {
     const extraArgs = ['--no-sblive'];
-    const first = await snapshotOf({ steps: STEPS, extraArgs: [] });
-    const written = first.run.result!.claims;
-    const previous = loadSnapshot(JSON.parse(JSON.stringify(first.snapshot)) as unknown);
-    const fromFile = await snapshotOf({ steps: STEPS, previous, claims: written, extraArgs });
+    const first = await snapshotOf({ steps: STEPS });
+    const { previous, claims } = asWritten({ snapshot: first.snapshot, claims: first.run.result!.claims });
+    const fromFile = await snapshotOf({ steps: STEPS, previous, claims, extraArgs });
     const fromSeed = await snapshotOf({ steps: STEPS, previous, extraArgs });
     expect(fromFile.snapshot).toEqual(fromSeed.snapshot);
     expect(shown(fromFile.snapshot)).toEqual(shown(first.snapshot));
@@ -139,15 +136,10 @@ describe('a run that reads no si.com data', () => {
 
 describe('MaxPreps adds the contest a si.com fill stood in for', () => {
   it('the supersede map is the same from a claims file as from the snapshot', async () => {
-    const schedule = (slug: string) => readFileSync(path.join(corpusDir('all-2026-10-02'), 'maxpreps', 'schedule', `${slug}.json`), 'utf8');
-    const row = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'pipeline', 'santa-catalina-gre-0904-row.json'), 'utf8')) as unknown;
-    const cat = JSON.parse(schedule('santa-catalina')) as { data: unknown[] };
-    const variant = writeTempVariant({
-      'maxpreps/schedule/santa-catalina': { rel: 'santa-catalina.json', body: JSON.stringify({ ...cat, data: [...cat.data, row] }) },
-    });
+    const variant = catalinaContestVariant();
     const first = await snapshotOf({ steps: STEPS });
-    const previous = loadSnapshot(JSON.parse(JSON.stringify(first.snapshot)) as unknown);
-    const fromFile = await snapshotOf({ steps: STEPS, variants: [variant], previous, claims: first.run.result!.claims });
+    const { previous, claims } = asWritten({ snapshot: first.snapshot, claims: first.run.result!.claims });
+    const fromFile = await snapshotOf({ steps: STEPS, variants: [variant], previous, claims });
     const fromSeed = await snapshotOf({ steps: STEPS, variants: [variant], previous });
     expect(fromFile.snapshot.supersededGames['sblive:6541425']).toBeDefined();
     expect(fromFile.snapshot.supersededGames).toEqual(fromSeed.snapshot.supersededGames);

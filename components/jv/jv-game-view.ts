@@ -13,7 +13,7 @@
 
 import { crossLevelNote, crossLevelOpponentOf, crossLevelSides, isCrossLevelGame } from '../../lib/cross-level';
 import { getGameDates } from '../../lib/data';
-import { byDateThenId, dateWithYear, matchupJoiner, recordString, shortDate, sideOutcome, timeOfDayPT } from '../../lib/format';
+import { byDateThenId, dateWithYear, matchupJoiner, recordString, shortDate, timeOfDayPT } from '../../lib/format';
 import { gameHref } from '../../lib/game-id';
 import {
   getJvClassification,
@@ -30,6 +30,7 @@ import { isOfficialJvContestId } from '../../lib/jv/jv-official';
 import type { JvClassification } from '../../lib/jv/jv-standings';
 import { jvOutsideTeamByMaxprepsId, type JvSlotTeam } from '../../lib/jv/jv-teams';
 import { divisionHeading, getLeague, isSingleDivision, leagueOfDivision, regionOf } from '../../lib/leagues';
+import { finalsRecord } from '../../lib/results/finals-record';
 import { SPORT } from '../../lib/sports/current';
 import { getTeamBySlug } from '../../lib/teams';
 import type { DivisionId, Game, GameSide, LeagueId, Outcome, Team } from '../../lib/types';
@@ -128,14 +129,7 @@ function recordAsOf(game: Game, teamId: string, all: readonly Game[]): string | 
   const mine = all.filter((g) => g.home.teamId === teamId || g.away.teamId === teamId).sort(byDateThenId);
   const index = mine.findIndex((g) => g.contestId === game.contestId);
   const upTo = mine.slice(0, game.status === 'final' ? index + 1 : index);
-  const tally = { w: 0, l: 0, t: 0 };
-  for (const g of upTo) {
-    if (g.status !== 'final') continue;
-    const outcome = sideOutcome(g, g.home.teamId === teamId ? 'home' : 'away');
-    if (outcome === 'W') tally.w += 1;
-    else if (outcome === 'L') tally.l += 1;
-    else if (outcome === 'T') tally.t += 1;
-  }
+  const tally = finalsRecord(upTo, teamId);
   return tally.w + tally.l + tally.t === 0 ? null : recordString(tally);
 }
 

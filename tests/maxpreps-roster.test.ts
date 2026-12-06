@@ -28,7 +28,7 @@ import {
   withoutNullPart,
 } from '../lib/sources/maxpreps-roster';
 import { RostersSchema, countRosters } from '../lib/players/rosters-schema';
-import { SPORT_SEASON_ID } from '../lib/season';
+import { JV_SPORT_SEASON_ID, SPORT_SEASON_ID } from '../lib/season';
 import { TEAMS, getTeamBySlug, teamsInLeague } from '../lib/teams';
 import { FIXTURE_DIR } from './helpers';
 
@@ -371,7 +371,6 @@ describe('maxpreps roster: drift is loud', () => {
       rows(pp)[0][OLD.sportSeasonId] = 'another-season';
     });
     expect(() => parseIt(driftedRow)).toThrow(/not the page's sportSeasonId/);
-    expect(SPORT_SEASON_ID).toBe('e302eb3e-1a32-4f2d-934b-6f9d454f721e');
   });
 
   /** The page, its count and every row, for another sport season. */
@@ -479,8 +478,7 @@ describe('maxpreps roster: one career link on two rows (Huntington Beach, 2026-1
 });
 
 describe('every league has a roster page URL and a claim-free placeholder', () => {
-  it('rosterUrl is the team page plus roster/, for all 102 teams', () => {
-    expect(TEAMS).toHaveLength(102);
+  it('rosterUrl is the team page plus roster/, for every team', () => {
     for (const team of TEAMS) {
       expect(rosterUrl(team), team.slug).toBe(`${team.external.maxprepsTeamUrl!.replace(/\/+$/, '')}/roster/`);
     }
@@ -626,5 +624,26 @@ describe('parseRosterPage: a byte MaxPreps could not decode', () => {
     const broken = html.split(last).join(`${last}\uFFFD`);
     expect(broken).not.toBe(html);
     expect(parseRosterPage(broken, { url: 'mitty' })).toEqual(clean);
+  });
+});
+
+describe('parseRosterPage: the sport season a page must be for', () => {
+  /** The smallest page parseRosterPage accepts: no players, MaxPreps' JV season id. */
+  const page = (sportSeasonId: string) =>
+    `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({
+      props: {
+        pageProps: {
+          countData: { teamId: 't-1', sportSeasonId, athleteCount: 0, staffCount: 2 },
+          athleteData: [],
+        },
+      },
+    })}</script><table><thead><tr><th>#</th><th>Player</th><th>Grade</th><th>Position</th><th>Height</th></tr></thead><tbody></tbody></table>`;
+
+  it('reads a JV page with the JV season id, and refuses it as a varsity page', () => {
+    expect(parseRosterPage(page(JV_SPORT_SEASON_ID), { sportSeasonId: JV_SPORT_SEASON_ID }).players).toEqual([]);
+    expect(() => parseRosterPage(page(JV_SPORT_SEASON_ID))).toThrow(new RegExp(`expected ${SPORT_SEASON_ID}`));
+    expect(() => parseRosterPage(page(SPORT_SEASON_ID), { sportSeasonId: JV_SPORT_SEASON_ID })).toThrow(
+      new RegExp(`expected ${JV_SPORT_SEASON_ID}`),
+    );
   });
 });

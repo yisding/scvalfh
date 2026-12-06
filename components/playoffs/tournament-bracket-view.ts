@@ -1,7 +1,7 @@
 /**
  * An event's bracket from its game schedule (the 'unbracketed-tournament' kind's `bracket`, lib/league-config/
  * shape.ts: the EAL's Super Regional), joined to the games the site holds and shaped for the shared drawer
- * (components/history/bracket-view.ts BracketDivisionView → components/playoffs/Bracket.tsx), as the San Diego
+ * (bracket-division-view.ts BracketDivisionView → BracketView.tsx → Bracket.tsx), as the San Diego
  * Section's brackets are (sds-bracket-view.ts). Pure: the page hands the league's games down.
  *
  * Each bracket game's sides are resolved in playing order (a team, or the winner or loser of an earlier game),
@@ -19,9 +19,15 @@ import type { TournamentBracketGame, TournamentBracketSide } from '../../lib/lea
 import { winningSide } from '../../lib/postseason/game-winner';
 import { getTeamBySlug } from '../../lib/teams';
 import type { Game } from '../../lib/types';
-import type { BracketCardView, BracketDivisionView, BracketRoundView, BracketSideView } from '../history/bracket-view';
-import { isTbdSide } from '../history/bracket-view';
 import { capitalized } from '../words/capitalized';
+
+import {
+  isTbdSide,
+  type BracketCardView,
+  type BracketDivisionView,
+  type BracketRoundView,
+  type BracketSideView,
+} from './bracket-division-view';
 
 export interface TournamentBracketView {
   /**

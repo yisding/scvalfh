@@ -676,7 +676,7 @@
   .sx-kicker { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.75rem; margin: 0 0 0.5rem; padding: 0; border: 0; font-size: 1rem; }
   .sx-kicker > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.75rem; min-width: 0; }
   .sx-kicker > .sx-action { margin-left: auto; }
-  .sx-kicker-rule { display: none; } /* name kept: tests/ui/contrast.test.ts checks the selector exists */
+  .sx-kicker-rule { display: none; } /* name kept: components/ui/SectionHeader.tsx still renders the span */
   .sx-section > :is(h2, h3):first-child { margin: 0 0 0.5rem; }
   .sx-dayhead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.625rem; margin: 0 0 0.5rem; color: var(--sx-text); }
   .sx-dayhead > :is(a, span) { font-family: var(--font-sans), sans-serif; font-size: 0.9375rem; line-height: 1.5rem; font-weight: 400; color: var(--sx-text-2); }
@@ -717,7 +717,6 @@
 
   /* A link set in a paragraph wraps: /playoffs' NFHS link is 308px, 4px more than a 320px phone has. */
   p > .sx-action { white-space: normal; }
-  .sx-bleed { margin-inline: 0; } /* name kept: tests/ui/contrast.test.ts checks the selector exists */
   .sx-inset { border: 1px solid var(--sx-border-strong); border-radius: var(--sx-r-control); background: var(--sx-bg); padding: 0.625rem 0.75rem; font-size: 0.875rem; line-height: 1.25rem; color: var(--sx-text-2); }
   .sx-note { margin: 0.5rem 0 0; max-width: 62ch; font-size: 0.875rem; line-height: 1.25rem; color: var(--sx-text-2); }
   .sx-empty { margin: 0; padding: 0.25rem 0 0.75rem; font-size: 1rem; line-height: 1.5rem; color: var(--sx-text-2); }
@@ -1197,35 +1196,6 @@
     .sx-tap:not(.sx-btn):hover { background: var(--sx-surface-2); }
   }
 
-  /* A disclosure chevron: turned when its <details> opens; a LEADING one points right while closed. */
-  details[open] > summary .sx-chevron { rotate: 180deg; }
-  .sx-chevron-lead { rotate: -90deg; }
-  details[open] > summary .sx-chevron-lead { rotate: 0deg; }
-
-  .sx-clamp-2 {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-  }
-
-  /* CSS-only tooltip: hover AND :focus-visible, and it never gates a value. `width: max-content`
-     capped at 14rem (a min-width would outrank the cap). The first seven marks anchor it to their
-     LEFT edge and the last seven to their RIGHT, so it opens inward and never widens the page. */
-  .sx-tip { position: relative; }
-  .sx-tip > .sx-tip-body {
-    position: absolute; bottom: 100%; left: 50%; translate: -50% -6px;
-    z-index: 2; width: max-content; min-width: 0; max-width: 14rem;
-    padding: 0.375rem 0.625rem;
-    background: var(--sx-text); color: var(--sx-bg);
-    font-size: var(--text-cell); line-height: 1.125rem;
-    opacity: 0; visibility: hidden;
-  }
-  .sx-tip:nth-child(-n+7) > .sx-tip-body { left: 0; translate: 0 -6px; }
-  .sx-tip:nth-last-child(-n+7) > .sx-tip-body { left: auto; right: 0; translate: 0 -6px; }
-  .sx-tip:hover > .sx-tip-body,
-  .sx-tip:focus-within > .sx-tip-body { opacity: 1; visibility: visible; }
-
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
@@ -1258,16 +1228,6 @@
   }
   @keyframes sx-sheet { from { opacity: 0; translate: 0 8px; } }
   @keyframes sx-fade { from { opacity: 0; } }
-}
-
-/* ── Unlayered on purpose: the game-page hero score must beat ScoreGlyph's `text-[2rem]` utility
-      WITHOUT changing that class string (tests/ui/rendered-never-00.test.ts matches it literally).
-      An unlayered rule outranks every @layer, utilities included. ScoreBoard wraps each of its
-      two glyphs in `<span class="sx-board-score">`; nothing else on the site uses that class. ── */
-.sx-board-score > .sx-num {
-  font-size: var(--text-display);
-  line-height: 1;
-  letter-spacing: 0;
 }
 
 /* ── Unlayered on purpose, to outrank Tailwind's `sr-only` utility: a visually hidden label keeps its

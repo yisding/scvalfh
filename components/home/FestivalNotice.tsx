@@ -73,13 +73,13 @@ export function festivalNoticeMeta(tournament: Pick<FestivalTournament, 'startDa
 }
 
 /**
- * One event's notice (the festival's by default). Shooting Star Thanksgiving's (DESIGN §37) has its own hook,
+ * One event's notice. Shooting Star Thanksgiving's (DESIGN §37) has its own hook,
  * `data-star-notice`, hidden under its own over-stamp, `<html data-star-over>`, and says "Results and pool tables":
  * it has no finals. The first notice shown takes the first-section spacing (`data-first`): the festival's, else
  * Shooting Star's; and once the reader's clock takes the festival's down (`data-fest-over`), app/globals.css gives
  * Shooting Star's that spacing too.
  */
-export function FestivalNotice({ now = BUILD_INSTANT, event = 'festival' }: { now?: string; event?: FestivalEventId }) {
+export function FestivalNotice({ now = BUILD_INSTANT, event }: { now?: string; event: FestivalEventId }) {
   if (!HAS_FESTIVAL) return null;
   const { tournament, games } = getFestival(event);
   if (!festivalNoticeShown(now, tournament)) return null;

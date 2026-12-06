@@ -1,6 +1,6 @@
 {
   "builtBy": "Research by hand on 2026-11-14 for the 60 girls soccer teams: the schools’ athletics sites and their own pages, read by script (a handle a page links, names or holds in its settings), student papers, and web searches limited to Instagram; every profile kept was then opened in a browser. Each record’s note says where its handle was found. A second round on 2026-11-27 covered the 116 girls soccer teams then without a record (the registry having grown to 123): the same sources and searches limited to instagram.com. Instagram answered most anonymous profile views that day with its login page, so a record whose profile could not be opened says so in its note and was kept, at the owner’s direction, on the page or search result it rests on. A third round the same day, after the owner gave Cupertino’s, Los Altos’s and Lynbrook’s accounts, requested likely handles for the 111 teams then without a record (each school’s name, short name and initials with girlssoccer, gsoccer, wsoccer, womenssoccer, soccer and their . and _ forms, about 10,000) as public profile pages in Chromium, which Instagram answered; each profile that exists and could be the team’s was opened and kept only when its name, bio, highlights or link places it at the school.",
-  "capturedAt": "2026-11-27",
+  "capturedAt": "2026-12-06",
   "notes": [
     "Links, not sources: no fact on the site is read from an account (README \"Instagram accounts\", DATA-SOURCES §1.10).",
     "A team’s account is its girls soccer program’s own, or one the school’s boys and girls soccer teams share (its note says so); never a boys-only account, the school’s or the athletics department’s account for every sport, a booster club’s, a club team’s or a player’s.",
@@ -536,6 +536,14 @@
       "foundAt": null,
       "note": "Found by requesting likely handles (the school’s name or initials with girlssoccer and the like) as public profile pages in Chromium on 2026-11-27. Profile: bio \"Shasta Girls Soccer\"; the handle names Summit Shasta, Daly City.",
       "checkedOn": "2026-11-27"
+    },
+    {
+      "slug": "westmont",
+      "level": "varsity",
+      "handle": "westmont_soccer",
+      "foundAt": null,
+      "note": "Given by the owner on 2026-12-06 (instagram.com/westmont_soccer, Westmont High School, Campbell). The profile could not be opened anonymously.",
+      "checkedOn": "2026-12-06"
     }
   ],
   "clubs": [],

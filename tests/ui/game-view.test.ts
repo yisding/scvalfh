@@ -100,7 +100,7 @@ describe('params (app/game/[id]/page.tsx and opengraph-image.tsx via game-view.t
       expect(L.d.getGameBySlug(game.slug!)?.contestId, `lib/data.ts getGameBySlug ${game.slug}`).toBe(game.contestId);
       // The id, the URL before slugs, is no page: it is the game's alias. (The corpus is a pipeline run with no
       // previous snapshot, where nothing says a game was NOT published at its id, so each keeps it reachable:
-      // lib/pipeline/steps/assemble.ts gameUrlsOf. tests/game-aliases.test.ts follows the committed files' aliases.)
+      // lib/pipeline/steps/assemble.ts gameUrlsOf. tests/refresh/game-aliases.test.ts follows the committed files' aliases.)
       expect(params.has(L.ids.gameIdToParam(game.contestId)), `components/game/game-view.ts ${game.contestId}`).toBe(false);
       // (A schedule-only game is not stored, so it has none: proxy.ts sends its old official- URL to its slug.)
       if (game.contestId !== `official:${game.slug}`) {
@@ -320,13 +320,13 @@ describe('MCAL postseason note and superseded aliases (corpus copy)', () => {
     S = await loadModules();
   }, 600_000);
 
-  it('FormGoingIn names the 102 teams this site follows for a side outside them (components/game/FormGoingIn.tsx)', async () => {
+  it('FormGoingIn counts the teams this site follows for a side outside them (components/game/FormGoingIn.tsx)', async () => {
     const g = S.d.getGames().find((x) => (x.home.slug === null) !== (x.away.slug === null))!;
     expect(g, 'tests: the corpus copy has a game against a non-member').toBeDefined();
     const { FormGoingIn } = await import('../../components/game/FormGoingIn');
     const html = renderToStaticMarkup(createElement(FormGoingIn, { model: S.m.buildGameViewOf(g.contestId)! }));
     expect(textOf(html), 'components/game/FormGoingIn.tsx').toContain(
-      'Not one of the 102 teams this site follows — no record is kept here.',
+      `Not one of the ${S.d.getTeams().length} teams this site follows — no record is kept here.`,
     );
   });
 

@@ -30,7 +30,7 @@ const SLUGS: Record<FestivalEventId, string[]> = {
   shootingstar: festivalTeamSlugs('shootingstar'),
 };
 const CSS: Record<FestivalEventId, string> = {
-  festival: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.festival)}${FOOTER_CSS}` : '',
+  festival: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.festival, { event: 'festival' })}${FOOTER_CSS}` : '',
   shootingstar: HAS_FESTIVAL ? `${buildFestivalFollowCss(SLUGS.shootingstar, { event: 'shootingstar' })}${FOOTER_CSS}` : '',
 };
 

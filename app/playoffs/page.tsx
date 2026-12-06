@@ -29,8 +29,8 @@ import {
   leagueGamesAhead,
   leagueKeyDate,
   postseasonWords,
+  sectionPlayoffs,
 } from '../../components/playoffs/playoffs-page-view';
-import { sectionPlayoffs } from '../../components/playoffs/this-week-inputs';
 import { titleSentence, tournamentLeague, tournamentView } from '../../components/playoffs/tournament-league';
 import { tournamentBracketView } from '../../components/playoffs/tournament-bracket-view';
 import { buildUnbracketedResults, unbracketedChampion } from '../../components/playoffs/unbracketed-view';
@@ -111,9 +111,9 @@ import { SPORT } from '../../lib/sports/current';
  * postseason the Sunset and the LA independents share, as a section of its own, followed by those leagues'
  * sections (`#sunset`, `#independents`). No SoCal sentence says "at-large", "automatic qualifier" or "seed".
  *
- * Not on the page since the refresh: the status board ("Where every league stands") and the "This week" list
- * (their components and view models remain, with their tests), the summary sentence under the title (it is
- * the metadata description's), and the "how to read the projection" disclosure (one link to /about instead).
+ * Not on the page since the refresh: the status board ("Where every league stands") and the "This week" list,
+ * the summary sentence under the title (it is the metadata description's), and the "how to read the projection"
+ * disclosure (one link to /about instead).
  *
  * There is no merged 1-16 order: no rule ranks a De Anza team against a Mt. Hamilton team, and the
  * CCS committee seeds by criteria we cannot compute. Everything is derived from the snapshot and
@@ -181,7 +181,7 @@ function TournamentLeagueSection({ league }: { league: LeagueSummary }) {
   const why =
     league.section.id === 'none' && note !== null
       ? note
-      : `The ${league.section.name} holds no field hockey championship, so the ${ps.name} is the ${league.shortName} postseason.`;
+      : `The ${league.section.name} holds no ${SPORT.noun} championship, so the ${ps.name} is the ${league.shortName} postseason.`;
   return (
     <section id={league.id} aria-labelledby={`${league.id}-heading`} className="sx-section sx-target">
       <SectionHeader kicker={league.shortName} id={`${league.id}-heading`} meta={ps.name} />
@@ -545,7 +545,7 @@ export default function PlayoffsPage() {
                   ))}
                   {ps.site ? (
                     <ExternalLink href={ps.site.url} className="sx-action">
-                      {`${league.section.shortName === 'NS' ? 'CIFNS' : league.section.shortName} field hockey on the NFHS Network`}
+                      {`${league.section.shortName === 'NS' ? 'CIFNS' : league.section.shortName} ${SPORT.noun} on the NFHS Network`}
                     </ExternalLink>
                   ) : null}
                 </p>

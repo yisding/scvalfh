@@ -24,11 +24,11 @@ export interface FestivalChromeProps {
   exact?: boolean;
   /** Under the header: a page's own controls (the Follow button). */
   children?: React.ReactNode;
-  /** The event the page is of (the festival by default). */
-  event?: FestivalEventId;
+  /** The event the page is of. */
+  event: FestivalEventId;
 }
 
-export function FestivalChrome({ title, meta, current, exact = true, children, event = 'festival' }: FestivalChromeProps) {
+export function FestivalChrome({ title, meta, current, exact = true, children, event }: FestivalChromeProps) {
   const m = festivalModel(event);
   const chrome = buildChrome(m);
   return (

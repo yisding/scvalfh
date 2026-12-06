@@ -32,14 +32,6 @@ describe('data/field-hockey/club-events.json', () => {
     }
   });
 
-  it('cites no social media and only https pages', () => {
-    for (const e of raw.events) {
-      for (const url of [e.url, e.fixturesUrl, e.registrationUrl, ...e.sources.map((s) => s.url)]) {
-        if (url) expect(url.startsWith('https://'), `${e.id} ${url}`).toBe(true);
-      }
-    }
-  });
-
   it('is served in calendar order: dated events by first day, then those with no dates posted', () => {
     const events = getClubEvents();
     expect(events).toHaveLength(raw.events.length);

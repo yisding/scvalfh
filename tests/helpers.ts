@@ -330,8 +330,30 @@ export function buildFixturePlayerStats(fetchedAt = '2026-10-02T14:00:00.000Z'):
  * file, before the file's own beforeAll, which then dynamically imports lib/data and its readers.
  */
 export function stubCorpusSnapshot(corpus: CorpusName): void {
+  stubSnapshotFile(() => corpusSnapshotPath(corpus));
+}
+
+/**
+ * The field hockey snapshot as the 2026 season ended: data/field-hockey/snapshot.json of 2026-12-06 (fetched
+ * 2026-11-28, after the last postseason game), frozen. It holds what only a finished season has (league
+ * tournaments, the CCS and San Diego brackets, the Super Regional, crossovers, si.com fills), so a test that needs
+ * one of those reads it here and not from the committed snapshot, which a new season empties.
+ */
+export const FINAL_2026_SNAPSHOT = path.join(REPO, 'tests', 'fixtures', 'field-hockey-2026-final', 'snapshot.json');
+
+/** FINAL_2026_SNAPSHOT as stored (JSON.parse of the file): hand it to loadSnapshot, or read its games as they are. */
+export function final2026SnapshotRaw(): unknown {
+  return JSON.parse(readFileSync(FINAL_2026_SNAPSHOT, 'utf8')) as unknown;
+}
+
+/** stubCorpusSnapshot for FINAL_2026_SNAPSHOT: lib/data serves the finished 2026 season for the whole test file. */
+export function stubFinal2026Snapshot(): void {
+  stubSnapshotFile(() => FINAL_2026_SNAPSHOT);
+}
+
+function stubSnapshotFile(file: () => string): void {
   beforeAll(() => {
-    vi.stubEnv('SCVAL_SNAPSHOT', corpusSnapshotPath(corpus));
+    vi.stubEnv('SCVAL_SNAPSHOT', file());
     vi.resetModules();
   }, 600_000);
   afterAll(() => {

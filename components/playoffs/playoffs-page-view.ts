@@ -10,6 +10,7 @@
 import {
   getGames,
   getLastLeagueResultDate,
+  getLeaguePairings,
   getLeagueSummaries,
   getPlayoffProjection,
   getStandingFor,
@@ -19,20 +20,47 @@ import {
 import type { LeagueSummary } from '../../lib/data';
 import { listWords, monthDay, shortDate } from '../../lib/format';
 import { CCS } from '../../lib/league-config/sections';
-import type { LeagueConfig } from '../../lib/league-config/shape';
-import { getLeague, isIndependentLeague, sectionOf } from '../../lib/leagues';
-import type { PlayoffProjection as Projection } from '../../lib/types';
+import type { LeagueConfig, SectionPlayoffsConfig } from '../../lib/league-config/shape';
+import { SECTION_PLAYOFFS_LEAGUE_IDS, getLeague, isIndependentLeague, sectionOf } from '../../lib/leagues';
+import type { LeagueId, PlayoffProjection as Projection } from '../../lib/types';
 import { capitalized } from '../words/capitalized';
 
 import {
   buildDivisionProjection,
+  buildPairingView,
   ladderFactsFor,
+  pairingNotesFor,
   type DivisionProjection,
   type LeagueKeyDate,
   type PairingView,
   type ProjectionRow,
 } from './playoff-view';
-import { pairingViewsFor } from './this-week-inputs';
+
+function resolveSeat(teamId: string) {
+  const team = getTeamById(teamId);
+  return team ? { team, standing: getStandingFor(teamId) } : undefined;
+}
+
+/** A CCS league's pairings (crossover, play-in) as the page's view models, seats resolved to teams and standings. */
+function pairingViewsFor(leagueId: LeagueId): PairingView[] {
+  return getLeaguePairings(leagueId).map((p) => buildPairingView(p, resolveSeat, pairingNotesFor(p)));
+}
+
+/** The San Diego Section's playoffs: the config every San Diego league shares, and its leagues. */
+export function sectionPlayoffs(): {
+  ps: SectionPlayoffsConfig;
+  seeding: string | null;
+  leagues: LeagueSummary[];
+} | null {
+  const leagues = getLeagueSummaries().filter((s) => SECTION_PLAYOFFS_LEAGUE_IDS.includes(s.id));
+  const first = leagues[0] ? getLeague(leagues[0].id) : undefined;
+  if (!first || first.postseason.kind !== 'section-playoffs') return null;
+  return {
+    ps: first.postseason,
+    seeding: first.keyDates.find((d) => d.id === 'seeding-meeting')?.date ?? null,
+    leagues,
+  };
+}
 
 /** SPEC §10.7 item 8, verbatim for field hockey: the sport's CCS config holds it (CcsConfig.atLargeParagraph). */
 // Read at import: '' in a build with no CCS block (the VAL), whose /playoffs prints no at-large paragraph.

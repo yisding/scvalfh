@@ -2,7 +2,7 @@
  * Where a statement about a player was read. Its own module because two files name these sources: the player
  * registry (data/players.json, internal: lib/players/registry-schema.ts) and the rosters built from it that the
  * pages read (data/<sport>/team-rosters.json, lib/players/team-rosters-schema.ts), and nothing a page loads may
- * reach the registry's modules (tests/players-registry.test.ts).
+ * reach the registry's modules (tests/registry-internal.test.ts).
  */
 
 /** Where an observation was read. The order is the precedence a stint's fields are resolved by. */

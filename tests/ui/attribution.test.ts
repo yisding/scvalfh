@@ -4,10 +4,10 @@
  *
  * Saying where the numbers come from on every page is not negotiable: the footer's short line names
  * both sources and says the site is unofficial. The long forms — every source and league rules
- * link, the scope note, the full not-affiliated line, the text docs/DATA-SOURCES.md §6 quotes — are
- * the three prose components, and this suite still pins their words. A league that publishes no
- * rules is "we found no published league rules" (what we found, not a claim that none exist:
- * review 2026-10-06).
+ * link, the scope note, the full not-affiliated line — are the three prose components, built from
+ * the league config: this suite holds them to that config (every league and section named, a league
+ * that publishes no rules said to be one "we found no published league rules" for: what we found,
+ * not a claim that none exist, review 2026-10-06), not to their wording.
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -19,6 +19,8 @@ import { DATA_CORRECTIONS_URL, SITE_SCOPE_NOTE } from '../../components/layout/s
 import { TOP_LINKS } from '../../components/layout/TopNav';
 import { getFetchedAt } from '../../lib/data';
 import { formatStamp } from '../../lib/format';
+import { SECTIONS } from '../../lib/league-config/sections';
+import { LEAGUES_PROPER } from '../../lib/leagues';
 import { textOf } from './html-text';
 
 const clean = (html: string) =>
@@ -33,14 +35,9 @@ describe('the footer', () => {
   const html = renderToStaticMarkup(createElement(Attribution, { snapshotAt: getFetchedAt() }));
   const text = clean(html);
 
-  it('is a <footer> band, hidden in print', () => {
-    expect(html).toMatch(/^<footer class="sx-foot sx-print-hide"><div class="sx-foot-inner">/);
-  });
-
   it('says where the scores come from and that the site is unofficial, on every page', () => {
-    expect(text).toContain(
-      'Scores come from MaxPreps and SI.com. This is an unofficial site, not affiliated with any school, league or CIF section.',
-    );
+    expect(html).toMatch(/^<footer\b/);
+    for (const word of ['MaxPreps', 'SI.com', 'unofficial', 'not affiliated']) expect(text, word).toContain(word);
   });
 
   it('carries the long stamp, linked to how updates work, and the time zone', () => {
@@ -64,60 +61,48 @@ describe('the footer', () => {
       { href: DATA_CORRECTIONS_URL, label: 'Report an error' },
     ]);
   });
-
-  it('holds the two preferences as plain text buttons: no switch, no pressed state', () => {
-    const prefs = /<div class="sx-foot-prefs">([\s\S]*?)<\/div>/.exec(html);
-    expect(prefs, 'the preferences row').not.toBeNull();
-    expect(prefs![1].match(/<button\b/g)).toHaveLength(2);
-    expect(prefs![1].match(/data-theme-toggle/g)).toHaveLength(1);
-    expect(prefs![1].match(/data-region-option/g)).toHaveLength(1);
-    expect(html).not.toContain('sx-seg');
-    expect(html).not.toContain('sx-opt');
-    expect(html).not.toContain('role="group"');
-    expect(html).not.toContain('aria-pressed');
-    for (const button of prefs![1].match(/<button\b[^>]*>/g)!) expect(button).toContain('sx-textbtn');
-  });
-
-  it('no longer holds the long prose (it is on /about)', () => {
-    expect(text).not.toContain('League alignment and rules from');
-    expect(text).not.toContain(SITE_SCOPE_NOTE);
-  });
 });
 
 describe('the long-form prose /about carries (site-prose.tsx)', () => {
   const sources = renderToStaticMarkup(createElement(SourcesProse, {}));
   const disclaimerHtml = renderToStaticMarkup(createElement(DisclaimerProse, {}));
+  const noRules = LEAGUES_PROPER.filter((l) => l.rules.orderScope === 'site');
 
   it('names both data sources and the cross-check, each linked', () => {
     const text = clean(sources);
-    expect(text).toContain('Data from MaxPreps and High School on SI (si.com); scores cross-checked against cifsshome.org.');
+    for (const name of ['MaxPreps', 'High School on SI (si.com)', 'cifsshome.org']) expect(text, name).toContain(name);
     expect(sources.match(/<a\b/g)!.length).toBeGreaterThanOrEqual(3);
   });
 
-  it('names the rules source of every league, and says what we did not find', () => {
+  it('names every league in the rules clause, and says what we did not find, never that none exist', () => {
     const text = clean(sources);
-    expect(text).toContain(
-      'League alignment and rules from SCVAL, BVAL, PCAL and MCAL; EAL rules from the CIF Northern Section; ' +
-        'Sunset: we found no published league rules; Southern Section rules from the CIF Southern Section; ' +
-        'City, North and Metro: we found no published league rules; San Diego Section rules from the CIF San Diego Section.',
-    );
+    const rules = text.slice(text.indexOf('League alignment and rules from'));
+    expect(rules).not.toBe('');
+    for (const league of LEAGUES_PROPER) expect(rules, league.id).toContain(league.shortName);
+    // A league whose table order is this site's own publishes no rules we could find: it is named in a clause that
+    // says so, with its section's rules source, and is never credited with rules of its own.
+    expect(noRules.length).toBeGreaterThan(0);
+    const credited = rules.slice(0, rules.indexOf(';'));
+    for (const league of noRules) {
+      expect(credited, league.id).not.toContain(league.shortName);
+      expect(rules, league.id).toMatch(new RegExp(`\\b${league.shortName}\\b[^;]*: we found no published league rules`));
+    }
     expect(text).not.toContain('no league rules are published');
   });
 
   it('names every league and section in the disclaimer, each CIF code unbreakable at its plain hyphen', () => {
-    expect(clean(disclaimerHtml)).toContain(
-      'This is an unofficial site, not affiliated with SCVAL, BVAL, PCAL, MCAL, EAL, Sunset, City, North, Metro, ' +
-        'CIF-CCS, CIF-NCS, CIF-NS, CIF-SS, CIF-SDS, MaxPreps or SI.',
-    );
-    for (const code of ['CIF-CCS', 'CIF-NCS', 'CIF-NS', 'CIF-SS', 'CIF-SDS']) {
-      expect(disclaimerHtml).toContain(`<span class="whitespace-nowrap">${code}</span>`);
+    const text = clean(disclaimerHtml);
+    expect(text).toMatch(/unofficial site, not affiliated with/);
+    for (const league of LEAGUES_PROPER) expect(text, league.id).toContain(league.shortName);
+    expect(SECTIONS.length).toBeGreaterThan(0);
+    for (const section of SECTIONS) {
+      expect(disclaimerHtml).toContain(`<span class="whitespace-nowrap">CIF-${section.shortName}</span>`);
     }
+    for (const source of ['MaxPreps', 'SI']) expect(text, source).toContain(source);
   });
 
   it('says records are computed and may differ from official standings', () => {
-    expect(clean(disclaimerHtml)).toContain(
-      'Records are computed from published game results and may differ from official standings.',
-    );
+    expect(clean(disclaimerHtml)).toMatch(/Records are computed from published game results and may differ from official standings/);
   });
 
   it('carries the scope note', () => {

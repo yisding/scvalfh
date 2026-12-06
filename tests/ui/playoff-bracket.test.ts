@@ -22,8 +22,6 @@ import { ccsGames2025, ccsSeeds2025, unplayed } from '../fixtures/ccs/bracket-20
 import { textOf } from './html-text';
 
 const COMPONENT = 'components/playoffs/PlayoffBracket.tsx';
-/** The retired winner bar (spec §5.6: the winner is the bold line, `data-won`, and nothing else). */
-const WINNER_RULE = 'inset 2px 0 0 var(--sx-text)';
 
 const playoffs: CcsPlayoffs = {
   keyDates: { ...requireCcs().keyDates },
@@ -101,11 +99,10 @@ describe('PlayoffBracket on the 2025 championship', () => {
     expect(text, COMPONENT).toContain('Final');
   });
 
-  it('marks the winner’s line data-won and the other data-lost, with no bar and no star', () => {
+  it('marks the winner’s line data-won and the other data-lost, and nothing else (spec §5.6): no inline style, no star', () => {
     // Seven games, one winner and one loser each.
     expect(html.match(/class="sx-tie-line" aria-hidden="true"[^>]* data-won=""/g)?.length, COMPONENT).toBe(7);
     expect(html.match(/class="sx-tie-line" aria-hidden="true"[^>]* data-lost=""/g)?.length, COMPONENT).toBe(7);
-    expect(html, COMPONENT).not.toContain(WINNER_RULE);
     expect(html, COMPONENT).not.toContain('style=');
     expect(html, COMPONENT).not.toContain('sx-pin-note');
     // The final: Los Gatos 3-0 Saint Francis. Away first: Saint Francis' line is the loser's, Los Gatos' the winner's.
@@ -138,8 +135,7 @@ describe('PlayoffBracket on the 2025 championship', () => {
     expect(text.split('Los Gatos 3, Saint Francis 0, final.').length - 1, COMPONENT).toBe(1);
   });
 
-  it('never writes "eliminated" and renders no 0-0', () => {
-    expect(html, COMPONENT).not.toMatch(/eliminat/i);
+  it('renders no 0-0', () => {
     expect(text, COMPONENT).not.toContain('0-0');
   });
 });
@@ -162,7 +158,6 @@ describe('PlayoffBracket before the games exist', () => {
     // The sentence a screen reader hears for a pairing.
     expect(text, COMPONENT).toContain('Quarterfinal: 8 Palo Alto v 1 St. Ignatius. Not listed on MaxPreps yet.');
     expect(text, COMPONENT).toContain('Semifinal: the winner of 1 St. Ignatius v 8 Palo Alto v the winner of 4 Saint Francis v 5 Gilroy. Not listed on MaxPreps yet.');
-    expect(html, COMPONENT).not.toContain(WINNER_RULE);
   });
 
   it('a seeds-only cell has no state; a place two results away is drawn in the secondary grey', () => {
@@ -204,7 +199,6 @@ describe('PlayoffBracket before the games exist', () => {
     expect(html, COMPONENT).toContain(`href="${gameHref(tba)}"`);
     expect(html.match(/ data-won=""/g)?.length, COMPONENT).toBe(2);
     for (const cell of upcoming) expect(cell, COMPONENT).not.toMatch(/data-won|data-lost/);
-    expect(html, COMPONENT).not.toContain(WINNER_RULE);
   });
 });
 

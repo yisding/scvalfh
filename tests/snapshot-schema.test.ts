@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, SOURCES_MAX, budgetLabel } from '../lib/pipeline/steps/assemble';
 import { snapshotContentHash } from '../lib/snapshot/snapshot-hash';
 import { SnapshotSchema } from '../lib/snapshot/snapshot-invariants';
 import { loadSnapshot, parseSnapshot } from '../lib/snapshot/snapshot-load';
@@ -70,7 +71,6 @@ describe('snapshot schema: accepts a real snapshot', () => {
   it('validates the migrated committed snapshot', () => {
     expect(() => parseSnapshot(baseSnapshot())).not.toThrow();
     expect(MIGRATED.teams).toHaveLength(TEAMS.length);
-    expect(MIGRATED.teams).toHaveLength(102);
   });
 
   it('loadSnapshot upgrades v1 and passes v2 through', () => {
@@ -588,5 +588,19 @@ describe('snapshotContentHash', () => {
     ) as unknown as Snapshot;
     expect(Object.keys(reordered)).not.toEqual(Object.keys(a));
     expect(snapshotContentHash(a)).toBe(snapshotContentHash(reordered));
+  });
+});
+
+// The budgets were raised deliberately for the Southern California amendment (DESIGN-socal §2.2): a
+// change to them is a decision, so it is pinned here, with the labels printed from the constants.
+// tests/refresh/snapshot-file.test.ts holds the committed field hockey file to them.
+describe('the snapshot budgets', () => {
+  it('are 3.2 MB (warn 2.4 MB) and 280 source rows', () => {
+    expect([SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, SOURCES_MAX]).toEqual([3_200_000, 2_400_000, 280]);
+    expect([budgetLabel(SNAPSHOT_MAX_BYTES), budgetLabel(SNAPSHOT_WARN_BYTES), budgetLabel(1_600_000)]).toEqual([
+      '3.2 MB',
+      '2.4 MB',
+      '1.6 MB',
+    ]);
   });
 });

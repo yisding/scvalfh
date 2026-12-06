@@ -4,12 +4,8 @@
  * lib/classify.ts tags every SCVAL crossover-day game 'scval-crossover', the 4th-place play-in included: the tag
  * says which league's postseason a game is, not which of its games. The pairings say which (lib/data.ts
  * getLeaguePairings: config seats resolved against today's tables, matched to the game MaxPreps lists), so this
- * module is the one place a chip, a game page or a home card learns that the Fri Oct 30 Santa Clara at Los Altos
+ * module is the one place a chip or a game page learns that the Fri Oct 30 Santa Clara at Los Altos
  * game is the SCVAL play-in, not a crossover. Server-only (it reads the snapshot through lib/data).
- *
- * `/playoffs`' "This week" strip has its own, longer words for the same games (components/playoffs/
- * this-week-inputs.ts postseasonLabels: 'SCVAL play-in for the 7th CCS berth', 'SCVAL crossover · #2 v #2'); this
- * module gives the short form every other surface prints.
  */
 
 import { getLeaguePairings } from '../data';

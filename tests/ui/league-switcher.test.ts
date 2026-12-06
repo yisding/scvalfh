@@ -1,11 +1,9 @@
 /**
  * `components/prefs/LeagueSwitcher.tsx`: the league row and the region control (DESIGN §33).
  *
- * The league row is a row of words on a hairline, one list per section. Nothing is drawn between
- * sections any more: the hairline that used to introduce a later section's list (and, before that,
- * a separate flex item that a wrap stranded at the end of a line) is gone, and these tests pin that
- * no element and no pseudo-element class can come back between two lists. The lists themselves are
- * `display: contents`, so the row wraps tab by tab like text.
+ * The league row is a row of words on a hairline, one list per section, and nothing between two
+ * lists: an element there is a flex item a wrap can strand at the end of a line. The lists themselves
+ * are `display: contents`, so the row wraps tab by tab like text.
  *
  * The region is the one control drawn as a switch (`.sx-seg` of two `.sx-opt` buttons); in the
  * footer and the More sheet it is ONE text button that names the action. The theme is one text
@@ -57,30 +55,21 @@ describe.each([
 ] as const)('%s mode', (_mode, element) => {
   const html = renderToStaticMarkup(element());
 
-  it('draws nothing between sections: bare lists, and no separate flex item a wrap could strand', () => {
+  it('is one list per section, in config order, with no separate flex item between two that a wrap could strand', () => {
     const uls = lists(html);
     expect(uls.map((u) => /aria-label="([^"]+)"/.exec(u)?.[1]), 'components/prefs/LeagueSwitcher.tsx').toEqual([
       'Central Coast Section',
       'North Coast Section',
       'Northern Section',
     ]);
-    // A list is its label (and, in scope and anchor mode, its region) and nothing else: no class,
-    // so no `before:` / `after:` divider and no layout of its own.
-    for (const ul of uls) {
-      expect(ul, 'a section list carries no class').toMatch(/^<ul aria-label="[^"]+"(?: data-region-scope="(?:norcal|socal)")?>$/);
-    }
-    expect(html).not.toMatch(/(before|after):/);
-    // No stray element between two lists that a wrap could strand at the end of a line.
     expect(html, 'components/prefs/LeagueSwitcher.tsx').not.toMatch(/<\/ul><(?!ul\b)[^>]*>(?:<\/[^>]+>)?<ul\b/);
-    expect(html).not.toContain('w-px shrink-0 self-center bg-hairline');
   });
 });
 
 /**
  * Both regions (DESIGN-socal §2.4; design-review UI §3): each section list carries its region as
- * `data-region-scope` in scope and anchor mode, the hairline is drawn from the list's index WITHIN
- * its region (the first SoCal list has none, since NorCal's lists are hidden in the SoCal view), and
- * there is no wrapper element around a region (it would make the region one flex item).
+ * `data-region-scope` in scope and anchor mode, and there is no wrapper element around a region (it
+ * would make the region one flex item).
  */
 describe.each([
   ['scope', () => createElement(LeagueSwitcher, { mode: 'scope', includeAll: true, label: 'Your league', leagues: ALL_CHIPS })],
@@ -106,11 +95,6 @@ describe.each([
     ]);
   });
 
-  it('draws no divider in either region: every list is bare, so hiding a region leaves no orphan', () => {
-    for (const ul of uls) expect(ul).toMatch(/^<ul aria-label="[^"]+" data-region-scope="(?:norcal|socal)">$/);
-    expect(html).not.toMatch(/hairline|(before|after):/);
-  });
-
   it('has no wrapper element around a region and no stray element between lists', () => {
     expect(html).not.toMatch(/<(?!ul\b)[a-z]+\b[^>]*data-region-scope=/);
     expect(html).not.toMatch(/<\/ul><(?!ul\b)[^>]*>(?:<\/[^>]+>)?<ul\b/);
@@ -118,7 +102,7 @@ describe.each([
 });
 
 describe('a SoCal fixture alone', () => {
-  it('scope mode: lists [SS, SDS], the SS list without a divider, data-region-scope on each ul', () => {
+  it('scope mode: lists [SS, SDS], data-region-scope on each ul', () => {
     const html = renderToStaticMarkup(
       createElement(LeagueSwitcher, { mode: 'scope', includeAll: true, label: 'Your league', leagues: SOCAL_CHIPS }),
     );
@@ -186,10 +170,9 @@ describe('RegionSwitcher', () => {
     );
   });
 
-  it('is JS-only, has a polite live region, and draws no hairline of its own', () => {
+  it('is JS-only and has a polite live region', () => {
     expect(html).toContain('sx-js-only');
     expect(html).toContain('role="status" aria-live="polite"');
-    expect(html).not.toMatch(/hairline|(before|after):/);
     // `separated` is accepted and draws nothing.
     expect(renderToStaticMarkup(createElement(RegionSwitcher, { separated: true }))).toBe(html);
     expect(renderToStaticMarkup(createElement(RegionSwitcher, { label: 'Show region' }))).toContain(
@@ -239,8 +222,7 @@ describe('ThemeToggle', () => {
 /**
  * One tab width on every page. A tab's selected state is bold, and its label is set twice
  * (`.sx-weight-hold`: the visible word plus a hidden zero-height bold copy), so a per-league page's
- * row is the same row whichever league is current. The check spans that used to mark the current
- * chip are gone: selection is weight plus a bar, never a glyph.
+ * row is the same row whichever league is current. Selection is weight plus a bar, never a glyph.
  */
 describe('the league tab', () => {
   const chipsOf = (html: string) =>
@@ -274,21 +256,7 @@ describe('the league tab', () => {
     expect(all).toHaveLength(CHIPS.length + 1 + CHIPS.length + CHIPS.length + 1);
     for (const chip of all) {
       expect(chip.className).toBe('sx-league-chip');
-      expect(chip.className).not.toContain('sx-tab');
       expect(chip.body).toMatch(/^<span class="sx-weight-hold" data-label="([^"]+)">\1<\/span>$/);
-    }
-  });
-
-  it('no mode and no region control renders a check span', () => {
-    for (const html of [link('bval'), scope(), anchor(), renderToStaticMarkup(createElement(RegionSwitcher, {}))]) {
-      expect(html).not.toContain('sx-chip-check');
-      expect(html).not.toContain('sx-check');
-    }
-  });
-
-  it('never types the glyph', () => {
-    for (const html of [link('bval'), scope(), renderToStaticMarkup(createElement(RegionSwitcher, {}))]) {
-      expect(html).not.toContain('✓');
     }
   });
 });

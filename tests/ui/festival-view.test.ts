@@ -47,7 +47,7 @@ import {
 } from '../../lib/festival/festival';
 
 const FILE = getFestival();
-const M = festivalModel();
+const M = festivalModel('festival');
 
 /** A deep copy of the committed file, edited by `edit`, as a model (the clubs resolved again on it). */
 function edited(edit: (file: FestivalFile) => void): FestivalModel {
@@ -315,18 +315,18 @@ describe('the bracket columns', () => {
   // Checked against USA Field Hockey, not only TourneyMachine (owner ask, 2026-11-26): the regulations' "crossover
   // competition" and shoot-out (D.4), and Pool Champion medals per pool or per pair of pools (the 2024 recap).
   it('says in words that there is no knockout bracket, what decides a champion, and which pools have no finals', () => {
-    expect(buildDivisionView('u19')!.finalsSummary).toBe(
+    expect(buildDivisionView('u19', M)!.finalsSummary).toBe(
       'No knockout bracket. On Saturday paired pools play crossover finals, 1st v 1st, 2nd v 2nd and so on (Pool R v Pool S and Pool T v Pool U); the 1st-place final decides the pool champion (Pool R/S and Pool T/U). A tied final goes straight to a shoot-out. Pools P and Q have no finals: each one’s table winner is its champion.',
     );
-    expect(buildDivisionView('u12')!.finalsSummary).toBe(
+    expect(buildDivisionView('u12', M)!.finalsSummary).toBe(
       'No knockout bracket. On Saturday Pool D’s teams play by place: 1st v 2nd, 3rd v 4th and 4th v 5th. A tied final goes straight to a shoot-out. Pools B and C have no finals: each one’s table winner is its champion.',
     );
     // A single pool's 1st v 2nd game is not said to decide its champion: no source says so.
-    expect(buildDivisionView('u10')!.finalsSummary).not.toContain('champion');
-    expect(buildDivisionView('u16')!.finalsSummary).toBeNull();
-    expect(buildDivisionView('u16')!.poolsOnlyNote).toBe('No finals in this division: each pool’s table winner is its champion.');
-    expect(buildDivisionView('u14-coed')!.poolsOnlyNote).toBe('No finals in this division: the pool’s table winner is its champion.');
-    expect(buildDivisionView('u19')!.poolsOnlyNote).toBeNull();
+    expect(buildDivisionView('u10', M)!.finalsSummary).not.toContain('champion');
+    expect(buildDivisionView('u16', M)!.finalsSummary).toBeNull();
+    expect(buildDivisionView('u16', M)!.poolsOnlyNote).toBe('No finals in this division: each pool’s table winner is its champion.');
+    expect(buildDivisionView('u14-coed', M)!.poolsOnlyNote).toBe('No finals in this division: the pool’s table winner is its champion.');
+    expect(buildDivisionView('u19', M)!.poolsOnlyNote).toBeNull();
   });
 
   it('puts every placement game in exactly one column, rows top to bottom', () => {
@@ -342,9 +342,9 @@ describe('the bracket columns', () => {
   });
 
   it('a division without placement games has no bracket', () => {
-    expect(buildDivisionView('u16')!.bracket).toBeNull();
-    expect(buildDivisionView('u19')!.bracket).not.toBeNull();
-    expect(buildDivisionView('nope')).toBeNull();
+    expect(buildDivisionView('u16', M)!.bracket).toBeNull();
+    expect(buildDivisionView('u19', M)!.bracket).not.toBeNull();
+    expect(buildDivisionView('nope', M)).toBeNull();
   });
 });
 
@@ -479,7 +479,7 @@ describe('latest results and up next (statuses, never the clock)', () => {
   });
 
   it('the committed file: the hub shows the latest slot’s every game and the next slot', () => {
-    const hub = buildHubView();
+    const hub = buildHubView(M);
     const { latest, next } = latestAndNext(FILE);
     expect(hub.latest?.startUtc ?? null).toBe(latest);
     expect(hub.next?.startUtc ?? null).toBe(next);
@@ -509,7 +509,7 @@ describe('clubs and California', () => {
   });
 
   it('uses the real club registry by default', () => {
-    const hub = buildHubView();
+    const hub = buildHubView(M);
     expect(hub.california.find((g) => g.id === 'socal')!.clubs.map((c) => c.slug)).toEqual(['htc-ca']);
     expect(hub.california.find((g) => g.id === 'norcal')!.clubs.every((c) => c.site !== null)).toBe(true);
   });
@@ -587,7 +587,7 @@ describe('a club page’s description (DESIGN §35: one sentence of at most 25 w
 
 describe('the schedule and team views', () => {
   it('the schedule holds every game once, by venue day then slot', () => {
-    const view = buildScheduleView();
+    const view = buildScheduleView(M);
     const rows = view.days.flatMap((d) => d.slots.flatMap((s) => s.rows));
     expect(rows.map((r) => r.key)).toEqual(FILE.games.map((g) => g.key));
     expect(view.days.map((d) => d.label)).toEqual(['Thu Nov 26', 'Fri Nov 27', 'Sat Nov 28']);
@@ -595,11 +595,11 @@ describe('the schedule and team views', () => {
 
   it('a team page lists every game the team plays, from its side', () => {
     for (const t of FILE.teams) {
-      const view = buildTeamView(t.slug)!;
+      const view = buildTeamView(t.slug, M)!;
       expect(view.games.map((g) => g.key)).toEqual(FILE.games.filter((g) => playingTeamIds(M, g).includes(t.id)).map((g) => g.key));
       expect(view.games.every((g) => g.team.id === t.id && g.opponent.team?.id !== t.id)).toBe(true);
     }
-    expect(buildTeamView('nope')).toBeNull();
+    expect(buildTeamView('nope', M)).toBeNull();
   });
 
   // TourneyMachine may leave a placement side unfilled after pool play (tm.md never saw it fill one). Once the

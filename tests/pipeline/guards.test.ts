@@ -11,8 +11,11 @@ import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { classifyGame } from '../../lib/classify';
-import { divisionsOf, getLeague } from '../../lib/leagues';
+import { EMPTY_LEDGER } from '../../lib/fixtures/ledger';
+import type { FixtureLedger } from '../../lib/fixtures/shape';
+import { LEAGUE_IDS, divisionsOf, getLeague } from '../../lib/leagues';
 import { RunAbort, type OfficialStep } from '../../lib/pipeline/contract';
+import { loadCorpus } from '../../lib/pipeline/corpus';
 import { PipelineContext, SILENT_SINK, emptyRunState, type RunState, type TeamFeedInfo } from '../../lib/pipeline/ledger';
 import {
   FINALS_REGRESSION_FREEZE,
@@ -25,10 +28,10 @@ import {
 } from '../../lib/pipeline/steps/guards';
 import { loadSnapshot } from '../../lib/snapshot/snapshot-load';
 import { divisionGames } from '../../lib/standings/engine';
-import { teamsInLeague } from '../../lib/teams';
+import { TEAMS, teamsInLeague } from '../../lib/teams';
 import type { Game, LeagueId, Snapshot } from '../../lib/types';
-import { variantDir } from '../helpers';
-import { REGRESSED_FINALS } from './support/finals-regression';
+import { corpusDir, variantDir } from '../helpers';
+import { REGRESSED_FINALS, writeFinalsRegressionVariant } from './support/finals-regression';
 import { naiveBvalOfficial, noopSblive } from './support/noop-steps';
 import { testRunArgs } from './support/run-args';
 import { runCorpus, snapshotOf, writeTempVariant } from './support/run-corpus';
@@ -59,7 +62,7 @@ beforeAll(async () => {
 describe('trigger d: the league is not in args.leagues', () => {
   it('no previous data: frozen, no games, "<SHORT> was not fetched in this run."', async () => {
     const { snapshot } = await snapshotOf({ corpus: 'scval' });
-    expect(snapshot.teams.length).toBe(102);
+    expect(snapshot.teams.length, 'every registry team, though one league ran').toBe(TEAMS.length);
     expect(health(snapshot, 'scval')?.state).toBe('fresh');
     for (const [id, short] of [
       ['bval', 'BVAL'],
@@ -100,8 +103,9 @@ describe('trigger d: the league is not in args.leagues', () => {
     }
     expect(snapshot.standings.filter((s) => s.division === 'de-anza')).toEqual(previousAll.standings.filter((s) => s.division === 'de-anza'));
     for (const id of ['bval', 'pcal', 'mcal']) expect(health(snapshot, id)?.state, id).toBe('fresh');
-    // 1 bootstrap + BVAL 2+2+12 + PCAL 1+1+7 + MCAL 1+1+9 = 37 MaxPreps requests.
-    expect(run.result?.logLines.filter((l) => l.startsWith('maxpreps GET ')).length).toBe(37);
+    // Only the leagues in the run are asked for: one bootstrap request, then each division's meta and standings and each team's feed.
+    const asked = (['bval', 'pcal', 'mcal'] as const).reduce((n, id) => n + 2 * divisionsOf(id).length + teamsInLeague(id).length, 1);
+    expect(run.result?.logLines.filter((l) => l.startsWith('maxpreps GET ')).length).toBe(asked);
   });
 });
 
@@ -184,6 +188,27 @@ describe('trigger c: finals regression', () => {
     regressed = loadSnapshot(JSON.parse(readFileSync(previousFile, 'utf8')) as unknown);
   });
 
+  it.runIf(process.env.B1_REBUILD_VARIANTS === '1')('rebuilds finals-regression/previous-snapshot.json', async () => {
+    // Built with the real official (steps/official.ts) and si.com (steps/sblive.ts) steps. The committed file is
+    // frozen as a four-league v2 snapshot (written before the EAL was added): it exercises loadSnapshot's
+    // league-added upgrade, so it is not rebuilt for later config changes.
+    const { stepOfficial } = await import('../../lib/pipeline/steps/official');
+    const { stepSblive } = await import('../../lib/pipeline/steps/sblive');
+    await writeFinalsRegressionVariant(stepOfficial, stepSblive);
+  });
+
+  it('the variant’s previous snapshot: the corpus loads it, it has the finals the corpus lacks, and a league added since is degraded with nothing to carry', () => {
+    expect(loadCorpus(corpusDir('all-2026-10-02'), [variantDir('finals-regression')]).previous).toBe(previousFile);
+    for (const id of Object.keys(REGRESSED_FINALS)) {
+      expect(regressed.games.find((g) => g.contestId === id), id).toMatchObject({ status: 'final', countsFor: 'santa-teresa' });
+    }
+    // A four-league file: the league-added upgrade fills in the rest.
+    expect(regressed.season.leagues.map((l) => l.id)).toEqual(LEAGUE_IDS);
+    expect(health(regressed, 'eal')).toMatchObject({ state: 'degraded', lastFreshAt: null });
+    expect(health(regressed, 'bval')?.state).toBe('fresh');
+    expect(health(regressed, 'bval')?.divisions.map((d) => d.divisionId)).toEqual(divisionsOf('bval').map((d) => d.id));
+  });
+
   it(`with previous data: a division ${FINALS_REGRESSION_FREEZE}+ finals down freezes the league`, async () => {
     const { snapshot, run } = await snapshotOf({ variants: ['finals-regression'], previous: regressed, steps: NAIVE });
     const h = health(snapshot, 'bval');
@@ -254,54 +279,65 @@ describe('trigger c: finals regression', () => {
   });
 });
 
-describe('trigger c against a game a configured correction scores (PR #127 review)', () => {
-  // Helix 2, Bonita Vista 1 (Oct 7, Metro Mesa): MaxPreps lists the game with no score and
-  // The fixture ledger’s result (lib/fixtures/) scores it, so the published snapshot counts one more final than the feed has.
-  // The next run's feed is unchanged: that game has not vanished, and Metro is not partial for it.
-  // The bundled file may hold the game either way: as the feed had it (written before the correction existed) or
-  // corrected (every refresh since writes it so, `provenance.resultCorrection.maxpreps` null for "no score"). The
-  // feed's row is rebuilt from the corrected game, so the check does not depend on which (update-data, 2026-11-14).
-  it('counts this run’s finals with the same corrections the last update had', () => {
-    const raw = JSON.parse(readFileSync('data/field-hockey/snapshot.json', 'utf8')) as Snapshot;
-    const loaded = loadSnapshot(raw as unknown);
-    const helix = '3a37744f-8264-47f8-baa3-6c660b8e3892';
-    const scored = loaded.games.find((g) => g.contestId === helix)!;
-    expect(scored.status).toBe('final');
-    expect(scored.provenance.resultCorrection, 'the correction scores it').toBeDefined();
-    expect(scored.provenance.resultCorrection?.maxpreps, 'the feed has no score').toBeNull();
-    const { resultCorrection: _applied, ...feedProvenance } = scored.provenance;
-    void _applied;
+describe('trigger c against a game a ledger result scores (PR #127 review)', () => {
+  // MaxPreps lists a league game with no score and the fixture ledger's result (lib/fixtures/) scores it, so the
+  // published snapshot counts one more final than the feed has. The next run's feed is unchanged: that game has not
+  // vanished, and its league is not partial for it. (The first case was Helix 2, Bonita Vista 1 on Oct 7, 2026.)
+  let scored: Game;
+  let state: RunState;
+  const check = (ledger: FixtureLedger): PipelineContext => {
+    const ctx = new PipelineContext({
+      args: testRunArgs({ leagues: null }),
+      transport: { mode: 'fixture', get: async () => ({ url: '', httpStatus: 200, body: '' }) },
+      // The last update as the pipeline wrote it: each division's count is of its games, the scored one included.
+      previous: previousNaive,
+      sink: SILENT_SINK,
+      ledger,
+    });
+    checkFinalsRegression(ctx, state);
+    return ctx;
+  };
+  /** A ledger whose one fixture gives `g` the result it was published with. */
+  const scoring = (g: Game): FixtureLedger => ({
+    fixtures: [
+      {
+        dateKey: g.dateKey,
+        home: g.home.slug!,
+        away: g.away.slug!,
+        sources: { maxpreps: g.contestId },
+        result: { goals: { [g.home.slug!]: g.home.score!, [g.away.slug!]: g.away.score! }, otPeriods: 0, shootout: null, source: 'A press report has the score', url: null },
+      },
+    ],
+    rejected: {},
+  });
+
+  beforeAll(() => {
+    // A counted BVAL final decided in play, and this run after classify: the same games, with that one as the feed
+    // has it (classified, no score).
+    scored = previousNaive.games.find((g) => g.countsFor === 'santa-teresa' && g.status === 'final' && g.decider === 'REG' && g.home.score !== g.away.score)!;
     const unscored: Game = {
       ...scored,
       status: 'score-pending',
       home: { ...scored.home, score: null, result: null },
       away: { ...scored.away, score: null, result: null },
       decider: null,
-      otPeriods: 0,
-      isOt: false,
-      shootout: null,
-      provenance: feedProvenance,
+      result: undefined,
     };
-    // The last update as the pipeline wrote it: each Metro division's count is of its games, the scored one included.
-    const previous: Snapshot = {
-      ...loaded,
-      leagueHealth: loaded.leagueHealth.map((h) =>
-        h.leagueId === 'metro' ? { ...h, divisions: h.divisions.map((d) => ({ ...d, countedFinals: divisionGames(loaded.games, d.divisionId).length })) } : h,
-      ),
-    };
-    const ctx = new PipelineContext({
-      args: testRunArgs({ leagues: null }),
-      transport: { mode: 'fixture', get: async () => ({ url: '', httpStatus: 200, body: '' }) },
-      previous,
-      sink: SILENT_SINK,
-    });
-    // This run, after classify: the same games, with that one as the feed has it (classified, no score).
-    const state = emptyRunState();
-    state.games = loaded.games.map((g) => (g === scored ? { ...unscored, countsFor: scored.countsFor } : g));
-    expect(divisionGames(state.games, scored.countsFor!).length, 'one final short before the correction').toBe(divisionGames(loaded.games, scored.countsFor!).length - 1);
-    checkFinalsRegression(ctx, state);
-    expect(ctx.leagues.state('metro'), 'lib/pipeline/steps/guards.ts checkFinalsRegression').toBe('fresh');
-    expect(ctx.leagues.reasons('metro')).toEqual([]);
+    state = emptyRunState();
+    state.games = previousNaive.games.map((g) => (g === scored ? unscored : g));
+    expect(divisionGames(state.games, 'santa-teresa').length, 'one final short before the correction').toBe(divisionGames(previousNaive.games, 'santa-teresa').length - 1);
+  });
+
+  it('counts this run’s finals with the same corrections the last update had', () => {
+    const ctx = check(scoring(scored));
+    expect(ctx.leagues.state('bval'), 'lib/pipeline/steps/guards.ts checkFinalsRegression').toBe('fresh');
+    expect(ctx.leagues.reasons('bval')).toEqual([]);
+  });
+
+  it('with no ledger result the same feed is one final down, and the league partial', () => {
+    const ctx = check(EMPTY_LEDGER);
+    expect(ctx.leagues.state('bval')).toBe('partial');
+    expect(ctx.leagues.reasons('bval')).toEqual([finalsMissingReason('bval', 1, [scored.contestId])]);
   });
 });
 

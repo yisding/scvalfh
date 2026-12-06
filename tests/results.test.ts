@@ -1,11 +1,13 @@
 /**
  * The recorded result of a final (lib/results/result.ts): every way a game ends, and what each second source's
  * score does to the record. The scenes are 2026 games, with the scores the sources carried on 2026-11-13.
+ *
+ * The rules are tested on games built here. Where a test reads a whole season as the loader records it, it is the
+ * finished 2026 season (tests/fixtures/field-hockey-2026-final), never the committed snapshot.
  */
 
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
-import { describeGame, resultSentence, tiebreakRuleOf } from '../components/ui/describe-game';
 import { sideOutcome } from '../lib/format';
 import { applyResultCorrection, correctionProblems, excessOver, finalizeResult, readExcess, resolveResult, unfoldShootout } from '../lib/results/result';
 import { winningSide } from '../lib/postseason/game-winner';
@@ -14,8 +16,18 @@ import { loadSnapshot } from '../lib/snapshot/snapshot-load';
 import { boxEvidenceFrom, type BoxEvidence } from '../lib/results/box-evidence';
 import type { BoxSide, Game } from '../lib/types';
 import { game } from './game-builder';
-import { readFileSync } from 'node:fs';
+import { final2026SnapshotRaw, stubFinal2026Snapshot } from './helpers';
 import { finalizeResults } from './support/list-steps';
+
+// The sentences read the site's data (components/ui/describe-game.ts imports lib/data), so they are loaded after the
+// stub: no module here reads the committed snapshot.
+stubFinal2026Snapshot();
+let describeGame: typeof import('../components/ui/describe-game').describeGame;
+let resultSentence: typeof import('../components/ui/describe-game').resultSentence;
+let tiebreakRuleOf: typeof import('../components/ui/describe-game').tiebreakRuleOf;
+beforeAll(async () => {
+  ({ describeGame, resultSentence, tiebreakRuleOf } = await import('../components/ui/describe-game'));
+});
 
 const CIFSS_URL = 'https://www.cifsshome.org/widget/schedule-score?section_id=3';
 const cifss = (home: number, away: number) => ({ cifss: { home, away }, cifssUrl: CIFSS_URL });
@@ -426,19 +438,18 @@ describe('what the data audit of 2026-11-13 found', () => {
   });
 });
 
-describe('the committed snapshot, as the loader records it', () => {
+describe('the finished 2026 season, as the loader records it', () => {
+  const raw = final2026SnapshotRaw() as { games: Array<{ contestId: string }> };
+  const snapshot = loadSnapshot(raw);
+
   it('drops a row the config has since excluded, lists it as dropped, and recounts the table', () => {
-    const raw = JSON.parse(readFileSync('data/field-hockey/snapshot.json', 'utf8')) as { games: Array<{ contestId: string }> };
-    const loaded = loadSnapshot(raw);
     for (const id of Object.keys(LEDGER_VIEW.rejected)) {
-      expect(loaded.games.some((g) => g.contestId === id), id).toBe(false);
-      if (raw.games.some((g) => g.contestId === id)) expect(loaded.dropped.some((d) => d.contestId === id), id).toBe(true);
+      expect(snapshot.games.some((g) => g.contestId === id), id).toBe(false);
+      if (raw.games.some((g) => g.contestId === id)) expect(snapshot.dropped.some((d) => d.contestId === id), id).toBe(true);
     }
     // Torrey Pines at La Costa Canyon, Oct 13 (8c6b3f6a), was an 11th Avocado game in a 10-game schedule.
-    for (const row of loaded.standings.filter((r) => r.division === 'avocado')) expect(row.computed.gp, row.slug).toBeLessThanOrEqual(10);
+    for (const row of snapshot.standings.filter((r) => r.division === 'avocado')) expect(row.computed.gp, row.slug).toBeLessThanOrEqual(10);
   });
-
-  const snapshot = loadSnapshot(JSON.parse(readFileSync('data/field-hockey/snapshot.json', 'utf8')) as unknown);
 
   it('gives every final a result that agrees with its outcome, and no other game one', () => {
     for (const g of snapshot.games) {
@@ -454,16 +465,10 @@ describe('the committed snapshot, as the loader records it', () => {
     }
   });
 
-  it('is a fixed point with the season’s box scores weighed in, as lib/data.ts loads it', () => {
-    const box = boxEvidenceFrom(JSON.parse(readFileSync('data/field-hockey/player-stats.json', 'utf8')) as unknown);
-    const once = loadSnapshot(JSON.parse(readFileSync('data/field-hockey/snapshot.json', 'utf8')) as unknown, { box });
-    const twice = loadSnapshot(JSON.parse(JSON.stringify(once)) as unknown, { box });
-    expect(JSON.stringify(twice.games)).toBe(JSON.stringify(once.games));
-    expect(JSON.stringify(twice.standings)).toBe(JSON.stringify(once.standings));
-    for (const g of once.games) {
-      const o = sideOutcome(g, 'home');
-      if (g.status === 'final') expect(g.result?.winner, g.contestId).toBe(o === 'W' ? 'home' : o === 'L' ? 'away' : null);
-    }
+  it('is a fixed point: loading what the loader recorded changes nothing', () => {
+    const twice = loadSnapshot(JSON.parse(JSON.stringify(snapshot)) as unknown);
+    expect(JSON.stringify(twice.games)).toBe(JSON.stringify(snapshot.games));
+    expect(JSON.stringify(twice.standings)).toBe(JSON.stringify(snapshot.standings));
   });
 
   it('applies every configured correction to its game', () => {
@@ -477,6 +482,7 @@ describe('the committed snapshot, as the loader records it', () => {
 
 describe('a corrected score that is not a shootout says where it is from (PR #127 review)', () => {
   it('prints the correction’s source on the game page', async () => {
+    // The game page of the finished 2026 season (lib/data is stubbed above; the view is loaded after it).
     const { buildGameViewOf } = await import('../components/game/game-view');
     // Olympian 6, Sage Creek 0 (the Section's bracket sheet; MaxPreps has no score) and Helix 2, Bonita Vista 1.
     expect(buildGameViewOf('dba373ca-9805-4eb4-a479-553059994aee')?.scoreNote, 'components/game/game-view.ts scoreNoteFor').toContain('The San Diego Section’s Division II bracket sheet');

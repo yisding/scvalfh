@@ -8,23 +8,15 @@
  * `sblive:6541425`; the next run reads Santa Catalina's feed with that game's contest added.
  */
 
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { claimsFileText, parseClaimsText } from '../../lib/claims/file';
 import type { ClaimsFile, Fixture } from '../../lib/claims/types';
-import type { PipelineSteps } from '../../lib/pipeline/contract';
 import { supersededGamesOf } from '../../lib/pipeline/steps/assemble';
-import { stepOfficial } from '../../lib/pipeline/steps/official';
-import { stepSblive } from '../../lib/pipeline/steps/sblive';
-import { loadSnapshot } from '../../lib/snapshot/snapshot-load';
 import type { Snapshot } from '../../lib/types';
-import { REPO, corpusDir } from '../helpers';
-import { snapshotOf, writeTempVariant } from '../pipeline/support/run-corpus';
+import { snapshotOf } from '../pipeline/support/run-corpus';
+import { STEPS, asWritten, catalinaContestVariant } from './support/fixtures';
 
-const STEPS: PipelineSteps = { official: stepOfficial, sblive: stepSblive };
 const FILL = 'sblive:6541425';
 /** The contest the added feed row gives the game (tests/fixtures/pipeline/santa-catalina-gre-0904-row.json). */
 const CONTEST = '11111111-2222-4333-8444-555555555555';
@@ -35,15 +27,10 @@ const holding = (claims: ClaimsFile, contestId: string): Fixture | undefined =>
 let first: { snapshot: Snapshot; claims: ClaimsFile };
 let next: { snapshot: Snapshot; claims: ClaimsFile };
 beforeAll(async () => {
-  const schedule = readFileSync(path.join(corpusDir('all-2026-10-02'), 'maxpreps', 'schedule', 'santa-catalina.json'), 'utf8');
-  const row = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'pipeline', 'santa-catalina-gre-0904-row.json'), 'utf8')) as unknown;
-  const cat = JSON.parse(schedule) as { data: unknown[] };
-  const variant = writeTempVariant({
-    'maxpreps/schedule/santa-catalina': { rel: 'santa-catalina.json', body: JSON.stringify({ ...cat, data: [...cat.data, row] }) },
-  });
   const a = await snapshotOf({ steps: STEPS });
-  first = { snapshot: loadSnapshot(JSON.parse(JSON.stringify(a.snapshot)) as unknown), claims: parseClaimsText(claimsFileText(a.run.result!.claims)) };
-  const b = await snapshotOf({ steps: STEPS, variants: [variant], previous: first.snapshot, claims: first.claims });
+  const written = asWritten({ snapshot: a.snapshot, claims: a.run.result!.claims });
+  first = { snapshot: written.previous, claims: written.claims };
+  const b = await snapshotOf({ steps: STEPS, variants: [catalinaContestVariant()], ...written });
   next = { snapshot: b.snapshot, claims: parseClaimsText(claimsFileText(b.run.result!.claims)) };
 });
 

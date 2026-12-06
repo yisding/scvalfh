@@ -14,7 +14,6 @@
 
 import bundled from '../../data/field-hockey/club-events.json';
 import { validateData } from '../data-file';
-import { IS_FIELD_HOCKEY } from '../sports/current';
 import { getClub } from './clubs';
 import { ClubEventsFileSchema, lastDay, type ClubEvent, type ClubEventsFile } from './club-events-schema';
 
@@ -45,7 +44,12 @@ export function loadClubEvents(raw: unknown, hasClub: (slug: string) => boolean 
 
 const EMPTY: ClubEventsFile = { builtBy: '', capturedAt: '1970-01-01', notes: [], resources: [], events: [] };
 
-const file: ClubEventsFile = IS_FIELD_HOCKEY ? loadClubEvents(bundled) : EMPTY;
+/**
+ * The literal `process.env.SCVAL_SPORT`, not lib/sports/current.ts IS_FIELD_HOCKEY: both builds replace it with the
+ * sport's name, so the bundler folds this and leaves the file out of every other sport's Worker (as
+ * lib/festival/festival.ts does for its files).
+ */
+const file: ClubEventsFile = (process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey' ? loadClubEvents(bundled) : EMPTY;
 
 /**
  * Calendar order: dated events by first day, then last day, then name; the expected events (no

@@ -1,7 +1,8 @@
 /**
  * The league pages on the EAL corpus (spec D5, D8, D9, D21, D23, D26): `/standings/eal`, the
  * `/standings` EAL block, `/schedule/eal`, the EAL parts of `/about` (its source card, its generated
- * rules, its health card, the Postseason paragraph) and `/history/2025-26#eal`.
+ * rules, its health card, the Postseason paragraph, and two claims about the San Diego Section the page must
+ * never make) and `/history/2025-26#eal`.
  *
  * The EAL publishes no schedule document (`official.mode: 'none'`), decides its title on points and
  * publishes no standings (`orderScope: 'title'`), and its postseason is the Super Regional, an unbracketed
@@ -233,7 +234,7 @@ describe('/playoffs#eal on the EAL corpus', () => {
     // The corpus is Oct 4: no Super Regional game can exist yet, and the card does not say so weeks early
     // (components/playoffs/unbracketed-view.ts; the sentence prints from Oct 30, the first day).
     expect(card, 'components/playoffs/UnbracketedResults.tsx').not.toContain('No Super Regional game is on MaxPreps yet');
-    expect(html, 'components/playoffs/ThisWeek.tsx').not.toContain('id="this-week-norcal"');
+    expect(html, 'app/playoffs/page.tsx').not.toContain('id="this-week-norcal"');
   });
 });
 
@@ -313,6 +314,15 @@ describe('/about, the EAL parts', () => {
       'It was researched by hand with the club pages’ matching rule, each commitment checked twice when it was added, and is not part of the twice-daily update.',
     );
     expect(coverage).not.toMatch(/researched by hand on/);
+  });
+
+  it('never credits the San Diego conferences with the Section’s documents, nor says a shootout decided a level San Diego win', () => {
+    // Review 2026-10-06, once the Southern California leagues joined: the 2025 bracket sheet is the San Diego
+    // Section's, not City's, North County's and Metro's; and a level San Diego final MaxPreps marks as won is
+    // counted as the flagged team's win without a claim about what decided it.
+    const text = textOf(aboutHtml).replace(/\s+/g, ' ');
+    expect(text, 'app/about/page.tsx history').not.toMatch(/what [^.]*City, North County and Metro did publish officially/);
+    expect(text, 'app/about/page.tsx level finals').not.toMatch(/San Diego Section teams that MaxPreps marks as won was decided/);
   });
 
   it('shows "No official schedule document." and the D23 Missing row on the EAL health card', () => {

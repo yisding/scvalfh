@@ -9,7 +9,7 @@
  * SERVER-ONLY: reads lib/jv/jv, which imports data/field-hockey/jv.json.
  */
 
-import { byDateThenId, localDateKey, recordString, shiftDateKey, shortDate, sideOutcome } from '../../lib/format';
+import { byDateThenId, localDateKey, recordString, shiftDateKey, shortDate } from '../../lib/format';
 import {
   getJvClassification,
   getJvCopiedScoreNote,
@@ -26,6 +26,7 @@ import {
 import { isOfficialJvContestId } from '../../lib/jv/jv-official';
 import { jvSlotTeamFor } from '../../lib/jv/jv-teams';
 import { getLeague, regionOf } from '../../lib/leagues';
+import { finalsRecord } from '../../lib/results/finals-record';
 import { getTeamBySlug, teamsInLeague } from '../../lib/teams';
 import type { Game, GameSide, LeagueId, RegionId, Team, TeamSlug } from '../../lib/types';
 import type { Perspective } from '../ui/describe-game';
@@ -229,27 +230,11 @@ export function buildDayJvView(
 
 // ---------------------------------------------------------------- records and the /jv pages
 
-type Tally = { w: number; l: number; t: number };
-
-function tally(games: readonly Game[], teamId: string): Tally {
-  const out = { w: 0, l: 0, t: 0 };
-  for (const g of games) {
-    if (g.status !== 'final') continue;
-    const mine = g.home.teamId === teamId ? 'home' : g.away.teamId === teamId ? 'away' : null;
-    if (mine === null) continue;
-    const outcome = sideOutcome(g, mine);
-    if (outcome === 'W') out.w += 1;
-    else if (outcome === 'L') out.l += 1;
-    else if (outcome === 'T') out.t += 1;
-  }
-  return out;
-}
-
 /** A JV team's record over its listed finals, overall and in its JV league games; null before the first. */
 function jvRecordOf(games: readonly Game[], teamId: string): { overall: string; league: string | null } | null {
-  const overall = tally(games, teamId);
+  const overall = finalsRecord(games, teamId);
   if (overall.w + overall.l + overall.t === 0) return null;
-  const league = tally(games.filter((g) => g.countsFor !== null), teamId);
+  const league = finalsRecord(games.filter((g) => g.countsFor !== null), teamId);
   return {
     overall: recordString(overall),
     league: league.w + league.l + league.t > 0 ? recordString(league) : null,
