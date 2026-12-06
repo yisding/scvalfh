@@ -1,8 +1,8 @@
 /**
- * The game page's Game stats section: components/game/game-stats-view.ts and
- * components/game/GameStats.tsx, over synthetic box scores on a real final (whatever the committed
- * snapshot holds), and over every box score in the committed data/field-hockey/player-stats.json for the rules
- * every refresh must keep.
+ * The game page's Game stats section: components/game/game-stats-view.ts and components/game/GameStats.tsx, over
+ * synthetic box scores and note credits on a synthetic final (tests/game-builder.ts), so nothing here reads a
+ * committed data file. What every refresh must keep true of the committed box scores is
+ * tests/refresh/game-stats.test.ts.
  */
 
 import { createElement } from 'react';
@@ -15,34 +15,22 @@ import {
   UNREAD_WITH_NOTE,
   buildGameStatsView,
   type GameStatsLookup,
+  type GameStatsModel,
 } from '../../components/game/game-stats-view';
-import { buildGameViewOf, type GameModel } from '../../components/game/game-view';
-import { getSnapshot } from '../../lib/data';
 import type { NoteCredit } from '../../lib/players/note-stats';
-import { getAllPlayerStatsWithNotes, getGameStatsEntry, getPlayerStats } from '../../lib/players/player-stats';
 import type { BoxScore } from '../../lib/players/player-stats-schema';
 import { SHOOTOUT_NOTE } from '../../lib/postseason/postseason';
-import type { Game, TeamSlug } from '../../lib/types';
+import { resolveTeam } from '../../lib/teams';
+import { game } from '../game-builder';
 import { textOf } from './html-text';
 
-/** A final between two followed teams, both sides scoring, on MaxPreps: the synthetic box scores' game. */
-function pickGame(): Game {
-  const game = getSnapshot().games.find(
-    (g) =>
-      g.status === 'final' &&
-      !g.forfeitBy &&
-      g.decider === 'REG' &&
-      !g.contestId.startsWith('sblive:') &&
-      g.home.slug &&
-      g.away.slug &&
-      (g.home.score ?? 0) >= 2 &&
-      (g.away.score ?? 0) >= 1,
-  );
-  if (!game) throw new Error('tests/ui/game-stats-view: the snapshot has no final between two followed teams with goals on both sides');
-  return game;
-}
-const GAME = pickGame();
-const model = (): GameModel => buildGameViewOf(GAME.contestId)!;
+/** A final between two followed teams, decided in regulation, both sides scoring: the synthetic box scores' game. */
+const GAME = game({ home: 'mitty', away: 'leigh', hs: 3, as: 1 });
+const model = (): GameStatsModel => ({
+  game: GAME,
+  away: { name: GAME.away.name, team: resolveTeam(GAME.away.slug!) ?? undefined },
+  home: { name: GAME.home.name, team: resolveTeam(GAME.home.slug!) ?? undefined },
+});
 const AWAY = GAME.away.slug!;
 const HOME = GAME.home.slug!;
 
@@ -85,14 +73,14 @@ function credit(fullName: string, jersey: string | null, stats: Partial<Pick<Not
   };
 }
 /** GAME with NOTE as its note. */
-const notedModel = (): GameModel => {
+const notedModel = (): GameStatsModel => {
   const m = model();
   return { ...m, game: { ...m.game, venue: { ...m.game.venue, text: NOTE } } };
 };
 const withNote =
   (b: BoxScore | undefined, credits: NoteCredit[]): GameStatsLookup =>
   (_id, s) => (s === HOME ? { box: b, unread: false, credits } : { box: undefined, unread: false, credits: [] });
-const homeSide = (m: GameModel, lookup: GameStatsLookup) => buildGameStatsView(m, lookup)!.sides.find((s) => s.key === HOME)!;
+const homeSide = (m: GameStatsModel, lookup: GameStatsLookup) => buildGameStatsView(m, lookup)!.sides.find((s) => s.key === HOME)!;
 
 describe('buildGameStatsView', () => {
   it('lists the scorers, most goals first, and leaves out a player with nothing to show', () => {
@@ -106,11 +94,11 @@ describe('buildGameStatsView', () => {
     const view = buildGameStatsView(model(), only(HOME, b))!;
     const home = view.sides.find((s) => s.key === HOME)!;
     expect(home.scoring!.columns.map((c) => c.label)).toEqual(['G', 'A']);
-    const expected =
-      goals - 1 > 1
-        ? [['Top Scorer', [goals - 1, null]], ['One Goal', [1, 1]], ['Assist Only', [null, 1]]]
-        : [['One Goal', [1, 1]], ['Top Scorer', [goals - 1, null]], ['Assist Only', [null, 1]]];
-    expect(home.scoring!.rows.map((r) => [r.name, r.values])).toEqual(expected);
+    expect(home.scoring!.rows.map((r) => [r.name, r.values])).toEqual([
+      ['Top Scorer', [goals - 1, null]],
+      ['One Goal', [1, 1]],
+      ['Assist Only', [null, 1]],
+    ]);
     expect(home.notes).toEqual([]);
     expect(view.caveat).toBeNull();
     expect(view.legend).toEqual(['G goals', 'A assists']);
@@ -253,8 +241,7 @@ describe('game notes on the game page', () => {
     ]);
     expect(home.goalies!.rows.map((r) => [r.name, r.values, r.noted])).toEqual([['Lacey Sebastian Carattini', [7], true]]);
     // The noted goals count toward the side's score like entered ones.
-    const score = GAME.home.score!;
-    expect(home.notes).toEqual(score === 2 ? [] : [`Scorers are entered for 2 of the ${score} goals.`]);
+    expect(home.notes).toEqual([`Scorers are entered for 2 of the ${GAME.home.score} goals.`]);
   });
 
   it('says a table from the note alone is not all the coach entered when the box score could not be read', () => {
@@ -278,29 +265,6 @@ describe('game notes on the game page', () => {
     const text = textOf(html);
     expect(text).toContain('Emry Borges * (includes a game note)');
     expect(text).toContain(`* Also counts what was written in MaxPreps’ note for this game but not entered as stats: “${NOTE}”.`);
-  });
-
-  it("adds on each game page exactly what the team page adds from that game's note", () => {
-    for (const team of getAllPlayerStatsWithNotes()) {
-      for (const c of team.noteCredits) {
-        const where = `${team.slug} ${c.contestId} ${c.fullName}`;
-        const view = buildGameStatsView(buildGameViewOf(c.contestId)!)!;
-        expect(view, where).not.toBeNull();
-        expect(view.notedFrom).toBe(c.note);
-        const side = view.sides.find((s) => s.key === team.slug)!;
-        // Each credited stat is on the player's marked row, at the credited count: a noted stat is
-        // added only where the coach entered none of it for the game, so the cell is the note's alone.
-        const cell = (table: typeof side.scoring, label: string) => {
-          const at = table?.columns.findIndex((col) => col.label === label) ?? -1;
-          const row = table?.rows.find((r) => r.name === c.fullName || (c.jersey !== null && r.jersey === c.jersey));
-          expect(row?.noted, `${where}: ${label} row marked`).toBe(true);
-          return at >= 0 ? row?.values[at] : undefined;
-        };
-        if (c.goals) expect(cell(side.scoring, 'G'), `${where}: goals`).toBe(c.goals);
-        if (c.assists) expect(cell(side.scoring, 'A'), `${where}: assists`).toBe(c.assists);
-        if (c.saves) expect(cell(side.goalies, 'Sv'), `${where}: saves`).toBe(c.saves);
-      }
-    }
   });
 });
 
@@ -326,35 +290,5 @@ describe('GameStats', () => {
     expect(html, 'no middot').not.toContain('·');
     expect(text).not.toContain(TIEBREAK_CAVEAT);
     expect(renderToStaticMarkup(createElement(GameStats, { model: m, lookup: nothing }))).toBe('');
-  });
-});
-
-describe('every box score in data/field-hockey/player-stats.json', () => {
-  const games = new Map(getSnapshot().games.map((g) => [g.contestId, g]));
-  const finals = [...new Set(getPlayerStats().teams.flatMap((t) => (t.games ?? []).map((b) => b.contestId)))]
-    .map((id) => games.get(id))
-    .filter((g): g is Game => g?.status === 'final');
-
-  it('gives a game a section only with a table in it, and no scoring row of zeros', () => {
-    for (const game of finals) {
-      const view = buildGameStatsView(buildGameViewOf(game.contestId)!);
-      if (!view) continue;
-      expect(view.sides.some((s) => s.scoring || s.goalies), game.contestId).toBe(true);
-      for (const side of view.sides) {
-        expect(Boolean(side.empty), `${game.contestId} ${side.key}`).toBe(!side.scoring && !side.goalies);
-        for (const row of side.scoring?.rows ?? []) expect(row.values.some((v) => (v ?? 0) > 0), row.name).toBe(true);
-      }
-    }
-  });
-
-  it('never says a team whose latest read failed entered nothing', () => {
-    for (const t of getPlayerStats().teams) {
-      if (t.status === 'ok' || t.status === 'none') continue;
-      for (const g of getSnapshot().games) {
-        if (g.home.slug !== t.slug && g.away.slug !== t.slug) continue;
-        const entry = getGameStatsEntry(g.contestId, t.slug as TeamSlug);
-        if (!entry.box) expect(entry.unread, `${t.slug} ${g.contestId}`).toBe(true);
-      }
-    }
   });
 });

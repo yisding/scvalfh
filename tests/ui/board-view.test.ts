@@ -69,6 +69,15 @@ describe('buildBoard', () => {
     for (const b of board) expect(b.next?.text ?? '', VIEW).not.toMatch(/Today|Tomorrow/);
   });
 
+  it('names a day of one round ("3 CCS quarterfinals") and links the bracket; a lone game links its own place', () => {
+    const quarterfinal = (n: number, division: 1 | 2) =>
+      row({ dateKey: '2026-11-07', time: '10:00 AM PT', text: `Game ${n}`, label: 'CCS quarterfinal', href: `/game/${n}`, bracket: `ccs-division-${division}`, leagueIds: ['scval'] });
+    const [scval] = buildBoard([input('scval')], [quarterfinal(1, 1), quarterfinal(2, 1), quarterfinal(3, 2)], '2026-11-03');
+    expect(scval.next, VIEW).toEqual({ term: 'Next', text: 'Sat Nov 7 · 3 CCS quarterfinals', href: '/playoffs#bracket' });
+    const [one] = buildBoard([input('scval')], [quarterfinal(1, 2)], '2026-11-03');
+    expect(one.next?.href, `${VIEW}: a lone game links its place`).toBe('/playoffs#ccs-division-2');
+  });
+
   it('says a league tournament’s champion instead of a next item once it is decided', () => {
     const [mcal] = buildBoard([input('mcal', { champion: 'Tamalpais won the MCAL tournament.' })], [], today);
     expect(mcal.next, VIEW).toEqual({ term: 'Result', text: 'Tamalpais won the MCAL tournament.', href: '#mcal' });
