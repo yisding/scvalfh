@@ -2045,8 +2045,10 @@ by source. Counted from the files on 2026-11-14:
   difference for Olivia Reese Bill (Los Gatos; Vision 14 Gold, a source on the Vision tie she had), Layla Marquez
   (Mitty; MVVC G 14 Red, a past tie beside her current Vision one) and Raya Katelyn Salazar (Mercy Burlingame;
   ENCORE 15 Red); Bella Dieguez (Mt. Pleasant) is "Isabella" on UVAC's 14 Ryan and Suah Han (Leigh) "Ashley
-  (suah)" on Panda 14-1. Each source names the roster's spelling. The other four wait on a second source
-  (`clubs.json`'s note of the day names them). The 56 league clubs with no record are outside
+  (suah)" on Panda 14-1. A sixth, Mia Wang (Monta Vista), is "Miaoqi Wang" on Panda 14-2: no page read joins
+  the two names, and the tie rests on the owner's confirmation that they are one player. Each source names the
+  roster's spelling. The other three wait on the owner (`clubs.json`'s note of the day names them and what a
+  search found). The 56 league clubs with no record are outside
   those regions: the Sacramento area 21, San Joaquin and Stanislaus counties and the foothills 13, Sonoma, Napa
   and Solano 6, Merced to Visalia 6, the North State 6, Northern Nevada 4.
 - **College commitments** (`commits.json`): **12 players at 10 schools, to 12 colleges** (counted 2026-11-25). From the
