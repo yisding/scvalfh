@@ -11,7 +11,8 @@
  * |----------------------------------------------------------------|------------------------------------|
  * | data/field-hockey/snapshot.json raw                                         | ≤ SNAPSHOT_MAX_BYTES (warn > SNAPSHOT_WARN_BYTES), lib/pipeline/steps/assemble.ts: 3.2 MB (warn 2.4 MB) |
  * | `/` HTML gzip and RSC gzip                                     | each ≤ 4.4 × baseline `index`      |
- * | first-load JS of `/`, `/schedule/<league>`, `/teams`, `/teams/<slug>`, `/standings/<league>`, `/leaders` | ≤ baseline + 24 KB |
+ * | first-load JS of `/`, `/schedule`, `/schedule/<league>`, `/teams`, `/teams/<slug>`, `/standings/<league>`, `/leaders` | ≤ baseline + 24 KB |
+ * | first-load JS of `/club-season` (the volleyball build, DESIGN §40)                | ≤ baseline `standings` + 24 KB |
  * | `/standings` (overview) HTML gzip                              | ≤ 1.2 × baseline `standings`       |
  * | each `/standings/<league>` HTML gzip                           | ≤ 1.8 × baseline `standings`       |
  * | each `/schedule/<league>` HTML gzip                            | ≤ 2.0 × baseline `schedule`        |
@@ -93,6 +94,22 @@
  * every other league's postseason is drawn on the page), built on the committed snapshot of 2026-11-03: 83,957 B,
  * 111.7 % of the 75,172 B line, so 4.0 → 5.1 × (95,844 B, 88 %).
  *
+ * THE CLUB SEASON'S HOME (2026-12-06, DESIGN §40): two first-load JS rows, no multiplier moved. `/` renders the
+ * club season's hub in the volleyball build (lib/home.ts), so the `/` lines weigh the hub there and today's score
+ * view is held where it lives: `/schedule` gains a first-load JS row (`index` + 24 KB) in every build, and
+ * `/club-season` one (`standings` + 24 KB) in the build that has the page. app/schedule/page.tsx imports the
+ * first-visit block (components/home/FindYourTeam) in every build and renders it only where `/` is not the score
+ * view; Next counts a client module a route's server modules import as that route's, rendered or not, so in a build
+ * whose home is Scores `/schedule` now loads what `/` loads. Measured on builds of this tree at
+ * SCVAL_BUILD_AT=2026-12-06T12:00:00Z, against the field hockey and volleyball builds of 660f7a2 made for the design
+ * (before → after):
+ *   field hockey `/schedule`  first-load JS 483,414 → 493,145 B (+9,731; `/` is 493,145 B), HTML 915,235 → 915,540 B,
+ *                             no "Find your team" block in it
+ *   volleyball   `/schedule`  first-load JS 482,627 → 492,358 B, HTML 493,302 → 525,079 B (the block and its search
+ *                             index; 43.9 KB gzip of the 70.6 KB line)
+ *   volleyball   `/`          first-load JS 492,144 → 492,358 B; HTML gzip 44.2 → 20.7 KB (the hub)
+ *   volleyball   `/club-season` first-load JS 481,661 B, of the 494,463 B line
+ *
  * The first-load JS budget is what catches config, the registry or zod leaking into the browser
  * through a 'use client' import. The Worker check reads .cloudflare/output when it exists (it is
  * reported, not failed, when the baseline is null); `--worker-only` requires it and checks nothing
@@ -105,7 +122,7 @@ import { gzipSync } from 'node:zlib';
 
 import { LEAGUE_IDS } from '../lib/leagues';
 import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, budgetLabel } from '../lib/pipeline/steps/assemble';
-import { DATA_DIR, HAS_FESTIVAL } from '../lib/sports/current';
+import { DATA_DIR, HAS_CLUB_HUB, HAS_FESTIVAL } from '../lib/sports/current';
 
 const APP = '.next/server/app';
 const STATS = '.next/diagnostics/route-bundle-stats.json';
@@ -177,6 +194,8 @@ if (!workerOnly) {
   // league panels and cards, two Find-your-team grids, two Latest blocks and 99 pinned-card views.
   // The five-league tree measured 52,077 / 31,341 B on its own snapshot at the same build instant;
   // this one 99,016 / 61,010 B (3.88 × / 3.86 ×), 88 % of the new lines (112,429 / 69,494 B).
+  // In a build whose home is the club season (lib/home.ts; volleyball's since 2026-12-06, DESIGN §40) these two lines
+  // weigh the club season's hub, far under them, and today's score view is held by `/schedule`'s lines below.
   check('/ HTML gzip', gz(file('index.html')), 4.4 * baseline.index.htmlGzip, '4.4 × index');
   check('/ RSC gzip', gz(file('index.rsc')), 4.4 * baseline.index.rscGzip, '4.4 × index');
   // 1.2 × since 2026-10-06 (it was 1.0 ×): the overview holds both regions' nine tables, 34,040 B
@@ -195,7 +214,8 @@ if (!workerOnly) {
     check(`/schedule/${id} HTML gzip`, gz(file(`schedule/${id}.html`)), 2.0 * baseline.schedule.htmlGzip, '2.0 × schedule');
   }
   // 0.6 × since 2026-10-06 (it was 0.5 ×): Recent and Next per region, 62,263 B (38,622 before),
-  // 86 % of 72,266 B.
+  // 86 % of 72,266 B. In a build whose home is the club season it also carries the first-visit "Find your team"
+  // block and its search index, which move with the score view (DESIGN §40).
   check('/schedule HTML gzip', gz(file('schedule.html')), 0.6 * baseline.schedule.htmlGzip, '0.6 × schedule');
   // 49 teams on 2026-10-04: 27,546 B (2.85 ×, 95 % of the line), from 25,316 B for the 43 teams
   // of the four-league tree built the same day.
@@ -308,6 +328,11 @@ if (!workerOnly) {
     const stats = JSON.parse(readFileSync(STATS, 'utf8')) as Array<{ route: string; firstLoadUncompressedJsBytes: number }>;
     const js: Array<[route: string, base: BaselineName]> = [
       ['/', 'index'],
+      // Today's score view wherever it lives (DESIGN §40), sized like `/`: in a build whose home is Scores it now
+      // loads what `/` loads, because app/schedule/page.tsx imports the first-visit block's client module in every
+      // build and Next counts it as the route's, rendered or not (header comment, THE CLUB SEASON'S HOME); in a
+      // build whose home is the club season it renders that block, and `/` weighs the hub.
+      ['/schedule', 'index'],
       ['/schedule/[league]', 'schedule'],
       ['/teams', 'teams'],
       ['/teams/[slug]', 'teams'],
@@ -332,6 +357,9 @@ if (!workerOnly) {
             (route): [string, BaselineName] => [route, 'standings'],
           )
         : []),
+      // The club season's hub (DESIGN §40) is a server page with no client module of its own, so it sits with the
+      // festival's rows. In a build whose home it is, `/` above is the same page.
+      ...(HAS_CLUB_HUB ? [['/club-season', 'standings'] as [string, BaselineName]] : []),
     ];
     for (const [route, base] of js) {
       const row = stats.find((r) => r.route === route);
