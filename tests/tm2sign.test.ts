@@ -476,6 +476,11 @@ describe('normalize', () => {
       winnerFinishes: null,
     });
     expect(pools[2].complete).toBe(false);
+    const finishing = capture('scheduler-pool-brackets-2136-10258') as Row[];
+    finishing.find((p) => p.id === 178075)!.winner_finishes_position_number = 7;
+    const finished = normalizePoolBrackets(finishing, 2136);
+    expect(finished.find((p) => p.id === 178075)!.winnerFinishes).toBe(7);
+    expect(finished.find((p) => p.id === 176504)!.winnerFinishes).toBeNull();
     expect(Object.keys(pools[0]).sort()).toEqual([
       'abbreviation', 'complete', 'divisionId', 'groupId', 'id', 'kind', 'label', 'name', 'order', 'roundId', 'teams', 'winnerFinishes',
     ]);
@@ -713,9 +718,21 @@ describe('normalize', () => {
     const edited = normalizeStandings(raw, 10252);
     expect(edited.rows.map((r) => r.teamId)).toEqual([246390, 248400, 246624]);
     expect(edited.rows[0].rounds).toEqual([]);
+    const listed = capture('league-standings-10252') as Row[];
+    listed[0].rounds = [{ group_id: 34920, finish: 6, league_score: 441.75 }];
+    expect(() => normalizeStandings(listed, 10252)).toThrow();
     const placeless = capture('league-standings-10252') as Row[];
     placeless[0].place = null;
     expect(normalizeStandings(placeless, 10252).rows.map((r) => r.teamId)).toEqual([248400, 246624, 246390]);
+    const twoPlaceless = capture('league-standings-10252') as Row[];
+    twoPlaceless[0].place = null;
+    twoPlaceless[1].place = null;
+    twoPlaceless.sort((a, b) => (b.team_id as number) - (a.team_id as number));
+    expect(normalizeStandings(twoPlaceless, 10252).rows.map((r) => r.teamId)).toEqual([246624, 246390, 248400]);
+    const sharedPlace = capture('league-standings-10252') as Row[];
+    sharedPlace[1].place = 1;
+    sharedPlace.reverse();
+    expect(normalizeStandings(sharedPlace, 10252).rows.map((r) => r.teamId)).toEqual([246390, 248400, 246624]);
     const twice = capture('league-standings-10252') as Row[];
     expect(() => normalizeStandings([...twice, twice[0]], 10252)).toThrow('is listed twice');
     const badKey = capture('league-standings-10252') as Row[];
