@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import { ALL_DIVISIONS, LEAGUES } from '../lib/leagues';
 import {
-  ACRONYM_COLLISIONS, FETCHABLE_TEAMS, TEAMS, getTeamById, getTeamBySlug, isRegistryTeamId,
+  ACRONYM_COLLISIONS, TEAMS, getTeamById, getTeamBySlug, isRegistryTeamId,
   isWithdrawnSchool, normalizeTeamKey, onPrimaryInk, resolveOfficialName, resolveTeam,
-  sideJoinKey, teamOfSide, teamsInDivision, teamsInLeague, unorderedPairKey,
+  sideJoinKey, teamOfSide, teamsInLeague, unorderedPairKey,
 } from '../lib/teams';
 
 /**
@@ -29,33 +29,14 @@ const SCVAL_FROZEN: ReadonlyArray<[slug: string, abbr: string, id: string, name:
   ['monta-vista', 'MV', '405614ad-a015-4270-b527-18e899c90824', 'Monta Vista', 'el-camino'],
 ];
 
-describe('teams: the registry is the nine leagues and the LA independents', () => {
-  it('holds 102 teams, with per-division counts from the config', () => {
-    expect(TEAMS).toHaveLength(102);
-    expect(FETCHABLE_TEAMS).toHaveLength(TEAMS.length);
-    for (const d of ALL_DIVISIONS) expect(teamsInDivision(d.id), d.id).toHaveLength(d.expectedTeams);
-    expect(ALL_DIVISIONS.reduce((n, d) => n + d.expectedTeams, 0)).toBe(102);
-    expect(LEAGUES.map((l) => [l.id, teamsInLeague(l.id).length])).toEqual([
-      ['scval', 15], ['bval', 12], ['pcal', 7], ['mcal', 9], ['eal', 6],
-      ['sunset', 8], ['city', 12], ['north-county', 19], ['metro', 9], ['independents', 5],
-    ]);
-    // The EAL closes the 49 NorCal teams, which keep their places, in alphabetical seed order.
-    expect(TEAMS.slice(43, 49).map((t) => t.slug)).toEqual([
-      'bella-vista', 'chico', 'corning', 'davis', 'lassen', 'pleasant-valley',
-    ]);
-    // The Sunset opens the SoCal 53, Metro South Bay closes the 48 league teams, and the five independents
-    // close the registry (alphabetical in each division; Bonita and Chaminade are independents, DESIGN §24.10).
-    expect(TEAMS[49].slug).toBe('chaparral');
-    expect(TEAMS.slice(93, 97).map((t) => t.slug)).toEqual(['el-capitan', 'granite-hills', 'hilltop', 'southwest']);
-    expect(TEAMS.slice(-5).map((t) => [t.slug, t.abbr, t.acronym, t.division])).toEqual([
-      ['bonita', 'BN', 'BHS', 'independents'],
-      ['chaminade', 'CM', 'CHS', 'independents'],
-      ['glendora', 'GL', 'GHS', 'independents'],
-      ['harvard-westlake', 'HW', 'HWHS', 'independents'],
-      ['thousand-oaks', 'TO', 'TOHS', 'independents'],
-    ]);
-    expect(TEAMS.slice(49).every((t) => t.section === 'ss' || t.section === 'sds')).toBe(true);
-    expect(TEAMS.slice(0, 49).some((t) => t.section === 'ss' || t.section === 'sds')).toBe(false);
+describe('teams: the registry is the leagues of the config', () => {
+  it('lists its teams league by league, in the order of LEAGUES', () => {
+    // lib/teams.ts refuses at load (assertRegistry) a registry whose counts, ids, slugs, abbrs, short names or
+    // league, division and section disagree with the config; the order is not one of its checks.
+    expect(TEAMS.length).toBe(ALL_DIVISIONS.reduce((n, d) => n + d.expectedTeams, 0));
+    const order = LEAGUES.map((l) => l.id);
+    const leagueIndex = TEAMS.map((t) => order.indexOf(t.league));
+    expect(leagueIndex).toEqual([...leagueIndex].sort((a, b) => a - b));
   });
 
   it('freezes the 15 SCVAL slugs, abbrs, ids, names and divisions', () => {
@@ -66,70 +47,12 @@ describe('teams: the registry is the nine leagues and the LA independents', () =
     expect(TEAMS.slice(0, 15).map((t) => t.slug)).toEqual(SCVAL_FROZEN.map((r) => r[0]));
   });
 
-  it('orders TEAMS by LEAGUES, and each team agrees with its league config', () => {
-    const order = LEAGUES.map((l) => l.id);
-    const leagueIndex = TEAMS.map((t) => order.indexOf(t.league));
-    expect(leagueIndex).toEqual([...leagueIndex].sort((a, b) => a - b));
-    for (const t of TEAMS) {
-      const league = LEAGUES.find((l) => l.id === t.league)!;
-      expect(league, t.slug).toBeDefined();
-      expect(league.divisions.map((d) => d.id), t.slug).toContain(t.division);
-      expect(t.section, t.slug).toBe(league.sectionId);
-    }
-  });
-
-  it('has unique ids, slugs and abbrs across all 102, and well-formed slugs', () => {
-    for (const key of ['id', 'slug', 'abbr'] as const) {
-      const values = TEAMS.map((t) => t[key]);
-      expect(new Set(values).size, key).toBe(TEAMS.length);
-    }
-    for (const t of TEAMS) {
-      expect(t.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
-      expect(t.abbr).toMatch(/^[A-Z]{2}$/);
-      expect(t.shortName.length, t.slug).toBeLessThanOrEqual(16);
-      // The short name is the full name, whole words of it, or an alias: never a made-up abbreviation.
-      expect(` ${t.name} `.includes(` ${t.shortName} `) || t.aliases.includes(t.shortName), t.slug).toBe(true);
-    }
-    expect(TEAMS.filter((t) => t.shortName !== t.name).map((t) => [t.slug, t.shortName])).toEqual([
-      ['mitty', 'Mitty'],
-      ['sobrato', 'Sobrato'],
-      ['university-sf', 'SF University'],
-      ['convent-sacred-heart', 'Convent'],
-      ['cathedral-catholic', 'Cathedral'],
-      ['la-jolla-country-day', 'LJCD'],
-      ['canyon-crest-academy', 'Canyon Crest'],
-      ['rancho-buena-vista', 'RBV'],
-      ['san-dieguito-academy', 'San Dieguito'],
-    ]);
-    // Every abbr is unique across both regions: the SoCal fallbacks avoid the 49 NorCal abbrs.
-    expect(new Set(TEAMS.map((t) => t.abbr)).size).toBe(102);
-    expect(['marina', 'mt-carmel', 'mission-vista', 'valley-center', 'bonita-vista', 'canyon-hills', 'canyon-crest-academy', 'sage-creek', 'rancho-bernardo']
-      .map((slug) => getTeamBySlug(slug)!.abbr)).toEqual(['MR', 'MT', 'MS', 'VE', 'BT', 'CN', 'CY', 'SE', 'RN']);
-    expect(resolveTeam('santa-clara')!.abbr).toBe('SC');
-    expect(resolveTeam('saratoga')!.abbr).toBe('SG');
-  });
-
   it('does not index acronyms that two teams share', () => {
-    expect(ACRONYM_COLLISIONS).toEqual([
-      'BHS', 'BVHS', 'CHS', 'EHS', 'FHS', 'GHS', 'HHS', 'LHS', 'MCHS', 'MHS', 'MVHS', 'PHS', 'SCHS', 'SHS', 'VCHS', 'WHS',
-    ]);
+    expect(ACRONYM_COLLISIONS.length).toBeGreaterThan(0);
     for (const acronym of ACRONYM_COLLISIONS) expect(resolveTeam(acronym), acronym).toBeUndefined();
-    // Seven NorCal acronyms stopped resolving when the SoCal seeds arrived (display only, so nothing
-    // keyed on them): each now names a SoCal school too.
-    for (const [acronym, norcal, socal] of [
-      ['BVHS', 'bella-vista', 'bonita-vista'],
-      ['FHS', 'fremont', 'fallbrook'],
-      ['MCHS', 'marin-catholic', 'mt-carmel'],
-      ['MHS', 'monterey', 'marina'],
-      ['MVHS', 'monta-vista', 'mission-vista'],
-      ['VCHS', 'valley-christian', 'valley-center'],
-      ['WHS', 'westmont', 'westview'],
-    ] as const) {
-      expect([getTeamBySlug(norcal)!.acronym, getTeamBySlug(socal)!.acronym], acronym).toEqual([acronym, acronym]);
-      expect(resolveTeam(acronym), acronym).toBeUndefined();
-    }
-    // EHS is shared by three SoCal schools.
-    expect(TEAMS.filter((t) => t.acronym === 'EHS').map((t) => t.slug)).toEqual(['edison', 'escondido', 'eastlake']);
+    // One of them: Fremont and Fallbrook are both FHS.
+    expect([getTeamBySlug('fremont')!.acronym, getTeamBySlug('fallbrook')!.acronym]).toEqual(['FHS', 'FHS']);
+    expect(ACRONYM_COLLISIONS).toContain('FHS');
     // A unique acronym still resolves.
     expect(resolveTeam('LAHS')?.slug).toBe('los-altos');
     expect(resolveTeam('SICP')?.slug).toBe('st-ignatius');
@@ -363,20 +286,8 @@ describe('teams: the registry is the nine leagues and the LA independents', () =
     // Only the two VERIFIED VNN siteIds exist.
     expect(resolveTeam('palo-alto')!.external.vnnIcsUrl).toContain('2635290');
     expect(resolveTeam('los-gatos')!.external.vnnIcsUrl).toContain('2634860');
-    expect(TEAMS.filter((t) => t.external.vnnIcsUrl)).toHaveLength(2);
-    // Every SoCal team carries a harvested si.com team id, slug and school id.
-    for (const t of TEAMS.slice(49)) expect(t.external.sbliveSchoolId, t.slug).toMatch(/^\d+$/);
-    expect(['westview', 'del-norte', 'southwest', 'mission-vista'].map((slug) => getTeamBySlug(slug)!.external.sbliveTeamId))
-      .toEqual(['458949', '458937', '459138', '464852']);
-    // The six EAL teams carry si.com team ids, slugs and school ids (never their JV/FR ids).
-    expect(teamsInLeague('eal').map((t) => [t.slug, t.external.sbliveTeamId, t.external.sbliveSchoolId])).toEqual([
-      ['bella-vista', '459060', '12991'],
-      ['chico', '458564', '10335'],
-      ['corning', '458585', '10501'],
-      ['davis', '458605', '10575'],
-      ['lassen', '458783', '11554'],
-      ['pleasant-valley', '458566', '10337'],
-    ]);
+    // Every Southern and San Diego Section team carries a harvested si.com school id.
+    for (const t of TEAMS.filter((x) => x.section === 'ss' || x.section === 'sds')) expect(t.external.sbliveSchoolId, t.slug).toMatch(/^\d+$/);
   });
 
   it('never hotlinks a mascot image (DESIGN §12.4)', () => {

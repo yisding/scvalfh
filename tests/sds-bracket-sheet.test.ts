@@ -3,6 +3,8 @@
  * the three tabs of both sheets as their CSV exports read on 2026-11-06 (tests/fixtures/sds/sheet-2026/, the
  * live 2026 sheet with the first round and the Open quarterfinals posted; tests/fixtures/sds/sheet-2025/, last
  * season's finished sheet, whose results are checked against data/field-hockey/history-brackets-2025-26.json).
+ * The 2026 tabs are read with the 2026 bracket file as it stood when they were captured
+ * (tests/fixtures/sds/brackets-2026.json), not with whichever season's file is committed.
  */
 
 import { readFileSync } from 'node:fs';
@@ -11,7 +13,8 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { getHistoryBrackets } from '../lib/history/history';
-import { SDS_BRACKETS_FILE, sdsDivisionTeams } from '../lib/postseason/sds-brackets-file';
+import { sdsDivisionTeams } from '../lib/postseason/sds-brackets-file';
+import type { SdsBracketsFile } from '../lib/postseason/sds-brackets-schema';
 import {
   headerDate,
   parseScore,
@@ -26,11 +29,14 @@ import { REPO } from './helpers';
 const csv = (year: 2025 | 2026, division: string) =>
   readFileSync(path.join(REPO, 'tests', 'fixtures', 'sds', `sheet-${year}`, `${division}.csv`), 'utf8');
 
-const divisionsOf = (file: typeof SDS_BRACKETS_FILE): SdsSheetDivision[] =>
+/** The 2026 brackets the 2026 tabs were captured against (a copy of data/field-hockey/sds-brackets-2026.json). */
+const BRACKETS_2026 = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'sds', 'brackets-2026.json'), 'utf8')) as SdsBracketsFile;
+
+const divisionsOf = (file: SdsBracketsFile): SdsSheetDivision[] =>
   file.divisions.map((d) => ({ id: d.id, label: d.label, teams: sdsDivisionTeams(d) }));
 
 function readAll(year: 2025 | 2026): { results: SdsSheetResult[]; fixtures: SdsSheetFixture[]; warnings: string[] } {
-  const divisions = divisionsOf(year === 2026 ? SDS_BRACKETS_FILE : seedsFromHistory('sds'));
+  const divisions = divisionsOf(year === 2026 ? BRACKETS_2026 : seedsFromHistory('sds'));
   const results: SdsSheetResult[] = [];
   const fixtures: SdsSheetFixture[] = [];
   const warnings: string[] = [];
@@ -130,7 +136,7 @@ describe('the 2026 sheet (read 2026-11-06)', () => {
       ',,San Marcos HS,',
       '#3,San Dieguito Academy,1-0,',
     ].join('\n');
-    const read = parseSdsBracketTab(finished, divisionsOf(SDS_BRACKETS_FILE).find((d) => d.id === 'division-1')!);
+    const read = parseSdsBracketTab(finished, divisionsOf(BRACKETS_2026).find((d) => d.id === 'division-1')!);
     expect(read.recognised).toBe(true);
     if (!read.recognised) return;
     expect(read.warnings).toEqual([]);
@@ -176,7 +182,7 @@ describe('the 2025 sheet', () => {
 });
 
 describe('what is not read', () => {
-  const div = divisionsOf(SDS_BRACKETS_FILE).find((d) => d.id === 'division-1')!;
+  const div = divisionsOf(BRACKETS_2026).find((d) => d.id === 'division-1')!;
 
   it('a tab whose title is not the division’s', () => {
     expect(parseSdsBracketTab(csv(2026, 'open'), div)).toMatchObject({ recognised: false });

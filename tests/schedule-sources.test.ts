@@ -2,16 +2,15 @@
  * Games the feeds do not carry (owner decisions of 2026-11-14): a league's official fixture no source lists is on
  * the schedule as a game (lib/results/fixture-games.ts), a game an official source has is added from config
  * (the fixture ledger’s listings), a Section final is at the Section's site, and a playoff game is filed under its event.
+ *
+ * The rules are tested on games built here. Where a test reads what the site serves, it is the finished 2026 season
+ * (tests/fixtures/field-hockey-2026-final, through lib/data), never the committed snapshot.
  */
 
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
-import { dayGroups } from '../components/schedule/day-summary';
-import { describeGame } from '../components/ui/describe-game';
 import { classifyGame } from '../lib/classify';
-import * as data from '../lib/data';
 import { gameHref, gameIdToParam, isOfficialContestId, officialContestId, paramToGameId } from '../lib/game-id';
-import { tournamentBracketView } from '../components/playoffs/tournament-bracket-view';
 import { LEDGER_VIEW } from '../lib/fixtures/ledger';
 import { getLeague } from '../lib/leagues';
 import { roundSiteOf, withRoundSite } from '../lib/postseason/round-site';
@@ -20,6 +19,20 @@ import { fixtureGame, withFixtureGames } from '../lib/results/fixture-games';
 import { addedGame, applyResultCorrection, resolveResult, withAddedGames } from '../lib/results/result';
 import type { AddedGame, OfficialFixture } from '../lib/types';
 import { game } from './game-builder';
+import { stubFinal2026Snapshot } from './helpers';
+
+// lib/data, and the three views that import it, are loaded after the stub: no module here reads the committed snapshot.
+stubFinal2026Snapshot();
+let data: typeof import('../lib/data');
+let dayGroups: typeof import('../components/schedule/day-summary').dayGroups;
+let describeGame: typeof import('../components/ui/describe-game').describeGame;
+let tournamentBracketView: typeof import('../components/playoffs/tournament-bracket-view').tournamentBracketView;
+beforeAll(async () => {
+  data = await import('../lib/data');
+  ({ dayGroups } = await import('../components/schedule/day-summary'));
+  ({ describeGame } = await import('../components/ui/describe-game'));
+  ({ tournamentBracketView } = await import('../components/playoffs/tournament-bracket-view'));
+});
 
 const FETCHED = '2026-11-14T12:00:00.000Z';
 
@@ -61,9 +74,10 @@ describe('an official fixture no source lists is a game on the schedule', () => 
     expect(withFixtureGames([matched], [fixture], '2026-11-14', FETCHED).listed).toEqual([]);
   });
 
-  it('is how the site reads the committed snapshot: no bare fixture is left', () => {
+  it('is how the site reads a snapshot (the finished 2026 season’s): no bare fixture is left', () => {
     expect(data.getOfficialFixtures()).toEqual([]);
     const listed = data.getGames().filter((g) => isOfficialContestId(g.contestId) && g.official);
+    expect(listed.length).toBeGreaterThan(0);
     for (const g of listed) expect([g.home.score, g.countsFor], g.contestId).toEqual([null, g.official!.division]);
   });
 });
@@ -154,7 +168,7 @@ describe('a result whose source names the tiebreak winner and no tally', () => {
     const id = 'dbac5f77-1d98-4463-9b49-739a7943446b';
     const mp = game({ home: 'granite-hills', away: 'hilltop', hs: 1, as: 0, league: false, date: '2026-10-30', contestId: id });
     const withSi = { ...mp, provenance: { ...mp.provenance, scoreConflict: { sblive: { home: 2, away: 1 }, note: 'Sources disagree.' } } };
-    const g = data.getGameById(id) ?? applyResultCorrection(withSi);
+    const g = applyResultCorrection(withSi);
     expect([g.home.score, g.away.score, g.otPeriods, g.decider, g.shootout]).toEqual([0, 0, 1, 'SO', null]);
     expect([g.home.result, g.away.result]).toEqual(['W', 'L']);
     expect(describeGame(g).sentence).toBe('Granite Hills 0, Hilltop 0, final; Granite Hills won in a shootout.');
@@ -198,8 +212,12 @@ describe('where a postseason game is, and where it is filed', () => {
 describe('the EAL Super Regional as a bracket (components/playoffs/tournament-bracket-view.ts)', () => {
   const ps = getLeague('eal').postseason;
   if (ps.kind !== 'unbracketed-tournament' || !ps.bracket) throw new Error('the EAL config carries the day’s bracket');
-  const games = data.getGames().filter((g) => g.postseason?.kind === 'league-postseason' && g.postseason.leagueId === 'eal');
-  const view = tournamentBracketView(ps.bracket.games, games, '2026-11-14', '1 v 1s');
+  const bracket = ps.bracket.games;
+  let view: ReturnType<typeof tournamentBracketView>;
+  beforeAll(() => {
+    const games = data.getGames().filter((g) => g.postseason?.kind === 'league-postseason' && g.postseason.leagueId === 'eal');
+    view = tournamentBracketView(bracket, games, '2026-11-14', '1 v 1s');
+  });
 
   it('draws the first round, the semifinals and the final, with the top two on byes and no seed printed', () => {
     expect(view.division.rounds.map((r) => [r.name, r.cards.length, r.byes])).toEqual([
@@ -238,7 +256,7 @@ describe('the EAL Super Regional as a bracket (components/playoffs/tournament-br
   });
 
   it('leaves what depends on an unknown winner open', () => {
-    const none = tournamentBracketView(ps.bracket!.games, [], '2026-10-01', '1 v 1s');
+    const none = tournamentBracketView(bracket, [], '2026-10-01', '1 v 1s');
     const [semi] = none.division.rounds[1].cards;
     expect('tbd' in semi.bottom ? semi.bottom.tbd : null).toBe('Winner of Chico v Corning');
     expect(semi.status).toBe('scheduled');
