@@ -95,25 +95,26 @@ jobs:
           [ -n "$FORCE" ] && args+=(--force)
           pnpm fetch-jv "${args[@]}"
 
-      # tests/val-soccer.test.ts loads every data file of the build through its validating loader, and
-      # tests/jv-hub.test.ts (which reads the job's SCVAL_SPORT) holds the 6th/7th pages to the games just fetched. When
-      # they fail and the JV file changed in this run, it goes back to the committed one and they run again, so only a
-      # bad snapshot blocks the commit. tests/game-aliases.test.ts follows every old game URL of the snapshot to its page.
+      # The refresh gate, tests/refresh, with the job's SCVAL_SPORT (tests/refresh/sport.ts): every data file of the
+      # build loads through its validating loader, its joins hold and its pages render, whatever the league posted.
+      # Nothing else of the suite runs here; the tests of fixed logic run in ci.yml, where no refresh can fail them.
+      # When the gate fails and the JV file changed in this run, it goes back to the committed one and the gate runs
+      # again, so only a bad snapshot blocks the commit.
       - name: Test
         id: test
         run: |
           set -uo pipefail
-          run() { pnpm exec vitest run tests/val-soccer.test.ts tests/jv-hub.test.ts tests/game-aliases.test.ts; }
+          run() { pnpm exec vitest run tests/refresh; }
           if run; then exit 0; fi
           if git diff --quiet -- data/val-soccer/jv.json; then
-            echo "::error::tests/val-soccer.test.ts failed and the JV file did not change in this run"
+            echo "::error::the refresh tests (tests/refresh) failed and the JV file did not change in this run"
             exit 1
           fi
-          echo "::warning::tests/val-soccer.test.ts failed; testing again with the committed JV file"
+          echo "::warning::the refresh tests (tests/refresh) failed; testing again with the committed JV file"
           git checkout -- data/val-soccer/jv.json
           echo "restored=true" >> "$GITHUB_OUTPUT"
           mkdir -p "$HELD_BACK_DIR"
-          echo "tests/val-soccer.test.ts, tests/jv-hub.test.ts or tests/game-aliases.test.ts failed with this run's data/val-soccer/jv.json (see the run's Test step)" > "$HELD_BACK_DIR/jv.txt"
+          echo "the refresh tests (tests/refresh) failed with this run's data/val-soccer/jv.json (see the run's Test step)" > "$HELD_BACK_DIR/jv.txt"
           run
 
       - name: Commit the data that changed

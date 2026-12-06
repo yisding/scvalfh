@@ -167,14 +167,14 @@ jobs:
         timeout-minutes: 10
         run: scripts/refresh-player-registry.sh soccer
 
-      # tests/soccer.test.ts loads every soccer data file through its validating loader, and tests/jv-hub.test.ts
-      # (which reads the job's SCVAL_SPORT) holds the JV pages to the JV games just fetched. When they fail,
-      # scripts/refresh-test.sh puts back the one file group they refuse (this run's JV games, freshman games, stats or rosters with
-      # the registry) and keeps the others, so only a bad snapshot blocks the commit.
-      # tests/game-aliases.test.ts follows every old game URL of the snapshot (lib/game-urls.ts aliases) to its page.
+      # The refresh gate, tests/refresh, with the job's SCVAL_SPORT (tests/refresh/sport.ts): every soccer data file
+      # loads through its validating loader, its joins hold and its pages render, whatever the sources posted. Nothing
+      # else of the suite runs here; the tests of fixed logic run in ci.yml, where no refresh can fail them. When the
+      # gate fails, scripts/refresh-test.sh puts back the one file group it refuses (this run's JV games, freshman games, stats or rosters with the registry)
+      # and keeps the others, so only a bad snapshot blocks the commit.
       - name: Test
         id: test
-        run: scripts/refresh-test.sh soccer tests/soccer.test.ts tests/jv-hub.test.ts tests/freshman.test.ts tests/game-aliases.test.ts
+        run: scripts/refresh-test.sh soccer tests/refresh
 
       # Never fatal. The curated files' records the new rosters no longer support (a departed player, a re-entered
       # roster, a corrected grade): the loaders leave them out of the build instead of failing it
