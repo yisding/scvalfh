@@ -4495,9 +4495,10 @@ built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
   files (MULTI-SPORT, "Season names") and pages built like
   `/festival`'s (DESIGN §35): one per age group (pools and brackets for each league day, then the season standings),
   one per team (its matches with set scores and its place after each round), the club pages (`/clubs/<slug>`) linking
-  their teams through §1.17's `clubSlugs`, and the schedule by day, court site and time. Refreshed on league
-  weekends only, like the festival workflows. The plan, with its requirements and the decisions still open, is
-  docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
+  their teams through §1.17's `clubSlugs`, and the schedule by day, court site and time. Refreshed often on
+  league weekends, like the festival workflows, and once a day between them. The plan, with its requirements and
+  the owner's decisions (all taken on 2026-12-06), is docs/MULTI-SPORT.md, "Club volleyball on the volleyball
+  build".
 
 ### 1.6 Rejected sources (one line each)
 

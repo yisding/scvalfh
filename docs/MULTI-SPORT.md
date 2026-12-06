@@ -458,7 +458,8 @@ tournament pages).
 `SPORT_FEATURES` (`lib/sports/current.ts`; not `clubSeason`, which `club-rosters.json`'s `leagues[]` already uses
 for a league's school year), starting with the NCVA Girls Power League (TM2Sign event 2585, Jan 9 –
 May 23, 2027, 28 days of play). It is built like `/festival`: an event registry, one committed JSON file per event,
-thin route files round shared page bodies, a refresh workflow that runs on days of play only. It does not reuse
+thin route files round shared page bodies, a refresh workflow that runs often on days of play and once a day
+otherwise. It does not reuse
 festival's schema, which holds goals, ties, Eastern time and TourneyMachine's bracket boxes; volleyball needs sets
 and set points, Pacific time, and rounds that hold groups that hold pools and brackets. The fetcher and the pages
 are built on last season's finished league (event 2136) and go live when the NCVA turns the 2027 league's results
@@ -571,7 +572,11 @@ read from its site, and the league's) and two lists of its players. Instead, one
   (`G16RROCK2NC`), which is the same in every event of a season (checked on last season's league and Presidents
   Day: 170 shared codes, 169 under the same name); the id in an event's feed is not, and `club_team_id` is the
   club's slot for an age group, which holds other players a season later. A row with no code (15 of the league's
-  889) is a team by its row id, in that event only. Field hockey's
+  889) is a team by its row id, in that event only. The code joins the Power League and the one-off tournaments
+  and qualifiers only: the Premier League is a second league whose teams are other teams, so its rows never join
+  a Power League team's season, and a Premier League team is its own team, by its code within that league (or
+  its row id where it has none). A code found in both leagues (one of the Premier League's 218 last season, under
+  another team's name) is reported for a person and joins nothing. Field hockey's
   festival and Shooting Star pages show the cost of the other way: the same team has a page in each.
 - *The club page, in order:* who the club is (as now); its teams this season from the league's feed, by age group,
   each with its place, its next day of play and the tracked players on it (name and school; the grade, the status
@@ -665,8 +670,8 @@ requests under "Ready to build".
    (place, league points by round, matches by day with set scores, court and site); a schedule page per day of
    play; the follow list. The club's page, which is `/clubs/<slug>` reworked ("One club page" above), and the
    grouping of its players by team in every build. The players' links in both directions.
-4. *Launch (the week of Jan 4; 8).* When event 2585's flag turns on: the first fetch and the workflow's crons
-   derived from the posted schedule.
+4. *Launch (the week of Jan 4; 8).* The workflow lands with its crons derived from the posted schedule, writing
+   nothing until event 2585's flag turns on; its first run after that is the first fetch.
 5. *From January.* The tournaments and the Premier League; the weekly roster fetch and comparison, so the 2027
    teams gain their players.
 6. *After May 23.* The league stays as the season's record, as the festival pages do, until the volleyball build
@@ -676,8 +681,11 @@ requests under "Ready to build".
 **Requirements.**
 
 - *Data.*
-  - Nothing is published for an event or a round whose public flag is off. If a flag turns off after launch, the
-    committed file stays and the job fails where it can be seen.
+  - Nothing is published for an event or a round whose public flag is off. The event file records each flag as
+    read. If a flag turns off after launch, the refresh commits the file with that flag off and its results
+    left out (the schedule and teams stay), so the pages stop showing what the NCVA has withdrawn on the next
+    build, and the run also opens an issue so a person looks. When the flag turns back on, the next refresh
+    restores them.
   - The NCVA's own order, finishes and league points are printed (a fractional score as given); no tiebreak is
     recomputed, and a pool shows no rank until the source says it is complete (festival's rule, DESIGN §35). The
     feed has no pool table: a pool's wins, losses and sets are counted from its matches, and its order of finish
@@ -715,10 +723,19 @@ requests under "Ready to build".
   - Every page says "Scores as of …, from the NCVA's results on TM2Sign". A "Live" mark only inside the
     refresh windows (DESIGN §39.2, as festival's pages), never from the last refresh alone.
 - *Refresh and deploy.*
-  - `update-data-ncva.yml`, on days of play only, its crons printed by a script and held to it by
-    `tests/workflows.test.ts`, as festival's are.
+  - `update-data-ncva.yml`, its crons printed by a script and held to it by `tests/workflows.test.ts`, as
+    festival's are: the frequent refreshes on days of play, and one daily run on every other day from when the
+    workflow lands to May 23.
   - On a day of play: the day's matches by `filter[date]` (under ten requests) every 10 to 15 minutes, and one
-    whole-event read that night. Midweek: one daily check for a newly posted round.
+    whole-event read that night. On other days the daily run is a whole-event read, which finds a newly posted
+    round or a moved match. Until the event's flag first turns on it writes nothing, so the workflow can land
+    before the NCVA turns the 2027 results on, and its first run after that is the one that publishes them.
+  - *A day read updates its day; only a whole read replaces the file.* A `filter[date]` read upserts that day's
+    matches by match id into the event file and leaves every other match, round, pool and team as it is. A match
+    the file has on that day and the read lacks is kept, unless the day's read is complete (its last page
+    reached) and the match has no score, in which case it has moved and the night's whole read places it. The
+    file is replaced only by a whole-event read with every list read to its last page and the counts the source
+    gives (`total`) matched.
   - *Its own concurrency group, `update-data-ncva`, with festival's retried push.* Not the shared `update-data`
     group: GitHub keeps one pending run per group and a newer one cancels it, and from January to March soccer's,
     basketball's and the VAL's refreshes hold that group at 6:30 to about 7:40 AM and 9:30 to about 10:40 PM
@@ -729,8 +746,8 @@ requests under "Ready to build".
     refresh's pull and push and fail that one (`update-data-sport.yml` pushes once, with no retry), would be 28
     days here, so the launch pull request gives `update-data-sport.yml` the same retried push. The night read is
     timed clear of those windows.
-  - A write that would drop scored matches is refused. Festival leans on TourneyMachine's version stamp, which
-    this feed does not have.
+  - A write that would drop scored matches is refused, whichever read it comes from. Festival leans on
+    TourneyMachine's version stamp, which this feed does not have.
   - Every push to `main` builds all five Workers. Festival's refresh did that for three days; 28 days of play is
     another scale, so the Cloudflare build allowance is checked first, or builds are limited by path.
 - *Gates.*
@@ -765,7 +782,8 @@ tests and green on its own:
    2136, and the 2026 league committed as `data/volleyball/ncva-league-2025-26.json`, with `seasonFileNames` and
    `tests/season-names.test.ts` taught the new kind ("Season names" above). Tests: the schema's invariants (every
    match's teams and pool exist, a team's row ids share its code, set points agree with sets won), the refusal to
-   drop scored matches, and that nothing is written while a public flag is off.
+   drop scored matches, that a day read upserts its day and removes no other day's match, that nothing is
+   written before a public flag first turns on, and that a flag turned off leaves its results out of the file.
 4. *The join.* Ties to teams by cited row id, with the check above, and the weekly report of a tie whose roster no
    longer lists the player.
 5. *The club season's pages*, behind `clubLeague`: the hub's league blocks, an age group, a team's season, a day
