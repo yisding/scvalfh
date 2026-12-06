@@ -2042,10 +2042,25 @@ by source. Counted from the files on 2026-11-14:
   `pnpm compare-club-rosters:volleyball` reports 25 roster matches at these clubs (17 varsity, 8 JV), and each
   is now a tie on a roster alone (medium, current): Urban Volleyball Athletic Club 7, SBND Elite 6, White Stone 5,
   Lakas 3, Apex 2, Bay Area Eagles 2; 17 on a 2026 Power League roster and 8 on a 2027 one. Every cited roster was
-  re-read on TM2Sign and still lists the name. Not added: the 9 rows matched only under another form of the name,
-  and 4 JV rows matched at clubs that already had a record (Academy West, Stingray, Panda twice). The 56 league clubs with no record are outside those regions: the Sacramento area 21, San Joaquin and
-  Stanislaus counties and the foothills 13, Sonoma, Napa and Solano 6, Merced to Visalia 6, the North State 6,
-  Northern Nevada 4.
+  re-read on TM2Sign and still lists the name. The 4 JV rows it matched at clubs that already had a record
+  (Academy West 14 HP-1, Stingray 14 Black, Panda 15-1 twice; two Cupertino players, one Los Gatos, one Lynbrook)
+  were added later the same day at the owner's request, the same way, so no exact match is left uncited. Of
+  the 9 rows matched only under another form of the name, the owner chose five to tie: a middle name is the whole
+  difference for Olivia Reese Bill (Los Gatos; Vision 14 Gold, a source on the Vision tie she had), Layla Marquez
+  (Mitty; MVVC G 14 Red, a past tie beside her current Vision one) and Raya Katelyn Salazar (Mercy Burlingame;
+  ENCORE 15 Red); Bella Dieguez (Mt. Pleasant) is "Isabella" on UVAC's 14 Ryan and Suah Han (Leigh) "Ashley
+  (suah)" on Panda 14-1. A sixth, Mia Wang (Monta Vista), is "Miaoqi Wang" on Panda 14-2: no page read joins
+  the two names, and the tie rests on the owner's confirmation that they are one player. Each source names the
+  roster's spelling. Of the last three, the owner then settled two: Mary-An Nguyen (Piedmont Hills) is tied to
+  Stingray 17 Black, and the site now spells her as the club and her 2025-26 MaxPreps page do, where this season's
+  MaxPreps roster has "Mary Ann" (`NAME_SPELLINGS`, with a `parts` mapping since the two differ in word count; the
+  stored rows respelled); and Ellie Lee (Crystal Springs) is not the "Eleanor Lee" of ENCORE 17 Navy Wolfpack: she
+  is an Elizabeth, her SportsRecruits page (linked the same day) is titled so, and the roster row is ruled out for
+  her in `clubs.json`'s new `notSame` list, which `compare-club-rosters` reads (below, "Club rosters"). Palo Alto's
+  JV Elle Martin ("Elle Maslin", Academy West 15 HP-2) is the one left, and reads as two girls (`clubs.json`'s
+  note of the day). The 56 league clubs with no record are outside
+  those regions: the Sacramento area 21, San Joaquin and Stanislaus counties and the foothills 13, Sonoma, Napa
+  and Solano 6, Merced to Visalia 6, the North State 6, Northern Nevada 4.
 - **College commitments** (`commits.json`): **12 players at 10 schools, to 12 colleges** (counted 2026-11-25). From the
   commitment round of 2026-11-25: Sophia Giles (The King's Academy) signed with Santa Clara in softball (Santa Clara's
   own release of 2026-11-11 names "Sophie Giles" with The King's Academy and her First Team All-WBAL volleyball season;
@@ -2451,7 +2466,12 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   nickname is weaker than a name. A row's own name always comes first; a roster row a tracked row is named as is
   never offered to another row at that school; a roster row two schools' rows could claim is `name-at-two-schools`
   (a row of the same last name comes before one whose last name is only close); and a row with no grade never takes
-  its class year from a roster that does not name it.
+  its class year from a roster that does not name it. **Since 2026-12-06** a person can rule a roster row out for
+  a player: an entry in `clubs.json`'s `notSame` (her `playerId` and `name`, the roster page's `url`, the
+  `rosterName` it lists and a `basis`) keeps that row from being compared with her, under her own name or another
+  form of it, and the report lists the entries at its end, marking one whose row the kept rosters no longer hold.
+  The list is never rendered (it names a person on no tracked roster), `pnpm build-players` keeps its ids and
+  names current as it does the memberships', and the file refuses an entry for a roster one of her ties cites.
 - **Linking is by hand.** `pnpm compare-club-rosters` reads and reports only; each match it lists names the roster
   pages it rests on (two clubs' GA teams share a name, such as "GA 08/09"). A tie goes in `clubs.json`'s
   `memberships` under the player's registry id (`playerId`, from `data/soccer/player-index.json` or `data/players.json`;

@@ -60,10 +60,17 @@ function isUncased(name: string): boolean {
  * roster row's first and last names are respelled word for word along with its full name; where they do
  * not (two words joined by a hyphen: "Ann Katrin" → "Ann-Katrin"), a first or last name is respelled only
  * when it is the whole run. An entry marked `wholeName` applies only to a name that is exactly its run, never to a
- * longer name holding it ("Jarett P" is not respelled inside a "Jarett P Smith"). Curated, never guessed: an entry
- * says who confirmed it.
+ * longer name holding it ("Jarett P" is not respelled inside a "Jarett P Smith"). An entry whose two sides differ in
+ * word count can say which part becomes what (`parts`: "Mary Ann" → "Mary-An" on Mary Ann Nguyen's row only), since
+ * its words cannot be paired by position. Curated, never guessed: an entry says who confirmed it.
  */
-export const NAME_SPELLINGS: readonly { maxpreps: string; spelled: string; basis: string; wholeName?: true }[] = [
+export const NAME_SPELLINGS: readonly {
+  maxpreps: string;
+  spelled: string;
+  basis: string;
+  wholeName?: true;
+  parts?: readonly (readonly [from: string, to: string])[];
+}[] = [
   {
     maxpreps: 'Van De Braak',
     spelled: 'Van de Braak',
@@ -367,6 +374,26 @@ export const NAME_SPELLINGS: readonly { maxpreps: string; spelled: string; basis
     spelled: "Beatrice Hom",
     basis: "Beatrice Hom (St. Ignatius field hockey): MaxPreps writes 'Beatrix'; SI's own roster and the 2025-26 all-league list write 'Beatrice', and the site owner confirmed it (2026-12-06). Corrected at the site owner's request after the 2026-12-06 sweep for MaxPreps misspellings; keyed to the whole name, so no one else is respelled.",
   },
+  {
+    maxpreps: 'Mary Ann Nguyen',
+    spelled: 'Mary-An Nguyen',
+    wholeName: true,
+    parts: [['Mary Ann', 'Mary-An']],
+    basis:
+      "Mary-An Nguyen (Piedmont Hills volleyball): MaxPreps' 2026-27 roster row, filed under a new career, writes 'Mary " +
+      "Ann'; her older MaxPreps career page at the school (2025-26, #2) is titled 'Mary-An Nguyen' and the NCVA's 2026 " +
+      "Power League roster of Stingray 17 Black lists 'Mary-An Nguyen'. The site owner asked for last season's and her " +
+      "club's spelling (2026-12-06). No other player in the repository is named Mary Ann Nguyen.",
+  },
+  {
+    maxpreps: 'Mary An Nguyen',
+    spelled: 'Mary-An Nguyen',
+    wholeName: true,
+    parts: [['Mary An', 'Mary-An']],
+    basis:
+      "Mary-An Nguyen (Piedmont Hills volleyball, 2025-26): the stat sheet names her from her career page's address " +
+      "(mary-an-nguyen), which cannot show the hyphen the page's own title has. The entry above has the rest.",
+  },
 ];
 
 const words = (name: string) => name.split(/\s+/).filter(Boolean);
@@ -375,11 +402,12 @@ const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const wholeWords = (text: string, flags: string) =>
   new RegExp(`(?<![\\p{L}'’-])${escape(text)}(?![\\p{L}'’-])`, flags);
 
-const SPELLINGS = NAME_SPELLINGS.map(({ maxpreps, spelled, wholeName }) => {
+const SPELLINGS = NAME_SPELLINGS.map(({ maxpreps, spelled, wholeName, parts }) => {
   const from = words(maxpreps);
   const to = words(spelled);
-  // Word for word where the counts agree; otherwise a part is respelled only when it is the whole run.
-  const pairs = from.length === to.length ? from.map((w, i) => [w, to[i]] as const) : [];
+  // The entry's own parts; else word for word where the counts agree; otherwise a part is respelled only when it
+  // is the whole run.
+  const pairs = parts ?? (from.length === to.length ? from.map((w, i) => [w, to[i]] as const) : []);
   const whole = new RegExp(`^${escape(maxpreps)}$`, 'iu');
   return { re: wholeName ? whole : wholeWords(maxpreps, 'giu'), whole, spelled, pairs };
 });

@@ -481,4 +481,21 @@ describe('a bad file is refused at load', () => {
       expect(refusals(bad).map((r) => r.split(':')[0]), where).toEqual([where]);
     }
   });
+
+  it('takes a roster row ruled out for a player (notSame), once, and never for a roster one of her ties cites', () => {
+    const m = disk.memberships[0];
+    const entry = { playerId: m.playerId, name: m.name, rosterName: 'Somebody Else', url: 'https://example.org/teams/1/roster', basis: 'Two people: a test.' };
+    const ok = structuredClone(disk);
+    ok.notSame = [entry];
+    expect(refusals(ok)).toEqual([]);
+    const twice = structuredClone(disk);
+    twice.notSame = [entry, { ...entry }];
+    expect(refusals(twice).map((r) => r.split(':')[0])).toEqual(['notSame.1']);
+    const cited = structuredClone(disk);
+    cited.notSame = [{ ...entry, url: m.sources[0].url }];
+    expect(refusals(cited).map((r) => r.split(':')[0])).toEqual(['notSame.0.url']);
+    const noBasis = structuredClone(disk);
+    noBasis.notSame = [{ ...entry, basis: '' }];
+    expect(refusals(noBasis).map((r) => r.split(':')[0])).toEqual(['notSame.0.basis']);
+  });
 });

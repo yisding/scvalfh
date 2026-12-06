@@ -93,7 +93,7 @@ describe('compareClubRosters (the league-roster rule)', () => {
     teams,
   });
   const club = (slug: string, region: ClubsView['clubs'][number]['region']) => ({ ...clubs.clubs[0], slug, region });
-  const tied = { clubs: [club('near', 'south-bay'), club('near-two', 'peninsula'), club('far', 'sacramento')], affiliations: [] as ClubsView['affiliations'] };
+  const tied: Pick<ClubsView, 'clubs' | 'affiliations' | 'notSame'> = { clubs: [club('near', 'south-bay'), club('near-two', 'peninsula'), club('far', 'sacramento')], affiliations: [] };
   const row = (fullName: string, classYear: number | null, teamSlug = 'gunn', level: SchoolRow['level'] = 'varsity'): SchoolRow => ({
     level,
     teamSlug,
@@ -130,6 +130,24 @@ describe('compareClubRosters (the league-roster rule)', () => {
       expect(forms([team(1, 10, [['Addison', 'Bruni', 2028]]), team(3, 30, [['Addie', 'Bruni', 2028]])], [row('Addi Bruni', 2028)])).toEqual([
         'gunn / Addi Bruni: other several-clubs [Addison Bruni, Addie Bruni]',
       ]);
+    });
+
+    it('leaves out a roster row a person has ruled out for the player, and only for her (clubs.json notSame, 2026-12-06)', () => {
+      // "Ellie" is a short form of Eleanor and of Elizabeth: a person who knows she is an Elizabeth rules the Eleanor out.
+      const teams = [team(1, 10, [['Eleanor', 'Lee', 2027]])];
+      const ellie = row('Ellie Lee', 2027);
+      const notSame = [{ playerId: ellie.playerId!, name: 'Ellie Lee', rosterName: 'Eleanor Lee', url: teams[0].url, basis: 'She is an Elizabeth.' }];
+      expect(forms(teams, [ellie])).toEqual(['gunn / Ellie Lee: other match (new) [Eleanor Lee]']);
+      expect(forms(teams, [ellie], { ...tied, notSame })).toEqual([]);
+      // Another team's row of that name is still hers to be compared with, and another player is not touched.
+      expect(forms([...teams, team(3, 30, [['Eleanor', 'Lee', 2027]])], [ellie], { ...tied, notSame })).toEqual(['gunn / Ellie Lee: other match (new) [Eleanor Lee]']);
+      expect(forms(teams, [row('Ellie Lee', 2027, 'paly')], { ...tied, notSame })).toEqual(['paly / Ellie Lee: other match (new) [Eleanor Lee]']);
+      // Ruled out for her, the row no longer makes the name one two schools' rows could claim.
+      expect(forms(teams, [ellie, row('Ella Lee', 2027, 'paly')])).toEqual(['gunn / Ellie Lee: other name-at-two-schools [Eleanor Lee]', 'paly / Ella Lee: other name-at-two-schools [Eleanor Lee]']);
+      expect(forms(teams, [ellie, row('Ella Lee', 2027, 'paly')], { ...tied, notSame })).toEqual(['paly / Ella Lee: other match (new) [Eleanor Lee]']);
+      // A row under her own name is ruled out the same way.
+      const same = [{ ...notSame[0], rosterName: 'Ellie Lee' }];
+      expect(forms([team(1, 10, [['Ellie', 'Lee', 2027]])], [ellie], { ...tied, notSame: same })).toEqual([]);
     });
 
     it('keeps to the row\'s own name where a roster row has it, in each tier apart', () => {

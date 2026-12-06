@@ -147,6 +147,16 @@ export function rekeyRecords<R extends PersonRecord & { sources: ReadonlyArray<{
   return [...out.values()];
 }
 
+/** Records that only name a person (a clubs file's `notSame`): each under her current id and official name. Throws on an id the registry never gave. */
+export function rekeyPeople<R extends PersonRecord>(records: readonly R[], file: PlayersFile, label: string): R[] {
+  const now = currentPlayers(file);
+  return records.map((r) => {
+    const p = now.get(r.playerId);
+    if (!p) throw new Error(`${label}: ${r.playerId} (${r.name}) is no player of the registry`);
+    return { ...r, playerId: p.id, name: p.name };
+  });
+}
+
 /**
  * data/player-accounts.json keyed to the registry as it now is: a person filed under an id the registry has
  * since retired is filed under the id that stayed (her pages merged with any already there, a page once), and
@@ -319,6 +329,8 @@ export function main(argv: readonly string[]): number {
     const records = rekeyRecords(json[list] as R[], file, rel, same);
     check?.(records);
     const next = { ...json, [list]: records };
+    // A clubs file's roster rows ruled out for a player (`notSame`) follow her id and name the same way.
+    if (Array.isArray(json.notSame)) next.notSame = rekeyPeople(json.notSame as PersonRecord[], file, rel);
     if (JSON.stringify(next) !== JSON.stringify(json)) writes.set(rel, `${JSON.stringify(next, null, 2)}\n`);
     return records.map((r) => r.playerId);
   };

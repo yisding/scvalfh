@@ -111,6 +111,24 @@ describe('NAME_SPELLINGS', () => {
     });
   });
 
+  it('respells a part an entry names, where the two sides differ in word count, on that row only', () => {
+    expect(recaseName('Mary Ann Nguyen')).toBe('Mary-An Nguyen');
+    expect(recaseName('Mary An Nguyen')).toBe('Mary-An Nguyen');
+    expect(recaseNameParts({ firstName: 'Mary Ann', lastName: 'Nguyen', fullName: 'Mary Ann Nguyen' })).toEqual({
+      firstName: 'Mary-An',
+      lastName: 'Nguyen',
+      fullName: 'Mary-An Nguyen',
+    });
+    // Another Mary Ann keeps her name, and so does a longer name that holds this one.
+    expect(recaseNameParts({ firstName: 'Mary Ann', lastName: 'Smith', fullName: 'Mary Ann Smith' })).toEqual({
+      firstName: 'Mary Ann',
+      lastName: 'Smith',
+      fullName: 'Mary Ann Smith',
+    });
+    expect(recaseName('Mary Ann Nguyen-Tran')).toBe('Mary Ann Nguyen-Tran');
+    expect(recaseName('Mary-An Nguyen')).toBe('Mary-An Nguyen');
+  });
+
   it('swaps a first and last name MaxPreps has the other way round, on that row only', () => {
     expect(recaseName('Decker Alina')).toBe('Alina Decker');
     expect(recaseNameParts({ firstName: 'Decker', lastName: 'Alina', fullName: 'Decker Alina' })).toEqual({

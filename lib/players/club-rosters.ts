@@ -63,6 +63,11 @@
  * roster row is another form of. A row with no grade never takes its class year from such a roster row. The tie
  * names the roster's spelling on its source (`rosterName`, lib/players/clubs-schema.ts).
  *
+ * Ruled out by a person (added 2026-12-06). A roster row a person has decided is not a player (clubs.json
+ * `notSame`: her registry id, the roster's page and the name it lists) is left out for that player, under her own
+ * name or another form of it, and no longer counts as a row she could claim; every other row is compared as before.
+ * Crystal Springs' Ellie Lee is an Elizabeth, so ENCORE's "Eleanor Lee" is not her.
+ *
  * Hudl (added 2026-11-26). A club that keeps a team on Hudl (Almaden FC's GA teams, OV Toros FC's U15G
  * Black) has a roster there for the season ("2026-2027"), listing the players this season's team
  * carries, many with a class year, where GotSport Rankings lists everyone a team has carried. Such a team
@@ -549,10 +554,14 @@ export interface ClubRosterCompareOptions {
 export function compareClubRosters(
   file: ClubRostersFile,
   rows: readonly SchoolRow[],
-  clubs: Pick<ClubsView, 'clubs' | 'affiliations'> & Partial<Pick<ClubsView, 'jvAffiliations'>>,
+  clubs: Pick<ClubsView, 'clubs' | 'affiliations'> & Partial<Pick<ClubsView, 'jvAffiliations' | 'notSame'>>,
   options: ClubRosterCompareOptions = {},
 ): CompareRow[] {
   const isLocal = options.isLocal ?? ((region: ClubRegion) => LOCAL_REGIONS.includes(region));
+  // Roster rows a person has decided are not a player (clubs.json `notSame`): never hers, under any form of the name.
+  const notSame = new Set((clubs.notSame ?? []).map((n) => `${n.playerId}\n${n.url}\n${nameKey(n.rosterName)}`));
+  const ruledOut = (r: SchoolRow, h: RosterHit): boolean =>
+    r.playerId !== null && notSame.has(`${r.playerId}\n${h.team.url}\n${nameKey(rosterName(h.player))}`);
   const keptPages = new Set(file.teams.map((t) => t.url));
   const byName = new Map<string, RosterHit[]>();
   for (const team of file.teams) {
@@ -630,7 +639,7 @@ export function compareClubRosters(
       ...(index.last.get(k.surname) ?? []),
       ...(index.surname.get(k.last) ?? []),
     ]);
-    return [...candidates].filter((h) => nameKey(rosterName(h.player)) !== key && isAnotherFormOf(row.fullName, rosterName(h.player)));
+    return [...candidates].filter((h) => nameKey(rosterName(h.player)) !== key && !ruledOut(row, h) && isAnotherFormOf(row.fullName, rosterName(h.player)));
   };
   // Who a roster row is another form of. A row that shares its surname (a nickname, a spelling of the first
   // name, a middle name) comes before one that shares only the first name and has a surname a slip apart: where
@@ -730,7 +739,7 @@ export function compareClubRosters(
 
   for (const row of rows) {
     const key = nameKey(row.fullName);
-    const named = key === '' ? [] : (byName.get(key) ?? []);
+    const named = key === '' ? [] : (byName.get(key) ?? []).filter((h) => !ruledOut(row, h));
     const other = otherOf.get(row) ?? [];
     for (const tier of ['class-year', 'birth-years'] as const) {
       const same = named.filter((h) => teamTier(h.team) === tier);
