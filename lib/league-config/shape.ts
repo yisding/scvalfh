@@ -61,8 +61,9 @@ export interface SectionConfig {
   maxprepsSectionId: string | null;
   /**
    * Whether the section holds a championship in this build's sport (field hockey: the CCS, the Northern and the San
-   * Diego Sections do, the North Coast and Southern Sections do not). Stored in the snapshot's `season.sections`;
-   * `holdsFieldHockeyChampionship` there until 2026-12-06 (lib/snapshot/snapshot-migrate.ts renames it on load).
+   * Diego Sections do, the North Coast and Southern Sections do not). Stored in the snapshot's `season.sections`. A
+   * snapshot written before 2026-12-06 has it as `holdsFieldHockeyChampionship`, and keeps that key until its next
+   * refresh rewrites the file; lib/snapshot/snapshot-migrate.ts renames it on load.
    */
   holdsChampionship: boolean;
   officialUrl: string;

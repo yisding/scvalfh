@@ -3301,8 +3301,11 @@ that page's URL keys), and two new owner files, `data/field-hockey/ccs-bracket-<
 
 Once a season is finished, its final standings are only available from each league's own
 end-of-season documents (a MaxPreps league URL's year segment is cosmetic and always serves the
-current season). Run `pnpm build-history` once, by hand, after they are published, to generate
-`data/field-hockey/history-<season>.json` (`data/<sport>/history-<season>.json` with `SCVAL_SPORT` set): SCVAL from the two PDFs on `https://www.scval.com/standings/`, BVAL
+current season). `pnpm build-history` was run once, by hand, after 2025-26's were published, and generated
+`data/field-hockey/history-2025-26.json` (`data/<sport>/history-2025-26.json` with `SCVAL_SPORT` set to soccer,
+basketball or volleyball; the VAL build's archive is not this script's, which refuses that build). The script is
+2025-26's: its inputs and its default output name that season, so another season's archive needs both changed
+(`--out` only moves the file). SCVAL from the two PDFs on `https://www.scval.com/standings/`, BVAL
 from the Google Sheet and the two all-league documents linked from `https://bval.org/standings/`
 and `https://bval.org/all-league/` (`pnpm build-history --from tests/fixtures/scval --bval-from
 tests/fixtures/bval --retrieved-on 2026-10-03` rebuilds the committed file offline; `--retrieved-on`
@@ -3327,13 +3330,19 @@ build. A rollover has to visit each one.
   bootstrap step aborts rather than write a season whose ids are not the constants'. Once the constants change, the
   next refresh replaces the file, and the finished season's is left only in git history: copy it aside first if a
   later page is to read it.
-- **Last season's results**, `data/<sport>/prior-season.json` (`pnpm fetch-prior-season`): the ratings' starting
-  point. After a rollover "last season" is the one that just ended.
+- **Last season's results**, `data/<sport>/prior-season.json`: the ratings' starting point. After a rollover
+  "last season" is the one that just ended. `pnpm fetch-prior-season` reads it from MaxPreps for the four builds
+  MaxPreps carries; the VAL's file is an empty placeholder, and the script writes nothing in that build.
 - **Files with a year in their name**, each named in code. The pages' files are static imports (a Worker has no
   filesystem, so a new file is a new import): `data/<sport>/ccs-bracket-<year>.json` and `sds-brackets-<year>.json`
   (`lib/postseason/`), and the archive's `history-<season>.json` and `history-brackets-<season>.json`
   (`lib/history/history.ts`). The pipeline's league schedules, `data/<sport>/official/<league>-<year>.json`, are
   paths in each league's config (`lib/league-config/**`).
+- **The scripts that write those files** name the season too, so changing a config's path alone leaves its
+  generator writing last year's file: the schedule builders (`scripts/build-official-fixtures.ts`,
+  `build-scval-basketball-fixtures.ts`, `build-scval-volleyball-fixtures.ts`, `build-bval-winter-fixtures.ts`)
+  each hold their output path, their source files' names and, where they parse dates, the year; and
+  `scripts/build-history.ts` holds the archive's season, as above.
 - **The archive's route**, `app/history/2025-26/`: the season is the folder's name, and `/history/2025-26` is
   written out in the pages that link it. A second archived season needs its own folder, or the route made dynamic.
 

@@ -280,12 +280,15 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
       mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
       writeFileSync(path.join(dir, file), `#!/usr/bin/env bash\n${body}\n`, { mode: 0o755 });
     };
-    stub('.bin/pnpm', 'echo "pnpm $*" >> "$CALLS"');
+    // Each call is one line, its arguments apart (a tab between them): two flags are never mistaken for one argument
+    // holding both. FAIL_ON names a call that fails.
+    const log = (name: string) => `{ printf '%s' ${name}; [ "$#" -eq 0 ] || printf '\\t%s' "$@"; echo; } >> "$CALLS"`;
+    stub('.bin/pnpm', `${log('pnpm')}\nif [ "$*" = "\${FAIL_ON:-}" ]; then exit 1; fi`);
     // `date +%u` is the roster gate's day of the week; anything else is the real date.
     stub('.bin/date', 'if [ "$*" = "+%u" ]; then echo "$FAKE_DOW"; else /bin/date "$@"; fi');
-    stub('scripts/refresh-player-registry.sh', 'if [ "${1:-}" = "--files" ]; then echo "data/players.json"; else echo "registry $*" >> "$CALLS"; fi');
-    stub('scripts/refresh-test.sh', 'echo "refresh-test $*" >> "$CALLS"');
-    stub('scripts/held-back-issues.sh', 'echo "held-back $*" >> "$CALLS"');
+    stub('scripts/refresh-player-registry.sh', `if [ "\${1:-}" = "--files" ]; then echo "data/players.json"; else ${log('registry')}; fi`);
+    stub('scripts/refresh-test.sh', log('refresh-test'));
+    stub('scripts/held-back-issues.sh', log('held-back'));
     write('data/players.json', { v: 1 });
     for (const [file, value] of Object.entries(files)) write(`data/${sport}/${file}`, value);
     // The step's scratch files (RUNNER_TEMP is this folder here) are not the repository's.
@@ -311,29 +314,45 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
       return {
         code: res.status,
         log: `${res.stdout}${res.stderr}`,
-        calls: readFileSync(calls, 'utf8').trim().split('\n').filter(Boolean),
+        calls: readFileSync(calls, 'utf8').split('\n').filter(Boolean).map((line) => line.split('\t')),
         output: Object.fromEntries(readFileSync(output, 'utf8').trim().split('\n').filter(Boolean).map((l) => l.split('=') as [string, string])),
       };
     };
     return { dir, git, write, run, runScript };
   }
 
+  /** The calls a step is expected to make, each as its command and arguments. */
+  const argv = (...calls: string[]) => calls.map((c) => c.split(' '));
+
+  it('binds each step’s env to the input it is named for', () => {
+    // The steps below are run with their env set by hand; this holds the env to the caller's inputs.
+    const bound = (step: string, line: string) => expect(stepBody(updateSport, step), `${step}: ${line}`).toContain(`          ${line}\n`);
+    bound('Fetch data', 'FETCH_ARGS: ${{ inputs.fetch_args }}');
+    bound('Fetch JV games', 'JV_ARGS: ${{ inputs.jv_args }}');
+    bound('Fetch rosters', 'ROSTERS_CRON: ${{ inputs.rosters_cron }}');
+    bound('Fetch rosters', 'EVENT: ${{ github.event_name }}');
+    bound('Fetch rosters', 'SCHEDULE: ${{ github.event.schedule }}');
+    bound('Commit the data that changed', 'FRESHMAN_LEVEL: ${{ inputs.freshman }}');
+    bound('Held-back issues', 'FRESHMAN_LEVEL: ${{ inputs.freshman }}');
+    for (const step of ['Fetch data', 'Fetch player stats', 'Fetch JV games', 'Fetch freshman games']) bound(step, "FORCE: ${{ inputs.force && '1' || '' }}");
+  });
+
   it('Fetch data: the caller’s flags, split on spaces, then the manual force', () => {
     const s = scratch('soccer');
-    expect(s.run('Fetch data', { FETCH_ARGS: '--no-vnn', FORCE: '' }).calls).toEqual(['pnpm fetch-data --no-vnn']);
-    expect(s.run('Fetch data', { FETCH_ARGS: '--no-sblive --no-vnn --no-cifss', FORCE: '1' }).calls).toEqual(['pnpm fetch-data --no-sblive --no-vnn --no-cifss --force']);
+    expect(s.run('Fetch data', { FETCH_ARGS: '--no-vnn', FORCE: '' }).calls).toEqual(argv('pnpm fetch-data --no-vnn'));
+    expect(s.run('Fetch data', { FETCH_ARGS: '--no-sblive --no-vnn --no-cifss', FORCE: '1' }).calls).toEqual(argv('pnpm fetch-data --no-sblive --no-vnn --no-cifss --force'));
     // No flag at all is an empty array, which `set -u` must not trip on.
     const bare = s.run('Fetch data', { FETCH_ARGS: '', FORCE: '' });
     expect(bare.code, bare.log).toBe(0);
-    expect(bare.calls).toEqual(['pnpm fetch-data']);
+    expect(bare.calls).toEqual(argv('pnpm fetch-data'));
     rmSync(s.dir, { recursive: true, force: true });
   });
 
   it('Fetch JV games and Fetch freshman games: the same, the freshman level only where the sport has it', () => {
     const s = scratch('volleyball');
-    expect(s.run('Fetch JV games', { JV_ARGS: '--no-sblive', FORCE: '' }).calls).toEqual(['pnpm fetch-jv --no-sblive']);
-    expect(s.run('Fetch JV games', { JV_ARGS: '', FORCE: '1' }).calls).toEqual(['pnpm fetch-jv --force']);
-    expect(s.run('Fetch freshman games', { FORCE: '' }).calls).toEqual(['pnpm fetch-jv --level freshman']);
+    expect(s.run('Fetch JV games', { JV_ARGS: '--no-sblive', FORCE: '' }).calls).toEqual(argv('pnpm fetch-jv --no-sblive'));
+    expect(s.run('Fetch JV games', { JV_ARGS: '', FORCE: '1' }).calls).toEqual(argv('pnpm fetch-jv --force'));
+    expect(s.run('Fetch freshman games', { FORCE: '' }).calls).toEqual(argv('pnpm fetch-jv --level freshman'));
     const freshman = stepBody(updateSport, 'Fetch freshman games');
     expect(freshman).toContain('        if: inputs.freshman\n');
     expect(freshman).toContain('continue-on-error: true');
@@ -344,7 +363,7 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
     // Owner decision, 2026-11-13: one scheduled run a week reads the roster pages; a manual run always does.
     const s = scratch('soccer');
     const morning = '30 14 * 1-3,11-12 *';
-    const both = ['pnpm fetch-rosters', 'pnpm fetch-rosters --level jv'];
+    const both = argv('pnpm fetch-rosters', 'pnpm fetch-rosters --level jv');
     const monday = s.run('Fetch rosters', { EVENT: 'schedule', SCHEDULE: morning, ROSTERS_CRON: morning, FAKE_DOW: '1' });
     expect(monday.calls).toEqual(both);
     expect(monday.output.fetched).toBe('true');
@@ -356,15 +375,18 @@ describe('the shared sport refresh job (update-data-sport.yml)', () => {
     // A manual run, and every run of a refresh that names no cron (volleyball's, weekly itself).
     expect(s.run('Fetch rosters', { EVENT: 'workflow_dispatch', SCHEDULE: '', ROSTERS_CRON: morning, FAKE_DOW: '3' }).calls).toEqual(both);
     expect(s.run('Fetch rosters', { EVENT: 'schedule', SCHEDULE: '20 14 * 8-11 6', ROSTERS_CRON: '', FAKE_DOW: '6' }).calls).toEqual(both);
+    // A varsity read that fails does not cost the JV read: both are tried, the step fails, and nothing says "fetched".
+    const failed = s.run('Fetch rosters', { EVENT: 'workflow_dispatch', SCHEDULE: '', ROSTERS_CRON: morning, FAKE_DOW: '3', FAIL_ON: 'fetch-rosters' });
+    expect([failed.code, failed.calls, failed.output.fetched]).toEqual([1, both, undefined]);
     rmSync(s.dir, { recursive: true, force: true });
   });
 
   it('Test and Held-back issues: the sport, then the refresh gate and the groups the sport has', () => {
     const s = scratch('basketball');
     const test = /^\s*run: (.+)$/m.exec(stepBody(updateSport, 'Test'))?.[1] ?? '';
-    expect(s.runScript(test, {}).calls).toEqual(['refresh-test basketball tests/refresh']);
-    expect(s.run('Held-back issues', { FRESHMAN_LEVEL: 'true' }).calls).toEqual(['held-back basketball stats jv freshman rosters']);
-    expect(s.run('Held-back issues', { FRESHMAN_LEVEL: 'false' }).calls).toEqual(['held-back basketball stats jv rosters']);
+    expect(s.runScript(test, {}).calls).toEqual(argv('refresh-test basketball tests/refresh'));
+    expect(s.run('Held-back issues', { FRESHMAN_LEVEL: 'true' }).calls).toEqual(argv('held-back basketball stats jv freshman rosters'));
+    expect(s.run('Held-back issues', { FRESHMAN_LEVEL: 'false' }).calls).toEqual(argv('held-back basketball stats jv rosters'));
     rmSync(s.dir, { recursive: true, force: true });
   });
 
