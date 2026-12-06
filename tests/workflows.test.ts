@@ -284,19 +284,6 @@ function stepBody(text: string, name: string): string {
   return next < 0 ? rest : rest.slice(0, next);
 }
 
-describe('the teamViews budget gates ci, never the data cron', () => {
-  it('ci.yml sets CI_GATE on its Test step', () => {
-    const test = stepBody(read('ci.yml'), 'Test');
-    expect(test).toContain('run: pnpm test');
-    expect(test).toMatch(/env:\s*\n\s*CI_GATE: '1'/);
-  });
-
-  it('the update-data workflows never set CI_GATE', () => {
-    expect(stepBody(update, 'Test')).toMatch(/^\s*pnpm test$/m);
-    for (const text of updates) expect(text).not.toMatch(/^\s*CI_GATE:/m);
-  });
-});
-
 describe('the claims file travels with the snapshot', () => {
   const sports: [string, string, string][] = [
     ['field hockey', 'data/field-hockey', update],

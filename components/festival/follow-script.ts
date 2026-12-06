@@ -84,38 +84,21 @@ export function parseFollows(value: string | null | undefined): string[] {
   return out;
 }
 
-/**
- * The head script (app/layout.tsx, after the pinned-team script). It stamps on load, leaves
- * `window.__sxFest` for the hook's same-tab writes, and restamps on another tab's `storage` event. No `<`
- * anywhere in it (comparisons are written `>`), so nothing in it can ever read as a closing tag.
- */
-export function followScriptFor(c: Pick<FollowConfig, 'key' | 'attr' | 'restamp'>): string {
-  return (
-    `(function(){function s(){try{var h=document.documentElement,v=localStorage.getItem('${c.key}'),` +
-    `a=v?v.split(' '):[],o=[];for(var i=0;a.length>i&&${FEST_FOLLOW_MAX}>o.length;i++)` +
-    `if(/^[a-z0-9-]+$/.test(a[i])&&o.indexOf(a[i])==-1)o.push(a[i]);` +
-    `if(o.length)h.setAttribute('${c.attr}',o.join(' '));else h.removeAttribute('${c.attr}')}catch(e){}}` +
-    `s();try{window.${c.restamp}=s;window.addEventListener('storage',function(e){` +
-    `if(e.key===null||e.key==='${c.key}')s()})}catch(e){}})();`
-  );
-}
-
-export const FEST_FOLLOW_SCRIPT = followScriptFor({ key: FEST_FOLLOW_KEY, attr: FEST_FOLLOW_ATTR, restamp: FEST_FOLLOW_RESTAMP });
-
 /** The `<html>` attribute stamped once the home page's festival notice is past its window (FestivalNotice.tsx). */
 export const FEST_OVER_ATTR = 'data-fest-over';
 
 /**
- * The head script as the root layout ships it: FEST_FOLLOW_SCRIPT, then one statement that stamps
- * `<html data-fest-over>` when the reader's clock is at or past `closesMs`, the instant the home page's festival
+ * The head script (app/layout.tsx, after the pinned-team script). Per event it stamps the followed slugs on load,
+ * leaves `window.__sxFest` (the event's restamp global) for the hook's same-tab writes and restamps on another tab's
+ * `storage` event; then one statement stamps `<html data-fest-over>` when the reader's clock is at or past `closesMs`, the instant the home page's festival
  * notice comes down (festivalNoticeCloses, embedded at build time). The notice is static and field hockey's last
  * scheduled build of the season is the festival's own last day, so without this it would stay up until the next code
  * push; app/globals.css hides `[data-festival-notice]` under the stamp. A whole number, so nothing but digits is
- * interpolated; `>=` and no `<`, like the rest.
+ * interpolated; `>=` and no `<` anywhere (comparisons are written `>`), so nothing in it can ever read as a closing tag.
  */
 export function festivalHeadScript(closesMs: number, others: ReadonlyArray<{ event: FollowEventId; closesMs: number }> = []): string {
   // One loop over every event's config (the festival's first, then Shooting Star's: DESIGN §37), not a copy of
-  // FEST_FOLLOW_SCRIPT per event: the same stamp, restamp global, `storage` listener and over-stamp, each event on
+  // the script per event: the same stamp, restamp global, `storage` listener and over-stamp, each event on
   // its own key and attributes. Every value is a constant of FOLLOW_CONFIG or a whole number checked here.
   const rows = [{ event: 'festival' as FollowEventId, closesMs }, ...others].map(({ event, closesMs: ms }) => {
     if (!Number.isSafeInteger(ms)) throw new Error(`follow-script: ${ms} is not an instant in ms`);

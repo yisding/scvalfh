@@ -53,15 +53,10 @@ export const teamsidelineContestId = (scheduleId: string, awaySlug: string, home
   `${TEAMSIDELINE_PREFIX}${scheduleId}-${awaySlug}-at-${homeSlug}`;
 /** `teamsideline:731407-g5`. */
 export const teamsidelinePlayoffContestId = (scheduleId: string, game: number): string => `${TEAMSIDELINE_PREFIX}${scheduleId}-g${game}`;
-/** True for a TeamSideline game's contest id (`teamsideline:`). */
-export const isTeamsidelineContestId = (id: string): boolean => id.startsWith(TEAMSIDELINE_PREFIX);
 /** The shape of a TeamSideline contest id (lib/snapshot/snapshot-schema.ts holds every published id to one of the families). */
 export const TEAMSIDELINE_ID_RE = /^teamsideline:\d+-(?:[a-z0-9]+(?:-[a-z0-9]+)*-at-[a-z0-9]+(?:-[a-z0-9]+)*|g\d+)$/;
 
 const PREFIXED_ID = /^(sblive:\d+|cifsds:[a-z0-9-]+-at-[a-z0-9-]+|official:\d{4}-\d{2}-\d{2}-[a-z0-9-]+-at-[a-z0-9-]+)$/;
-/** True for the two non-MaxPreps id families (`sblive:<n>`, `cifsds:<away>-at-<home>`): the ids a MaxPreps contest can supersede. */
-export const isPrefixedContestId = (id: string): boolean => PREFIXED_ID.test(id);
-
 const PREFIXED_PARAM = /^(sblive-\d+|cifsds-[a-z0-9-]+-at-[a-z0-9-]+|official-\d{4}-\d{2}-\d{2}-[a-z0-9-]+-at-[a-z0-9-]+)$/;
 
 /** The legacy param of a contest id: 'sblive:123' → 'sblive-123', 'cifsds:a-at-b' → 'cifsds-a-at-b'; a GUID is returned unchanged. */

@@ -126,19 +126,9 @@ export function getJvOfficialMerge(): JvOfficialMergeResult {
   return official;
 }
 
-/** The JV games of varsity games no feed lists that this build added (lib/jv/jv-added.ts). */
-export function getJvAddedMerge(): JvAddedMergeResult {
-  return reported;
-}
-
 /** Every JV game the site lists, classified, oldest first. */
 export function getJvGames(): Game[] {
   return [...games].sort(byDateThenId);
-}
-
-/** Every date (YYYY-MM-DD) with a JV game, ascending. */
-export function getJvDates(): string[] {
-  return [...new Set(games.map((g) => g.dateKey))].sort();
 }
 
 /** Whether a division's official schedule schedules its JV round (its fixtures carry JV slots). */

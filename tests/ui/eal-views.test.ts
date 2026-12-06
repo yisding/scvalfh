@@ -233,7 +233,7 @@ describe('/playoffs#eal on the EAL corpus', () => {
     // The corpus is Oct 4: no Super Regional game can exist yet, and the card does not say so weeks early
     // (components/playoffs/unbracketed-view.ts; the sentence prints from Oct 30, the first day).
     expect(card, 'components/playoffs/UnbracketedResults.tsx').not.toContain('No Super Regional game is on MaxPreps yet');
-    expect(html, 'components/playoffs/ThisWeek.tsx').not.toContain('id="this-week-norcal"');
+    expect(html, 'app/playoffs/page.tsx').not.toContain('id="this-week-norcal"');
   });
 });
 
