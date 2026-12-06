@@ -36,15 +36,15 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 236,
-    "multiSeason": 1273,
-    "multiSport": 99,
+    "multiSeason": 1274,
+    "multiSport": 100,
     "nameOnly": 688,
-    "observations": 18739,
-    "players": 9092,
+    "observations": 18754,
+    "players": 9089,
     "review": 90,
     "stintConflicts": 147,
     "stints": 11159,
-    "withCareer": 8404
+    "withCareer": 8401
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -516,6 +516,10 @@
               "grade": 10,
               "name": "Tatum Hadfield",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "T. Hadfield",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -18356,9 +18360,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Jaedin MIckens",
+      "name": "Jaedin Mickens",
       "names": [
-        "Jaedin MIckens"
+        "Jaedin Mickens"
       ],
       "stints": [
         {
@@ -18389,13 +18393,13 @@
           "height": null,
           "jersey": "24",
           "level": "varsity",
-          "name": "Jaedin MIckens",
+          "name": "Jaedin Mickens",
           "observations": [
             {
               "athleteId": "2a1e028e-b391-4996-b94e-d3568b43e2e3",
               "grade": 11,
               "jersey": "24",
-              "name": "Jaedin MIckens",
+              "name": "Jaedin Mickens",
               "src": "maxpreps-roster"
             },
             {
@@ -22687,18 +22691,25 @@
       "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p9e75a2901d"
+      ],
       "id": "p0c22f18347",
       "identifiers": [
         {
           "careerId": "hravcur20bjqa",
           "careerProfileId": "8256cf0e-69e5-4326-8244-778e2b1a0e1c",
           "kind": "maxpreps-career"
+        },
+        {
+          "careerId": "s4hi5e4q9cu33",
+          "careerProfileId": "9fdad97d-1e4a-4106-9d4b-1bc9a839eaca",
+          "kind": "maxpreps-career"
         }
       ],
-      "name": "Wardin Schlucther",
+      "name": "Wardin Schluchter",
       "names": [
-        "Wardin Schlucther"
+        "Wardin Schluchter"
       ],
       "stints": [
         {
@@ -22707,14 +22718,46 @@
           "grade": 10,
           "height": null,
           "jersey": "21",
+          "level": "varsity",
+          "name": "Wardin Schluchter",
+          "observations": [
+            {
+              "athleteId": "89ad9964-734a-4abb-aa4f-9944ae60f917",
+              "grade": 10,
+              "jersey": "21",
+              "name": "Wardin Schluchter",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "W. Schluchter",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "pinewood"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "21",
           "level": "jv",
-          "name": "Wardin Schlucther",
+          "name": "Wardin Schluchter",
           "observations": [
             {
               "athleteId": "0f9cbb4d-a494-4e13-8972-d730b363a6ea",
               "grade": 10,
               "jersey": "21",
-              "name": "Wardin Schlucther",
+              "name": "Wardin Schluchter",
               "positions": [
                 "G"
               ],
@@ -47712,9 +47755,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Ishanvi Shande",
+      "name": "Ishanvi Shinde",
       "names": [
-        "Ishanvi Shande"
+        "Ishanvi Shinde"
       ],
       "stints": [
         {
@@ -47724,13 +47767,13 @@
           "height": null,
           "jersey": "11",
           "level": "varsity",
-          "name": "Ishanvi Shande",
+          "name": "Ishanvi Shinde",
           "observations": [
             {
               "athleteId": "0fa320b5-9c49-432c-8be1-055367f6425e",
               "grade": 9,
               "jersey": "11",
-              "name": "Ishanvi Shande",
+              "name": "Ishanvi Shinde",
               "positions": [
                 "MF",
                 "HB"
@@ -49891,9 +49934,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Alayna Yee-Huan CHia",
+      "name": "Alayna Yee-Huan Chia",
       "names": [
-        "Alayna Yee-Huan CHia"
+        "Alayna Yee-Huan Chia"
       ],
       "stints": [
         {
@@ -49903,13 +49946,13 @@
           "height": null,
           "jersey": "22",
           "level": "jv",
-          "name": "Alayna Yee-Huan CHia",
+          "name": "Alayna Yee-Huan Chia",
           "observations": [
             {
               "athleteId": "c2e18a8d-ea45-4f2e-ab3e-58ee1e35129c",
               "grade": 10,
               "jersey": "22",
-              "name": "Alayna Yee-Huan CHia",
+              "name": "Alayna Yee-Huan Chia",
               "positions": [
                 "OPP"
               ],
@@ -71808,12 +71851,7 @@
       ]
     },
     {
-      "aliases": [
-        {
-          "kind": "spelling",
-          "name": "Olivia Freidman"
-        }
-      ],
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -71827,8 +71865,7 @@
       ],
       "name": "Olivia Friedman",
       "names": [
-        "Olivia Friedman",
-        "Olivia Freidman"
+        "Olivia Friedman"
       ],
       "stints": [
         {
@@ -71838,12 +71875,12 @@
           "height": null,
           "jersey": null,
           "level": "varsity",
-          "name": "Olivia Freidman",
+          "name": "Olivia Friedman",
           "observations": [
             {
               "athleteId": "810977d4-f3b0-473e-b195-0c8edd3ce783",
               "grade": 12,
-              "name": "Olivia Freidman",
+              "name": "Olivia Friedman",
               "positions": [
                 "D"
               ],
@@ -76879,6 +76916,11 @@
               "jersey": "9",
               "name": "Yzabella Mora",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "9",
+              "name": "Y. Mora",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -77792,9 +77834,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Amaya negrette",
+      "name": "Amaya Negrette",
       "names": [
-        "Amaya negrette"
+        "Amaya Negrette"
       ],
       "stints": [
         {
@@ -77804,13 +77846,13 @@
           "height": null,
           "jersey": "7",
           "level": "varsity",
-          "name": "Amaya negrette",
+          "name": "Amaya Negrette",
           "observations": [
             {
               "athleteId": "ba584a0c-d6b7-48cc-af66-78273978eeca",
               "grade": 10,
               "jersey": "7",
-              "name": "Amaya negrette",
+              "name": "Amaya Negrette",
               "src": "maxpreps-roster"
             }
           ],
@@ -79748,6 +79790,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "L. Lawry",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -85793,6 +85840,11 @@
               "jersey": "4",
               "name": "Jennifer Lopez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "J. Lopez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -93295,12 +93347,7 @@
       ]
     },
     {
-      "aliases": [
-        {
-          "kind": "spelling",
-          "name": "Malena Lysand"
-        }
-      ],
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [
@@ -93321,8 +93368,7 @@
       ],
       "name": "Malena Lyssand",
       "names": [
-        "Malena Lyssand",
-        "Malena Lysand"
+        "Malena Lyssand"
       ],
       "stints": [
         {
@@ -93332,13 +93378,13 @@
           "height": null,
           "jersey": "28",
           "level": "jv",
-          "name": "Malena Lysand",
+          "name": "Malena Lyssand",
           "observations": [
             {
               "athleteId": "3f748fda-884a-462c-a528-d23237103adb",
               "grade": 9,
               "jersey": "28",
-              "name": "Malena Lysand",
+              "name": "Malena Lyssand",
               "src": "maxpreps-jv-roster"
             }
           ],
@@ -94503,6 +94549,11 @@
               "jersey": "11",
               "name": "Kevin Li",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "K. Li",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -124244,6 +124295,10 @@
               "grade": 11,
               "name": "Allison Mu",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "A. Mu",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -142092,7 +142147,12 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "spelling",
+          "name": "Fiona Schrieber"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -142104,8 +142164,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Fiona Schrieber",
+      "name": "Fiona Schreiber",
       "names": [
+        "Fiona Schreiber",
         "Fiona Schrieber"
       ],
       "stints": [
@@ -142137,13 +142198,13 @@
           "height": null,
           "jersey": "13",
           "level": "varsity",
-          "name": "Fiona Schrieber",
+          "name": "Fiona Schreiber",
           "observations": [
             {
               "athleteId": "d043ae7e-0f59-4bc1-838c-55b5f833c78b",
               "grade": 11,
               "jersey": "13",
-              "name": "Fiona Schrieber",
+              "name": "Fiona Schreiber",
               "src": "maxpreps-roster"
             },
             {
@@ -156355,9 +156416,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Carman Bazan",
+      "name": "Carmen Bazan",
       "names": [
-        "Carman Bazan"
+        "Carmen Bazan"
       ],
       "stints": [
         {
@@ -156367,13 +156428,13 @@
           "height": null,
           "jersey": "21",
           "level": "varsity",
-          "name": "Carman Bazan",
+          "name": "Carmen Bazan",
           "observations": [
             {
               "athleteId": "1b4601a7-ba17-45e6-bc45-be693079cd8f",
               "grade": 11,
               "jersey": "21",
-              "name": "Carman Bazan",
+              "name": "Carmen Bazan",
               "src": "maxpreps-roster"
             }
           ],
@@ -177928,6 +177989,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "24",
+              "name": "D. Perez",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -182500,6 +182566,11 @@
               "jersey": "18",
               "name": "Ellie Torres-Guiang",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "18",
+              "name": "E. Torres-Guiang",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -190476,6 +190547,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "J. Corti",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -201477,9 +201553,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Alejandro Corvarrubias",
+      "name": "Alejandro Covarrubias",
       "names": [
-        "Alejandro Corvarrubias"
+        "Alejandro Covarrubias"
       ],
       "stints": [
         {
@@ -201489,14 +201565,14 @@
           "height": "6'2\"",
           "jersey": "23",
           "level": "varsity",
-          "name": "Alejandro Corvarrubias",
+          "name": "Alejandro Covarrubias",
           "observations": [
             {
               "athleteId": "e9045843-0830-4468-b378-037a7cef6b35",
               "grade": 10,
               "height": "6'2\"",
               "jersey": "23",
-              "name": "Alejandro Corvarrubias",
+              "name": "Alejandro Covarrubias",
               "positions": [
                 "G"
               ],
@@ -205924,12 +206000,7 @@
       ]
     },
     {
-      "aliases": [
-        {
-          "kind": "spelling",
-          "name": "Lilana Klingler"
-        }
-      ],
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [
@@ -205945,8 +206016,7 @@
       ],
       "name": "Liliana Klingler",
       "names": [
-        "Liliana Klingler",
-        "Lilana Klingler"
+        "Liliana Klingler"
       ],
       "stints": [
         {
@@ -205976,13 +206046,13 @@
           "height": null,
           "jersey": "11",
           "level": "varsity",
-          "name": "Lilana Klingler",
+          "name": "Liliana Klingler",
           "observations": [
             {
               "athleteId": "1099ec5c-cdc1-43fc-bd70-7dfeb7e9a8ad",
               "grade": 10,
               "jersey": "11",
-              "name": "Lilana Klingler",
+              "name": "Liliana Klingler",
               "src": "maxpreps-roster"
             },
             {
@@ -212059,20 +212129,48 @@
       "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p7423f83023"
+      ],
       "id": "p6991bbb1e5",
       "identifiers": [
         {
           "careerId": "4paf2qof6dcbb",
           "careerProfileId": "5ba9221f-19c4-4e14-aaf8-be687e6ec18d",
           "kind": "maxpreps-career"
+        },
+        {
+          "careerId": "sdvri0jovjr77",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
         }
       ],
-      "name": "John Balyuot",
+      "name": "John Baluyot",
       "names": [
-        "John Balyuot"
+        "John Baluyot"
       ],
       "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "John Baluyot",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "3",
+              "name": "John Baluyot",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "25-26",
+          "sport": "basketball",
+          "team": "oak-grove"
+        },
         {
           "captain": false,
           "conflicts": [],
@@ -212080,13 +212178,13 @@
           "height": null,
           "jersey": "34",
           "level": "varsity",
-          "name": "John Balyuot",
+          "name": "John Baluyot",
           "observations": [
             {
               "athleteId": "b793b90a-5e57-4d4c-863c-41eef1821e0b",
               "grade": 12,
               "jersey": "34",
-              "name": "John Balyuot",
+              "name": "John Baluyot",
               "src": "maxpreps-roster"
             }
           ],
@@ -231547,47 +231645,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p7423f83023",
-      "identifiers": [
-        {
-          "careerId": "sdvri0jovjr77",
-          "careerProfileId": null,
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "John Baluyot",
-      "names": [
-        "John Baluyot"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": null,
-          "jersey": "3",
-          "level": "varsity",
-          "name": "John Baluyot",
-          "observations": [
-            {
-              "grade": 11,
-              "jersey": "3",
-              "name": "John Baluyot",
-              "src": "maxpreps-stats"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "basketball",
-          "team": "oak-grove"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -234942,20 +234999,62 @@
       "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p82d7daebf4"
+      ],
       "id": "p75e5cec42e",
       "identifiers": [
         {
           "careerId": "4flf9rb8do8i2",
           "careerProfileId": "6f4b7a3f-c2d9-4c20-9365-4b090f939978",
           "kind": "maxpreps-career"
+        },
+        {
+          "careerId": "seu8f2bm1vah1",
+          "careerProfileId": "63bf7dd8-c810-4de0-ab53-654c0dc67123",
+          "kind": "maxpreps-career"
         }
       ],
-      "name": "Naima Nascimineto",
+      "name": "Naima Nascimento",
       "names": [
-        "Naima Nascimineto"
+        "Naima Nascimento"
       ],
       "stints": [
+        {
+          "captain": true,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "20",
+          "level": "varsity",
+          "name": "Naima Nascimento",
+          "observations": [
+            {
+              "athleteId": "2265e6a1-1661-4ba8-825e-533298cacfa0",
+              "captain": true,
+              "grade": 12,
+              "jersey": "20",
+              "name": "Naima Nascimento",
+              "positions": [
+                "D",
+                "M"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "20",
+              "name": "N. Nascimento",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [
+            "D",
+            "M"
+          ],
+          "season": "26-27",
+          "sport": "field-hockey",
+          "team": "carmel"
+        },
         {
           "captain": false,
           "conflicts": [],
@@ -234963,18 +235062,18 @@
           "height": null,
           "jersey": "17",
           "level": "varsity",
-          "name": "Naima Nascimineto",
+          "name": "Naima Nascimento",
           "observations": [
             {
               "athleteId": "e9d4548a-0e68-48f4-9e54-07068e730656",
               "grade": 12,
               "jersey": "17",
-              "name": "Naima Nascimineto",
+              "name": "Naima Nascimento",
               "src": "maxpreps-roster"
             },
             {
               "jersey": "17",
-              "name": "N. Nascimineto",
+              "name": "N. Nascimento",
               "src": "maxpreps-stats"
             }
           ],
@@ -249268,9 +249367,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "LIvy Niederjohn",
+      "name": "Livy Niederjohn",
       "names": [
-        "LIvy Niederjohn"
+        "Livy Niederjohn"
       ],
       "stints": [
         {
@@ -249280,13 +249379,13 @@
           "height": null,
           "jersey": "1",
           "level": "varsity",
-          "name": "LIvy Niederjohn",
+          "name": "Livy Niederjohn",
           "observations": [
             {
               "athleteId": "59e747b0-78eb-4723-bd0a-d237f3668a2a",
               "grade": 11,
               "jersey": "1",
-              "name": "LIvy Niederjohn",
+              "name": "Livy Niederjohn",
               "src": "maxpreps-roster"
             }
           ],
@@ -259719,61 +259818,6 @@
     {
       "aliases": [],
       "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p82d7daebf4",
-      "identifiers": [
-        {
-          "careerId": "seu8f2bm1vah1",
-          "careerProfileId": "63bf7dd8-c810-4de0-ab53-654c0dc67123",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Naima Nascimento",
-      "names": [
-        "Naima Nascimento"
-      ],
-      "stints": [
-        {
-          "captain": true,
-          "conflicts": [],
-          "grade": 12,
-          "height": null,
-          "jersey": "20",
-          "level": "varsity",
-          "name": "Naima Nascimento",
-          "observations": [
-            {
-              "athleteId": "2265e6a1-1661-4ba8-825e-533298cacfa0",
-              "captain": true,
-              "grade": 12,
-              "jersey": "20",
-              "name": "Naima Nascimento",
-              "positions": [
-                "D",
-                "M"
-              ],
-              "src": "maxpreps-roster"
-            },
-            {
-              "jersey": "20",
-              "name": "N. Nascimento",
-              "src": "maxpreps-stats"
-            }
-          ],
-          "positions": [
-            "D",
-            "M"
-          ],
-          "season": "26-27",
-          "sport": "field-hockey",
-          "team": "carmel"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
       "classOfConflicts": [
         {
           "classOf": 2026,
@@ -265534,6 +265578,11 @@
               "jersey": "5",
               "name": "Elah Vilchis",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "E. Vilchis",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -290981,12 +291030,7 @@
       ]
     },
     {
-      "aliases": [
-        {
-          "kind": "spelling",
-          "name": "Beatrix Hom"
-        }
-      ],
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -291000,8 +291044,7 @@
       ],
       "name": "Beatrice Hom",
       "names": [
-        "Beatrice Hom",
-        "Beatrix Hom"
+        "Beatrice Hom"
       ],
       "stints": [
         {
@@ -291037,13 +291080,13 @@
           "height": "5'6\"",
           "jersey": "10",
           "level": "varsity",
-          "name": "Beatrix Hom",
+          "name": "Beatrice Hom",
           "observations": [
             {
               "athleteId": "d1f30b24-6a0a-4f56-b88e-55d0b226494d",
               "grade": 10,
               "jersey": "10",
-              "name": "Beatrix Hom",
+              "name": "Beatrice Hom",
               "positions": [
                 "M"
               ],
@@ -314228,58 +314271,6 @@
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
-      "id": "p9e75a2901d",
-      "identifiers": [
-        {
-          "careerId": "s4hi5e4q9cu33",
-          "careerProfileId": "9fdad97d-1e4a-4106-9d4b-1bc9a839eaca",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Wardin Schluchter",
-      "names": [
-        "Wardin Schluchter"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "21",
-          "level": "varsity",
-          "name": "Wardin Schluchter",
-          "observations": [
-            {
-              "athleteId": "89ad9964-734a-4abb-aa4f-9944ae60f917",
-              "grade": 10,
-              "jersey": "21",
-              "name": "Wardin Schluchter",
-              "positions": [
-                "G"
-              ],
-              "src": "maxpreps-roster"
-            },
-            {
-              "jersey": "21",
-              "name": "W. Schluchter",
-              "src": "maxpreps-stats"
-            }
-          ],
-          "positions": [
-            "G"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "pinewood"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
       "id": "p9e7afbb105",
       "identifiers": [
         {
@@ -323095,6 +323086,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "8",
+              "name": "J. Turcios",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
@@ -323656,9 +323652,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Uriyah Pascsual",
+      "name": "Uriyah Pascual",
       "names": [
-        "Uriyah Pascsual"
+        "Uriyah Pascual"
       ],
       "stints": [
         {
@@ -323668,14 +323664,14 @@
           "height": null,
           "jersey": "5",
           "level": "varsity",
-          "name": "Uriyah Pascsual",
+          "name": "Uriyah Pascual",
           "observations": [
             {
               "athleteId": "6be09534-f17e-45e3-9e6b-ed1534a781f2",
               "captain": true,
               "grade": 12,
               "jersey": "5",
-              "name": "Uriyah Pascsual",
+              "name": "Uriyah Pascual",
               "src": "maxpreps-roster"
             }
           ],
@@ -328281,9 +328277,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Mikkel Palateo",
+      "name": "Mikkel Palattao",
       "names": [
-        "Mikkel Palateo"
+        "Mikkel Palattao"
       ],
       "stints": [
         {
@@ -328293,14 +328289,14 @@
           "height": "5'9\"",
           "jersey": "12",
           "level": "varsity",
-          "name": "Mikkel Palateo",
+          "name": "Mikkel Palattao",
           "observations": [
             {
               "athleteId": "de988fe0-9db3-4458-a784-1b8dac2cba99",
               "grade": 12,
               "height": "5'9\"",
               "jersey": "12",
-              "name": "Mikkel Palateo",
+              "name": "Mikkel Palattao",
               "positions": [
                 "G"
               ],
@@ -370594,6 +370590,10 @@
               "grade": 12,
               "name": "Kenzie Willerer",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "K. Willerer",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -376937,11 +376937,11 @@
       "aliases": [
         {
           "kind": "variant",
-          "name": "Zuri Stclair"
+          "name": "Zuri St.Clair"
         },
         {
           "kind": "variant",
-          "name": "Zuri St.Clair"
+          "name": "Zuri StClair"
         }
       ],
       "classOf": 2027,
@@ -376955,11 +376955,11 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Zuri StClair",
+      "name": "Zuri St. Clair",
       "names": [
-        "Zuri StClair",
-        "Zuri Stclair",
-        "Zuri St.Clair"
+        "Zuri St. Clair",
+        "Zuri St.Clair",
+        "Zuri StClair"
       ],
       "stints": [
         {
@@ -376969,11 +376969,11 @@
           "height": null,
           "jersey": null,
           "level": "varsity",
-          "name": "Zuri Stclair",
+          "name": "Zuri St. Clair",
           "observations": [
             {
               "athleteId": "86def8a6-d725-4609-bf30-a33ef347f01d",
-              "name": "Zuri Stclair",
+              "name": "Zuri St. Clair",
               "src": "maxpreps-roster"
             },
             {
@@ -395964,9 +395964,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Shiloh Thorton",
+      "name": "Shiloh Thornton",
       "names": [
-        "Shiloh Thorton"
+        "Shiloh Thornton"
       ],
       "stints": [
         {
@@ -395976,14 +395976,14 @@
           "height": "5'3\"",
           "jersey": "5",
           "level": "varsity",
-          "name": "Shiloh Thorton",
+          "name": "Shiloh Thornton",
           "observations": [
             {
               "athleteId": "d3d4827f-b9dc-4c87-a3c6-ff5cf0ea01f3",
               "grade": 10,
               "height": "5'3\"",
               "jersey": "5",
-              "name": "Shiloh Thorton",
+              "name": "Shiloh Thornton",
               "positions": [
                 "DS",
                 "L"
@@ -415884,10 +415884,6 @@
     {
       "aliases": [
         {
-          "kind": "variant",
-          "name": "Colette Von Klemperer"
-        },
-        {
           "kind": "spelling",
           "name": "Collette Von Klemperer"
         }
@@ -415908,7 +415904,6 @@
       "name": "Colette von Klemperer",
       "names": [
         "Colette von Klemperer",
-        "Colette Von Klemperer",
         "Collette Von Klemperer"
       ],
       "stints": [
@@ -415945,11 +415940,11 @@
           "height": null,
           "jersey": null,
           "level": "jv",
-          "name": "Colette Von Klemperer",
+          "name": "Colette von Klemperer",
           "observations": [
             {
               "athleteId": "7bf1074d-84a9-4d73-9028-ea16360038e9",
-              "name": "Colette Von Klemperer",
+              "name": "Colette von Klemperer",
               "src": "maxpreps-roster"
             },
             {
@@ -427453,6 +427448,11 @@
               "jersey": "1",
               "name": "Ibrahim Khaleil",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "I. Khaleil",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -439752,12 +439752,7 @@
       ]
     },
     {
-      "aliases": [
-        {
-          "kind": "variant",
-          "name": "Lacey Sebastian Carattini"
-        }
-      ],
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -439771,8 +439766,7 @@
       ],
       "name": "Lacey Sebastian-Carattini",
       "names": [
-        "Lacey Sebastian-Carattini",
-        "Lacey Sebastian Carattini"
+        "Lacey Sebastian-Carattini"
       ],
       "stints": [
         {
@@ -439808,11 +439802,11 @@
           "height": null,
           "jersey": null,
           "level": "varsity",
-          "name": "Lacey Sebastian Carattini",
+          "name": "Lacey Sebastian-Carattini",
           "observations": [
             {
               "athleteId": "5325d74f-4f8d-4282-8081-4bc1003ba717",
-              "name": "Lacey Sebastian Carattini",
+              "name": "Lacey Sebastian-Carattini",
               "src": "maxpreps-roster"
             },
             {
@@ -449616,9 +449610,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Chleo Tsung",
+      "name": "Cleo Tsung",
       "names": [
-        "Chleo Tsung"
+        "Cleo Tsung"
       ],
       "stints": [
         {
@@ -449628,13 +449622,13 @@
           "height": null,
           "jersey": "30",
           "level": "varsity",
-          "name": "Chleo Tsung",
+          "name": "Cleo Tsung",
           "observations": [
             {
               "athleteId": "f8b00045-8eb5-495c-972b-8467775c2d4f",
               "grade": 9,
               "jersey": "30",
-              "name": "Chleo Tsung",
+              "name": "Cleo Tsung",
               "positions": [
                 "MF"
               ],
@@ -449644,6 +449638,12 @@
               "jersey": "30",
               "name": "C. Tsung",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/cleo-tsung/"
             }
           ],
           "positions": [
@@ -487092,12 +487092,7 @@
       ]
     },
     {
-      "aliases": [
-        {
-          "kind": "variant",
-          "name": "Ella MacIas"
-        }
-      ],
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -487111,8 +487106,7 @@
       ],
       "name": "Ella Macias",
       "names": [
-        "Ella Macias",
-        "Ella MacIas"
+        "Ella Macias"
       ],
       "stints": [
         {
@@ -487122,11 +487116,11 @@
           "height": null,
           "jersey": null,
           "level": "jv",
-          "name": "Ella MacIas",
+          "name": "Ella Macias",
           "observations": [
             {
               "athleteId": "c5ee13dd-d6e3-46a6-a0b2-0301cebf9ea4",
-              "name": "Ella MacIas",
+              "name": "Ella Macias",
               "src": "maxpreps-roster"
             },
             {
@@ -490293,6 +490287,11 @@
               "jersey": "7",
               "name": "Emi Enriquez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "7",
+              "name": "E. Enriquez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -497349,41 +497348,6 @@
     {
       "kind": "possible-match",
       "names": [
-        "John Balyuot",
-        "John Baluyot"
-      ],
-      "note": "\"John Balyuot\" (26-27) and \"John Baluyot\" (25-26) may be one player of this team; each has its own MaxPreps career id: not joined. If they are one, say so in data/player-identity.json sameAs.",
-      "players": [
-        "p6991bbb1e5",
-        "p7423f83023"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "basketball",
-      "team": "oak-grove"
-    },
-    {
-      "kind": "possible-match",
-      "names": [
-        "Wardin Schlucther",
-        "Wardin Schluchter"
-      ],
-      "note": "\"Wardin Schlucther\" (26-27) and \"Wardin Schluchter\" (26-27) may be one player of this team; both wear #21; each has its own MaxPreps career id: not joined. If they are one, say so in data/player-identity.json sameAs.",
-      "players": [
-        "p0c22f18347",
-        "p9e75a2901d"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "basketball",
-      "team": "pinewood"
-    },
-    {
-      "kind": "possible-match",
-      "names": [
         "Mounika Kallida",
         "Mounika Killada"
       ],
@@ -497715,6 +497679,22 @@
     {
       "kind": "same-name-two-careers",
       "names": [
+        "John Baluyot"
+      ],
+      "note": "MaxPreps careers sdvri0jovjr77 and 4paf2qof6dcbb are listed under one name on this team (one of the spellings may be the overlay's) and their class years do not contradict: treated as one player.",
+      "players": [
+        "p6991bbb1e5"
+      ],
+      "seasons": [
+        "25-26",
+        "26-27"
+      ],
+      "sport": "basketball",
+      "team": "oak-grove"
+    },
+    {
+      "kind": "same-name-two-careers",
+      "names": [
         "Jordan Montellano"
       ],
       "note": "MaxPreps careers vrq868v5h5caa and n2cqujotdi3h1 are listed under one name on this team (one of the spellings may be the overlay's) and their class years do not contradict: treated as one player.",
@@ -497742,6 +497722,22 @@
       ],
       "sport": "basketball",
       "team": "oakwood"
+    },
+    {
+      "kind": "same-name-two-careers",
+      "names": [
+        "W. Schluchter",
+        "Wardin Schluchter"
+      ],
+      "note": "MaxPreps careers s4hi5e4q9cu33 and hravcur20bjqa are listed under one name on this team (one of the spellings may be the overlay's) and their class years do not contradict: treated as one player.",
+      "players": [
+        "p0c22f18347"
+      ],
+      "seasons": [
+        "26-27"
+      ],
+      "sport": "basketball",
+      "team": "pinewood"
     },
     {
       "kind": "same-name-two-careers",

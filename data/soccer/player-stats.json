@@ -8585,7 +8585,7 @@
               },
               "goalkeeping": null,
               "jersey": "30",
-              "name": "Chleo Tsung"
+              "name": "Cleo Tsung"
             }
           ],
           "rowKey": "e4dd9850",
@@ -8646,7 +8646,7 @@
               },
               "goalkeeping": null,
               "jersey": "30",
-              "name": "Chleo Tsung"
+              "name": "Cleo Tsung"
             },
             {
               "field": {
@@ -8795,7 +8795,7 @@
             "shots": null,
             "shotsOnGoal": null
           },
-          "fullName": "Chleo Tsung",
+          "fullName": "Cleo Tsung",
           "goalkeeping": null,
           "jersey": "30",
           "onRoster": true,
@@ -12573,7 +12573,7 @@
               "field": {},
               "goalkeeping": null,
               "jersey": "17",
-              "name": "N. Nascimineto"
+              "name": "N. Nascimento"
             }
           ],
           "rowKey": "cbca1cfe",
@@ -12860,11 +12860,11 @@
             "shots": null,
             "shotsOnGoal": null
           },
-          "fullName": "Naima Nascimineto",
+          "fullName": "Naima Nascimento",
           "goalkeeping": null,
           "jersey": "17",
           "onRoster": true,
-          "shortName": "N. Nascimineto"
+          "shortName": "N. Nascimento"
         }
       ],
       "slug": "carmel",

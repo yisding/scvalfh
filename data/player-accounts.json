@@ -2889,7 +2889,7 @@
     },
     {
       "playerId": "p09a52fdf52",
-      "name": "Jaedin MIckens",
+      "name": "Jaedin Mickens",
       "accounts": [
         {
           "platform": "hudl",
@@ -22009,7 +22009,7 @@
     },
     {
       "playerId": "p47019ee1ef",
-      "name": "Fiona Schrieber",
+      "name": "Fiona Schreiber",
       "accounts": [
         {
           "platform": "hudl",
@@ -49711,7 +49711,7 @@
     },
     {
       "playerId": "pa5d3691015",
-      "name": "Mikkel Palateo",
+      "name": "Mikkel Palattao",
       "accounts": [
         {
           "platform": "maxpreps",
@@ -56606,7 +56606,7 @@
     },
     {
       "playerId": "pbf6f933950",
-      "name": "Zuri StClair",
+      "name": "Zuri St. Clair",
       "accounts": [
         {
           "platform": "sportsrecruits",
@@ -59622,7 +59622,7 @@
     },
     {
       "playerId": "pc9b22f4c01",
-      "name": "Shiloh Thorton",
+      "name": "Shiloh Thornton",
       "accounts": [
         {
           "platform": "ncsa",
@@ -67666,6 +67666,27 @@
           ],
           "classOf": 2028,
           "note": "NCSA profile names Archbishop Mitty High School, San Jose, CA; class of 2028, midfielder/forward. Found by the 2026-11-13 NCSA school-page sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "pe73f2becb6",
+      "name": "Cleo Tsung",
+      "accounts": [
+        {
+          "platform": "prepsoccer",
+          "url": "https://prepsoccer.com/player/cleo-tsung/",
+          "sports": [
+            "soccer"
+          ],
+          "linkedBy": [
+            {
+              "build": "soccer",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "PrepSoccer player page the player has claimed (the page's own block reads \"Player Claimed: This player is currently claimed\"). It names Aragon (its school link leads to the team page titled \"Aragon High School Soccer | San Mateo, CA | Prep Soccer\"); class of 2030 agrees with the roster's grade 9. The page writes \"Cleo Tsung\", MaxPreps' roster \"Chleo\"; the owner confirmed Cleo (lib/sources/person-name.ts NAME_SPELLINGS). The address probe of 2026-12-03 tried only MaxPreps' spelling; the owner's pointer of 2026-12-05, read twice, 2026-12-05 and 2026-12-06."
         }
       ]
     },
