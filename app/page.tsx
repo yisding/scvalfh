@@ -1,13 +1,9 @@
 import type { Metadata } from 'next';
 
 import { ClubSeasonPage, clubSeasonMetadata } from '../components/club-season/pages/ClubSeasonPage';
-import FestivalNotice from '../components/home/FestivalNotice';
-import FindYourTeam from '../components/home/FindYourTeam';
 import { OG_BASE, SITE_NAME, leaguesBySectionWords } from '../components/layout/site';
 import JsonLd from '../components/metadata/JsonLd';
 import { websiteJsonLd } from '../components/metadata/structured-data';
-import { ScoreDay } from '../components/schedule/ScoreDay';
-import { getTeamSearchIndex, getToday } from '../lib/data';
 import { HOME_IS_CLUB_SEASON } from '../lib/home';
 import { SPORT_AUDIENCE } from '../lib/sports/current';
 import { TEAMS } from '../lib/teams';
@@ -22,7 +18,7 @@ import { TEAMS } from '../lib/teams';
  * (components/schedule/ScoreDay.tsx). There is no separate home layout. `home` tells the view this is
  * `/`: the visually hidden h1 starts with the site name.
  *
- * The one thing this page adds is the first-visit block, "Find your team", which the view prints at
+ * The one thing this page adds (components/home/HomeScoreDay.tsx) is the first-visit block, "Find your team", which the view prints at
  * the top of its main column; the scope stylesheet shows it only while no league is remembered. Above it, in field
  * hockey's build and only around each event's dates, a section head pointing to the National Hockey Festival's
  * results and one to Shooting Star Thanksgiving's (components/home/FestivalNotice.tsx, DESIGN §35.8, §37).
@@ -44,7 +40,7 @@ const SCORES_METADATA: Metadata = {
 /** Static, as tests/ui/page-metadata.test.ts reads it: the hub's own metadata at `/` while it is home. */
 export const metadata: Metadata = HOME_IS_CLUB_SEASON ? clubSeasonMetadata('/') : SCORES_METADATA;
 
-export default function Home() {
+export default async function Home() {
   if (HOME_IS_CLUB_SEASON) {
     // The WebSite JSON-LD describes the site, so it stays on `/` whichever page `/` is.
     return (
@@ -54,20 +50,19 @@ export default function Home() {
       </>
     );
   }
-  return (
-    <>
-      <JsonLd data={websiteJsonLd()} />
-      <ScoreDay
-        date={getToday()}
-        home
-        before={
-          <>
-            <FestivalNotice event="festival" />
-            <FestivalNotice event="shootingstar" />
-            <FindYourTeam index={getTeamSearchIndex()} />
-          </>
-        }
-      />
-    </>
-  );
+  // The score view and its blocks are imported inside a branch the bundler folds on the literal
+  // `process.env.SCVAL_HOME`, which next.config.ts and vite.config.ts inline from SPORT_HOME: Next counts a client
+  // module that a route's server modules import statically as that route's, rendered or not, so a static import put
+  // "Find your team" in `/`'s first load where `/` is the club season's hub (+10,697 B in volleyball, 2026-12-06). Unset
+  // under Vitest, where the branch is reached whenever the hub is not home (tests/home-switch.test.ts holds the import).
+  if (process.env.SCVAL_HOME !== 'club-season') {
+    const { default: HomeScoreDay } = await import('../components/home/HomeScoreDay');
+    return (
+      <>
+        <JsonLd data={websiteJsonLd()} />
+        <HomeScoreDay />
+      </>
+    );
+  }
+  throw new Error('app/page.tsx: SCVAL_HOME says the club season is home, SPORT_HOME says it is not');
 }

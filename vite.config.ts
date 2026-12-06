@@ -3,6 +3,8 @@ import { staticAssetsAdapter } from '@vinext/cloudflare/cache/static-assets-adap
 import vinext from 'vinext';
 import { defineConfig, loadEnv } from 'vite';
 
+import { SPORT_HOMES, type SportId } from './lib/sports/current';
+
 /**
  * vinext (Vite + the Next.js API surface) runs alongside `next`, reading the same app/ and
  * next.config.ts, with two deploy targets chosen by the Vite mode:
@@ -56,6 +58,9 @@ export default defineConfig(({ mode }) => {
       'process.env.SCVAL_BUILD_AT': JSON.stringify(buildAt),
       // The build's sport (lib/sports/current.ts), inlined like next.config.ts's `env` does for `next build`.
       'process.env.SCVAL_SPORT': JSON.stringify(env.SCVAL_SPORT || 'field-hockey'),
+      // What `/` is (lib/sports/current.ts SPORT_HOME), inlined like next.config.ts's `env`, so app/page.tsx's branch on
+      // it folds and the score view's script stays out of `/` where `/` is the club season's hub.
+      'process.env.SCVAL_HOME': JSON.stringify(SPORT_HOMES[(env.SCVAL_SPORT || 'field-hockey') as SportId]),
       'process.env.SITE_URL':
         env.SITE_URL === undefined ? 'undefined' : JSON.stringify(env.SITE_URL),
     },

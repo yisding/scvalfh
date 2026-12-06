@@ -282,3 +282,63 @@ describe("/schedule's first-visit block", () => {
     expect(code.slice(open, close)).toMatch(/await import\(\s*'\.\.\/\.\.\/components\/home\/ScheduleFindYourTeam'\s*\)/);
   });
 });
+
+/**
+ * The same leak on `/`: app/page.tsx imported the score view and its first-visit block statically, so the volleyball
+ * build's `/`, the club season's hub, carried the block's script (first-load JS 492,358 B against /club-season's
+ * 481,661 B, the same page; 2026-12-06). It imports them only with `await import()` inside the branch folded on the
+ * literal `process.env.SCVAL_HOME`, which both build configs inline from SPORT_HOME.
+ */
+describe("`/`'s score view", () => {
+  const PAGE = path.join(REPO, 'app/page.tsx');
+  const BLOCK = [
+    'components/home/HomeScoreDay.tsx',
+    'components/home/FindYourTeam.tsx',
+    'components/home/FestivalNotice.tsx',
+    'components/schedule/ScoreDay.tsx',
+  ];
+  const staticImports = (src: string) => runtimeImports(src.replace(/\b(?:import|require)\s*\(\s*['"][^'"]+['"]\s*\)/g, 'null'));
+
+  it('is not reached by the page’s static imports', () => {
+    const seen = new Set<string>();
+    const queue = [PAGE];
+    while (queue.length > 0) {
+      const file = queue.shift()!;
+      if (seen.has(file)) continue;
+      seen.add(file);
+      for (const spec of staticImports(readFileSync(file, 'utf8'))) {
+        const base = specifierBase(spec, file, REPO);
+        const next = base && resolveFile(base);
+        if (next) queue.push(next);
+      }
+    }
+    expect(seen.size).toBeGreaterThan(1);
+    const reached = [...seen].map((f) => repoPath(f, REPO));
+    for (const banned of BLOCK) expect(reached).not.toContain(banned);
+  });
+
+  it('is imported only with `await import()` inside the branch on SCVAL_HOME', () => {
+    const code = stripComments(readFileSync(PAGE, 'utf8'));
+    const open = code.indexOf("if (process.env.SCVAL_HOME !== 'club-season') {");
+    expect(open).toBeGreaterThan(-1);
+    const at = code.search(/await import\(\s*'\.\.\/components\/home\/HomeScoreDay'\s*\)/);
+    expect(at).toBeGreaterThan(open);
+    let depth = 0;
+    let close = -1;
+    for (let i = code.indexOf('{', open); i < code.length; i++) {
+      if (code[i] === '{') depth++;
+      else if (code[i] === '}' && --depth === 0) {
+        close = i;
+        break;
+      }
+    }
+    expect(at).toBeLessThan(close);
+  });
+
+  it('is told what `/` is by both build configs, from SPORT_HOME', () => {
+    expect(readFileSync(path.join(REPO, 'next.config.ts'), 'utf8')).toMatch(/env: \{[^}]*\bSCVAL_HOME: SPORT_HOME\b/);
+    expect(readFileSync(path.join(REPO, 'vite.config.ts'), 'utf8')).toMatch(
+      /'process\.env\.SCVAL_HOME': JSON\.stringify\(SPORT_HOMES\[/,
+    );
+  });
+});

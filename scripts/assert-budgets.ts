@@ -111,7 +111,10 @@
  *                             every route), no "Find your team" block in it
  *   volleyball   `/schedule`  first-load JS 482,627 → 492,358 B, HTML 493,302 → 524,967 B (the block and its search
  *                             index; 43.9 KB gzip of the 70.6 KB line)
- *   volleyball   `/`          first-load JS 492,144 → 492,358 B; HTML gzip 44.2 → 20.7 KB (the hub)
+ *   volleyball   `/`          first-load JS 492,144 → 481,661 B, `/club-season`'s; HTML gzip 44.2 → 20.7 KB (the hub).
+ *                             app/page.tsx imports the score view only inside a branch folded on the literal
+ *                             `process.env.SCVAL_HOME` (both build configs inline SPORT_HOME); with a static import it
+ *                             was 492,358 B, the first-visit block it never renders. tests/home-switch.test.ts holds it.
  *   volleyball   `/club-season` first-load JS 481,661 B, of the 494,463 B line
  *
  * The first-load JS budget is what catches config, the registry or zod leaking into the browser

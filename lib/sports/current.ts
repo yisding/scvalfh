@@ -153,13 +153,14 @@ export const HAS_CLUB_HUB = SPORT_FEATURES.clubHub;
  * derives every address and rule that follows from it; a client module gets them as props.
  */
 export type SportHome = 'scores' | 'club-season';
-export const SPORT_HOME = bySport<SportHome>({
+export const SPORT_HOMES: Readonly<Record<SportId, SportHome>> = {
   'field-hockey': 'scores',
   soccer: 'scores',
   basketball: 'scores',
   volleyball: 'club-season',
   'val-soccer': 'scores',
-});
+};
+export const SPORT_HOME = bySport(SPORT_HOMES);
 
 /** 'Girls': the program's gender as MaxPreps and the schools' calendars capitalize it. */
 export const GENDER_NAME = `${SPORT_SEASON.gender.charAt(0).toUpperCase()}${SPORT_SEASON.gender.slice(1)}`;

@@ -228,8 +228,8 @@ describe('/ in the volleyball build with the club season home', () => {
 
   afterAll(restoreBuild);
 
-  it('renders the hub, after the site’s WebSite JSON-LD', () => {
-    const html = renderToStaticMarkup(createElement(page.default));
+  it('renders the hub, after the site’s WebSite JSON-LD', async () => {
+    const html = renderToStaticMarkup(await page.default());
     const body = renderToStaticMarkup(createElement(hub.ClubSeasonPage));
     expect(html.endsWith(body)).toBe(true);
     expect(html.slice(0, html.length - body.length)).toMatch(/^<script type="application\/ld\+json">[\s\S]*"WebSite"/);
@@ -275,11 +275,12 @@ describe('/ in the volleyball build with the home forced back to the scores', ()
 
   afterAll(restoreBuild);
 
-  it('is the score view again, canonically /', () => {
+  it('is the score view again, canonically /', async () => {
     expect((page.metadata.title as { absolute: string }).absolute).toBe(`${siteName} Scores & Standings`);
     expect(page.metadata.alternates?.canonical).toBe('/');
-    const html = renderToStaticMarkup(createElement(page.default));
+    const html = renderToStaticMarkup(await page.default());
     expect(html).toMatch(/<a [^>]*data-today=""/);
+    expect(html).toContain('id="find-your-team"');
     expect(html).not.toContain('id="high-school"');
   });
 });
@@ -314,6 +315,9 @@ describe('/ in the field hockey build', () => {
     const page = await import('../../app/page');
     const { SITE_NAME } = await import('../../components/layout/site');
     expect((page.metadata.title as { absolute: string }).absolute).toBe(`${SITE_NAME} Scores & Standings`);
+    const html = renderToStaticMarkup(await page.default());
+    expect(html).toMatch(/<a [^>]*data-today=""/);
+    expect(html).toContain('id="find-your-team"');
   });
 });
 

@@ -5765,8 +5765,15 @@ volleyball build", "The home page and the high school season"). This section is 
     first-load JS for a block it never renders. Field hockey, built at 2026-12-06T12:00:00Z: `/schedule` first-load
     JS 483,414 → 483,628 B (`/about` + 1,180 B, as before), with no block in it.
 - **The volleyball build**, same instant: `/schedule` first-load JS 482,627 → 492,358 B and HTML 493,302 → 524,967 B
-  (the block and its search index; 43.9 KB gzip of its 70.6 KB line); `/` 492,144 → 492,358 B of first-load JS and
-  44.2 → 20.7 KB of HTML gzip (the hub); `/club-season` 481,661 B of first-load JS.
+  (the block and its search index; 43.9 KB gzip of its 70.6 KB line); `/` 492,144 → 481,661 B of first-load JS and
+  44.2 → 20.7 KB of HTML gzip (the hub); `/club-season` 481,661 B of first-load JS, the same page's.
+- **`/` carries only the page it renders.** app/page.tsx imports the score view and its blocks
+  (components/home/HomeScoreDay.tsx) with `await import()` only inside a branch on the literal
+  `process.env.SCVAL_HOME`, which next.config.ts's `env` and vite.config.ts's `define` inline from SPORT_HOME
+  (lib/sports/current.ts SPORT_HOMES). With the static import the volleyball build's `/` weighed 492,358 B, `/schedule`'s
+  weight, for a "Find your team" chunk it never renders (10,697 B; found driving the built site, 2026-12-06). Field
+  hockey's `/` keeps the block: 493,145 B at 2026-12-06T12:00:00Z (`/about` 482,448 B). tests/home-switch.test.ts
+  holds the import.
 
 ### 40.4 Chrome
 
