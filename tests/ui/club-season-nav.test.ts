@@ -21,7 +21,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 let mockPath = '/';
 vi.mock('next/navigation', () => ({ usePathname: () => mockPath }));
 
-import { MORE_LEAD as DEFAULT_LEAD, MORE_LINKS as DEFAULT_MORE } from '../../components/layout/BottomTabBar';
+import { BottomTabBar as DefaultBottomTabBar, MORE_LEAD as DEFAULT_LEAD, MORE_LINKS as DEFAULT_MORE } from '../../components/layout/BottomTabBar';
 import { moreIsCurrent as defaultMoreIsCurrent } from '../../components/layout/MoreMenu';
 import { TOP_LINKS as DEFAULT_TOP } from '../../components/layout/TopNav';
 import { REPO } from '../helpers';
@@ -74,6 +74,20 @@ const litTabs = (b: Build, route: string) =>
 function renderAt(pathname: string, element: React.ReactElement): string {
   mockPath = pathname;
   return renderToStaticMarkup(element);
+}
+
+/**
+ * The phone bar as rendered on `/` where home is Scores: the Scores tab is the one current tab (BottomTabBar passes
+ * NavLink its `exact`, lib/home.ts homeExact; its href carries the landing date as a fragment) and the More cell is not
+ * lit. Rendered, so it reads what BottomTabBar itself passes, not an `exact` the test builds.
+ */
+function expectScoresTabLitOnHome(bar: typeof DefaultBottomTabBar): void {
+  const html = renderAt('/', createElement(bar, {}));
+  const current = [...html.matchAll(/<a ([^>]*)>/g)].map((m) => m[1]).filter((a) => /class="sx-tabbar-tab"/.test(a) && a.includes('aria-current="page"'));
+  expect(current).toHaveLength(1);
+  expect(/href="([^"]+)"/.exec(current[0])?.[1]).toMatch(/^\/schedule(#\d{4}-\d{2}-\d{2})?$/);
+  expect(html).toContain('<summary class="sx-tabbar-tab">More</summary>');
+  expect(html).not.toMatch(/<summary class="sx-tabbar-tab" data-current/);
 }
 
 /** The `<li>`s of the More sheet's list, in order. */
@@ -191,6 +205,10 @@ describe('the volleyball build with the switch set back to the scores (the Augus
     expect(b.more.moreIsCurrent('/', b.bar.MORE_LEAD)).toBe(false);
   });
 
+  it('renders the phone bar on / with the Scores tab the current one', () => {
+    expectScoresTabLitOnHome(b.bar.BottomTabBar);
+  });
+
   it('on /club-season, still a page, lights no header link and the More cell', () => {
     expect(litTop(b, '/club-season')).toEqual([]);
     expect(b.more.moreIsCurrent('/club-season', b.bar.MORE_LEAD)).toBe(true);
@@ -204,6 +222,10 @@ describe('the default (field hockey) build', () => {
     expect(DEFAULT_LEAD).toBeUndefined();
     expect(DEFAULT_MORE.map((l) => l.href)).not.toContain('/club-season');
     expect(defaultMoreIsCurrent('/', undefined)).toBe(false);
+  });
+
+  it('renders the phone bar on / with the Scores tab the current one, as before', () => {
+    expectScoresTabLitOnHome(DefaultBottomTabBar);
   });
 });
 
