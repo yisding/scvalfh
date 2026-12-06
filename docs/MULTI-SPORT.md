@@ -29,7 +29,8 @@ own origin (a subdomain such as `soccer.` is a hosting choice on top of this). W
 The cost: `/clubs`, `/commits` and `/recruiting` existed only for field hockey at first, so their presence
 is per sport (`HAS_RECRUITING`: field hockey, volleyball since 2026-11-13, and girls soccer and boys basketball since
 2026-11-21, so every high school build; the VAL's middle school build, `val-soccer`, has none; `/club-calendar` is
-still field hockey's alone, `HAS_CLUB_CALENDAR`).
+field hockey's and, since 2026-12-06, volleyball's, `HAS_CLUB_CALENDAR`; `/club-season`, the club season's hub, is
+volleyball's alone, `HAS_CLUB_HUB`).
 (`/jv` and `/history/2025-26` are every build's now.) A page that shows one school across several
 sports would need links between origins: since 2026-11-16 the footer links every other sport's site and a team
 page links the same school's page on each other site that covers it (`lib/sports/sites.ts`,
@@ -45,7 +46,7 @@ page links the same school's page on each other site that covers it (`lib/sports
 | `val-soccer.ts` | The VAL's middle school season. It reuses `SOCCER`; what differs is the season, which is read from the league's own site. |
 | `league-site.ts` | The URL of a level's schedule page on a league's own TeamSideline site, shared by the pipeline and the About page. |
 | `sites.ts` | The five sport sites and their production origins, for the links from one site to the others. |
-| `current.ts` | `SPORT_ID`, `SPORT` and `SPORT_SEASON`, the build's one switch point; `bySport`, the way every per-sport choice is made; `SPORT_FEATURES`, the pages a sport has beyond every build's (`HAS_RECRUITING`, `HAS_CLUB_CALENDAR`); `DATA_DIR` (`data/<sport>`); and the derived words `GENDER_NAME` ('Girls'), `PROGRAM_WORDS` ('girls varsity') and `SPORT_AUDIENCE` ('girls varsity field hockey'). |
+| `current.ts` | `SPORT_ID`, `SPORT` and `SPORT_SEASON`, the build's one switch point; `bySport`, the way every per-sport choice is made; `SPORT_FEATURES`, the pages a sport has beyond every build's (`HAS_RECRUITING`, `HAS_CLUB_CALENDAR`, `HAS_FESTIVAL`, `HAS_CLUB_HUB`); `SPORT_HOME`, what `/` is (`'scores'`, or volleyball's `'club-season'` from December 2026 to its August rollover), which `lib/home.ts` spells out for every server module (DESIGN §40); `DATA_DIR` (`data/<sport>`); and the derived words `GENDER_NAME` ('Girls'), `PROGRAM_WORDS` ('girls varsity') and `SPORT_AUDIENCE` ('girls varsity field hockey'). |
 
 **Choosing among sports.** A value that differs by sport is `bySport({ 'field-hockey': …, soccer: …, basketball: …,
 volleyball: … })`. The record must name every `SportId`, so adding a sport to `SPORT_IDS` is a type error at each
@@ -54,17 +55,23 @@ choice that has no value for it, never a silent fall into another sport's value 
 `IS_*` flags stay for a check about one sport alone. The one exception is a bundled data file: its loader keeps a
 literal `process.env.SCVAL_SPORT === 'basketball' ? … : … : field hockey's` chain, because the bundler folds that
 and leaves the other sports' files out of the build, which a `bySport` record would not. A file only field hockey
-has (the festival's four, the club calendar's) has no chain to sit in, so its loader tests the same literal,
+has (the festival's four) has no chain to sit in, so its loader tests the same literal,
 `(process.env.SCVAL_SPORT || 'field-hockey') === 'field-hockey'`; gated on `IS_FIELD_HOCKEY` alone, those files
-shipped in every other sport's Worker (about 700 KB of it, until 2026-12-06). `tests/sport-choices.test.ts`
+shipped in every other sport's Worker (about 700 KB of it, until 2026-12-06). A file two builds have (the club
+calendar's, field hockey's and volleyball's since 2026-12-06) tests field hockey's literal first and then the
+other's, `… === 'field-hockey' ? load(fieldHockey) : process.env.SCVAL_SPORT === 'volleyball' ? load(volleyball) :
+EMPTY`, each branch a call, so the bundler folds it and the test does not read it as a chain that must name every
+sport (`lib/players/club-events.ts`). `tests/sport-choices.test.ts`
 holds the rules: no multi-way `IS_*` chain anywhere, every data chain names every sport, each branch its own
 file, and every module that imports a field hockey data file chooses on the literal. Every sport's data is under `data/<sport>/` (field hockey's moved from `data/` on 2026-11-18); `data/` itself
 holds only those folders and the files kept by person across sports (`data/players.json`,
 `data/player-identity.json`, `data/player-accounts.json`, `data/commitments.json`).
 
 `shape.ts`, `field-hockey.ts` and `current.ts` are leaves, importing nothing but each other and the other sports'
-definitions, and they are on the client-safe allowlist in
-`tests/ui/client-boundary.test.ts`. `lib/season.ts` derives its constants from the switch, keeping
+definitions. They are on the client-safe allowlist in
+`tests/ui/client-boundary.test.ts`, but `current.ts` cannot be reached from a client module in practice: it imports
+the other sports' definitions, which are not on the list, so a client module gets a per-build fact as a prop (NavLink's
+and MoreMenu's `exact`, 2026-12-06). `lib/season.ts` derives its constants from the switch, keeping
 their names and values. So do:
 
 - the fetchers: `lib/teams.ts`, `lib/leagues.ts`, and in `lib/sources/` the files `sblive.ts`,
@@ -394,7 +401,9 @@ volleyball like we did for field hockey". The volleyball build now has /clubs, /
 - The copy rules: the tied-game pattern of a sport with no ties leaves a player's tie to a club
   (`CLUB_TIE_WORDS`), and a club's own description is data, so a club that also runs a boys' program is not the
   site naming another build's program.
-- /club-calendar stays field hockey's (`HAS_CLUB_CALENDAR`): `data/field-hockey/club-events.json` is field hockey research.
+- /club-calendar stayed field hockey's (`HAS_CLUB_CALENDAR`): `data/field-hockey/club-events.json` is field hockey
+  research. Since 2026-12-06 volleyball has its own, `data/volleyball/club-events.json`, the NCVA's girls' events
+  (the plan below, pull request 1).
 
 **Recruiting, winter builds (2026-11-21).** The owner asked to "run the recruiting pages search for both soccer and
 basketball". The soccer and basketball builds now have /clubs, /clubs/[slug], /commits and /recruiting
@@ -443,14 +452,14 @@ and WBAL in the volleyball build", "Girls volleyball: recruiting").
 
 Not done yet: a refit of the rating constants on finished seasons; the CCS Volleyball Bylaws' allocation;
 BVAL's 2025-26 standings; "match" for "game" in the site's own copy; the
-smoke and axe passes on the volleyball build; a volleyball club calendar; the volleyball programs' own Instagram
-accounts. The club season has a plan and no code: the next section.
+smoke and axe passes on the volleyball build; the volleyball programs' own Instagram
+accounts. The club season has a plan, and its first pull request is built: the next section.
 
 ## Club volleyball on the volleyball build (plan, 2026-12-06)
 
 The owner asked for a plan to bring the area's club volleyball onto volleyball.ncfh.net, for the months after the
-high school season (the build's last scheduled refresh was Nov 28; the club season runs January to May). **Nothing
-below is built.** The source and what was read from it are DATA-SOURCES §1.18; the map of what the plan reuses is
+high school season (the build's last scheduled refresh was Nov 28; the club season runs January to May). **Only the first pull
+request is built** (2026-12-06: the club season's home; "Ready to build", item 1). Nothing else below is. The source and what was read from it are DATA-SOURCES §1.18; the map of what the plan reuses is
 DESIGN §35 (`/festival`), §17 (clubs) and §39 (live indicators: none on the season sites, gated ones on the
 tournament pages).
 
@@ -660,6 +669,7 @@ requests under "Ready to build".
 
 1. *The home page (this week; 1).* `/` becomes the club season's home, with the club calendar and the way to the
    high school season ("The home page and the high school season" above). It needs nothing from the fetcher.
+   (Done, 2026-12-06; its departures are under "Ready to build", item 1.)
 2. *Foundations (to mid December; 2 to 4).* `lib/sources/tm2sign.ts` (addresses and a pure `normalize`,
    build-only) and `scripts/fetch-ncva.ts` on `HttpClient` with `POLITE_USER_AGENT` (the roster fetch sends Node's
    default User-Agent; move it over). `lib/ncva/`: the event registry, the zod schema with its invariants, the
@@ -781,7 +791,21 @@ tests and green on its own:
    volleyball in `SPORT_FEATURES` with a hand-kept `data/volleyball/club-events.json` (as field hockey's, from
    TM2Sign's events list and ncva.com, §1.18), the "High school season" block, the "Club season" header link and
    More row, and every change in "The home page and the high school season" above, with the sitemap test and the
-   gates it names.
+   gates it names. **Done, 2026-12-06** (DESIGN §40), with these departures: the page's existence is its own flag,
+   `clubHub` (`HAS_CLUB_HUB`), so `SPORT_HOME` decides only what `/` renders and the hub stays a page, linked from
+   `/club-calendar`, after August; the hub is canonically `/` while it is home, as `/schedule` is where home is
+   Scores; the header is tighter from 768 to 1279px for the seventh link (`data-tight`); the helper
+   (`scoresDayHref`, `lib/home.ts`) also serves the date bar's step arrows and the 404 page, and the error page's
+   "Scores" link is `/schedule` in every build, because that client page cannot read the switch; /about's Privacy
+   sentence on where the league choice is seen follows the switch; the hub's "Local clubs" are the clubs with a
+   record in the local areas (65), not the league's list, which comes with the feed; the smoke and axe scripts
+   follow the switch, but CI runs them on field hockey's build only; the other four builds' `/schedule` loads the
+   first-visit block's script without rendering it (field hockey's first-load JS 483,414 → 493,145 B, what `/`
+   loads; held by a new `/schedule` budget row); the sitemap test and its fixture last until the build rolls to
+   2027-28, and every other test of the switch forces it (`tests/home-build.ts`), so the undo is the word and one
+   test line (README, "Rolling a build to a new season", step 2). The calendar file leaves out the Girls 18s Sierra
+   National Qualifier (TM2Sign 2584), a girls' event not on the list under "Events", and links no registration or
+   results page.
 2. *The source.* `lib/sources/tm2sign.ts` (addresses, paging, a pure `normalize`), and the roster fetch moved onto
    `HttpClient` and `POLITE_USER_AGENT`. No page changes.
 3. *The event file.* `lib/ncva/` (registry, schema, loader), `scripts/fetch-ncva.ts`, a trimmed fixture from event
