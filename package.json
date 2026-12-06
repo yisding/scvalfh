@@ -42,6 +42,7 @@
     "build:vinext": "vite build",
     "start:vinext": "vinext start",
     "build:cloudflare": "vite build --mode cloudflare",
+    "watch-paths": "tsx scripts/build-watch-paths.ts",
     "preview:cloudflare": "vite preview --mode cloudflare",
     "deploy:cloudflare": "vinext-cloudflare deploy --env cloudflare",
     "assert:prerender": "tsx scripts/assert-prerender.ts",

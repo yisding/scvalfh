@@ -4798,7 +4798,16 @@ on every push to `main`, the refreshes' data commits included. Each build report
 "Workers Builds: <worker>" check on the commit, linking its log in the Cloudflare dashboard. The build
 and deploy commands, each Worker's `SCVAL_SPORT` and `SITE_URL`, and the account's credentials are set
 there (Workers & Pages → the Worker → Settings → Build), not in this repo, so a build failure is read
-there. Builds do not wait for `ci`: what keeps a red commit off `main` is the pull request's own `ci`
+there. So are its **build watch paths** (Settings → Build → Build watch paths), which decide which pushes build
+which Worker: every Worker builds on everything (`*`) but the docs, the tests, the workflows, the root's Markdown
+and the other four sports' data folders, so a refresh that writes only `data/<sport>/` (a sport's scores or
+schedule) builds only its own Worker. A refresh that also writes shared files builds the others too, as it should:
+the weekly roster refresh rewrites `data/players.json` and every sport's rosters. `pnpm -s watch-paths` prints each
+Worker's lines to paste there, from `scripts/build-watch-paths.ts`, the record of them;
+`tests/build-watch-paths.test.ts` fails if a build ever renders from an excluded path (an import from `docs/` or
+`tests/`, or a use of a sport's data that the build's `process.env.SCVAL_SPORT` does not limit to that sport).
+Every build still bundles all sports' data files, so the paths change when a site rebuilds, never what it renders.
+Change the dashboard and that file together. A push of 20 commits or more builds every Worker anyway. Builds do not wait for `ci`: what keeps a red commit off `main` is the pull request's own `ci`
 run, and a refresh runs `tests/refresh` before it pushes. A build that fails leaves the last good version
 serving; the next push to `main` builds again.
 
