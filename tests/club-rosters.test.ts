@@ -288,6 +288,12 @@ describe('compareClubRosters (the league-roster rule)', () => {
     expect(outcome(teams, [r], withTies(tieTo('far', 'ncsa')))).toEqual(['Ann Lee: several-clubs']);
     // Rule 5 still holds for the club picked out.
     expect(outcome([team(2, 20, [['Ann', 'Lee', 2028]]), teams[1]], [r], withTies(tieTo('far', 'ncsa')))).toEqual(['Ann Lee: club-elsewhere']);
+    // A page beneath a kept directory page is that roster's word, not a second page's: it picks nothing out.
+    const dir = { ...teams[0], url: 'https://club.example.org/player-directory/' };
+    const withDir = { ...rosters([dir, teams[1]]), clubSlugs: { [clubKey(dir)]: 'near', '3': 'near-two' } };
+    const site = (url: string) => withTies({ ...tieTo('near', 'club-site'), sources: [{ ...clubs.affiliations[0].sources[0], kind: 'club-site', url }] });
+    expect(compareClubRosters(withDir, [r], site('https://club.example.org/player-directory/elite/ann-lee/')).map((x) => x.outcome)).toEqual(['several-clubs']);
+    expect(compareClubRosters(withDir, [r], site('https://club.example.org/news/ann-lee/')).map((x) => x.outcome)).toEqual(['match']);
     // Not in the birth-year tier: a GotSport roster is undated, so a second club there says nothing.
     const ga = [gaTeam(1, 10, [2009, 2010], [['Ann', 'Lee']]), gaTeam(7, 70, [2009, 2010], [['Ann', 'Lee']])];
     expect(compareClubRosters(withGa(ga), [r], withTies(tieTo('near', 'ncsa'))).map((x) => x.outcome)).toEqual(['several-clubs']);
@@ -438,6 +444,9 @@ describe('compareClubRosters (the league-roster rule)', () => {
       compareClubRosters({ ...rosters(directory), clubSlugs: { [clubKey(directory[0])]: 'near' } }, [r], tie('club-site', url)).map((x) => `${x.outcome} (${x.tie})`);
     expect(under('https://club.example.org/player-directory/elite/ann-lee/')).toEqual(['match (linked)']);
     expect(under('https://club.example.org/news/ann-lee/')).toEqual(['match (tie-without-roster)']);
+    // Her own page only: not a teammate's page beneath the directory, nor the directory with a query.
+    expect(under('https://club.example.org/player-directory/elite/bea-wong/')).toEqual(['match (tie-without-roster)']);
+    expect(under('https://club.example.org/player-directory/?player=ann-lee')).toEqual(['match (tie-without-roster)']);
     // Only beneath a page that is a directory: an address that merely starts the same is another page.
     expect(outcome(teams, [r], tie(LEAGUE_ROSTER_KIND, `${teams[0].url}0`))).toEqual(['Ann Lee: match (tie-without-roster)']);
   });

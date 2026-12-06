@@ -494,6 +494,11 @@ describe('a bad file is refused at load', () => {
     const cited = structuredClone(disk);
     cited.notSame = [{ ...entry, url: m.sources[0].url }];
     expect(refusals(cited).map((r) => r.split(':')[0])).toEqual(['notSame.0.url']);
+    // A tie that cites a page beneath the roster's page (her own page in a club directory) cites the roster too.
+    const beneath = structuredClone(disk);
+    beneath.memberships[0].sources[0].url = 'https://example.org/teams/1/roster/ann-lee/';
+    beneath.notSame = [{ ...entry, url: 'https://example.org/teams/1/roster/' }];
+    expect(refusals(beneath).map((r) => r.split(':')[0])).toEqual(['notSame.0.url']);
     const noBasis = structuredClone(disk);
     noBasis.notSame = [{ ...entry, basis: '' }];
     expect(refusals(noBasis).map((r) => r.split(':')[0])).toEqual(['notSame.0.basis']);

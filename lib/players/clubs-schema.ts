@@ -388,6 +388,16 @@ export const ClubAffiliationSchema = z.object({
 });
 
 /**
+ * Whether `url` is a page beneath the directory page `page` ("…/player-directory/" and
+ * "…/player-directory/elite-performance-group/ann-lee/"): a club directory gives each player a page of her own under
+ * its address. Only beneath a page whose address ends in a slash, and never the page itself with a query or a
+ * fragment.
+ */
+export function pageBeneath(url: string, page: string): boolean {
+  return page.endsWith('/') && url.startsWith(page) && /^[^?#]/.test(url.slice(page.length));
+}
+
+/**
  * A person's decision that one row of a kept league roster is not this player (added 2026-12-06): the roster row
  * named `rosterName` on the roster page `url` (data/<sport>/club-rosters.json) is somebody else, though her name,
  * or another form of it, and her class year match. `pnpm compare-club-rosters` then leaves that row out for her
@@ -467,7 +477,8 @@ function checkClubsFile(f: z.infer<typeof ClubsFileObject>, ctx: Ctx): void {
     const key = `${n.playerId} ${n.url} ${n.rosterName}`;
     if (ruledOut.has(key)) issue(ctx, ['notSame', i], `duplicate decision: ${n.name} (${n.playerId}) / ${n.rosterName}`);
     ruledOut.add(key);
-    const cited = f.memberships.some((m) => m.playerId === n.playerId && m.sources.some((s) => s.url === n.url));
+    // A page beneath the roster's page (the player's own page in a club directory) cites the roster too.
+    const cited = f.memberships.some((m) => m.playerId === n.playerId && m.sources.some((s) => s.url === n.url || pageBeneath(s.url, n.url)));
     if (cited) issue(ctx, ['notSame', i, 'url'], `${n.name} (${n.playerId}) has a tie that cites this roster`);
   });
 }

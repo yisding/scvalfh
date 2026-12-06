@@ -2472,8 +2472,10 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   form of it, and the report lists the entries at its end, marking one whose row the kept rosters no longer hold.
   The list is never rendered (it names a person on no tracked roster), `pnpm build-players` keeps its ids and
   names current as it does the memberships', and the file refuses an entry for a roster one of her ties cites.
-  The same day a tie came to cite a roster when a source is the roster's page **or a page beneath it**: a club
-  directory (RUSH's) gives each player a page of her own under its address, and the ties cite those.
+  The same day a tie came to cite a roster when a source is the roster's page **or the player's own page beneath
+  it**: a club directory (RUSH's) gives each player a page under its address that ends in her name as the directory
+  lists it, and the ties cite those. Any page beneath a kept directory is the roster's word, not a second page's
+  (rule 4), and a `notSame` entry is refused for a roster a tie cites that way.
 - **Linking is by hand.** `pnpm compare-club-rosters` reads and reports only; each match it lists names the roster
   pages it rests on (two clubs' GA teams share a name, such as "GA 08/09"). A tie goes in `clubs.json`'s
   `memberships` under the player's registry id (`playerId`, from `data/soccer/player-index.json` or `data/players.json`;
