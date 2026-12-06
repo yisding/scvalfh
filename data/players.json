@@ -39,7 +39,7 @@
     "multiSeason": 1273,
     "multiSport": 99,
     "nameOnly": 688,
-    "observations": 18739,
+    "observations": 18754,
     "players": 9092,
     "review": 90,
     "stintConflicts": 147,
@@ -516,6 +516,10 @@
               "grade": 10,
               "name": "Tatum Hadfield",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "T. Hadfield",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -76879,6 +76883,11 @@
               "jersey": "9",
               "name": "Yzabella Mora",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "9",
+              "name": "Y. Mora",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -79748,6 +79757,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "L. Lawry",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -85793,6 +85807,11 @@
               "jersey": "4",
               "name": "Jennifer Lopez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "J. Lopez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -94503,6 +94522,11 @@
               "jersey": "11",
               "name": "Kevin Li",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "11",
+              "name": "K. Li",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -124244,6 +124268,10 @@
               "grade": 11,
               "name": "Allison Mu",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "A. Mu",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -177928,6 +177956,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "24",
+              "name": "D. Perez",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -182500,6 +182533,11 @@
               "jersey": "18",
               "name": "Ellie Torres-Guiang",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "18",
+              "name": "E. Torres-Guiang",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -190476,6 +190514,11 @@
                 "MF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "J. Corti",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -265534,6 +265577,11 @@
               "jersey": "5",
               "name": "Elah Vilchis",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "E. Vilchis",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -323095,6 +323143,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "8",
+              "name": "J. Turcios",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
@@ -370594,6 +370647,10 @@
               "grade": 12,
               "name": "Kenzie Willerer",
               "src": "maxpreps-roster"
+            },
+            {
+              "name": "K. Willerer",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -427453,6 +427510,11 @@
               "jersey": "1",
               "name": "Ibrahim Khaleil",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "I. Khaleil",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -449616,9 +449678,9 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Chleo Tsung",
+      "name": "Cleo Tsung",
       "names": [
-        "Chleo Tsung"
+        "Cleo Tsung"
       ],
       "stints": [
         {
@@ -449628,13 +449690,13 @@
           "height": null,
           "jersey": "30",
           "level": "varsity",
-          "name": "Chleo Tsung",
+          "name": "Cleo Tsung",
           "observations": [
             {
               "athleteId": "f8b00045-8eb5-495c-972b-8467775c2d4f",
               "grade": 9,
               "jersey": "30",
-              "name": "Chleo Tsung",
+              "name": "Cleo Tsung",
               "positions": [
                 "MF"
               ],
@@ -449644,6 +449706,12 @@
               "jersey": "30",
               "name": "C. Tsung",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "prepsoccer",
+              "src": "profile",
+              "url": "https://prepsoccer.com/player/cleo-tsung/"
             }
           ],
           "positions": [
@@ -490293,6 +490361,11 @@
               "jersey": "7",
               "name": "Emi Enriquez",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "7",
+              "name": "E. Enriquez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],

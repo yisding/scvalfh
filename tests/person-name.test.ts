@@ -202,6 +202,13 @@ describe('NAME_SPELLINGS', () => {
     for (const name of ['Grace Chinn', 'Amy Shan', 'Mia Nooray', 'Tom Pannikar', 'Ana Regaldo']) expect(recaseName(name)).toBe(name);
   });
 
+  it("respells Chleo Tsung's first name as she writes it (2026-12-06)", () => {
+    expect(recaseNameParts({ firstName: 'Chleo', lastName: 'Tsung', fullName: 'Chleo Tsung' })).toEqual({ firstName: 'Cleo', lastName: 'Tsung', fullName: 'Cleo Tsung' });
+    expect(recaseName('Cleo Tsung')).toBe('Cleo Tsung');
+    expect(recaseName('C. Tsung')).toBe('C. Tsung'); // the stat sheet's short form fits both
+    expect(recaseName('Chleo Smith')).toBe('Chleo Smith'); // keyed to the whole name
+  });
+
   it('respells a parenthesized middle name on a roster row', () => {
     expect(
       recaseNameParts({ firstName: 'Sophie (mai Lam)', lastName: 'Vu', fullName: 'Sophie (mai Lam) Vu' }),

@@ -17181,6 +17181,26 @@
         }
       ],
       "basis": "2026-12-05, a league roster: the club's Girls Academy team roster on Hudl for the 2026-2027 season (AFC U18 GA, the GA U19 team, born 2008/2009, with no class year) lists a player of this name. Saint Francis’s own 2026-27 varsity list (its team Instagram, otherRosters `listed`) names her a junior, the class of 2028, which those birth years admit (born 2009). No other tracked school has a player of the name, varsity or JV, and no other club's roster lists one. No page names the school: medium. Read from the kept copy (data/soccer/club-rosters.json) and again live the same day on the team's roster page as displayed in Chromium. Status current for 2026-27: the season's roster lists her. The club team is named as the GotSport page names the same team (GA 08/09, Hudl's AFC U18 GA)."
+    },
+    {
+      "playerId": "pe73f2becb6",
+      "name": "Cleo Tsung",
+      "club": "mvla-soccer-club",
+      "clubTeam": null,
+      "status": "current",
+      "asOf": "2026-07-23",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/player/cleo-tsung/",
+          "kind": "other",
+          "quote": "Cleo Tsung is a 5'4\" Forward/Midfielder in the 2030 class. Tsung attends Aragon in California and plays club soccer for MVLA. Tsung's Player Profile was created on July 23, 2026.",
+          "statedSchool": "Aragon",
+          "statedClassYear": 2030,
+          "sourceDate": "2026-07-23"
+        }
+      ],
+      "basis": "PrepSoccer (the Prep Dig network's soccer site) player page, the owner's pointer (2026-12-05; read twice, 2026-12-05 and 2026-12-06): names her, club soccer, the club \"MVLA\" and her school \"Aragon\", linked to the team page titled \"Aragon High School Soccer | San Mateo, CA | Prep Soccer\"; class 2030 equals the roster (grade 9). Server-rendered HTML; profile created 2026-07-23 (its JSON-LD datePublished), with a scout's evaluation from PrepSoccer's NorCal ID Camp (July 29, 2026); the page says the player has claimed it, and it is linked as her profile. A page that names player, club and school: high confidence, under the ordinary linking rule (README, \"Clubs\"). Status current: a live, claimed recruiting profile that lists the club, created July 2026. MaxPreps' roster spells her \"Chleo\"; the owner confirmed Cleo (2026-12-06), so the row now reads Cleo Tsung (NAME_SPELLINGS). Not cited: MVLA's ECNL RL G2011/12 roster (ECNL RL Girls Golden State 2026-27, data/soccer/club-rosters.json) lists a \"Yuchen Tsung\", Forward, class of 2030, the only Tsung on any kept club roster, which the owner thinks is probably her legal name; the league-roster rule ties a roster name only when it is another form of the row's (lib/players/club-rosters.ts isAnotherFormOf), and Yuchen is not a form of Cleo, so the roster and its team name are left out."
     }
   ]
 }

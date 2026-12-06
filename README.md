@@ -2720,6 +2720,13 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   Sacramento Fury (away from the schools), the six note 7 lists; in volleyball, UVAC, White Stone, SBND Elite, Lakas,
   Bay Area Eagles and Apex (no site of their own found, again on 2026-11-28 for the first two); in soccer, 1974 Newark
   FC (Newark, East Bay: no site of its own found), South Valley Chivas (Porterville) and Reno APEX (Nevada).
+- **Cleo Tsung (Aragon), 2026-12-06 (the owner's pointer).** MaxPreps lists her as "Chleo Tsung", so the
+  2026-12-03 address probe tried only `chleo-tsung` (no page). Her claimed PrepSoccer page, `cleo-tsung`, links
+  Aragon's San Mateo team page and gives the class of 2030 (her grade 9) and the club MVLA. The owner confirmed Cleo
+  is right: `NAME_SPELLINGS` respells the row, the page is linked as her profile, and she is tied to MVLA (high,
+  current: a claimed profile created July 2026). MVLA's ECNL RL G2011/12 roster lists a "Yuchen Tsung", class of
+  2030, probably her legal name in the owner's view; it is not cited, since Yuchen is not a form of Cleo
+  (`isAnotherFormOf`), and the tie names no club team.
 - **Players the rule had missed, 2026-11-26.** Vivian Baker (Mitty) is on Bay Area Surf's ECNL G2009/10 roster, the
   club her PrepSoccer, TopDrawerSoccer and SoccerWire pages name, but she was not linked: MVLA's ECNL G2009/10 (First
   Team Player) and G2008/09 (Club Player Pool) list her too, under the same Athlete One account (the user id in the
