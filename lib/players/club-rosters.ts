@@ -86,24 +86,15 @@
 import { z } from 'zod';
 
 import { slugId } from '../schema-primitives';
-import { pageBeneath, type ClubRegion, type ClubsView } from './clubs-schema';
+import { LOCAL_REGIONS, pageBeneath, type ClubRegion, type ClubsView } from './clubs-schema';
 import { editDistance, nameKey, nameTokens, slipApart } from './name-compare';
 import { givenForms } from './nicknames';
 
 /** The kind an affiliation source built from the kept copy carries (lib/players/clubs-schema.ts CLUB_SOURCE_KINDS). */
 export const LEAGUE_ROSTER_KIND = 'league-roster';
 
-/** Where the tracked soccer schools are: a club based in one of these is near enough for a class year to link. */
-/**
- * Where a club must be based for a league roster's class year to link (rule 5), in soccer, basketball and volleyball:
- * deliberately wide (owner decision, 2026-11-27). Club players travel: the East Bay's clubs (City Beach and Union
- * Volleyball Academy in Fremont, Mustang, Lakeshow, Team Lillard) draw South Bay, Peninsula and San Francisco players,
- * and Marin's (Absolute, Marin FC) San Francisco's and the Peninsula's. Until 2026-11-27 the list was San Francisco,
- * the Peninsula, the South Bay and the Central Coast, the soccer schools' own areas, which left those clubs' matches
- * unlinked. Sacramento, the North State and Southern California stay out. Field hockey has its own, wider still: a
- * club in the school's half of the state (scripts/compare-club-rosters.ts).
- */
-export const LOCAL_REGIONS: readonly ClubRegion[] = ['san-francisco', 'peninsula', 'south-bay', 'central-coast', 'east-bay', 'marin'];
+/** Moved to lib/players/clubs-schema.ts (the club season's hub lists the clubs it holds); re-exported for the scripts and tests. */
+export { LOCAL_REGIONS };
 
 const text = z.string().min(1);
 /**
