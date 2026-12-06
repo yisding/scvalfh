@@ -19,7 +19,7 @@ import { canonicalPath, homeExact, homePagePath, scoresDayHref } from '../lib/ho
 import { SPORT_IDS, type SportHome, type SportId } from '../lib/sports/current';
 import { REPO } from './helpers';
 import { restoreBuild, stubBuild } from './home-build';
-import { sourceFiles } from './import-graph';
+import { repoPath, resolveFile, runtimeImports, sourceFiles, specifierBase, stripComments } from './import-graph';
 import { textOf } from './ui/html-text';
 
 /**
@@ -228,5 +228,57 @@ describe('the links that meant today’s scores', () => {
     expect(files.length).toBeGreaterThan(0);
     const byHand = files.filter((f) => /=== \w+(\(\))? \? '\/' :/.test(readFileSync(f, 'utf8')));
     expect(byHand.map((f) => path.relative(REPO, f))).toEqual([]);
+  });
+});
+
+/**
+ * Next counts a client module that a route's server modules import statically as that route's, rendered or not, so a
+ * static import of the first-visit block put its script (+9,517 B in field hockey) on every build's `/schedule`. The
+ * budget row cannot see it (`standings` + 24 KB is above the leaked weight), so the import itself is held here.
+ */
+describe("/schedule's first-visit block", () => {
+  const PAGE = path.join(REPO, 'app/schedule/page.tsx');
+  const BLOCK = ['components/home/FindYourTeam.tsx', 'components/home/ScheduleFindYourTeam.tsx'];
+  /** A module's static runtime imports: its dynamic `import('…')` and `require('…')` calls removed first. */
+  const staticImports = (src: string) => runtimeImports(src.replace(/\b(?:import|require)\s*\(\s*['"][^'"]+['"]\s*\)/g, 'null'));
+
+  it('is not reached by the page’s static imports', () => {
+    const seen = new Set<string>();
+    const queue = [PAGE];
+    while (queue.length > 0) {
+      const file = queue.shift()!;
+      if (seen.has(file)) continue;
+      seen.add(file);
+      for (const spec of staticImports(readFileSync(file, 'utf8'))) {
+        const base = specifierBase(spec, file, REPO);
+        const next = base && resolveFile(base);
+        if (next) queue.push(next);
+      }
+    }
+    expect(seen.size).toBeGreaterThan(1);
+    const reached = [...seen].map((f) => repoPath(f, REPO));
+    for (const banned of BLOCK) expect(reached).not.toContain(banned);
+  });
+
+  it('is imported only with `await import()` inside the volleyball branch', () => {
+    const code = stripComments(readFileSync(PAGE, 'utf8'));
+    const refs = [...code.matchAll(/components\/home\/(?:Schedule)?FindYourTeam/g)];
+    expect(refs).toHaveLength(1);
+    const open = code.indexOf("if (process.env.SCVAL_SPORT === 'volleyball') {");
+    expect(open).toBeGreaterThan(-1);
+    // The branch's body: from its opening brace to the brace that closes it.
+    let depth = 0;
+    let close = -1;
+    for (let i = code.indexOf('{', open); i < code.length; i++) {
+      if (code[i] === '{') depth++;
+      else if (code[i] === '}' && --depth === 0) {
+        close = i;
+        break;
+      }
+    }
+    expect(close).toBeGreaterThan(open);
+    const at = refs[0].index!;
+    expect(at > open && at < close).toBe(true);
+    expect(code.slice(open, close)).toMatch(/await import\(\s*'\.\.\/\.\.\/components\/home\/ScheduleFindYourTeam'\s*\)/);
   });
 });

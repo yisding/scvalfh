@@ -802,8 +802,9 @@ tests and green on its own:
    record in the local areas (65), not the league's list, which comes with the feed; the smoke and axe scripts
    follow the switch, but CI runs them on field hockey's build only; `/schedule` imports the first-visit block
    with `await import()` inside a branch folded on the literal `process.env.SCVAL_SPORT === 'volleyball'`, so the
-   other four builds' `/schedule` keeps its weight (field hockey's first-load JS 483,414 → 483,628 B; held by a new
-   `/schedule` budget row); the sitemap test and its fixture last until the build rolls to
+   other four builds' `/schedule` keeps its weight (field hockey's first-load JS 483,414 → 483,628 B; held by
+   `tests/home-switch.test.ts`, which walks the page's static imports, since the new `/schedule` budget row's line
+   is above the leak's weight); the sitemap test and its fixture last until the build rolls to
    2027-28, and every other test of the switch forces it (`tests/home-build.ts`), so the undo is the word and one
    test line (README, "Rolling a build to a new season", step 2). The calendar file leaves out the Girls 18s Sierra
    National Qualifier (TM2Sign 2584), a girls' event not on the list under "Events", and links no registration or

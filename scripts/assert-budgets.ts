@@ -103,7 +103,9 @@
  * module over the client FindYourTeam) with `await import()` only inside a branch the bundler folds on the literal
  * `process.env.SCVAL_SPORT === 'volleyball'`: Next counts a client module a route's server modules import statically
  * as that route's, rendered or not, and a static import put the block's script (+9,517 B in field hockey) on every
- * build's `/schedule`. Measured on builds of this tree at SCVAL_BUILD_AT=2026-12-06T12:00:00Z, against the field
+ * build's `/schedule`. That import is held by tests/home-switch.test.ts ("/schedule's first-visit block"), not by the
+ * `/schedule` row, whose line is above the leaked weight (field hockey's `/schedule` with the static import, 493,145 B,
+ * against `standings` + 24 KB, 494,463 B); the row still catches a config, registry or zod leak. Measured on builds of this tree at SCVAL_BUILD_AT=2026-12-06T12:00:00Z, against the field
  * hockey and volleyball builds of 660f7a2 made for the design (before → after):
  *   field hockey `/schedule`  first-load JS 483,414 → 483,628 B (`/about` + 1,180 B, as before; `/about` grew 214 B on
  *                             every route), no "Find your team" block in it
@@ -334,7 +336,8 @@ if (!workerOnly) {
       // Today's score view wherever it lives (DESIGN §40). In a build whose home is Scores it is `/`'s page without
       // the first-visit block, which app/schedule/page.tsx imports only inside the branch folded on the volleyball
       // literal, so it sits with the `standings`-sized pages; in a build whose home is the club season it carries that
-      // block, and is sized like `/` (header comment, THE CLUB SEASON'S HOME).
+      // block, and is sized like `/` (header comment, THE CLUB SEASON'S HOME). The line is above that block's weight,
+      // so tests/home-switch.test.ts, not this row, keeps the block's script off the other builds' `/schedule`.
       ['/schedule', HOME_IS_SCORES ? 'standings' : 'index'],
       ['/schedule/[league]', 'schedule'],
       ['/teams', 'teams'],

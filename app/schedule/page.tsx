@@ -45,7 +45,8 @@ export default async function SchedulePage() {
   // While `/` is the club season's home this is today's score view's one address, and the first-visit block comes
   // with it (DESIGN §40). Only the volleyball build has that home (lib/home.ts throws in a build with no club season's
   // hub), and the block is imported inside a branch the bundler folds on the literal, so its script stays out of
-  // `/schedule` in every build whose home is Scores, which never renders it (scripts/assert-budgets.ts).
+  // `/schedule` in every build whose home is Scores, which never renders it (tests/home-switch.test.ts holds the import;
+  // the budget row is above the leak's weight).
   if (process.env.SCVAL_SPORT === 'volleyball') {
     const { default: ScheduleFindYourTeam } = await import('../../components/home/ScheduleFindYourTeam');
     return <ScoreDay date={getToday()} before={<ScheduleFindYourTeam />} />;
