@@ -114,6 +114,8 @@ interface Rendered {
   /** The href of the "Scores" link on the 404 page and on the error page. */
   notFoundScores: string | undefined;
   errorScores: string | undefined;
+  /** The sitemap's entry for a path, by its pathname. */
+  listed: (path: string) => import('next').MetadataRoute.Sitemap[number] | undefined;
 }
 
 /** The href of the link whose text is `label`, found by its text (the 404's links are `sx-action`, the error page's `sx-btn`). */
@@ -129,7 +131,9 @@ async function renderScoreView(): Promise<Rendered> {
   const NotFound = (await import('../app/not-found')).default;
   // A client module; it renders here because its effect does not run on the server.
   const ErrorPage = (await import('../app/error')).default;
+  const entries = (await import('../app/sitemap')).default();
   return {
+    listed: (path) => entries.find((e) => new URL(e.url).pathname === path),
     meta: await schedule.generateMetadata(),
     element,
     html: renderToStaticMarkup(element),
@@ -187,6 +191,22 @@ describe.each(['club-season', 'scores'] as const)('the volleyball build with hom
     expect(r.errorScores).toBe('/schedule');
   });
 
+  it(
+    home === 'club-season'
+      ? 'stamps `/` in the sitemap as the hub is: its day and its weekly rate, not the snapshot’s'
+      : 'stamps `/` in the sitemap as the score view is: the snapshot’s day, daily',
+    () => {
+      const [root, hub, scores] = ['/', '/club-season', '/schedule'].map((p) => r.listed(p)!);
+      const stampedAs = home === 'club-season' ? hub : scores;
+      expect(root.lastModified).toEqual(stampedAs.lastModified);
+      expect(root.changeFrequency).toBe(stampedAs.changeFrequency);
+      expect(root.priority).toBe(1);
+      // The hub's own entry does not move with the switch.
+      expect(hub.changeFrequency).toBe('weekly');
+      expect(scores.changeFrequency).toBe('daily');
+    },
+  );
+
   it('says on /about where the league choice is seen', () => {
     if (home === 'scores') {
       expect(r.privacy).toContain('the league you chose to see on the home page');
@@ -219,6 +239,12 @@ describe('the field hockey build (nothing stubbed): Home is Scores, as before', 
 
   it('says on /about that the league choice is seen on the home page', () => {
     expect(r.privacy).toContain('the league you chose to see on the home page');
+  });
+
+  it('stamps `/` in the sitemap by the snapshot, daily, and lists no hub', () => {
+    expect(r.listed('/')!.lastModified).toEqual(r.listed('/schedule')!.lastModified);
+    expect(r.listed('/')!.changeFrequency).toBe('daily');
+    expect(r.listed('/club-season')).toBeUndefined();
   });
 });
 

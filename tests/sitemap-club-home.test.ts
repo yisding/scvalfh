@@ -12,7 +12,8 @@
  * tests/fixtures/volleyball/sitemap-before-club-home.json and that file's section of tests/fixtures/volleyball/README.md
  * are deleted; the folder's history fixtures stay (README, "Rolling a build to a new season", the home page step). The
  * first test says so if they are forgotten. Nothing here reads the home switch (lib/sports/current.ts SPORT_HOME):
- * the sitemap and the prerender lists do not depend on it, so the build is loaded as committed.
+ * the sitemap's addresses and the prerender lists do not depend on it (only `/`'s stamp does, which
+ * tests/home-switch.test.ts holds), so the build is loaded as committed.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';

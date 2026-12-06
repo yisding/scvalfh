@@ -36,6 +36,7 @@ import {
   getFestivalClubsFile,
 } from '../lib/festival/festival';
 import { UPCOMING_EVENT_IDS, UPCOMING_EVENTS } from '../lib/festival/upcoming-events';
+import { HOME_IS_CLUB_SEASON } from '../lib/home';
 import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_FESTIVAL, HAS_RECRUITING } from '../lib/sports/current';
 import { ARCHIVE_PATH } from '../lib/season';
 
@@ -75,7 +76,8 @@ import { ARCHIVE_PATH } from '../lib/season';
  * `checkedOn`, since they are built from both. The club season's hub (/club-season, volleyball's, DESIGN §40) and
  * /club-calendar (field hockey's and volleyball's, each from its build's club-events.json) are hand research too:
  * the calendar takes the day its events file was last checked, and the hub, which also lists the local clubs, the
- * later of that day and the clubs file's.
+ * later of that day and the clubs file's. While `/` renders the hub (lib/home.ts HOME_IS_CLUB_SEASON) it takes the
+ * hub's stamp and its weekly rate too, not the snapshot's: the finished high school season's snapshot no longer moves.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(getFetchedAt());
@@ -94,19 +96,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const starStamp = new Date(getFestival('shootingstar').fetchedAt);
   const starClubsStamp = new Date(Math.max(starStamp.getTime(), Date.parse(getFestivalClubsFile('shootingstar').checkedOn)));
 
+  // The club season's hub (DESIGN §40): the later of the club events file's and the clubs file's days.
+  const hubStamp = HAS_CLUB_HUB ? new Date(Math.max(Date.parse(getClubEventsLastChecked()), clubsStamp.getTime())) : null;
+
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: url('/'), lastModified, changeFrequency: 'daily', priority: 1 },
-    // The club season's hub (DESIGN §40), volleyball's: listed whichever page `/` renders, since it keeps its address
-    // when `/` goes back to the scores. Stamped with the later of the club events file's and the clubs file's days.
-    ...(HAS_CLUB_HUB
-      ? [
-          {
-            url: url('/club-season'),
-            lastModified: new Date(Math.max(Date.parse(getClubEventsLastChecked()), clubsStamp.getTime())),
-            changeFrequency: 'weekly' as const,
-            priority: 0.9,
-          },
-        ]
+    // `/` is the score view, stamped by the snapshot, or the hub while the club season is home, stamped as the hub is.
+    HOME_IS_CLUB_SEASON && hubStamp !== null
+      ? { url: url('/'), lastModified: hubStamp, changeFrequency: 'weekly', priority: 1 }
+      : { url: url('/'), lastModified, changeFrequency: 'daily', priority: 1 },
+    // The hub at its own address, volleyball's: listed whichever page `/` renders, since it keeps its address when `/`
+    // goes back to the scores.
+    ...(hubStamp !== null
+      ? [{ url: url('/club-season'), lastModified: hubStamp, changeFrequency: 'weekly' as const, priority: 0.9 }]
       : []),
     { url: url('/standings'), lastModified, changeFrequency: 'daily', priority: 0.9 },
     { url: url('/schedule'), lastModified, changeFrequency: 'daily', priority: 0.8 },
