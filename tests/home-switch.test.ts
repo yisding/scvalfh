@@ -111,18 +111,31 @@ interface Rendered {
   element: ReactElement<{ before?: unknown }>;
   html: string;
   privacy: string;
+  /** The href of the "Scores" link on the 404 page and on the error page. */
+  notFoundScores: string | undefined;
+  errorScores: string | undefined;
+}
+
+/** The href of the link whose text is `label`, found by its text (the 404's links are `sx-action`, the error page's `sx-btn`). */
+function linkHref(html: string, label: string): string | undefined {
+  return [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].find((m) => textOf(m[2]).trim() === label)?.[1].match(/ href="([^"]+)"/)?.[1];
 }
 
 /** /schedule's metadata, element and markup and /about's privacy paragraph, in the build the stubs set. */
 async function renderScoreView(): Promise<Rendered> {
   const schedule = await import('../app/schedule/page');
   const { PrivacySection } = await import('../components/about/sections/PrivacySection');
-  const element = schedule.default() as ReactElement<{ before?: unknown }>;
+  const element = (await schedule.default()) as ReactElement<{ before?: unknown }>;
+  const NotFound = (await import('../app/not-found')).default;
+  // A client module; it renders here because its effect does not run on the server.
+  const ErrorPage = (await import('../app/error')).default;
   return {
     meta: await schedule.generateMetadata(),
     element,
     html: renderToStaticMarkup(element),
     privacy: textOf(renderToStaticMarkup(createElement(PrivacySection))),
+    notFoundScores: linkHref(renderToStaticMarkup(createElement(NotFound)), 'Scores'),
+    errorScores: linkHref(renderToStaticMarkup(createElement(ErrorPage, { error: new Error('x'), retry: () => {} })), 'Scores'),
   };
 }
 
@@ -169,6 +182,11 @@ describe.each(['club-season', 'scores'] as const)('the volleyball build with hom
     expect(r.html.split('id="find-your-team"').length - 1).toBe(home === 'scores' ? 0 : 1);
   });
 
+  it(`sends the 404 page's Scores to ${ownAddress} and the error page's to /schedule`, () => {
+    expect(r.notFoundScores).toBe(ownAddress);
+    expect(r.errorScores).toBe('/schedule');
+  });
+
   it('says on /about where the league choice is seen', () => {
     if (home === 'scores') {
       expect(r.privacy).toContain('the league you chose to see on the home page');
@@ -192,6 +210,11 @@ describe('the field hockey build (nothing stubbed): Home is Scores, as before', 
     expect(r.meta.openGraph?.url).toBe('/');
     expect(r.element.props.before).toBeUndefined();
     expect(r.html).not.toContain('id="find-your-team"');
+  });
+
+  it("sends the 404 page's Scores to `/`, and the error page's to /schedule, today's score view in every build", () => {
+    expect(r.notFoundScores).toBe('/');
+    expect(r.errorScores).toBe('/schedule');
   });
 
   it('says on /about that the league choice is seen on the home page', () => {

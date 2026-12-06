@@ -11,7 +11,8 @@
  * |----------------------------------------------------------------|------------------------------------|
  * | data/field-hockey/snapshot.json raw                                         | ≤ SNAPSHOT_MAX_BYTES (warn > SNAPSHOT_WARN_BYTES), lib/pipeline/steps/assemble.ts: 3.2 MB (warn 2.4 MB) |
  * | `/` HTML gzip and RSC gzip                                     | each ≤ 4.4 × baseline `index`      |
- * | first-load JS of `/`, `/schedule`, `/schedule/<league>`, `/teams`, `/teams/<slug>`, `/standings/<league>`, `/leaders` | ≤ baseline + 24 KB |
+ * | first-load JS of `/`, `/schedule/<league>`, `/teams`, `/teams/<slug>`, `/standings/<league>`, `/leaders` | ≤ baseline + 24 KB |
+ * | first-load JS of `/schedule` (DESIGN §40)                      | ≤ baseline `standings` + 24 KB where home is Scores, `index` + 24 KB where it is the club season |
  * | first-load JS of `/club-season` (the volleyball build, DESIGN §40)                | ≤ baseline `standings` + 24 KB |
  * | `/standings` (overview) HTML gzip                              | ≤ 1.2 × baseline `standings`       |
  * | each `/standings/<league>` HTML gzip                           | ≤ 1.8 × baseline `standings`       |
@@ -96,16 +97,17 @@
  *
  * THE CLUB SEASON'S HOME (2026-12-06, DESIGN §40): two first-load JS rows, no multiplier moved. `/` renders the
  * club season's hub in the volleyball build (lib/home.ts), so the `/` lines weigh the hub there and today's score
- * view is held where it lives: `/schedule` gains a first-load JS row (`index` + 24 KB) in every build, and
- * `/club-season` one (`standings` + 24 KB) in the build that has the page. app/schedule/page.tsx imports the
- * first-visit block (components/home/FindYourTeam) in every build and renders it only where `/` is not the score
- * view; Next counts a client module a route's server modules import as that route's, rendered or not, so in a build
- * whose home is Scores `/schedule` now loads what `/` loads. Measured on builds of this tree at
- * SCVAL_BUILD_AT=2026-12-06T12:00:00Z, against the field hockey and volleyball builds of 660f7a2 made for the design
- * (before → after):
- *   field hockey `/schedule`  first-load JS 483,414 → 493,145 B (+9,731; `/` is 493,145 B), HTML 915,235 → 915,540 B,
- *                             no "Find your team" block in it
- *   volleyball   `/schedule`  first-load JS 482,627 → 492,358 B, HTML 493,302 → 525,079 B (the block and its search
+ * view is held where it lives: `/schedule` gains a first-load JS row in every build (`standings` + 24 KB where home is
+ * Scores, `index` + 24 KB where it is the club season), and `/club-season` one (`standings` + 24 KB) in the build that
+ * has the page. app/schedule/page.tsx imports the first-visit block (components/home/ScheduleFindYourTeam, the server
+ * module over the client FindYourTeam) with `await import()` only inside a branch the bundler folds on the literal
+ * `process.env.SCVAL_SPORT === 'volleyball'`: Next counts a client module a route's server modules import statically
+ * as that route's, rendered or not, and a static import put the block's script (+9,517 B in field hockey) on every
+ * build's `/schedule`. Measured on builds of this tree at SCVAL_BUILD_AT=2026-12-06T12:00:00Z, against the field
+ * hockey and volleyball builds of 660f7a2 made for the design (before → after):
+ *   field hockey `/schedule`  first-load JS 483,414 → 483,628 B (`/about` + 1,180 B, as before; `/about` grew 214 B on
+ *                             every route), no "Find your team" block in it
+ *   volleyball   `/schedule`  first-load JS 482,627 → 492,358 B, HTML 493,302 → 524,967 B (the block and its search
  *                             index; 43.9 KB gzip of the 70.6 KB line)
  *   volleyball   `/`          first-load JS 492,144 → 492,358 B; HTML gzip 44.2 → 20.7 KB (the hub)
  *   volleyball   `/club-season` first-load JS 481,661 B, of the 494,463 B line
@@ -122,6 +124,7 @@ import { gzipSync } from 'node:zlib';
 
 import { LEAGUE_IDS } from '../lib/leagues';
 import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, budgetLabel } from '../lib/pipeline/steps/assemble';
+import { HOME_IS_SCORES } from '../lib/home';
 import { DATA_DIR, HAS_CLUB_HUB, HAS_FESTIVAL } from '../lib/sports/current';
 
 const APP = '.next/server/app';
@@ -328,11 +331,11 @@ if (!workerOnly) {
     const stats = JSON.parse(readFileSync(STATS, 'utf8')) as Array<{ route: string; firstLoadUncompressedJsBytes: number }>;
     const js: Array<[route: string, base: BaselineName]> = [
       ['/', 'index'],
-      // Today's score view wherever it lives (DESIGN §40), sized like `/`: in a build whose home is Scores it now
-      // loads what `/` loads, because app/schedule/page.tsx imports the first-visit block's client module in every
-      // build and Next counts it as the route's, rendered or not (header comment, THE CLUB SEASON'S HOME); in a
-      // build whose home is the club season it renders that block, and `/` weighs the hub.
-      ['/schedule', 'index'],
+      // Today's score view wherever it lives (DESIGN §40). In a build whose home is Scores it is `/`'s page without
+      // the first-visit block, which app/schedule/page.tsx imports only inside the branch folded on the volleyball
+      // literal, so it sits with the `standings`-sized pages; in a build whose home is the club season it carries that
+      // block, and is sized like `/` (header comment, THE CLUB SEASON'S HOME).
+      ['/schedule', HOME_IS_SCORES ? 'standings' : 'index'],
       ['/schedule/[league]', 'schedule'],
       ['/teams', 'teams'],
       ['/teams/[slug]', 'teams'],

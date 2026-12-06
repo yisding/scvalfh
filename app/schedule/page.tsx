@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 
-import FindYourTeam from '../../components/home/FindYourTeam';
 import { OG_BASE, ROOT_OG_IMAGE, coveredLeagueWords } from '../../components/layout/site';
 import ScoreDay from '../../components/schedule/ScoreDay';
 import { countGames } from '../../components/schedule/filter-data';
-import { getGames, getTeamSearchIndex, getToday } from '../../lib/data';
+import { getGames, getToday } from '../../lib/data';
 import { plural } from '../../lib/format';
 import { HOME_IS_SCORES, TODAY_SCORES_PATH } from '../../lib/home';
 import { SEASON_DISPLAY } from '../../lib/season';
@@ -41,8 +40,15 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function SchedulePage() {
+export default async function SchedulePage() {
+  if (HOME_IS_SCORES) return <ScoreDay date={getToday()} />;
   // While `/` is the club season's home this is today's score view's one address, and the first-visit block comes
-  // with it (DESIGN §40). `undefined`, not an empty fragment, elsewhere: nothing is rendered where home is Scores.
-  return <ScoreDay date={getToday()} before={HOME_IS_SCORES ? undefined : <FindYourTeam index={getTeamSearchIndex()} />} />;
+  // with it (DESIGN §40). Only the volleyball build has that home (lib/home.ts throws in a build with no club season's
+  // hub), and the block is imported inside a branch the bundler folds on the literal, so its script stays out of
+  // `/schedule` in every build whose home is Scores, which never renders it (scripts/assert-budgets.ts).
+  if (process.env.SCVAL_SPORT === 'volleyball') {
+    const { default: ScheduleFindYourTeam } = await import('../../components/home/ScheduleFindYourTeam');
+    return <ScoreDay date={getToday()} before={<ScheduleFindYourTeam />} />;
+  }
+  throw new Error('app/schedule/page.tsx: `/` is not the score view in a build whose /schedule has no first-visit block (only volleyball has the club season home)');
 }

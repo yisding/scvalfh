@@ -5748,8 +5748,8 @@ volleyball build", "The home page and the high school season"). This section is 
   ScoreDay's `before` only where `/` is not the score view).
 - **The links that meant today** go through `scoresDayHref` (lib/home.ts): the date bar's Today cell and its step
   arrows (components/schedule/DayNav.tsx), the "Next games" links of ScoreDay.tsx and ScoresRegionBlock.tsx (two
-  sites), `/standings/<league>`'s link to the next game day, and the 404 page's "Scores" (`TODAY_SCORES_PATH`). Each
-  points at `/` where home is Scores and at `/schedule` here.
+  sites) and `/standings/<league>`'s link to the next game day. The 404 page's "Scores" reads the same module's
+  `TODAY_SCORES_PATH`, the same address. Each points at `/` where home is Scores and at `/schedule` here.
 - **What read `/` as Scores.** NavLink's `SECTION_EXACT` is gone: the server bars pass `exact={['/']}` to the link
   whose page the home page is (`homeExact`). The stale-day head script (components/layout/day-behind.ts, §8) acts on
   `/schedule` alone (`dayAheadScript(…, homeIsScores)`; byte-for-byte as before where it is `true`); the volleyball
@@ -5758,14 +5758,13 @@ volleyball build", "The home page and the high school season"). This section is 
 - **What this changed in the other four builds**, whose pages show what they showed:
   - the error page's "Scores" link is `/schedule` in every build (it was `/`; the same view, canonically `/` there),
     because app/error.tsx is a client module with no props and cannot read the switch;
-  - their `/schedule` loads the first-visit block's script without rendering it. app/schedule/page.tsx imports
-    components/home/FindYourTeam in every build, and Next counts a client module a route's server modules import as
-    that route's, rendered or not. Field hockey, built at 2026-12-06T12:00:00Z: `/schedule` first-load JS 483,414 →
-    493,145 B (+9,731 B; `/` is 493,145 B in the same build), HTML 915,235 → 915,540 B, with no block in it. The
-    lighter ways were measured and not taken: a `process.env.SCVAL_SPORT` literal does not drop the reference, and
-    `next/dynamic` from a server component costs more (Next's lazy-loading guide: no automatic code splitting
-    there), as does `next/dynamic` inside a folded branch. Most readers already hold the chunk from `/`.
-- **The volleyball build**, same instant: `/schedule` first-load JS 482,627 → 492,358 B and HTML 493,302 → 525,079 B
+  - nothing else: their `/schedule` keeps its weight. app/schedule/page.tsx imports the first-visit block
+    (components/home/ScheduleFindYourTeam) with `await import()` only inside a branch folded on the literal
+    `process.env.SCVAL_SPORT === 'volleyball'`, because Next counts a client module a route's server modules import
+    statically as that route's, rendered or not: a static import cost field hockey's `/schedule` +9,517 B of
+    first-load JS for a block it never renders. Field hockey, built at 2026-12-06T12:00:00Z: `/schedule` first-load
+    JS 483,414 → 483,628 B (`/about` + 1,180 B, as before), with no block in it.
+- **The volleyball build**, same instant: `/schedule` first-load JS 482,627 → 492,358 B and HTML 493,302 → 524,967 B
   (the block and its search index; 43.9 KB gzip of its 70.6 KB line); `/` 492,144 → 492,358 B of first-load JS and
   44.2 → 20.7 KB of HTML gzip (the hub); `/club-season` 481,661 B of first-load JS.
 
@@ -5804,9 +5803,11 @@ volleyball build", "The home page and the high school season"). This section is 
   (tests/fixtures/volleyball/sitemap-before-club-home.json, 1,960 addresses at 660f7a2) but `/` to a prerendered page
   of the same kind, by the prerender gates' own lists. It lasts until the build rolls to 2027-28, when that season's
   days, games and archive address leave the build; it is deleted then with its fixture.
-- `assert:budgets` gains first-load JS rows for `/schedule` (`index` + 24 KB, every build) and `/club-season`
-  (`standings` + 24 KB, volleyball); the `/` lines weigh the hub in volleyball. No multiplier moved.
-- The smoke run reads which page is canonically `/` and whether the hub exists from lib/home.ts; the axe run aims its
+- `assert:budgets` gains first-load JS rows for `/schedule` (every build: `standings` + 24 KB where home is Scores,
+  `index` + 24 KB where it is the club season) and `/club-season` (`standings` + 24 KB, volleyball); the `/` lines
+  weigh the hub in volleyball. No multiplier moved.
+- The smoke run reads which page is canonically `/` from lib/home.ts (`HOME_PAGE_PATH`) and whether the hub exists
+  from lib/sports/current.ts (`HAS_CLUB_HUB`); the axe run aims its
   score-view probes at `SCVAL_A11Y_SCORE_VIEW` (default `/`; `/schedule` for volleyball). Field hockey's runs, the
   only ones CI makes, are unchanged.
 

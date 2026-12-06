@@ -795,13 +795,15 @@ tests and green on its own:
    `clubHub` (`HAS_CLUB_HUB`), so `SPORT_HOME` decides only what `/` renders and the hub stays a page, linked from
    `/club-calendar`, after August; the hub is canonically `/` while it is home, as `/schedule` is where home is
    Scores; the header is tighter from 768 to 1279px for the seventh link (`data-tight`); the helper
-   (`scoresDayHref`, `lib/home.ts`) also serves the date bar's step arrows and the 404 page, and the error page's
-   "Scores" link is `/schedule` in every build, because that client page cannot read the switch; /about's Privacy
+   (`scoresDayHref`, `lib/home.ts`) also serves the date bar's step arrows, the 404 page's "Scores" link reads the
+   same module's `TODAY_SCORES_PATH`, and the error page's "Scores" link is `/schedule` in every build, because that
+   client page cannot read the switch; /about's Privacy
    sentence on where the league choice is seen follows the switch; the hub's "Local clubs" are the clubs with a
    record in the local areas (65), not the league's list, which comes with the feed; the smoke and axe scripts
-   follow the switch, but CI runs them on field hockey's build only; the other four builds' `/schedule` loads the
-   first-visit block's script without rendering it (field hockey's first-load JS 483,414 → 493,145 B, what `/`
-   loads; held by a new `/schedule` budget row); the sitemap test and its fixture last until the build rolls to
+   follow the switch, but CI runs them on field hockey's build only; `/schedule` imports the first-visit block
+   with `await import()` inside a branch folded on the literal `process.env.SCVAL_SPORT === 'volleyball'`, so the
+   other four builds' `/schedule` keeps its weight (field hockey's first-load JS 483,414 → 483,628 B; held by a new
+   `/schedule` budget row); the sitemap test and its fixture last until the build rolls to
    2027-28, and every other test of the switch forces it (`tests/home-build.ts`), so the undo is the word and one
    test line (README, "Rolling a build to a new season", step 2). The calendar file leaves out the Girls 18s Sierra
    National Qualifier (TM2Sign 2584), a girls' event not on the list under "Events", and links no registration or
