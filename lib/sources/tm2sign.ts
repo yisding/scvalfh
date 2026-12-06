@@ -313,15 +313,20 @@ export function pacedFetch(
   let sent = Number.NEGATIVE_INFINITY;
   let turn: Promise<void> = Promise.resolve();
   return (async (input: RequestInfo | URL, init?: RequestInit) => {
+    // The call is sent inside its turn, in the same step that notes the time, so nothing runs between the two. The
+    // answer is boxed so the turn ends when the call is sent, not when it is answered.
     const mine = turn.then(async () => {
       const due = sent + spacingMs;
       const wait = due - now();
       if (wait > 0) await sleep(wait);
       sent = Math.max(now(), due);
+      return { answer: fetchImpl(input, init) };
     });
-    turn = mine.catch(() => undefined);
-    await mine;
-    return fetchImpl(input, init);
+    turn = mine.then(
+      () => undefined,
+      () => undefined,
+    );
+    return (await mine).answer;
   }) as typeof fetch;
 }
 

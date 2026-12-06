@@ -321,6 +321,29 @@ describe('the paced fetch', () => {
     ]);
     for (let i = 1; i < c.starts.length; i += 1) expect(c.starts[i][1] - c.starts[i - 1][1]).toBeGreaterThanOrEqual(TM2_SPACING_MS);
   });
+
+  it('sends the next call a second on without waiting for the answer to the one before, and passes a failure on', async () => {
+    const c = clocked();
+    // The first call is never answered; the second fails. Neither holds up the call after it.
+    const fetchImpl = (async (input: RequestInfo | URL) => {
+      const u = String(input);
+      c.starts.push([u, c.now()]);
+      if (u === 'a') return new Promise<Response>(() => undefined);
+      if (u === 'b') throw new Error('socket hang up');
+      return new Response('[]');
+    }) as typeof fetch;
+    const paced = pacedFetch(fetchImpl, { sleep: c.sleep, now: c.now });
+    void paced('a');
+    const b = paced('b');
+    const third = paced('c');
+    await expect(b).rejects.toThrow('socket hang up');
+    await expect(third).resolves.toBeInstanceOf(Response);
+    expect(c.starts).toEqual([
+      ['a', 5000],
+      ['b', 6000],
+      ['c', 7000],
+    ]);
+  });
 });
 
 describe('the JSON reader', () => {
