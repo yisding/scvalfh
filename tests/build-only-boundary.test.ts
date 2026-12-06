@@ -1,7 +1,8 @@
 /**
- * The build-only boundary: no module of the rendered site (app/, components/) reaches, through its
- * runtime imports, the code that only the data cron runs — the scrapers and parsers (lib/sources/),
- * the pipeline (lib/pipeline/), the official-schedule tooling (lib/official/) and the si.com and
+ * The build-only boundary: no module of the rendered site (app/, components/ and proxy.ts, the Worker's
+ * request-time entry) reaches, through its runtime imports, the code that only the data cron runs — the
+ * scrapers and parsers (lib/sources/), the pipeline (lib/pipeline/), the official-schedule tooling
+ * (lib/official/) and the si.com and
  * cifsshome.org cross-checks and backfill (lib/crosscheck/). The site renders the
  * committed data files; it never fetches, parses or assembles them, so a page that loads a scraper
  * only means a build that bundles, and type-checks, code the site never calls.
@@ -13,9 +14,10 @@
  * the fix is to give that value a leaf home (lib/season.ts, lib/format.ts, a small module beside its
  * writer), not to allow the edge here. No edge is allowed today.
  *
- * One walk over every module under app/ and components/, on the import graph tests/ui/client-boundary.test.ts
+ * One walk over every module under app/ and components/, and proxy.ts, on the import graph tests/ui/client-boundary.test.ts
  * walks too (tests/import-graph.ts); a failure lists each offending module with its chain.
  */
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -37,17 +39,24 @@ function resolve(spec: string, fromFile: string): Target {
   return file ? { kind: 'file', file } : { kind: 'external' };
 }
 
-const SITE_MODULES = [...sourceFiles(path.join(ROOT, 'app')), ...sourceFiles(path.join(ROOT, 'components'))].sort();
+/** The site's only request-time code: what the Worker runs that is not a page. */
+const WORKER_ENTRY = path.join(ROOT, 'proxy.ts');
 
-describe('build-only boundary: no app/ or components/ module reaches lib/sources, lib/pipeline, lib/official or lib/crosscheck', () => {
+const SITE_MODULES = [...sourceFiles(path.join(ROOT, 'app')), ...sourceFiles(path.join(ROOT, 'components')), WORKER_ENTRY].sort();
+
+describe('build-only boundary: no app/ or components/ module, nor proxy.ts, reaches lib/sources, lib/pipeline, lib/official or lib/crosscheck', () => {
   it('finds the site modules', () => {
     expect(SITE_MODULES.length).toBeGreaterThan(50);
+    expect(existsSync(WORKER_ENTRY)).toBe(true);
+    expect(SITE_MODULES).toContain(WORKER_ENTRY);
   });
 
   it('a specifier under a build-only folder is banned, relative or @/; the rest of lib/ is walked', () => {
     const from = path.join(ROOT, 'components', 'about', 'Leak.tsx');
     expect(resolve('../../lib/sources/sblive', from)).toEqual({ kind: 'banned', name: 'lib/sources/sblive' });
     expect(resolve('@/lib/pipeline/run', from)).toEqual({ kind: 'banned', name: 'lib/pipeline/run' });
+    expect(resolve('@/lib/sources/tm2sign', from)).toEqual({ kind: 'banned', name: 'lib/sources/tm2sign' });
+    expect(resolve('./lib/sources/tm2sign', WORKER_ENTRY)).toEqual({ kind: 'banned', name: 'lib/sources/tm2sign' });
     expect(resolve('../../lib/official/schema.ts', from)).toEqual({ kind: 'banned', name: 'lib/official/schema' });
     expect(resolve('../../lib/crosscheck/backfill', from)).toEqual({ kind: 'banned', name: 'lib/crosscheck/backfill' });
     expect(resolve('../../lib/crosscheck/cifss-notes', from)).toEqual({
