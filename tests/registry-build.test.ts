@@ -931,6 +931,28 @@ describe('what the reviewers broke', () => {
     expect(named(apart, 'Kiley Mags')).toHaveLength(2);
   });
 
+  it('sameAs reaches a player whose old school has dropped her row: her record goes to the career at the new school', () => {
+    // Soledad's roster listed him; then the row was gone, and a namesake of the same class was on Salinas' JV.
+    const listed = build([row({ name: 'Bran Medra', careerIds: ['c1'], team: 'beta', obs: { grade: 9, jersey: '20' } })]);
+    const moved = [row({ name: 'Bran Medra', careerIds: ['c2'], level: 'jv', obs: { grade: 10, jersey: '10' } })];
+    const apart = build(moved, { previous: listed });
+    expect(named(apart, 'Bran Medra').map((p) => p.stints.map((s) => `${s.team} ${s.gone ?? false}`))).toEqual([['beta true'], ['alpha false']]);
+
+    const identity = { ...NO_IDENTITY, sameAs: [{ sport: 'field-hockey' as const, team: 'beta', name: 'Bran Medra', careerId: 'c2', basis: 'changed schools' }] };
+    const joined = build(moved, { previous: apart, identity });
+    const [one, ...rest] = named(joined, 'Bran Medra');
+    expect(rest).toEqual([]);
+    expect(one.stints.map((s) => `${s.team} ${s.level} ${s.gone ?? false}`)).toEqual(['alpha jv false', 'beta varsity true']);
+    // Both earlier ids are his: one stays, the other is a former id, so what was filed under either still finds him.
+    expect([one.id, ...one.formerIds].sort()).toEqual(apart.players.map((p) => p.id).sort());
+    expect(build(moved, { previous: joined, identity })).toEqual(joined);
+    // The join made before the row was dropped ends the same way, and a namesake elsewhere is nobody's heir.
+    const other = row({ name: 'Bran Medra', careerIds: ['c9'], team: 'gamma', obs: { grade: 12 } });
+    const withOther = build([...moved, other], { previous: build([...moved, other], { previous: build([row({ name: 'Bran Medra', careerIds: ['c1'], team: 'beta', obs: { grade: 9 } }), other]) }), identity });
+    expect(named(withOther, 'Bran Medra').map((p) => p.stints.map((s) => s.team).sort())).toEqual(expect.arrayContaining([['alpha', 'beta'], ['gamma']]));
+    expect(named(withOther, 'Bran Medra')).toHaveLength(2);
+  });
+
   it('sameAs joins a name to a name on another school\'s lists', () => {
     const file = build(
       [

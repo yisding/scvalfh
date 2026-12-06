@@ -2771,7 +2771,9 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   MaxPreps on 2026-11-28 and is not on Salinas' 2025-26 JV roster, and both are the class of 2029, which reads as a
   transfer; but the two MaxPreps careers are separate, Hudl's Salinas JV roster has no such player, his
   Hudl page and Passport record still end at Soledad, and no page names both schools or gives the Salinas row a
-  height or position to compare. **Field hockey, 10: 4 tied** (St.
+  height or position to compare. **The owner then decided it: a transfer.** The two registry records are joined in
+  `data/player-identity.json` (`sameAs`), so his Salinas Valley Kings tie and Hudl page are on Salinas' JV row.
+  **Field hockey, 10: 4 tied** (St.
   Ignatius' JV Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti, SF Hawks' current-players page); three
   ties another page had made gain the kept page (Bridget Schilb and Amelia Zedonis, NorCal Impact's directory;
   Jessica Long, SF Hawks' page); Natalie Jones, Julia Stone and Gabriella Jones stay left out, as on 2026-11-27.
@@ -3163,7 +3165,8 @@ School among them), every cited page read again live the same day:
     height, so his Overfelt 2025-26 and Hollister 2026-27 stints are joined in `data/player-identity.json` and he is
     tied to South Bay H2G.
   - Not linked: Brandon Medrano (Salinas JV), whose Passport record and Hudl page are Soledad's player of the name,
-    already tied to Salinas Valley Kings; nothing ties that player to Salinas.
+    already tied to Salinas Valley Kings; nothing ties that player to Salinas (joined on 2026-12-06, the owner's
+    decision: above).
   - Jordan Rice (Carlmont) to Team Esface (high, undated), from the Prep Hoops page that gave his commitment.
 
 ### Soccer and basketball: last season's commitments
@@ -3310,7 +3313,10 @@ name at two schools, never in the same season, with class years each school's se
 in `data/player-identity.json` with `sameAs` (the earlier school's name to the later one's career, or with `isTeam`
 to a name on the other school's lists) or `notSame` with `otherTeam`. Three were answered on 2026-11-26 (Kiley
 McGibben, Sacred Heart Prep to Menlo; Thais Ross, Los Altos to Mountain View; Ella Claveran, Presentation to
-Mitty); four are left (Josiah Olmos, Derrick Jones, Esha Singh, Reagan Connors).
+Mitty); four are left (Josiah Olmos, Derrick Jones, Esha Singh, Reagan Connors). Since 2026-12-06 a `sameAs` to a
+career also reaches a player whose old school has dropped her row (nothing lists her there any more, so there is no
+row to join): the previous registry's record of her goes to the career's player, her stint at the old school kept
+and marked `gone`, one id kept and the other a former id (Brandon Medrano, Soledad to Salinas, the owner's decision).
 
 Players are matched on MaxPreps' career id, or on an identical name inside one team, and never on a
 nickname or a near spelling: those, and anything else the rules would not decide alone, are listed under
