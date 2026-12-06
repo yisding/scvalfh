@@ -5,7 +5,8 @@
  * Worker → Settings → Build → Build watch paths) or the Builds API (`path_includes`, `path_excludes`), never in this
  * repository: Cloudflare's docs say neither the Wrangler configuration nor `cloudflare.config.ts` stores them. This
  * file is the record of what they should be, and tests/build-watch-paths.test.ts holds it to the code: no build
- * reads an excluded path.
+ * renders from an excluded path. (Every build still bundles every sport's data files, as static imports; leaving a
+ * folder out changes when a site rebuilds, never what it renders.)
  *
  *   pnpm -s watch-paths      print each Worker's include and exclude lines, to paste into the dashboard
  *
@@ -13,8 +14,11 @@
  * - what no build reads: the docs, the tests, the workflows and the Markdown at the root;
  * - the other four sports' data folders. Each build renders its own sport's copy of a data file, chosen by the
  *   literal `process.env.SCVAL_SPORT` that the build replaces (lib/players/player-index.ts and its siblings), so a
- *   refresh of one sport, which writes only `data/<sport>/`, changes no other site. Before 2026-12-06 this held for
- *   soccer's and basketball's folders only; a VAL refresh built all five Workers.
+ *   refresh that writes only `data/<sport>/` (a sport's scores or schedule) changes no other site. A refresh that
+ *   also writes the shared files builds the other Workers too, as it should: the weekly roster refresh rebuilds the
+ *   registry (scripts/refresh-player-registry.sh: data/players.json, the person-filed files, every sport's
+ *   team-rosters.json and player-index.json). Before 2026-12-06 the sport-only case held for soccer's and
+ *   basketball's folders only; a VAL refresh built all five Workers.
  * The data files at `data/` itself are never excluded: every build reads commitments.json, and the others
  * (players.json, player-accounts.json, player-identity.json) are kept in for safety.
  *
