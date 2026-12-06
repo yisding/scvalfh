@@ -1,8 +1,8 @@
 /**
  * The game page's Game stats section (SPEC §1.1k): each followed side's box score for this game, as
  * its coach entered it on MaxPreps (`TeamPlayerStats.games` in data/field-hockey/player-stats.json, read by
- * scripts/fetch-player-stats.ts). Pure, so tests/ui/game-stats-view.test.ts can assert it over the
- * real file and over synthetic box scores.
+ * scripts/fetch-player-stats.ts). Pure, so tests can assert it over synthetic box scores
+ * (tests/ui/game-stats-view.test.ts) and over the real file (tests/refresh/game-stats.test.ts).
  *
  * Shown only for a final where at least one side's entries give a table to show (a box score can
  * list a lineup and nothing else). Away first, like the scoreboard; a side outside the teams this

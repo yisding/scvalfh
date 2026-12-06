@@ -1,8 +1,8 @@
 /**
  * The /leaders page (DESIGN §16, §23, §28): leaderboards over every covered league and the independents,
  * built once per region (NorCal, then SoCal: DESIGN-socal §2.3, §2.4), derived from the two files the rest
- * of the site already reads. Pure, so tests/ui/leaders-view.test.ts can assert it over the committed data
- * and over synthetic games.
+ * of the site already reads. Pure, so tests can assert it over synthetic games (tests/ui/leaders-view.test.ts)
+ * and over the committed data (tests/ui/leaders-view-live.test.ts).
  *
  * This module only assembles; each part lives in its own:
  * - school-boards.ts: records, goals per game (raw and Elo-adjusted), goals allowed, clean sheets;

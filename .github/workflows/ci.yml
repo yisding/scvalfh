@@ -5,7 +5,7 @@
 # honesty) before it serves it.
 #
 # This is deliberately separate from update-data.yml, which refreshes data/field-hockey/snapshot.json on a
-# schedule and runs only `pnpm test` on the snapshot it just wrote. That job must stay narrow — it
+# schedule and runs only tests/refresh on the snapshot it just wrote. That job must stay narrow — it
 # commits to the default branch — while this one must fail loudly on anything a human changed.
 #
 # The a11y job runs axe-core against the real production build over one page of every route

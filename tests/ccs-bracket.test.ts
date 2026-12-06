@@ -2,8 +2,7 @@
  * lib/postseason/ccs-bracket.ts — which games are the CCS bracket (`playoffs.games`), and the seed switch.
  *
  * `ccsBracketGames` is the one derivation of `playoffs.games`: lib/pipeline/steps/assemble.ts writes it,
- * lib/snapshot/snapshot-migrate.ts rebuilds a committed file with it, tests/snapshot-file.test.ts holds the committed
- * file to it. A game is in the bracket when it is tagged 'ccs' and either falls on or after the quarterfinal
+ * lib/snapshot/snapshot-migrate.ts rebuilds a committed file with it. A game is in the bracket when it is tagged 'ccs' and either falls on or after the quarterfinal
  * date or MaxPreps' feed marks it published (`Game.bracket.published`); a crossover or play-in never is.
  *
  * And the seed file, data/field-hockey/ccs-bracket-<season>.json, with its contract

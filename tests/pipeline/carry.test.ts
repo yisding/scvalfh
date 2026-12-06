@@ -48,7 +48,7 @@ function doubleCounted(s: Snapshot): string[] {
   return [...seen].filter(([, n]) => n > 1).map(([id]) => id);
 }
 
-/** tests/snapshot-file.test.ts's cross-check invariants (the cron's test gate). */
+/** tests/refresh/snapshot-file.test.ts's cross-check invariants (the cron's test gate). */
 function expectCrossCheckConsistent(s: Snapshot): void {
   const x = s.sbliveCrossCheck;
   if (!x) return;

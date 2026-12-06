@@ -676,7 +676,7 @@
   .sx-kicker { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.75rem; margin: 0 0 0.5rem; padding: 0; border: 0; font-size: 1rem; }
   .sx-kicker > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.75rem; min-width: 0; }
   .sx-kicker > .sx-action { margin-left: auto; }
-  .sx-kicker-rule { display: none; } /* name kept: tests/ui/contrast.test.ts checks the selector exists */
+  .sx-kicker-rule { display: none; } /* name kept: components/ui/SectionHeader.tsx still renders the span */
   .sx-section > :is(h2, h3):first-child { margin: 0 0 0.5rem; }
   .sx-dayhead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.625rem; margin: 0 0 0.5rem; color: var(--sx-text); }
   .sx-dayhead > :is(a, span) { font-family: var(--font-sans), sans-serif; font-size: 0.9375rem; line-height: 1.5rem; font-weight: 400; color: var(--sx-text-2); }
@@ -717,7 +717,6 @@
 
   /* A link set in a paragraph wraps: /playoffs' NFHS link is 308px, 4px more than a 320px phone has. */
   p > .sx-action { white-space: normal; }
-  .sx-bleed { margin-inline: 0; } /* name kept: tests/ui/contrast.test.ts checks the selector exists */
   .sx-inset { border: 1px solid var(--sx-border-strong); border-radius: var(--sx-r-control); background: var(--sx-bg); padding: 0.625rem 0.75rem; font-size: 0.875rem; line-height: 1.25rem; color: var(--sx-text-2); }
   .sx-note { margin: 0.5rem 0 0; max-width: 62ch; font-size: 0.875rem; line-height: 1.25rem; color: var(--sx-text-2); }
   .sx-empty { margin: 0; padding: 0.25rem 0 0.75rem; font-size: 1rem; line-height: 1.5rem; color: var(--sx-text-2); }
