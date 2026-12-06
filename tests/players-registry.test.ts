@@ -41,7 +41,7 @@ import {
 import { overlayPeople } from '../lib/players/overlay-join';
 import { currentSeasonSightings, pastSeasonSightings } from '../lib/players/registry-sources';
 import { SPORT_IDS, SPORT_LISTS_PLAYERS } from '../lib/sports/current';
-import { rekeyRecords, stampCuratedFiles } from '../scripts/build-players';
+import { rekeyPeople, rekeyRecords, stampCuratedFiles } from '../scripts/build-players';
 import type { RosterDrift } from '../lib/players/roster-drift';
 
 const NO_IDENTITY: PlayerIdentity = { notes: [], sameAs: [], rowSplits: [], distinct: [], notSame: [], names: [] };
@@ -1013,6 +1013,13 @@ describe('what is filed by person', () => {
     // A page is added afresh every build, never carried twice.
     const third = build([row({ name: 'Ada Ng', careerIds: ['c1'], season: '25-26', obs: { grade: 10 } })], { previous: again, accounts: [] });
     expect(third.players[0].stints.flatMap((s) => s.observations).some((o) => o.src === 'profile')).toBe(false);
+  });
+
+  it('a record that only names a person follows her id and official name, and one that names nobody is refused', () => {
+    const file = { players: [{ id: 'p00000000a1', formerIds: ['p00000000b2'], name: 'Ada Ng' }] } as unknown as PlayersFile;
+    const ruledOut = { playerId: 'p00000000b2', name: 'Ada N.', rosterName: 'Adeline Ng', url: 'https://a.test/roster', basis: 'Two people.' };
+    expect(rekeyPeople([ruledOut], file, 'test')).toEqual([{ ...ruledOut, playerId: 'p00000000a1', name: 'Ada Ng' }]);
+    expect(() => rekeyPeople([{ ...ruledOut, playerId: 'p00000000c3' }], file, 'test')).toThrow(/is no player of the registry/);
   });
 
   it('two commitments that become one person\'s are folded only when they agree, and otherwise both reach the check', () => {

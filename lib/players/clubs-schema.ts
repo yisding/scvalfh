@@ -387,6 +387,28 @@ export const ClubAffiliationSchema = z.object({
   basis: text,
 });
 
+/**
+ * A person's decision that one row of a kept league roster is not this player (added 2026-12-06): the roster row
+ * named `rosterName` on the roster page `url` (data/<sport>/club-rosters.json) is somebody else, though her name,
+ * or another form of it, and her class year match. `pnpm compare-club-rosters` then leaves that row out for her
+ * and stops listing the match (lib/players/club-rosters.ts). Never rendered: `rosterName` is a person who is on no
+ * tracked roster.
+ */
+export const RosterNotSameSchema = z
+  .object({
+    /** The player's registry id (data/players.json); `pnpm build-players` keeps it and `name` current. */
+    playerId,
+    /** Her official name in the registry, for whoever reads the file. */
+    name: text,
+    /** The name the roster lists the other person under. */
+    rosterName: text,
+    /** The kept roster's page: a team's `url` in club-rosters.json. */
+    url: sourceUrl,
+    /** Who decided, when and on what. */
+    basis: text,
+  })
+  .strict();
+
 const ClubsFileObject = z
   .object({
     /** How the file was made. */
@@ -401,6 +423,8 @@ const ClubsFileObject = z
      * (lib/players/clubs.ts): varsity or JV.
      */
     memberships: z.array(MembershipSchema),
+    /** Roster rows a person has decided are not a player, though the league-roster comparison would match them. */
+    notSame: z.array(RosterNotSameSchema).optional(),
   })
   .strict();
 
@@ -437,12 +461,22 @@ function checkClubsFile(f: z.infer<typeof ClubsFileObject>, ctx: Ctx): void {
     if (pairs.has(key)) issue(ctx, ['memberships', i], `duplicate membership: ${m.name} (${m.playerId}) / ${m.club}`);
     pairs.add(key);
   });
+  // A roster row cannot be both ruled out for a player and cited as hers.
+  const ruledOut = new Set<string>();
+  (f.notSame ?? []).forEach((n, i) => {
+    const key = `${n.playerId} ${n.url} ${n.rosterName}`;
+    if (ruledOut.has(key)) issue(ctx, ['notSame', i], `duplicate decision: ${n.name} (${n.playerId}) / ${n.rosterName}`);
+    ruledOut.add(key);
+    const cited = f.memberships.some((m) => m.playerId === n.playerId && m.sources.some((s) => s.url === n.url));
+    if (cited) issue(ctx, ['notSame', i, 'url'], `${n.name} (${n.playerId}) has a tie that cites this roster`);
+  });
 }
 
 export const ClubsFileSchema = ClubsFileObject.superRefine(checkClubsFile);
 
 export type ClubProgram = z.infer<typeof ClubProgramSchema>;
 export type ClubSource = z.infer<typeof ClubSourceSchema>;
+export type RosterNotSame = z.infer<typeof RosterNotSameSchema>;
 export type Club = z.infer<typeof ClubSchema>;
 export type AffiliationSource = z.infer<typeof AffiliationSourceSchema>;
 export type ClubAffiliation = z.infer<typeof ClubAffiliationSchema>;
