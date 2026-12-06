@@ -307,7 +307,7 @@ describe('NAME_ALIASES', () => {
     expect(resolveName('Emery Borges', 'homestead', roster)?.player.fullName).toBe('Emry Borges');
     expect(resolveName('Emry Borges', 'homestead', roster)?.player.fullName).toBe('Emry Borges');
     expect(resolveName('Gabby Molly', 'homestead', roster)?.player.fullName).toBe('Gabrielle Moll');
-    expect(resolveName('Lacey', 'homestead', roster)?.player.fullName).toBe('Lacey Sebastian Carattini');
+    expect(resolveName('Lacey', 'homestead', roster)?.player.fullName).toBe('Lacey Sebastian-Carattini');
   });
 });
 

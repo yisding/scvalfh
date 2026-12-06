@@ -220,7 +220,7 @@
           "athleteId": "d1f30b24-6a0a-4f56-b88e-55d0b226494d",
           "playerId": "p91ad9351fd",
           "conflicts": [],
-          "fullName": "Beatrix Hom",
+          "fullName": "Beatrice Hom",
           "grade": null,
           "height": {
             "confidence": "high",
@@ -1518,7 +1518,7 @@
           "athleteId": "5325d74f-4f8d-4282-8081-4bc1003ba717",
           "playerId": "pe198e1874d",
           "conflicts": [],
-          "fullName": "Lacey Sebastian Carattini",
+          "fullName": "Lacey Sebastian-Carattini",
           "grade": {
             "confidence": "medium",
             "derived": true,
@@ -2737,7 +2737,7 @@
           "athleteId": "c5ee13dd-d6e3-46a6-a0b2-0301cebf9ea4",
           "playerId": "pfabc6c2072",
           "conflicts": [],
-          "fullName": "Ella MacIas",
+          "fullName": "Ella Macias",
           "grade": {
             "confidence": "high",
             "derived": false,
@@ -3031,7 +3031,7 @@
           "athleteId": "7bf1074d-84a9-4d73-9028-ea16360038e9",
           "playerId": "pd416f5a7f4",
           "conflicts": [],
-          "fullName": "Colette Von Klemperer",
+          "fullName": "Colette von Klemperer",
           "grade": {
             "confidence": "high",
             "derived": false,
@@ -7440,7 +7440,7 @@
           "athleteId": "810977d4-f3b0-473e-b195-0c8edd3ce783",
           "playerId": "p24b15f502f",
           "conflicts": [],
-          "fullName": "Olivia Freidman",
+          "fullName": "Olivia Friedman",
           "grade": null,
           "height": null,
           "jersey": null,
@@ -12001,7 +12001,7 @@
           "athleteId": "86def8a6-d725-4609-bf30-a33ef347f01d",
           "playerId": "pbf6f933950",
           "conflicts": [],
-          "fullName": "Zuri Stclair",
+          "fullName": "Zuri St. Clair",
           "grade": {
             "confidence": "high",
             "derived": false,

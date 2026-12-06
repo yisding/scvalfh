@@ -2720,6 +2720,13 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   Sacramento Fury (away from the schools), the six note 7 lists; in volleyball, UVAC, White Stone, SBND Elite, Lakas,
   Bay Area Eagles and Apex (no site of their own found, again on 2026-11-28 for the first two); in soccer, 1974 Newark
   FC (Newark, East Bay: no site of its own found), South Valley Chivas (Porterville) and Reno APEX (Nevada).
+- **Cleo Tsung (Aragon), 2026-12-06 (the owner's pointer).** MaxPreps lists her as "Chleo Tsung", so the
+  2026-12-03 address probe tried only `chleo-tsung` (no page). Her claimed PrepSoccer page, `cleo-tsung`, links
+  Aragon's San Mateo team page and gives the class of 2030 (her grade 9) and the club MVLA. The owner confirmed Cleo
+  is right: `NAME_SPELLINGS` respells the row, the page is linked as her profile, and she is tied to MVLA (high,
+  current: a claimed profile created July 2026). MVLA's ECNL RL G2011/12 roster lists a "Yuchen Tsung", class of
+  2030, probably her legal name in the owner's view; it is not cited, since Yuchen is not a form of Cleo
+  (`isAnotherFormOf`), and the tie names no club team.
 - **Players the rule had missed, 2026-11-26.** Vivian Baker (Mitty) is on Bay Area Surf's ECNL G2009/10 roster, the
   club her PrepSoccer, TopDrawerSoccer and SoccerWire pages name, but she was not linked: MVLA's ECNL G2009/10 (First
   Team Player) and G2008/09 (Club Player Pool) list her too, under the same Athlete One account (the user id in the
@@ -2957,6 +2964,25 @@ comparison found it; every cited roster was read again live before it was writte
   Thorton (Christopher volleyball; NCSA writes Thornton) and Fiona Schrieber (Chico field hockey; Hudl writes
   Schreiber); and pairs where both spellings are names (Ysabella and Ysabelle, Tepper and Teper, Velasquez and
   Velazquez).
+- **A second sweep for MaxPreps misspellings, 2026-12-06** (after Cleo Tsung, above: the registry's spellings by
+  source, the identity file's bases, the account notes, every sport's `rosterName`s and `compare-club-rosters`, and
+  every roster name run through `recaseName`). **22 more corrected in `NAME_SPELLINGS`** at the owner's request,
+  the three the 2026-11-27 sweep left among them, each with its evidence in its `basis`: Liliana Klingler (Mercy
+  Burlingame soccer), Wardin Schluchter (Pinewood basketball JV), Naima Nascimento (Carmel soccer; surname key, so
+  the stat sheet's "N. Nascimineto" too), Mikkel Palattao (King's Academy basketball), Colette von Klemperer (Los
+  Gatos field hockey), Alejandro Covarrubias (Live Oak), Shiloh Thornton (Christopher), Fiona Schreiber (Chico),
+  Olivia Friedman (Lick-Wilmerding), John Baluyot (Oak Grove basketball), Malena Lyssand (Homestead field hockey JV),
+  Carmen Bazan (Presentation soccer), Ishanvi Shinde (Silver Creek soccer), Uriyah Pascual (Yerba Buena basketball),
+  Lacey Sebastian-Carattini (Homestead field hockey; surname key) and Beatrice Hom (St. Ignatius field hockey; the
+  owner confirmed Beatrice); stray or missing capitals: Livy Niederjohn (Presentation), Amaya Negrette (El Camino),
+  Jaedin Mickens (MacDonald), Alayna Yee-Huan Chia (King's Academy volleyball JV), Ella Macias (Los Gatos) and Zuri
+  St. Clair (Helix field hockey: the owner's two-word last name, which no source writes exactly, so
+  `data/player-identity.json` `names` also makes it her official name over the school site's "StClair"). The stored
+  rows and stat sheets were respelled as a refetch would. Spelled right, Wardin Schluchter's JV and varsity rows
+  and John Baluyot's 2025-26 and 2026-27 rows are now one player each, and Naima Nascimento's soccer and field
+  hockey records are one by a `sameAs` entry (as Daisy Regalado's). Left out, as nicknames, two people, or the other
+  source's slip: Seaman/Seamane, Liliandra/Lilandra, Kaila/Kalia Scott, Kallida/Killada, Terrell/Tyrrell,
+  Gorshe/Gorse, and one-letter pairs that are both names (Anika/Anaika, Madaline/Madeline and others).
 - **Boys basketball: 155 ties cite a Passport roster.** For every match, and every row the rule left only for want of
   a club record, a second club or a club near the schools, the player's own Passport record and team history were
   read. A record naming the row's school decides it (high: rule (a), the player's own record); one naming no school
