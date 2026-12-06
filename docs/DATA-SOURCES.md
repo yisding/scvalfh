@@ -4340,8 +4340,8 @@ Probed 2026-12-05, one request at a time about a second apart, no login, no CAPT
 question: once the high school volleyball season is over, is there enough public data to follow Northern California
 girls club volleyball through its season, as `/festival` follows a field hockey event (§1.16)? Answer: yes, for the
 NCVA's own events; nothing reads it yet. §1.17's roster fetch already uses the same API. Probed again on 2026-12-06
-(about 30 requests, the same way), which settled the questions marked "2026-12-06" below; the plan built on this is
-docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
+(about 160 requests in two passes, the same way), which settled the questions marked "2026-12-06" below; the plan
+built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
 
 - **Where.** The NCVA (USA Volleyball's Northern California region) runs its leagues and tournaments on TM2Sign
   (company 11). robots.txt disallows `/app/event/`, `/app/events/`, `/app/admin/`, `/app/company/` and `/app/club/`,
@@ -4430,12 +4430,50 @@ docs/MULTI-SPORT.md, "Club volleyball on the volleyball build".
   event 2136, to see that it shows the same set scores (the app's `/app/event/` pages are disallowed to a crawler).
 - **What it does not give.** No player statistics: a club roster is a name and a jersey (§1.17), so a club tracker
   has no kills, digs or aces. Out-of-region national qualifiers and national championships are on AES, whose
-  robots.txt names ClaudeBot under `Disallow: /` (§1.17), and are out of reach. Only the Power League (2136, 2585)
-  was probed in depth; the Premier League (2587) and the one-off tournaments (Golden State Challenge, Presidents
-  Day, March Madness, Bid, Sunset Cup) are on the same system and should have the same structure, unconfirmed.
-  Also unconfirmed on 2026-12-06: how a bracket's matches say who advances where (whether one can be drawn or only
-  listed), whether any call gives a pool's table (the standings call gives a team's finish in a round, not its
-  record), and whether a pool match can end one set each (`is_split`).
+  robots.txt names ClaudeBot under `Disallow: /` (§1.17), and are out of reach. No call gives a pool's table (the
+  next bullets).
+- **A bracket can be drawn (2026-12-06).** A bracket match names where each side comes from in
+  `position_one_tracking_label` and `position_two_tracking_label`: `16R3G1P1-1st` is the first-place finisher of
+  round 3, group 1, pool 1, and `16R3G1B1M1*W` (or `*L`) the winner (or loser) of that bracket's match 1. The
+  label's first part is the `friendly_label` of the pool or match it points at. A four-team bracket read whole:
+  M1 and M2 take the pools' finishers, M3 the two winners and M4 the two losers. Pool matches carry no label
+  (`null`). 697 of the 16s' 1,522 matches are bracket matches.
+- **A pool's record comes from its matches (2026-12-06).** `scheduler-pool-brackets/<id>` answers the one record
+  (its format, scoring method, tiebreak procedure, whether its matches are complete); `…/<id>/standings` and
+  `scheduler-pool-bracket-teams` are 404. So a pool's wins and losses are counted from its matches, and its
+  finishing order is the one the source gives: `league-standings` for a standings round, and the bracket labels
+  (`…P1-1st`) once the next matches name their teams. No order is worked out from a tiebreak here.
+- **Sets (2026-12-06).** No match read had `is_split` true: 235 of the league's, 100 of a tournament's and 100 of
+  the Premier League's. League and tournament matches ended 2-0 or 2-1 (best of three). Two of the Premier
+  League's 100 ended 3-0, so the number of sets is read from the match, not assumed; the fields run to
+  `_score_five`.
+- **The tournaments and the Premier League have the league's shape (2026-12-06).** Presidents Day (2147): 7 age
+  groups ("18" … "12 + 11s"), 342 teams, 1,292 matches. The Premier League (2164): 15 divisions (regional ones such
+  as "14/13 Eagle" and "16/15 Sierra+San Andreas", then four "Championship" ones), 427 teams, 2,911 matches. Both
+  give the same match fields, pools and labelled brackets, and both events' public-results flag is on. The Premier
+  League's matches all carry `is_published: false` and the tournament's `true`: once more, not the flag to read.
+- **What identifies a team (2026-12-06; `scheduler-teams?filter[event_id]=<event>&page=N` read whole for 2136,
+  2147 and 2164).**
+  - *The row's `id` is one team in one division of one event.* It is the id in a roster's address (§1.17) and in
+    every match. The 2026 league has 889 rows: 739 codes (next) and 15 rows with none. 130 codes are on more
+    than one row, each with its own id: 128 are 17s and 18s teams with a row in "17 Championship" or "18
+    Championship" and one in "18/17 League" (five have three rows), and two are teams listed twice in their own
+    age group.
+  - *`alternate_identifier`, the USAV code (`G16RROCK2NC`), is the team within a season.* 874 of the league's 889
+    rows have one. Of Presidents Day's 342 teams, 170 carry a code that is also in
+    the league, 169 of them under the same name (the other is a renamed 11s team). The code starts with the age
+    group, so it changes every season.
+  - *`club_team_id` is not a team.* 77 league rows have none, and the next season the same id is the club's team
+    of the same age group with other players (496 of the 2027 league's registrations reuse an id from 2026: "Red
+    Rock 12 Bertha" then, "Red Rock 12 Jenn" now). Nothing should join on it.
+  - *The Premier League's teams are other teams.* One of its 218 codes is also in the Power League (under
+    another team's name), and 209 of its 427 rows have no code at all. Following it adds teams; it does not add
+    matches to a Power League team's season.
+  - `filter[club_team_id]` answers 400, and `filter[alternate_identifier]` without an event "Request is too
+    broad".
+- **Not looked at.** One look by a person at the NCVA's public results view for event 2136 (above); the Far
+  Western weeks' and the Sierra qualifier's contents (only their place in the events list was read); what a
+  forfeit or a withdrawn team looks like in a match.
 - **What it would take.** A `pnpm fetch-ncva` read into `data/volleyball/ncva-*.json` and pages built like
   `/festival`'s (DESIGN §35): one per age group (pools and brackets for each league day, then the season standings),
   one per team (its matches with set scores and its place after each round), the club pages (`/clubs/<slug>`) linking
