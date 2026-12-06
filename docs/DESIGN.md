@@ -5699,7 +5699,7 @@ volleyball build", "The home page and the high school season"). This section is 
   season and which has no hub.
 - **`clubHub`** (`SPORT_FEATURES`, `HAS_CLUB_HUB`; volleyball's alone) says the page `/club-season` exists. It is a flag
   of its own because the hub keeps its address after August, when `SPORT_HOME` goes back to `'scores'`; it is not
-  pull request 5's `clubLeague`. Every other build renders `/club-season` as a 404, and the sitemap and both prerender
+  pull request 5a's `clubLeague`. Every other build renders `/club-season` as a 404, and the sitemap and both prerender
   gates expect it only where the flag is set.
 - **What follows the switch, and what follows the page.** The header link and the More sheet's first row follow
   `SPORT_HOME`: in August the header is six links again and the row goes. `/club-season` stays a page, listed in the
@@ -5738,7 +5738,7 @@ volleyball build", "The home page and the high school season"). This section is 
   /club-calendar, which alone keeps the earlier events, where fixtures are posted and how the list is made.
 - **"Local clubs"** are the clubs of the build's clubs.json with a record in the local areas (`LOCAL_REGIONS`, moved
   to lib/players/clubs-schema.ts beside `CLUB_REGIONS`): 65 in six areas on 2026-12-06. It is not the league's list,
-  which arrives with the league's feed (pull request 5), and the page does not call them the league's clubs.
+  which arrives with the league's feed (pull request 5b), and the page does not call them the league's clubs.
 - **Nothing on it is a client component** (components/club-season/** holds no `'use client'`).
 
 ### 40.3 The score view while the hub is home

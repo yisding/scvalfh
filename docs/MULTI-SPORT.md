@@ -467,8 +467,8 @@ tournament pages).
 `SPORT_FEATURES` (`lib/sports/current.ts`; not `clubSeason`, which `club-rosters.json`'s `leagues[]` already uses
 for a league's school year), starting with the NCVA Girls Power League (TM2Sign event 2585, Jan 9 –
 May 23, 2027, 28 days of play). It is built like `/festival`: an event registry, one committed JSON file per event,
-thin route files round shared page bodies, a refresh workflow that runs often on days of play and once a day
-otherwise. It does not reuse
+thin route files round shared page bodies, a refresh workflow that runs twice a day, and every 10 to 15 minutes
+only on a one-off tournament's days ("Decided", the refresh cadence). It does not reuse
 festival's schema, which holds goals, ties, Eastern time and TourneyMachine's bracket boxes; volleyball needs sets
 and set points, Pacific time, and rounds that hold groups that hold pools and brackets. The fetcher and the pages
 are built on last season's finished league (event 2136) and go live when the NCVA turns the 2027 league's results
@@ -499,9 +499,18 @@ the first pull request ("The home page and the high school season" below).
 - *Work assignments are kept, not shown.* A team works (officiates) other matches on its days (9 of one team's 35
   rows, §1.18). The event file keeps each match's work team id and no page shows it, so showing them later is a
   page change only. Officials and staff are dropped.
-- *"Live" as on the tournament pages (DESIGN §39.2).* A day of play is re-read every 10 to 15 minutes, the
-  tournament case, not the season sites' twice a day (§39.1). "Live" is shown only inside the refresh windows
-  `shortRefreshWindows` derives from the crons; outside them, the "Scores as of" stamp only.
+- *The refresh cadence: often only on a tournament's days* (owner, 2026-12-06, after pull requests 1 and 2; this
+  replaces "a day of play is re-read every 10 to 15 minutes"). A one-off tournament's days (the Golden State
+  Challenge, Presidents Day, March Madness, the Bid Tournament, the Sunset Cup, the Far Western weeks) are re-read
+  every 10 to 15 minutes, the tournament case (DESIGN §39.2), and "Live" is shown on its pages only inside the
+  refresh windows `shortRefreshWindows` derives from the crons. Everything else is read twice a day, as the high
+  school seasons are (§39.1), with the "Scores as of" stamp and no "Live": the Power League and the Premier League,
+  on their days of play and between them. The two leagues are not tournaments: each is one event over five months,
+  though a league day is played like one (pools and brackets on the courts of a few sites). The Power League's
+  Region Championships (Mar 20–21, May 1–2, May 22–23) are rounds of the league's event, so they are read twice a
+  day too; making them frequent would be a list of dates in the workflow, not a change of design. A league day
+  ends late: on Jan 31, 2026 the last matches started at 8 PM and the last was scored at 9:58 PM Pacific, so the
+  night run comes after 11 PM.
 - *Field hockey's festival club pages stay as they are*, not folded into `/clubs/<slug>`: the festival lists clubs
   from other states that have no record here, so folding would drop them or add records the site does not keep.
 - *Which teams get a page: the local clubs' teams* (about 375 of the 601 registered in the 14s to 18s). The whole
@@ -636,7 +645,7 @@ is Scores"). In the volleyball build it becomes the club season's home in the fi
   share the score view today. The hub keeps that address after August, so no link to it breaks. Before the
   league's pages land it holds the season's calendar (`/club-calendar`'s list: the Power League's days and sites,
   the tournaments, the qualifier), the local clubs and the way to the high school season; the league's standings,
-  its next day of play and last season's final standings join it with the pages (pull request 5). Its title and
+  its next day of play and last season's final standings join it with the pages (pull request 5b). Its title and
   description name the club season; the visually hidden h1 still starts with the site name. The installed app
   (`app/manifest.ts`, `start_url` `/`) opens on it too.
 - *The way to the high school season.* The club home's first block, above the fold on a phone: "High school
@@ -663,29 +672,85 @@ is Scores"). In the volleyball build it becomes the club season's home in the fi
 - *Gates.* `tests/ui/page-metadata.test.ts`, `assert:budgets`' entry for `/`, the prerender expectations, the
   smoke and axe samples of `/`, and DESIGN's "Home is Scores", which gains the volleyball exception.
 
-**Order of work.** The dates are targets: seven pull requests before the launch, across the holidays, is tight,
+**Reviewed after pull requests 1 and 2 (2026-12-06).** The plan holds: its order, its decisions and the event
+file are unchanged, and the work is ahead of its dates (both pull requests landed on Dec 6, against "to mid
+December"). What the review changed:
+
+- *The cadence (owner; "Decided", the refresh cadence).* The league's workflow needs no derived crons: two fixed
+  lines every day from launch to May 23, at 13:20 and 07:20 UTC (5:20 AM and 11:20 PM Pacific; an hour later in
+  Pacific from Mar 14, as every refresh here), clear of the shared `update-data` group's hours (14:30 to about
+  15:40 and 05:30 to about 06:40 UTC). They are UTC lines, as the other sports' are, so the gap holds across
+  daylight saving. Every run is a whole-event read. The `filter[date]` day read is the tournaments' and moves to
+  their pull request. The league adds at most two commits a day, one more sport refresh's load on Workers Builds.
+- *Build minutes move to the tournaments, and must be settled before the first.* Every push to `main` builds all
+  five Workers. The tournaments' frequent days are 22: the Golden State Challenge (Jan 16–18), Presidents Day
+  (Feb 13–15), March Madness (Mar 6–7), the Far Western's three weekends (Apr 9–11, 16–18, 23–25), the Bid
+  Tournament (May 8–9) and the Sunset Cup (May 29–31); 25 with the Sierra qualifier (below). At festival's cadence
+  (six runs an hour over about ten hours) a tournament day is about 60 runs, most of which commit: about 300
+  Worker builds, and ci's volleyball job builds the Next site and the Worker in about 2.7 minutes. Workers Builds'
+  monthly allowance, as remembered on 2026-12-06 and to be read in the dashboard, is 3,000 build minutes free and
+  6,000 paid, one build at a time on the free plan, so builds would also queue behind each other and the "Live"
+  scores would lag. Before the first tournament is followed, the NCVA files' commits build the volleyball Worker
+  only (Workers Builds' build watch paths: the other four Workers leave out `data/volleyball/ncva-*`; set in the
+  Cloudflare dashboard by the owner, not in this repo), and the allowance and one build's real time are read. If
+  they are still short, the tournaments' cadence goes to every 20 or 30 minutes.
+- *The event files would be bundled into the Worker, and the volleyball Worker's size is not checked.* Festival's
+  and Shooting Star's files went into their Worker, and the Worker line in `scripts/assert-budgets.ts` was raised
+  twice for them. In ci's volleyball job `assert:budgets` runs before `build:cloudflare`, so that Worker is never
+  measured. Pull request 2's `normalizeMatches` gives about 500 bytes a match: about 4.4 MB raw for the 2026
+  league's 8,896 matches. The file keeps the 14s to 18s only (the age groups the plan follows; their opponents are
+  in the same age groups), and the launch adds the 2027 file beside it. So pull request 3 gives the volleyball job
+  a Worker line of its own (`--worker-only` after `build:cloudflare`), and 5a, where pages first import the files,
+  keeps them out of the Worker: every page is prerendered, so a route module reads them at build time only.
+- *A tournament's frequent lines come from its listed days, not its posted matches.* A round's pools may appear
+  only days before it is played (§1.18, the 16s' first pools on the Monday before), so the posted matches cannot
+  give the crons in advance. A tournament's lines are its listed days (`event_dates`) and a fixed window. A run on
+  a day with no matches exits without writing, and a warning (never a failure, as festival's) names a match
+  outside the window or a listed day that moved. No listed tournament spans Mar 14; the lines for days after it
+  are an hour earlier in UTC.
+- *Two pull requests split.* The weekly roster fetch and comparison need no event file, and their window opens in
+  mid December, as the 2027 rosters fill (14 ties cite a 2027 roster today): they leave item 4 and land now, as
+  2b. Item 5 held five page types (pull request 1 was 68 files for one hub page), so it is 5a (an age group and a
+  team's season, built on the 2026 league) and 5b (the day of play, the follow list and the hub's league blocks).
+  The smoke and axe gates the requirements name run on field hockey's build only in ci (pull request 1's
+  departures), so 5a teaches them the volleyball build's club pages. Items 1 to 8 keep their numbers, which the
+  merged commits cite.
+- *Events.* The Girls Far Western qualifier is on TM2Sign as 2580, 2581 and 2582 (§1.18; missing from the events
+  list), so the condition under "Decided", "if TM2Sign lists it", is met and it is among the tournaments.
+
+**Open for the owner (2026-12-06).** The Girls 18s Sierra National Qualifier (2584, Feb 26–28), on TM2Sign but not
+in the list of events under "Decided": in or out. The roster fetch's rule for a team listed twice (pull request
+2's departures: by USAV code instead of `club_team_id`, the kept file would go from 591 rosters to 588, none of
+them cited by a tie). Palo Alto's JV Elle Martin, the one comparison row left. And in the Cloudflare dashboard,
+the build watch paths and the plan's real build allowance, before the Golden State Challenge (Jan 16).
+
+**Order of work.** The dates are targets: eight pull requests before the launch, across the holidays, is tight,
 and the launch waits on the NCVA's switch (§1.18), not on a date. The numbers after each date are the pull
 requests under "Ready to build".
 
 1. *The home page (this week; 1).* `/` becomes the club season's home, with the club calendar and the way to the
    high school season ("The home page and the high school season" above). It needs nothing from the fetcher.
    (Done, 2026-12-06; its departures are under "Ready to build", item 1.)
-2. *Foundations (to mid December; 2 to 4).* `lib/sources/tm2sign.ts` (addresses and a pure `normalize`,
+2. *Foundations (to mid December; 2, 2b, 3 and 4).* `lib/sources/tm2sign.ts` (addresses and a pure `normalize`,
    build-only) and `scripts/fetch-ncva.ts` on `HttpClient` with `POLITE_USER_AGENT` (the roster fetch sent Node's
-   default User-Agent; it is moved over). `lib/ncva/`: the event registry, the zod schema with its invariants, the
-   loader (an empty file outside the volleyball build). A trimmed fixture captured from event 2136. The join of
-   ties to teams, on the 2026 league, where 492 players already have one. The weekly roster fetch and comparison
-   start with it in mid December and run to February ("Decided" above), so the 2027 teams gain their players.
+   default User-Agent; it is moved over). The weekly roster fetch and comparison, from mid December to February
+   ("Decided" above), so the 2027 teams gain their players. `lib/ncva/`: the event registry, the zod schema with
+   its invariants, the loader (an empty file outside the volleyball build). A trimmed fixture captured from event
+   2136. The join of ties to teams, on the 2026 league, where 492 players already have one.
    (The source and the roster fetch's move are done, 2026-12-06; their departures are under "Ready to build",
    item 2. `scripts/fetch-ncva.ts` and the rest of this step are not.)
-3. *Pages (to Jan 2; 5 to 7).* The hub's league blocks; an age group's page (season standings, then each
+3. *Pages (to Jan 2; 5a, 5b, 6 and 7).* An age group's page (season standings, then each
    round's groups, pools and brackets, a bracket drawn from the matches' tracking labels, §1.18); a team's page
-   (place, league points by round, matches by day with set scores, court and site); a schedule page per day of
-   play; the follow list. The club's page, which is `/clubs/<slug>` reworked ("One club page" above), and the
-   grouping of its players by team in every build. The players' links in both directions.
-4. *Launch (the week of Jan 4; 8).* The workflow lands with its crons derived from the posted schedule, writing
-   nothing until event 2585's flag turns on; its first run after that is the first fetch.
-5. *From January.* The tournaments and the Premier League.
+   (place, league points by round, matches by day with set scores, court and site); then a schedule page per day
+   of play, the follow list and the hub's league blocks. The club's page, which is `/clubs/<slug>` reworked ("One
+   club page" above), and the grouping of its players by team in every build. The players' links in both
+   directions.
+4. *Launch (the week of Jan 4; 8).* The workflow lands with its two fixed daily lines, writing nothing until event
+   2585's flag turns on; its first run after that is the first fetch.
+5. *From January.* The tournaments, each with its frequent lines from its listed days, its day read and "Live"
+   inside its windows; the first, the Golden State Challenge (Jan 16–18), is a week after the league's first day,
+   so the build watch paths and the allowance are settled before it ("Reviewed" above). Then the Premier League,
+   read twice a day like the Power League.
 6. *After May 23.* The league stays as the season's record, as the festival pages do, until the volleyball build
    rolls to 2027-28 in August: the 2026-27 league becomes the archived season and the 2025-26 one leaves the build
    ("Season names" below), and `/` returns to the score view for the new high school season.
@@ -738,16 +803,19 @@ requests under "Ready to build".
     ("1-1") with no word for it.
   - The NCVA, USA Volleyball and TM2Sign join the "Unofficial, not affiliated" text; the scope note
     (`SITE_SCOPE_NOTE`), the site description and /about say the site also follows the club season.
-  - Every page says "Scores as of …, from the NCVA's results on TM2Sign". A "Live" mark only inside the
-    refresh windows (DESIGN §39.2, as festival's pages), never from the last refresh alone.
+  - Every page says "Scores as of …, from the NCVA's results on TM2Sign". A "Live" mark only on a tournament's
+    pages and only inside its refresh windows (DESIGN §39.2, as festival's pages), never from the last refresh
+    alone; the leagues' pages, read twice a day, carry the stamp only.
 - *Refresh and deploy.*
-  - `update-data-ncva.yml`, its crons printed by a script and held to it by `tests/workflows.test.ts`, as
-    festival's are: the frequent refreshes on days of play, and one daily run on every other day from when the
-    workflow lands to May 23.
-  - On a day of play: the day's matches by `filter[date]` (under ten requests) every 10 to 15 minutes, and one
-    whole-event read that night. On other days the daily run is a whole-event read, which finds a newly posted
-    round or a moved match. Until the event's flag first turns on it writes nothing, so the workflow can land
-    before the NCVA turns the 2027 results on, and its first run after that is the one that publishes them.
+  - `update-data-ncva.yml`: for the leagues, two fixed lines every day from when the workflow lands to May 23
+    (13:20 and 07:20 UTC, "Reviewed after pull requests 1 and 2" above), each run a whole-event read, which also
+    finds a newly posted round or a moved match. A tournament adds its frequent lines on its listed days (every 10
+    to 15 minutes in a fixed window), printed by a script from the event's `event_dates` and held to it by
+    `tests/workflows.test.ts`, as festival's are, with a warning when a match falls outside them. Until an event's
+    flag first turns on the job writes nothing for it, so the workflow can land before the NCVA turns the 2027
+    results on, and its first run after that is the one that publishes them.
+  - *A tournament's day: the day's matches by `filter[date]`* (under ten requests) on each frequent run, and one
+    whole-event read that night. The day read comes with the first tournament, not the launch.
   - *A day read updates its day; only a whole read replaces the file.* A `filter[date]` read upserts that day's
     matches by match id into the event file and leaves every other match, round, pool and team as it is. A match
     the file has on that day and the read lacks is kept, unless the day's read is complete (its last page
@@ -760,17 +828,21 @@ requests under "Ready to build".
     Pacific every day (an hour later from Mar 14), as a day of play starts and when its night read would run. A
     run queued behind them would be dropped, which is why festival has its own group (`update-data-festival.yml`).
     This job's push is retried (pull with rebase, three tries, as festival's); only it writes the NCVA files, so a
-    rebase never conflicts. The cost festival accepted for three days, that its push can land between another
-    refresh's pull and push and fail that one (`update-data-sport.yml` pushes once, with no retry), would be 28
-    days here, so the launch pull request gives `update-data-sport.yml` the same retried push. The night read is
-    timed clear of those windows.
+    rebase never conflicts. The leagues' two daily runs are timed clear of those windows. The cost festival
+    accepted for three days, that its push can land between another refresh's pull and push and fail that one
+    (`update-data-sport.yml` pushes once, with no retry), comes back with the tournaments' 22 frequent days, so the
+    first tournament's pull request gives `update-data-sport.yml` the same retried push.
   - A write that would drop scored matches is refused, whichever read it comes from. Festival leans on
     TourneyMachine's version stamp, which this feed does not have.
-  - Every push to `main` builds all five Workers. Festival's refresh did that for three days; 28 days of play is
-    another scale, so the Cloudflare build allowance is checked first, or builds are limited by path.
+  - Every push to `main` builds all five Workers. The leagues' two runs a day are a sport refresh's load; the
+    tournaments' frequent days are not, so before the first one the NCVA files build the volleyball Worker only
+    (build watch paths) and the allowance is read ("Reviewed after pull requests 1 and 2" above).
+  - The event files stay out of the Worker (every page is prerendered), and the volleyball build's Worker is
+    measured in ci against a line of its own.
 - *Gates.*
   - `assert:prerender` (an entry per route family in `scripts/lib/prerender-expectations.ts`), the sitemap, the
-    smoke and axe samples, `tests/data-boundary.test.ts` and `tests/build-only-boundary.test.ts`.
+    smoke and axe samples (run on the volleyball build in ci from 5a; today they run on field hockey's only),
+    `tests/data-boundary.test.ts` and `tests/build-only-boundary.test.ts`.
   - `assert:budgets`: a day's 400 matches will not fit a schedule page, so a day's page shows the local teams'
     matches and the age groups' pages hold the full lists.
   - /about's Privacy section counts what the browser stores; a follow list for the club season changes the count.
@@ -782,7 +854,8 @@ team is its USAV code within a season, and neither its row id nor `club_team_id`
 
 **Not yet verified:** one look by a person at the NCVA's public results view for event 2136, to see the same set
 scores; what a forfeit or a withdrawn team looks like in the feed; when the NCVA turns the 2027 league's results
-on (the launch waits on it, not on a date here); and the Cloudflare build allowance against 28 days of refreshes.
+on (the launch waits on it, not on a date here); and the Cloudflare build allowance and one Workers Build's real
+time, against the tournaments' 22 frequent days (25 with the Sierra qualifier).
 
 **Ready to build.** Every decision is taken (owner, 2026-12-06), and the ones most likely to be revisited can
 change later without redoing the fetch or the schema: which teams have a page, which age groups and events are
@@ -840,26 +913,36 @@ tests and green on its own:
    one; the captures are in `tests/fixtures/tm2sign/`, eighteen answers of events 2136, 2164 and 2585, the
    officials' slots removed, no roster among them, read under a generic client name; and no event was read whole:
    that is item 3's first run.
-3. *The event file.* `lib/ncva/` (registry, schema, loader), `scripts/fetch-ncva.ts`, a trimmed fixture from event
-   2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league committed as `data/volleyball/ncva-league-2025-26.json`, with `seasonFileNames` and
-   `tests/season-names.test.ts` taught the new kind ("Season names" above). Tests: the schema's invariants (every
+
+   2b. *The weekly roster check* (split from item 4 on 2026-12-06; it needs no event file, and its window opens in
+   mid December). A weekly workflow, mid December to February, that runs the roster fetch and the comparison for
+   a person to read, and its report of a tie whose cited roster no longer lists the player. It writes no tie.
+3. *The event file.* `lib/ncva/` (registry, schema, loader), `scripts/fetch-ncva.ts` (the whole-event read only;
+   the day read comes with the first tournament), a trimmed fixture from event
+   2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league's 14s to 18s committed as `data/volleyball/ncva-league-2025-26.json`, with `seasonFileNames` and
+   `tests/season-names.test.ts` taught the new kind ("Season names" above), and the volleyball job in ci measuring
+   its Worker against a line of its own. Tests: the schema's invariants (every
    match's teams and pool exist, a team's row ids share its code, set points agree with sets won), the refusal to
-   drop scored matches, that a day read upserts its day and removes no other day's match, that nothing is
+   drop scored matches, that nothing is
    written before a public flag first turns on, and that a flag turned off leaves its results out of the file.
-4. *The join.* Ties to teams by cited row id, with the check above; a weekly workflow, mid December to February,
-   that runs the roster fetch and the comparison for a person to read; and its report of a tie whose roster no
-   longer lists the player.
-5. *The club season's pages*, behind `clubLeague`: the hub's league blocks, an age group, a team's season, a day
-   of play, the follow list (and /about's count of what the browser stores), with their prerender expectations,
-   sitemap entries, copy-rule exemptions and budgets.
+4. *The join.* Ties to teams by cited row id, with the check above.
+5. *The club season's pages*, behind `clubLeague`, in two pull requests (split on 2026-12-06), each with its
+   prerender expectations, sitemap entries, copy-rule exemptions and budgets:
+
+   5a. An age group and a team's season, built on the 2026 league; the event files kept out of the Worker; the
+   smoke and axe scripts taught the volleyball build's club pages and run on it in ci.
+
+   5b. A day of play, the follow list (and /about's count of what the browser stores) and the hub's league
+   blocks.
 6. *The club page.* `/clubs/<slug>` reworked and `/clubs` gaining each club's teams; the grouping of players by
    team (volleyball's build first; the rule is shared, so soccer and basketball take it in a pull request of their
    own in mid-season).
 7. *The links from the school's side.* The roster row, `/recruiting`, and the summary above a roster's footnote.
-8. *Launch.* The 2027 event in the registry (`ncva-league-2026-27.json`), `update-data-ncva.yml` with its derived
-   crons, its own concurrency group and retried push, the same retried push in `update-data-sport.yml`, the scope
+8. *Launch.* The 2027 event in the registry (`ncva-league-2026-27.json`), `update-data-ncva.yml` with its two fixed
+   daily lines, its own concurrency group and retried push, the scope
    and "not affiliated" text, README, DESIGN's new section and §1.18 brought up to what was
-   built.
+   built. The tournaments follow it, from January ("Order of work", step 5), the first bringing the day read, the
+   frequent lines from listed days, "Live" inside their windows and the retried push in `update-data-sport.yml`.
 
 ## Middle school girls soccer: the VAL (2026-11-21)
 
