@@ -1,7 +1,6 @@
 # One sport's data refresh, as a reusable workflow: the job update-data-soccer.yml, update-data-basketball.yml and
 # update-data-volleyball.yml each ran a copy of until 2026-12-06, when the three differed in their sport's name, the
-# sources left unread, whether the sport has a freshman level, the cron that reads rosters and the test files. Each
-# of those three workflows keeps what is its own (its name, its crons, its manual input, the shared `update-data`
+# sources left unread, whether the sport has a freshman level and the cron that reads rosters. Each of those three workflows keeps what is its own (its name, its crons, its manual input, the shared `update-data`
 # concurrency group and its permissions) and calls this one for the job; update-data.yml (field hockey: the season
 # window job, the VNN calendars, the festival) and update-data-val-soccer.yml (a league's own site, no players) are
 # different jobs and stay whole.
@@ -46,10 +45,6 @@ on:
         description: 'The cron whose Monday run reads the roster pages; empty when every run reads them'
         type: string
         default: ''
-      tests:
-        description: 'The test files the fetched data must pass, space-separated'
-        type: string
-        required: true
 
 permissions:
   contents: write
@@ -190,20 +185,15 @@ jobs:
         timeout-minutes: 10
         run: scripts/refresh-player-registry.sh "$SCVAL_SPORT"
 
-      # The caller's test files (`tests`) load every data file of the sport through its validating loader; those that
-      # read the job's SCVAL_SPORT (tests/jv-hub.test.ts, tests/freshman.test.ts) hold the pages to the games just
-      # fetched, and tests/game-aliases.test.ts follows every old game URL of the snapshot (lib/game-urls.ts aliases)
-      # to its page. When they fail, scripts/refresh-test.sh puts back the one file group they refuse (this run's JV
-      # games, freshman games, stats or rosters with the registry) and keeps the others, so only a bad snapshot
-      # blocks the commit. TESTS is split on spaces, through env.
+      # The refresh gate, tests/refresh, with the job's SCVAL_SPORT (tests/refresh/sport.ts): every data file of the
+      # sport loads through its validating loader, its joins hold and its pages render, whatever the sources posted.
+      # Nothing else of the suite runs here; the tests of fixed logic run in ci.yml, where no refresh can fail them.
+      # When the gate fails, scripts/refresh-test.sh puts back the one file group it refuses (this run's JV games,
+      # freshman games, stats or rosters with the registry) and keeps the others, so only a bad snapshot blocks the
+      # commit.
       - name: Test
         id: test
-        env:
-          TESTS: ${{ inputs.tests }}
-        run: |
-          set -euo pipefail
-          read -r -a tests <<< "$TESTS"
-          scripts/refresh-test.sh "$SCVAL_SPORT" "${tests[@]}"
+        run: scripts/refresh-test.sh "$SCVAL_SPORT" tests/refresh
 
       # Never fatal. The curated files' records the new rosters no longer support (a departed player, a re-entered
       # roster, a corrected grade): the loaders leave them out of the build instead of failing it

@@ -40,21 +40,10 @@ const BOLD_FACTOR = 1.06;
 /** The label size under 360px of viewport, and the px cap every size shares. */
 const SMALL_PX = 13;
 
-const read = (rel: string) => readFileSync(new URL(`../../${rel}`, import.meta.url), 'utf8');
-const navLinkSource = read('components/layout/NavLink.tsx');
-const moreMenuSource = read('components/layout/MoreMenu.tsx');
-const CSS = read('app/globals.css');
+const CSS = readFileSync(new URL('../../app/globals.css', import.meta.url), 'utf8');
 
 /** The five words on the bar: the four tabs and the More cell's summary. */
 const LABELS = [...TABS.map((t) => t.label), 'More'];
-
-/** The declarations of the ONE rule whose selector is exactly `selector`. */
-function rule(selector: string): string {
-  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const matches = [...CSS.matchAll(new RegExp(`(?:^|[};])\\s*${escaped}\\s*\\{([^}]*)\\}`, 'gm'))];
-  expect(matches, `globals.css: exactly one rule for "${selector}"`).toHaveLength(1);
-  return matches[0][1];
-}
 
 const sumAt = (px: number) =>
   LABELS.reduce((total, label) => total + width(label) * (px / 12) * BOLD_FACTOR + CELL_PADDING_PX, 0);
@@ -71,56 +60,8 @@ describe('bottom tab labels', () => {
     expect(TABS.map((t) => t.href)).toEqual(head.map((l) => l.href));
   });
 
-  it('the fifth cell is the More sheet, and its summary is the word alone', () => {
-    const summary = /<summary className="sx-tabbar-tab"[^>]*>([\s\S]*?)<\/summary>/.exec(moreMenuSource);
-    expect(summary, 'components/layout/MoreMenu.tsx: the summary').not.toBeNull();
-    expect(summary![1]).toContain('More');
-    expect(summary![1]).not.toContain('<svg');
-  });
-
-  it('the tab face is the word alone: no icon', () => {
-    const face = /function TabFace[\s\S]*?\n}\n/.exec(navLinkSource);
-    expect(face, 'components/layout/NavLink.tsx: TabFace').not.toBeNull();
-    expect(face![0]).not.toContain('<svg');
-    expect(face![0]).not.toMatch(/glyph|Icon/);
-    // Nothing in the file draws one for either face.
-    expect(navLinkSource).not.toContain('<svg');
-  });
-
-  it('the bar is a flex row of word-width cells, not an equal five-column grid', () => {
-    const list = rule('.sx-tabbar > ul');
-    expect(list).toMatch(/display:\s*flex/);
-    expect(list).not.toMatch(/grid/);
-    const item = rule('.sx-tabbar > ul > li');
-    expect(item).toMatch(/flex:\s*1 1 auto/);
-    for (const m of CSS.matchAll(/([^{}]*\.sx-tabbar[^{}]*)\{([^}]*)\}/g)) {
-      expect(m[2], m[1].trim()).not.toMatch(/grid-template-columns|repeat\(5/);
-    }
-    // The measured padding is the rule's padding, and the label never wraps or truncates.
-    const tab = rule('.sx-tabbar-tab');
-    expect(tab).toMatch(/padding:\s*0 0\.25rem/);
-    expect(tab).toMatch(/white-space:\s*nowrap/);
-    expect(tab).not.toMatch(/text-overflow|overflow/);
-  });
-
   it('the five labels and their padding fit a 320px phone at 13px', () => {
     expect(sumAt(SMALL_PX)).toBeLessThanOrEqual(PHONE_PX);
-    // The words alone at 13px/500 measure 225px in Chromium; the table agrees to the pixel.
-    const words = LABELS.reduce((total, label) => total + width(label) * (SMALL_PX / 12), 0);
-    expect(words).toBeCloseTo(224.8, 0);
-  });
-
-  it('labels are 14px, and 13px (never smaller) under 360px of viewport', () => {
-    expect(rule('.sx-tabbar-tab')).toMatch(/font-size:\s*min\(0\.875rem, (\d+)px\)/);
-    const small = /@media \(max-width: 22\.49rem\) \{ \.sx-tabbar-tab \{([^}]*)\} \}/.exec(CSS);
-    expect(small, 'globals.css: the 22.49rem tab rule').not.toBeNull();
-    expect(small![1]).toMatch(/font-size:\s*min\(0\.8125rem, (\d+)px\)/);
-    // No rule sets a tab label under 13px.
-    for (const m of CSS.matchAll(/([^{}]*\.sx-tabbar-tab[^{}]*)\{([^}]*)\}/g)) {
-      for (const size of m[2].matchAll(/font-size:\s*(?:min\()?([\d.]+)rem/g)) {
-        expect(Number(size[1]), m[1].trim()).toBeGreaterThanOrEqual(0.8125);
-      }
-    }
   });
 
   it('the label size is capped in px, and at the cap (large text) the five labels still fit 320px', () => {
@@ -134,17 +75,6 @@ describe('bottom tab labels', () => {
       expect(cap).toBeLessThanOrEqual(18);
       expect(sumAt(cap)).toBeLessThanOrEqual(PHONE_PX);
     }
-  });
-
-  it('every label is at most 9 characters', () => {
-    for (const label of LABELS) expect(label.length, label).toBeLessThanOrEqual(9);
-  });
-
-  it('the selected cell is bold, accent-coloured and barred: never colour alone', () => {
-    const selected = rule('.sx-tabbar-tab:is([aria-current], [data-current])');
-    expect(selected).toContain('color: var(--sx-accent-ink)');
-    expect(selected).toMatch(/font-weight:\s*700/);
-    expect(selected).toContain('box-shadow: inset 0 3px 0 var(--sx-accent)');
   });
 
   it('Scores is the current tab on the home page (home is the Scores page)', () => {

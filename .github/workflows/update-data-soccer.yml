@@ -60,7 +60,3 @@ jobs:
       freshman: true
       # The Monday morning run reads the roster pages (owner decision, 2026-11-13): the first cron above.
       rosters_cron: '30 14 * 1-3,11-12 *'
-      # tests/soccer.test.ts loads every soccer data file through its validating loader; tests/jv-hub.test.ts and
-      # tests/freshman.test.ts (which read the job's SCVAL_SPORT) hold the JV and freshman pages to the games just
-      # fetched; tests/game-aliases.test.ts follows every old game URL of the snapshot to its page.
-      tests: tests/soccer.test.ts tests/jv-hub.test.ts tests/freshman.test.ts tests/game-aliases.test.ts

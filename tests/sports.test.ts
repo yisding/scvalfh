@@ -1,15 +1,14 @@
 /**
- * The sport seam (lib/sports/, docs/MULTI-SPORT.md): every value that moved out of a literal into the
- * field hockey definition, pinned to the literal it replaced, so the refactor changed nothing a source,
- * the snapshot or a page reads. A second sport adds its own pins beside these.
+ * The sport seam (lib/sports/, docs/MULTI-SPORT.md): the season ids, source addresses and stat lines that moved out
+ * of a literal into the field hockey definition, pinned to the literal each replaced, so a change to the definition
+ * (a new season's ids, scripts/discover-season.ts) is one a person confirms here. The other sports' pins are in
+ * tests/<sport>.test.ts. A tuning constant or a site name is not pinned: the code is its one statement.
  */
 import { describe, expect, it } from 'vitest';
 
 import * as format from '../lib/format';
 import { leagueSportWords } from '../lib/leagues';
 import { FIELD_STAT_KEYS, GOALIE_STAT_KEYS } from '../lib/players/player-stats-schema';
-import { RIDGE_SIGMA, SHRINK_GAMES, SLOPE_SIGMA } from '../lib/ratings/adjusted-scoring';
-import { CARRYOVER, ELO_PER_GOAL, MARGIN_CAP, START_WEIGHT } from '../lib/ratings/ratings';
 import * as season from '../lib/season';
 import { CCS_ICAL_URL } from '../lib/sources/ccs';
 import { CIFSS_SEASON_FROM, CIFSS_SPORT_ID } from '../lib/sources/cifss';
@@ -18,7 +17,6 @@ import { SBLIVE_GAME_PATH_PREFIX } from '../lib/sources/sblive';
 import { VNN_SUMMARY_RE } from '../lib/sources/vnn-ics';
 import { FIELD_HOCKEY, FIELD_HOCKEY_GIRLS_2026 } from '../lib/sports/field-hockey';
 import { GENDER_NAME, PROGRAM_WORDS, SPORT, SPORT_AUDIENCE, SPORT_SEASON, MAXPREPS_SPORT_SEASON } from '../lib/sports/current';
-import { SITE_NAME, SITE_SHORT_NAME, SITE_WORDMARK } from '../components/layout/site';
 
 describe('the current sport', () => {
   it('is girls varsity field hockey, fall 2026', () => {
@@ -88,12 +86,7 @@ describe('the sources, derived from the sport', () => {
   });
 });
 
-describe('the engines, tuned per sport', () => {
-  it('keep the field hockey rating constants', () => {
-    expect([ELO_PER_GOAL, MARGIN_CAP, START_WEIGHT, CARRYOVER]).toEqual([175, 5, 1, 1]);
-    expect([RIDGE_SIGMA, SHRINK_GAMES, SLOPE_SIGMA]).toEqual([0.3, 1, 0.5]);
-  });
-
+describe('the player-stat lines, per sport', () => {
   it("keep the field hockey player-stat lines, in display order", () => {
     expect(FIELD_STAT_KEYS).toEqual([
       'gamesPlayed', 'minutes', 'goals', 'assists', 'points', 'shots', 'shotsOnGoal', 'gameWinningGoals', 'steals',
@@ -107,12 +100,6 @@ describe('the engines, tuned per sport', () => {
 });
 
 describe('the words, derived from the sport', () => {
-  it('name the site as before', () => {
-    expect(SITE_NAME).toBe('NorCal High School Field Hockey');
-    expect(SITE_WORDMARK).toBe('NorCal HS Field Hockey');
-    expect(SITE_SHORT_NAME).toBe('NorCal FH');
-  });
-
   it("add the sport to a league's name unless the name already says it", () => {
     expect(leagueSportWords('scval')).toBe('Santa Clara Valley Athletic League girls varsity field hockey');
     expect(leagueSportWords('sunset')).toMatch(/field hockey league, girls varsity$/i);

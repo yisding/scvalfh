@@ -55,7 +55,6 @@ describe('computed vs reported', () => {
   });
 
   it('reproduces every MaxPreps league record, or flags the difference', () => {
-    const diffs: string[] = [];
     for (const s of standings) {
       const r = s.reported;
       if (!r) continue;
@@ -64,7 +63,6 @@ describe('computed vs reported', () => {
       const oursGoals = `${s.computed.gf}-${s.computed.ga}`;
       const theirsGoals = `${r.conferencePoints}-${r.conferencePointsAgainst}`;
       if (ours !== theirs || oursGoals !== theirsGoals) {
-        diffs.push(`${s.slug}: ours ${ours} ${oursGoals} · MaxPreps ${theirs} ${theirsGoals}`);
         // The known-suspect rows (Fremont / Homestead / Cupertino in earlier captures) must be
         // surfaced, not silently absorbed.
         expect(s.mismatch, `${s.slug} must carry the mismatch flag`).toBe(true);
@@ -74,22 +72,9 @@ describe('computed vs reported', () => {
         expect(s.mismatch, `${s.slug} agrees with MaxPreps, so it must not be flagged`).toBe(false);
       }
     }
-    if (diffs.length) {
-      console.log(`record differences vs MaxPreps (${diffs.length}):\n  ${diffs.join('\n  ')}`);
-    }
   });
 
   it('reproduces MaxPreps win percentage with the tie-as-half-a-win formula (SPEC §5.6)', () => {
-    const off: string[] = [];
-    for (const s of standings) {
-      if (!s.reported || s.computed.gp === 0) continue;
-      const ours = Number(s.computed.winPct.toFixed(3));
-      const theirs = Number(s.reported.conferenceWinningPercentage.toFixed(3));
-      if (Math.abs(ours - theirs) > 0.001) off.push(`${s.slug}: ${ours} vs ${theirs}`);
-    }
-    if (off.length) {
-      console.log(`win pct differences: ${off.join(', ')}`);
-    }
     // With matching records the formula must agree; a difference would mean the formula is wrong.
     const withMatchingRecords = standings.filter((s) => s.reported && !s.mismatch);
     for (const s of withMatchingRecords) {

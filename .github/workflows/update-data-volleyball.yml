@@ -67,6 +67,3 @@ jobs:
       jv_args: --no-sblive
       # No freshman level, and no rosters_cron: the refresh is weekly itself (2026-11-21), so every run, the
       # scheduled Saturday one and a manual one, reads the roster pages.
-      # tests/volleyball.test.ts loads every volleyball data file through its validating loader;
-      # tests/game-aliases.test.ts follows every old game URL of the snapshot to its page.
-      tests: tests/volleyball.test.ts tests/game-aliases.test.ts

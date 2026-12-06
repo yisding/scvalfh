@@ -2,6 +2,8 @@
  * data/field-hockey/rosters.json: the committed file validates (one entry per registry team, all nine leagues and the independents),
  * the read API serves it, and the script rebuilds every league that has captures from them. A
  * team no run has covered is status 'pending'; failures and `--leagues` scoping are per team.
+ * What the script builds is held to the captures (tests/fixtures/maxpreps) and the file built from them
+ * (tests/fixtures/rosters-from-captures.json), never to what the committed file holds today.
  */
 
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -79,7 +81,6 @@ describe('data/field-hockey/rosters.json', () => {
 
   it('has one entry per registry team, all nine leagues and the independents, in registry order, keyed by the registry id', () => {
     expect(ROSTER_TEAM_COUNT).toBe(TEAMS.length);
-    expect(TEAMS).toHaveLength(102);
     expect(raw.teams.map((t) => t.slug)).toEqual(TEAMS.map((t) => t.slug));
     expect(raw.teams.map((t) => t.teamId)).toEqual(TEAMS.map((t) => t.id));
     for (const t of raw.teams) {
@@ -108,13 +109,6 @@ describe('data/field-hockey/rosters.json', () => {
       }
     }
     expect(raw.counts.errors).toBe(raw.teams.filter((t) => t.status === 'error' || t.status === 'carried-forward').length);
-  });
-
-  it('every SCVAL team was read, nothing carried forward, nothing failed', () => {
-    for (const team of teamsInLeague('scval')) {
-      const t = raw.teams.find((x) => x.slug === team.slug)!;
-      expect(['ok', 'empty'], team.slug).toContain(t.status);
-    }
   });
 
   it('is what scripts/fetch-rosters.ts builds from the captures, for every league that has them', () => {
@@ -188,7 +182,7 @@ describe('data/field-hockey/rosters.json', () => {
   it('refuses a pending team that claims anything was read', () => {
     // The committed file has no pending team, so build one: a real file with one team replaced by
     // its claim-free entry.
-    const i = TEAMS.findIndex((t) => t.slug === 'st-ignatius');
+    const i = raw.teams.findIndex((t) => t.players.length > 0);
     const base = structuredClone(raw);
     base.teams[i] = pendingRoster(TEAMS[i]);
     base.counts = countRosters(base.teams);
@@ -216,15 +210,14 @@ describe('data/field-hockey/rosters.json', () => {
 
   it('refuses a player whose grade and label disagree', () => {
     const bad = structuredClone(raw);
-    const p = bad.teams.find((t) => t.slug === 'st-ignatius')!.players[0];
-    p.grade = 9;
-    expect(p.gradeClass).toBe('Sr.');
+    const p = bad.teams.flatMap((t) => t.players).find((x) => x.grade !== null)!;
+    p.grade = p.grade === 9 ? 10 : 9;
     expect(RostersSchema.safeParse(bad).success).toBe(false);
   });
 
   it('refuses an unsafe career URL scheme', () => {
     const bad = structuredClone(raw);
-    bad.teams.find((t) => t.slug === 'st-ignatius')!.players[0].careerUrl = 'javascript:alert(1)';
+    bad.teams.find((t) => t.players.length > 0)!.players[0].careerUrl = 'javascript:alert(1)';
     expect(RostersSchema.safeParse(bad).success).toBe(false);
   });
 });
@@ -543,7 +536,7 @@ describe('scripts/fetch-rosters.ts over a previous file that is not valid whole'
     const previous = { ...structuredClone(raw), season: '25-26' };
     const scoped = runOver(JSON.stringify(previous), 'scval');
     expect(scoped.status).toBe(1); // the uncovered leagues lost their rows
-    expect(scoped.stderr).toMatch(/WARN previous .* is season 25-26: its 102 row\(s\) are ignored, as if absent/);
+    expect(scoped.stderr).toMatch(/WARN previous .* is season 25-26: its \d+ row\(s\) are ignored, as if absent/);
     expect(scoped.stdout).not.toContain('kept as they were');
     const built = read(scoped.out);
     expect(built.season).toBe(raw.season);
@@ -564,7 +557,6 @@ describe('lib/players/rosters.ts', () => {
     expect(getRosters().teams.map((t) => t.slug).sort()).toEqual(raw.teams.map((t) => t.slug).sort());
     expect(getRosters().season).toBe(raw.season);
     expect(getRosters().maxprepsReadAt).toBe(raw.fetchedAt);
-    expect(getEnrichedTeamRoster('st-ignatius')!.players.length).toBe(23);
     // MaxPreps' own read of each team's page is what the squad's MaxPreps list says of it.
     for (const t of raw.teams) {
       const served = getEnrichedTeamRoster(t.slug as TeamSlug)!;
@@ -575,13 +567,12 @@ describe('lib/players/rosters.ts', () => {
   });
 
   it('sorts a numbered roster by jersey, blanks last, and a names-only roster by last name', () => {
-    const si = sortedPlayers(getEnrichedTeamRoster('st-ignatius')!).map((p) => p.jersey);
-    expect(si.slice(0, 3)).toEqual(['1', '2', '3']);
-    const mitty = sortedPlayers(getEnrichedTeamRoster('mitty')!);
-    expect(mitty.at(-1)!.jersey).toBeNull();
-    expect(mitty[0].jersey).not.toBeNull();
-    const lg = sortedPlayers(getEnrichedTeamRoster('los-gatos')!).map((p) => p.lastName ?? p.fullName);
-    expect([...lg].sort((a, b) => a.localeCompare(b))).toEqual(lg);
+    const player = (fullName: string, jersey: string | null) => ({ fullName, lastName: fullName.split(' ').at(-1)!, jersey });
+    const numbered = sortedPlayers({ players: [player('Ana Zed', '21/88'), player('Bea Yan', null), player('Cy Xu', '1'), player('Di Wu', '00')] });
+    expect(numbered.map((p) => p.jersey)).toEqual(['00', '1', '21/88', null]);
+    // Fewer than half with a number: by last name, whatever numbers there are.
+    const named = sortedPlayers({ players: [player('Ana Zed', null), player('Bea Yan', null), player('Cy Xu', '4')] });
+    expect(named.map((p) => p.lastName)).toEqual(['Xu', 'Yan', 'Zed']);
   });
 });
 

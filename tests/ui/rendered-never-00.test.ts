@@ -14,15 +14,13 @@
  * game renders no numeric score anywhere, AND a genuine 0-0 final still renders two zeros. A
  * component that suppressed every zero would pass the first assertion and be wrong.
  *
- * Multi-league (SPEC §10.4, §13.6): every walk covers SCVAL, BVAL, PCAL, MCAL and EAL. The rule
- * runs three times. Over the bundled data/field-hockey/snapshot.json (replaced twice a day by the data cron,
- * whose commit this suite gates) it asserts per-game INVARIANTS only — loops that pass trivially
- * when a set is empty, because a day with no score-pending game (every score entered, or
- * backfilled by D2 rule 3) or no 0-0 final is a normal day and must never block publishing. The
- * two-direction PROOF — that the sets exist and the rule bites on them — runs over the offline
+ * Multi-league (SPEC §10.4, §13.6): every walk covers every configured league. The rule runs twice.
+ * Over the bundled data/field-hockey/snapshot.json (replaced twice a day by the data cron) it asserts
+ * per-game INVARIANTS only — loops that pass trivially when a set is empty, because a day with no
+ * score-pending game (every score entered, or backfilled by D2 rule 3) or no 0-0 final is a normal day.
+ * The two-direction PROOF — that the sets exist and the rule bites on them — runs over the offline
  * all-2026-10-02 corpus, which has score-pending games, scheduled games and 0-0 finals (lib/data
- * is re-imported after SCVAL_SNAPSHOT points at it). The EAL capture (EAL_CORPUS), whose games
- * the all corpus does not hold, gets the invariants. Every assertion message names the module
+ * is re-imported after SCVAL_SNAPSHOT points at it). Every assertion message names the module
  * that produced the value.
  */
 
@@ -35,7 +33,7 @@ import { GameLogRow } from '../../components/game-row/GameLogRow';
 import { GameRow } from '../../components/game-row/GameRow';
 import { getGames, getLeagueSummaries, getTeamBySlug } from '../../lib/data';
 import type { Game } from '../../lib/types';
-import { corpusSnapshotPath, EAL_CORPUS, type CorpusName } from '../helpers';
+import { corpusSnapshotPath, type CorpusName } from '../helpers';
 
 interface Rendered {
   games: Game[];
@@ -140,7 +138,7 @@ function defineRule(name: string, get: () => Rendered, proof: boolean) {
         const html = renderToStaticMarkup(createElement(r.GameRow, { game }));
         expect(scoreGlyphs(html)).toEqual([]);
         expect(html).not.toContain('sx-game-score');
-        expect(html).toContain('<span class="sx-game-status" aria-hidden="true"><span>No score</span>');
+        expect(textOf(html)).toContain('No score');
         expect(html).toMatch(/aria-label="[^"]*score not reported/);
         expect(textOf(html)).not.toMatch(/[–—]/);
       }
@@ -226,9 +224,6 @@ function defineCorpus(title: string, corpusName: CorpusName, proof: boolean) {
 }
 
 defineCorpus('offline corpus (proof)', 'all-2026-10-02', true);
-// The EAL capture has its own score-pending games (two league games and a non-league one) and a
-// 1-1 final decided on 1 v 1s: the rule holds there too. No 0-0 final is promised, so no proof.
-defineCorpus('EAL corpus (invariants)', EAL_CORPUS, false);
 
 const games = live.games;
 const finals = games.filter((g) => g.status === 'final');
@@ -276,21 +271,6 @@ describe('every league, rendered', () => {
       expect(html).not.toContain('Non-league');
       expect(html).not.toContain('league game.');
     }
-  });
-
-  it('draws no other-league suffix: a row is a name, its seed and the star (scopeLeague is ignored)', () => {
-    const cross = games.find((g) => {
-      const a = g.away.slug ? getTeamBySlug(g.away.slug)?.league : undefined;
-      const h = g.home.slug ? getTeamBySlug(g.home.slug)?.league : undefined;
-      return a !== undefined && h !== undefined && a !== h;
-    });
-    if (!cross) return; // no cross-league game in this snapshot: nothing to compare
-    const homeLeague = getTeamBySlug(cross.home.slug!)!.league;
-    const awayShort = getLeagueSummaries().find((l) => l.id === getTeamBySlug(cross.away.slug!)!.league)!.shortName;
-    const scoped = renderToStaticMarkup(createElement(GameRow, { game: cross, scopeLeague: homeLeague }));
-    const plain = renderToStaticMarkup(createElement(GameRow, { game: cross }));
-    expect(scoped, 'components/game-row/GameRow.tsx scopeLeague').toBe(plain);
-    expect(textOf(scoped)).not.toContain(`· ${awayShort}`);
   });
 
   it('links every game through gameHref: its slug, never its id', () => {

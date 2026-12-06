@@ -1,32 +1,43 @@
 /**
  * Playoff games link to their place in the bracket (2026-11-03): components/playoffs/bracket-link.ts (the anchor),
  * components/playoffs/bracket-place.ts (the game page's "Where it stands"), and the team page's bracket-aware
- * postseason line. On the bundled snapshot, whose results move twice a day, so the checks are structural: every link
- * lands on an id /playoffs draws exactly once, and the sentences keep their shape whatever the results.
+ * postseason line. On the frozen snapshot of the finished 2026 season (tests/helpers.ts stubFinal2026Snapshot), which
+ * holds every kind of postseason game; the committed snapshot holds none once a new season starts. The checks are
+ * structural: every link lands on an id /playoffs draws exactly once, and the sentences keep their shape.
  */
 
 import type { ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { getBracketLink } from '../../components/playoffs/bracket-link';
-import { getBracketPlace } from '../../components/playoffs/bracket-place';
-import { buildTeamPageView, leagueCopy } from '../../components/teams/team-view';
-import { getGames } from '../../lib/data';
-import { getSdsBrackets } from '../../lib/postseason/sds-bracket';
 import type { Game } from '../../lib/types';
 import { SEED_CLAIM } from '../../scripts/copy-rules';
+import { stubFinal2026Snapshot } from '../helpers';
 
 const LINK = 'components/playoffs/bracket-link.ts';
 const PLACE = 'components/playoffs/bracket-place.ts';
 
-const postseason = getGames().filter((g) => g.postseason !== null && g.postseason.kind !== 'other');
+stubFinal2026Snapshot();
+
+let getBracketLink: typeof import('../../components/playoffs/bracket-link').getBracketLink;
+let getBracketPlace: typeof import('../../components/playoffs/bracket-place').getBracketPlace;
+let buildTeamPageView: typeof import('../../components/teams/team-view').buildTeamPageView;
+let getGames: typeof import('../../lib/data').getGames;
+let getSdsBrackets: typeof import('../../lib/postseason/sds-bracket').getSdsBrackets;
+
+let postseason: Game[] = [];
 const byKind = (kind: NonNullable<Game['postseason']>['kind']) => postseason.filter((g) => g.postseason?.kind === kind);
 
 let ids: string[] = [];
 let playoffsHtml = '';
 
 beforeAll(async () => {
+  ({ getGames } = await import('../../lib/data'));
+  ({ getBracketLink } = await import('../../components/playoffs/bracket-link'));
+  ({ getBracketPlace } = await import('../../components/playoffs/bracket-place'));
+  ({ buildTeamPageView } = await import('../../components/teams/team-view'));
+  ({ getSdsBrackets } = await import('../../lib/postseason/sds-bracket'));
+  postseason = getGames().filter((g) => g.postseason !== null && g.postseason.kind !== 'other');
   const Page = (await import('../../app/playoffs/page')).default;
   const html = renderToStaticMarkup(Page() as ReactElement);
   playoffsHtml = html;
@@ -35,7 +46,9 @@ beforeAll(async () => {
 
 describe('getBracketLink', () => {
   it('gives every postseason game a link to an id /playoffs draws exactly once', () => {
-    expect(postseason.length, 'the bundled snapshot has postseason games').toBeGreaterThan(0);
+    for (const kind of ['ccs', 'section-playoffs', 'league-postseason', 'outside-tournament'] as const) {
+      expect(byKind(kind).length, `the frozen 2026 snapshot has ${kind} games`).toBeGreaterThan(0);
+    }
     for (const g of postseason) {
       const link = getBracketLink(g);
       expect(link, `${LINK}: ${g.contestId} (${g.postseason?.kind})`).not.toBeNull();
@@ -101,24 +114,12 @@ describe('getBracketPlace (the game page)', () => {
 
 describe('the team page’s postseason line once the bracket is drawn', () => {
   it('names the round and links the team’s place for a CCS team with a bracket game', () => {
-    const team = byKind('ccs')[0]?.home.slug;
-    if (!team) return;
+    const team = byKind('ccs')[0].home.slug!;
     const line = buildTeamPageView(team)!.postseasonLine!;
     expect(line.sentence, 'components/teams/team-view.ts').toMatch(/^CCS Division [12] /);
     expect(line.href, 'components/teams/team-view.ts').toMatch(/^\/playoffs#ccs-division-[12]$/);
     expect(line.linkText, 'components/teams/team-view.ts').toMatch(/ in the CCS bracket$/);
     expect(line.caveat).toBeNull();
-  });
-});
-
-describe('an unbracketed postseason that is over (the EAL Super Regional, Oct 30–31)', () => {
-  it('reads in the past tense from the day after its last day, and points to the result', () => {
-    const before = leagueCopy('eal', '2026-10-29');
-    expect(before.seasonEndSentence).toContain('the Super Regional follows, Oct 30–31.');
-    expect(before.bracketSentence).toMatch(/^No pairings are published/);
-    const after = leagueCopy('eal', '2026-11-01');
-    expect(after.seasonEndSentence, 'components/teams/team-view.ts leagueCopy').toContain('the Super Regional followed, Oct 30–31.');
-    expect(after.bracketSentence).toBe('Its games and results, as MaxPreps posts them, are on the playoffs page.');
   });
 });
 
@@ -164,7 +165,7 @@ describe('getBracketPlace on a decided CCS quarterfinal (Codex review, 2026-11-0
   });
 });
 
-describe('follow-ups: the day page, the status board and the division jumps (2026-11-03)', () => {
+describe('follow-ups: the day page and the division jumps (2026-11-03)', () => {
   it('files every CCS game of a day under its division, never under a league, with the division’s bracket linked', async () => {
     const { dayGroups } = await import('../../components/schedule/day-summary');
     const days = [...new Set(byKind('ccs').map((g) => g.dateKey))];

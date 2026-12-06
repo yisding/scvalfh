@@ -4,10 +4,9 @@
  * build's varsity rows in display order (DESIGN §21.1); and a bad file — built in memory, never written to disk —
  * is refused at load with a message that names what is wrong (the path, or the team, player and college).
  *
- * The file is research, not a script's output. The cases below that need a commitment build one
- * from real roster rows, so they hold whatever the committed file holds; the counts pinned against
- * the file change only with a new sweep (update them with README "College commitments" and
- * DATA-SOURCES §1.1j3).
+ * The file is research, not a script's output, and people add to it every week. The cases below that need a
+ * commitment build one from real roster rows, and the checks of the committed file are rules over whatever it
+ * holds: nothing here names a player, a college or a count of it.
  */
 
 import { readFileSync } from 'node:fs';
@@ -150,9 +149,6 @@ describe('the committed data/commitments.json', () => {
       const varsity = teams.some((t) => t.players.some((p) => p.playerId === c.playerId));
       expect(shown.has(c.playerId), `${c.name} (${c.college})`).toBe(varsity);
     }
-    // Katarina Smith's, one record since 2026-11-26, is on both her field hockey and her soccer row.
-    expect(disk.commitments.filter((c) => c.name === 'Katarina Smith')).toHaveLength(1);
-    expect(raw.commitments.find((c) => c.fullName === 'Katarina Smith')?.college).toBe('ithaca');
   });
 
   it('cites only https pages, social media only as an official account\'s post', () => {
@@ -214,212 +210,6 @@ describe('the committed data/commitments.json', () => {
   });
 });
 
-describe('the research of 2026-10-03, 2026-10-04, 2026-10-06, 2026-10-12, 2026-10-22, 2026-11-03, 2026-11-06, 2026-11-13, 2026-11-22 and 2026-11-25 (the EAL sweeps found no row; the Southern California round twelve; the 2026-10-12 round three; the 2026-10-22 round two; the 2026-11-03 round two, one of them on the owner confirming it; the 2026-11-06 round two; the 2026-11-13 round one, a signing and five sources; the 2026-11-22 round one and eight sources; the 2026-11-25 round fifteen sources and one commitment raised to high), as counted in README "College commitments" and DATA-SOURCES §1.1j3', () => {
-  // Pinned: change these only with a new sweep, together with those two documents.
-  const SOCAL = new Set(['sunset', 'city', 'north-county', 'metro', 'independents']);
-  const socal = raw.commitments.filter((c) => SOCAL.has(getTeamBySlug(c.teamSlug)!.league));
-  const norcal = raw.commitments.filter((c) => !SOCAL.has(getTeamBySlug(c.teamSlug)!.league));
-
-  it('holds 39 commitments from 23 schools to 30 colleges (33 programs), 38 "committed" and 1 "signed", 36 high and 3 medium', () => {
-    expect(raw.capturedAt).toBe('2026-11-25');
-    expect(raw.commitments).toHaveLength(39);
-    expect(raw.colleges).toHaveLength(30);
-    expect(raw.colleges.flatMap((c) => c.programs)).toHaveLength(33);
-    expect(new Set(norcal.map((c) => c.teamSlug))).toEqual(
-      new Set([
-        'berkeley',
-        'christopher',
-        'gilroy',
-        'leigh',
-        'lick-wilmerding',
-        'los-altos',
-        'marin-catholic',
-        'mitty',
-        'redwood',
-        'saint-francis',
-        'saratoga',
-        'st-ignatius',
-        'stevenson',
-        'valley-christian',
-      ]),
-    );
-    expect(norcal).toHaveLength(23);
-    expect(new Set(socal.map((c) => c.teamSlug))).toEqual(
-      new Set(['bishops', 'canyon-hills', 'cathedral-catholic', 'harvard-westlake', 'san-dieguito-academy', 'san-marcos', 'scripps-ranch', 'temecula-valley', 'torrey-pines']),
-    );
-    // Abby Feldman (Torrey Pines, Macalester soccer) is the 2026-11-22 round's one.
-    expect(socal).toHaveLength(16);
-    // Phoebe Miller (Redwood, San Diego State lacrosse) signed on 2026-11-11: SDSU's own release of that day.
-    expect(raw.commitments.filter((c) => c.status === 'signed').map((c) => [c.fullName, c.college, c.sport])).toEqual([['Phoebe Miller', 'san-diego-state', 'lacrosse']]);
-    expect(raw.commitments.filter((c) => c.confidence === 'medium').map((c) => c.fullName).sort()).toEqual(['Reese Roldan', 'Sami Lee', 'Shyla Paredes']);
-    // Kendall Gann (Temecula Valley, Barton) is high since 2026-11-25: her own FieldLevel page names the school.
-    // Frankie Lemieux's and Clara Froemming's (both 2026-11-03, medium) went to high on 2026-11-06: Stick Together's
-    // Nov 5 issue names each one's school. That issue also added Hailey Moncada (Gilroy, Mercyhurst) and Evie Ferrini
-    // (Saint Francis, Wellesley), both high.
-    // Rylie Storm's went from medium to high on 2026-11-03: her own SportsRecruits profile now shows Harvard.
-    // Ryan Hemeon's went from medium to high on 2026-10-22: Stick Together's Oct 6 issue names her school.
-    // Kendall Gann's rests on MAX Field Hockey alone, whose commitments its users report. Since 2026-11-13 MAX's player
-    // pages name Reese Roldan's and Sami Lee's school too; MAX being self-reported, both stay medium.
-    // Sami Lee's rests on the revised nickname rule (2026-10-06): the pages say Samantha; her own MaxPreps page backs the club.
-    const lee = socal.find((c) => c.fullName === 'Sami Lee')!;
-    expect([lee.college, lee.sport, lee.sources.map((s) => s.kind)]).toEqual(['columbia', 'field-hockey', ['event', 'club-site', 'maxpreps', 'other']]);
-  });
-
-  it('joins nothing to the six EAL teams: both 2026-10-04 sweeps of their 95 rows found no commitment', () => {
-    const eal = teams.filter((t) => getTeamBySlug(t.slug)!.league === 'eal');
-    expect(eal.map((t) => t.slug).sort()).toEqual(['bella-vista', 'chico', 'corning', 'davis', 'lassen', 'pleasant-valley']);
-    // 95 rows when swept; MaxPreps lists 111 since the 2026-11-13 re-read (the 16 added are not swept yet).
-    expect(eal.reduce((n, t) => n + t.players.length, 0)).toBe(111);
-    const ealSlugs = new Set<string>(eal.map((t) => t.slug));
-    expect(raw.commitments.filter((c) => ealSlugs.has(c.teamSlug))).toEqual([]);
-  });
-
-  it('by sport: 23 field hockey, 12 lacrosse, 2 soccer, 1 basketball, 1 softball (SoCal: 12 field hockey, 3 lacrosse, 1 soccer)', () => {
-    const sport = (s: string, list = raw.commitments) => list.filter((c) => c.sport === s).length;
-    expect([sport('field-hockey'), sport('lacrosse'), sport('soccer'), sport('basketball'), sport('softball')]).toEqual([23, 12, 2, 1, 1]);
-    expect([sport('field-hockey', socal), sport('lacrosse', socal), sport('soccer', socal)]).toEqual([12, 3, 1]);
-    // Three colleges hold two programs: UC Davis (field hockey in the MPSF, lacrosse in the Big 12),
-    // Cal (field hockey and lacrosse, both ACC) and Harvard (both Ivy League).
-    expect(getCollege('uc-davis')!.programs.map((p) => [p.sport, p.conference])).toEqual([
-      ['field-hockey', 'MPSF'],
-      ['lacrosse', 'Big 12'],
-    ]);
-    expect(getCollege('cal')!.programs.map((p) => [p.sport, p.conference])).toEqual([
-      ['field-hockey', 'ACC'],
-      ['lacrosse', 'ACC'],
-    ]);
-    expect(getCollege('harvard')!.programs.map((p) => [p.sport, p.conference])).toEqual([
-      ['field-hockey', 'Ivy League'],
-      ['lacrosse', 'Ivy League'],
-    ]);
-  });
-
-  it('by class: 26 from 2027 and 13 from 2028; by level: 25 Division I, 3 Division II, 11 Division III', () => {
-    const classes = getCommitments().map((c) => commitClassOf(c));
-    expect(classes.filter((y) => y === 2027)).toHaveLength(26);
-    expect(classes.filter((y) => y === 2028)).toHaveLength(13);
-    const level = (d: string) => raw.commitments.filter((c) => commitProgram(c).program.division === d).length;
-    expect([level('ncaa-d1'), level('ncaa-d2'), level('ncaa-d3'), level('naia')]).toEqual([25, 3, 11, 0]);
-  });
-
-  it('rests on 134 source entries on 98 distinct URLs (SoCal: 60 on 51), and 23 commitments carry a date', () => {
-    const entries = raw.commitments.flatMap((c) => c.sources);
-    // 134: Kat Smith's one commitment also carries the two Talon quotes the soccer round recorded from her soccer row.
-    expect(entries).toHaveLength(134);
-    expect(new Set(entries.map((s) => s.url)).size).toBe(98);
-    const socalEntries = socal.flatMap((c) => c.sources);
-    // The 2026-11-25 round: The Tower (Bishop's student paper) for Lola Conway and Emerson Davis, seven players'
-    // own MAX pages and Kendall Gann's FieldLevel page.
-    expect(socalEntries).toHaveLength(60);
-    expect(new Set(socalEntries.map((s) => s.url)).size).toBe(51);
-    expect(raw.commitments.filter((c) => c.asOf !== null).map((c) => c.asOf).sort()).toEqual([
-      '2025-09-22',
-      '2026-02',
-      '2026-02-04',
-      '2026-04-23',
-      '2026-06-19',
-      '2026-07',
-      '2026-07-12',
-      '2026-08-06',
-      '2026-09-16',
-      '2026-09-18',
-      '2026-10-01',
-      '2026-10-06',
-      '2026-11-05',
-      '2026-11-05',
-      '2026-11-05',
-      '2026-11-05',
-      // St. Ignatius' College Athlete Recognition Day (Sofie Stiefel, Catherine Cecchini, Gigi Colant: undated until 2026-11-22).
-      '2026-11-10',
-      '2026-11-10',
-      '2026-11-10',
-      // Phoebe Miller's signing: San Diego State's release (her commitment dates from Apr 23, 2026).
-      '2026-11-11',
-      // Abby Feldman: TopDrawerSoccer's Recruiting Roundup.
-      '2026-11-16',
-      // Lola Conway and Emerson Davis: The Tower's story of Nov 23 (the 2026-11-25 round).
-      '2026-11-23',
-      '2026-11-23',
-    ]);
-  });
-
-  it('serves them in display order: class, then school, then name; colleges by players, level, name', () => {
-    expect(getCommitments().map((c) => c.fullName)).toEqual([
-      'Violet Potts',
-      'Sami Lee',
-      'Reese Roldan',
-      'Alyssa Montejano',
-      'Hailey Moncada',
-      'Margaux Schlumberger',
-      'Clara Froemming',
-      'Katarina Smith',
-      'Claire Johnson',
-      'Phoebe Miller',
-      'Carolyn Cordoni',
-      'Evie Ferrini',
-      'Ella Rennie',
-      'McKenzie Rackleff',
-      'Emma Williams',
-      'Samantha Ippolito',
-      'Catherine Cecchini',
-      'Gigi Colant',
-      'Storey Lewis',
-      'Maggie Magnano',
-      'Sofie Stiefel',
-      'Zola Ducker',
-      'Kendall Gann',
-      'Abby Feldman',
-      'Ava Hauer',
-      'Dylan Rietti',
-      'Molly Waltz',
-      'Lola Conway',
-      'Emerson Davis',
-      'Eva Allen',
-      'Rylie Storm',
-      'Lia Palecek',
-      'Campbell Trocha',
-      'Ryan Hemeon',
-      'Frankie Lemieux',
-      'Gianna Rinaldi',
-      'Olivia Van de Braak',
-      'Kaye Zilinskas',
-      'Shyla Paredes',
-    ]);
-    expect(getColleges().map((c) => c.slug)).toEqual([
-      'uc-davis',
-      'harvard',
-      'cal',
-      'wellesley',
-      'bucknell',
-      'cal-baptist',
-      'colgate',
-      'columbia',
-      'dartmouth',
-      'iowa',
-      'lock-haven',
-      'marist',
-      'mercyhurst',
-      'michigan',
-      'michigan-state',
-      'oregon',
-      'richmond',
-      'san-diego-state',
-      'barton',
-      'florida-tech',
-      'maryville',
-      'bates',
-      'bryn-mawr',
-      'ithaca',
-      'johns-hopkins',
-      'macalester',
-      'muhlenberg',
-      'st-lawrence',
-      'trinity-ct',
-      'vassar',
-    ]);
-  });
-});
-
 describe('lib/players/commits.ts read API', () => {
   it('serves commitments by class, earliest first, then school, then name', () => {
     const classes = getCommitments().map((c) => commitClassOf(c) ?? Number.POSITIVE_INFINITY);
@@ -451,8 +241,6 @@ describe('lib/players/commits.ts read API', () => {
     const latest = [raw.capturedAt, ...raw.colleges.map((c) => c.checkedOn)].sort().at(-1);
     expect(getCommitsLastChecked()).toBe(latest);
     expect(getCommitsLastChecked() >= raw.capturedAt).toBe(true);
-    // The 2026-12-03 round (soccer and basketball): the rosters posted since 2026-11-25, and seven college records.
-    expect(getCommitsLastChecked()).toBe('2026-12-03');
   });
 
   it('displays a college by its short name when it has one', () => {

@@ -58,7 +58,3 @@ jobs:
       freshman: true
       # The Monday morning run reads the roster pages (owner decision, 2026-11-13): the first cron above.
       rosters_cron: '7 15 * 1-3,11-12 *'
-      # The basketball test files load every basketball data file through its validating loader (and hold the JV
-      # schedule to one JV game per league fixture); tests/game-aliases.test.ts follows every old game URL of the
-      # snapshot to its page.
-      tests: tests/basketball.test.ts tests/basketball-standings.test.ts tests/basketball-stats.test.ts tests/jv-hub.test.ts tests/freshman.test.ts tests/game-aliases.test.ts

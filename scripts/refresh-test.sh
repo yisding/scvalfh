@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
-# The Test step of the soccer, basketball and volleyball refreshes (their one job, update-data-sport.yml): run the sport's tests on
-# what the run just fetched, and when they fail, find the one file group they refuse and put only that one back.
+# The Test step of the soccer, basketball and volleyball refreshes (their one job, update-data-sport.yml): run the
+# refresh gate on what the run just fetched, and when it fails, find the one file group it refuses and put only that
+# one back.
 #
-#   scripts/refresh-test.sh <sport> <test file>...
+#   scripts/refresh-test.sh <sport> <test file or directory>...
+#
+# The workflows pass tests/refresh, the one directory a refresh runs (tests/refresh/sport.ts): with the job's
+# SCVAL_SPORT it checks that sport's data files and nothing else of the suite.
 #
 # The stats, the JV and freshman games and the rosters are each allowed to fail upstream, so one of them the tests refuse must not
 # cost the snapshot, nor the others. The groups, each restored to the committed files as one:

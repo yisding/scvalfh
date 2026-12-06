@@ -1,7 +1,7 @@
 /**
  * The team page's roster section (SPEC §1.1j), derived from the team's varsity squad in
- * lib/players/rosters.ts, for every team of all five leagues. Pure, so tests/ui/roster-view.test.ts
- * can assert it over the real files.
+ * lib/players/rosters.ts, for every team of all five leagues. Pure, so tests can assert it over built
+ * squads (tests/ui/roster-view.test.ts) and over the real files (tests/refresh/team-pages.test.ts).
  *
  * What the page promises, and this module enforces:
  *   - varsity only: rows a school source marks JV are left out and counted (Los Gatos' MaxPreps

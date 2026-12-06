@@ -73,14 +73,14 @@ describe('buildPrefsScript', () => {
   // `<Link>` to another page's fragment in the hidden region: the link-tap wait and the
   // data-region-open marks) took it to 3,613 B on 2026-10-22; by the same rule 3,613 × 1.12 =
   // 4,047 → 4,096 B, 88 % used.
-  it('stays within 4,096 B including the 102-entry slug map', () => {
-    expect(TEAMS.length).toBe(102);
+  it('stays within 4,096 B including the slug map of every team', () => {
     expect(Buffer.byteLength(SCRIPT, 'utf8')).toBeLessThanOrEqual(4096);
   });
 
-  it('ships the region map once, non-default regions only: R={"socal":"sunset city north-county metro independents"}', () => {
-    expect(SCRIPT).toContain('R={"socal":"sunset city north-county metro independents"}');
-    expect(SCRIPT).not.toContain('"norcal":');
+  it('ships the region map for the non-default regions only', () => {
+    for (const region of new Set(Object.values(LEAGUE_REGION))) {
+      expect(SCRIPT.includes(`"${region}":`), region).toBe(region !== DEFAULT_REGION);
+    }
   });
 
   it('has no character that could close the <script>', () => {

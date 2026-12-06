@@ -4,8 +4,6 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { sideOutcome } from '../lib/format';
-import { DATA_QUALITY } from '../lib/league-config/data-quality';
-import { EXCLUSIONS, LEDGER_VIEW } from '../lib/fixtures/ledger';
 import {
   applyDateCorrection,
   applyExclusions,
@@ -165,10 +163,9 @@ describe('normalize: league flag and division (SPEC §5.5.5)', () => {
     }
   });
 
-  it('counts a plausible number of league games', () => {
-    // 15 MaxPreps teams in a double round robin, part-way through the season.
-    expect(result.stats.league).toBeGreaterThan(80);
-    expect(result.stats.league).toBeLessThan(120);
+  it('counts the league games MaxPreps flags', () => {
+    expect(result.stats.league).toBeGreaterThan(0);
+    expect(result.stats.league).toBe(games.filter((g) => g.isLeague).length);
   });
 });
 
@@ -285,16 +282,17 @@ const corpus = normalizeGames(corpusRows, { fetchedAt: FETCHED_AT });
 const corpusById = new Map(corpus.games.map((g) => [g.contestId, g]));
 
 /**
- * The ledger's rejected and duplicate rows this 2026-10-02 NorCal corpus never holds (lib/fixtures/field-hockey.ts),
- * in the ledger's order, the rejected rows first and then each fixture's duplicates: the stray Palomar and Metro
- * rows (San Diego), a scrimmage found later, and the Tournament of Champions duplicates (Southern Section).
- * applyExclusions reports each as unused there.
+ * The exclusions these tests apply, written out here so that no later ledger entry changes them: one team id that
+ * is a school of another state (Del Norte of Crescent City, which MaxPreps files under Del Norte of San Diego), and
+ * two rejected rows of the corpus, of which the second is that team's one contest.
  */
-const SOCAL_EXCLUDED_ROWS = [
-  'c7dbdbcc-5f41-4192-b8b2-eb79cca2523a', '5c14da41-b4c8-412f-aff3-34c8b454af35', 'e767ad95-30ad-4777-b1bb-0dac58d9db3f',
-  '9c027452-e21e-4e47-9eac-d2e800bfb42c', '8c6b3f6a-4a53-4e4e-87c2-690b6b45d182',
-  '0017b5bb-5319-4742-84df-e6585dcb7056', '3702e126-9414-4c0b-a13c-61e78ead2ed9',
-];
+const GHOST_TEAM = '8396a0d3-8021-458d-b592-a5cb2c4a366d';
+const GHOST_CONTEST = '5b9ff911-a640-4947-b9fd-8a629e775b33';
+const REJECTED_CONTEST = '5cf5e3df-6e72-4f44-9b8d-e69da30b85c5';
+const CORPUS_EXCLUSIONS: Exclusions = {
+  ghostTeamIds: { [GHOST_TEAM]: 'a school of another state under a member school’s name' },
+  rejected: { [REJECTED_CONTEST]: 'a scrimmage MaxPreps lists as a game', [GHOST_CONTEST]: 'a duplicate row' },
+};
 
 const TBA_CONTESTS = [
   '64c8188b-db94-44ff-8477-d60b4e3db218', // Ann Sobrato, 2026-09-12
@@ -471,25 +469,25 @@ describe('normalize: provenance.resultConflict (D2 rule 4a evidence)', () => {
 });
 
 describe('applyExclusions (SPEC §7.6 step 3)', () => {
-  const res = applyExclusions(corpus.games, EXCLUSIONS);
+  const res = applyExclusions(corpus.games, CORPUS_EXCLUSIONS);
 
-  it('drops the Del Norte (Crescent City) ghost contest as ghost-team', () => {
+  it('drops a contest with a ghost team as ghost-team, with the config’s note', () => {
     const ghost = res.dropped.find((d) => d.reason === 'ghost-team');
-    expect(ghost).toMatchObject({
-      contestId: '5b9ff911-a640-4947-b9fd-8a629e775b33',
+    expect(ghost).toEqual({
+      contestId: GHOST_CONTEST,
+      reason: 'ghost-team',
+      note: CORPUS_EXCLUSIONS.ghostTeamIds[GHOST_TEAM],
       dateKey: '2026-10-16',
       teams: ['Tamalpais', 'Del Norte'],
     });
-    expect(ghost!.note).toBe(DATA_QUALITY.ghostTeamIds['8396a0d3-8021-458d-b592-a5cb2c4a366d']);
   });
 
-  it('drops 5cf5e3df (Archie Williams at Marin Academy, Aug 18) as excluded-by-config', () => {
-    const excluded = res.dropped.filter((d) => d.reason === 'excluded-by-config');
-    expect(excluded).toEqual([
+  it('drops a rejected contest as excluded-by-config, with the ledger’s note', () => {
+    expect(res.dropped.filter((d) => d.reason === 'excluded-by-config')).toEqual([
       {
-        contestId: '5cf5e3df-6e72-4f44-9b8d-e69da30b85c5',
+        contestId: REJECTED_CONTEST,
         reason: 'excluded-by-config',
-        note: LEDGER_VIEW.rejected['5cf5e3df-6e72-4f44-9b8d-e69da30b85c5'],
+        note: CORPUS_EXCLUSIONS.rejected[REJECTED_CONTEST],
         dateKey: '2026-08-18',
         teams: ['Marin Academy', 'Archie Williams'],
       },
@@ -500,31 +498,28 @@ describe('applyExclusions (SPEC §7.6 step 3)', () => {
     expect(res.dropped).toHaveLength(2);
     expect(res.games).toHaveLength(corpus.games.length - 2);
     expect(res.games).toEqual(corpus.games.filter((g) => !res.dropped.some((d) => d.contestId === g.contestId)));
-    // The Southern California exclusions (San Diego's Palomar duplicates, the Tournament of Champions duplicates)
-    // are not in this NorCal corpus.
-    expect(res.unused).toEqual(SOCAL_EXCLUDED_ROWS);
+    expect(res.unused).toEqual([]);
   });
 
-  it('reports an excluded id that no longer appears, and leaves the input alone', () => {
-    const dq: Exclusions = {
+  it('reports a rejected id that no longer appears, in the list’s order, and leaves the input alone', () => {
+    const ex: Exclusions = {
       ghostTeamIds: {},
-      rejected: { ...LEDGER_VIEW.rejected, 'gone-0000': 'a contest MaxPreps deleted' },
+      rejected: { 'gone-0000': 'a contest MaxPreps deleted', ...CORPUS_EXCLUSIONS.rejected, 'gone-0001': 'another' },
     };
     const before = corpus.games.length;
-    const r = applyExclusions(corpus.games, dq);
-    // The ledger's order: the Southern California rows (absent from this NorCal corpus), then the added id.
-    expect(r.unused).toEqual([...SOCAL_EXCLUDED_ROWS, 'gone-0000']);
-    // Without the ghost list, 5b9ff911 is caught as a duplicate row of its fixture (Tamalpais v Del Norte, San Diego).
-    expect(r.dropped.map((d) => [d.contestId.slice(0, 8), d.reason])).toEqual([
-      ['5cf5e3df', 'excluded-by-config'],
-      ['5b9ff911', 'excluded-by-config'],
+    const r = applyExclusions(corpus.games, ex);
+    expect(r.unused).toEqual(['gone-0000', 'gone-0001']);
+    // Without the ghost list, the ghost team's contest is dropped as the rejected row it also is.
+    expect(r.dropped.map((d) => [d.contestId, d.reason])).toEqual([
+      [REJECTED_CONTEST, 'excluded-by-config'],
+      [GHOST_CONTEST, 'excluded-by-config'],
     ]);
     expect(corpus.games.length).toBe(before);
   });
 });
 
 describe('dedupePhantomPairs (SPEC §7.6 step 4)', () => {
-  const clean = applyExclusions(corpus.games, EXCLUSIONS).games;
+  const clean = applyExclusions(corpus.games, CORPUS_EXCLUSIONS).games;
   // A Mt. Hamilton league game and a non-league game, both from the corpus.
   const league = clean.find((g) => g.leagueDivision === 'mt-hamilton' && g.status === 'final')!;
   const crossDivision = clean.find(
@@ -856,20 +851,13 @@ describe('normalize: a fixture of the ledger that cites another day than MaxPrep
   const rows = [...rowsOf('fallbrook'), ...rowsOf('valley-center')];
   const at = '2026-10-06T03:19:11.008Z';
 
-  it('is in the ledger for the contest, with its source', () => {
-    // And Cupertino v Homestead (9ecb5378), moved from Sep 9 to Sep 11 on Homestead's athletic director's word.
-    expect(Object.keys(LEDGER_VIEW.dates)).toEqual([id, '9ecb5378-55b3-4163-a0cc-7c8fc039ff47']);
-    expect(LEDGER_VIEW.byContest.get(id)).toMatchObject({ dateKey: '2026-09-29', home: 'fallbrook', away: 'valley-center' });
-    expect(LEDGER_VIEW.dates[id]).toEqual({
-      dateKey: '2026-09-29',
-      source: 'CIF-SDS power-rankings details, school_id 662 (Fallbrook) and 746 (Valley Center): both list the game on 09/29/2026 with no time; MaxPreps dates it 09/25 at 4:00 PM, the same slot as Fallbrook’s game against Rancho Buena Vista',
-    });
-  });
+  // The ledger's entry, written out: these tests are of the correction, not of the ledger's current rows.
+  const dates = { [id]: { dateKey: '2026-09-29', source: 'the Section lists the game on 09/29 with no time' } };
 
   it('moves the game to Sep 29 with no time, before the sort, and records what MaxPreps had', () => {
     const raw = normalizeGames(rows, { fetchedAt: at, dates: {} }).games.find((g) => g.contestId === id)!;
     expect([raw.dateLocal, raw.dateKey, raw.isTimeTba]).toEqual(['2026-09-25T16:00:00', '2026-09-25', false]);
-    const { games } = normalizeGames(rows, { fetchedAt: at });
+    const { games } = normalizeGames(rows, { fetchedAt: at, dates });
     const g = games.find((x) => x.contestId === id)!;
     expect(g.dateLocal).toBe('2026-09-29T00:00:00');
     expect(g.dateUtc).toBe('2026-09-29T07:00:00Z');
@@ -878,7 +866,7 @@ describe('normalize: a fixture of the ledger that cites another day than MaxPrep
     expect(g.provenance.dateCorrection).toEqual({
       maxprepsDateLocal: '2026-09-25T16:00:00',
       maxprepsTimeTba: false,
-      source: LEDGER_VIEW.dates[id].source,
+      source: dates[id].source,
     });
     // Everything but the date is MaxPreps' as before.
     expect({ ...g, dateLocal: raw.dateLocal, dateUtc: raw.dateUtc, dateKey: raw.dateKey, isTimeTba: raw.isTimeTba, provenance: raw.provenance }).toEqual(raw);
@@ -893,7 +881,7 @@ describe('normalize: a fixture of the ledger that cites another day than MaxPrep
 
   it('leaves every other contest alone, and applies nothing to a game the ledger cites no day for', () => {
     const plain = normalizeGames(rows, { fetchedAt: at, dates: {} }).games;
-    const fixed = normalizeGames(rows, { fetchedAt: at }).games;
+    const fixed = normalizeGames(rows, { fetchedAt: at, dates }).games;
     expect(fixed.filter((g) => g.contestId !== id)).toEqual(plain.filter((g) => g.contestId !== id));
     expect(applyDateCorrection(plain[0], undefined)).toBe(plain[0]);
   });

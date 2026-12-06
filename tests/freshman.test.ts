@@ -1,10 +1,7 @@
 /**
- * The freshman level (girls soccer and boys basketball, added 2026-11-25): the committed data/<sport>/freshman.json
- * files through their read API (lib/freshman/freshman.ts), and `scripts/fetch-jv.ts --level freshman` run offline over
- * the WCAL captures in tests/fixtures/freshman (README there).
- *
- * The scheduled refresh may run this suite over the files it just wrote, so the checks on the COMMITTED files accept
- * every status the schema allows; coverage is asserted on the file built from the captures.
+ * The freshman level (girls soccer and boys basketball, added 2026-11-25): `scripts/fetch-jv.ts --level freshman` run
+ * offline over the WCAL captures in tests/fixtures/freshman (README there). What the committed
+ * data/<sport>/freshman.json files must hold, whatever status a refresh wrote, is tests/refresh/live-data.test.ts's.
  */
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -13,91 +10,25 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { REPO, runScript } from './helpers';
-
-type Freshman = typeof import('../lib/freshman/freshman');
-
-async function load(sport: string): Promise<{ fr: Freshman; teams: typeof import('../lib/teams'); data: typeof import('../lib/data') }> {
-  vi.stubEnv('SCVAL_SPORT', sport);
-  vi.resetModules();
-  return {
-    fr: await import('../lib/freshman/freshman'),
-    teams: await import('../lib/teams'),
-    data: await import('../lib/data'),
-  };
-}
+import { runMain } from './support/run-main';
 
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.resetModules();
 });
 
-describe.each(['soccer', 'basketball'])('data/%s/freshman.json', (sport) => {
-  it('validates, and lists every game once, at its own URL, apart from varsity and the JV', async () => {
-    const { fr, teams, data } = await load(sport);
-    expect(fr.hasFreshmanLevel()).toBe(true);
-    const file = fr.getFreshmanFile()!;
-    expect(file.teams.map((t) => t.slug)).toEqual(teams.TEAMS.map((t) => t.slug));
-    const games = fr.getFreshmanGames();
-    const slugs = fr.getFreshmanGameSlugs();
-    expect(new Set(slugs).size).toBe(games.length);
-    for (const [i, g] of games.entries()) {
-      // No freshman game counts for a table or a postseason, and none is a varsity game.
-      expect(g.countsFor).toBeNull();
-      expect(g.postseason).toBeNull();
-      expect(fr.getFreshmanGameBySlug(slugs[i])).toBe(g);
-      expect(fr.freshmanGameHref(g)).toBe(`/freshman/game/${slugs[i]}`);
-      for (const side of [g.home, g.away]) expect(side.name).not.toMatch(/^Non Freshman Opponent$|^Freshman Opponent$/);
-    }
-    const varsity = new Set(data.getSnapshot().games.map((g) => g.contestId));
-    expect(games.some((g) => varsity.has(g.contestId))).toBe(false);
-    // Every game listed is in the file, and every row of the file is listed or left out with a reason.
-    expect(games.length + fr.getFreshmanDropped().length).toBe(file.games.length);
-    // A school's games and a day's games are the same rows.
-    const sf = fr.getFreshmanGamesForTeam('saint-francis');
-    expect(sf.length).toBeGreaterThan(0);
-    for (const g of sf) expect(fr.getFreshmanGamesOn(g.dateKey)).toContain(g);
-    expect(fr.getFreshmanDates()).toEqual([...new Set(games.map((g) => g.dateKey))].sort());
-  });
-});
-
-describe('the placeholders in a freshman schedule', () => {
-  it('names "Non Freshman Opponent" in words and leaves out an unset "Freshman Opponent"', async () => {
-    const soccer = await load('soccer');
-    const si = soccer.fr.getFreshmanGamesForTeam('st-ignatius').find((g) => g.dateKey === '2026-11-19');
-    expect(si?.status).toBe('final');
-    expect([si?.home.name, si?.away.name]).toContain('Non-freshman team');
-
-    const basketball = await load('basketball');
-    const westmoor = basketball.fr.getFreshmanDropped().filter((d) => d.game.home.slug === 'westmoor' || d.game.away.slug === 'westmoor');
-    for (const d of westmoor) expect(d.reason).toMatch(/^“Freshman Opponent”/);
-    for (const d of basketball.fr.getFreshmanDropped()) expect(basketball.fr.freshmanGameHref(d.game)).toBeUndefined();
-  });
-});
-
-describe('a build without the freshman level', () => {
-  it.each(['field-hockey', 'volleyball', 'val-soccer'])('%s answers as for a season with no freshman games', async (sport) => {
-    const { fr } = await load(sport);
-    expect(fr.hasFreshmanLevel()).toBe(false);
-    expect(fr.getFreshmanFile()).toBeNull();
-    expect(fr.getFreshmanGames()).toEqual([]);
-    expect(fr.getFreshmanGameSlugs()).toEqual([]);
-    expect(fr.getFreshmanFetchedAt()).toBeNull();
-  });
-});
-
 describe('scripts/fetch-jv.ts --level freshman, offline over the WCAL captures', () => {
   const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'freshman');
   const fetchedAt = '2026-11-25T22:38:00.000Z';
-  const env = (sport: string) => ({ ...process.env, SCVAL_SPORT: sport });
 
   it('builds a valid freshman file: the WCAL read from MaxPreps, si.com unavailable, every other league pending', async () => {
-    const { fr } = await load('soccer');
+    // The soccer build's script, run in this process (tests/support/run-main.ts).
+    vi.stubEnv('SCVAL_SPORT', 'soccer');
+    vi.resetModules();
+    const fr = await import('../lib/freshman/freshman');
+    const { main } = await import('../scripts/fetch-jv');
     const out = path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-freshman-')), 'freshman.json');
-    const r = runScript(
-      'scripts/fetch-jv.ts',
-      ['--level', 'freshman', '--fixtures', FIXTURES, '--leagues', 'wcal', '--out', out, '--fetched-at', fetchedAt],
-      { env: env('soccer') },
-    );
+    const r = await runMain(main, ['--level', 'freshman', '--fixtures', FIXTURES, '--leagues', 'wcal', '--out', out, '--fetched-at', fetchedAt]);
     expect(r.status, r.output).toBe(0);
     expect(r.stdout).toContain('fetch-jv: offline');
     expect(r.stdout).toMatch(/WCAL {3}6 teams · 6 ok/);
@@ -120,12 +51,13 @@ describe('scripts/fetch-jv.ts --level freshman, offline over the WCAL captures',
     expect(file.counts.teamsWithGames).toBe(7);
   });
 
+  // The one spawned run of the freshman flag: the script as the workflow starts it, with its exit code.
   it('refuses the flag in a build that does not cover the freshman level', () => {
     const out = path.join(mkdtempSync(path.join(tmpdir(), 'scvalfh-freshman-')), 'freshman.json');
     const r = runScript(
       'scripts/fetch-jv.ts',
       ['--level', 'freshman', '--fixtures', FIXTURES, '--out', out, '--fetched-at', '2026-10-05T19:00:00.000Z'],
-      { env: env('field-hockey') },
+      { env: { ...process.env, SCVAL_SPORT: 'field-hockey' } },
     );
     expect(r.status).toBe(1);
     expect(r.stdout).toContain('this build covers no freshman level');

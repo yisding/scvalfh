@@ -7,11 +7,9 @@
  *
  * Runs with the real official and si.com steps over the corpora fresh, with a previous run (claims read from its
  * file, and seeded from its snapshot), with a feed down (contests carried), with a league frozen from the previous
- * snapshot, on a day the editor's listings are published, and on a playoff day reading the San Diego bracket sheet.
+ * snapshot, on a day the editor's listings are published, and on a playoff day reading the San Diego bracket sheet
+ * (fresh, and with the 2026 season's last snapshot as the previous run).
  */
-
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
@@ -20,24 +18,14 @@ import { resolveFixture, resolveView } from '../../lib/claims/resolve';
 import { ClaimStore } from '../../lib/claims/store';
 import type { ClaimsFile } from '../../lib/claims/types';
 import { byDateThenId } from '../../lib/format';
-import type { PipelineSteps } from '../../lib/pipeline/contract';
-import { stepOfficial } from '../../lib/pipeline/steps/official';
-import { stepSblive } from '../../lib/pipeline/steps/sblive';
 import { loadSnapshot } from '../../lib/snapshot/snapshot-load';
 import type { Game, Snapshot } from '../../lib/types';
-import { REPO, type CorpusName } from '../helpers';
-import { snapshotOf, writeTempVariant, type RunCorpusOptions } from '../pipeline/support/run-corpus';
+import { SOCAL_CORPUS, final2026SnapshotRaw, type CorpusName } from '../helpers';
+import { snapshotOf, type RunCorpusOptions } from '../pipeline/support/run-corpus';
+import { PLAYOFF_DAY, STEPS, asWritten, sansHistory, sheetVariant } from './support/fixtures';
 
-const STEPS: PipelineSteps = { official: stepOfficial, sblive: stepSblive };
-const PLAYOFF_DAY = '2026-11-07T15:00:00.000Z';
-
-/** A published game without what assembly adds (lib/pipeline/steps/assemble.ts: slug, aliases, provenance.contentChangedAt). */
-function unassembled(g: Game): Game {
-  const { slug: _slug, aliases: _aliases, ...rest } = g;
-  const { contentChangedAt: _changed, ...provenance } = g.provenance;
-  void [_slug, _aliases, _changed];
-  return JSON.parse(JSON.stringify({ ...rest, provenance })) as Game;
-}
+/** A published game without what assembly adds (lib/pipeline/steps/assemble.ts: slug, aliases, provenance.contentChangedAt), as JSON stores it. */
+const unassembled = (g: Game): Game => JSON.parse(JSON.stringify(sansHistory(g))) as Game;
 
 /** Runs `opts`, then resolves the claims file it wrote with its decisions and checks the snapshot's games. */
 async function expectPureResolve(label: string, opts: RunCorpusOptions): Promise<{ snapshot: Snapshot; claims: ClaimsFile }> {
@@ -49,14 +37,6 @@ async function expectPureResolve(label: string, opts: RunCorpusOptions): Promise
   expect(resolved.length, `${label}: one game per fixture of the view`).toBe(snapshot.games.length);
   expect([...resolved].sort(byDateThenId).map(unassembled), label).toEqual(snapshot.games.map(unassembled));
   return { snapshot, claims };
-}
-
-/** What a later run reads back: the snapshot and the claims file as written. */
-function asWritten(run: { snapshot: Snapshot; claims: ClaimsFile }): { previous: Snapshot; claims: ClaimsFile } {
-  return {
-    previous: loadSnapshot(JSON.parse(JSON.stringify(run.snapshot)) as unknown),
-    claims: parseClaimsText(claimsFileText(run.claims)),
-  };
 }
 
 describe('resolving the written claims file with the run’s decisions gives the snapshot’s games', () => {
@@ -83,22 +63,14 @@ describe('resolving the written claims file with the run’s decisions gives the
     expect(snapshot.games.some((g) => g.contestId.startsWith('official:'))).toBe(true);
   });
 
-  it('on a playoff day reading the San Diego bracket sheet, and again from the committed snapshot and claims file', async () => {
-    const tab = (division: string) => ({
-      rel: `${division}.csv`,
-      body: readFileSync(path.join(REPO, 'tests', 'fixtures', 'sds', 'sheet-2026', `${division}.csv`), 'utf8'),
-    });
-    const variant = writeTempVariant({
-      'sds/bracket-sheet/open': tab('open'),
-      'sds/bracket-sheet/division-1': tab('division-1'),
-      'sds/bracket-sheet/division-2': tab('division-2'),
-    });
-    const socal = { corpus: 'socal-2026-10-06' as CorpusName, fetchedAt: PLAYOFF_DAY, variants: [variant] };
+  it('on a playoff day reading the San Diego bracket sheet, and again after a finished season’s snapshot', async () => {
+    const socal = { corpus: SOCAL_CORPUS, fetchedAt: PLAYOFF_DAY, variants: [sheetVariant()] };
     const { snapshot } = await expectPureResolve('sheet read', socal);
     expect(snapshot.games.some((g) => g.contestId.startsWith('cifsds:'))).toBe(true);
-    const previous = loadSnapshot(JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'snapshot.json'), 'utf8')) as unknown);
-    const claims = parseClaimsText(readFileSync(path.join(REPO, 'data', 'field-hockey', 'claims.json'), 'utf8'));
-    await expectPureResolve('committed', { ...socal, previous, claims, extraArgs: ['--accept-regression', 'scval,bval,pcal,mcal,eal,sunset,city,north-county,metro,independents'] });
+    // The 2026 season's last snapshot (frozen) as the previous run, its claims seeded from it: every league regresses to the corpus's day.
+    const previous = loadSnapshot(final2026SnapshotRaw());
+    const accepted = previous.leagueHealth.map((h) => h.leagueId).join(',');
+    await expectPureResolve('after a finished season', { ...socal, previous, extraArgs: ['--accept-regression', accepted] });
   });
 
   it('resolveFixture folds a fixture through the stages it is in, and none before', async () => {

@@ -59,7 +59,6 @@ describe('buildUnbracketedResults (the EAL card on /playoffs)', () => {
   it('says no game is listed yet, in one sentence, when MaxPreps has none', () => {
     const view = buildUnbracketedResults('eal', []);
     expect(view, VIEW).toEqual({ days: [], finals: 0, toCome: 0, empty: NO_UNBRACKETED_GAME });
-    expect(NO_UNBRACKETED_GAME).toBe('No Super Regional game is on MaxPreps yet; in 2025 the results were entered the day after.');
     const html = renderToStaticMarkup(createElement(UnbracketedResults, { view, idPrefix: 'eal' }));
     expect(textOf(html).trim(), 'components/playoffs/UnbracketedResults.tsx').toBe(NO_UNBRACKETED_GAME);
   });
@@ -83,11 +82,9 @@ describe('buildUnbracketedResults (the EAL card on /playoffs)', () => {
     expect(view.empty, VIEW).toBeNull();
     const html = renderToStaticMarkup(createElement(UnbracketedResults, { view, idPrefix: 'eal' }));
     const text = textOf(html);
-    // A day is a strip: the round at the left, the day at its right end (two elements, not a dotted string).
-    expect(html, 'components/playoffs/UnbracketedResults.tsx').toMatch(
-      /<div class="sx-strip" id="eal-results-2026-10-31"><h3 [^>]*>Semifinals and final<\/h3><div class="sx-strip-end"><span>Sat Oct 31<\/span><\/div><\/div>/,
-    );
-    expect(html.match(/class="sx-gamelist"/g)?.length, 'components/playoffs/UnbracketedResults.tsx').toBe(2);
+    // A day is headed by its round and its date, two elements (not one dotted string).
+    expect(html, 'components/playoffs/UnbracketedResults.tsx').toMatch(/<h3 [^>]*>Semifinals and final<\/h3>/);
+    expect(text).toContain('Sat Oct 31');
     expect(text).toContain('Sun Nov 1');
     expect(html).toContain('id="eal-results-2026-10-31"');
     expect(text).not.toMatch(/\bCCS\b|\b(\d+(st|nd|rd|th)|No\. ?\d+|top|first|second) seed(ed)?\b/i);

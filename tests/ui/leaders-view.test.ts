@@ -9,33 +9,24 @@
  * number of results to lead a record or a rate; clean sheets leave forfeits out, as goals do; the
  * schools come first and the Elo board is the last of them.
  *
- * Two data sets, as tests/ui/player-stats-view.test.ts has: the rules are asserted over the
- * COMMITTED data (they must hold for whatever the scheduled refresh writes), and exact outcomes over
- * synthetic games and stats, since the committed files move after every game.
+ * Exact outcomes, over synthetic games and stats this file builds: the committed files move after every
+ * game. The rules that must hold for whatever the scheduled refresh writes, and the page over the committed
+ * data, are tests/ui/leaders-view-live.test.ts'.
  */
 
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import LeadersPage from '../../app/leaders/page';
 import LeaderBoardTable from '../../components/leaders/LeaderBoardTable';
-import { buildEloBoard, crossRegionFinals, getEloBoard, getEloBoardForTeam } from '../../components/leaders/elo-board';
+import { buildEloBoard, crossRegionFinals } from '../../components/leaders/elo-board';
 import { buildLeadersView } from '../../components/leaders/leaders-view';
-import { buildRosterView } from '../../components/teams/roster-view';
-import { AND_INDEPENDENTS_SHORT, LEAGUE_COUNT } from '../../components/leaders/scope';
 import { BOARD_PLACES, EXPANDED_PLACES, eloMinimum, qualifyingMinimum, rankBoard } from '../../components/leaders/ranking';
-import type { LeaderBoard, LeaderSources, LeadersView, RegionLeadersView } from '../../components/leaders/types';
-import { statText } from '../../components/teams/player-stats-view';
-import { positionWords } from '../../components/words/position-words';
-import { getGames, getStandingFor, getTeams } from '../../lib/data';
-import { gradeWord, recordString } from '../../lib/format';
+import type { LeaderBoard, LeaderSources } from '../../components/leaders/types';
 import { regionOf } from '../../lib/leagues';
-import { computeAdjustedScoring, getAdjustedScoring } from '../../lib/ratings/adjusted-scoring';
-import { getAllPlayerStatsWithNotes } from '../../lib/players/player-stats';
+import { computeAdjustedScoring } from '../../lib/ratings/adjusted-scoring';
 import { getPriorSeason } from '../../lib/history/prior-season';
-import { getEnrichedTeamRoster } from '../../lib/players/rosters';
-import { computeRatings, getRatings } from '../../lib/ratings/ratings';
+import { computeRatings } from '../../lib/ratings/ratings';
 import {
   FIELD_STAT_KEYS,
   GOALIE_STAT_KEYS,
@@ -49,294 +40,11 @@ import { computeStandings } from '../../lib/standings/engine';
 import { TEAMS, getTeamBySlug } from '../../lib/teams';
 import type { Game } from '../../lib/types';
 import { game } from '../helpers';
+import { PLAYER_IDS, expectRanked, nc, said, sc } from '../support/leader-boards';
 import { textOf } from './html-text';
-
-/** The Elo board's minimum as its meta prints it: 0 while it ranks every rated team, starts included. */
-const eloMinOf = (meta: string) => (meta === 'Preseason ratings included' ? 0 : Number(/At least (\d+)/.exec(meta)![1]));
-
-const PLAYER_IDS = ['most-points', 'player-goals', 'adjusted-points', 'most-assists', 'most-saves', 'most-clean-sheets'];
-const SCHOOL_IDS = [
-  'best-record',
-  'best-league-record',
-  'most-goals',
-  'adjusted-goals',
-  'fewest-goals-allowed',
-  'school-clean-sheets',
-  'elo-rating',
-];
-
-/** A view's NorCal half: the synthetic seasons below are NorCal teams' (SoCal's boards are empty there). */
-const nc = (v: LeadersView): RegionLeadersView => v.regions.find((r) => r.region === 'norcal')!;
-/** A view's SoCal half. */
-const sc = (v: LeadersView): RegionLeadersView => v.regions.find((r) => r.region === 'socal')!;
-
-/** Everything a board says under its table: the note, and the method behind "How it’s worked out". */
-const said = (board: LeaderBoard) => `${board.note} ${board.method ?? ''}`;
 
 /** The board's ranked cell, as printed. */
 const ranked = (board: LeaderBoard, i: number) => board.rows[i].cells[board.rankedBy].text;
-
-/** The ranking invariants every board keeps, whatever its data: the expanded rows rank on from the board's own. */
-function expectRanked(board: LeaderBoard): void {
-  for (const row of board.rows) expect(row.rank, `${board.id} ${row.key}`).toBeLessThanOrEqual(BOARD_PLACES);
-  if (board.kind === 'school') expect(board.extra, board.id).toBeNull();
-  if (board.extra) expect(board.extra.rows.length, board.id).toBeGreaterThan(0);
-  // Places past 10th, and only those, are behind the disclosure.
-  for (const row of board.extra?.rows ?? []) expect(row.rank, `${board.id} ${row.key}`).toBeGreaterThan(BOARD_PLACES);
-  const rows = [...board.rows, ...(board.extra?.rows ?? [])];
-  const value = (i: number) => rows[i].cells[board.rankedBy].text;
-  expect(new Set(rows.map((r) => r.key)).size, `${board.id}: unique row keys`).toBe(rows.length);
-  rows.forEach((row, i) => {
-    expect(row.rank, `${board.id} row ${i}`).toBeLessThanOrEqual(EXPANDED_PLACES);
-    const prev = rows[i - 1];
-    const next = rows[i + 1];
-    if (prev && prev.rank === row.rank) {
-      expect(value(i), `${board.id}: a shared place shares its value`).toBe(value(i - 1));
-    } else {
-      // Standard competition ranking: a new place starts at its 1-based position.
-      expect(row.rank, `${board.id} row ${i}`).toBe(i + 1);
-    }
-    const shares = (prev && prev.rank === row.rank) || (next && next.rank === row.rank);
-    expect(row.tied, `${board.id} row ${i} tied flag`).toBe(Boolean(shares));
-  });
-}
-
-// ---------------------------------------------------------------- the committed data
-
-describe('buildLeadersView — rules, over the committed data', () => {
-  const view = buildLeadersView();
-  // What the boards read: MaxPreps' numbers with the coaches' game notes added (lib/players/note-stats.ts).
-  const stats = getAllPlayerStatsWithNotes();
-  /** A board's id without its region suffix: the same board in either region. */
-  const unsuffixed = (id: string) => id.replace(/-socal$/, '');
-  const teamsOf = (region: string) => getTeams().filter((t) => regionOf(t.league) === region);
-
-  it('builds one half per region, NorCal first, each with six player boards and seven school boards, the Elo board last', () => {
-    expect(view.regions.map((r) => [r.region, r.shortName, r.idSuffix, r.schoolsId, r.playersId, r.leagueCount])).toEqual([
-      ['norcal', 'NorCal', '', 'schools', 'players', 5],
-      ['socal', 'SoCal', '-socal', 'schools-socal', 'players-socal', 4],
-    ]);
-    for (const r of view.regions) {
-      expect(r.players.map((b) => b.id)).toEqual(PLAYER_IDS.map((id) => `${id}${r.idSuffix}`));
-      expect(r.schools.map((b) => b.id)).toEqual(SCHOOL_IDS.map((id) => `${id}${r.idSuffix}`));
-      const teams = teamsOf(r.region);
-      expect(r.teamCount).toBe(teams.length);
-      expect(r.statTeams).toBe(stats.filter((t) => t.players.length > 0 && teams.some((x) => x.slug === t.slug)).length);
-    }
-    expect(view.teamCount).toBe(getTeams().length);
-    // One page renders both halves: every id is unique across them.
-    const ids = view.regions.flatMap((r) => [r.schoolsId, r.playersId, ...r.players.map((b) => b.id), ...r.schools.map((b) => b.id)]);
-    expect(new Set(ids).size).toBe(ids.length);
-  });
-
-  it('ranks every board with shared places, keeps to its cap, and lists only its own region’s teams', () => {
-    for (const r of view.regions) {
-      const slugs = new Set(teamsOf(r.region).map((t) => t.slug));
-      for (const board of [...r.players, ...r.schools]) {
-        expectRanked(board);
-        expect(board.columns[board.rankedBy], board.id).toBeDefined();
-        // SoCal's boards also take the LA independents (DESIGN §24.9), named after the leagues,
-        // except the league-record board: a team that plays no league games has no league record to rank.
-        // Every board, the league record included: the independents' table is their league (DESIGN §29).
-        const independents = r.independentCount > 0 ? ' and five independents' : '';
-        expect(board.caption, board.id).toContain(
-          `in all ${r.leagueCount === 5 ? 'five' : 'four'} ${r.shortName} leagues${independents}, this season`,
-        );
-        for (const row of [...board.rows, ...(board.extra?.rows ?? [])]) {
-          expect(row.cells, `${board.id} ${row.key}`).toHaveLength(board.columns.length);
-          expect(slugs.has(row.team.slug), `${board.id}: ${row.team.slug} is a ${r.shortName} team`).toBe(true);
-        }
-      }
-    }
-  });
-
-  it("prints each player's number exactly as the team's player stats hold it, and only above 0", () => {
-    const stat: Record<string, { block: 'field' | 'goalkeeping'; key: string }> = {
-      'most-points': { block: 'field', key: 'points' },
-      'player-goals': { block: 'field', key: 'goals' },
-      'most-assists': { block: 'field', key: 'assists' },
-      'most-saves': { block: 'goalkeeping', key: 'saves' },
-      'most-clean-sheets': { block: 'goalkeeping', key: 'shutouts' },
-    };
-    for (const r of view.regions) {
-      const regionSlugs = new Set(teamsOf(r.region).map((t) => t.slug));
-      // The adjusted board ranks on points times a factor: its own test below.
-      for (const board of r.players.filter((b) => unsuffixed(b.id) !== 'adjusted-points')) {
-        const { block, key } = stat[unsuffixed(board.id)];
-        const tracking = stats.filter(
-          (t) => regionSlugs.has(t.slug) && t.players.length > 0 && (t.tracked[block] as string[]).includes(key),
-        );
-        expect(board.meta, board.id).toBe(`From ${tracking.length} ${tracking.length === 1 ? 'team' : 'teams'}`);
-        [...board.rows, ...(board.extra?.rows ?? [])].forEach((row) => {
-          const team = stats.find((t) => t.slug === row.team.slug)!;
-          expect((team.tracked[block] as string[]).includes(key), `${board.id}: ${row.team.slug} tracks ${key}`).toBe(true);
-          const player = team.players.find((p) => p.fullName === row.name)!;
-          expect(player, `${board.id}: ${row.name}`).toBeDefined();
-          const value = (player[block] as Record<string, number | null> | null)?.[key] ?? null;
-          expect(value, `${board.id}: ${row.name}`).toBeGreaterThan(0);
-          expect(row.cells[board.rankedBy].text, `${board.id}: ${row.name}`).toBe(statText(value));
-          // The player's own roster row (`#player-…`), or the stats section where no row joins.
-          expect(row.team.href, row.name).toMatch(new RegExp(`^/teams/${row.team.slug}#player-`));
-        });
-      }
-    }
-  });
-
-  it("prints each player's Elo-adjusted points as their points times their team's schedule factor, only past the Elo minimum", () => {
-    const adjusted = getAdjustedScoring();
-    for (const r of view.regions) {
-      const board = r.players.find((b) => unsuffixed(b.id) === 'adjusted-points')!;
-      // A schedule factor needs a counted game, even while the Elo board ranks last season's starts.
-      const min = Math.max(1, eloMinOf(r.schools.find((b) => unsuffixed(b.id) === 'elo-rating')!.meta));
-      expect(board.columns.map((c) => c.label)).toEqual(['Pts', '×', 'Adj']);
-      const rows = [...board.rows, ...(board.extra?.rows ?? [])];
-      expect(rows.length, r.region).toBeGreaterThan(0);
-      for (const row of rows) {
-        const team = stats.find((t) => t.slug === row.team.slug)!;
-        const player = team.players.find((p) => p.fullName === row.name)!;
-        const a = adjusted.get(team.teamId)!;
-        expect(a.games, row.team.slug).toBeGreaterThanOrEqual(min);
-        const points = player.field!.points!;
-        expect(row.cells.map((c) => c.text), row.name).toEqual([
-          statText(points),
-          a.factor.toFixed(2),
-          // Adj is Pts times the × as printed, so the row's own arithmetic checks out.
-          (Math.round(points * Number(a.factor.toFixed(2)) * 10) / 10).toFixed(1),
-        ]);
-        expect(Number(row.cells[2].text), row.name).toBeGreaterThan(0);
-      }
-    }
-  });
-
-  it("prints each school's Elo-adjusted goals per game over the games its Elo rating counts, past that board's minimum", () => {
-    const adjusted = getAdjustedScoring();
-    for (const r of view.regions) {
-      const board = r.schools.find((b) => unsuffixed(b.id) === 'adjusted-goals')!;
-      const elo = r.schools.find((b) => unsuffixed(b.id) === 'elo-rating')!;
-      // The Elo board's minimum, but never below 1: a team that has not played has no goals to adjust.
-      const min = Math.max(1, eloMinOf(elo.meta));
-      expect(board.meta).toBe(`At least ${min} game${min === 1 ? '' : 's'}`);
-      expect(board.columns.map((c) => c.label)).toEqual(['GP', 'Avg', 'Adj']);
-      expect(board.rows.length, r.region).toBeGreaterThan(0);
-      for (const row of board.rows) {
-        const a = adjusted.get(getTeamBySlug(row.team.slug)!.id)!;
-        expect(a.games, row.team.slug).toBeGreaterThanOrEqual(min);
-        expect(row.cells.map((c) => c.text), row.team.slug).toEqual([
-          String(a.games),
-          (a.goals / a.games).toFixed(2),
-          (Math.round(a.perGame * 100) / 100).toFixed(2),
-        ]);
-      }
-    }
-  });
-
-  it("prints each player's grade and position exactly as the team page's roster has them, and links that row", () => {
-    let withFacts = 0;
-    let anchored = 0;
-    for (const board of view.regions.flatMap((r) => r.players)) {
-      for (const row of [...board.rows, ...(board.extra?.rows ?? [])]) {
-        const line = stats.find((t) => t.slug === row.team.slug)!.players.find((p) => p.fullName === row.name)!;
-        const rosterRow = getEnrichedTeamRoster(row.team.slug)!.players.find(
-          (p) => line.athleteId !== null && p.athleteIds.includes(line.athleteId),
-        );
-        const expected = rosterRow
-          ? [
-              ...(rosterRow.grade !== null ? [gradeWord(rosterRow.grade)] : []),
-              ...(rosterRow.positions.length > 0 ? [positionWords(rosterRow.positions)] : []),
-            ]
-          : [];
-        expect(row.facts, `${board.id}: ${row.name}`).toEqual(expected);
-        if (row.facts.length > 0) withFacts += 1;
-        // The link opens the team page on the id its roster section gives that same player's row.
-        const anchor = buildRosterView(row.team.slug)!.rows.find((r) => rosterRow !== undefined && r.key === rosterRow.key)?.anchor;
-        expect(row.team.href, `${board.id}: ${row.name}`).toBe(`/teams/${row.team.slug}#${anchor ?? 'player-stats'}`);
-        if (anchor) anchored += 1;
-      }
-    }
-    // The join works: most listed players have a roster row with a grade or a position.
-    expect(withFacts).toBeGreaterThan(0);
-    expect(anchored).toBeGreaterThan(0);
-  });
-
-  it("prints each school's record as its standings row has it, and only for a school past its region's minimum", () => {
-    const minOf = (board: LeaderBoard) => Number(/At least (\d+)/.exec(board.meta)![1]);
-    for (const r of view.regions) {
-      const record = r.schools.find((b) => unsuffixed(b.id) === 'best-record')!;
-      const league = r.schools.find((b) => unsuffixed(b.id) === 'best-league-record')!;
-      // The minimum is the region's: half the median of its own teams' games.
-      const gps = teamsOf(r.region).map((t) => getStandingFor(t.slug)!.overall.gp);
-      expect(minOf(record), r.region).toBe(qualifyingMinimum(gps).min);
-      for (const row of record.rows) {
-        const s = getStandingFor(row.team.slug)!;
-        expect(row.cells[0].text, row.team.slug).toBe(recordString(s.overall));
-        expect(s.overall.gp, row.team.slug).toBeGreaterThanOrEqual(minOf(record));
-      }
-      for (const row of league.rows) {
-        const s = getStandingFor(row.team.slug)!;
-        expect(row.cells[0].text, row.team.slug).toBe(recordString(s.computed));
-        expect(s.computed.gp, row.team.slug).toBeGreaterThanOrEqual(minOf(league));
-      }
-    }
-  });
-
-  it('counts a school clean sheet from the finals, forfeits left out', () => {
-    for (const board of view.regions.map((r) => r.schools.find((b) => unsuffixed(b.id) === 'school-clean-sheets')!)) {
-      for (const row of board.rows) {
-        const team = getTeamBySlug(row.team.slug)!;
-        const shutouts = getGames({ teamId: team.slug, status: 'final' }).filter((g) => {
-          const theirs = g.home.teamId === team.id ? g.away : g.home;
-          return !g.isForfeit && theirs.score === 0;
-        }).length;
-        expect(row.cells[board.rankedBy].text, row.team.slug).toBe(String(shutouts));
-      }
-    }
-  });
-
-  it('prints each school’s Elo rating from the ONE table over all 99, only past its region’s minimum, linking to its card', () => {
-    const bySlug = new Map(getRatings().ratings.map((r) => [r.slug, r]));
-    for (const r of view.regions) {
-      const board = r.schools.find((b) => unsuffixed(b.id) === 'elo-rating')!;
-      expect(board.id).toBe(`elo-rating${r.idSuffix}`);
-      const min = eloMinOf(board.meta);
-      expect(board.columns.map((c) => c.label)).toEqual(['GP', 'Elo']);
-      for (const row of board.rows) {
-        const rating = bySlug.get(row.team.slug)!;
-        expect(row.cells.map((c) => c.text), row.team.slug).toEqual([String(rating.games), String(rating.elo)]);
-        expect(rating.games, row.team.slug).toBeGreaterThanOrEqual(min);
-        expect(row.team.href, row.team.slug).toBe(`/teams/${row.team.slug}#elo`);
-      }
-      // Every rated team of the region under the minimum is named in the region's notes, with its games.
-      const slugs = new Set(teamsOf(r.region).map((t) => t.slug));
-      const below = getRatings().ratings.filter((x) => slugs.has(x.slug) && x.games > 0 && x.games < min);
-      const note = r.schoolNotes.find((n) => n.startsWith('The Elo-adjusted goals board and the Elo board need'));
-      for (const x of below) expect(note, x.slug).toContain(`${getTeamBySlug(x.slug)!.name} (${x.games})`);
-      // The bundled board each team page reads its place from is this one.
-      expect(getEloBoard(r.region).board).toEqual(board);
-      expect(said(board), r.region).toContain(view.crossRegion.sentence);
-    }
-  });
-
-  it('counts the finals that link NorCal and SoCal at build time, this season and last', () => {
-    const teams = getTeams();
-    const region = new Map(teams.map((t) => [t.id, regionOf(t.league)]));
-    const across = (a: string | null, b: string | null) => a !== null && b !== null && region.has(a) && region.has(b) && region.get(a) !== region.get(b);
-    const thisSeason = getGames({ status: 'final' }).filter(
-      (g) => !g.isForfeit && g.home.score !== null && g.away.score !== null && across(g.home.teamId, g.away.teamId),
-    ).length;
-    const lastSeason = getPriorSeason()!.games.filter((g) => across(g.homeId, g.awayId)).length;
-    expect([view.crossRegion.thisSeason, view.crossRegion.lastSeason]).toEqual([thisSeason, lastSeason]);
-    expect(view.crossRegion.sentence).toBe(
-      `The ratings are on one scale across all nine leagues and the Southern Section’s five independents; comparisons between NorCal and SoCal rest on ${thisSeason} game${thisSeason === 1 ? '' : 's'} between the regions this season and ${lastSeason} last season, so treat them as rough.`,
-    );
-  });
-
-  it('names every team of a region with no player stats, so no player board reads as all of them', () => {
-    for (const r of view.regions) {
-      const none = teamsOf(r.region).filter((t) => !stats.some((s) => s.slug === t.slug && s.players.length > 0));
-      for (const team of none) expect(r.playerNotes[0], team.slug).toContain(team.name);
-    }
-  });
-});
 
 // ---------------------------------------------------------------- ranking and the minimum
 
@@ -542,8 +250,17 @@ describe('buildLeadersView — schools, over synthetic games', () => {
     };
     const note = said(nc(buildLeadersView({ ...sources(base), prior })).schools.find((b) => b.id === 'elo-rating')!);
     expect(note).toContain('rating (worked out the same way from last season’s 1 game), or from average if it had no counted 2025-26 game;');
-    // The committed season seeds every rated team, so its note makes no such claim.
-    expect(said(nc(buildLeadersView()).schools.find((b) => b.id === 'elo-rating')!)).not.toContain('or from average');
+    // Where last season knew every rated team, the note makes no such claim.
+    const between = (contestId: string, home: string, away: string) => ({
+      ...prior.games[0],
+      contestId,
+      homeId: getTeamBySlug(home)!.id,
+      homeSlug: home,
+      awayId: getTeamBySlug(away)!.id,
+      awaySlug: away,
+    });
+    const all = { ...prior, games: [...prior.games, between('p2', 'mitty', 'leigh'), between('p3', 'stevenson', 'tamalpais')] };
+    expect(said(nc(buildLeadersView({ ...sources(base), prior: all })).schools.find((b) => b.id === 'elo-rating')!)).not.toContain('or from average');
   });
 
   it('ranks every rated team, those rated from last season alone included, before most have played', () => {
@@ -583,11 +300,6 @@ describe('buildLeadersView — schools, over synthetic games', () => {
     const adjustedGoals = region.schools.find((b) => b.id === 'adjusted-goals')!;
     expect(adjustedGoals.meta).toBe('At least 1 game');
     expect(adjustedGoals.rows.map((r) => r.team.slug)).toEqual(['mitty']);
-  });
-
-  it('starts the committed board from last season, and says so', () => {
-    const board = nc(buildLeadersView()).schools.find((b) => b.id === 'elo-rating')!;
-    expect(said(board)).toContain(`started the season from its ${getPriorSeason().season} rating`);
   });
 
   it('shares an Elo place between equal ratings', () => {
@@ -804,7 +516,7 @@ describe('buildLeadersView — players, over synthetic stats', () => {
 
   it('names the teams with no stats and the ones whose totals are behind', () => {
     expect(nc(view).statTeams).toBe(3);
-    expect(nc(view).playerNotes[0]).toContain('3 of the 49 teams have entered some.');
+    expect(nc(view).playerNotes[0]).toContain(`3 of the ${nc(view).teamCount} teams have entered some.`);
     expect(nc(view).playerNotes[0]).toContain('Los Gatos');
     expect(nc(view).playerNotes[0]).not.toContain('Saint Francis');
     expect(nc(view).lagging).toEqual({
@@ -1127,7 +839,7 @@ describe('buildLeadersView — player boards past 10th', () => {
 
 // ---------------------------------------------------------------- markup
 
-describe('LeaderBoardTable and the /leaders page', () => {
+describe('LeaderBoardTable', () => {
   it('renders a shared place, a dash and the pinned-team hooks', () => {
     const games = [game({ home: 'mitty', away: 'leigh', hs: 2, as: 1, league: false })];
     const view = buildLeadersView(
@@ -1168,112 +880,6 @@ describe('LeaderBoardTable and the /leaders page', () => {
     expect(renderToStaticMarkup(createElement(LeaderBoardTable, { board: blank }))).toContain(
       '<span aria-hidden="true">—</span><span class="sr-only">not recorded</span>',
     );
-  });
-
-  it('renders each region’s two sections, NorCal first, the teams first in each, every board anchor in order', () => {
-    // The page is app/leaders/page.tsx's (DESIGN-socal §2.4): both regions render, NorCal first (the reading
-    // order with JavaScript off), each region's ids suffixed as buildLeadersView names them.
-    const html = renderToStaticMarkup(LeadersPage());
-    const view = buildLeadersView();
-    const at = (id: string) => html.indexOf(`<section id="${id}"`);
-    const order = view.regions.flatMap((r) => [
-      r.schoolsId, ...r.schools.map((b) => b.id), r.playersId, ...r.players.map((b) => b.id),
-    ]);
-    expect(order.slice(0, 2)).toEqual(['schools', 'best-record']);
-    for (const id of order) expect(at(id), id).toBeGreaterThanOrEqual(0);
-    expect(order.map(at)).toEqual(order.map(at).sort((a, b) => a - b));
-    // The tabs follow the sections: Teams, then Players.
-    expect(html.indexOf('href="#schools"')).toBeLessThan(html.indexOf('href="#players"'));
-    // Exactly one h1, and it is the page's name.
-    expect(html.match(/<h1/g)).toHaveLength(1);
-    expect(html).toMatch(/<h1[^>]*>Leaders<\/h1>/);
-    expect(html).not.toMatch(/eliminat/i);
-    // With JS off all four tabs show: each names its region to a screen reader, visible text first.
-    for (const [id, words] of [
-      ['schools', 'Teams, Northern California'],
-      ['players', 'Players, Northern California'],
-      ['schools-socal', 'Teams, Southern California'],
-      ['players-socal', 'Players, Southern California'],
-    ] as const) {
-      const tab = html.match(new RegExp(`<a href="#${id}"[^>]*>([\\s\\S]*?)</a>`))![1];
-      // textOf puts a space where each tag was: 'Teams , Southern California'.
-      expect(textOf(tab).replace(/\s+/g, ' ').replace(/ ,/g, ',').trim(), `app/leaders/page.tsx #${id}`).toBe(words);
-      expect(tab).toContain(`<span class="sr-only">${words.slice(words.indexOf(','))}</span>`);
-    }
-    // Each section is a region-scoped BLOCK and the grid is the element inside it (DESIGN §33, §5.8).
-    for (const r of view.regions) {
-      for (const id of [r.schoolsId, r.playersId]) {
-        expect(html, id).toMatch(
-          new RegExp(`<section id="${id}" data-region-scope="${r.region}" aria-label="[^"]+" class="sx-section[^"]*"><h2[^>]*>(Players|Teams)</h2><div class="sx-boards">`),
-        );
-      }
-    }
-  });
-
-  it('shows every board at once in a grid: no index of boards, no notes, no method disclosure', () => {
-    // DESIGN §33: the boards are a grid, so nothing needs a jump list; who qualifies, whose stats are
-    // missing and how a rating is fitted are on /about, linked once at the end.
-    const html = renderToStaticMarkup(LeadersPage());
-    const view = buildLeadersView();
-    for (const r of view.regions) {
-      for (const b of [...r.schools, ...r.players]) {
-        expect(html, b.id).not.toContain(`href="#${b.id}"`);
-        // A strip carries no link; its one fact is the board's qualifier ("At least 9 games"), when it has one.
-        const qualifier = /^At least /.test(b.meta) ? `<div class="sx-strip-end"><span>${b.meta}</span></div>` : '';
-        expect(html, b.id).toContain(`<section id="${b.id}" class="sx-board min-w-0"><div class="sx-strip"><h3 class="m-0 text-lead text-ink">${b.title}</h3>${qualifier}</div>`);
-        expect(html, b.id).not.toContain(b.note.replace(/&/g, '&amp;'));
-      }
-      if (r.lagging) expect(html).not.toContain(r.lagging.summary);
-    }
-    for (const gone of ['Who qualifies', 'Whose stats are here', 'How it’s worked out', 'sx-pill']) {
-      expect(html, gone).not.toContain(gone);
-    }
-    // The only disclosures are the boards' own "Show all", all closed.
-    expect(html).not.toContain('<details open');
-    const summaries = [...html.matchAll(/<summary>(.*?)<\/summary>/g)].map((m) => m[1].replace(/<[^>]+>/g, '|'));
-    expect(summaries.length).toBeGreaterThan(0);
-    // Both states' words, one shown at a time (globals.css `[data-when]`).
-    expect(new Set(summaries)).toEqual(new Set(['|Show all||Show fewer|']));
-    // Every row of every board is in the DOM: five above the disclosure, the rest inside it.
-    for (const r of view.regions) {
-      for (const b of [...r.schools, ...r.players]) {
-        const start = html.indexOf(`<section id="${b.id}"`);
-        const block = html.slice(start, html.indexOf('</section>', start));
-        expect(block.match(/<tr class="relative" data-team-slug=/g)?.length ?? 0, b.id).toBe(b.rows.length + (b.extra?.rows.length ?? 0));
-      }
-    }
-    expect(html, 'app/leaders/page.tsx method link').toContain('<a class="sx-action" href="/about#ratings">How ratings are calculated</a>');
-  });
-
-  it('keeps the long method in the view model, only on the boards that derive a number', () => {
-    const view = buildLeadersView();
-    for (const r of view.regions) {
-      const withMethod = [...r.schools, ...r.players].filter((b) => b.method !== null).map((b) => b.id);
-      expect(withMethod.sort(), r.region).toEqual(
-        ['adjusted-goals', 'adjusted-points', 'elo-rating'].map((id) => `${id}${r.idSuffix}`).sort(),
-      );
-      const elo = r.schools.find((b) => b.id === `elo-rating${r.idSuffix}`)!;
-      // The board itself prints neither (DESIGN §33: method text lives on /about).
-      const html = renderToStaticMarkup(createElement(LeaderBoardTable, { board: elo }));
-      expect(html).not.toContain('<summary>How it’s worked out</summary>');
-      // The note says what the number means; the method how it is fitted.
-      expect(elo.note).toContain('1500 is an average team');
-      expect(elo.method).toContain('best explain each game’s goal margin');
-    }
-  });
-
-  it('counts the leagues from config: nine and the independents on one Elo scale, five NorCal and four SoCal (and five independents) on the boards', () => {
-    // The captions are each board list's accessible name (an attribute, so read from the markup).
-    const html = renderToStaticMarkup(LeadersPage());
-    expect(html, 'components/leaders/leaders-view.ts captions').toMatch(/players in all five NorCal leagues, this season/);
-    expect(html, 'components/leaders/leaders-view.ts captions').toMatch(/schools in all five NorCal leagues, this season/);
-    expect(html, 'components/leaders/leaders-view.ts captions').toMatch(/schools in all four SoCal leagues and five independents, this season/);
-    const elo = buildLeadersView().regions[0].schools.find((b) => b.id === 'elo-rating')!;
-    expect(`${elo.note} ${elo.method}`, 'components/leaders/leaders-view.ts Elo note').toContain('on one scale across all nine leagues and the Southern Section’s five independents');
-    expect(html, 'components/leaders/leaders-view.ts').not.toMatch(/all (four|five) leagues|\bten leagues\b|\b10 leagues\b/);
-    // The page title has no sub-label (DESIGN §33); the count's words are still built from config.
-    expect(`All ${LEAGUE_COUNT} leagues${AND_INDEPENDENTS_SHORT}`, 'components/leaders/scope.ts').toBe('All nine leagues and five independents');
-    expect(textOf(html), 'app/leaders/page.tsx no eyebrow').not.toContain('All nine leagues');
   });
 });
 
@@ -1323,8 +929,8 @@ describe('buildLeadersView — each region its own boards, one Elo scale', () =>
     expect(record.rows.map((r) => r.team.slug).sort()).toEqual(['bonita', 'la-jolla', 'marina', 'torrey-pines']);
     expect(north.schools.find((b) => b.id === 'best-record')!.rows.map((r) => r.team.slug).sort()).toEqual(['leigh', 'mitty', 'stevenson']);
     expect(south.players.map((b) => b.id)).toEqual(PLAYER_IDS.map((id) => `${id}-socal`));
-    expect(south.teamCount).toBe(53);
-    expect(north.teamCount).toBe(49);
+    expect(south.teamCount).toBe(TEAMS.filter((t) => regionOf(t.league) === 'socal').length);
+    expect(north.teamCount).toBe(TEAMS.length - south.teamCount);
   });
 
   it('sets each region’s minimum from its own teams', () => {
@@ -1350,7 +956,7 @@ describe('buildLeadersView — each region its own boards, one Elo scale', () =>
       expect(said(board)).toContain(
         'The ratings are on one scale across all nine leagues and the Southern Section’s five independents; comparisons between NorCal and SoCal rest on 1 game between the regions this season and 0 last season, so treat them as rough.',
       );
-      expect(board.note).toContain('Every completed game between two of the 102 teams, league or not, rated together');
+      expect(board.note).toContain(`Every completed game between two of the ${TEAMS.length} teams, league or not, rated together`);
     }
     expect(view.crossRegion).toMatchObject({ thisSeason: 1, lastSeason: 0 });
     // The rating La Jolla's board prints is the one the unified table gives it, not a SoCal-only refit.
@@ -1381,11 +987,5 @@ describe('buildLeadersView — each region its own boards, one Elo scale', () =>
     const elo = buildEloBoard(nor, computeRatings(nor, norcal, null));
     expect(elo.board.id).toBe('elo-rating');
     expect(said(elo.board)).not.toContain('NorCal and SoCal');
-  });
-
-  it('gives a team page its own region’s bundled board', () => {
-    expect(getEloBoardForTeam(getTeamBySlug('la-jolla')!)).toBe(getEloBoard('socal'));
-    expect(getEloBoardForTeam(getTeamBySlug('mitty')!)).toBe(getEloBoard('norcal'));
-    expect(getEloBoard('socal').board.id).toBe('elo-rating-socal');
   });
 });

@@ -2,12 +2,13 @@
  * data/field-hockey/history-brackets-2025-26.json — the 2025 CCS and San Diego Section brackets and the 2025
  * Tournament of Champions on /history/2025-26 — and its contract, lib/history/history-brackets-schema.ts.
  *
- * The file is a hand transcription, so the results it must reproduce are asserted literally from
- * the sources its `notes` name (read 2026-10-07): the CCS bracket pages on cifccs.org and the CCS
- * Field Hockey History PDF; the San Diego Section's "2025 Championship Brackets" Google Sheet and
- * its Record Book; for the Tournament of Champions (read 2026-11-03), the Harvard-Westlake Chronicle
- * and MaxPreps' 2025-26 schedules, which data/field-hockey/prior-season.json holds. If a value here changes, the
- * page changes with it.
+ * The file is a hand transcription of the sources its `notes` name (the CCS bracket pages and Field Hockey History
+ * PDF; the San Diego Section's "2025 Championship Brackets" sheet and Record Book; for the Tournament of Champions,
+ * the Harvard-Westlake Chronicle and MaxPreps' 2025-26 schedules, which data/field-hockey/prior-season.json holds).
+ * It is the record, so its games are not repeated here one by one. What is held: the shape of each bracket, the
+ * champions, one game of each kind the page has words for (a shootout, overtime, a final with no posted score, a
+ * level game with no reported tiebreak, a moved game, byes, a third-place game), the Tournament of Champions against
+ * MaxPreps' schedules, the reads the pages make, and what the contract refuses.
  */
 
 import { readFileSync } from 'node:fs';
@@ -46,46 +47,23 @@ const sds = brackets.sections.sds;
 const toc = brackets.tournaments.toc;
 const division = (s: typeof ccs, id: string) => s.divisions.find((d) => d.id === id)!;
 
-/** Every game of a division as "winner beat loser" sentences, round by round. */
-const sentences = (s: typeof ccs, id: string) => division(s, id).rounds.map((r) => r.games.map(gameSentence));
+/** Every game of a division as a "winner beat loser" sentence. */
+const sentences = (s: typeof ccs, id: string) => division(s, id).rounds.flatMap((r) => r.games.map(gameSentence));
 
 describe('the 2025 CCS bracket', () => {
   it('has the two divisions of eight, three rounds each', () => {
     expect(ccs.divisions.map((d) => d.label)).toEqual(['Division 1', 'Division 2']);
     for (const d of ccs.divisions) {
-      expect(d.rounds.map((r) => `${r.name} ${r.date}`)).toEqual([
-        'Quarterfinals 2025-11-05',
-        'Semifinals 2025-11-08',
-        'Final 2025-11-12',
-      ]);
+      expect(d.rounds.map((r) => r.name)).toEqual(['Quarterfinals', 'Semifinals', 'Final']);
       expect(d.rounds.map((r) => r.games.length)).toEqual([4, 2, 1]);
     }
   });
 
-  it('reproduces Division 1 as the CCS bracket page prints it', () => {
-    expect(sentences(ccs, 'division-1')).toEqual([
-      [
-        'Archbishop Mitty beat Leigh 1-0.',
-        'Los Gatos beat Christopher 2-0.',
-        'Saint Francis beat Gilroy 1-0.',
-        'St. Ignatius beat Palo Alto 8-1.',
-      ],
-      ['Los Gatos beat Archbishop Mitty 2-0.', 'Saint Francis beat St. Ignatius 1-0.'],
-      ['Los Gatos beat Saint Francis 3-0.'],
-    ]);
-  });
-
-  it('reproduces Division 2, with the semifinal Willow Glen won in a shootout', () => {
-    expect(sentences(ccs, 'division-2')).toEqual([
-      [
-        'Willow Glen beat Carmel 2-0.',
-        'Stevenson beat Presentation 3-0.',
-        'Valley Christian beat Saratoga 2-0.',
-        'Los Altos beat Monterey 5-1.',
-      ],
-      ['Willow Glen and Stevenson drew 1-1; Willow Glen won the shootout 2-1.', 'Valley Christian beat Los Altos 2-1.'],
-      ['Valley Christian beat Willow Glen 1-0.'],
-    ]);
+  it('says a game level after overtime was won in a shootout (the Division 2 semifinal), and every other game was won outright', () => {
+    const [shootout, ...rest] = sentences(ccs, 'division-2').filter((x) => !/ beat .+ \d+-\d+\.$/.test(x));
+    expect(shootout).toBe('Willow Glen and Stevenson drew 1-1; Willow Glen won the shootout 2-1.');
+    expect(rest).toEqual([]);
+    for (const x of sentences(ccs, 'division-1')) expect(x).toMatch(/^.+ beat .+ \d+-\d+\.$/);
   });
 
   it('crowns the champions the CCS Field Hockey History names, at its final sites', () => {
@@ -108,38 +86,15 @@ describe('the 2025 San Diego Section brackets', () => {
     ]);
   });
 
-  it('reproduces the Open Division, the final score from the Record Book', () => {
-    expect(sentences(sds, 'open')).toEqual([
-      [
-        'Canyon Crest Academy and Torrey Pines drew 1-1; Canyon Crest Academy won the shootout 2-1.',
-        'Canyon Hills beat La Jolla 4-1.',
-        'Scripps Ranch beat San Marcos 1-0.',
-        "Bishop's beat Mission Bay 4-1.",
-      ],
-      ['Canyon Hills beat Canyon Crest Academy 2-1.', "Bishop's beat Scripps Ranch 4-0."],
-      ["Bishop's beat Canyon Hills 3-0."],
-    ]);
+  it('takes the Open Division final’s score from the Record Book', () => {
+    expect(sentences(sds, 'open').at(-1)).toBe("Bishop's beat Canyon Hills 3-0.");
     expect(division(sds, 'open').rounds[2].games[0].scoreSource).toBe('record-book');
   });
 
-  it('reproduces Division I, its byes and the quarterfinal moved to Nov 6', () => {
+  it('Division I: overtime in a game’s sentence, the top four’s byes, the quarterfinal moved to Nov 6, a final won in a shootout', () => {
     const d = division(sds, 'division-1');
-    expect(sentences(sds, 'division-1')).toEqual([
-      [
-        'University City beat Poway 1-0.',
-        'Fallbrook beat Valley Center 5-2.',
-        'La Costa Canyon beat Mission Vista 7-0.',
-        'Clairemont beat La Jolla Country Day 1-0 in overtime.',
-      ],
-      [
-        'Mt. Carmel beat University City 2-0.',
-        'Fallbrook beat Cathedral Catholic 1-0.',
-        'La Costa Canyon beat San Dieguito Academy 2-1.',
-        'Rancho Bernardo beat Clairemont 2-0.',
-      ],
-      ['Mt. Carmel beat Fallbrook 2-1 in overtime.', 'La Costa Canyon beat Rancho Bernardo 4-2 in overtime.'],
-      ['Mt. Carmel and La Costa Canyon drew 2-2; Mt. Carmel won the shootout 3-2.'],
-    ]);
+    expect(d.rounds.map((r) => r.games.length)).toEqual([4, 4, 2, 1]);
+    expect(sentences(sds, 'division-1')).toContain('Clairemont beat La Jolla Country Day 1-0 in overtime.');
     expect(roundByes(d, 0).map((s) => `${s.seed} ${sideName(s)}`)).toEqual([
       '1 Mt. Carmel',
       '2 Rancho Bernardo',
@@ -152,25 +107,11 @@ describe('the 2025 San Diego Section brackets', () => {
     expect(finalLine(d.rounds[3].games[0])).toBe('Drew 2-2 with La Costa Canyon in the final and won the shootout 3-2');
   });
 
-  it('reproduces Division II: the play-in, the byes after it, and a final with no posted score', () => {
+  it('Division II: the play-in, the byes after it, double overtime, and a final with no posted score', () => {
     const d = division(sds, 'division-2');
-    expect(sentences(sds, 'division-2')).toEqual([
-      ['Helix beat Granite Hills 2-1.'],
-      [
-        'Bonita Vista beat Westview 1-0.',
-        'Mira Mesa beat Mission Hills 1-0.',
-        'Rancho Buena Vista beat Helix 2-0.',
-        'Point Loma beat Otay Ranch 7-0.',
-      ],
-      [
-        'Del Norte beat Bonita Vista 2-0.',
-        'Mira Mesa beat San Pasqual 1-0 in overtime.',
-        'Rancho Buena Vista beat Olympian 1-0 in double overtime.',
-        'Eastlake beat Point Loma 3-0.',
-      ],
-      ['Del Norte beat Mira Mesa 1-0 in overtime.', 'Eastlake beat Rancho Buena Vista 2-0.'],
-      ['Eastlake beat Del Norte; no score was posted.'],
-    ]);
+    expect(d.rounds.map((r) => r.games.length)).toEqual([1, 4, 4, 2, 1]);
+    expect(sentences(sds, 'division-2')).toContain('Rancho Buena Vista beat Olympian 1-0 in double overtime.');
+    expect(sentences(sds, 'division-2').at(-1)).toBe('Eastlake beat Del Norte; no score was posted.');
     // The play-in is no round of byes; the four top seeds skipped the first round.
     expect(roundByes(d, 0)).toEqual([]);
     expect(roundByes(d, 1).map((s) => s.seed)).toEqual([1, 2, 3, 4]);
@@ -185,28 +126,15 @@ describe('the 2025 Tournament of Champions', () => {
 
   it('is the Los Angeles Field Hockey Association’s eight-team bracket, three rounds, no seeds', () => {
     expect(toc.organizer).toBe('Los Angeles Field Hockey Association');
-    expect(d.rounds.map((r) => `${r.name} ${r.date}`)).toEqual([
-      'First round 2025-10-21',
-      'Semifinals 2025-10-23',
-      'Final 2025-10-25',
-    ]);
+    expect(d.rounds.map((r) => r.name)).toEqual(['First round', 'Semifinals', 'Final']);
     expect(d.rounds.map((r) => r.games.length)).toEqual([4, 2, 1]);
     const sides = d.rounds.flatMap((r) => r.games.flatMap((g) => [g.top, g.bottom]));
     expect(new Set(d.rounds[0].games.flatMap((g) => [g.top.slug, g.bottom.slug])).size).toBe(8);
     expect(sides.every((s) => s.seed === null)).toBe(true);
   });
 
-  it('reproduces the games, Harvard-Westlake’s as the Chronicle reports them', () => {
-    expect(d.rounds.map((r) => r.games.map(gameSentence))).toEqual([
-      [
-        'Harvard-Westlake beat Fountain Valley 5-1.',
-        'Edison beat Great Oak 2-0.',
-        'Huntington Beach beat Glendora 1-0.',
-        'Newport Harbor and Bonita drew 1-1; Newport Harbor went through.',
-      ],
-      ['Harvard-Westlake beat Edison 2-1.', 'Newport Harbor beat Huntington Beach 2-1.'],
-      ['Harvard-Westlake beat Newport Harbor 4-0.'],
-    ]);
+  it('crowns Harvard-Westlake, says a level game with no reported tiebreak went through, and draws the third-place game', () => {
+    expect(d.rounds[0].games.map(gameSentence)).toContain('Newport Harbor and Bonita drew 1-1; Newport Harbor went through.');
     const { champion, final } = divisionChampion(d);
     expect(sideName(champion)).toBe('Harvard-Westlake');
     expect(finalLine(final)).toBe('Beat Newport Harbor 4-0 in the final');

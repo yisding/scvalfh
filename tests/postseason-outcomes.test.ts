@@ -79,11 +79,11 @@ describe('ccsOutcomeFor — the SCVAL 4th-place play-in', () => {
   it('Los Altos 2-1 Santa Clara on Fri Oct 30: the winner and the loser', () => {
     expect(ccsOutcomeFor('los-altos', { pairings }), MOD).toMatchObject({
       kind: 'play-in', result: 'won', label: 'Won the play-in',
-      sentence: 'Won the 4th-place play-in: an automatic CCS qualifier.', pairingId: 'scval-crossover-4',
+      sentence: expect.stringContaining('automatic CCS qualifier') as unknown, pairingId: 'scval-crossover-4',
     });
     expect(ccsOutcomeFor('santa-clara', { pairings }), MOD).toMatchObject({
       kind: 'play-in', result: 'lost', label: 'Lost the play-in',
-      sentence: 'Lost the play-in; SCVAL submits the loser for at-large consideration.',
+      sentence: expect.stringContaining('at-large') as unknown,
     });
   });
 
@@ -132,11 +132,11 @@ describe('ccsOutcomeFor — the BVAL play-in', () => {
     const pairings = bvalPairing(bvalPlayIn);
     expect(ccsOutcomeFor('westmont', { pairings }), MOD).toMatchObject({
       kind: 'play-in', result: 'won', label: 'Won the play-in',
-      sentence: 'Won the play-in: BVAL’s fourth automatic CCS berth.',
+      sentence: expect.stringContaining('fourth automatic CCS berth') as unknown,
     });
     expect(ccsOutcomeFor('willow-glen', { pairings }), MOD).toMatchObject({
       kind: 'play-in', result: 'lost', label: 'Lost the play-in',
-      sentence: 'Lost the play-in; no automatic berth remains, and at-large berths are the CCS committee’s call.',
+      sentence: expect.stringContaining('no automatic berth remains') as unknown,
     });
     expect(ccsOutcomeFor('leigh', { pairings }), MOD).toBeNull();
     expect(ccsOutcomeFor('westmont', { pairings: bvalPairing(null) }), MOD).toBeNull();

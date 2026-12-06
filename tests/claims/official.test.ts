@@ -7,7 +7,6 @@
  */
 
 import { readFileSync } from 'node:fs';
-import path from 'node:path';
 
 import { describe, expect, it, vi } from 'vitest';
 
@@ -17,19 +16,19 @@ import { fixtureOfContest } from '../../lib/claims/published';
 import { carryOfficialFromClaims, decisionsFromOfficialStep, storedOfficialFromSnapshot, storedOfficialOf, writeBackOfficialClaims } from '../../lib/claims/sources/official';
 import { ClaimStore } from '../../lib/claims/store';
 import { ALL_DIVISIONS } from '../../lib/leagues';
-import { stepOfficial } from '../../lib/pipeline/steps/official';
-import { stepSblive } from '../../lib/pipeline/steps/sblive';
 import { loadSnapshot } from '../../lib/snapshot/snapshot-load';
 import { carryOfficialForward } from '../../lib/sources/scval-pdf';
 import type { Game, Snapshot } from '../../lib/types';
-import { REPO, corpusSnapshotPath } from '../helpers';
+import { corpusSnapshotPath, final2026SnapshotRaw } from '../helpers';
 import { naiveBvalOfficial } from '../pipeline/support/noop-steps';
 import { snapshotOf } from '../pipeline/support/run-corpus';
 import { resolveOfficialStage } from '../support/list-steps';
+import { STEPS } from './support/fixtures';
 
-const committed = loadSnapshot(JSON.parse(readFileSync(path.join(REPO, 'data', 'field-hockey', 'snapshot.json'), 'utf8')) as unknown);
+/** The 2026 season's last snapshot (tests/fixtures/field-hockey-2026-final, frozen): a finished season, playoffs included. */
+const final2026 = loadSnapshot(final2026SnapshotRaw());
 const own = loadSnapshot(JSON.parse(readFileSync(corpusSnapshotPath('all-2026-10-02'), 'utf8')) as unknown);
-const editor = ledgerEditor(committed.fetchedAt).view;
+const editor = ledgerEditor(final2026.fetchedAt).view;
 const NOW = '2026-11-16T15:00:00.000Z';
 const seeded = (snapshot: Snapshot) => ClaimStore.fromFile(claimsFromSnapshot(snapshot, editor));
 /** The stage's input as the carry sees it: every game with its stamp cleared. An si.com rule-2 game is added only by a later stage. */
@@ -38,7 +37,7 @@ const unstamped = (games: readonly Game[]): Game[] =>
 
 describe('the official claims', () => {
   it.each([
-    ['the committed snapshot', committed],
+    ['the 2026 season’s last snapshot', final2026],
     ['the all corpus’s own output', own],
   ])('seeded from %s, hold the stamps and unmatched rows it shows', (_label, snapshot) => {
     const stored = storedOfficialOf(seeded(snapshot));
@@ -104,7 +103,7 @@ describe('the stage’s decisions', () => {
   it('the real step records its own, carried stamps included, and they resolve to the games it returned', async () => {
     vi.stubEnv('SCVAL_STAGE_TRACE', '1');
     try {
-      const { run } = await snapshotOf({ steps: { official: stepOfficial, sblive: stepSblive }, previous: own, extraArgs: ['--no-official'] });
+      const { run } = await snapshotOf({ steps: STEPS, previous: own, extraArgs: ['--no-official'] });
       expect(run.result?.logLines.some((l) => /official de-anza: carried forward/.test(l))).toBe(true);
       const stage = run.ctx.trace?.find((r) => r.stage === 'official' && r.kind === 'resolve');
       expect(stage && 'stepGames' in stage ? stage.games : null).toEqual(stage && 'stepGames' in stage ? stage.stepGames : undefined);
@@ -119,9 +118,8 @@ describe('a run with --no-official', () => {
   it('carries the live divisions from the claims, though the previous snapshot shows no stamp and no unmatched row', async () => {
     const claims = claimsFromSnapshot(own, editor);
     const bare: Snapshot = { ...own, games: unstamped(own.games), officialFixtures: [] };
-    const steps = { official: stepOfficial, sblive: stepSblive };
-    const fromClaims = await snapshotOf({ steps, previous: bare, claims, extraArgs: ['--no-official'] });
-    const fromSnapshot = await snapshotOf({ steps, previous: own, extraArgs: ['--no-official'] });
+    const fromClaims = await snapshotOf({ steps: STEPS, previous: bare, claims, extraArgs: ['--no-official'] });
+    const fromSnapshot = await snapshotOf({ steps: STEPS, previous: own, extraArgs: ['--no-official'] });
     const scval = (s: Snapshot) => s.games.filter((g) => g.official?.source === 'scval-pdf').map((g) => [g.contestId, g.official]);
     expect(scval(fromClaims.snapshot).length).toBeGreaterThan(0);
     expect(scval(fromClaims.snapshot)).toEqual(scval(fromSnapshot.snapshot));

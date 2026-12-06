@@ -7,8 +7,8 @@
  * and every state carries a written label plus a letter plus a weight before it carries a hue.
  *
  * Multi-league (SPEC §10.4): the chips come from `countsFor` / `postseason` / `provenance.scores`
- * (`leagueTag`, `postseasonTag`, `sourceMark`), and the never-0-0 rule is walked over every game of
- * every league in the bundled snapshot (invariants only, SPEC §13.6).
+ * (`leagueTag`, `postseasonTag`, `sourceMark`). Every game here is built in this file; the never-0-0 rule
+ * over a whole snapshot's rendered pages is tests/ui/rendered-never-00.test.ts'.
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -26,10 +26,9 @@ import {
 } from '../../components/ui/describe-game';
 import { GameChips, postseasonChipText } from '../../components/ui/StatusLabel';
 import { TOC } from '../../lib/league-config/sections';
-import { getGames, getLeagueSummaries } from '../../lib/data';
 import { EN_DASH } from '../../lib/format';
-import { LEAGUES, findDivision, findLeague } from '../../lib/leagues';
-import type { Game, GameStatus } from '../../lib/types';
+import { LEAGUES } from '../../lib/leagues';
+import type { Game } from '../../lib/types';
 
 function game(overrides: Partial<Game> = {}): Game {
   const base: Game = {
@@ -387,13 +386,7 @@ describe('§5.2 row 8 — score not reported', () => {
 });
 
 describe('§5.2 row 9 — cancelled', () => {
-  it('is not representable in the snapshot, because contestState 1 rows are dropped', () => {
-    // SPEC §5.5.2: a "Deleted" MaxPreps row can carry a real scrimmage score, so those rows are
-    // dropped at normalization rather than stored as a cancelled game. The status union proves it.
-    const statuses: GameStatus[] = ['scheduled', 'live', 'final', 'score-pending', 'postponed'];
-    expect(statuses).not.toContain('cancelled' as unknown as GameStatus);
-  });
-  it('still renders correctly when constructed explicitly', () => {
+  it('renders when constructed explicitly (the snapshot stores none: a deleted MaxPreps row is dropped at normalization)', () => {
     const d = describeCancelled(game(), 'Cancelled — poor air quality');
     expect(d.statusLabel).toBe('CANCELLED');
     expect(d.showScores).toBe(false);
@@ -583,45 +576,6 @@ describe('rendered rows and the scoreboard (GameRow, ScoreBoard: UI pass, league
   });
 });
 
-describe('every league’s games in the bundled snapshot (invariants)', () => {
-  const games = getGames();
-  it('has counted games in every league and in the independents’ table (their games against each other, DESIGN §24.10)', () => {
-    for (const league of getLeagueSummaries()) {
-      const counted = games.filter((g) => g.countsFor !== null && findDivision(g.countsFor)?.leagueId === league.id).length;
-      expect(counted, `lib/data.ts: ${league.id} has counted games`).toBeGreaterThan(0);
-    }
-    // A game MaxPreps flags between an independent and a Sunset team (Bonita at Great Oak, Aug 27) counts for neither.
-    const crossover = games.filter((g) => g.isLeague && [g.home.slug, g.away.slug].includes('bonita') && [g.home.slug, g.away.slug].includes('great-oak'));
-    expect(crossover.length, 'the snapshot has Bonita at Great Oak').toBeGreaterThan(0);
-    for (const g of crossover) expect(g.countsFor, `lib/classify.ts: ${g.contestId}`).toBeNull();
-  });
-  it('never renders a missing score as 0-0, and renders every real score as published', () => {
-    const offenders: string[] = [];
-    for (const g of games) {
-      const d = describeGame(g);
-      const glyphs = [d.away.glyph, d.home.glyph];
-      if (g.status === 'final') {
-        if (glyphs.join(' ') !== `${String(g.away.score)} ${String(g.home.score)}`) {
-          offenders.push(`${g.contestId} final ${glyphs.join('-')}`);
-        }
-      } else if (glyphs.some((x) => /\d/.test(x))) {
-        offenders.push(`${g.contestId} ${g.status} ${glyphs.join('-')}`);
-      }
-    }
-    expect(offenders, 'components/ui/describe-game.ts describeGame').toEqual([]);
-  });
-  it('tags every counted game with its own league and every si.com score with the source mark', () => {
-    for (const g of games) {
-      const d = describeGame(g);
-      const league = g.countsFor ? findLeague(findDivision(g.countsFor)?.leagueId ?? '') : undefined;
-      expect(d.leagueTag, `components/ui/describe-game.ts leagueTag ${g.contestId}`).toBe(league?.shortName ?? null);
-      expect(d.sourceMark, `components/ui/describe-game.ts sourceMark ${g.contestId}`).toBe(
-        g.provenance.scores === 'sblive' ? 'si.com' : g.provenance.scores === 'cifsds-sheet' && g.status === 'final' ? 'CIF-SDS' : null,
-      );
-    }
-  });
-});
-
 describe('perspective', () => {
   it('orients vs / at and the outcome from one team side', () => {
     const home = describeGame(final(0, 7), 'homestead');
@@ -669,8 +623,18 @@ describe('game kind (SPEC §10.4, the team page’s Last and Next headers)', () 
   });
 
   it('marks a row non-league exactly when gameKind says non-league', () => {
-    for (const game of getGames()) {
-      expect(describeGame(game).isNonLeague).toBe(gameKind(game) === 'non-league');
+    const ccs: Game['postseason'] = { kind: 'ccs', leagueId: null, via: 'ccs-window' };
+    const kinds: Array<Partial<Game>> = [
+      {},
+      { postseason: ccs },
+      { countsFor: null, isLeague: false },
+      { countsFor: null, isLeague: true },
+      { countsFor: null, isLeague: false, postseason: ccs },
+    ];
+    for (const kind of kinds) {
+      for (const g of [game(kind), final(2, 1, kind), game({ ...kind, status: 'score-pending' }), game({ ...kind, status: 'postponed' })]) {
+        expect(describeGame(g).isNonLeague, JSON.stringify(kind)).toBe(gameKind(g) === 'non-league');
+      }
     }
   });
 });
@@ -734,12 +698,9 @@ describe('the one game row (GameRow, GameList)', () => {
       expect(rest.slice(0, expected.length)).toEqual(expected);
       expect(rest.slice(expected.length).every((c) => c === 'sx-game-note')).toBe(true);
       expect(rest.slice(expected.length).length).toBeLessThanOrEqual(1);
-      // Exactly one status slot, and nothing retired.
+      // Exactly one status slot.
       expect(html.match(/class="sx-game-status"/g)).toHaveLength(1);
       expect(html.match(/sx-game-score/g)?.length ?? 0).toBe(s.scores);
-      for (const retired of ['sx-game-at', 'sx-game-tag', 'sx-game-sep', 'sx-game-meta']) {
-        expect(html, retired).not.toContain(retired);
-      }
     });
   }
 
@@ -753,10 +714,6 @@ describe('the one game row (GameRow, GameList)', () => {
     ];
     for (const g of finals) {
       expect(await row(g)).toMatch(/<span class="sx-game-status" aria-hidden="true"><span>Final<\/span>/);
-    }
-    // And over the real snapshot.
-    for (const g of getGames().filter((x) => describeGame(x).kind === 'final')) {
-      expect(await row(g), g.contestId).toMatch(/<span class="sx-game-status" aria-hidden="true"><span>Final<\/span>/);
     }
   });
 

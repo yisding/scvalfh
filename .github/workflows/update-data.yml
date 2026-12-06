@@ -120,7 +120,7 @@ jobs:
     runs-on: ubuntu-latest
     # The fetch step alone may take 20 minutes (131 MaxPreps requests at ≥500 ms apart plus the
     # official, si.com, VNN and CCS sources, with retries), the stats step up to 15 and the JV step
-    # up to 10; install and the tests (up to four passes, about two minutes each) come on top. The
+    # up to 10; install and the refresh tests (tests/refresh, up to four passes) come on top. The
     # job's limit leaves room for all of it beyond the three steps' 45 minutes, so a slow day still
     # reaches the commit step.
     timeout-minutes: 60
@@ -238,13 +238,16 @@ jobs:
           fi
           pnpm fetch-jv "${args[@]}"
 
-      # The suite validates what was just written: the snapshot's schema invariants, the never-0-0
-      # rule and the standings arithmetic, and the player-stats contract and its join to the
-      # rosters. A bad file must not be committed.
+      # The refresh gate, tests/refresh, runs on what was just written, and nothing else of the suite does
+      # (tests/refresh/sport.ts): each field hockey data file loads through its validating loader, its
+      # joins hold and its pages render, whatever the sources posted. SCVAL_SPORT=field-hockey (the
+      # build's default, named here so the gate checks field hockey's files only, as each other sport's
+      # refresh checks its own). The tests of fixed logic run in ci.yml, where no refresh can fail them.
+      # A bad file must not be committed.
       #
       # The stats and the JV games are allowed to fail (above), so a file of theirs the tests refuse
       # must not cost the snapshot either, and one file's failure must not cost the other file. When
-      # the suite fails, it runs again without this run's JV file (restored to the committed one);
+      # the gate fails, it runs again without this run's JV file (restored to the committed one);
       # if that passes, the JV file was the problem. If not, this run's JV file goes back and the
       # stats file is restored instead; if that passes, the stats file was the problem and the new
       # JV file is kept. Only when neither alone is enough are both restored for a last run, whose
@@ -252,14 +255,17 @@ jobs:
       # then sees no change in a restored file), and with neither changed the first verdict decides.
       - name: Test
         id: test
+        env:
+          SCVAL_SPORT: field-hockey
         run: |
           set -uo pipefail
+          run() { pnpm exec vitest run tests/refresh; }
           held() {
             [ -n "${HELD_BACK_DIR:-}" ] || return 0
             mkdir -p "$HELD_BACK_DIR"
-            echo "pnpm test failed with this run's $2 (see the run's Test step for the failing tests)" > "$HELD_BACK_DIR/$1.txt"
+            echo "the refresh tests (tests/refresh) failed with this run's $2 (see the run's Test step for the failing tests)" > "$HELD_BACK_DIR/$1.txt"
           }
-          if pnpm test; then exit 0; fi
+          if run; then exit 0; fi
           jv_changed=false
           stats_changed=false
           git diff --quiet -- data/field-hockey/jv.json || jv_changed=true
@@ -273,7 +279,7 @@ jobs:
             cp data/field-hockey/jv.json "$NEW_JV"
             echo "::warning::the tests failed; testing again without this run's data/field-hockey/jv.json"
             git checkout -- data/field-hockey/jv.json
-            if pnpm test; then echo "jv_restored=true" >> "$GITHUB_OUTPUT"; held jv data/field-hockey/jv.json; exit 0; fi
+            if run; then echo "jv_restored=true" >> "$GITHUB_OUTPUT"; held jv data/field-hockey/jv.json; exit 0; fi
             if [ "$stats_changed" != true ]; then echo "jv_restored=true" >> "$GITHUB_OUTPUT"; held jv data/field-hockey/jv.json; exit 1; fi
             # Not the JV file alone: put it back and try without this run's stats file instead.
             cp "$NEW_JV" data/field-hockey/jv.json
@@ -282,13 +288,13 @@ jobs:
           git checkout -- data/field-hockey/player-stats.json
           echo "stats_restored=true" >> "$GITHUB_OUTPUT"
           held stats data/field-hockey/player-stats.json
-          if pnpm test; then exit 0; fi
+          if run; then exit 0; fi
           if [ "$jv_changed" != true ]; then exit 1; fi
           echo "::warning::the tests still failed; testing again without this run's data/field-hockey/jv.json either"
           git checkout -- data/field-hockey/jv.json
           echo "jv_restored=true" >> "$GITHUB_OUTPUT"
           held jv data/field-hockey/jv.json
-          pnpm test
+          run
 
       # One open issue per official schedule revised upstream (a stale official-revision-check
       # row) and per league frozen in this run AND the previous one, each with the published
