@@ -5780,7 +5780,7 @@ volleyball build", "The home page and the high school season"). This section is 
 - **The header** gains "Club season" as its seventh and last link (after JV; tests/ui/tab-labels.test.ts needs the
   first four to be the phone bar's tabs), while the club season is home. Scores, Standings, Playoffs, Teams, Leaders
   and JV are unchanged and point where they pointed. The wordmark still leads to `/`, so to the club season. The
-  footer's index is the header's links plus History and About, so volleyball's gains "Club season" after JV.
+  footer's index is unchanged: the plan adds the club season to the header and the More sheet only.
 - **What lights where.** Club season is lit on `/` and `/club-season`; Scores on `/schedule`, a day and a game. On a
   phone no tab is lit on `/`: the More cell is (`moreIsCurrent`), as on `/club-season`. With the switch set back,
   Scores is lit on `/` and the More cell on `/club-season`.

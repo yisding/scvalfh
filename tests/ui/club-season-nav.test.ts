@@ -3,8 +3,8 @@
  * season", owner, 2026-12-06; DESIGN §40): the header gains "Club season", last, and the More sheet a first row for
  * it, above the reader's team; the home page lights the link whose page it is (lib/home.ts homeExact, passed to the
  * client NavLink and MoreMenu as `exact`), so on `/` Club season is the lit header link, no phone tab is lit and the
- * More cell is. The header's and the phone bar's Scores, Standings, Playoffs and Teams are unchanged; the footer's
- * index follows the header's links.
+ * More cell is. The header's and the phone bar's Scores, Standings, Playoffs and Teams are unchanged, and so is the
+ * footer's index: the plan adds the club season to the header and the More sheet only.
  *
  * The volleyball build is loaded with the switch forced each way (tests/home-build.ts), so both states stay tested
  * whichever way it stands: with it set back to the scores (the August rollover) the chrome is the six links and the
@@ -170,10 +170,10 @@ describe('the volleyball build with the club season its home', () => {
     expect(html).toMatch(/<summary class="sx-tabbar-tab" data-current="">/);
   });
 
-  it('indexes "Club season" in the footer after the header’s other links', () => {
+  it('keeps the footer index as it was, without "Club season"', () => {
     const html = renderToStaticMarkup(createElement(b.attribution.Attribution, { snapshotAt: b.data.getFetchedAt() }));
     expect(footerIndex(html)).toEqual([
-      ...b.top.TOP_LINKS.map(({ href, label }) => ({ href, label })),
+      ...b.top.TOP_LINKS.slice(0, -1).map(({ href, label }) => ({ href, label })),
       { href: b.season.ARCHIVE_PATH, label: 'History' },
       { href: '/about', label: 'About' },
       { href: b.site.DATA_CORRECTIONS_URL, label: b.site.NAV_LABELS.report },
