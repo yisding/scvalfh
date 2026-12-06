@@ -4471,7 +4471,7 @@ bullets marked "corrected" below.
   with an empty `data`. Pages filtered by event or age group come in id order, `filter[date]`'s in start-time order,
   and the date is the Pacific day. `lib/sources/tm2sign.ts` builds each page's address from the filters, reads
   `page=1` to `last_page`, and refuses a read whose rows are not the `total` the source counts, whose count moved
-  between pages, or that runs past 500 pages. A whole season is 89 match pages, and the other lists come 20 to a
+  between pages, that meets a row id twice (a list that shifted between two pages), or that runs past 500 pages. A whole season is 89 match pages, and the other lists come 20 to a
   page (45 pages of teams, 12 of courts, 17 of groups, the pools and brackets likewise: 22 for the 16s alone) unless
   a list is read with no `page`, which teams and pools and brackets answer whole; with two calls an age group for
   its rounds and standings that is some hundreds of requests at one a second, not the two minutes first written

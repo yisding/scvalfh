@@ -227,11 +227,13 @@ export function parseListPage(body: unknown): Tm2ListPage {
  * Every row of a list, read from `page=1` to its `last_page`, one address a page (`urlOf(page)`; never the
  * envelope's own next-page address, which drops the filters), through the caller's `get`, one request after
  * another. Refused: an answer that is not a page, a page that is not the one asked for, a `total` or `last_page`
- * that moved between pages, an empty page before the last, a list longer than MAX_PAGES, and a read whose rows
- * are not the `total` the source counts.
+ * that moved between pages, an empty page before the last, a list longer than MAX_PAGES, a row id met twice (a
+ * list that shifted between two pages repeats one row and loses another, with the count unchanged), and a read
+ * whose rows are not the `total` the source counts.
  */
 export async function readPaged(urlOf: (page: number) => string, get: (url: string) => Promise<unknown>): Promise<unknown[]> {
   const rows: unknown[] = [];
+  const ids = new Set<number>();
   let counted: { total: number; lastPage: number } | null = null;
   for (let page = 1; ; page += 1) {
     const url = urlOf(page);
@@ -253,6 +255,12 @@ export async function readPaged(urlOf: (page: number) => string, get: (url: stri
       );
     }
     if (answer.rows.length === 0 && page < counted.lastPage) return fail(`${url} is empty, before the last page (${counted.lastPage})`);
+    for (const row of answer.rows) {
+      const rowId = typeof row === 'object' && row !== null ? (row as { id?: unknown }).id : undefined;
+      if (typeof rowId !== 'number') continue;
+      if (ids.has(rowId)) return fail(`${url} repeats row ${rowId}: the list changed while it was read`);
+      ids.add(rowId);
+    }
     rows.push(...answer.rows);
     if (page >= counted.lastPage) break;
   }
@@ -289,9 +297,10 @@ export const TM2_SPACING_MS = 1000;
  * as its `fetchImpl`, it paces each attempt, retries included: HttpClient's own gate spaces the start of each
  * `text()` call, but its retries run inside that one call after their backoff alone (1 s ±20 % for the first), so
  * the retry, and the request after it, could start under a second after the one before. A retry still waits its
- * backoff first, then this. Each call takes its slot when it is made, so calls made together go out in turn.
- * `sleep` and `now` are the test seams; the wait runs inside the client's 15 s timeout, which it shortens by up to
- * the second.
+ * backoff first, then this. Calls take their turns in the order they are made, and each turn counts from when the
+ * call before it was really sent, so a wait that ends late does not shorten the next gap. `sleep` and `now` are the
+ * test seams (`now` is a monotonic clock, `performance.now`, so a moved wall clock changes no wait); the wait runs
+ * inside the client's 15 s timeout, which it shortens by up to the second.
  */
 export function pacedFetch(
   fetchImpl: typeof fetch,
@@ -299,13 +308,19 @@ export function pacedFetch(
 ): typeof fetch {
   const spacingMs = opts.spacingMs ?? TM2_SPACING_MS;
   const sleep = opts.sleep ?? sleepReal;
-  const now = opts.now ?? Date.now;
-  let next = Number.NEGATIVE_INFINITY;
+  const now = opts.now ?? (() => performance.now());
+  /** When the last call was sent, and the turn of the call made last: each call waits for the one before to be sent. */
+  let sent = Number.NEGATIVE_INFINITY;
+  let turn: Promise<void> = Promise.resolve();
   return (async (input: RequestInfo | URL, init?: RequestInit) => {
-    const start = Math.max(now(), next);
-    next = start + spacingMs;
-    const wait = start - now();
-    if (wait > 0) await sleep(wait);
+    const mine = turn.then(async () => {
+      const due = sent + spacingMs;
+      const wait = due - now();
+      if (wait > 0) await sleep(wait);
+      sent = Math.max(now(), due);
+    });
+    turn = mine.catch(() => undefined);
+    await mine;
     return fetchImpl(input, init);
   }) as typeof fetch;
 }
@@ -672,11 +687,9 @@ const StandingSchema = z.looseObject({
   ]),
 });
 
+// `players` is required: a team with no players answers `players: []`, so an answer without the list is not a roster.
 const RosterSchema = z.looseObject({
-  players: z
-    .array(z.looseObject({ first_name: z.string().nullable().optional(), last_name: z.string().nullable().optional() }))
-    .nullable()
-    .optional(),
+  players: z.array(z.looseObject({ first_name: z.string().nullable().optional(), last_name: z.string().nullable().optional() })),
 });
 
 // ---------------------------------------------------------------- normalize
@@ -867,11 +880,12 @@ export function normalizeStandings(rows: unknown, divisionId: number): Tm2Divisi
 /**
  * A roster's players, in the roster's order: each name trimmed (none given reads as ''), a row with both names
  * blank left out. Its `staff` and the players' `uniform_number` are never copied. A ZodError on an answer that
- * is not a roster. Not part of `normalize`: only the roster fetch reads rosters.
+ * is not a roster: one with no `players` list (an empty team's is `[]`), so an error answered with a 200 is never
+ * written as a team with no players. Not part of `normalize`: only the roster fetch reads rosters.
  */
 export function normalizeRoster(raw: unknown): Tm2RosterPlayer[] {
   const parsed = RosterSchema.parse(raw);
-  return (parsed.players ?? [])
+  return parsed.players
     .map((p) => ({ firstName: (p.first_name ?? '').trim(), lastName: (p.last_name ?? '').trim() }))
     .filter((p) => p.firstName !== '' || p.lastName !== '');
 }

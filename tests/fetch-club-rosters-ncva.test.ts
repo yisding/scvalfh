@@ -244,6 +244,22 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
     expect(readFileSync(out, 'utf8')).toBe(seeded);
   });
 
+  it('fails on a roster answered with no list of players, naming the address, and writes nothing', async () => {
+    // An error answered with a 200 must not be written as a team with no players.
+    const url = rosterUrl(9003);
+    for (const json of [{ message: 'Server Error' }, { staff: [] }, { players: null }]) {
+      const { fetchImpl } = upstream({ [url]: { json } });
+      await expect(run(fetchImpl), JSON.stringify(json)).rejects.toThrow(`tm2sign: ${url} did not answer a roster`);
+      expect(readFileSync(out, 'utf8')).toBe(seeded);
+    }
+  });
+
+  it('writes --fetched-at as UTC, whatever offset it is given in', async () => {
+    const { fetchImpl } = upstream();
+    expect(await main(['--out', out, '--fetched-at', '2026-12-06T13:00:00+01:00'], fetchImpl, sleep, now)).toBe(0);
+    expect(readFileSync(out, 'utf8')).toBe(EXPECTED);
+  });
+
   it('refuses an unknown flag before any request, and prints its usage on --help', async () => {
     const { fetchImpl, calls } = upstream();
     await expect(main(['--nope'], fetchImpl, sleep)).rejects.toThrow('unknown flag --nope');

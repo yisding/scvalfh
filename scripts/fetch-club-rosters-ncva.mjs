@@ -102,7 +102,8 @@ function parseArgs(argv) {
     };
     if (flag === '--out') args.out = path.resolve(value());
     else if (flag === '--dry-run') args.dryRun = true;
-    else if (flag === '--fetched-at') args.fetchedAt = parseFetchedAtFlag(value());
+    // Written as UTC whatever offset it was given in: the file's schema takes no other form.
+    else if (flag === '--fetched-at') args.fetchedAt = new Date(parseFetchedAtFlag(value())).toISOString();
     else if (flag === '--help') args.help = true;
     else throw new Error(`unknown flag ${flag}\n${USAGE}`);
   }
@@ -126,7 +127,7 @@ async function teamRows(get, eventId) {
  * @param {readonly string[]} argv
  * @param {typeof fetch} [fetchImpl] the test seam (HttpClient's)
  * @param {(ms: number) => Promise<void>} [sleep] the test seam for the pacing and the client's backoff
- * @param {() => number} [now] the test seam for the pacing's clock (Date.now)
+ * @param {() => number} [now] the test seam for the pacing's clock (performance.now)
  * @returns {Promise<number>}
  */
 export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined, now = undefined) {
@@ -168,7 +169,15 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
       const url = rosterUrl(t.id);
       const roster = await get(url);
       read += 1;
-      const players = normalizeRoster(roster).map(({ firstName, lastName }) => ({ firstName, lastName, gradYear: null, position: null, playerType: null }));
+      /** @type {ReturnType<typeof normalizeRoster>} */
+      let named;
+      try {
+        named = normalizeRoster(roster);
+      } catch (err) {
+        // An answer that is not a roster stops the run, so it is never written as a team with no players.
+        throw new Error(`tm2sign: ${url} did not answer a roster`, { cause: err });
+      }
+      const players = named.map(({ firstName, lastName }) => ({ firstName, lastName, gradYear: null, position: null, playerType: null }));
       if (players.length > 0) filled += 1;
       teams.push({
         league: league.id,

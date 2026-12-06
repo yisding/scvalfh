@@ -245,6 +245,7 @@
    "staff": []
   },
   "https://tm2sign.com/api/public/scheduler-teams/9003/roster": {
+   "players": [],
    "staff": [
     {
      "first_name": "Head",

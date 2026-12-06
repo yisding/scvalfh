@@ -90,7 +90,9 @@ holds it to the bytes it wrote before it moved onto `lib/sources/http.ts`'s `Htt
   9007, a second row of 9001's `club_team_id`, read once; 9004 of another region; 9005 an 18s of the 2026
   league; 9006 with no code; 9008 with an empty region, of a club with no NC team; 9010 a boys' code); those
   four teams' rosters (a name with spaces to trim, a blank row, a null first name, a `staff` entry, an empty
-  roster and one with no `players` key); the unpaged list of 2585 (9101 a 14s, 9102 an 18s, 9103 a 13s) and
+  roster and one of staff only, its `players` an empty list; the old script was run while that answer had no
+  `players` key, which it read as an empty team, and the moved fetch refuses such an answer as not a roster); the
+  unpaged list of 2585 (9101 a 14s, 9102 an 18s, 9103 a 13s) and
   its two kept teams' rosters.
 - `roster-fetch-expected.json`: what the script wrote from those answers as it stood before the move (last
   changed in 660f7a2; run with plain node and its own `fetch` loop): `fetch` answered each address from

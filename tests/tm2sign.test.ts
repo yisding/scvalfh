@@ -243,8 +243,18 @@ describe('paging', () => {
 
   it('refuses a read whose rows are not the total the source counts', async () => {
     const pages = envelopes(rowsOf(45));
-    pages[2] = { ...pages[2], data: rowsOf(3) };
+    pages[2] = { ...pages[2], data: rowsOf(45).slice(40, 43) };
     await expect(readPaged(urlOf, pagedGet(pages).get)).rejects.toThrow(`tm2sign: ${urlOf(1)} gave 43 rows of the 45 it counts`);
+  });
+
+  it('refuses a row met twice: a list that shifted between pages, its count unchanged', async () => {
+    // Page 2 opens on page 1's last row and so never reaches row 45: 45 rows of 45, one team missing.
+    const pages = envelopes(rowsOf(45));
+    pages[1] = { ...pages[1], data: rowsOf(45).slice(19, 39) };
+    pages[2] = { ...pages[2], data: rowsOf(45).slice(39, 44) };
+    await expect(readPaged(urlOf, pagedGet(pages).get)).rejects.toThrow(
+      `tm2sign: ${urlOf(2)} repeats row 20: the list changed while it was read`,
+    );
   });
 });
 
@@ -291,6 +301,25 @@ describe('the paced fetch', () => {
     await Promise.all(['a', 'b', 'c'].map((u) => paced(u)));
     expect(c.starts.map(([u]) => u)).toEqual(['a', 'b', 'c']);
     expect(waits).toEqual([1000, 2000]);
+  });
+
+  it('counts each gap from when the call before was really sent, so a wait that ends late shortens none', async () => {
+    const c = clocked();
+    // The first wait ends 400 ms late, as a timer on a busy machine does.
+    let late = 400;
+    const sleep = async (ms: number) => {
+      await c.sleep(ms);
+      c.tick(late);
+      late = 0;
+    };
+    const paced = pacedFetch(c.fetchImpl, { sleep, now: c.now });
+    await Promise.all(['a', 'b', 'c'].map((u) => paced(u)));
+    expect(c.starts).toEqual([
+      ['a', 5000],
+      ['b', 6400],
+      ['c', 7400],
+    ]);
+    for (let i = 1; i < c.starts.length; i += 1) expect(c.starts[i][1] - c.starts[i - 1][1]).toBeGreaterThanOrEqual(TM2_SPACING_MS);
   });
 });
 
@@ -676,8 +705,9 @@ describe('normalize', () => {
     for (const p of players) expect(Object.keys(p).sort()).toEqual(['firstName', 'lastName']);
     const text = JSON.stringify(players);
     for (const s of ['Coach', 'staff', 'uniform', '99']) expect(text).not.toContain(s);
-    for (const empty of [{ staff: [] }, { players: null }, { players: [] }]) expect(normalizeRoster(empty), JSON.stringify(empty)).toEqual([]);
-    for (const bad of [null, [], 'x', { players: {} }, { players: [{ first_name: 7 }] }]) {
+    // An empty team answers `players: []`; an answer with no list of players is not a roster.
+    expect(normalizeRoster({ players: [], staff: [] })).toEqual([]);
+    for (const bad of [null, [], 'x', {}, { staff: [] }, { players: null }, { message: 'Server Error' }, { players: {} }, { players: [{ first_name: 7 }] }]) {
       expect(() => normalizeRoster(bad), JSON.stringify(bad)).toThrow();
     }
   });
