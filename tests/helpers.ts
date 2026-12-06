@@ -334,6 +334,22 @@ export function stubCorpusSnapshot(corpus: CorpusName): void {
 }
 
 /**
+ * Field hockey's snapshot of 2026-10-02, frozen: SCVAL's real results of that day (158 games) in a v2 file, with
+ * every other league present as registry teams with no league results and a `degraded` health row. It is what the
+ * v1 → v2 migration made of the SCVAL-only site's last v1 snapshot, written out once on 2026-12-06, the day the
+ * migration was removed; its SCVAL rows are the golden's (tests/golden.test.ts, which recomputes them).
+ *
+ * A stored file of its date, like any committed snapshot: read it through `loadSnapshot` (which brings it up to
+ * the current config), or `parseSnapshot` it when a test is about the file as written.
+ */
+export const GOLDEN_SNAPSHOT = path.join(REPO, 'tests', 'golden', 'snapshot-2026-10-02.json');
+
+/** The frozen 2026-10-02 snapshot as raw JSON, a fresh copy on every call. */
+export function readGoldenSnapshot(): Record<string, unknown> {
+  return JSON.parse(readFileSync(GOLDEN_SNAPSHOT, 'utf8')) as Record<string, unknown>;
+}
+
+/**
  * The field hockey snapshot as the 2026 season ended: data/field-hockey/snapshot.json of 2026-12-06 (fetched
  * 2026-11-28, after the last postseason game), frozen. It holds what only a finished season has (league
  * tournaments, the CCS and San Diego brackets, the Super Regional, crossovers, si.com fills), so a test that needs

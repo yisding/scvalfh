@@ -170,7 +170,7 @@ export interface RunContext extends RunLog {
   fetchedAt: string;
   /** localDateKey(fetchedAt) — never Date.now(). */
   today: string;
-  /** The previous snapshot (loadSnapshot: v1 is migrated), or null. */
+  /** The previous snapshot (through loadSnapshot, so an older file is brought up to the current config), or null. */
   previous: Snapshot | null;
   transport: Transport;
   /** Append a SourceStatus row; the ledger orders rows deterministically at assembly (§7.11). */

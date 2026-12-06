@@ -1,6 +1,3 @@
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { describe, expect, it } from 'vitest';
 
 import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, SOURCES_MAX, budgetLabel } from '../lib/pipeline/steps/assemble';
@@ -17,14 +14,12 @@ import {
 import { TEAMS } from '../lib/teams';
 import type { Game, Snapshot } from '../lib/types';
 import { game } from './game-builder';
+import { readGoldenSnapshot } from './helpers';
 
-const V1_PATH = path.join(import.meta.dirname, 'golden', 'snapshot-2026-10-02.v1.json');
-const readV1 = (): unknown => JSON.parse(readFileSync(V1_PATH, 'utf8'));
-
-/** The committed v1 golden, upgraded: a real, valid v2 snapshot (deep copy on every call). */
-const MIGRATED = loadSnapshot(readV1());
+/** The frozen 2026-10-02 snapshot, loaded: a real, valid v2 snapshot (deep copy on every call). */
+const FROZEN = loadSnapshot(readGoldenSnapshot());
 function baseSnapshot(): Snapshot {
-  const s = structuredClone(MIGRATED);
+  const s = structuredClone(FROZEN);
   // Present on every live in-season run, and it carries a SECOND wall-clock stamp under a name
   // of its own. It belongs in the base fixture so the content-hash tests below actually see it.
   s.sbliveCrossCheck = {
@@ -70,17 +65,20 @@ function sbliveGame(over: Partial<Game> = {}): Game {
 describe('snapshot schema: accepts a real snapshot', () => {
   it('validates the migrated committed snapshot', () => {
     expect(() => parseSnapshot(baseSnapshot())).not.toThrow();
-    expect(MIGRATED.teams).toHaveLength(TEAMS.length);
+    expect(FROZEN.teams).toHaveLength(TEAMS.length);
   });
 
-  it('loadSnapshot upgrades v1 and passes v2 through', () => {
-    const v2 = loadSnapshot(readV1());
+  it('loadSnapshot passes a loaded v2 file through unchanged', () => {
+    const v2 = loadSnapshot(readGoldenSnapshot());
     expect(v2.schemaVersion).toBe(2);
     expect(loadSnapshot(JSON.parse(JSON.stringify(v2)))).toEqual(v2);
   });
 
-  it('parseSnapshot refuses a v1 file (only loadSnapshot migrates)', () => {
-    expect(() => parseSnapshot(readV1())).toThrow(/snapshot failed validation/);
+  it('refuses a file with no schemaVersion (the SCVAL-only site wrote those; nothing upgrades one now)', () => {
+    const unversioned: Record<string, unknown> = readGoldenSnapshot();
+    delete unversioned.schemaVersion;
+    expect(() => parseSnapshot(unversioned)).toThrow(/snapshot failed validation[^]*schemaVersion/);
+    expect(() => loadSnapshot(unversioned)).toThrow(/snapshot failed validation[^]*schemaVersion/);
   });
 });
 

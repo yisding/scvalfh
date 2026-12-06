@@ -1,8 +1,5 @@
 /** Classification (SPEC §5.1): postseason tags, then countsFor, decided once and persisted. */
 
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { describe, expect, it, vi } from 'vitest';
 
 import { postseasonTagOf } from '../components/ui/describe-game';
@@ -19,6 +16,7 @@ import {
 import type { Game } from '../lib/types';
 import { LEAGUES } from '../lib/leagues';
 import { game } from './game-builder';
+import { readGoldenSnapshot } from './helpers';
 
 /** A contest MCAL has declared a league game despite its Oct 23 postseason window. */
 const { OVERRIDE_ID } = vi.hoisted(() => ({ OVERRIDE_ID: '00000000-0000-4000-8000-0000000c0de1' }));
@@ -175,18 +173,11 @@ describe('classify: SCVAL (contest-type evidence)', () => {
     expect(before.countsFor).toBe('de-anza');
   });
 
-  it('reduces to isLeague && leagueDivision on every committed v1 game', () => {
-    const raw = JSON.parse(
-      readFileSync(path.join(import.meta.dirname, 'golden', 'snapshot-2026-10-02.v1.json'), 'utf8'),
-    ) as { games: Game[] };
-    const v1Games = raw.games.map((g) => ({
-      ...g,
-      contestTypes: { home: null, away: null },
-      postseason: null,
-      countsFor: null,
-    }));
-    const classified = classifyGames(v1Games);
-    expect(classified).toHaveLength(v1Games.length);
+  it('reduces to isLeague && leagueDivision on every game of the frozen 2026-10-02 snapshot', () => {
+    // The file's own tags are cleared, so every one below is classifyGames' own.
+    const untagged = (readGoldenSnapshot().games as Game[]).map((g) => ({ ...g, postseason: null, countsFor: null }));
+    const classified = classifyGames(untagged);
+    expect(classified).toHaveLength(158);
     for (const g of classified) {
       expect(g.postseason, g.contestId).toBeNull();
       expect(g.countsFor, g.contestId).toBe(g.isLeague ? g.leagueDivision : null);
