@@ -4372,7 +4372,8 @@ NCVA's own events; no schedule or result is fetched yet; the 2026-27 calendar be
 2026-12-06 through the module below. Probed again on 2026-12-06
 (about 160 requests in two passes, the same way), which settled the questions marked "2026-12-06" below; the plan
 built on this is docs/MULTI-SPORT.md, "Club volleyball on the volleyball build". A third pass that day (30
-requests to check each call's shape and 18 for the captures, under a generic client name) built
+requests to check each call's shape, 18 for the captures and 5 more to settle the `Unavailable` label (the
+Premier League's match pages 4, 5, 26 and 30 and match 824778 again), under a generic client name) built
 `lib/sources/tm2sign.ts`: the address of every call below, how a list is paged, and a pure `normalize` of their
 rows, tested over trimmed captures in `tests/fixtures/tm2sign/` (`tests/tm2sign.test.ts`) and held out of the pages
 and of the Worker's entry by `tests/build-only-boundary.test.ts`. No script reads an event with it yet, and no event
