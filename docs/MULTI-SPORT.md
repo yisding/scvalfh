@@ -664,7 +664,8 @@ requests under "Ready to build".
    build-only) and `scripts/fetch-ncva.ts` on `HttpClient` with `POLITE_USER_AGENT` (the roster fetch sends Node's
    default User-Agent; move it over). `lib/ncva/`: the event registry, the zod schema with its invariants, the
    loader (an empty file outside the volleyball build). A trimmed fixture captured from event 2136. The join of
-   ties to teams, on the 2026 league, where 492 players already have one.
+   ties to teams, on the 2026 league, where 492 players already have one. The weekly roster fetch and comparison
+   start with it in mid December and run to February ("Decided" above), so the 2027 teams gain their players.
 3. *Pages (to Jan 2; 5 to 7).* The hub's league blocks; an age group's page (season standings, then each
    round's groups, pools and brackets, a bracket drawn from the matches' tracking labels, §1.18); a team's page
    (place, league points by round, matches by day with set scores, court and site); a schedule page per day of
@@ -672,8 +673,7 @@ requests under "Ready to build".
    grouping of its players by team in every build. The players' links in both directions.
 4. *Launch (the week of Jan 4; 8).* The workflow lands with its crons derived from the posted schedule, writing
    nothing until event 2585's flag turns on; its first run after that is the first fetch.
-5. *From January.* The tournaments and the Premier League; the weekly roster fetch and comparison, so the 2027
-   teams gain their players.
+5. *From January.* The tournaments and the Premier League.
 6. *After May 23.* The league stays as the season's record, as the festival pages do, until the volleyball build
    rolls to 2027-28 in August: the 2026-27 league becomes the archived season and the 2025-26 one leaves the build
    ("Season names" below), and `/` returns to the score view for the new high school season.
@@ -698,6 +698,12 @@ requests under "Ready to build".
   - A team's slug does not change during a season: follow lists store it. It is made from the USAV code, not the
     name, which a club can change mid-season. A team's id is per event, and its code names an age group, so last
     season's team and this season's are two records.
+  - *A team with no code* (15 of the Power League's 889 rows last season, 209 of the Premier League's 427) has no
+    identity across events, so it is a team of one event: its season page is that event's alone, under its club
+    as any team's, and its slug is the event's key and its row id (`premier-48211`), which the event keeps for
+    its whole run (the Premier League is one event from January to May). It joins no other event's team, and its
+    follow entry is that slug. Two code-less rows of one event (a 17s or 18s team in two divisions) stay two
+    teams. If the source gives it a code mid-season, the code's page takes over and the old slug forwards to it.
   - *Season names.* A club season is named as the build's school season is: the 2027 league is the volleyball
     build's 2026-27 (`seasonSpan`) and the finished 2026 league its archived 2025-26 (`archiveSeason`,
     `lib/sports/seasons.ts`), and `<season>` in `/clubs/<slug>/<season>/<team>` is computed from them, never
@@ -784,7 +790,8 @@ tests and green on its own:
    match's teams and pool exist, a team's row ids share its code, set points agree with sets won), the refusal to
    drop scored matches, that a day read upserts its day and removes no other day's match, that nothing is
    written before a public flag first turns on, and that a flag turned off leaves its results out of the file.
-4. *The join.* Ties to teams by cited row id, with the check above, and the weekly report of a tie whose roster no
+4. *The join.* Ties to teams by cited row id, with the check above; a weekly workflow, mid December to February,
+   that runs the roster fetch and the comparison for a person to read; and its report of a tie whose roster no
    longer lists the player.
 5. *The club season's pages*, behind `clubLeague`: the hub's league blocks, an age group, a team's season, a day
    of play, the follow list (and /about's count of what the browser stores), with their prerender expectations,
