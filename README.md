@@ -1034,7 +1034,10 @@ keeps **no freshman tables** (owner decision, 2026-11-25). On 2026-11-25 MaxPrep
 games for 20 of the 123 schools (the PAL, the WCAL, the WBAL and three SCVAL schools) and 453 boys basketball
 freshman games for 75 of the 133, in every league.
 
-The pages (`components/freshman/`, built on the JV lists' rows and kept as plain as the level's data):
+The pages (`components/freshman/`, built on the JV lists' rows and kept as plain as the level's data). What the two
+levels' lists work out the same way (a list's days, the hub's two windows and its row cap, a team's next game, a
+list's counts) is one module that knows neither level, `components/levels/level-list-view.ts`; each level passes it
+its own games and its own row builder:
 
 - **`/freshman`, the hub** (`app/freshman/page.tsx`): what the level is and where it comes from (`#about`), then one
   section per league with a listed freshman game: its latest results and next games (the JV hub's windows: the last

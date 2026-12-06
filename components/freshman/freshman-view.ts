@@ -14,16 +14,7 @@
 
 import { crossLevelNote, crossLevelOpponentOf, crossLevelSides, isCrossLevelGame } from '../../lib/cross-level';
 import { getGameDates } from '../../lib/data';
-import {
-  byDateThenId,
-  dateWithYear,
-  localDateKey,
-  matchupJoiner,
-  recordString,
-  shiftDateKey,
-  shortDate,
-  timeOfDayPT,
-} from '../../lib/format';
+import { byDateThenId, dateWithYear, localDateKey, matchupJoiner, recordString, timeOfDayPT } from '../../lib/format';
 import {
   freshmanGameHref,
   getFreshmanFetchedAt,
@@ -42,6 +33,7 @@ import { finalsRecord } from '../../lib/results/finals-record';
 import { SPORT } from '../../lib/sports/current';
 import { getTeamBySlug, teamsInLeague } from '../../lib/teams';
 import type { Game, GameSide, LeagueId, Outcome, Team, TeamSlug } from '../../lib/types';
+import { cappedDays, groupByDay, hasSideInLeague, hubWindow, listCounts, nextGameLabel } from '../levels/level-list-view';
 import { describeGame, type GameDisplay, type SideView } from '../ui/describe-game';
 import type { JvDayGroup, JvListSummary, JvRowView } from '../jv/jv-view';
 import { FRESHMAN_LEVEL } from '../words/level-words';
@@ -67,39 +59,10 @@ const rowsOf = (games: readonly Game[]): JvRowView[] =>
     href: freshmanGameHref(game) as string,
   }));
 
-function shortName(side: GameSide): string {
-  const team = side.slug ? getTeamBySlug(side.slug) : undefined;
-  return team ? team.shortName : side.name;
-}
-
-function inLeague(game: Game, league: LeagueId): boolean {
-  const of = (side: GameSide) => (side.slug ? getTeamBySlug(side.slug)?.league : undefined);
-  return of(game.home) === league || of(game.away) === league;
-}
-
 /** A team's record over its listed freshman finals ('3-1', '2-0-1'); null before the first. */
 function recordOf(games: readonly Game[], teamId: string): string | null {
   const t = finalsRecord(games, teamId);
   return t.w + t.l + t.t === 0 ? null : recordString(t);
-}
-
-/** 'Sat Dec 5 at Redwood': the team's next listed game from today on, or null. */
-function nextLabel(games: readonly Game[], teamId: string, from: string): string | null {
-  const next = games.filter((g) => g.status !== 'final' && g.status !== 'postponed' && g.dateKey >= from).sort(byDateThenId)[0];
-  if (!next) return null;
-  const home = next.home.teamId === teamId;
-  const other = home ? next.away : next.home;
-  return `${shortDate(next.dateLocal)} ${next.site === 'neutral' || home ? 'vs' : 'at'} ${shortName(other)}`;
-}
-
-function groupByDay(games: readonly Game[]): JvDayGroup[] {
-  const days = new Map<string, Game[]>();
-  for (const g of games) days.set(g.dateKey, [...(days.get(g.dateKey) ?? []), g]);
-  return [...days.entries()].map(([dateKey, list]) => ({
-    dateKey,
-    label: shortDate(`${dateKey}T12:00:00`),
-    rows: rowsOf([...list].sort(byDateThenId)),
-  }));
 }
 
 // ---------------------------------------------------------------- a team page's section
@@ -132,11 +95,9 @@ export function buildTeamFreshmanView(slug: TeamSlug): TeamFreshmanView | null {
   return {
     teamName: team.name,
     rows: rowsOf(games),
-    played: games.filter((g) => g.status === 'final').length,
-    toCome: games.filter((g) => g.status !== 'final' && g.dateKey >= from).length,
-    noScore: games.filter((g) => g.status !== 'final' && g.dateKey < from).length,
+    ...listCounts(games, from),
     record: recordOf(games, team.id),
-    next: nextLabel(games, team.id, from),
+    next: nextGameLabel(games, team.id, from),
     maxprepsUrl: entry.maxprepsScheduleUrl,
     ...NO_MARKS,
   };
@@ -146,7 +107,7 @@ export function buildTeamFreshmanView(slug: TeamSlug): TeamFreshmanView | null {
 
 /** One day's freshman games, by time; with `league`, only those with a side in that league (a league tab's slice). */
 export function buildDayFreshmanView(dateKey: string, league?: LeagueId): JvListSummary & { rows: JvRowView[] } {
-  const games = getFreshmanGamesOn(dateKey).filter((g) => league === undefined || inLeague(g, league));
+  const games = getFreshmanGamesOn(dateKey).filter((g) => league === undefined || hasSideInLeague(g, league));
   return { rows: rowsOf(games), ...NO_MARKS };
 }
 
@@ -165,36 +126,16 @@ export interface LeagueFreshmanHubView extends JvListSummary {
   scheduleHref: string;
 }
 
-function capped(days: JvDayGroup[]): JvDayGroup[] {
-  const out: JvDayGroup[] = [];
-  let rows = 0;
-  for (const day of days) {
-    if (out.length > 0 && rows + day.rows.length > FRESHMAN_HUB_MAX_ROWS) break;
-    out.push(day);
-    rows += day.rows.length;
-  }
-  return out;
-}
-
 /** One league's part of the hub: its latest freshman results and its next freshman games, as the JV hub's. */
 export function buildLeagueFreshmanHubView(league: LeagueId): LeagueFreshmanHubView {
   const from = today();
-  const all = getFreshmanGames().filter((g) => inLeague(g, league));
-  const finals = all.filter((g) => g.status === 'final');
-  const upcoming = all.filter((g) => g.status !== 'final' && g.status !== 'postponed' && g.dateKey >= from);
-  const since = shiftDateKey(from, -FRESHMAN_HUB_WINDOW_DAYS);
-  const until = shiftDateKey(from, FRESHMAN_HUB_WINDOW_DAYS);
-  const recentFinals = finals.filter((g) => g.dateKey > since);
-  const latestDay = finals.at(-1)?.dateKey;
-  const latestGames = recentFinals.length > 0 ? recentFinals : finals.filter((g) => g.dateKey === latestDay);
-  const soon = upcoming.filter((g) => g.dateKey < until);
-  const nextDay = upcoming[0]?.dateKey;
-  const nextGames = soon.length > 0 ? soon : upcoming.filter((g) => g.dateKey === nextDay);
+  const all = getFreshmanGames().filter((g) => hasSideInLeague(g, league));
+  const window = hubWindow(all, from, FRESHMAN_HUB_WINDOW_DAYS);
   return {
-    latest: capped(groupByDay(latestGames).reverse()),
-    next: capped(groupByDay(nextGames)),
+    latest: cappedDays(groupByDay(window.latest, rowsOf).reverse(), FRESHMAN_HUB_MAX_ROWS),
+    next: cappedDays(groupByDay(window.next, rowsOf), FRESHMAN_HUB_MAX_ROWS),
     games: all.length,
-    finals: finals.length,
+    finals: window.finals.length,
     scheduleHref: `/freshman/${league}`,
     ...NO_MARKS,
   };
@@ -234,14 +175,15 @@ export interface LeagueFreshmanScheduleView extends JvListSummary {
 /** `/freshman/<league>`: the league's whole freshman season, by date. */
 export function buildLeagueFreshmanScheduleView(league: LeagueId): LeagueFreshmanScheduleView {
   const from = today();
-  const all = getFreshmanGames().filter((g) => inLeague(g, league));
-  const days = groupByDay(all);
+  const all = getFreshmanGames().filter((g) => hasSideInLeague(g, league));
+  const days = groupByDay(all, rowsOf);
+  const counts = listCounts(all, from);
   return {
     days,
     games: all.length,
-    finals: all.filter((g) => g.status === 'final').length,
-    noScore: all.filter((g) => g.status !== 'final' && g.dateKey < from).length,
-    toCome: all.filter((g) => g.status !== 'final' && g.dateKey >= from).length,
+    finals: counts.played,
+    noScore: counts.noScore,
+    toCome: counts.toCome,
     nextDateKey: days.find((d) => d.dateKey >= from)?.dateKey ?? null,
     ...NO_MARKS,
   };
@@ -251,7 +193,7 @@ export function buildLeagueFreshmanScheduleView(league: LeagueId): LeagueFreshma
 export function freshmanLeagues(leagues: readonly LeagueId[]): LeagueId[] {
   if (!hasFreshmanLevel()) return [];
   const games = getFreshmanGames();
-  return leagues.filter((league) => games.some((g) => inLeague(g, league)));
+  return leagues.filter((league) => games.some((g) => hasSideInLeague(g, league)));
 }
 
 // ---------------------------------------------------------------- /freshman/game/<slug>
@@ -284,6 +226,11 @@ export interface FreshmanGameModel {
   /** Every listed freshman meeting of the two teams this season, oldest first (shown when there are two or more). */
   series: Array<{ game: Game; href: string; isThisGame: boolean }>;
   seriesPerspective: { teamId: string } | null;
+  /**
+   * MaxPreps' score was a level final in a sport with no ties (lib/jv/jv-level-scores.ts) and is withheld: `notes`
+   * says so, so the page leaves out the status line's "no source has published the score".
+   */
+  scoreWithheld: boolean;
   /** The day page's freshman block when the date has varsity games, else the league's freshman calendar at that date. */
   dayHref: string;
   links: Array<{ href: string; label: string }>;
@@ -358,6 +305,7 @@ function buildModel(game: Game): FreshmanGameModel {
         : `${tracked === 1 ? `${FRESHMAN_LEVEL.longTitle} record` : `${FRESHMAN_LEVEL.longTitle} records`} over the games listed here, ${display.kind === 'final' ? 'after this game' : 'going in'}`,
     series,
     seriesPerspective: game.home.teamId ? { teamId: game.home.teamId } : null,
+    scoreWithheld: levelScore !== null && game.status !== 'final',
     dayHref: VARSITY_DATES().has(game.dateKey)
       ? `/scores/${game.dateKey}#freshman`
       : league

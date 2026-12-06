@@ -9,7 +9,7 @@
  * SERVER-ONLY: reads lib/jv/jv, which imports data/field-hockey/jv.json.
  */
 
-import { byDateThenId, localDateKey, recordString, shiftDateKey, shortDate } from '../../lib/format';
+import { localDateKey, recordString } from '../../lib/format';
 import {
   getJvClassification,
   getJvCopiedScoreNote,
@@ -29,6 +29,16 @@ import { getLeague, regionOf } from '../../lib/leagues';
 import { finalsRecord } from '../../lib/results/finals-record';
 import { getTeamBySlug, teamsInLeague } from '../../lib/teams';
 import type { Game, GameSide, LeagueId, RegionId, Team, TeamSlug } from '../../lib/types';
+import {
+  cappedDays,
+  groupByDay,
+  hasSideInLeague,
+  hubWindow,
+  listCounts,
+  nextGameLabel,
+  sideShortName,
+  type DayGroup,
+} from '../levels/level-list-view';
 import type { Perspective } from '../ui/describe-game';
 import { SECOND_LEVEL } from '../words/level-words';
 import { HAS_MAXPREPS } from '../../lib/sports/current';
@@ -102,11 +112,6 @@ export interface TeamJvView extends JvListSummary {
   emptyBody: string;
 }
 
-function shortName(side: GameSide): string {
-  const team = side.slug ? getTeamBySlug(side.slug) : undefined;
-  return team ? team.shortName : side.name;
-}
-
 /** The sentence beside a MaxPreps JV final si.com, or a school's own site, reports differently, or null. */
 export function jvDiffersNote(game: Game): string | null {
   // A MaxPreps level final in a sport with no ties (lib/jv/jv-level-scores.ts): what it was and what is shown.
@@ -118,7 +123,7 @@ export function jvDiffersNote(game: Game): string | null {
   const conflict = game.provenance.scoreConflict;
   if (!conflict || game.provenance.scores === 'sblive') return getJvSchoolSiteDiffersNote(game.contestId);
   return (
-    `si.com has ${shortName(game.away)} ${conflict.sblive.away}, ${shortName(game.home)} ${conflict.sblive.home}; ` +
+    `si.com has ${sideShortName(game.away)} ${conflict.sblive.away}, ${sideShortName(game.home)} ${conflict.sblive.home}; ` +
     'MaxPreps’ score is shown.'
   );
 }
@@ -188,11 +193,9 @@ export function buildTeamJvView(slug: TeamSlug): TeamJvView | null {
       : null,
     perspective: slot ? { teamId: slot.maxprepsTeamId } : slug,
     record: jvRecordOf(games, slot ? slot.maxprepsTeamId : team.id),
-    next: nextLabel(games, slot ? slot.maxprepsTeamId : team.id, today),
+    next: nextGameLabel(games, slot ? slot.maxprepsTeamId : team.id, today),
     rows: rowsOf(games),
-    played: games.filter((g) => g.status === 'final').length,
-    toCome: games.filter((g) => g.status !== 'final' && g.dateKey >= today).length,
-    noScore: games.filter((g) => g.status !== 'final' && g.dateKey < today).length,
+    ...listCounts(games, today),
     status,
     maxprepsUrl: slot ? slot.maxprepsJvScheduleUrl : entry.maxprepsScheduleUrl,
     sbliveUrl: slot ? slot.sbliveJvGamesUrl : entry.sbliveUrl,
@@ -223,7 +226,7 @@ export function buildDayJvView(
   };
   const games = getJvGamesOn(dateKey).filter(
     (g) =>
-      (region === undefined || inRegion(g.home) || inRegion(g.away)) && (league === undefined || inLeague(g, league)),
+      (region === undefined || inRegion(g.home) || inRegion(g.away)) && (league === undefined || hasSideInLeague(g, league)),
   );
   return { rows: rowsOf(games), ...summarize(games) };
 }
@@ -241,39 +244,8 @@ function jvRecordOf(games: readonly Game[], teamId: string): { overall: string; 
   };
 }
 
-/** 'Mon Nov 23 at Leland' / 'Wed Jan 6 vs Gunn': the team's next listed game from `today` on, or null. */
-function nextLabel(games: readonly Game[], teamId: string, today: string): string | null {
-  const next = games
-    .filter((g) => g.status !== 'final' && g.status !== 'postponed' && g.dateKey >= today)
-    .sort(byDateThenId)[0];
-  if (!next) return null;
-  const home = next.home.teamId === teamId;
-  const other = home ? next.away : next.home;
-  return `${shortDate(next.dateLocal)} ${next.site === 'neutral' ? 'vs' : home ? 'vs' : 'at'} ${shortName(other)}`;
-}
-
-/** A day's JV games under its date, for the /jv lists. */
-export interface JvDayGroup {
-  dateKey: string;
-  /** 'Mon Nov 23'. */
-  label: string;
-  rows: JvRowView[];
-}
-
-function inLeague(game: Game, league: LeagueId): boolean {
-  const of = (side: GameSide) => (side.slug ? getTeamBySlug(side.slug)?.league : undefined);
-  return of(game.home) === league || of(game.away) === league;
-}
-
-function groupByDay(games: readonly Game[]): JvDayGroup[] {
-  const days = new Map<string, Game[]>();
-  for (const g of games) days.set(g.dateKey, [...(days.get(g.dateKey) ?? []), g]);
-  return [...days.entries()].map(([dateKey, list]) => ({
-    dateKey,
-    label: shortDate(`${dateKey}T12:00:00`),
-    rows: rowsOf([...list].sort(byDateThenId)),
-  }));
-}
+/** A day's JV games under its date ('Mon Nov 23'), for the /jv lists. */
+export type JvDayGroup = DayGroup<JvRowView>;
 
 /** How far back "latest" and how far ahead "next" look on the /jv hub, in days, and the most rows each shows. */
 export const JV_HUB_WINDOW_DAYS = 7;
@@ -291,41 +263,19 @@ export interface LeagueJvHubView extends JvListSummary {
   scheduleHref: string;
 }
 
-/** Whole days, newest (or soonest) first, until adding the next day would pass the cap; always at least one day. */
-function capped(days: JvDayGroup[]): JvDayGroup[] {
-  const out: JvDayGroup[] = [];
-  let rows = 0;
-  for (const day of days) {
-    if (out.length > 0 && rows + day.rows.length > JV_HUB_MAX_ROWS) break;
-    out.push(day);
-    rows += day.rows.length;
-  }
-  return out;
-}
-
 /** One league's part of the /jv hub: its latest JV results and its next JV games. */
 export function buildLeagueJvHubView(league: LeagueId): LeagueJvHubView {
   const today = localDateKey(getJvFetchedAt());
-  const all = getJvGames().filter((g) => inLeague(g, league));
-  const finals = all.filter((g) => g.status === 'final');
-  const upcoming = all.filter(
-    (g) => g.status !== 'final' && g.status !== 'postponed' && g.dateKey >= today,
-  );
-  const since = shiftDateKey(today, -JV_HUB_WINDOW_DAYS);
-  const until = shiftDateKey(today, JV_HUB_WINDOW_DAYS);
-  const recentFinals = finals.filter((g) => g.dateKey > since);
-  const latestDay = finals.at(-1)?.dateKey;
-  const latestGames = recentFinals.length > 0 ? recentFinals : finals.filter((g) => g.dateKey === latestDay);
-  const soon = upcoming.filter((g) => g.dateKey < until);
-  const nextDay = upcoming[0]?.dateKey;
-  const nextGames = soon.length > 0 ? soon : upcoming.filter((g) => g.dateKey === nextDay);
-  const latest = capped(groupByDay(latestGames).reverse());
-  const next = capped(groupByDay(nextGames));
+  const all = getJvGames().filter((g) => hasSideInLeague(g, league));
+  const window = hubWindow(all, today, JV_HUB_WINDOW_DAYS);
+  // Newest day first for the results, soonest first for the games to come.
+  const latest = cappedDays(groupByDay(window.latest, rowsOf).reverse(), JV_HUB_MAX_ROWS);
+  const next = cappedDays(groupByDay(window.next, rowsOf), JV_HUB_MAX_ROWS);
   return {
     latest,
     next,
     games: all.length,
-    finals: finals.length,
+    finals: window.finals.length,
     scheduleHref: `/jv/${league}`,
     ...summarize([...latest, ...next].flatMap((d) => d.rows.map((r) => r.game))),
   };
@@ -377,14 +327,15 @@ export interface LeagueJvScheduleView extends JvListSummary {
 /** `/jv/<league>`: the league's whole JV season, by date. */
 export function buildLeagueJvScheduleView(league: LeagueId): LeagueJvScheduleView {
   const today = localDateKey(getJvFetchedAt());
-  const all = getJvGames().filter((g) => inLeague(g, league));
-  const days = groupByDay(all);
+  const all = getJvGames().filter((g) => hasSideInLeague(g, league));
+  const days = groupByDay(all, rowsOf);
+  const counts = listCounts(all, today);
   return {
     days,
     games: all.length,
-    finals: all.filter((g) => g.status === 'final').length,
-    noScore: all.filter((g) => g.status !== 'final' && g.dateKey < today).length,
-    toCome: all.filter((g) => g.status !== 'final' && g.dateKey >= today).length,
+    finals: counts.played,
+    noScore: counts.noScore,
+    toCome: counts.toCome,
     nextDateKey: days.find((d) => d.dateKey >= today)?.dateKey ?? null,
     ...summarize(all),
   };

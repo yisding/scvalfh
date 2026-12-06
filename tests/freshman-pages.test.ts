@@ -3,6 +3,12 @@
  * basketball files: a team page's section, a day page's block, the /freshman hub, /freshman/<league> and a freshman
  * game's page. Every list is the freshman file's games, never a varsity or JV one, and carries no league chip.
  */
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 type View = typeof import('../components/freshman/freshman-view');
@@ -103,5 +109,70 @@ describe('the cross-level placeholder on a freshman game page', () => {
     const model = view.buildFreshmanGameView(fr.getFreshmanGameSlug(game.contestId)!)!;
     expect(model.notes[0]).toMatch(/^MaxPreps lists the opponent only as “Non Freshman Opponent”: St\. Ignatius/);
     expect(model.series).toHaveLength(1);
+  });
+});
+
+describe('a freshman final MaxPreps lists level in a sport with no ties (basketball)', () => {
+  const NOTE = /^MaxPreps lists this game as a 40-40 final, which a basketball game cannot be, and no other source has a score/;
+
+  /** The committed basketball file with one of its finals between two of our schools rewritten level, and that game. */
+  function levelFinalFile(dir: string): { file: string; contestId: string; slug: string } {
+    type Side = { slug: string | null; score: number | null; result: string | null };
+    type Row = { contestId: string; status: string; isForfeit: boolean; decider: string | null; home: Side; away: Side };
+    const raw = JSON.parse(readFileSync(path.join(import.meta.dirname, '..', 'data', 'basketball', 'freshman.json'), 'utf8')) as { games: Row[] };
+    const row = raw.games.find((g) => g.status === 'final' && !g.isForfeit && g.decider === 'REG' && g.home.slug !== null)!;
+    row.home = { ...row.home, score: 40, result: 'T' };
+    row.away = { ...row.away, score: 40, result: 'T' };
+    const file = path.join(dir, 'freshman.json');
+    writeFileSync(file, JSON.stringify(raw));
+    return { file, contestId: row.contestId, slug: row.home.slug as string };
+  }
+
+  it('is withheld with its sentence on the game page and under the team page’s row, and no status line contradicts it', async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'freshman-level-'));
+    try {
+      const { file, contestId, slug } = levelFinalFile(dir);
+      vi.stubEnv('SCVAL_FRESHMAN', file);
+      const { view, fr } = await load('basketball');
+      const game = fr.getFreshmanGames().find((g) => g.contestId === contestId)!;
+      expect(game.status).toBe('score-pending');
+      expect(game.home.score).toBeNull();
+
+      // The game's page: the sentence among its notes, and the flag that drops "No source has published the score."
+      const model = view.buildFreshmanGameView(fr.getFreshmanGameSlug(contestId)!)!;
+      expect(model.scoreWithheld).toBe(true);
+      expect(model.notes.filter((n) => NOTE.test(n))).toHaveLength(1);
+
+      // Every other game keeps its status line.
+      const others = view.freshmanGameStaticParams().map((p) => view.buildFreshmanGameView(p.id)!).filter((m) => m.game.contestId !== contestId);
+      expect(others.length).toBeGreaterThan(0);
+      expect(others.some((m) => m.scoreWithheld)).toBe(false);
+
+      // The team page's section: the row carries the sentence, and the list prints it under the row.
+      const section = view.buildTeamFreshmanView(slug)!;
+      const row = section.rows.find((r) => r.game.contestId === contestId)!;
+      expect(row.differsNote).toMatch(NOTE);
+      expect(section.noScore).toBeGreaterThan(0);
+      const { TeamFreshmanGames } = await import('../components/freshman/FreshmanGames');
+      const html = renderToStaticMarkup(createElement(TeamFreshmanGames, { view: section, slug }));
+      expect(html).toContain('MaxPreps lists this game as a 40-40 final');
+      expect(html.match(/MaxPreps lists this game as a/g)).toHaveLength(1);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('no row of the committed files carries the sentence, so the team list prints none', async () => {
+    for (const sport of ['soccer', 'basketball']) {
+      const { view, fr } = await load(sport);
+      const { TeamFreshmanGames } = await import('../components/freshman/FreshmanGames');
+      for (const team of fr.getFreshmanFile()!.teams) {
+        const section = view.buildTeamFreshmanView(team.slug);
+        if (!section) continue;
+        expect(section.rows.every((r) => r.differsNote === null), `${sport} ${team.slug}`).toBe(true);
+        expect(renderToStaticMarkup(createElement(TeamFreshmanGames, { view: section, slug: team.slug }))).not.toContain('MaxPreps lists this game');
+      }
+      expect(view.freshmanGameStaticParams().every((p) => view.buildFreshmanGameView(p.id)!.scoreWithheld === false)).toBe(true);
+    }
   });
 });
