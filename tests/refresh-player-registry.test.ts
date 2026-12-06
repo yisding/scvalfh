@@ -156,9 +156,9 @@ describe('scripts/refresh-player-registry.sh', () => {
 });
 
 describe("the refresh's Push step: a registry rebuilt before the rebase", () => {
-  /** update-data-soccer.yml's Push step script, as the runner gets it. */
+  /** The shared sport job's Push step script (update-data-sport.yml), as the runner gets it for soccer's refresh. */
   const pushScript = (() => {
-    const yml = readFileSync(path.join(REPO, '.github', 'workflows', 'update-data-soccer.yml'), 'utf8');
+    const yml = readFileSync(path.join(REPO, '.github', 'workflows', 'update-data-sport.yml'), 'utf8');
     const step = yml.slice(yml.indexOf('      - name: Push\n'));
     const run = step.slice(step.indexOf('run: |\n') + 'run: |\n'.length).split('\n');
     const end = run.findIndex((l) => l.trim() !== '' && !l.startsWith(' '.repeat(10)));
@@ -205,7 +205,7 @@ describe("the refresh's Push step: a registry rebuilt before the rebase", () => 
     const res = spawnSync('bash', ['-c', pushScript], {
       cwd: clone,
       encoding: 'utf8',
-      env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, CALLS: calls, FAKE_BUILD: build, FAKE_TEST: 'ok', GITHUB_REF_NAME: 'main', GITHUB_OUTPUT: path.join(root, 'output'), HELD_BACK_DIR: path.join(root, 'held-back') },
+      env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, CALLS: calls, FAKE_BUILD: build, FAKE_TEST: 'ok', GITHUB_REF_NAME: 'main', SCVAL_SPORT: 'soccer', GITHUB_OUTPUT: path.join(root, 'output'), HELD_BACK_DIR: path.join(root, 'held-back') },
     });
     const pushed = git(remote, 'log', '--format=%s', 'main').trim().split('\n');
     const remotePlayers = spawnSync('git', ['show', 'main:data/players.json'], { cwd: remote, encoding: 'utf8' }).stdout;

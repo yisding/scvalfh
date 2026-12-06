@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# The refresh workflows' player-registry step (update-data-soccer.yml, update-data-basketball.yml,
-# update-data-volleyball.yml): after a roster fetch changed data/<sport>/rosters.json or jv-rosters.json, rebuild
+# The refresh workflows' player-registry step (update-data-sport.yml, the job the soccer, basketball and volleyball
+# refreshes call): after a roster fetch changed data/<sport>/rosters.json or jv-rosters.json, rebuild
 # data/players.json (and the files it writes with it, below) from them and hold it to tests/players-registry.test.ts, as
 # README asks after `pnpm fetch-rosters`.
 #

@@ -4402,6 +4402,12 @@ Copy `.env.example` to `.env` (or set the same variables in the host's dashboard
   `update-data-basketball.yml` refreshes `data/basketball/` Nov–Mar (6:07 and 15:07 UTC, after the other two,
   in the same concurrency group), and ci's `basketball` job builds and asserts the site on every PR. No domain
   is chosen in the repo.
+- **One refresh job for three sports.** `update-data-soccer.yml`, `update-data-basketball.yml` and
+  `update-data-volleyball.yml` each hold what is the sport's own (its crons, its manual input, the shared
+  concurrency group) and call `update-data-sport.yml` for the job, passing the sport, the sources it does not
+  read, whether it has a freshman level, the cron that reads rosters and its test files. Until 2026-12-06 each
+  held a copy of the job. Field hockey's refresh (`update-data.yml`) and the VAL's (`update-data-val-soccer.yml`)
+  are different jobs and stay whole.
 - **The National Hockey Festival.** `update-data-festival.yml` commits `data/field-hockey/festival.json` up to
   three times an hour while the festival's games are on (Nov 26-28, 2026; see "The festival refresh"). Only the
   field hockey build reads it, so only that project rebuilds.

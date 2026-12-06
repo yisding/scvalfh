@@ -32,11 +32,16 @@ import { REPO, runScript } from './helpers';
 
 const read = (name: string) => readFileSync(path.join(REPO, '.github', 'workflows', name), 'utf8');
 const update = read('update-data.yml');
-/** The soccer site's refresh (SCVAL_SPORT=soccer): its commits pass the same gate. */
+/**
+ * The one job the soccer, basketball and volleyball refreshes run (a reusable workflow, `on: workflow_call`): until
+ * 2026-12-06 each of the three held a copy of it.
+ */
+const updateSport = read('update-data-sport.yml');
+/** The soccer site's refresh (SCVAL_SPORT=soccer): its crons, its manual input, and what it tells the shared job. */
 const updateSoccer = read('update-data-soccer.yml');
-/** The basketball site's refresh (SCVAL_SPORT=basketball): the soccer workflow's job for data/basketball/. */
+/** The basketball site's refresh (SCVAL_SPORT=basketball). */
 const updateBasketball = read('update-data-basketball.yml');
-/** The volleyball site's refresh (SCVAL_SPORT=volleyball): the same job for data/volleyball/. */
+/** The volleyball site's refresh (SCVAL_SPORT=volleyball). */
 const updateVolleyball = read('update-data-volleyball.yml');
 /** The VAL middle school soccer site's refresh (SCVAL_SPORT=val-soccer): the league's own pages, no players. */
 const updateValSoccer = read('update-data-val-soccer.yml');
@@ -285,26 +290,27 @@ function stepBody(text: string, name: string): string {
 }
 
 describe('the claims file travels with the snapshot', () => {
-  const sports: [string, string, string][] = [
-    ['field hockey', 'data/field-hockey', update],
-    ['soccer', 'data/soccer', updateSoccer],
-    ['basketball', 'data/basketball', updateBasketball],
-    ['volleyball', 'data/volleyball', updateVolleyball],
-    ['val-soccer', 'data/val-soccer', updateValSoccer],
+  // How each workflow writes a file of its sport's folder: a literal path, or, in the shared job, `"$dir/<file>"`
+  // (dir="data/$SCVAL_SPORT").
+  const literal = (dir: string) => (file: string) => `${dir}/${file}`;
+  const sports: [string, (file: string) => string, string][] = [
+    ['field hockey', literal('data/field-hockey'), update],
+    ['soccer, basketball and volleyball (the shared job)', (file) => `"$dir/${file}"`, updateSport],
+    ['val-soccer', literal('data/val-soccer'), updateValSoccer],
   ];
   const esc = (v: string) => v.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
-  for (const [name, dir, text] of sports) {
+  for (const [name, p, text] of sports) {
     it(`${name}: staged behind a guard wherever the snapshot is, and reverted with it`, () => {
-      const claims = `${dir}/claims.json`;
+      const claims = p('claims.json');
       // Every snapshot staging line is followed by a guarded add of the claims file (it may not exist yet).
-      const snapAdds = [...text.matchAll(new RegExp(`^\\s*git add ${esc(dir)}/snapshot\\.json ${esc(dir)}/snapshot\\.meta\\.json\\b[^\n]*$`, 'gm'))];
+      const snapAdds = [...text.matchAll(new RegExp(`^\\s*git add ${esc(p('snapshot.json'))} ${esc(p('snapshot.meta.json'))}[^\n]*$`, 'gm'))];
       const guarded = [...text.matchAll(new RegExp(`^\\s*git add [^\n]*\n\\s*if \\[ -e ${esc(claims)} \\]; then\n\\s*git add ${esc(claims)}\n\\s*fi$`, 'gm'))];
       expect(snapAdds.length).toBeGreaterThan(0);
       expect(guarded.length).toBe(snapAdds.length);
       // No other `git add` names it.
       expect([...text.matchAll(new RegExp(`git add [^\n]*${esc(claims)}`, 'g'))].length).toBe(snapAdds.length);
       // The no-snapshot-change branch reverts it with the snapshot, removing a new untracked one.
-      expect(text).toContain(`git checkout -- ${dir}/snapshot.json ${dir}/snapshot.meta.json\n`);
+      expect(text).toContain(`git checkout -- ${p('snapshot.json')} ${p('snapshot.meta.json')}\n`);
       expect(text).toContain(`git checkout -- ${claims} 2>/dev/null || rm -f ${claims}`);
     });
   }
@@ -327,12 +333,320 @@ describe('the VAL middle school soccer refresh', () => {
   });
 });
 
-describe('the soccer refresh', () => {
-  it('builds the soccer data: SCVAL_SPORT=soccer for the whole job', () => {
-    expect(updateSoccer).toMatch(/^ {4}env:\n {6}SCVAL_SPORT: soccer$/m);
+/**
+ * What a caller passes the shared job: the `with:` block of its one job, as written (a quoted value unquoted).
+ */
+function withOf(text: string): Record<string, string> {
+  const block = /^ {4}with:\n((?: {6}.*\n?|\n)+)/m.exec(text);
+  const out: Record<string, string> = {};
+  for (const m of (block?.[1] ?? '').matchAll(/^ {6}(\w+): (.*)$/gm)) out[m[1]] = m[2].replace(/^'(.*)'$/, '$1');
+  return out;
+}
+
+const cronsOf = (text: string): string[] => [...text.matchAll(/^ +- cron: '([^']+)'$/gm)].map((m) => m[1]);
+
+describe('the shared sport refresh job (update-data-sport.yml)', () => {
+  it('is only ever called: no trigger of its own, and no concurrency group (its caller holds it)', () => {
+    expect(updateSport).toMatch(/^on:\n {2}workflow_call:\n {4}inputs:$/m);
+    expect(updateSport).not.toMatch(/^ {2}(schedule|workflow_dispatch|push|pull_request):/m);
+    // A second group here would queue the job behind the very run that called it.
+    expect(updateSport).not.toMatch(/^\s*concurrency:/m);
   });
 
-  it('never runs beside the field hockey refresh: one concurrency group, never cancelled', () => {
+  it('builds the caller’s sport for the whole job', () => {
+    expect(updateSport).toMatch(/^ {4}env:\n {6}SCVAL_SPORT: \$\{\{ inputs\.sport \}\}$/m);
+  });
+
+  it('names no sport: every data file is under "$dir" (data/$SCVAL_SPORT) or is the registry’s', () => {
+    const steps = updateSport.slice(updateSport.indexOf('    steps:\n'));
+    const code = steps.split('\n').filter((l) => !l.trim().startsWith('#')).join('\n');
+    expect(code).not.toMatch(/\b(soccer|basketball|volleyball|field-hockey)\b/);
+    // The only literal data paths left are the registry's curation file, which the Push step compares.
+    const paths = [...code.matchAll(/\bdata\/[\w./-]+\.json/g)].map((m) => m[0]);
+    for (const p of paths) expect(['data/player-identity.json', 'data/players.json'], p).toContain(p);
+    for (const step of ['Commit the data that changed', 'Push']) expect(runBlock(stepBody(updateSport, step))).toContain('dir="data/$SCVAL_SPORT"\n');
+  });
+
+  it('passes every input through env, never interpolated into a script', () => {
+    const names = [...updateSport.matchAll(/^ {6}- name: (.+)$/gm)].map((m) => m[1]);
+    expect(names.length).toBeGreaterThan(10);
+    for (const name of names) expect(runBlock(stepBody(updateSport, name)), name).not.toContain('inputs.');
+    expect(stepBody(updateSport, 'Fetch data')).toContain("FORCE: ${{ inputs.force && '1' || '' }}");
+  });
+
+  it('rebuilds and tests the player registry after the roster fetch, and never fails the refresh over it', () => {
+    const body = stepBody(updateSport, 'Rebuild the player registry');
+    expect(body).toContain('run: scripts/refresh-player-registry.sh "$SCVAL_SPORT"');
+    expect(body).toContain('continue-on-error: true');
+    const order = ['Fetch rosters', 'Rebuild the player registry', 'Test'].map((n) => updateSport.indexOf(`- name: ${n}\n`));
+    expect(order.every((i) => i >= 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    // The Test step puts back only the file group the tests refuse; its rosters group carries the registry rebuilt
+    // from them (scripts/refresh-test.sh, tests/refresh-test.test.ts).
+    expect(runBlock(stepBody(updateSport, 'Test'))).toContain('scripts/refresh-test.sh "$SCVAL_SPORT" "${tests[@]}"');
+    // Roster drift is reported after the tests, never fatal, and before the commit.
+    const drift = stepBody(updateSport, 'Report roster drift');
+    expect(drift).toContain('run: pnpm -s roster-drift --github');
+    expect(drift).toContain('continue-on-error: true');
+    expect(updateSport.indexOf('- name: Test\n')).toBeLessThan(updateSport.indexOf('- name: Report roster drift\n'));
+    expect(updateSport.indexOf('- name: Report roster drift\n')).toBeLessThan(updateSport.indexOf('- name: Commit the data that changed\n'));
+    // A registry step that did not succeed, its timeout included (which kills the script before it restores),
+    // commits neither rosters nor registry.
+    const commit = stepBody(updateSport, 'Commit the data that changed');
+    expect(commit).toContain('REGISTRY: ${{ steps.registry.outcome }}');
+    expect(commit).toContain('registry="$(scripts/refresh-player-registry.sh --files)"\n          if [ "$REGISTRY" != "success" ]; then\n            git checkout -- "$dir/rosters.json" "$dir/jv-rosters.json" $registry');
+    expect(commit.indexOf('"$REGISTRY" != "success"')).toBeLessThan(commit.indexOf('git add'));
+    // A rebase onto a commit that changed the registry's curation rebuilds and retests it before pushing, or pushes nothing.
+    const push = stepBody(updateSport, 'Push');
+    // ($registry carries the files filed by person: a rebuild that re-keys them commits them, never holds the refresh back.)
+    expect(push).toContain('git diff --quiet "$before" HEAD~1 -- data/player-identity.json $registry');
+    expect(push).toContain('pnpm -s build-players --no-stamp \\\n');
+    expect(push).not.toMatch(/build-players --no-stamp && git diff --quiet/);
+    expect(push).toContain('&& pnpm exec vitest run tests/players-registry.test.ts');
+    expect(push.indexOf('git pull --rebase')).toBeLessThan(push.indexOf('build-players'));
+    expect(push.indexOf('build-players')).toBeLessThan(push.indexOf('git push'));
+  });
+
+  /**
+   * The steps' own shell, run as the runner runs it, in a scratch git repo: `pnpm`, `date +%u` and the repo's scripts
+   * are stand-ins that log how they were called.
+   */
+  function scratch(sport: string, files: Record<string, unknown> = {}) {
+    const dir = mkdtempSync(path.join(tmpdir(), 'scvalfh-sport-job-'));
+    const git = (...args: string[]) => {
+      const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args], { cwd: dir, encoding: 'utf8' });
+      if (r.status !== 0) throw new Error(`git ${args.join(' ')}: ${r.stderr}`);
+      return r.stdout;
+    };
+    const write = (file: string, value: unknown) => {
+      mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+      writeFileSync(path.join(dir, file), `${JSON.stringify(value)}\n`);
+    };
+    const calls = path.join(dir, '.calls');
+    const stub = (file: string, body: string) => {
+      mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+      writeFileSync(path.join(dir, file), `#!/usr/bin/env bash\n${body}\n`, { mode: 0o755 });
+    };
+    stub('.bin/pnpm', 'echo "pnpm $*" >> "$CALLS"');
+    // `date +%u` is the roster gate's day of the week; anything else is the real date.
+    stub('.bin/date', 'if [ "$*" = "+%u" ]; then echo "$FAKE_DOW"; else /bin/date "$@"; fi');
+    stub('scripts/refresh-player-registry.sh', 'if [ "${1:-}" = "--files" ]; then echo "data/players.json"; else echo "registry $*" >> "$CALLS"; fi');
+    stub('scripts/refresh-test.sh', 'echo "refresh-test $*" >> "$CALLS"');
+    stub('scripts/held-back-issues.sh', 'echo "held-back $*" >> "$CALLS"');
+    write('data/players.json', { v: 1 });
+    for (const [file, value] of Object.entries(files)) write(`data/${sport}/${file}`, value);
+    // The step's scratch files (RUNNER_TEMP is this folder here) are not the repository's.
+    writeFileSync(path.join(dir, '.gitignore'), '.calls\n.output\nprevious-*-meta.json\n');
+    git('init', '-q');
+    git('add', '.');
+    git('commit', '-q', '-m', 'init');
+    const run = (step: string, env: Record<string, string>) => {
+      const output = path.join(dir, '.output');
+      writeFileSync(output, '');
+      writeFileSync(calls, '');
+      const script = runBlock(stepBody(updateSport, step));
+      expect(script, step).not.toBe('');
+      // GitHub's default shell for `run:` on ubuntu is `bash -e -o pipefail`.
+      const res = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', script], {
+        cwd: dir,
+        encoding: 'utf8',
+        env: { ...process.env, PATH: `${path.join(dir, '.bin')}:${process.env.PATH}`, GITHUB_OUTPUT: output, CALLS: calls, RUNNER_TEMP: dir, SCVAL_SPORT: sport, ...env },
+      });
+      return {
+        code: res.status,
+        log: `${res.stdout}${res.stderr}`,
+        calls: readFileSync(calls, 'utf8').trim().split('\n').filter(Boolean),
+        output: Object.fromEntries(readFileSync(output, 'utf8').trim().split('\n').filter(Boolean).map((l) => l.split('=') as [string, string])),
+      };
+    };
+    return { dir, git, write, run };
+  }
+
+  it('Fetch data: the caller’s flags, split on spaces, then the manual force', () => {
+    const s = scratch('soccer');
+    expect(s.run('Fetch data', { FETCH_ARGS: '--no-vnn', FORCE: '' }).calls).toEqual(['pnpm fetch-data --no-vnn']);
+    expect(s.run('Fetch data', { FETCH_ARGS: '--no-sblive --no-vnn --no-cifss', FORCE: '1' }).calls).toEqual(['pnpm fetch-data --no-sblive --no-vnn --no-cifss --force']);
+    // No flag at all is an empty array, which `set -u` must not trip on.
+    const bare = s.run('Fetch data', { FETCH_ARGS: '', FORCE: '' });
+    expect(bare.code, bare.log).toBe(0);
+    expect(bare.calls).toEqual(['pnpm fetch-data']);
+    rmSync(s.dir, { recursive: true, force: true });
+  });
+
+  it('Fetch JV games and Fetch freshman games: the same, the freshman level only where the sport has it', () => {
+    const s = scratch('volleyball');
+    expect(s.run('Fetch JV games', { JV_ARGS: '--no-sblive', FORCE: '' }).calls).toEqual(['pnpm fetch-jv --no-sblive']);
+    expect(s.run('Fetch JV games', { JV_ARGS: '', FORCE: '1' }).calls).toEqual(['pnpm fetch-jv --force']);
+    expect(s.run('Fetch freshman games', { FORCE: '' }).calls).toEqual(['pnpm fetch-jv --level freshman']);
+    const freshman = stepBody(updateSport, 'Fetch freshman games');
+    expect(freshman).toContain('        if: inputs.freshman\n');
+    expect(freshman).toContain('continue-on-error: true');
+    rmSync(s.dir, { recursive: true, force: true });
+  });
+
+  it('Fetch rosters: a scheduled run reads them only on the caller’s Monday morning cron; any other run always', () => {
+    // Owner decision, 2026-11-13: one scheduled run a week reads the roster pages; a manual run always does.
+    const s = scratch('soccer');
+    const morning = '30 14 * 1-3,11-12 *';
+    const both = ['pnpm fetch-rosters', 'pnpm fetch-rosters --level jv'];
+    const monday = s.run('Fetch rosters', { EVENT: 'schedule', SCHEDULE: morning, ROSTERS_CRON: morning, FAKE_DOW: '1' });
+    expect(monday.calls).toEqual(both);
+    expect(monday.output.fetched).toBe('true');
+    // The morning cron on another day, and the evening cron on a Monday: skipped, and green.
+    const tuesday = s.run('Fetch rosters', { EVENT: 'schedule', SCHEDULE: morning, ROSTERS_CRON: morning, FAKE_DOW: '2' });
+    expect([tuesday.code, tuesday.calls, tuesday.output.fetched]).toEqual([0, [], undefined]);
+    const evening = s.run('Fetch rosters', { EVENT: 'schedule', SCHEDULE: '30 5 * 1-3,11-12 *', ROSTERS_CRON: morning, FAKE_DOW: '1' });
+    expect([evening.code, evening.calls]).toEqual([0, []]);
+    // A manual run, and every run of a refresh that names no cron (volleyball's, weekly itself).
+    expect(s.run('Fetch rosters', { EVENT: 'workflow_dispatch', SCHEDULE: '', ROSTERS_CRON: morning, FAKE_DOW: '3' }).calls).toEqual(both);
+    expect(s.run('Fetch rosters', { EVENT: 'schedule', SCHEDULE: '20 14 * 8-11 6', ROSTERS_CRON: '', FAKE_DOW: '6' }).calls).toEqual(both);
+    rmSync(s.dir, { recursive: true, force: true });
+  });
+
+  it('Test and Held-back issues: the sport, then the caller’s test files and the groups the sport has', () => {
+    const s = scratch('basketball');
+    expect(s.run('Test', { TESTS: 'tests/basketball.test.ts tests/game-aliases.test.ts' }).calls).toEqual(['refresh-test basketball tests/basketball.test.ts tests/game-aliases.test.ts']);
+    expect(s.run('Held-back issues', { FRESHMAN_LEVEL: 'true' }).calls).toEqual(['held-back basketball stats jv freshman rosters']);
+    expect(s.run('Held-back issues', { FRESHMAN_LEVEL: 'false' }).calls).toEqual(['held-back basketball stats jv rosters']);
+    rmSync(s.dir, { recursive: true, force: true });
+  });
+
+  describe('Commit the data that changed', () => {
+    const base = {
+      'snapshot.json': { games: [] },
+      'snapshot.meta.json': { contentHash: 'a', today: '2026-12-05', counts: { games: 3, finals: 1 } },
+      'player-stats.json': { counts: { players: 5 } },
+      'jv.json': { counts: { games: 2, finals: 1 } },
+      'rosters.json': { v: 1 },
+      'jv-rosters.json': { v: 1 },
+    };
+    const committed = (s: ReturnType<typeof scratch>) => s.git('show', '--name-only', '--format=%s', 'HEAD').trim().split('\n').filter(Boolean);
+
+    it('a sport with no freshman level: commits the snapshot and the JV games that changed, under its own name', () => {
+      const s = scratch('volleyball', base);
+      s.write('data/volleyball/snapshot.meta.json', { contentHash: 'b', today: '2026-12-05', counts: { games: 4, finals: 2 } });
+      s.write('data/volleyball/snapshot.json', { games: [1] });
+      s.write('data/volleyball/claims.json', { claims: [] });
+      s.write('data/volleyball/jv.json', { counts: { games: 6, finals: 3 } });
+      const r = s.run('Commit the data that changed', { REGISTRY: 'success', FRESHMAN_LEVEL: 'false' });
+      expect(r.code, r.log).toBe(0);
+      expect(r.output).toEqual({ snapshot: 'true', stats: 'false', jv: 'true', freshman: 'false', rosters: 'false', changed: 'true' });
+      const [subject, ...files] = committed(s);
+      expect(subject).toMatch(/^data: refresh volleyball \d{4}-\d\d-\d\d · 4 games, 2 finals · 5 players · JV 6 games, 3 final$/);
+      expect(files.sort()).toEqual(['data/volleyball/claims.json', 'data/volleyball/jv.json', 'data/volleyball/snapshot.json', 'data/volleyball/snapshot.meta.json']);
+      rmSync(s.dir, { recursive: true, force: true });
+    });
+
+    it('a sport with one: counts and commits the freshman games, and drops a snapshot whose content did not change', () => {
+      const s = scratch('soccer', { ...base, 'freshman.json': { counts: { games: 1, finals: 0 } } });
+      // Only the run timestamp moved: the same contentHash on the same Pacific day.
+      s.write('data/soccer/snapshot.json', { games: [], fetchedAt: 'later' });
+      s.write('data/soccer/claims.json', { claims: [] });
+      s.write('data/soccer/freshman.json', { counts: { games: 4, finals: 2 } });
+      const r = s.run('Commit the data that changed', { REGISTRY: 'success', FRESHMAN_LEVEL: 'true' });
+      expect(r.code, r.log).toBe(0);
+      expect(r.output).toEqual({ snapshot: 'false', stats: 'false', jv: 'false', freshman: 'true', rosters: 'false', changed: 'true' });
+      const [subject, ...files] = committed(s);
+      expect(subject).toMatch(/· JV 2 games, 1 final · freshman 4 games, 2 final$/);
+      expect(files).toEqual(['data/soccer/freshman.json']);
+      // The snapshot went back to the committed one, and the new, untracked claims file with it.
+      expect(s.git('status', '--porcelain')).toBe('');
+      rmSync(s.dir, { recursive: true, force: true });
+    });
+
+    it('commits the rosters with the registry rebuilt from them, and neither when the registry step did not succeed', () => {
+      const changed = () => {
+        const s = scratch('basketball', { ...base, 'freshman.json': { counts: { games: 1, finals: 0 } } });
+        s.write('data/basketball/rosters.json', { v: 2 });
+        s.write('data/players.json', { v: 2 });
+        return s;
+      };
+      const ok = changed();
+      const r = ok.run('Commit the data that changed', { REGISTRY: 'success', FRESHMAN_LEVEL: 'true' });
+      expect(r.output.rosters, r.log).toBe('true');
+      expect(committed(ok).slice(1).sort()).toEqual(['data/basketball/rosters.json', 'data/players.json']);
+      rmSync(ok.dir, { recursive: true, force: true });
+      const failed = changed();
+      const f = failed.run('Commit the data that changed', { REGISTRY: 'failure', FRESHMAN_LEVEL: 'true' });
+      expect(f.code, f.log).toBe(0);
+      expect(f.output).toMatchObject({ rosters: 'false', changed: 'false' });
+      expect(committed(failed)[0]).toBe('init');
+      expect(failed.git('status', '--porcelain')).toBe('');
+      rmSync(failed.dir, { recursive: true, force: true });
+    });
+  });
+});
+
+describe.each([
+  { sport: 'soccer', text: updateSoccer, crons: ['30 14 * 1-3,11-12 *', '30 5 * 1-3,11-12 *'] },
+  // After the other two refreshes, in the basketball season's months.
+  { sport: 'basketball', text: updateBasketball, crons: ['7 15 * 1-3,11-12 *', '7 6 * 1-3,11-12 *'] },
+  // Owner decision, 2026-11-21: weekly, Saturday mornings, with the season over; after field hockey's refresh.
+  { sport: 'volleyball', text: updateVolleyball, crons: ['20 14 * 8-11 6'] },
+])('the $sport refresh', ({ sport, text, crons }) => {
+  const w = withOf(text);
+
+  it(`calls the shared job for ${sport}, with the manual force and nothing else of its own to run`, () => {
+    expect(text).toMatch(/^jobs:\n {2}refresh:\n(?: {4}#.*\n)* {4}uses: \.\/\.github\/workflows\/update-data-sport\.yml\n {4}with:$/m);
+    expect(text).not.toMatch(/^\s*(steps|runs-on):/m);
+    expect(w.sport).toBe(sport);
+    expect(w.force).toBe("${{ github.event_name == 'workflow_dispatch' && inputs.force }}");
+    expect(text).toMatch(/^ {2}workflow_dispatch:\n {4}inputs:\n {6}force:\n {8}description: .*\n {8}type: boolean\n {8}default: false$/m);
+    expect(text).toContain(`name: update-data-${sport}\n`);
+  });
+
+  it('passes only inputs the shared job declares', () => {
+    const declared = [...updateSport.slice(0, updateSport.indexOf('\npermissions:')).matchAll(/^ {6}(\w+):$/gm)].map((m) => m[1]);
+    expect(declared).toEqual(['sport', 'force', 'fetch_args', 'jv_args', 'freshman', 'rosters_cron', 'tests']);
+    for (const key of Object.keys(w)) expect(declared, key).toContain(key);
+  });
+
+  it('gives the job the permissions it uses: it can be given no more than its caller has', () => {
+    expect(text).toMatch(/^permissions:\n {2}contents: write\n(?: {2}#.*\n)* {2}issues: write$/m);
+  });
+
+  it('runs on its own crons', () => {
+    expect(cronsOf(text)).toEqual(crons);
+  });
+
+  it('tests the data files it just wrote, with test files that exist', () => {
+    const files = w.tests.split(' ');
+    expect(files[0]).toBe(`tests/${sport}.test.ts`);
+    // The file that follows every old game URL of the snapshot to its page (lib/game-urls.ts aliases).
+    expect(files).toContain('tests/game-aliases.test.ts');
+    for (const f of files) expect(existsSync(path.join(REPO, f)), f).toBe(true);
+  });
+
+  if (sport === 'volleyball') {
+    it('reads no si.com page, no school calendar and no cifsshome.org listing', () => {
+      // A girls volleyball season is past the listing's 60-page cap in every Section, so its report is never whole.
+      expect(w.fetch_args).toBe('--no-sblive --no-vnn --no-cifss');
+      expect(w.jv_args).toBe('--no-sblive');
+    });
+
+    it('has no freshman level, and reads the roster pages on every run, the refresh being weekly itself', () => {
+      expect(w.freshman).toBeUndefined();
+      expect(w.rosters_cron).toBeUndefined();
+      expect(existsSync(path.join(REPO, 'data', sport, 'freshman.json'))).toBe(false);
+    });
+  } else {
+    it('reads si.com (scores and JV team pages) but no school calendar, which is field hockey’s', () => {
+      expect(w.fetch_args).toBe('--no-vnn');
+      expect(w.jv_args).toBeUndefined();
+    });
+
+    it('has a freshman level, and reads the roster pages on its Monday morning cron, which exists', () => {
+      expect(w.freshman).toBe('true');
+      expect(existsSync(path.join(REPO, 'data', sport, 'freshman.json'))).toBe(true);
+      expect(crons).toContain(w.rosters_cron);
+      // The morning run: its hour (UTC) is 14 or 15, never an evening run's.
+      expect(Number(w.rosters_cron.split(' ')[1])).toBeGreaterThanOrEqual(13);
+    });
+  }
+});
+
+describe('the refreshes never run beside each other', () => {
+  it('one concurrency group, never cancelled: field hockey’s and every sport’s', () => {
     // The festival's and Shooting Star's refreshes alone have their own groups (their headers say why); only each
     // writes its event's file.
     for (const u of updates.filter((u) => u !== updateFestival && u !== updateShootingStar)) {
@@ -341,216 +655,6 @@ describe('the soccer refresh', () => {
     expect(updateFestival).toMatch(/^concurrency:\n {2}group: update-data-festival\n {2}cancel-in-progress: false$/m);
     expect(updateShootingStar).toMatch(/^concurrency:\n {2}group: update-data-shootingstar\n {2}cancel-in-progress: false$/m);
   });
-
-  it('commits and restores only data/soccer/ files, and the player registry its rosters rebuild', () => {
-    const paths = [...updateSoccer.matchAll(/\bdata\/[\w./-]+\.json/g)].map((m) => m[0]);
-    expect(paths.length).toBeGreaterThan(0);
-    // The files filed by person are staged only through \`$registry\` (scripts/refresh-player-registry.sh --files), when a rebuild re-keys them.
-    const curated = ['data/player-accounts.json', 'data/commitments.json', 'data/*/clubs.json'];
-    for (const p of paths) expect(p.startsWith('data/soccer/') || p === 'data/players.json' || p === 'data/player-identity.json' || curated.includes(p), p).toBe(true);
-  });
-
-  it('rebuilds and tests the player registry after the roster fetch, and never fails the refresh over it', () => {
-    const body = stepBody(updateSoccer, 'Rebuild the player registry');
-    expect(body).toContain('run: scripts/refresh-player-registry.sh soccer');
-    expect(body).toContain('continue-on-error: true');
-    const order = ['Fetch rosters', 'Rebuild the player registry', 'Test'].map((n) => updateSoccer.indexOf(`- name: ${n}\n`));
-    expect(order.every((i) => i >= 0)).toBe(true);
-    expect([...order].sort((a, b) => a - b)).toEqual(order);
-    // The Test step puts back only the file group the tests refuse; its rosters group carries the registry rebuilt
-    // from them (scripts/refresh-test.sh, tests/refresh-test.test.ts).
-    expect(stepBody(updateSoccer, 'Test')).toContain('run: scripts/refresh-test.sh soccer tests/');
-    // Roster drift is reported after the tests, never fatal, and before the commit.
-    const drift = stepBody(updateSoccer, 'Report roster drift');
-    expect(drift).toContain('run: pnpm -s roster-drift --github');
-    expect(drift).toContain('continue-on-error: true');
-    expect(updateSoccer.indexOf('- name: Test\n')).toBeLessThan(updateSoccer.indexOf('- name: Report roster drift\n'));
-    expect(updateSoccer.indexOf('- name: Report roster drift\n')).toBeLessThan(updateSoccer.indexOf('- name: Commit the data that changed\n'));
-    // A registry step that did not succeed, its timeout included (which kills the script before it restores),
-    // commits neither rosters nor registry.
-    const commit = stepBody(updateSoccer, 'Commit the data that changed');
-    expect(commit).toContain('REGISTRY: ${{ steps.registry.outcome }}');
-    expect(commit).toContain('registry="$(scripts/refresh-player-registry.sh --files)"\n          if [ "$REGISTRY" != "success" ]; then\n            git checkout -- data/soccer/rosters.json data/soccer/jv-rosters.json $registry');
-    expect(commit.indexOf('"$REGISTRY" != "success"')).toBeLessThan(commit.indexOf('git add'));
-    // A rebase onto a commit that changed the registry's curation rebuilds and retests it before pushing, or pushes nothing.
-    const push = stepBody(updateSoccer, 'Push');
-    // ($registry carries the files filed by person: a rebuild that re-keys them commits them, never holds the refresh back.)
-    expect(push).toContain('git diff --quiet "$before" HEAD~1 -- data/player-identity.json $registry');
-    expect(push).toContain('pnpm -s build-players --no-stamp \\\n');
-    expect(push).not.toMatch(/build-players --no-stamp && git diff --quiet/);
-    expect(push).toContain('&& pnpm exec vitest run tests/players-registry.test.ts');
-    expect(push.indexOf('git pull --rebase')).toBeLessThan(push.indexOf('build-players'));
-    expect(push.indexOf('build-players')).toBeLessThan(push.indexOf('git push'));
-  });
-
-  it('tests the soccer data files it just wrote', () => {
-    expect(stepBody(updateSoccer, 'Test')).toContain('scripts/refresh-test.sh soccer tests/soccer.test.ts');
-  });
-
-  it('reads si.com (scores and JV team pages) but no school calendar, which is field hockey’s', () => {
-    expect(stepBody(updateSoccer, 'Fetch data')).toContain('args=(--no-vnn)');
-    expect(stepBody(updateSoccer, 'Fetch data')).not.toContain('--no-sblive');
-    expect(stepBody(updateSoccer, 'Fetch JV games')).not.toContain('--no-sblive');
-  });
-});
-
-describe('the basketball refresh', () => {
-  it('builds the basketball data: SCVAL_SPORT=basketball for the whole job', () => {
-    expect(updateBasketball).toMatch(/^ {4}env:\n {6}SCVAL_SPORT: basketball$/m);
-  });
-
-  it('commits and restores only data/basketball/ files, and the player registry its rosters rebuild', () => {
-    const paths = [...updateBasketball.matchAll(/\bdata\/[\w./-]+\.json/g)].map((m) => m[0]);
-    expect(paths.length).toBeGreaterThan(0);
-    // The files filed by person are staged only through \`$registry\` (scripts/refresh-player-registry.sh --files), when a rebuild re-keys them.
-    const curated = ['data/player-accounts.json', 'data/commitments.json', 'data/*/clubs.json'];
-    for (const p of paths) expect(p.startsWith('data/basketball/') || p === 'data/players.json' || p === 'data/player-identity.json' || curated.includes(p), p).toBe(true);
-  });
-
-  it('rebuilds and tests the player registry after the roster fetch, and never fails the refresh over it', () => {
-    const body = stepBody(updateBasketball, 'Rebuild the player registry');
-    expect(body).toContain('run: scripts/refresh-player-registry.sh basketball');
-    expect(body).toContain('continue-on-error: true');
-    const order = ['Fetch rosters', 'Rebuild the player registry', 'Test'].map((n) => updateBasketball.indexOf(`- name: ${n}\n`));
-    expect(order.every((i) => i >= 0)).toBe(true);
-    expect([...order].sort((a, b) => a - b)).toEqual(order);
-    // The Test step puts back only the file group the tests refuse; its rosters group carries the registry rebuilt
-    // from them (scripts/refresh-test.sh, tests/refresh-test.test.ts).
-    expect(stepBody(updateBasketball, 'Test')).toContain('run: scripts/refresh-test.sh basketball tests/');
-    // Roster drift is reported after the tests, never fatal, and before the commit.
-    const drift = stepBody(updateBasketball, 'Report roster drift');
-    expect(drift).toContain('run: pnpm -s roster-drift --github');
-    expect(drift).toContain('continue-on-error: true');
-    expect(updateBasketball.indexOf('- name: Test\n')).toBeLessThan(updateBasketball.indexOf('- name: Report roster drift\n'));
-    expect(updateBasketball.indexOf('- name: Report roster drift\n')).toBeLessThan(updateBasketball.indexOf('- name: Commit the data that changed\n'));
-    // A registry step that did not succeed, its timeout included (which kills the script before it restores),
-    // commits neither rosters nor registry.
-    const commit = stepBody(updateBasketball, 'Commit the data that changed');
-    expect(commit).toContain('REGISTRY: ${{ steps.registry.outcome }}');
-    expect(commit).toContain('registry="$(scripts/refresh-player-registry.sh --files)"\n          if [ "$REGISTRY" != "success" ]; then\n            git checkout -- data/basketball/rosters.json data/basketball/jv-rosters.json $registry');
-    expect(commit.indexOf('"$REGISTRY" != "success"')).toBeLessThan(commit.indexOf('git add'));
-    // A rebase onto a commit that changed the registry's curation rebuilds and retests it before pushing, or pushes nothing.
-    const push = stepBody(updateBasketball, 'Push');
-    // ($registry carries the files filed by person: a rebuild that re-keys them commits them, never holds the refresh back.)
-    expect(push).toContain('git diff --quiet "$before" HEAD~1 -- data/player-identity.json $registry');
-    expect(push).toContain('pnpm -s build-players --no-stamp \\\n');
-    expect(push).not.toMatch(/build-players --no-stamp && git diff --quiet/);
-    expect(push).toContain('&& pnpm exec vitest run tests/players-registry.test.ts');
-    expect(push.indexOf('git pull --rebase')).toBeLessThan(push.indexOf('build-players'));
-    expect(push.indexOf('build-players')).toBeLessThan(push.indexOf('git push'));
-  });
-
-  it('tests the basketball data files it just wrote, with test files that exist', () => {
-    const body = stepBody(updateBasketball, 'Test');
-    const files = [...body.matchAll(/tests\/[\w.-]+\.test\.ts/g)].map((m) => m[0]);
-    expect(files).toContain('tests/basketball.test.ts');
-    for (const f of new Set(files)) expect(existsSync(path.join(REPO, f)), f).toBe(true);
-  });
-
-  it('reads si.com (scores and JV team pages) but no school calendar, which is field hockey’s', () => {
-    expect(stepBody(updateBasketball, 'Fetch data')).toContain('args=(--no-vnn)');
-    expect(stepBody(updateBasketball, 'Fetch data')).not.toContain('--no-sblive');
-    expect(stepBody(updateBasketball, 'Fetch JV games')).not.toContain('--no-sblive');
-  });
-
-  it('runs in the basketball season’s months, after the other two refreshes', () => {
-    const crons = [...updateBasketball.matchAll(/cron: '([^']+)'/g)].map((m) => m[1]);
-    expect(crons).toEqual(['7 15 * 1-3,11-12 *', '7 6 * 1-3,11-12 *']);
-  });
-});
-
-describe('the volleyball refresh', () => {
-  it('builds the volleyball data: SCVAL_SPORT=volleyball for the whole job', () => {
-    expect(updateVolleyball).toMatch(/^ {4}env:\n {6}SCVAL_SPORT: volleyball$/m);
-  });
-
-  it('commits and restores only data/volleyball/ files, and the player registry its rosters rebuild', () => {
-    const paths = [...updateVolleyball.matchAll(/\bdata\/[\w./-]+\.json/g)].map((m) => m[0]);
-    expect(paths.length).toBeGreaterThan(0);
-    // The files filed by person are staged only through \`$registry\` (scripts/refresh-player-registry.sh --files), when a rebuild re-keys them.
-    const curated = ['data/player-accounts.json', 'data/commitments.json', 'data/*/clubs.json'];
-    for (const p of paths) expect(p.startsWith('data/volleyball/') || p === 'data/players.json' || p === 'data/player-identity.json' || curated.includes(p), p).toBe(true);
-  });
-
-  it('rebuilds and tests the player registry after the roster fetch, and never fails the refresh over it', () => {
-    const body = stepBody(updateVolleyball, 'Rebuild the player registry');
-    expect(body).toContain('run: scripts/refresh-player-registry.sh volleyball');
-    expect(body).toContain('continue-on-error: true');
-    const order = ['Fetch rosters', 'Rebuild the player registry', 'Test'].map((n) => updateVolleyball.indexOf(`- name: ${n}\n`));
-    expect(order.every((i) => i >= 0)).toBe(true);
-    expect([...order].sort((a, b) => a - b)).toEqual(order);
-    // The Test step puts back only the file group the tests refuse; its rosters group carries the registry rebuilt
-    // from them (scripts/refresh-test.sh, tests/refresh-test.test.ts).
-    expect(stepBody(updateVolleyball, 'Test')).toContain('run: scripts/refresh-test.sh volleyball tests/');
-    // Roster drift is reported after the tests, never fatal, and before the commit.
-    const drift = stepBody(updateVolleyball, 'Report roster drift');
-    expect(drift).toContain('run: pnpm -s roster-drift --github');
-    expect(drift).toContain('continue-on-error: true');
-    expect(updateVolleyball.indexOf('- name: Test\n')).toBeLessThan(updateVolleyball.indexOf('- name: Report roster drift\n'));
-    expect(updateVolleyball.indexOf('- name: Report roster drift\n')).toBeLessThan(updateVolleyball.indexOf('- name: Commit the data that changed\n'));
-    // A registry step that did not succeed, its timeout included (which kills the script before it restores),
-    // commits neither rosters nor registry.
-    const commit = stepBody(updateVolleyball, 'Commit the data that changed');
-    expect(commit).toContain('REGISTRY: ${{ steps.registry.outcome }}');
-    expect(commit).toContain('registry="$(scripts/refresh-player-registry.sh --files)"\n          if [ "$REGISTRY" != "success" ]; then\n            git checkout -- data/volleyball/rosters.json data/volleyball/jv-rosters.json $registry');
-    expect(commit.indexOf('"$REGISTRY" != "success"')).toBeLessThan(commit.indexOf('git add'));
-    // A rebase onto a commit that changed the registry's curation rebuilds and retests it before pushing, or pushes nothing.
-    const push = stepBody(updateVolleyball, 'Push');
-    // ($registry carries the files filed by person: a rebuild that re-keys them commits them, never holds the refresh back.)
-    expect(push).toContain('git diff --quiet "$before" HEAD~1 -- data/player-identity.json $registry');
-    expect(push).toContain('pnpm -s build-players --no-stamp \\\n');
-    expect(push).not.toMatch(/build-players --no-stamp && git diff --quiet/);
-    expect(push).toContain('&& pnpm exec vitest run tests/players-registry.test.ts');
-    expect(push.indexOf('git pull --rebase')).toBeLessThan(push.indexOf('build-players'));
-    expect(push.indexOf('build-players')).toBeLessThan(push.indexOf('git push'));
-  });
-
-  it('tests the volleyball data files it just wrote, with test files that exist', () => {
-    const body = stepBody(updateVolleyball, 'Test');
-    const files = [...body.matchAll(/tests\/[\w.-]+\.test\.ts/g)].map((m) => m[0]);
-    // …and the file that follows every old game URL of the snapshot to its page (lib/game-urls.ts aliases).
-    expect(files).toEqual(['tests/volleyball.test.ts', 'tests/game-aliases.test.ts']);
-    for (const f of files) expect(existsSync(path.join(REPO, f)), f).toBe(true);
-  });
-
-  it('reads no si.com page, no school calendar and no cifsshome.org listing', () => {
-    // A girls volleyball season is past the listing's 60-page cap in every Section, so its report is never whole.
-    expect(stepBody(updateVolleyball, 'Fetch data')).toContain('--no-sblive --no-vnn --no-cifss');
-    expect(stepBody(updateVolleyball, 'Fetch JV games')).toContain('--no-sblive');
-  });
-
-  it('runs once a week in the fall season’s months, after field hockey’s refresh', () => {
-    // Owner decision, 2026-11-21: weekly, Saturday mornings, with the season over.
-    const crons = [...updateVolleyball.matchAll(/cron: '([^']+)'/g)].map((m) => m[1]);
-    expect(crons).toEqual(['20 14 * 8-11 6']);
-  });
-
-  it('reads the roster pages on every run, the refresh being weekly itself', () => {
-    const body = stepBody(updateVolleyball, 'Fetch rosters');
-    expect(body).not.toContain('$SCHEDULE');
-    expect(body).toContain('pnpm fetch-rosters || rc=1');
-    expect(body).toContain('pnpm fetch-rosters --level jv || rc=1');
-  });
-});
-
-describe('the roster pages are read weekly', () => {
-  // Owner decision, 2026-11-13: one scheduled run a week reads the roster pages (the Monday morning run,
-  // Pacific); a manual run always does. The gate names a cron, so it must name one the workflow has.
-  // (Volleyball's refresh is itself weekly since 2026-11-21, so it reads them on every run; see above.)
-  for (const [name, text] of [['soccer', updateSoccer], ['basketball', updateBasketball]] as const) {
-    it(`${name}: only the Monday morning cron reads them, and that cron exists`, () => {
-      const body = stepBody(text, 'Fetch rosters');
-      const gate = body.match(/"\$SCHEDULE" != '([^']+)'/);
-      expect(gate, 'the Fetch rosters step names the cron that reads rosters').not.toBeNull();
-      const crons = [...text.matchAll(/cron: '([^']+)'/g)].map((m) => m[1]);
-      expect(crons).toContain(gate![1]);
-      // The morning run: its hour (UTC) is 14 or 15, never an evening run's.
-      expect(Number(gate![1].split(' ')[1])).toBeGreaterThanOrEqual(13);
-      expect(body).toContain('TZ=America/Los_Angeles date +%u)" != 1');
-      expect(body).toMatch(/if \[ "\$EVENT" = schedule \]/);
-      expect(body).toContain('pnpm fetch-rosters || rc=1');
-    });
-  }
 });
 
 describe('the manual fetch inputs', () => {

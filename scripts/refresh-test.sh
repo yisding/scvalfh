@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The Test step of the soccer, basketball and volleyball refreshes (update-data-<sport>.yml): run the sport's tests on
+# The Test step of the soccer, basketball and volleyball refreshes (their one job, update-data-sport.yml): run the sport's tests on
 # what the run just fetched, and when they fail, find the one file group they refuse and put only that one back.
 #
 #   scripts/refresh-test.sh <sport> <test file>...
