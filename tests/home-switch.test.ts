@@ -1,0 +1,209 @@
+/**
+ * The home page's switch (lib/sports/current.ts SPORT_HOME, lib/home.ts; docs/MULTI-SPORT.md, "The home page and the
+ * high school season", owner, 2026-12-06; DESIGN §40). `/` is the score day view in every build but volleyball's,
+ * where from December 2026 to the August rollover it is the club season's hub, and today's score view is /schedule.
+ *
+ * The helpers as plain functions, for both homes; each build's committed value, named once (COMMITTED_HOME, the one
+ * line that changes when the switch is set back); then the volleyball build with the home forced each way
+ * (tests/home-build.ts), so what each state renders stays tested whichever way the switch stands; and field hockey's
+ * build as it was. Structural only: no team, count or date of a season.
+ */
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { createElement, type ReactElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+
+import { canonicalPath, homeExact, homePagePath, scoresDayHref } from '../lib/home';
+import { SPORT_IDS, type SportHome, type SportId } from '../lib/sports/current';
+import { REPO } from './helpers';
+import { restoreBuild, stubBuild } from './home-build';
+import { sourceFiles } from './import-graph';
+import { textOf } from './ui/html-text';
+
+/**
+ * Each build's home as committed. Volleyball's entry is the one test line that changes with SPORT_HOME (README,
+ * "Rolling a build to a new season").
+ */
+const COMMITTED_HOME: Record<SportId, SportHome> = {
+  'field-hockey': 'scores',
+  soccer: 'scores',
+  basketball: 'scores',
+  volleyball: 'club-season',
+  'val-soccer': 'scores',
+};
+
+describe('lib/home.ts, as plain functions', () => {
+  it('names the own address of the page `/` renders', () => {
+    expect(homePagePath('scores')).toBe('/schedule');
+    expect(homePagePath('club-season')).toBe('/club-season');
+  });
+
+  it('makes that page canonically `/`, and every other its own address', () => {
+    expect(canonicalPath('/schedule', 'scores')).toBe('/');
+    expect(canonicalPath('/club-season', 'scores')).toBe('/club-season');
+    expect(canonicalPath('/club-season', 'club-season')).toBe('/');
+    expect(canonicalPath('/schedule', 'club-season')).toBe('/schedule');
+    expect(canonicalPath('/standings', 'club-season')).toBe('/standings');
+  });
+
+  it('links the snapshot’s own day to today’s score view, and any other day to its own page', () => {
+    expect(scoresDayHref('2026-11-28', '2026-11-28', 'scores')).toBe('/');
+    expect(scoresDayHref('2026-11-28', '2026-11-28', 'club-season')).toBe('/schedule');
+    for (const home of ['scores', 'club-season'] as const) {
+      expect(scoresDayHref('2026-11-21', '2026-11-28', home)).toBe('/scores/2026-11-21');
+    }
+  });
+
+  it('lights a link on `/` only when `/` is its page', () => {
+    expect(homeExact('/schedule', 'scores')).toEqual(['/']);
+    expect(homeExact('/schedule#2026-09-24', 'scores')).toEqual(['/']);
+    expect(homeExact('/schedule', 'club-season')).toBeUndefined();
+    expect(homeExact('/club-season', 'club-season')).toEqual(['/']);
+    expect(homeExact('/club-season', 'scores')).toBeUndefined();
+    expect(homeExact('/standings', 'scores')).toBeUndefined();
+  });
+});
+
+describe('the committed switch', () => {
+  it('keeps "Home is Scores" in every build but volleyball’s', () => {
+    for (const sport of SPORT_IDS.filter((s) => s !== 'volleyball')) expect(COMMITTED_HOME[sport], sport).toBe('scores');
+  });
+
+  describe.each(SPORT_IDS)('the %s build, nothing forced', (sport) => {
+    let current: typeof import('../lib/sports/current');
+    let home: typeof import('../lib/home');
+
+    beforeAll(async () => {
+      stubBuild(sport);
+      current = await import('../lib/sports/current');
+      home = await import('../lib/home');
+    });
+
+    afterAll(restoreBuild);
+
+    it('has the committed home, and the hub only in volleyball’s', () => {
+      expect(current.SPORT_HOME).toBe(COMMITTED_HOME[sport]);
+      expect(current.HAS_CLUB_HUB).toBe(sport === 'volleyball');
+      if (current.SPORT_HOME === 'club-season') expect(current.HAS_CLUB_HUB).toBe(true);
+    });
+
+    it('puts today’s score view at `/` where home is Scores, at /schedule where it is not', () => {
+      expect(home.TODAY_SCORES_PATH).toBe(current.SPORT_HOME === 'scores' ? '/' : '/schedule');
+      expect(home.HOME_IS_SCORES).toBe(current.SPORT_HOME === 'scores');
+      expect(home.HOME_PAGE_PATH).toBe(current.SPORT_HOME === 'scores' ? '/schedule' : '/club-season');
+    });
+  });
+
+  describe('a build with no hub', () => {
+    afterAll(restoreBuild);
+
+    it('cannot be given the club season as its home', async () => {
+      stubBuild('soccer', 'club-season');
+      await expect(import('../lib/home')).rejects.toThrow(/SPORT_HOME is club-season in a build with no \/club-season page/);
+    });
+  });
+});
+
+interface Rendered {
+  meta: import('next').Metadata;
+  element: ReactElement<{ before?: unknown }>;
+  html: string;
+  privacy: string;
+}
+
+/** /schedule's metadata, element and markup and /about's privacy paragraph, in the build the stubs set. */
+async function renderScoreView(): Promise<Rendered> {
+  const schedule = await import('../app/schedule/page');
+  const { PrivacySection } = await import('../components/about/sections/PrivacySection');
+  const element = schedule.default() as ReactElement<{ before?: unknown }>;
+  return {
+    meta: await schedule.generateMetadata(),
+    element,
+    html: renderToStaticMarkup(element),
+    privacy: textOf(renderToStaticMarkup(createElement(PrivacySection))),
+  };
+}
+
+/** The date bar's cells and step arrows: every link whose class is `sx-day` or `sx-iconbtn`. */
+function dateBarLinks(html: string) {
+  return [...html.matchAll(/<a\b([^>]*\bclass="(?:sx-day|sx-iconbtn)"[^>]*)>/g)].map((m) => ({
+    href: m[1].match(/ href="([^"]+)"/)?.[1],
+    today: m[1].includes(' data-today=""'),
+  }));
+}
+
+describe.each(['club-season', 'scores'] as const)('the volleyball build with home forced to %s', (home) => {
+  let r: Rendered;
+
+  beforeAll(async () => {
+    stubBuild('volleyball', home);
+    r = await renderScoreView();
+  }, 600_000);
+
+  afterAll(restoreBuild);
+
+  const ownAddress = home === 'scores' ? '/' : '/schedule';
+
+  it(`gives /schedule the canonical and Open Graph address ${ownAddress}`, () => {
+    expect(r.meta.alternates?.canonical).toBe(ownAddress);
+    expect(r.meta.openGraph?.url).toBe(ownAddress);
+  });
+
+  it('keeps /schedule the score view: one h1, "Scores, <date>"', () => {
+    expect(r.html.split('<h1').length - 1).toBe(1);
+    expect(textOf(r.html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)![0]).trim()).toMatch(/^Scores, /);
+  });
+
+  it(`links the date bar’s Today cell to ${ownAddress}`, () => {
+    const links = dateBarLinks(r.html);
+    const today = links.filter((l) => l.today);
+    expect(today.length).toBeGreaterThan(0);
+    for (const l of today) expect(l.href).toBe(ownAddress);
+    if (home === 'club-season') expect(links.filter((l) => l.href === '/')).toEqual([]);
+  });
+
+  it(home === 'club-season' ? 'carries the first-visit block on /schedule' : 'leaves the first-visit block to `/`', () => {
+    expect(r.element.props.before === undefined).toBe(home === 'scores');
+    expect(r.html.split('id="find-your-team"').length - 1).toBe(home === 'scores' ? 0 : 1);
+  });
+
+  it('says on /about where the league choice is seen', () => {
+    if (home === 'scores') {
+      expect(r.privacy).toContain('the league you chose to see on the home page');
+    } else {
+      expect(r.privacy).toContain('the league you chose to see on the scores pages');
+      expect(r.privacy).not.toContain('home page');
+    }
+  });
+});
+
+describe('the field hockey build (nothing stubbed): Home is Scores, as before', () => {
+  let r: Rendered;
+
+  beforeAll(async () => {
+    restoreBuild();
+    r = await renderScoreView();
+  }, 600_000);
+
+  it('keeps /schedule canonically `/`, with no first-visit block of its own', () => {
+    expect(r.meta.alternates?.canonical).toBe('/');
+    expect(r.meta.openGraph?.url).toBe('/');
+    expect(r.element.props.before).toBeUndefined();
+    expect(r.html).not.toContain('id="find-your-team"');
+  });
+
+  it('says on /about that the league choice is seen on the home page', () => {
+    expect(r.privacy).toContain('the league you chose to see on the home page');
+  });
+});
+
+describe('the links that meant today’s scores', () => {
+  it('are built by lib/home.ts scoresDayHref, never by hand as `x === today ? \'/\' : …`', () => {
+    const files = ['app', 'components'].flatMap((dir) => sourceFiles(path.join(REPO, dir)));
+    expect(files.length).toBeGreaterThan(0);
+    const byHand = files.filter((f) => /=== \w+(\(\))? \? '\/' :/.test(readFileSync(f, 'utf8')));
+    expect(byHand.map((f) => path.relative(REPO, f))).toEqual([]);
+  });
+});

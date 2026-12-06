@@ -11,7 +11,8 @@ import { SPORT } from '../../../lib/sports/current';
 
 /**
  * `/scores/[date]` — one day's scores (DESIGN §33): the Scores page (components/schedule/ScoreDay.tsx)
- * for that date. `/` and `/schedule` are the same view for today's Pacific date.
+ * for that date. `/schedule` is the same view for today's Pacific date, and so is `/` where home is Scores
+ * (lib/home.ts).
  *
  * One prerendered page per date that actually has a contest (one per game date in the snapshot).
  * Unknown dates `notFound()` rather than rendering an empty day, because an empty day and a day with

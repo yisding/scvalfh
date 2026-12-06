@@ -4,7 +4,8 @@ import TeamFinder from '../search/TeamFinder';
 import type { SearchIndex } from '../../lib/search';
 
 /**
- * The first-visit block on `/` (DESIGN §33, "Home is Scores"): ONE finder over every team, both
+ * The first-visit block on today's score view (`/`, or `/schedule` while `/` is the club season's home,
+ * app/schedule/page.tsx; DESIGN §33, "Home is Scores", and §40): ONE finder over every team, both
  * regions, on one 44px line (its heading is for screen readers; the field's prompt says the same).
  * The page hands it to the score day view, which prints it at the top of the main column, under the
  * date bar. Phones and tablets only: from 1024 the header carries a team search field on the same
