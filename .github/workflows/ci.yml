@@ -451,8 +451,9 @@ jobs:
 
       # The same three assertions as the a11y job, on this sport's build: each reads data/<sport>/ through
       # lib/sports/current.ts DATA_DIR. A high school build has the recruiting pages (HAS_RECRUITING: /clubs,
-      # /clubs/<slug>, /commits, /recruiting; read sensibly with an empty clubs.json too); the routes only field
-      # hockey has (HAS_CLUB_CALENDAR, the draft) are expected to be absent.
+      # /clubs/<slug>, /commits, /recruiting; read sensibly with an empty clubs.json too); the routes a build does not
+      # have are expected to be absent: the draft (field hockey's), /club-calendar (HAS_CLUB_CALENDAR: field hockey's
+      # and volleyball's), /club-season (HAS_CLUB_HUB: volleyball's).
       - name: Assert every route is static
         run: pnpm assert:prerender
 
