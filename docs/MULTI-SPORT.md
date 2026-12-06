@@ -824,7 +824,8 @@ tests and green on its own:
    17s teams that have no region and no `club_team_id`, read twice today, and one of two rows that share a code)
    and one row the rule skips today would come in (a 13s team whose `club_team_id` an earlier row also carries),
    none of them among the 147 rosters the ties cite; the kept file would change, so the rule waits for a person; `HttpClient`'s rules
-   replace the script's (a 4xx fails at once where every failure was retried, 1 s and 2 s between tries, a 15 s
+   replace the script's (any 4xx but a 429 fails at once where every failure was retried; a 429, a 5xx, a timeout
+   or a dropped connection gets three tries, about 1 s and then 2 s apart or the server's Retry-After, a 15 s
    timeout, starts a second apart, a retry's too: the client's gate spaces only each address's first try, so
    `lib/sources/tm2sign.ts`'s `pacedFetch` wraps the fetch it is handed and spaces every attempt, and
    `lib/sources/http.ts` is not changed); paging as corrected in §1.18 (only matches stop at 100 unpaged; the source's
