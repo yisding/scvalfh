@@ -64,6 +64,12 @@ export interface NavLinkProps {
   leagueHrefs?: Readonly<Partial<Record<LeagueId, string>>>;
   /** `{ slug: league }` for every team, so `/teams/<slug>` has a page league. */
   slugLeague?: Readonly<Record<TeamSlug, LeagueId>>;
+  /**
+   * Other paths that are this link's own page: `['/']` on the link whose page the home page is (lib/home.ts
+   * homeExact, passed by the server bars). Scores in a build whose home is the score view, Club season in the build
+   * whose home is the club season's hub (DESIGN §40).
+   */
+  exact?: readonly string[];
 }
 
 /**
@@ -73,14 +79,6 @@ export interface NavLinkProps {
  */
 const SECTION_PREFIXES: Readonly<Record<string, readonly string[]>> = {
   '/schedule': ['/scores/', '/game/'],
-};
-
-/**
- * Paths that ARE a section's own page without being its href. Home is the Scores page (the score
- * day view opened on today), so the Scores item is the current page on `/`, in both bars.
- */
-const SECTION_EXACT: Readonly<Record<string, readonly string[]>> = {
-  '/schedule': ['/'],
 };
 
 /**
@@ -100,9 +98,12 @@ function activeState(
   pathname: string,
   href: string,
   leagueHrefs?: Readonly<Partial<Record<string, string>>>,
+  exact?: readonly string[],
 ): ActiveState {
   const path = pathOf(href);
-  if (pathname === path || SECTION_EXACT[path]?.includes(pathname)) return 'page';
+  // `exact`: the paths that ARE the link's own page without being its href. The home page is one link's own page;
+  // which one is the build's (lib/home.ts), so the server bars pass it and the link lights on `/` in both bars.
+  if (pathname === path || exact?.includes(pathname)) return 'page';
   if (Object.values(leagueHrefs ?? {}).some((h) => h !== undefined && pathOf(h) === pathname)) {
     return 'page';
   }
@@ -113,13 +114,17 @@ function activeState(
   return null;
 }
 
-/** Prefix matching on the BASE href: '/standings' is active on '/standings' and '/standings/bval'. */
+/**
+ * Prefix matching on the BASE href: '/standings' is active on '/standings' and '/standings/bval'. `exact` is the
+ * link's own (NavLinkProps.exact): `['/']` on the link whose page the home page is.
+ */
 export function isActive(
   pathname: string,
   href: string,
   leagueHrefs?: Readonly<Partial<Record<string, string>>>,
+  exact?: readonly string[],
 ): boolean {
-  return activeState(pathname, href, leagueHrefs) !== null;
+  return activeState(pathname, href, leagueHrefs, exact) !== null;
 }
 
 const hasOwn = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
@@ -192,10 +197,10 @@ function TabFace({ label, suffix, active }: { label: string; suffix?: React.Reac
   );
 }
 
-export function NavLink({ href, variant, label, srSuffix, leagueHrefs, slugLeague }: NavLinkProps) {
+export function NavLink({ href, variant, label, srSuffix, leagueHrefs, slugLeague, exact }: NavLinkProps) {
   const pathname = usePathname();
   const { league, ready } = useEffectiveLeague();
-  const state = activeState(pathname ?? '/', href, leagueHrefs);
+  const state = activeState(pathname ?? '/', href, leagueHrefs, exact);
   // Before hydration (and in the static HTML) the target is the index href.
   const target = ready ? navTarget({ href, leagueHrefs, slugLeague, pathname, effectiveLeague: league }) : href;
   const suffix = srSuffix ? <span className="sr-only">{srSuffix}</span> : null;

@@ -28,6 +28,7 @@ import { describe, expect, it } from 'vitest';
 import { TABS } from '../../components/layout/BottomTabBar';
 import { isActive } from '../../components/layout/NavLink';
 import { TOP_LINKS } from '../../components/layout/TopNav';
+import { homeExact } from '../../lib/home';
 
 import { width } from './text-metrics';
 
@@ -77,9 +78,9 @@ describe('bottom tab labels', () => {
     }
   });
 
-  it('Scores is the current tab on the home page (home is the Scores page)', () => {
+  it('Scores is the current tab on the home page (home is the Scores page in this build; lib/home.ts)', () => {
     const scores = TABS[0];
-    expect(isActive('/', scores.href)).toBe(true);
-    for (const tab of TABS.slice(1)) expect(isActive('/', tab.href), tab.label).toBe(false);
+    expect(isActive('/', scores.href, undefined, homeExact(scores.href))).toBe(true);
+    for (const tab of TABS.slice(1)) expect(isActive('/', tab.href, undefined, homeExact(tab.href)), tab.label).toBe(false);
   });
 });
