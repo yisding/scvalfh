@@ -1526,20 +1526,20 @@ owner then gave Los Altos's, Homestead's, Valley Christian's and Lynbrook's, and
 2026-11-15 the owner gave four San Diego teams' (San Marcos, Poway, Bishop's, Canyon Hills): 57 records for
 54 of the 102 teams, and 21 of the 28 clubs. On 2026-11-16 the owner gave Davis's (`davisfieldhockey`), in place
 of the account a search had found. On 2026-11-27 the owner gave Saratoga's (`togafieldhockey`): 58 records for 55
-of the 102 teams.
+of the 102 teams. On 2026-12-05 the owner gave Del Mar's (`donsfieldhockey`): 59 records for 56.
 
 The soccer, basketball and volleyball builds read their own files (`data/soccer/`, `data/basketball/`,
 `data/volleyball/`), researched on 2026-11-14 under the same rule for that build's program: the girls
 soccer, boys basketball or girls volleyball program's own account, or one the school's boys and girls
-teams share (its note says so), never the other gender's alone. Coverage: **66 of the 123 soccer
-teams, 26 of the 133 basketball teams and 24 of the 60 volleyball teams** (2026-11-28, after a second round on 2026-11-27 over
+teams share (its note says so), never the other gender's alone. Coverage: **68 of the 123 soccer
+teams, 26 of the 133 basketball teams and 24 of the 60 volleyball teams** (2026-12-06, after a second round on 2026-11-27 over
 the teams the registries had gained and every team then without a record; Instagram showed most profiles that day
 only behind its login page, so those records were kept unopened, at the owner's direction, on the page or search
 result each note names. A third soccer round requested likely handles as profile pages in a headless browser and
-kept 38 more whose profile places them at the school, and the owner placed or gave sixteen more, two of them on 2026-11-28; profiles turned down are kept in the file's `rejected` list: DATA-SOURCES §1.10). Most of these schools' sites
+kept 38 more whose profile places them at the school, and the owner placed or gave sixteen more, two of them on 2026-11-28; on 2026-12-05 the owner replaced Aptos's guessed account and on 2026-12-06 gave Westmont's and Sacred Heart Prep's; profiles turned down are kept in the file's `rejected` list: DATA-SOURCES §1.10). Most of these schools' sites
 link only the school's or the athletics department's account, and a profile that does not say which
 school it is ("Fremont Girls Soccer", "MVHS Girls Volleyball") is left out unless a page of the school's
-links it, the profile links the school's own page, or the site's owner confirms it (its note says so). Every profile kept was opened in a browser.
+links it, the profile links the school's own page, or the site's owner confirms it (its note says so). Each note says whether its profile was opened in a browser.
 
 ### Hudl TV broadcasts
 

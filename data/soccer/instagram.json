@@ -1,11 +1,11 @@
 {
-  "builtBy": "Research by hand on 2026-11-14 for the 60 girls soccer teams: the schools’ athletics sites and their own pages, read by script (a handle a page links, names or holds in its settings), student papers, and web searches limited to Instagram; every profile kept was then opened in a browser. Each record’s note says where its handle was found. A second round on 2026-11-27 covered the 116 girls soccer teams then without a record (the registry having grown to 123): the same sources and searches limited to instagram.com. Instagram answered most anonymous profile views that day with its login page, so a record whose profile could not be opened says so in its note and was kept, at the owner’s direction, on the page or search result it rests on. A third round the same day, after the owner gave Cupertino’s, Los Altos’s and Lynbrook’s accounts, requested likely handles for the 111 teams then without a record (each school’s name, short name and initials with girlssoccer, gsoccer, wsoccer, womenssoccer, soccer and their . and _ forms, about 10,000) as public profile pages in Chromium, which Instagram answered; each profile that exists and could be the team’s was opened and kept only when its name, bio, highlights or link places it at the school.",
+  "builtBy": "Research by hand on 2026-11-14 for the 60 girls soccer teams: the schools’ athletics sites and their own pages, read by script (a handle a page links, names or holds in its settings), student papers, and web searches limited to Instagram; every profile kept was then opened in a browser. Each record’s note says where its handle was found. A second round on 2026-11-27 covered the 116 girls soccer teams then without a record (the registry having grown to 123): the same sources and searches limited to instagram.com. Instagram answered most anonymous profile views that day with its login page, so a record whose profile could not be opened says so in its note and was kept, at the owner’s direction, on the page or search result it rests on. A third round the same day, after the owner gave Cupertino’s, Los Altos’s and Lynbrook’s accounts, requested likely handles for the 111 teams then without a record (each school’s name, short name and initials with girlssoccer, gsoccer, wsoccer, womenssoccer, soccer and their . and _ forms, about 10,000) as public profile pages in Chromium, which Instagram answered; each profile that exists and could be the team’s was opened and kept only when its name, bio, highlights or link places it at the school. The owner has since placed or given more, each note says so; the latest, Aptos’s (in place of a guessed account) on 2026-12-05, and Westmont’s and Sacred Heart Prep’s on 2026-12-06.",
   "capturedAt": "2026-12-06",
   "notes": [
     "Links, not sources: no fact on the site is read from an account (README \"Instagram accounts\", DATA-SOURCES §1.10).",
     "A team’s account is its girls soccer program’s own, or one the school’s boys and girls soccer teams share (its note says so); never a boys-only account, the school’s or the athletics department’s account for every sport, a booster club’s, a club team’s or a player’s.",
     "A profile whose name and bio do not say which school it is (several schools here share a name with one elsewhere) is left out unless a page of the school’s links it, the profile links the school’s own page, or the site’s owner confirms it (its note then says it rests on the owner’s word).",
-    "No record means no account we could find and check on the day, not that there is none: 66 of the 123 teams have one (2026-11-28).",
+    "No record means no account we could find and check on the day, not that there is none: 68 of the 123 teams have one (2026-12-06).",
     "Profiles checked and turned down are kept in `rejected`, with why, so a later round need not check them again; they are never linked."
   ],
   "teams": [
@@ -406,7 +406,7 @@
       "level": "varsity",
       "handle": "aptoshighgirlssoccer",
       "foundAt": null,
-      "note": "Handle confirmed by the user (2026-12-05) as the correct Aptos girls soccer Instagram: instagram.com/aptoshighgirlssoccer. Replaces the earlier guess aptossoccer, which is a different account.",
+      "note": "Given by the site’s owner on 2026-12-05 as Aptos girls soccer’s account, in place of aptossoccer (\"Aptos Girls Soccer Team\"), which the handle-guessing round of 2026-11-27 had kept and the owner says is a different account (now in `rejected`).",
       "checkedOn": "2026-12-05"
     },
     {
@@ -542,7 +542,7 @@
       "level": "varsity",
       "handle": "westmont_soccer",
       "foundAt": null,
-      "note": "Given by the owner on 2026-12-06 (instagram.com/westmont_soccer, Westmont High School, Campbell). The profile could not be opened anonymously.",
+      "note": "Given by the site’s owner on 2026-12-06 as Westmont’s (Campbell). Not opened anonymously, so it rests on the owner’s word.",
       "checkedOn": "2026-12-06"
     },
     {
@@ -550,7 +550,7 @@
       "level": "varsity",
       "handle": "shpwsoc",
       "foundAt": null,
-      "note": "Given by the owner on 2026-12-06 (instagram.com/shpwsoc, Sacred Heart Prep, Atherton). The profile could not be opened anonymously.",
+      "note": "Given by the site’s owner on 2026-12-06 as Sacred Heart Prep’s (Atherton). Not opened anonymously, so it rests on the owner’s word.",
       "checkedOn": "2026-12-06"
     }
   ],
@@ -891,6 +891,12 @@
       "slug": "york",
       "why": "Yucaipa’s: links its MaxPreps schedule.",
       "checkedOn": "2026-11-27"
+    },
+    {
+      "handle": "aptossoccer",
+      "slug": "aptos",
+      "why": "Kept by the handle-guessing round of 2026-11-27 (\"Aptos Girls Soccer Team\"); the owner says it is a different account and gave aptoshighgirlssoccer.",
+      "checkedOn": "2026-12-05"
     }
   ]
 }
