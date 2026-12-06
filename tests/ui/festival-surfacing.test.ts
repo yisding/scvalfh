@@ -35,13 +35,13 @@ describe('the festival notice on /', () => {
   });
 
   it('renders a section head with one link to /festival during the event, and nothing outside its window', () => {
-    const html = renderToStaticMarkup(createElement(FestivalNotice, { now: '2026-11-26T15:00:00Z' }));
+    const html = renderToStaticMarkup(createElement(FestivalNotice, { now: '2026-11-26T15:00:00Z', event: 'festival' }));
     expect(html).toMatch(/^<section class="sx-section" data-first="" data-festival-notice="">/);
     expect(html).toMatch(/<h2[^>]*>National Hockey Festival<\/h2>/);
     expect(html).toContain('href="/festival"');
     expect(textOf(html)).toContain('Results and brackets');
     expect(html).not.toMatch(/sx-band|bg-/);
-    expect(renderToStaticMarkup(createElement(FestivalNotice, { now: '2027-01-01T00:00:00Z' }))).toBe('');
+    expect(renderToStaticMarkup(createElement(FestivalNotice, { now: '2027-01-01T00:00:00Z', event: 'festival' }))).toBe('');
   });
 });
 

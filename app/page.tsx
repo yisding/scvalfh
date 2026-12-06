@@ -44,7 +44,7 @@ export default function Home() {
         home
         before={
           <>
-            <FestivalNotice />
+            <FestivalNotice event="festival" />
             <FestivalNotice event="shootingstar" />
             <FindYourTeam index={getTeamSearchIndex()} />
           </>
