@@ -1,26 +1,39 @@
-#!/usr/bin/env node
+#!/usr/bin/env tsx
 /**
  * Keep a copy of the public team rosters of the NCVA's Girls Power League, the Northern California region's
  * girls club volleyball league, so the high school volleyball rosters can be compared with them
- * (`pnpm compare-club-rosters:volleyball`; README, "Girls volleyball: club rosters"):
+ * (`pnpm compare-club-rosters:volleyball`; README, "Club rosters in the other sports"):
  *
  *   2026 NCVA Girls Power League (the 2025-26 club season, Jan-May 2026)   TM2Sign event 2136
  *   2027 NCVA Girls Power League (the 2026-27 club season, from Jan 2027)  TM2Sign event 2585
  *
  *   pnpm fetch-club-rosters:volleyball             rewrite data/volleyball/club-rosters.json
  *   pnpm fetch-club-rosters:volleyball --dry-run   fetch and count, write nothing
+ *     --out <path>         write somewhere else; the file there is the one `clubSlugs` is carried over from
+ *     --fetched-at <iso>   stamp the file, and its notes' dates, with this time (tests)
  *
  * The NCVA runs its events on TM2Sign (ncva.com's results link there). TM2Sign's public JSON API answers a
  * plain request with no login: `api/public/scheduler-teams?filter[event_id]=<event>` lists an event's teams
  * (name, club name, the USAV team code whose first letters give the age group, the team's USAV region), and
  * `api/public/scheduler-teams/<team>/roster` its players (first and last name, jersey) and staff. robots.txt
- * disallows the app's /app/event/ pages, not /api/public/. One request at a time, a second apart.
+ * disallows the app's /app/event/ pages, not /api/public/. Read through lib/sources/http.ts (the site's
+ * descriptive User-Agent, a 15 s timeout, retries on 429/5xx only), one request at a time, starts a second
+ * apart; the addresses and the reading of a list are lib/sources/tm2sign.ts's. Run with tsx as the volleyball
+ * build, which `pnpm fetch-club-rosters:volleyball` does: the User-Agent names the build's site, so the entry
+ * refuses any other. The file keeps its .mjs name, which is written into the file it writes.
+ *
+ * The team list is one request with no `page`, which the source answers whole (889 rows for the 2026 league on
+ * 2026-12-06); should it answer a page, or the 100 rows an unpaged match list stops at, the list is read page by
+ * page and held to its count.
  *
  * Read: the girls teams of the NCVA region (region NC, or a team with no region of a club that has NC teams),
  * in the age groups that can hold a player in high school in 2026-27 (below). A team listed twice (in its
- * league division and a second one) is read once. Kept per team: league, age group, name, club name, the
- * roster's API address and the classes the age group admits; per player: first and last name. Not kept:
- * jerseys, staff, and any team id other than TM2Sign's. A roster gives no class year, position or school.
+ * league division and a second one) is read once (by the source's `club_team_id`, within one event: the rule
+ * the kept copy was first read by. That id joins nothing across events or seasons; DATA-SOURCES §1.18). Kept
+ * per team: league, age group, name, club name, the roster's API address and the classes the age group admits;
+ * per player: first and last name. Not kept: jerseys, staff, and any team id other than TM2Sign's. A roster is
+ * read by lib/sources/tm2sign.ts's `normalizeRoster`, which copies the players' two names and nothing else. A
+ * roster gives no class year, position or school.
  *
  * The age group (USA Volleyball's age definition): in the season ending in year Y, an "A's" team is for
  * players born on or after July 1 of Y-A-1, and a player not playing up was born before July 1 of Y-A.
@@ -37,10 +50,24 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { parseFetchedAtFlag } from '../lib/cli-flags';
+import { HttpClient } from '../lib/sources/http';
+import {
+  UNPAGED_MATCH_ROWS,
+  eventUrl,
+  normalizeRoster,
+  parseListPage,
+  readPaged,
+  rosterUrl,
+  teamsUrl,
+  tm2signJson,
+  usavAge,
+} from '../lib/sources/tm2sign';
+import { SPORT_ID } from '../lib/sports/current';
+import { runCliIfMain } from './cli';
+
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'volleyball', 'club-rosters.json');
-const DRY_RUN = process.argv.includes('--dry-run');
-const API = 'https://tm2sign.com/api/public';
-const PAUSE_MS = 1000;
+const USAGE = 'Usage: pnpm fetch-club-rosters:volleyball [--dry-run] [--out <path>] [--fetched-at <iso>]';
 
 /** The high school season the copy is for. */
 const SEASON = '26-27';
@@ -51,45 +78,75 @@ const LEAGUES = [
   { id: 'ncva-power-2027', eventId: 2585, seasonEnd: 2027, clubSeason: '2026-27', name: '2027 NCVA Girls Power League (the 2026-27 club season)' },
 ];
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-async function getJson(url) {
-  for (let attempt = 1; ; attempt += 1) {
-    try {
-      const res = await fetch(url, { headers: { accept: 'application/json' } });
-      if (res.ok) return await res.json();
-      if (attempt >= 3 || (res.status < 500 && res.status !== 429)) throw new Error(`${res.status} ${url}`);
-    } catch (e) {
-      if (attempt >= 3) throw e;
-    }
-    await sleep(PAUSE_MS * 5 * attempt);
-  }
-}
-
 /** The classes an age group admits in the season ending in `seasonEnd` (see the header). */
 export function ageGroupClassYears(age, seasonEnd) {
   return [seasonEnd - age + 17, seasonEnd - age + 18];
 }
 
-/** "G16RROCK2NC" → 16; null for a code that does not start with G and an age. */
-function ageOf(code) {
-  const m = /^G(\d{2})/.exec(code ?? '');
-  return m ? Number(m[1]) : null;
+/**
+ * The command line (see USAGE). An unknown flag, or a flag missing its value, throws.
+ * @param {readonly string[]} argv
+ * @returns {{ out: string; dryRun: boolean; fetchedAt: string | null; help: boolean }}
+ */
+function parseArgs(argv) {
+  /** @type {{ out: string; dryRun: boolean; fetchedAt: string | null; help: boolean }} */
+  const args = { out: OUT, dryRun: false, fetchedAt: null, help: false };
+  for (let i = 0; i < argv.length; i++) {
+    const flag = argv[i];
+    const value = () => {
+      const v = argv[++i];
+      if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value\n${USAGE}`);
+      return v;
+    };
+    if (flag === '--out') args.out = path.resolve(value());
+    else if (flag === '--dry-run') args.dryRun = true;
+    else if (flag === '--fetched-at') args.fetchedAt = parseFetchedAtFlag(value());
+    else if (flag === '--help') args.help = true;
+    else throw new Error(`unknown flag ${flag}\n${USAGE}`);
+  }
+  return args;
 }
 
-async function main() {
-  const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
+/**
+ * Every team row of an event: one unpaged request, which the source answers whole; page by page if it does not
+ * (an envelope, or exactly the rows an unpaged match list stops at).
+ * @param {(url: string) => Promise<unknown>} get
+ * @param {number} eventId
+ * @returns {Promise<any[]>}
+ */
+async function teamRows(get, eventId) {
+  const unpaged = parseListPage(await get(teamsUrl(eventId)));
+  if (unpaged.page === null && unpaged.rows.length !== UNPAGED_MATCH_ROWS) return unpaged.rows;
+  return readPaged((page) => teamsUrl(eventId, page), get);
+}
+
+/**
+ * @param {readonly string[]} argv
+ * @param {typeof fetch} [fetchImpl] the test seam (HttpClient's)
+ * @param {(ms: number) => Promise<void>} [sleep] the test seam for the client's pacing and backoff
+ * @returns {Promise<number>}
+ */
+export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined) {
+  const args = parseArgs(argv);
+  if (args.help) {
+    console.log(USAGE);
+    return 0;
+  }
+  const http = new HttpClient({ concurrency: 1, spacingMs: 1000, onLog: (line) => console.log(line), fetchImpl, ...(sleep ? { sleep } : {}) });
+  /** @param {string} url */
+  const get = (url) => tm2signJson(http, url);
+  // Each read is the clock's, as before, unless --fetched-at pins it.
+  const stamp = () => args.fetchedAt ?? new Date().toISOString();
+  const previous = existsSync(args.out) ? JSON.parse(readFileSync(args.out, 'utf8')) : null;
   const teams = [];
   const notes = [];
   for (const league of LEAGUES) {
-    const listed = await getJson(`${API}/scheduler-teams?filter[event_id]=${league.eventId}`);
-    await sleep(PAUSE_MS);
-    const all = Array.isArray(listed) ? listed : listed.data;
+    const all = await teamRows(get, league.eventId);
     const ncClubs = new Set(all.filter((t) => t.region === 'NC').map((t) => t.club_name));
     const seen = new Set();
     const wanted = [];
     for (const t of all.sort((a, b) => a.id - b.id)) {
-      const age = ageOf(t.alternate_identifier);
+      const age = usavAge(t.alternate_identifier);
       if (age === null) continue;
       if (!(t.region === 'NC' || ((t.region === null || t.region === '') && ncClubs.has(t.club_name)))) continue;
       const [first, last] = ageGroupClassYears(age, league.seasonEnd);
@@ -102,13 +159,10 @@ async function main() {
     let read = 0;
     let filled = 0;
     for (const { t, age, classYears } of wanted) {
-      const url = `${API}/scheduler-teams/${t.id}/roster`;
-      const roster = await getJson(url);
-      await sleep(PAUSE_MS);
+      const url = rosterUrl(t.id);
+      const roster = await get(url);
       read += 1;
-      const players = (roster.players ?? [])
-        .map((p) => ({ firstName: String(p.first_name ?? '').trim(), lastName: String(p.last_name ?? '').trim(), gradYear: null, position: null, playerType: null }))
-        .filter((p) => p.firstName !== '' || p.lastName !== '');
+      const players = normalizeRoster(roster).map(({ firstName, lastName }) => ({ firstName, lastName, gradYear: null, position: null, playerType: null }));
       if (players.length > 0) filled += 1;
       teams.push({
         league: league.id,
@@ -126,7 +180,7 @@ async function main() {
       if (read % 50 === 0) console.log(`${league.id}: ${read}/${wanted.length} rosters read, ${filled} with players`);
     }
     console.log(`${league.id}: ${read} rosters read, ${filled} with players`);
-    notes.push(`${league.name}: ${read} teams read on ${new Date().toISOString().slice(0, 10)}, ${filled} listing players.`);
+    notes.push(`${league.name}: ${read} teams read on ${new Date(stamp()).toISOString().slice(0, 10)}, ${filled} listing players.`);
   }
   const counts = {
     teams: teams.length,
@@ -138,7 +192,7 @@ async function main() {
   const file = {
     builtBy:
       'pnpm fetch-club-rosters:volleyball (scripts/fetch-club-rosters-ncva.mjs): the public team rosters of the NCVA Girls Power League, read from TM2Sign\'s public API (the NCVA\'s own event system). clubSlugs is kept by hand and carried over.',
-    fetchedAt: new Date().toISOString(),
+    fetchedAt: stamp(),
     season: SEASON,
     notes: [
       'A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball\'s Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league\'s pages again. Never rendered: it names players who are on no tracked roster.',
@@ -146,18 +200,21 @@ async function main() {
       'Kept per player: first and last name. Not kept: jerseys, staff, and the 2026 league\'s 18s and the 2027 league\'s 13s and younger, which hold no player in high school in 2026-27 (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only).',
       ...notes,
     ],
-    leagues: LEAGUES.map((l) => ({ id: l.id, name: l.name, eventId: l.eventId, url: `${API}/events/${l.eventId}`, clubSeason: l.clubSeason })),
+    leagues: LEAGUES.map((l) => ({ id: l.id, name: l.name, eventId: l.eventId, url: eventUrl(l.eventId), clubSeason: l.clubSeason })),
     clubSlugs: previous?.clubSlugs ?? {},
     counts,
     teams,
   };
   console.log(JSON.stringify(counts));
-  if (!DRY_RUN) writeFileSync(OUT, `${JSON.stringify(file, null, 1)}\n`);
+  if (!args.dryRun) writeFileSync(args.out, `${JSON.stringify(file, null, 1)}\n`);
+  return 0;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  main().catch((e) => {
-    console.error(e);
-    process.exit(1);
-  });
-}
+runCliIfMain(import.meta.url, (argv) => {
+  if (SPORT_ID !== 'volleyball') {
+    throw new Error(
+      `run it as pnpm fetch-club-rosters:volleyball (SCVAL_SPORT=volleyball; this is ${SPORT_ID}): the requests name the build's site in their User-Agent`,
+    );
+  }
+  return main(argv);
+});

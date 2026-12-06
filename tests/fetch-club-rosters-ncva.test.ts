@@ -1,0 +1,241 @@
+/**
+ * scripts/fetch-club-rosters-ncva.mjs, the volleyball club-roster fetch, on lib/sources/http.ts's HttpClient and
+ * lib/sources/tm2sign.ts (DATA-SOURCES §1.17, §1.18).
+ *
+ * `tests/fixtures/tm2sign/roster-fetch-upstream.json` is a MADE-UP upstream: the answers of the eight addresses
+ * one run reads (two unpaged team lists and six rosters), in the source's shapes, with no real team, club or
+ * person, plus the clock and the previous file's `clubSlugs`. `roster-fetch-expected.json` is the file the script
+ * as it stood before the move to HttpClient (plain node, its own fetch loop) wrote from those answers with the
+ * clock held; tests/fixtures/tm2sign/README.md says how. The same answers must still give the same bytes.
+ *
+ * No test here touches the network or reads the clock: the script is driven through its `fetchImpl` and `sleep`
+ * seams, as the field hockey build (so the User-Agent is compared with the imported POLITE_USER_AGENT); one test
+ * spawns the script to see its entry refuse that build, with an argument that fails before any request.
+ */
+
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { ClubRostersFileSchema } from '../lib/players/club-rosters';
+import { POLITE_USER_AGENT } from '../lib/sources/http';
+import { rosterUrl, teamsUrl } from '../lib/sources/tm2sign';
+import { main } from '../scripts/fetch-club-rosters-ncva.mjs';
+import { REPO, runScript } from './helpers';
+
+const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'tm2sign');
+
+interface Upstream {
+  clock: string;
+  previous: { clubSlugs: Record<string, string> };
+  responses: Record<string, unknown>;
+}
+
+const fx = JSON.parse(readFileSync(path.join(FIXTURES, 'roster-fetch-upstream.json'), 'utf8')) as Upstream;
+const EXPECTED = readFileSync(path.join(FIXTURES, 'roster-fetch-expected.json'), 'utf8');
+
+/** The eight requests of one run, in order: each league's unpaged team list, then its rosters by row id. */
+const REQUESTS = [
+  teamsUrl(2136),
+  rosterUrl(9001),
+  rosterUrl(9002),
+  rosterUrl(9003),
+  rosterUrl(9009),
+  teamsUrl(2585),
+  rosterUrl(9101),
+  rosterUrl(9102),
+];
+
+/** A canned answer: a JSON body, or a status (and body) of its own. */
+type Answer = { json: unknown } | { status: number; body?: string; contentType?: string };
+
+/** An envelope as TM2Sign's `page=N` answers, its next-page address without the filters (as the source's is). */
+function envelope(rows: unknown[], page: number, perPage: number) {
+  const lastPage = Math.max(1, Math.ceil(rows.length / perPage));
+  return {
+    current_page: page,
+    data: rows.slice((page - 1) * perPage, page * perPage),
+    first_page_url: 'https://tm2sign.com/api/public/scheduler-teams?page=1',
+    last_page: lastPage,
+    next_page_url: page < lastPage ? `https://tm2sign.com/api/public/scheduler-teams?page=${page + 1}` : null,
+    path: 'https://tm2sign.com/api/public/scheduler-teams',
+    per_page: perPage,
+    total: rows.length,
+  };
+}
+
+describe('scripts/fetch-club-rosters-ncva.mjs', () => {
+  let dir: string;
+  let out: string;
+  let seeded: string;
+  let slept: number[];
+  const sleep = async (ms: number) => {
+    slept.push(ms);
+  };
+
+  beforeEach(() => {
+    dir = mkdtempSync(path.join(tmpdir(), 'scvalfh-ncva-rosters-'));
+    out = path.join(dir, 'club-rosters.json');
+    seeded = JSON.stringify(fx.previous);
+    writeFileSync(out, seeded);
+    slept = [];
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  /**
+   * TM2Sign as the script sees it: the fixture's answers, with `overrides` in front (a list of answers is given
+   * one per request, the last repeating). Records every request and the most in flight at once; 404 elsewhere.
+   */
+  function upstream(overrides: Record<string, Answer | Answer[]> = {}) {
+    const calls: Array<{ url: string; userAgent: string | undefined; accept: string | undefined }> = [];
+    const asked = new Map<string, number>();
+    let inFlight = 0;
+    let peak = 0;
+    const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      const headers = init?.headers as Record<string, string> | undefined;
+      calls.push({ url, userAgent: headers?.['user-agent'], accept: headers?.accept });
+      inFlight += 1;
+      peak = Math.max(peak, inFlight);
+      try {
+        await new Promise((r) => setTimeout(r, 1));
+        const n = asked.get(url) ?? 0;
+        asked.set(url, n + 1);
+        const given = overrides[url];
+        const answer: Answer | undefined = Array.isArray(given)
+          ? given[Math.min(n, given.length - 1)]
+          : (given ?? (url in fx.responses ? { json: fx.responses[url] } : undefined));
+        if (answer === undefined) return new Response('not found', { status: 404 });
+        if ('json' in answer) return new Response(JSON.stringify(answer.json), { headers: { 'content-type': 'application/json' } });
+        return new Response(answer.body ?? '', { status: answer.status, headers: { 'content-type': answer.contentType ?? 'text/plain' } });
+      } finally {
+        inFlight -= 1;
+      }
+    }) as typeof fetch;
+    return { fetchImpl, calls, peak: () => peak };
+  }
+
+  const run = (fetchImpl: typeof fetch, extra: string[] = []) =>
+    main(['--out', out, '--fetched-at', fx.clock, ...extra], fetchImpl, sleep);
+
+  it('writes the bytes the script wrote before the move, from the same answers', async () => {
+    const { fetchImpl } = upstream();
+    expect(await run(fetchImpl)).toBe(0);
+    const text = readFileSync(out, 'utf8');
+    expect(text).toBe(EXPECTED);
+    expect(ClubRostersFileSchema.safeParse(JSON.parse(text)).success).toBe(true);
+  });
+
+  it('makes the same eight requests in the same order: each league\'s unpaged list, then its rosters', async () => {
+    const { fetchImpl, calls } = upstream();
+    await run(fetchImpl);
+    expect(calls.map((c) => c.url)).toEqual(REQUESTS);
+  });
+
+  it('sends the polite User-Agent, asks for JSON, and starts one request at a time a second apart', async () => {
+    const { fetchImpl, calls, peak } = upstream();
+    await run(fetchImpl);
+    expect(calls.every((c) => c.userAgent === POLITE_USER_AGENT)).toBe(true);
+    expect(calls.every((c) => c.accept === 'application/json')).toBe(true);
+    expect(peak()).toBe(1);
+    // The gate's start-to-start second: one wait before each request after the first, none longer than it.
+    expect(slept).toHaveLength(REQUESTS.length - 1);
+    expect(slept.every((ms) => ms > 0 && ms <= 1000)).toBe(true);
+  });
+
+  it('makes the same requests on --dry-run and leaves the file as it was', async () => {
+    const { fetchImpl, calls } = upstream();
+    expect(await run(fetchImpl, ['--dry-run'])).toBe(0);
+    expect(calls.map((c) => c.url)).toEqual(REQUESTS);
+    expect(readFileSync(out, 'utf8')).toBe(seeded);
+  });
+
+  it('never writes a roster\'s staff or a jersey', async () => {
+    const { fetchImpl } = upstream();
+    await run(fetchImpl);
+    const text = readFileSync(out, 'utf8');
+    // The file's own note says "Not kept: jerseys, staff", so the word alone is no test: the staff entry's name,
+    // its keys and the jersey key are.
+    for (const word of ['Coach', '"staff"', 'staff_position', 'uniform']) expect(text).not.toContain(word);
+  });
+
+  it('reads a team list that comes as a page page by page, from its own addresses, and writes the same file', async () => {
+    const rows = fx.responses[teamsUrl(2136)] as unknown[];
+    const { fetchImpl, calls } = upstream({
+      [teamsUrl(2136)]: { json: envelope(rows, 1, 6) },
+      [teamsUrl(2136, 1)]: { json: envelope(rows, 1, 6) },
+      [teamsUrl(2136, 2)]: { json: envelope(rows, 2, 6) },
+    });
+    expect(await run(fetchImpl)).toBe(0);
+    expect(calls.map((c) => c.url)).toEqual([teamsUrl(2136), teamsUrl(2136, 1), teamsUrl(2136, 2), ...REQUESTS.slice(1)]);
+    expect(calls.some((c) => c.url.includes('?page='))).toBe(false);
+    expect(readFileSync(out, 'utf8')).toBe(EXPECTED);
+  });
+
+  it('reads an unpaged list of exactly 100 rows again by page, where an unpaged list may stop', async () => {
+    const rows = fx.responses[teamsUrl(2136)] as Array<Record<string, unknown>>;
+    const pad = Array.from({ length: 100 - rows.length }, (_, i) => ({
+      ...rows[0],
+      id: 9500 + i,
+      club_team_id: 9500 + i,
+      alternate_identifier: 'G16PADCL1SC',
+      name: `Pad Club 16 ${i}`,
+      club_name: 'Pad Club',
+      region: 'SC',
+    }));
+    const all = [...rows, ...pad];
+    expect(all).toHaveLength(100);
+    const paged = Object.fromEntries([1, 2, 3, 4, 5].map((p) => [teamsUrl(2136, p), { json: envelope(all, p, 20) }]));
+    const { fetchImpl, calls } = upstream({ [teamsUrl(2136)]: { json: all }, ...paged });
+    expect(await run(fetchImpl)).toBe(0);
+    expect(calls.map((c) => c.url).slice(0, 6)).toEqual([teamsUrl(2136), ...[1, 2, 3, 4, 5].map((p) => teamsUrl(2136, p))]);
+    expect(readFileSync(out, 'utf8')).toBe(EXPECTED);
+  });
+
+  it('retries a 503 and writes the same file', async () => {
+    const url = rosterUrl(9002);
+    const { fetchImpl, calls } = upstream({ [url]: [{ status: 503 }, { json: fx.responses[url] }] });
+    expect(await run(fetchImpl)).toBe(0);
+    expect(calls.filter((c) => c.url === url)).toHaveLength(2);
+    expect(readFileSync(out, 'utf8')).toBe(EXPECTED);
+  });
+
+  it('fails at once on a 404, naming the address, and writes nothing', async () => {
+    const url = rosterUrl(9003);
+    const { fetchImpl, calls } = upstream({ [url]: { status: 404 } });
+    await expect(run(fetchImpl)).rejects.toThrow(`tm2sign: ${url}: HTTP 404`);
+    expect(calls.filter((c) => c.url === url)).toHaveLength(1);
+    expect(readFileSync(out, 'utf8')).toBe(seeded);
+  });
+
+  it('fails on a team list that answers an HTML page with a 200', async () => {
+    const { fetchImpl } = upstream({ [teamsUrl(2136)]: { status: 200, body: '<!DOCTYPE html><html></html>', contentType: 'text/html' } });
+    await expect(run(fetchImpl)).rejects.toThrow('did not answer JSON');
+    expect(readFileSync(out, 'utf8')).toBe(seeded);
+  });
+
+  it('refuses an unknown flag before any request, and prints its usage on --help', async () => {
+    const { fetchImpl, calls } = upstream();
+    await expect(main(['--nope'], fetchImpl, sleep)).rejects.toThrow('unknown flag --nope');
+    expect(await main(['--help'], fetchImpl, sleep)).toBe(0);
+    expect(calls).toEqual([]);
+  });
+
+  it('its entry refuses any build but volleyball, whose site the User-Agent names', () => {
+    // `--out` with no value fails before any request, so a lost guard would fail here without reaching the network.
+    const res = runScript('scripts/fetch-club-rosters-ncva.mjs', ['--out'], { env: { ...process.env, SCVAL_SPORT: 'field-hockey' } });
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain('SCVAL_SPORT=volleyball');
+  });
+
+  it('is run with tsx as the volleyball build', () => {
+    const pkg = JSON.parse(readFileSync(path.join(REPO, 'package.json'), 'utf8')) as { scripts: Record<string, string> };
+    expect(pkg.scripts['fetch-club-rosters:volleyball']).toBe('SCVAL_SPORT=volleyball tsx scripts/fetch-club-rosters-ncva.mjs');
+  });
+});
