@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-06T15:32:10.981Z",
+  "fetchedAt": "2026-12-06T22:20:28.953Z",
   "fixtures": [
     {
       "claims": {
@@ -328,6 +328,72 @@
       "published": [
         {
           "contestId": "56826e9b-1d0c-4648-8c96-17ea3649f603"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Drew",
+              "result": null,
+              "score": null,
+              "slug": null,
+              "teamId": "0bc7d75c-9c4f-493f-ad2e-7a87edaa725d"
+            },
+            "contestId": "2c1e29c1-d472-4f1a-b60f-65fed0d71875",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-11-21",
+            "dateLocal": "2026-11-21T14:00:00",
+            "dateUtc": "2026-11-21T22:00:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "South San Francisco",
+              "name": "South San Francisco",
+              "result": null,
+              "score": null,
+              "slug": "south-san-francisco",
+              "teamId": "4bd3309b-73f2-4f94-bfc1-632440acefc3"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-06T17:31:22",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "score-pending",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/basketball/game/drew-san-francisco-vs-south-san-francisco/11-21-2026/?c=2c1e29c1-d472-4f1a-b60f-65fed0d71875",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "South San Francisco High School"
+            }
+          },
+          "ref": "2c1e29c1-d472-4f1a-b60f-65fed0d71875"
+        }
+      },
+      "id": "2026-11-21-name:drew-at-south-san-francisco",
+      "published": [
+        {
+          "contestId": "2c1e29c1-d472-4f1a-b60f-65fed0d71875"
         }
       ]
     },
@@ -8406,7 +8472,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-04T04:56:08",
+              "maxprepsModifiedOn": "2026-12-06T17:14:26",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -13554,7 +13620,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-05T18:06:14",
+              "maxprepsModifiedOn": "2026-12-06T20:53:56",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -14214,7 +14280,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-05T07:28:23",
+              "maxprepsModifiedOn": "2026-12-06T21:58:32",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -14577,8 +14643,8 @@
             "away": {
               "city": "Greenfield",
               "name": "Greenfield",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 63,
               "slug": "greenfield",
               "teamId": "0bb5dbd8-6792-415b-8118-196ee0132b56"
             },
@@ -14591,13 +14657,13 @@
             "dateKey": "2026-12-05",
             "dateLocal": "2026-12-05T03:30:00",
             "dateUtc": "2026-12-05T11:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Salinas",
               "name": "North Salinas",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 87,
               "slug": "north-salinas",
               "teamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34"
             },
@@ -14610,13 +14676,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-05T16:50:29",
+              "maxprepsModifiedOn": "2026-12-06T21:14:26",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "neutral",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/greenfield-vs-north-salinas/12-5-2026/?c=f25cff42-9713-4897-84fb-808d878f7bcb",
@@ -14874,7 +14940,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T05:57:46",
+              "maxprepsModifiedOn": "2026-12-06T17:23:04",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -14907,8 +14973,8 @@
             "away": {
               "city": "Atherton",
               "name": "Menlo School",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 48,
               "slug": "menlo",
               "teamId": "f133ba52-590e-4f91-b798-d9c06fd9fc4c"
             },
@@ -14921,13 +14987,13 @@
             "dateKey": "2026-12-05",
             "dateLocal": "2026-12-05T15:00:00",
             "dateUtc": "2026-12-05T23:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Pacific Grove",
               "name": "Pacific Grove",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 33,
               "slug": "pacific-grove",
               "teamId": "5041038f-a821-4209-90af-196b6d756e48"
             },
@@ -14940,13 +15006,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-08-05T20:52:03",
+              "maxprepsModifiedOn": "2026-12-06T15:50:58",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": "https://gofan.co/event/7100266?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=post",
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/menlo-school-atherton-vs-pacific-grove/12-5-2026/?c=e2cf8be0-0f4a-4792-bee6-2533f771e13e",
@@ -15468,7 +15534,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T00:28:16",
+              "maxprepsModifiedOn": "2026-12-06T16:25:25",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -15633,8 +15699,8 @@
             "away": {
               "city": "San Mateo",
               "name": "Junípero Serra",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 68,
               "slug": "serra",
               "teamId": "16e16363-66d8-45af-b777-7820b3256850"
             },
@@ -15647,13 +15713,13 @@
             "dateKey": "2026-12-05",
             "dateLocal": "2026-12-05T18:30:00",
             "dateUtc": "2026-12-06T02:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Francisco",
               "name": "Lick-Wilmerding",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 35,
               "slug": null,
               "teamId": "527c7df0-94c7-4aa2-991c-ef86f4235d4e"
             },
@@ -15666,13 +15732,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-05T15:51:42",
+              "maxprepsModifiedOn": "2026-12-06T19:10:03",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/junipero-serra-san-mateo-vs-lick-wilmerding-san-francisco/12-5-2026/?c=643c9663-0aef-4d1f-8e0c-816c4bd5ac2e",
@@ -29723,7 +29789,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-02T21:57:36",
+              "maxprepsModifiedOn": "2026-12-06T18:02:06",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -43213,7 +43279,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-25T02:51:21",
+              "maxprepsModifiedOn": "2026-12-06T18:30:37",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -43226,7 +43292,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/marina-high-school-marina-ca/gamd54b239ffc?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": "@ Marina High School Gym"
+              "text": "Marina High School"
             }
           },
           "ref": "53672ee1-5ca2-4b85-9083-f3bdf5faa6d5"
@@ -51634,7 +51700,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-04T19:29:46",
+              "maxprepsModifiedOn": "2026-12-06T18:31:39",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },

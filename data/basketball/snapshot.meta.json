@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0",
-  "contentHash": "ea96545291382fd7e10b3ef20a9edff92aa97b52c7b8685db9da06ff8b8a7804",
+  "contentHash": "738447eca160f39455d58ed594a93ffd019aa0ee2dc2f4922358e887618cd8ad",
   "counts": {
     "byLeague": {
       "bval": {
@@ -20,13 +20,13 @@
       "pal": {
         "backfilled": 0,
         "finals": 43,
-        "games": 227,
+        "games": 228,
         "leagueGames": 110,
         "teams": 16
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 58,
+        "finals": 60,
         "games": 311,
         "leagueGames": 153,
         "teams": 31
@@ -54,34 +54,34 @@
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 24,
+        "finals": 25,
         "games": 126,
         "leagueGames": 40,
         "teams": 8
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 24,
+        "finals": 25,
         "games": 111,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 229,
-    "games": 1414,
+    "finals": 232,
+    "games": 1415,
     "leagueGames": 726,
     "mismatches": 2,
-    "pending": 19,
+    "pending": 17,
     "teams": 133
   },
   "crossCheck": {
-    "agreements": 77,
+    "agreements": 80,
     "backfilled": 0,
     "compared": 136,
     "conflicts": 0,
     "sbliveOnlyScored": 2
   },
-  "fetchedAt": "2026-12-06T15:32:10.981Z",
+  "fetchedAt": "2026-12-06T22:20:28.953Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -681,7 +681,7 @@
     },
     {
       "label": "south-san-francisco schedule",
-      "rowCount": 21,
+      "rowCount": 22,
       "status": "ok"
     },
     {
@@ -1196,7 +1196,7 @@
     },
     {
       "label": "sblive 2326-wbal scoreboard 2026-12-05",
-      "rowCount": 6,
+      "rowCount": 7,
       "status": "ok"
     },
     {
