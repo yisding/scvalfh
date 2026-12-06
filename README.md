@@ -1264,9 +1264,10 @@ are `confirmed`, and `tentative` where its page and its TM2Sign listing disagree
 days are then left out); no `tm2sign.com/app/` address is read or linked, and no registration or results page is
 linked (each event's NCVA page carries them); the NCVA's boys' events, the Girls 18s Sierra National Qualifier (not
 on the owner's list) and the beach events are left out. Its rendered words keep to volleyball's copy rule (no
-"boys", no tie words, no other sport's name). To refresh it, re-read the NCVA pages and the two TM2Sign list pages it
-cites (one request at a time), edit it by hand, move `capturedAt`, and run `pnpm test`. An event reads as coming up
-until `capturedAt` passes its first day, so re-read it once the Power League starts on Jan 9, 2027.
+"boys", no tie words, no other sport's name). To refresh it, re-read the NCVA pages it cites, TM2Sign's two list
+pages (`...&page=1` and `&page=2`: an event can move between them) and events 2580 to 2582, which the list leaves out
+(`api/public/events/<id>`), one request at a time, edit it by hand, move `capturedAt`, and run `pnpm test`. An event
+reads as coming up until `capturedAt` passes its first day, so re-read it once the Power League starts on Jan 9, 2027.
 
 ### College commitments
 
