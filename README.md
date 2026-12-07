@@ -3224,11 +3224,13 @@ page (`roster/print/8889992`); the "LIGHTNING 2026 FALL SEASON" heading there is
 every roster, and the show page is titled 2025 Spring Season. The roster is now in the kept copy, and the fetch reads
 each Lightning roster's table rather than its tooltips, which carried two staff names the 2025 Fall copy had kept as
 players. Of its 24 names, 10 are tracked players': Ruhee Bhatnagar (Monta Vista) and Jaelyn Jensen (Cupertino), tied
-already; Palo Alto's Nina Faust, graduated in 2026 and on no row this season, not tied; and seven with no other page
-naming Lightning (empty MaxPreps club-teams blocks; Arshpreet Ruprah's MAX Field Hockey profile names San Jose Fly).
-**On the owner's decision the seven are tied as past, medium**, on the roster alone: Aashvi Gireesh (Lynbrook),
-Elizabeth Klinefelter, Allenah Watkins and Bailey Watson (Cupertino), Sanae Nambu (Homestead), Arshpreet Ruprah
-(Fremont) and Caroline Williams (Palo Alto). Allenah Watkins's tie also cites the 2025 Fall roster (asOf 2025-26).
+already; Palo Alto's Nina Faust, graduated in 2026 and on no row this season, not tied; and seven that no page besides
+Lightning's own rosters ties to the club (empty MaxPreps club-teams blocks; Arshpreet Ruprah's MAX Field Hockey profile
+names San Jose Fly).
+**On the owner's decision the seven are tied as past, medium**, on Lightning's rosters alone: Aashvi Gireesh
+(Lynbrook), Elizabeth Klinefelter, Allenah Watkins and Bailey Watson (Cupertino), Sanae Nambu (Homestead), Arshpreet
+Ruprah (Fremont) and Caroline Williams (Palo Alto). Allenah Watkins is on the 2025 Fall U16/U19 roster too, which her
+tie also cites (asOf 2025-26).
 The comparison's rule that a Lightning name alone never links is unchanged.
 
 **The same day, Lightning's other 2025 rosters** (owner's request): the 2025 Spring U14/U16 Girls roster
@@ -3241,6 +3243,11 @@ Aayati Vijayakar, Santa Clara's Audrey Reilly, Fremont's Eva Hansen ("Evangelina
 three on no row this season, kept and shown nowhere: Vera Schut (Leigh, 2025-26), and Nina Faust (Palo Alto) and Kenzie
 Murray (Homestead), class of 2026. Beatrix Monk (Los Gatos) is past and high: her own MAX Field Hockey page lists "U14 Cal
 Cup (Club: Lightning)" under 2025; she plays for NorCal Impact now. The first seven ties' bases name their stints too.
+**Past even where a Fall 2025 roster is cited** (Allenah Watkins, Emry Borges, Elle Correia, Olivia Leyton Bravo, Audrey
+Reilly, Beatrix Monk; asOf 2025-26), which the status rule (`AFFILIATION_STATUSES`, a 2025-26 source reads current)
+would call current: the owner asked for every Lightning tie of this day to be historical, since the club has posted
+no 2026 roster (its 2026 league page, checked the same day, has no teams). The fetch now stops, rather than writing a
+Lightning roster empty, when a page shows no roster table or no players.
 
 ### Soccer and basketball: last season's commitments
 

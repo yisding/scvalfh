@@ -180,8 +180,9 @@ async function rush() {
 async function lightning() {
   const teams = [];
   // The 2025 Fall Season's two girls rosters, the latest it posts, and the 2025 Spring Season's two (U16/U19 Girls and
-  // U14/U16 Girls), which the owner's ties of 2026-12-07 cite. A roster's print page (roster/print/<id>) heads every season's list with the
-  // site's current league ("LIGHTNING 2026 FALL SEASON"); the show page's title gives the roster's own season.
+  // U14/U16 Girls), which the owner's ties of 2026-12-07 cite. A roster's print page (roster/print/<id>) heads every
+  // season's list with the site's current league ("LIGHTNING 2026 FALL SEASON"); the show page's title gives the
+  // roster's own season. The site posts no 2026 roster (checked 2026-12-07: its 2026 league page has no teams).
   for (const [id, subseason] of [[9155774, 950528], [9155773, 950528], [8889992, 941165], [8889991, 941165]]) {
     const url = `https://www.lightningfieldhockey.org/roster/show/${id}?subseason=${subseason}`;
     const html = await getText(url);
@@ -197,6 +198,9 @@ async function lightning() {
       const p = player(name, null, null);
       if (p) players.push(p);
     }
+    // A page that no longer shows its roster table (new markup, a removed roster) stops the refresh rather than
+    // writing the roster empty: every kept Lightning roster has players.
+    if (!html.includes('rosterListingTable') || players.length === 0) throw new Error(`Lightning roster ${id}: no roster table or no players (${url})`);
     teams.push({ league: 'club-sites', division: title, teamId: id, teamName: `Lightning ${title}`, clubId: 'lightningfieldhockey.org', clubName: 'Lightning Field Hockey', url, hidden: 0, tooYoung: 0, players });
   }
   return teams;
