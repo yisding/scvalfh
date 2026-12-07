@@ -54,10 +54,10 @@ const documentDivisions = () =>
   );
 
 describe('data/<sport>/history-2025-26.json: the leagues read from their own documents', () => {
-  it('has the WCAL, the WBAL and the PAL available in the soccer build, beside SCVAL and BVAL', () => {
+  it('has the WCAL, the WBAL, the PAL and the AAA available in the soccer build, beside SCVAL and BVAL', () => {
     // BVAL from its standings sheet (tests/history-other-sports.test.ts); the SCCAL, the PCAL and the PSAL publish
     // no standings.
-    expect(m.history.getAvailableHistoryLeagues().map((l) => l.id)).toEqual(['scval', 'bval', 'wcal', 'wbal', 'pal']);
+    expect(m.history.getAvailableHistoryLeagues().map((l) => l.id)).toEqual(['scval', 'bval', 'wcal', 'wbal', 'pal', 'aaa']);
     expect(m.history.getUnavailableHistoryLeagues().map((l) => l.id)).toEqual(['sccal', 'pcal', 'psal']);
     expect(documentDivisions().length).toBeGreaterThan(0);
   });

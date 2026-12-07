@@ -55,7 +55,7 @@ const boxSide = z.object({
   overtimeMinutes: z.number().min(0).optional(),
 });
 // SectionId (lib/types.ts); the compile-time proof at the end of this file fails if the two lists drift.
-const sectionId = z.enum(['ccs', 'ncs', 'ns', 'ss', 'sds', 'none']);
+const sectionId = z.enum(['ccs', 'sfs', 'ncs', 'ns', 'ss', 'sds', 'none']);
 const officialSourceId = z.enum(OFFICIAL_SOURCE_IDS);
 const sourceId = z.enum([
   'maxpreps-api',

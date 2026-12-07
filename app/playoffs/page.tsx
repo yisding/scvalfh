@@ -536,7 +536,7 @@ export default function PlayoffsPage() {
               <p className="sx-note">{ps.note}</p>
               <p className="sx-note">
                 {`${ps.citations.qualification}.`}{' '}
-                <ExternalLink href={ps.sourceUrl}>{`${league.section.name} Field Hockey Guidelines (PDF)`}</ExternalLink>
+                <ExternalLink href={ps.sourceUrl}>{ps.sourceLabel ?? `${league.section.name} Field Hockey Guidelines (PDF)`}</ExternalLink>
               </p>
               {/* How to watch: the listing's streams and the listing itself (config `streams`, `site.url`). */}
               {ps.streams.length > 0 || ps.site ? (

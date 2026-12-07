@@ -23,11 +23,11 @@ beforeAll(async () => {
   };
 });
 
-describe('data/basketball/history-2025-26.json: the WCAL, the WBAL and the PAL', () => {
-  it('has the three leagues from their own documents, and the SCCAL, the PCAL and the PSAL unavailable', () => {
-    expect(m.history.getAvailableHistoryLeagues().map((l) => l.id)).toEqual(['scval', 'bval', 'wcal', 'wbal', 'pal']);
-    expect(m.history.getUnavailableHistoryLeagues().map((l) => l.id)).toEqual(['sccal', 'pcal', 'psal']);
-    for (const id of ['wcal', 'wbal', 'pal']) {
+describe('data/basketball/history-2025-26.json: the WCAL, the WBAL, the PAL and the AAA', () => {
+  it('has the four leagues from their own documents, and the SCCAL, the PCAL, the PSAL and the CCS independents unavailable', () => {
+    expect(m.history.getAvailableHistoryLeagues().map((l) => l.id)).toEqual(['scval', 'bval', 'wcal', 'wbal', 'pal', 'aaa']);
+    expect(m.history.getUnavailableHistoryLeagues().map((l) => l.id)).toEqual(['sccal', 'pcal', 'psal', 'independents']);
+    for (const id of ['wcal', 'wbal', 'pal', 'aaa']) {
       const tr = m.documents.readLeagueTranscription('data/basketball', id);
       expect(m.documents.buildLeagueDocumentsHistory(id, tr, '2025-26').problems, id).toEqual([]);
     }

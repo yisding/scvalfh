@@ -415,6 +415,10 @@ export function sbliveIdFromWebPath(webPath: string | null | undefined): string 
  *     id and the JV team);
  *   - boys basketball only: Oakwood (ours is Morgan Hill's; North Hollywood) and Trinity Christian (ours is Monterey's;
  *     Garden Grove).
+ * The same search for the AAA's and the CCS independents' names (registry and si.com spellings), 2026-12-07:
+ *   - both sports: Marshall (ours is San Francisco's; Pasadena, Los Angeles), Washington (ours is San Francisco's;
+ *     Fremont) and Burton (ours is San Francisco's; Los Angeles). Lincoln (San Francisco's, one of the seven above) was
+ *     already listed; every other name returned one team of that name.
  *
  * A side with one of these names resolves ONLY by a si.com id, never by name.
  */
@@ -427,11 +431,13 @@ const STATEWIDE_AMBIGUOUS_NAMES: readonly string[] = bySport<readonly string[]>(
     'Fremont', 'Independence', 'Lincoln', 'Live Oak', 'Los Altos', 'Mountain View', 'Oak Grove', 'Pioneer',
     'Santa Clara', 'Mercy', 'Notre Dame', 'El Camino', 'Jefferson',
     'Marina', 'St. Francis', 'Cristo Rey', 'The Nueva School',
+    'Marshall', 'Washington', 'Burton',
   ],
   basketball: [
     'Fremont', 'Independence', 'Lincoln', 'Live Oak', 'Los Altos', 'Mountain View', 'Oak Grove', 'Pioneer',
     'Santa Clara', 'El Camino', 'Jefferson', 'Serra',
     'Marina', 'St. Francis', 'Cristo Rey', 'The Nueva School', 'Oakwood', 'Trinity Christian',
+    'Marshall', 'Washington', 'Burton',
   ],
   // The volleyball build reads no si.com page.
   volleyball: [],

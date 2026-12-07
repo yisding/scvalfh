@@ -1,5 +1,5 @@
 /**
- * Every school, by slug: the six tables put together and checked once at module load (a bad record fails at import,
+ * Every school, by slug: the seven tables put together and checked once at module load (a bad record fails at import,
  * as a bad data file does). Imports types only besides the tables, so lib/registry and lib/teams can read it without
  * a cycle.
  */
@@ -11,11 +11,12 @@ import { CCS_SCHOOLS } from './ccs';
 import { NCS_SCHOOLS } from './ncs';
 import { NS_SCHOOLS } from './ns';
 import { SDS_SCHOOLS } from './sds';
+import { SFS_SCHOOLS } from './sfs';
 import { SS_SCHOOLS } from './ss';
 import { VAL_SCHOOLS } from './val';
 
-/** Every school, in table order: the CCS, the NCS, the Northern, Southern and San Diego Sections, then the VAL's. */
-export const SCHOOLS: readonly School[] = [...CCS_SCHOOLS, ...NCS_SCHOOLS, ...NS_SCHOOLS, ...SS_SCHOOLS, ...SDS_SCHOOLS, ...VAL_SCHOOLS];
+/** Every school, in table order: the CCS, the San Francisco Section, the NCS, the Northern, Southern and San Diego Sections, then the VAL's. */
+export const SCHOOLS: readonly School[] = [...CCS_SCHOOLS, ...SFS_SCHOOLS, ...NCS_SCHOOLS, ...NS_SCHOOLS, ...SS_SCHOOLS, ...SDS_SCHOOLS, ...VAL_SCHOOLS];
 
 /**
  * What must be true of a table, as a list of what is not (empty for a good one): one record per id and per slug, a

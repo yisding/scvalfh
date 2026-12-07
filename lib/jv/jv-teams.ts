@@ -268,6 +268,20 @@ const SOCCER_JV_SBLIVE_PATHS: Readonly<Record<TeamSlug, string | null>> = {
   'kipp-navigate': null,
   'summit-shasta': '401125-summit-shasta-black-bears-jv',
   'cindy-avitia': '623918-alpha-cindy-avitia-jv',
+  // The AAA (2026-12-07): the Junior Varsity entry of each team's si.com `otherTeams`, read 2026-12-07.
+  'balboa-sf': null,
+  galileo: '639501-galileo-jv',
+  'ica-sf': null,
+  'lincoln-sf': '581165-lincoln-mustangs-jv',
+  lowell: '550968-lowell-cardinals-jv',
+  'washington-sf': '367892-washington-eagles-jv',
+  'academy-sf': null,
+  burton: null,
+  'city-arts-leadership': '573276-cal-academy-hawks-jv',
+  'marshall-sf': null,
+  'mission-sf': null,
+  oconnell: null,
+  'sf-international': '594219-san-francisco-international-huskies-jv',
 };
 
 /**
@@ -411,6 +425,34 @@ const BASKETBALL_JV_SBLIVE_PATHS: Readonly<Record<TeamSlug, string | null>> = {
   stratford: null,
   'mid-peninsula': '147567-midpeninsula-dragons-jv',
   'east-palo-alto-academy': '583705-east-palo-alto-phoenix-academy-bulldogs-jv',
+  // The AAA and the CCS independents (2026-12-07): the Junior Varsity entry of each team's si.com `otherTeams`, read
+  // 2026-12-07. Calvary Christian Academy and Chesterton Academy have no si.com team; Rise University Prep's only
+  // other si.com team is a C team.
+  'balboa-sf': '160037-balboa-buccaneers-jv',
+  galileo: '160044-galileo-lions-jv',
+  'kipp-sf': '207504-kipp-sf-college-prep-phoenix-jv',
+  'lincoln-sf': '160032-lincoln-mustangs-jv',
+  lowell: '160060-lowell-cardinals-jv',
+  'marshall-sf': '160080-marshall-phoenix-jv',
+  'mission-sf': '160066-mission-bears-jv',
+  oconnell: '207698-oconnell-boilermakers-jv',
+  wallenberg: '160075-wallenberg-bulldogs-jv',
+  'washington-sf': '160053-washington-eagles-jv',
+  'academy-sf': '577012-the-academy-san-francisco-wolves-jv',
+  burton: '160070-burton-pumas-jv',
+  'city-arts-leadership': '573252-cal-academy-hawks-jv',
+  'june-jordan': null,
+  'lycee-francais': '623913-lycee-francais-de-san-francisco-jv',
+  'sf-international': '624953-san-francisco-international-jv',
+  sterne: null,
+  'apostles-lutheran': '582716-apostles-lutheran-school-falcons-jv',
+  'calvary-christian-sj': null,
+  'chesterton-st-james': null,
+  'granada-islamic': '640108-granada-islamic-jv',
+  hillbrook: null,
+  'khan-lab': null,
+  'rise-university-prep': null,
+  'silicon-valley-international': null,
 };
 
 /** This build's paths: the sport's own JV pages (si.com team ids are per sport); none for volleyball, whose build reads no si.com page. */

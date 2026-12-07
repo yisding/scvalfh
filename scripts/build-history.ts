@@ -7,7 +7,9 @@
  * `--bval-from tests/fixtures/<sport>/bval-history --retrieved-on 2026-11-16` offline), the WCAL and the WBAL from their
  * own documents in the soccer, basketball and volleyball builds, and the PAL from its own in the soccer and basketball
  * builds (scripts/lib/history-league-documents.ts); the SCCAL, the PCAL and the PSAL, in the soccer and basketball builds,
- * publish no standings and are 'unavailable' (sccalNoStandings, pcalNoStandings, psalNoStandings).
+ * publish no standings and are 'unavailable' (sccalNoStandings, pcalNoStandings, psalNoStandings). The AAA (soccer and
+ * basketball, added 2026-12-07) is built from cifsf.org's standings page like the PAL; the basketball build's CCS
+ * independents are 'unavailable' (ccsIndependentsNoTable).
  *
  *   SCVAL  the two official scval.com end-of-season PDFs (standings, all-league)
  *   BVAL   the official BVAL standings Google Sheet and the two all-league documents, as linked
@@ -203,6 +205,26 @@ function psalNoStandings() {
   };
 }
 
+/**
+ * The CCS independents (basketball), added 2026-12-07 with the AAA: the group is this site's, so no 2025-26 table of
+ * it was published. Checked 2026-12-07 with MaxPreps' team-context for the 2025-26 season (lastYearStandingsData):
+ * seven of the eight were in MaxPreps' "Freelance" group, its name for no league, and Chesterton Academy of St. James
+ * in none.
+ */
+function ccsIndependentsNoTable() {
+  return {
+    status: 'unavailable' as const,
+    league: getLeague('independents').name,
+    checkedOn: '2026-12-07',
+    reason:
+      'The CCS independents are this site’s grouping of CCS associate members in no league, so no 2025-26 table of them was published: MaxPreps listed seven of the eight as “Freelance” (in no league) that season, and Chesterton Academy of St. James in no league either. This site added the CCS independents on December 7, 2026.',
+    checked: [
+      'https://www.maxpreps.com/ca/san-jose/hillbrook-bears/basketball/25-26/schedule/ (MaxPreps’ 2025-26 season for one of the eight: “Freelance”, no league table)',
+      'https://d2o2figo6ddd0g.cloudfront.net/x/6/oveyqe9ewyzm4m/League_Alignments_2026-27.pdf (the CCS’s 2026-27 placement: “Associate Members”, placed in no league)',
+    ],
+  };
+}
+
 async function mainOtherSport(args: Args): Promise<number> {
   const transcription = JSON.parse(readFileSync(transcriptionPath(DATA_DIR), 'utf8')) as Transcription;
   let built: Awaited<ReturnType<typeof buildScvalDocumentsHistory>>;
@@ -217,7 +239,7 @@ async function mainOtherSport(args: Args): Promise<number> {
   problems.push(...bval.problems);
   // The WCAL and the WBAL (every winter build and volleyball) and the PAL (soccer, basketball) from their own documents, transcribed into
   // data/<sport>/official/<league>-2025-26.json (scripts/lib/history-league-documents.ts).
-  const documented = (leagueId: 'wcal' | 'wbal' | 'pal') => {
+  const documented = (leagueId: 'wcal' | 'wbal' | 'pal' | 'aaa') => {
     const res = buildLeagueDocumentsHistory(leagueId, readLeagueTranscription(DATA_DIR, leagueId), transcription.season);
     problems.push(...res.problems);
     return res.entry;
@@ -227,6 +249,8 @@ async function mainOtherSport(args: Args): Promise<number> {
     : {
         scval: entry, bval: bval.entry, wcal: documented('wcal'), wbal: documented('wbal'),
         pal: documented('pal'), sccal: sccalNoStandings(), pcal: pcalNoStandings(), psal: psalNoStandings(),
+        aaa: documented('aaa'),
+        ...(IS_BASKETBALL ? { independents: ccsIndependentsNoTable() } : {}),
       };
   const history = { season: transcription.season, sport: transcription.sport, leagues };
   const json = stableStringify(history);

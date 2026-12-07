@@ -1,5 +1,187 @@
 {
   "leagues": {
+    "aaa": {
+      "divisions": [
+        {
+          "awards": {
+            "jv": null,
+            "varsity": null
+          },
+          "division": "aaa-d1",
+          "label": "Division I",
+          "standings": {
+            "jv": [],
+            "varsity": [
+              {
+                "l": 0,
+                "leagueRecord": "10-0-0",
+                "name": "Lowell",
+                "overallRecord": "11-2-0",
+                "place": 1,
+                "slug": "lowell",
+                "t": 0,
+                "w": 10
+              },
+              {
+                "l": 2,
+                "leagueRecord": "8-2-0",
+                "name": "Lincoln/San Francisco",
+                "overallRecord": "12-5-0",
+                "place": 2,
+                "slug": "lincoln-sf",
+                "t": 0,
+                "w": 8
+              },
+              {
+                "l": 5,
+                "leagueRecord": "5-5-0",
+                "name": "Balboa",
+                "overallRecord": "7-5-0",
+                "place": 3,
+                "slug": "balboa-sf",
+                "t": 0,
+                "w": 5
+              },
+              {
+                "l": 5,
+                "leagueRecord": "3-5-0",
+                "name": "Washington/SF",
+                "overallRecord": "4-6-0",
+                "place": 4,
+                "slug": "washington-sf",
+                "t": 0,
+                "w": 3
+              },
+              {
+                "l": 8,
+                "leagueRecord": "1-8-0",
+                "name": "Mission",
+                "overallRecord": "2-10-0",
+                "place": 5,
+                "slug": "mission-sf",
+                "t": 0,
+                "w": 1
+              },
+              {
+                "l": 9,
+                "leagueRecord": "1-9-0",
+                "name": "ICA Cristo Rey Academy",
+                "overallRecord": "2-10-0",
+                "place": 6,
+                "slug": "ica-sf",
+                "t": 0,
+                "w": 1
+              }
+            ]
+          }
+        },
+        {
+          "awards": {
+            "jv": null,
+            "varsity": null
+          },
+          "division": "aaa-d2",
+          "label": "Division II",
+          "standings": {
+            "jv": [],
+            "varsity": [
+              {
+                "l": 0,
+                "leagueRecord": "8-0-0",
+                "name": "Galileo",
+                "overallRecord": "10-2-0",
+                "place": 1,
+                "slug": "galileo",
+                "t": 0,
+                "w": 8
+              },
+              {
+                "l": 2,
+                "leagueRecord": "5-2-1",
+                "name": "Phillip & Sala Burton",
+                "overallRecord": "5-3-1",
+                "place": 2,
+                "slug": "burton",
+                "t": 1,
+                "w": 5
+              },
+              {
+                "l": 2,
+                "leagueRecord": "4-2-2",
+                "name": "CAL Academy",
+                "overallRecord": "4-2-2",
+                "place": 3,
+                "slug": "city-arts-leadership",
+                "t": 2,
+                "w": 4
+              },
+              {
+                "l": 4,
+                "leagueRecord": "5-4-0",
+                "name": "Thurgood Marshall Academic",
+                "overallRecord": "5-4-0",
+                "place": 4,
+                "slug": "marshall-sf",
+                "t": 0,
+                "w": 5
+              },
+              {
+                "l": 4,
+                "leagueRecord": "4-4-1",
+                "name": "John O'Connell",
+                "overallRecord": "4-4-1",
+                "place": 5,
+                "slug": "oconnell",
+                "t": 1,
+                "w": 4
+              },
+              {
+                "l": 7,
+                "leagueRecord": "2-7-0",
+                "name": "San Francisco International",
+                "overallRecord": "2-7-0",
+                "place": 6,
+                "slug": "sf-international",
+                "t": 0,
+                "w": 2
+              },
+              {
+                "l": 10,
+                "leagueRecord": "0-10-0",
+                "name": "The Academy",
+                "overallRecord": "0-10-0",
+                "place": 7,
+                "slug": "academy-sf",
+                "t": 0,
+                "w": 0
+              }
+            ]
+          }
+        }
+      ],
+      "league": "Academic Athletic Association",
+      "provenance": {
+        "allLeague": null,
+        "builtBy": "scripts/build-history.ts",
+        "extraction": "Read 2026-12-07 from the JSON behind cifsf.org's standings page: each row in the page's order, with its school as printed and its league and overall records, checked against the rendered table.",
+        "notes": [
+          "AAA girls soccer 2025-26, from cifsf.org: the standings linked from https://www.cifsf.org/standings/. Rows are in the league's own order; nothing is recomputed.",
+          "The tables are cifsf.org's standings page (Year 2025-26, Level Varsity, Sport Soccer, Girls), read from the JSON the page draws them from (https://www.cifsf.org/wp-json/sports/v1/league-standings, year=2025, level_id=1, sport_id=25): \"HS Girls Soccer (Varsity) Division 1\" and \"… Division 2\".",
+          "Each table prints School, League and Overall (W-L-T) in the AAA's own order, and no rank: a place here is the row's position, and rows with the same league record share the place of the first of them (3, 3, 5).",
+          "The page prints no girls soccer JV table for 2025-26, so every JV table here is empty.",
+          "Division membership is 2025-26's: Galileo played Division 2 then and plays Division 1 in 2026-27; Mission played Division 1 then and plays Division 2.",
+          "The AAA publishes no all-league teams on this page; its 2025-26 all-league documents (linked from cifsf.org/aaa-history-awards-champions/) are not transcribed here."
+        ],
+        "publisher": "cifsf.org",
+        "retrievedOn": "2026-12-07",
+        "source": "league-documents",
+        "standings": {
+          "kind": "page",
+          "url": "https://www.cifsf.org/standings/"
+        }
+      },
+      "status": "available"
+    },
     "bval": {
       "divisions": [
         {
