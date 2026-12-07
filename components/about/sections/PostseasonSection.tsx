@@ -52,7 +52,7 @@ export function PostseasonSection({ postseason }: { postseason: AboutPostseason 
             <p key={l.id}>
               {/* The EAL's link words, byte for byte (tests/ui/eal-views.test.ts). */}
               {l.section.name}: {ps.note}{' '}
-              <ExternalLink href={ps.sourceUrl}>{l.section.name} Field Hockey Guidelines (PDF)</ExternalLink>
+              <ExternalLink href={ps.sourceUrl}>{ps.sourceLabel ?? `${l.section.name} Field Hockey Guidelines (PDF)`}</ExternalLink>
             </p>
           );
         })}

@@ -11,6 +11,7 @@ import {
 } from '../../lib/history/history';
 import { TOC } from '../../lib/league-config/sections';
 import { getLeague, getSection, isIndependentLeague, regionOf } from '../../lib/leagues';
+import { SPORT } from '../../lib/sports/current';
 import type { LeagueId } from '../../lib/types';
 
 export default function UnavailableLeague({
@@ -23,7 +24,7 @@ export default function UnavailableLeague({
   season: string;
 }) {
   const league = getLeague(leagueId);
-  // A league with no website of its own (EAL) links its section's field hockey page instead.
+  // A league with no website of its own (EAL) links its section's page for the sport instead.
   const ownSite = league.officialUrl !== getSection(league.sectionId).officialUrl;
   // A document a league with no site of its own links is its section's (the San Diego Section's 2025
   // bracket sheet for its three conferences), so the card names the section as its publisher.
@@ -84,7 +85,7 @@ export default function UnavailableLeague({
               <Link href={`/standings/${leagueId}`} prefetch={false} className="sx-link">
                 the {league.name} page
               </Link>{' '}
-              and their section&rsquo;s field hockey page is{' '}
+              and their section&rsquo;s {SPORT.noun} page is{' '}
             </>
           ) : (
             <>
@@ -92,7 +93,7 @@ export default function UnavailableLeague({
               <Link href={`/standings/${leagueId}`} prefetch={false} className="sx-link">
                 the {league.shortName} standings page
               </Link>{' '}
-              and {ownSite ? 'its official site is' : `its section’s field hockey page is`}{' '}
+              and {ownSite ? 'its official site is' : `its section’s ${SPORT.noun} page is`}{' '}
             </>
           )}
           <ExternalLink href={league.officialUrl}>{league.officialUrl.replace(/^https?:\/\/(www\.)?/, '')}</ExternalLink>.

@@ -69,6 +69,7 @@ export interface LeagueSwitcherProps {
  */
 const SECTION_NAMES: Readonly<Record<SectionConfig['shortName'], string>> = {
   CCS: 'Central Coast Section',
+  SFS: 'San Francisco Section',
   NCS: 'North Coast Section',
   NS: 'Northern Section',
   SS: 'Southern Section',

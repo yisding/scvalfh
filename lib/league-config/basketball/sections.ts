@@ -1,7 +1,8 @@
 /**
  * The basketball build's sections and CCS block (lib/league-config/sections.ts picks these when
- * `SCVAL_SPORT=basketball`). One section, the CCS, in one region: the build covers every CCS league, SCVAL, BVAL, the
- * WCAL, the WBAL, the PAL, the SCCAL, the PCAL and the PSAL.
+ * `SCVAL_SPORT=basketball`). Two sections in one region: the CCS, whose every league the build covers (SCVAL, BVAL, the
+ * WCAL, the WBAL, the PAL, the SCCAL, the PCAL and the PSAL) with its independents, and the San Francisco Section,
+ * whose one league is the AAA (added 2026-12-07).
  *
  * Sources (read 2026-11-10):
  *  - CCS_PLAYOFF_CALENDAR, the CCS 2026-27 Playoff Calendar ("Updated 5/28/26"): boys and girls basketball entry
@@ -26,6 +27,7 @@
  */
 
 import type { CcsConfig, SectionConfig } from '../shape';
+import { SFS_CONSTITUTION, SFS_CONSTITUTION_NAME, SFS_MAXPREPS_SECTION_ID, SFS_SCHEDULE_PAGE } from '../sfs-sources';
 
 const CCS_PLAYOFF_CALENDAR = 'https://d2o2figo6ddd0g.cloudfront.net/7/5/gmi4496wp9uph8/2026-27_CCS_Playoff_Dates.pdf';
 const CCS_BASKETBALL_CALENDAR = 'https://cifccs.org/calendar/Basketball';
@@ -42,6 +44,20 @@ export const BASKETBALL_SECTIONS = [
     // First contest allowed Nov 23, sportsmanship games Nov 19 (the SCVAL schedules); the evaluation meeting
     // (Thu Mar 11) closes the season. CIF NorCal (Mar 2-10) and the state finals (Mar 12-13) are not covered.
     seasonWindow: { start: '2026-11-01', end: '2027-03-11' },
+    noChampionshipNote: null,
+    outsideTournament: null,
+  },
+  {
+    // The San Francisco Section (the AAA/CIF San Francisco City Section), added with its one league, the AAA (owner
+    // request, 2026-12-07). It holds its own championship, the AAA's playoffs (lib/league-config/sfs-sources.ts), and
+    // sends its teams on to CIF NorCal, not to the CCS. Its season ends with the boys final, Thu Feb 25 at Kezar Pavilion; CIF NorCal is not covered.
+    id: 'sfs', name: 'San Francisco Section', shortName: 'SFS', briefLabel: 'San Francisco Section', region: 'norcal',
+    maxprepsSectionId: SFS_MAXPREPS_SECTION_ID,
+    holdsChampionship: true,
+    officialUrl: SFS_SCHEDULE_PAGE,
+    rulesSource: { name: SFS_CONSTITUTION_NAME, url: SFS_CONSTITUTION, format: 'Google Doc' },
+    shootout: null,
+    seasonWindow: { start: '2026-11-01', end: '2027-02-25' },
     noChampionshipNote: null,
     outsideTournament: null,
   },

@@ -48,7 +48,7 @@ export type ShootoutInference = (typeof SHOOTOUT_INFERENCES)[number];
 export interface SectionConfig {
   id: SectionId;
   name: string;                         // 'Central Coast Section'
-  shortName: 'CCS' | 'NCS' | 'NS' | 'SS' | 'SDS' | 'None';
+  shortName: 'CCS' | 'SFS' | 'NCS' | 'NS' | 'SS' | 'SDS' | 'None';
   /**
    * The section in a parenthesis after its leagues in short copy (SITE_DESCRIPTION): 'CCS', 'NCS',
    * and 'Northern Section', 'Southern Section' and 'San Diego Section' in full, because no reader knows
@@ -463,8 +463,26 @@ export type PostseasonConfig =
   | {
       kind: 'unbracketed-tournament';
       name: string;                       // 'Super Regional'
-      /** Places 1..qualifiers qualify by the written rule (not a projection of who will play). */
+      /**
+       * Places 1..qualifiers qualify by the written rule (not a projection of who will play). With
+       * `qualifiersByDivision`, the whole field (the AAA's boys basketball: eight).
+       */
       qualifiers: number;                 // 6
+      /**
+       * Where the divisions send different numbers, each division's (the AAA's boys basketball: Division 1's top six
+       * and Division 2's top two, Bylaws Part XII §3(I)); every division of the league is keyed and the counts sum to
+       * `qualifiers`. Omitted: every division sends `qualifiers` (the EAL's one division).
+       */
+      qualifiersByDivision?: Readonly<Partial<Record<DivisionId, number>>>;
+      /**
+       * A league whose rules publish the field and the format (the AAA's): the field in words, a sentence's subject
+       * ('Division 1’s top six and Division 2’s top two'), and the format, a clause ('quarterfinals at the higher seeds
+       * Wed Feb 17, …'). Copy states these in place of "the top N schools" and "its format and site are not published
+       * yet". Omitted for the EAL, whose Section publishes neither.
+       */
+      published?: { field: string; format: string };
+      /** The source link's words; omitted: '<Section> Field Hockey Guidelines (PDF)' (the EAL's, byte for byte). */
+      sourceLabel?: string;
       ladder: readonly LadderRung[];
       /** The event's published dates, inclusive. */
       dates: { first: string; last: string };

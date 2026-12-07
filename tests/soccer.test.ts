@@ -59,9 +59,9 @@ describe('the soccer sport switch', () => {
 });
 
 describe('SCVAL girls soccer', () => {
-  it('covers every CCS league: SCVAL, BVAL, the WCAL, the WBAL, the PAL, the SCCAL, the PCAL and the PSAL, in one section and one region', () => {
-    expect(m.leagues.LEAGUE_IDS).toEqual(['scval', 'bval', 'wcal', 'wbal', 'pal', 'sccal', 'pcal', 'psal']);
-    expect(m.sections.SECTIONS.map((s) => s.id)).toEqual(['ccs']);
+  it('covers every CCS league (SCVAL, BVAL, the WCAL, the WBAL, the PAL, the SCCAL, the PCAL and the PSAL) and the AAA, in two sections and one region', () => {
+    expect(m.leagues.LEAGUE_IDS).toEqual(['scval', 'bval', 'wcal', 'wbal', 'pal', 'sccal', 'pcal', 'psal', 'aaa']);
+    expect(m.sections.SECTIONS.map((s) => s.id)).toEqual(['ccs', 'sfs']);
     expect(m.sections.REGIONS.map((r) => r.id)).toEqual(['norcal']);
   });
 

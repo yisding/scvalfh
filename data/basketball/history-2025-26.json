@@ -1,5 +1,227 @@
 {
   "leagues": {
+    "aaa": {
+      "divisions": [
+        {
+          "awards": {
+            "jv": null,
+            "varsity": null
+          },
+          "division": "aaa-d1",
+          "label": "Division 1",
+          "standings": {
+            "jv": [],
+            "varsity": [
+              {
+                "l": 2,
+                "leagueRecord": "9-2",
+                "name": "Lincoln/San Francisco",
+                "overallRecord": "18-11",
+                "place": 1,
+                "slug": "lincoln-sf",
+                "t": 0,
+                "w": 9
+              },
+              {
+                "l": 3,
+                "leagueRecord": "8-3",
+                "name": "Lowell",
+                "overallRecord": "10-4",
+                "place": 2,
+                "slug": "lowell",
+                "t": 0,
+                "w": 8
+              },
+              {
+                "l": 3,
+                "leagueRecord": "8-3",
+                "name": "KIPP San Francisco College Prep",
+                "overallRecord": "11-5",
+                "place": 2,
+                "slug": "kipp-sf",
+                "t": 0,
+                "w": 8
+              },
+              {
+                "l": 3,
+                "leagueRecord": "8-3",
+                "name": "Washington/SF",
+                "overallRecord": "14-13",
+                "place": 2,
+                "slug": "washington-sf",
+                "t": 0,
+                "w": 8
+              },
+              {
+                "l": 7,
+                "leagueRecord": "4-7",
+                "name": "Galileo",
+                "overallRecord": "10-16",
+                "place": 5,
+                "slug": "galileo",
+                "t": 0,
+                "w": 4
+              },
+              {
+                "l": 7,
+                "leagueRecord": "4-7",
+                "name": "Wallenberg",
+                "overallRecord": "5-9",
+                "place": 5,
+                "slug": "wallenberg",
+                "t": 0,
+                "w": 4
+              },
+              {
+                "l": 8,
+                "leagueRecord": "3-8",
+                "name": "Balboa",
+                "overallRecord": "3-8",
+                "place": 7,
+                "slug": "balboa-sf",
+                "t": 0,
+                "w": 3
+              },
+              {
+                "l": 11,
+                "leagueRecord": "0-11",
+                "name": "Mission",
+                "overallRecord": "2-15",
+                "place": 8,
+                "slug": "mission-sf",
+                "t": 0,
+                "w": 0
+              }
+            ]
+          }
+        },
+        {
+          "awards": {
+            "jv": null,
+            "varsity": null
+          },
+          "division": "aaa-d2",
+          "label": "Division 2",
+          "standings": {
+            "jv": [],
+            "varsity": [
+              {
+                "l": 0,
+                "leagueRecord": "14-0",
+                "name": "Thurgood Marshall Academic",
+                "overallRecord": "14-3",
+                "place": 1,
+                "slug": "marshall-sf",
+                "t": 0,
+                "w": 14
+              },
+              {
+                "l": 3,
+                "leagueRecord": "10-3",
+                "name": "CAL Academy",
+                "overallRecord": "10-3",
+                "place": 2,
+                "slug": "city-arts-leadership",
+                "t": 0,
+                "w": 10
+              },
+              {
+                "l": 4,
+                "leagueRecord": "10-4",
+                "name": "John O'Connell",
+                "overallRecord": "10-7",
+                "place": 3,
+                "slug": "oconnell",
+                "t": 0,
+                "w": 10
+              },
+              {
+                "l": 5,
+                "leagueRecord": "8-5",
+                "name": "Sterne School",
+                "overallRecord": "9-5",
+                "place": 4,
+                "slug": "sterne",
+                "t": 0,
+                "w": 8
+              },
+              {
+                "l": 5,
+                "leagueRecord": "8-5",
+                "name": "Phillip & Sala Burton",
+                "overallRecord": "8-14",
+                "place": 4,
+                "slug": "burton",
+                "t": 0,
+                "w": 8
+              },
+              {
+                "l": 8,
+                "leagueRecord": "5-8",
+                "name": "Lycee Francais",
+                "overallRecord": "5-8",
+                "place": 6,
+                "slug": "lycee-francais",
+                "t": 0,
+                "w": 5
+              },
+              {
+                "l": 10,
+                "leagueRecord": "4-10",
+                "name": "The Academy",
+                "overallRecord": "4-10",
+                "place": 7,
+                "slug": "academy-sf",
+                "t": 0,
+                "w": 4
+              },
+              {
+                "l": 11,
+                "leagueRecord": "2-11",
+                "name": "June Jordan School for Equity",
+                "overallRecord": "2-11",
+                "place": 8,
+                "slug": "june-jordan",
+                "t": 0,
+                "w": 2
+              },
+              {
+                "l": 14,
+                "leagueRecord": "0-14",
+                "name": "San Francisco International",
+                "overallRecord": "0-14",
+                "place": 9,
+                "slug": "sf-international",
+                "t": 0,
+                "w": 0
+              }
+            ]
+          }
+        }
+      ],
+      "league": "Academic Athletic Association",
+      "provenance": {
+        "allLeague": null,
+        "builtBy": "scripts/build-history.ts",
+        "extraction": "Read 2026-12-07 from the JSON behind cifsf.org's standings page: each row in the page's order, with its school as printed and its league and overall records, checked against the rendered table.",
+        "notes": [
+          "AAA boys basketball 2025-26, from cifsf.org: the standings linked from https://www.cifsf.org/standings/. Rows are in the league's own order; nothing is recomputed.",
+          "The tables are cifsf.org's standings page (Year 2025-26, Level Varsity, Sport Basketball, Boys), read from the JSON the page draws them from (https://www.cifsf.org/wp-json/sports/v1/league-standings, year=2025, level_id=1, sport_id=3): \"HS Boys Basketball (Varsity) Division 1\" and \"… Division 2\".",
+          "Each table prints School, League and Overall (W-L-T) in the AAA's own order, and no rank: a place here is the row's position, and rows with the same league record share the place of the first of them (3, 3, 5). Every tie count the page prints is 0, so the records are kept as W-L.",
+          "The page's one boys basketball JV table (\"HS Boys Basketball (JV)\") repeats varsity records row for row (Lincoln 9-2, 18-11; Phillip & Sala Burton 8-5, 8-14) under schools of both divisions, so it is not taken as JV standings: every JV table here is empty.",
+          "Division membership is 2025-26's: Thurgood Marshall and John O'Connell played Division 2 then and play Division 1 in 2026-27.",
+          "The AAA publishes no all-league teams on this page; its 2025-26 all-league documents (linked from cifsf.org/aaa-history-awards-champions/) are not transcribed here."
+        ],
+        "publisher": "cifsf.org",
+        "retrievedOn": "2026-12-07",
+        "source": "league-documents",
+        "standings": {
+          "kind": "page",
+          "url": "https://www.cifsf.org/standings/"
+        }
+      },
+      "status": "available"
+    },
     "bval": {
       "divisions": [
         {
@@ -597,6 +819,16 @@
         ]
       },
       "status": "available"
+    },
+    "independents": {
+      "checked": [
+        "https://www.maxpreps.com/ca/san-jose/hillbrook-bears/basketball/25-26/schedule/ (MaxPreps’ 2025-26 season for one of the eight: “Freelance”, no league table)",
+        "https://d2o2figo6ddd0g.cloudfront.net/x/6/oveyqe9ewyzm4m/League_Alignments_2026-27.pdf (the CCS’s 2026-27 placement: “Associate Members”, placed in no league)"
+      ],
+      "checkedOn": "2026-12-07",
+      "league": "CCS independents",
+      "reason": "The CCS independents are this site’s grouping of CCS associate members in no league, so no 2025-26 table of them was published: MaxPreps listed seven of the eight as “Freelance” (in no league) that season, and Chesterton Academy of St. James in no league either. This site added the CCS independents on December 7, 2026.",
+      "status": "unavailable"
     },
     "pal": {
       "divisions": [

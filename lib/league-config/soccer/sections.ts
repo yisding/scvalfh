@@ -1,7 +1,8 @@
 /**
  * The soccer build's sections and CCS block (lib/league-config/sections.ts picks these when
- * `SCVAL_SPORT=soccer`). One section, the CCS, in one region: the build covers every CCS league, SCVAL, BVAL, the WCAL, the
- * WBAL, the PAL, the SCCAL, the PCAL and the PSAL.
+ * `SCVAL_SPORT=soccer`). Two sections in one region: the CCS, whose every league the build covers (SCVAL, BVAL, the
+ * WCAL, the WBAL, the PAL, the SCCAL, the PCAL and the PSAL), and the San Francisco Section, whose one league is the
+ * AAA (added 2026-12-07).
  *
  * Sources (the three CCS documents read 2026-11-06 from the links on cifccs.org's soccer page):
  *  - The CCS 2026-27 Playoff Calendar ("Updated 5/28/26"; sha256 28557c36…;
@@ -27,6 +28,7 @@
  */
 
 import type { CcsConfig, SectionConfig } from '../shape';
+import { SFS_CONSTITUTION, SFS_CONSTITUTION_NAME, SFS_MAXPREPS_SECTION_ID, SFS_SCHEDULE_PAGE } from '../sfs-sources';
 
 const CCS_SOCCER_INDEX = 'https://cifccs.org/sports/soccer/index';
 const CCS_SOCCER_REPORT = 'https://d2o2figo6ddd0g.cloudfront.net/0/f/0o2l2sadue3ja2/SOCCER_2026_COMMITTEE_REPORT.pdf';
@@ -43,6 +45,20 @@ export const SOCCER_SECTIONS = [
     // First contest allowed Nov 23 (the SCVAL schedules); the evaluation meeting (Wed Mar 10) closes the season.
     // CIF NorCal (Mar 2-6) is not covered.
     seasonWindow: { start: '2026-11-01', end: '2027-03-10' },
+    noChampionshipNote: null,
+    outsideTournament: null,
+  },
+  {
+    // The San Francisco Section (the AAA/CIF San Francisco City Section), added with its one league, the AAA (owner
+    // request, 2026-12-07). It holds its own championship, the AAA's playoffs (lib/league-config/sfs-sources.ts), and
+    // sends its teams on to CIF NorCal, not to the CCS. Its season ends with the girls final, Sat Feb 27 at the University of San Francisco; CIF NorCal is not covered.
+    id: 'sfs', name: 'San Francisco Section', shortName: 'SFS', briefLabel: 'San Francisco Section', region: 'norcal',
+    maxprepsSectionId: SFS_MAXPREPS_SECTION_ID,
+    holdsChampionship: true,
+    officialUrl: SFS_SCHEDULE_PAGE,
+    rulesSource: { name: SFS_CONSTITUTION_NAME, url: SFS_CONSTITUTION, format: 'Google Doc' },
+    shootout: null,
+    seasonWindow: { start: '2026-11-01', end: '2027-02-27' },
     noChampionshipNote: null,
     outsideTournament: null,
   },

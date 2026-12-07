@@ -13,27 +13,31 @@ note, `SITE_SCOPE_NOTE` in `components/layout/site.ts`). A static Next.js site r
 snapshot, refreshed twice a day in season by a scheduled GitHub Actions job. The same source also
 builds and serves on vinext (Vite), on Node and as a Cloudflare Worker; see "Deploy notes".
 
-**Girls soccer (every CCS league: SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL and PSAL, 2026-27).** The same code builds
+**Girls soccer (every CCS league: SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL and PSAL; and the San Francisco Section's AAA, 2026-27).** The same code builds
 a second site, NorCal High School Girls Soccer, when `SCVAL_SPORT=soccer` is set: the SCVAL's 15 girls soccer teams (De
 Anza 7, El Camino 8), the BVAL's 26 (Mt. Hamilton 8, Santa Teresa 8, West Valley 10), the WCAL's 6, the WBAL's 13
 (Foothill 7, Skyline 6), the PAL's 16 (Bay 7, Ocean 9), the SCCAL's 6, the PCAL's 27 (Gabilan 7, Mission 7, Cypress 6,
-Santa Lucia 7) and the PSAL's 14 (Bay 7, Central 7), 123 teams, winter 2026-27, from the data under `data/soccer/`. The
+Santa Lucia 7), the PSAL's 14 (Bay 7, Central 7) and the AAA's 13 (Division I 6, Division II 7), 136 teams, winter
+2026-27, from the data under `data/soccer/`. The
 WCAL and the WBAL were added on 2026-11-14 (see "WCAL and WBAL in the soccer build"), the PAL and the SCCAL on
 2026-11-21 (see "PAL and SCCAL in the winter builds"), the PCAL and the PSAL on 2026-11-25 (see "PCAL and PSAL in the
-winter builds"). It has the recruiting pages too (/clubs, /commits, /recruiting), from research
+winter builds"), the AAA on 2026-12-07 (see "AAA and CCS independents in the winter builds"). It has the recruiting
+pages too (/clubs, /commits, /recruiting), from research
 of 2026-11-21. See "Girls soccer" and "Girls soccer and boys basketball: recruiting" under "Local development" and
 docs/MULTI-SPORT.md.
 
-**Boys basketball (every CCS league: SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL and PSAL, 2026-27).** The same code
+**Boys basketball (every CCS league: SCVAL, BVAL, WCAL, WBAL, PAL, SCCAL, PCAL and PSAL; the CCS independents; and the San Francisco Section's AAA, 2026-27).** The same code
 builds a third site, NorCal High School Boys Basketball, when `SCVAL_SPORT=basketball` is set: the SCVAL's 15 boys
 basketball teams (De Anza 7, El Camino 8), the BVAL's 26 (Mt. Hamilton 7, Santa Teresa 6, Almaden Valley 6, West
 Valley 7), the WCAL's 8, the WBAL's 8, the PAL's 16 (Bay 8, Ocean 8), the SCCAL's 6, the PCAL's 31 (Gabilan 7, Mission
-8, Cypress 8, Santa Lucia 8) and the PSAL's 23 (Bay 6, Coast 6, North 5, South 6), 133 teams, winter 2026-27, from the
+8, Cypress 8, Santa Lucia 8), the PSAL's 23 (Bay 6, Coast 6, North 5, South 6), the AAA's 17 (Division 1 10, Division
+2 7) and the eight CCS independents, 158 teams, winter 2026-27, from the
 data under `data/basketball/`, with tables ordered on the league record and a JV schedule read from SCVAL's and BVAL's
 own documents. BVAL was added to both winter builds on 2026-11-13 so the ratings count SCVAL's many non-league games
 against BVAL schools (see "BVAL in the winter builds"); the WCAL, the WBAL, the PAL and the SCCAL on 2026-11-21 (see
-"PAL and SCCAL in the winter builds"); the PCAL and the PSAL on 2026-11-25 (see "PCAL and PSAL in the winter builds").
-It has the recruiting pages too (/clubs, /commits, /recruiting), from research of 2026-11-21. See
+"PAL and SCCAL in the winter builds"); the PCAL and the PSAL on 2026-11-25 (see "PCAL and PSAL in the winter builds");
+the AAA and the CCS independents on 2026-12-07 (see "AAA and CCS independents in the winter builds"). It has the
+recruiting pages too (/clubs, /commits, /recruiting), from research of 2026-11-21. See
 "Boys basketball" and "Girls soccer and boys basketball: recruiting" under "Local development" and docs/MULTI-SPORT.md.
 
 **Girls volleyball (SCVAL, BVAL, WCAL and WBAL, 2026).** The same code builds a fourth site, NorCal High School Girls
@@ -3681,6 +3685,76 @@ league's own schedule, which is not copied.
   checked (`pcalNoStandings`, `psalNoStandings` in `scripts/build-history.ts`).
 - **Other sports**: `lib/schools/other-sports.ts` now reads every winter league, so a team page links the same school
   on the other sites wherever it plays (a field hockey PCAL school links its soccer and basketball pages).
+
+### AAA and CCS independents in the winter builds
+
+Both winter builds cover the Academic Athletic Association, the San Francisco Section's one league, and the basketball
+build also covers the CCS's associate members, which are in no league (owner request, 2026-12-07). The soccer registry
+now holds 136 teams and the basketball registry 158. The AAA is the first league of a second section,
+`sfs` ("San Francisco Section", short name SFS; `SectionId` and the snapshot schema gained it), whose block in
+`lib/league-config/{soccer,basketball}/sections.ts` cites the Section's Bylaws (`lib/league-config/sfs-sources.ts`). The
+league switcher groups its leagues under the Section's name. The new schools are in `lib/schools/table/sfs.ts` (18
+records) and `lib/schools/table/ccs.ts` (eight associate members). Names, mascots, cities, colors, addresses and
+paths come from MaxPreps' team-context, read 2026-12-07, and the mascot tiles were fetched with `pnpm fetch-mascots
+--only`. San Francisco's Lincoln is `lincoln-sf`, named "Lincoln (San Francisco)" (MaxPreps' own disambiguation) so
+its aliases never collide with San Jose's Lincoln.
+
+- **AAA** (`lib/league-config/{soccer,basketball}/aaa.ts`, `lib/registry/{soccer,basketball}/aaa.ts`): sourced from
+  the AAA's 2026-27 varsity schedules (Google Sheets linked from cifsf.org's Schedule & Dates page, not bundled) and the
+  "AAA/CIF San Francisco City Section Bylaws". It is read by membership, as the PAL is: a league game is a game
+  between two members of one division inside its league play.
+  - Boys basketball: Division 1 has 10 teams, in Blue and Gold groups of five, 13 games a team (twice against its
+    own group, once against the other's), so `gamesPerTeam` is null. Division 2 has 7 teams in a double round robin
+    of 12 games. Both run Dec 7 to Feb 11-12. Tables are ordered on the share of games won (Part I §31(B)). Eight
+    teams make the City Section playoffs (Part XII §3): Division 1's top six and Division 2's top two, with a play-in
+    on Feb 16 and the final at Kezar Pavilion on Feb 25.
+  - Girls soccer: Division I has 6 teams (10 games, Jan 8 to Feb 17) and Division II has 7 (12 games, Jan 6 to Feb
+    19). Points are 3-1-0 (Part I §31(A)), with soccer's tiebreakers from Part XII §13(K). Seven teams make the
+    playoffs, Division I's top five and Division II's top two; the final is at Negoesco Stadium on Feb 27.
+  - The AAA's schedules call one team RASOTA (Ruth Asawa School of the Arts). MaxPreps and si.com list it as "The
+    Academy - San Francisco", on the same campus at 555 Portola Dr, and its MaxPreps games match the AAA's schedule
+    (Burton at the Academy, Dec 8). So it is `academy-sf`, and each league's `membershipNote` says so.
+  - MaxPreps' tables are compared as for every league:
+    - Basketball "Academic 1" also lists the Academy.
+    - Basketball "Academic 2" lacks it.
+    - Soccer's one "Academic Athletic Association" table covers both divisions, plus KIPP SF and Wallenberg, which
+      have no girls soccer team in the AAA's schedule. So Division II has no MaxPreps table of its own (the
+      `maxprepsMissing` and `maxprepsExtraRows` entries say this).
+- **The playoff field by division**: the AAA's field draws from both divisions in fixed numbers. So the unbracketed
+  postseason kind (`lib/league-config/shape.ts`) gained three optional fields:
+  - `qualifiersByDivision`: each division's berths. They sum to `qualifiers`, and the ladder rungs are checked per
+    division (`unbracketedQualifiersOf` in `lib/leagues.ts`, `assertLeagues` 2b).
+  - `published`: the field and format as the AAA states them. The team page's postseason line and the /playoffs
+    sentence use it in place of "the top N schools".
+  - `sourceLabel`: the source link's label, which had been field hockey's "Guidelines (PDF)".
+- **CCS independents** (`lib/league-config/basketball/independents.ts`, `lib/registry/basketball/independents.ts`):
+  the CCS's 2026-27 League Placement lists 13 associate members in no league. Eight have a boys varsity basketball
+  team on MaxPreps: Apostles Lutheran, Calvary Christian Academy, Chesterton Academy of St. James, Granada Islamic,
+  Hillbrook, Khan Lab, Rise University Prep and Silicon Valley International. A ninth, Stratford Prep, plays in the
+  PSAL. They are a group like field hockey's LA independents (`independents: true`; "the CCS independents" where the
+  name stands alone):
+  - a table of their games against each other in the CCS's league season (Nov 23 to Feb 16), ordered on the share of
+    games won;
+  - no MaxPreps table and no postseason, since the CCS's document names no playoff route for an associate member;
+  - not counted as a league.
+
+  None has girls soccer, so the soccer build has no such group.
+- **si.com**: every new team's si.com team id and JV page (`lib/jv/jv-teams.ts`) were read 2026-12-07 through
+  si.com's team search by name and city.
+  - si.com has no team for Calvary Christian Academy or Chesterton Academy (`noSblive` in `tests/sblive-winter.ts`).
+  - The independents have no si.com league (`leagueSlugs: []`).
+  - Marshall, Washington and Burton join the statewide namesakes (`STATEWIDE_AMBIGUOUS_NAMES` in
+    `lib/sources/sblive.ts`).
+- **Hudl**: the new teams were searched as in docs/DATA-SOURCES.md §1.12a (2026-12-07). Burton's, Lincoln's,
+  Mission's and Washington's varsity boys basketball pages are linked. Every other team is listed in `unmatched`
+  with the reason.
+- **Last season**: the AAA's 2025-26 varsity standings come from cifsf.org's standings page, read through the JSON
+  the page draws them from. They are transcribed into `data/{soccer,basketball}/official/aaa-2025-26.json` and
+  built like the PAL's (`scripts/lib/history-league-documents.ts`).
+  - The page prints no rank, so rows with the same league record share a place.
+  - Its one boys basketball "JV" table repeats varsity records row for row, so no JV table is kept.
+  - The CCS independents' 2025-26 card is unavailable: MaxPreps listed seven of them as "Freelance" and Chesterton
+    in no league (`ccsIndependentsNoTable` in `scripts/build-history.ts`).
 
 ### WCAL and WBAL in the soccer build
 

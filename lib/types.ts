@@ -18,12 +18,12 @@ export type TeamId = string;
 export type ContestId = string;
 
 /**
- * The five CIF sections with a covered league: three in Northern California (CCS, NCS, NS) and two in
- * Southern California (the Southern Section's 'ss' and the San Diego Section's 'sds'); and 'none', the place of a
+ * The six CIF sections with a covered league: four in Northern California (CCS, the San Francisco Section 'sfs',
+ * NCS, NS) and two in Southern California (the Southern Section's 'ss' and the San Diego Section's 'sds'); and 'none', the place of a
  * league in no CIF section (the Valley Athletic League's middle schools, lib/league-config/val-soccer/sections.ts). The snapshot
  * schema's `sectionId` enum is this list (lib/snapshot/snapshot-schema.ts proves the two agree at compile time).
  */
-export type SectionId = 'ccs' | 'ncs' | 'ns' | 'ss' | 'sds' | 'none';
+export type SectionId = 'ccs' | 'sfs' | 'ncs' | 'ns' | 'ss' | 'sds' | 'none';
 
 /**
  * The site's two halves, the NorCal/SoCal toggle (DESIGN-socal §2.1.1). A property of a SECTION

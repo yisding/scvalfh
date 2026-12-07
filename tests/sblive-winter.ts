@@ -29,6 +29,8 @@ export interface WinterSbliveCase {
   teamCount: number;
   /** Registry slugs with no si.com JV team. */
   noJv: readonly string[];
+  /** Registry slugs with no si.com team at all (si.com's team search finds none): no team, school or JV id. */
+  noSblive?: readonly string[];
   namesakes: readonly string[];
   /** The captured team games page: file name, the registry team it is, and its si.com team id. */
   page: { file: string; slug: string; sbliveTeamId: string };
@@ -59,10 +61,15 @@ export function describeWinterSblive(c: WinterSbliveCase): void {
     it('gives every registry team a si.com team id, slug, games page and school id, each its own', () => {
       const { TEAMS } = m.teams;
       expect(TEAMS).toHaveLength(c.teamCount);
+      const none = c.noSblive ?? [];
       const teamIds = new Set<string>();
       const schoolIds = new Set<string>();
       for (const t of TEAMS) {
         const { sbliveTeamId, sbliveSchoolId, sbliveGamesUrl } = t.external;
+        if (none.includes(t.slug)) {
+          expect([sbliveTeamId, sbliveSchoolId, sbliveGamesUrl], t.slug).toEqual([undefined, undefined, undefined]);
+          continue;
+        }
         expect(sbliveTeamId, t.slug).toMatch(/^\d+$/);
         expect(sbliveSchoolId, t.slug).toMatch(/^\d+$/);
         expect(sbliveGamesUrl, t.slug).toMatch(
@@ -71,12 +78,13 @@ export function describeWinterSblive(c: WinterSbliveCase): void {
         teamIds.add(sbliveTeamId!);
         schoolIds.add(sbliveSchoolId!);
       }
-      expect(teamIds.size).toBe(c.teamCount);
-      expect(schoolIds.size).toBe(c.teamCount);
+      expect(teamIds.size).toBe(c.teamCount - none.length);
+      expect(schoolIds.size).toBe(c.teamCount - none.length);
     });
 
     it('resolves each team by its own si.com team id, and by its school id', () => {
       for (const t of m.teams.TEAMS) {
+        if ((c.noSblive ?? []).includes(t.slug)) continue;
         const ext = t.external;
         expect(m.sblive.resolveSbliveSide({ name: 'anything', rawId: ext.sbliveTeamId }), t.slug).toMatchObject({ slug: t.slug, via: 'team-id' });
         expect(
@@ -111,6 +119,11 @@ export function describeWinterSblive(c: WinterSbliveCase): void {
     it('keeps the leagues’ si.com standings slugs for the id harvest, with the si.com wording on game pages', () => {
       for (const l of m.leagues.LEAGUES) {
         expect(l.sblive.backfill, l.id).toBe(true);
+        // A group of independents has no si.com league page (the CCS independents: their ids come from the team search).
+        if (l.independents) {
+          expect(l.sblive.leagueSlugs, l.id).toEqual([]);
+          continue;
+        }
         expect(l.sblive.leagueSlugs.length, l.id).toBeGreaterThan(0);
         for (const s of l.sblive.leagueSlugs) expect(s, l.id).toMatch(/^\d+-[a-z0-9-]+$/);
       }

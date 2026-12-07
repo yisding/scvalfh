@@ -82,9 +82,9 @@ describe('the basketball sport switch', () => {
 });
 
 describe('SCVAL boys basketball', () => {
-  it('covers every CCS league: SCVAL, BVAL, the WCAL, the WBAL, the PAL, the SCCAL, the PCAL and the PSAL, in one section and one region', () => {
-    expect(m.leagues.LEAGUE_IDS).toEqual(['scval', 'bval', 'wcal', 'wbal', 'pal', 'sccal', 'pcal', 'psal']);
-    expect(m.sections.SECTIONS.map((s) => s.id)).toEqual(['ccs']);
+  it('covers every CCS league (SCVAL, BVAL, the WCAL, the WBAL, the PAL, the SCCAL, the PCAL and the PSAL), the AAA and the CCS independents, in two sections and one region', () => {
+    expect(m.leagues.LEAGUE_IDS).toEqual(['scval', 'bval', 'wcal', 'wbal', 'pal', 'sccal', 'pcal', 'psal', 'aaa', 'independents']);
+    expect(m.sections.SECTIONS.map((s) => s.id)).toEqual(['ccs', 'sfs']);
     expect(m.sections.REGIONS.map((r) => r.id)).toEqual(['norcal']);
   });
 

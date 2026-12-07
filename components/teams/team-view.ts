@@ -51,6 +51,7 @@ import {
   getRegion,
   leaguePlayEnds,
   regionOf,
+  sectionOf,
   standingsLabel,
 } from '../../lib/leagues';
 import { pinLabel } from '../words/pin-label';
@@ -466,9 +467,11 @@ export function leagueCopy(
         seasonEndSentence: `${ended}; the ${ps.name} ${over ? 'followed' : 'follows'}, ${dateSpan(ps.dates.first, ps.dates.last)}.`,
         bracketSentence: over
           ? `Its games and results, as MaxPreps posts them, are on the playoffs page.`
-          : ps.site
-            ? `No pairings are published; we list each ${ps.name} game as MaxPreps posts it.`
-            : `We will not guess a bracket: the ${ps.name}\u2019s format and site are not published yet.`,
+          : ps.published
+            ? `${ps.published.field} play it: ${ps.published.format}. We list each ${ps.name} game as MaxPreps posts it.`
+            : ps.site
+              ? `No pairings are published; we list each ${ps.name} game as MaxPreps posts it.`
+              : `We will not guess a bracket: the ${ps.name}\u2019s format and site are not published yet.`,
       };
     }
     case 'no-postseason': {
@@ -478,8 +481,12 @@ export function leagueCopy(
         ...base,
         postseasonKind: ps.kind,
         postseasonName: null,
+        // The LA independents' last day is the Southern Section's last allowable contest (their leaguePlay.last), the
+        // CCS independents' the CCS's end of league play (theirs).
         seasonEndSentence: league.independents
-          ? `The independents’ season ${past ? 'ended' : 'ends'} ${shortDate(ends)}, the Southern Section’s last allowable contest.`
+          ? league.sectionId === 'ss'
+            ? `The independents’ season ${past ? 'ended' : 'ends'} ${shortDate(ends)}, the Southern Section’s last allowable contest.`
+            : `The independents’ regular season ${past ? 'ended' : 'ends'} ${shortDate(ends)}, the end of the ${sectionOf(league.id).shortName}’s league season.`
           : `The ${league.shortName} season ${past ? 'ended' : 'ends'} ${shortDate(ends)}.`,
         bracketSentence: ps.note,
       };

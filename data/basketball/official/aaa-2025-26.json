@@ -1,0 +1,162 @@
+{
+  "season": "2025-26",
+  "sport": "Boys Basketball",
+  "league": "aaa",
+  "publisher": "cifsf.org",
+  "retrievedOn": "2026-12-07",
+  "standings": {
+    "url": "https://www.cifsf.org/standings/",
+    "kind": "page",
+    "index": "https://www.cifsf.org/standings/"
+  },
+  "allLeague": null,
+  "transcription": "Read 2026-12-07 from the JSON behind cifsf.org's standings page: each row in the page's order, with its school as printed and its league and overall records, checked against the rendered table.",
+  "notes": [
+    "The tables are cifsf.org's standings page (Year 2025-26, Level Varsity, Sport Basketball, Boys), read from the JSON the page draws them from (https://www.cifsf.org/wp-json/sports/v1/league-standings, year=2025, level_id=1, sport_id=3): \"HS Boys Basketball (Varsity) Division 1\" and \"… Division 2\".",
+    "Each table prints School, League and Overall (W-L-T) in the AAA's own order, and no rank: a place here is the row's position, and rows with the same league record share the place of the first of them (3, 3, 5). Every tie count the page prints is 0, so the records are kept as W-L.",
+    "The page's one boys basketball JV table (\"HS Boys Basketball (JV)\") repeats varsity records row for row (Lincoln 9-2, 18-11; Phillip & Sala Burton 8-5, 8-14) under schools of both divisions, so it is not taken as JV standings: every JV table here is empty.",
+    "Division membership is 2025-26's: Thurgood Marshall and John O'Connell played Division 2 then and play Division 1 in 2026-27.",
+    "The AAA publishes no all-league teams on this page; its 2025-26 all-league documents (linked from cifsf.org/aaa-history-awards-champions/) are not transcribed here."
+  ],
+  "formerMembers": [],
+  "joinedSince": [],
+  "schoolSpellings": {
+    "Lincoln/San Francisco": "Lincoln (San Francisco)",
+    "Washington/SF": "Washington",
+    "KIPP San Francisco College Prep": "KIPP SF College Prep",
+    "Thurgood Marshall Academic": "Marshall",
+    "John O'Connell": "O'Connell",
+    "Sterne School": "Sterne",
+    "Phillip & Sala Burton": "Burton",
+    "The Academy": "The Academy - San Francisco",
+    "June Jordan School for Equity": "June Jordan School of Equity"
+  },
+  "divisions": [
+    {
+      "division": "aaa-d1",
+      "standings": {
+        "varsity": [
+          {
+            "place": 1,
+            "name": "Lincoln/San Francisco",
+            "league": "9-2",
+            "overall": "18-11"
+          },
+          {
+            "place": 2,
+            "name": "Lowell",
+            "league": "8-3",
+            "overall": "10-4"
+          },
+          {
+            "place": 2,
+            "name": "KIPP San Francisco College Prep",
+            "league": "8-3",
+            "overall": "11-5"
+          },
+          {
+            "place": 2,
+            "name": "Washington/SF",
+            "league": "8-3",
+            "overall": "14-13"
+          },
+          {
+            "place": 5,
+            "name": "Galileo",
+            "league": "4-7",
+            "overall": "10-16"
+          },
+          {
+            "place": 5,
+            "name": "Wallenberg",
+            "league": "4-7",
+            "overall": "5-9"
+          },
+          {
+            "place": 7,
+            "name": "Balboa",
+            "league": "3-8",
+            "overall": "3-8"
+          },
+          {
+            "place": 8,
+            "name": "Mission",
+            "league": "0-11",
+            "overall": "2-15"
+          }
+        ],
+        "jv": []
+      },
+      "awards": {
+        "varsity": null,
+        "jv": null
+      }
+    },
+    {
+      "division": "aaa-d2",
+      "standings": {
+        "varsity": [
+          {
+            "place": 1,
+            "name": "Thurgood Marshall Academic",
+            "league": "14-0",
+            "overall": "14-3"
+          },
+          {
+            "place": 2,
+            "name": "CAL Academy",
+            "league": "10-3",
+            "overall": "10-3"
+          },
+          {
+            "place": 3,
+            "name": "John O'Connell",
+            "league": "10-4",
+            "overall": "10-7"
+          },
+          {
+            "place": 4,
+            "name": "Sterne School",
+            "league": "8-5",
+            "overall": "9-5"
+          },
+          {
+            "place": 4,
+            "name": "Phillip & Sala Burton",
+            "league": "8-5",
+            "overall": "8-14"
+          },
+          {
+            "place": 6,
+            "name": "Lycee Francais",
+            "league": "5-8",
+            "overall": "5-8"
+          },
+          {
+            "place": 7,
+            "name": "The Academy",
+            "league": "4-10",
+            "overall": "4-10"
+          },
+          {
+            "place": 8,
+            "name": "June Jordan School for Equity",
+            "league": "2-11",
+            "overall": "2-11"
+          },
+          {
+            "place": 9,
+            "name": "San Francisco International",
+            "league": "0-14",
+            "overall": "0-14"
+          }
+        ],
+        "jv": []
+      },
+      "awards": {
+        "varsity": null,
+        "jv": null
+      }
+    }
+  ]
+}

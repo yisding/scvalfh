@@ -6,7 +6,8 @@
     "Schools were found with Hudl's public GraphQL endpoint (hudl.com/api/public/graphql/query; queries fanSearch, school{teamHeaders} and teamHeader, taken from the fan.hudl.com bundle), one request about every half second: the school by its name, \"<name> High School\" and \"<name> School\", kept where Hudl's name and city are the registry's, else chosen by hand (`note` says how where it is not plain). Its teams were then filtered to the sport, gender and level: Hudl's `teamLevel` VARSITY, not hidden, not a test team, not a JV, freshman or other squad by its name. Where a school has two such teams, the one in use (with a current roster; of two empty ones, the newer) is linked.",
     "A Hudl team whose page has not been used since before 2025 (its current season is 2024 or earlier) is not linked: a page with no schedule, livestream or roster since then is no help to a reader. It is listed in `unmatched` with the year.",
     "Every linked page was opened in a browser on 2026-11-29 and showed the team. The page is a link, not a source: nothing on the site is read from it, and its roster can be last season's carried over (Hudl copies a team's roster into the next season).",
-    "`unmatched` lists every other team, with the reason: the school is not on Hudl's fan search under its name, it has no such team there, or the team's page is unused since before 2025. Not finding a school is not a claim that it is not on Hudl."
+    "`unmatched` lists every other team, with the reason: the school is not on Hudl's fan search under its name, it has no such team there, or the team's page is unused since before 2025. Not finding a school is not a claim that it is not on Hudl.",
+    "The AAA's and the CCS independents' teams, added 2026-12-07, were researched the same way that day (the school by its name and the spellings MaxPreps and the AAA use), and every linked page was opened in a headless browser and showed the team."
   ],
   "teams": [
     {
@@ -771,6 +772,43 @@
       "hudlTeam": "Boys Varsity Basketball",
       "note": "Hudl names the school “Stratford Preparatory School” and files it under San Jose.",
       "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "lincoln-sf",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/18524/lincoln-high-school/team/475532/boys-varsity-basketball",
+      "hudlOrganizationId": "18524",
+      "hudlTeamId": "475532",
+      "hudlOrganization": "Lincoln High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "mission-sf",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/12307/mission-high-school/team/146680/boys-varsity-basketball",
+      "hudlOrganizationId": "12307",
+      "hudlTeamId": "146680",
+      "hudlOrganization": "Mission High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "washington-sf",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/52165/washingtonscho-high-school/team/260720/boys-varsity-basketball",
+      "hudlOrganizationId": "52165",
+      "hudlTeamId": "260720",
+      "hudlOrganization": "George Washington High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "note": "Hudl's address for the school reads “washingtonscho-high-school”; the organization is George Washington High School, San Francisco.",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "burton",
+      "url": "https://fan.hudl.com/usa/ca/san-francisco/organization/14369/burton-high-school/team/258111/boys-varsity-basketball",
+      "hudlOrganizationId": "14369",
+      "hudlTeamId": "258111",
+      "hudlOrganization": "Burton High School",
+      "hudlTeam": "Boys' Varsity Basketball",
+      "checkedOn": "2026-12-07"
     }
   ],
   "unmatched": [
@@ -1018,6 +1056,111 @@
       "slug": "mid-peninsula",
       "why": "Not found on Hudl: its fan search has no school by this name in Menlo Park (or nearby).",
       "checkedOn": "2026-11-29"
+    },
+    {
+      "slug": "balboa-sf",
+      "why": "On Hudl (Balboa High School, organization 18620), but with no varsity boys basketball team.",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "galileo",
+      "why": "On Hudl (Galileo Academy, organization 20119), but with no varsity boys basketball team.",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "kipp-sf",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Francisco (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "lowell",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Francisco (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "marshall-sf",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Francisco (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "oconnell",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Francisco (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "wallenberg",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Francisco (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "academy-sf",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Francisco (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "city-arts-leadership",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Francisco (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "june-jordan",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Francisco (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "lycee-francais",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Francisco (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "sf-international",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Francisco (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "sterne",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Francisco (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "apostles-lutheran",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "calvary-christian-sj",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "chesterton-st-james",
+      "why": "Not found on Hudl: its fan search has no school by this name in Menlo Park (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "granada-islamic",
+      "why": "Not found on Hudl: its fan search has no school by this name in Santa Clara (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "hillbrook",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Jose (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "khan-lab",
+      "why": "Not found on Hudl: its fan search has no school by this name in Mountain View (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "rise-university-prep",
+      "why": "Not found on Hudl: its fan search has no school by this name in San Francisco (or nearby).",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "slug": "silicon-valley-international",
+      "why": "Not found on Hudl: its fan search has no school by this name in Menlo Park (or nearby).",
+      "checkedOn": "2026-12-07"
     }
   ]
 }

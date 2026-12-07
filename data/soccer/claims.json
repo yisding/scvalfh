@@ -1,6 +1,204 @@
 {
-  "fetchedAt": "2026-12-06T22:01:51.503Z",
+  "fetchedAt": "2026-12-07T14:42:22.223Z",
   "fixtures": [
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Drew",
+              "result": "W",
+              "score": 10,
+              "slug": null,
+              "teamId": "0bc7d75c-9c4f-493f-ad2e-7a87edaa725d"
+            },
+            "contestId": "b778e0fa-9589-4899-a24c-483345349f67",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-11-17",
+            "dateLocal": "2026-11-17T15:30:00",
+            "dateUtc": "2026-11-17T23:30:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "The Academy - San Francisco",
+              "result": "L",
+              "score": 2,
+              "slug": "academy-sf",
+              "teamId": "74050c39-4859-4770-8b9d-6bb15829471d"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-19T13:18:36",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/drew-san-francisco-vs-the-academy-san-francisco/11-17-2026/?c=b778e0fa-9589-4899-a24c-483345349f67",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "b778e0fa-9589-4899-a24c-483345349f67"
+        }
+      },
+      "id": "2026-11-17-name:drew-at-academy-sf",
+      "published": [
+        {
+          "contestId": "b778e0fa-9589-4899-a24c-483345349f67"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Oakland",
+              "name": "Oakland",
+              "result": "W",
+              "score": 2,
+              "slug": null,
+              "teamId": "c25a8336-8066-4164-9445-4e3ded50a5b0"
+            },
+            "contestId": "341fc87b-bd8d-43a8-82c5-b159e38a891e",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-11-17",
+            "dateLocal": "2026-11-17T15:15:00",
+            "dateUtc": "2026-11-17T23:15:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": "L",
+              "score": 0,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-02T20:39:21",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/lincoln-san-francisco-vs-oakland/11-17-2026/?c=341fc87b-bd8d-43a8-82c5-b159e38a891e",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "341fc87b-bd8d-43a8-82c5-b159e38a891e"
+        }
+      },
+      "id": "2026-11-17-name:oakland-at-lincoln-sf",
+      "published": [
+        {
+          "contestId": "341fc87b-bd8d-43a8-82c5-b159e38a891e"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Kentfield",
+              "name": "Marin Catholic",
+              "result": "W",
+              "score": 5,
+              "slug": null,
+              "teamId": "69e24861-fa93-42a2-acb5-be60e01ee555"
+            },
+            "contestId": "515caea0-24c8-43a9-bd38-853ec50f16f9",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-11-19",
+            "dateLocal": "2026-11-19T15:15:00",
+            "dateUtc": "2026-11-19T23:15:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": "L",
+              "score": 0,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-02T20:54:58",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/lincoln-san-francisco-vs-marin-catholic-kentfield/11-19-2026/?c=515caea0-24c8-43a9-bd38-853ec50f16f9",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "515caea0-24c8-43a9-bd38-853ec50f16f9"
+        }
+      },
+      "id": "2026-11-19-name:marincatholic-at-lincoln-sf",
+      "published": [
+        {
+          "contestId": "515caea0-24c8-43a9-bd38-853ec50f16f9"
+        }
+      ]
+    },
     {
       "claims": {
         "maxpreps": {
@@ -2250,6 +2448,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "San Francisco",
+              "name": "Lowell",
+              "result": "W",
+              "score": 1,
+              "slug": "lowell",
+              "teamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172"
+            },
+            "contestId": "61c7184b-40ec-44c2-a659-a2c76686bcbe",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-01",
+            "dateLocal": "2026-12-01T15:15:00",
+            "dateUtc": "2026-12-01T23:15:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "University",
+              "result": "L",
+              "score": 0,
+              "slug": null,
+              "teamId": "7ad2b4f5-955e-4a92-ac1f-a1acced4df4b"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-02T16:51:34",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/lowell-san-francisco-vs-university-san-francisco/12-1-2026/?c=61c7184b-40ec-44c2-a659-a2c76686bcbe",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "61c7184b-40ec-44c2-a659-a2c76686bcbe"
+        }
+      },
+      "id": "2026-12-01-lowell-at-name:university",
+      "published": [
+        {
+          "contestId": "61c7184b-40ec-44c2-a659-a2c76686bcbe"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Atherton",
               "name": "Menlo School",
               "result": "W",
@@ -3725,7 +3989,7 @@
               "name": "Washington",
               "result": "L",
               "score": 0,
-              "slug": null,
+              "slug": "washington-sf",
               "teamId": "b0583c73-e6f5-4d2c-95d1-8d7406652719"
             },
             "isDateTba": false,
@@ -4307,6 +4571,72 @@
       "published": [
         {
           "contestId": "65d313f0-ba30-4598-8c31-121cf36d4d02"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": "L",
+              "score": 0,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "contestId": "6a0c188c-6f86-4204-9a16-a78eda426742",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-02",
+            "dateLocal": "2026-12-02T15:15:00",
+            "dateUtc": "2026-12-02T23:15:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Lick-Wilmerding",
+              "result": "W",
+              "score": 3,
+              "slug": null,
+              "teamId": "527c7df0-94c7-4aa2-991c-ef86f4235d4e"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-03T05:07:25",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/lick-wilmerding-san-francisco-vs-lincoln-san-francisco/12-2-2026/?c=6a0c188c-6f86-4204-9a16-a78eda426742",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Game played @ CITY COLLEGE"
+            }
+          },
+          "ref": "6a0c188c-6f86-4204-9a16-a78eda426742"
+        }
+      },
+      "id": "2026-12-02-lincoln-sf-at-name:lickwilmerding",
+      "published": [
+        {
+          "contestId": "6a0c188c-6f86-4204-9a16-a78eda426742"
         }
       ]
     },
@@ -7322,19 +7652,19 @@
             "row": {
               "dateIso": "2026-12-04T19:00:00.000-08:00",
               "dateKey": "2026-12-04",
-              "gameTypeLabel": null,
+              "gameTypeLabel": "League",
               "isFinal": true,
               "isScored": true,
-              "origin": "scoreboard",
+              "origin": "team-games",
               "sbliveGameId": "6934479",
               "sides": [
                 {
                   "name": "Evergreen Valley",
                   "sbliveSchoolId": "10737",
-                  "sbliveTeamId": null,
+                  "sbliveTeamId": "364283",
                   "score": 1,
                   "slug": "evergreen-valley",
-                  "via": "school-id"
+                  "via": "team-id"
                 },
                 {
                   "name": "North Monterey County",
@@ -7447,27 +7777,27 @@
             "row": {
               "dateIso": "2026-12-04T17:00:00.000-08:00",
               "dateKey": "2026-12-04",
-              "gameTypeLabel": null,
+              "gameTypeLabel": "Non League",
               "isFinal": true,
               "isScored": true,
-              "origin": "scoreboard",
+              "origin": "team-games",
               "sbliveGameId": "6662352",
               "sides": [
                 {
                   "name": "Live Oak",
                   "sbliveSchoolId": "12140",
-                  "sbliveTeamId": null,
+                  "sbliveTeamId": "366620",
                   "score": 8,
                   "slug": "live-oak",
-                  "via": "school-id"
+                  "via": "team-id"
                 },
                 {
                   "name": "St. Francis",
                   "sbliveSchoolId": "3905",
-                  "sbliveTeamId": null,
+                  "sbliveTeamId": "360121",
                   "score": 1,
                   "slug": "st-francis-watsonville",
-                  "via": "school-id"
+                  "via": "team-id"
                 }
               ],
               "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6662352-st-francis-vs-live-oak"
@@ -7479,6 +7809,72 @@
       "published": [
         {
           "contestId": "39214eef-7fba-4535-b69f-7818125524fe"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Vallejo",
+              "name": "Vallejo",
+              "result": "W",
+              "score": 2,
+              "slug": null,
+              "teamId": "cc2ab9ea-c325-4f68-9ffc-5a1cf2958f98"
+            },
+            "contestId": "de09f7dd-fb70-463d-a658-359be462428c",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-04",
+            "dateLocal": "2026-12-04T15:30:00",
+            "dateUtc": "2026-12-04T23:30:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Mission",
+              "result": "L",
+              "score": 1,
+              "slug": "mission-sf",
+              "teamId": "33f2fb06-f7d6-45db-804d-06ef97fd258a"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-05T08:31:12",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/mission-san-francisco-vs-vallejo/12-4-2026/?c=de09f7dd-fb70-463d-a658-359be462428c",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Mission High School"
+            }
+          },
+          "ref": "de09f7dd-fb70-463d-a658-359be462428c"
+        }
+      },
+      "id": "2026-12-04-name:vallejo-at-mission-sf",
+      "published": [
+        {
+          "contestId": "de09f7dd-fb70-463d-a658-359be462428c"
         }
       ]
     },
@@ -7728,7 +8124,8 @@
                 }
               ],
               "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6934528-palo-alto-vs-wilcox"
-            }
+            },
+            "seenAt": "2026-12-06T22:01:51.503Z"
           }
         ]
       },
@@ -7767,7 +8164,7 @@
               "name": "Lowell",
               "result": "L",
               "score": 0,
-              "slug": null,
+              "slug": "lowell",
               "teamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172"
             },
             "isDateTba": false,
@@ -8192,6 +8589,71 @@
       "published": [
         {
           "contestId": "f65d88cb-fbe3-43e3-91c1-c451cef1662e"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Galileo",
+              "result": "L",
+              "score": 2,
+              "slug": "galileo",
+              "teamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5"
+            },
+            "contestId": "05da856f-a47e-4f77-9425-54f7babd76c1",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-05",
+            "dateLocal": "2026-12-05T10:00:00",
+            "dateUtc": "2026-12-05T18:00:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "name": "Non Varsity Opponent",
+              "result": "W",
+              "score": 8,
+              "slug": null,
+              "teamId": "4fc9dcd1-3d2c-4d0a-998e-4340bac0ac02"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-05T22:41:52",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/galileo-san-francisco-ca-vs-non-varsity-opponent-intl/12-5-2026/?c=05da856f-a47e-4f77-9425-54f7babd76c1",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "05da856f-a47e-4f77-9425-54f7babd76c1"
+        }
+      },
+      "id": "2026-12-05-galileo-at-name:nonvarsityopponent",
+      "published": [
+        {
+          "contestId": "05da856f-a47e-4f77-9425-54f7babd76c1"
         }
       ]
     },
@@ -9209,6 +9671,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "San Rafael",
+              "name": "Terra Linda",
+              "result": "W",
+              "score": 5,
+              "slug": null,
+              "teamId": "0ec72890-2274-4c03-b87b-4b42c604c562"
+            },
+            "contestId": "80c3b486-9df1-4772-b77a-1de697376303",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-05",
+            "dateLocal": "2026-12-05T12:00:00",
+            "dateUtc": "2026-12-05T20:00:00Z",
+            "decider": "REG",
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": "L",
+              "score": 1,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-06T19:03:33",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "final",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/lincoln-san-francisco-vs-terra-linda-san-rafael/12-5-2026/?c=80c3b486-9df1-4772-b77a-1de697376303",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "80c3b486-9df1-4772-b77a-1de697376303"
+        }
+      },
+      "id": "2026-12-05-name:terralinda-at-lincoln-sf",
+      "published": [
+        {
+          "contestId": "80c3b486-9df1-4772-b77a-1de697376303"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Irvine",
               "name": "Woodbridge",
               "result": "W",
@@ -10154,7 +10682,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T10:28:13",
+              "maxprepsModifiedOn": "2026-12-07T04:29:51",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -10550,7 +11078,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T04:00:08",
+              "maxprepsModifiedOn": "2026-12-07T03:59:59",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -10682,7 +11210,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T04:00:07",
+              "maxprepsModifiedOn": "2026-12-07T03:59:50",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -11895,7 +12423,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-04T18:31:05",
+              "maxprepsModifiedOn": "2026-12-07T08:29:30",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -12446,6 +12974,72 @@
       "published": [
         {
           "contestId": "3ee43f59-96b5-428d-88b6-8a219c460955"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Urban",
+              "result": null,
+              "score": null,
+              "slug": null,
+              "teamId": "40197fc7-ef0a-4fa8-b60b-94f165d66619"
+            },
+            "contestId": "fef3bf4b-dfa8-4928-a218-d870b0faa9a0",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-08",
+            "dateLocal": "2026-12-08T15:45:00",
+            "dateUtc": "2026-12-08T23:45:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Lowell",
+              "result": null,
+              "score": null,
+              "slug": "lowell",
+              "teamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-19T19:05:30",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "neutral",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/lowell-san-francisco-vs-urban-san-francisco/12-8-2026/?c=fef3bf4b-dfa8-4928-a218-d870b0faa9a0",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "fef3bf4b-dfa8-4928-a218-d870b0faa9a0"
+        }
+      },
+      "id": "2026-12-08-name:urban-at-lowell",
+      "published": [
+        {
+          "contestId": "fef3bf4b-dfa8-4928-a218-d870b0faa9a0"
         }
       ]
     },
@@ -13246,6 +13840,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "San Francisco",
+              "name": "Galileo",
+              "result": null,
+              "score": null,
+              "slug": "galileo",
+              "teamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5"
+            },
+            "contestId": "e7747f3a-cfcf-4cb8-8f0c-51d2d09935c7",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-09",
+            "dateLocal": "2026-12-09T15:30:00",
+            "dateUtc": "2026-12-09T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Mission",
+              "result": null,
+              "score": null,
+              "slug": "mission-sf",
+              "teamId": "33f2fb06-f7d6-45db-804d-06ef97fd258a"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-05T18:58:20",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/galileo-san-francisco-vs-mission-san-francisco/12-9-2026/?c=e7747f3a-cfcf-4cb8-8f0c-51d2d09935c7",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Mission High School"
+            }
+          },
+          "ref": "e7747f3a-cfcf-4cb8-8f0c-51d2d09935c7"
+        }
+      },
+      "id": "2026-12-09-galileo-at-mission-sf",
+      "published": [
+        {
+          "contestId": "e7747f3a-cfcf-4cb8-8f0c-51d2d09935c7"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Gonzales",
               "name": "Gonzales",
               "result": null,
@@ -13281,7 +13941,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T17:58:27",
+              "maxprepsModifiedOn": "2026-12-07T03:59:32",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -13676,7 +14336,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T20:29:51",
+              "maxprepsModifiedOn": "2026-12-07T04:00:01",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -14593,7 +15253,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T08:30:31",
+              "maxprepsModifiedOn": "2026-12-07T01:59:49",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -14937,6 +15597,72 @@
       "published": [
         {
           "contestId": "9f0a294a-293c-4e31-b5c1-b78294c27f38"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Ross",
+              "name": "Branson",
+              "result": null,
+              "score": null,
+              "slug": null,
+              "teamId": "8ccdb557-16f2-41cd-a724-6b71bc221661"
+            },
+            "contestId": "b9a9cfbf-106b-4ed7-bd9b-d5cc07f20805",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-10",
+            "dateLocal": "2026-12-10T15:15:00",
+            "dateUtc": "2026-12-10T23:15:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": null,
+              "score": null,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-10-07T21:08:01",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/branson-ross-vs-lincoln-san-francisco/12-10-2026/?c=b9a9cfbf-106b-4ed7-bd9b-d5cc07f20805",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "b9a9cfbf-106b-4ed7-bd9b-d5cc07f20805"
+        }
+      },
+      "id": "2026-12-10-name:branson-at-lincoln-sf",
+      "published": [
+        {
+          "contestId": "b9a9cfbf-106b-4ed7-bd9b-d5cc07f20805"
         }
       ]
     },
@@ -16201,7 +16927,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-26T10:30:15",
+              "maxprepsModifiedOn": "2026-12-06T23:59:51",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -16290,6 +17016,72 @@
       "published": [
         {
           "contestId": "7003a14c-03c7-4f03-8d9f-56beb96c1130"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "Oakland",
+              "name": "Fremont",
+              "result": null,
+              "score": null,
+              "slug": null,
+              "teamId": "03ae181a-553a-493f-a01a-0e47f6689373"
+            },
+            "contestId": "1457e164-945f-4187-872e-ef1dd4b90cd8",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-11",
+            "dateLocal": "2026-12-11T15:15:00",
+            "dateUtc": "2026-12-11T23:15:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Washington",
+              "result": null,
+              "score": null,
+              "slug": "washington-sf",
+              "teamId": "b0583c73-e6f5-4d2c-95d1-8d7406652719"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-12-02T01:14:51",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/fremont-oakland-vs-washington-san-francisco/12-11-2026/?c=1457e164-945f-4187-872e-ef1dd4b90cd8",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "1457e164-945f-4187-872e-ef1dd4b90cd8"
+        }
+      },
+      "id": "2026-12-11-name:fremont-at-washington-sf",
+      "published": [
+        {
+          "contestId": "1457e164-945f-4187-872e-ef1dd4b90cd8"
         }
       ]
     },
@@ -16465,7 +17257,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-29T01:29:17",
+              "maxprepsModifiedOn": "2026-12-07T08:30:03",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -16597,7 +17389,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-01T13:42:13",
+              "maxprepsModifiedOn": "2026-12-06T23:59:46",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -16663,7 +17455,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-02T05:06:03",
+              "maxprepsModifiedOn": "2026-12-06T23:36:56",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -17785,7 +18577,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T17:59:03",
+              "maxprepsModifiedOn": "2026-12-06T23:59:50",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -18762,7 +19554,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T01:58:43",
+              "maxprepsModifiedOn": "2026-12-07T08:30:17",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -19125,7 +19917,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-10-21T15:09:27",
+              "maxprepsModifiedOn": "2026-12-07T08:30:13",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -19138,7 +19930,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/everett-alvarez-high-school-salinas-ca/gamf51aebdc13?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "Everett Alvarez High School"
             }
           },
           "ref": "4a83b3f8-f50f-43b5-be74-344565a32eba"
@@ -20954,6 +21746,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "San Francisco",
+              "name": "The Bay School",
+              "result": null,
+              "score": null,
+              "slug": null,
+              "teamId": "8ab986a0-5ef9-47a3-9c70-c4ec0383dd4e"
+            },
+            "contestId": "dba95bc1-95c6-464e-bd33-37a70aabbc36",
+            "contestTypes": {
+              "away": 1,
+              "home": 1
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-17",
+            "dateLocal": "2026-12-17T15:30:00",
+            "dateUtc": "2026-12-17T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Mission",
+              "result": null,
+              "score": null,
+              "slug": "mission-sf",
+              "teamId": "33f2fb06-f7d6-45db-804d-06ef97fd258a"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-13T14:44:39",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/mission-san-francisco-vs-the-bay-school-san-francisco/12-17-2026/?c=dba95bc1-95c6-464e-bd33-37a70aabbc36",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "dba95bc1-95c6-464e-bd33-37a70aabbc36"
+        }
+      },
+      "id": "2026-12-17-name:thebayschool-at-mission-sf",
+      "published": [
+        {
+          "contestId": "dba95bc1-95c6-464e-bd33-37a70aabbc36"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Saratoga",
               "name": "Prospect",
               "result": null,
@@ -21373,7 +22231,7 @@
               "name": "Lowell",
               "result": null,
               "score": null,
-              "slug": null,
+              "slug": "lowell",
               "teamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172"
             },
             "isDateTba": false,
@@ -21408,6 +22266,72 @@
       "published": [
         {
           "contestId": "5648d17c-7576-476d-b391-410ac1280909"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Burton",
+              "result": null,
+              "score": null,
+              "slug": "burton",
+              "teamId": "feb89b14-0af4-4872-92b0-428bb67d71ed"
+            },
+            "contestId": "63b545f2-63c3-4c48-aaee-ff7b5bd56b89",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-18",
+            "dateLocal": "2026-12-18T15:30:00",
+            "dateUtc": "2026-12-18T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Balboa",
+              "result": null,
+              "score": null,
+              "slug": "balboa-sf",
+              "teamId": "002aed14-a824-4e03-9f22-c07fd4c125c1"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-11T06:46:48",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/balboa-san-francisco-vs-burton-san-francisco/12-18-2026/?c=63b545f2-63c3-4c48-aaee-ff7b5bd56b89",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "63b545f2-63c3-4c48-aaee-ff7b5bd56b89"
+        }
+      },
+      "id": "2026-12-18-burton-at-balboa-sf",
+      "published": [
+        {
+          "contestId": "63b545f2-63c3-4c48-aaee-ff7b5bd56b89"
         }
       ]
     },
@@ -22604,6 +23528,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "San Francisco",
+              "name": "Lowell",
+              "result": null,
+              "score": null,
+              "slug": "lowell",
+              "teamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172"
+            },
+            "contestId": "432edd6e-68ef-49b6-b782-12335265a32c",
+            "contestTypes": {
+              "away": 2,
+              "home": 2
+            },
+            "countsFor": null,
+            "dateKey": "2026-12-19",
+            "dateLocal": "2026-12-19T13:30:00",
+            "dateUtc": "2026-12-19T21:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "Larkspur",
+              "name": "Redwood",
+              "result": null,
+              "score": null,
+              "slug": null,
+              "teamId": "12616b84-157c-48d3-b353-434576d9df8d"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": false,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": null,
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-23T21:32:37",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "neutral",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/lowell-san-francisco-vs-redwood-larkspur/12-19-2026/?c=432edd6e-68ef-49b6-b782-12335265a32c",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Beach Chalet"
+            }
+          },
+          "ref": "432edd6e-68ef-49b6-b782-12335265a32c"
+        }
+      },
+      "id": "2026-12-19-lowell-at-name:redwood",
+      "published": [
+        {
+          "contestId": "432edd6e-68ef-49b6-b782-12335265a32c"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Clovis",
               "name": "Buchanan",
               "result": null,
@@ -22969,7 +23959,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-02T15:35:14",
+              "maxprepsModifiedOn": "2026-12-07T08:31:04",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -29723,6 +30713,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "San Francisco",
+              "name": "Galileo",
+              "result": null,
+              "score": null,
+              "slug": "galileo",
+              "teamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5"
+            },
+            "contestId": "5de414b2-a580-4ebd-aa6e-99859bd2085b",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-08",
+            "dateLocal": "2027-01-08T15:30:00",
+            "dateUtc": "2027-01-08T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Balboa",
+              "result": null,
+              "score": null,
+              "slug": "balboa-sf",
+              "teamId": "002aed14-a824-4e03-9f22-c07fd4c125c1"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-09-02T10:24:59",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/balboa-san-francisco-vs-galileo-san-francisco/1-8-2027/?c=5de414b2-a580-4ebd-aa6e-99859bd2085b",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "5de414b2-a580-4ebd-aa6e-99859bd2085b"
+        }
+      },
+      "id": "2027-01-08-galileo-at-balboa-sf",
+      "published": [
+        {
+          "contestId": "5de414b2-a580-4ebd-aa6e-99859bd2085b"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Cupertino",
               "name": "Homestead",
               "result": null,
@@ -30648,6 +31704,72 @@
       "published": [
         {
           "contestId": "a851ede7-a077-472b-80b7-ae2604d7490b"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Washington",
+              "result": null,
+              "score": null,
+              "slug": "washington-sf",
+              "teamId": "b0583c73-e6f5-4d2c-95d1-8d7406652719"
+            },
+            "contestId": "ff035c62-b675-46f1-92f1-5f43e38952de",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-08",
+            "dateLocal": "2027-01-08T15:30:00",
+            "dateUtc": "2027-01-08T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": null,
+              "score": null,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-16T13:50:33",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/lincoln-san-francisco-vs-washington-san-francisco/1-8-2027/?c=ff035c62-b675-46f1-92f1-5f43e38952de",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "ff035c62-b675-46f1-92f1-5f43e38952de"
+        }
+      },
+      "id": "2027-01-08-washington-sf-at-lincoln-sf",
+      "published": [
+        {
+          "contestId": "ff035c62-b675-46f1-92f1-5f43e38952de"
         }
       ]
     },
@@ -34536,6 +35658,138 @@
       "published": [
         {
           "contestId": "8eb7826d-c27e-4513-8119-000ce48bea6b"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Immaculate Conception",
+              "result": null,
+              "score": null,
+              "slug": "ica-sf",
+              "teamId": "414f8402-a041-484e-8605-33399d3579e4"
+            },
+            "contestId": "aac79b25-eb78-47ed-83a3-e98519982c5a",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-13",
+            "dateLocal": "2027-01-13T15:30:00",
+            "dateUtc": "2027-01-13T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Galileo",
+              "result": null,
+              "score": null,
+              "slug": "galileo",
+              "teamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-09-02T10:26:02",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/galileo-san-francisco-vs-immaculate-conception-san-francisco/1-13-2027/?c=aac79b25-eb78-47ed-83a3-e98519982c5a",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "aac79b25-eb78-47ed-83a3-e98519982c5a"
+        }
+      },
+      "id": "2027-01-13-ica-sf-at-galileo",
+      "published": [
+        {
+          "contestId": "aac79b25-eb78-47ed-83a3-e98519982c5a"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": null,
+              "score": null,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "contestId": "7650a5dc-132a-4b30-91cc-0391f54edf7c",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-13",
+            "dateLocal": "2027-01-13T15:30:00",
+            "dateUtc": "2027-01-13T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Balboa",
+              "result": null,
+              "score": null,
+              "slug": "balboa-sf",
+              "teamId": "002aed14-a824-4e03-9f22-c07fd4c125c1"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-16T13:51:02",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/balboa-san-francisco-vs-lincoln-san-francisco/1-13-2027/?c=7650a5dc-132a-4b30-91cc-0391f54edf7c",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "7650a5dc-132a-4b30-91cc-0391f54edf7c"
+        }
+      },
+      "id": "2027-01-13-lincoln-sf-at-balboa-sf",
+      "published": [
+        {
+          "contestId": "7650a5dc-132a-4b30-91cc-0391f54edf7c"
         }
       ]
     },
@@ -42672,6 +43926,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "San Francisco",
+              "name": "Galileo",
+              "result": null,
+              "score": null,
+              "slug": "galileo",
+              "teamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5"
+            },
+            "contestId": "7d5981fb-7cba-4d2a-8b91-fe52e7009de7",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-20",
+            "dateLocal": "2027-01-20T15:30:00",
+            "dateUtc": "2027-01-20T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Lowell",
+              "result": null,
+              "score": null,
+              "slug": "lowell",
+              "teamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-09-02T10:31:11",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/galileo-san-francisco-vs-lowell-san-francisco/1-20-2027/?c=7d5981fb-7cba-4d2a-8b91-fe52e7009de7",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "7d5981fb-7cba-4d2a-8b91-fe52e7009de7"
+        }
+      },
+      "id": "2027-01-20-galileo-at-lowell",
+      "published": [
+        {
+          "contestId": "7d5981fb-7cba-4d2a-8b91-fe52e7009de7"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Cupertino",
               "name": "Homestead",
               "result": null,
@@ -42755,6 +44075,72 @@
       "published": [
         {
           "contestId": "1ce80e42-5022-4b5b-a343-4cf58e3b2d97"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Immaculate Conception",
+              "result": null,
+              "score": null,
+              "slug": "ica-sf",
+              "teamId": "414f8402-a041-484e-8605-33399d3579e4"
+            },
+            "contestId": "2ffa74b7-5cc0-4df5-988e-ecbd99818934",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-20",
+            "dateLocal": "2027-01-20T15:30:00",
+            "dateUtc": "2027-01-20T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": null,
+              "score": null,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-16T13:51:43",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/immaculate-conception-san-francisco-vs-lincoln-san-francisco/1-20-2027/?c=2ffa74b7-5cc0-4df5-988e-ecbd99818934",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "2ffa74b7-5cc0-4df5-988e-ecbd99818934"
+        }
+      },
+      "id": "2027-01-20-ica-sf-at-lincoln-sf",
+      "published": [
+        {
+          "contestId": "2ffa74b7-5cc0-4df5-988e-ecbd99818934"
         }
       ]
     },
@@ -46447,6 +47833,138 @@
       "published": [
         {
           "contestId": "6e156001-457a-4474-b4c3-bb49813ddb0b"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": null,
+              "score": null,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "contestId": "0949edd5-2c18-4ab1-9e7c-c6eb8ba73568",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-22",
+            "dateLocal": "2027-01-22T15:30:00",
+            "dateUtc": "2027-01-22T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Galileo",
+              "result": null,
+              "score": null,
+              "slug": "galileo",
+              "teamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-16T13:52:35",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/galileo-san-francisco-vs-lincoln-san-francisco/1-22-2027/?c=0949edd5-2c18-4ab1-9e7c-c6eb8ba73568",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "0949edd5-2c18-4ab1-9e7c-c6eb8ba73568"
+        }
+      },
+      "id": "2027-01-22-lincoln-sf-at-galileo",
+      "published": [
+        {
+          "contestId": "0949edd5-2c18-4ab1-9e7c-c6eb8ba73568"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Mission",
+              "result": null,
+              "score": null,
+              "slug": "mission-sf",
+              "teamId": "33f2fb06-f7d6-45db-804d-06ef97fd258a"
+            },
+            "contestId": "dc0ef68c-68af-4cc1-a49c-297276097498",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-22",
+            "dateLocal": "2027-01-22T15:30:00",
+            "dateUtc": "2027-01-22T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Burton",
+              "result": null,
+              "score": null,
+              "slug": "burton",
+              "teamId": "feb89b14-0af4-4872-92b0-428bb67d71ed"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d2",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-19T01:02:48",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/burton-san-francisco-vs-mission-san-francisco/1-22-2027/?c=dc0ef68c-68af-4cc1-a49c-297276097498",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Burton High School"
+            }
+          },
+          "ref": "dc0ef68c-68af-4cc1-a49c-297276097498"
+        }
+      },
+      "id": "2027-01-22-mission-sf-at-burton",
+      "published": [
+        {
+          "contestId": "dc0ef68c-68af-4cc1-a49c-297276097498"
         }
       ]
     },
@@ -51326,6 +52844,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": null,
+              "score": null,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "contestId": "6428f53d-2d3b-46c6-9ab7-4f682a9e8cce",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-27",
+            "dateLocal": "2027-01-27T15:30:00",
+            "dateUtc": "2027-01-27T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Lowell",
+              "result": null,
+              "score": null,
+              "slug": "lowell",
+              "teamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-16T13:53:01",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/lincoln-san-francisco-vs-lowell-san-francisco/1-27-2027/?c=6428f53d-2d3b-46c6-9ab7-4f682a9e8cce",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "6428f53d-2d3b-46c6-9ab7-4f682a9e8cce"
+        }
+      },
+      "id": "2027-01-27-lincoln-sf-at-lowell",
+      "published": [
+        {
+          "contestId": "6428f53d-2d3b-46c6-9ab7-4f682a9e8cce"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Los Altos",
               "name": "Los Altos",
               "result": null,
@@ -51650,7 +53234,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-05T23:34:17",
+              "maxprepsModifiedOn": "2026-12-07T08:31:25",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -51962,6 +53546,72 @@
       "published": [
         {
           "contestId": "346786dd-2cae-4628-aef6-221745dbe0ac"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Washington",
+              "result": null,
+              "score": null,
+              "slug": "washington-sf",
+              "teamId": "b0583c73-e6f5-4d2c-95d1-8d7406652719"
+            },
+            "contestId": "c80e6982-ab46-403f-86df-678170ecde9e",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-27",
+            "dateLocal": "2027-01-27T15:30:00",
+            "dateUtc": "2027-01-27T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Galileo",
+              "result": null,
+              "score": null,
+              "slug": "galileo",
+              "teamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-09-02T10:38:12",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/galileo-san-francisco-vs-washington-san-francisco/1-27-2027/?c=c80e6982-ab46-403f-86df-678170ecde9e",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "c80e6982-ab46-403f-86df-678170ecde9e"
+        }
+      },
+      "id": "2027-01-27-washington-sf-at-galileo",
+      "published": [
+        {
+          "contestId": "c80e6982-ab46-403f-86df-678170ecde9e"
         }
       ]
     },
@@ -52606,8 +54256,8 @@
             },
             "contestId": "c4ff6fe8-2dba-4b4a-98ba-b86a07186dc5",
             "contestTypes": {
-              "away": 1,
-              "home": 1
+              "away": 0,
+              "home": 0
             },
             "countsFor": null,
             "dateKey": "2027-01-28",
@@ -52625,14 +54275,14 @@
             },
             "isDateTba": false,
             "isForfeit": false,
-            "isLeague": false,
+            "isLeague": true,
             "isOt": false,
             "isTimeTba": false,
             "leagueDivision": "mt-hamilton",
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T22:30:24",
+              "maxprepsModifiedOn": "2026-12-06T22:55:05",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -52681,7 +54331,6 @@
               "source": "bval-docx"
             }
           },
-          "leagueFlagNote": "the official BVAL schedule has this as a league game on 2027-01-28; MaxPreps flags it non-league",
           "ref": "mt-hamilton:2027-01-28:gilroy@pioneer"
         }
       },
@@ -54804,6 +56453,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "San Francisco",
+              "name": "Balboa",
+              "result": null,
+              "score": null,
+              "slug": "balboa-sf",
+              "teamId": "002aed14-a824-4e03-9f22-c07fd4c125c1"
+            },
+            "contestId": "630dbd89-d45c-43c0-9bbb-94cbb1b5af01",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-29",
+            "dateLocal": "2027-01-29T15:30:00",
+            "dateUtc": "2027-01-29T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Galileo",
+              "result": null,
+              "score": null,
+              "slug": "galileo",
+              "teamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-09-02T17:40:32",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/balboa-san-francisco-vs-galileo-san-francisco/1-29-2027/?c=630dbd89-d45c-43c0-9bbb-94cbb1b5af01",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "630dbd89-d45c-43c0-9bbb-94cbb1b5af01"
+        }
+      },
+      "id": "2027-01-29-balboa-sf-at-galileo",
+      "published": [
+        {
+          "contestId": "630dbd89-d45c-43c0-9bbb-94cbb1b5af01"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Gonzales",
               "name": "Gonzales",
               "result": null,
@@ -55019,6 +56734,72 @@
       "published": [
         {
           "contestId": "ea2dd464-a084-4cab-a067-3d049a2bee24"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": null,
+              "score": null,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "contestId": "82cb1b32-a8e5-4016-b5b8-2e095cffbaa5",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-01-29",
+            "dateLocal": "2027-01-29T15:30:00",
+            "dateUtc": "2027-01-29T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Washington",
+              "result": null,
+              "score": null,
+              "slug": "washington-sf",
+              "teamId": "b0583c73-e6f5-4d2c-95d1-8d7406652719"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-16T13:53:22",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/lincoln-san-francisco-vs-washington-san-francisco/1-29-2027/?c=82cb1b32-a8e5-4016-b5b8-2e095cffbaa5",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "82cb1b32-a8e5-4016-b5b8-2e095cffbaa5"
+        }
+      },
+      "id": "2027-01-29-lincoln-sf-at-washington-sf",
+      "published": [
+        {
+          "contestId": "82cb1b32-a8e5-4016-b5b8-2e095cffbaa5"
         }
       ]
     },
@@ -56334,7 +58115,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-24T20:02:20",
+              "maxprepsModifiedOn": "2026-12-07T02:59:40",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -60344,6 +62125,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "San Francisco",
+              "name": "Balboa",
+              "result": null,
+              "score": null,
+              "slug": "balboa-sf",
+              "teamId": "002aed14-a824-4e03-9f22-c07fd4c125c1"
+            },
+            "contestId": "aa65f9c4-7f40-434a-b54c-db2c0b1ba28f",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-03",
+            "dateLocal": "2027-02-03T15:30:00",
+            "dateUtc": "2027-02-03T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": null,
+              "score": null,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-16T13:53:50",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/balboa-san-francisco-vs-lincoln-san-francisco/2-3-2027/?c=aa65f9c4-7f40-434a-b54c-db2c0b1ba28f",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "aa65f9c4-7f40-434a-b54c-db2c0b1ba28f"
+        }
+      },
+      "id": "2027-02-03-balboa-sf-at-lincoln-sf",
+      "published": [
+        {
+          "contestId": "aa65f9c4-7f40-434a-b54c-db2c0b1ba28f"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "San Jose",
               "name": "Cindy Avitia",
               "result": null,
@@ -60493,6 +62340,72 @@
       "published": [
         {
           "contestId": "2cd063f0-5389-44ab-97a7-1a707f26db0c"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Immaculate Conception",
+              "result": null,
+              "score": null,
+              "slug": "ica-sf",
+              "teamId": "414f8402-a041-484e-8605-33399d3579e4"
+            },
+            "contestId": "fdd91693-e039-4ecb-8291-02fdbde51d9c",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-03",
+            "dateLocal": "2027-02-03T15:30:00",
+            "dateUtc": "2027-02-03T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Galileo",
+              "result": null,
+              "score": null,
+              "slug": "galileo",
+              "teamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-09-02T10:41:38",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "neutral",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/galileo-san-francisco-vs-immaculate-conception-san-francisco/2-3-2027/?c=fdd91693-e039-4ecb-8291-02fdbde51d9c",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "fdd91693-e039-4ecb-8291-02fdbde51d9c"
+        }
+      },
+      "id": "2027-02-03-ica-sf-at-galileo",
+      "published": [
+        {
+          "contestId": "fdd91693-e039-4ecb-8291-02fdbde51d9c"
         }
       ]
     },
@@ -69027,6 +70940,138 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": null,
+              "score": null,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "contestId": "706d2855-66a6-4007-8417-25efda6be443",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-10",
+            "dateLocal": "2027-02-10T15:30:00",
+            "dateUtc": "2027-02-10T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Immaculate Conception",
+              "result": null,
+              "score": null,
+              "slug": "ica-sf",
+              "teamId": "414f8402-a041-484e-8605-33399d3579e4"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-16T13:57:28",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/immaculate-conception-san-francisco-vs-lincoln-san-francisco/2-10-2027/?c=706d2855-66a6-4007-8417-25efda6be443",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Game played at Franklin Sq Park (2500 17th St)"
+            }
+          },
+          "ref": "706d2855-66a6-4007-8417-25efda6be443"
+        }
+      },
+      "id": "2027-02-10-lincoln-sf-at-ica-sf",
+      "published": [
+        {
+          "contestId": "706d2855-66a6-4007-8417-25efda6be443"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Lowell",
+              "result": null,
+              "score": null,
+              "slug": "lowell",
+              "teamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172"
+            },
+            "contestId": "8604d8f0-22b6-4b31-808f-b4e065f5624f",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-10",
+            "dateLocal": "2027-02-10T15:30:00",
+            "dateUtc": "2027-02-10T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Galileo",
+              "result": null,
+              "score": null,
+              "slug": "galileo",
+              "teamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-09-02T10:44:27",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/galileo-san-francisco-vs-lowell-san-francisco/2-10-2027/?c=8604d8f0-22b6-4b31-808f-b4e065f5624f",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "8604d8f0-22b6-4b31-808f-b4e065f5624f"
+        }
+      },
+      "id": "2027-02-10-lowell-at-galileo",
+      "published": [
+        {
+          "contestId": "8604d8f0-22b6-4b31-808f-b4e065f5624f"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Watsonville",
               "name": "Pajaro Valley",
               "result": null,
@@ -72161,6 +74206,72 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "San Francisco",
+              "name": "Galileo",
+              "result": null,
+              "score": null,
+              "slug": "galileo",
+              "teamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5"
+            },
+            "contestId": "893ddfcc-2e61-4d4b-9cf0-6395d95513af",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-12",
+            "dateLocal": "2027-02-12T15:30:00",
+            "dateUtc": "2027-02-12T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": null,
+              "score": null,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-09-02T17:46:14",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/galileo-san-francisco-vs-lincoln-san-francisco/2-12-2027/?c=893ddfcc-2e61-4d4b-9cf0-6395d95513af",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "893ddfcc-2e61-4d4b-9cf0-6395d95513af"
+        }
+      },
+      "id": "2027-02-12-galileo-at-lincoln-sf",
+      "published": [
+        {
+          "contestId": "893ddfcc-2e61-4d4b-9cf0-6395d95513af"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Gonzales",
               "name": "Gonzales",
               "result": null,
@@ -74846,6 +76957,138 @@
         "maxpreps": {
           "game": {
             "away": {
+              "city": "San Francisco",
+              "name": "Burton",
+              "result": null,
+              "score": null,
+              "slug": "burton",
+              "teamId": "feb89b14-0af4-4872-92b0-428bb67d71ed"
+            },
+            "contestId": "189de4a8-223d-43a3-8112-3f61abdf66ce",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-17",
+            "dateLocal": "2027-02-17T15:30:00",
+            "dateUtc": "2027-02-17T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Mission",
+              "result": null,
+              "score": null,
+              "slug": "mission-sf",
+              "teamId": "33f2fb06-f7d6-45db-804d-06ef97fd258a"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d2",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-19T01:03:47",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/burton-san-francisco-vs-mission-san-francisco/2-17-2027/?c=189de4a8-223d-43a3-8112-3f61abdf66ce",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": "Mission High School"
+            }
+          },
+          "ref": "189de4a8-223d-43a3-8112-3f61abdf66ce"
+        }
+      },
+      "id": "2027-02-17-burton-at-mission-sf",
+      "published": [
+        {
+          "contestId": "189de4a8-223d-43a3-8112-3f61abdf66ce"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Galileo",
+              "result": null,
+              "score": null,
+              "slug": "galileo",
+              "teamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5"
+            },
+            "contestId": "7be409da-0ac8-4af1-be4d-3117ca3fbcc6",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-17",
+            "dateLocal": "2027-02-17T15:30:00",
+            "dateUtc": "2027-02-17T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Washington",
+              "result": null,
+              "score": null,
+              "slug": "washington-sf",
+              "teamId": "b0583c73-e6f5-4d2c-95d1-8d7406652719"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-09-02T10:48:40",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/galileo-san-francisco-vs-washington-san-francisco/2-17-2027/?c=7be409da-0ac8-4af1-be4d-3117ca3fbcc6",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "7be409da-0ac8-4af1-be4d-3117ca3fbcc6"
+        }
+      },
+      "id": "2027-02-17-galileo-at-washington-sf",
+      "published": [
+        {
+          "contestId": "7be409da-0ac8-4af1-be4d-3117ca3fbcc6"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
               "city": "Palo Alto",
               "name": "Gunn",
               "result": null,
@@ -74929,6 +77172,72 @@
       "published": [
         {
           "contestId": "65e4de22-24c6-49be-9f93-89c3fc359fd1"
+        }
+      ]
+    },
+    {
+      "claims": {
+        "maxpreps": {
+          "game": {
+            "away": {
+              "city": "San Francisco",
+              "name": "Lowell",
+              "result": null,
+              "score": null,
+              "slug": "lowell",
+              "teamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172"
+            },
+            "contestId": "01edcca8-a71e-4d11-af1c-cbaf023b557d",
+            "contestTypes": {
+              "away": 0,
+              "home": 0
+            },
+            "countsFor": null,
+            "dateKey": "2027-02-17",
+            "dateLocal": "2027-02-17T15:30:00",
+            "dateUtc": "2027-02-17T23:30:00Z",
+            "decider": null,
+            "forfeitBy": null,
+            "home": {
+              "city": "San Francisco",
+              "name": "Lincoln (San Francisco)",
+              "result": null,
+              "score": null,
+              "slug": "lincoln-sf",
+              "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+            },
+            "isDateTba": false,
+            "isForfeit": false,
+            "isLeague": true,
+            "isOt": false,
+            "isTimeTba": false,
+            "leagueDivision": "aaa-d1",
+            "otPeriods": 0,
+            "postseason": null,
+            "provenance": {
+              "maxprepsModifiedOn": "2026-11-16T13:58:31",
+              "schedule": "maxpreps-api",
+              "scores": "maxpreps-api"
+            },
+            "shootout": null,
+            "site": "home",
+            "status": "scheduled",
+            "urls": {
+              "goFan": null,
+              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/lincoln-san-francisco-vs-lowell-san-francisco/2-17-2027/?c=01edcca8-a71e-4d11-af1c-cbaf023b557d",
+              "nfhsStream": null
+            },
+            "venue": {
+              "text": null
+            }
+          },
+          "ref": "01edcca8-a71e-4d11-af1c-cbaf023b557d"
+        }
+      },
+      "id": "2027-02-17-lowell-at-lincoln-sf",
+      "published": [
+        {
+          "contestId": "01edcca8-a71e-4d11-af1c-cbaf023b557d"
         }
       ]
     },

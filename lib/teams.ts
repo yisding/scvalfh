@@ -25,7 +25,9 @@ import { METRO_SEEDS } from './registry/metro';
 import { NORTH_COUNTY_SEEDS } from './registry/north-county';
 import { PCAL_SEEDS } from './registry/pcal';
 import { SCVAL_SEEDS } from './registry/scval';
+import { AAA_BASKETBALL_SEEDS } from './registry/basketball/aaa';
 import { BVAL_BASKETBALL_SEEDS } from './registry/basketball/bval';
+import { CCS_INDEPENDENTS_BASKETBALL_SEEDS } from './registry/basketball/independents';
 import { PAL_BASKETBALL_SEEDS } from './registry/basketball/pal';
 import { PCAL_BASKETBALL_SEEDS } from './registry/basketball/pcal';
 import { PSAL_BASKETBALL_SEEDS } from './registry/basketball/psal';
@@ -33,6 +35,7 @@ import { SCCAL_BASKETBALL_SEEDS } from './registry/basketball/sccal';
 import { SCVAL_BASKETBALL_SEEDS } from './registry/basketball/scval';
 import { WBAL_BASKETBALL_SEEDS } from './registry/basketball/wbal';
 import { WCAL_BASKETBALL_SEEDS } from './registry/basketball/wcal';
+import { AAA_SOCCER_SEEDS } from './registry/soccer/aaa';
 import { BVAL_SOCCER_SEEDS } from './registry/soccer/bval';
 import { PAL_SOCCER_SEEDS } from './registry/soccer/pal';
 import { PCAL_SOCCER_SEEDS } from './registry/soccer/pcal';
@@ -134,10 +137,12 @@ const SEEDS_BY_LEAGUE = bySport<Readonly<Record<LeagueId, readonly Seed[]>>>({
   soccer: {
     scval: SCVAL_SOCCER_SEEDS, bval: BVAL_SOCCER_SEEDS, wcal: WCAL_SOCCER_SEEDS, wbal: WBAL_SOCCER_SEEDS,
     pal: PAL_SOCCER_SEEDS, sccal: SCCAL_SOCCER_SEEDS, pcal: PCAL_SOCCER_SEEDS, psal: PSAL_SOCCER_SEEDS,
+    aaa: AAA_SOCCER_SEEDS,
   },
   basketball: {
     scval: SCVAL_BASKETBALL_SEEDS, bval: BVAL_BASKETBALL_SEEDS, wcal: WCAL_BASKETBALL_SEEDS, wbal: WBAL_BASKETBALL_SEEDS,
     pal: PAL_BASKETBALL_SEEDS, sccal: SCCAL_BASKETBALL_SEEDS, pcal: PCAL_BASKETBALL_SEEDS, psal: PSAL_BASKETBALL_SEEDS,
+    aaa: AAA_BASKETBALL_SEEDS, independents: CCS_INDEPENDENTS_BASKETBALL_SEEDS,
   },
   volleyball: { scval: SCVAL_VOLLEYBALL_SEEDS, bval: BVAL_VOLLEYBALL_SEEDS, wcal: WCAL_VOLLEYBALL_SEEDS, wbal: WBAL_VOLLEYBALL_SEEDS },
   'val-soccer': { val: VAL_SOCCER_SEEDS },
@@ -352,11 +357,11 @@ const EXPECTED_ACRONYM_COLLISIONS = bySport<readonly string[]>({
 
 /**
  * The registry's size: field hockey's 102 teams; volleyball's 60 (SCVAL's 15, BVAL's 26, the WCAL's 6 and the WBAL's
- * 13); soccer's 123 (those 60, the PAL's 16, the SCCAL's 6, the PCAL's 27 and the PSAL's 14); basketball's 133 (SCVAL's
- * 15, BVAL's 26, the WCAL's 8, the WBAL's 8, the PAL's 16, the SCCAL's 6, the PCAL's 31 and the PSAL's 23); the VAL's
- * 11 middle schools.
+ * 13); soccer's 136 (those 60, the PAL's 16, the SCCAL's 6, the PCAL's 27, the PSAL's 14 and the AAA's 13); basketball's
+ * 158 (SCVAL's 15, BVAL's 26, the WCAL's 8, the WBAL's 8, the PAL's 16, the SCCAL's 6, the PCAL's 31, the PSAL's 23, the
+ * AAA's 17 and the CCS independents' 8); the VAL's 11 middle schools.
  */
-const EXPECTED_TEAMS = bySport({ 'field-hockey': 102, soccer: 123, basketball: 133, volleyball: 60, 'val-soccer': 11 });
+const EXPECTED_TEAMS = bySport({ 'field-hockey': 102, soccer: 136, basketball: 158, volleyball: 60, 'val-soccer': 11 });
 
 function assertRegistry(): void {
   const fail = (m: string): never => {

@@ -325,6 +325,14 @@ teams (133), each league read by membership from its own 2026-27 schedules. Neit
 /history/2025-26 marks both unavailable; a team page on any site now links the same school on every site whose
 registry holds it, field hockey's PCAL schools included (README, "PCAL and PSAL in the winter builds").
 
+**The AAA and the CCS independents (2026-12-07).** The owner asked for the San Francisco Section's one league, the
+Academic Athletic Association, on both winter sites, and for the CCS's associate members, which are in no league, on
+the basketball site. `lib/league-config/{soccer,basketball}/aaa.ts` and their registries add 13 soccer teams (136) and
+17 basketball teams. `lib/league-config/basketball/independents.ts` adds eight more (158), a group like field
+hockey's LA independents. The AAA is the first league of a second section (`sfs`). Its playoff field takes a fixed
+number from each division, which the unbracketed postseason kind now records (`qualifiersByDivision`). Its 2025-26
+standings come from cifsf.org (README, "AAA and CCS independents in the winter builds").
+
 Not done yet: a refit of the rating constants on a finished basketball season; the new leagues' 2025-26 all-league
 teams; the CCS Basketball Bylaws'
 allocation and MaxPreps' 2027 tournament page; the smoke and axe passes on the

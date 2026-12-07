@@ -1,0 +1,136 @@
+{
+  "season": "2025-26",
+  "sport": "Girls Soccer",
+  "league": "aaa",
+  "publisher": "cifsf.org",
+  "retrievedOn": "2026-12-07",
+  "standings": {
+    "url": "https://www.cifsf.org/standings/",
+    "kind": "page",
+    "index": "https://www.cifsf.org/standings/"
+  },
+  "allLeague": null,
+  "transcription": "Read 2026-12-07 from the JSON behind cifsf.org's standings page: each row in the page's order, with its school as printed and its league and overall records, checked against the rendered table.",
+  "notes": [
+    "The tables are cifsf.org's standings page (Year 2025-26, Level Varsity, Sport Soccer, Girls), read from the JSON the page draws them from (https://www.cifsf.org/wp-json/sports/v1/league-standings, year=2025, level_id=1, sport_id=25): \"HS Girls Soccer (Varsity) Division 1\" and \"… Division 2\".",
+    "Each table prints School, League and Overall (W-L-T) in the AAA's own order, and no rank: a place here is the row's position, and rows with the same league record share the place of the first of them (3, 3, 5).",
+    "The page prints no girls soccer JV table for 2025-26, so every JV table here is empty.",
+    "Division membership is 2025-26's: Galileo played Division 2 then and plays Division 1 in 2026-27; Mission played Division 1 then and plays Division 2.",
+    "The AAA publishes no all-league teams on this page; its 2025-26 all-league documents (linked from cifsf.org/aaa-history-awards-champions/) are not transcribed here."
+  ],
+  "formerMembers": [],
+  "joinedSince": [],
+  "schoolSpellings": {
+    "Lincoln/San Francisco": "Lincoln (San Francisco)",
+    "Washington/SF": "Washington",
+    "Thurgood Marshall Academic": "Marshall",
+    "John O'Connell": "O'Connell",
+    "Phillip & Sala Burton": "Burton",
+    "The Academy": "The Academy - San Francisco",
+    "ICA Cristo Rey Academy": "Immaculate Conception"
+  },
+  "divisions": [
+    {
+      "division": "aaa-d1",
+      "standings": {
+        "varsity": [
+          {
+            "place": 1,
+            "name": "Lowell",
+            "league": "10-0-0",
+            "overall": "11-2-0"
+          },
+          {
+            "place": 2,
+            "name": "Lincoln/San Francisco",
+            "league": "8-2-0",
+            "overall": "12-5-0"
+          },
+          {
+            "place": 3,
+            "name": "Balboa",
+            "league": "5-5-0",
+            "overall": "7-5-0"
+          },
+          {
+            "place": 4,
+            "name": "Washington/SF",
+            "league": "3-5-0",
+            "overall": "4-6-0"
+          },
+          {
+            "place": 5,
+            "name": "Mission",
+            "league": "1-8-0",
+            "overall": "2-10-0"
+          },
+          {
+            "place": 6,
+            "name": "ICA Cristo Rey Academy",
+            "league": "1-9-0",
+            "overall": "2-10-0"
+          }
+        ],
+        "jv": []
+      },
+      "awards": {
+        "varsity": null,
+        "jv": null
+      }
+    },
+    {
+      "division": "aaa-d2",
+      "standings": {
+        "varsity": [
+          {
+            "place": 1,
+            "name": "Galileo",
+            "league": "8-0-0",
+            "overall": "10-2-0"
+          },
+          {
+            "place": 2,
+            "name": "Phillip & Sala Burton",
+            "league": "5-2-1",
+            "overall": "5-3-1"
+          },
+          {
+            "place": 3,
+            "name": "CAL Academy",
+            "league": "4-2-2",
+            "overall": "4-2-2"
+          },
+          {
+            "place": 4,
+            "name": "Thurgood Marshall Academic",
+            "league": "5-4-0",
+            "overall": "5-4-0"
+          },
+          {
+            "place": 5,
+            "name": "John O'Connell",
+            "league": "4-4-1",
+            "overall": "4-4-1"
+          },
+          {
+            "place": 6,
+            "name": "San Francisco International",
+            "league": "2-7-0",
+            "overall": "2-7-0"
+          },
+          {
+            "place": 7,
+            "name": "The Academy",
+            "league": "0-10-0",
+            "overall": "0-10-0"
+          }
+        ],
+        "jv": []
+      },
+      "awards": {
+        "varsity": null,
+        "jv": null
+      }
+    }
+  ]
+}

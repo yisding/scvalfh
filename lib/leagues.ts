@@ -21,7 +21,9 @@ import { METRO } from './league-config/metro';
 import { NORTH_COUNTY } from './league-config/north-county';
 import { PCAL } from './league-config/pcal';
 import { SCVAL } from './league-config/scval';
+import { AAA_BASKETBALL_LEAGUE } from './league-config/basketball/aaa';
 import { BVAL_BASKETBALL_LEAGUE } from './league-config/basketball/bval';
+import { CCS_INDEPENDENTS_BASKETBALL } from './league-config/basketball/independents';
 import { PAL_BASKETBALL_LEAGUE } from './league-config/basketball/pal';
 import { PCAL_BASKETBALL_LEAGUE } from './league-config/basketball/pcal';
 import { PSAL_BASKETBALL_LEAGUE } from './league-config/basketball/psal';
@@ -29,6 +31,7 @@ import { SCCAL_BASKETBALL_LEAGUE } from './league-config/basketball/sccal';
 import { SCVAL_BASKETBALL } from './league-config/basketball/scval';
 import { WBAL_BASKETBALL_LEAGUE } from './league-config/basketball/wbal';
 import { WCAL_BASKETBALL_LEAGUE } from './league-config/basketball/wcal';
+import { AAA_SOCCER_LEAGUE } from './league-config/soccer/aaa';
 import { BVAL_SOCCER_LEAGUE } from './league-config/soccer/bval';
 import { PAL_SOCCER_LEAGUE } from './league-config/soccer/pal';
 import { PCAL_SOCCER_LEAGUE } from './league-config/soccer/pcal';
@@ -67,14 +70,15 @@ export const LEAGUES: readonly LeagueConfig[] = bySport<readonly LeagueConfig[]>
   // The winter builds cover SCVAL and BVAL (BVAL added 2026-11-13, so the ratings count SCVAL's games against BVAL
   // schools); the soccer and volleyball builds also cover the WCAL and the WBAL (owner requests, 2026-11-14), and the
   // soccer and basketball builds the WCAL, the WBAL, the PAL and the SCCAL (owner request, 2026-11-21), and the PCAL
-  // and the PSAL, every league of the CCS (owner request, 2026-11-25).
+  // and the PSAL, every league of the CCS (owner request, 2026-11-25). Both also cover the San Francisco Section's AAA,
+  // and the basketball build the CCS independents, its associate members in no league (owner request, 2026-12-07).
   soccer: [
     SCVAL_SOCCER, BVAL_SOCCER_LEAGUE, WCAL_SOCCER_LEAGUE, WBAL_SOCCER_LEAGUE, PAL_SOCCER_LEAGUE, SCCAL_SOCCER_LEAGUE,
-    PCAL_SOCCER_LEAGUE, PSAL_SOCCER_LEAGUE,
+    PCAL_SOCCER_LEAGUE, PSAL_SOCCER_LEAGUE, AAA_SOCCER_LEAGUE,
   ],
   basketball: [
     SCVAL_BASKETBALL, BVAL_BASKETBALL_LEAGUE, WCAL_BASKETBALL_LEAGUE, WBAL_BASKETBALL_LEAGUE, PAL_BASKETBALL_LEAGUE,
-    SCCAL_BASKETBALL_LEAGUE, PCAL_BASKETBALL_LEAGUE, PSAL_BASKETBALL_LEAGUE,
+    SCCAL_BASKETBALL_LEAGUE, PCAL_BASKETBALL_LEAGUE, PSAL_BASKETBALL_LEAGUE, AAA_BASKETBALL_LEAGUE, CCS_INDEPENDENTS_BASKETBALL,
   ],
   volleyball: [SCVAL_VOLLEYBALL, BVAL_VOLLEYBALL_LEAGUE, WCAL_VOLLEYBALL_LEAGUE, WBAL_VOLLEYBALL_LEAGUE],
   // The Valley Athletic League's middle schools (owner request, 2026-11-21), read from the league's own site.
@@ -111,6 +115,17 @@ export const TOURNAMENT_LEAGUE_IDS: readonly LeagueId[] = LEAGUES.filter(
 export const UNBRACKETED_LEAGUE_IDS: readonly LeagueId[] = LEAGUES.filter(
   (l) => l.postseason.kind === 'unbracketed-tournament',
 ).map((l) => l.id);
+
+/**
+ * How many of a division's places an unbracketed tournament takes: its `qualifiersByDivision` entry (the AAA's
+ * Division 1 sends six, Division 2 two), else the whole field (`qualifiers`, the EAL's one division).
+ */
+export function unbracketedQualifiersOf(
+  ps: Extract<PostseasonConfig, { kind: 'unbracketed-tournament' }>,
+  divisionId: DivisionId,
+): number {
+  return ps.qualifiersByDivision?.[divisionId] ?? ps.qualifiers;
+}
 
 /** Leagues with no postseason at all (['sunset', 'independents']): /playoffs gives each a card of its own. */
 export const NO_POSTSEASON_LEAGUE_IDS: readonly LeagueId[] = LEAGUES.filter(
@@ -543,15 +558,33 @@ export function assertLeagues(): void {
     // 2b. an unbracketed tournament: places 1..qualifiers are 'tournament', the rest 'below-line', no rung straddles
     if (ps.kind === 'unbracketed-tournament') {
       if (!(Number.isInteger(ps.qualifiers) && ps.qualifiers >= 1)) fail(`${l.id}: qualifiers ${ps.qualifiers} is not a positive integer`);
-      for (const rung of ps.ladder) {
-        const inside = rung.places[1] <= ps.qualifiers;
-        if (inside !== (rung.status === 'tournament')) {
-          fail(`${l.id}: ladder rung [${rung.places[0]}, ${rung.places[1]}] is ${rung.status}, but places 1-${ps.qualifiers} (and only they) are 'tournament'`);
+      // Per division (the AAA's): every division keyed, each a positive count, together the whole field.
+      if (ps.qualifiersByDivision) {
+        const keys = Object.keys(ps.qualifiersByDivision).sort();
+        if (keys.join() !== [...ownDivisions].sort().join()) fail(`${l.id}: qualifiersByDivision keys ${keys.join(', ')} are not the league's divisions`);
+        let sum = 0;
+        for (const id of ownDivisions) {
+          const q = ps.qualifiersByDivision[id] ?? 0;
+          if (!(Number.isInteger(q) && q >= 1)) fail(`${l.id}: qualifiersByDivision.${id} ${q} is not a positive integer`);
+          sum += q;
         }
-        if (rung.status === 'below-line' && !(rung.places[0] > ps.qualifiers)) {
-          fail(`${l.id}: ladder rung [${rung.places[0]}, ${rung.places[1]}] straddles the ${ps.qualifiers} qualifiers`);
+        if (sum !== ps.qualifiers) fail(`${l.id}: qualifiersByDivision sums to ${sum}, not qualifiers ${ps.qualifiers}`);
+      }
+      for (const rung of ps.ladder) {
+        for (const id of rung.divisions === '*' ? ownDivisions : rung.divisions) {
+          const q = unbracketedQualifiersOf(ps, id);
+          const where = ps.qualifiersByDivision ? ` in ${id}` : '';
+          const inside = rung.places[1] <= q;
+          if (inside !== (rung.status === 'tournament')) {
+            fail(`${l.id}: ladder rung [${rung.places[0]}, ${rung.places[1]}] is ${rung.status}${where}, but places 1-${q} (and only they) are 'tournament'`);
+          }
+          if (rung.status === 'below-line' && !(rung.places[0] > q)) {
+            fail(`${l.id}: ladder rung [${rung.places[0]}, ${rung.places[1]}] straddles the ${q} qualifiers${where}`);
+          }
         }
       }
+      if (ps.published && !(ps.published.field.trim() && ps.published.format.trim())) fail(`${l.id}: published needs a field and a format`);
+      if (ps.sourceLabel !== undefined && !ps.sourceLabel.trim()) fail(`${l.id}: an empty postseason sourceLabel`);
       if (!ps.name.trim()) fail(`${l.id}: an unbracketed tournament needs a name`);
       if (!ps.note.trim()) fail(`${l.id}: an unbracketed tournament needs a note`);
       for (const [key, text] of Object.entries(ps.citations)) {
@@ -748,7 +781,7 @@ export function assertLeagues(): void {
         fail(`${d.id}: home.lineAfter and home.lineLabel must both be set or both be null`);
       }
       if (d.ladderLine === null) {
-        if (!((ps.kind === 'unbracketed-tournament' && ps.qualifiers >= d.expectedTeams) || ps.kind === 'no-postseason')) {
+        if (!((ps.kind === 'unbracketed-tournament' && unbracketedQualifiersOf(ps, d.id) >= d.expectedTeams) || ps.kind === 'no-postseason')) {
           fail(`${d.id}: ladderLine may be null only for an unbracketed tournament whose qualifiers >= expectedTeams, or a league with no postseason`);
         }
       } else if (!(d.ladderLine.after < d.expectedTeams)) {

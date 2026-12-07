@@ -10,7 +10,7 @@ import { getCcsSeeds } from '../../lib/postseason/ccs-bracket';
 import { SDS_BRACKETS_FILE, sdsDivisionTeams } from '../../lib/postseason/sds-brackets-file';
 import { requireCcs } from '../../lib/league-config/sections';
 import type { LeagueConfig, PairingConfig, PostseasonConfig } from '../../lib/league-config/shape';
-import { findLeague, getDivision, outsideTournamentOf, pairingWindow, sectionOf } from '../../lib/leagues';
+import { findLeague, getDivision, outsideTournamentOf, pairingWindow, sectionOf, unbracketedQualifiersOf } from '../../lib/leagues';
 import { tournamentOutcome, tournamentOutcomeCopy } from '../../lib/postseason/postseason';
 import { postseasonHref, atFinalSite } from '../../lib/postseason/postseason-kind';
 import { ccsOutcomeFor } from '../../lib/postseason/postseason-outcomes';
@@ -170,10 +170,16 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
         return { ...words, href: postseasonHref(league), linkText: 'Postseason', caveat: RESULTS_CAVEAT };
       }
       // The rule and the dates, never a bracket or a seed (DESIGN §22); past tense once the event's last day has passed.
+      // The field is the league's published words where its rules give them (the AAA's: two divisions' top places),
+      // else the top N; "every <league> team is one of the N" only where the field takes every team (the EAL's).
+      const field = ps.published ? ps.published.field : `The top ${numberWord(ps.qualifiers)} schools`;
+      const everyone = league.divisions.every((d) => unbracketedQualifiersOf(ps, d.id) >= d.expectedTeams);
       if (getToday() > ps.dates.last) {
         return {
           label,
-          sentence: `The top ${numberWord(ps.qualifiers)} schools played the ${ps.name}, ${dateSpan(ps.dates.first, ps.dates.last)}, and every ${league.shortName} team was one of the ${numberWord(ps.qualifiers)}; no result of ${team.name}’s is posted.`,
+          sentence: everyone
+            ? `${field} played the ${ps.name}, ${dateSpan(ps.dates.first, ps.dates.last)}, and every ${league.shortName} team was one of the ${numberWord(ps.qualifiers)}; no result of ${team.name}’s is posted.`
+            : `${field} played the ${ps.name}, ${dateSpan(ps.dates.first, ps.dates.last)}; no result of ${team.name}’s is posted.`,
           href: postseasonHref(league),
           linkText: 'Postseason',
           caveat: null,
@@ -181,9 +187,11 @@ export function getTeamPostseasonLine(ref: string): TeamPostseasonLine | null {
       }
       return {
         label,
-        sentence: ps.site
-          ? `The top ${numberWord(ps.qualifiers)} schools play the ${ps.name}, ${dateSpan(ps.dates.first, ps.dates.last)}, and every ${league.shortName} team is one of the ${numberWord(ps.qualifiers)}; ${ps.site.basis} has the games at ${ps.site.label} on ${shortDate(ps.site.day)}.`
-          : `The top ${numberWord(ps.qualifiers)} schools play the ${ps.name}, ${dateSpan(ps.dates.first, ps.dates.last)}; its format and site are not published yet.`,
+        sentence: ps.published
+          ? `${field} play the ${ps.name}, ${dateSpan(ps.dates.first, ps.dates.last)}: ${ps.published.format}.`
+          : ps.site
+            ? `${field} play the ${ps.name}, ${dateSpan(ps.dates.first, ps.dates.last)}, and every ${league.shortName} team is one of the ${numberWord(ps.qualifiers)}; ${ps.site.basis} has the games at ${ps.site.label} on ${shortDate(ps.site.day)}.`
+            : `${field} play the ${ps.name}, ${dateSpan(ps.dates.first, ps.dates.last)}; its format and site are not published yet.`,
         href: postseasonHref(league),
         linkText: 'Postseason',
         caveat: null,

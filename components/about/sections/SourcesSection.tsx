@@ -235,18 +235,17 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
             </span>
           </dd>
         </div>
-        {/* One card per section whose league runs an unbracketed tournament (the Northern
-            Section: its Guidelines are the EAL's rules and set the Super Regional). */}
+        {/* One card per section whose league runs an unbracketed tournament: the Northern Section, whose
+            Guidelines are the EAL's rules and set the Super Regional, and the San Francisco Section, whose Bylaws
+            are the AAA's and set its playoffs (a league whose postseason names its own `sourceLabel`). */}
         {unbracketedSections.map((section) => {
           const sectionLeagues = unbracketed.filter((l) => l.section.id === section.id);
-          const sources = [
-            ...new Set(
-              sectionLeagues.flatMap((l) => {
-                const ps = getLeague(l.id).postseason;
-                return ps.kind === 'unbracketed-tournament' ? [ps.sourceUrl] : [];
-              }),
-            ),
-          ];
+          const configs = sectionLeagues.flatMap((l) => {
+            const ps = getLeague(l.id).postseason;
+            return ps.kind === 'unbracketed-tournament' ? [ps] : [];
+          });
+          const labelled = configs.some((ps) => ps.sourceLabel !== undefined);
+          const sources = [...new Map(configs.map((ps) => [ps.sourceUrl, ps.sourceLabel ?? 'Field Hockey Guidelines (PDF)'])).entries()];
           return (
             <div key={section.id} data-region-scope={section.region} className={SOURCE}>
               <dt>
@@ -256,7 +255,7 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
               </dt>
               <dd className={WHAT}>
                 <span className="block">
-                  The {section.name}&rsquo;s Field Hockey Guidelines set the rules and the postseason for{' '}
+                  {labelled ? `The ${section.rulesSource.name}` : <>The {section.name}&rsquo;s Field Hockey Guidelines</>} set the rules and the postseason for{' '}
                   {listWords(sectionLeagues.map((l) => l.shortName))}. See{' '}
                   <a href="#playoffs" className="sx-link">
                     Postseason
@@ -266,11 +265,18 @@ export function SourcesSection({ sources }: { sources: AboutSources }) {
                 {' '}
                 <span className={LINKS}>
                   <ExternalLink href={section.officialUrl} className="sx-action whitespace-normal">
-                    {section.shortName} field hockey
+                    {section.shortName} {SPORT.noun}
                   </ExternalLink>{' '}
-                  {sources.map((href) => (
+                  {labelled ? (
+                    <>
+                      <ExternalLink href={section.rulesSource.url} className="sx-action whitespace-normal">
+                        {`${section.rulesSource.name} (${section.rulesSource.format})`}
+                      </ExternalLink>{' '}
+                    </>
+                  ) : null}
+                  {sources.map(([href, label]) => (
                     <ExternalLink key={href} href={href} className="sx-action whitespace-normal">
-                      Field Hockey Guidelines (PDF)
+                      {label}
                     </ExternalLink>
                   ))}
                 </span>
