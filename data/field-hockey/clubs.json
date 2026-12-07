@@ -18,7 +18,8 @@
     "2026-11-27, the kept copy of the California clubs' own roster pages (data/field-hockey/club-rosters.json, pnpm fetch-club-rosters:field-hockey: the SportsRecruits players lists of SF Hawks, Myto and HTC California, SF Hawks' current players, NorCal Impact's player directory, RUSH's Elite Performance Group and Lightning's rosters; 12 rosters, 145 players) compared with every varsity and JV row (pnpm compare-club-rosters:field-hockey). 45 matches were ties already citing the page, 12 ties already made on another page of the same club. Two new ties: Convent's Julia Ahlstrand and Marin Academy's JV Quinn Wintroub to SF Hawks (its current-players page). Not linked: Berkeley's Natalie Jones (SF Hawks, Class of 2028) and Julia Stone (Class of 2029), Helix's Gabriella Jones (Myto's Powerhouse U16) and Scripps Ranch's Lucy Miller (RUSH), common names on a roster that names no school, as with Gabriella Jones and Lucy Miller on 2026-10-06 (Lucy Miller linked the same day on the owner's decision: her tie says why); Sadie Baker, a name at Tamalpais and Lick-Wilmerding; six players on Lightning's 2025 rosters, which give no class year.",
     "Other forms of a name, 2026-11-28: Beatrix Hom's SF Hawks tie gains SF Hawks' own current-players page, which lists her as Beatrice Hom, class of 2029 (the registry holds both names as hers). Samantha Ippolito and Abigail Karlander, listed by RUSH as Sammy and Abby, already cite their own RUSH directory pages.",
     "Other forms of a name, 2026-12-06 (the owner asked for the other sports to be checked as volleyball's had been). pnpm compare-club-rosters:field-hockey listed 3 rows matched only under another form of the name. Tied: St. Ignatius' JV Josephine Connolly to SF Hawks, whose current-players page lists 'Josie Connolly' in the class of 2028 (read again the same day). The other two, Scripps Ranch's Samantha Ippolito and Torrey Pines' Abigail Karlander, were ties already citing their own pages in RUSH's player directory ('Sammy Ippolito', 'Abby Karlander'); the comparison called them ties without the roster because it looked only for the directory's own address. It now takes a page beneath the roster's page as citing it (lib/players/club-rosters.ts), which also settles the ten RUSH ties it listed that way under the players' own names. No row matched only under another form of the name is left.",
-    "Matches under the players' own names, 2026-12-06 (the owner asked for them after the other forms of a name). pnpm compare-club-rosters:field-hockey listed 10. Tied, 4, medium: St. Ignatius' JV Cora Gallagher and Lauren Chow (class of 2029) and Anna Shapiro and Zoe Shetti (2030) to SF Hawks, whose current-players page lists each under her class; with Josephine Connolly, five of the school's JV players are on the page. Three ties another page had made now cite the kept page too: Bridget Schilb (Mitty) and Amelia Zedonis (Davis), NorCal Impact's player directory (Amelia Zedonis's tie had one page, the NFHCA watchlist), and Jessica Long (Convent), SF Hawks' current-players page. Both pages were read again as served the same day. Left out as on 2026-10-06 and 2026-11-27, common names on a page that names no school: Berkeley's Natalie Jones and Julia Stone (SF Hawks) and Helix's Gabriella Jones (Myto)."
+    "Matches under the players' own names, 2026-12-06 (the owner asked for them after the other forms of a name). pnpm compare-club-rosters:field-hockey listed 10. Tied, 4, medium: St. Ignatius' JV Cora Gallagher and Lauren Chow (class of 2029) and Anna Shapiro and Zoe Shetti (2030) to SF Hawks, whose current-players page lists each under her class; with Josephine Connolly, five of the school's JV players are on the page. Three ties another page had made now cite the kept page too: Bridget Schilb (Mitty) and Amelia Zedonis (Davis), NorCal Impact's player directory (Amelia Zedonis's tie had one page, the NFHCA watchlist), and Jessica Long (Convent), SF Hawks' current-players page. Both pages were read again as served the same day. Left out as on 2026-10-06 and 2026-11-27, common names on a page that names no school: Berkeley's Natalie Jones and Julia Stone (SF Hawks) and Helix's Gabriella Jones (Myto).",
+    "Lightning's 2025 Spring Season U16/U19 Girls roster, 2026-12-07 (the owner gave its print page, roster/print/8889992, whose 'LIGHTNING 2026 FALL SEASON' heading is the site's current league, printed on every roster; the show page is titled 2025 Spring Season). Added to the kept copy (club-rosters.json, which now reads each Lightning roster's table, not its tooltips: the tooltips carried two staff names the 2025 Fall copy had kept as players). Of its 24 names, 10 are the exact names of tracked players: Ruhee Bhatnagar (Monta Vista) and Jaelyn Jensen (Cupertino), tied already; Palo Alto's Nina Faust, who graduated in 2026 and is on no row this season (not tied); and seven with no Lightning tie and no second page naming the club (each one's MaxPreps club-teams block read empty; Allenah Watkins's NCSA profile and Aashvi Gireesh's Lynbrook page name no club; Arshpreet Ruprah's MAX Field Hockey profile names San Jose Fly). On the owner's decision the seven are tied as past, medium, citing the roster: Aashvi Gireesh (Lynbrook), Elizabeth Klinefelter, Allenah Watkins and Bailey Watson (Cupertino), Sanae Nambu (Homestead), Arshpreet Ruprah (Fremont) and Caroline Williams (Palo Alto). The rule that a Lightning name alone never links stands for the comparison."
   ],
   "clubs": [
     {
@@ -395,7 +396,8 @@
       ],
       "rosterPages": [
         "https://www.lightningfieldhockey.org/roster/show/9155774?subseason=950528",
-        "https://www.lightningfieldhockey.org/roster/show/9155773?subseason=950528"
+        "https://www.lightningfieldhockey.org/roster/show/9155773?subseason=950528",
+        "https://www.lightningfieldhockey.org/roster/show/8889992?subseason=941165"
       ],
       "sources": [
         {
@@ -415,11 +417,15 @@
           "what": "U14/U16 girls roster, Fall 2025"
         },
         {
+          "url": "https://www.lightningfieldhockey.org/roster/show/8889992?subseason=941165",
+          "what": "U16/U19 girls roster, Spring 2025"
+        },
+        {
           "url": "https://www.ncfha.org/youth",
           "what": "NCFHA youth club directory"
         }
       ],
-      "checkedOn": "2026-10-03"
+      "checkedOn": "2026-12-07"
     },
     {
       "slug": "norcal-impact",
@@ -7821,6 +7827,154 @@
         }
       ],
       "basis": "Only one page. The San Francisco Youth Field Hockey Club (SF Hawks) 'Current Players' page lists Zoe Shetti under the 'Class of 2030' heading, which agrees with her JV row's grade 9 at St. Ignatius (San Francisco), and the club is based in San Francisco, so (c) is met by class year plus NorCal club. Found 2026-12-06 by pnpm compare-club-rosters:field-hockey over the kept copy (data/field-hockey/club-rosters.json): no other tracked school has a player of the name and no other kept roster lists it; the page was read again as served the same day. Four St. Ignatius JV players are on the page together (Cora Gallagher, Lauren Chow, Anna Shapiro and Zoe Shetti), with Josephine Connolly. The page has no school and no date; it is the club's live 2025-26/2026-27 roster (class groups 2027-2031). Medium confidence."
+    },
+    {
+      "playerId": "pd9cfbd3072",
+      "name": "Aashvi Gireesh",
+      "club": "lightning",
+      "clubTeam": "U16/U19 Girls",
+      "status": "past",
+      "asOf": "2024-25",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.lightningfieldhockey.org/roster/show/8889992?subseason=941165",
+          "kind": "club-site",
+          "quote": "U16/U19 Girls - 2025 Spring Season regular - Roster … Aashvi Gireesh",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025 Spring Season"
+        }
+      ],
+      "basis": "Lightning Youth Field Hockey's own 2025 Spring Season U16/U19 Girls roster (Los Altos Hills; read 2026-12-07, the page the owner gave as its print version, roster/print/8889992, whose 'LIGHTNING 2026 FALL SEASON' heading is the site's current league, printed on every roster) lists 'Aashvi Gireesh', the exact name of this Lynbrook (San Jose) varsity player. Linked on the owner's decision of 2026-12-07: Lightning's rosters give names only (no school, no class year), so by the comparison's rule a name alone never links, and the owner asked for the tie as a historical (past) one. Her MaxPreps career page lists no club team, and her Lynbrook athletics page names none. No other tracked school has a player of this name this season. Past and medium: the roster is a past club season's and names no school."
+    },
+    {
+      "playerId": "p52912f461d",
+      "name": "Elizabeth Klinefelter",
+      "club": "lightning",
+      "clubTeam": "U16/U19 Girls",
+      "status": "past",
+      "asOf": "2024-25",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.lightningfieldhockey.org/roster/show/8889992?subseason=941165",
+          "kind": "club-site",
+          "quote": "U16/U19 Girls - 2025 Spring Season regular - Roster … elizabeth klinefelter",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025 Spring Season"
+        }
+      ],
+      "basis": "Lightning Youth Field Hockey's own 2025 Spring Season U16/U19 Girls roster (Los Altos Hills; read 2026-12-07, the page the owner gave as its print version, roster/print/8889992, whose 'LIGHTNING 2026 FALL SEASON' heading is the site's current league, printed on every roster) lists 'elizabeth klinefelter', the exact name of this Cupertino varsity player. Linked on the owner's decision of 2026-12-07: Lightning's rosters give names only (no school, no class year), so by the comparison's rule a name alone never links, and the owner asked for the tie as a historical (past) one. The roster writes her name in lower case. Her MaxPreps career page lists no club team and no NCSA profile was found. Jaelyn Jensen, whose Cupertino MaxPreps page names Lightning, and Allenah Watkins and Bailey Watson, both Cupertino, are on the same roster. No other tracked school has a player of this name this season. Past and medium: the roster is a past club season's and names no school."
+    },
+    {
+      "playerId": "p3cd593fa97",
+      "name": "Allenah Watkins",
+      "club": "lightning",
+      "clubTeam": "U16/U19 Girls",
+      "status": "past",
+      "asOf": "2025-26",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.lightningfieldhockey.org/roster/show/8889992?subseason=941165",
+          "kind": "club-site",
+          "quote": "U16/U19 Girls - 2025 Spring Season regular - Roster … Allenah Watkins",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025 Spring Season"
+        },
+        {
+          "url": "https://www.lightningfieldhockey.org/roster/show/9155774?subseason=950528",
+          "kind": "club-site",
+          "quote": "U16/U19 Girls - 2025 Fall Season regular - Roster … Allenah Watkins",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025 Fall Season"
+        }
+      ],
+      "basis": "Lightning Youth Field Hockey's own 2025 Spring Season U16/U19 Girls roster (Los Altos Hills; read 2026-12-07, the page the owner gave as its print version, roster/print/8889992, whose 'LIGHTNING 2026 FALL SEASON' heading is the site's current league, printed on every roster) lists 'Allenah Watkins', the exact name of this Cupertino varsity player. Linked on the owner's decision of 2026-12-07: Lightning's rosters give names only (no school, no class year), so by the comparison's rule a name alone never links, and the owner asked for the tie as a historical (past) one. She is also on Lightning's 2025 Fall Season U16/U19 Girls roster (cited), so asOf is 2025-26; the owner asked for a past tie all the same. Her MaxPreps career page lists no club team and her NCSA field hockey profile (rosters-enrichment.json) names no club. Jaelyn Jensen, whose Cupertino MaxPreps page names Lightning, is on both rosters too. No other tracked school has a player of this name this season. Past and medium: the roster is a past club season's and names no school."
+    },
+    {
+      "playerId": "p84e1ae0ca5",
+      "name": "Bailey Watson",
+      "club": "lightning",
+      "clubTeam": "U16/U19 Girls",
+      "status": "past",
+      "asOf": "2024-25",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.lightningfieldhockey.org/roster/show/8889992?subseason=941165",
+          "kind": "club-site",
+          "quote": "U16/U19 Girls - 2025 Spring Season regular - Roster … Bailey Watson",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025 Spring Season"
+        }
+      ],
+      "basis": "Lightning Youth Field Hockey's own 2025 Spring Season U16/U19 Girls roster (Los Altos Hills; read 2026-12-07, the page the owner gave as its print version, roster/print/8889992, whose 'LIGHTNING 2026 FALL SEASON' heading is the site's current league, printed on every roster) lists 'Bailey Watson', the exact name of this Cupertino varsity player. Linked on the owner's decision of 2026-12-07: Lightning's rosters give names only (no school, no class year), so by the comparison's rule a name alone never links, and the owner asked for the tie as a historical (past) one. A common name, which the owner asked to link because three Cupertino players (Jaelyn Jensen, whose MaxPreps page names Lightning, Elizabeth Klinefelter and Allenah Watkins) are on the same roster. Her MaxPreps career page lists no club team; the NCSA page at her name's address is another Bailey Watson's (Alabama baseball). No other tracked school has a player of this name this season. Past and medium: the roster is a past club season's and names no school."
+    },
+    {
+      "playerId": "p4519e1156f",
+      "name": "Sanae Nambu",
+      "club": "lightning",
+      "clubTeam": "U16/U19 Girls",
+      "status": "past",
+      "asOf": "2024-25",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.lightningfieldhockey.org/roster/show/8889992?subseason=941165",
+          "kind": "club-site",
+          "quote": "U16/U19 Girls - 2025 Spring Season regular - Roster … Sanae Nambu",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025 Spring Season"
+        }
+      ],
+      "basis": "Lightning Youth Field Hockey's own 2025 Spring Season U16/U19 Girls roster (Los Altos Hills; read 2026-12-07, the page the owner gave as its print version, roster/print/8889992, whose 'LIGHTNING 2026 FALL SEASON' heading is the site's current league, printed on every roster) lists 'Sanae Nambu', the exact name of this Homestead (Cupertino) varsity player. Linked on the owner's decision of 2026-12-07: Lightning's rosters give names only (no school, no class year), so by the comparison's rule a name alone never links, and the owner asked for the tie as a historical (past) one. Her MaxPreps career page lists no club team and no NCSA profile was found. No other tracked school has a player of this name this season. Past and medium: the roster is a past club season's and names no school."
+    },
+    {
+      "playerId": "p00d186f8f3",
+      "name": "Arshpreet Ruprah",
+      "club": "lightning",
+      "clubTeam": "U16/U19 Girls",
+      "status": "past",
+      "asOf": "2024-25",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.lightningfieldhockey.org/roster/show/8889992?subseason=941165",
+          "kind": "club-site",
+          "quote": "U16/U19 Girls - 2025 Spring Season regular - Roster … Arshpreet Ruprah",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025 Spring Season"
+        }
+      ],
+      "basis": "Lightning Youth Field Hockey's own 2025 Spring Season U16/U19 Girls roster (Los Altos Hills; read 2026-12-07, the page the owner gave as its print version, roster/print/8889992, whose 'LIGHTNING 2026 FALL SEASON' heading is the site's current league, printed on every roster) lists 'Arshpreet Ruprah', the exact name of this Fremont (Sunnyvale) varsity player. Linked on the owner's decision of 2026-12-07: Lightning's rosters give names only (no school, no class year), so by the comparison's rule a name alone never links, and the owner asked for the tie as a historical (past) one. Her MaxPreps career page lists no club team. Her MAX Field Hockey profile (class of 2028, Sunnyvale, Fremont) names San Jose Fly as her club, which a past Lightning tie does not contradict. No other tracked school has a player of this name this season. Past and medium: the roster is a past club season's and names no school."
+    },
+    {
+      "playerId": "p0e5a119003",
+      "name": "Caroline Williams",
+      "club": "lightning",
+      "clubTeam": "U16/U19 Girls",
+      "status": "past",
+      "asOf": "2024-25",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.lightningfieldhockey.org/roster/show/8889992?subseason=941165",
+          "kind": "club-site",
+          "quote": "U16/U19 Girls - 2025 Spring Season regular - Roster … Caroline Williams",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2025 Spring Season"
+        }
+      ],
+      "basis": "Lightning Youth Field Hockey's own 2025 Spring Season U16/U19 Girls roster (Los Altos Hills; read 2026-12-07, the page the owner gave as its print version, roster/print/8889992, whose 'LIGHTNING 2026 FALL SEASON' heading is the site's current league, printed on every roster) lists 'Caroline Williams', the exact name of this Palo Alto varsity player. Linked on the owner's decision of 2026-12-07: Lightning's rosters give names only (no school, no class year), so by the comparison's rule a name alone never links, and the owner asked for the tie as a historical (past) one. A common name; Palo Alto borders Los Altos Hills, and Palo Alto's Nina Faust (graduated 2026) is on the same roster. Her MaxPreps career page lists no club team and no NCSA profile was found. No other tracked school has a player of this name this season. Past and medium: the roster is a past club season's and names no school."
     }
   ]
 }

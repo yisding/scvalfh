@@ -3068,13 +3068,14 @@ fills; basketball in the spring) and compare again after a school's roster chang
   rosters, 23% of 17U rows are a 2028 and 22% of 16U rows a 2029). 3SSB is not read: The Passport has those rosters
   with each player's class year. On 2026-11-29 no Oakland Soldiers player shared a name with a tracked high school row,
   so nothing was linked.
-- **Field hockey: the clubs' own pages (12 rosters, 145 players).** No league or event publishes California club
+- **Field hockey: the clubs' own pages (13 rosters, 167 players).** No league or event publishes California club
   rosters (TourneyMachine's festival feed carries no athletes, Cal Cup's Playbook pages give results only,
   SportsRecruits' event rosters need a college coach's login, the SoCal Field Hockey Federation's roster data answers
   401), so the copy is the pages of the clubs that publish one: the SportsRecruits players lists of SF Hawks, Myto and
   HTC California (a class year per row), SF Hawks' current players, NorCal Impact's player directory and RUSH's Elite
-  Performance Group (each with a class year), and Lightning's 2025 rosters (names only, never linked). Rule 5 is the
-  sport's own: a club in the school's half of the state (NorCal or SoCal).
+  Performance Group (each with a class year), and Lightning's 2025 rosters (Fall's two girls rosters and, since
+  2026-12-07, Spring's U16/U19 Girls; names only, never linked by the comparison). Rule 5 is the sport's own: a club in
+  the school's half of the state (NorCal or SoCal).
 
 **Linked on 2026-11-27.** Each tie names its pages in `clubs.json` (a `league-roster` source for a TM2Sign or Passport
 roster, a `club-site` or `sportsrecruits` source for a field hockey club's page) and says in its basis that the
@@ -3217,6 +3218,18 @@ School among them), every cited page read again live the same day:
     already tied to Salinas Valley Kings; nothing ties that player to Salinas (joined on 2026-12-06, the owner's
     decision: above).
   - Jordan Rice (Carlmont) to Team Esface (high, undated), from the Prep Hoops page that gave his commitment.
+
+**Linked on 2026-12-07 (owner's request): Lightning's 2025 Spring U16/U19 Girls roster.** The owner gave its print
+page (`roster/print/8889992`); the "LIGHTNING 2026 FALL SEASON" heading there is the site's current league, printed on
+every roster, and the show page is titled 2025 Spring Season. The roster is now in the kept copy, and the fetch reads
+each Lightning roster's table rather than its tooltips, which carried two staff names the 2025 Fall copy had kept as
+players. Of its 24 names, 10 are tracked players': Ruhee Bhatnagar (Monta Vista) and Jaelyn Jensen (Cupertino), tied
+already; Palo Alto's Nina Faust, graduated in 2026 and on no row this season, not tied; and seven with no other page
+naming Lightning (empty MaxPreps club-teams blocks; Arshpreet Ruprah's MAX Field Hockey profile names San Jose Fly).
+**On the owner's decision the seven are tied as past, medium**, on the roster alone: Aashvi Gireesh (Lynbrook),
+Elizabeth Klinefelter, Allenah Watkins and Bailey Watson (Cupertino), Sanae Nambu (Homestead), Arshpreet Ruprah
+(Fremont) and Caroline Williams (Palo Alto). Allenah Watkins's tie also cites the 2025 Fall roster (asOf 2025-26).
+The comparison's rule that a Lightning name alone never links is unchanged.
 
 ### Soccer and basketball: last season's commitments
 
