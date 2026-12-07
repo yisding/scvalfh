@@ -83,7 +83,7 @@ describe('data/<sport>/history-2025-26.json: the leagues read from their own doc
     for (const { at, sport, d, leftBuild } of documentDivisions()) {
       for (const r of [...d.standings.varsity, ...d.standings.jv]) {
         // A school that left the build (the AAA's 2025-26 The Academy) is printed as its table spells it, unlinked.
-        expect(r.slug === null ? leftBuild.includes(r.name) : Boolean(r.slug), `${at}: ${r.name}`).toBe(true);
+        expect(leftBuild.includes(r.name) ? r.slug === null : Boolean(r.slug), `${at}: ${r.name}`).toBe(true);
         if (sport !== 'soccer') expect(r.t ?? 0, `${at}: ${r.name}`).toBe(0);
       }
       for (const awards of [d.awards.varsity, d.awards.jv]) {
