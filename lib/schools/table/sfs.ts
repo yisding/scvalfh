@@ -8,32 +8,21 @@
  * aliases, which are ours: the bare names Lincoln, Mission and Washington are other schools' (Lincoln of San Jose
  * is in the CCS table), so those three are spelled with their city.
  *
- * The AAA's schedules call one team "RASOTA" (the Ruth Asawa School of the Arts). MaxPreps and si.com list that
- * team as "The Academy - San Francisco", the school on the same campus at 555 Portola Dr: MaxPreps' boys basketball
- * schedule has Burton at TASF on Dec 8, 2026, the day the AAA's has Burton at RASOTA. It is one record here,
- * MaxPreps' school, with RASOTA as an alias.
+ * The AAA's schedules call one team "RASOTA": Ruth Asawa San Francisco School of the Arts, at 555 Portola Dr. Until
+ * 2025-26 the McAteer campus there also held The Academy - San Francisco, a separate school with its own CIF team (the
+ * Wolves; the AAA's 2025-26 tables list it as "The Academy"). SFUSD's letter of 2025-10-01 moves The Academy to
+ * Wallenberg's campus from 2026-27, keeps athletics at McAteer and shifts the CIF license to Ruth Asawa SOTA:
+ * https://www.sfusd.edu/school/ruth-asawa-san-francisco-school-arts/announcements/2025-10-01-update-about-academy-program-2026-27
+ * So the 2026-27 team is Ruth Asawa SOTA's, the Dragons. MaxPreps and si.com have not renamed it: their team is still
+ * "The Academy - San Francisco" (the Wolves, MaxPreps school 74050c39…, si.com school 12943), and its 2026-27 games are
+ * the AAA's RASOTA games (Burton at TASF on Dec 8, 2026, the day the AAA's schedule has Burton at RASOTA). So its record
+ * keeps MaxPreps' and si.com's ids, address and colours, and names the school as the Section does. "The Academy - San
+ * Francisco" stays an alias, the name those feeds print; the bare "The Academy" does not, the 2025-26 school that left.
  */
 
 import type { School } from '../school';
 
 export const SFS_SCHOOLS: readonly School[] = [
-  {
-    id: '74050c39-4859-4770-8b9d-6bb15829471d',
-    slug: 'academy-sf',
-    name: 'The Academy - San Francisco',
-    shortName: 'The Academy',
-    abbr: 'AY',
-    acronym: 'TASF',
-    mascot: 'Wolves',
-    city: 'San Francisco',
-    section: 'sfs',
-    colors: ['222222', 'C8880A'],
-    colorSource: 'maxpreps-standings',
-    maxprepsPath: '/ca/san-francisco/the-academy-san-francisco-wolves/',
-    sbliveSchoolId: '12943',
-    aliases: ['The Academy - San Francisco', 'The Academy San Francisco', 'The Academy Wolves', 'Academy of Arts and Sciences', 'RASOTA', 'Ruth Asawa School of the Arts', 'Ruth Asawa SOTA'],
-    address: { street: '555 Portola Dr', city: 'San Francisco', region: 'CA', postalCode: '94131' },
-  },
   {
     id: '002aed14-a824-4e03-9f22-c07fd4c125c1',
     slug: 'balboa-sf',
@@ -255,6 +244,28 @@ export const SFS_SCHOOLS: readonly School[] = [
     sbliveSchoolId: '31943',
     aliases: ["O'Connell", "O'Connell Boilermakers", "John O'Connell", "John O'Connell High School"],
     address: { street: '2355 Folsom St', city: 'San Francisco', region: 'CA', postalCode: '94110' },
+  },
+  {
+    id: '74050c39-4859-4770-8b9d-6bb15829471d',
+    slug: 'ruth-asawa-sota',
+    name: 'Ruth Asawa San Francisco School of the Arts',
+    shortName: 'Ruth Asawa SOTA',
+    abbr: 'RA',
+    acronym: 'RASOTA',
+    // The Section's (cifsf.org's school list and the school's athletics logo); MaxPreps still has the Academy's Wolves.
+    mascot: 'Dragons',
+    city: 'San Francisco',
+    section: 'sfs',
+    // MaxPreps' standings row, still the Academy's black and gold; cifsf.org lists Black/White/Rainbow.
+    colors: ['222222', 'C8880A'],
+    colorSource: 'maxpreps-standings',
+    maxprepsPath: '/ca/san-francisco/the-academy-san-francisco-wolves/',
+    sbliveSchoolId: '12943',
+    aliases: [
+      'Ruth Asawa San Francisco School of the Arts', 'Ruth Asawa School of the Arts', 'Ruth Asawa SOTA', 'RASOTA',
+      'Asawa SOTA', 'Ruth Asawa Dragons', 'The Academy - San Francisco', 'The Academy San Francisco',
+    ],
+    address: { street: '555 Portola Dr', city: 'San Francisco', region: 'CA', postalCode: '94131' },
   },
   {
     id: '26181128-698f-4d19-aee1-083d0b762ec5',

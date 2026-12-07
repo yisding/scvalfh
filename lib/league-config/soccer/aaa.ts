@@ -55,7 +55,7 @@ export const AAA_SOCCER_LEAGUE: LeagueConfig = {
   officialNames: {},
   withdrawnNames: [],
   membershipNote:
-    'The AAA’s schedules call one team RASOTA (the Ruth Asawa School of the Arts); MaxPreps and si.com list it as The Academy - San Francisco, the school on the same campus, and so does this site.',
+    'Ruth Asawa SOTA (the AAA’s RASOTA) fields the team The Academy - San Francisco did until 2025-26: SFUSD moved The Academy to Wallenberg’s campus for 2026-27, kept athletics at the McAteer campus the two schools shared and shifted the CIF license to Ruth Asawa SOTA. MaxPreps and si.com still list the team as The Academy - San Francisco.',
   divisions: [
     {
       id: 'aaa-d1', leagueId: 'aaa', label: 'Division I', searchAliases: ['AAA Division I', 'AAA Division 1', 'AAA D1'],
@@ -73,7 +73,7 @@ export const AAA_SOCCER_LEAGUE: LeagueConfig = {
         '33f2fb06-f7d6-45db-804d-06ef97fd258a': D2_ROW('Mission'),
         '86208533-284d-4eff-a8c1-eefe598e3a10': D2_ROW('O’Connell'),
         '26181128-698f-4d19-aee1-083d0b762ec5': D2_ROW('San Francisco International'),
-        '74050c39-4859-4770-8b9d-6bb15829471d': D2_ROW('The Academy - San Francisco (the AAA’s RASOTA)'),
+        '74050c39-4859-4770-8b9d-6bb15829471d': D2_ROW('Ruth Asawa SOTA (MaxPreps’ The Academy - San Francisco)'),
         '6d0ef7d8-f13e-4931-a4d9-6e7c0db0b990': NO_TEAM_ROW('KIPP SF College Prep'),
         'feef61ab-6a43-442c-8d86-75512d7fadf6': NO_TEAM_ROW('Wallenberg'),
       },
@@ -91,7 +91,7 @@ export const AAA_SOCCER_LEAGUE: LeagueConfig = {
       leaguePlay: { first: '2027-01-06', last: '2027-02-19' },
       official: { mode: 'none', scheduleUrl: AAA_SCHEDULE, note: note('Division II', 'from January 6 to February 19, 2027') },
       maxprepsTeamCount: 0,
-      maxprepsMissing: ['academy-sf', 'burton', 'city-arts-leadership', 'marshall-sf', 'mission-sf', 'oconnell', 'sf-international'],
+      maxprepsMissing: ['burton', 'city-arts-leadership', 'marshall-sf', 'mission-sf', 'oconnell', 'ruth-asawa-sota', 'sf-international'],
       maxprepsExtraRows: {},
       reportedTrust: 'records-only',
       knownCause: `MaxPreps keeps one table for both AAA divisions (this site compares it with Division I), so Division II has no MaxPreps table of its own. ${COMPUTED}`,

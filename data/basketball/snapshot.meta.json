@@ -6,8 +6,8 @@
     "conflicts": 1,
     "notOnMaxPreps": 0
   },
-  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · CCS +0",
-  "contentHash": "fc24e3df9ee75c52e6c69b1ba140446d9a928c817b3234ef3503b2efd768f6e7",
+  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
+  "contentHash": "3a5e344304e02aa77402bca13191de949c90caa752418990cc275525993ce39a",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -89,13 +89,13 @@
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 50,
+    "agreements": 49,
     "backfilled": 0,
     "compared": 148,
-    "conflicts": 0,
+    "conflicts": 1,
     "sbliveOnlyScored": 2
   },
-  "fetchedAt": "2026-12-07T14:57:12.606Z",
+  "fetchedAt": "2026-12-07T17:02:39.275Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -1187,11 +1187,6 @@
       "status": "ok"
     },
     {
-      "label": "academy-sf schedule",
-      "rowCount": 2,
-      "status": "ok"
-    },
-    {
       "label": "burton schedule",
       "rowCount": 27,
       "status": "ok"
@@ -1209,6 +1204,11 @@
     {
       "label": "lycee-francais schedule",
       "rowCount": 6,
+      "status": "ok"
+    },
+    {
+      "label": "ruth-asawa-sota schedule",
+      "rowCount": 2,
       "status": "ok"
     },
     {
@@ -1513,7 +1513,7 @@
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 224,
+      "rowCount": 225,
       "status": "ok"
     },
     {
@@ -1548,7 +1548,7 @@
     }
   ],
   "today": "2026-12-07",
-  "warnings": 25,
+  "warnings": 26,
   "window": {
     "firstGame": "1900-01-01T16:30:00",
     "lastGame": "2027-02-16T19:30:00",

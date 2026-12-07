@@ -9,7 +9,7 @@
     "withJersey": 649,
     "withPosition": 385
   },
-  "fetchedAt": "2026-12-07T15:08:20.498Z",
+  "fetchedAt": "2026-12-07T15:55:21.922Z",
   "season": "26-27",
   "source": {
     "builtBy": "scripts/fetch-rosters.ts",
@@ -13302,7 +13302,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T15:08:20.498Z",
+      "fetchedAt": "2026-12-07T15:55:21.922Z",
       "maxprepsTeamId": "002aed14-a824-4e03-9f22-c07fd4c125c1",
       "name": "Balboa",
       "players": [
@@ -13504,7 +13504,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T15:08:20.498Z",
+      "fetchedAt": "2026-12-07T15:55:21.922Z",
       "maxprepsTeamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5",
       "name": "Galileo",
       "players": [
@@ -13838,7 +13838,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T15:08:20.498Z",
+      "fetchedAt": "2026-12-07T15:55:21.922Z",
       "maxprepsTeamId": "6d0ef7d8-f13e-4931-a4d9-6e7c0db0b990",
       "name": "KIPP SF College Prep",
       "players": [],
@@ -13854,7 +13854,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T15:08:20.498Z",
+      "fetchedAt": "2026-12-07T15:55:21.922Z",
       "maxprepsTeamId": "79ab6d94-2736-4050-9aa8-bdef51d35557",
       "name": "Lincoln (San Francisco)",
       "players": [
@@ -14083,7 +14083,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T15:08:20.498Z",
+      "fetchedAt": "2026-12-07T15:55:21.922Z",
       "maxprepsTeamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172",
       "name": "Lowell",
       "players": [
@@ -14695,7 +14695,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T15:08:20.498Z",
+      "fetchedAt": "2026-12-07T15:55:21.922Z",
       "maxprepsTeamId": "5d645474-afc8-430b-8723-3dad06ef8854",
       "name": "Marshall",
       "players": [
@@ -14775,7 +14775,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T15:08:20.498Z",
+      "fetchedAt": "2026-12-07T15:55:21.922Z",
       "maxprepsTeamId": "33f2fb06-f7d6-45db-804d-06ef97fd258a",
       "name": "Mission",
       "players": [
@@ -14835,7 +14835,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T15:08:20.498Z",
+      "fetchedAt": "2026-12-07T15:55:21.922Z",
       "maxprepsTeamId": "86208533-284d-4eff-a8c1-eefe598e3a10",
       "name": "O'Connell",
       "players": [
@@ -14981,7 +14981,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T15:08:20.498Z",
+      "fetchedAt": "2026-12-07T15:55:21.922Z",
       "maxprepsTeamId": "feef61ab-6a43-442c-8d86-75512d7fadf6",
       "name": "Wallenberg",
       "players": [
@@ -15041,7 +15041,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T15:08:20.498Z",
+      "fetchedAt": "2026-12-07T15:55:21.922Z",
       "maxprepsTeamId": "b0583c73-e6f5-4d2c-95d1-8d7406652719",
       "name": "Washington",
       "players": [
@@ -15390,27 +15390,11 @@
       "warnings": []
     },
     {
-      "athleteCount": 0,
-      "deletedRows": 0,
-      "division": "aaa-d2",
-      "error": null,
-      "fetchedAt": "2026-12-07T15:08:20.498Z",
-      "maxprepsTeamId": "74050c39-4859-4770-8b9d-6bb15829471d",
-      "name": "The Academy - San Francisco",
-      "players": [],
-      "rosterUrl": "https://www.maxpreps.com/ca/san-francisco/the-academy-san-francisco-wolves/basketball/jv/roster/",
-      "slug": "academy-sf",
-      "staffCount": 1,
-      "status": "empty",
-      "teamId": "74050c39-4859-4770-8b9d-6bb15829471d",
-      "warnings": []
-    },
-    {
       "athleteCount": 10,
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-07T15:08:20.498Z",
+      "fetchedAt": "2026-12-07T15:55:21.922Z",
       "maxprepsTeamId": "feb89b14-0af4-4872-92b0-428bb67d71ed",
       "name": "Burton",
       "players": [
@@ -15663,7 +15647,7 @@
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-07T15:08:20.498Z",
+      "fetchedAt": "2026-12-07T15:55:21.922Z",
       "maxprepsTeamId": "024e9d08-45ac-4150-b8fa-e29902c7c7f5",
       "name": "Lycee Francais",
       "players": [],
@@ -15672,6 +15656,22 @@
       "staffCount": 0,
       "status": "empty",
       "teamId": "024e9d08-45ac-4150-b8fa-e29902c7c7f5",
+      "warnings": []
+    },
+    {
+      "athleteCount": 0,
+      "deletedRows": 0,
+      "division": "aaa-d2",
+      "error": null,
+      "fetchedAt": "2026-12-07T15:55:21.922Z",
+      "maxprepsTeamId": "74050c39-4859-4770-8b9d-6bb15829471d",
+      "name": "Ruth Asawa San Francisco School of the Arts",
+      "players": [],
+      "rosterUrl": "https://www.maxpreps.com/ca/san-francisco/the-academy-san-francisco-wolves/basketball/jv/roster/",
+      "slug": "ruth-asawa-sota",
+      "staffCount": 1,
+      "status": "empty",
+      "teamId": "74050c39-4859-4770-8b9d-6bb15829471d",
       "warnings": []
     },
     {

@@ -16,17 +16,22 @@
     "Each table prints School, League and Overall (W-L-T) in the AAA's own order, and no rank: a place here is the row's position, and rows with the same league record share the place of the first of them (3, 3, 5).",
     "The page prints no girls soccer JV table for 2025-26, so every JV table here is empty.",
     "Division membership is 2025-26's: Galileo played Division 2 then and plays Division 1 in 2026-27; Mission played Division 1 then and plays Division 2.",
-    "The AAA publishes no all-league teams on this page; its 2025-26 all-league documents (linked from cifsf.org/aaa-history-awards-champions/) are not transcribed here."
+    "The AAA publishes no all-league teams on this page; its 2025-26 all-league documents (linked from cifsf.org/aaa-history-awards-champions/) are not transcribed here.",
+    "\"The Academy\" is The Academy - San Francisco (cifsf.org school 3834), which SFUSD moved to Wallenberg's campus for 2026-27, shifting the CIF license of the McAteer campus's team to Ruth Asawa San Francisco School of the Arts (cifsf.org's RASOTA, school 27346: https://www.sfusd.edu/school/ruth-asawa-san-francisco-school-arts/announcements/2025-10-01-update-about-academy-program-2026-27). So its row keeps no slug (leftBuild), and Ruth Asawa SOTA, in none of these tables, joined since."
   ],
   "formerMembers": [],
-  "joinedSince": [],
+  "joinedSince": [
+    "ruth-asawa-sota"
+  ],
+  "leftBuild": [
+    "The Academy"
+  ],
   "schoolSpellings": {
     "Lincoln/San Francisco": "Lincoln (San Francisco)",
     "Washington/SF": "Washington",
     "Thurgood Marshall Academic": "Marshall",
     "John O'Connell": "O'Connell",
     "Phillip & Sala Burton": "Burton",
-    "The Academy": "The Academy - San Francisco",
     "ICA Cristo Rey Academy": "Immaculate Conception"
   },
   "divisions": [

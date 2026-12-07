@@ -6,8 +6,8 @@
  * 2026-2027)", the Google Sheet linked from www.cifsf.org's Schedule & Dates page (read 2026-12-07;
  * lib/league-config/soccer/aaa.ts names it):
  *   Division I : Balboa, Galileo, ICA, Lincoln, Lowell, Washington
- *   Division II: Burton, CAL Academy, Marshall, Mission, O'Connell, RASOTA (The Academy - San Francisco on MaxPreps
- *                and si.com), SFI
+ *   Division II: Burton, CAL Academy, Marshall, Mission, O'Connell, RASOTA (Ruth Asawa SOTA, whose team MaxPreps and
+ *                si.com still list as The Academy - San Francisco: lib/schools/table/sfs.ts), SFI
  * MaxPreps keeps one "Academic Athletic Association" table for both; the league config records it.
  *
  * Schools are lib/schools/table/sfs.ts. si.com: each school's girls soccer team (the `<id>-<slug>` of its games page),
@@ -27,11 +27,11 @@ export const AAA_SOCCER_SEEDS: readonly Seed[] = teamSeeds('soccer', 'aaa', [
   { school: 'lowell', division: 'aaa-d1', sblive: '367896-lowell-cardinals' },
   { school: 'washington-sf', division: 'aaa-d1', sblive: '367891-washington-eagles' },
   // ----- aaa-d2 (7) -----
-  { school: 'academy-sf', division: 'aaa-d2', sblive: '367881-the-academy-san-francisco-wolves' },
   { school: 'burton', division: 'aaa-d2', sblive: '367900-burton-pumas' },
   { school: 'city-arts-leadership', division: 'aaa-d2', sblive: '573275-cal-academy-hawks' },
   { school: 'marshall-sf', division: 'aaa-d2', sblive: '367904-marshall-phoenix' },
   { school: 'mission-sf', division: 'aaa-d2', sblive: '367898-mission-bears' },
   { school: 'oconnell', division: 'aaa-d2', sblive: '400903-oconnell-boilermakers' },
+  { school: 'ruth-asawa-sota', division: 'aaa-d2', sblive: '367881-the-academy-san-francisco-wolves' },
   { school: 'sf-international', division: 'aaa-d2', sblive: '401045-san-francisco-international-huskies' },
 ]);

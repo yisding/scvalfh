@@ -3751,11 +3751,18 @@ its aliases never collide with San Jose's Lincoln.
   - Girls soccer: Division I has 6 teams (10 games, Jan 8 to Feb 17) and Division II has 7 (12 games, Jan 6 to Feb
     19). Points are 3-1-0 (Part I §31(A)), with soccer's tiebreakers from Part XII §13(K). Seven teams make the
     playoffs, Division I's top five and Division II's top two; the final is at Negoesco Stadium on Feb 27.
-  - The AAA's schedules call one team RASOTA (Ruth Asawa School of the Arts). MaxPreps and si.com list it as "The
-    Academy - San Francisco", on the same campus at 555 Portola Dr, and its MaxPreps games match the AAA's schedule
-    (Burton at the Academy, Dec 8). So it is `academy-sf`, and each league's `membershipNote` says so.
+  - The AAA's schedules call one team RASOTA: Ruth Asawa San Francisco School of the Arts, `ruth-asawa-sota`. Until
+    2025-26 its McAteer campus (555 Portola Dr) also held The Academy - San Francisco, a separate school with its
+    own team. SFUSD's letter of Oct 1, 2025 moves The Academy to Wallenberg's campus for 2026-27, keeps athletics at
+    McAteer and shifts the CIF license to Ruth Asawa SOTA
+    ([SFUSD](https://www.sfusd.edu/school/ruth-asawa-san-francisco-school-arts/announcements/2025-10-01-update-about-academy-program-2026-27)).
+    MaxPreps and si.com have not renamed the team: it is still "The Academy - San Francisco" there, and its games
+    match the AAA's RASOTA games (Burton at TASF, Dec 8). So the record keeps their ids and colours, takes the
+    Section's name and mascot (the Dragons, its tile the school's athletic logo), and keeps "The Academy - San
+    Francisco" as an alias. The AAA's 2025-26 "The Academy" is the school that left: the history transcriptions
+    list it in `leftBuild` and Ruth Asawa SOTA in `joinedSince`. Each league's `membershipNote` says so.
   - MaxPreps' tables are compared as for every league:
-    - Basketball "Academic 1" also lists the Academy.
+    - Basketball "Academic 1" also lists Ruth Asawa SOTA (as The Academy).
     - Basketball "Academic 2" lacks it.
     - Soccer's one "Academic Athletic Association" table covers both divisions, plus KIPP SF and Wallenberg, which
       have no girls soccer team in the AAA's schedule. So Division II has no MaxPreps table of its own (the

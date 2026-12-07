@@ -7,7 +7,7 @@ describeWinterSblive({
   teamCount: 136,
   noJv: [
     'eastside', 'monterey-bay-academy', 'summit-tahoma', 'summit-prep', 'kipp-navigate',
-    'balboa-sf', 'ica-sf', 'academy-sf', 'burton', 'marshall-sf', 'mission-sf', 'oconnell',
+    'balboa-sf', 'ica-sf', 'ruth-asawa-sota', 'burton', 'marshall-sf', 'mission-sf', 'oconnell',
   ],
   namesakes: [
     'Fremont', 'Independence', 'Lincoln', 'Live Oak', 'Los Altos', 'Mountain View', 'Oak Grove', 'Pioneer',

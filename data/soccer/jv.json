@@ -7,7 +7,7 @@
     "teams": 136,
     "teamsWithGames": 98
   },
-  "fetchedAt": "2026-12-07T14:53:59.114Z",
+  "fetchedAt": "2026-12-07T16:13:03.387Z",
   "games": [
     {
       "away": {
@@ -4577,7 +4577,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "maxprepsModifiedOn": "2026-12-05T21:03:52",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4901,7 +4901,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "maxprepsModifiedOn": "2026-12-06T07:04:23",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -7059,7 +7059,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "maxprepsModifiedOn": "2026-11-13T15:20:49",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -9055,7 +9055,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "maxprepsModifiedOn": "2026-12-05T05:36:24",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11052,7 +11052,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "maxprepsModifiedOn": "2026-11-16T09:48:23",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14129,7 +14129,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "maxprepsModifiedOn": "2026-11-16T09:50:29",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14561,7 +14561,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "maxprepsModifiedOn": "2026-11-16T09:49:02",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -17801,7 +17801,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "maxprepsModifiedOn": "2026-11-16T09:49:43",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -20825,7 +20825,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "maxprepsModifiedOn": "2026-11-16T09:51:11",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -24389,7 +24389,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "maxprepsModifiedOn": "2026-11-16T09:51:44",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -28598,7 +28598,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "maxprepsModifiedOn": "2026-11-16T09:52:37",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -31944,7 +31944,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "maxprepsModifiedOn": "2026-11-16T09:53:01",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -39592,7 +39592,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39608,7 +39608,7 @@
       "slug": "balboa-sf",
       "stats": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39617,7 +39617,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 1,
         "status": "ok"
       },
@@ -39625,7 +39625,7 @@
       "name": "Galileo",
       "sblive": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 1,
         "status": "ok"
       },
@@ -39633,7 +39633,7 @@
       "slug": "galileo",
       "stats": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39642,7 +39642,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39658,7 +39658,7 @@
       "slug": "ica-sf",
       "stats": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39667,7 +39667,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 5,
         "status": "ok"
       },
@@ -39675,7 +39675,7 @@
       "name": "Lincoln (San Francisco)",
       "sblive": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 1,
         "status": "ok"
       },
@@ -39683,7 +39683,7 @@
       "slug": "lincoln-sf",
       "stats": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39692,7 +39692,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 11,
         "status": "ok"
       },
@@ -39700,7 +39700,7 @@
       "name": "Lowell",
       "sblive": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 1,
         "status": "ok"
       },
@@ -39708,7 +39708,7 @@
       "slug": "lowell",
       "stats": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39717,7 +39717,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 2,
         "status": "ok"
       },
@@ -39725,7 +39725,7 @@
       "name": "Washington",
       "sblive": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39733,7 +39733,7 @@
       "slug": "washington-sf",
       "stats": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39742,32 +39742,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
-        "rowCount": 0,
-        "status": "ok"
-      },
-      "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/san-francisco/the-academy-san-francisco-wolves/soccer/girls/jv/winter/schedule/",
-      "name": "The Academy - San Francisco",
-      "sblive": {
-        "error": null,
-        "fetchedAt": null,
-        "rowCount": null,
-        "status": "unavailable"
-      },
-      "sbliveUrl": null,
-      "slug": "academy-sf",
-      "stats": {
-        "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
-        "rowCount": 0,
-        "status": "ok"
-      },
-      "teamId": "74050c39-4859-4770-8b9d-6bb15829471d"
-    },
-    {
-      "maxpreps": {
-        "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39783,7 +39758,7 @@
       "slug": "burton",
       "stats": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39792,7 +39767,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39808,7 +39783,7 @@
       "slug": "city-arts-leadership",
       "stats": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39817,7 +39792,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39833,7 +39808,7 @@
       "slug": "marshall-sf",
       "stats": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39842,7 +39817,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39858,7 +39833,7 @@
       "slug": "mission-sf",
       "stats": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39867,7 +39842,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39883,7 +39858,7 @@
       "slug": "oconnell",
       "stats": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39892,7 +39867,32 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
+        "rowCount": 0,
+        "status": "ok"
+      },
+      "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/san-francisco/the-academy-san-francisco-wolves/soccer/girls/jv/winter/schedule/",
+      "name": "Ruth Asawa San Francisco School of the Arts",
+      "sblive": {
+        "error": null,
+        "fetchedAt": null,
+        "rowCount": null,
+        "status": "unavailable"
+      },
+      "sbliveUrl": null,
+      "slug": "ruth-asawa-sota",
+      "stats": {
+        "error": null,
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
+        "rowCount": 0,
+        "status": "ok"
+      },
+      "teamId": "74050c39-4859-4770-8b9d-6bb15829471d"
+    },
+    {
+      "maxpreps": {
+        "error": null,
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -39908,7 +39908,7 @@
       "slug": "sf-international",
       "stats": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:53:59.114Z",
+        "fetchedAt": "2026-12-07T16:13:03.387Z",
         "rowCount": 0,
         "status": "ok"
       },

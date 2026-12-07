@@ -50,8 +50,14 @@ const documentDivisions = () =>
   SPORTS.flatMap((sport) =>
     Object.entries(readFile(sport).leagues)
       .filter(([, entry]) => entry.provenance?.source === 'league-documents')
-      .flatMap(([league, entry]) => (entry.divisions ?? []).map((d) => ({ at: `${sport} ${league}/${d.division}`, sport, d }))),
+      .flatMap(([league, entry]) =>
+        (entry.divisions ?? []).map((d) => ({ at: `${sport} ${league}/${d.division}`, sport, d, leftBuild: leftBuildOf(sport, league) })),
+      ),
   );
+/** The schools a league's transcription keeps with no slug: in its 2025-26 tables, in no league of the build now. */
+const leftBuildOf = (sport: (typeof SPORTS)[number], league: string): string[] =>
+  (JSON.parse(readFileSync(path.join(REPO, 'data', sport, 'official', `${league}-2025-26.json`), 'utf8')) as { leftBuild?: string[] })
+    .leftBuild ?? [];
 
 describe('data/<sport>/history-2025-26.json: the leagues read from their own documents', () => {
   it('has the WCAL, the WBAL, the PAL and the AAA available in the soccer build, beside SCVAL and BVAL', () => {
@@ -73,10 +79,11 @@ describe('data/<sport>/history-2025-26.json: the leagues read from their own doc
     }
   });
 
-  it('keys every school of a table and of an all-league team, and counts no ties in a sport that has none', () => {
-    for (const { at, sport, d } of documentDivisions()) {
+  it('keys every school of a table but one that left the build, and of an all-league team, and counts no ties in a sport that has none', () => {
+    for (const { at, sport, d, leftBuild } of documentDivisions()) {
       for (const r of [...d.standings.varsity, ...d.standings.jv]) {
-        expect(r.slug, `${at}: ${r.name}`).toBeTruthy();
+        // A school that left the build (the AAA's 2025-26 The Academy) is printed as its table spells it, unlinked.
+        expect(leftBuild.includes(r.name) ? r.slug === null : Boolean(r.slug), `${at}: ${r.name}`).toBe(true);
         if (sport !== 'soccer') expect(r.t ?? 0, `${at}: ${r.name}`).toBe(0);
       }
       for (const awards of [d.awards.varsity, d.awards.jv]) {

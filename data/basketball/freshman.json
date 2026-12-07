@@ -7,7 +7,7 @@
     "teams": 158,
     "teamsWithGames": 82
   },
-  "fetchedAt": "2026-12-07T15:12:54.730Z",
+  "fetchedAt": "2026-12-07T16:06:16.754Z",
   "games": [
     {
       "away": {
@@ -1341,7 +1341,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "maxprepsModifiedOn": "2026-11-25T22:36:34",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -4257,7 +4257,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "maxprepsModifiedOn": "2026-12-04T01:45:12",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11061,7 +11061,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "maxprepsModifiedOn": "2026-12-01T12:40:34",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -11871,7 +11871,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "maxprepsModifiedOn": "2026-11-19T13:35:21",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -13921,7 +13921,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "maxprepsModifiedOn": "2026-11-24T11:43:55",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -14298,7 +14298,7 @@
       "otPeriods": 0,
       "postseason": null,
       "provenance": {
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "maxprepsModifiedOn": "2026-11-29T21:07:56",
         "schedule": "maxpreps-api",
         "scores": "maxpreps-api"
@@ -32140,7 +32140,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -32159,7 +32159,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 1,
         "status": "ok"
       },
@@ -32178,7 +32178,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -32197,7 +32197,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -32216,7 +32216,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 5,
         "status": "ok"
       },
@@ -32235,7 +32235,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -32254,7 +32254,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -32273,7 +32273,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -32292,7 +32292,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -32311,7 +32311,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -32330,26 +32330,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
-        "rowCount": 0,
-        "status": "ok"
-      },
-      "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/san-francisco/the-academy-san-francisco-wolves/basketball/freshman/schedule/",
-      "name": "The Academy - San Francisco",
-      "sblive": {
-        "error": null,
-        "fetchedAt": null,
-        "rowCount": null,
-        "status": "unavailable"
-      },
-      "sbliveUrl": null,
-      "slug": "academy-sf",
-      "teamId": "74050c39-4859-4770-8b9d-6bb15829471d"
-    },
-    {
-      "maxpreps": {
-        "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -32368,7 +32349,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -32387,7 +32368,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -32406,7 +32387,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -32425,7 +32406,26 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
+        "rowCount": 0,
+        "status": "ok"
+      },
+      "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/san-francisco/the-academy-san-francisco-wolves/basketball/freshman/schedule/",
+      "name": "Ruth Asawa San Francisco School of the Arts",
+      "sblive": {
+        "error": null,
+        "fetchedAt": null,
+        "rowCount": null,
+        "status": "unavailable"
+      },
+      "sbliveUrl": null,
+      "slug": "ruth-asawa-sota",
+      "teamId": "74050c39-4859-4770-8b9d-6bb15829471d"
+    },
+    {
+      "maxpreps": {
+        "error": null,
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -32444,7 +32444,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T15:12:54.730Z",
+        "fetchedAt": "2026-12-07T16:06:16.754Z",
         "rowCount": 0,
         "status": "ok"
       },

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T14:42:22.223Z",
+  "fetchedAt": "2026-12-07T17:13:38.532Z",
   "fixtures": [
     {
       "claims": {
@@ -26,10 +26,10 @@
             "forfeitBy": null,
             "home": {
               "city": "San Francisco",
-              "name": "The Academy - San Francisco",
+              "name": "Ruth Asawa San Francisco School of the Arts",
               "result": "L",
               "score": 2,
-              "slug": "academy-sf",
+              "slug": "ruth-asawa-sota",
               "teamId": "74050c39-4859-4770-8b9d-6bb15829471d"
             },
             "isDateTba": false,
@@ -8017,8 +8017,8 @@
             "away": {
               "city": "Palo Alto",
               "name": "Palo Alto",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 3,
               "slug": "palo-alto",
               "teamId": "a38a628c-c65f-487f-a65e-7264b6804ce0"
             },
@@ -8031,13 +8031,13 @@
             "dateKey": "2026-12-04",
             "dateLocal": "2026-12-04T19:00:00",
             "dateUtc": "2026-12-05T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Santa Clara",
               "name": "Wilcox",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "wilcox",
               "teamId": "4169ba3d-78d4-48ed-a4a4-2b79af41d3ee"
             },
@@ -8050,13 +8050,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-05T08:29:18",
+              "maxprepsModifiedOn": "2026-12-07T16:59:41",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/palo-alto-vs-wilcox-santa-clara/12-4-2026/?c=2cb4faa8-4501-43ce-a8ff-b404cd3c9f63",
@@ -8067,67 +8067,7 @@
             }
           },
           "ref": "2cb4faa8-4501-43ce-a8ff-b404cd3c9f63"
-        },
-        "sblive": [
-          {
-            "fill": {
-              "contestId": "2cb4faa8-4501-43ce-a8ff-b404cd3c9f63",
-              "published": {
-                "away": {
-                  "result": "W",
-                  "score": 3
-                },
-                "backfill": {
-                  "maxpreps": null,
-                  "note": "MaxPreps lists this game without a score, so the score is si.com’s.",
-                  "rule": "score-pending",
-                  "sbliveGameId": "6934528"
-                },
-                "decider": "REG",
-                "forfeitBy": null,
-                "home": {
-                  "result": "L",
-                  "score": 0
-                },
-                "isForfeit": false,
-                "isOt": false,
-                "otPeriods": 0,
-                "sbliveUrl": "https://www.si.com/high-school/stats/california/girls-soccer/games/6934528-palo-alto-vs-wilcox"
-              },
-              "rule": "score-pending"
-            },
-            "ref": "6934528",
-            "row": {
-              "dateIso": "2026-12-04T19:00:00.000-08:00",
-              "dateKey": "2026-12-04",
-              "gameTypeLabel": null,
-              "isFinal": true,
-              "isScored": true,
-              "origin": "scoreboard",
-              "sbliveGameId": "6934528",
-              "sides": [
-                {
-                  "name": "Palo Alto",
-                  "sbliveSchoolId": null,
-                  "sbliveTeamId": "367048",
-                  "score": 3,
-                  "slug": "palo-alto",
-                  "via": "team-id"
-                },
-                {
-                  "name": "Wilcox",
-                  "sbliveSchoolId": null,
-                  "sbliveTeamId": "368138",
-                  "score": 0,
-                  "slug": "wilcox",
-                  "via": "team-id"
-                }
-              ],
-              "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6934528-palo-alto-vs-wilcox"
-            },
-            "seenAt": "2026-12-06T22:01:51.503Z"
-          }
-        ]
+        }
       },
       "id": "2026-12-04-palo-alto-at-wilcox",
       "published": [
@@ -12423,7 +12363,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-07T08:29:30",
+              "maxprepsModifiedOn": "2026-12-07T15:59:18",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -17455,7 +17395,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T23:36:56",
+              "maxprepsModifiedOn": "2026-12-07T16:32:34",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -18775,7 +18715,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-09-10T09:56:15",
+              "maxprepsModifiedOn": "2026-12-07T17:00:50",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -18788,7 +18728,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/north-monterey-county-high-school-castroville-ca/gamab3ffa71a5?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "North Monterey County High School"
             }
           },
           "ref": "7132846f-ff97-4a29-99e0-274750d23b2b"
@@ -19874,72 +19814,6 @@
       "published": [
         {
           "contestId": "f4cd647d-4b23-46a6-ae9b-63cb364fb167"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Morgan Hill",
-              "name": "Oakwood",
-              "result": null,
-              "score": null,
-              "slug": null,
-              "teamId": "907cf09d-6f40-4fab-a06e-fcfb1f185047"
-            },
-            "contestId": "4a83b3f8-f50f-43b5-be74-344565a32eba",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-12-15",
-            "dateLocal": "2026-12-15T17:45:00",
-            "dateUtc": "2026-12-16T01:45:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "Salinas",
-              "name": "Everett Alvarez",
-              "result": null,
-              "score": null,
-              "slug": "everett-alvarez",
-              "teamId": "783e6de8-bd47-447c-9a87-3923e84f99e0"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-12-07T08:30:13",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "scheduled",
-            "urls": {
-              "goFan": "https://gofan.co/event/7083060?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
-              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/everett-alvarez-salinas-vs-oakwood-morgan-hill/12-15-2026/?c=4a83b3f8-f50f-43b5-be74-344565a32eba",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/everett-alvarez-high-school-salinas-ca/gamf51aebdc13?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
-            },
-            "venue": {
-              "text": "Everett Alvarez High School"
-            }
-          },
-          "ref": "4a83b3f8-f50f-43b5-be74-344565a32eba"
-        }
-      },
-      "id": "2026-12-15-name:oakwood-at-everett-alvarez",
-      "published": [
-        {
-          "contestId": "4a83b3f8-f50f-43b5-be74-344565a32eba"
         }
       ]
     },
@@ -22705,7 +22579,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-27T08:29:21",
+              "maxprepsModifiedOn": "2026-12-07T17:00:42",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -24157,7 +24031,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T23:36:06",
+              "maxprepsModifiedOn": "2026-12-07T16:59:39",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },

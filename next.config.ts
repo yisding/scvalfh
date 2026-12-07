@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 
 import { getGames } from './lib/data';
 import { renamedGameRedirects } from './lib/game-aliases';
+import { renamedTeamRedirects } from './lib/team-aliases';
+import { getTeamBySlug } from './lib/teams';
 import { SPORT_HOME } from './lib/sports/current';
 
 /**
@@ -123,9 +125,12 @@ const nextConfig: NextConfig = {
    * The OLD ID URLS (`/game/<MaxPreps GUID>` and the rest) are not here: there is one per game published before
    * slugs, more than the 1,024 redirects a config may carry on Vercel, so proxy.ts answers those.
    * scripts/smoke-server.sh checks both kinds on all three servers.
+   *
+   * A team whose slug changed (lib/team-aliases.ts) has the same: its old `/teams/<slug>` and OG image are 308s to
+   * the new ones.
    */
   async redirects() {
-    return renamedGameRedirects(getGames());
+    return [...renamedGameRedirects(getGames()), ...renamedTeamRedirects((slug) => getTeamBySlug(slug) !== undefined)];
   },
 
   async headers() {

@@ -211,6 +211,14 @@ const SOURCE_OVERRIDES: Readonly<Record<string, MascotSource & { why: string }>>
     background: '#003349',
     why: "MaxPreps has no mascot for Monterey Bay Academy and si.com no logo (its tile was the initials MBA); the owner's choice, 2026-11-28",
   },
+  'ruth-asawa-sota': {
+    // The school's "Ruth Asawa Dragons · SOTA Athletics" logo (2048×2048 PNG, white on black), posted on its SFUSD
+    // page in 2026-08. Cut to the dragon roundel above the lettering, on the logo's own black.
+    url: 'https://www.sfusd.edu/sites/default/files/2026-08/Asawa-Dragon-athleticlogo.png',
+    crop: { left: 0, top: 0, width: 2048, height: 1545 },
+    background: '#000000',
+    why: "MaxPreps' mascot is still The Academy's wolf: the team became Ruth Asawa SOTA's, the Dragons, in 2026-27 (lib/schools/table/sfs.ts)",
+  },
   // ----- The VAL's middle schools (lib/registry/val-soccer/val.ts) -----
   // MaxPreps carries none of them and the VAL publishes no logos, so each is the logo on the school's own site
   // (read 2026-11-28; until then their tiles were their initials). The owner's request, 2026-11-28.

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T14:57:12.606Z",
+  "fetchedAt": "2026-12-07T17:02:39.275Z",
   "fixtures": [
     {
       "claims": {
@@ -16095,7 +16095,7 @@
               "city": "Gilroy",
               "name": "Gilroy",
               "result": "L",
-              "score": 39,
+              "score": 30,
               "slug": "gilroy",
               "teamId": "fa72c6cc-34dc-4bb4-a184-9c4efaa643d3"
             },
@@ -16127,7 +16127,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T01:53:01",
+              "maxprepsModifiedOn": "2026-12-07T16:35:03",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -16144,7 +16144,26 @@
             }
           },
           "ref": "90205cc1-17fe-470d-924e-6a945edfa241"
-        }
+        },
+        "sblive": [
+          {
+            "conflict": {
+              "contestId": "90205cc1-17fe-470d-924e-6a945edfa241",
+              "published": {
+                "away": 30,
+                "home": 70
+              },
+              "scoreConflict": {
+                "note": "Sources disagree: we show MaxPreps’ 30-70 (Gilroy–Santa Clara); si.com reports 39-70. MaxPreps’ score stands.",
+                "sblive": {
+                  "away": 39,
+                  "home": 70
+                }
+              }
+            },
+            "ref": "contest:90205cc1-17fe-470d-924e-6a945edfa241"
+          }
+        ]
       },
       "id": "2026-12-05-gilroy-at-santa-clara",
       "published": [
@@ -19031,7 +19050,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-19T21:06:53",
+              "maxprepsModifiedOn": "2026-12-07T16:07:30",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -19676,10 +19695,10 @@
             "forfeitBy": null,
             "home": {
               "city": "San Francisco",
-              "name": "The Academy - San Francisco",
+              "name": "Ruth Asawa San Francisco School of the Arts",
               "result": null,
               "score": null,
-              "slug": "academy-sf",
+              "slug": "ruth-asawa-sota",
               "teamId": "74050c39-4859-4770-8b9d-6bb15829471d"
             },
             "isDateTba": false,
@@ -66201,7 +66220,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-07T08:35:46",
+              "maxprepsModifiedOn": "2026-12-07T15:05:51",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -66399,7 +66418,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-07T08:35:52",
+              "maxprepsModifiedOn": "2026-12-07T16:04:55",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -68082,7 +68101,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-09-18T22:59:33",
+              "maxprepsModifiedOn": "2026-12-07T17:01:35",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -68095,7 +68114,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/harker-high-school-san-jose-ca/gamf58be570cd?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "The Harker School (Saratoga Campus)"
             }
           },
           "ref": "842a5c4f-56a3-4cbc-ba58-ef8365ff2fe8"
@@ -71302,10 +71321,10 @@
           "game": {
             "away": {
               "city": "San Francisco",
-              "name": "The Academy - San Francisco",
+              "name": "Ruth Asawa San Francisco School of the Arts",
               "result": null,
               "score": null,
-              "slug": "academy-sf",
+              "slug": "ruth-asawa-sota",
               "teamId": "74050c39-4859-4770-8b9d-6bb15829471d"
             },
             "contestId": "2105561c-8b9d-4488-8c76-fc857b4266ca",

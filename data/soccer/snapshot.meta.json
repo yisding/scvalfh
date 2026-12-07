@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0",
-  "contentHash": "cbef0a70ad5d3693b778900aebd1e2df7752708302bbe92d416276546e848f9d",
+  "contentHash": "9697a422354227daa69909e96577e1075a4accbcf5e0c602ec037b3585f2c0b9",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -34,7 +34,7 @@
       "pcal": {
         "backfilled": 5,
         "finals": 40,
-        "games": 219,
+        "games": 218,
         "leagueGames": 110,
         "teams": 27
       },
@@ -53,7 +53,7 @@
         "teams": 6
       },
       "scval": {
-        "backfilled": 2,
+        "backfilled": 1,
         "finals": 33,
         "games": 166,
         "leagueGames": 92,
@@ -75,20 +75,20 @@
       }
     },
     "finals": 142,
-    "games": 1033,
+    "games": 1032,
     "leagueGames": 697,
-    "mismatches": 16,
+    "mismatches": 14,
     "pending": 7,
     "teams": 136
   },
   "crossCheck": {
     "agreements": 34,
-    "backfilled": 7,
+    "backfilled": 6,
     "compared": 119,
     "conflicts": 2,
     "sbliveOnlyScored": 6
   },
-  "fetchedAt": "2026-12-07T14:42:22.223Z",
+  "fetchedAt": "2026-12-07T17:13:38.532Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -1061,11 +1061,6 @@
       "status": "ok"
     },
     {
-      "label": "academy-sf schedule",
-      "rowCount": 1,
-      "status": "ok"
-    },
-    {
       "label": "burton schedule",
       "rowCount": 3,
       "status": "ok"
@@ -1088,6 +1083,11 @@
     {
       "label": "oconnell schedule",
       "rowCount": 0,
+      "status": "ok"
+    },
+    {
+      "label": "ruth-asawa-sota schedule",
+      "rowCount": 1,
       "status": "ok"
     },
     {
@@ -1382,7 +1382,7 @@
     }
   ],
   "today": "2026-12-07",
-  "warnings": 45,
+  "warnings": 44,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:30:00",
