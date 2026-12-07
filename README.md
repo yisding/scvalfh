@@ -3223,6 +3223,33 @@ School among them), every cited page read again live the same day:
     decision: above).
   - Jordan Rice (Carlmont) to Team Esface (high, undated), from the Prep Hoops page that gave his commitment.
 
+**Linked on 2026-12-07 (owner's request): basketball's clubs left out.** The owner asked to find and link as many
+of the clubs with no `clubs.json` record as can be, giving SVBC's site. **Fourteen records were added**, from the
+club's own site where one was found (Silicon Valley Basketball Club in Los Altos, Santa Cruz Premier, F.I.E.R.C.E
+Basketball in San Jose, Runtime Basketball Academy in Menlo Park, EMA L.E.A.D.E.R.S. in San Francisco) and
+otherwise from The Passport's public program record (Wolfpack Zeta, Bay Area Lakers, Team Undeniable, Team Just
+Respect, BAAS Dragons, Sacramento Fury, No Limit Basketball, All-In-Elite) or a player's Passport team history (Team
+California); Prep Hoops' program pages (`prephoops.com/program/<slug>/`, a program's location and its players by
+class with their high schools) confirm RBA's, Team California's and All-In-Elite's. All-In-Elite has no city
+(The Passport gives Rocklin, Prep Hoops Orange) and the region `elsewhere`, as No Limit (Washington state) does.
+`clubSlugs` maps the eleven Passport programs. **104 new ties** (296 to 400), and 9 ties gained a source:
+
+- **64 from The Passport's rosters**, each player's own record and team history read live: 13 high (rule (a)), 51
+  medium (rules (b) and (c)). Five players on two clubs' rosters in one season are tied to both, each record listing
+  both programs.
+- **20 high from the player's own pages**, which name the school: 13 NCSA "Club Information" lines, 5 MaxPreps
+  club-teams blocks and 2 Prep Hoops program-page entries (9 current, 8 unknown, 3 past, by the dates the pages give).
+- **20 from the San Francisco AAA's rows**, which joined the build the same day (Galileo, Lincoln, Lowell, Mission,
+  Washington): 19 medium on a San Francisco or Pacifica hometown, and Washington's Will Peterson high, his record
+  naming the school (the roster's "Will Rockett Peterson").
+- Eight ties made from a roster alone are now **high**, a page naming the school citing them (five NCSA pages,
+  one MaxPreps page, two Prep Hoops program pages).
+- **Ruled out** in `notSame`: Milpitas' Deren Cayabyab (Bay Area Lakers' lives in Elk Grove) and Finn Mullen
+  (All-In-Elite's Finn Miller). **Left out**: South San Francisco's Tyler Chang (BAAS Dragons' Tyler Chan has a record
+  with no hometown and a Skyler J Chan on the same roster), three records with no hometown, and the clubs for which
+  no city or own record was found (San Jose Ninjas, Team Elite, Bay Area Kidlat and a dozen more) or that are far
+  from the schools. `clubs.json`'s note of the day names each.
+
 **Linked on 2026-12-07 (owner's request): Lightning's 2025 Spring U16/U19 Girls roster.** The owner gave its print
 page (`roster/print/8889992`); the "LIGHTNING 2026 FALL SEASON" heading there is the site's current league, printed on
 every roster, and the show page is titled 2025 Spring Season. The roster is now in the kept copy, and the fetch reads
