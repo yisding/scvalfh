@@ -7,8 +7,9 @@
  * names it):
  *   Division 1: Balboa, KIPP SF, Lowell, Marshall, Wallenberg (Blue); Galileo, Lincoln, Mission, O'Connell,
  *               Washington (Gold)
- *   Division 2: Burton, CAL, Jordan, Lycee, RASOTA (The Academy - San Francisco on MaxPreps and si.com), SFI, Sterne
- * MaxPreps' "Academic 1" and "Academic 2" tables list The Academy in Division 1; the league config records it.
+ *   Division 2: Burton, CAL, Jordan, Lycee, RASOTA (Ruth Asawa SOTA, whose team MaxPreps and si.com still list as
+ *               The Academy - San Francisco: lib/schools/table/sfs.ts), SFI, Sterne
+ * MaxPreps' "Academic 1" and "Academic 2" tables list Ruth Asawa SOTA in Division 1; the league config records it.
  *
  * Schools are lib/schools/table/sfs.ts. si.com: each school's boys basketball team (the `<id>-<slug>` of its games
  * page), read 2026-12-07 from each team's own si.com page, found through si.com's team search by name and city; never
@@ -31,11 +32,11 @@ export const AAA_BASKETBALL_SEEDS: readonly Seed[] = teamSeeds('basketball', 'aa
   { school: 'wallenberg', division: 'aaa-d1', sblive: '117340-wallenberg-bulldogs' },
   { school: 'washington-sf', division: 'aaa-d1', sblive: '160051-washington-eagles' },
   // ----- aaa-d2 (7) -----
-  { school: 'academy-sf', division: 'aaa-d2', sblive: '117355-the-academy-san-francisco-wolves' },
   { school: 'burton', division: 'aaa-d2', sblive: '160069-burton-pumas' },
   { school: 'city-arts-leadership', division: 'aaa-d2', sblive: '573251-cal-academy-hawks' },
   { school: 'june-jordan', division: 'aaa-d2', sblive: '160040-june-jordan-school-of-equity-jaguars' },
   { school: 'lycee-francais', division: 'aaa-d2', sblive: '487881-lycee-francais-de-san-francisco-musketeers' },
+  { school: 'ruth-asawa-sota', division: 'aaa-d2', sblive: '117355-the-academy-san-francisco-wolves' },
   { school: 'sf-international', division: 'aaa-d2', sblive: '207878-san-francisco-international-huskies' },
   { school: 'sterne', division: 'aaa-d2', sblive: '573326-sterne-school-dolphins' },
 ]);

@@ -7,7 +7,7 @@
     "teams": 136,
     "teamsWithGames": 24
   },
-  "fetchedAt": "2026-12-07T14:56:49.086Z",
+  "fetchedAt": "2026-12-07T16:13:13.671Z",
   "games": [
     {
       "away": {
@@ -5061,7 +5061,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:56:49.086Z",
+        "fetchedAt": "2026-12-07T16:13:13.671Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5080,7 +5080,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:56:49.086Z",
+        "fetchedAt": "2026-12-07T16:13:13.671Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5099,7 +5099,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:56:49.086Z",
+        "fetchedAt": "2026-12-07T16:13:13.671Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5118,7 +5118,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:56:49.086Z",
+        "fetchedAt": "2026-12-07T16:13:13.671Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5137,7 +5137,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:56:49.086Z",
+        "fetchedAt": "2026-12-07T16:13:13.671Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5156,7 +5156,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:56:49.086Z",
+        "fetchedAt": "2026-12-07T16:13:13.671Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5175,26 +5175,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:56:49.086Z",
-        "rowCount": 0,
-        "status": "ok"
-      },
-      "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/san-francisco/the-academy-san-francisco-wolves/soccer/girls/freshman/winter/schedule/",
-      "name": "The Academy - San Francisco",
-      "sblive": {
-        "error": null,
-        "fetchedAt": null,
-        "rowCount": null,
-        "status": "unavailable"
-      },
-      "sbliveUrl": null,
-      "slug": "academy-sf",
-      "teamId": "74050c39-4859-4770-8b9d-6bb15829471d"
-    },
-    {
-      "maxpreps": {
-        "error": null,
-        "fetchedAt": "2026-12-07T14:56:49.086Z",
+        "fetchedAt": "2026-12-07T16:13:13.671Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5213,7 +5194,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:56:49.086Z",
+        "fetchedAt": "2026-12-07T16:13:13.671Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5232,7 +5213,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:56:49.086Z",
+        "fetchedAt": "2026-12-07T16:13:13.671Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5251,7 +5232,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:56:49.086Z",
+        "fetchedAt": "2026-12-07T16:13:13.671Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5270,7 +5251,7 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:56:49.086Z",
+        "fetchedAt": "2026-12-07T16:13:13.671Z",
         "rowCount": 0,
         "status": "ok"
       },
@@ -5289,7 +5270,26 @@
     {
       "maxpreps": {
         "error": null,
-        "fetchedAt": "2026-12-07T14:56:49.086Z",
+        "fetchedAt": "2026-12-07T16:13:13.671Z",
+        "rowCount": 0,
+        "status": "ok"
+      },
+      "maxprepsScheduleUrl": "https://www.maxpreps.com/ca/san-francisco/the-academy-san-francisco-wolves/soccer/girls/freshman/winter/schedule/",
+      "name": "Ruth Asawa San Francisco School of the Arts",
+      "sblive": {
+        "error": null,
+        "fetchedAt": null,
+        "rowCount": null,
+        "status": "unavailable"
+      },
+      "sbliveUrl": null,
+      "slug": "ruth-asawa-sota",
+      "teamId": "74050c39-4859-4770-8b9d-6bb15829471d"
+    },
+    {
+      "maxpreps": {
+        "error": null,
+        "fetchedAt": "2026-12-07T16:13:13.671Z",
         "rowCount": 0,
         "status": "ok"
       },

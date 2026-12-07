@@ -171,7 +171,7 @@
                 "name": "The Academy",
                 "overallRecord": "4-10",
                 "place": 7,
-                "slug": "academy-sf",
+                "slug": null,
                 "t": 0,
                 "w": 4
               },
@@ -210,7 +210,8 @@
           "Each table prints School, League and Overall (W-L-T) in the AAA's own order, and no rank: a place here is the row's position, and rows with the same league record share the place of the first of them (3, 3, 5). Every tie count the page prints is 0, so the records are kept as W-L.",
           "The page's one boys basketball JV table (\"HS Boys Basketball (JV)\") repeats varsity records row for row (Lincoln 9-2, 18-11; Phillip & Sala Burton 8-5, 8-14) under schools of both divisions, so it is not taken as JV standings: every JV table here is empty.",
           "Division membership is 2025-26's: Thurgood Marshall and John O'Connell played Division 2 then and play Division 1 in 2026-27.",
-          "The AAA publishes no all-league teams on this page; its 2025-26 all-league documents (linked from cifsf.org/aaa-history-awards-champions/) are not transcribed here."
+          "The AAA publishes no all-league teams on this page; its 2025-26 all-league documents (linked from cifsf.org/aaa-history-awards-champions/) are not transcribed here.",
+          "\"The Academy\" is The Academy - San Francisco (cifsf.org school 3834), which SFUSD moved to Wallenberg's campus for 2026-27, shifting the CIF license of the McAteer campus's team to Ruth Asawa San Francisco School of the Arts (cifsf.org's RASOTA, school 27346: https://www.sfusd.edu/school/ruth-asawa-san-francisco-school-arts/announcements/2025-10-01-update-about-academy-program-2026-27). So its row keeps no slug (leftBuild), and Ruth Asawa SOTA, in none of these tables, joined since."
         ],
         "publisher": "cifsf.org",
         "retrievedOn": "2026-12-07",

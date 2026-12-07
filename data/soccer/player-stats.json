@@ -6,7 +6,7 @@
     "teams": 136,
     "teamsWithStats": 46
   },
-  "fetchedAt": "2026-12-07T14:53:27.114Z",
+  "fetchedAt": "2026-12-07T16:12:59.867Z",
   "season": "26-27",
   "source": {
     "builtBy": "scripts/fetch-player-stats.ts",
@@ -18375,7 +18375,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-07T14:53:27.114Z",
+      "fetchedAt": "2026-12-07T16:12:59.867Z",
       "lastUpdated": null,
       "maxprepsTeamId": "002aed14-a824-4e03-9f22-c07fd4c125c1",
       "name": "Balboa",
@@ -18396,7 +18396,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-07T14:53:27.114Z",
+      "fetchedAt": "2026-12-07T16:12:59.867Z",
       "games": [
         {
           "contestId": "05da856f-a47e-4f77-9425-54f7babd76c1",
@@ -18827,7 +18827,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-07T14:53:27.114Z",
+      "fetchedAt": "2026-12-07T16:12:59.867Z",
       "lastUpdated": null,
       "maxprepsTeamId": "414f8402-a041-484e-8605-33399d3579e4",
       "name": "Immaculate Conception",
@@ -18869,7 +18869,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-07T14:53:27.114Z",
+      "fetchedAt": "2026-12-07T16:12:59.867Z",
       "games": [
         {
           "contestId": "61c7184b-40ec-44c2-a659-a2c76686bcbe",
@@ -19084,7 +19084,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-07T14:53:27.114Z",
+      "fetchedAt": "2026-12-07T16:12:59.867Z",
       "lastUpdated": null,
       "maxprepsTeamId": "b0583c73-e6f5-4d2c-95d1-8d7406652719",
       "name": "Washington",
@@ -19105,28 +19105,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-07T14:53:27.114Z",
-      "lastUpdated": null,
-      "maxprepsTeamId": "74050c39-4859-4770-8b9d-6bb15829471d",
-      "name": "The Academy - San Francisco",
-      "players": [],
-      "slug": "academy-sf",
-      "statsUrl": "https://www.maxpreps.com/ca/san-francisco/the-academy-san-francisco-wolves/soccer/girls/winter/stats/",
-      "status": "none",
-      "teamId": "74050c39-4859-4770-8b9d-6bb15829471d",
-      "totals": {
-        "field": {},
-        "goalkeeping": {}
-      },
-      "tracked": {
-        "field": [],
-        "goalkeeping": []
-      },
-      "warnings": []
-    },
-    {
-      "error": null,
-      "fetchedAt": "2026-12-07T14:53:27.114Z",
+      "fetchedAt": "2026-12-07T16:12:59.867Z",
       "lastUpdated": null,
       "maxprepsTeamId": "feb89b14-0af4-4872-92b0-428bb67d71ed",
       "name": "Burton",
@@ -19147,7 +19126,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-07T14:53:27.114Z",
+      "fetchedAt": "2026-12-07T16:12:59.867Z",
       "lastUpdated": null,
       "maxprepsTeamId": "8d1223dd-ea49-4f2f-964b-16751caa8238",
       "name": "City Arts and Leadership Academy",
@@ -19168,7 +19147,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-07T14:53:27.114Z",
+      "fetchedAt": "2026-12-07T16:12:59.867Z",
       "lastUpdated": null,
       "maxprepsTeamId": "5d645474-afc8-430b-8723-3dad06ef8854",
       "name": "Marshall",
@@ -19189,7 +19168,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-07T14:53:27.114Z",
+      "fetchedAt": "2026-12-07T16:12:59.867Z",
       "lastUpdated": null,
       "maxprepsTeamId": "33f2fb06-f7d6-45db-804d-06ef97fd258a",
       "name": "Mission",
@@ -19210,7 +19189,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-07T14:53:27.114Z",
+      "fetchedAt": "2026-12-07T16:12:59.867Z",
       "lastUpdated": null,
       "maxprepsTeamId": "86208533-284d-4eff-a8c1-eefe598e3a10",
       "name": "O'Connell",
@@ -19231,7 +19210,28 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-07T14:53:27.114Z",
+      "fetchedAt": "2026-12-07T16:12:59.867Z",
+      "lastUpdated": null,
+      "maxprepsTeamId": "74050c39-4859-4770-8b9d-6bb15829471d",
+      "name": "Ruth Asawa San Francisco School of the Arts",
+      "players": [],
+      "slug": "ruth-asawa-sota",
+      "statsUrl": "https://www.maxpreps.com/ca/san-francisco/the-academy-san-francisco-wolves/soccer/girls/winter/stats/",
+      "status": "none",
+      "teamId": "74050c39-4859-4770-8b9d-6bb15829471d",
+      "totals": {
+        "field": {},
+        "goalkeeping": {}
+      },
+      "tracked": {
+        "field": [],
+        "goalkeeping": []
+      },
+      "warnings": []
+    },
+    {
+      "error": null,
+      "fetchedAt": "2026-12-07T16:12:59.867Z",
       "lastUpdated": null,
       "maxprepsTeamId": "26181128-698f-4d19-aee1-083d0b762ec5",
       "name": "San Francisco International",

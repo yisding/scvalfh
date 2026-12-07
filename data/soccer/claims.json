@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T14:42:22.223Z",
+  "fetchedAt": "2026-12-07T16:16:34.581Z",
   "fixtures": [
     {
       "claims": {
@@ -26,10 +26,10 @@
             "forfeitBy": null,
             "home": {
               "city": "San Francisco",
-              "name": "The Academy - San Francisco",
+              "name": "Ruth Asawa San Francisco School of the Arts",
               "result": "L",
               "score": 2,
-              "slug": "academy-sf",
+              "slug": "ruth-asawa-sota",
               "teamId": "74050c39-4859-4770-8b9d-6bb15829471d"
             },
             "isDateTba": false,
@@ -60,7 +60,7 @@
           "ref": "b778e0fa-9589-4899-a24c-483345349f67"
         }
       },
-      "id": "2026-11-17-name:drew-at-academy-sf",
+      "id": "2026-11-17-name:drew-at-ruth-asawa-sota",
       "published": [
         {
           "contestId": "b778e0fa-9589-4899-a24c-483345349f67"
@@ -12423,7 +12423,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-07T08:29:30",
+              "maxprepsModifiedOn": "2026-12-07T15:59:18",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -12440,7 +12440,16 @@
             }
           },
           "ref": "97d7da71-81f5-4fe0-a0be-63204c97c7bf"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Los Gatos"
+            },
+            "ref": "los-gatos:contest:97d7da71-81f5-4fe0-a0be-63204c97c7bf"
+          }
+        ]
       },
       "id": "2026-12-08-mitty-at-los-gatos",
       "published": [
@@ -15492,7 +15501,16 @@
             }
           },
           "ref": "fc71ce6b-f74a-46b9-8cec-47c580ca076c"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Sequoia"
+            },
+            "ref": "los-gatos:contest:fc71ce6b-f74a-46b9-8cec-47c580ca076c"
+          }
+        ]
       },
       "id": "2026-12-10-los-gatos-at-name:sequoia",
       "published": [
@@ -24042,7 +24060,16 @@
             }
           },
           "ref": "58d7e387-8e9d-40bb-b1ac-4a2c09b29e51"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Los Gatos"
+            },
+            "ref": "los-gatos:contest:58d7e387-8e9d-40bb-b1ac-4a2c09b29e51"
+          }
+        ]
       },
       "id": "2026-12-21-name:aptos-at-los-gatos",
       "published": [
@@ -27240,7 +27267,15 @@
             }
           },
           "ref": "de-anza:2027-01-06:gunn@palo-alto"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "venueName": "Palo Alto"
+            },
+            "ref": "palo-alto:contest:132b318d-13f0-4ae0-bdb1-2d07d2405eed"
+          }
+        ]
       },
       "id": "2027-01-06-gunn-at-palo-alto",
       "published": [
@@ -27463,7 +27498,16 @@
             }
           },
           "ref": "de-anza:2027-01-06:los-gatos@los-altos"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Los Altos"
+            },
+            "ref": "los-gatos:contest:9dfd8ab5-d9cf-4cdf-a7d8-ef4480188094"
+          }
+        ]
       },
       "id": "2027-01-06-los-gatos-at-los-altos",
       "published": [
@@ -30856,7 +30900,16 @@
             }
           },
           "ref": "de-anza:2027-01-08:homestead@los-gatos"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Los Gatos"
+            },
+            "ref": "los-gatos:contest:53146b2d-1752-483e-9a05-a96a8f33d8b6"
+          }
+        ]
       },
       "id": "2027-01-08-homestead-at-los-gatos",
       "published": [
@@ -31277,7 +31330,15 @@
             }
           },
           "ref": "de-anza:2027-01-08:palo-alto@mountain-view"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "venueName": "Mtn. View"
+            },
+            "ref": "palo-alto:contest:840a71ca-01a7-45b3-800c-d47d3e0d6b45"
+          }
+        ]
       },
       "id": "2027-01-08-palo-alto-at-mountain-view",
       "published": [
@@ -35966,7 +36027,23 @@
             }
           },
           "ref": "de-anza:2027-01-13:los-gatos@palo-alto"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Palo Alto"
+            },
+            "ref": "los-gatos:contest:fc8c563a-5fb7-47d8-a60c-07b5ff218c19"
+          },
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Palo Alto"
+            },
+            "ref": "palo-alto:contest:fc8c563a-5fb7-47d8-a60c-07b5ff218c19"
+          }
+        ]
       },
       "id": "2027-01-13-los-gatos-at-palo-alto",
       "published": [
@@ -39956,7 +40033,15 @@
             }
           },
           "ref": "de-anza:2027-01-15:palo-alto@los-altos"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "venueName": "Los Altos"
+            },
+            "ref": "palo-alto:contest:586684af-887d-4542-b0b7-9e8e67e91154"
+          }
+        ]
       },
       "id": "2027-01-15-palo-alto-at-los-altos",
       "published": [
@@ -40311,7 +40396,16 @@
             }
           },
           "ref": "de-anza:2027-01-15:santa-clara@los-gatos"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Los Gatos"
+            },
+            "ref": "los-gatos:contest:693f916d-5406-4421-9c65-4566c599fde5"
+          }
+        ]
       },
       "id": "2027-01-15-santa-clara-at-los-gatos",
       "published": [
@@ -44069,7 +44163,15 @@
             }
           },
           "ref": "de-anza:2027-01-20:homestead@palo-alto"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "venueName": "Palo Alto"
+            },
+            "ref": "palo-alto:contest:1ce80e42-5022-4b5b-a343-4cf58e3b2d97"
+          }
+        ]
       },
       "id": "2027-01-20-homestead-at-palo-alto",
       "published": [
@@ -44449,7 +44551,16 @@
             }
           },
           "ref": "de-anza:2027-01-20:los-gatos@gunn"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Gunn"
+            },
+            "ref": "los-gatos:contest:3415fe28-9a0d-4008-a347-7ec5b6fb9c24"
+          }
+        ]
       },
       "id": "2027-01-20-los-gatos-at-gunn",
       "published": [
@@ -48050,7 +48161,16 @@
             }
           },
           "ref": "de-anza:2027-01-22:mountain-view@los-gatos"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Los Gatos"
+            },
+            "ref": "los-gatos:contest:543df7b8-0723-4300-adc2-69998109921c"
+          }
+        ]
       },
       "id": "2027-01-22-mountain-view-at-los-gatos",
       "published": [
@@ -49653,7 +49773,15 @@
             }
           },
           "ref": "de-anza:2027-01-25:palo-alto@santa-clara"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "venueName": "Santa Clara"
+            },
+            "ref": "palo-alto:contest:37d2b5aa-8f35-4990-aada-22ee363c9360"
+          }
+        ]
       },
       "id": "2027-01-25-palo-alto-at-santa-clara",
       "published": [
@@ -52987,7 +53115,16 @@
             }
           },
           "ref": "de-anza:2027-01-27:los-altos@los-gatos"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Los Gatos"
+            },
+            "ref": "los-gatos:contest:31f31dfa-ef48-44a8-b60c-607b62766f2c"
+          }
+        ]
       },
       "id": "2027-01-27-los-altos-at-los-gatos",
       "published": [
@@ -53276,7 +53413,15 @@
             }
           },
           "ref": "de-anza:2027-01-27:palo-alto@gunn"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "venueName": "Gunn"
+            },
+            "ref": "palo-alto:contest:1264086e-0507-47c7-ae6a-0c80a871cbd1"
+          }
+        ]
       },
       "id": "2027-01-27-palo-alto-at-gunn",
       "published": [
@@ -56885,7 +57030,15 @@
             }
           },
           "ref": "de-anza:2027-01-29:los-gatos@homestead"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "venueName": "Homestead"
+            },
+            "ref": "los-gatos:contest:ebbe2042-80fe-4aeb-8027-f8e794033b14"
+          }
+        ]
       },
       "id": "2027-01-29-los-gatos-at-homestead",
       "published": [
@@ -57042,7 +57195,15 @@
             }
           },
           "ref": "de-anza:2027-01-29:mountain-view@palo-alto"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "venueName": "Palo Alto"
+            },
+            "ref": "palo-alto:contest:346e8405-afd8-457a-bf39-c5df82899c3b"
+          }
+        ]
       },
       "id": "2027-01-29-mountain-view-at-palo-alto",
       "published": [
@@ -62689,7 +62850,23 @@
             }
           },
           "ref": "de-anza:2027-02-03:palo-alto@los-gatos"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Los Gatos"
+            },
+            "ref": "los-gatos:contest:9bdee190-a426-449a-84b5-fffd84e16063"
+          },
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Los Gatos"
+            },
+            "ref": "palo-alto:contest:9bdee190-a426-449a-84b5-fffd84e16063"
+          }
+        ]
       },
       "id": "2027-02-03-palo-alto-at-los-gatos",
       "published": [
@@ -66226,7 +66403,15 @@
             }
           },
           "ref": "de-anza:2027-02-05:los-altos@palo-alto"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "venueName": "Palo Alto"
+            },
+            "ref": "palo-alto:contest:1133cabf-8dd7-4395-b863-967e0911b783"
+          }
+        ]
       },
       "id": "2027-02-05-los-altos-at-palo-alto",
       "published": [
@@ -66317,7 +66502,16 @@
             }
           },
           "ref": "de-anza:2027-02-05:los-gatos@santa-clara"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Santa Clara"
+            },
+            "ref": "los-gatos:contest:29c10a90-4405-4112-b1d5-fa2266db1f20"
+          }
+        ]
       },
       "id": "2027-02-05-los-gatos-at-santa-clara",
       "published": [
@@ -70794,7 +70988,16 @@
             }
           },
           "ref": "de-anza:2027-02-10:gunn@los-gatos"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Los Gatos"
+            },
+            "ref": "los-gatos:contest:315c0ec6-0de3-4f25-974d-a91c2967cca9"
+          }
+        ]
       },
       "id": "2027-02-10-gunn-at-los-gatos",
       "published": [
@@ -71215,7 +71418,16 @@
             }
           },
           "ref": "de-anza:2027-02-10:palo-alto@homestead"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Homestead"
+            },
+            "ref": "palo-alto:contest:71f01d04-4562-4ede-8068-9219f19e634e"
+          }
+        ]
       },
       "id": "2027-02-10-palo-alto-at-homestead",
       "published": [
@@ -74663,7 +74875,16 @@
             }
           },
           "ref": "de-anza:2027-02-12:los-gatos@mountain-view"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "timeConfirmed": true,
+              "venueName": "Mountain View"
+            },
+            "ref": "los-gatos:contest:c3dfadfb-9c98-405b-b9ee-34f4922ab0cf"
+          }
+        ]
       },
       "id": "2027-02-12-los-gatos-at-mountain-view",
       "published": [
@@ -77414,7 +77635,15 @@
             }
           },
           "ref": "de-anza:2027-02-17:santa-clara@palo-alto"
-        }
+        },
+        "vnn": [
+          {
+            "applied": {
+              "venueName": "Palo Alto"
+            },
+            "ref": "palo-alto:contest:634cb4d3-c508-4c12-8bd4-fd959c9bedd5"
+          }
+        ]
       },
       "id": "2027-02-17-santa-clara-at-palo-alto",
       "published": [

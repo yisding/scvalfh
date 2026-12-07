@@ -26,7 +26,7 @@ import { SFS_CONSTITUTION, SFS_CONSTITUTION_NAME, SFS_PLAYOFF_DATES, SFS_SCHEDUL
 const AAA_SCHEDULE = 'https://docs.google.com/spreadsheets/d/1h1MQxPAbtXUD-RFhWUPbFZvzyzoS0tQL-KGZbOOsAkI/edit';
 const BYLAWS = SFS_CONSTITUTION_NAME;
 const COMPUTED = 'This table is computed from the AAA’s own 2026-27 schedule.';
-const ACADEMY_ID = '74050c39-4859-4770-8b9d-6bb15829471d';
+const ASAWA_ID = '74050c39-4859-4770-8b9d-6bb15829471d';
 
 export const AAA_BASKETBALL_LEAGUE: LeagueConfig = {
   id: 'aaa', sectionId: 'sfs',
@@ -50,7 +50,7 @@ export const AAA_BASKETBALL_LEAGUE: LeagueConfig = {
   officialNames: {},
   withdrawnNames: [],
   membershipNote:
-    'The AAA’s schedules call one team RASOTA (the Ruth Asawa School of the Arts); MaxPreps and si.com list it as The Academy - San Francisco, the school on the same campus, and so does this site.',
+    'Ruth Asawa SOTA (the AAA’s RASOTA) fields the team The Academy - San Francisco did until 2025-26: SFUSD moved The Academy to Wallenberg’s campus for 2026-27, kept athletics at the McAteer campus the two schools shared and shifted the CIF license to Ruth Asawa SOTA. MaxPreps and si.com still list the team as The Academy - San Francisco.',
   divisions: [
     {
       id: 'aaa-d1', leagueId: 'aaa', label: 'Division 1', searchAliases: ['AAA Division 1', 'AAA D1', 'Academic 1'],
@@ -63,13 +63,13 @@ export const AAA_BASKETBALL_LEAGUE: LeagueConfig = {
         mode: 'none', scheduleUrl: AAA_SCHEDULE,
         note: 'The AAA keeps its Division 1 boys basketball schedule in a Google Sheet it edits through the season, so this site does not copy it. A league game here is a game between two Division 1 teams from December 7, 2026 to February 12, 2027: each plays the four others of its group (Blue or Gold) twice and the five of the other group once, 13 games.',
       },
-      // Read 2026-12-07: MaxPreps' "Academic 1" table also lists The Academy, a Division 2 team.
+      // Read 2026-12-07: MaxPreps' "Academic 1" table also lists Ruth Asawa SOTA (as The Academy), a Division 2 team.
       maxprepsTeamCount: 11, maxprepsMissing: [],
       maxprepsExtraRows: {
-        [ACADEMY_ID]: 'The Academy - San Francisco (the AAA’s RASOTA), a Division 2 team in the AAA’s 2026-27 schedule (MaxPreps’ “Academic 1”, read 2026-12-07)',
+        [ASAWA_ID]: 'Ruth Asawa SOTA (MaxPreps’ The Academy - San Francisco), a Division 2 team in the AAA’s 2026-27 schedule (MaxPreps’ “Academic 1”, read 2026-12-07)',
       },
       reportedTrust: 'records-only',
-      knownCause: `MaxPreps’ Academic 1 table lists The Academy, which plays in Division 2, so its league records here can differ from ours. ${COMPUTED}`,
+      knownCause: `MaxPreps’ Academic 1 table lists Ruth Asawa SOTA (as The Academy - San Francisco), which plays in Division 2, so its league records here can differ from ours. ${COMPUTED}`,
       home: { miniRows: 7, lineAfter: 6, lineLabel: 'Playoff line' },
       ladderLine: { after: 6, label: 'Playoff line' },
     },
@@ -83,10 +83,10 @@ export const AAA_BASKETBALL_LEAGUE: LeagueConfig = {
         mode: 'none', scheduleUrl: AAA_SCHEDULE,
         note: 'The AAA keeps its Division 2 boys basketball schedule in a Google Sheet it edits through the season, so this site does not copy it. A league game here is a game between two Division 2 teams from December 7, 2026 to February 11, 2027, the dates of the schedule’s double round robin.',
       },
-      // Read 2026-12-07: MaxPreps lists The Academy in its Academic 1 table.
-      maxprepsTeamCount: 6, maxprepsMissing: ['academy-sf'], maxprepsExtraRows: {},
+      // Read 2026-12-07: MaxPreps lists Ruth Asawa SOTA (as The Academy) in its Academic 1 table.
+      maxprepsTeamCount: 6, maxprepsMissing: ['ruth-asawa-sota'], maxprepsExtraRows: {},
       reportedTrust: 'records-only',
-      knownCause: `MaxPreps lists The Academy in its Academic 1 table, so its Academic 2 table has six teams and leaves The Academy’s games out of the others’ league records. ${COMPUTED}`,
+      knownCause: `MaxPreps lists Ruth Asawa SOTA (as The Academy - San Francisco) in its Academic 1 table, so its Academic 2 table has six teams and leaves Ruth Asawa SOTA’s games out of the others’ league records. ${COMPUTED}`,
       home: { miniRows: 3, lineAfter: 2, lineLabel: 'Playoff line' },
       ladderLine: { after: 2, label: 'Playoff line' },
     },

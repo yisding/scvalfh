@@ -9,7 +9,7 @@
     "withJersey": 1411,
     "withPosition": 761
   },
-  "fetchedAt": "2026-12-07T14:52:30.104Z",
+  "fetchedAt": "2026-12-07T16:12:53.232Z",
   "season": "26-27",
   "source": {
     "builtBy": "scripts/fetch-rosters.ts",
@@ -33373,7 +33373,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T14:52:30.104Z",
+      "fetchedAt": "2026-12-07T16:12:53.232Z",
       "maxprepsTeamId": "002aed14-a824-4e03-9f22-c07fd4c125c1",
       "name": "Balboa",
       "players": [
@@ -33769,7 +33769,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T14:52:30.104Z",
+      "fetchedAt": "2026-12-07T16:12:53.232Z",
       "maxprepsTeamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5",
       "name": "Galileo",
       "players": [
@@ -34166,7 +34166,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T14:52:30.104Z",
+      "fetchedAt": "2026-12-07T16:12:53.232Z",
       "maxprepsTeamId": "414f8402-a041-484e-8605-33399d3579e4",
       "name": "Immaculate Conception",
       "players": [
@@ -34632,7 +34632,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T14:52:30.104Z",
+      "fetchedAt": "2026-12-07T16:12:53.232Z",
       "maxprepsTeamId": "79ab6d94-2736-4050-9aa8-bdef51d35557",
       "name": "Lincoln (San Francisco)",
       "players": [
@@ -35119,7 +35119,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T14:52:30.104Z",
+      "fetchedAt": "2026-12-07T16:12:53.232Z",
       "maxprepsTeamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172",
       "name": "Lowell",
       "players": [
@@ -35633,7 +35633,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-07T14:52:30.104Z",
+      "fetchedAt": "2026-12-07T16:12:53.232Z",
       "maxprepsTeamId": "b0583c73-e6f5-4d2c-95d1-8d7406652719",
       "name": "Washington",
       "players": [
@@ -36004,27 +36004,11 @@
       "warnings": []
     },
     {
-      "athleteCount": 0,
-      "deletedRows": 0,
-      "division": "aaa-d2",
-      "error": null,
-      "fetchedAt": "2026-12-07T14:52:30.104Z",
-      "maxprepsTeamId": "74050c39-4859-4770-8b9d-6bb15829471d",
-      "name": "The Academy - San Francisco",
-      "players": [],
-      "rosterUrl": "https://www.maxpreps.com/ca/san-francisco/the-academy-san-francisco-wolves/soccer/girls/winter/roster/",
-      "slug": "academy-sf",
-      "staffCount": 1,
-      "status": "empty",
-      "teamId": "74050c39-4859-4770-8b9d-6bb15829471d",
-      "warnings": []
-    },
-    {
       "athleteCount": 37,
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-07T14:52:30.104Z",
+      "fetchedAt": "2026-12-07T16:12:53.232Z",
       "maxprepsTeamId": "feb89b14-0af4-4872-92b0-428bb67d71ed",
       "name": "Burton",
       "players": [
@@ -36762,7 +36746,7 @@
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-07T14:52:30.104Z",
+      "fetchedAt": "2026-12-07T16:12:53.232Z",
       "maxprepsTeamId": "8d1223dd-ea49-4f2f-964b-16751caa8238",
       "name": "City Arts and Leadership Academy",
       "players": [],
@@ -36778,7 +36762,7 @@
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-07T14:52:30.104Z",
+      "fetchedAt": "2026-12-07T16:12:53.232Z",
       "maxprepsTeamId": "5d645474-afc8-430b-8723-3dad06ef8854",
       "name": "Marshall",
       "players": [],
@@ -36794,7 +36778,7 @@
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-07T14:52:30.104Z",
+      "fetchedAt": "2026-12-07T16:12:53.232Z",
       "maxprepsTeamId": "33f2fb06-f7d6-45db-804d-06ef97fd258a",
       "name": "Mission",
       "players": [
@@ -37178,7 +37162,7 @@
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-07T14:52:30.104Z",
+      "fetchedAt": "2026-12-07T16:12:53.232Z",
       "maxprepsTeamId": "86208533-284d-4eff-a8c1-eefe598e3a10",
       "name": "O'Connell",
       "players": [
@@ -37326,11 +37310,27 @@
       "warnings": []
     },
     {
+      "athleteCount": 0,
+      "deletedRows": 0,
+      "division": "aaa-d2",
+      "error": null,
+      "fetchedAt": "2026-12-07T16:12:53.232Z",
+      "maxprepsTeamId": "74050c39-4859-4770-8b9d-6bb15829471d",
+      "name": "Ruth Asawa San Francisco School of the Arts",
+      "players": [],
+      "rosterUrl": "https://www.maxpreps.com/ca/san-francisco/the-academy-san-francisco-wolves/soccer/girls/winter/roster/",
+      "slug": "ruth-asawa-sota",
+      "staffCount": 1,
+      "status": "empty",
+      "teamId": "74050c39-4859-4770-8b9d-6bb15829471d",
+      "warnings": []
+    },
+    {
       "athleteCount": 12,
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-07T14:52:30.104Z",
+      "fetchedAt": "2026-12-07T16:12:53.232Z",
       "maxprepsTeamId": "26181128-698f-4d19-aee1-083d0b762ec5",
       "name": "San Francisco International",
       "players": [

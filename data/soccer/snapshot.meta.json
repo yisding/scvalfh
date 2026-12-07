@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0",
-  "contentHash": "cbef0a70ad5d3693b778900aebd1e2df7752708302bbe92d416276546e848f9d",
+  "contentHash": "d47686e2a65cd1f31b79480192eb1be970ef946afd589a8efe2e21f191aa0aee",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -88,7 +88,7 @@
     "conflicts": 2,
     "sbliveOnlyScored": 6
   },
-  "fetchedAt": "2026-12-07T14:42:22.223Z",
+  "fetchedAt": "2026-12-07T16:16:34.581Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -288,7 +288,7 @@
     {
       "label": "SCVAL · De Anza official schedule revision check",
       "rowCount": null,
-      "status": "ok"
+      "status": "error"
     },
     {
       "label": "SCVAL · El Camino official schedule (bundled copy)",
@@ -1061,11 +1061,6 @@
       "status": "ok"
     },
     {
-      "label": "academy-sf schedule",
-      "rowCount": 1,
-      "status": "ok"
-    },
-    {
       "label": "burton schedule",
       "rowCount": 3,
       "status": "ok"
@@ -1088,6 +1083,11 @@
     {
       "label": "oconnell schedule",
       "rowCount": 0,
+      "status": "ok"
+    },
+    {
+      "label": "ruth-asawa-sota schedule",
+      "rowCount": 1,
       "status": "ok"
     },
     {
@@ -1341,6 +1341,16 @@
       "status": "ok"
     },
     {
+      "label": "los-gatos school calendar",
+      "rowCount": 34,
+      "status": "ok"
+    },
+    {
+      "label": "palo-alto school calendar",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
       "label": "cifsshome.org Central Coast Section field hockey",
       "rowCount": 52,
       "status": "ok"
@@ -1382,7 +1392,7 @@
     }
   ],
   "today": "2026-12-07",
-  "warnings": 45,
+  "warnings": 56,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:30:00",
