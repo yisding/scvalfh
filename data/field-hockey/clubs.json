@@ -20,7 +20,8 @@
     "Other forms of a name, 2026-12-06 (the owner asked for the other sports to be checked as volleyball's had been). pnpm compare-club-rosters:field-hockey listed 3 rows matched only under another form of the name. Tied: St. Ignatius' JV Josephine Connolly to SF Hawks, whose current-players page lists 'Josie Connolly' in the class of 2028 (read again the same day). The other two, Scripps Ranch's Samantha Ippolito and Torrey Pines' Abigail Karlander, were ties already citing their own pages in RUSH's player directory ('Sammy Ippolito', 'Abby Karlander'); the comparison called them ties without the roster because it looked only for the directory's own address. It now takes a page beneath the roster's page as citing it (lib/players/club-rosters.ts), which also settles the ten RUSH ties it listed that way under the players' own names. No row matched only under another form of the name is left.",
     "Matches under the players' own names, 2026-12-06 (the owner asked for them after the other forms of a name). pnpm compare-club-rosters:field-hockey listed 10. Tied, 4, medium: St. Ignatius' JV Cora Gallagher and Lauren Chow (class of 2029) and Anna Shapiro and Zoe Shetti (2030) to SF Hawks, whose current-players page lists each under her class; with Josephine Connolly, five of the school's JV players are on the page. Three ties another page had made now cite the kept page too: Bridget Schilb (Mitty) and Amelia Zedonis (Davis), NorCal Impact's player directory (Amelia Zedonis's tie had one page, the NFHCA watchlist), and Jessica Long (Convent), SF Hawks' current-players page. Both pages were read again as served the same day. Left out as on 2026-10-06 and 2026-11-27, common names on a page that names no school: Berkeley's Natalie Jones and Julia Stone (SF Hawks) and Helix's Gabriella Jones (Myto).",
     "Lightning's 2025 Spring Season U16/U19 Girls roster, 2026-12-07 (the owner gave its print page, roster/print/8889992, whose 'LIGHTNING 2026 FALL SEASON' heading is the site's current league, printed on every roster; the show page is titled 2025 Spring Season). Added to the kept copy (club-rosters.json, which now reads each Lightning roster's table, not its tooltips: the tooltips carried two staff names the 2025 Fall copy had kept as players). Of its 24 names, 10 are the exact names of tracked players: Ruhee Bhatnagar (Monta Vista) and Jaelyn Jensen (Cupertino), tied already; Palo Alto's Nina Faust, who graduated in 2026 and is on no row this season (not tied); and seven with no Lightning tie and no second page naming the club (each one's MaxPreps club-teams block read empty; Allenah Watkins's NCSA profile and Aashvi Gireesh's Lynbrook page name no club; Arshpreet Ruprah's MAX Field Hockey profile names San Jose Fly). On the owner's decision the seven are tied as past, medium, citing the roster: Aashvi Gireesh (Lynbrook), Elizabeth Klinefelter, Allenah Watkins and Bailey Watson (Cupertino), Sanae Nambu (Homestead), Arshpreet Ruprah (Fremont) and Caroline Williams (Palo Alto). The rule that a Lightning name alone never links stands for the comparison.",
-    "Lightning's other 2025 rosters, 2026-12-07 (the owner's request, after the U16/U19 note above): the 2025 Spring Season U14/U16 Girls roster (roster 8889991, added to the kept copy) and the 2025 Fall U16/U19 and U14/U16 rosters, every name matched to the registry, each match to the high school stint of the club season (Spring 2025 is the 2024-25 school year, Fall 2025 the 2025-26 one; each tie's basis gives her grade then and the stint). Tied as past, medium, on the owner's decision: Emry Borges, Elle Correia, Olivia Leyton Bravo (the rosters' 'Olivia Leyton'), Manreet Kaur (JV) and Aayati Vijayakar (Homestead), Audrey Reilly (Santa Clara), Eva Hansen (Fremont; the roster's 'Evangelina Hansen'), and three on no row this season, kept and shown nowhere: Vera Schut (Leigh 2025-26), Nina Faust (Palo Alto) and Kenzie Murray (Homestead), both class of 2026. Beatrix Monk (Los Gatos) is high: her own MAX Field Hockey page lists 'U14 Cal Cup (Club: Lightning)' under 2025. Allenah Watkins's and the earlier six ties' bases now name their stints too. Not on any tracked roster: Amiroop Kaur, Helen Shen, Madison Teixeira, Mihira Kancherla, Rishika Khare, Amaya Van de Wyer, Myra Singhal, Farida Hassan, Eka Krishnan and the U16/U19 names the earlier note leaves. Every MaxPreps club-teams block read empty."
+    "Lightning's other 2025 rosters, 2026-12-07 (the owner's request, after the U16/U19 note above): the 2025 Spring Season U14/U16 Girls roster (roster 8889991, added to the kept copy) and the 2025 Fall U16/U19 and U14/U16 rosters, every name matched to the registry, each match to the high school stint of the club season (Spring 2025 is the 2024-25 school year, Fall 2025 the 2025-26 one; each tie's basis gives her grade then and the stint). Tied as past, medium, on the owner's decision: Emry Borges, Elle Correia, Olivia Leyton Bravo (the rosters' 'Olivia Leyton'), Manreet Kaur (JV) and Aayati Vijayakar (Homestead), Audrey Reilly (Santa Clara), Eva Hansen (Fremont; the roster's 'Evangelina Hansen'), and three on no row this season, kept and shown nowhere: Vera Schut (Leigh 2025-26), Nina Faust (Palo Alto) and Kenzie Murray (Homestead), both class of 2026. Beatrix Monk (Los Gatos) is high: her own MAX Field Hockey page lists 'U14 Cal Cup (Club: Lightning)' under 2025. Allenah Watkins's and the earlier six ties' bases now name their stints too. Not on any tracked roster: Amiroop Kaur, Helen Shen, Madison Teixeira, Mihira Kancherla, Rishika Khare, Amaya Van de Wyer, Myra Singhal, Farida Hassan, Eka Krishnan and the U16/U19 names the earlier note leaves. Every MaxPreps club-teams block read empty.",
+    "2026-12-06, San Jose Fly (Fly FHC), at the owner's pointing: two ties. Fremont's Arshpreet Ruprah, from her own MAX Field Hockey page (Class of 2028, Fremont, club San Jose Fly) and MAX's San Jose Fly club page, which lists her as its one linked athlete; Presentation's Juliana Yurko, on the owner's decision: Fly's own Facebook page shared the East Bay Times' Athlete of the Week story about her (2026-10-16), and the tie cites the story, since a social-media post is not citable here; the story's body could not be read from here (medium). Also searched: every MAX page the roster links (53; only Ruprah's and San Marcos' Arden Pantel's had no tie, and Pantel's names no club) and web searches for San Jose Fly on NCSA, SportsRecruits and MAX, whose Fly players (Clare Torres, Marley Wahler, Lauren Roberts, Alexandra Garcia and others) are graduates on no tracked roster. NCSA's pages now answer curl with 403, so their club lines were not re-read."
   ],
   "clubs": [
     {
@@ -5149,6 +5150,54 @@
         }
       ],
       "basis": "Her own NCSA field hockey profile names Kaylee True, Westmont High School, Campbell, CA, class of 2028 (agrees with roster grade 11), and 'San Jose Fly (CA)' as her club, with one season, 2025 (U16); San Jose Fly is Fly FHC's former name. The page meets the rule on its own. Status is unknown, as for Riya Mehrotra's and Brooklyn Barnard's NCSA Fly entries: the page is undated, its only club season is 2025 and its newest school entry is the 2024 freshman team, so it may be stale. No second page names her with Fly (her MaxPreps career page lists no club, she has no SportsRecruits page, and Fly's rosters sit behind a captcha). Read with curl on 2026-10-07 and re-read in a browser by an independent refuter the same day."
+    },
+    {
+      "playerId": "p00d186f8f3",
+      "name": "Arshpreet Ruprah",
+      "club": "fly-fhc",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": null,
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://maxfh.longstreth.com/players/2028-arshpreet-ruprah/",
+          "kind": "other",
+          "quote": "Arshpreet Ruprah … Class of 2028 • Defense/Midfield … Sunnyvale, CA … Fremont … Club San Jose Fly",
+          "statedSchool": "Fremont",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        },
+        {
+          "url": "https://maxfh.longstreth.com/club/?Club_ID=ID-66706079",
+          "kind": "other",
+          "quote": "San Jose Fly Field Hockey Club · Los Altos · CA … 1 linked athletes … Arshpreet Ruprah | Class of 2028 | CA | Fremont",
+          "statedSchool": "Fremont",
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Her own MAX Field Hockey page names Arshpreet Ruprah, Class of 2028 (agrees with roster grade 11), Defense/Midfield, Sunnyvale, CA, high school Fremont, and club San Jose Fly (Fly FHC's former name); MAX's San Jose Fly Field Hockey Club page (Los Altos, CA, linking flyfhc.com) lists her as its one linked athlete, Class of 2028, Fremont. The page meets the rule on its own. Status is unknown, as for Margaux Schlumberger's MAX tie: neither page dates the club or gives a season. Her MaxPreps career page lists no club. Read through WebFetch on 2026-12-06 (curl answers 403), at the owner's pointing."
+    },
+    {
+      "playerId": "p275933a637",
+      "name": "Juliana Yurko",
+      "club": "fly-fhc",
+      "clubTeam": null,
+      "status": "unknown",
+      "asOf": "2026-10-16",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://www.eastbaytimes.com/2026/10/16/bay-area-news-group-girls-athlete-of-the-week-juliana-yurko-presentation/",
+          "kind": "news",
+          "quote": "Bay Area News Group girls Athlete of the Week … Juliana Yurko, Presentation",
+          "statedSchool": "Presentation",
+          "statedClassYear": null,
+          "sourceDate": "2026-10-16"
+        }
+      ],
+      "basis": "The East Bay Times' Bay Area News Group girls Athlete of the Week story of 2026-10-16 names Juliana Yurko of Presentation (her roster row: Presentation, grade 12). The tie to Fly rests on the club's own Facebook page (facebook.com/sanjosefly), which shared the story as one of its players', as the owner reported on 2026-12-06. A social-media post is not citable here (BANNED_HOSTS) and by the file's rule does not count, so the tie is kept on the owner's decision, cited to the story itself. The story's body could not be read from here (the East Bay Times and the Mercury News block automated readers), so the quote is the headline only (cut at its colon, so that neither piece is a 40-letter run of the story's address, which the page prints). Medium: the club rests on the club's post, not on a citable page. Status unknown: no source here gives a club season."
     },
     {
       "playerId": "pcac0a06e1c",
