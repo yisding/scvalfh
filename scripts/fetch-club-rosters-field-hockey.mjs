@@ -11,7 +11,7 @@
  *   SF Hawks' Current Players page (sfyouthfieldhockey.com), by class year
  *   NorCal Impact's Player Directory (norcalimpactfh.weebly.com), each player's graduation year
  *   RUSH's Elite Performance Group directory (rushfieldhockey.org), each profile's graduation year
- *   Lightning's SportsEngine rosters (lightningfieldhockey.org: 2025 Fall's two girls rosters, 2025 Spring's U16/U19), names only
+ *   Lightning's SportsEngine rosters (lightningfieldhockey.org: 2025 Fall's and 2025 Spring's two girls rosters each), names only
  *
  *   pnpm fetch-club-rosters:field-hockey             rewrite data/field-hockey/club-rosters.json
  *   pnpm fetch-club-rosters:field-hockey --dry-run   fetch and count, write nothing
@@ -21,7 +21,7 @@
  * one), position. Not kept: jerseys, photos, commitments, the HTC teams outside California and anyone too young
  * to be in high school in 2026-27 (a class year after 2030, counted in `tooYoung`) or past it (before 2027,
  * left out with them). A page that gives no class year (Lightning's) is kept and never links on a name alone (the
- * comparison's rule; the owner linked seven of Lightning's names by hand on 2026-12-07, as past ties: README).
+ * comparison's rule; the owner linked Lightning's names by hand on 2026-12-07, as past ties: README).
  * `clubSlugs` is hand-kept and carried over. The file is never rendered: it names players who are on no tracked
  * roster.
  */
@@ -179,10 +179,10 @@ async function rush() {
 
 async function lightning() {
   const teams = [];
-  // The 2025 Fall Season's two girls rosters, the latest it posts, and the 2025 Spring Season's U16/U19 Girls, which
-  // the owner's ties of 2026-12-07 cite. A roster's print page (roster/print/<id>) heads every season's list with the
+  // The 2025 Fall Season's two girls rosters, the latest it posts, and the 2025 Spring Season's two (U16/U19 Girls and
+  // U14/U16 Girls), which the owner's ties of 2026-12-07 cite. A roster's print page (roster/print/<id>) heads every season's list with the
   // site's current league ("LIGHTNING 2026 FALL SEASON"); the show page's title gives the roster's own season.
-  for (const [id, subseason] of [[9155774, 950528], [9155773, 950528], [8889992, 941165]]) {
+  for (const [id, subseason] of [[9155774, 950528], [9155773, 950528], [8889992, 941165], [8889991, 941165]]) {
     const url = `https://www.lightningfieldhockey.org/roster/show/${id}?subseason=${subseason}`;
     const html = await getText(url);
     const title = decode(/<title>([\s\S]*?)<\/title>/.exec(html)?.[1] ?? `Roster ${id}`).replace(/\s*-\s*Roster$/, '');
@@ -213,7 +213,7 @@ async function main() {
     season: SEASON,
     notes: [
       'A kept copy of the public roster pages of the California field hockey clubs that publish one, so a high school roster can be compared with them (pnpm compare-club-rosters:field-hockey). No league or event publishes California club rosters, so this is far from every club player: the Los Angeles, Orange County and Ventura clubs, and most Northern California clubs, post none. Never rendered: it names players who are on no tracked roster.',
-      'SportsRecruits lists only the players who linked their own profile to the club, each with a class year; the club pages list their current players (SF Hawks, by class year; NorCal Impact and RUSH, each with a graduation year); Lightning\'s SportsEngine rosters (its 2025 Fall Season, the latest it posts, and its 2025 Spring Season U16/U19 Girls) give names only and never link on a name alone in the comparison (seven were linked by hand as past ties on the owner\'s decision, 2026-12-07).',
+      'SportsRecruits lists only the players who linked their own profile to the club, each with a class year; the club pages list their current players (SF Hawks, by class year; NorCal Impact and RUSH, each with a graduation year); Lightning\'s SportsEngine rosters (its 2025 Fall Season, the latest it posts, and its 2025 Spring Season U16/U19 and U14/U16 Girls) give names only and never link on a name alone in the comparison (the owner had them linked by hand as past ties, 2026-12-07).',
       `Kept per player: name, class year where the page gives one, position. Not kept: jerseys, photos, commitments, HTC's teams outside California, and players outside the classes of ${FIRST_CLASS}-${LAST_CLASS} (counted in tooYoung). Read ${today}.`,
     ],
     leagues: [

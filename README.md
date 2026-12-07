@@ -3068,13 +3068,13 @@ fills; basketball in the spring) and compare again after a school's roster chang
   rosters, 23% of 17U rows are a 2028 and 22% of 16U rows a 2029). 3SSB is not read: The Passport has those rosters
   with each player's class year. On 2026-11-29 no Oakland Soldiers player shared a name with a tracked high school row,
   so nothing was linked.
-- **Field hockey: the clubs' own pages (13 rosters, 167 players).** No league or event publishes California club
+- **Field hockey: the clubs' own pages (14 rosters, 181 players).** No league or event publishes California club
   rosters (TourneyMachine's festival feed carries no athletes, Cal Cup's Playbook pages give results only,
   SportsRecruits' event rosters need a college coach's login, the SoCal Field Hockey Federation's roster data answers
   401), so the copy is the pages of the clubs that publish one: the SportsRecruits players lists of SF Hawks, Myto and
   HTC California (a class year per row), SF Hawks' current players, NorCal Impact's player directory and RUSH's Elite
   Performance Group (each with a class year), and Lightning's 2025 rosters (Fall's two girls rosters and, since
-  2026-12-07, Spring's U16/U19 Girls; names only, never linked by the comparison). Rule 5 is the sport's own: a club in
+  2026-12-07, Spring's two; names only, never linked by the comparison). Rule 5 is the sport's own: a club in
   the school's half of the state (NorCal or SoCal).
 
 **Linked on 2026-11-27.** Each tie names its pages in `clubs.json` (a `league-roster` source for a TM2Sign or Passport
@@ -3230,6 +3230,17 @@ naming Lightning (empty MaxPreps club-teams blocks; Arshpreet Ruprah's MAX Field
 Elizabeth Klinefelter, Allenah Watkins and Bailey Watson (Cupertino), Sanae Nambu (Homestead), Arshpreet Ruprah
 (Fremont) and Caroline Williams (Palo Alto). Allenah Watkins's tie also cites the 2025 Fall roster (asOf 2025-26).
 The comparison's rule that a Lightning name alone never links is unchanged.
+
+**The same day, Lightning's other 2025 rosters** (owner's request): the 2025 Spring U14/U16 Girls roster
+(`roster/print/8889991`, 14 names) joined the kept copy, and every name on the four Lightning rosters was matched to
+the registry and **to the high school stint of the club season**: Spring 2025 is the 2024-25 school year, Fall 2025 the
+2025-26 one, and each tie's basis gives the player's grade in each club season she is listed and the stint it falls in
+(or the first stint after it). `asOf` is the latest Lightning season that lists her. Tied as past on the owner's
+decision, medium: Homestead's Emry Borges, Elle Correia, Olivia Leyton Bravo ("Olivia Leyton"), Manreet Kaur (JV) and
+Aayati Vijayakar, Santa Clara's Audrey Reilly, Fremont's Eva Hansen ("Evangelina Hansen", another form of her name), and
+three on no row this season, kept and shown nowhere: Vera Schut (Leigh, 2025-26), and Nina Faust (Palo Alto) and Kenzie
+Murray (Homestead), class of 2026. Beatrix Monk (Los Gatos) is past and high: her own MAX Field Hockey page lists "U14 Cal
+Cup (Club: Lightning)" under 2025; she plays for NorCal Impact now. The first seven ties' bases name their stints too.
 
 ### Soccer and basketball: last season's commitments
 
