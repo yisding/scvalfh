@@ -3223,6 +3223,46 @@ School among them), every cited page read again live the same day:
     decision: above).
   - Jordan Rice (Carlmont) to Team Esface (high, undated), from the Prep Hoops page that gave his commitment.
 
+**Linked on 2026-12-07 (owner's request): basketball's clubs left out.** The owner asked to find and link as many
+of the clubs with no `clubs.json` record as can be, giving SVBC's site, and then the same for the schools added that day
+(the San Francisco AAA and the CCS independents) in basketball and soccer. **Sixteen basketball records were added**, from the
+club's own site where one was found (Silicon Valley Basketball Club in Los Altos, Santa Cruz Premier, F.I.E.R.C.E
+Basketball in San Jose, Runtime Basketball Academy in Menlo Park, EMA L.E.A.D.E.R.S. in San Francisco) and
+otherwise from The Passport's public program record (Wolfpack Zeta, Bay Area Lakers, Team Undeniable, Team Just
+Respect, BAAS Dragons, Sacramento Fury, No Limit Basketball, All-In-Elite) or a player's Passport team history (Team
+California), and, for the new schools' players, Eden Athletic Club (San Lorenzo) and SFBA Sports Performance (San
+Francisco) from their own sites; Prep Hoops' program pages (`prephoops.com/program/<slug>/`, a program's location and its players by
+class with their high schools) confirm RBA's, Team California's and All-In-Elite's. All-In-Elite has no city
+(The Passport gives Rocklin, Prep Hoops Orange) and the region `elsewhere`, as No Limit (Washington state) does.
+`clubSlugs` maps the thirteen Passport programs. **109 new basketball ties** (296 to 405), and 9 ties gained a source:
+
+- **64 from The Passport's rosters**, each player's own record and team history read live: 13 high (rule (a)), 51
+  medium (rules (b) and (c)). Five players on two clubs' rosters in one season are tied to both, each record listing
+  both programs.
+- **21 high from the player's own pages**, which name the school: 13 NCSA "Club Information" lines, 6 MaxPreps
+  club-teams blocks and 2 Prep Hoops program-page entries (9 current, 9 unknown, 3 past, by the dates the pages give).
+- **20 from the San Francisco AAA's rows**, which joined the build the same day (Galileo, Lincoln, Lowell, Mission,
+  Washington): 19 medium on a San Francisco or Pacifica hometown, and Washington's Will Peterson high, his record
+  naming the school (the roster's "Will Rockett Peterson"); and 4 more for those schools' rows: Washington's Justin
+  Chiu to NorCal Rush and Eden Athletic Club (high, his record naming the school and both programs), Lowell JV's Dylan
+  Bernardo to SFBA (medium), and to Bay City Basketball Lowell's Dylan Wong (high, his MaxPreps career page) and
+  Galileo's Eamon Connor (high, his claimed Prep Hoops page). Every new row's MaxPreps career page and Prep Hoops
+  address was read for it.
+- Eight ties made from a roster alone are now **high**, a page naming the school citing them (five NCSA pages,
+  one MaxPreps page, two Prep Hoops program pages).
+- **Ruled out** in `notSame`: Milpitas' Deren Cayabyab (Bay Area Lakers' lives in Elk Grove) and Finn Mullen
+  (All-In-Elite's Finn Miller). **Left out**: South San Francisco's Tyler Chang (BAAS Dragons' Tyler Chan has a record
+  with no hometown and a Skyler J Chan on the same roster), three records with no hometown, and the clubs for which
+  no city or own record was found (San Jose Ninjas, Team Elite, Bay Area Kidlat and a dozen more) or that are far
+  from the schools. `clubs.json`'s notes of the day name each.
+- **Girls soccer, the AAA's 13 teams: 17 new ties** (649 to 666), current for 2026-27, every cited roster read again
+  live: 12 AAA players, medium on the league-roster rule, at San Francisco Elite Academy, SF United FC, SF Aftershocks
+  FC and Palo Alto SC; Alisal's four, uncited until then, at El Camino FC Salinas; and Washington's April Bieber, high,
+  at SF Seals on her own MaxPreps career page (the AAA rows' 384 MaxPreps pages were read, and their PrepSoccer
+  addresses probed). Sarai Aguilar's tie is high on hers. Left out: 17 AAA rows on San Francisco clubs' rosters whose
+  row has no grade yet and whose roster gives no class year, to compare again when MaxPreps posts the grades; a
+  class a year off (Gabriela Pereira, Marin FC); a common name far from the school (Maria Lopez); clubs with no record.
+
 **Linked on 2026-12-07 (owner's request): Lightning's 2025 Spring U16/U19 Girls roster.** The owner gave its print
 page (`roster/print/8889992`); the "LIGHTNING 2026 FALL SEASON" heading there is the site's current league, printed on
 every roster, and the show page is titled 2025 Spring Season. The roster is now in the kept copy, and the fetch reads
