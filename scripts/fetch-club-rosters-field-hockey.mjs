@@ -11,7 +11,7 @@
  *   SF Hawks' Current Players page (sfyouthfieldhockey.com), by class year
  *   NorCal Impact's Player Directory (norcalimpactfh.weebly.com), each player's graduation year
  *   RUSH's Elite Performance Group directory (rushfieldhockey.org), each profile's graduation year
- *   Lightning's SportsEngine rosters (lightningfieldhockey.org), names only
+ *   Lightning's SportsEngine rosters (lightningfieldhockey.org: 2025 Fall's and 2025 Spring's two girls rosters each), names only
  *
  *   pnpm fetch-club-rosters:field-hockey             rewrite data/field-hockey/club-rosters.json
  *   pnpm fetch-club-rosters:field-hockey --dry-run   fetch and count, write nothing
@@ -20,7 +20,8 @@
  * Kept per team: the group (`league`), name, club and page; per player: name, class year (where the page gives
  * one), position. Not kept: jerseys, photos, commitments, the HTC teams outside California and anyone too young
  * to be in high school in 2026-27 (a class year after 2030, counted in `tooYoung`) or past it (before 2027,
- * left out with them). A page that gives no class year (Lightning's) is kept and never links on a name alone.
+ * left out with them). A page that gives no class year (Lightning's) is kept and never links on a name alone (the
+ * comparison's rule; the owner linked Lightning's names by hand on 2026-12-07, as past ties: README).
  * `clubSlugs` is hand-kept and carried over. The file is never rendered: it names players who are on no tracked
  * roster.
  */
@@ -178,17 +179,28 @@ async function rush() {
 
 async function lightning() {
   const teams = [];
-  for (const id of [9155774, 9155773]) {
-    const url = `https://www.lightningfieldhockey.org/roster/show/${id}?subseason=950528`;
+  // The 2025 Fall Season's two girls rosters, the latest it posts, and the 2025 Spring Season's two (U16/U19 Girls and
+  // U14/U16 Girls), which the owner's ties of 2026-12-07 cite. A roster's print page (roster/print/<id>) heads every
+  // season's list with the site's current league ("LIGHTNING 2026 FALL SEASON"); the show page's title gives the
+  // roster's own season. The site posts no 2026 roster (checked 2026-12-07: its 2026 league page has no teams).
+  for (const [id, subseason] of [[9155774, 950528], [9155773, 950528], [8889992, 941165], [8889991, 941165]]) {
+    const url = `https://www.lightningfieldhockey.org/roster/show/${id}?subseason=${subseason}`;
     const html = await getText(url);
     const title = decode(/<title>([\s\S]*?)<\/title>/.exec(html)?.[1] ?? `Roster ${id}`).replace(/\s*-\s*Roster$/, '');
     const players = [];
-    for (const m of html.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)) {
-      const name = decode(m[1]);
+    // The roster table's name cells. Not the page's player tooltips (<h3>), which can carry a staff member the table
+    // and the print page leave out (2025 Spring's U16/U19 has its club manager among them).
+    for (const m of html.matchAll(/<td class="name">([\s\S]*?)<\/td>/g)) {
+      // A name typed all in lower case ("elizabeth klinefelter") is given capitals.
+      const raw = decode(m[1]);
+      const name = raw === raw.toLowerCase() ? raw.replace(/(^|[ '-])([a-z])/g, (_, a, b) => a + b.toUpperCase()) : raw;
       if (!/^[A-Z][A-Za-z'.-]+( [A-Za-z'.-]+)+$/.test(name)) continue;
       const p = player(name, null, null);
       if (p) players.push(p);
     }
+    // A page that no longer shows its roster table (new markup, a removed roster) stops the refresh rather than
+    // writing the roster empty: every kept Lightning roster has players.
+    if (!html.includes('rosterListingTable') || players.length === 0) throw new Error(`Lightning roster ${id}: no roster table or no players (${url})`);
     teams.push({ league: 'club-sites', division: title, teamId: id, teamName: `Lightning ${title}`, clubId: 'lightningfieldhockey.org', clubName: 'Lightning Field Hockey', url, hidden: 0, tooYoung: 0, players });
   }
   return teams;
@@ -205,7 +217,7 @@ async function main() {
     season: SEASON,
     notes: [
       'A kept copy of the public roster pages of the California field hockey clubs that publish one, so a high school roster can be compared with them (pnpm compare-club-rosters:field-hockey). No league or event publishes California club rosters, so this is far from every club player: the Los Angeles, Orange County and Ventura clubs, and most Northern California clubs, post none. Never rendered: it names players who are on no tracked roster.',
-      'SportsRecruits lists only the players who linked their own profile to the club, each with a class year; the club pages list their current players (SF Hawks, by class year; NorCal Impact and RUSH, each with a graduation year); Lightning\'s SportsEngine rosters (its 2025 Fall Season, the latest it posts) give names only and never link on a name alone.',
+      'SportsRecruits lists only the players who linked their own profile to the club, each with a class year; the club pages list their current players (SF Hawks, by class year; NorCal Impact and RUSH, each with a graduation year); Lightning\'s SportsEngine rosters (its 2025 Fall Season, the latest it posts, and its 2025 Spring Season U16/U19 and U14/U16 Girls) give names only and never link on a name alone in the comparison (the owner had them linked by hand as past ties, 2026-12-07).',
       `Kept per player: name, class year where the page gives one, position. Not kept: jerseys, photos, commitments, HTC's teams outside California, and players outside the classes of ${FIRST_CLASS}-${LAST_CLASS} (counted in tooYoung). Read ${today}.`,
     ],
     leagues: [
