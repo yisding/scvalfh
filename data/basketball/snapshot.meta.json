@@ -7,47 +7,47 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "3a5e344304e02aa77402bca13191de949c90caa752418990cc275525993ce39a",
+  "contentHash": "24a52d801af6363149750959036ac3bd8fd1887e69705f41d250911efc73d436",
   "counts": {
     "byLeague": {
       "aaa": {
         "backfilled": 0,
-        "finals": 40,
+        "finals": 41,
         "games": 175,
         "leagueGames": 87,
         "teams": 17
       },
       "bval": {
         "backfilled": 0,
-        "finals": 73,
-        "games": 329,
+        "finals": 74,
+        "games": 330,
         "leagueGames": 137,
         "teams": 26
       },
       "independents": {
         "backfilled": 0,
-        "finals": 10,
+        "finals": 11,
         "games": 78,
         "leagueGames": 19,
         "teams": 8
       },
       "pal": {
         "backfilled": 0,
-        "finals": 44,
-        "games": 228,
+        "finals": 46,
+        "games": 229,
         "leagueGames": 110,
         "teams": 16
       },
       "pcal": {
         "backfilled": 0,
         "finals": 60,
-        "games": 311,
+        "games": 313,
         "leagueGames": 153,
         "teams": 31
       },
       "psal": {
         "backfilled": 0,
-        "finals": 47,
+        "finals": 48,
         "games": 285,
         "leagueGames": 104,
         "teams": 23
@@ -69,7 +69,7 @@
       "wbal": {
         "backfilled": 0,
         "finals": 25,
-        "games": 126,
+        "games": 127,
         "leagueGames": 40,
         "teams": 8
       },
@@ -81,21 +81,21 @@
         "teams": 8
       }
     },
-    "finals": 256,
-    "games": 1592,
+    "finals": 259,
+    "games": 1596,
     "leagueGames": 833,
     "mismatches": 4,
-    "pending": 16,
+    "pending": 15,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 49,
+    "agreements": 42,
     "backfilled": 0,
-    "compared": 148,
+    "compared": 124,
     "conflicts": 1,
     "sbliveOnlyScored": 2
   },
-  "fetchedAt": "2026-12-07T17:02:39.275Z",
+  "fetchedAt": "2026-12-07T19:02:34.378Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -193,7 +193,7 @@
   "requests": {
     "maxpreps": 201,
     "official": 7,
-    "sblive": 49
+    "sblive": 47
   },
   "sources": [
     {
@@ -398,7 +398,7 @@
     },
     {
       "label": "independence schedule",
-      "rowCount": 12,
+      "rowCount": 13,
       "status": "ok"
     },
     {
@@ -618,7 +618,7 @@
     },
     {
       "label": "priory schedule",
-      "rowCount": 17,
+      "rowCount": 18,
       "status": "ok"
     },
     {
@@ -878,7 +878,7 @@
     },
     {
       "label": "watsonville schedule",
-      "rowCount": 23,
+      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -903,7 +903,7 @@
     },
     {
       "label": "north-monterey-county schedule",
-      "rowCount": 14,
+      "rowCount": 15,
       "status": "ok"
     },
     {
@@ -1472,11 +1472,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive burton games",
-      "rowCount": 24,
-      "status": "ok"
-    },
-    {
       "label": "sblive cindy-avitia games",
       "rowCount": 3,
       "status": "ok"
@@ -1497,11 +1492,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive silicon-valley-international games",
-      "rowCount": 2,
-      "status": "ok"
-    },
-    {
       "label": "sblive silver-creek games",
       "rowCount": 21,
       "status": "ok"
@@ -1513,7 +1503,7 @@
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 225,
+      "rowCount": 231,
       "status": "ok"
     },
     {
@@ -1533,7 +1523,7 @@
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 389,
+      "rowCount": 390,
       "status": "ok"
     },
     {
