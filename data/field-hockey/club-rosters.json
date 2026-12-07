@@ -1,11 +1,11 @@
 {
  "builtBy": "pnpm fetch-club-rosters:field-hockey (scripts/fetch-club-rosters-field-hockey.mjs): the California field hockey clubs' own public roster pages, on SportsRecruits and their own sites. clubSlugs is kept by hand and carried over.",
- "fetchedAt": "2026-11-27T05:08:30.195Z",
+ "fetchedAt": "2026-12-07T05:52:24.174Z",
  "season": "26-27",
  "notes": [
   "A kept copy of the public roster pages of the California field hockey clubs that publish one, so a high school roster can be compared with them (pnpm compare-club-rosters:field-hockey). No league or event publishes California club rosters, so this is far from every club player: the Los Angeles, Orange County and Ventura clubs, and most Northern California clubs, post none. Never rendered: it names players who are on no tracked roster.",
-  "SportsRecruits lists only the players who linked their own profile to the club, each with a class year; the club pages list their current players (SF Hawks, by class year; NorCal Impact and RUSH, each with a graduation year); Lightning's SportsEngine rosters (its 2025 Fall Season, the latest it posts) give names only and never link on a name alone.",
-  "Kept per player: name, class year where the page gives one, position. Not kept: jerseys, photos, commitments, HTC's teams outside California, and players outside the classes of 2027-2030 (counted in tooYoung). Read 2026-11-27."
+  "SportsRecruits lists only the players who linked their own profile to the club, each with a class year; the club pages list their current players (SF Hawks, by class year; NorCal Impact and RUSH, each with a graduation year); Lightning's SportsEngine rosters (its 2025 Fall Season, the latest it posts, and its 2025 Spring Season U16/U19 and U14/U16 Girls) give names only and never link on a name alone in the comparison (the owner had them linked by hand as past ties, 2026-12-07).",
+  "Kept per player: name, class year where the page gives one, position. Not kept: jerseys, photos, commitments, HTC's teams outside California, and players outside the classes of 2027-2030 (counted in tooYoung). Read 2026-12-07."
  ],
  "leagues": [
   {
@@ -31,8 +31,8 @@
   "club-site-lightningfieldhockey.org": "lightning"
  },
  "counts": {
-  "teams": 12,
-  "players": 145,
+  "teams": 14,
+  "players": 181,
   "hidden": 0,
   "tooYoung": 19,
   "emptyTeams": 0
@@ -1132,13 +1132,6 @@
      "playerType": null
     },
     {
-     "firstName": "Rajneesh",
-     "lastName": "Saini",
-     "gradYear": null,
-     "position": null,
-     "playerType": null
-    },
-    {
      "firstName": "Maya",
      "lastName": "Tonndorf",
      "gradYear": null,
@@ -1173,13 +1166,6 @@
      "playerType": null
     },
     {
-     "firstName": "Amelia",
-     "lastName": "Deleon",
-     "gradYear": null,
-     "position": null,
-     "playerType": null
-    },
-    {
      "firstName": "Beatrix",
      "lastName": "Monk",
      "gradYear": null,
@@ -1203,6 +1189,298 @@
     {
      "firstName": "Myra",
      "lastName": "Singhal",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "club-sites",
+   "division": "U16/U19 Girls - 2025 Spring Season regular",
+   "teamId": 8889992,
+   "teamName": "Lightning U16/U19 Girls - 2025 Spring Season regular",
+   "clubId": "lightningfieldhockey.org",
+   "clubName": "Lightning Field Hockey",
+   "url": "https://www.lightningfieldhockey.org/roster/show/8889992?subseason=941165",
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Maya",
+     "lastName": "Tonndorf",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Mehek",
+     "lastName": "Saini",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Vrunda",
+     "lastName": "Garg",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Ruhee",
+     "lastName": "Bhatnagar",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Nina",
+     "lastName": "Faust",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aashvi",
+     "lastName": "Gireesh",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Vanya",
+     "lastName": "Gupta",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Alicia",
+     "lastName": "Guzman",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Evangelina",
+     "lastName": "Hansen",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Jaelyn",
+     "lastName": "Jensen",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elizabeth",
+     "lastName": "Klinefelter",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Vittoria",
+     "lastName": "McClean",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kenzie",
+     "lastName": "Murray",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sanae",
+     "lastName": "Nambu",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Leela",
+     "lastName": "Patel",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Kathy",
+     "lastName": "Phan",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aranya",
+     "lastName": "Reddy",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Arshpreet",
+     "lastName": "Ruprah",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Sifth",
+     "lastName": "Sandhu",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Lara",
+     "lastName": "Seth",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Amelia",
+     "lastName": "Syu",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Allenah",
+     "lastName": "Watkins",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Bailey",
+     "lastName": "Watson",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Caroline",
+     "lastName": "Williams",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    }
+   ]
+  },
+  {
+   "league": "club-sites",
+   "division": "U14/U16 Girls - 2025 Spring Season regular",
+   "teamId": 8889991,
+   "teamName": "Lightning U14/U16 Girls - 2025 Spring Season regular",
+   "clubId": "lightningfieldhockey.org",
+   "clubName": "Lightning Field Hockey",
+   "url": "https://www.lightningfieldhockey.org/roster/show/8889991?subseason=941165",
+   "hidden": 0,
+   "tooYoung": 0,
+   "players": [
+    {
+     "firstName": "Emry",
+     "lastName": "Borges",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Elle",
+     "lastName": "Correia",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Mihira",
+     "lastName": "Kancherla",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Amiroop",
+     "lastName": "Kaur",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Manreet",
+     "lastName": "Kaur",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Rishika",
+     "lastName": "Khare",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Olivia",
+     "lastName": "Leyton",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Beatrix",
+     "lastName": "Monk",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Audrey",
+     "lastName": "Reilly",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Vera",
+     "lastName": "Schut",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Helen",
+     "lastName": "Shen",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Madison",
+     "lastName": "Teixeira",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Amaya",
+     "lastName": "Van de Wyer",
+     "gradYear": null,
+     "position": null,
+     "playerType": null
+    },
+    {
+     "firstName": "Aayati",
+     "lastName": "Vijayakar",
      "gradYear": null,
      "position": null,
      "playerType": null

@@ -108,6 +108,8 @@ export const CLUB_REGION_SITE_REGION: Record<ClubRegion, RegionId | null> = {
  * unknown  listed with no usable date: a source names the club without saying whether the player
  *          is still with it (asOf, when set, is the date or season it gives); never worded as
  *          current
+ * One exception, the owner's (2026-12-07): Lightning's ties of that day are past even where a Fall 2025 roster is
+ * cited (asOf 2025-26), since the club has posted no 2026 roster (README, "Club rosters in the other sports").
  */
 export const AFFILIATION_STATUSES = ['current', 'past', 'unknown'] as const;
 export type AffiliationStatus = (typeof AFFILIATION_STATUSES)[number];
