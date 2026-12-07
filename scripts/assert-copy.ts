@@ -105,6 +105,7 @@ import {
   TOURNAMENT_LEAGUE_IDS,
   UNBRACKETED_LEAGUE_IDS,
   divisionLabel,
+  getLeague,
   getSection,
   isSingleDivision,
   regionOf,
@@ -396,7 +397,9 @@ for (const id of CARD_LEAGUE_IDS) {
   // which has nothing above it to sit inside): either carries the league id.
   const card = elementById(playoffsMain, id, 'div') || elementById(playoffsMain, id, 'section');
   if (!card) fail('playoffs.html', `no <div id="${id}"> or <section id="${id}"> card (the /playoffs#${id} chip and jump link resolve to it)`);
-  forbidCcs('playoffs.html', card, `the #${id} card`);
+  // A card of a group inside the CCS (the basketball build's CCS independents, 'no-postseason') is that group's own
+  // copy, and the group is the CCS's: only the cards of leagues outside it get the non-CCS bans.
+  if (getLeague(id).sectionId !== 'ccs') forbidCcs('playoffs.html', card, `the #${id} card`);
   forbid('playoffs.html', readableText(card), SEED_CLAIM, `the #${id} card prints a seed word`);
   for (const file of leaguePages(id)) {
     const p = path.join(APP, file);

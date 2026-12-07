@@ -26,9 +26,12 @@ const CCS_BASKETBALL_CALENDAR = 'https://cifccs.org/calendar/Basketball';
 
 export const CCS_INDEPENDENTS_BASKETBALL: LeagueConfig = {
   id: 'independents', sectionId: 'ccs',
-  name: 'CCS independents', shortName: 'CCS',
+  // The short name is the chip's and the table's label. 'CCS' would read as the Section itself, and the AAA's
+  // pages (another section's) may not name the CCS (scripts/assert-copy.ts), so the chip says 'Independents' and
+  // sits in the switcher's Central Coast Section group; prose names the group in full.
+  name: 'CCS independents', shortName: 'Independents',
   independents: true,
-  // 'Show CCS here' would name the Section: alone as a control's target the group is 'the CCS independents'.
+  // Alone as a control's target or a sentence's subject the group is 'the CCS independents'.
   standaloneName: 'the CCS independents',
   cities: 'Menlo Park, Mountain View, San Francisco, San Jose and Santa Clara',
   alignmentSource: 'the CCS’s 2026-27 league placement (its associate members, placed in no league)',
@@ -45,7 +48,7 @@ export const CCS_INDEPENDENTS_BASKETBALL: LeagueConfig = {
     'The CCS independents are eight CCS associate members in no basketball league. The table counts their games against each other.',
   divisions: [
     {
-      id: 'ccs-independents', leagueId: 'independents', label: 'CCS', searchAliases: ['CCS independents', 'Independents', 'independent', 'associate members'],
+      id: 'ccs-independents', leagueId: 'independents', label: 'Independents', searchAliases: ['CCS independents', 'Independents', 'independent', 'associate members'],
       // No MaxPreps league holds any of the eight, so nothing is requested.
       maxprepsLeagueId: null, maxprepsName: null, maxprepsSlug: null,
       // No fixed schedule: some pairs meet twice, some once, many not at all.
@@ -86,7 +89,8 @@ export const CCS_INDEPENDENTS_BASKETBALL: LeagueConfig = {
       overtime: 'National Federation rules: a game level after four quarters goes to overtime until one team leads, so no game ends level',
       coChampions: 'no league names a champion; teams level at the top are shown level',
       stages: {
-        'no-rule': 'No league exists, so no rule breaks this tie and it is left as it is',
+        // Basketball has no tied game, so the copy never says "tie" (scripts/copy-rules.ts).
+        'no-rule': 'No league exists, so no rule separates teams level in the table, and they are left level',
       },
     },
     coChampionsLabel: 'CCS independents co-leaders',

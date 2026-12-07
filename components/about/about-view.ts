@@ -567,7 +567,11 @@ export function buildAboutView(): AboutView {
   // (§VII.J): the Guidelines are rules, not a record of results.
   // NorCal only (the EAL): its two sentences below are unchanged word for word. The Southern California
   // leagues, which publish no schedule or standings either, get sentences of their own (socalNoDocument).
-  const noDocumentLeagues = perLeague.filter((p) => p.noDocument && regionOf(p.summary.id) === 'norcal').map((p) => p.summary);
+  // Leagues only, as in Southern California below: a group of independents (the basketball build's CCS independents)
+  // publishes nothing because there is no league to publish it.
+  const noDocumentLeagues = perLeague
+    .filter((p) => p.noDocument && regionOf(p.summary.id) === 'norcal' && !isIndependentLeague(p.summary.id))
+    .map((p) => p.summary);
   const noDocumentWho = listWords(noDocumentLeagues.map((l) => `the ${l.shortName}`));
   const noDocumentGuidelines = `${listWords([...new Set(noDocumentLeagues.map((l) => `the ${l.section.name}’s`))])} Field Hockey Guidelines`;
   // Leagues only: the independents publish nothing because there is no league to publish it (their card says so).
