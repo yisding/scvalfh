@@ -4,10 +4,10 @@
     "cifssOnlyScored": 0,
     "compared": 35,
     "conflicts": 1,
-    "notOnMaxPreps": 1
+    "notOnMaxPreps": 0
   },
-  "commitSummary": "SCVAL frozen (not fetched) · BVAL frozen (not fetched) · WCAL frozen (not fetched) · WBAL frozen (not fetched) · PAL frozen (not fetched) · SCCAL frozen (not fetched) · PCAL frozen (not fetched) · PSAL frozen (not fetched) · AAA +0 finals · Independents frozen (not fetched)",
-  "contentHash": "c2d0e078abc6dc7d3122b3f1bf4a6737e5e7b644be1ec9dba30c595b721840a9",
+  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
+  "contentHash": "3a5e344304e02aa77402bca13191de949c90caa752418990cc275525993ce39a",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -89,13 +89,13 @@
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 50,
+    "agreements": 49,
     "backfilled": 0,
-    "compared": 136,
-    "conflicts": 2,
-    "sbliveOnlyScored": 3
+    "compared": 148,
+    "conflicts": 1,
+    "sbliveOnlyScored": 2
   },
-  "fetchedAt": "2026-12-07T15:55:46.315Z",
+  "fetchedAt": "2026-12-07T17:02:39.275Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -103,10 +103,8 @@
       "finalsDelta": 0,
       "id": "scval",
       "missingPast": 0,
-      "reasons": [
-        "SCVAL was not fetched in this run, so it is shown as of Mon Dec 7, 6:57 AM."
-      ],
-      "state": "frozen"
+      "reasons": [],
+      "state": "fresh"
     },
     {
       "backfilled": 0,
@@ -114,10 +112,8 @@
       "finalsDelta": 0,
       "id": "bval",
       "missingPast": 0,
-      "reasons": [
-        "BVAL was not fetched in this run, so it is shown as of Mon Dec 7, 6:57 AM."
-      ],
-      "state": "frozen"
+      "reasons": [],
+      "state": "fresh"
     },
     {
       "backfilled": 0,
@@ -125,10 +121,8 @@
       "finalsDelta": 0,
       "id": "wcal",
       "missingPast": 0,
-      "reasons": [
-        "WCAL was not fetched in this run, so it is shown as of Mon Dec 7, 6:57 AM."
-      ],
-      "state": "frozen"
+      "reasons": [],
+      "state": "fresh"
     },
     {
       "backfilled": 0,
@@ -136,10 +130,8 @@
       "finalsDelta": 0,
       "id": "wbal",
       "missingPast": 0,
-      "reasons": [
-        "WBAL was not fetched in this run, so it is shown as of Mon Dec 7, 6:57 AM."
-      ],
-      "state": "frozen"
+      "reasons": [],
+      "state": "fresh"
     },
     {
       "backfilled": 0,
@@ -147,10 +139,8 @@
       "finalsDelta": 0,
       "id": "pal",
       "missingPast": 0,
-      "reasons": [
-        "PAL was not fetched in this run, so it is shown as of Mon Dec 7, 6:57 AM."
-      ],
-      "state": "frozen"
+      "reasons": [],
+      "state": "fresh"
     },
     {
       "backfilled": 0,
@@ -158,10 +148,8 @@
       "finalsDelta": 0,
       "id": "sccal",
       "missingPast": 0,
-      "reasons": [
-        "SCCAL was not fetched in this run, so it is shown as of Mon Dec 7, 6:57 AM."
-      ],
-      "state": "frozen"
+      "reasons": [],
+      "state": "fresh"
     },
     {
       "backfilled": 0,
@@ -169,10 +157,8 @@
       "finalsDelta": 0,
       "id": "pcal",
       "missingPast": 0,
-      "reasons": [
-        "PCAL was not fetched in this run, so it is shown as of Mon Dec 7, 6:57 AM."
-      ],
-      "state": "frozen"
+      "reasons": [],
+      "state": "fresh"
     },
     {
       "backfilled": 0,
@@ -180,10 +166,8 @@
       "finalsDelta": 0,
       "id": "psal",
       "missingPast": 0,
-      "reasons": [
-        "PSAL was not fetched in this run, so it is shown as of Mon Dec 7, 6:57 AM."
-      ],
-      "state": "frozen"
+      "reasons": [],
+      "state": "fresh"
     },
     {
       "backfilled": 0,
@@ -200,23 +184,936 @@
       "finalsDelta": 0,
       "id": "independents",
       "missingPast": 0,
-      "reasons": [
-        "The CCS independents were not fetched in this run, so they are shown as of Mon Dec 7, 6:57 AM."
-      ],
-      "state": "frozen"
+      "reasons": [],
+      "state": "fresh"
     }
   ],
   "officialFixturesUnmatched": 7,
   "officialStandingsPdfUrl": null,
   "requests": {
-    "maxpreps": 22,
-    "official": 0,
-    "sblive": 39
+    "maxpreps": 201,
+    "official": 7,
+    "sblive": 49
   },
   "sources": [
     {
       "label": "season bootstrap",
       "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "de-anza league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "el-camino league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "de-anza reported standings",
+      "rowCount": 7,
+      "status": "ok"
+    },
+    {
+      "label": "el-camino reported standings",
+      "rowCount": 8,
+      "status": "ok"
+    },
+    {
+      "label": "gunn schedule",
+      "rowCount": 27,
+      "status": "ok"
+    },
+    {
+      "label": "homestead schedule",
+      "rowCount": 27,
+      "status": "ok"
+    },
+    {
+      "label": "los-gatos schedule",
+      "rowCount": 31,
+      "status": "ok"
+    },
+    {
+      "label": "lynbrook schedule",
+      "rowCount": 31,
+      "status": "ok"
+    },
+    {
+      "label": "milpitas schedule",
+      "rowCount": 29,
+      "status": "ok"
+    },
+    {
+      "label": "mountain-view schedule",
+      "rowCount": 27,
+      "status": "ok"
+    },
+    {
+      "label": "palo-alto schedule",
+      "rowCount": 25,
+      "status": "ok"
+    },
+    {
+      "label": "cupertino schedule",
+      "rowCount": 22,
+      "status": "ok"
+    },
+    {
+      "label": "fremont schedule",
+      "rowCount": 26,
+      "status": "ok"
+    },
+    {
+      "label": "los-altos schedule",
+      "rowCount": 32,
+      "status": "ok"
+    },
+    {
+      "label": "macdonald schedule",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
+      "label": "monta-vista schedule",
+      "rowCount": 30,
+      "status": "ok"
+    },
+    {
+      "label": "santa-clara schedule",
+      "rowCount": 28,
+      "status": "ok"
+    },
+    {
+      "label": "saratoga schedule",
+      "rowCount": 26,
+      "status": "ok"
+    },
+    {
+      "label": "wilcox schedule",
+      "rowCount": 26,
+      "status": "ok"
+    },
+    {
+      "label": "SCVAL · De Anza official schedule (bundled copy)",
+      "rowCount": 42,
+      "status": "ok"
+    },
+    {
+      "label": "SCVAL · De Anza official schedule revision check",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "SCVAL · El Camino official schedule (bundled copy)",
+      "rowCount": 56,
+      "status": "ok"
+    },
+    {
+      "label": "SCVAL · El Camino official schedule revision check",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "mt-hamilton league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "santa-teresa league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "almaden-valley league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "west-valley league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "mt-hamilton reported standings",
+      "rowCount": 7,
+      "status": "ok"
+    },
+    {
+      "label": "santa-teresa reported standings",
+      "rowCount": 7,
+      "status": "ok"
+    },
+    {
+      "label": "almaden-valley reported standings",
+      "rowCount": 5,
+      "status": "ok"
+    },
+    {
+      "label": "west-valley reported standings",
+      "rowCount": 6,
+      "status": "ok"
+    },
+    {
+      "label": "christopher schedule",
+      "rowCount": 29,
+      "status": "ok"
+    },
+    {
+      "label": "evergreen-valley schedule",
+      "rowCount": 26,
+      "status": "ok"
+    },
+    {
+      "label": "leigh schedule",
+      "rowCount": 27,
+      "status": "ok"
+    },
+    {
+      "label": "pioneer schedule",
+      "rowCount": 30,
+      "status": "ok"
+    },
+    {
+      "label": "santa-teresa schedule",
+      "rowCount": 21,
+      "status": "ok"
+    },
+    {
+      "label": "westmont schedule",
+      "rowCount": 35,
+      "status": "ok"
+    },
+    {
+      "label": "willow-glen schedule",
+      "rowCount": 28,
+      "status": "ok"
+    },
+    {
+      "label": "branham schedule",
+      "rowCount": 22,
+      "status": "ok"
+    },
+    {
+      "label": "independence schedule",
+      "rowCount": 12,
+      "status": "ok"
+    },
+    {
+      "label": "leland schedule",
+      "rowCount": 30,
+      "status": "ok"
+    },
+    {
+      "label": "live-oak schedule",
+      "rowCount": 29,
+      "status": "ok"
+    },
+    {
+      "label": "silver-creek schedule",
+      "rowCount": 21,
+      "status": "ok"
+    },
+    {
+      "label": "sobrato schedule",
+      "rowCount": 30,
+      "status": "ok"
+    },
+    {
+      "label": "gilroy schedule",
+      "rowCount": 36,
+      "status": "ok"
+    },
+    {
+      "label": "lincoln schedule",
+      "rowCount": 28,
+      "status": "ok"
+    },
+    {
+      "label": "oak-grove schedule",
+      "rowCount": 21,
+      "status": "ok"
+    },
+    {
+      "label": "overfelt schedule",
+      "rowCount": 19,
+      "status": "ok"
+    },
+    {
+      "label": "piedmont-hills schedule",
+      "rowCount": 27,
+      "status": "ok"
+    },
+    {
+      "label": "prospect schedule",
+      "rowCount": 16,
+      "status": "ok"
+    },
+    {
+      "label": "andrew-hill schedule",
+      "rowCount": 19,
+      "status": "ok"
+    },
+    {
+      "label": "del-mar schedule",
+      "rowCount": 22,
+      "status": "ok"
+    },
+    {
+      "label": "gunderson schedule",
+      "rowCount": 21,
+      "status": "ok"
+    },
+    {
+      "label": "james-lick schedule",
+      "rowCount": 22,
+      "status": "ok"
+    },
+    {
+      "label": "mt-pleasant schedule",
+      "rowCount": 22,
+      "status": "ok"
+    },
+    {
+      "label": "san-jose schedule",
+      "rowCount": 26,
+      "status": "ok"
+    },
+    {
+      "label": "yerba-buena schedule",
+      "rowCount": 32,
+      "status": "ok"
+    },
+    {
+      "label": "BVAL · Mt. Hamilton official schedule (bundled copy)",
+      "rowCount": 42,
+      "status": "ok"
+    },
+    {
+      "label": "BVAL · Mt. Hamilton official schedule revision check",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "BVAL · Santa Teresa official schedule (bundled copy)",
+      "rowCount": 30,
+      "status": "ok"
+    },
+    {
+      "label": "BVAL · Santa Teresa official schedule revision check",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "BVAL · Almaden Valley official schedule (bundled copy)",
+      "rowCount": 30,
+      "status": "ok"
+    },
+    {
+      "label": "BVAL · Almaden Valley official schedule revision check",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "BVAL · West Valley official schedule (live document)",
+      "rowCount": 42,
+      "status": "ok"
+    },
+    {
+      "label": "BVAL · West Valley official schedule revision check",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "wcal league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "wcal reported standings",
+      "rowCount": 8,
+      "status": "ok"
+    },
+    {
+      "label": "mitty schedule",
+      "rowCount": 20,
+      "status": "ok"
+    },
+    {
+      "label": "riordan schedule",
+      "rowCount": 29,
+      "status": "ok"
+    },
+    {
+      "label": "bellarmine schedule",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
+      "label": "serra schedule",
+      "rowCount": 25,
+      "status": "ok"
+    },
+    {
+      "label": "sacred-heart-cathedral schedule",
+      "rowCount": 27,
+      "status": "ok"
+    },
+    {
+      "label": "saint-francis schedule",
+      "rowCount": 28,
+      "status": "ok"
+    },
+    {
+      "label": "st-ignatius schedule",
+      "rowCount": 29,
+      "status": "ok"
+    },
+    {
+      "label": "valley-christian schedule",
+      "rowCount": 34,
+      "status": "ok"
+    },
+    {
+      "label": "wbal league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "wbal reported standings",
+      "rowCount": 8,
+      "status": "ok"
+    },
+    {
+      "label": "crystal-springs schedule",
+      "rowCount": 29,
+      "status": "ok"
+    },
+    {
+      "label": "eastside schedule",
+      "rowCount": 22,
+      "status": "ok"
+    },
+    {
+      "label": "harker schedule",
+      "rowCount": 28,
+      "status": "ok"
+    },
+    {
+      "label": "kings-academy schedule",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
+      "label": "menlo schedule",
+      "rowCount": 29,
+      "status": "ok"
+    },
+    {
+      "label": "pinewood schedule",
+      "rowCount": 27,
+      "status": "ok"
+    },
+    {
+      "label": "priory schedule",
+      "rowCount": 17,
+      "status": "ok"
+    },
+    {
+      "label": "sacred-heart-prep schedule",
+      "rowCount": 26,
+      "status": "ok"
+    },
+    {
+      "label": "bay league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "ocean league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "bay reported standings",
+      "rowCount": 7,
+      "status": "ok"
+    },
+    {
+      "label": "ocean reported standings",
+      "rowCount": 9,
+      "status": "ok"
+    },
+    {
+      "label": "aragon schedule",
+      "rowCount": 28,
+      "status": "ok"
+    },
+    {
+      "label": "burlingame schedule",
+      "rowCount": 32,
+      "status": "ok"
+    },
+    {
+      "label": "carlmont schedule",
+      "rowCount": 29,
+      "status": "ok"
+    },
+    {
+      "label": "half-moon-bay schedule",
+      "rowCount": 25,
+      "status": "ok"
+    },
+    {
+      "label": "hillsdale schedule",
+      "rowCount": 26,
+      "status": "ok"
+    },
+    {
+      "label": "menlo-atherton schedule",
+      "rowCount": 26,
+      "status": "ok"
+    },
+    {
+      "label": "sequoia schedule",
+      "rowCount": 26,
+      "status": "ok"
+    },
+    {
+      "label": "woodside schedule",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
+      "label": "capuchino schedule",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
+      "label": "el-camino-ssf schedule",
+      "rowCount": 27,
+      "status": "ok"
+    },
+    {
+      "label": "jefferson schedule",
+      "rowCount": 23,
+      "status": "ok"
+    },
+    {
+      "label": "mills schedule",
+      "rowCount": 29,
+      "status": "ok"
+    },
+    {
+      "label": "san-mateo schedule",
+      "rowCount": 27,
+      "status": "ok"
+    },
+    {
+      "label": "south-san-francisco schedule",
+      "rowCount": 22,
+      "status": "ok"
+    },
+    {
+      "label": "terra-nova schedule",
+      "rowCount": 28,
+      "status": "ok"
+    },
+    {
+      "label": "westmoor schedule",
+      "rowCount": 26,
+      "status": "ok"
+    },
+    {
+      "label": "sccal league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "sccal reported standings",
+      "rowCount": 6,
+      "status": "ok"
+    },
+    {
+      "label": "aptos schedule",
+      "rowCount": 17,
+      "status": "ok"
+    },
+    {
+      "label": "harbor schedule",
+      "rowCount": 27,
+      "status": "ok"
+    },
+    {
+      "label": "san-lorenzo-valley schedule",
+      "rowCount": 31,
+      "status": "ok"
+    },
+    {
+      "label": "santa-cruz schedule",
+      "rowCount": 30,
+      "status": "ok"
+    },
+    {
+      "label": "scotts-valley schedule",
+      "rowCount": 20,
+      "status": "ok"
+    },
+    {
+      "label": "soquel schedule",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
+      "label": "gabilan league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "mission league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "cypress league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "santa-lucia league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "gabilan reported standings",
+      "rowCount": 7,
+      "status": "ok"
+    },
+    {
+      "label": "mission reported standings",
+      "rowCount": 8,
+      "status": "ok"
+    },
+    {
+      "label": "cypress reported standings",
+      "rowCount": 8,
+      "status": "ok"
+    },
+    {
+      "label": "santa-lucia reported standings",
+      "rowCount": 8,
+      "status": "ok"
+    },
+    {
+      "label": "carmel schedule",
+      "rowCount": 30,
+      "status": "ok"
+    },
+    {
+      "label": "hollister schedule",
+      "rowCount": 33,
+      "status": "ok"
+    },
+    {
+      "label": "monterey schedule",
+      "rowCount": 20,
+      "status": "ok"
+    },
+    {
+      "label": "pacific-grove schedule",
+      "rowCount": 28,
+      "status": "ok"
+    },
+    {
+      "label": "palma schedule",
+      "rowCount": 30,
+      "status": "ok"
+    },
+    {
+      "label": "salinas schedule",
+      "rowCount": 29,
+      "status": "ok"
+    },
+    {
+      "label": "oakwood schedule",
+      "rowCount": 28,
+      "status": "ok"
+    },
+    {
+      "label": "alisal schedule",
+      "rowCount": 29,
+      "status": "ok"
+    },
+    {
+      "label": "marina-mariners schedule",
+      "rowCount": 34,
+      "status": "ok"
+    },
+    {
+      "label": "monte-vista-christian schedule",
+      "rowCount": 31,
+      "status": "ok"
+    },
+    {
+      "label": "north-salinas schedule",
+      "rowCount": 25,
+      "status": "ok"
+    },
+    {
+      "label": "rancho-san-juan schedule",
+      "rowCount": 25,
+      "status": "ok"
+    },
+    {
+      "label": "soledad schedule",
+      "rowCount": 27,
+      "status": "ok"
+    },
+    {
+      "label": "st-francis-watsonville schedule",
+      "rowCount": 28,
+      "status": "ok"
+    },
+    {
+      "label": "watsonville schedule",
+      "rowCount": 23,
+      "status": "ok"
+    },
+    {
+      "label": "everett-alvarez schedule",
+      "rowCount": 18,
+      "status": "ok"
+    },
+    {
+      "label": "gonzales schedule",
+      "rowCount": 19,
+      "status": "ok"
+    },
+    {
+      "label": "greenfield schedule",
+      "rowCount": 27,
+      "status": "ok"
+    },
+    {
+      "label": "king-city schedule",
+      "rowCount": 14,
+      "status": "ok"
+    },
+    {
+      "label": "north-monterey-county schedule",
+      "rowCount": 14,
+      "status": "ok"
+    },
+    {
+      "label": "pajaro-valley schedule",
+      "rowCount": 12,
+      "status": "ok"
+    },
+    {
+      "label": "seaside schedule",
+      "rowCount": 37,
+      "status": "ok"
+    },
+    {
+      "label": "stevenson schedule",
+      "rowCount": 23,
+      "status": "ok"
+    },
+    {
+      "label": "anzar schedule",
+      "rowCount": 9,
+      "status": "ok"
+    },
+    {
+      "label": "monterey-bay-academy schedule",
+      "rowCount": 4,
+      "status": "ok"
+    },
+    {
+      "label": "pacific-collegiate schedule",
+      "rowCount": 8,
+      "status": "ok"
+    },
+    {
+      "label": "york schedule",
+      "rowCount": 20,
+      "status": "ok"
+    },
+    {
+      "label": "ceiba schedule",
+      "rowCount": 6,
+      "status": "ok"
+    },
+    {
+      "label": "chartwell schedule",
+      "rowCount": 3,
+      "status": "ok"
+    },
+    {
+      "label": "kirby schedule",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
+      "label": "trinity-christian schedule",
+      "rowCount": 8,
+      "status": "ok"
+    },
+    {
+      "label": "psal-bay league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "psal-coast league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "psal-north league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "psal-south league metadata",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "psal-bay reported standings",
+      "rowCount": 5,
+      "status": "ok"
+    },
+    {
+      "label": "psal-coast reported standings",
+      "rowCount": 6,
+      "status": "ok"
+    },
+    {
+      "label": "psal-north reported standings",
+      "rowCount": 6,
+      "status": "ok"
+    },
+    {
+      "label": "psal-south reported standings",
+      "rowCount": 5,
+      "status": "ok"
+    },
+    {
+      "label": "design-tech schedule",
+      "rowCount": 29,
+      "status": "ok"
+    },
+    {
+      "label": "oceana schedule",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
+      "label": "summit-shasta schedule",
+      "rowCount": 25,
+      "status": "ok"
+    },
+    {
+      "label": "thomas-more schedule",
+      "rowCount": 27,
+      "status": "ok"
+    },
+    {
+      "label": "basis-silicon-valley schedule",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
+      "label": "university-prep schedule",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
+      "label": "cristo-rey-san-jose schedule",
+      "rowCount": 27,
+      "status": "ok"
+    },
+    {
+      "label": "kipp-san-jose schedule",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
+      "label": "nueva schedule",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
+      "label": "mountain-view-academy schedule",
+      "rowCount": 14,
+      "status": "ok"
+    },
+    {
+      "label": "north-valley-baptist schedule",
+      "rowCount": 18,
+      "status": "ok"
+    },
+    {
+      "label": "kehillah schedule",
+      "rowCount": 19,
+      "status": "ok"
+    },
+    {
+      "label": "kipp-esperanza schedule",
+      "rowCount": 29,
+      "status": "ok"
+    },
+    {
+      "label": "summit-prep schedule",
+      "rowCount": 11,
+      "status": "ok"
+    },
+    {
+      "label": "pacific-bay-christian schedule",
+      "rowCount": 15,
+      "status": "ok"
+    },
+    {
+      "label": "pescadero schedule",
+      "rowCount": 18,
+      "status": "ok"
+    },
+    {
+      "label": "sf-christian schedule",
+      "rowCount": 17,
+      "status": "ok"
+    },
+    {
+      "label": "cindy-avitia schedule",
+      "rowCount": 23,
+      "status": "ok"
+    },
+    {
+      "label": "kipp-navigate schedule",
+      "rowCount": 22,
+      "status": "ok"
+    },
+    {
+      "label": "summit-tahoma schedule",
+      "rowCount": 24,
+      "status": "ok"
+    },
+    {
+      "label": "east-palo-alto-academy schedule",
+      "rowCount": 20,
+      "status": "ok"
+    },
+    {
+      "label": "mid-peninsula schedule",
+      "rowCount": 19,
+      "status": "ok"
+    },
+    {
+      "label": "stratford schedule",
+      "rowCount": 19,
       "status": "ok"
     },
     {
@@ -325,48 +1222,43 @@
       "status": "ok"
     },
     {
-      "label": "sblive 2106-academic-athletic-association-aaa-d1 scoreboard 2026-11-23",
-      "rowCount": 0,
+      "label": "apostles-lutheran schedule",
+      "rowCount": 25,
       "status": "ok"
     },
     {
-      "label": "sblive 2106-academic-athletic-association-aaa-d1 scoreboard 2026-11-24",
-      "rowCount": 1,
+      "label": "calvary-christian-sj schedule",
+      "rowCount": 10,
       "status": "ok"
     },
     {
-      "label": "sblive 2106-academic-athletic-association-aaa-d1 scoreboard 2026-11-25",
-      "rowCount": 1,
+      "label": "chesterton-st-james schedule",
+      "rowCount": 18,
       "status": "ok"
     },
     {
-      "label": "sblive 2106-academic-athletic-association-aaa-d1 scoreboard 2026-11-28",
-      "rowCount": 2,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2106-academic-athletic-association-aaa-d1 scoreboard 2026-12-01",
-      "rowCount": 6,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2106-academic-athletic-association-aaa-d1 scoreboard 2026-12-02",
-      "rowCount": 2,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2106-academic-athletic-association-aaa-d1 scoreboard 2026-12-03",
+      "label": "granada-islamic schedule",
       "rowCount": 7,
       "status": "ok"
     },
     {
-      "label": "sblive 2106-academic-athletic-association-aaa-d1 scoreboard 2026-12-04",
-      "rowCount": 4,
+      "label": "hillbrook schedule",
+      "rowCount": 16,
       "status": "ok"
     },
     {
-      "label": "sblive 2106-academic-athletic-association-aaa-d1 scoreboard 2026-12-05",
-      "rowCount": 4,
+      "label": "khan-lab schedule",
+      "rowCount": 10,
+      "status": "ok"
+    },
+    {
+      "label": "rise-university-prep schedule",
+      "rowCount": 8,
+      "status": "ok"
+    },
+    {
+      "label": "silicon-valley-international schedule",
+      "rowCount": 23,
       "status": "ok"
     },
     {
@@ -375,53 +1267,148 @@
       "status": "ok"
     },
     {
-      "label": "sblive 2107-academic-athletic-association-aaa-d2 scoreboard 2026-11-23",
-      "rowCount": 1,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2107-academic-athletic-association-aaa-d2 scoreboard 2026-11-24",
-      "rowCount": 0,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2107-academic-athletic-association-aaa-d2 scoreboard 2026-11-25",
-      "rowCount": 0,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2107-academic-athletic-association-aaa-d2 scoreboard 2026-11-28",
-      "rowCount": 0,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2107-academic-athletic-association-aaa-d2 scoreboard 2026-12-01",
-      "rowCount": 2,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2107-academic-athletic-association-aaa-d2 scoreboard 2026-12-02",
-      "rowCount": 2,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2107-academic-athletic-association-aaa-d2 scoreboard 2026-12-03",
-      "rowCount": 0,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2107-academic-athletic-association-aaa-d2 scoreboard 2026-12-04",
-      "rowCount": 1,
-      "status": "ok"
-    },
-    {
-      "label": "sblive 2107-academic-athletic-association-aaa-d2 scoreboard 2026-12-05",
-      "rowCount": 0,
-      "status": "ok"
-    },
-    {
       "label": "sblive 2107-academic-athletic-association-aaa-d2 scoreboard 2026-12-07",
       "rowCount": 3,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2125-bval-mt-hamilton scoreboard 2026-12-05",
+      "rowCount": 4,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2125-bval-mt-hamilton scoreboard 2026-12-07",
+      "rowCount": 1,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2128-bval-west-valley scoreboard 2026-12-05",
+      "rowCount": 2,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2128-bval-west-valley scoreboard 2026-12-07",
+      "rowCount": 3,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2259-pcal-cypress scoreboard 2026-12-07",
+      "rowCount": 2,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2260-pcal-gabilan scoreboard 2026-12-07",
+      "rowCount": 0,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2261-pcal-mission scoreboard 2026-12-07",
+      "rowCount": 2,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2262-pcal-santa-lucia scoreboard 2026-12-07",
+      "rowCount": 0,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2263-pal-bay scoreboard 2026-12-05",
+      "rowCount": 4,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2263-pal-bay scoreboard 2026-12-07",
+      "rowCount": 2,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2264-pal-ocean scoreboard 2026-12-05",
+      "rowCount": 4,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2264-pal-ocean scoreboard 2026-12-07",
+      "rowCount": 3,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2272-psal-north scoreboard 2026-12-07",
+      "rowCount": 2,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2273-psal-south scoreboard 2026-12-07",
+      "rowCount": 2,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2282-scval-de-anza scoreboard 2026-12-05",
+      "rowCount": 3,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2282-scval-de-anza scoreboard 2026-12-07",
+      "rowCount": 2,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2283-scval-el-camino scoreboard 2026-12-05",
+      "rowCount": 2,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2283-scval-el-camino scoreboard 2026-12-07",
+      "rowCount": 2,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2284-sccal scoreboard 2026-12-05",
+      "rowCount": 2,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2284-sccal scoreboard 2026-12-07",
+      "rowCount": 1,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2326-wbal scoreboard 2026-12-05",
+      "rowCount": 7,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2326-wbal scoreboard 2026-12-07",
+      "rowCount": 1,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 2327-wcal scoreboard 2026-12-05",
+      "rowCount": 7,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 30792-psal-bay scoreboard 2026-12-07",
+      "rowCount": 4,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 31322-bval-santa-teresa-north scoreboard 2026-12-05",
+      "rowCount": 3,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 31322-bval-santa-teresa-north scoreboard 2026-12-07",
+      "rowCount": 2,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 31323-bval-santa-teresa-south scoreboard 2026-12-05",
+      "rowCount": 2,
+      "status": "ok"
+    },
+    {
+      "label": "sblive 31323-bval-santa-teresa-south scoreboard 2026-12-07",
+      "rowCount": 0,
       "status": "ok"
     },
     {
@@ -526,7 +1513,7 @@
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 224,
+      "rowCount": 225,
       "status": "ok"
     },
     {
@@ -561,7 +1548,7 @@
     }
   ],
   "today": "2026-12-07",
-  "warnings": 16,
+  "warnings": 26,
   "window": {
     "firstGame": "1900-01-01T16:30:00",
     "lastGame": "2027-02-16T19:30:00",

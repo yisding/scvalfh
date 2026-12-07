@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T16:16:34.581Z",
+  "fetchedAt": "2026-12-07T17:13:38.532Z",
   "fixtures": [
     {
       "claims": {
@@ -60,7 +60,7 @@
           "ref": "b778e0fa-9589-4899-a24c-483345349f67"
         }
       },
-      "id": "2026-11-17-name:drew-at-ruth-asawa-sota",
+      "id": "2026-11-17-name:drew-at-academy-sf",
       "published": [
         {
           "contestId": "b778e0fa-9589-4899-a24c-483345349f67"
@@ -8017,8 +8017,8 @@
             "away": {
               "city": "Palo Alto",
               "name": "Palo Alto",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 3,
               "slug": "palo-alto",
               "teamId": "a38a628c-c65f-487f-a65e-7264b6804ce0"
             },
@@ -8031,13 +8031,13 @@
             "dateKey": "2026-12-04",
             "dateLocal": "2026-12-04T19:00:00",
             "dateUtc": "2026-12-05T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Santa Clara",
               "name": "Wilcox",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "wilcox",
               "teamId": "4169ba3d-78d4-48ed-a4a4-2b79af41d3ee"
             },
@@ -8050,13 +8050,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-05T08:29:18",
+              "maxprepsModifiedOn": "2026-12-07T16:59:41",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/palo-alto-vs-wilcox-santa-clara/12-4-2026/?c=2cb4faa8-4501-43ce-a8ff-b404cd3c9f63",
@@ -8067,67 +8067,7 @@
             }
           },
           "ref": "2cb4faa8-4501-43ce-a8ff-b404cd3c9f63"
-        },
-        "sblive": [
-          {
-            "fill": {
-              "contestId": "2cb4faa8-4501-43ce-a8ff-b404cd3c9f63",
-              "published": {
-                "away": {
-                  "result": "W",
-                  "score": 3
-                },
-                "backfill": {
-                  "maxpreps": null,
-                  "note": "MaxPreps lists this game without a score, so the score is si.com’s.",
-                  "rule": "score-pending",
-                  "sbliveGameId": "6934528"
-                },
-                "decider": "REG",
-                "forfeitBy": null,
-                "home": {
-                  "result": "L",
-                  "score": 0
-                },
-                "isForfeit": false,
-                "isOt": false,
-                "otPeriods": 0,
-                "sbliveUrl": "https://www.si.com/high-school/stats/california/girls-soccer/games/6934528-palo-alto-vs-wilcox"
-              },
-              "rule": "score-pending"
-            },
-            "ref": "6934528",
-            "row": {
-              "dateIso": "2026-12-04T19:00:00.000-08:00",
-              "dateKey": "2026-12-04",
-              "gameTypeLabel": null,
-              "isFinal": true,
-              "isScored": true,
-              "origin": "scoreboard",
-              "sbliveGameId": "6934528",
-              "sides": [
-                {
-                  "name": "Palo Alto",
-                  "sbliveSchoolId": null,
-                  "sbliveTeamId": "367048",
-                  "score": 3,
-                  "slug": "palo-alto",
-                  "via": "team-id"
-                },
-                {
-                  "name": "Wilcox",
-                  "sbliveSchoolId": null,
-                  "sbliveTeamId": "368138",
-                  "score": 0,
-                  "slug": "wilcox",
-                  "via": "team-id"
-                }
-              ],
-              "url": "https://www.si.com/high-school/stats/california/girls-soccer/games/6934528-palo-alto-vs-wilcox"
-            },
-            "seenAt": "2026-12-06T22:01:51.503Z"
-          }
-        ]
+        }
       },
       "id": "2026-12-04-palo-alto-at-wilcox",
       "published": [
@@ -12440,16 +12380,7 @@
             }
           },
           "ref": "97d7da71-81f5-4fe0-a0be-63204c97c7bf"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Los Gatos"
-            },
-            "ref": "los-gatos:contest:97d7da71-81f5-4fe0-a0be-63204c97c7bf"
-          }
-        ]
+        }
       },
       "id": "2026-12-08-mitty-at-los-gatos",
       "published": [
@@ -15501,16 +15432,7 @@
             }
           },
           "ref": "fc71ce6b-f74a-46b9-8cec-47c580ca076c"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Sequoia"
-            },
-            "ref": "los-gatos:contest:fc71ce6b-f74a-46b9-8cec-47c580ca076c"
-          }
-        ]
+        }
       },
       "id": "2026-12-10-los-gatos-at-name:sequoia",
       "published": [
@@ -17473,7 +17395,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-06T23:36:56",
+              "maxprepsModifiedOn": "2026-12-07T16:32:34",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -18793,7 +18715,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-09-10T09:56:15",
+              "maxprepsModifiedOn": "2026-12-07T17:00:50",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -18806,7 +18728,7 @@
               "nfhsStream": "https://www.nfhsnetwork.com/events/north-monterey-county-high-school-castroville-ca/gamab3ffa71a5?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
             },
             "venue": {
-              "text": null
+              "text": "North Monterey County High School"
             }
           },
           "ref": "7132846f-ff97-4a29-99e0-274750d23b2b"
@@ -19892,72 +19814,6 @@
       "published": [
         {
           "contestId": "f4cd647d-4b23-46a6-ae9b-63cb364fb167"
-        }
-      ]
-    },
-    {
-      "claims": {
-        "maxpreps": {
-          "game": {
-            "away": {
-              "city": "Morgan Hill",
-              "name": "Oakwood",
-              "result": null,
-              "score": null,
-              "slug": null,
-              "teamId": "907cf09d-6f40-4fab-a06e-fcfb1f185047"
-            },
-            "contestId": "4a83b3f8-f50f-43b5-be74-344565a32eba",
-            "contestTypes": {
-              "away": 1,
-              "home": 1
-            },
-            "countsFor": null,
-            "dateKey": "2026-12-15",
-            "dateLocal": "2026-12-15T17:45:00",
-            "dateUtc": "2026-12-16T01:45:00Z",
-            "decider": null,
-            "forfeitBy": null,
-            "home": {
-              "city": "Salinas",
-              "name": "Everett Alvarez",
-              "result": null,
-              "score": null,
-              "slug": "everett-alvarez",
-              "teamId": "783e6de8-bd47-447c-9a87-3923e84f99e0"
-            },
-            "isDateTba": false,
-            "isForfeit": false,
-            "isLeague": false,
-            "isOt": false,
-            "isTimeTba": false,
-            "leagueDivision": null,
-            "otPeriods": 0,
-            "postseason": null,
-            "provenance": {
-              "maxprepsModifiedOn": "2026-12-07T08:30:13",
-              "schedule": "maxpreps-api",
-              "scores": "maxpreps-api"
-            },
-            "shootout": null,
-            "site": "home",
-            "status": "scheduled",
-            "urls": {
-              "goFan": "https://gofan.co/event/7083060?utm_medium=referral&utm_source=maxpreps&utm_campaign=team-schedule-list&utm_content=pre",
-              "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/everett-alvarez-salinas-vs-oakwood-morgan-hill/12-15-2026/?c=4a83b3f8-f50f-43b5-be74-344565a32eba",
-              "nfhsStream": "https://www.nfhsnetwork.com/events/everett-alvarez-high-school-salinas-ca/gamf51aebdc13?maxpreps=maxpreps&utm_campaign=team-schedule-list&utm_medium=referral&utm_source=maxpreps&utm_content=pre"
-            },
-            "venue": {
-              "text": "Everett Alvarez High School"
-            }
-          },
-          "ref": "4a83b3f8-f50f-43b5-be74-344565a32eba"
-        }
-      },
-      "id": "2026-12-15-name:oakwood-at-everett-alvarez",
-      "published": [
-        {
-          "contestId": "4a83b3f8-f50f-43b5-be74-344565a32eba"
         }
       ]
     },
@@ -22723,7 +22579,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-11-27T08:29:21",
+              "maxprepsModifiedOn": "2026-12-07T17:00:42",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -24060,16 +23916,7 @@
             }
           },
           "ref": "58d7e387-8e9d-40bb-b1ac-4a2c09b29e51"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Los Gatos"
-            },
-            "ref": "los-gatos:contest:58d7e387-8e9d-40bb-b1ac-4a2c09b29e51"
-          }
-        ]
+        }
       },
       "id": "2026-12-21-name:aptos-at-los-gatos",
       "published": [
@@ -24184,7 +24031,7 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-03T23:36:06",
+              "maxprepsModifiedOn": "2026-12-07T16:59:39",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
@@ -27267,15 +27114,7 @@
             }
           },
           "ref": "de-anza:2027-01-06:gunn@palo-alto"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "venueName": "Palo Alto"
-            },
-            "ref": "palo-alto:contest:132b318d-13f0-4ae0-bdb1-2d07d2405eed"
-          }
-        ]
+        }
       },
       "id": "2027-01-06-gunn-at-palo-alto",
       "published": [
@@ -27498,16 +27337,7 @@
             }
           },
           "ref": "de-anza:2027-01-06:los-gatos@los-altos"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Los Altos"
-            },
-            "ref": "los-gatos:contest:9dfd8ab5-d9cf-4cdf-a7d8-ef4480188094"
-          }
-        ]
+        }
       },
       "id": "2027-01-06-los-gatos-at-los-altos",
       "published": [
@@ -30900,16 +30730,7 @@
             }
           },
           "ref": "de-anza:2027-01-08:homestead@los-gatos"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Los Gatos"
-            },
-            "ref": "los-gatos:contest:53146b2d-1752-483e-9a05-a96a8f33d8b6"
-          }
-        ]
+        }
       },
       "id": "2027-01-08-homestead-at-los-gatos",
       "published": [
@@ -31330,15 +31151,7 @@
             }
           },
           "ref": "de-anza:2027-01-08:palo-alto@mountain-view"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "venueName": "Mtn. View"
-            },
-            "ref": "palo-alto:contest:840a71ca-01a7-45b3-800c-d47d3e0d6b45"
-          }
-        ]
+        }
       },
       "id": "2027-01-08-palo-alto-at-mountain-view",
       "published": [
@@ -36027,23 +35840,7 @@
             }
           },
           "ref": "de-anza:2027-01-13:los-gatos@palo-alto"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Palo Alto"
-            },
-            "ref": "los-gatos:contest:fc8c563a-5fb7-47d8-a60c-07b5ff218c19"
-          },
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Palo Alto"
-            },
-            "ref": "palo-alto:contest:fc8c563a-5fb7-47d8-a60c-07b5ff218c19"
-          }
-        ]
+        }
       },
       "id": "2027-01-13-los-gatos-at-palo-alto",
       "published": [
@@ -40033,15 +39830,7 @@
             }
           },
           "ref": "de-anza:2027-01-15:palo-alto@los-altos"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "venueName": "Los Altos"
-            },
-            "ref": "palo-alto:contest:586684af-887d-4542-b0b7-9e8e67e91154"
-          }
-        ]
+        }
       },
       "id": "2027-01-15-palo-alto-at-los-altos",
       "published": [
@@ -40396,16 +40185,7 @@
             }
           },
           "ref": "de-anza:2027-01-15:santa-clara@los-gatos"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Los Gatos"
-            },
-            "ref": "los-gatos:contest:693f916d-5406-4421-9c65-4566c599fde5"
-          }
-        ]
+        }
       },
       "id": "2027-01-15-santa-clara-at-los-gatos",
       "published": [
@@ -44163,15 +43943,7 @@
             }
           },
           "ref": "de-anza:2027-01-20:homestead@palo-alto"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "venueName": "Palo Alto"
-            },
-            "ref": "palo-alto:contest:1ce80e42-5022-4b5b-a343-4cf58e3b2d97"
-          }
-        ]
+        }
       },
       "id": "2027-01-20-homestead-at-palo-alto",
       "published": [
@@ -44551,16 +44323,7 @@
             }
           },
           "ref": "de-anza:2027-01-20:los-gatos@gunn"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Gunn"
-            },
-            "ref": "los-gatos:contest:3415fe28-9a0d-4008-a347-7ec5b6fb9c24"
-          }
-        ]
+        }
       },
       "id": "2027-01-20-los-gatos-at-gunn",
       "published": [
@@ -48161,16 +47924,7 @@
             }
           },
           "ref": "de-anza:2027-01-22:mountain-view@los-gatos"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Los Gatos"
-            },
-            "ref": "los-gatos:contest:543df7b8-0723-4300-adc2-69998109921c"
-          }
-        ]
+        }
       },
       "id": "2027-01-22-mountain-view-at-los-gatos",
       "published": [
@@ -49773,15 +49527,7 @@
             }
           },
           "ref": "de-anza:2027-01-25:palo-alto@santa-clara"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "venueName": "Santa Clara"
-            },
-            "ref": "palo-alto:contest:37d2b5aa-8f35-4990-aada-22ee363c9360"
-          }
-        ]
+        }
       },
       "id": "2027-01-25-palo-alto-at-santa-clara",
       "published": [
@@ -53115,16 +52861,7 @@
             }
           },
           "ref": "de-anza:2027-01-27:los-altos@los-gatos"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Los Gatos"
-            },
-            "ref": "los-gatos:contest:31f31dfa-ef48-44a8-b60c-607b62766f2c"
-          }
-        ]
+        }
       },
       "id": "2027-01-27-los-altos-at-los-gatos",
       "published": [
@@ -53413,15 +53150,7 @@
             }
           },
           "ref": "de-anza:2027-01-27:palo-alto@gunn"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "venueName": "Gunn"
-            },
-            "ref": "palo-alto:contest:1264086e-0507-47c7-ae6a-0c80a871cbd1"
-          }
-        ]
+        }
       },
       "id": "2027-01-27-palo-alto-at-gunn",
       "published": [
@@ -57030,15 +56759,7 @@
             }
           },
           "ref": "de-anza:2027-01-29:los-gatos@homestead"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "venueName": "Homestead"
-            },
-            "ref": "los-gatos:contest:ebbe2042-80fe-4aeb-8027-f8e794033b14"
-          }
-        ]
+        }
       },
       "id": "2027-01-29-los-gatos-at-homestead",
       "published": [
@@ -57195,15 +56916,7 @@
             }
           },
           "ref": "de-anza:2027-01-29:mountain-view@palo-alto"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "venueName": "Palo Alto"
-            },
-            "ref": "palo-alto:contest:346e8405-afd8-457a-bf39-c5df82899c3b"
-          }
-        ]
+        }
       },
       "id": "2027-01-29-mountain-view-at-palo-alto",
       "published": [
@@ -62850,23 +62563,7 @@
             }
           },
           "ref": "de-anza:2027-02-03:palo-alto@los-gatos"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Los Gatos"
-            },
-            "ref": "los-gatos:contest:9bdee190-a426-449a-84b5-fffd84e16063"
-          },
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Los Gatos"
-            },
-            "ref": "palo-alto:contest:9bdee190-a426-449a-84b5-fffd84e16063"
-          }
-        ]
+        }
       },
       "id": "2027-02-03-palo-alto-at-los-gatos",
       "published": [
@@ -66403,15 +66100,7 @@
             }
           },
           "ref": "de-anza:2027-02-05:los-altos@palo-alto"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "venueName": "Palo Alto"
-            },
-            "ref": "palo-alto:contest:1133cabf-8dd7-4395-b863-967e0911b783"
-          }
-        ]
+        }
       },
       "id": "2027-02-05-los-altos-at-palo-alto",
       "published": [
@@ -66502,16 +66191,7 @@
             }
           },
           "ref": "de-anza:2027-02-05:los-gatos@santa-clara"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Santa Clara"
-            },
-            "ref": "los-gatos:contest:29c10a90-4405-4112-b1d5-fa2266db1f20"
-          }
-        ]
+        }
       },
       "id": "2027-02-05-los-gatos-at-santa-clara",
       "published": [
@@ -70988,16 +70668,7 @@
             }
           },
           "ref": "de-anza:2027-02-10:gunn@los-gatos"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Los Gatos"
-            },
-            "ref": "los-gatos:contest:315c0ec6-0de3-4f25-974d-a91c2967cca9"
-          }
-        ]
+        }
       },
       "id": "2027-02-10-gunn-at-los-gatos",
       "published": [
@@ -71418,16 +71089,7 @@
             }
           },
           "ref": "de-anza:2027-02-10:palo-alto@homestead"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Homestead"
-            },
-            "ref": "palo-alto:contest:71f01d04-4562-4ede-8068-9219f19e634e"
-          }
-        ]
+        }
       },
       "id": "2027-02-10-palo-alto-at-homestead",
       "published": [
@@ -74875,16 +74537,7 @@
             }
           },
           "ref": "de-anza:2027-02-12:los-gatos@mountain-view"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "timeConfirmed": true,
-              "venueName": "Mountain View"
-            },
-            "ref": "los-gatos:contest:c3dfadfb-9c98-405b-b9ee-34f4922ab0cf"
-          }
-        ]
+        }
       },
       "id": "2027-02-12-los-gatos-at-mountain-view",
       "published": [
@@ -77635,15 +77288,7 @@
             }
           },
           "ref": "de-anza:2027-02-17:santa-clara@palo-alto"
-        },
-        "vnn": [
-          {
-            "applied": {
-              "venueName": "Palo Alto"
-            },
-            "ref": "palo-alto:contest:634cb4d3-c508-4c12-8bd4-fd959c9bedd5"
-          }
-        ]
+        }
       },
       "id": "2027-02-17-santa-clara-at-palo-alto",
       "published": [

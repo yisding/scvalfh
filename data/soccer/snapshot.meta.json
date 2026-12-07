@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0",
-  "contentHash": "ac173a36f345186e30d797dad836f029ebf56e66e9f083cb4dd668b8106d4b20",
+  "contentHash": "9697a422354227daa69909e96577e1075a4accbcf5e0c602ec037b3585f2c0b9",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -34,7 +34,7 @@
       "pcal": {
         "backfilled": 5,
         "finals": 40,
-        "games": 219,
+        "games": 218,
         "leagueGames": 110,
         "teams": 27
       },
@@ -53,7 +53,7 @@
         "teams": 6
       },
       "scval": {
-        "backfilled": 2,
+        "backfilled": 1,
         "finals": 33,
         "games": 166,
         "leagueGames": 92,
@@ -75,20 +75,20 @@
       }
     },
     "finals": 142,
-    "games": 1033,
+    "games": 1032,
     "leagueGames": 697,
-    "mismatches": 16,
+    "mismatches": 14,
     "pending": 7,
     "teams": 136
   },
   "crossCheck": {
     "agreements": 34,
-    "backfilled": 7,
+    "backfilled": 6,
     "compared": 119,
     "conflicts": 2,
     "sbliveOnlyScored": 6
   },
-  "fetchedAt": "2026-12-07T16:16:34.581Z",
+  "fetchedAt": "2026-12-07T17:13:38.532Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -288,7 +288,7 @@
     {
       "label": "SCVAL · De Anza official schedule revision check",
       "rowCount": null,
-      "status": "error"
+      "status": "ok"
     },
     {
       "label": "SCVAL · El Camino official schedule (bundled copy)",
@@ -1341,16 +1341,6 @@
       "status": "ok"
     },
     {
-      "label": "los-gatos school calendar",
-      "rowCount": 34,
-      "status": "ok"
-    },
-    {
-      "label": "palo-alto school calendar",
-      "rowCount": 24,
-      "status": "ok"
-    },
-    {
       "label": "cifsshome.org Central Coast Section field hockey",
       "rowCount": 52,
       "status": "ok"
@@ -1392,7 +1382,7 @@
     }
   ],
   "today": "2026-12-07",
-  "warnings": 56,
+  "warnings": 44,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:30:00",
