@@ -61,10 +61,11 @@ import {
   UNBRACKETED_LEAGUE_IDS,
   getLeague,
   getSection,
+  regionOf,
   sectionOf,
 } from '../../lib/leagues';
 import { ordersByRecord } from '../../lib/standings/order';
-import type { LeagueId } from '../../lib/types';
+import type { LeagueId, RegionId } from '../../lib/types';
 import { ccsFirstDay, ccsLastDay, ccsRoundDays, requireCcs } from '../../lib/league-config/sections';
 import { SPORT } from '../../lib/sports/current';
 
@@ -102,6 +103,8 @@ import { SPORT } from '../../lib/sports/current';
  *  6. One section per unbracketed league (`#eal`): the Northern Section's Super Regional publishes no bracket,
  *     so the section is its result in a sentence, its games by day (UnbracketedResults), the rule, the
  *     Guidelines and the streams, word for word as before.
+ *  7. One card per NorCal group with no postseason (`#independents`, the basketball build's CCS independents), as
+ *     the SoCal ones below: inside this block, so the region switch never hides it from a NorCal reader.
  *
  * SoCal (`<div id="socal" data-region-scope>`): the San Diego Section's own published brackets first
  * (`#sds-bracket`, once the owner has transcribed them into data/field-hockey/sds-brackets-2026.json; nothing on the
@@ -284,6 +287,49 @@ export default function PlayoffsPage() {
   const hrefs: Record<string, string> = Object.fromEntries(summaries.map((s) => [s.id, `#${s.id}`]));
 
   const noPostseasonLeagues = summaries.filter((s) => NO_POSTSEASON_LEAGUE_IDS.includes(s.id));
+  // The no-postseason leagues, each inside its own region's block (a NorCal group, the basketball build's CCS
+  // independents, would be hidden in the SoCal one): grouped by section, as below.
+  const noPostseasonIn = (region: RegionId) => {
+    const inRegion = noPostseasonLeagues.filter((l) => regionOf(l.id) === region);
+    return (
+      <>
+        {/* A section's outside tournament (the Tournament of Champions) is the postseason its no-postseason
+            leagues share (the Sunset and the LA independents): one section of its own, its games first, then
+            each of those leagues' own sections. A no-postseason league with no such tournament gets its section alone. */}
+        {[...new Set(inRegion.map((l) => sectionOf(l.id).id))].map((sectionId) => {
+          const leaguesOf = inRegion.filter((l) => sectionOf(l.id).id === sectionId);
+          const event = sectionOf(leaguesOf[0].id).outsideTournament;
+          if (!event) return leaguesOf.map((league) => <NoPostseasonCard key={league.id} summary={league} />);
+          return (
+            <OutsideTournament
+              key={event.id}
+              id={event.id}
+              view={buildOutsideTournamentView(event, games)}
+              bracket={
+                event.bracket ? (
+                  <TournamentBracket
+                    view={tournamentBracketView(
+                      event.bracket.games,
+                      games.filter((g) => g.postseason?.kind === 'outside-tournament'),
+                      today,
+                      sectionOf(leaguesOf[0].id).shootout?.words ?? 'a shootout',
+                    )}
+                    name={event.name}
+                    idPrefix={event.id}
+                    basis={event.bracket.basis}
+                  />
+                ) : undefined
+              }
+            >
+              {leaguesOf.map((league) => (
+                <NoPostseasonCard key={league.id} summary={league} />
+              ))}
+            </OutsideTournament>
+          );
+        })}
+      </>
+    );
+  };
   const sds = sectionPlayoffs();
 
   // The note under the qualification tables, dated on the snapshot's day against the seeding meeting (a whole
@@ -559,44 +605,12 @@ export default function PlayoffsPage() {
             </section>
           );
         })}
+        {noPostseasonIn('norcal')}
       </div>
 
       <div id="socal" data-region-scope="socal" role="region" aria-label="Southern California">
         {sds ? <SectionPlayoffs {...sds} /> : null}
-        {/* A section's outside tournament (the Tournament of Champions) is the postseason its no-postseason
-            leagues share (the Sunset and the LA independents): one section of its own, its games first, then
-            each of those leagues' own sections. A no-postseason league with no such tournament gets its section alone. */}
-        {[...new Set(noPostseasonLeagues.map((l) => sectionOf(l.id).id))].map((sectionId) => {
-          const leaguesOf = noPostseasonLeagues.filter((l) => sectionOf(l.id).id === sectionId);
-          const event = sectionOf(leaguesOf[0].id).outsideTournament;
-          if (!event) return leaguesOf.map((league) => <NoPostseasonCard key={league.id} summary={league} />);
-          return (
-            <OutsideTournament
-              key={event.id}
-              id={event.id}
-              view={buildOutsideTournamentView(event, games)}
-              bracket={
-                event.bracket ? (
-                  <TournamentBracket
-                    view={tournamentBracketView(
-                      event.bracket.games,
-                      games.filter((g) => g.postseason?.kind === 'outside-tournament'),
-                      today,
-                      sectionOf(leaguesOf[0].id).shootout?.words ?? 'a shootout',
-                    )}
-                    name={event.name}
-                    idPrefix={event.id}
-                    basis={event.bracket.basis}
-                  />
-                ) : undefined
-              }
-            >
-              {leaguesOf.map((league) => (
-                <NoPostseasonCard key={league.id} summary={league} />
-              ))}
-            </OutsideTournament>
-          );
-        })}
+        {noPostseasonIn('socal')}
       </div>
     </div>
   );
