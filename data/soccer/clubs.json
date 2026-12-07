@@ -32,7 +32,8 @@
     "Other forms of a name, in the script, 2026-12-03 (the owner's question: why Menlo's Addi Bruni was not tied to Bay Area Surf; then \"add nicknames to the script, add the ties\"). MaxPreps lists her as Addi; Bay Area Surf's two ECNL rosters list Addison Bruni, and the league-roster rule's rule 1 asks for the same name, so pnpm compare-club-rosters never showed her: the 2026-11-28 pass over other forms of a name was run by hand, before Menlo had a roster. The comparison now also compares a row that no roster row is named as with the rows named another form of it (lib/players/club-rosters.ts), and lists such a match apart, for a person to check. All 18 it listed for soccer were checked, every cited roster re-read live that day. Tied, 14 (each league-roster source names the roster's spelling in rosterName; medium and current unless said): Addi Bruni (Menlo) to Bay Area Surf as Addison, high, her PrepSoccer page naming Menlo School and the club; Bella Porten and Camilia Rivas (Menlo) to Stanford Strikers and Bay Area Surf as Isabella and Camelia; Kalliana Flora (Santa Clara) to Pleasanton RAGE; Ellie Torres-Guiang (Lynbrook), Ashley Haejin Cho (Milpitas) and Ishanvi Shande (Silver Creek, as Shinde) to Almaden FC on its Hudl rosters; Anika Mann (Piedmont Hills) to Alum Rock FC as Anaika; Kaylee Benson (Sobrato) to De Anza Force as Bensan, on the roster that lists her teammate Lea Bensan; Jessica Lashgari (Valley Christian) to Bay Area Surf as Jessica Ariana Lashgari, the name her own claimed PrepSoccer page gives with the school; Giuliana (GiGi) Borello (Valley Christian) to De Anza Force; Lara Rezende (El Camino) to Burlingame SC as Lara Dezotti Rezende; Sam Alvarado-Castillo (Hollister) to Pajaro Valley as Samantha; and, JV, Madaline Guevara (Santa Teresa) to Bay Area Surf as Madeline. Left out, 4: Ellie Kim (Nueva; Burlingame SC's Eleanor Kim: a common name, a nickname with several full forms, and nothing else behind it); Emily Bartolo Santos (Half Moon Bay JV; Bay Area Surf's Emmily Santos is another player, whose claimed PrepSoccer page names El Cerrito and the class of 2029); and two pairs that are two names, Grace Wagner and Grace Walker (Menlo-Atherton), Emily Cheng and Emily Zheng (San Mateo).",
     "PrepSoccer pages, 2026-12-03. An address probe of prepsoccer.com/player/<first-last>[-N]/ for every varsity and JV row (2,250 rows, the registry's other names for a person included: 2,352 addresses, one request at a time, 141 live) found 39 row-page pairs whose school link leads to the row's own school in its own city, for 36 players; every one was read again in a second run, with no difference. The 33 pages that say the player has claimed them (32 of these, and Jessica Lashgari's, found under the full name her club roster gives) are linked as profiles (data/player-accounts.json, platform prepsoccer; owner decision of that day). Ties: Kaya Schaefer (Leigh) to Los Gatos United, high and listed (the page was last modified on 2025-05-19, and her Almaden FC tie is current on its roster); and 8 ties made from a league roster alone gain the page, which names the school, and are now high: leigh / Ava Perez (almaden-fc), burlingame / Ella Vuong (bay-area-surf), menlo / Everleigh Porter (de-anza-force), crystal-springs / Fiona Alston (de-anza-force), notre-dame-san-jose / Jasmine Vemuri (almaden-fc), independence / Joscelyn Santa Cruz (stanford-strikers-fc), willow-glen / Lelie Vatton Raclot (bay-area-surf), piedmont-hills / Megan Tran (bay-area-surf). Not used: pages whose school link leads to a namesake school (Valley Christian in Cerritos, Mountain View in El Monte, Los Altos in Hacienda Heights, Piedmont for Piedmont Hills) or to another school than the row's (Del Mar for a Mitty row, Saint Francis for a Milpitas row), and the 68 pages read that name no school.",
     "Other forms of a name, 2026-12-06 (the owner asked for the other sports to be checked as volleyball's had been). pnpm compare-club-rosters listed 4 rows matched only under another form of the name, three of them left out on 2026-12-03. Tied: Scotts Valley's Jessi Dunn (the school's own roster's name for her; MaxPreps lists her as Jessica Dunn) to Valley United FC, whose N1 G2008 White roster on GotSport Rankings lists Jessica Dunn (read again live), rosterName on the source. Ruled out (notSame, the list pnpm compare-club-rosters reads since that day): Half Moon Bay's JV Emily Bartolo Santos is not Bay Area Surf's Emmily Santos, an El Cerrito player of the class of 2029 by her claimed PrepSoccer page and her MaxPreps page (three roster rows); San Mateo's Emily Cheng is not MVLA's Emily Zheng (two surnames; MaxPreps has spelled her Cheng for three seasons, class of 2028, and MVLA's ECNL RL roster gives Emily Zheng the class of 2027). Left: Nueva's Ellie Kim and Burlingame SC's Eleanor Kim (class of 2028, a goalkeeper): a common name, and Ellie is short for more names than Eleanor.",
-    "Matches under the players' own names, 2026-12-06 (the owner asked for them after the other forms of a name). pnpm compare-club-rosters listed 69 rows (66 players), most at schools whose rosters were posted since 2026-12-03 (Hillsdale 12 players, Woodside 12, Sacred Heart Cathedral 11, Presentation 8, Terra Nova 8, Scotts Valley 5). Every cited roster was read again live the same day (39 AthleteOne team pages through the leagues' own pages, 16 GotSport Rankings rosters and Almaden FC's Hudl roster as displayed in Chromium); every row was there as kept. Tied, 63 players (64 ties), current for 2026-27: 39 on an ECNL or ECNL RL roster (two of them on a GotSport roster of the same club too), 24 on GotSport Rankings rosters on birth years, 1 on Hudl; by club De Anza Force 7, Bay Area Surf 7, San Mateo County FC 6, Marin FC 5, MVLA 5, Burlingame 4, JSC 4, Valley United (SVSLV) 4, SF Aftershocks 3, SF Glens 3, San Bruno Lowen 83 3, Santa Cruz United 3, Almaden FC 2, Los Gatos United 2, Stanford Strikers 2, and one each at CVSJ, Pleasanton Rage, Silicon Valley SA and SF United. All medium but one: Sacred Heart Cathedral's Francesca Johnson (Bay Area Surf ECNL G2008/09), a common name at a club far from the school, is high on the school's own article (shcathletics.com, 2026-02-12), which names her, the class of 2027 and Bay Area Surf; the article is of her commitment to Duke, added to data/commitments.json the same day at the owner's request (high; the school's article, her claimed PrepSoccer page and SoccerWire's page). Hillsdale's Areya-Sol Garcia is on MVLA's 2026-27 ECNL rosters (its goalkeeper) and on San Mateo County FC's undated GotSport rosters: tied to MVLA, current, and to San Mateo County FC, past. Hillsdale's Caitlyn Yuen is tied to Pleasanton Rage, across the bay, as Tanisha Rameshkumar was. Left out as before, a common name at a club far from the school with no other page: Taylor Williams (Branham; Marin FC), Alexia Ramirez (Evergreen Valley JV; Mustang) and Johanna Hernandez (Monterey; Almaden FC)."
+    "Matches under the players' own names, 2026-12-06 (the owner asked for them after the other forms of a name). pnpm compare-club-rosters listed 69 rows (66 players), most at schools whose rosters were posted since 2026-12-03 (Hillsdale 12 players, Woodside 12, Sacred Heart Cathedral 11, Presentation 8, Terra Nova 8, Scotts Valley 5). Every cited roster was read again live the same day (39 AthleteOne team pages through the leagues' own pages, 16 GotSport Rankings rosters and Almaden FC's Hudl roster as displayed in Chromium); every row was there as kept. Tied, 63 players (64 ties), current for 2026-27: 39 on an ECNL or ECNL RL roster (two of them on a GotSport roster of the same club too), 24 on GotSport Rankings rosters on birth years, 1 on Hudl; by club De Anza Force 7, Bay Area Surf 7, San Mateo County FC 6, Marin FC 5, MVLA 5, Burlingame 4, JSC 4, Valley United (SVSLV) 4, SF Aftershocks 3, SF Glens 3, San Bruno Lowen 83 3, Santa Cruz United 3, Almaden FC 2, Los Gatos United 2, Stanford Strikers 2, and one each at CVSJ, Pleasanton Rage, Silicon Valley SA and SF United. All medium but one: Sacred Heart Cathedral's Francesca Johnson (Bay Area Surf ECNL G2008/09), a common name at a club far from the school, is high on the school's own article (shcathletics.com, 2026-02-12), which names her, the class of 2027 and Bay Area Surf; the article is of her commitment to Duke, added to data/commitments.json the same day at the owner's request (high; the school's article, her claimed PrepSoccer page and SoccerWire's page). Hillsdale's Areya-Sol Garcia is on MVLA's 2026-27 ECNL rosters (its goalkeeper) and on San Mateo County FC's undated GotSport rosters: tied to MVLA, current, and to San Mateo County FC, past. Hillsdale's Caitlyn Yuen is tied to Pleasanton Rage, across the bay, as Tanisha Rameshkumar was. Left out as before, a common name at a club far from the school with no other page: Taylor Williams (Branham; Marin FC), Alexia Ramirez (Evergreen Valley JV; Mustang) and Johanna Hernandez (Monterey; Almaden FC).",
+    "The San Francisco AAA's teams, 2026-12-07 (the owner asked for club ties for the schools added that day, after basketball's). The AAA's 13 girls soccer teams joined the build that day. pnpm compare-club-rosters then listed 21 matches clubs.json did not cite; every cited roster was read again live (the ECNL team pages' own data, GotSport's pages as displayed in Chromium). Tied, 17, all current for 2026-27: 12 AAA players, medium on the league-roster rule, at San Francisco Elite Academy (Layla Marin-Valencia of ICA; Lincoln's Kaley Huynh and Sarai Aguilar; Lowell's Finley Rauseo and, on JV, Ava Chanthyasack and Elena Florensa), SF United FC (Galileo's Maizie Rosen, Lincoln's Kailah O'Doherty, Washington's Avril Arevalo Esparza), SF Aftershocks FC (Lowell's Agnes Zhu) and Palo Alto SC (Balboa's Rosalie Porter and ICA's Leslie Jeronimo, distinctive names on one ECNL RL team, though the club is down the Peninsula); Alisal's four, uncited until then, at El Camino FC Salinas in the school's own city (Jazlynne Cruz, Yuridia Raya; Marbella Birruete and Grecia Perez on the N1 G2008/09 roster's birth years, Birruete's ECNL RL row being a class off and not cited); and Washington's April Bieber, high, at SF Seals: her row has no grade, and her own MaxPreps career page names the club and the U19 team that the U19G Black roster is. A reading of the MaxPreps career page of every AAA row (384 pages) found that one and Sarai Aguilar's, whose tie it makes high; a PrepSoccer probe of every AAA row (390 addresses) found no page of an AAA player that names a club. Left out: 17 AAA rows on a San Francisco club's roster (SF United FC, SF Glens, SF Seals, SF Aftershocks) whose row has no grade yet and whose roster gives no class year, so the class cannot be checked; Galileo's Gabriela Pereira (Marin FC's rosters give the class of 2029, a year off, with nothing else behind it); Lowell JV's Maria Lopez (Force's Marisa Lopez, a common name at a club far from the school); Lincoln's Isabella Gonzalez (the name is at two schools); and five rows at clubs with no record (Association FC, Elk Grove Soccer twice, Davis Legacy, and a GA 09/10 team no club record maps). The JV and no-grade rows can be compared again when MaxPreps posts their grades."
   ],
   "clubs": [
     {
@@ -18672,6 +18673,410 @@
         }
       ],
       "basis": "The club's roster on GotSport Rankings (Girls Academy 2026-27, Northwest conference: 08/09G GA; born 2008/2009) lists a player of this name; under the league-roster rule's birth-year tier (lib/players/club-rosters.ts) the class of 2027 is one those birth years admit. The page names no school and gives no class year or date. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (San Francisco). Medium. Status current: a club roster read this season lists the player. Found 2026-12-06 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), after the school's roster was first read; every cited roster read again live the same day (the page as displayed in Chromium)."
+    },
+    {
+      "playerId": "pd183a7c58b",
+      "name": "Jazlynne Cruz",
+      "club": "el-camino-fc-salinas",
+      "clubTeam": "El Camino FC Salinas - ECNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/108122/41212",
+          "kind": "league-roster",
+          "quote": "El Camino FC Salinas - ECNL RL G2009/10 | Cruz, Jazlynne | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): (ECNL RL Girls NorCal 2026-27: El Camino FC Salinas - ECNL RL G2009/10) lists a player of this name, class of 2029 by the row's grade, which the ECNL roster repeats. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (Salinas, on the Central Coast). Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), the school's rows uncited until then; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "pa2f41921c7",
+      "name": "Marbella Birruete",
+      "club": "el-camino-fc-salinas",
+      "clubTeam": "N1 G2008/09 (CA)",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/71089/roster",
+          "kind": "league-roster",
+          "quote": "N1 G2008/09 (CA) | Birruete | Marbella | No Position Listed",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The club's roster on GotSport Rankings (NorCal N1 League 2026-27: N1 G2008/09 (CA); born 2008/2009) lists a player of this name; under the league-roster rule's birth-year tier the class of 2027 is one those birth years admit. The page names no school and gives no class year or date. Her ECNL RL row at the same club gives the class of 2028, one year off, so it is not cited. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (Salinas, on the Central Coast). Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), the school's rows uncited until then; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "p6823f62f2c",
+      "name": "Yuridia Raya",
+      "club": "el-camino-fc-salinas",
+      "clubTeam": "El Camino FC Salinas - ECNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/108122/41212",
+          "kind": "league-roster",
+          "quote": "El Camino FC Salinas - ECNL RL G2009/10 | Raya, Yuridia | Forward | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://rankings.gotsport.com/teams/71103/roster",
+          "kind": "league-roster",
+          "quote": "G2009/10 | Raya | Yuridia | No Position Listed",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): (ECNL RL Girls NorCal 2026-27: El Camino FC Salinas - ECNL RL G2009/10; NorCal Premier Fall League 2026-27 (U8-U19): G2009/10; born 2009/2010) lists a player of this name, class of 2028 by the row's grade (the ECNL roster gives no class year; the GotSport roster's birth years admit it). No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (Salinas, on the Central Coast). Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), the school's rows uncited until then; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "p1da35b1367",
+      "name": "Grecia Perez",
+      "club": "el-camino-fc-salinas",
+      "clubTeam": "N1 G2008/09 (CA)",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/71089/roster",
+          "kind": "league-roster",
+          "quote": "N1 G2008/09 (CA) | Perez | Grecia | No Position Listed",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "The club's roster on GotSport Rankings (NorCal N1 League 2026-27: N1 G2008/09 (CA); born 2008/2009) lists a player of this name; under the league-roster rule's birth-year tier the class of 2027 is one those birth years admit. The page names no school and gives no class year or date. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (Salinas, on the Central Coast). Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), the school's rows uncited until then; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "p133f2c411f",
+      "name": "Rosalie Porter",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "Palo Alto SC ECNL RL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133528/41213",
+          "kind": "league-roster",
+          "quote": "Palo Alto SC ECNL RL G2008/09 | Porter, Rosalie | Goal Keeper | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): (ECNL RL Girls NorCal 2026-27: Palo Alto SC ECNL RL G2008/09) lists a player of this name with class year 2028, and the roster row has no grade, so the class year is the roster's own (rule 2 as loosened on 2026-11-25). No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (Palo Alto, in the South Bay), south of the school's city. Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), after the San Francisco AAA's rosters joined the build; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "pda66e7cc1c",
+      "name": "Maizie Rosen",
+      "club": "sf-united-fc",
+      "clubTeam": "SF United FC ECNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/132299/41212",
+          "kind": "league-roster",
+          "quote": "SF United FC ECNL RL G2009/10 | Rosen, Maizie | Fwd/Midfielder | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): (ECNL RL Girls NorCal 2026-27: SF United FC ECNL RL G2009/10) lists a player of this name, class of 2029 by the row's grade (the roster gives no class year). No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (San Francisco, in San Francisco). Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), after the San Francisco AAA's rosters joined the build; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "p43d121a2d3",
+      "name": "Leslie Jeronimo",
+      "club": "palo-alto-soccer-club",
+      "clubTeam": "Palo Alto SC ECNL RL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133528/41213",
+          "kind": "league-roster",
+          "quote": "Palo Alto SC ECNL RL G2008/09 | Jeronimo, Leslie | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): (ECNL RL Girls NorCal 2026-27: Palo Alto SC ECNL RL G2008/09) lists a player of this name with class year 2027, and the roster row has no grade, so the class year is the roster's own (rule 2 as loosened on 2026-11-25). No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (Palo Alto, in the South Bay), south of the school's city. Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), after the San Francisco AAA's rosters joined the build; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "p4e4987e3f8",
+      "name": "Layla Marin-Valencia",
+      "club": "san-francisco-elite-academy",
+      "clubTeam": "San Francisco Elite Academy ECNL RL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133411/41211",
+          "kind": "league-roster",
+          "quote": "San Francisco Elite Academy ECNL RL G2010/11 | Marin-Valencia, Layla | Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133412/41212",
+          "kind": "league-roster",
+          "quote": "San Francisco Elite Academy ECNL RL G2009/10 | Marin-Valencia, Layla | Defender | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): (ECNL RL Girls NorCal 2026-27: San Francisco Elite Academy ECNL RL G2010/11; ECNL RL Girls NorCal 2026-27: San Francisco Elite Academy ECNL RL G2009/10) lists a player of this name with class year 2029, and the roster row has no grade, so the class year is the roster's own (rule 2 as loosened on 2026-11-25). No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (San Francisco, in San Francisco). Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), after the San Francisco AAA's rosters joined the build; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "pce95e74fa4",
+      "name": "Kailah O’Doherty",
+      "club": "sf-united-fc",
+      "clubTeam": "SF United FC ECNL RL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/132298/41213",
+          "kind": "league-roster",
+          "quote": "SF United FC ECNL RL G2008/09 | O'doherty, Kailah | Forward | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): (ECNL RL Girls NorCal 2026-27: SF United FC ECNL RL G2008/09) lists a player of this name, class of 2027 by the row's grade, which the ECNL roster repeats. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (San Francisco, in San Francisco). Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), after the San Francisco AAA's rosters joined the build; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "pf7c4159dfd",
+      "name": "Kaley Huynh",
+      "club": "san-francisco-elite-academy",
+      "clubTeam": "San Francisco Elite Academy ECNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133412/41212",
+          "kind": "league-roster",
+          "quote": "San Francisco Elite Academy ECNL RL G2009/10 | Huynh, Kaley | Forward | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): (ECNL RL Girls NorCal 2026-27: San Francisco Elite Academy ECNL RL G2009/10) lists a player of this name, class of 2028 by the row's grade, which the ECNL roster repeats. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (San Francisco, in San Francisco). Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), after the San Francisco AAA's rosters joined the build; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "pc0adb98f3a",
+      "name": "Sarai Aguilar",
+      "club": "san-francisco-elite-academy",
+      "clubTeam": "San Francisco Elite Academy ECNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133412/41212",
+          "kind": "league-roster",
+          "quote": "San Francisco Elite Academy ECNL RL G2009/10 | Aguilar, Sarai | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://www.maxpreps.com/ca/san-francisco/lincoln-mustangs/athletes/sarai-aguilar/?careerid=2chvb98i7ipn7",
+          "kind": "maxpreps-career",
+          "quote": "\"organizationTeamName\":\"2010G RL-ECNL U17\",\"clubOrganizationName\":\"San Francisco Elite Academy\",\"clubOrganizationCity\":\"San Francisco\",\"clubOrganizationStateCode\":\"CA\",\"sport\":\"Soccer\",\"ageGroup\":\"U17\",\"yearJoined\":2025,\"createdOn\":\"2026-06-04T23:26:31\",\"modifiedOn\":\"2026-06-05T06:26:51\",\"season\":\"\"",
+          "statedSchool": "Lincoln (CA)",
+          "statedClassYear": null,
+          "sourceDate": "2026-06-05"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): (ECNL RL Girls NorCal 2026-27: San Francisco Elite Academy ECNL RL G2009/10) lists a player of this name, class of 2028 by the row's grade, which the ECNL roster repeats. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (San Francisco, in San Francisco). Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), after the San Francisco AAA's rosters joined the build; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium). Her MaxPreps career page, the page her Lincoln (CA) roster row links, lists San Francisco Elite Academy too (team '2010G RL-ECNL U17', joined 2025, last modified 2026-06-05), read 2026-12-07: a page linked from her own row names the club, so the tie is high (rule (a))."
+    },
+    {
+      "playerId": "p13b81eaded",
+      "name": "Agnes Zhu",
+      "club": "sf-aftershocks-fc",
+      "clubTeam": "SF Aftershocks FC ECNL RL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/93639/41211",
+          "kind": "league-roster",
+          "quote": "SF Aftershocks FC ECNL RL G2010/11 | Zhu, Agnes | Mid/Defender | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): (ECNL RL Girls NorCal 2026-27: SF Aftershocks FC ECNL RL G2010/11) lists a player of this name, class of 2029 by the row's grade, which the ECNL roster repeats. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (San Francisco, in San Francisco). Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), after the San Francisco AAA's rosters joined the build; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "p83d90a0f3f",
+      "name": "Finley Rauseo",
+      "club": "san-francisco-elite-academy",
+      "clubTeam": "San Francisco Elite Academy ECNL RL G2009/10",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133412/41212",
+          "kind": "league-roster",
+          "quote": "San Francisco Elite Academy ECNL RL G2009/10 | Rauseo, Finley | Forward | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2029,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): (ECNL RL Girls NorCal 2026-27: San Francisco Elite Academy ECNL RL G2009/10) lists a player of this name with class year 2029, and the roster row has no grade, so the class year is the roster's own (rule 2 as loosened on 2026-11-25). No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (San Francisco, in San Francisco). Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), after the San Francisco AAA's rosters joined the build; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "pfbeb64773c",
+      "name": "Avril Arevalo Esparza",
+      "club": "sf-united-fc",
+      "clubTeam": "SF United FC ECNL RL G2008/09",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/132298/41213",
+          "kind": "league-roster",
+          "quote": "SF United FC ECNL RL G2008/09 | Arevalo Esparza, Avril | Fwd/Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2027,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): (ECNL RL Girls NorCal 2026-27: SF United FC ECNL RL G2008/09) lists a player of this name with class year 2027, and the roster row has no grade, so the class year is the roster's own (rule 2 as loosened on 2026-11-25). No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (San Francisco, in San Francisco). Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), after the San Francisco AAA's rosters joined the build; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "p4471478156",
+      "name": "Ava Chanthyasack",
+      "club": "san-francisco-elite-academy",
+      "clubTeam": "San Francisco Elite Academy ECNL RL G2011/12",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133409/41210",
+          "kind": "league-roster",
+          "quote": "San Francisco Elite Academy ECNL RL G2011/12 | Chanthyasack, Ava | Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133411/41211",
+          "kind": "league-roster",
+          "quote": "San Francisco Elite Academy ECNL RL G2010/11 | Chanthyasack, Ava | Midfielder | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133412/41212",
+          "kind": "league-roster",
+          "quote": "San Francisco Elite Academy ECNL RL G2009/10 | Chanthyasack, Ava | Midfielder | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://rankings.gotsport.com/teams/386288/roster",
+          "kind": "league-roster",
+          "quote": "SFEA N1 G2010/11 Banthas | Chanthyasack | Ava | No Position Listed",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): (ECNL RL Girls NorCal 2026-27: San Francisco Elite Academy ECNL RL G2011/12; ECNL RL Girls NorCal 2026-27: San Francisco Elite Academy ECNL RL G2010/11; ECNL RL Girls NorCal 2026-27: San Francisco Elite Academy ECNL RL G2009/10; NorCal N1 League 2026-27: SFEA N1 G2010/11 Banthas; born 2010/2011) lists a player of this name, class of 2030 by the row's grade, which the ECNL roster repeats. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (San Francisco, in San Francisco). Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), after the San Francisco AAA's rosters joined the build; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "p7e4a6f10d2",
+      "name": "Elena Florensa",
+      "club": "san-francisco-elite-academy",
+      "clubTeam": "San Francisco Elite Academy ECNL RL G2010/11",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "medium",
+      "sources": [
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133411/41211",
+          "kind": "league-roster",
+          "quote": "San Francisco Elite Academy ECNL RL G2010/11 | Florensa, Elena | Fwd/Midfielder | First Team Player",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        },
+        {
+          "url": "https://app.athleteone.com/public/event/4307/schedules-standings/team/133409/41210",
+          "kind": "league-roster",
+          "quote": "San Francisco Elite Academy ECNL RL G2011/12 | Florensa, Elena | Fwd/Midfielder | Club Player Pool",
+          "statedSchool": null,
+          "statedClassYear": 2030,
+          "sourceDate": "2026-27"
+        }
+      ],
+      "basis": "League-roster rule (lib/players/club-rosters.ts): (ECNL RL Girls NorCal 2026-27: San Francisco Elite Academy ECNL RL G2011/12; ECNL RL Girls NorCal 2026-27: San Francisco Elite Academy ECNL RL G2010/11) lists a player of this name, class of 2030 by the row's grade, which the ECNL roster repeats. No other tracked school has the name, varsity or JV; every agreeing roster row of the name is at this club. No page names the school: the match rests on the name, the class year and the club's location (San Francisco, in San Francisco). Medium. Status current: a club roster read this season lists the player. Found 2026-12-07 by pnpm compare-club-rosters over the kept copy (data/soccer/club-rosters.json), after the San Francisco AAA's rosters joined the build; every cited roster read again live the same day (the team page's own data, and GotSport's page as displayed in Chromium)."
+    },
+    {
+      "playerId": "pd69f70e00b",
+      "name": "April Bieber",
+      "club": "san-francisco-seals",
+      "clubTeam": "U19G Black",
+      "status": "current",
+      "asOf": "2026-27",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://rankings.gotsport.com/teams/106399/roster",
+          "kind": "league-roster",
+          "quote": "U19G Black | Bieber | April | No Position Listed",
+          "statedSchool": null,
+          "statedClassYear": null,
+          "sourceDate": null
+        },
+        {
+          "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/april-bieber/?careerid=3unvaumkrkn00",
+          "kind": "maxpreps-career",
+          "quote": "\"organizationTeamName\":\"07-08 Black\",\"clubOrganizationName\":\"SF Seals\",\"clubOrganizationCity\":\"San Francisco \",\"clubOrganizationStateCode\":\"CA\",\"sport\":\"Soccer\",\"ageGroup\":\"U19\",\"yearJoined\":2025,\"createdOn\":\"2025-12-30T21:26:09\",\"modifiedOn\":\"2025-12-31T05:26:31\",\"season\":\"Spring,Fall\"",
+          "statedSchool": "Washington (CA)",
+          "statedClassYear": null,
+          "sourceDate": "2025-12-31"
+        }
+      ],
+      "basis": "The club-teams block (careerClubTeamsData) of the player's own MaxPreps career bio page, the page her Washington (CA) roster row links (varsity and JV both), lists SF Seals, team '07-08 Black' (U19, joined 2025, last modified 2025-12-31); the club's roster on GotSport Rankings (NorCal Premier Fall League 2026-27 (U8-U19): U19G Black; born 2007/2008) lists a player of this name this season, the team the MaxPreps entry describes. Her row gives no grade yet, so the league-roster rule alone could not check her class; the page linked from her own row names the club, so rule (a): high. Status current: a club roster read this season lists the player. Found 2026-12-07 by reading the MaxPreps career page of every row of the San Francisco AAA's teams, which joined the build that day; the roster was read again live the same day (the page as displayed in Chromium)."
     }
   ],
   "notSame": [
