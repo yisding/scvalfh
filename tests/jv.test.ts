@@ -17,7 +17,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { buildTeamJvView, jvDiffersNote } from '../components/jv/jv-view';
 import { getJvCorrections, getJvGamesForTeam, getJvMerge, getJvTables } from '../lib/jv/jv';
 import { JV_CORRECTIONS, applyJvCorrections } from '../lib/jv/jv-corrections';
-import { JV_FILL_NOTE, mergeJv } from '../lib/jv/jv-merge';
+import { JV_FILL_NOTE, isPossibleLevelScore, mergeJv } from '../lib/jv/jv-merge';
 import { JV_SCHOOL_SITES, mergeJvSchoolSites, schoolSiteResults, type JvSchoolSite } from '../lib/jv/jv-school-sites';
 import { JvFileSchema, countJv, jvContentKey, type JvFile, type JvSbliveRow } from '../lib/jv/jv-schema';
 import {
@@ -222,7 +222,7 @@ describe('mergeJv: MaxPreps first, si.com supplements', () => {
       row('5', '2026-09-14', ['homestead', 2], ['los-altos', 2]),
       row('7', '2026-09-21', ['stevenson', 0], ['greenfield', 0]),
     ];
-    const noTies = mergeJv({ games: [pending, final], sblive, today, fetchedAt, allowsTies: false });
+    const noTies = mergeJv({ games: [pending, final], sblive, today, fetchedAt, scoring: { allowsTies: false, unit: 'point' } });
     expect(noTies.filled).toEqual([]);
     expect(noTies.differs).toEqual([]);
     expect(noTies.added).toEqual([]);
@@ -233,6 +233,29 @@ describe('mergeJv: MaxPreps first, si.com supplements', () => {
     expect(ties.filled).toEqual([pending.contestId]);
     expect(ties.differs).toEqual([final.contestId]);
     expect(ties.added).toEqual(['sblive:7']);
+  });
+
+  it('keeps a 1-1 split in a sport scored in sets, and no other level score there', () => {
+    // A volleyball tournament may play two sets with no third (lib/sports/volleyball.ts): a split is a real result.
+    const pending = jvGame({ home: 'carmel', away: 'hollister', date: '2026-09-03', status: 'score-pending' });
+    const m = mergeJv({
+      games: [pending],
+      sblive: [
+        row('1', '2026-09-03', ['hollister', 1], ['carmel', 1]),
+        row('7', '2026-09-21', ['stevenson', 0], ['greenfield', 0]),
+      ],
+      today,
+      fetchedAt,
+      scoring: { allowsTies: false, unit: 'set' },
+    });
+    expect(m.filled).toEqual([pending.contestId]);
+    expect(m.games[0]).toMatchObject({ status: 'final', home: { score: 1, result: 'T' }, away: { score: 1, result: 'T' } });
+    expect(m.added).toEqual([]);
+    expect(m.unused).toEqual([{ sbliveGameId: '7', reason: 'level-score' }]);
+    expect(isPossibleLevelScore(1, { allowsTies: false, unit: 'set' })).toBe(true);
+    expect(isPossibleLevelScore(2, { allowsTies: false, unit: 'set' })).toBe(false);
+    expect(isPossibleLevelScore(1, { allowsTies: false, unit: 'point' })).toBe(false);
+    expect(isPossibleLevelScore(0, { allowsTies: true, unit: 'goal' })).toBe(true);
   });
 
   it('keeps MaxPreps’ final when si.com disagrees, and records si.com’s score beside it', () => {

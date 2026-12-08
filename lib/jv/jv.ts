@@ -70,7 +70,7 @@ const merged: JvMergeResult = mergeJv({
   sblive: file.sblive,
   today: localDateKey(file.fetchedAt),
   fetchedAt: file.fetchedAt,
-  allowsTies: SPORT.scoring.allowsTies,
+  scoring: SPORT.scoring,
 });
 const schoolSites: JvSchoolSiteMergeResult = mergeJvSchoolSites({
   games: merged.games,

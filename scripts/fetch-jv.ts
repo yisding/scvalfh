@@ -638,7 +638,7 @@ export async function main(argv: readonly string[]): Promise<number> {
   const validated = validateAssembled(JvFileSchema, file);
   if (!validated) return 1;
 
-  const merged = mergeJv({ games, sblive: sbliveRows, today, fetchedAt, allowsTies: SPORT.scoring.allowsTies });
+  const merged = mergeJv({ games, sblive: sbliveRows, today, fetchedAt, scoring: SPORT.scoring });
   console.log('');
   for (const t of teams) {
     const mine = merged.games.filter((g) => involves(g, t.slug));
