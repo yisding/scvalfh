@@ -12,6 +12,12 @@
  *   3. si.com only  — a si.com final between two registry schools with no MaxPreps JV contest of
  *                     that pair within ±14 days becomes a `sblive:<id>` game.
  *
+ * In a sport that cannot end level (`allowsTies` false: basketball, volleyball), a si.com row whose two scores are
+ * equal is used by none of the three rules (reason 'level-score'): si.com, like MaxPreps (lib/jv/jv-level-scores.ts),
+ * carries 0-0 for a JV game nobody scored (read 2026-12-08: Burton at Lowell, Dec 7, JV basketball, 0-0 on both).
+ * The one level score kept is a sport scored in sets' 1-1: a volleyball tournament's two-set split, a real result
+ * (lib/sports/volleyball.ts: "a split a source records is printed as it stands, never hidden").
+ *
  * A si.com row is matched to a MaxPreps game by the unordered pair of registry schools and a date
  * within ±1 day (a posted reschedule), and is used at most once. Both sides must be registry
  * schools identified by their si.com JV team id (JV_SBLIVE_PATHS), never by name, and a row two JV
@@ -29,6 +35,7 @@ import { byDateThenId, datesOf, dayDiff } from '../format';
 import { sbliveContestId } from '../game-id';
 import type { JvSbliveRow } from './jv-schema';
 import { JV_OUTSIDE_TEAMS, jvSlotTeamFor, type JvSlotTeam } from './jv-teams';
+import type { SportScoring } from '../sports/shape';
 import { getTeamBySlug } from '../teams';
 import type { BackfillProvenance, ContestId, Game, GameSide, Outcome, Team, TeamSlug } from '../types';
 
@@ -42,6 +49,7 @@ const JV_SBLIVE_ONLY_NOTE = 'MaxPreps lists no JV contest for this game, so it i
 
 export type JvUnusedReason =
   | 'copies-disagree'
+  | 'level-score'
   | 'opponent-not-registry'
   | 'ambiguous'
   | 'maxpreps-pair-nearby'
@@ -211,6 +219,17 @@ function sbliveOnlyGame(row: JvSbliveRow, fetchedAt: string): Game | null {
   };
 }
 
+/** What decides whether a level score can be a final: `Sport.scoring`'s ties rule and its unit. */
+export type LevelScoring = Pick<SportScoring, 'allowsTies' | 'unit'>;
+
+/**
+ * Whether a level final at `score`-`score` can be a real result: any, where the sport allows ties; else only a sport
+ * scored in sets' 1-1, a tournament's two-set split (lib/sports/volleyball.ts). Basketball's never can.
+ */
+export function isPossibleLevelScore(score: number, scoring: LevelScoring): boolean {
+  return scoring.allowsTies || (scoring.unit === 'set' && score === 1);
+}
+
 export function mergeJv(input: {
   games: readonly Game[];
   sblive: readonly JvSbliveRow[];
@@ -218,11 +237,16 @@ export function mergeJv(input: {
   today: string;
   /** Stamped on a si.com-only game's provenance. */
   fetchedAt: string;
+  /** The sport's scoring (`Sport.scoring`): where it allows no ties, a level si.com row is unused. Default: ties allowed. */
+  scoring?: LevelScoring;
 }): JvMergeResult {
+  const scoring = input.scoring ?? { allowsTies: true, unit: '' };
   const unused: JvMergeResult['unused'] = [];
   const usable: JvSbliveRow[] = [];
   for (const row of input.sblive) {
     if (row.copiesDisagree) unused.push({ sbliveGameId: row.sbliveGameId, reason: 'copies-disagree' });
+    else if (row.sides[0].score === row.sides[1].score && !isPossibleLevelScore(row.sides[0].score, scoring))
+      unused.push({ sbliveGameId: row.sbliveGameId, reason: 'level-score' });
     else if (!rowPair(row)) unused.push({ sbliveGameId: row.sbliveGameId, reason: 'opponent-not-registry' });
     else usable.push(row);
   }
