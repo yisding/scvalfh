@@ -25,7 +25,9 @@
  * list gives it: MaxPreps' "Player #11" stand-in, and a name two rows of one school list share under two
  * numbers, which names neither of them.
  *
- * WHAT A LINE SHOWS. For each of number, grade, positions and height, the first of these that states it:
+ * WHAT A LINE SHOWS. The person's official name (data/players.json `name`), as every page of the site shows her;
+ * where the list of record spells her otherwise, its spelling is the line's `listedAs`. For each of number,
+ * grade, positions and height, the first of these that states it:
  *
  *   1. the list of record's own row (rows, for a player it lists twice)
  *   2. what a person recorded from another public page (the overlay's fills, as the registry holds them)
@@ -206,6 +208,19 @@ function lastWord(name: string): string | null {
   return words.length > 1 ? words[words.length - 1] : null;
 }
 
+/**
+ * A name's first and last names: the list's last name where the name ends in it ("Jingyi" / "Wang" for
+ * "Jingyi Wang"), else the first word and the rest ("Jimena" / "Casarrubias Diaz").
+ */
+function splitName(name: string, listLast: string | null): { firstName: string | null; lastName: string | null } {
+  const words = name.trim().split(/\s+/);
+  const n = listLast === null ? 0 : listLast.trim().split(/\s+/).length;
+  if (listLast !== null && n > 0 && n < words.length && nameKey(words.slice(-n).join(' ')) === nameKey(listLast)) {
+    return { firstName: words.slice(0, -n).join(' '), lastName: words.slice(-n).join(' ') };
+  }
+  return { firstName: words[0], lastName: words.length > 1 ? words.slice(1).join(' ') : null };
+}
+
 // ---------------------------------------------------------------- who a row is
 
 /** The registry's people of one sport and season, by the keys a list's row has. */
@@ -215,6 +230,9 @@ interface People {
   /** `<team> <level> <nameKey>` → the one stint that name is on at that level; null when two people answer to it. */
   byName: Map<string, Placed | null>;
 }
+
+/** The pages that list a squad: MaxPreps' two roster pages and the school's two lists. */
+const ROSTER_PAGES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'school-roster', 'school-jv-roster']);
 
 const ROSTER_SOURCES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'school-roster', 'school-jv-roster', 'enrichment']);
 
@@ -287,6 +305,30 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
     } else {
       nameFrom = null;
     }
+  }
+  // The person's official name (data/players.json `name`: what data/player-identity.json decides, else the fullest
+  // spelling of any source, lib/players/official-name.ts), wherever the list spells her otherwise: one person is
+  // one name on every page. The list's own spelling stays as `listedAs`, what a stat line filed under it joins by.
+  const official = placed?.player.name;
+  // A stand-in nobody named takes it too: the registry knows who wears the number.
+  if (official !== undefined && (nameFrom !== null || first.placeholder) && official !== name && !isPlaceholderName(official)) {
+    if (listedAs === null) listedAs = first.name;
+    // Where a page of this season spells it so, the name is read from there; a name decided across seasons or by
+    // a person, which no page of the season gives, is the registry's own, and so is a spelling the overlay
+    // records with no page (its sourceName).
+    // Any roster page of the season counts, not only this squad's other list: a row the overlay moves to JV keeps
+    // the varsity page it was read from…
+    const page = (o: Observation) => (o.src === 'enrichment' ? o.kind !== undefined : ROSTER_PAGES.has(o.src) && o.src !== recordSrc);
+    // …and any of the season's squads: a varsity row the list writes "Piper M" reads her name off the JV page
+    // that writes it whole.
+    const here = placed?.stint;
+    const season = (placed?.player.stints ?? []).filter((s) => s !== here && s.sport === here?.sport && s.team === here.team && s.season === here.season);
+    const spelledSo = [observations, ...season.map((s) => s.observations)]
+      .flat()
+      .find((o) => o.name === official && o.rejected !== true && page(o));
+    nameFrom = spelledSo === undefined ? null : { ...citeOf(spelledSo), ...(spelledSo.src === otherSrc && other?.url ? { url: other.url } : {}) };
+    ({ firstName, lastName } = splitName(official, lastName));
+    name = official;
   }
   if (lastName === null && record.source === 'school') lastName = lastWord(name);
   // Another source's spelling, as a person recorded it (the overlay's sourceName: a statement of a name and nothing else).
@@ -617,6 +659,8 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
       varsity.players.flatMap((l) => [
         ...(l.playerId ? [`p:${l.playerId}`] : []),
         `n:${nameKey(l.name)}`,
+        // The list's own spelling, where the line shows the official name: a JV row nobody is known as may give it.
+        ...(l.listedAs ? [`n:${nameKey(l.listedAs)}`] : []),
         ...(l.alsoSpelled ? [`n:${nameKey(l.alsoSpelled)}`] : []),
       ]),
     );

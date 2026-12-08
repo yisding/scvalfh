@@ -55,6 +55,20 @@ describe('chooseNames', () => {
     expect(choose([at('Kaycee Lando', 'maxpreps-stats', '25-26'), at('K. Landa', 'maxpreps-stats')]).name).toBe('K. Landa');
   });
 
+  it('a last name cut to its initial is a short form of the whole one, though the roster with it is the varsity page (Wilcox, 2026-12-08)', () => {
+    const c = choose([at('Mariana M', 'maxpreps-roster'), at('Mariana Munoz', 'maxpreps-jv-roster')]);
+    expect(c.name).toBe('Mariana Munoz');
+    expect(c.decidedBy).toBe('fullest');
+    expect(kinds(c)).toEqual({ 'Mariana M': 'short-form' });
+    expect(choose([at('Colby K.', 'maxpreps-roster'), at('Colby Kim', 'maxpreps-stats', '25-26')]).name).toBe('Colby Kim');
+    expect(kinds(choose([at('Alissa B', 'maxpreps-roster'), at('Alissa Bohling Lizarraga', 'school-roster')]))).toEqual({ 'Alissa B': 'short-form' });
+    expect(choose([at('Alissa L', 'maxpreps-roster'), at('Alissa Bohling Lizarraga', 'school-roster')]).decidedBy).not.toBe('fullest');
+    // Not of another letter, nor of a spelling with another first name; a middle initial is not a last name.
+    expect(choose([at('Mariana M', 'maxpreps-roster'), at('Mariana Lopez', 'maxpreps-jv-roster')]).name).toBe('Mariana M');
+    expect(choose([at('Mariana M', 'maxpreps-roster'), at('Mara Munoz', 'maxpreps-jv-roster')]).name).toBe('Mariana M');
+    expect(kinds(choose([at('Navya C. Kari', 'maxpreps-roster'), at('Navya Kari', 'maxpreps-jv-roster')]))).not.toEqual({ 'Navya C. Kari': 'short-form' });
+  });
+
   it('a name in parentheses or quotes is a nickname: of the plain spelling when there is one, else it stands', () => {
     expect(choose([at('Wenhe (Angela) Zhang', 'maxpreps-roster'), at('Wenhe Zhang', 'maxpreps-stats', '25-26')])).toEqual({
       name: 'Wenhe Zhang',

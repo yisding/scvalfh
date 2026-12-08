@@ -72,7 +72,7 @@ import {
 } from './registry-schema';
 import type { SportId } from '../sports/current';
 import { isPlaceholderName } from './placeholder-name';
-import { editDistance, nameKey, nameTokens, slipApart } from './name-compare';
+import { editDistance, fold, nameKey, nameTokens, slipApart } from './name-compare';
 import { chooseNames } from './official-name';
 import type { RosterDrift } from './roster-drift';
 
@@ -83,7 +83,8 @@ export { nameKey, nameTokens };
 /**
  * Whether two spellings could be one person's: the same name, a shared last name ("Cammie Pearce",
  * "Cameron Pearce"; a last name is never the other's first: "James Taylor" is not "Taylor Swift"),
- * or first names that start alike with last names a slip apart ("Katie Keenan", "Kate Kennan").
+ * first names that start alike with last names a slip apart ("Katie Keenan", "Kate Kennan"), or the same first
+ * name with a last name cut to its initial ("Piper M", "Piper MacMahon").
  * "Andrew Duong" and "Nicolas Finuliar" could not. Used to notice that one MaxPreps career id is
  * carrying two people, and to keep an id from passing to another person; it never joins anything.
  */
@@ -95,12 +96,31 @@ export function namesCompatible(a: string, b: string): boolean {
   const x = nameTokens(a);
   const y = nameTokens(b);
   if (x.length === 0 || y.length === 0) return false;
+  // A last name a coach cut to its initial ("Piper M", "Colby K."): the same first name, and the other's last name
+  // starts with that letter ("Piper MacMahon").
+  // Such a name has no last name to share ("Piper M" is not "Mia Piper"): this is the one way it matches.
+  const ia = lastInitial(a);
+  const ib = lastInitial(b);
+  if (ia !== null && ib !== null) return x[0] === y[0] && ia === ib;
+  if (ia !== null || ib !== null) {
+    const [cut, whole, letter] = ia !== null ? [x, y, ia] : [y, x, ib as string];
+    // Every first name the same ("Ana Maria L", "Ana Maria Lopez"), and the initial the next word's, the last
+    // name's first: "Alissa B", "Alissa Bohling Lizarraga".
+    return whole.length > cut.length && cut.every((w, k) => w === whole[k]) && whole[cut.length].startsWith(letter);
+  }
   const lastX = x[x.length - 1];
   const lastY = y[y.length - 1];
   if (lastX === lastY) return true;
   // A multi-word last name written whole by one source and in part by another.
   if ((lastY.length >= 3 && x.slice(1).includes(lastY)) || (lastX.length >= 3 && y.slice(1).includes(lastX))) return true;
   return x[0].slice(0, 2) === y[0].slice(0, 2) && lastX.length >= 4 && lastY.length >= 4 && slipApart(lastX, lastY);
+}
+
+/** The letter a name's last word is, when it is only an initial ("Piper M", "Colby K."); null otherwise. */
+export function lastInitial(name: string): string | null {
+  const words = name.trim().split(/\s+/);
+  const last = words.length >= 2 ? /^(\p{L})\.?$/u.exec(words[words.length - 1]) : null;
+  return last ? fold(last[1]) : null;
 }
 
 /**
@@ -536,12 +556,28 @@ export function buildRegistry(input: BuildInput, { onDrift = () => {} }: BuildOp
     // What a person decided is not second-guessed: a curated row goes with the id's keeper.
     const namedRows = indices.filter((i) => !all[i].curated && fullNames(all[i]).length > 0);
     // Rows whose names could be one person's are one group.
+    const fits = (i: number, g: number[], whole: boolean) =>
+      g.some((j) =>
+        fullNames(all[i]).some((a) =>
+          fullNames(all[j]).some((b) => (!whole || (lastInitial(a) === null && lastInitial(b) === null)) && (namesCompatible(a, b) || sameWords(a, b))),
+        ),
+      );
+    const initialOnly = (i: number) => fullNames(all[i]).every((n) => lastInitial(n) !== null);
     const groups: number[][] = [];
-    for (const i of namedRows) {
-      const joins = groups.filter((g) => g.some((j) => fullNames(all[i]).some((a) => fullNames(all[j]).some((b) => namesCompatible(a, b) || sameWords(a, b)))));
+    for (const i of namedRows.filter((r) => !initialOnly(r))) {
+      const joins = groups.filter((g) => fits(i, g, true));
       const merged = [...joins.flat(), i].sort((p, q) => p - q);
       for (const g of joins) groups.splice(groups.indexOf(g), 1);
       groups.push(merged);
+    }
+    // A last name cut to its initial ("Piper M") never bridges two groups: it could be "Piper Miller" or "Piper
+    // MacMahon", and says nothing of which. It goes with the one group it could be, else with the one group of
+    // names like it, else on its own.
+    for (const i of namedRows.filter(initialOnly)) {
+      const joins = groups.filter((g) => fits(i, g, false));
+      const home = joins.length === 1 ? joins : joins.filter((g) => g.every(initialOnly));
+      if (home.length === 1) home[0].splice(0, home[0].length, ...[...home[0], i].sort((p, q) => p - q));
+      else groups.push([i]);
     }
     if (groups.length <= 1) continue;
     // MaxPreps' record under this id is whoever it lists latest; on a tie, the varsity roster's row.

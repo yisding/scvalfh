@@ -36,15 +36,15 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 233,
-    "multiSeason": 1279,
+    "multiSeason": 1282,
     "multiSport": 101,
-    "nameOnly": 709,
-    "observations": 19682,
-    "players": 9639,
-    "review": 117,
+    "nameOnly": 689,
+    "observations": 19662,
+    "players": 9616,
+    "review": 97,
     "stintConflicts": 150,
-    "stints": 11910,
-    "withCareer": 8930
+    "stints": 11890,
+    "withCareer": 8927
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -2162,53 +2162,6 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "glendora"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p00e5f2bc50",
-      "identifiers": [
-        {
-          "careerId": "7nn7pf63qt2ue",
-          "careerProfileId": "c3cd1f11-d335-4af4-bab6-ddc9be35c734",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Piper M",
-      "names": [
-        "Piper M"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "1",
-          "level": "varsity",
-          "name": "Piper M",
-          "observations": [
-            {
-              "athleteId": "f28e3f3f-0455-41df-9e30-accda578cd26",
-              "grade": 10,
-              "jersey": "1",
-              "name": "Piper M",
-              "positions": [
-                "STRK"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "STRK"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
         }
       ]
     },
@@ -18446,22 +18399,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Tuhina S"
+        }
+      ],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p32e542440f"
+      ],
       "id": "p09624181b9",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "tuhinasamaddar",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "bdskmelhskkh1",
+          "careerProfileId": "ffd96953-c096-4a32-b0d0-a7d45e8b5b15",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Tuhina Samaddar",
       "names": [
-        "Tuhina Samaddar"
+        "Tuhina Samaddar",
+        "Tuhina S"
       ],
       "stints": [
         {
@@ -18488,17 +18448,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 12,
           "height": null,
-          "jersey": null,
+          "jersey": "5",
           "level": "varsity",
-          "name": "Tuhina Samaddar",
+          "name": "Tuhina S",
           "observations": [
             {
               "athleteId": "9d3445ba-73ac-40f4-a5e6-ad50475c37aa",
               "grade": 12,
-              "name": "Tuhina Samaddar",
+              "jersey": "5",
+              "name": "Tuhina S",
               "positions": [
                 "MF"
               ],
@@ -27782,12 +27742,24 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Kyle N"
+        }
+      ],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p6fa0204f76"
+      ],
       "id": "p0d9c2b6a89",
       "identifiers": [
+        {
+          "careerId": "77pqscd0kvk77",
+          "careerProfileId": "69fb94c7-19c2-434a-a720-b7958044961c",
+          "kind": "maxpreps-career"
+        },
         {
           "careerId": "ov2r3o73qn6bb",
           "careerProfileId": null,
@@ -27796,7 +27768,8 @@
       ],
       "name": "Kyle Nguyen",
       "names": [
-        "Kyle Nguyen"
+        "Kyle Nguyen",
+        "Kyle N"
       ],
       "stints": [
         {
@@ -27817,6 +27790,40 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "basketball",
+          "team": "san-jose"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "4",
+          "level": "varsity",
+          "name": "Kyle N",
+          "observations": [
+            {
+              "athleteId": "2e730aab-d11c-456a-bf5f-7160715fd64b",
+              "grade": 12,
+              "jersey": "4",
+              "name": "Kyle N",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "K. N",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [
+            "SF",
+            "PF"
+          ],
+          "season": "26-27",
           "sport": "basketball",
           "team": "san-jose"
         }
@@ -28409,53 +28416,6 @@
           "season": "25-26",
           "sport": "volleyball",
           "team": "gunn"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p0de3e741ad",
-      "identifiers": [
-        {
-          "careerId": "4gn4tn3hav4m6",
-          "careerProfileId": "df871f20-8b99-48d0-bfc2-64bfb2138c9c",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Jalisse P",
-      "names": [
-        "Jalisse P"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "19",
-          "level": "varsity",
-          "name": "Jalisse P",
-          "observations": [
-            {
-              "athleteId": "e1d7cc26-16a0-40b3-8054-70263149e53a",
-              "grade": 10,
-              "jersey": "19",
-              "name": "Jalisse P",
-              "positions": [
-                "MF"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "MF"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
         }
       ]
     },
@@ -34598,22 +34558,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Piper M"
+        }
+      ],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p00e5f2bc50"
+      ],
       "id": "p10d3f44484",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "pipermacmahon",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "7nn7pf63qt2ue",
+          "careerProfileId": "c3cd1f11-d335-4af4-bab6-ddc9be35c734",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Piper MacMahon",
       "names": [
-        "Piper MacMahon"
+        "Piper MacMahon",
+        "Piper M"
       ],
       "stints": [
         {
@@ -34640,17 +34607,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "1",
           "level": "varsity",
-          "name": "Piper MacMahon",
+          "name": "Piper M",
           "observations": [
             {
               "athleteId": "f28e3f3f-0455-41df-9e30-accda578cd26",
               "grade": 10,
-              "name": "Piper MacMahon",
+              "jersey": "1",
+              "name": "Piper M",
               "positions": [
                 "STRK"
               ],
@@ -48149,38 +48116,45 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Mariana M"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pde72bdf8a2"
+      ],
       "id": "p174b443bbc",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "marianamunoz",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "u8bjqjman34l5",
+          "careerProfileId": "e4628ed0-524a-47a9-957f-cff9f41a8c4b",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Mariana Munoz",
       "names": [
-        "Mariana Munoz"
+        "Mariana Munoz",
+        "Mariana M"
       ],
       "stints": [
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "12",
           "level": "varsity",
-          "name": "Mariana Munoz",
+          "name": "Mariana M",
           "observations": [
             {
               "athleteId": "df8bd786-dee9-4b54-8b98-7da4cdcbef55",
               "grade": 11,
-              "name": "Mariana Munoz",
+              "jersey": "12",
+              "name": "Mariana M",
               "positions": [
                 "MF",
                 "FORW"
@@ -51151,22 +51125,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Alissa B"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p9085821359"
+      ],
       "id": "p187c59e339",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "alissabohlinglizarraga",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "gecekgmapgf99",
+          "careerProfileId": "b956fa93-d8ed-4bbe-895e-6bb11e4670e2",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Alissa Bohling Lizarraga",
       "names": [
-        "Alissa Bohling Lizarraga"
+        "Alissa Bohling Lizarraga",
+        "Alissa B"
       ],
       "stints": [
         {
@@ -51193,17 +51174,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "6",
           "level": "varsity",
-          "name": "Alissa Bohling Lizarraga",
+          "name": "Alissa B",
           "observations": [
             {
               "athleteId": "2891b50d-1a00-49af-ba76-0ed575b5e3f6",
               "grade": 11,
-              "name": "Alissa Bohling Lizarraga",
+              "jersey": "6",
+              "name": "Alissa B",
               "positions": [
                 "MF",
                 "FB",
@@ -61165,22 +61146,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Jayna S"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pf5b8ecc290"
+      ],
       "id": "p1d3bcab90d",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "jaynashin",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "ebbrtkhuqma44",
+          "careerProfileId": "0ac8b2e6-6376-4345-a423-387ea733e4d2",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Jayna Shin",
       "names": [
-        "Jayna Shin"
+        "Jayna Shin",
+        "Jayna S"
       ],
       "stints": [
         {
@@ -61212,17 +61200,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "8",
           "level": "varsity",
-          "name": "Jayna Shin",
+          "name": "Jayna S",
           "observations": [
             {
               "athleteId": "ebecdd83-280d-40d7-8706-08baf629fa3b",
               "grade": 11,
-              "name": "Jayna Shin",
+              "jersey": "8",
+              "name": "Jayna S",
               "positions": [
                 "MF"
               ],
@@ -63537,21 +63525,34 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Kristoff M"
+        }
+      ],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pfe99e2a9b4"
+      ],
       "id": "p1e63832935",
       "identifiers": [
         {
           "careerId": "6vammneghtaj3",
           "careerProfileId": null,
           "kind": "maxpreps-career"
+        },
+        {
+          "careerId": "g5koq52icftp9",
+          "careerProfileId": "2d1c5ef9-0932-4cad-8ea9-ccbe5b61908d",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Kristoff Martinez",
       "names": [
-        "Kristoff Martinez"
+        "Kristoff Martinez",
+        "Kristoff M"
       ],
       "stints": [
         {
@@ -63572,6 +63573,40 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "basketball",
+          "team": "san-jose"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "2",
+          "level": "varsity",
+          "name": "Kristoff M",
+          "observations": [
+            {
+              "athleteId": "e9b3c80f-2f56-4028-9f2f-f5769920519d",
+              "grade": 12,
+              "jersey": "2",
+              "name": "Kristoff M",
+              "positions": [
+                "PF",
+                "C"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "K. M",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [
+            "PF",
+            "C"
+          ],
+          "season": "26-27",
           "sport": "basketball",
           "team": "san-jose"
         }
@@ -77093,8 +77128,12 @@
     {
       "aliases": [
         {
-          "kind": "nickname",
+          "kind": "variant",
           "name": "Bella Pablo"
+        },
+        {
+          "kind": "nickname",
+          "name": "Vivienne (Bella) Pablo"
         }
       ],
       "classOf": 2029,
@@ -77110,10 +77149,11 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Vivienne (Bella) Pablo",
+      "name": "Vivienne Pablo",
       "names": [
-        "Vivienne (Bella) Pablo",
-        "Bella Pablo"
+        "Vivienne Pablo",
+        "Bella Pablo",
+        "Vivienne (Bella) Pablo"
       ],
       "stints": [
         {
@@ -83562,53 +83602,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p27b235de3d",
-      "identifiers": [
-        {
-          "careerId": "has42a3c264qa",
-          "careerProfileId": "7c7ae4a1-195d-4053-b2ca-45c5e4ced3dd",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Naya H",
-      "names": [
-        "Naya H"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 9,
-          "height": null,
-          "jersey": "13",
-          "level": "varsity",
-          "name": "Naya H",
-          "observations": [
-            {
-              "athleteId": "66974fe7-e47c-4534-8052-54479b344918",
-              "grade": 9,
-              "jersey": "13",
-              "name": "Naya H",
-              "positions": [
-                "SWEP"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "SWEP"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -87673,55 +87666,6 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "monta-vista"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p29b430d159",
-      "identifiers": [
-        {
-          "careerId": "989ucs99ch277",
-          "careerProfileId": "0a937a0a-bffe-4ca5-a056-b6339bc2c5f2",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Aniya R",
-      "names": [
-        "Aniya R"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "21",
-          "level": "varsity",
-          "name": "Aniya R",
-          "observations": [
-            {
-              "athleteId": "6519ad99-c6ff-45d6-b29a-c490dac4b443",
-              "grade": 10,
-              "jersey": "21",
-              "name": "Aniya R",
-              "positions": [
-                "MF",
-                "STRK"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "MF",
-            "STRK"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
         }
       ]
     },
@@ -97599,55 +97543,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p2e8bfc2396",
-      "identifiers": [
-        {
-          "careerId": "bn95a73689kl5",
-          "careerProfileId": "8fdd7bb7-90bc-4fe9-b1e8-e7af8086ec77",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Natalie G",
-      "names": [
-        "Natalie G"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 9,
-          "height": null,
-          "jersey": "14",
-          "level": "varsity",
-          "name": "Natalie G",
-          "observations": [
-            {
-              "athleteId": "458b4402-baf3-4f70-bd6a-47307d91eae1",
-              "grade": 9,
-              "jersey": "14",
-              "name": "Natalie G",
-              "positions": [
-                "STRK",
-                "MF"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "STRK",
-            "MF"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -105622,38 +105517,45 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Natalie G"
+        }
+      ],
       "classOf": 2030,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p2e8bfc2396"
+      ],
       "id": "p325f714342",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "nataliegarciaplancarte",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "bn95a73689kl5",
+          "careerProfileId": "8fdd7bb7-90bc-4fe9-b1e8-e7af8086ec77",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Natalie Garcia Plancarte",
       "names": [
-        "Natalie Garcia Plancarte"
+        "Natalie Garcia Plancarte",
+        "Natalie G"
       ],
       "stints": [
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "14",
           "level": "varsity",
-          "name": "Natalie Garcia Plancarte",
+          "name": "Natalie G",
           "observations": [
             {
               "athleteId": "458b4402-baf3-4f70-bd6a-47307d91eae1",
               "grade": 9,
-              "name": "Natalie Garcia Plancarte",
+              "jersey": "14",
+              "name": "Natalie G",
               "positions": [
                 "STRK",
                 "MF"
@@ -106787,53 +106689,6 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "burlingame"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p32e542440f",
-      "identifiers": [
-        {
-          "careerId": "bdskmelhskkh1",
-          "careerProfileId": "ffd96953-c096-4a32-b0d0-a7d45e8b5b15",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Tuhina S",
-      "names": [
-        "Tuhina S"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": null,
-          "jersey": "5",
-          "level": "varsity",
-          "name": "Tuhina S",
-          "observations": [
-            {
-              "athleteId": "9d3445ba-73ac-40f4-a5e6-ad50475c37aa",
-              "grade": 12,
-              "jersey": "5",
-              "name": "Tuhina S",
-              "positions": [
-                "MF"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "MF"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
         }
       ]
     },
@@ -115033,55 +114888,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p371acbc2ca",
-      "identifiers": [
-        {
-          "careerId": "di9mulp77pt99",
-          "careerProfileId": "83ebf893-a4e5-4a68-8a1b-db5125f54fed",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Sonja G",
-      "names": [
-        "Sonja G"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": null,
-          "jersey": "11",
-          "level": "varsity",
-          "name": "Sonja G",
-          "observations": [
-            {
-              "athleteId": "fd62b685-113c-43e8-8e48-7e3d50ea2cec",
-              "grade": 11,
-              "jersey": "11",
-              "name": "Sonja G",
-              "positions": [
-                "STRK",
-                "MF"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "STRK",
-            "MF"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -116014,38 +115820,45 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Emma H"
+        }
+      ],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p3acf08526b"
+      ],
       "id": "p37cde043dc",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "emmahauck",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "p7f3ime7lmfj3",
+          "careerProfileId": "0af0abc6-6741-4242-b17e-a6387b662254",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Emma Hauck",
       "names": [
-        "Emma Hauck"
+        "Emma Hauck",
+        "Emma H"
       ],
       "stints": [
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 12,
           "height": null,
-          "jersey": null,
+          "jersey": "20",
           "level": "varsity",
-          "name": "Emma Hauck",
+          "name": "Emma H",
           "observations": [
             {
               "athleteId": "1d4f3207-5b5a-4782-86b7-1fedc05da2ec",
               "grade": 12,
-              "name": "Emma Hauck",
+              "jersey": "20",
+              "name": "Emma H",
               "positions": [
                 "MF"
               ],
@@ -116868,53 +116681,6 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "santa-clara"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p3814882d6e",
-      "identifiers": [
-        {
-          "careerId": "4idq2in03a6o8",
-          "careerProfileId": "c5d1153f-3251-4edf-80fe-736480e2c92c",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Karina M",
-      "names": [
-        "Karina M"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "9",
-          "level": "varsity",
-          "name": "Karina M",
-          "observations": [
-            {
-              "athleteId": "f734eceb-d0c8-4740-8d1c-7d188ffd45b5",
-              "grade": 10,
-              "jersey": "9",
-              "name": "Karina M",
-              "positions": [
-                "FB"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "FB"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
         }
       ]
     },
@@ -120322,22 +120088,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Karina M"
+        }
+      ],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p3814882d6e"
+      ],
       "id": "p39af6d59be",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "karinamccrory",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "4idq2in03a6o8",
+          "careerProfileId": "c5d1153f-3251-4edf-80fe-736480e2c92c",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Karina McCrory",
       "names": [
-        "Karina McCrory"
+        "Karina McCrory",
+        "Karina M"
       ],
       "stints": [
         {
@@ -120364,17 +120137,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "9",
           "level": "varsity",
-          "name": "Karina McCrory",
+          "name": "Karina M",
           "observations": [
             {
               "athleteId": "f734eceb-d0c8-4740-8d1c-7d188ffd45b5",
               "grade": 10,
-              "name": "Karina McCrory",
+              "jersey": "9",
+              "name": "Karina M",
               "positions": [
                 "FB"
               ],
@@ -123042,53 +122815,6 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "monta-vista"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p3acf08526b",
-      "identifiers": [
-        {
-          "careerId": "p7f3ime7lmfj3",
-          "careerProfileId": "0af0abc6-6741-4242-b17e-a6387b662254",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Emma H",
-      "names": [
-        "Emma H"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": null,
-          "jersey": "20",
-          "level": "varsity",
-          "name": "Emma H",
-          "observations": [
-            {
-              "athleteId": "1d4f3207-5b5a-4782-86b7-1fedc05da2ec",
-              "grade": 12,
-              "jersey": "20",
-              "name": "Emma H",
-              "positions": [
-                "MF"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "MF"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
         }
       ]
     },
@@ -134484,23 +134210,57 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Roman R"
+        }
+      ],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p681090670f"
+      ],
       "id": "p3f93f1b5ce",
       "identifiers": [
         {
           "careerId": "64l1565n0emn7",
           "careerProfileId": "6b7714e9-61f4-4400-ab02-71d2a6191ff5",
           "kind": "maxpreps-career"
+        },
+        {
+          "careerId": "o6q3dpmminln7",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
         }
       ],
-      "name": "Roman R",
+      "name": "Roman Rodriguez",
       "names": [
+        "Roman Rodriguez",
         "Roman R"
       ],
       "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "Roman Rodriguez",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "3",
+              "name": "Roman Rodriguez",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "25-26",
+          "sport": "basketball",
+          "team": "san-jose"
+        },
         {
           "captain": false,
           "conflicts": [],
@@ -142007,53 +141767,6 @@
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
-      "id": "p42fc7dfdc4",
-      "identifiers": [
-        {
-          "careerId": "ld9dsc3gke200",
-          "careerProfileId": "7d70f5e3-2074-4378-b6d4-278c34723c46",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Kayla C",
-      "names": [
-        "Kayla C"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": null,
-          "jersey": "7",
-          "level": "varsity",
-          "name": "Kayla C",
-          "observations": [
-            {
-              "athleteId": "7c5a8a41-13ed-4e0b-9c55-b1683cfb0429",
-              "grade": 11,
-              "jersey": "7",
-              "name": "Kayla C",
-              "positions": [
-                "MF"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "MF"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
       "id": "p431324b22e",
       "identifiers": [
         {
@@ -146049,22 +145762,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Allison B"
+        }
+      ],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pf7549c8cbe"
+      ],
       "id": "p44b10332ef",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "allisonbreslin",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "qomlkbrnvsup9",
+          "careerProfileId": "eaed67a1-46b9-4cfb-bd06-b80f798be25f",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Allison Breslin",
       "names": [
-        "Allison Breslin"
+        "Allison Breslin",
+        "Allison B"
       ],
       "stints": [
         {
@@ -146091,17 +145811,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 12,
           "height": null,
-          "jersey": null,
+          "jersey": "4",
           "level": "varsity",
-          "name": "Allison Breslin",
+          "name": "Allison B",
           "observations": [
             {
               "athleteId": "42902227-3941-463b-bda9-d15376160670",
               "grade": 12,
-              "name": "Allison Breslin",
+              "jersey": "4",
+              "name": "Allison B",
               "positions": [
                 "D",
                 "MF"
@@ -149128,53 +148848,6 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "hollister"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p45fdecda82",
-      "identifiers": [
-        {
-          "careerId": "r4o7d9pekuodd",
-          "careerProfileId": "66caa625-b542-44d9-919d-6b0fcb2f7d4a",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Abigail H",
-      "names": [
-        "Abigail H"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": null,
-          "jersey": "3",
-          "level": "varsity",
-          "name": "Abigail H",
-          "observations": [
-            {
-              "athleteId": "ae721417-e6cf-4f90-8390-bf8b9489ad74",
-              "grade": 11,
-              "jersey": "3",
-              "name": "Abigail H",
-              "positions": [
-                "STRK"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "STRK"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
         }
       ]
     },
@@ -155935,22 +155608,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Kennedy C"
+        }
+      ],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p99c0791646"
+      ],
       "id": "p492815413a",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "kennedycox",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "lm8goraiue9aa",
+          "careerProfileId": "c0b65efd-cd72-4e6e-877f-89a130340f7b",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Kennedy Cox",
       "names": [
-        "Kennedy Cox"
+        "Kennedy Cox",
+        "Kennedy C"
       ],
       "stints": [
         {
@@ -155982,17 +155662,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "15",
           "level": "varsity",
-          "name": "Kennedy Cox",
+          "name": "Kennedy C",
           "observations": [
             {
               "athleteId": "68aa77c9-f061-4264-a072-97bdf7fdf97a",
               "grade": 10,
-              "name": "Kennedy Cox",
+              "jersey": "15",
+              "name": "Kennedy C",
               "positions": [
                 "MF",
                 "STRK"
@@ -221573,47 +221253,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p681090670f",
-      "identifiers": [
-        {
-          "careerId": "o6q3dpmminln7",
-          "careerProfileId": null,
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Roman Rodriguez",
-      "names": [
-        "Roman Rodriguez"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": null,
-          "jersey": "3",
-          "level": "varsity",
-          "name": "Roman Rodriguez",
-          "observations": [
-            {
-              "grade": 11,
-              "jersey": "3",
-              "name": "Roman Rodriguez",
-              "src": "maxpreps-stats"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "basketball",
-          "team": "san-jose"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -237031,60 +236670,6 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "galileo"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p6fa0204f76",
-      "identifiers": [
-        {
-          "careerId": "77pqscd0kvk77",
-          "careerProfileId": "69fb94c7-19c2-434a-a720-b7958044961c",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Kyle N",
-      "names": [
-        "Kyle N"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": null,
-          "jersey": "4",
-          "level": "varsity",
-          "name": "Kyle N",
-          "observations": [
-            {
-              "athleteId": "2e730aab-d11c-456a-bf5f-7160715fd64b",
-              "grade": 12,
-              "jersey": "4",
-              "name": "Kyle N",
-              "positions": [
-                "SF",
-                "PF"
-              ],
-              "src": "maxpreps-roster"
-            },
-            {
-              "jersey": "4",
-              "name": "K. N",
-              "src": "maxpreps-stats"
-            }
-          ],
-          "positions": [
-            "SF",
-            "PF"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "san-jose"
         }
       ]
     },
@@ -254126,22 +253711,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Saya L"
+        }
+      ],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pee6676f3da"
+      ],
       "id": "p783cfe73ea",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "sayallewellyn",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "1ajmllgq81esc",
+          "careerProfileId": "2fab9dd1-31d2-4fec-ac14-e80ddff4ddf9",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Saya Llewellyn",
       "names": [
-        "Saya Llewellyn"
+        "Saya Llewellyn",
+        "Saya L"
       ],
       "stints": [
         {
@@ -254168,17 +253760,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "17",
           "level": "varsity",
-          "name": "Saya Llewellyn",
+          "name": "Saya L",
           "observations": [
             {
               "athleteId": "a30f2025-86f6-484d-b59c-b8cb8287b0e6",
               "grade": 10,
-              "name": "Saya Llewellyn",
+              "jersey": "17",
+              "name": "Saya L",
               "positions": [
                 "FB"
               ],
@@ -289313,7 +288905,7 @@
       "aliases": [
         {
           "kind": "variant",
-          "name": "Téa Eugenio"
+          "name": "Tea Eugenio"
         }
       ],
       "classOf": 2027,
@@ -289327,10 +288919,10 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Tea Eugenio",
+      "name": "Téa Eugenio",
       "names": [
-        "Tea Eugenio",
-        "Téa Eugenio"
+        "Téa Eugenio",
+        "Tea Eugenio"
       ],
       "stints": [
         {
@@ -295458,22 +295050,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Jalisse P"
+        }
+      ],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p0de3e741ad"
+      ],
       "id": "p8c1f6ddacf",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "jalissepadilla",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "4gn4tn3hav4m6",
+          "careerProfileId": "df871f20-8b99-48d0-bfc2-64bfb2138c9c",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Jalisse Padilla",
       "names": [
-        "Jalisse Padilla"
+        "Jalisse Padilla",
+        "Jalisse P"
       ],
       "stints": [
         {
@@ -295511,17 +295110,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "19",
           "level": "varsity",
-          "name": "Jalisse Padilla",
+          "name": "Jalisse P",
           "observations": [
             {
               "athleteId": "e1d7cc26-16a0-40b3-8054-70263149e53a",
               "grade": 10,
-              "name": "Jalisse Padilla",
+              "jersey": "19",
+              "name": "Jalisse P",
               "positions": [
                 "MF"
               ],
@@ -299151,22 +298750,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Abigail H"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p45fdecda82"
+      ],
       "id": "p8d8d3f9993",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "abigailhernando",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "r4o7d9pekuodd",
+          "careerProfileId": "66caa625-b542-44d9-919d-6b0fcb2f7d4a",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Abigail Hernando",
       "names": [
-        "Abigail Hernando"
+        "Abigail Hernando",
+        "Abigail H"
       ],
       "stints": [
         {
@@ -299193,17 +298799,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "3",
           "level": "varsity",
-          "name": "Abigail Hernando",
+          "name": "Abigail H",
           "observations": [
             {
               "athleteId": "ae721417-e6cf-4f90-8390-bf8b9489ad74",
               "grade": 11,
-              "name": "Abigail Hernando",
+              "jersey": "3",
+              "name": "Abigail H",
               "positions": [
                 "STRK"
               ],
@@ -305386,57 +304992,6 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "notre-dame-san-jose"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p9085821359",
-      "identifiers": [
-        {
-          "careerId": "gecekgmapgf99",
-          "careerProfileId": "b956fa93-d8ed-4bbe-895e-6bb11e4670e2",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Alissa B",
-      "names": [
-        "Alissa B"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": null,
-          "jersey": "6",
-          "level": "varsity",
-          "name": "Alissa B",
-          "observations": [
-            {
-              "athleteId": "2891b50d-1a00-49af-ba76-0ed575b5e3f6",
-              "grade": 11,
-              "jersey": "6",
-              "name": "Alissa B",
-              "positions": [
-                "MF",
-                "FB",
-                "SWEP"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "MF",
-            "FB",
-            "SWEP"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
         }
       ]
     },
@@ -323831,55 +323386,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p99c0791646",
-      "identifiers": [
-        {
-          "careerId": "lm8goraiue9aa",
-          "careerProfileId": "c0b65efd-cd72-4e6e-877f-89a130340f7b",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Kennedy C",
-      "names": [
-        "Kennedy C"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "15",
-          "level": "varsity",
-          "name": "Kennedy C",
-          "observations": [
-            {
-              "athleteId": "68aa77c9-f061-4264-a072-97bdf7fdf97a",
-              "grade": 10,
-              "jersey": "15",
-              "name": "Kennedy C",
-              "positions": [
-                "MF",
-                "STRK"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "MF",
-            "STRK"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -331022,22 +330528,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Raz M"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pf60e20cb16"
+      ],
       "id": "p9d878df592",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "razmeron",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "ksf9qq369asue",
+          "careerProfileId": "003c12bd-8448-4dcc-94d1-886b5050e8d3",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Raz Meron",
       "names": [
-        "Raz Meron"
+        "Raz Meron",
+        "Raz M"
       ],
       "stints": [
         {
@@ -331064,17 +330577,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "2",
           "level": "varsity",
-          "name": "Raz Meron",
+          "name": "Raz M",
           "observations": [
             {
               "athleteId": "7cbd5eb6-1509-4273-ab1d-444fa200930d",
               "grade": 11,
-              "name": "Raz Meron",
+              "jersey": "2",
+              "name": "Raz M",
               "positions": [
                 "D",
                 "SWEP",
@@ -337189,55 +336702,6 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "kehillah"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pa0808d5bb4",
-      "identifiers": [
-        {
-          "careerId": "53ko3o3nuu2i2",
-          "careerProfileId": "98b4b626-2f62-469e-ad34-b27958023c77",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Simone G",
-      "names": [
-        "Simone G"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "10",
-          "level": "varsity",
-          "name": "Simone G",
-          "observations": [
-            {
-              "athleteId": "f31ca908-ddbe-4aa5-8002-0d055aaeebf1",
-              "grade": 10,
-              "jersey": "10",
-              "name": "Simone G",
-              "positions": [
-                "D",
-                "STRK"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "D",
-            "STRK"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
         }
       ]
     },
@@ -371414,22 +370878,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Aniya R"
+        }
+      ],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p29b430d159"
+      ],
       "id": "pb11faed6fe",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "aniyarosario",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "989ucs99ch277",
+          "careerProfileId": "0a937a0a-bffe-4ca5-a056-b6339bc2c5f2",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Aniya Rosario",
       "names": [
-        "Aniya Rosario"
+        "Aniya Rosario",
+        "Aniya R"
       ],
       "stints": [
         {
@@ -371467,17 +370938,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "21",
           "level": "varsity",
-          "name": "Aniya Rosario",
+          "name": "Aniya R",
           "observations": [
             {
               "athleteId": "6519ad99-c6ff-45d6-b29a-c490dac4b443",
               "grade": 10,
-              "name": "Aniya Rosario",
+              "jersey": "21",
+              "name": "Aniya R",
               "positions": [
                 "MF",
                 "STRK"
@@ -375056,38 +374527,45 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Simone G"
+        }
+      ],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pa0808d5bb4"
+      ],
       "id": "pb2ec1b84c4",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "simonegiguere",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "53ko3o3nuu2i2",
+          "careerProfileId": "98b4b626-2f62-469e-ad34-b27958023c77",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Simone Giguere",
       "names": [
-        "Simone Giguere"
+        "Simone Giguere",
+        "Simone G"
       ],
       "stints": [
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "10",
           "level": "varsity",
-          "name": "Simone Giguere",
+          "name": "Simone G",
           "observations": [
             {
               "athleteId": "f31ca908-ddbe-4aa5-8002-0d055aaeebf1",
               "grade": 10,
-              "name": "Simone Giguere",
+              "jersey": "10",
+              "name": "Simone G",
               "positions": [
                 "D",
                 "STRK"
@@ -396310,53 +395788,6 @@
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
-      "id": "pbe11809011",
-      "identifiers": [
-        {
-          "careerId": "kusb14uh6voh1",
-          "careerProfileId": "33c8cd75-1072-4a9c-922f-f919904312d5",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Ananya W",
-      "names": [
-        "Ananya W"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "16",
-          "level": "varsity",
-          "name": "Ananya W",
-          "observations": [
-            {
-              "athleteId": "1f75986e-82c3-473a-9f5d-6a9cb3dc3ecc",
-              "grade": 10,
-              "jersey": "16",
-              "name": "Ananya W",
-              "positions": [
-                "MF"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "MF"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
       "id": "pbe18a98e8a",
       "identifiers": [
         {
@@ -396437,22 +395868,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Ananya W"
+        }
+      ],
       "classOf": 2029,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "pbe11809011"
+      ],
       "id": "pbe251caad7",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "ananyawath",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "kusb14uh6voh1",
+          "careerProfileId": "33c8cd75-1072-4a9c-922f-f919904312d5",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Ananya Wath",
       "names": [
-        "Ananya Wath"
+        "Ananya Wath",
+        "Ananya W"
       ],
       "stints": [
         {
@@ -396484,17 +395922,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 10,
           "height": null,
-          "jersey": null,
+          "jersey": "16",
           "level": "varsity",
-          "name": "Ananya Wath",
+          "name": "Ananya W",
           "observations": [
             {
               "athleteId": "1f75986e-82c3-473a-9f5d-6a9cb3dc3ecc",
               "grade": 10,
-              "name": "Ananya Wath",
+              "jersey": "16",
+              "name": "Ananya W",
               "positions": [
                 "MF"
               ],
@@ -418875,8 +418313,8 @@
     {
       "aliases": [
         {
-          "kind": "nickname",
-          "name": "Weiqin Wu"
+          "kind": "variant",
+          "name": "Rachel (Weiqin) Wu"
         }
       ],
       "classOf": 2029,
@@ -418892,10 +418330,10 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Rachel (Weiqin) Wu",
+      "name": "Weiqin Wu",
       "names": [
-        "Rachel (Weiqin) Wu",
-        "Weiqin Wu"
+        "Weiqin Wu",
+        "Rachel (Weiqin) Wu"
       ],
       "stints": [
         {
@@ -430053,7 +429491,7 @@
       "aliases": [
         {
           "kind": "variant",
-          "name": "Lillian Le"
+          "name": "Lillian LE"
         }
       ],
       "classOf": null,
@@ -430067,10 +429505,10 @@
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Lillian LE",
+      "name": "Lillian Le",
       "names": [
-        "Lillian LE",
-        "Lillian Le"
+        "Lillian Le",
+        "Lillian LE"
       ],
       "stints": [
         {
@@ -438418,22 +437856,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Sonja G"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p371acbc2ca"
+      ],
       "id": "pd2fd883a09",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "sonjagradwohl",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "di9mulp77pt99",
+          "careerProfileId": "83ebf893-a4e5-4a68-8a1b-db5125f54fed",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Sonja Gradwohl",
       "names": [
-        "Sonja Gradwohl"
+        "Sonja Gradwohl",
+        "Sonja G"
       ],
       "stints": [
         {
@@ -438460,17 +437905,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "11",
           "level": "varsity",
-          "name": "Sonja Gradwohl",
+          "name": "Sonja G",
           "observations": [
             {
               "athleteId": "fd62b685-113c-43e8-8e48-7e3d50ea2cec",
               "grade": 11,
-              "name": "Sonja Gradwohl",
+              "jersey": "11",
+              "name": "Sonja G",
               "positions": [
                 "STRK",
                 "MF"
@@ -458075,22 +457520,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Kayla C"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p42fc7dfdc4"
+      ],
       "id": "pdc73b7bc9e",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "kaylacobos",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "ld9dsc3gke200",
+          "careerProfileId": "7d70f5e3-2074-4378-b6d4-278c34723c46",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Kayla Cobos",
       "names": [
-        "Kayla Cobos"
+        "Kayla Cobos",
+        "Kayla C"
       ],
       "stints": [
         {
@@ -458117,17 +457569,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "7",
           "level": "varsity",
-          "name": "Kayla Cobos",
+          "name": "Kayla C",
           "observations": [
             {
               "athleteId": "7c5a8a41-13ed-4e0b-9c55-b1683cfb0429",
               "grade": 11,
-              "name": "Kayla Cobos",
+              "jersey": "7",
+              "name": "Kayla C",
               "positions": [
                 "MF"
               ],
@@ -459068,38 +458520,45 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Naya H"
+        }
+      ],
       "classOf": 2030,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p27b235de3d"
+      ],
       "id": "pdcf3f8f8fe",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "nayahalestzoutzova",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "has42a3c264qa",
+          "careerProfileId": "7c7ae4a1-195d-4053-b2ca-45c5e4ced3dd",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Naya Hales-Tzoutzova",
       "names": [
-        "Naya Hales-Tzoutzova"
+        "Naya Hales-Tzoutzova",
+        "Naya H"
       ],
       "stints": [
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "13",
           "level": "varsity",
-          "name": "Naya Hales-Tzoutzova",
+          "name": "Naya H",
           "observations": [
             {
               "athleteId": "66974fe7-e47c-4534-8052-54479b344918",
               "grade": 9,
-              "name": "Naya Hales-Tzoutzova",
+              "jersey": "13",
+              "name": "Naya H",
               "positions": [
                 "SWEP"
               ],
@@ -461163,55 +460622,6 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "seaside"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pde72bdf8a2",
-      "identifiers": [
-        {
-          "careerId": "u8bjqjman34l5",
-          "careerProfileId": "e4628ed0-524a-47a9-957f-cff9f41a8c4b",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Mariana M",
-      "names": [
-        "Mariana M"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": null,
-          "jersey": "12",
-          "level": "varsity",
-          "name": "Mariana M",
-          "observations": [
-            {
-              "athleteId": "df8bd786-dee9-4b54-8b98-7da4cdcbef55",
-              "grade": 11,
-              "jersey": "12",
-              "name": "Mariana M",
-              "positions": [
-                "MF",
-                "FORW"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "MF",
-            "FORW"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
         }
       ]
     },
@@ -492405,53 +491815,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pee6676f3da",
-      "identifiers": [
-        {
-          "careerId": "1ajmllgq81esc",
-          "careerProfileId": "2fab9dd1-31d2-4fec-ac14-e80ddff4ddf9",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Saya L",
-      "names": [
-        "Saya L"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "17",
-          "level": "varsity",
-          "name": "Saya L",
-          "observations": [
-            {
-              "athleteId": "a30f2025-86f6-484d-b59c-b8cb8287b0e6",
-              "grade": 10,
-              "jersey": "17",
-              "name": "Saya L",
-              "positions": [
-                "FB"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "FB"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -506224,53 +505587,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pf5b8ecc290",
-      "identifiers": [
-        {
-          "careerId": "ebbrtkhuqma44",
-          "careerProfileId": "0ac8b2e6-6376-4345-a423-387ea733e4d2",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Jayna S",
-      "names": [
-        "Jayna S"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": null,
-          "jersey": "8",
-          "level": "varsity",
-          "name": "Jayna S",
-          "observations": [
-            {
-              "athleteId": "ebecdd83-280d-40d7-8706-08baf629fa3b",
-              "grade": 11,
-              "jersey": "8",
-              "name": "Jayna S",
-              "positions": [
-                "MF"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "MF"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -506906,57 +506222,6 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "la-jolla-country-day"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pf60e20cb16",
-      "identifiers": [
-        {
-          "careerId": "ksf9qq369asue",
-          "careerProfileId": "003c12bd-8448-4dcc-94d1-886b5050e8d3",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Raz M",
-      "names": [
-        "Raz M"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": null,
-          "jersey": "2",
-          "level": "varsity",
-          "name": "Raz M",
-          "observations": [
-            {
-              "athleteId": "7cbd5eb6-1509-4273-ab1d-444fa200930d",
-              "grade": 11,
-              "jersey": "2",
-              "name": "Raz M",
-              "positions": [
-                "D",
-                "SWEP",
-                "MF"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "D",
-            "SWEP",
-            "MF"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
         }
       ]
     },
@@ -510026,55 +509291,6 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "presentation"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pf7549c8cbe",
-      "identifiers": [
-        {
-          "careerId": "qomlkbrnvsup9",
-          "careerProfileId": "eaed67a1-46b9-4cfb-bd06-b80f798be25f",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Allison B",
-      "names": [
-        "Allison B"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": null,
-          "jersey": "4",
-          "level": "varsity",
-          "name": "Allison B",
-          "observations": [
-            {
-              "athleteId": "42902227-3941-463b-bda9-d15376160670",
-              "grade": 12,
-              "jersey": "4",
-              "name": "Allison B",
-              "positions": [
-                "D",
-                "MF"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "D",
-            "MF"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
         }
       ]
     },
@@ -525352,60 +524568,6 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
-      "id": "pfe99e2a9b4",
-      "identifiers": [
-        {
-          "careerId": "g5koq52icftp9",
-          "careerProfileId": "2d1c5ef9-0932-4cad-8ea9-ccbe5b61908d",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Kristoff M",
-      "names": [
-        "Kristoff M"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": null,
-          "jersey": "2",
-          "level": "varsity",
-          "name": "Kristoff M",
-          "observations": [
-            {
-              "athleteId": "e9b3c80f-2f56-4028-9f2f-f5769920519d",
-              "grade": 12,
-              "jersey": "2",
-              "name": "Kristoff M",
-              "positions": [
-                "PF",
-                "C"
-              ],
-              "src": "maxpreps-roster"
-            },
-            {
-              "jersey": "2",
-              "name": "K. M",
-              "src": "maxpreps-stats"
-            }
-          ],
-          "positions": [
-            "PF",
-            "C"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "san-jose"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
       "id": "pfe9b79c233",
       "identifiers": [
         {
@@ -527825,361 +526987,6 @@
       ],
       "sport": "field-hockey",
       "team": "vista"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Abigail H",
-        "Abigail Hernando"
-      ],
-      "note": "MaxPreps career r4o7d9pekuodd is listed as Abigail H (26-27) and as Abigail Hernando (25-26, 26-27), names that share nothing: read as 2 players, and the career id stays with Abigail H. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p45fdecda82",
-        "p8d8d3f9993"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Alissa B",
-        "Alissa Bohling Lizarraga"
-      ],
-      "note": "MaxPreps career gecekgmapgf99 is listed as Alissa B (26-27) and as Alissa Bohling Lizarraga (25-26, 26-27), names that share nothing: read as 2 players, and the career id stays with Alissa B. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p9085821359",
-        "p187c59e339"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Allison B",
-        "Allison Breslin"
-      ],
-      "note": "MaxPreps career qomlkbrnvsup9 is listed as Allison B (26-27) and as Allison Breslin (25-26, 26-27), names that share nothing: read as 2 players, and the career id stays with Allison B. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "pf7549c8cbe",
-        "p44b10332ef"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Ananya W",
-        "Ananya Wath"
-      ],
-      "note": "MaxPreps career kusb14uh6voh1 is listed as Ananya W (26-27) and as Ananya Wath (26-27), names that share nothing: read as 2 players, and the career id stays with Ananya W. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "pbe11809011",
-        "pbe251caad7"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Aniya R",
-        "Aniya Rosario"
-      ],
-      "note": "MaxPreps career 989ucs99ch277 is listed as Aniya R (26-27) and as Aniya Rosario (25-26, 26-27), names that share nothing: read as 2 players, and the career id stays with Aniya R. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p29b430d159",
-        "pb11faed6fe"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Emma H",
-        "Emma Hauck"
-      ],
-      "note": "MaxPreps career p7f3ime7lmfj3 is listed as Emma H (26-27) and as Emma Hauck (26-27), names that share nothing: read as 2 players, and the career id stays with Emma H. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p3acf08526b",
-        "p37cde043dc"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Jalisse P",
-        "Jalisse Padilla"
-      ],
-      "note": "MaxPreps career 4gn4tn3hav4m6 is listed as Jalisse P (26-27) and as Jalisse Padilla (25-26, 26-27), names that share nothing: read as 2 players, and the career id stays with Jalisse P. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p0de3e741ad",
-        "p8c1f6ddacf"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Jayna S",
-        "Jayna Shin"
-      ],
-      "note": "MaxPreps career ebbrtkhuqma44 is listed as Jayna S (26-27) and as Jayna Shin (26-27), names that share nothing: read as 2 players, and the career id stays with Jayna S. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "pf5b8ecc290",
-        "p1d3bcab90d"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Karina M",
-        "Karina McCrory"
-      ],
-      "note": "MaxPreps career 4idq2in03a6o8 is listed as Karina M (26-27) and as Karina McCrory (25-26, 26-27), names that share nothing: read as 2 players, and the career id stays with Karina M. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p3814882d6e",
-        "p39af6d59be"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Kayla C",
-        "Kayla Cobos"
-      ],
-      "note": "MaxPreps career ld9dsc3gke200 is listed as Kayla C (26-27) and as Kayla Cobos (25-26, 26-27), names that share nothing: read as 2 players, and the career id stays with Kayla C. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p42fc7dfdc4",
-        "pdc73b7bc9e"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Kennedy C",
-        "Kennedy Cox"
-      ],
-      "note": "MaxPreps career lm8goraiue9aa is listed as Kennedy C (26-27) and as Kennedy Cox (26-27), names that share nothing: read as 2 players, and the career id stays with Kennedy C. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p99c0791646",
-        "p492815413a"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Mariana M",
-        "Mariana Munoz"
-      ],
-      "note": "MaxPreps career u8bjqjman34l5 is listed as Mariana M (26-27) and as Mariana Munoz (26-27), names that share nothing: read as 2 players, and the career id stays with Mariana M. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "pde72bdf8a2",
-        "p174b443bbc"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Natalie G",
-        "Natalie Garcia Plancarte"
-      ],
-      "note": "MaxPreps career bn95a73689kl5 is listed as Natalie G (26-27) and as Natalie Garcia Plancarte (26-27), names that share nothing: read as 2 players, and the career id stays with Natalie G. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p2e8bfc2396",
-        "p325f714342"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Naya H",
-        "Naya Hales-Tzoutzova"
-      ],
-      "note": "MaxPreps career has42a3c264qa is listed as Naya H (26-27) and as Naya Hales-Tzoutzova (26-27), names that share nothing: read as 2 players, and the career id stays with Naya H. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p27b235de3d",
-        "pdcf3f8f8fe"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Piper M",
-        "Piper MacMahon"
-      ],
-      "note": "MaxPreps career 7nn7pf63qt2ue is listed as Piper M (26-27) and as Piper MacMahon (25-26, 26-27), names that share nothing: read as 2 players, and the career id stays with Piper M. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p00e5f2bc50",
-        "p10d3f44484"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Raz M",
-        "Raz Meron"
-      ],
-      "note": "MaxPreps career ksf9qq369asue is listed as Raz M (26-27) and as Raz Meron (25-26, 26-27), names that share nothing: read as 2 players, and the career id stays with Raz M. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "pf60e20cb16",
-        "p9d878df592"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Saya L",
-        "Saya Llewellyn"
-      ],
-      "note": "MaxPreps career 1ajmllgq81esc is listed as Saya L (26-27) and as Saya Llewellyn (25-26, 26-27), names that share nothing: read as 2 players, and the career id stays with Saya L. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "pee6676f3da",
-        "p783cfe73ea"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Simone G",
-        "Simone Giguere"
-      ],
-      "note": "MaxPreps career 53ko3o3nuu2i2 is listed as Simone G (26-27) and as Simone Giguere (26-27), names that share nothing: read as 2 players, and the career id stays with Simone G. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "pa0808d5bb4",
-        "pb2ec1b84c4"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Sonja G",
-        "Sonja Gradwohl"
-      ],
-      "note": "MaxPreps career di9mulp77pt99 is listed as Sonja G (26-27) and as Sonja Gradwohl (25-26, 26-27), names that share nothing: read as 2 players, and the career id stays with Sonja G. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p371acbc2ca",
-        "pd2fd883a09"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Tuhina S",
-        "Tuhina Samaddar"
-      ],
-      "note": "MaxPreps career bdskmelhskkh1 is listed as Tuhina S (26-27) and as Tuhina Samaddar (25-26, 26-27), names that share nothing: read as 2 players, and the career id stays with Tuhina S. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p32e542440f",
-        "p09624181b9"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
     },
     {
       "kind": "career-two-names",

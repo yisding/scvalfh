@@ -87,8 +87,9 @@ describe('the roster view of every team (components/teams/roster-view.ts)', () =
         const grade = row.facts.find((f) => /^(Freshman|Sophomore|Junior|Senior)$/.test(f.text));
         if (grade) expect(grade.elsewhere, `${slug} / ${row.name}`).toBe(p.provenance.grade !== 'list');
         if (row.jersey) expect(row.jersey.elsewhere, `${slug} / ${row.name}`).toBe(p.provenance.jersey !== 'list');
+        expect(row.nameElsewhere, `${slug} / ${row.name}`).toBe(p.provenance.name !== null && p.provenance.name !== 'list');
       }
-      expect(view.hasElsewhere, slug).toBe(view.rows.some((r) => r.jersey?.elsewhere || r.facts.some((f) => f.elsewhere)));
+      expect(view.hasElsewhere, slug).toBe(view.rows.some((r) => r.nameElsewhere || r.jersey?.elsewhere || r.facts.some((f) => f.elsewhere)));
 
       // The sources: each page once; an earlier season's roster page named as what it is.
       const urls = view.sources.map((s) => s.url);

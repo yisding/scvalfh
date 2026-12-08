@@ -284,12 +284,18 @@ export interface MergedPlayer {
   isCaptain: boolean;
   /** As another source spells the name, when a person recorded it. */
   sourceName: string | null;
-  /** MaxPreps' stand-in name for the row ("Player #11") where a source named the player; null otherwise. */
+  /**
+   * The list of record's own name for the row where the row shows another: a spelling other than the official
+   * name, or MaxPreps' stand-in ("Player #11") where a source named the player; null otherwise.
+   */
   listedAs: string | null;
   /** The squad the row is on. */
   level: SquadLevel;
   provenance: {
-    /** null on MaxPreps' "Player #11" stand-in until a source names it. */
+    /**
+     * null on MaxPreps' "Player #11" stand-in until a source names it, and on an official name no page of the
+     * season spells so (decided across seasons, or by a person).
+     */
     name: FieldProvenance;
     grade: FieldProvenance;
     positions: FieldProvenance;
@@ -611,7 +617,8 @@ export function getEnrichedTeamRoster(slug: TeamSlug): MergedTeamRoster | undefi
 }
 
 /**
- * The names other sources give a team's "Player #11" rows, keyed by the MaxPreps name they replace:
+ * The names a team's rows show in place of the list's own, keyed by the name they replace (a "Player #11" a
+ * source named, a spelling other than the player's official name):
  * what the stats read API (lib/players/player-stats.ts) shows on the stat lines and box scores the
  * stats run joined to those rows under MaxPreps' name.
  */

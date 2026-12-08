@@ -43,6 +43,8 @@ interface Files {
   /** The school's own JV list. */
   schoolJv?: Array<{ name: string; jersey?: string | null; grade?: number | null; position?: string | null; height?: string | null; captain?: boolean }>;
   listOfRecord?: { varsity?: 'maxpreps' | 'school'; jv?: 'maxpreps' | 'school'; basis: string };
+  /** The official names a person decided (data/player-identity.json `names`). */
+  names?: PlayerIdentity['names'];
 }
 
 /** One team ("alpha", field hockey, 26-27) built from the files given, and what the build warned of. */
@@ -65,8 +67,9 @@ function build(files: Files): { varsity: Squad; jv: Squad; warnings: string[]; u
   const schoolJvLists = files.schoolJv
     ? { teams: [{ slug: 'alpha', pageUrl: `${SCHOOL}/jv`, season: '2026-27', checkedOn: '2026-11-20', players: files.schoolJv.map((p) => ({ jersey: null, grade: null, position: null, height: null, captain: false, ...p })) }] }
     : null;
-  const { sightings } = currentSeasonSightings({ sport: 'field-hockey', rosters, jvRosters, enrichment: overlay, playerStats: null, jvSchoolSites: schoolJvLists }, NO_IDENTITY);
-  const registry = buildRegistry({ previous: null, identity: NO_IDENTITY, built: [{ sport: 'field-hockey', season: '26-27' }], sightings, builtBy: 'test' });
+  const identity: PlayerIdentity = { ...NO_IDENTITY, names: files.names ?? [] };
+  const { sightings } = currentSeasonSightings({ sport: 'field-hockey', rosters, jvRosters, enrichment: overlay, playerStats: null, jvSchoolSites: schoolJvLists }, identity);
+  const registry = buildRegistry({ previous: null, identity, built: [{ sport: 'field-hockey', season: '26-27' }], sightings, builtBy: 'test' });
   const warnings: string[] = [];
   const file = buildTeamRosters({ sport: 'field-hockey', builtBy: 'test', registry, rosters, jvRosters, overlay, schoolJvLists }, { onWarning: (w) => warnings.push(w) });
   expect(TeamRostersFileSchema.parse(JSON.parse(formatTeamRosters(file)))).toEqual(file);
@@ -227,13 +230,62 @@ describe('what a line shows', () => {
       records: [record(r, { sourceName: 'Anna Lima', grade: cite({ value: 10, derived: true }), positions: cite({ value: ['M'] }), height: cite({ value: '5\'6"', inches: 66 }) })],
     });
     const ana = varsity.players[0];
-    expect(shown(ana)).toBe('Ana Lima #4 10 M');
-    expect(ana).toMatchObject({ alsoSpelled: 'Anna Lima', height: '5\'6"' });
+    // The fuller spelling a person recorded is her official name; the list's own is what it files her under.
+    expect(shown(ana)).toBe('Anna Lima #4 10 M');
+    expect(ana).toMatchObject({ firstName: 'Anna', lastName: 'Lima', listedAs: 'Ana Lima', alsoSpelled: null, height: '5\'6"' });
     expect(ana.from).toMatchObject({
+      name: null,
       jersey: { src: 'maxpreps-roster' },
       grade: { src: 'enrichment', kind: 'news', url: NEWS, derived: true },
       positions: { src: 'enrichment', kind: 'news', url: NEWS },
     });
+  });
+
+  it("the official name, wherever the list spells the player otherwise; the list's spelling is listedAs", () => {
+    const names = [{ sport: 'field-hockey', team: 'alpha', name: 'Jing Yi Wang', official: 'Jingyi Wang', basis: 'the school spells it so' }] as PlayerIdentity['names'];
+    const { varsity } = build({ varsity: [row('Jing Yi Wang', { jersey: '1' }), row('Bea Ortiz')], names });
+    const [wang, bea] = varsity.players;
+    expect(wang).toMatchObject({ name: 'Jingyi Wang', firstName: 'Jingyi', lastName: 'Wang', listedAs: 'Jing Yi Wang', alsoSpelled: null, jersey: '1' });
+    // No page of the season spells it so: a person decided it, and the registry holds the decision.
+    expect(wang.from.name).toBeNull();
+    expect(wang.from.jersey).toEqual({ src: 'maxpreps-roster' });
+    expect(bea).toMatchObject({ name: 'Bea Ortiz', listedAs: null, from: { name: { src: 'maxpreps-roster' } } });
+  });
+
+  it("another spelling a person recorded stays alsoSpelled where the list's own is the official name", () => {
+    const r = row('Ana Lima', { jersey: '4' });
+    const names = [{ sport: 'field-hockey', team: 'alpha', name: 'Anna Lima', official: 'Ana Lima', basis: 'her school spells it so' }] as PlayerIdentity['names'];
+    const { varsity } = build({ varsity: [r], records: [record(r, { sourceName: 'Anna Lima' })], names });
+    expect(varsity.players[0]).toMatchObject({ name: 'Ana Lima', listedAs: null, alsoSpelled: 'Anna Lima', from: { name: { src: 'maxpreps-roster' } } });
+  });
+
+  it("the official name read from the other list where it spells it so, and a last name of two words kept whole", () => {
+    const names = [{ sport: 'field-hockey', team: 'alpha', name: 'Zuri Stclair', official: 'Zuri St. Clair', basis: 'the player says so' }] as PlayerIdentity['names'];
+    const { varsity } = build({
+      varsity: [row('Zuri Stclair', { jersey: '7' }), row('Cy Park')],
+      listed: [{ firstName: 'Zuri', lastName: 'St. Clair', position: null }, { firstName: 'Cy', lastName: 'Park', position: null }],
+      names,
+    });
+    expect(varsity.record).toBe('maxpreps');
+    const zuri = varsity.players[0];
+    expect(zuri).toMatchObject({ name: 'Zuri St. Clair', firstName: 'Zuri', lastName: 'St. Clair', listedAs: 'Zuri Stclair' });
+    expect(zuri.from.name).toEqual({ src: 'school-roster', url: SCHOOL });
+  });
+
+  it("the official name read from the varsity page of a row the overlay moved to JV, the school's JV list spelling it otherwise", () => {
+    const r = row('Ana Lima', { jersey: '4' });
+    const names = [{ sport: 'field-hockey', team: 'alpha', name: 'Anna Lima', official: 'Ana Lima', basis: 'her varsity page spells it so' }] as PlayerIdentity['names'];
+    const { jv } = build({ varsity: [r, row('Bea Ortiz')], records: [record(r, { level: 'jv', sourceName: 'Anna Lima' })], schoolJv: [{ name: 'Anna Lima', jersey: '4' }], names });
+    expect(jv.record).toBe('school');
+    const ana = jv.players.find((l) => l.name === 'Ana Lima');
+    expect(ana).toMatchObject({ listedAs: 'Anna Lima', from: { name: { src: 'maxpreps-roster' } } });
+  });
+
+  it("the official name read from the season's JV page where the varsity list cuts the last name to its initial (Wilcox, PR #313 review)", () => {
+    const v = row('Piper M', { jersey: '6' });
+    const { varsity } = build({ varsity: [v, row('Bea Ortiz')], jv: [row('Piper MacMahon', { careerId: v.careerId, jersey: '6' }), row('Cy Park')] });
+    const piper = varsity.players.find((l) => l.listedAs === 'Piper M');
+    expect(piper).toMatchObject({ name: 'Piper MacMahon', firstName: 'Piper', lastName: 'MacMahon', from: { name: { src: 'maxpreps-jv-roster' } } });
   });
 
   it('a recorded disagreement is kept beside the value shown, and is gone once the list agrees', () => {
