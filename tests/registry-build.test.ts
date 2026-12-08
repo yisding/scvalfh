@@ -309,10 +309,28 @@ describe('who is who', () => {
     expect(build([], { previous: file, built: [] }).players).toEqual(file.players);
   });
 
+  it('a last name cut to its initial never makes one player of two the career carries (PR #313 review)', () => {
+    // One career id: last season's Piper Miller, and this season's Piper MacMahon on JV and "Piper M" on varsity.
+    const file = build([
+      { ...row({ name: 'Piper Miller', careerIds: ['c1'], season: '25-26' }), softLevel: true, observations: [{ src: 'maxpreps-stats', name: 'Piper Miller', grade: 11, jersey: '9' }] },
+      row({ name: 'Piper MacMahon', careerIds: ['c1'], level: 'jv' }),
+      row({ name: 'Piper M', careerIds: ['c1'] }),
+    ]);
+    const [miller] = named(file, 'Piper Miller');
+    const [macmahon] = named(file, 'Piper MacMahon');
+    expect(miller.id).not.toBe(macmahon.id);
+    expect(file.review.filter((r) => r.kind === 'career-two-names').map((r) => r.names.length)).toEqual([3]);
+    // With no Piper Miller, the initial goes with the one name it could be.
+    const one = build([row({ name: 'Piper MacMahon', careerIds: ['c1'], level: 'jv' }), row({ name: 'Piper M', careerIds: ['c1'] })]);
+    expect(one.players).toHaveLength(1);
+    expect(one.review.filter((r) => r.kind === 'career-two-names')).toEqual([]);
+  });
+
   it('namesCompatible tells a respelling from another person', () => {
     const same = [['Cammie Pearce', 'Cameron Pearce'], ['Kate Keenan', 'Kate Kennan 12'], ['Sienna Steele', 'Sienna Steele (GK) 10'], ['Téa Hunnius', 'Tea Hunnius'], ['Savannah Wiedeck', 'Savannah Weideck'], ['Izzy Adams', 'Isabelle Adams'], ['Lupita Cervantes', '𝐿𝓊𝓅𝒾𝓉𝒶 Cervantes']];
-    same.push(['Piper M', 'Piper MacMahon'], ['Colby K.', 'Colby Kim'], ['Alissa B', 'Alissa Bohling Lizarraga']);
+    same.push(['Piper M', 'Piper MacMahon'], ['Colby K.', 'Colby Kim'], ['Alissa B', 'Alissa Bohling Lizarraga'], ['Ana Maria L', 'Ana Maria Lopez']);
     const other = [['Andrew Duong', 'Nicolas Finuliar'], ['Ayelet Ron', 'Annika Mody'], ['Lupita Cervantes', 'Zoe Blue'], ['Piper M', 'Piper Smith'], ['Piper M', 'Paula MacMahon'], ['Piper M', 'Mia Piper']];
+    other.push(['Ana Maria L', 'Ana Lopez'], ['Ana L', 'Ana Maria Lopez']);
     for (const [a, b] of same) expect(namesCompatible(a, b), `${a} / ${b}`).toBe(true);
     for (const [a, b] of other) expect(namesCompatible(a, b), `${a} / ${b}`).toBe(false);
   });

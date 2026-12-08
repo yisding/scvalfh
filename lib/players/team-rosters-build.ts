@@ -317,9 +317,15 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
     // a person, which no page of the season gives, is the registry's own, and so is a spelling the overlay
     // records with no page (its sourceName).
     // Any roster page of the season counts, not only this squad's other list: a row the overlay moves to JV keeps
-    // the varsity page it was read from.
+    // the varsity page it was read from…
     const page = (o: Observation) => (o.src === 'enrichment' ? o.kind !== undefined : ROSTER_PAGES.has(o.src) && o.src !== recordSrc);
-    const spelledSo = observations.find((o) => o.name === official && o.rejected !== true && page(o));
+    // …and any of the season's squads: a varsity row the list writes "Piper M" reads her name off the JV page
+    // that writes it whole.
+    const here = placed?.stint;
+    const season = (placed?.player.stints ?? []).filter((s) => s !== here && s.sport === here?.sport && s.team === here.team && s.season === here.season);
+    const spelledSo = [observations, ...season.map((s) => s.observations)]
+      .flat()
+      .find((o) => o.name === official && o.rejected !== true && page(o));
     nameFrom = spelledSo === undefined ? null : { ...citeOf(spelledSo), ...(spelledSo.src === otherSrc && other?.url ? { url: other.url } : {}) };
     ({ firstName, lastName } = splitName(official, lastName));
     name = official;

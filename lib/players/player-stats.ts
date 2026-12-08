@@ -33,7 +33,7 @@ import {
   type TeamPlayerStats,
 } from './player-stats-schema';
 import { fold, nameKey } from './name-compare';
-import { getEnrichedTeamRoster, placeholderNames, type MergedPlayer } from './rosters';
+import { getEnrichedTeamRoster, type MergedPlayer } from './rosters';
 import type { TeamSlug } from '../types';
 
 /** This build's copy (data/<sport>/: lib/sports/current.ts DATA_DIR). */
@@ -97,7 +97,8 @@ function withRosterNames(f: PlayerStatsFile): PlayerStatsFile {
       const names = new Map<string, string | null>();
       const put = (spelling: string, shown: string) => names.set(spelling, names.has(spelling) && names.get(spelling) !== shown ? null : shown);
       for (const p of roster) put(p.fullName, p.fullName);
-      for (const [spelling, shown] of placeholderNames(t.slug as TeamSlug)) put(spelling, shown);
+      // Each player's own list spelling, so two players listed alike ("Alex L") both reach put() and the spelling names neither.
+      for (const p of roster) if (p.listedAs !== null) put(p.listedAs, p.fullName);
       for (const p of t.players) {
         const row = p.athleteId ? byAthlete.get(p.athleteId) : undefined;
         if (p.onRoster && row) put(p.fullName, row.fullName);

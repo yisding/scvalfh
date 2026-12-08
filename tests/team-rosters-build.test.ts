@@ -281,6 +281,13 @@ describe('what a line shows', () => {
     expect(ana).toMatchObject({ listedAs: 'Anna Lima', from: { name: { src: 'maxpreps-roster' } } });
   });
 
+  it("the official name read from the season's JV page where the varsity list cuts the last name to its initial (Wilcox, PR #313 review)", () => {
+    const v = row('Piper M', { jersey: '6' });
+    const { varsity } = build({ varsity: [v, row('Bea Ortiz')], jv: [row('Piper MacMahon', { careerId: v.careerId, jersey: '6' }), row('Cy Park')] });
+    const piper = varsity.players.find((l) => l.listedAs === 'Piper M');
+    expect(piper).toMatchObject({ name: 'Piper MacMahon', firstName: 'Piper', lastName: 'MacMahon', from: { name: { src: 'maxpreps-jv-roster' } } });
+  });
+
   it('a recorded disagreement is kept beside the value shown, and is gone once the list agrees', () => {
     const r = row('Ana Lima', { jersey: '4', grade: 11 });
     const conflict = (other: string) => record(r, { conflicts: [cite({ field: 'jersey', other })] });
