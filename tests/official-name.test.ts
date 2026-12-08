@@ -61,6 +61,8 @@ describe('chooseNames', () => {
     expect(c.decidedBy).toBe('fullest');
     expect(kinds(c)).toEqual({ 'Mariana M': 'short-form' });
     expect(choose([at('Colby K.', 'maxpreps-roster'), at('Colby Kim', 'maxpreps-stats', '25-26')]).name).toBe('Colby Kim');
+    expect(kinds(choose([at('Alissa B', 'maxpreps-roster'), at('Alissa Bohling Lizarraga', 'school-roster')]))).toEqual({ 'Alissa B': 'short-form' });
+    expect(choose([at('Alissa L', 'maxpreps-roster'), at('Alissa Bohling Lizarraga', 'school-roster')]).decidedBy).not.toBe('fullest');
     // Not of another letter, nor of a spelling with another first name; a middle initial is not a last name.
     expect(choose([at('Mariana M', 'maxpreps-roster'), at('Mariana Lopez', 'maxpreps-jv-roster')]).name).toBe('Mariana M');
     expect(choose([at('Mariana M', 'maxpreps-roster'), at('Mara Munoz', 'maxpreps-jv-roster')]).name).toBe('Mariana M');

@@ -38,12 +38,12 @@
     "classOfConflicts": 233,
     "multiSeason": 1280,
     "multiSport": 101,
-    "nameOnly": 692,
-    "observations": 19665,
-    "players": 9621,
-    "review": 100,
+    "nameOnly": 689,
+    "observations": 19662,
+    "players": 9618,
+    "review": 97,
     "stintConflicts": 150,
-    "stints": 11893,
+    "stints": 11890,
     "withCareer": 8929
   },
   "notes": [
@@ -51078,22 +51078,29 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Alissa B"
+        }
+      ],
       "classOf": 2028,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p9085821359"
+      ],
       "id": "p187c59e339",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "alissabohlinglizarraga",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "gecekgmapgf99",
+          "careerProfileId": "b956fa93-d8ed-4bbe-895e-6bb11e4670e2",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Alissa Bohling Lizarraga",
       "names": [
-        "Alissa Bohling Lizarraga"
+        "Alissa Bohling Lizarraga",
+        "Alissa B"
       ],
       "stints": [
         {
@@ -51120,17 +51127,17 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 11,
           "height": null,
-          "jersey": null,
+          "jersey": "6",
           "level": "varsity",
-          "name": "Alissa Bohling Lizarraga",
+          "name": "Alissa B",
           "observations": [
             {
               "athleteId": "2891b50d-1a00-49af-ba76-0ed575b5e3f6",
               "grade": 11,
-              "name": "Alissa Bohling Lizarraga",
+              "jersey": "6",
+              "name": "Alissa B",
               "positions": [
                 "MF",
                 "FB",
@@ -83548,53 +83555,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p27b235de3d",
-      "identifiers": [
-        {
-          "careerId": "has42a3c264qa",
-          "careerProfileId": "7c7ae4a1-195d-4053-b2ca-45c5e4ced3dd",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Naya H",
-      "names": [
-        "Naya H"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 9,
-          "height": null,
-          "jersey": "13",
-          "level": "varsity",
-          "name": "Naya H",
-          "observations": [
-            {
-              "athleteId": "66974fe7-e47c-4534-8052-54479b344918",
-              "grade": 9,
-              "jersey": "13",
-              "name": "Naya H",
-              "positions": [
-                "SWEP"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "SWEP"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -97536,55 +97496,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p2e8bfc2396",
-      "identifiers": [
-        {
-          "careerId": "bn95a73689kl5",
-          "careerProfileId": "8fdd7bb7-90bc-4fe9-b1e8-e7af8086ec77",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Natalie G",
-      "names": [
-        "Natalie G"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 9,
-          "height": null,
-          "jersey": "14",
-          "level": "varsity",
-          "name": "Natalie G",
-          "observations": [
-            {
-              "athleteId": "458b4402-baf3-4f70-bd6a-47307d91eae1",
-              "grade": 9,
-              "jersey": "14",
-              "name": "Natalie G",
-              "positions": [
-                "STRK",
-                "MF"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "STRK",
-            "MF"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -105559,38 +105470,45 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Natalie G"
+        }
+      ],
       "classOf": 2030,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p2e8bfc2396"
+      ],
       "id": "p325f714342",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "nataliegarciaplancarte",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "bn95a73689kl5",
+          "careerProfileId": "8fdd7bb7-90bc-4fe9-b1e8-e7af8086ec77",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Natalie Garcia Plancarte",
       "names": [
-        "Natalie Garcia Plancarte"
+        "Natalie Garcia Plancarte",
+        "Natalie G"
       ],
       "stints": [
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "14",
           "level": "varsity",
-          "name": "Natalie Garcia Plancarte",
+          "name": "Natalie G",
           "observations": [
             {
               "athleteId": "458b4402-baf3-4f70-bd6a-47307d91eae1",
               "grade": 9,
-              "name": "Natalie Garcia Plancarte",
+              "jersey": "14",
+              "name": "Natalie G",
               "positions": [
                 "STRK",
                 "MF"
@@ -305093,57 +305011,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p9085821359",
-      "identifiers": [
-        {
-          "careerId": "gecekgmapgf99",
-          "careerProfileId": "b956fa93-d8ed-4bbe-895e-6bb11e4670e2",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Alissa B",
-      "names": [
-        "Alissa B"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": null,
-          "jersey": "6",
-          "level": "varsity",
-          "name": "Alissa B",
-          "observations": [
-            {
-              "athleteId": "2891b50d-1a00-49af-ba76-0ed575b5e3f6",
-              "grade": 11,
-              "jersey": "6",
-              "name": "Alissa B",
-              "positions": [
-                "MF",
-                "FB",
-                "SWEP"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "MF",
-            "FB",
-            "SWEP"
-          ],
-          "season": "26-27",
-          "sport": "soccer",
-          "team": "wilcox"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -458667,38 +458534,45 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Naya H"
+        }
+      ],
       "classOf": 2030,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p27b235de3d"
+      ],
       "id": "pdcf3f8f8fe",
       "identifiers": [
         {
-          "kind": "name",
-          "name": "nayahalestzoutzova",
-          "sport": "soccer",
-          "team": "wilcox"
+          "careerId": "has42a3c264qa",
+          "careerProfileId": "7c7ae4a1-195d-4053-b2ca-45c5e4ced3dd",
+          "kind": "maxpreps-career"
         }
       ],
       "name": "Naya Hales-Tzoutzova",
       "names": [
-        "Naya Hales-Tzoutzova"
+        "Naya Hales-Tzoutzova",
+        "Naya H"
       ],
       "stints": [
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 9,
           "height": null,
-          "jersey": null,
+          "jersey": "13",
           "level": "varsity",
-          "name": "Naya Hales-Tzoutzova",
+          "name": "Naya H",
           "observations": [
             {
               "athleteId": "66974fe7-e47c-4534-8052-54479b344918",
               "grade": 9,
-              "name": "Naya Hales-Tzoutzova",
+              "jersey": "13",
+              "name": "Naya H",
               "positions": [
                 "SWEP"
               ],
@@ -527127,58 +527001,6 @@
       ],
       "sport": "field-hockey",
       "team": "vista"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Alissa B",
-        "Alissa Bohling Lizarraga"
-      ],
-      "note": "MaxPreps career gecekgmapgf99 is listed as Alissa B (26-27) and as Alissa Bohling Lizarraga (25-26, 26-27), names that share nothing: read as 2 players, and the career id stays with Alissa B. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p9085821359",
-        "p187c59e339"
-      ],
-      "seasons": [
-        "25-26",
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Natalie G",
-        "Natalie Garcia Plancarte"
-      ],
-      "note": "MaxPreps career bn95a73689kl5 is listed as Natalie G (26-27) and as Natalie Garcia Plancarte (26-27), names that share nothing: read as 2 players, and the career id stays with Natalie G. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p2e8bfc2396",
-        "p325f714342"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
-    },
-    {
-      "kind": "career-two-names",
-      "names": [
-        "Naya H",
-        "Naya Hales-Tzoutzova"
-      ],
-      "note": "MaxPreps career has42a3c264qa is listed as Naya H (26-27) and as Naya Hales-Tzoutzova (26-27), names that share nothing: read as 2 players, and the career id stays with Naya H. A coach who retypes a name over last year's row leaves this behind.",
-      "players": [
-        "p27b235de3d",
-        "pdcf3f8f8fe"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "soccer",
-      "team": "wilcox"
     },
     {
       "kind": "career-two-names",

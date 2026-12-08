@@ -104,7 +104,8 @@ export function namesCompatible(a: string, b: string): boolean {
   if (ia !== null && ib !== null) return x[0] === y[0] && ia === ib;
   if (ia !== null || ib !== null) {
     const [cut, whole, letter] = ia !== null ? [x, y, ia] : [y, x, ib as string];
-    return cut.length === 1 && whole.length >= 2 && cut[0] === whole[0] && whole[whole.length - 1].startsWith(letter);
+    // The initial is the last name's first word's: "Alissa B", "Alissa Bohling Lizarraga".
+    return cut.length === 1 && whole.length >= 2 && cut[0] === whole[0] && whole[1].startsWith(letter);
   }
   const lastX = x[x.length - 1];
   const lastY = y[y.length - 1];

@@ -311,7 +311,7 @@ describe('who is who', () => {
 
   it('namesCompatible tells a respelling from another person', () => {
     const same = [['Cammie Pearce', 'Cameron Pearce'], ['Kate Keenan', 'Kate Kennan 12'], ['Sienna Steele', 'Sienna Steele (GK) 10'], ['Téa Hunnius', 'Tea Hunnius'], ['Savannah Wiedeck', 'Savannah Weideck'], ['Izzy Adams', 'Isabelle Adams'], ['Lupita Cervantes', '𝐿𝓊𝓅𝒾𝓉𝒶 Cervantes']];
-    same.push(['Piper M', 'Piper MacMahon'], ['Colby K.', 'Colby Kim']);
+    same.push(['Piper M', 'Piper MacMahon'], ['Colby K.', 'Colby Kim'], ['Alissa B', 'Alissa Bohling Lizarraga']);
     const other = [['Andrew Duong', 'Nicolas Finuliar'], ['Ayelet Ron', 'Annika Mody'], ['Lupita Cervantes', 'Zoe Blue'], ['Piper M', 'Piper Smith'], ['Piper M', 'Paula MacMahon'], ['Piper M', 'Mia Piper']];
     for (const [a, b] of same) expect(namesCompatible(a, b), `${a} / ${b}`).toBe(true);
     for (const [a, b] of other) expect(namesCompatible(a, b), `${a} / ${b}`).toBe(false);

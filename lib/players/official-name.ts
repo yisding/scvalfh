@@ -213,8 +213,9 @@ function shortFormOf(a: Parsed, b: Parsed, firstNames: ReadonlySet<string>): boo
   if (a.initial !== null && b.initial === null && b.core.length === a.core.length + 1) {
     return b.core[0].startsWith(a.initial) && same(a.core, b.core.slice(1));
   }
-  if (a.lastInitial !== null && b.lastInitial === null && b.core.length === a.core.length + 1) {
-    return (b.core[b.core.length - 1] as string).startsWith(a.lastInitial) && same(a.core, b.core.slice(0, -1));
+  // …of a last name of one word or more: "Alissa B" of "Alissa Bohling Lizarraga".
+  if (a.lastInitial !== null && b.lastInitial === null && b.core.length > a.core.length) {
+    return (b.core[a.core.length] as string).startsWith(a.lastInitial) && same(a.core, b.core.slice(0, a.core.length));
   }
   if (a.core.length < 2 || a.core.length >= b.core.length || a.core[0] !== b.core[0] || !within(a.core, b.core)) return false;
   // …unless what b adds is a nickname written in (lesserForm says b is the lesser one then).
