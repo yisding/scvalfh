@@ -280,6 +280,15 @@ describe('resolveName', () => {
     expect([at('Olivia Bravo'), via('Olivia Bravo')]).toEqual(['Olivia Leyton Bravo', 'partial']);
   });
 
+  it("matches the list's own spelling where the roster shows the official name, and an alias written to it", () => {
+    const lynbrook = [{ ...rosterPlayer('Jingyi Wang', 'wang'), listedAs: 'Jing Yi Wang' }, rosterPlayer('Olivia Ford', 'ford')];
+    expect(resolveName('Jing Yi Wang', 'lynbrook', lynbrook, [])).toMatchObject({ via: 'roster', player: { fullName: 'Jingyi Wang' } });
+    expect(resolveName('JY Wang', 'lynbrook', lynbrook, [{ team: 'lynbrook', written: 'JY Wang', fullName: 'Jing Yi Wang', basis: 'test' }])).toMatchObject({ via: 'alias', player: { fullName: 'Jingyi Wang' } });
+    // A spelling one player is listed as and another is named stays nobody's.
+    const clash = [{ ...rosterPlayer('Katarina Smith', 'a'), listedAs: 'Kat Smith' }, rosterPlayer('Kat Smith', 'b')];
+    expect(resolveName('Kat Smith', 'lynbrook', clash, [])).toBeNull();
+  });
+
   it('refuses a shared name, a short name one letter off, two letters off, and a near miss that fits two players', () => {
     expect(at('Emma')).toBeNull();
     expect(at('Emery')).toBeNull(); // a lone name gets no spelling tolerance

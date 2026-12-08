@@ -231,6 +231,9 @@ interface People {
   byName: Map<string, Placed | null>;
 }
 
+/** The pages that list a squad: MaxPreps' two roster pages and the school's two lists. */
+const ROSTER_PAGES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'school-roster', 'school-jv-roster']);
+
 const ROSTER_SOURCES: ReadonlySet<ObservationSource> = new Set(['maxpreps-roster', 'maxpreps-jv-roster', 'school-roster', 'school-jv-roster', 'enrichment']);
 
 function peopleOf(registry: PlayersFile | null, sport: SportId, season: string): People {
@@ -313,9 +316,11 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
     // Where a page of this season spells it so, the name is read from there; a name decided across seasons or by
     // a person, which no page of the season gives, is the registry's own, and so is a spelling the overlay
     // records with no page (its sourceName).
-    const page = (o: Observation) => (o.src === 'enrichment' ? o.kind !== undefined : otherSrc !== null && o.src === otherSrc);
+    // Any roster page of the season counts, not only this squad's other list: a row the overlay moves to JV keeps
+    // the varsity page it was read from.
+    const page = (o: Observation) => (o.src === 'enrichment' ? o.kind !== undefined : ROSTER_PAGES.has(o.src) && o.src !== recordSrc);
     const spelledSo = observations.find((o) => o.name === official && o.rejected !== true && page(o));
-    nameFrom = spelledSo === undefined ? null : { ...citeOf(spelledSo), ...(spelledSo.src !== 'enrichment' && other?.url ? { url: other.url } : {}) };
+    nameFrom = spelledSo === undefined ? null : { ...citeOf(spelledSo), ...(spelledSo.src === otherSrc && other?.url ? { url: other.url } : {}) };
     ({ firstName, lastName } = splitName(official, lastName));
     name = official;
   }

@@ -272,6 +272,15 @@ describe('what a line shows', () => {
     expect(zuri.from.name).toEqual({ src: 'school-roster', url: SCHOOL });
   });
 
+  it("the official name read from the varsity page of a row the overlay moved to JV, the school's JV list spelling it otherwise", () => {
+    const r = row('Ana Lima', { jersey: '4' });
+    const names = [{ sport: 'field-hockey', team: 'alpha', name: 'Anna Lima', official: 'Ana Lima', basis: 'her varsity page spells it so' }] as PlayerIdentity['names'];
+    const { jv } = build({ varsity: [r, row('Bea Ortiz')], records: [record(r, { level: 'jv', sourceName: 'Anna Lima' })], schoolJv: [{ name: 'Anna Lima', jersey: '4' }], names });
+    expect(jv.record).toBe('school');
+    const ana = jv.players.find((l) => l.name === 'Ana Lima');
+    expect(ana).toMatchObject({ listedAs: 'Anna Lima', from: { name: { src: 'maxpreps-roster' } } });
+  });
+
   it('a recorded disagreement is kept beside the value shown, and is gone once the list agrees', () => {
     const r = row('Ana Lima', { jersey: '4', grade: 11 });
     const conflict = (other: string) => record(r, { conflicts: [cite({ field: 'jersey', other })] });

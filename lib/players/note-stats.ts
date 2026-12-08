@@ -229,6 +229,11 @@ export interface NoteRosterPlayer {
   careerId: string | null;
   careerUrl: string | null;
   fullName: string;
+  /**
+   * The list of record's own spelling, where the roster shows the player's official name in its place
+   * ("Jing Yi Wang" for Jingyi Wang): a note may write either.
+   */
+  listedAs?: string | null;
   firstName: string | null;
   lastName: string | null;
   jersey: string | null;
@@ -291,12 +296,14 @@ export function resolveName(
   aliases: readonly NameAlias[] = NAME_ALIASES,
 ): { player: NoteRosterPlayer; via: NameMatch } | null {
   const w = norm(written);
-  const exact = players.filter((p) => norm(p.fullName) === w);
+  /** The roster's name for the player, or the list's own spelling the roster shows it in place of. */
+  const named = (p: NoteRosterPlayer, n: string) => norm(p.fullName) === n || (p.listedAs != null && norm(p.listedAs) === n);
+  const exact = players.filter((p) => named(p, w));
   if (exact.length === 1) return { player: exact[0], via: 'roster' };
   if (exact.length > 1) return null;
   const alias = aliases.find((a) => a.team === team && norm(a.written) === w);
   if (alias) {
-    const hit = players.filter((p) => norm(p.fullName) === norm(alias.fullName));
+    const hit = players.filter((p) => named(p, norm(alias.fullName)));
     return hit.length === 1 ? { player: hit[0], via: 'alias' } : null;
   }
   const words = w.split(' ');
