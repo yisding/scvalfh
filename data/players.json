@@ -35,16 +35,16 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 235,
+    "classOfConflicts": 233,
     "multiSeason": 1279,
     "multiSport": 101,
     "nameOnly": 709,
-    "observations": 19615,
-    "players": 9608,
+    "observations": 19682,
+    "players": 9639,
     "review": 117,
-    "stintConflicts": 151,
-    "stints": 11879,
-    "withCareer": 8899
+    "stintConflicts": 150,
+    "stints": 11910,
+    "withCareer": 8930
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -1057,6 +1057,11 @@
               "jersey": "2",
               "name": "Evan Samsalovic",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "E. Samsalovic",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -10429,6 +10434,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "32",
+              "name": "W. Ryken",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/29109286"
@@ -12956,6 +12966,53 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "kipp-san-jose"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p069e8667d6",
+      "identifiers": [
+        {
+          "careerId": "p4bbstrt1soaa",
+          "careerProfileId": "5a013088-3652-419f-9bbd-dd2fb792cb7c",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Joshua G",
+      "names": [
+        "Joshua G"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "35",
+          "level": "varsity",
+          "name": "Joshua G",
+          "observations": [
+            {
+              "athleteId": "92c14d49-49f4-4d65-9512-43b221efaa5d",
+              "grade": 11,
+              "jersey": "35",
+              "name": "Joshua G",
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "35",
+              "name": "J. G",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "rise-university-prep"
         }
       ]
     },
@@ -26825,6 +26882,11 @@
               "jersey": "3",
               "name": "Eldar Causevic",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "E. Causevic",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -36781,6 +36843,11 @@
               "url": "https://www.hudl.com/profile/28942427"
             },
             {
+              "jersey": "5",
+              "name": "D. Diaz",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -37302,6 +37369,11 @@
               "jersey": "0",
               "name": "Sahr Joe",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "0",
+              "name": "S. Joe",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -42706,6 +42778,53 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "menlo"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1489ed530b",
+      "identifiers": [
+        {
+          "careerId": "904gli0if8e00",
+          "careerProfileId": "d827955b-3d09-43e4-bd86-351baecb794d",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "George V",
+      "names": [
+        "George V"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "30",
+          "level": "varsity",
+          "name": "George V",
+          "observations": [
+            {
+              "athleteId": "6267a709-6fd0-47da-a5db-ca05f5507096",
+              "grade": 12,
+              "jersey": "30",
+              "name": "George V",
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "30",
+              "name": "G. V",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "rise-university-prep"
         }
       ]
     },
@@ -73673,6 +73792,53 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p2349d27303",
+      "identifiers": [
+        {
+          "careerId": "g29usafspqnm6",
+          "careerProfileId": "2afc72a4-d53a-407e-bfe9-f316f9214dcc",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Lucas Berry",
+      "names": [
+        "Lucas Berry"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "32",
+          "level": "jv",
+          "name": "Lucas Berry",
+          "observations": [
+            {
+              "athleteId": "2bc639ce-f623-41b5-a049-27c097ba1124",
+              "grade": 10,
+              "jersey": "32",
+              "name": "Lucas Berry",
+              "positions": [
+                "F"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "los-altos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -83627,6 +83793,54 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "lynbrook"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p27bedef5e5",
+      "identifiers": [
+        {
+          "careerId": "lutc81cga61l5",
+          "careerProfileId": "4564d8dc-8951-41a4-b2bd-bc170cb809e6",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Misha Filippov",
+      "names": [
+        "Misha Filippov"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'8\"",
+          "jersey": "21",
+          "level": "varsity",
+          "name": "Misha Filippov",
+          "observations": [
+            {
+              "athleteId": "890ca397-a131-49bb-820a-1af0a1f5b60a",
+              "grade": 9,
+              "height": "5'8\"",
+              "jersey": "21",
+              "name": "Misha Filippov",
+              "positions": [
+                "F"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "silicon-valley-international"
         }
       ]
     },
@@ -105270,6 +105484,62 @@
     },
     {
       "aliases": [],
+      "classOf": 2027,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p32495b3f6f",
+      "identifiers": [
+        {
+          "careerId": "qo7pbhan8oucc",
+          "careerProfileId": "4eb9c6f9-0be4-4d1f-a1c4-8d9ece0284db",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Riaan Shetty",
+      "names": [
+        "Riaan Shetty"
+      ],
+      "stints": [
+        {
+          "captain": true,
+          "conflicts": [],
+          "grade": 12,
+          "height": "6'0\"",
+          "jersey": "23",
+          "level": "varsity",
+          "name": "Riaan Shetty",
+          "observations": [
+            {
+              "athleteId": "7b59d104-832a-49d3-80e5-56acf26c99a5",
+              "captain": true,
+              "grade": 12,
+              "height": "6'0\"",
+              "jersey": "23",
+              "name": "Riaan Shetty",
+              "positions": [
+                "C",
+                "PF"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "23",
+              "name": "R. Shetty",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [
+            "C",
+            "PF"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "silicon-valley-international"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -124013,12 +124283,7 @@
       ]
     },
     {
-      "aliases": [
-        {
-          "kind": "variant",
-          "name": "Jhaylen Richards"
-        }
-      ],
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [
@@ -124028,13 +124293,12 @@
       "identifiers": [
         {
           "careerId": "9ic94dghgvesc",
-          "careerProfileId": null,
+          "careerProfileId": "3bb77504-1237-425b-93dc-429310fc3308",
           "kind": "maxpreps-career"
         }
       ],
-      "name": "Jhaylen Roy-Richard",
+      "name": "Jhaylen Richards",
       "names": [
-        "Jhaylen Roy-Richard",
         "Jhaylen Richards"
       ],
       "stints": [
@@ -124062,29 +124326,26 @@
         {
           "captain": false,
           "conflicts": [],
-          "gone": true,
           "grade": 11,
           "height": null,
-          "jersey": "12",
+          "jersey": "5",
           "level": "varsity",
-          "name": "Jhaylen Roy-Richard",
+          "name": "Jhaylen Richards",
           "observations": [
             {
-              "athleteId": "52fd88f0-b0c5-42ff-8f77-3b1868f2f15e",
+              "athleteId": "d612af65-e644-49fa-8508-4b84a51fa762",
               "grade": 11,
-              "jersey": "12",
-              "name": "Jhaylen Roy-Richard",
-              "positions": [
-                "PF",
-                "C"
-              ],
+              "jersey": "5",
+              "name": "Jhaylen Richards",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "5",
+              "name": "J. Richards",
+              "src": "maxpreps-stats"
             }
           ],
-          "positions": [
-            "PF",
-            "C"
-          ],
+          "positions": [],
           "season": "26-27",
           "sport": "basketball",
           "team": "macdonald"
@@ -149658,6 +149919,61 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p466930db60",
+      "identifiers": [
+        {
+          "careerId": "teg4a4argck66",
+          "careerProfileId": "8437a67e-a0fd-4207-a829-afdf9c6934a6",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Jeremiah Lee",
+      "names": [
+        "Jeremiah Lee"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": "5'11\"",
+          "jersey": "30",
+          "level": "varsity",
+          "name": "Jeremiah Lee",
+          "observations": [
+            {
+              "athleteId": "30499535-4c7f-4509-85c8-af252de98306",
+              "grade": 10,
+              "height": "5'11\"",
+              "jersey": "30",
+              "name": "Jeremiah Lee",
+              "positions": [
+                "PF",
+                "SF"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "30",
+              "name": "J. Lee",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [
+            "PF",
+            "SF"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "silicon-valley-international"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -154857,6 +155173,59 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p48d8b5650e",
+      "identifiers": [
+        {
+          "careerId": "tnpl5dkmu1gcc",
+          "careerProfileId": "30e8b771-1a5a-4042-afe5-ba03019356ab",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Alex Gossain",
+      "names": [
+        "Alex Gossain"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'6\"",
+          "jersey": "4",
+          "level": "varsity",
+          "name": "Alex Gossain",
+          "observations": [
+            {
+              "athleteId": "fa34c343-48e4-4e87-ba67-e6078d0d1214",
+              "grade": 9,
+              "height": "5'6\"",
+              "jersey": "4",
+              "name": "Alex Gossain",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "A. Gossain",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "silicon-valley-international"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -156567,15 +156936,16 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
-          "jersey": "2",
+          "jersey": "3",
           "level": "jv",
           "name": "Cruz Pardo De Zela",
           "observations": [
             {
               "athleteId": "17972c91-7192-45c1-942c-3e8d3d701eb9",
-              "jersey": "2",
+              "grade": 10,
+              "jersey": "3",
               "name": "Cruz Pardo De Zela",
               "positions": [
                 "G"
@@ -171692,6 +172062,53 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p50a72dd6fc",
+      "identifiers": [
+        {
+          "careerId": "p1h9cnnv3d1td",
+          "careerProfileId": "f741f75d-2b92-4894-9e7a-c99ed6e58b54",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Deven Bhatia",
+      "names": [
+        "Deven Bhatia"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "10",
+          "level": "jv",
+          "name": "Deven Bhatia",
+          "observations": [
+            {
+              "athleteId": "42bff6f1-9dbb-461d-81a9-c2de9ac10c00",
+              "grade": 10,
+              "jersey": "10",
+              "name": "Deven Bhatia",
+              "positions": [
+                "F"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "los-altos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -173474,6 +173891,53 @@
     },
     {
       "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p518007fdca",
+      "identifiers": [
+        {
+          "careerId": "c600nlcfjm544",
+          "careerProfileId": "858c0ce4-184d-4c14-a140-1aff88faf496",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Carter Yu",
+      "names": [
+        "Carter Yu"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "2",
+          "level": "jv",
+          "name": "Carter Yu",
+          "observations": [
+            {
+              "athleteId": "acf9ad93-0eb3-4a43-afb5-936c1672bcc2",
+              "grade": 9,
+              "jersey": "2",
+              "name": "Carter Yu",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "los-altos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -174898,6 +175362,53 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "aragon"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p52142a5724",
+      "identifiers": [
+        {
+          "careerId": "bkhs8bjt41qm6",
+          "careerProfileId": "0963f012-1f3c-456f-900a-fc98b6691259",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Lucas Atienza",
+      "names": [
+        "Lucas Atienza"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "24",
+          "level": "jv",
+          "name": "Lucas Atienza",
+          "observations": [
+            {
+              "athleteId": "083cb97f-8684-4fde-a9da-e7a76f1cde78",
+              "grade": 9,
+              "jersey": "24",
+              "name": "Lucas Atienza",
+              "positions": [
+                "F"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "los-altos"
         }
       ]
     },
@@ -184357,6 +184868,53 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p56a6256e04",
+      "identifiers": [
+        {
+          "careerId": "3cjko5kmdhnbb",
+          "careerProfileId": "f9fd827d-90b1-4794-a46e-78f730327fdc",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Arjun Hemanth",
+      "names": [
+        "Arjun Hemanth"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "25",
+          "level": "jv",
+          "name": "Arjun Hemanth",
+          "observations": [
+            {
+              "athleteId": "41ae793f-ddaf-4df9-938f-06607148e999",
+              "grade": 10,
+              "jersey": "25",
+              "name": "Arjun Hemanth",
+              "positions": [
+                "F"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "los-altos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -187907,6 +188465,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "E. Perryman",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -204839,6 +205402,53 @@
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p609af4efca",
+      "identifiers": [
+        {
+          "careerId": "a66hhehkuto00",
+          "careerProfileId": "a224405e-7524-43e3-b9fe-dd552085eaf0",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Sidhan Bahtia",
+      "names": [
+        "Sidhan Bahtia"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "15",
+          "level": "jv",
+          "name": "Sidhan Bahtia",
+          "observations": [
+            {
+              "athleteId": "828f098b-9265-4de9-9fa7-8ffa70b760c6",
+              "grade": 10,
+              "jersey": "15",
+              "name": "Sidhan Bahtia",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "los-altos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p60a5883d5d",
       "identifiers": [
         {
@@ -205571,6 +206181,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/25048016"
+            },
+            {
+              "jersey": "11",
+              "name": "K. Ma",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -221164,6 +221779,56 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p681c137581",
+      "identifiers": [
+        {
+          "careerId": "eor6o7bmqkfdd",
+          "careerProfileId": "7d41aca6-4d53-403d-b087-92f507a89d3c",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Alessio Chemen",
+      "names": [
+        "Alessio Chemen"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": "6'3\"",
+          "jersey": "10",
+          "level": "varsity",
+          "name": "Alessio Chemen",
+          "observations": [
+            {
+              "athleteId": "9188405a-1374-4fd2-b397-c373718b4008",
+              "grade": 11,
+              "height": "6'3\"",
+              "jersey": "10",
+              "name": "Alessio Chemen",
+              "positions": [
+                "C",
+                "PF"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "C",
+            "PF"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "silicon-valley-international"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -231934,7 +232599,7 @@
       ],
       "stints": [
         {
-          "captain": false,
+          "captain": true,
           "conflicts": [],
           "grade": 12,
           "height": null,
@@ -231944,6 +232609,7 @@
           "observations": [
             {
               "athleteId": "8ccf5ded-f453-433a-b546-46acd99c8a7d",
+              "captain": true,
               "grade": 12,
               "jersey": "11",
               "name": "Raiden Mateo",
@@ -232178,6 +232844,59 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "andrew-hill"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p6d758e8869",
+      "identifiers": [
+        {
+          "careerId": "t16212vakgs99",
+          "careerProfileId": "1dd1d931-a1d1-4ec4-9bf8-7c88183938ac",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Rowan Chao",
+      "names": [
+        "Rowan Chao"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'9\"",
+          "jersey": "2",
+          "level": "varsity",
+          "name": "Rowan Chao",
+          "observations": [
+            {
+              "athleteId": "d880a821-e42f-46c6-9af5-b20c864386bc",
+              "grade": 9,
+              "height": "5'9\"",
+              "jersey": "2",
+              "name": "Rowan Chao",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "2",
+              "name": "R. Chao",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "silicon-valley-international"
         }
       ]
     },
@@ -233200,6 +233919,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "15",
+              "name": "R. Bastien",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2029,
@@ -239448,6 +240172,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "32",
+              "name": "A. Nolasco",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -240392,6 +241121,62 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "monta-vista"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p71f011c7ef",
+      "identifiers": [
+        {
+          "careerId": "4feoor344qs22",
+          "careerProfileId": "8d2f6c2e-69f5-4462-8cda-e1e117d14212",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Teague McLennan",
+      "names": [
+        "Teague McLennan"
+      ],
+      "stints": [
+        {
+          "captain": true,
+          "conflicts": [],
+          "grade": 11,
+          "height": "6'2\"",
+          "jersey": "1",
+          "level": "varsity",
+          "name": "Teague McLennan",
+          "observations": [
+            {
+              "athleteId": "2ad98773-276b-4dbd-ac05-99e528c74eaa",
+              "captain": true,
+              "grade": 11,
+              "height": "6'2\"",
+              "jersey": "1",
+              "name": "Teague McLennan",
+              "positions": [
+                "SF",
+                "SG"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "T. McLennan",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [
+            "SF",
+            "SG"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "silicon-valley-international"
         }
       ]
     },
@@ -251814,6 +252599,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "10",
+              "name": "R. Kaplansky",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "hudl",
               "src": "profile",
@@ -255922,6 +256712,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-jose/leigh-high-school/xiniu-wang"
+            },
+            {
+              "jersey": "15",
+              "name": "K. Cross",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -263265,6 +264060,11 @@
               "jersey": "22",
               "name": "Eli Basilio",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "22",
+              "name": "E. Basilio",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -263973,6 +264773,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "0",
+              "name": "D. Jones",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -273287,6 +274092,48 @@
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "p8209f2d9b8",
+      "identifiers": [
+        {
+          "careerId": "l6q178tq45bj3",
+          "careerProfileId": "9e41a653-789a-475f-b87f-f0c390cf9e28",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Henry H",
+      "names": [
+        "Henry H"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "23",
+          "level": "varsity",
+          "name": "Henry H",
+          "observations": [
+            {
+              "athleteId": "c11aa9fa-6d7f-473a-a683-94c789b98e81",
+              "grade": 10,
+              "jersey": "23",
+              "name": "Henry H",
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "rise-university-prep"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "p820b6d538e",
       "identifiers": [
         {
@@ -280112,6 +280959,48 @@
     },
     {
       "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8596491ca4",
+      "identifiers": [
+        {
+          "careerId": "io4e1hi5etvi2",
+          "careerProfileId": "49ae85a9-d54a-43ef-ba8e-1a69e652f4d3",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "David J",
+      "names": [
+        "David J"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "4",
+          "level": "varsity",
+          "name": "David J",
+          "observations": [
+            {
+              "athleteId": "4bf934e7-c004-418b-996a-16daa01873e9",
+              "grade": 11,
+              "jersey": "4",
+              "name": "David J",
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "rise-university-prep"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -286692,6 +287581,11 @@
               "jersey": "10",
               "name": "Ian Lee",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "I. Lee",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -292246,6 +293140,53 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8aea9ef941",
+      "identifiers": [
+        {
+          "careerId": "s1ts6lsimdn44",
+          "careerProfileId": "b9332faf-fc1b-414b-becf-2ae832d608f6",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Timothy Kanda",
+      "names": [
+        "Timothy Kanda"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "12",
+          "level": "jv",
+          "name": "Timothy Kanda",
+          "observations": [
+            {
+              "athleteId": "84c0f233-f8d1-4a5e-8f3b-e42c983493dc",
+              "grade": 10,
+              "jersey": "12",
+              "name": "Timothy Kanda",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "los-altos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2026,
       "classOfConflicts": [],
       "formerIds": [],
@@ -296106,6 +297047,48 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "aragon"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p8cd6c1b34f",
+      "identifiers": [
+        {
+          "careerId": "7vjm2l2q3o2m6",
+          "careerProfileId": "7315f4d7-65bb-4c47-8105-5a5c03dd40f2",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Esteban D",
+      "names": [
+        "Esteban D"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "33",
+          "level": "varsity",
+          "name": "Esteban D",
+          "observations": [
+            {
+              "athleteId": "a8cdfc48-570e-4597-b2d1-47aed44c5850",
+              "grade": 11,
+              "jersey": "33",
+              "name": "Esteban D",
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "rise-university-prep"
         }
       ]
     },
@@ -305821,6 +306804,53 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "sage-creek"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p91085cdbdd",
+      "identifiers": [
+        {
+          "careerId": "pfnpds8gpdrl5",
+          "careerProfileId": "89e4f2cb-2a22-411e-98b6-f13029b083b7",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Noah L",
+      "names": [
+        "Noah L"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "24",
+          "level": "varsity",
+          "name": "Noah L",
+          "observations": [
+            {
+              "athleteId": "9917ebd2-27c6-408c-9a27-06c9cf6741f3",
+              "grade": 11,
+              "jersey": "24",
+              "name": "Noah L",
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "24",
+              "name": "N. L",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "rise-university-prep"
         }
       ]
     },
@@ -315762,6 +316792,53 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "gunn"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p95e58701d6",
+      "identifiers": [
+        {
+          "careerId": "v6ngkg795v7l5",
+          "careerProfileId": "5d0a74db-eb8d-44e1-b95e-0f614740b0ba",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Abhiveer Singh",
+      "names": [
+        "Abhiveer Singh"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "5",
+          "level": "jv",
+          "name": "Abhiveer Singh",
+          "observations": [
+            {
+              "athleteId": "652cbf93-c62f-484d-99eb-f040c6520026",
+              "grade": 10,
+              "jersey": "5",
+              "name": "Abhiveer Singh",
+              "positions": [
+                "F"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "los-altos"
         }
       ]
     },
@@ -334007,6 +335084,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "21",
+              "name": "K. Dickens",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "hudl",
               "src": "profile",
@@ -341209,6 +342291,53 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa323184467",
+      "identifiers": [
+        {
+          "careerId": "q2i4fah5b7v77",
+          "careerProfileId": "1f8ee4d5-140d-4819-976d-491608b2c434",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Hero D",
+      "names": [
+        "Hero D"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "Hero D",
+          "observations": [
+            {
+              "athleteId": "2804de87-c5fd-4dd4-b078-6038d14c94e3",
+              "grade": 10,
+              "jersey": "3",
+              "name": "Hero D",
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "3",
+              "name": "H. D",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "rise-university-prep"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -341720,6 +342849,53 @@
           "positions": [],
           "season": "26-27",
           "sport": "soccer",
+          "team": "los-altos"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pa377235d6b",
+      "identifiers": [
+        {
+          "careerId": "7ahsnt9n00v33",
+          "careerProfileId": "d5ad6200-bd66-447e-a4f1-d8e3bf1c7e4a",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Elliot Kawamoto",
+      "names": [
+        "Elliot Kawamoto"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "11",
+          "level": "jv",
+          "name": "Elliot Kawamoto",
+          "observations": [
+            {
+              "athleteId": "1e63a77c-dea9-46fa-945e-474cf3050756",
+              "grade": 10,
+              "jersey": "11",
+              "name": "Elliot Kawamoto",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
           "team": "los-altos"
         }
       ]
@@ -345229,14 +346405,14 @@
           "conflicts": [],
           "grade": 11,
           "height": null,
-          "jersey": "23",
+          "jersey": "1",
           "level": "varsity",
           "name": "Noah Jeter",
           "observations": [
             {
               "athleteId": "11bd3950-3c88-4c2a-a17b-8560998e6c23",
               "grade": 11,
-              "jersey": "23",
+              "jersey": "1",
               "name": "Noah Jeter",
               "positions": [
                 "G"
@@ -366681,6 +367857,54 @@
     },
     {
       "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "paf6ae27526",
+      "identifiers": [
+        {
+          "careerId": "utvslu86hj966",
+          "careerProfileId": "e31d51f8-8c85-465e-a9a5-96b4839f94c3",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Eric Hoffman",
+      "names": [
+        "Eric Hoffman"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": "5'9\"",
+          "jersey": "12",
+          "level": "varsity",
+          "name": "Eric Hoffman",
+          "observations": [
+            {
+              "athleteId": "4ea3b412-9b8a-4762-861f-7110f2834f53",
+              "grade": 10,
+              "height": "5'9\"",
+              "jersey": "12",
+              "name": "Eric Hoffman",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "silicon-valley-international"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -367494,6 +368718,11 @@
               "jersey": "23",
               "name": "Josh Asante",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "23",
+              "name": "J. Asante",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -367745,6 +368974,53 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "willow-glen"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pafe951afe2",
+      "identifiers": [
+        {
+          "careerId": "k0a39632hig44",
+          "careerProfileId": "cc151c6b-4275-4348-952b-776133e7aa44",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Pablo Paz",
+      "names": [
+        "Pablo Paz"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "4",
+          "level": "jv",
+          "name": "Pablo Paz",
+          "observations": [
+            {
+              "athleteId": "3ef0d44b-6a09-4a8e-ba06-236971c4dc65",
+              "grade": 10,
+              "jersey": "4",
+              "name": "Pablo Paz",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "los-altos"
         }
       ]
     },
@@ -372067,6 +373343,53 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "silver-creek"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb210151766",
+      "identifiers": [
+        {
+          "careerId": "cobc945dba0cc",
+          "careerProfileId": "7c840fa9-3ec3-4dfe-a01f-ef2cbcfe1f12",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Michael A",
+      "names": [
+        "Michael A"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "10",
+          "level": "varsity",
+          "name": "Michael A",
+          "observations": [
+            {
+              "athleteId": "0e346198-f41a-42cc-b642-21efa1d4ee3e",
+              "grade": 10,
+              "jersey": "10",
+              "name": "Michael A",
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "10",
+              "name": "M. A",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "rise-university-prep"
         }
       ]
     },
@@ -385921,6 +387244,54 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "cupertino"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pb9d76080b8",
+      "identifiers": [
+        {
+          "careerId": "2fj2278vf8m55",
+          "careerProfileId": "54156ca6-bf93-4197-8b4e-cece5ae3eac5",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Gilbert Kang",
+      "names": [
+        "Gilbert Kang"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'7\"",
+          "jersey": "74",
+          "level": "varsity",
+          "name": "Gilbert Kang",
+          "observations": [
+            {
+              "athleteId": "b9b0c7af-fe8a-45eb-a283-fb623d049059",
+              "grade": 9,
+              "height": "5'7\"",
+              "jersey": "74",
+              "name": "Gilbert Kang",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "silicon-valley-international"
         }
       ]
     },
@@ -407240,6 +408611,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "12",
+              "name": "C. Smith",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "hudl",
               "src": "profile",
@@ -425042,6 +426418,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "1",
+              "name": "M. Cabezas",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "maxpreps",
               "src": "profile",
@@ -433289,6 +434670,59 @@
       ]
     },
     {
+      "aliases": [],
+      "classOf": 2028,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pd158fb24ec",
+      "identifiers": [
+        {
+          "careerId": "lvtj44otikrl5",
+          "careerProfileId": "1de2f85d-04ad-49e8-8e2f-c7553a366f7b",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Caleb Tay",
+      "names": [
+        "Caleb Tay"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": "5'8\"",
+          "jersey": "43",
+          "level": "varsity",
+          "name": "Caleb Tay",
+          "observations": [
+            {
+              "athleteId": "c4af428e-2019-4cbf-889c-6618cfb765e7",
+              "grade": 11,
+              "height": "5'8\"",
+              "jersey": "43",
+              "name": "Caleb Tay",
+              "positions": [
+                "PG"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "43",
+              "name": "C. Tay",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [
+            "PG"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "silicon-valley-international"
+        }
+      ]
+    },
+    {
       "aliases": [
         {
           "kind": "nickname",
@@ -438344,29 +439778,8 @@
     },
     {
       "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [
-        {
-          "classOf": 2028,
-          "kind": "hudl",
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "basketball",
-          "src": "enrichment",
-          "team": "san-lorenzo-valley",
-          "url": "https://www.hudl.com/profile/24805034"
-        },
-        {
-          "classOf": 2028,
-          "kind": "hudl",
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "basketball",
-          "src": "profile",
-          "team": "san-lorenzo-valley",
-          "url": "https://www.hudl.com/profile/24805034"
-        }
-      ],
+      "classOf": 2028,
+      "classOfConflicts": [],
       "formerIds": [],
       "id": "pd37e28568c",
       "identifiers": [
@@ -438383,17 +439796,8 @@
       "stints": [
         {
           "captain": false,
-          "conflicts": [
-            {
-              "field": "grade",
-              "kept": "10",
-              "kind": "hudl",
-              "other": "11",
-              "src": "enrichment",
-              "url": "https://www.hudl.com/profile/24805034"
-            }
-          ],
-          "grade": 10,
+          "conflicts": [],
+          "grade": 11,
           "height": "6'1\"",
           "jersey": "5",
           "level": "varsity",
@@ -438401,7 +439805,7 @@
           "observations": [
             {
               "athleteId": "d6acdaef-abcb-416a-a88c-735216ab9c4c",
-              "grade": 10,
+              "grade": 11,
               "height": "6'1\"",
               "jersey": "5",
               "name": "Caleb Cox",
@@ -445299,38 +446703,51 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pd735c2d30a",
       "identifiers": [
         {
           "careerId": "4ajfi575dh844",
-          "careerProfileId": null,
+          "careerProfileId": "d4e65332-488a-439f-8e07-455afd2bb859",
           "kind": "maxpreps-career"
         }
       ],
-      "name": "L. Legan",
+      "name": "L.J Legan",
       "names": [
-        "L. Legan"
+        "L.J Legan"
       ],
       "stints": [
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
-          "height": null,
+          "grade": 12,
+          "height": "5'9\"",
           "jersey": "0",
           "level": "varsity",
-          "name": "L. Legan",
+          "name": "L.J Legan",
           "observations": [
+            {
+              "athleteId": "33709c4d-7996-499d-95cc-88c69ccaf633",
+              "grade": 12,
+              "height": "5'9\"",
+              "jersey": "0",
+              "name": "L.J Legan",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-roster"
+            },
             {
               "jersey": "0",
               "name": "L. Legan",
               "src": "maxpreps-stats"
             }
           ],
-          "positions": [],
+          "positions": [
+            "G"
+          ],
           "season": "26-27",
           "sport": "basketball",
           "team": "santa-cruz"
@@ -446181,6 +447598,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "23",
+              "name": "E. Bocanegra",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -465196,54 +466618,6 @@
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
-      "id": "pe1bf8cba77",
-      "identifiers": [
-        {
-          "careerId": "a0gosnha4q4aa",
-          "careerProfileId": "8319767b-cfae-4c6a-9635-4ed7b541c300",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "L.J Legan",
-      "names": [
-        "L.J Legan"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": "5'9\"",
-          "jersey": "0",
-          "level": "varsity",
-          "name": "L.J Legan",
-          "observations": [
-            {
-              "athleteId": "33709c4d-7996-499d-95cc-88c69ccaf633",
-              "grade": 12,
-              "height": "5'9\"",
-              "jersey": "0",
-              "name": "L.J Legan",
-              "positions": [
-                "G"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "G"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "santa-cruz"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
       "id": "pe1c687279f",
       "identifiers": [
         {
@@ -467478,6 +468852,11 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "1",
+              "name": "I. Klauer",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [
@@ -468881,6 +470260,53 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "santa-clara"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pe39407a3f0",
+      "identifiers": [
+        {
+          "careerId": "tga64keq2n8bb",
+          "careerProfileId": "f1239f08-b259-4f37-a7ef-4d13d885f2c8",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Alan Tang",
+      "names": [
+        "Alan Tang"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "20",
+          "level": "jv",
+          "name": "Alan Tang",
+          "observations": [
+            {
+              "athleteId": "bb1d0135-40e5-4e2d-81a0-029882c156af",
+              "grade": 10,
+              "jersey": "20",
+              "name": "Alan Tang",
+              "positions": [
+                "G"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "G"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "los-altos"
         }
       ]
     },
@@ -477849,6 +479275,11 @@
               "url": "https://www.hudl.com/profile/24246873"
             },
             {
+              "jersey": "5",
+              "name": "D. Dikici",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "hudl",
               "src": "profile",
@@ -480804,6 +482235,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "20",
+              "name": "R. Lopez Jr.",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "hudl",
               "src": "profile",
@@ -481196,6 +482632,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/29072950"
+            },
+            {
+              "jersey": "20",
+              "name": "L. Ulrych",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -489957,7 +491398,7 @@
     },
     {
       "aliases": [],
-      "classOf": 2030,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pee2b30c452",
@@ -489976,7 +491417,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": 9,
+          "grade": 10,
           "height": "5'9\"",
           "jersey": "0",
           "level": "varsity",
@@ -489984,7 +491425,7 @@
           "observations": [
             {
               "athleteId": "d2a34ec8-96e2-49b3-a749-4179e60eaa0d",
-              "grade": 9,
+              "grade": 10,
               "height": "5'9\"",
               "jersey": "0",
               "name": "Cirion Jacobs",
@@ -494790,6 +496231,53 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "kirby"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf0922a2ce9",
+      "identifiers": [
+        {
+          "careerId": "6gvokf1cnvtj3",
+          "careerProfileId": "53aee663-de2f-412a-8faa-fe30181dbc0a",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Burke Martin",
+      "names": [
+        "Burke Martin"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "33",
+          "level": "jv",
+          "name": "Burke Martin",
+          "observations": [
+            {
+              "athleteId": "ec644c1a-9ffa-47da-adb2-94b7bbf95a89",
+              "grade": 9,
+              "jersey": "33",
+              "name": "Burke Martin",
+              "positions": [
+                "F"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "los-altos"
         }
       ]
     },
@@ -502895,6 +504383,53 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "fremont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf4bf71cf9b",
+      "identifiers": [
+        {
+          "careerId": "08miosrakggrb",
+          "careerProfileId": "f1a7226d-98bf-4a43-90bf-4ca3bbd46039",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Robert McFarlane",
+      "names": [
+        "Robert McFarlane"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "21",
+          "level": "jv",
+          "name": "Robert McFarlane",
+          "observations": [
+            {
+              "athleteId": "2e5ce3ef-2c14-44d7-b30b-cfc8454289e0",
+              "grade": 9,
+              "jersey": "21",
+              "name": "Robert McFarlane",
+              "positions": [
+                "F"
+              ],
+              "src": "maxpreps-jv-roster"
+            }
+          ],
+          "positions": [
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "los-altos"
         }
       ]
     },
@@ -515775,6 +517310,56 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "macdonald"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pfad9c11772",
+      "identifiers": [
+        {
+          "careerId": "1ijtqkq8j7ak4",
+          "careerProfileId": "d437f0a9-ce43-4543-9156-573bae467e1d",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Luca Schindler",
+      "names": [
+        "Luca Schindler"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": "5'10\"",
+          "jersey": "13",
+          "level": "varsity",
+          "name": "Luca Schindler",
+          "observations": [
+            {
+              "athleteId": "665d35c8-3366-473c-9aea-c88d2fdd64f9",
+              "grade": 9,
+              "height": "5'10\"",
+              "jersey": "13",
+              "name": "Luca Schindler",
+              "positions": [
+                "G",
+                "F"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "G",
+            "F"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "silicon-valley-international"
         }
       ]
     },
