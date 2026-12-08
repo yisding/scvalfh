@@ -72,7 +72,7 @@ import {
 } from './registry-schema';
 import type { SportId } from '../sports/current';
 import { isPlaceholderName } from './placeholder-name';
-import { editDistance, nameKey, nameTokens, slipApart } from './name-compare';
+import { editDistance, fold, nameKey, nameTokens, slipApart } from './name-compare';
 import { chooseNames } from './official-name';
 import type { RosterDrift } from './roster-drift';
 
@@ -83,7 +83,8 @@ export { nameKey, nameTokens };
 /**
  * Whether two spellings could be one person's: the same name, a shared last name ("Cammie Pearce",
  * "Cameron Pearce"; a last name is never the other's first: "James Taylor" is not "Taylor Swift"),
- * or first names that start alike with last names a slip apart ("Katie Keenan", "Kate Kennan").
+ * first names that start alike with last names a slip apart ("Katie Keenan", "Kate Kennan"), or the same first
+ * name with a last name cut to its initial ("Piper M", "Piper MacMahon").
  * "Andrew Duong" and "Nicolas Finuliar" could not. Used to notice that one MaxPreps career id is
  * carrying two people, and to keep an id from passing to another person; it never joins anything.
  */
@@ -95,12 +96,29 @@ export function namesCompatible(a: string, b: string): boolean {
   const x = nameTokens(a);
   const y = nameTokens(b);
   if (x.length === 0 || y.length === 0) return false;
+  // A last name a coach cut to its initial ("Piper M", "Colby K."): the same first name, and the other's last name
+  // starts with that letter ("Piper MacMahon").
+  // Such a name has no last name to share ("Piper M" is not "Mia Piper"): this is the one way it matches.
+  const ia = lastInitial(a);
+  const ib = lastInitial(b);
+  if (ia !== null && ib !== null) return x[0] === y[0] && ia === ib;
+  if (ia !== null || ib !== null) {
+    const [cut, whole, letter] = ia !== null ? [x, y, ia] : [y, x, ib as string];
+    return cut.length === 1 && whole.length >= 2 && cut[0] === whole[0] && whole[whole.length - 1].startsWith(letter);
+  }
   const lastX = x[x.length - 1];
   const lastY = y[y.length - 1];
   if (lastX === lastY) return true;
   // A multi-word last name written whole by one source and in part by another.
   if ((lastY.length >= 3 && x.slice(1).includes(lastY)) || (lastX.length >= 3 && y.slice(1).includes(lastX))) return true;
   return x[0].slice(0, 2) === y[0].slice(0, 2) && lastX.length >= 4 && lastY.length >= 4 && slipApart(lastX, lastY);
+}
+
+/** The letter a name's last word is, when it is only an initial ("Piper M", "Colby K."); null otherwise. */
+export function lastInitial(name: string): string | null {
+  const words = name.trim().split(/\s+/);
+  const last = words.length >= 2 ? /^(\p{L})\.?$/u.exec(words[words.length - 1]) : null;
+  return last ? fold(last[1]) : null;
 }
 
 /**

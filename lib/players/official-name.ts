@@ -12,8 +12,9 @@
  *   previous    a name the player went by before and no longer does. Only a person says so
  *               (data/player-identity.json `names`): no rule can tell a changed name from a slip
  *   short-form  the official name with a part left out: a middle name, one of two last names
- *               ("Alana Phan" for "Alana Phan-Rodriguez"), or the first name cut to its initial
- *               ("K. Landa" for "Kaycee Landa", as a stat sheet prints it)
+ *               ("Alana Phan" for "Alana Phan-Rodriguez"), the first name cut to its initial
+ *               ("K. Landa" for "Kaycee Landa", as a stat sheet prints it), or the last name cut to
+ *               its initial ("Piper M" for "Piper MacMahon", as some coaches type a roster)
  *   spelling    the same words a letter or two apart ("Popok", "Popek"): which one is right is
  *               the official name's source's word against the other's, nothing more
  *   variant     anything else: the words in another order, a source's annotations
@@ -124,6 +125,8 @@ interface Parsed {
    * one-letter word out, so its core is ["landa"]), else null.
    */
   initial: string | null;
+  /** The last name's initial, when the spelling gives only that ("Piper M", "Colby K."), else null. */
+  lastInitial: string | null;
   /**
    * Something a clean spelling does not have: a source's annotations ("(GK)", a grade), a word
    * typed without its capital ("Iris jin"; "de", "van" and their kind are written small), stray
@@ -152,7 +155,10 @@ function parse(raw: string): Parsed {
   const decorative = raw.normalize('NFKC') !== raw.normalize('NFC');
   const first = fold(raw.replace(ASIDE, ' ')).split(/[^a-z]+/).filter(Boolean)[0] ?? '';
   const initial = first.length === 1 && core.length > 0 ? first : null;
-  return { raw, core, paren: nameTokens(inside).filter((w) => !NOT_A_NAME.has(w)), initial, flawed: annotated || uncased || spacing || decorative };
+  const parts = raw.replace(ASIDE, ' ').trim().split(/\s+/);
+  const end = parts.length >= 2 && initial === null ? /^(\p{L})\.?$/u.exec(parts[parts.length - 1]) : null;
+  const lastInitial = end && core.length > 0 ? fold(end[1]) : null;
+  return { raw, core, paren: nameTokens(inside).filter((w) => !NOT_A_NAME.has(w)), initial, lastInitial, flawed: annotated || uncased || spacing || decorative };
 }
 
 /** How many accents, apostrophes and hyphens a spelling keeps: "Téa" 1, "O'Neil" 1, "ONeil" 0. */
@@ -201,11 +207,14 @@ function lesserForm(a: Parsed, b: Parsed, firstNames: ReadonlySet<string>): 'nic
 
 /**
  * `a` leaves out part of `b`: "Alana Phan" of "Alana Phan Rodriguez" (two words at least), or `a` cuts
- * `b`'s first name to its initial: "K. Landa" of "Kaycee Landa".
+ * `b`'s first name to its initial: "K. Landa" of "Kaycee Landa", or its last: "Piper M" of "Piper MacMahon".
  */
 function shortFormOf(a: Parsed, b: Parsed, firstNames: ReadonlySet<string>): boolean {
   if (a.initial !== null && b.initial === null && b.core.length === a.core.length + 1) {
     return b.core[0].startsWith(a.initial) && same(a.core, b.core.slice(1));
+  }
+  if (a.lastInitial !== null && b.lastInitial === null && b.core.length === a.core.length + 1) {
+    return (b.core[b.core.length - 1] as string).startsWith(a.lastInitial) && same(a.core, b.core.slice(0, -1));
   }
   if (a.core.length < 2 || a.core.length >= b.core.length || a.core[0] !== b.core[0] || !within(a.core, b.core)) return false;
   // …unless what b adds is a nickname written in (lesserForm says b is the lesser one then).

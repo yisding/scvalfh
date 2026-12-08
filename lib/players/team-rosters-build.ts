@@ -307,7 +307,8 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
   // spelling of any source, lib/players/official-name.ts), wherever the list spells her otherwise: one person is
   // one name on every page. The list's own spelling stays as `listedAs`, what a stat line filed under it joins by.
   const official = placed?.player.name;
-  if (official !== undefined && nameFrom !== null && official !== name && !isPlaceholderName(official)) {
+  // A stand-in nobody named takes it too: the registry knows who wears the number.
+  if (official !== undefined && (nameFrom !== null || first.placeholder) && official !== name && !isPlaceholderName(official)) {
     if (listedAs === null) listedAs = first.name;
     // Where a page of this season spells it so, the name is read from there; a name decided across seasons or by
     // a person, which no page of the season gives, is the registry's own, and so is a spelling the overlay
@@ -647,6 +648,8 @@ export function buildTeamRosters(input: TeamRostersInput, { onWarning = () => {}
       varsity.players.flatMap((l) => [
         ...(l.playerId ? [`p:${l.playerId}`] : []),
         `n:${nameKey(l.name)}`,
+        // The list's own spelling, where the line shows the official name: a JV row nobody is known as may give it.
+        ...(l.listedAs ? [`n:${nameKey(l.listedAs)}`] : []),
         ...(l.alsoSpelled ? [`n:${nameKey(l.alsoSpelled)}`] : []),
       ]),
     );

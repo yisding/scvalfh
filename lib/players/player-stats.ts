@@ -32,7 +32,8 @@ import {
   type PlayerStatsFile,
   type TeamPlayerStats,
 } from './player-stats-schema';
-import { getEnrichedTeamRoster, placeholderNames } from './rosters';
+import { fold, nameKey } from './name-compare';
+import { getEnrichedTeamRoster, placeholderNames, type MergedPlayer } from './rosters';
 import type { TeamSlug } from '../types';
 
 /** This build's copy (data/<sport>/: lib/sports/current.ts DATA_DIR). */
@@ -46,29 +47,79 @@ function load(): PlayerStatsFile {
   );
 }
 
+/** "M. Meza": a stats sheet's first initial and last name, which a box-score line keeps when the stats run's join missed. */
+const SHORT_LINE = /^(\p{L})\.\s*(\S.*)$/u;
+
 /**
- * The stats run joins each line to its roster row and keeps that row's name, so a MaxPreps "Player
- * #11" (lib/players/placeholder-name.ts) arrives under that name. Where data/field-hockey/rosters-enrichment.json
- * names the number, its stat lines and box-score lines show the same name the roster does.
+ * The one varsity roster player a box-score line's short form ("M. Meza", #7) names: the same last name and
+ * first initial under the roster's name or the list's own spelling of it, on the same number where both give
+ * one. null when the line is not a short form, or when no player or two answer to it.
  */
-function withPlaceholderNames(f: PlayerStatsFile): PlayerStatsFile {
+export function rosterPlayerOf<P extends Pick<MergedPlayer, 'fullName' | 'listedAs' | 'jersey'>>(line: { name: string; jersey: string | null }, roster: readonly P[]): P | null {
+  const m = SHORT_LINE.exec(line.name.trim());
+  if (!m) return null;
+  const initial = fold(m[1]);
+  const last = nameKey(m[2]);
+  const k = m[2].trim().split(/\s+/).length;
+  const answers = (name: string) => {
+    const words = name.trim().split(/\s+/);
+    return words.length > k && fold(words[0]).startsWith(initial) && nameKey(words.slice(-k).join(' ')) === last;
+  };
+  const hits = roster.filter(
+    (p) => (line.jersey === null || p.jersey === null || p.jersey === line.jersey) && [p.fullName, p.listedAs].some((n) => n !== null && answers(n)),
+  );
+  return hits.length === 1 ? hits[0] : null;
+}
+
+/**
+ * The names the roster shows, on the stat lines and box scores. The stats run joins each line to its MaxPreps
+ * roster row and keeps that row's spelling, which the roster may show another way: a MaxPreps "Player #11" a
+ * source named (lib/players/placeholder-name.ts), or a spelling other than the player's official name. So:
+ *
+ *   a season line   the roster's name for the row its athlete id is (whatever list the roster is read from),
+ *                   else, for a line the run did not join, the one player its short form names (rosterPlayerOf)
+ *   a box-score     the roster's name for its spelling: the one the list of record writes (`listedAs`), or the one
+ *   line            a season line under the same spelling joins to; else the one player its short form
+ *                   ("M. Meza") names
+ *
+ * A spelling two of the roster's players could answer to (one's list spelling, another's name) names neither,
+ * and its lines keep it.
+ */
+function withRosterNames(f: PlayerStatsFile): PlayerStatsFile {
   return {
     ...f,
     teams: f.teams.map((t) => {
-      const names = placeholderNames(t.slug as TeamSlug);
-      if (names.size === 0) return t;
+      const roster = getEnrichedTeamRoster(t.slug as TeamSlug)?.players ?? [];
+      if (roster.length === 0) return t;
+      const byAthlete = new Map<string, MergedPlayer>();
+      for (const p of roster) for (const id of p.athleteIds) byAthlete.set(id, p);
+      /** spelling → the roster's name for it; null when two players answer to it. */
+      const names = new Map<string, string | null>();
+      const put = (spelling: string, shown: string) => names.set(spelling, names.has(spelling) && names.get(spelling) !== shown ? null : shown);
+      for (const p of roster) put(p.fullName, p.fullName);
+      for (const [spelling, shown] of placeholderNames(t.slug as TeamSlug)) put(spelling, shown);
+      for (const p of t.players) {
+        const row = p.athleteId ? byAthlete.get(p.athleteId) : undefined;
+        if (p.onRoster && row) put(p.fullName, row.fullName);
+      }
+      const named = (spelling: string) => names.get(spelling) ?? undefined;
+      const seasonName = (p: TeamPlayerStats['players'][number]): string => {
+        const row = p.athleteId ? byAthlete.get(p.athleteId) : undefined;
+        if (row) return row.fullName;
+        if (p.onRoster) return named(p.fullName) ?? p.fullName;
+        return rosterPlayerOf({ name: p.fullName, jersey: p.jersey }, roster)?.fullName ?? p.fullName;
+      };
+      const lineName = (l: { name: string; jersey: string | null }) => named(l.name) ?? rosterPlayerOf(l, roster)?.fullName ?? l.name;
       return {
         ...t,
-        players: t.players.map((p) => (p.onRoster && names.has(p.fullName) ? { ...p, fullName: names.get(p.fullName)! } : p)),
-        ...(t.games
-          ? { games: t.games.map((g) => ({ ...g, players: g.players.map((l) => (names.has(l.name) ? { ...l, name: names.get(l.name)! } : l)) })) }
-          : {}),
+        players: t.players.map((p) => ({ ...p, fullName: seasonName(p) })),
+        ...(t.games ? { games: t.games.map((g) => ({ ...g, players: g.players.map((l) => ({ ...l, name: lineName(l) })) })) } : {}),
       };
     }),
   };
 }
 
-const file = withPlaceholderNames(load());
+const file = withRosterNames(load());
 const BY_SLUG = new Map<string, TeamPlayerStats>(file.teams.map((t) => [t.slug, t]));
 /** contest id → team slug → that team's box score for the game. */
 const BOX_SCORES = new Map<string, Map<string, BoxScore>>();

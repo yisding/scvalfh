@@ -196,7 +196,10 @@ export interface RosterRow {
   /** The row's `id`, `player-jane-doe` (components/teams/player-anchors.ts). */
   anchor: string | null;
   name: string;
-  /** The name is not the list's (MaxPreps shows "Player #11" for this number): another source's, marked †. */
+  /**
+   * The name was read from a page other than the list of record, marked †: a source that named MaxPreps'
+   * "Player #11", or the other list where it spells the player's official name and the list of record does not.
+   */
   nameElsewhere: boolean;
   jersey: RosterFact | null;
   captain: boolean;

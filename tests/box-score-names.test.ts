@@ -1,0 +1,36 @@
+/**
+ * lib/players/player-stats.ts rosterPlayerOf: which roster player a stats sheet's short form ("M. Meza") names,
+ * so a box-score or season line the stats run could not join shows the roster's name.
+ */
+import { describe, expect, it } from 'vitest';
+
+import { rosterPlayerOf } from '../lib/players/player-stats';
+
+const p = (fullName: string, jersey: string | null, listedAs: string | null = null) => ({ fullName, jersey, listedAs });
+const name = (line: string, jersey: string | null, roster: ReturnType<typeof p>[]) => rosterPlayerOf({ name: line, jersey }, roster)?.fullName ?? null;
+
+describe('rosterPlayerOf', () => {
+  const roster = [p('Maryjane Meza', '2', 'MJ Meza'), p('Mikah Tillmon', '5'), p('Mesihas Julian-Tillmon', '3'), p('Michael Pereira Jr.', '13'), p('Ava Kinslee', '8'), p('Sophia Li', null)];
+
+  it('the one player with that initial and last name, on the same number', () => {
+    expect(name('M. Meza', '2', roster)).toBe('Maryjane Meza');
+    expect(name('M. Tillmon', '5', roster)).toBe('Mikah Tillmon');
+    expect(name('M. Julian-Tillmon', '3', roster)).toBe('Mesihas Julian-Tillmon');
+    expect(name('M. Pereira Jr.', '13', roster)).toBe('Michael Pereira Jr.');
+    // A number on one side only does not rule the player out.
+    expect(name('S. Li', '18', roster)).toBe('Sophia Li');
+    expect(name('M. Meza', null, roster)).toBe('Maryjane Meza');
+  });
+
+  it('nobody, when the number, the initial or the whole last name differs, or the line is not a short form', () => {
+    expect(name('M. Meza', '7', roster)).toBeNull();
+    expect(name('K. Meza', '2', roster)).toBeNull();
+    expect(name('A. Lee', '8', roster)).toBeNull();
+    expect(name('Maryjane Meza', '2', roster)).toBeNull();
+  });
+
+  it('nobody, when two players answer to it', () => {
+    expect(name('S. Li', null, [p('Sophia Li', null), p('Sara Li', null)])).toBeNull();
+    expect(name('S. Li', '4', [p('Sophia Li', '4'), p('Sara Li', '9')])).toBe('Sophia Li');
+  });
+});
