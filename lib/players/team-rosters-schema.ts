@@ -100,15 +100,19 @@ export const RosterLineSchema = z
     /** The line's key within its squad: the person's id, or `row:…` for a row that is nobody the registry knows. */
     key: text,
     playerId: playerId.nullable(),
-    /** As the list of record spells it (or the name a source gave MaxPreps' "Player #11"). */
+    /**
+     * The person's official name (data/players.json `name`: what data/player-identity.json decides, else the
+     * fullest spelling); for a row that is nobody the registry knows, as the list of record spells it.
+     */
     name: text,
     firstName: text.nullable(),
     lastName: text.nullable(),
     /** Another source's spelling of the name, when a person recorded one. */
     alsoSpelled: text.nullable(),
     /**
-     * The list of record's own name for the row where the line shows another: MaxPreps' "Player #11" stand-in
-     * that a source named. A stat line MaxPreps files under the stand-in is this player's.
+     * The list of record's own name for the row where the line shows another: a spelling other than the official
+     * name ("Jing Yi Wang" for Jingyi Wang), or MaxPreps' "Player #11" stand-in that a source named. A stat line
+     * MaxPreps files under it is this player's.
      */
     listedAs: text.nullable(),
     /** A string on purpose: "00" and "21/88" occur. */
@@ -118,7 +122,11 @@ export const RosterLineSchema = z
     positions: z.array(text),
     height: z.string().regex(HEIGHT, 'expected feet\'inches"').nullable(),
     captain: z.boolean(),
-    /** Where each value shown was read; null beside a blank. `name` is null only for a stand-in nobody has named. */
+    /**
+     * Where each value shown was read; null beside a blank. `name` is null for a stand-in nobody has named, and for
+     * an official name no page of the season spells so (decided across seasons, or by a person in
+     * data/player-identity.json): `listedAs` then holds the list's own spelling.
+     */
     from: z
       .object({
         name: CiteSchema.nullable(),

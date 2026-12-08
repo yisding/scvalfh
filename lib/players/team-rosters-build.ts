@@ -25,7 +25,9 @@
  * list gives it: MaxPreps' "Player #11" stand-in, and a name two rows of one school list share under two
  * numbers, which names neither of them.
  *
- * WHAT A LINE SHOWS. For each of number, grade, positions and height, the first of these that states it:
+ * WHAT A LINE SHOWS. The person's official name (data/players.json `name`), as every page of the site shows her;
+ * where the list of record spells her otherwise, its spelling is the line's `listedAs`. For each of number,
+ * grade, positions and height, the first of these that states it:
  *
  *   1. the list of record's own row (rows, for a player it lists twice)
  *   2. what a person recorded from another public page (the overlay's fills, as the registry holds them)
@@ -206,6 +208,19 @@ function lastWord(name: string): string | null {
   return words.length > 1 ? words[words.length - 1] : null;
 }
 
+/**
+ * A name's first and last names: the list's last name where the name ends in it ("Jingyi" / "Wang" for
+ * "Jingyi Wang"), else the first word and the rest ("Jimena" / "Casarrubias Diaz").
+ */
+function splitName(name: string, listLast: string | null): { firstName: string | null; lastName: string | null } {
+  const words = name.trim().split(/\s+/);
+  const n = listLast === null ? 0 : listLast.trim().split(/\s+/).length;
+  if (listLast !== null && n > 0 && n < words.length && nameKey(words.slice(-n).join(' ')) === nameKey(listLast)) {
+    return { firstName: words.slice(0, -n).join(' '), lastName: words.slice(-n).join(' ') };
+  }
+  return { firstName: words[0], lastName: words.length > 1 ? words.slice(1).join(' ') : null };
+}
+
 // ---------------------------------------------------------------- who a row is
 
 /** The registry's people of one sport and season, by the keys a list's row has. */
@@ -287,6 +302,21 @@ function lineOf(rows: readonly ListRow[], level: SquadLevel, record: ListInfo, o
     } else {
       nameFrom = null;
     }
+  }
+  // The person's official name (data/players.json `name`: what data/player-identity.json decides, else the fullest
+  // spelling of any source, lib/players/official-name.ts), wherever the list spells her otherwise: one person is
+  // one name on every page. The list's own spelling stays as `listedAs`, what a stat line filed under it joins by.
+  const official = placed?.player.name;
+  if (official !== undefined && nameFrom !== null && official !== name && !isPlaceholderName(official)) {
+    if (listedAs === null) listedAs = first.name;
+    // Where a page of this season spells it so, the name is read from there; a name decided across seasons or by
+    // a person, which no page of the season gives, is the registry's own, and so is a spelling the overlay
+    // records with no page (its sourceName).
+    const page = (o: Observation) => (o.src === 'enrichment' ? o.kind !== undefined : otherSrc !== null && o.src === otherSrc);
+    const spelledSo = observations.find((o) => o.name === official && o.rejected !== true && page(o));
+    nameFrom = spelledSo === undefined ? null : { ...citeOf(spelledSo), ...(spelledSo.src !== 'enrichment' && other?.url ? { url: other.url } : {}) };
+    ({ firstName, lastName } = splitName(official, lastName));
+    name = official;
   }
   if (lastName === null && record.source === 'school') lastName = lastWord(name);
   // Another source's spelling, as a person recorded it (the overlay's sourceName: a statement of a name and nothing else).
