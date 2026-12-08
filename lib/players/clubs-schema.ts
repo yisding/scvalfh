@@ -118,7 +118,10 @@ export type AffiliationStatus = (typeof AFFILIATION_STATUSES)[number];
  * high    one first-hand page names player, club and school (or is the player's own profile)
  * medium  the match rests on a club or league roster's class year plus the club's location, on a
  *         team nickname standing for the school, on a player's nickname or given name the page
- *         does not tie to the school, or on a single self-reported line
+ *         does not tie to the school, or on a single self-reported line; since the owner's decision of
+ *         2026-12-08 (data/soccer/clubs.json's note of that day), also on a roster of a club in the
+ *         school's own city that lists a name no other tracked school has, where neither the row nor
+ *         the roster gives a class year
  */
 export const AFFILIATION_CONFIDENCES = ['high', 'medium'] as const;
 export type AffiliationConfidence = (typeof AFFILIATION_CONFIDENCES)[number];
