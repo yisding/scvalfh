@@ -12,6 +12,10 @@
  *   3. si.com only  — a si.com final between two registry schools with no MaxPreps JV contest of
  *                     that pair within ±14 days becomes a `sblive:<id>` game.
  *
+ * In a sport that cannot end level (`allowsTies` false: basketball, volleyball), a si.com row whose two scores are
+ * equal is used by none of the three rules (reason 'level-score'): si.com, like MaxPreps (lib/jv/jv-level-scores.ts),
+ * carries 0-0 for a JV game nobody scored (read 2026-12-08: Burton at Lowell, Dec 7, JV basketball, 0-0 on both).
+ *
  * A si.com row is matched to a MaxPreps game by the unordered pair of registry schools and a date
  * within ±1 day (a posted reschedule), and is used at most once. Both sides must be registry
  * schools identified by their si.com JV team id (JV_SBLIVE_PATHS), never by name, and a row two JV
@@ -42,6 +46,7 @@ const JV_SBLIVE_ONLY_NOTE = 'MaxPreps lists no JV contest for this game, so it i
 
 export type JvUnusedReason =
   | 'copies-disagree'
+  | 'level-score'
   | 'opponent-not-registry'
   | 'ambiguous'
   | 'maxpreps-pair-nearby'
@@ -218,11 +223,16 @@ export function mergeJv(input: {
   today: string;
   /** Stamped on a si.com-only game's provenance. */
   fetchedAt: string;
+  /** The sport's `Sport.scoring.allowsTies`; false leaves a level si.com row unused. Default true. */
+  allowsTies?: boolean;
 }): JvMergeResult {
+  const allowsTies = input.allowsTies ?? true;
   const unused: JvMergeResult['unused'] = [];
   const usable: JvSbliveRow[] = [];
   for (const row of input.sblive) {
     if (row.copiesDisagree) unused.push({ sbliveGameId: row.sbliveGameId, reason: 'copies-disagree' });
+    else if (!allowsTies && row.sides[0].score === row.sides[1].score)
+      unused.push({ sbliveGameId: row.sbliveGameId, reason: 'level-score' });
     else if (!rowPair(row)) unused.push({ sbliveGameId: row.sbliveGameId, reason: 'opponent-not-registry' });
     else usable.push(row);
   }

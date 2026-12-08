@@ -213,6 +213,28 @@ describe('mergeJv: MaxPreps first, si.com supplements', () => {
     expect(m.games.filter((x) => x.status === 'final')).toEqual([]);
   });
 
+  it('uses no level si.com row in a sport that cannot end level, and every one in a sport that can', () => {
+    // Burton at Lowell, JV basketball, Dec 7 2026: MaxPreps' 0-0 final was withheld, and si.com had 0-0 too.
+    const pending = jvGame({ home: 'carmel', away: 'hollister', date: '2026-09-03', status: 'score-pending' });
+    const final = jvGame({ home: 'homestead', away: 'los-altos', date: '2026-09-14', hs: 3, as: 0 });
+    const sblive = [
+      row('1', '2026-09-03', ['hollister', 0], ['carmel', 0]),
+      row('5', '2026-09-14', ['homestead', 2], ['los-altos', 2]),
+      row('7', '2026-09-21', ['stevenson', 0], ['greenfield', 0]),
+    ];
+    const noTies = mergeJv({ games: [pending, final], sblive, today, fetchedAt, allowsTies: false });
+    expect(noTies.filled).toEqual([]);
+    expect(noTies.differs).toEqual([]);
+    expect(noTies.added).toEqual([]);
+    expect(noTies.games).toEqual([pending, final]);
+    expect(noTies.unused).toEqual(['1', '5', '7'].map((sbliveGameId) => ({ sbliveGameId, reason: 'level-score' })));
+
+    const ties = mergeJv({ games: [pending, final], sblive, today, fetchedAt });
+    expect(ties.filled).toEqual([pending.contestId]);
+    expect(ties.differs).toEqual([final.contestId]);
+    expect(ties.added).toEqual(['sblive:7']);
+  });
+
   it('keeps MaxPreps’ final when si.com disagrees, and records si.com’s score beside it', () => {
     const g = jvGame({ home: 'homestead', away: 'los-altos', date: '2026-09-14', hs: 3, as: 0 });
     const m = mergeJv({ games: [g], sblive: [row('5', '2026-09-14', ['homestead', 0], ['los-altos', 3])], today, fetchedAt });
