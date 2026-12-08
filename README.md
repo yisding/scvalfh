@@ -3259,9 +3259,11 @@ class with their high schools) confirm RBA's, Team California's and All-In-Elite
   live: 12 AAA players, medium on the league-roster rule, at San Francisco Elite Academy, SF United FC, SF Aftershocks
   FC and Palo Alto SC; Alisal's four, uncited until then, at El Camino FC Salinas; and Washington's April Bieber, high,
   at SF Seals on her own MaxPreps career page (the AAA rows' 384 MaxPreps pages were read, and their PrepSoccer
-  addresses probed). Sarai Aguilar's tie is high on hers. Left out: 17 AAA rows on San Francisco clubs' rosters whose
-  row has no grade yet and whose roster gives no class year, to compare again when MaxPreps posts the grades; a
-  class a year off (Gabriela Pereira, Marin FC); a common name far from the school (Maria Lopez); clubs with no record.
+  addresses probed). Sarai Aguilar's tie is high on hers. Left out: a class a year off (Gabriela Pereira, Marin FC); a
+  common name far from the school (Maria Lopez); clubs with no record. **The 17 AAA rows on San Francisco clubs'
+  rosters whose row has no grade yet and whose roster gives no class year were tied the next day, 2026-12-08, on the
+  owner's decision** (medium; SF United FC 7, SF Aftershocks FC 3, SF Glens 4, SF Seals 3), each name on no other
+  school's rows and every roster row of it at a club in the school's city; 683 soccer ties in all.
 
 **Linked on 2026-12-07 (owner's request): Lightning's 2025 Spring U16/U19 Girls roster.** The owner gave its print
 page (`roster/print/8889992`); the "LIGHTNING 2026 FALL SEASON" heading there is the site's current league, printed on
