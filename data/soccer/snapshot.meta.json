@@ -2,12 +2,12 @@
   "cifssCrossCheck": {
     "agreements": 22,
     "cifssOnlyScored": 0,
-    "compared": 22,
-    "conflicts": 0,
+    "compared": 23,
+    "conflicts": 1,
     "notOnMaxPreps": 0
   },
-  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0",
-  "contentHash": "9697a422354227daa69909e96577e1075a4accbcf5e0c602ec037b3585f2c0b9",
+  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +1 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0",
+  "contentHash": "8ca1582976213a11a4e2b2b0a67bc59a061f49e525f29f965234fbccd3e78406",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -18,50 +18,50 @@
         "teams": 13
       },
       "bval": {
-        "backfilled": 2,
-        "finals": 39,
-        "games": 263,
-        "leagueGames": 189,
+        "backfilled": 0,
+        "finals": 40,
+        "games": 265,
+        "leagueGames": 190,
         "teams": 26
       },
       "pal": {
         "backfilled": 0,
-        "finals": 29,
+        "finals": 31,
         "games": 166,
         "leagueGames": 111,
         "teams": 16
       },
       "pcal": {
-        "backfilled": 5,
-        "finals": 40,
-        "games": 218,
-        "leagueGames": 110,
+        "backfilled": 3,
+        "finals": 43,
+        "games": 219,
+        "leagueGames": 111,
         "teams": 27
       },
       "psal": {
         "backfilled": 0,
-        "finals": 13,
-        "games": 113,
-        "leagueGames": 75,
+        "finals": 14,
+        "games": 114,
+        "leagueGames": 76,
         "teams": 14
       },
       "sccal": {
         "backfilled": 0,
         "finals": 13,
-        "games": 74,
+        "games": 75,
         "leagueGames": 29,
         "teams": 6
       },
       "scval": {
-        "backfilled": 1,
-        "finals": 33,
+        "backfilled": 0,
+        "finals": 34,
         "games": 166,
         "leagueGames": 92,
         "teams": 15
       },
       "wbal": {
-        "backfilled": 2,
-        "finals": 30,
+        "backfilled": 1,
+        "finals": 32,
         "games": 127,
         "leagueGames": 52,
         "teams": 13
@@ -74,21 +74,21 @@
         "teams": 6
       }
     },
-    "finals": 142,
-    "games": 1032,
-    "leagueGames": 697,
-    "mismatches": 14,
-    "pending": 7,
+    "finals": 149,
+    "games": 1036,
+    "leagueGames": 700,
+    "mismatches": 8,
+    "pending": 9,
     "teams": 136
   },
   "crossCheck": {
     "agreements": 34,
-    "backfilled": 6,
-    "compared": 119,
-    "conflicts": 2,
-    "sbliveOnlyScored": 6
+    "backfilled": 3,
+    "compared": 89,
+    "conflicts": 3,
+    "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-07T17:13:38.532Z",
+  "fetchedAt": "2026-12-08T03:44:51.227Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -128,8 +128,8 @@
     },
     {
       "backfilled": 0,
-      "countedFinals": 6,
-      "finalsDelta": 0,
+      "countedFinals": 7,
+      "finalsDelta": 1,
       "id": "pal",
       "missingPast": 0,
       "reasons": [],
@@ -172,12 +172,12 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 19,
+  "officialFixturesUnmatched": 18,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 173,
     "official": 7,
-    "sblive": 49
+    "sblive": 47
   },
   "sources": [
     {
@@ -317,7 +317,7 @@
     },
     {
       "label": "mt-hamilton reported standings",
-      "rowCount": 6,
+      "rowCount": 8,
       "status": "ok"
     },
     {
@@ -357,7 +357,7 @@
     },
     {
       "label": "pioneer schedule",
-      "rowCount": 24,
+      "rowCount": 26,
       "status": "ok"
     },
     {
@@ -382,7 +382,7 @@
     },
     {
       "label": "lincoln schedule",
-      "rowCount": 21,
+      "rowCount": 22,
       "status": "ok"
     },
     {
@@ -412,7 +412,7 @@
     },
     {
       "label": "andrew-hill schedule",
-      "rowCount": 16,
+      "rowCount": 17,
       "status": "ok"
     },
     {
@@ -427,7 +427,7 @@
     },
     {
       "label": "independence schedule",
-      "rowCount": 16,
+      "rowCount": 17,
       "status": "ok"
     },
     {
@@ -667,7 +667,7 @@
     },
     {
       "label": "woodside schedule",
-      "rowCount": 26,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -732,7 +732,7 @@
     },
     {
       "label": "harbor schedule",
-      "rowCount": 27,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -807,7 +807,7 @@
     },
     {
       "label": "monterey schedule",
-      "rowCount": 21,
+      "rowCount": 22,
       "status": "ok"
     },
     {
@@ -837,7 +837,7 @@
     },
     {
       "label": "carmel schedule",
-      "rowCount": 19,
+      "rowCount": 20,
       "status": "ok"
     },
     {
@@ -922,12 +922,12 @@
     },
     {
       "label": "st-francis-watsonville schedule",
-      "rowCount": 9,
+      "rowCount": 10,
       "status": "ok"
     },
     {
       "label": "york schedule",
-      "rowCount": 2,
+      "rowCount": 3,
       "status": "ok"
     },
     {
@@ -987,7 +987,7 @@
     },
     {
       "label": "ace-charter schedule",
-      "rowCount": 13,
+      "rowCount": 14,
       "status": "ok"
     },
     {
@@ -1012,7 +1012,7 @@
     },
     {
       "label": "summit-shasta schedule",
-      "rowCount": 8,
+      "rowCount": 9,
       "status": "ok"
     },
     {
@@ -1316,11 +1316,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive evergreen-valley games",
-      "rowCount": 23,
-      "status": "ok"
-    },
-    {
       "label": "sblive james-lick games",
       "rowCount": 18,
       "status": "ok"
@@ -1331,13 +1326,8 @@
       "status": "ok"
     },
     {
-      "label": "sblive kings-academy games",
-      "rowCount": 1,
-      "status": "ok"
-    },
-    {
-      "label": "sblive live-oak games",
-      "rowCount": 21,
+      "label": "sblive nueva games",
+      "rowCount": 5,
       "status": "ok"
     },
     {
@@ -1362,12 +1352,12 @@
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1163,
+      "rowCount": 1168,
       "status": "ok"
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 193,
+      "rowCount": 199,
       "status": "ok"
     },
     {
@@ -1382,7 +1372,7 @@
     }
   ],
   "today": "2026-12-07",
-  "warnings": 44,
+  "warnings": 46,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:30:00",
