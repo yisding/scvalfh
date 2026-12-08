@@ -36,15 +36,15 @@
   "builtBy": "scripts/build-players.ts",
   "counts": {
     "classOfConflicts": 233,
-    "multiSeason": 1280,
+    "multiSeason": 1282,
     "multiSport": 101,
     "nameOnly": 689,
     "observations": 19662,
-    "players": 9618,
+    "players": 9616,
     "review": 97,
     "stintConflicts": 150,
     "stints": 11890,
-    "withCareer": 8929
+    "withCareer": 8927
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -27742,12 +27742,24 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Kyle N"
+        }
+      ],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p6fa0204f76"
+      ],
       "id": "p0d9c2b6a89",
       "identifiers": [
+        {
+          "careerId": "77pqscd0kvk77",
+          "careerProfileId": "69fb94c7-19c2-434a-a720-b7958044961c",
+          "kind": "maxpreps-career"
+        },
         {
           "careerId": "ov2r3o73qn6bb",
           "careerProfileId": null,
@@ -27756,7 +27768,8 @@
       ],
       "name": "Kyle Nguyen",
       "names": [
-        "Kyle Nguyen"
+        "Kyle Nguyen",
+        "Kyle N"
       ],
       "stints": [
         {
@@ -27777,6 +27790,40 @@
           ],
           "positions": [],
           "season": "25-26",
+          "sport": "basketball",
+          "team": "san-jose"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 12,
+          "height": null,
+          "jersey": "4",
+          "level": "varsity",
+          "name": "Kyle N",
+          "observations": [
+            {
+              "athleteId": "2e730aab-d11c-456a-bf5f-7160715fd64b",
+              "grade": 12,
+              "jersey": "4",
+              "name": "Kyle N",
+              "positions": [
+                "SF",
+                "PF"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "4",
+              "name": "K. N",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [
+            "SF",
+            "PF"
+          ],
+          "season": "26-27",
           "sport": "basketball",
           "team": "san-jose"
         }
@@ -134163,23 +134210,57 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "short-form",
+          "name": "Roman R"
+        }
+      ],
       "classOf": 2027,
       "classOfConflicts": [],
-      "formerIds": [],
+      "formerIds": [
+        "p681090670f"
+      ],
       "id": "p3f93f1b5ce",
       "identifiers": [
         {
           "careerId": "64l1565n0emn7",
           "careerProfileId": "6b7714e9-61f4-4400-ab02-71d2a6191ff5",
           "kind": "maxpreps-career"
+        },
+        {
+          "careerId": "o6q3dpmminln7",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
         }
       ],
-      "name": "Roman R",
+      "name": "Roman Rodriguez",
       "names": [
+        "Roman Rodriguez",
         "Roman R"
       ],
       "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 11,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "Roman Rodriguez",
+          "observations": [
+            {
+              "grade": 11,
+              "jersey": "3",
+              "name": "Roman Rodriguez",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "25-26",
+          "sport": "basketball",
+          "team": "san-jose"
+        },
         {
           "captain": false,
           "conflicts": [],
@@ -221172,47 +221253,6 @@
     },
     {
       "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p681090670f",
-      "identifiers": [
-        {
-          "careerId": "o6q3dpmminln7",
-          "careerProfileId": null,
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Roman Rodriguez",
-      "names": [
-        "Roman Rodriguez"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": null,
-          "jersey": "3",
-          "level": "varsity",
-          "name": "Roman Rodriguez",
-          "observations": [
-            {
-              "grade": 11,
-              "jersey": "3",
-              "name": "Roman Rodriguez",
-              "src": "maxpreps-stats"
-            }
-          ],
-          "positions": [],
-          "season": "25-26",
-          "sport": "basketball",
-          "team": "san-jose"
-        }
-      ]
-    },
-    {
-      "aliases": [],
       "classOf": null,
       "classOfConflicts": [],
       "formerIds": [],
@@ -236630,60 +236670,6 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "galileo"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2027,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "p6fa0204f76",
-      "identifiers": [
-        {
-          "careerId": "77pqscd0kvk77",
-          "careerProfileId": "69fb94c7-19c2-434a-a720-b7958044961c",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Kyle N",
-      "names": [
-        "Kyle N"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 12,
-          "height": null,
-          "jersey": "4",
-          "level": "varsity",
-          "name": "Kyle N",
-          "observations": [
-            {
-              "athleteId": "2e730aab-d11c-456a-bf5f-7160715fd64b",
-              "grade": 12,
-              "jersey": "4",
-              "name": "Kyle N",
-              "positions": [
-                "SF",
-                "PF"
-              ],
-              "src": "maxpreps-roster"
-            },
-            {
-              "jersey": "4",
-              "name": "K. N",
-              "src": "maxpreps-stats"
-            }
-          ],
-          "positions": [
-            "SF",
-            "PF"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "san-jose"
         }
       ]
     },
