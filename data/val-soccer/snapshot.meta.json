@@ -1,7 +1,7 @@
 {
   "cifssCrossCheck": null,
   "commitSummary": "VAL +0 finals",
-  "contentHash": "2850332f8a6a85e8aabd955b2552a1afb60695d0d0515fb3ca4e612e03c2256e",
+  "contentHash": "7f3fdfcbe1c2fa95c1e33b387566bdd36051ed58990561d92bf3fe4dd8f48570",
   "counts": {
     "byLeague": {
       "val": {
@@ -20,7 +20,7 @@
     "teams": 11
   },
   "crossCheck": null,
-  "fetchedAt": "2026-12-09T01:31:36.810Z",
+  "fetchedAt": "2026-12-09T21:27:06.154Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -46,7 +46,7 @@
       "status": "ok"
     }
   ],
-  "today": "2026-12-08",
+  "today": "2026-12-09",
   "warnings": 0,
   "window": {
     "firstGame": "2026-12-14T16:00:00",
