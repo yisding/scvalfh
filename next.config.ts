@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 
+import { awardsRedirects } from './lib/awards';
 import { getGames } from './lib/data';
 import { renamedGameRedirects } from './lib/game-aliases';
 import { renamedTeamRedirects } from './lib/team-aliases';
@@ -128,9 +129,16 @@ const nextConfig: NextConfig = {
    *
    * A team whose slug changed (lib/team-aliases.ts) has the same: its old `/teams/<slug>` and OG image are 308s to
    * the new ones.
+   *
+   * In field hockey's build, the awards draft's old address, `/draft/awards`, is a 307 to the published post on
+   * Stick Together (lib/awards.ts).
    */
   async redirects() {
-    return [...renamedGameRedirects(getGames()), ...renamedTeamRedirects((slug) => getTeamBySlug(slug) !== undefined)];
+    return [
+      ...renamedGameRedirects(getGames()),
+      ...renamedTeamRedirects((slug) => getTeamBySlug(slug) !== undefined),
+      ...awardsRedirects(),
+    ];
   },
 
   async headers() {

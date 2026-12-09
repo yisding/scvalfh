@@ -10,6 +10,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import AwardsNotice, { AWARDS_URL } from '../../components/home/AwardsNotice';
+import { AWARDS_DRAFT_PATH, awardsRedirects } from '../../lib/awards';
 import FestivalNotice from '../../components/home/FestivalNotice';
 import { REPO } from '../helpers';
 import { textOf } from './html-text';
@@ -45,5 +46,13 @@ describe('the awards notice on /', () => {
 
   it('replaces the draft, which is no longer a page', () => {
     expect(existsSync(path.join(REPO, 'app', 'draft'))).toBe(false);
+  });
+
+  it('the draft’s old address is a temporary redirect to the post, in field hockey’s build alone', () => {
+    expect(awardsRedirects(true)).toEqual([{ source: AWARDS_DRAFT_PATH, destination: AWARDS_URL, permanent: false }]);
+    expect(AWARDS_DRAFT_PATH).toBe('/draft/awards');
+    expect(awardsRedirects(false)).toEqual([]);
+    const config = readFileSync(path.join(REPO, 'next.config.ts'), 'utf8');
+    expect(config).toContain('...awardsRedirects(),');
   });
 });
