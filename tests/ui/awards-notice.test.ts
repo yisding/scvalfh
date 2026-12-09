@@ -7,10 +7,11 @@ import path from 'node:path';
 
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import AwardsNotice, { AWARDS_URL } from '../../components/home/AwardsNotice';
-import { AWARDS_DRAFT_PATH, awardsRedirects } from '../../lib/awards';
+import { AWARDS_DRAFT_PATH } from '../../lib/awards';
+import { SPORT_IDS } from '../../lib/sports/current';
 import FestivalNotice from '../../components/home/FestivalNotice';
 import { REPO } from '../helpers';
 import { textOf } from './html-text';
@@ -48,11 +49,23 @@ describe('the awards notice on /', () => {
     expect(existsSync(path.join(REPO, 'app', 'draft'))).toBe(false);
   });
 
-  it('the draft’s old address is a temporary redirect to the post, in field hockey’s build alone', () => {
-    expect(awardsRedirects(true)).toEqual([{ source: AWARDS_DRAFT_PATH, destination: AWARDS_URL, permanent: false }]);
-    expect(AWARDS_DRAFT_PATH).toBe('/draft/awards');
-    expect(awardsRedirects(false)).toEqual([]);
-    const config = readFileSync(path.join(REPO, 'next.config.ts'), 'utf8');
-    expect(config).toContain('...awardsRedirects(),');
+});
+
+describe('the draft’s old address', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
   });
+
+  // Each sport's build as next.config.ts gives it: SCVAL_SPORT set, modules loaded fresh.
+  it.each(SPORT_IDS)('%s: a temporary redirect to the post in field hockey’s build, nothing in the others', async (sport) => {
+    vi.stubEnv('SCVAL_SPORT', sport);
+    vi.resetModules();
+    const { default: config } = await import('../../next.config');
+    const rules = (await config.redirects!()).filter((r) => r.source === AWARDS_DRAFT_PATH);
+    expect(AWARDS_DRAFT_PATH).toBe('/draft/awards');
+    expect(rules).toEqual(
+      sport === 'field-hockey' ? [{ source: '/draft/awards', destination: AWARDS_URL, permanent: false }] : [],
+    );
+  }, 120_000);
 });

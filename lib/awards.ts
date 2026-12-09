@@ -14,6 +14,6 @@ export const AWARDS_DRAFT_PATH = '/draft/awards';
  * `redirects()`. Temporary (307), not permanent: a browser caches a 308 for good, and a later year's draft may want
  * the address back. scripts/smoke-server.sh checks it on all three servers.
  */
-export function awardsRedirects(isFieldHockey = IS_FIELD_HOCKEY) {
-  return isFieldHockey ? [{ source: AWARDS_DRAFT_PATH, destination: AWARDS_URL, permanent: false }] : [];
+export function awardsRedirects() {
+  return IS_FIELD_HOCKEY ? [{ source: AWARDS_DRAFT_PATH, destination: AWARDS_URL, permanent: false }] : [];
 }
