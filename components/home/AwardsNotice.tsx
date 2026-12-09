@@ -16,8 +16,14 @@ import { IS_FIELD_HOCKEY } from '../../lib/sports/current';
 /** The published post. */
 export const AWARDS_URL = 'https://www.sticktogetherfh.com/ncfh-awards-2026/';
 
+/**
+ * Whether the notice is on `/`. It is the first of the home page's notices, so it alone takes the first-section
+ * spacing (`data-first`); the festival notices under it (FestivalNotice.tsx) read this and keep the regular spacing.
+ */
+export const AWARDS_NOTICE_SHOWN = IS_FIELD_HOCKEY;
+
 export function AwardsNotice() {
-  if (!IS_FIELD_HOCKEY) return null;
+  if (!AWARDS_NOTICE_SHOWN) return null;
   return (
     <section className="sx-section" data-first="" data-awards-notice="">
       <SectionHeader

@@ -681,9 +681,10 @@
      build's own words stand. */
   html:not([data-day-behind]) [data-day-behind-only],
   html[data-day-behind] [data-day-current-only] { display: none; }
-  /* Shooting Star Thanksgiving's notice, under its own stamp (DESIGN §37). */
+  /* Shooting Star Thanksgiving's notice, under its own stamp (DESIGN §37). It takes the first-section spacing once the
+     festival's comes down, unless the awards notice (components/home/AwardsNotice.tsx) is above it. */
   html[data-star-over] [data-star-notice] { display: none; }
-  html[data-fest-over] [data-star-notice] { margin-top: 1.25rem; }
+  html[data-fest-over] [data-star-notice]:not([data-awards-notice] ~ *) { margin-top: 1.25rem; }
   .sx-kicker { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.75rem; margin: 0 0 0.5rem; padding: 0; border: 0; font-size: 1rem; }
   .sx-kicker > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.75rem; min-width: 0; }
   .sx-kicker > .sx-action { margin-left: auto; }

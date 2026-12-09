@@ -1,3 +1,4 @@
+import { AWARDS_NOTICE_SHOWN } from './AwardsNotice';
 import { BUILD_INSTANT } from '../layout/build-instant';
 import { SectionHeader } from '../ui/SectionHeader';
 import { FESTIVAL_EVENTS, getFestival, type FestivalEventId, type FestivalTournament } from '../../lib/festival/festival';
@@ -75,9 +76,10 @@ export function festivalNoticeMeta(tournament: Pick<FestivalTournament, 'startDa
 /**
  * One event's notice. Shooting Star Thanksgiving's (DESIGN §37) has its own hook,
  * `data-star-notice`, hidden under its own over-stamp, `<html data-star-over>`, and says "Results and pool tables":
- * it has no finals. The first notice shown takes the first-section spacing (`data-first`): the festival's, else
- * Shooting Star's; and once the reader's clock takes the festival's down (`data-fest-over`), app/globals.css gives
- * Shooting Star's that spacing too.
+ * it has no finals. The first notice shown takes the first-section spacing (`data-first`): the awards notice's when it
+ * is up (AwardsNotice.tsx, above these), else the festival's, else Shooting Star's; and once the reader's clock takes
+ * the festival's down (`data-fest-over`), app/globals.css gives Shooting Star's that spacing too, unless the awards
+ * notice is above it.
  */
 export function FestivalNotice({ now = BUILD_INSTANT, event }: { now?: string; event: FestivalEventId }) {
   if (!HAS_FESTIVAL) return null;
@@ -86,8 +88,9 @@ export function FestivalNotice({ now = BUILD_INSTANT, event }: { now?: string; e
   const info = FESTIVAL_EVENTS[event];
   const hook = { [FOLLOW_CONFIG[event].noticeAttr]: '' };
   const finals = games.some((g) => g.kind === 'placement');
+  const first = !AWARDS_NOTICE_SHOWN && (event === 'festival' || !festivalNoticeShown(now, getFestival().tournament));
   return (
-    <section className="sx-section" data-first={event === 'festival' || !festivalNoticeShown(now, getFestival().tournament) ? '' : undefined} {...hook}>
+    <section className="sx-section" data-first={first ? '' : undefined} {...hook}>
       <SectionHeader
         kicker={info.title}
         meta={festivalNoticeMeta(tournament)}
