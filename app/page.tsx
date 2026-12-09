@@ -20,8 +20,9 @@ import { TEAMS } from '../lib/teams';
  *
  * The one thing this page adds (components/home/HomeScoreDay.tsx) is the first-visit block, "Find your team", which the view prints at
  * the top of its main column; the scope stylesheet shows it only while no league is remembered. Above it, in field
- * hockey's build and only around each event's dates, a section head pointing to the National Hockey Festival's
- * results and one to Shooting Star Thanksgiving's (components/home/FestivalNotice.tsx, DESIGN §35.8, §37).
+ * hockey's build, a section head pointing to the 2026 NCFH.net Awards on Stick Together (components/home/AwardsNotice.tsx)
+ * and, only around each event's dates, one pointing to the National Hockey Festival's results and one to Shooting Star
+ * Thanksgiving's (components/home/FestivalNotice.tsx, DESIGN §35.8, §37).
  *
  * Imports are relative, never `@/` (README, "Local development"): tests/ui/schedule-view.test.ts and others render
  * pages with `react-dom/server` under Vitest, which has no path alias.

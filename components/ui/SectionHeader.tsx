@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import ExternalLink from './ExternalLink';
+
 /**
  * A heading row (DESIGN §33). Two faces:
  *
@@ -30,8 +32,11 @@ export interface SectionHeaderProps {
    * at 320px. Whoever knows which one they are passing says so.
    */
   meta?: React.ReactNode;
-  /** Sentence case with its context: "All 3 games", "Full table", "Change team". */
-  action?: { href: string; label: string };
+  /**
+   * Sentence case with its context: "All 3 games", "Full table", "Change team". `external` makes it an off-site
+   * link (components/ui/ExternalLink.tsx: its arrow, a new tab, `rel="noopener noreferrer"`).
+   */
+  action?: { href: string; label: string; external?: boolean };
   /** 'h4' takes the h3 style: a round inside a section that is itself an h3 (the MCAL tournament on /playoffs). */
   as?: 'h2' | 'h3' | 'h4';
   /** Defaults to `section`, or the h3 style when `as="h3"`. */
@@ -68,9 +73,15 @@ export function SectionHeader({
   // STATIC, so Next's `auto` downloads the whole linked route the moment the link scrolls into
   // view, and almost every section on every page has one of these.
   const link = action ? (
-    <Link href={action.href} prefetch={false} className="sx-action">
-      {action.label}
-    </Link>
+    action.external ? (
+      <ExternalLink href={action.href} className="sx-action">
+        {action.label}
+      </ExternalLink>
+    ) : (
+      <Link href={action.href} prefetch={false} className="sx-action">
+        {action.label}
+      </Link>
+    )
   ) : null;
   if (strip) {
     return (

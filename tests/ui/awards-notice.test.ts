@@ -1,0 +1,49 @@
+/**
+ * The home page's pointer to the 2026 NCFH.net Awards on Stick Together (components/home/AwardsNotice.tsx): a section
+ * head, like the festival notice, whose one link is off-site. The draft it replaces (app/draft/awards) is gone.
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+
+import AwardsNotice, { AWARDS_URL } from '../../components/home/AwardsNotice';
+import FestivalNotice from '../../components/home/FestivalNotice';
+import { REPO } from '../helpers';
+import { textOf } from './html-text';
+
+describe('the awards notice on /', () => {
+  it('is a section head with one off-site link to the published post', () => {
+    const html = renderToStaticMarkup(createElement(AwardsNotice));
+    expect(html).toMatch(/^<section class="sx-section" data-first="" data-awards-notice="">/);
+    expect(html).toMatch(/<h2[^>]*>2026 NCFH\.net Awards<\/h2>/);
+    expect(AWARDS_URL).toBe('https://www.sticktogetherfh.com/ncfh-awards-2026/');
+    const anchors = [...html.matchAll(/<a\s([^>]*)>/g)].map((m) => m[1]);
+    expect(anchors).toHaveLength(1);
+    // The one anchor's own attributes, together: the post, a new tab, no opener, the section head's action style.
+    const attrs = Object.fromEntries([...anchors[0].matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+    expect(attrs.href).toBe(AWARDS_URL);
+    expect(attrs.target).toBe('_blank');
+    expect(attrs.rel).toBe('noopener noreferrer');
+    expect(attrs.class.split(' ')).toContain('sx-action');
+    expect(textOf(html)).toContain('On Stick Together · Dec 8');
+    expect(textOf(html)).toContain('Read the awards');
+    expect(html).not.toMatch(/sx-band|bg-/);
+  });
+
+  it('alone takes the first-section spacing: the festival notices under it keep the regular spacing', () => {
+    for (const event of ['festival', 'shootingstar'] as const) {
+      const html = renderToStaticMarkup(createElement(FestivalNotice, { now: '2026-11-26T15:00:00Z', event }));
+      expect(html, event).toMatch(/^<section class="sx-section"/);
+      expect(html, event).not.toContain('data-first');
+    }
+    const css = readFileSync(path.join(REPO, 'app', 'globals.css'), 'utf8');
+    expect(css).toContain('html[data-fest-over] [data-star-notice]:not([data-awards-notice] ~ *) { margin-top: 1.25rem; }');
+  });
+
+  it('replaces the draft, which is no longer a page', () => {
+    expect(existsSync(path.join(REPO, 'app', 'draft'))).toBe(false);
+  });
+});

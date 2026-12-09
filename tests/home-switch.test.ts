@@ -321,6 +321,7 @@ describe("`/`'s score view", () => {
     'components/home/HomeScoreDay.tsx',
     'components/home/FindYourTeam.tsx',
     'components/home/FestivalNotice.tsx',
+    'components/home/AwardsNotice.tsx',
     'components/schedule/ScoreDay.tsx',
   ];
   const staticImports = (src: string) => runtimeImports(src.replace(/\b(?:import|require)\s*\(\s*['"][^'"]+['"]\s*\)/g, 'null'));
