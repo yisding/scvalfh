@@ -7,20 +7,20 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +1 · Independents +0",
-  "contentHash": "4fde21d89e2ba1522821e35e66dc853a3176630567107dd6c331d790b3219bca",
+  "contentHash": "7da0b90f639f0fc6f7d4a03c47417cd79ffb0837b05d0c39de4b93c0fdf8439c",
   "counts": {
     "byLeague": {
       "aaa": {
         "backfilled": 0,
-        "finals": 45,
-        "games": 176,
+        "finals": 46,
+        "games": 178,
         "leagueGames": 87,
         "teams": 17
       },
       "bval": {
         "backfilled": 0,
-        "finals": 79,
-        "games": 333,
+        "finals": 80,
+        "games": 335,
         "leagueGames": 138,
         "teams": 26
       },
@@ -34,21 +34,21 @@
       "pal": {
         "backfilled": 0,
         "finals": 49,
-        "games": 230,
+        "games": 232,
         "leagueGames": 110,
         "teams": 16
       },
       "pcal": {
         "backfilled": 1,
-        "finals": 63,
-        "games": 315,
+        "finals": 62,
+        "games": 317,
         "leagueGames": 153,
         "teams": 31
       },
       "psal": {
         "backfilled": 0,
         "finals": 60,
-        "games": 286,
+        "games": 287,
         "leagueGames": 104,
         "teams": 23
       },
@@ -68,34 +68,34 @@
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 27,
-        "games": 126,
+        "finals": 29,
+        "games": 127,
         "leagueGames": 40,
         "teams": 8
       },
       "wcal": {
         "backfilled": 0,
         "finals": 25,
-        "games": 112,
+        "games": 114,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 282,
-    "games": 1604,
+    "finals": 285,
+    "games": 1614,
     "leagueGames": 834,
     "mismatches": 6,
-    "pending": 15,
+    "pending": 16,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 29,
+    "agreements": 36,
     "backfilled": 1,
-    "compared": 138,
+    "compared": 146,
     "conflicts": 1,
-    "sbliveOnlyScored": 2
+    "sbliveOnlyScored": 4
   },
-  "fetchedAt": "2026-12-08T18:05:28.347Z",
+  "fetchedAt": "2026-12-09T01:15:34.882Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -171,10 +171,10 @@
     },
     {
       "backfilled": 0,
-      "countedFinals": 3,
+      "countedFinals": 4,
       "finalsDelta": 1,
       "id": "aaa",
-      "missingPast": 2,
+      "missingPast": 1,
       "reasons": [],
       "state": "fresh"
     },
@@ -353,7 +353,7 @@
     },
     {
       "label": "west-valley reported standings",
-      "rowCount": 6,
+      "rowCount": 7,
       "status": "ok"
     },
     {
@@ -378,7 +378,7 @@
     },
     {
       "label": "santa-teresa schedule",
-      "rowCount": 21,
+      "rowCount": 22,
       "status": "ok"
     },
     {
@@ -398,7 +398,7 @@
     },
     {
       "label": "independence schedule",
-      "rowCount": 14,
+      "rowCount": 16,
       "status": "ok"
     },
     {
@@ -543,7 +543,7 @@
     },
     {
       "label": "riordan schedule",
-      "rowCount": 29,
+      "rowCount": 30,
       "status": "ok"
     },
     {
@@ -618,7 +618,7 @@
     },
     {
       "label": "priory schedule",
-      "rowCount": 18,
+      "rowCount": 21,
       "status": "ok"
     },
     {
@@ -698,7 +698,7 @@
     },
     {
       "label": "jefferson schedule",
-      "rowCount": 23,
+      "rowCount": 24,
       "status": "ok"
     },
     {
@@ -723,7 +723,7 @@
     },
     {
       "label": "westmoor schedule",
-      "rowCount": 26,
+      "rowCount": 27,
       "status": "ok"
     },
     {
@@ -878,7 +878,7 @@
     },
     {
       "label": "watsonville schedule",
-      "rowCount": 25,
+      "rowCount": 26,
       "status": "ok"
     },
     {
@@ -893,7 +893,7 @@
     },
     {
       "label": "greenfield schedule",
-      "rowCount": 27,
+      "rowCount": 29,
       "status": "ok"
     },
     {
@@ -903,12 +903,12 @@
     },
     {
       "label": "north-monterey-county schedule",
-      "rowCount": 16,
+      "rowCount": 15,
       "status": "ok"
     },
     {
       "label": "pajaro-valley schedule",
-      "rowCount": 12,
+      "rowCount": 14,
       "status": "ok"
     },
     {
@@ -923,7 +923,7 @@
     },
     {
       "label": "anzar schedule",
-      "rowCount": 9,
+      "rowCount": 10,
       "status": "ok"
     },
     {
@@ -1008,7 +1008,7 @@
     },
     {
       "label": "oceana schedule",
-      "rowCount": 24,
+      "rowCount": 25,
       "status": "ok"
     },
     {
@@ -1098,7 +1098,7 @@
     },
     {
       "label": "summit-tahoma schedule",
-      "rowCount": 24,
+      "rowCount": 25,
       "status": "ok"
     },
     {
@@ -1138,7 +1138,7 @@
     },
     {
       "label": "balboa-sf schedule",
-      "rowCount": 26,
+      "rowCount": 27,
       "status": "ok"
     },
     {
@@ -1158,7 +1158,7 @@
     },
     {
       "label": "lowell schedule",
-      "rowCount": 25,
+      "rowCount": 26,
       "status": "ok"
     },
     {
@@ -1472,6 +1472,11 @@
       "status": "ok"
     },
     {
+      "label": "sblive balboa-sf games",
+      "rowCount": 22,
+      "status": "ok"
+    },
+    {
       "label": "sblive cindy-avitia games",
       "rowCount": 4,
       "status": "ok"
@@ -1489,11 +1494,6 @@
     {
       "label": "sblive granada-islamic games",
       "rowCount": 2,
-      "status": "ok"
-    },
-    {
-      "label": "sblive kipp-sf games",
-      "rowCount": 13,
       "status": "ok"
     },
     {
@@ -1533,7 +1533,7 @@
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1124,
+      "rowCount": 1127,
       "status": "ok"
     },
     {
@@ -1553,7 +1553,7 @@
     }
   ],
   "today": "2026-12-08",
-  "warnings": 29,
+  "warnings": 28,
   "window": {
     "firstGame": "1900-01-01T16:30:00",
     "lastGame": "2027-02-16T19:30:00",
