@@ -1,3 +1,4 @@
+import AwardsNotice from './AwardsNotice';
 import FestivalNotice from './FestivalNotice';
 import FindYourTeam from './FindYourTeam';
 import { ScoreDay } from '../schedule/ScoreDay';
@@ -16,6 +17,7 @@ export default function HomeScoreDay() {
       home
       before={
         <>
+          <AwardsNotice />
           <FestivalNotice event="festival" />
           <FestivalNotice event="shootingstar" />
           <FindYourTeam index={getTeamSearchIndex()} />
