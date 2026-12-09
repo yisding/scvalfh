@@ -319,6 +319,16 @@ quiet=1
 sharded redirect <<< "$aliases"
 quiet=0
 echo "308 every old game URL and its OG image ($n_redirects)"
+# The awards draft's old address is a 307 to the published post on Stick Together, in field hockey's build alone
+# (lib/awards.ts); in the others it is the 404 any unknown path is.
+awards_url=$(grep -oE "https://www\.sticktogetherfh\.com/[^']*" lib/awards.ts)
+if [ "${SCVAL_SPORT:-field-hockey}" = field-hockey ]; then
+  expect /draft/awards 307 '' ''
+  [ "$(header location)" = "$awards_url" ] || fail /draft/awards "location '$(header location)', expected $awards_url"
+else
+  expect /draft/awards 404 '' ''
+fi
+
 # A query string survives the redirect, and an id that never was a game here is the 404 it always was.
 if [ -n "$aliases" ]; then
   read -r from to <<< "$(sed -n 1p <<< "$aliases")"
