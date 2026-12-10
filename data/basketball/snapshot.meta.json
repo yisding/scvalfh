@@ -1,40 +1,40 @@
 {
   "cifssCrossCheck": {
-    "agreements": 46,
+    "agreements": 47,
     "cifssOnlyScored": 0,
-    "compared": 47,
+    "compared": 48,
     "conflicts": 1,
     "notOnMaxPreps": 0
   },
-  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "1fce0b787c7c6dd239c8a25fa30a9de72e982027b273562d927a6cc813c6164f",
+  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +2 · Independents +0",
+  "contentHash": "bb046c446af0456ef66fddde67f852c1d450da794963aeddcb7f4ba52b0e87f6",
   "counts": {
     "byLeague": {
       "aaa": {
         "backfilled": 0,
-        "finals": 46,
-        "games": 179,
+        "finals": 49,
+        "games": 181,
         "leagueGames": 87,
         "teams": 17
       },
       "bval": {
         "backfilled": 0,
-        "finals": 85,
+        "finals": 86,
         "games": 334,
         "leagueGames": 138,
         "teams": 26
       },
       "independents": {
         "backfilled": 0,
-        "finals": 14,
-        "games": 78,
-        "leagueGames": 19,
+        "finals": 16,
+        "games": 80,
+        "leagueGames": 20,
         "teams": 8
       },
       "pal": {
         "backfilled": 0,
-        "finals": 52,
-        "games": 231,
+        "finals": 56,
+        "games": 232,
         "leagueGames": 110,
         "teams": 16
       },
@@ -47,55 +47,55 @@
       },
       "psal": {
         "backfilled": 0,
-        "finals": 65,
+        "finals": 70,
         "games": 286,
         "leagueGames": 104,
         "teams": 23
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 23,
+        "finals": 24,
         "games": 86,
         "leagueGames": 29,
         "teams": 6
       },
       "scval": {
         "backfilled": 0,
-        "finals": 45,
-        "games": 217,
+        "finals": 47,
+        "games": 218,
         "leagueGames": 98,
         "teams": 15
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 33,
+        "finals": 35,
         "games": 128,
         "leagueGames": 40,
         "teams": 8
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 27,
+        "finals": 29,
         "games": 114,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 307,
-    "games": 1614,
-    "leagueGames": 834,
-    "mismatches": 6,
-    "pending": 16,
+    "finals": 321,
+    "games": 1619,
+    "leagueGames": 835,
+    "mismatches": 8,
+    "pending": 30,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 48,
+    "agreements": 59,
     "backfilled": 1,
     "compared": 147,
-    "conflicts": 0,
-    "sbliveOnlyScored": 3
+    "conflicts": 1,
+    "sbliveOnlyScored": 6
   },
-  "fetchedAt": "2026-12-09T20:36:01.619Z",
+  "fetchedAt": "2026-12-10T05:38:50.811Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -171,8 +171,8 @@
     },
     {
       "backfilled": 0,
-      "countedFinals": 4,
-      "finalsDelta": 0,
+      "countedFinals": 6,
+      "finalsDelta": 2,
       "id": "aaa",
       "missingPast": 3,
       "reasons": [],
@@ -1153,7 +1153,7 @@
     },
     {
       "label": "lincoln-sf schedule",
-      "rowCount": 41,
+      "rowCount": 42,
       "status": "ok"
     },
     {
@@ -1178,7 +1178,7 @@
     },
     {
       "label": "wallenberg schedule",
-      "rowCount": 29,
+      "rowCount": 30,
       "status": "ok"
     },
     {
@@ -1243,7 +1243,7 @@
     },
     {
       "label": "hillbrook schedule",
-      "rowCount": 16,
+      "rowCount": 18,
       "status": "ok"
     },
     {
@@ -1253,7 +1253,7 @@
     },
     {
       "label": "rise-university-prep schedule",
-      "rowCount": 8,
+      "rowCount": 9,
       "status": "ok"
     },
     {
@@ -1518,7 +1518,7 @@
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 292,
+      "rowCount": 296,
       "status": "ok"
     },
     {
@@ -1553,7 +1553,7 @@
     }
   ],
   "today": "2026-12-09",
-  "warnings": 27,
+  "warnings": 28,
   "window": {
     "firstGame": "1900-01-01T16:30:00",
     "lastGame": "2027-02-16T19:30:00",
