@@ -1,26 +1,26 @@
 {
   "cifssCrossCheck": {
-    "agreements": 49,
+    "agreements": 50,
     "cifssOnlyScored": 0,
-    "compared": 50,
+    "compared": 51,
     "conflicts": 1,
     "notOnMaxPreps": 0
   },
-  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "ff0ec3a0523c790c8bc51cf429d75531df3918182cf7c3a0563f0871f0da1456",
+  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +2 · Independents +0",
+  "contentHash": "171e43b2ed2a091434289c02e30877de02dab7dc3d0042e12a9dbc260e97e41a",
   "counts": {
     "byLeague": {
       "aaa": {
         "backfilled": 0,
-        "finals": 53,
-        "games": 183,
+        "finals": 58,
+        "games": 185,
         "leagueGames": 88,
         "teams": 17
       },
       "bval": {
         "backfilled": 0,
-        "finals": 88,
-        "games": 336,
+        "finals": 98,
+        "games": 341,
         "leagueGames": 138,
         "teams": 26
       },
@@ -33,69 +33,69 @@
       },
       "pal": {
         "backfilled": 0,
-        "finals": 58,
-        "games": 236,
+        "finals": 63,
+        "games": 237,
         "leagueGames": 110,
         "teams": 16
       },
       "pcal": {
         "backfilled": 1,
-        "finals": 72,
-        "games": 321,
-        "leagueGames": 153,
+        "finals": 78,
+        "games": 322,
+        "leagueGames": 154,
         "teams": 31
       },
       "psal": {
         "backfilled": 0,
-        "finals": 74,
+        "finals": 76,
         "games": 287,
         "leagueGames": 104,
         "teams": 23
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 24,
-        "games": 87,
+        "finals": 25,
+        "games": 88,
         "leagueGames": 29,
         "teams": 6
       },
       "scval": {
         "backfilled": 0,
-        "finals": 49,
-        "games": 219,
+        "finals": 55,
+        "games": 222,
         "leagueGames": 98,
         "teams": 15
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 36,
-        "games": 130,
+        "finals": 43,
+        "games": 131,
         "leagueGames": 40,
         "teams": 8
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 29,
-        "games": 116,
+        "finals": 32,
+        "games": 118,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 335,
-    "games": 1632,
-    "leagueGames": 836,
+    "finals": 369,
+    "games": 1645,
+    "leagueGames": 837,
     "mismatches": 8,
-    "pending": 20,
+    "pending": 32,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 51,
+    "agreements": 81,
     "backfilled": 1,
-    "compared": 173,
+    "compared": 184,
     "conflicts": 0,
     "sbliveOnlyScored": 3
   },
-  "fetchedAt": "2026-12-10T22:24:21.460Z",
+  "fetchedAt": "2026-12-11T07:34:24.778Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -171,10 +171,10 @@
     },
     {
       "backfilled": 0,
-      "countedFinals": 6,
-      "finalsDelta": 0,
+      "countedFinals": 8,
+      "finalsDelta": 2,
       "id": "aaa",
-      "missingPast": 3,
+      "missingPast": 2,
       "reasons": [],
       "state": "fresh"
     },
@@ -368,7 +368,7 @@
     },
     {
       "label": "leigh schedule",
-      "rowCount": 27,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -378,12 +378,12 @@
     },
     {
       "label": "santa-teresa schedule",
-      "rowCount": 22,
+      "rowCount": 23,
       "status": "ok"
     },
     {
       "label": "westmont schedule",
-      "rowCount": 35,
+      "rowCount": 36,
       "status": "ok"
     },
     {
@@ -398,7 +398,7 @@
     },
     {
       "label": "independence schedule",
-      "rowCount": 16,
+      "rowCount": 17,
       "status": "ok"
     },
     {
@@ -428,7 +428,7 @@
     },
     {
       "label": "lincoln schedule",
-      "rowCount": 28,
+      "rowCount": 29,
       "status": "ok"
     },
     {
@@ -538,7 +538,7 @@
     },
     {
       "label": "mitty schedule",
-      "rowCount": 20,
+      "rowCount": 21,
       "status": "ok"
     },
     {
@@ -618,7 +618,7 @@
     },
     {
       "label": "priory schedule",
-      "rowCount": 22,
+      "rowCount": 23,
       "status": "ok"
     },
     {
@@ -693,7 +693,7 @@
     },
     {
       "label": "el-camino-ssf schedule",
-      "rowCount": 27,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -763,7 +763,7 @@
     },
     {
       "label": "soquel schedule",
-      "rowCount": 24,
+      "rowCount": 25,
       "status": "ok"
     },
     {
@@ -828,7 +828,7 @@
     },
     {
       "label": "palma schedule",
-      "rowCount": 30,
+      "rowCount": 31,
       "status": "ok"
     },
     {
@@ -903,12 +903,12 @@
     },
     {
       "label": "north-monterey-county schedule",
-      "rowCount": 15,
+      "rowCount": 16,
       "status": "ok"
     },
     {
       "label": "pajaro-valley schedule",
-      "rowCount": 15,
+      "rowCount": 16,
       "status": "ok"
     },
     {
@@ -1013,7 +1013,7 @@
     },
     {
       "label": "summit-shasta schedule",
-      "rowCount": 26,
+      "rowCount": 27,
       "status": "ok"
     },
     {
@@ -1158,7 +1158,7 @@
     },
     {
       "label": "lowell schedule",
-      "rowCount": 27,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -1398,7 +1398,7 @@
     },
     {
       "label": "sblive 31322-bval-santa-teresa-north scoreboard 2026-12-10",
-      "rowCount": 4,
+      "rowCount": 5,
       "status": "ok"
     },
     {
@@ -1497,6 +1497,11 @@
       "status": "ok"
     },
     {
+      "label": "sblive harbor games",
+      "rowCount": 22,
+      "status": "ok"
+    },
+    {
       "label": "sblive june-jordan games",
       "rowCount": 10,
       "status": "ok"
@@ -1507,18 +1512,13 @@
       "status": "ok"
     },
     {
-      "label": "sblive pacific-collegiate games",
-      "rowCount": 16,
-      "status": "ok"
-    },
-    {
       "label": "cifsshome.org Central Coast Section field hockey",
       "rowCount": 91,
       "status": "ok"
     },
     {
       "label": "cifsshome.org North Coast Section field hockey",
-      "rowCount": 323,
+      "rowCount": 322,
       "status": "ok"
     },
     {
@@ -1528,7 +1528,7 @@
     },
     {
       "label": "cifsshome.org SAC-Joaquin Section field hockey",
-      "rowCount": 218,
+      "rowCount": 219,
       "status": "ok"
     },
     {
@@ -1538,7 +1538,7 @@
     },
     {
       "label": "cifsshome.org San Diego Section field hockey",
-      "rowCount": 458,
+      "rowCount": 463,
       "status": "ok"
     },
     {
