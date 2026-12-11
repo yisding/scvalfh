@@ -62,17 +62,17 @@ export function qualifyingMinimum(gamesPlayed: readonly number[]): { min: number
 
 /**
  * The median team's counted games at which the Elo board's minimum starts: below it the board ranks every rated
- * team (owner decision, 2026-12-03). Until most teams have four games against covered teams, a team that opens
+ * team (owner decision, 2026-12-03; raised from 4 to 6, 2026-12-11). Until most teams have six games against covered teams, a team that opens
  * against schools outside the leagues (Riordan, St. Ignatius and Mitty in basketball's first weeks) would otherwise
  * drop off the board while it holds one of the highest ratings.
  */
-export const ELO_MINIMUM_FROM_MEDIAN = 4;
+export const ELO_MINIMUM_FROM_MEDIAN = 6;
 
 /**
  * The Elo board's minimum: half the median of every rated team's counted games, rounded up, with no
  * floor, once that median reaches ELO_MINIMUM_FROM_MEDIAN; 0 before it. Unlike qualifyingMinimum, a team rated
  * from last season alone (0 games) counts toward the median and can meet a minimum of 0: early in a season,
- * until the median rated team has 4 counted games, the board ranks every rated team, starts included; from
+ * until the median rated team has 6 counted games, the board ranks every rated team, starts included; from
  * then on it is half the median as the record boards' rule.
  */
 export function eloMinimum(gamesCounted: readonly number[]): { min: number; median: number } {
