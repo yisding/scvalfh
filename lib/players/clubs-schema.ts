@@ -213,6 +213,12 @@ export function clubSiteKey(url: string): string {
   return [host, ...segments.slice(0, n)].join('/');
 }
 
+/** A club season as a league roster's `sourceDate` gives it: "2025-26", the second year the first plus one. */
+export function isClubSeason(v: string): boolean {
+  const m = /^(\d{4})-(\d{2})$/.exec(v);
+  return m !== null && Number(m[2]) === (Number(m[1]) + 1) % 100;
+}
+
 /**
  * The five shapes an affiliation's `asOf` may take:
  *   YYYY-MM-DD   a real day                        2026-07-08
@@ -352,6 +358,9 @@ export const AffiliationSourceSchema = z.object({
 }).refine((s) => s.classYearDiffers === undefined || s.kind === 'league-roster', {
   message: 'only a league-roster source may differ from the roster grade',
   path: ['classYearDiffers'],
+}).refine((s) => s.kind !== 'league-roster' || s.sourceDate === null || isClubSeason(s.sourceDate), {
+  message: 'a league-roster source\'s sourceDate is the club season (YYYY-YY, the second year the first plus one) or null: the season picks the event file a cited row id is looked up in',
+  path: ['sourceDate'],
 }).refine((s) => s.rosterName === undefined || s.kind === 'league-roster', {
   message: 'only a league-roster source may name the player otherwise',
   path: ['rosterName'],

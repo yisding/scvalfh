@@ -22,7 +22,7 @@
  * class year, `rosterName` is another form of her name) is the file test's own, asked of every citation always.
  *
  * Which citations: a tie of ANY status (current, past, unknown) and a source of any kind whose address is a team of the
- * copy (found by address, and a TM2Sign roster also by the team's row id in it, lib/sources/tm2sign.ts `rosterTeamId`);
+ * copy (found by address, and a TM2Sign roster also by the team's row id in it, lib/players/tm2-roster-address.ts `rosterTeamId`);
  * and a source of any kind (`league-roster`, `other`, `club-site`) with a TM2Sign roster address the copy does not have,
  * unless its `sourceDate` is a club
  * season ("2025-26") the copy does not keep (`leagues[].clubSeason`): a 2023-24 roster behind a past tie names a season the
@@ -38,7 +38,6 @@
  * other sports"). Never imported by the site's build; the file it reads is never rendered.
  */
 
-import { rosterTeamId } from '../sources/tm2sign';
 import {
   ClubRostersFileSchema,
   LEAGUE_ROSTER_KIND,
@@ -51,6 +50,7 @@ import {
 } from './club-rosters';
 import { normalizeKeys } from '../stable-json';
 import { nameKey } from './name-compare';
+import { rosterTeamId } from './tm2-roster-address';
 
 /** What the check reads of a tie: the pages' `ClubAffiliation`, or a membership with the row's name and school added. */
 export interface TieToCheck {

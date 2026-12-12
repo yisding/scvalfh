@@ -342,11 +342,20 @@ describe('a bad file is refused at load', () => {
   it('lets a league-roster source marked classYearDiffers be one year off the grade, and no more (owner decision, 2026-11-25)', () => {
     const rows = rowsWith({ grade: 11 });
     const withSource = (offset: number, kind: 'league-roster' | 'event' = 'league-roster') =>
-      loadError(onlyTie(classOf(season, 11) + offset, { kind, classYearDiffers: true }), rows);
+      loadError(onlyTie(classOf(season, 11) + offset, { kind, classYearDiffers: true, sourceDate: null }), rows);
     expect(withSource(1)).toBe('');
     expect(withSource(-1)).toBe('');
     expect(withSource(2)).toContain('league-roster source says class of');
     expect(withSource(1, 'event')).toMatch(/only a league-roster source may differ from the roster grade/);
+  });
+
+  it('holds a league-roster source\'s sourceDate to the club season (YYYY-YY) or null, as it picks the event file a row id is looked up in', () => {
+    const rows = rowsWith({ grade: 11 });
+    const withDate = (sourceDate: string | null, kind = 'league-roster') => loadError(onlyTie(classOf(season, 11), { kind, sourceDate }), rows);
+    expect(withDate('2025-26')).toBe('');
+    expect(withDate(null)).toBe('');
+    for (const bad of ['2025-2026', '2025-27', '2025 Fall Season', '2025']) expect(withDate(bad), bad).toMatch(/sourceDate: a league-roster source's sourceDate is the club season/);
+    expect(withDate('2025 Fall Season', 'event')).toBe('');
   });
 
   it('lets any class year stand for a player with no grade anywhere', () => {

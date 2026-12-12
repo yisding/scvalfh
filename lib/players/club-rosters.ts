@@ -89,6 +89,7 @@ import { slugId } from '../schema-primitives';
 import { LOCAL_REGIONS, pageBeneath, type ClubRegion, type ClubsView } from './clubs-schema';
 import { editDistance, nameKey, nameTokens, slipApart } from './name-compare';
 import { givenForms } from './nicknames';
+import { rosterTeamId } from './tm2-roster-address';
 
 /** The kind an affiliation source built from the kept copy carries (lib/players/clubs-schema.ts CLUB_SOURCE_KINDS). */
 export const LEAGUE_ROSTER_KIND = 'league-roster';
@@ -111,7 +112,6 @@ const ATHLETEONE_TEAM = /^https:\/\/app\.athleteone\.com\/public\/event\/\d+\//;
 const GOTSPORT_TEAM = /^https:\/\/rankings\.gotsport\.com\/teams\/\d+\/roster$/;
 const HUDL_TEAM = /^https:\/\/fan\.hudl\.com\/[a-z0-9/-]+\/team\/\d+\/[a-z0-9-]+\/roster$/;
 const PASSPORT_TEAM = /^https:\/\/api\.the-passport\.com\/api\/events\/\d+\/teams\/\d+\/roster$/;
-const TM2_TEAM = /^https:\/\/tm2sign\.com\/api\/public\/scheduler-teams\/\d+\/roster$/;
 /** A Circuit Stats team page: the players with a box score for a circuit's (EYBL's, UAA's, 3SSB's) age-group team. */
 const CIRCUITSTATS_TEAM = /^https:\/\/www\.circuitstats\.com\/(eybl|uaa|3ssb)\/u1[5-7]\/(session2\/)?team\/[a-z0-9-]+$/;
 const SPORTSRECRUITS_TEAM = /^https:\/\/[a-z]+\.sportsrecruits\.com\/organization\/[A-Za-z0-9_-]+(\/[a-z0-9_-]+|\/embed\/\?type=players&teamid=all)$/;
@@ -133,7 +133,7 @@ export const rosterSource = (team: Pick<ClubRosterTeam, 'url'>): RosterSource =>
       ? 'gotsport'
       : HUDL_TEAM.test(team.url)
         ? 'hudl'
-        : TM2_TEAM.test(team.url)
+        : rosterTeamId(team.url) !== null
           ? 'tm2'
           : PASSPORT_TEAM.test(team.url)
             ? 'passport'

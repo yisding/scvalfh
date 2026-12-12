@@ -461,13 +461,12 @@ and WBAL in the volleyball build", "Girls volleyball: recruiting").
 Not done yet: a refit of the rating constants on finished seasons; the CCS Volleyball Bylaws' allocation;
 BVAL's 2025-26 standings; "match" for "game" in the site's own copy; the
 smoke and axe passes on the volleyball build; the volleyball programs' own Instagram
-accounts. The club season has a plan, and its first two pull requests are built: the next section.
+accounts. The club season has a plan, and its first five pull requests are built (items 1, 2, 2b, 3 and 4 under "Ready to build"): the next section.
 
 ## Club volleyball on the volleyball build (plan, 2026-12-06)
 
 The owner asked for a plan to bring the area's club volleyball onto volleyball.ncfh.net, for the months after the
-high school season (the build's last scheduled refresh was Nov 28; the club season runs January to May). **Only the first three pull
-requests are built** (2026-12-06: the club season's home and the source; 2026-12-12: the event file; "Ready to build", items 1 to 3). Nothing else below is; the plan was read again on 2026-12-12, before the rest is built ("Reviewed before the rest is built" below). The source and what was read from it are DATA-SOURCES §1.18; the map of what the plan reuses is
+high school season (the build's last scheduled refresh was Nov 28; the club season runs January to May). **Only the first pull requests are built** (2026-12-06: the club season's home and the source; 2026-12-12: the weekly roster check, the event file and the join; "Ready to build", items 1, 2, 2b, 3 and 4). Nothing else below is; the plan was read again on 2026-12-12, before the rest is built ("Reviewed before the rest is built" below). The source and what was read from it are DATA-SOURCES §1.18; the map of what the plan reuses is
 DESIGN §35 (`/festival`), §17 (clubs) and §39 (live indicators: none on the season sites, gated ones on the
 tournament pages).
 
@@ -557,8 +556,8 @@ high school team to her club team and back. The join already exists in the data 
 
 - *The key is the league's own team id.* A tie made from a league roster cites that roster's address
   (`…/scheduler-teams/<id>/roster`, source kind `league-roster`), and `<id>` is the team's row id in the event's
-  feed. A helper beside `rosterSource` (`lib/players/club-rosters.ts`, which already tells a TM2Sign roster address
-  by `TM2_TEAM`) reads the id; the event file keeps every row id of each team (a team of the 17s or 18s has two
+  feed. A helper reads the id (`lib/players/tm2-roster-address.ts`, a leaf the pages may load, which `rosterSource` in
+  `lib/players/club-rosters.ts` and the weekly check also call); the event file keeps every row id of each team (a team of the 17s or 18s has two
   or three in one league, §1.18); the build joins the two into `playerId → club teams` and
   `club team → playerIds`. The free-text `clubTeam` ("Vision 17 Blue") is never matched by name: the same name is
   another team a season later.
@@ -581,15 +580,20 @@ high school team to her club team and back. The join already exists in the data 
   read the ties in `clubs.json`, never `club-rosters.json`, which stays unrendered and outside the bundle.
 - *Checks.* A test holds every cited team id to a team of the right club in the event file (today: 510 of 511
   citations are of a kept roster, and every one's club agrees with the tie's; the other is a 2024 league roster
-  behind a past tie, which links nothing). A team with more than one row in an event has one USAV code: the event
+  behind a past tie, which links nothing; on 2026-12-12 the same count, by the kept copy, is 511 citations, and what the event
+  file holds of them is under "Ready to build", item 4). A team with more than one row in an event has one USAV code: the event
   file keeps its row ids on one team, so any of them finds the page (all 147 cited 2026 teams have a code, and no
   two cited ids are one team). Exceptions were found on 2026-12-06 and 2026-12-12 (DATA-SOURCES §1.18, "What identifies a
   team"): one code on two teams in one division (TuoCo Elite 13/14 and 14s), one team under two codes
   (Danville 13 Mikey), one code and one `club_team_id` on two rows under two names (Vibe 12's), and five 18s teams
   entered twice in one division, once with no `club_team_id`; item 3 below says what the event file does with each. A weekly
   report names a tie whose cited roster no longer lists the player (she changed teams), for a person to move.
-- *It widens which teams get a page.* A team with a tied player gets a page whatever its club. Ties are made only
-  at clubs with a record in the local regions, so this adds none today.
+- *It widens which teams get a page.* A team with a tied player gets a page, but a team's page is under its club's record
+  (`/clubs/<slug>/<season>/<team>`), so a team has an address only when the event file gives it a `clubSlug` (decided in the
+  review of 2026-12-12; this replaces "whatever its club"). A tied team whose `clubSlug` is null, or is not the tie's club,
+  fails item 4's check and a person settles it, by adding the club's name to `clubSlugs` and running `pnpm fetch-ncva --rejoin`,
+  or by correcting the tie; so no page needs an address without a club, and a tie's link goes under the tie's club, which the
+  check holds equal to the team's. Ties are made only at clubs with a record in the local regions, so today none is such.
 - *Where a name meets a court and an hour.* Only on the team's own page, as on a school's ("Decided" above).
 
 **One club page, and what the other sports get (owner, 2026-12-06: this is the direction).** Built as first
@@ -881,7 +885,7 @@ requests under "Ready to build".
    2136. The join of ties to teams, on the 2026 league, where 492 players already have one.
    (The source and the roster fetch's move are done, 2026-12-06; their departures are under "Ready to build",
    item 2. `scripts/fetch-ncva.ts`, `lib/ncva/` and the fixture are done, 2026-12-12, under item 3; the weekly roster
-   check and the join are not.)
+   check is done under item 2b and the join under item 4, both 2026-12-12.)
 3. *Pages (to Jan 2; 5a, 5b, 6 and 7).* An age group's page (season standings, then each
    round's groups, pools and brackets, a bracket drawn from the matches' tracking labels, §1.18); a team's page
    (place, league points by round, matches by day with set scores, court and site); then a schedule page per day
@@ -1209,6 +1213,56 @@ tests and green on its own:
    (`tests/fixtures/tm2sign/whole-read-2136-2026-12-12T0615Z.json`) is the first read's capture cut to 25 answers,
    its envelopes' counts rewritten to the rows kept; its 13s answers are empty, so its 13s team rows have no match.
 4. *The join.* Ties to teams by cited row id, with the check above.
+   **Done, 2026-12-12** (README, "Girls volleyball"), with these departures: the join is `lib/players/club-teams.ts`
+   (`joinClubTeams(entries, ties)`, pure, with the file's teams and the ties handed to it; it sits beside the ties and the
+   kept-roster code, where the pages' other club code is, and `lib/ncva/` stays the file's registry, schema and loader), and
+   the pages hand it `ncvaEvents()` and `getVarsityClubAffiliations()` with `getJvClubAffiliations()`, the ties
+   `/clubs/<slug>` names players by. The helper that reads a row id out of a roster address is not beside `rosterSource`:
+   `club-rosters.ts` is the comparison, 800 lines no page loads, and `lib/sources/tm2sign.ts`, where `rosterTeamId` was, is
+   build-only (`tests/build-only-boundary.test.ts`), so the one reader is now a leaf with no import,
+   `lib/players/tm2-roster-address.ts`; `moved-ties.ts` and `rosterSource` (which had `TM2_TEAM`, now gone) call it, and
+   `tm2sign.ts` re-exports it. The event is told by the tie's `sourceDate`, which a `league-roster` source gives as the
+   league's club season ("2025-26"; every committed one has it): a row id is looked up in the files of that season, in all
+   files when a source gives none. The result per player is her `ClubTeamLink`s (the event's key, the season, the team's
+   slug and club slug, the tie's club and whether the two agree, the tie's currency, the row cited; newest season first,
+   then current, unknown, past), per team its players in playerId order, `tiedTeams` (every team with a tied player, with
+   the clubs of its ties), `clubEvents(clubSlug)` (the second level, from the teams' `clubSlug` alone), every citation
+   with what became of it, and `unread`: every `league-roster` source no row id can be read from (none today: all 540 are
+   TM2Sign roster addresses, and a test holds it at none, over every membership of the file and not only the ties the pages
+   show). A link names no event on purpose: the page is one per club, season and team slug, so a code in two events of one
+   season is one team. A season with no file (the 2027 league, a 2024 roster) is `no-event` and no error. The plan's
+   "510 of 511 citations are of a kept roster" counted the kept copy's rosters, which hold the 13s. The event file keeps the
+   13s of the 2026 league too (the archive entry's `ages` 13 to 18), decided in the plan's review of 2026-12-12: 20 current
+   ties (20 players, class of 2030) cite last season's 13s rows, which are this season's freshmen, and could never resolve
+   with the 14s to 18s alone. That departs from "Age groups: 14s to 18s" (owner, 2026-12-06) for the archive season only,
+   and the owner can reverse it by changing that entry's ages (the 20 ties then link nothing and the check fails until a person
+   says what to do). The check is `tests/club-teams.test.ts`, written for the file with the 13s. Every citation of a season that has a file
+   must resolve to a team of it at the tie's club (the tie's club slug is the team's `clubSlug`), with no exemption for an age
+   group, and the test reads the ties and the event files only, never the kept roster copy, which a weekly bot re-commits
+   without running the suite. A row of event 2136 missing from the file is caught by the source's season, which the file
+   alone cannot tell from a 2027 row. Every league-roster source's `sourceDate` is held to the club-season form
+   (`YYYY-YY`, the second year the first plus one; `lib/players/clubs-schema.ts`, `isClubSeason`, now also a load rule of
+   `AffiliationSourceSchema`: no sport's committed data used another form, soccer's and basketball's are `2025-26`,
+   `2026-27` or null), so a typo cannot read as a season with no file, and a citation with no file must be of a season
+   with none. A player has one link per team of an event and season (the strongest status, that tie's club, the lowest row
+   cited). The test pins invariants and no counts, since a person adds ties every week and a weekly commit of the copy moves
+   numbers; the counts are here, dated. It also holds that no player's current ties cite two teams of one event (an
+   exception is a line in the test, by decision), that every row of every team in the committed file finds its team,
+   TuoCo's two teams (257024, 257026) and the five 18s teams of three rows, and that the module imports no data file and
+   no build-only module. Measured on 2026-12-12 on the file without the 13s (the 736 memberships of `clubs.json`; 735 are ties of a player on this
+   season's rosters, the ones the pages read): the memberships cite 511 league rosters, 492 current ties of the 2025-26
+   league (all cite 147 rows; 472 resolved to 137 teams and 20 cited 10 rows of the 13s, which the file then lacked), 14
+   current ties of the 2026-27 league (6 rosters; no file), 4 past ties of the 2025-26 league (resolved) and 1 past tie of
+   2023-24 (no file). 476 citations resolved, 15 had no file, 20 were not in the file, none disagreed on club, and no
+   player's current ties cite two teams of the event. **On the file with the 13s (confirmed the same day, with the command below): all 492 current ties of the 2025-26
+   league resolve, to 147 teams**; the memberships' counts are `citations` 511 = `team` 496 + `noEvent` 15 + `notInFile` 0,
+   `disagree` 0, `currentPlayers` 492 and `teams` 147. Every team a tie cites has a club record in the file, so none is without an address.
+   Counted again after the recruiting round of 2026-12-12 merged (805 memberships): `citations` 540 = `team` 503 +
+   `noEvent` 37 + `notInFile` 0, `disagree` 0, `currentPlayers` 469 and `teams` 147.
+
+   ```
+   pnpm -s exec tsx -e "import fs from 'node:fs'; import { readNcvaEvents } from './lib/ncva/ncva'; import { joinClubTeams } from './lib/players/club-teams'; const m = JSON.parse(fs.readFileSync('data/volleyball/clubs.json', 'utf8')).memberships; const j = joinClubTeams(readNcvaEvents('.'), m); const n = (k: string) => j.citations.filter((c) => c.result.kind === k).length; const cur = j.citations.filter((c) => c.status === 'current' && c.result.kind === 'team'); console.log({ citations: j.citations.length, team: n('team'), noEvent: n('no-event'), notInFile: n('not-in-file'), disagree: j.citations.filter((c) => c.result.kind === 'team' && !c.result.clubAgrees).length, currentPlayers: new Set(cur.map((c) => c.playerId)).size, teams: j.tiedTeams.length })"
+   ```
 5. *The club season's pages*, behind `clubLeague`, in two pull requests (split on 2026-12-06), each with its
    prerender expectations, sitemap entries, copy-rule exemptions and budgets:
 

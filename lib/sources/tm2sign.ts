@@ -180,14 +180,8 @@ export function rosterUrl(teamId: number): string {
   return `${API}/scheduler-teams/${id(teamId, 'a team id')}/roster`;
 }
 
-/** Exactly the addresses lib/players/club-rosters.ts's `TM2_TEAM` accepts. */
-const ROSTER_ADDRESS = /^https:\/\/tm2sign\.com\/api\/public\/scheduler-teams\/(\d+)\/roster$/;
-
-/** The team's row id out of a roster address (`rosterUrl`'s inverse), or null for any other address. */
-export function rosterTeamId(url: string): number | null {
-  const m = ROSTER_ADDRESS.exec(url);
-  return m ? Number(m[1]) : null;
-}
+/** The team's row id out of a roster address (`rosterUrl`'s inverse), or null for any other address: lib/players/tm2-roster-address.ts, a leaf the pages may load. */
+export { rosterTeamId } from '../players/tm2-roster-address';
 
 /** "G16RROCK2NC" → 16: the age a girls' USAV team code starts with; null for no code or any other form. */
 export function usavAge(code: string | null | undefined): number | null {
