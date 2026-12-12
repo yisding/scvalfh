@@ -40276,7 +40276,7 @@
         },
         {
           "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/athletes/soren-kazemi/?careerid=eqnmbc7qkcbj3",
+          "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/athletes/soren-kazemi/?careerid=gu1t09fhaehj3",
           "linkedBy": [
             {
               "build": "basketball",
@@ -40284,7 +40284,7 @@
             }
           ],
           "classOf": 2027,
-          "note": null
+          "note": "Claimed MaxPreps career page (Christopher (Gilroy, CA); basketball and football), the row's own career since Christopher's two rows swapped names (data/player-identity.json, read 2026-12-12: \"Soren Kazemi\", graduatingClass 2027, #24, PG). Until then this link was career eqnmbc7qkcbj3, now Naol Benti's."
         }
       ]
     },
@@ -51644,7 +51644,7 @@
         },
         {
           "platform": "maxpreps",
-          "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/athletes/naol-benti/?careerid=gu1t09fhaehj3",
+          "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/athletes/naol-benti/?careerid=eqnmbc7qkcbj3",
           "linkedBy": [
             {
               "build": "basketball",
@@ -51652,7 +51652,7 @@
             }
           ],
           "classOf": 2029,
-          "note": "Claimed MaxPreps career page (Christopher (Gilroy, CA); Boys Basketball (Varsity, Sophomore), Boys Football (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+          "note": "Claimed MaxPreps career page (Christopher (Gilroy, CA); basketball), the row's own career since Christopher's two rows swapped names (data/player-identity.json, read 2026-12-12: \"Naol Benti\", graduatingClass 2029, #12, SG). Until then this link was career gu1t09fhaehj3, now Soren Kazemi's."
         }
       ]
     },

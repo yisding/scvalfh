@@ -106,7 +106,10 @@ describe.each(REFRESH_SPORTS)('%s: the committed data files', (sport) => {
     for (const t of rosters) {
       for (const p of t.players) {
         expect(p.fullName, t.slug).not.toMatch(/\bnull\b/);
-        if (p.firstName === null && /^Player #/.test(p.fullName)) expect(p.fullName, t.slug).toBe(`Player #${p.jersey}`);
+        // A stand-in reads its own number; one entered with no number reads "Player #Unknown" and has no jersey.
+        if (p.firstName === null && /^Player #/.test(p.fullName)) {
+          expect(p.fullName, t.slug).toBe(p.jersey === null ? 'Player #Unknown' : `Player #${p.jersey}`);
+        }
       }
     }
   });

@@ -7,7 +7,8 @@
  * then sits on the roster page beside the coach's own rows, and MaxPreps prints its name by
  * joining the two parts with the missing first name spelled out, "null Player #4" (Mitty, Milpitas,
  * Gilroy, St. Ignatius, King's Academy, Castilleja and Priory girls volleyball, 2026-10). Earlier
- * seasons' stat sheets carry the same placeholder as "Player 25" or "Player #25".
+ * seasons' stat sheets carry the same placeholder as "Player 25" or "Player #25". A stat line entered with no
+ * number at all comes out as "Player #Unknown" (Priory boys basketball, 2026-12-12; its jersey field keeps "Unkno").
  *
  * It is a number that played, not a known person. The roster keeps the row under "Player #4", the
  * word "null" dropped (lib/sources/maxpreps-roster.ts), and its stat lines join to it as any row's
@@ -15,7 +16,7 @@
  * unnamed it is never a registry player: the number may be anyone's (Gilroy's "Player #11" and
  * "Player #12" were once joined into one person under "null Player #12").
  */
-export const PLACEHOLDER_NAME = /^player\s*#?\s*\d*$/i;
+export const PLACEHOLDER_NAME = /^player\s*#?\s*(\d*|unknown)$/i;
 
 /** "Player #4", "Player 25", "player": MaxPreps' name for an athlete nobody named. */
 export function isPlaceholderName(name: string | null | undefined): boolean {

@@ -128,6 +128,13 @@ export const GRADE_LABELS: Readonly<Record<number, GradeClass>> = Object.fromEnt
   GRADE_CLASSES.map((label, i) => [i + 9, label]),
 );
 
+/** 8 → "8th", 1 → "1st": how MaxPreps labels a grade outside 9–12. */
+function ordinal(n: number): string {
+  const tens = Math.abs(n) % 100;
+  const suffix = tens >= 11 && tens <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[Math.abs(n) % 10] ?? 'th';
+  return `${n}${suffix}`;
+}
+
 // ---------------------------------------------------------------- types
 
 export interface RosterPage {
@@ -340,7 +347,9 @@ const urlPath = (u: string): string => u.replace(/^https?:\/\/[^/]+/i, '');
  */
 export function jerseyOf(v: string | null): string | null {
   if (v === null) return null;
-  return !/[\p{L}\p{N}]/u.test(v) || /^n\s*\.?\s*\/?\s*a\s*\.?$/i.test(v) ? null : v;
+  // "Unknown", which MaxPreps' five-character jersey field keeps as "Unkno" (Priory boys basketball's stat-entry
+  // "Player #Unknown", 2026-12-12), is no number either.
+  return !/[\p{L}\p{N}]/u.test(v) || /^n\s*\.?\s*\/?\s*a\s*\.?$/i.test(v) || /^unkno(wn?)?$/i.test(v.trim()) ? null : v;
 }
 
 /**
@@ -498,6 +507,12 @@ export function parseRosterPage(page: string, opts: ParseRosterOptions = {}): Ro
   const players: RosterPlayer[] = [];
   /** Each player's `isClaimed`, for the badge cross-check: null in the 2026-10 layout, which has no such column. */
   const claimedOf = new Map<RosterPlayer, boolean | null>();
+  /**
+   * Each player's grade as the table renders it, for the cross-check. It is the player's
+   * `gradeClass`, except for a grade outside 9–12 (San Mateo's Brian Zamudio, 2026-12-12: classYear 8,
+   * "8th"), which is stored as null while the table still shows its label.
+   */
+  const renderedGradeOf = new Map<RosterPlayer, string | null>();
   let deletedRows = 0;
   // Every row of a page is in one layout: the first row's.
   const layoutLength = athleteData[0]?.length ?? ROSTER_ROW_LENGTH;
@@ -538,8 +553,10 @@ export function parseRosterPage(page: string, opts: ParseRosterOptions = {}): Ro
       fail(`athleteData[${i}].classYear is not a number: ${JSON.stringify(gradeRaw)}`);
     }
     const label = str(row[C.formattedClassYear]);
-    if ((grade === null) !== (label === null) || (grade !== null && GRADE_LABELS[grade] !== label)) {
-      fail(`${fullName}: classYear ${grade} and formattedClassYear "${label}" disagree`);
+    // A grade outside 9–12 is labelled with its ordinal ("8th"); anything else must be the 9–12 label, or nothing.
+    const expected = grade !== null ? GRADE_LABELS[grade] : typeof gradeRaw === 'number' ? ordinal(gradeRaw) : null;
+    if (label !== expected) {
+      fail(`${fullName}: classYear ${JSON.stringify(gradeRaw ?? null)} and formattedClassYear ${JSON.stringify(label)} disagree`);
     }
     const gradeClass: GradeClass | null = grade === null ? null : GRADE_LABELS[grade];
 
@@ -584,6 +601,7 @@ export function parseRosterPage(page: string, opts: ParseRosterOptions = {}): Ro
     };
     players.push(player);
     claimedOf.set(player, C === COL ? (row[C.isClaimed] as boolean) : null);
+    renderedGradeOf.set(player, label);
   });
 
   // ---- the cross-check: the table is what a reader sees; the array must say the same thing.
@@ -621,7 +639,8 @@ export function parseRosterPage(page: string, opts: ParseRosterOptions = {}): Ro
         fail(`${p.fullName}: ${what} is "${a}" in athleteData but "${b}" in the rendered table`);
       if (t!.name !== p.fullName) mismatch('name', p.fullName, t!.name);
       if (t!.jersey !== p.jersey) mismatch('jersey', p.jersey, t!.jersey);
-      if (t!.gradeClass !== p.gradeClass) mismatch('grade', p.gradeClass, t!.gradeClass);
+      const rendered = renderedGradeOf.get(p) ?? null;
+      if (t!.gradeClass !== rendered) mismatch('grade', rendered, t!.gradeClass);
       if (t!.position !== p.position) mismatch('position', p.position, t!.position);
       if (!sameHeight(t!.height, p)) mismatch('height', p.height, t!.height);
       // The badge is the rendered form of isClaimed, so it pins that column too (absent in the 2026-10 layout).
