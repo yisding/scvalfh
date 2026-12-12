@@ -30,7 +30,7 @@ import path from 'node:path';
 
 import { validateData } from '../lib/data-file';
 import { ClubRostersFileSchema } from '../lib/players/club-rosters';
-import { getClubsFile } from '../lib/players/clubs';
+import { getClubTiesForCopy } from '../lib/players/clubs';
 import { findCarriedTies, findMovedTies, formatCarriedTies, formatMovedTies, formatNewlyStored, formatPastFindings, writeStaleCitations } from '../lib/players/moved-ties';
 import { DATA_DIR } from '../lib/sports/current';
 import { getTeamBySlug } from '../lib/teams';
@@ -38,20 +38,33 @@ import { runCliIfMain } from './cli';
 
 const USAGE = 'Usage: pnpm moved-club-ties:volleyball [--write] [--json <path>]';
 
+/** The command line: `--write`, and `--json <path>` with a path that is not a flag; null for anything else (usage). */
+export function parseArgs(argv: readonly string[]): { write: boolean; jsonPath: string | null } | null {
+  let write = false;
+  let jsonPath: string | null = null;
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--write' && !write) write = true;
+    else if (argv[i] === '--json' && jsonPath === null && argv[i + 1] !== undefined && !argv[i + 1].startsWith('-')) jsonPath = argv[++i];
+    else return null;
+  }
+  return { write, jsonPath };
+}
+
 export function main(argv: readonly string[] = process.argv.slice(2)): number {
-  const jsonAt = argv.indexOf('--json');
-  const jsonPath = jsonAt === -1 ? null : argv[jsonAt + 1];
-  if (argv.some((a, i) => a !== '--json' && a !== '--write' && i !== jsonAt + 1) || (jsonAt !== -1 && !jsonPath)) {
+  // Checked before anything is read or written: a misspelt flag never runs as a read-only report.
+  const args = parseArgs(argv);
+  if (args === null) {
     console.error(USAGE);
     return 2;
   }
+  const { jsonPath } = args;
   const at = path.join(DATA_DIR, 'club-rosters.json');
   const text = readFileSync(at, 'utf8');
   const file = validateData('club-rosters', ClubRostersFileSchema, JSON.parse(text));
-  const clubs = getClubsFile();
-  const ties = [...clubs.affiliations, ...clubs.jvAffiliations];
+  // Every tie of a player on this season's rows, before the pages' drift filter: the list the file test holds the copy to.
+  const ties = getClubTiesForCopy();
   const found = findMovedTies(ties, file);
-  if (argv.includes('--write')) {
+  if (args.write) {
     const written = writeStaleCitations(text, ties);
     if (written.text !== text) writeFileSync(at, written.text);
     console.log(`stored ${written.stale.length} stale citations in ${path.relative(process.cwd(), at)}${written.text === text ? ' (unchanged)' : ''}`);

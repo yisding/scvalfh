@@ -105,16 +105,15 @@ export function checkCitations(ties: readonly TieToCheck[], file: ClubRostersFil
   }
   const out: CheckedCitation[] = [];
   for (const tie of ties) {
-    const seen = new Set<string>();
+    // Every source, one URL cited twice included: each quote is the tie's own claim and is checked (the file test asks
+    // each); the report and the stored list are per (player, address), merged in findMovedTies and findCarriedTies.
     for (const source of tie.sources) {
-      if (seen.has(source.url)) continue;
       const rowId = rosterTeamId(source.url);
       const team = byUrl.get(source.url) ?? (rowId === null ? undefined : byRowId.get(rowId));
       if (team === undefined) {
         if (rowId === null) continue;
         if (source.sourceDate !== null && SEASON.test(source.sourceDate) && !kept.has(source.sourceDate)) continue;
       }
-      seen.add(source.url);
       out.push({ tie, source, team, ...problemsOf(file, team, tie, source) });
     }
   }
@@ -194,9 +193,18 @@ const byPerson = <T extends { teamSlug: string; fullName: string; url: string }>
 /** Every citation the copy does not back, of a tie of any status, in the order a person reads them: school, then player. */
 export function findMovedTies(ties: readonly TieToCheck[], file: ClubRostersFile): MovedTie[] {
   const found: MovedTie[] = [];
+  // One row per tie and address: a second source of the same address adds its kinds (and spellings) to the first's row.
+  const rows = new Map<string, MovedTie>();
   for (const { tie, source, team, problems, spelledAs } of checkCitations(ties, file)) {
     if (problems.length === 0) continue;
-    found.push({
+    const row = rows.get(citationKey(tie, source));
+    if (row) {
+      row.kinds = KIND_ORDER.filter((k) => row.kinds.includes(k) || problems.includes(k));
+      row.spelledAs = [...new Set([...row.spelledAs, ...spelledAs])];
+      row.reverted = row.reverted || isRevert(tie, source, spelledAs);
+      continue;
+    }
+    const added: MovedTie = {
       kinds: problems,
       status: tie.status,
       playerId: tie.playerId,
@@ -212,10 +220,18 @@ export function findMovedTies(ties: readonly TieToCheck[], file: ClubRostersFile
       teamClub: team?.clubName ?? null,
       teamClubMappedTo: team === undefined ? null : (file.clubSlugs[clubKey(team)] ?? null),
       nowOn: nowOn(file, tie, source, team?.league ?? leaguesOfSeason(file, source.sourceDate), source.url),
-    });
+    };
+    rows.set(citationKey(tie, source), added);
+    found.push(added);
   }
   return found.sort(byPerson);
 }
+
+/** A tie's citation of one address, however many of its sources give that address. */
+const citationKey = (tie: Pick<TieToCheck, 'playerId' | 'teamSlug' | 'club' | 'status'>, source: Pick<Source, 'url'>): string => JSON.stringify([tie.playerId, tie.teamSlug, tie.club, tie.status, source.url]);
+
+/** The kinds in the order checkCitations finds them, for a row merged from two sources of one address. */
+const KIND_ORDER: readonly StaleCitationKind[] = ['roster-gone', 'not-listed', 'name-differs', 'club-differs', 'team-differs'];
 
 /** A tie that rests on a carried-forward roster: the source no longer lists the team's players, the copy keeps the earlier read's. */
 export interface CarriedTie {
@@ -238,8 +254,14 @@ export interface CarriedTie {
  */
 export function findCarriedTies(ties: readonly TieToCheck[], file: ClubRostersFile): CarriedTie[] {
   const out: CarriedTie[] = [];
-  for (const { tie, source, team, problems } of checkCitations(ties, file)) {
-    if (tie.status !== 'current' || team?.carriedForward === undefined || problems.length > 0) continue;
+  const checked = checkCitations(ties, file);
+  // A citation of an address any of whose sources has a problem is a finding, never carried; each address once.
+  const finding = new Set(checked.filter((c) => c.problems.length > 0).map((c) => citationKey(c.tie, c.source)));
+  const seen = new Set<string>();
+  for (const { tie, source, team } of checked) {
+    const key = citationKey(tie, source);
+    if (tie.status !== 'current' || team?.carriedForward === undefined || finding.has(key) || seen.has(key)) continue;
+    seen.add(key);
     const { reason, lastListed, since } = team.carriedForward;
     out.push({ playerId: tie.playerId, fullName: tie.fullName, teamSlug: tie.teamSlug, club: tie.club, clubTeam: tie.clubTeam, url: source.url, citedTeam: team.teamName, reason, lastListed, since });
   }
@@ -399,6 +421,8 @@ export function formatNewlyStored(previous: readonly StaleCitation[], stored: re
 /** What the pull-request check reads of a membership of clubs.json: who, which club, and the sources. */
 export interface MembershipForCheck {
   playerId: string;
+  /** The name the membership keeps (the registry's, which is the row's): the check's stand-in for her row's name. */
+  name?: string;
   club: string;
   clubTeam?: string | null;
   status: string;
@@ -418,22 +442,29 @@ function citedAs(memberships: readonly MembershipForCheck[]): Map<string, string
 }
 
 /**
- * The stale-citation entries a change (a pull request) adds for a tie source that the same change adds or edits in
- * clubs.json: `--write` run after a hand edit stores whatever the copy does not back, so an entry of a tie the change itself
- * wrote is a tie the source never moved, excused from the suite by the change that made it (scripts/stale-citations-check.ts,
- * the `ci` step on a pull request). The weekly run's entries are pushes to main, never a pull request's, and an entry a
- * change adds for a tie it leaves as it was (the pull-request skew: the copy moved under it) is allowed.
+ * The stale-citation entries that excuse a tie source the change (a pull request) adds or edits in clubs.json:
+ * `--write` run after a hand edit stores whatever the copy does not back, so an entry for a tie the change itself wrote
+ * is a tie the source never moved, excused by the change that made it (scripts/stale-citations-check.ts, the `ci` step on
+ * a pull request). That is an entry the change adds for such a tie, and an entry the base already stored for a tie the
+ * change edits while it still excuses a finding (`stillFound`, the entries the copy needs now; every such entry when it is
+ * not given): an edit of a tie to another wrong club must not ride on the old club's entry. Allowed: an entry for a tie
+ * the change leaves as it was (the pull-request skew: the copy moved under it), and an entry that excuses nothing now
+ * (the next weekly write drops it). The weekly run's entries are pushes to main, never a pull request's.
  */
 export function staleEntriesForEditedTies(
   before: { memberships: readonly MembershipForCheck[]; stale: readonly StaleCitation[] },
   after: { memberships: readonly MembershipForCheck[]; stale: readonly StaleCitation[] },
+  stillFound?: ReadonlySet<string>,
 ): StaleCitation[] {
   const entry = (c: StaleCitation) => `${c.playerId}\n${c.url}\n${c.kind}`;
   const had = new Set(before.stale.map(entry));
   const [then, now] = [citedAs(before.memberships), citedAs(after.memberships)];
   return after.stale.filter((c) => {
-    if (had.has(entry(c))) return false;
     const key = `${c.playerId}\n${c.url}`;
-    return now.has(key) && now.get(key) !== then.get(key);
+    if (!now.has(key) || now.get(key) === then.get(key)) return false;
+    return !had.has(entry(c)) || stillFound === undefined || stillFound.has(entry(c));
   });
 }
+
+/** The key `staleEntriesForEditedTies` reads in `stillFound`: an entry as "player, address, kind" on three lines. */
+export const staleEntryKey = (c: StaleCitation): string => `${c.playerId}\n${c.url}\n${c.kind}`;

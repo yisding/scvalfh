@@ -417,12 +417,17 @@ dates until the fetch's league list is rolled, and finds nothing new). Its steps
 - the copy is committed (`data: refresh volleyball club rosters <day> · <teams and players, rosters changed>`) and
   pushed with the festival's retried push (pull with rebase, three tries) only when it changed and passed. A person or a
   merged pull request can change the ties during the half hour a run takes, so after a rebase that moved the base the
-  run writes the stored list again (amending its commit when it changed) and runs the whole suite again: what is pushed
-  has passed on exactly the tree pushed, and if the suite fails there nothing is pushed and the copy is held;
+  run writes the stored list again (amending its commit when it changed), compares the copy with the new base's again (a
+  refusal, or no change left, holds it: nothing to push) and runs the whole suite again: what is pushed has passed on
+  exactly the tree pushed, and if the suite fails there nothing is pushed and the copy is held. Both reports then run
+  again on that tree, for the summary and the issue. If the rebase dropped the run's commit because the branch already
+  held the same change, the refresh counts as pushed and the summary and the issue say so (a stored list that then
+  changed is a commit of its own, never an amend of the branch's commit);
 - one issue, "Club roster check: volleyball" (`scripts/roster-check-issue.sh`, after `scripts/held-back-issues.sh`),
   found by its exact title in any state, is opened when a current tie's citation is not backed or a match waits for a tie
-  (not for the ties resting on carried rosters, nor for past ties' stored citations), or when the copy was not refreshed or
-  not pushed; it is edited in place by every later run, closed with a comment by the first run that finds both reports
+  (not for the ties resting on carried rosters, nor for past ties' stored citations), or when the copy was not refreshed,
+  committed or pushed; only a run on the default branch writes it (a manual run on another branch reports in its summary
+  alone); it is edited in place by every later run, closed with a comment by the first run that finds both reports
   empty, and reopened, never opened a second time, by the next run that finds something. The reports carry names from a
   public site, so the issue and the summary fence them with `scripts/fenced-block.sh` (a fence longer than any run of
   backticks in the text, control characters stripped, a long report cut on a line boundary, saying so).
@@ -430,8 +435,8 @@ dates until the fetch's league list is rolled, and finds nothing new). Its steps
 When the fetch fails, the list cannot be written, the copy is refused as short, or the whole suite fails on it, the
 committed copy is put back, nothing is committed, and the summary and the issue say why; the run stays green, as the
 held-back refreshes do. It ends red only for a push that fails three times (the issue then says the refresh was committed
-in the run but not pushed, shows the unpushed copy's reports, and does not close), a report that crashed, or an issue that
-could not be written. One skew this workflow cannot close: a pull request whose checks ran before the weekly commit and
+in the run but not pushed, shows the unpushed copy's reports, and does not close), a `git commit` that fails (said in the
+issue the same way; it never closes it), a report that crashed, or an issue that could not be written. One skew this workflow cannot close: a pull request whose checks ran before the weekly commit and
 that merges after it is a tree nobody tested. If it adds or edits a tie on a roster the commit changed, `ci` on `main`
 goes red on `tests/club-rosters-file.test.ts` ("… not in staleCitations"); a person runs `pnpm moved-club-ties:volleyball
 --write` and commits the copy (or fixes the tie), or waits for the next weekly run, which stores the citation.
@@ -441,8 +446,11 @@ goes red on `tests/club-rosters-file.test.ts` ("… not in staleCitations"); a p
 `--write` prints every entry it adds ("newly stored, so now excused from the test suite (N): …", one line per entry with
 the player's name), and `ci`'s "Stale citations" step (`pnpm stale-citations-check --base origin/main`,
 `scripts/stale-citations-check.ts`, the rule `lib/players/moved-ties.ts` `staleEntriesForEditedTies`) fails a pull request
-that stores an entry for a tie source the same change adds or edits (its club, club team, status or the source itself). An
-entry for a tie the change leaves as it was is allowed: that is the skew above, the copy moved under the tie. After a
+that stores an entry for a tie source the same change adds or edits (its club, club team, status or the source itself),
+and an entry the base already stored for a tie the change edits while that entry still excuses a finding (an edit to
+another wrong club cannot ride on the old club's entry). It compares with the first parent of the pull request's merge
+commit, so a tie edited on `main` meanwhile is not put on the pull request. An entry for a tie the change leaves as it
+was is allowed: that is the skew above, the copy moved under the tie; so is an entry that excuses nothing now. After a
 hand edit, fix the tie until the suite passes; never store its citation.
 
 **When a refresh is refused, or fails every week.** The issue's first block says why and what to do:

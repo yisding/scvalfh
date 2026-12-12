@@ -1138,12 +1138,68 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     }
   });
 
+  it('ends red only when a report did not run, or the issue could not be written on the default branch', () => {
+    const step = stepBody(yml, 'Fail the run if the check did not finish');
+    const final = (env: Record<string, string>) => {
+      const r = spawnSync('bash', ['-e', '-c', runBlock(step)], { encoding: 'utf8', env: { ...process.env, MOVED_ROWS: '0', COMPARE_ROWS: '3', ISSUE: 'success', ON_DEFAULT: 'true', ...env } });
+      return { status: r.status, out: r.stdout };
+    };
+    expect(final({})).toEqual({ status: 0, out: '' });
+    expect(final({ MOVED_ROWS: '' })).toMatchObject({ status: 1, out: expect.stringContaining("a report did not run (moved ties: '', comparison: '3')") });
+    expect(final({ COMPARE_ROWS: '' })).toMatchObject({ status: 1, out: expect.stringContaining("a report did not run (moved ties: '0', comparison: '')") });
+    expect(final({ ISSUE: 'failure' })).toMatchObject({ status: 1, out: expect.stringContaining('the issue could not be written or closed (failure)') });
+    // Off the default branch the issue step is skipped: that is no failure.
+    expect(final({ ISSUE: 'skipped', ON_DEFAULT: 'false' })).toEqual({ status: 0, out: '' });
+  });
+
   it('ci checks each pull request for a stale citation stored for a tie the same change wrote, against the base branch', () => {
     const ci = read('ci.yml');
     const step = stepBody(ci, 'Stale citations');
     expect(step).toContain("if: github.base_ref != ''");
-    expect(step).toContain('git fetch --no-tags --depth=1 origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"');
-    expect(runBlock(step)).toContain('pnpm -s stale-citations-check --base "origin/$BASE_REF" --github');
+    expect(runBlock(step)).toContain('pnpm -s stale-citations-check --base "$base" --github');
+    // The base: the merge commit's first parent when HEAD is one, else the base branch's tip. Run on a shallow merge commit.
+    const dir = mkdtempSync(path.join(tmpdir(), 'stale-base-'));
+    try {
+      const git = (cwd: string, ...args: string[]) => {
+        const r = spawnSync('git', args, { cwd, encoding: 'utf8' });
+        if (r.status !== 0) throw new Error(`git ${args.join(' ')}: ${r.stderr}`);
+        return r.stdout.trim();
+      };
+      const origin = path.join(dir, 'origin');
+      git(dir, 'init', '-q', '-b', 'main', origin);
+      git(origin, 'config', 'user.email', 'a@b.c');
+      git(origin, 'config', 'user.name', 'n');
+      git(origin, 'config', 'uploadpack.allowReachableSHA1InWant', 'true');
+      writeFileSync(path.join(origin, 'a'), '1');
+      git(origin, 'add', '.');
+      git(origin, 'commit', '-qm', 'base');
+      const mergeBase = git(origin, 'rev-parse', 'HEAD');
+      git(origin, 'checkout', '-qb', 'pr');
+      writeFileSync(path.join(origin, 'b'), '1');
+      git(origin, 'add', '.');
+      git(origin, 'commit', '-qm', 'pr');
+      git(origin, 'checkout', '-q', '--detach', mergeBase);
+      git(origin, 'merge', '-q', '--no-ff', '-m', 'merge', 'pr');
+      git(origin, 'update-ref', 'refs/pull/1/merge', 'HEAD');
+      git(origin, 'checkout', '-q', 'main');
+      // main moves on after the merge commit was made: its tip is not the base.
+      writeFileSync(path.join(origin, 'a'), '2');
+      git(origin, 'commit', '-qam', 'later on main');
+      const clone = path.join(dir, 'clone');
+      git(dir, 'init', '-q', clone);
+      git(clone, 'fetch', '-q', '--depth=1', `file://${origin}`, 'refs/pull/1/merge');
+      git(clone, 'checkout', '-q', 'FETCH_HEAD');
+      git(clone, 'remote', 'add', 'origin', `file://${origin}`);
+      const bin = path.join(dir, 'bin');
+      mkdirSync(bin);
+      writeFileSync(path.join(bin, 'pnpm'), '#!/usr/bin/env bash\necho "pnpm $*"; git cat-file -t "$4" >/dev/null && echo "base present"\n', { mode: 0o755 });
+      const r = spawnSync('bash', ['-e', '-c', runBlock(step)], { cwd: clone, encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, BASE_REF: 'main' } });
+      expect(r.status, r.stderr).toBe(0);
+      expect(r.stdout).toContain(`pnpm -s stale-citations-check --base ${mergeBase} --github`);
+      expect(r.stdout).toContain('base present');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
     expect(uncommented(step)).not.toMatch(/continue-on-error/);
     expect(ci.indexOf('- name: Stale citations')).toBeGreaterThan(ci.indexOf('- name: Roster drift'));
   });
@@ -1203,8 +1259,11 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     expect(minutes('Decide what to commit')).toBeGreaterThan(bound('Decide what to commit'));
     expect(minutes('Push')).toBeGreaterThan(3 * bound('Push'));
     expect(Number(/^ {4}timeout-minutes: (\d+)$/m.exec(yml)![1])).toBeGreaterThan(minutes('Fetch the rosters') + minutes('Decide what to commit') + minutes('Push'));
-    // The issue is written whenever Decide ran, cut off or not: never only on the job's success.
-    for (const s of ['Club roster check issue', 'Fail the run if the check did not finish']) expect(stepBody(yml, s), s).toContain("if: always() && steps.keep.outcome != 'skipped'");
+    // The issue is written whenever Decide ran, cut off or not (never only on the job's success), and only from the default
+    // branch: a manual run on another branch leaves the shared issue alone, and its summary says so.
+    expect(stepBody(yml, 'Club roster check issue')).toContain("if: always() && steps.keep.outcome != 'skipped' && github.ref_name == github.event.repository.default_branch");
+    expect(stepBody(yml, 'Fail the run if the check did not finish')).toContain("if: always() && steps.keep.outcome != 'skipped'");
+    expect(stepBody(yml, 'Summary')).toContain('not the default branch: the issue was not written, and this summary is the run\'s only report');
     expect(at('Test the refetched copy')).toBe(-1);
     // No switch anywhere: the suite and the gate are one test, which the stored list makes pass.
     expect(code).not.toContain('CLUB_ROSTERS_REFRESH');
@@ -1287,7 +1346,7 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     const copy = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'tm2sign', 'roster-fetch-expected.json'), 'utf8'));
     const bytes = (c: unknown) => `${JSON.stringify(c, null, 1)}\n`;
 
-    function decide(opts: { fetch: string; stale?: string; working: string | null; suite?: { status: number; log: string; sleep?: number }; timeout?: string; logs?: { fetch?: string } }) {
+    function decide(opts: { fetch: string; stale?: string; working: string | null; suite?: { status: number; log: string; sleep?: number }; timeout?: string; logs?: { fetch?: string }; gitFails?: string[] }) {
       const dir = mkdtempSync(path.join(tmpdir(), 'club-roster-check-'));
       try {
         const repo = path.join(dir, 'repo');
@@ -1304,12 +1363,18 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
             '[ "$1" = --silent ] && shift',
             'if [ "$1" = test ]; then echo "ran on $(git hash-object data/volleyball/club-rosters.json)" >> "$SUITE_RAN"; printf "%s" "$SUITE_LOG"; [ "$SUITE_SLEEP" = 0 ] || exec sleep "$SUITE_SLEEP"; exit "$SUITE_STATUS"; fi',
             '[ "$1" = club-rosters-changed ] && shift',
-            `exec ${path.join(REPO, 'node_modules', '.bin', 'tsx')} ${path.join(REPO, 'scripts', 'club-rosters-changed.ts')} "$@"`,
+            // Quoted, so a checkout path with a space in it still works.
+            `exec "${path.join(REPO, 'node_modules', '.bin', 'tsx')}" "${path.join(REPO, 'scripts', 'club-rosters-changed.ts')}" "$@"`,
             '',
           ].join('\n'),
           { mode: 0o755 },
         );
         const git = (...args: string[]) => spawnSync('git', args, { cwd: repo, encoding: 'utf8' });
+        if (opts.gitFails) {
+          // A git that fails the named subcommands inside the step (the setup above and below uses the real one by path).
+          const real = spawnSync('bash', ['-c', 'command -v git'], { encoding: 'utf8' }).stdout.trim();
+          writeFileSync(path.join(bin, 'git'), `#!/usr/bin/env bash\ncase " ${opts.gitFails.join(' ')} " in *" $1 "*) echo "git $1 failed" >&2; exit 1 ;; esac\nexec "${real}" "$@"\n`, { mode: 0o755 });
+        }
         git('init', '-q');
         git('config', 'user.email', 'a@b.c');
         git('config', 'user.name', 'n');
@@ -1345,6 +1410,7 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
           status: r.status,
           stdout: r.stdout,
           outputs,
+          rawOutput: readFileSync(out, 'utf8'),
           file: readFileSync(path.join(repo, FILE_PATH), 'utf8'),
           reason: readFileSync(path.join(temp, 'held-reason.txt'), 'utf8'),
           dirty: git('status', '--porcelain').stdout.trim(),
@@ -1397,6 +1463,31 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
       expect(r.reason).toContain('Tests  2 failed | 9000 passed (9002)');
       expect(r.reason).not.toContain('noise');
       expect(r.reason).not.toContain('tests/a.test.ts');
+    });
+
+    it('writes one record per output whatever a club name from the source holds (a line break cannot set changed= or held=)', () => {
+      const evil = structuredClone(copy);
+      evil.fetchedAt = '2026-12-22T10:31:00.000Z';
+      const name = 'Evil\nheld=false\nchanged=true\r';
+      evil.teams.push({ ...structuredClone(evil.teams[0]), clubId: name, clubName: name, teamId: 9700, url: 'https://tm2sign.com/api/public/scheduler-teams/9700/roster' });
+      evil.counts.teams += 1;
+      evil.counts.players += evil.teams[0].players.length;
+      const r = decide({ fetch: 'success', working: bytes(evil), suite: { status: 1, log: ' Test Files  1 failed (1)\n' } });
+      expect(r.rawOutput.trim().split('\n').map((l) => l.slice(0, l.indexOf('=')))).toEqual(['held', 'changed', 'change', 'suite', 'restored']);
+      expect(r.outputs).toMatchObject({ held: 'true', changed: 'false', suite: 'failed' });
+      expect(r.outputs.change).toContain('new club names with no record mapped: Evil held=false changed=true');
+    });
+
+    it('puts the committed bytes back from git show when git checkout fails, and says so when that fails too (the reports are then of the refetched copy)', () => {
+      const r = decide({ fetch: 'failure', working: '{ half a file', gitFails: ['checkout'] });
+      expect(r.outputs).toMatchObject({ held: 'true', restored: 'true' });
+      expect(r.file).toBe(committed);
+      expect(r.stdout).toContain('it was written from git show HEAD:data/volleyball/club-rosters.json');
+      const both = decide({ fetch: 'failure', working: '{ half a file', gitFails: ['checkout', 'show'] });
+      expect(both.status).toBe(0);
+      expect(both.outputs).toMatchObject({ held: 'true', restored: 'false' });
+      expect(both.file).toBe('{ half a file');
+      expect(both.reason).toContain('the committed copy could not be put back (git checkout and git show HEAD:data/volleyball/club-rosters.json both failed)');
     });
 
     it('bounds the suite: one that does not finish in time is a held copy with a reason, never a step cut off with no outputs', () => {
@@ -1480,7 +1571,7 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     const step = stepBody(yml, 'Push');
     const FILE_PATH = 'data/volleyball/club-rosters.json';
 
-    function push(opts: { moved?: boolean; rewrite?: boolean; suite?: number; sleep?: number; timeout?: string; refuse?: boolean }) {
+    function push(opts: { moved?: boolean; samePatch?: boolean; rewrite?: boolean; verdict?: string; suite?: number; sleep?: number; timeout?: string; refuse?: boolean }) {
       const dir = mkdtempSync(path.join(tmpdir(), 'club-roster-push-'));
       try {
         const run = (cwd: string, ...args: string[]) => {
@@ -1511,6 +1602,12 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
         // The run's own commit, made after the gate passed on the base.
         writeFileSync(path.join(repo, FILE_PATH), '{"copy": 2}\n');
         run(repo, 'commit', '-qam', 'data: refresh volleyball club rosters');
+        if (opts.samePatch) {
+          // The same refresh, already pushed (an earlier run's): the rebase drops this run's commit as already applied.
+          writeFileSync(path.join(seed, FILE_PATH), '{"copy": 2}\n');
+          run(seed, 'commit', '-qam', 'data: refresh volleyball club rosters (earlier)');
+          run(seed, 'push', '-q', origin, 'main');
+        }
         if (opts.moved) {
           // A person's commit, pushed during the run: it changes the ties.
           writeFileSync(path.join(seed, 'clubs.txt'), 'ties 2\n');
@@ -1527,6 +1624,10 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
             '[ "$1" = --silent ] && shift',
             'if [ "$1" = test ]; then echo "suite on $(cat clubs.txt) / $(cat data/volleyball/club-rosters.json)" >> "$CALLS"; [ "$SUITE_SLEEP" = 0 ] || exec sleep "$SUITE_SLEEP"; exit "$SUITE_STATUS"; fi',
             'if [ "$1" = moved-club-ties:volleyball ] && [ "$2" = --write ]; then echo "write" >> "$CALLS"; [ -z "$REWRITE" ] || echo \'{"copy": 2, "staleCitations": 1}\' > data/volleyball/club-rosters.json; exit 0; fi',
+            'if [ "$1" = club-rosters-changed ]; then echo "compare $(cat "$2") / $(cat "$3")" >> "$CALLS"; echo "$VERDICT"; exit 0; fi',
+            // The two reports, run again on the tree to be pushed: counts the summary and the issue then read.
+            'if [ "$1" = moved-club-ties:volleyball ] && [ "$2" = --json ]; then echo \'{"findings": [1, 2], "past": [], "carried": [3]}\' > "$3"; echo "moved again"; exit 0; fi',
+            'if [ "$1" = compare-club-rosters:volleyball ] && [ "$2" = --json ]; then echo \'[{"outcome": "match", "tie": "none"}]\' > "$3"; echo "compared again"; exit 0; fi',
             'exit 9',
             '',
           ].join('\n'),
@@ -1539,12 +1640,16 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
         const r = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(step).replace(/sleep \$\(\(i \* 5\)\)/g, 'true')], {
           cwd: repo,
           encoding: 'utf8',
-          env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, RUNNER_TEMP: temp, GITHUB_OUTPUT: out, GITHUB_REF_NAME: 'main', SUITE_STATUS: String(opts.suite ?? 0), SUITE_SLEEP: String(opts.sleep ?? 0), SUITE_TIMEOUT: opts.timeout ?? /SUITE_TIMEOUT: (\S+)/.exec(step)![1], REWRITE: opts.rewrite ? '1' : '', CALLS: calls },
+          env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, RUNNER_TEMP: temp, GITHUB_OUTPUT: out, GITHUB_REF_NAME: 'main', SUITE_STATUS: String(opts.suite ?? 0), SUITE_SLEEP: String(opts.sleep ?? 0), VERDICT: opts.verdict ?? 'changed: 1 rosters changed', SUITE_TIMEOUT: opts.timeout ?? /SUITE_TIMEOUT: (\S+)/.exec(step)![1], REWRITE: opts.rewrite ? '1' : '', CALLS: calls },
         });
         const reasonFile = path.join(temp, 'held-reason.txt');
+        const output = readFileSync(out, 'utf8');
         return {
           status: r.status,
-          output: readFileSync(out, 'utf8'),
+          output,
+          outputs: Object.fromEntries(output.trim().split('\n').filter(Boolean).map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)])),
+          stdout: r.stdout,
+          moved: existsSync(path.join(temp, 'moved.txt')) ? readFileSync(path.join(temp, 'moved.txt'), 'utf8') : '',
           calls: readFileSync(calls, 'utf8').trim().split('\n').filter(Boolean),
           // The origin's history, newest first, and its copy.
           log: run(dir, '--git-dir', origin, 'log', '--format=%s', 'main').split('\n'),
@@ -1564,18 +1669,44 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
       expect(r.log).toEqual(['data: refresh volleyball club rosters', 'base']);
     });
 
-    it('after a rebase onto a commit pushed during the run, writes the stale citations again and runs the whole suite on the tree it then pushes', () => {
+    it('after a rebase onto a commit pushed during the run, writes the stale citations, compares with the new base and runs the whole suite on the tree it then pushes, and runs both reports again on it', () => {
       const r = push({ moved: true });
       expect(r.status).toBe(0);
-      expect(r.output).toBe('state=pushed\n');
-      expect(r.calls).toEqual(['write', 'suite on ties 2 / {"copy": 2}']);
+      expect(r.outputs).toEqual({ state: 'pushed', moved_rows: '2', past_rows: '0', carried_rows: '1', compare_rows: '1' });
+      expect(r.calls).toEqual(['write', 'compare {"copy": 1} / {"copy": 2}', 'suite on ties 2 / {"copy": 2}']);
+      expect(r.moved).toBe('moved again\n');
       expect(r.log).toEqual(['data: refresh volleyball club rosters', 'a tie moved', 'base']);
+    });
+
+    it('holds, pushing nothing, when the copy against the new base is refused as short or is no change', () => {
+      for (const verdict of ['refused: ncva-power-2026: 600 of the 600 teams it listed are not listed now', 'unchanged: only the read\'s time and the notes\' dates differ']) {
+        const r = push({ moved: true, verdict });
+        expect(r.status).toBe(0);
+        expect(r.outputs.state, verdict).toBe('held');
+        expect(r.log).toEqual(['a tie moved', 'base']);
+        expect(r.reason).toContain(`the copy against the new base's is not a change to push (${verdict}); nothing was pushed`);
+        expect(r.calls.some((c) => c.startsWith('suite'))).toBe(false);
+      }
+    });
+
+    it('treats a refresh upstream already holds (the rebase dropped the commit) as pushed, never amending upstream’s commit', () => {
+      const r = push({ samePatch: true });
+      expect(r.status).toBe(0);
+      expect(r.outputs).toEqual({ state: 'pushed', already: 'true' });
+      expect(r.stdout).toContain('upstream already held this run\'s refresh');
+      expect(r.log).toEqual(['data: refresh volleyball club rosters (earlier)', 'base']);
+      // The stored list changed against upstream's ties: a commit of its own on top, tested and pushed.
+      const w = push({ samePatch: true, rewrite: true });
+      expect(w.outputs).toMatchObject({ state: 'pushed', already: 'true' });
+      expect(w.log).toEqual(["data: volleyball club rosters' stale citations after the refresh", 'data: refresh volleyball club rosters (earlier)', 'base']);
+      expect(w.pushed).toBe('{"copy": 2, "staleCitations": 1}');
+      expect(w.calls).toEqual(['write', 'compare {"copy": 2} / {"copy": 2, "staleCitations": 1}', 'suite on ties 1 / {"copy": 2, "staleCitations": 1}']);
     });
 
     it('amends its own commit when the stored list changed after the rebase, and tests and pushes that', () => {
       const r = push({ moved: true, rewrite: true });
-      expect(r.output).toBe('state=pushed\n');
-      expect(r.calls).toEqual(['write', 'suite on ties 2 / {"copy": 2, "staleCitations": 1}']);
+      expect(r.outputs.state).toBe('pushed');
+      expect(r.calls).toEqual(['write', 'compare {"copy": 1} / {"copy": 2, "staleCitations": 1}', 'suite on ties 2 / {"copy": 2, "staleCitations": 1}']);
       expect(r.pushed).toBe('{"copy": 2, "staleCitations": 1}');
       expect(r.log).toEqual(['data: refresh volleyball club rosters', 'a tie moved', 'base']);
     });
@@ -1584,6 +1715,7 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
       const r = push({ moved: true, suite: 1 });
       expect(r.status).toBe(0);
       expect(r.output).toBe('state=held\n');
+      expect(r.moved).toBe('');
       expect(r.log).toEqual(['a tie moved', 'base']);
       expect(r.pushed).toBe('{"copy": 1}');
       expect(r.reason).toContain('the whole suite (pnpm test) failed or did not finish within 10m, so nothing was pushed');

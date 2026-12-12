@@ -107,9 +107,20 @@ export function describeChange(before: CopyShape, after: CopyShape): CopyChange 
   };
 }
 
+/**
+ * Text from the source on one line: control characters dropped and every run of whitespace one space. The verdict line
+ * goes to the workflow's outputs and the commit message, where a line break in a club's name would start a record of
+ * its own. The copy keeps the name as the source gives it.
+ */
+export const oneLine = (text: string): string =>
+  text
+    .replace(/[\u0000-\u0008\u000E-\u001F\u007F-\u009F\u2028\u2029]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
 /** Up to five club names as a person reads them ("RAGE VBC"), then how many more. */
 const names = (keys: readonly string[]): string => {
-  const shown = keys.slice(0, 5).map((k) => k.replace(/^tm2-/, ''));
+  const shown = keys.slice(0, 5).map((k) => oneLine(k.replace(/^tm2-/, '')));
   return keys.length > 5 ? `${shown.join(', ')} and ${keys.length - 5} more` : shown.join(', ');
 };
 

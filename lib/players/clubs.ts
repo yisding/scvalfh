@@ -122,9 +122,11 @@ function tiesOfRows(memberships: ClubsFile['memberships'], rows: ClubJoinRows): 
 }
 
 /** loadClubs, plus the roster row each tied player (varsity or JV) joined to, by `playerKey`. */
-function loadAndJoin(raw: unknown, rows: ClubJoinRows, season: string): { file: ClubsView; rows: Map<string, MergedPlayer> } {
+function loadAndJoin(raw: unknown, rows: ClubJoinRows, season: string): { file: ClubsView; rows: Map<string, MergedPlayer>; unjoined: readonly ClubAffiliation[] } {
   const { memberships, ...disk } = validateData('clubs', ClubsFileSchema, raw);
   const file: ClubsView = { ...disk, season, ...tiesOfRows(memberships, rows) };
+  // Before the join's drift filter: every tie of a player on this season's rows, which the kept club-roster copy answers for.
+  const unjoined = [...file.affiliations, ...file.jvAffiliations];
   // A tie the roster no longer supports is left out of the file this module serves (lib/players/roster-drift.ts).
   const varsity = joinToRoster(file.affiliations, rows.varsity, season, { label: 'clubs', noun: 'clubs', subject: (a) => a.club });
   const jv = joinToRoster(file.jvAffiliations, rows.jv, season, { label: 'clubs', noun: 'jvAffiliations', subject: (a) => a.club, level: 'jv' });
@@ -133,14 +135,25 @@ function loadAndJoin(raw: unknown, rows: ClubJoinRows, season: string): { file: 
   const joined = varsity.rows;
   // A person is on one squad, so the maps never share a key.
   for (const [key, row] of jv.rows) joined.set(key, row);
-  return { file, rows: joined };
+  return { file, rows: joined, unjoined };
+}
+
+/**
+ * The ties the kept club-roster copy answers for (`pnpm moved-club-ties:volleyball --write`, which stores the citations
+ * the copy no longer backs): every tie of a player on this season's rows, varsity then JV, BEFORE the join leaves out a
+ * tie its row no longer supports (a stated class year off the grade, a name the row spells otherwise). The file test
+ * (tests/club-rosters-file.test.ts, through tests/helpers.ts `clubsViewOf`) holds the copy to the same list, so the writer
+ * never leaves out a citation the test requires. The pages read `getClubsFile()`, the joined list.
+ */
+export function loadClubTiesForCopy(raw: unknown, rows: ClubJoinRows = siteRows(), season: string = getRosterSeason()): readonly ClubAffiliation[] {
+  return loadAndJoin(raw, rows, season).unjoined;
 }
 
 /** The file, and the merged roster row each tied player joined to at load time, by `playerKey`. */
 // Club affiliations are researched for every build with the recruiting pages (lib/sports/current.ts HAS_RECRUITING),
 // so each such build validates and joins its file, a placeholder with no club yet included (a round not yet run).
 // The VAL's middle school build lists no players and has no recruiting pages: its file is served as it is.
-const { file, rows: ROW_BY_PLAYER } = HAS_RECRUITING
+const { file, rows: ROW_BY_PLAYER, unjoined: UNJOINED } = HAS_RECRUITING
   ? loadAndJoin(bundled, siteRows(), getRosterSeason())
   : {
       // Served as it is, with no ties: the build lists no players, so no row is anybody.
@@ -154,6 +167,7 @@ const { file, rows: ROW_BY_PLAYER } = HAS_RECRUITING
         jvAffiliations: [],
       } satisfies ClubsView,
       rows: new Map<string, MergedPlayer>(),
+      unjoined: [] as readonly ClubAffiliation[],
     };
 
 /** The varsity ties the pages list. */
@@ -203,6 +217,11 @@ const ORDERED: readonly Club[] = [...file.clubs].sort(
 /** The file as the pages read it: capturedAt, notes and builtBy, the clubs, and the ties of this season's rows. */
 export function getClubsFile(): ClubsView {
   return file;
+}
+
+/** The bundled file's ties before the join's drift filter (loadClubTiesForCopy): what the kept club-roster copy answers for. */
+export function getClubTiesForCopy(): readonly ClubAffiliation[] {
+  return UNJOINED;
 }
 
 /**

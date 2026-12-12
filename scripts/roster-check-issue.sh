@@ -14,7 +14,12 @@
 #   PUSH              what became of a refreshed copy the run committed: `pushed`; `held` (the branch moved during the run, and
 #                     after the rebase the suite refused the result: nothing pushed); `failed` (three pushes failed: the run is
 #                     red); empty when nothing was committed
+#   COMMIT            the commit step's outcome: `failure` (git commit failed after the copy passed: the run is red) is said like a
+#                     failed push and never closes the issue; `success`, `skipped` or empty otherwise
+#   ALREADY=true      the rebase dropped the run's commit: upstream already held the refresh (PUSH is then `pushed`)
+#   RESTORED=false    the committed copy could not be put back: the reports are of the refetched copy, not the committed one
 #   HELD_REASON       a file saying why the copy was held (HELD, or PUSH=held)
+#   *_ROWS_REBASED    the counts below again, of the tree pushed, when the push step ran the reports after a rebase; they win
 #   MOVED_ROWS        the current ties' findings of the moved-ties report (pnpm moved-club-ties:volleyball), a number; empty
 #                     when the report did not run
 #   PAST_ROWS, CARRIED_ROWS   the findings of ties that are not current (stored, nothing to do), and the ties resting on a
@@ -26,7 +31,7 @@
 #   RUN_URL           the run
 #
 #   something to read   (HELD, PUSH held or failed, or a report has rows)   opens the issue, reopens the closed one, or edits it
-#   all clear           (not held, pushed or unchanged, both reports ran, no rows)   closes the open one with a comment
+#   all clear           (not held, commit not failed, pushed or unchanged, both reports ran, no rows)   closes the open one
 #   a report did not run, nothing held                                       leaves the issue as it is: an unknown is not a clear
 #
 # A report's text comes from a public site, so it is fenced by scripts/fenced-block.sh (a fence no name in it can close,
@@ -34,6 +39,10 @@
 # at 25,000 bytes, saying so; the run's summary holds the whole of both. Bookkeeping only: the workflow runs it with
 # continue-on-error. Exit 1 only on a usage error or a failed gh call.
 set -euo pipefail
+MOVED_ROWS="${MOVED_ROWS_REBASED:-${MOVED_ROWS:-}}"
+PAST_ROWS="${PAST_ROWS_REBASED:-${PAST_ROWS:-}}"
+CARRIED_ROWS="${CARRIED_ROWS_REBASED:-${CARRIED_ROWS:-}}"
+COMPARE_ROWS="${COMPARE_ROWS_REBASED:-${COMPARE_ROWS:-}}"
 
 sport="${1:?usage: scripts/roster-check-issue.sh <sport>}"
 title="Club roster check: $sport"
@@ -58,6 +67,7 @@ compared="$(rows "${COMPARE_ROWS:-}")"
 ran=true
 isnum "${MOVED_ROWS:-}" && isnum "${COMPARE_ROWS:-}" || ran=false
 push="${PUSH:-}"
+commit="${COMMIT:-}"
 
 reason() { bash "$fenced" "${HELD_REASON:-}" 6000 "(no reason recorded: see the run's log)"; }
 # A report's text: a report that ran (its row count is a number) and printed nothing is not one that did not run.
@@ -65,8 +75,9 @@ report() { # <file> <rows>
   if isnum "${2:-}"; then bash "$fenced" "${1:-}" 25000 "(the report ran and printed nothing)"; else bash "$fenced" "${1:-}" 25000; fi
 }
 
-if [ "${HELD:-}" = true ] || [ "$push" = held ] || [ "$push" = failed ] || [ "$moved" -gt 0 ] || [ "$compared" -gt 0 ]; then
+if [ "${HELD:-}" = true ] || [ "$commit" = failure ] || [ "$push" = held ] || [ "$push" = failed ] || [ "$moved" -gt 0 ] || [ "$compared" -gt 0 ]; then
   body="$(mktemp)"
+  trap 'rm -f "$body"' EXIT
   {
     echo "The weekly check of the $sport club rosters (data/$sport/club-rosters.json, DATA-SOURCES §1.17) has something for a person."
     echo "It writes no tie: each row below is for someone to read and, where it is right, to change in data/$sport/clubs.json."
@@ -75,10 +86,19 @@ if [ "${HELD:-}" = true ] || [ "$push" = held ] || [ "$push" = failed ] || [ "$m
     echo
     echo "**Latest run:** $run ($now)"
     echo
-    if [ "${HELD:-}" = true ]; then
+    if [ "${HELD:-}" = true ] && [ "${RESTORED:-}" = false ]; then
+      echo "**The copy was not refreshed, and the committed copy could not be put back.** Nothing was committed; the reports below read the REFETCHED copy, which the working tree still held."
+      echo
+      reason
+      echo
+    elif [ "${HELD:-}" = true ]; then
       echo "**The copy was not refreshed.** The committed copy was put back and nothing was committed; the reports below read the committed copy."
       echo
       reason
+      echo
+    elif [ "$commit" = failure ]; then
+      echo "**The refreshed copy passed the suite but could not be committed** (git commit failed; the run is red: see its log). Nothing was"
+      echo "pushed; the reports below are of that uncommitted copy (${CHANGE:-see the run}). The next weekly run reads the source again."
       echo
     elif [ "$push" = held ]; then
       echo "**The refreshed copy was committed in this run but not pushed.** The branch moved during the run, and the copy rebased onto it was"
@@ -89,6 +109,9 @@ if [ "${HELD:-}" = true ] || [ "$push" = held ] || [ "$push" = failed ] || [ "$m
     elif [ "$push" = failed ]; then
       echo "**The refreshed copy was committed in this run but could not be pushed** (three tries; the run is red: see its log). The reports"
       echo "below are of that unpushed copy (${CHANGE:-see the run}); the committed copy on the branch is the one before it."
+      echo
+    elif [ "$push" = pushed ] && [ "${ALREADY:-}" = true ]; then
+      echo "**The branch already held this refresh** (the rebase dropped the run's commit as already applied): ${CHANGE:-see the run}."
       echo
     elif [ "$push" = pushed ]; then
       echo "**The copy was refreshed and committed:** ${CHANGE:-see the run}."

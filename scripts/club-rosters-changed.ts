@@ -20,7 +20,7 @@ import { readFileSync } from 'node:fs';
 
 import { validateData } from '../lib/data-file';
 import { ClubRostersFileSchema } from '../lib/players/club-rosters';
-import { changeLine, describeChange } from '../lib/players/club-rosters-change';
+import { changeLine, describeChange, oneLine } from '../lib/players/club-rosters-change';
 import { runCliIfMain } from './cli';
 
 const USAGE = 'Usage: pnpm club-rosters-changed <committed copy> <refetched copy>';
@@ -28,13 +28,14 @@ const USAGE = 'Usage: pnpm club-rosters-changed <committed copy> <refetched copy
 const load = (file: string) => validateData('club-rosters', ClubRostersFileSchema, JSON.parse(readFileSync(file, 'utf8')));
 
 export function main(argv: readonly string[] = process.argv.slice(2)): number {
-  if (argv.length !== 2) {
+  if (argv.length !== 2 || argv.some((a) => a.startsWith('-'))) {
     console.error(USAGE);
     return 2;
   }
   const change = describeChange(load(argv[0]), load(argv[1]));
-  if (change.shrunk.length > 0) console.log(`refused: ${change.shrunk.join('; ')} (more than a tenth of a league's listed teams not listed now: a short answer; ${changeLine(change)})`);
-  else if (change.changed) console.log(`changed: ${changeLine(change)}`);
+  // One line, whatever the source's names hold (oneLine): the workflow reads it into its outputs.
+  if (change.shrunk.length > 0) console.log(oneLine(`refused: ${change.shrunk.join('; ')} (more than a tenth of a league's listed teams not listed now: a short answer; ${changeLine(change)})`));
+  else if (change.changed) console.log(oneLine(`changed: ${changeLine(change)}`));
   else console.log('unchanged: only the read\'s time and the notes\' dates differ');
   return 0;
 }

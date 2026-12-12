@@ -6,7 +6,7 @@
  * against a stand-in `gh`.
  */
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -227,6 +227,38 @@ describe('scripts/roster-check-issue.sh', () => {
     expect(r.body).not.toContain('had not changed');
   });
 
+  it('says a failed commit like a failed push and never closes, though both reports are empty; nothing to commit stays the clear path', () => {
+    const r = run({ COMMIT: 'failure', MOVED_ROWS: '0', COMPARE_ROWS: '0', CHANGE: '1188 teams' }, { open: true, moved: 'none\n', compare: 'none\n' });
+    expect(r.writes).toEqual([expect.stringMatching(/^gh issue edit 7 /)]);
+    expect(r.body).toContain('The refreshed copy passed the suite but could not be committed');
+    expect(r.body).toContain('the reports below are of that uncommitted copy (1188 teams)');
+    const skipped = run({ COMMIT: 'skipped', MOVED_ROWS: '0', COMPARE_ROWS: '0' }, { open: true, moved: 'none\n', compare: 'none\n' });
+    expect(skipped.writes).toEqual([expect.stringMatching(/^gh issue close 7 /)]);
+  });
+
+  it('says when upstream already held the refresh, and when the committed copy could not be put back (the reports are of the refetched copy)', () => {
+    const already = run({ PUSH: 'pushed', ALREADY: 'true', MOVED_ROWS: '1', COMPARE_ROWS: '0', CHANGE: '1188 teams' }, { moved: 'one\n', compare: 'none\n' });
+    expect(already.body).toContain('The branch already held this refresh');
+    const unrestored = run({ HELD: 'true', RESTORED: 'false', MOVED_ROWS: '0', COMPARE_ROWS: '0' }, { moved: 'none\n', compare: 'none\n', reason: 'could not be put back\n' });
+    expect(unrestored.body).toContain('the reports below read the REFETCHED copy');
+    expect(unrestored.body).not.toContain('read the committed copy');
+  });
+
+  it('counts the reports run again on the pushed tree after a rebase, when there are such counts', () => {
+    const r = run({ MOVED_ROWS: '0', COMPARE_ROWS: '0', MOVED_ROWS_REBASED: '2', COMPARE_ROWS_REBASED: '0', PUSH: 'pushed' }, { moved: 'two\n', compare: 'none\n' });
+    expect(r.writes).toEqual([expect.stringMatching(/^gh issue create /)]);
+    expect(r.body).toContain('Current ties whose cited league roster no longer backs them (2)');
+  });
+
+  it('leaves no temporary body behind', () => {
+    const tmp = mkdtempSync(path.join(tmpdir(), 'roster-check-issue-tmp-'));
+    scratch.push(tmp);
+    const r = run({ MOVED_ROWS: '1', COMPARE_ROWS: '0', TMPDIR: tmp }, { moved: 'one\n', compare: 'none\n' });
+    expect(r.status).toBe(0);
+    expect(r.body).toContain('one');
+    expect(readdirSync(tmp)).toEqual([]);
+  });
+
   it('says a copy held after the rebase (the suite failed on the rebased tree), with the reason', () => {
     const r = run({ PUSH: 'held', MOVED_ROWS: '0', COMPARE_ROWS: '0' }, { moved: 'none\n', compare: 'none\n', reason: 'after rebasing onto abc, the whole suite failed: FAIL tests/x.test.ts' });
     expect(r.writes).toEqual([expect.stringMatching(/^gh issue create /)]);
@@ -245,5 +277,35 @@ describe('scripts/roster-check-issue.sh', () => {
   it('refuses to run without a sport', () => {
     const r = spawnSync('bash', [SCRIPT], { encoding: 'utf8' });
     expect(r.status).toBe(1);
+  });
+});
+
+describe('scripts/fenced-block.sh', () => {
+  const fenced = (text: string, max?: number) => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'fenced-block-'));
+    scratch.push(dir);
+    const file = path.join(dir, 'in.txt');
+    writeFileSync(file, text);
+    const r = spawnSync('bash', [path.join(REPO, 'scripts', 'fenced-block.sh'), file, ...(max === undefined ? [] : [String(max)])], { encoding: 'utf8' });
+    return r.stdout;
+  };
+
+  it('sizes the fence from the text it keeps: a long run of backticks on a line the cut drops does not widen it', () => {
+    const text = `${Array.from({ length: 50 }, (_, i) => `line ${i} abcdefghij`).join('\n')}\nx${'`'.repeat(30)}\n`;
+    const out = fenced(text, 300);
+    expect(out.split('\n')[0]).toBe('```');
+    expect(out).toContain('(cut: ');
+    expect(out).not.toContain('`'.repeat(4));
+    // Uncut, the same text needs a fence of 31.
+    expect(fenced(text).split('\n')[0]).toBe('`'.repeat(31));
+  });
+
+  it('keeps the whole block, both fences and the cut notice, within the max', () => {
+    for (const max of [120, 300, 1000]) {
+      const text = `${Array.from({ length: 200 }, (_, i) => `row ${i} ${'é'.repeat(10)}`).join('\n')}\n`;
+      expect(Buffer.byteLength(fenced(text, max)), String(max)).toBeLessThanOrEqual(max);
+    }
+    // A text that fits with its fences is not cut.
+    expect(fenced('short\n', 100)).toBe('```\nshort\n```\n');
   });
 });

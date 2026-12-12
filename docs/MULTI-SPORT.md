@@ -1125,7 +1125,13 @@ tests and green on its own:
    player". The suite is bounded by `timeout` in both steps that run it, so a hung suite is a held copy with a reason, and
    the issue is written whenever the decision step ran. A source of any kind whose address is a TM2Sign roster is checked.
    The issue's body is edited before a reopen, a report that ran and printed nothing is told from one that did not run, and
-   with two open issues of the title the newest is edited and the log says so.
+   with two open issues of the title the newest is edited and the log says so. A last pass on the bot review of #320
+   (2026-12-12): every source of one address is checked; the verdict and the change line are one line whatever a club's
+   name holds; a failed commit never closes the issue, which only the default branch writes; the rebase path compares
+   again, never amends a commit upstream already holds, and regenerates both reports; the restore of the committed copy is
+   checked; the three commands refuse a flag they do not know; `--write` reads the ties before the pages' drift filter,
+   the list the file test reads; a base entry kept for a tie the change edits fails `ci`, which compares with the merge
+   commit's first parent; a fence is sized from the text kept.
 3. *The event file.* `lib/ncva/` (registry, schema, loader), `scripts/fetch-ncva.ts` (the whole-event read only;
    the day read comes with the first tournament), a trimmed fixture from event
    2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league's 14s to 18s committed as `data/volleyball/ncva-power-league-2025-26.json`, with `seasonFileNames` and

@@ -11,7 +11,7 @@
  */
 
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -37,6 +37,7 @@ import {
 } from '../lib/players/moved-ties';
 import { rosterTeamId, rosterUrl } from '../lib/sources/tm2sign';
 import { keptClubSlugs } from '../scripts/fetch-club-rosters-ncva.mjs';
+import { parseArgs } from '../scripts/moved-club-ties';
 import { carryForward, withCarryNote } from '../scripts/lib/club-rosters-carry.mjs';
 import { copyFailures, type ClubsForCopy } from './club-rosters-expectations';
 import { REPO, runScript } from './helpers';
@@ -122,6 +123,11 @@ describe('findMovedTies', () => {
   it('finds a roster by the team’s row id in the address, whatever the team is now called', () => {
     const renamed = team(100, { name: 'Rock 16 Gold', players: [['Ann', 'Lee']] });
     expect(kinds([tie('Ann Lee', 100)], [renamed])).toEqual([]);
+    // The address the tie gives is not the team's own spelling of it ("0100"): found by the row id, never "roster gone".
+    const padded = rosterUrl(100).replace('/100/', '/0100/');
+    const spelled = (fullName: string) => tie(fullName, 100, { sources: [{ url: padded, kind: 'league-roster', sourceDate: '2026-27' }] });
+    expect(kinds([spelled('Ann Lee')], [renamed])).toEqual([]);
+    expect(findMovedTies([spelled('Dee Fox')], copy([renamed])).map((f) => [f.kinds, f.citedTeam, f.url])).toEqual([[['not-listed'], 'Rock 16 Gold', padded]]);
   });
 
   it('names a team renamed or moved to another age group, against the tie’s quote, and a team that is another club’s now', () => {
@@ -236,6 +242,15 @@ describe('findMovedTies', () => {
     const t = tie('Dee Fox', 100);
     t.sources = [...t.sources, ...t.sources, { url: rosterUrl(105), kind: 'league-roster', sourceDate: '2026-27' }];
     expect(findMovedTies([t], copy([home])).map((f) => f.url)).toEqual([rosterUrl(100), rosterUrl(105)]);
+  });
+
+  it('checks every source of one address, and gives the address one row with the kinds of all of them', () => {
+    const quoted = (quote: string) => ({ url: rosterUrl(100), kind: 'league-roster', sourceDate: '2026-27', quote });
+    const t = tie('Dee Fox', 100, { sources: [quoted('Rock 16 Red (16s) | Fox, Dee'), quoted('Rock 16 Old (16s) | Fox, Dee')] });
+    expect(checkCitations([t], copy([home])).map((c) => c.problems)).toEqual([['not-listed'], ['not-listed', 'team-differs']]);
+    const found = findMovedTies([t], copy([home]));
+    expect(found.map((f) => [f.url, f.kinds])).toEqual([[rosterUrl(100), ['not-listed', 'team-differs']]]);
+    expect(staleCitationsOf(found).map((c) => c.kind)).toEqual(['not-listed', 'team-differs']);
   });
 
   it('orders the findings by school, then player', () => {
@@ -544,6 +559,16 @@ describe('copies the weekly run could commit pass every expectation the suite ha
     expect(failures(text, view(edited)).flatMap(([, f]) => f).join('\n')).toContain('the quote names another player');
   });
 
+  it('a second source of one address quoting another player fails, though the first is backed', () => {
+    const edited = TIES.map((t) => (t.fullName === 'Bo Park' ? { ...t, sources: [t.sources[0], { ...t.sources[0], quote: 'Rock 16 Red (16s) | Lee, Ann' }] } : t));
+    expect(failures(BASE, view(edited)).flatMap(([, f]) => f).join('\n')).toContain('Bo Park (rock, current) cites Rock 16 Red: the quote names another player (Rock 16 Red (16s) | Lee, Ann)');
+    // The same source twice is still one row and one stored entry per kind.
+    const twice = TIES.map((t) => (t.fullName === 'Ann Lee' ? { ...t, sources: [t.sources[0], t.sources[0]] } : t));
+    const text = next(edit([9201], without('Ann Lee')), twice);
+    expect(stored(text)).toEqual([`${id('Ann Lee')} not-listed 9201`]);
+    expect(failures(text, view(twice))).toEqual([]);
+  });
+
   it('a tie a person adds that cites a roster which does not list the player still fails, on the base and on every copy above', () => {
     const added = madeTie('Nobody Listed', 9201, 'rock');
     const ties = [...TIES, added];
@@ -583,6 +608,12 @@ describe('copies the weekly run could commit pass every expectation the suite ha
     expect(parse(after).clubSlugs['tm2-Other Volleyball']).toBe('other');
     expect(stored(after)).toEqual([]);
     expect(failures(after)).toEqual([]);
+  });
+
+  it('a tie that spells a carried roster’s address with its row id padded ("09206") rests on that carried roster, and the copy passes', () => {
+    const padded = TIES.map((t) => (t.fullName === 'Jo Kim' ? { ...t, sources: [{ ...t.sources[0], url: rosterUrl(9206).replace('/9206/', '/09206/') }] } : t));
+    expect(findCarriedTies(padded, base).map((c) => c.fullName)).toEqual(['Jo Kim']);
+    expect(failures(BASE, view(padded))).toEqual([]);
   });
 
   it('keeps the stored list in the content key, so a list that moved is a change', () => {
@@ -665,10 +696,20 @@ describe('a stored entry for a tie the same change wrote (the pull-request check
     }
   });
 
-  it('allows an entry for a tie the change leaves as it was (the copy moved under it), an entry the base had, and an entry for a tie the change removes', () => {
+  it('names an entry the base already stored for a tie the change edits, while it still excuses a finding (another wrong club rides on the old entry)', () => {
+    const had = { ...before, stale: [s('p-ann', URL_A, 'club-differs')] };
+    const after = { memberships: [m('p-ann', URL_A, { club: 'third' }), m('p-bo', URL_B)], stale: [s('p-ann', URL_A, 'club-differs')] };
+    const key = `p-ann\n${URL_A}\nclub-differs`;
+    expect(staleEntriesForEditedTies(had, after, new Set([key]))).toEqual([s('p-ann', URL_A, 'club-differs')]);
+    expect(staleEntriesForEditedTies(had, after)).toEqual([s('p-ann', URL_A, 'club-differs')]);
+    // The edit fixed the tie: the old entry excuses nothing now, and the next weekly write drops it.
+    expect(staleEntriesForEditedTies(had, after, new Set())).toEqual([]);
+  });
+
+  it('allows an entry for a tie the change leaves as it was (the copy moved under it), an entry the base had for a tie it leaves alone, and an entry for a tie the change removes', () => {
     expect(staleEntriesForEditedTies(before, { memberships: before.memberships, stale: [s('p-ann', URL_A)] })).toEqual([]);
     const had = { ...before, stale: [s('p-ann', URL_A)] };
-    expect(staleEntriesForEditedTies(had, { memberships: [m('p-ann', URL_A, { club: 'other' }), m('p-bo', URL_B)], stale: [s('p-ann', URL_A)] })).toEqual([]);
+    expect(staleEntriesForEditedTies(had, { memberships: [m('p-ann', URL_A), m('p-bo', URL_B, { club: 'other' })], stale: [s('p-ann', URL_A)] }, new Set([`p-ann\n${URL_A}\nnot-listed`]))).toEqual([]);
     expect(staleEntriesForEditedTies(before, { memberships: [m('p-bo', URL_B)], stale: [s('p-ann', URL_A)] })).toEqual([]);
     // A field the citation does not rest on (its basis, its confidence) is no edit of it.
     expect(staleEntriesForEditedTies(before, { memberships: [{ ...m('p-ann', URL_A), basis: 'reworded' } as MembershipForCheck, m('p-bo', URL_B)], stale: [s('p-ann', URL_A)] })).toEqual([]);
@@ -708,6 +749,34 @@ describe('a stored entry for a tie the same change wrote (the pull-request check
       // A base that is not a commit here is a usage error, never a base with no ties.
       expect(run('--base', 'origin/nowhere').status).toBe(2);
       expect(run().status).toBe(2);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('pnpm moved-club-ties:volleyball: its command line, checked before anything is read or written', () => {
+  it('takes --write and --json <path>, and nothing else', () => {
+    expect(parseArgs([])).toEqual({ write: false, jsonPath: null });
+    expect(parseArgs(['--write', '--json', 'out.json'])).toEqual({ write: true, jsonPath: 'out.json' });
+    expect(parseArgs(['--json', 'out.json', '--write'])).toEqual({ write: true, jsonPath: 'out.json' });
+    for (const bad of [['--wrtie'], ['--write', '--wrtie'], ['--json', '--write'], ['--json'], ['--json', 'a', '--json', 'b'], ['--write', '--write'], ['extra']]) {
+      expect(parseArgs(bad), bad.join(' ')).toBeNull();
+    }
+  });
+
+  it('exits 2 with its usage on a bad command line, writing nothing', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'moved-club-ties-args-'));
+    try {
+      const r = runScript('scripts/moved-club-ties.ts', ['--json', '--write'], { cwd: dir, env: { ...process.env, SCVAL_SPORT: 'volleyball' } });
+      expect(r.status).toBe(2);
+      expect(r.stderr).toContain('Usage: pnpm moved-club-ties:volleyball [--write] [--json <path>]');
+      expect(existsSync(path.join(dir, '--write'))).toBe(false);
+      expect(runScript('scripts/moved-club-ties.ts', ['--wrtie'], { cwd: dir, env: { ...process.env, SCVAL_SPORT: 'volleyball' } }).status).toBe(2);
+      // The other two commands of the check refuse a flag they do not know, too.
+      expect(runScript('scripts/club-rosters-changed.ts', ['--x', 'b.json'], { cwd: dir }).status).toBe(2);
+      expect(runScript('scripts/stale-citations-check.ts', ['--base', 'main', '--githb'], { cwd: dir }).status).toBe(2);
+      expect(runScript('scripts/stale-citations-check.ts', ['--base', '--github'], { cwd: dir }).status).toBe(2);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

@@ -223,6 +223,21 @@ describe('the change line names the club names that went and came (the club map 
     expect(changeLine(describeChange(base, base))).not.toContain('club names');
   });
 
+  it('puts a club name holding a line break on one line, in the change line and in the script’s verdict; the copy keeps it', () => {
+    const evil = 'Evil\nchanged=true\r\u0007held=false';
+    const after = { ...base, teams: [...base.teams, { ...base.teams[0], clubId: evil, clubName: evil, teamId: 9600, url: rosterUrl(9600) }] };
+    const line = changeLine(describeChange(base, after));
+    expect(line).toContain('1 new club names with no record mapped: Evil changed=true held=false');
+    expect(line).not.toMatch(/[\n\r\u0007]/);
+    const [a, b] = [path.join(dir, 'a.json'), path.join(dir, 'b.json')];
+    writeFileSync(a, JSON.stringify(base));
+    writeFileSync(b, JSON.stringify({ ...after, counts: { ...base.counts, teams: after.teams.length, players: after.teams.reduce((n, t) => n + t.players.length, 0) } }));
+    const v = verdict(a, b);
+    expect(v).toMatch(/^changed: /);
+    expect(v).not.toMatch(/[\n\r\u0007]/);
+    expect(read(b).teams.at(-1)!.clubName).toBe(evil);
+  });
+
   it('shows five names, then how many more', () => {
     const teams = Array.from({ length: 7 }, (_, i) => ({ ...base.teams[0], clubId: `New ${i}`, clubName: `New ${i}`, teamId: 9500 + i, url: rosterUrl(9500 + i) }));
     const c = describeChange(base, { ...base, teams: [...base.teams, ...teams] });

@@ -16,7 +16,8 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
-import { staleEntriesForEditedTies, type MembershipForCheck, type StaleCitation } from '../lib/players/moved-ties';
+import { ClubRostersFileSchema } from '../lib/players/club-rosters';
+import { findMovedTies, staleCitationsOf, staleEntriesForEditedTies, staleEntryKey, type MembershipForCheck, type StaleCitation, type TieToCheck } from '../lib/players/moved-ties';
 import { runCliIfMain } from './cli';
 
 const CLUBS = 'data/volleyball/clubs.json';
@@ -52,9 +53,16 @@ export function main(argv: readonly string[] = process.argv.slice(2)): number {
     console.error(`stale-citations-check: ${base} is not a commit here (fetch it first)`);
     return 2;
   }
-  const own = staleEntriesForEditedTies(side(base), side(null));
+  // The entries the working tree's copy needs now, for its memberships (by the name each membership keeps): a base entry for
+  // an edited tie fails only while it still excuses one of them.
+  const copy = ClubRostersFileSchema.safeParse(readAt(null, COPY));
+  const after = side(null);
+  const stillFound = copy.success
+    ? new Set(staleCitationsOf(findMovedTies(after.memberships.map((m) => ({ ...m, fullName: m.name ?? '', teamSlug: '', clubTeam: m.clubTeam ?? null }) as unknown as TieToCheck), copy.data)).map(staleEntryKey))
+    : undefined;
+  const own = staleEntriesForEditedTies(side(base), after, stillFound);
   for (const c of own) {
-    const line = `${COPY}: staleCitations stores ${c.kind} for ${c.playerId} ${c.url}, a tie source this change adds or edits in ${CLUBS}: the copy does not back it, so fix the tie (or remove the entry); --write is for after a fetch, never to excuse a tie just written`;
+    const line = `${COPY}: staleCitations stores ${c.kind} for ${c.playerId} ${c.url}, a tie source this change adds or edits in ${CLUBS}: the copy does not back it, so fix the tie (or remove the entry); --write is for after a fetch, never to excuse a tie just written or edited`;
     console.log(line);
     if (argv.includes('--github')) console.log(`::error file=${COPY}::${line}`);
   }

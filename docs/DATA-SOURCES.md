@@ -4397,8 +4397,10 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   workflow runs right after the fetch and again after a rebase, and `tests/club-rosters-file.test.ts` asks the same rule and
   requires each problem stored, kind for kind; what does not depend on the copy (the quote names the player, the tie's other
   fields) is asked of every citation, stored or not. The gate before the commit is the whole suite, `pnpm test`, on the
-  tree to be committed, run again after a rebase that moved the base: a copy that fails it is held, not committed, and the
-  issue names the failed tests. Only the current ties' findings and the comparison's matches go to the issue as rows (a
+  tree to be committed, run again after a rebase that moved the base (with `--write` and the comparison against the new
+  base's copy, a refusal or no change left holding the copy; a refresh the branch already held, its commit dropped by the
+  rebase, counts as pushed): a copy that fails it is held, not committed, and the issue names the failed tests; a `git
+  commit` that fails is said like a failed push and never closes the issue, which only a run on the default branch writes. Only the current ties' findings and the comparison's matches go to the issue as rows (a
   past tie's finding is shown in its own short section, nothing to do); the issue is one, edited in place, closed when both
   are empty and reopened by the next run with rows. Nothing in the weekly run writes a tie. `--write` is for after a fetch
   (and for a pull request tested before a weekly commit that merged after it), never after a hand edit: it prints each

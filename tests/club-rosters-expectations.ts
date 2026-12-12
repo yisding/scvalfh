@@ -149,8 +149,10 @@ export function copyFailures(sport: CopySport, text: string, clubs: ClubsForCopy
     if (carriedTeams.length === 0 && note.length > 0) fail('carried', 'a carry note and no carried team');
     for (const n of note) if (READ_ON.test(n)) fail('carried', `the carry note dates a read: ${n}`);
     const findings = new Set(findMovedTies(ties, file).map((f) => `${f.playerId}\n${f.url}`));
+    // The cited team as checkCitations finds it: by address, else by the row id in it (a citation may spell the id "09201").
+    const citedTeam = (url: string) => file.teams.find((t) => t.url === url) ?? file.teams.find((t) => rosterTeamId(url) !== null && rosterTeamId(t.url) === rosterTeamId(url));
     for (const c of findCarriedTies(ties, file)) {
-      if (!file.teams.some((t) => t.url === c.url && t.carriedForward)) fail('carried', `${c.fullName}: ${c.url} is not carried`);
+      if (!citedTeam(c.url)?.carriedForward) fail('carried', `${c.fullName}: ${c.url} is not carried`);
       if (findings.has(`${c.playerId}\n${c.url}`)) fail('carried', `${c.fullName}: ${c.url} is both carried and a finding`);
     }
 
