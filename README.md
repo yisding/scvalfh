@@ -2187,6 +2187,12 @@ and its club record is the one any of its rows' clubs maps to.
 **The file is read at build time only** (`lib/ncva/ncva.ts`, with `node:fs`, never imported), so it is never in the
 Cloudflare Worker: a page that shows it is prerendered (`dynamicParams = false`), and on the Worker the loader gives
 no events. `tests/ncva-file.test.ts` fails on any import of an `ncva-*.json` file. No page shows it yet.
+**How a tie reaches a team's page** (2026-12-12; "Ready to build", item 4). A tie made from a league roster cites its address
+(`…/scheduler-teams/<id>/roster`), and `<id>` is a row id of a team in the event file; `joinClubTeams`
+(`lib/players/club-teams.ts`, pure, given `ncvaEvents()` and the ties) gives `playerId → club teams`, `club team → playerIds`
+and the events a club plays, from the row id and the source's `sourceDate` (the club season), never from the free-text club
+team and never from `club-rosters.json`. A season with no file (the 2027 league until it has one) links nothing.
+`tests/club-teams.test.ts` holds every citation of a season with a file to a team of it at the tie's club.
 
 Not done yet: the hosting project and its domain, the CCS Volleyball Bylaws'
 allocation of the field, and the smoke and axe passes on this build. Both scripts follow the home switch
