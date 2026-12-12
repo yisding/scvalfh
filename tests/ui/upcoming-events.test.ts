@@ -67,6 +67,35 @@ describe('the registry', () => {
       for (const slug of entry!.clubs) expect(getClub(slug), slug).toBeDefined();
     }
   });
+
+  it('names its own clubs only from the site’s clubs, each with its page among the sources', () => {
+    expect(UPCOMING_EVENTS.winterescape.clubs).toEqual(['htc']);
+    expect(UPCOMING_EVENTS.sunshine.clubs).toEqual([]);
+    for (const id of UPCOMING_EVENT_IDS) {
+      const e = UPCOMING_EVENTS[id];
+      for (const slug of e.clubs) {
+        const club = getClub(slug);
+        expect(club, slug).toBeDefined();
+        const host = new URL(club!.website!).host;
+        expect(e.sources.some((s) => new URL(s.url).host === host), `${slug} has a source on ${host}`).toBe(true);
+      }
+    }
+  });
+
+  it('quotes the hours it prints, and links a coach list that is a source', () => {
+    for (const id of UPCOMING_EVENT_IDS) {
+      const e = UPCOMING_EVENTS[id];
+      expect(e.hours.map((h) => h.day.slice(0, 3))).toEqual(['Fri', 'Sat', 'Sun']);
+      expect(e.hoursNotes.length).toBeGreaterThan(0);
+      expect(e.coachList!.url).toMatch(/^https:\/\//);
+      const page = e.coachList!.url.split('#')[0];
+      expect(e.sources.some((s) => s.url === page), page).toBe(true);
+    }
+    const winterQuotes = squash(UPCOMING_EVENTS.winterescape.sources.map((s) => s.quote).join(' '));
+    for (const q of ['10:00 a.m. – 10:00 p.m.', '8am – 2pm', '4pm – 10pm', '8:00 a.m. – 3:00 p.m.']) expect(winterQuotes).toContain(q);
+    const sunshineQuotes = squash(UPCOMING_EVENTS.sunshine.sources.map((s) => s.quote).join(' '));
+    for (const q of ['U-10 - 12:00 p.m. ET', 'U-16 - 3:00 p.m. ET', 'U-19 - 5:00 p.m. ET']) expect(sunshineQuotes).toContain(q);
+  });
 });
 
 describe('the pages', () => {
@@ -79,11 +108,25 @@ describe('the pages', () => {
     for (const d of UPCOMING_EVENTS.sunshine.divisions) expect(stripTags(sunshine)).toContain(d);
   });
 
-  it('shows no game, pool or score it does not have, and no game hours the organizer has not posted', () => {
+  it('shows no game, pool or score it does not have', () => {
     for (const html of [winter, sunshine]) {
       expect(html).not.toMatch(/data-fest-card|sx-tabs|Pool [A-Z]\b/);
     }
-    expect(winter).not.toContain('id="hours"');
+  });
+
+  it('print the game hours the organizer posts, by day, and what it says about them', () => {
+    for (const [html, id] of [[winter, 'winterescape'], [sunshine, 'sunshine']] as const) {
+      const e = UPCOMING_EVENTS[id];
+      expect(html).toContain('id="hours"');
+      const text = stripTags(html);
+      for (const h of e.hours) {
+        expect(text).toContain(h.day);
+        expect(text).toContain(h.hours);
+      }
+      for (const n of e.hoursNotes) expect(text).toContain(n);
+    }
+    expect(stripTags(winter)).toContain('8 AM – 2 PM and 4 – 10 PM ET');
+    expect(stripTags(sunshine)).toContain('U-10 noon');
   });
 
   it('link the organizer, the sources and last year’s results', () => {
@@ -91,12 +134,29 @@ describe('the pages', () => {
     expect(sunshine).toContain(`href="${UPCOMING_EVENTS.sunshine.infoUrl}"`);
     expect(sunshine).toContain(`href="${UPCOMING_EVENTS.sunshine.lastEdition!.url}"`);
     for (const s of UPCOMING_EVENTS.sunshine.sources) expect(sunshine).toContain(`href="${s.url}"`);
+    for (const s of UPCOMING_EVENTS.winterescape.sources) expect(winter).toContain(`href="${s.url}"`);
   });
 
-  it('list the Northern California clubs the club calendar enters, linked to their pages', () => {
-    expect(sunshine).toContain('id="norcal"');
+  it('link the organizer’s list of college coaches', () => {
+    expect(winter).toContain(`href="${UPCOMING_EVENTS.winterescape.coachList!.url}"`);
+    expect(sunshine).toContain(`href="${UPCOMING_EVENTS.sunshine.coachList!.url}"`);
+    for (const html of [winter, sunshine]) expect(stripTags(html)).toContain('College coaches signed up to attend:');
+  });
+
+  it('list the clubs entered, linked to their pages: the club calendar’s, and the registry’s own', () => {
+    // Sunshine: SF Hawks, from the club calendar, under its Northern California heading with the calendar's link.
+    expect(sunshine).toContain('id="clubs"');
     expect(sunshine).toContain('href="/clubs/sf-hawks"');
-    expect(winter).not.toContain('id="norcal"');
+    expect(sunshine).toMatch(/id="clubs"><div><h2[^>]*>Northern California clubs</);
+    expect(sunshine).toContain('href="/club-calendar"');
+    expect(stripTags(sunshine)).toContain('the clubs are from the club calendar, which cites each club’s page');
+    // Winter Escape: HTC, a San Diego club the calendar does not carry, so the heading claims the state only.
+    expect(winter).toContain('id="clubs"');
+    expect(winter).toContain('href="/clubs/htc"');
+    expect(winter).toMatch(/id="clubs"><div><h2[^>]*>California clubs</);
+    expect(winter).not.toContain('Northern California clubs');
+    expect(winter).not.toContain('href="/club-calendar"');
+    expect(stripTags(winter)).toContain('the clubs are from their own pages, listed here too');
   });
 
   it('have their own canonical URL and an unofficial description', () => {

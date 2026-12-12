@@ -3198,6 +3198,20 @@ description, a calendar feed's markup or a tab the script does not open). What e
   Rippers' spring page lists it). Stanford's shop had nothing for 2027, Cal's 6v6 page still says
   "March 2027" only, and no page gave a date for the Bay Area Hawks Cup, Queens of the Turf or
   Thunderstruck. Web searches found no other 2027 Northern California tournament.
+- **Re-check of 2026-12-12**: every source of the events still to come and of those with no dates posted
+  was fetched and its quote matched on the page again (the two UC Davis TotalCamps pages, the 4Goals LeagueApps
+  page and Infinity's Playpass page in Chromium; the Stick Together feed's four after unfolding its lines), with
+  the six resources. One quote had gone: SF Hawks' list no longer gives "May 29 – 31, 2027" for Cal Cup but
+  "End of Season Tournament (Cal Cup or Replacement)" with "TBD" for the dates and place, and calcup.com still
+  says the tournament is on hold, so `cal-cup-2027` is now `expected` (usually Memorial Day weekend; last held
+  May 22–25, 2026) and sits with the events that have no dates posted. UC Davis's 11v11 team entries were still
+  sold out, with house-team places for field players only. The Stick Together feed's last entry was a Dec 12
+  clinic; the NCFHA calendar had nothing upcoming. HTC California's tournament pages
+  (`htcfieldhockey.com/events/…`) were read for the first time: they list the 4Goals Challenge (Jan 30–31), the UC
+  Davis 11v11 (its U19 High Performance group) and the Cal 6v6 (Mar 5–7), so `htc` joins those three events'
+  `clubs`, the first Southern California club tagged (the file's notes say the others' pages were not swept).
+  Its youth jamboree (Feb 7, La Jolla, kindergarten to grade 8) is left out: Southern California, and no
+  Northern California club lists it. `capturedAt` moves to 2026-12-12, so the page's "under way" split is that day's.
 - **Last season for clubs with no 2026-27 schedule (2026-11-29)**: every Northern California club with
   no dated event in the 2026-27 season was crawled in Chromium for the tournaments its own pages list.
   NorCal Impact's tournaments page (`norcalimpactfh.weebly.com/tournaments.html`) has a "Spring 2026
@@ -4285,6 +4299,33 @@ is quoted in the registry's `sources`.
   Festival of Nov 26–28), while Shooting Star, still under way, answered 200; `TournamentResultsLastUpdated.aspx` still
   answers for all of them, and the public HTML pages still work. So the full feed has to be read while an event is on,
   which the refresh workflows' windows already do.
+
+**Re-read 2026-12-12.** Neither schedule was posted.
+
+- **Sunshine Showcase.** The Schedule, Map and Teams tabs and the regulation links were still placeholders (`#`). New
+  on the page: "End Times by Age Division for Sunday, January 24" (U-10 12:00 p.m., U-12 4:00 p.m., both U-14 7v7
+  divisions 2:00 p.m., U-14 11v11 5:00 p.m., U-16 3:00 p.m., U-19 5:00 p.m. ET), team check-in on Thursday, January 21
+  (time "TBD"), a waitlist in place of open registration, and two lists that answer: `…/sunshine-showcase/college-coaches`
+  ("2027 Sunshine Showcase College Coaches", about 35 programs) and `…/guestlist` (guest players looking for a team,
+  with their contact details: never read into the site). `…/teams` answers 404.
+- **NFHCA Winter Escape Showcase.** nfhca.org and performancesportevents.com both answer curl's own user agent with a
+  200; a request sent as "Mozilla/5.0" gets Cloudflare's 403 block page. The NFHCA page adds "Registration Closed" and "SCHEDULE: FRIDAY, JAN 15 10:00 a.m. – 10:00 p.m. Games;
+  SATURDAY, JAN 16 8:00 a.m. – 10:00 p.m. Games + Showcase Events + Ready2Play Skills Stations; SUNDAY, JAN 17 8:00
+  a.m. – 3:00 p.m. Games". Performance Sport Events' page
+  (https://performancesportevents.com/tournament/nfhca-winter-escape-showcase-2027/) gives the divisions ("7 vs 7
+  Games: U10, U12 & U14, Maximum of 12 players", "11 vs 11 Games: OPEN Division, Maximum of 18 players"), Saturday as
+  "Games: 8am – 2pm SHOWCASE BREAK: 2pm – 4pm (Open Division Athletes ONLY!) … Games: 4pm – 10pm", "The NFHCA WES does
+  not recognize pool winners", a waitlist for Open, U14 and U12, and under "College Coach Attendance" a list of the
+  colleges attending, "updated until the date of the event". Neither page links a schedule, an app or TourneyMachine.
+- **Finding the TourneyMachine tournament.** Not found. TourneyMachine's own search box calls
+  `api.tourneymachine.com/v2/Tournaments/Search?query=…` (its `searchbar` bundle); it was not queried. The ids carry
+  their creation time (`h20241215…` for the Jan 17–19, 2025 Winter Escape; `h20251229…` for the Jan 23–25, 2026
+  Sunshine Showcase), so a Winter Escape tournament is likely made in mid-December and Sunshine's around New Year.
+- **California clubs.** HTC Field Hockey's page (https://www.htcfieldhockey.com/events/winter-escape-showcase-2027/):
+  "we will be taking 4 teams to the 2027 NFHCA Winter Escape Showcase. We will be taking 2 East Coast Teams and 2 West
+  Coast Teams", in the Open division. HTC California is a San Diego club in clubs.json, so it is on `/winterescape`
+  from the registry's `clubs` (DESIGN §38.4), not from the Northern California club calendar. SF Hawks' winter-teams
+  page still lists Sunshine for its U14, U16 and U19 girls.
 
 When an event's schedule is posted it is read as §1.16a was, and gets its own section.
 
