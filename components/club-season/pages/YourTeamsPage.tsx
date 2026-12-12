@@ -1,0 +1,97 @@
+import type { ReactNode } from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+
+import { buildClubFollowCss } from '../follow/follow-css';
+import { YOUR_TEAMS_PATH, yourTeamsView } from '../hub-view';
+import { LeagueHead } from '../league/LeagueParts';
+import SectionHeader from '../../ui/SectionHeader';
+
+/**
+ * /club-season/your-teams — the club teams the reader follows (DESIGN §41.8). One page for the one list a browser keeps
+ * (its entries, each a team in a season, across seasons), so one address per reader. A card for every team with a page
+ * ships hidden, and a stylesheet generated from the teams (aliases included) shows the followed ones before first paint;
+ * the page is the same HTML for every reader. A list that holds only teams this build has no card for (stale entries)
+ * shows a line saying so in place of the cards. The one client piece, PruneFollows, renders nothing: it drops stored
+ * entries this build does not have and rewrites a former slug's entry to its team's current one. `noindex` and not in
+ * the sitemap: it is a view of one browser's list, with nothing of its own for a search engine. Volleyball's alone
+ * (HAS_CLUB_LEAGUE): another build renders a 404, as the hub does.
+ *
+ * A card says only what the team's page shows and where its next or most recent day is: the name (with its code when a
+ * club-mate of the season shares it), the age groups, the club (and the season when the build has several), the day.
+ */
+export function yourTeamsMetadata(): Metadata {
+  if (!yourTeamsView()) return { title: 'Page not found' };
+  const title = 'Your teams: club volleyball';
+  return {
+    title,
+    description: 'The club volleyball teams you follow, saved in this browser only.',
+    robots: { index: false, follow: false },
+    alternates: { canonical: YOUR_TEAMS_PATH },
+  };
+}
+
+/**
+ * The pruning piece, the page's only client module. It is imported inside a branch the bundler folds on the literal
+ * `process.env.SCVAL_SPORT`, so the other builds, whose copy of this route renders a 404, carry no client chunk for it
+ * (the pattern of TeamSeasonPage's Follow control).
+ */
+async function pruneControl(): Promise<ReactNode> {
+  if (process.env.SCVAL_SPORT === 'volleyball') {
+    const { default: PruneFollows } = await import('../follow/PruneFollows');
+    return <PruneFollows />;
+  }
+  return null;
+}
+
+export async function YourTeamsPage() {
+  const view = yourTeamsView();
+  if (!view) notFound();
+  const prune = await pruneControl();
+  const css = buildClubFollowCss(view.teams, { marks: false, cards: true, empty: true, stale: true });
+  return (
+    <div className="pb-section-lg">
+      <LeagueHead
+        title="Your teams"
+        meta="Club volleyball · saved in this browser only"
+        crumbs={[{ label: 'Club season', href: '/club-season' }]}
+        stamp={view.stamp}
+      />
+      <style dangerouslySetInnerHTML={{ __html: css }} />
+      {prune}
+      <section aria-labelledby="followed" className="sx-section">
+        <SectionHeader id="followed" kicker="Teams you follow" />
+        <p data-club-empty="" className="sx-empty max-w-prose">
+          You follow no team. Follow a team from its page and it is listed here with its next or most recent day of play
+          when the scores were read. The list is saved in this browser only; following needs JavaScript.
+        </p>
+        <p hidden data-club-stale="" className="sx-empty max-w-prose">
+          None of the teams saved in this browser has a page on this site. Follow a team from its page and it is listed
+          here.
+        </p>
+        <ul className="m-0 list-none p-0">
+          {view.cards.map((c) => (
+            <li key={c.entry} hidden data-club-card={c.entry} data-club-former={c.former.length > 0 ? c.former.join(' ') : undefined} className="border-t border-hairline py-2">
+              <Link href={c.href} prefetch={false} className="sx-link text-body font-semibold">
+                {c.name}
+              </Link>{' '}
+              <span className="text-cell text-ink-2">{c.facts}</span>
+              {c.day ? ' ' : null}
+              {c.day ? (
+                <span className="block text-cell text-ink-2">
+                  {c.day.label}{' '}
+                  <Link href={c.day.link.href!} prefetch={false} className="sx-link">
+                    {c.day.link.label}
+                  </Link>
+                </span>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+export default YourTeamsPage;

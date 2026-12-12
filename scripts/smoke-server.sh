@@ -21,9 +21,9 @@
 # OG card of its own, so none is fetched), and in the field hockey build the National Hockey Festival's three fixed pages and
 # data/field-hockey/festival.json's count of /festival/<division>, /festival/clubs/<club> and /festival/teams/<team>
 # (DESIGN §35; the root OG card, so none is fetched), and /club-season in the build that has it (DESIGN §40), and in the
-# volleyball build the NCVA league's pages (DESIGN §41): exactly the event files' count of age group, round and club
-# team season pages, a sample of each holding its own content (scripts/lib/club-season-samples.ts: an age group, a
-# round, a team with players from the tracked rosters, one with none, one entered under three rows), each former
+# volleyball build the NCVA league's pages (DESIGN §41): exactly the event files' count of age group, round, day of play
+# and club team season pages, a sample of each holding its own content (scripts/lib/club-season-samples.ts: an age group, a
+# round, a day of play, a team with players from the tracked rosters, one with none, one entered under three rows), each former
 # team slug a 308 to its team's page, and an unknown age group, round, season, club or team a 404 (in every other
 # build the family is all 404s); the old anchors resolve without JavaScript (in field hockey's build: /standings
 # #de-anza #el-camino and the other section/league/division ids, the two region wrappers #norcal
@@ -232,7 +232,7 @@ sport=${SCVAL_SPORT:-field-hockey}
 # The NCVA league's pages (DESIGN §41), from the event files as the build read them: counts, samples, former slugs
 # and the addresses that must 404 (scripts/lib/club-season-samples.ts; counts 0 0 0 outside the volleyball build).
 league=$(node_modules/.bin/tsx scripts/lib/club-season-samples.ts)
-read -r _ n_league_ages n_league_rounds n_league_teams <<< "$(grep '^counts ' <<< "$league")"
+read -r _ n_league_ages n_league_rounds n_league_teams n_league_days <<< "$(grep '^counts ' <<< "$league")"
 
 # Every page the sitemap lists: the fixed routes (plus a few per-league pages by name), and each
 # generateStaticParams family with EXACTLY the snapshot's count, or data/field-hockey/clubs.json's for /clubs/
@@ -306,10 +306,11 @@ for family in "shootingstar:$n_star_divisions" "shootingstar/clubs:$n_star_clubs
   families+=" $n /${family%:*}/"
 done
 # The NCVA league's families (DESIGN §41), nested below /club-season and /clubs/<club>: exact counts, none elsewhere.
+# `day` is no event's key (lib/ncva/events.ts), so the days' pages are counted apart and left out of the age groups'.
 for family in "club-season/[^/]+/[^/]+/[^/]+:$n_league_ages:age group" "club-season/[^/]+/[^/]+/[^/]+/[^/]+:$n_league_rounds:round" \
-  "clubs/[^/]+/[^/]+/[^/]+:$n_league_teams:club team season"; do
+  "club-season/[^/]+/day/[^/]+:$n_league_days:day page" "clubs/[^/]+/[^/]+/[^/]+:$n_league_teams:club team season"; do
   IFS=: read -r pattern want what <<< "$family"
-  n=$(grep -cE "^/$pattern$" <<< "$paths" || true)
+  n=$(grep -E "^/$pattern$" <<< "$paths" | { [ "$what" = 'age group' ] && grep -vE '^/club-season/[^/]+/day/' || cat; } | grep -c . || true)
   [ "$n" = "$want" ] || fail /sitemap.xml "lists $n $what pages, expected $want (from the NCVA event files)"
   families+=" $n ${what}s"
 done
@@ -408,6 +409,11 @@ while read -r _ kind path holds; do
   page "$path"
   grep -qF "$holds" "$tmp/b" || fail "$path" "the $kind sample does not hold '$holds'"
   grep -qF 'Scores as of ' "$tmp/b" || fail "$path" "no 'Scores as of' line"
+  # The followed teams' page is noindex and no sitemap entry (DESIGN §41.8).
+  if [ "$kind" = your-teams ]; then
+    grep -qF '<meta name="robots" content="noindex' "$tmp/b" || fail "$path" "not marked noindex"
+    ! grep -qxF "$path" <<< "$paths" || fail "$path" "listed in the sitemap"
+  fi
 done < <(grep '^sample ' <<< "$league" || true)
 # A former team slug is a 308 to the team's page (next.config.ts redirects(), lib/ncva/club-season.ts).
 while read -r _ from to; do

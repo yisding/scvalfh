@@ -2475,7 +2475,8 @@ Every line is a gate, not an aspiration; §10.9 lists which ones CI enforces.
     key is written only by an explicit choice, never by following a link). No accounts, no
     analytics cookies, no third-party requests on any page (no hotlinked images, self-hosted
     fonts). *(Amended in §15; this item originally said "exactly two things". §24.3 added the region, and
-    §35.7 a fifth key in field hockey's build alone, `scvalfh.festivalTeams`, the festival teams a reader follows.)*
+    §35.7 a fifth key in field hockey's build alone, `scvalfh.festivalTeams`, the festival teams a reader follows;
+    §41.8 a fifth key in volleyball's build alone, `scvalfh.clubTeams`, the club teams a reader follows.)*
 
 ---
 
@@ -5974,7 +5975,8 @@ the smoke and axe passes had not run in CI on the volleyball build. Both are now
 
 docs/MULTI-SPORT.md, "Ready to build", item 5a. The first pages that show an NCVA event file (`lib/ncva/`, DATA-SOURCES
 §1.18), built on the archived 2026 Power League (event 2136, `data/volleyball/ncva-power-league-2025-26.json`,
-every round public and played). Item 5b adds the day page, the follow list and the hub's league blocks.
+every round public and played). Item 5b adds the day page (§41.7), the follow list (§41.8) and the hub's league
+blocks (§41.9); §41.10 has its measurements.
 
 ### 41.1 The flag and the addresses
 
@@ -6006,8 +6008,10 @@ every round public and played). Item 5b adds the day page, the follow list and t
   club and season share a name, in any event of the season, the title and h1 add the code (or the row id of a team
   without one). A team's `formerSlugs` are permanent redirects to its page (next.config.ts `redirects()`,
   `formerSlugRedirects`); the 2026 file has none.
-- **The hub** gains one section per league after "Local clubs": its name, "Standings, pools and brackets by age
-  group", and a link per age group. Item 5b replaces it with the league blocks.
+- **A day of play**: `/club-season/<season>/day/<date>` (`/club-season/2025-26/day/2026-05-09`), one page for every
+  Pacific day on which any event file of the season has a match in a round with public results (§41.7).
+- **The hub** (item 5a) gained one section per league after "Local clubs": its name, "Standings, pools and brackets
+  by age group", and a link per age group. Item 5b replaced it with the league blocks above the calendar (§41.9).
 
 ### 41.2 One page per round, not one per age group
 
@@ -6082,7 +6086,7 @@ status nor its sources to an older team's page.
 
 ### 41.5 Weight, the Worker and the gates
 
-- **Server components only**; components/club-season/** holds no `'use client'`. The pages read the loader at build
+- **Server components only** (item 5b adds one client leaf, the team page's Follow button, §41.8); the pages read the loader at build
   time (`components/club-season/league-view.ts`); none imports a data file. Their first-load JS is the hub's.
 - **No new CSS.** Every class the pages use was already in the shared stylesheet, so the other builds' CSS, and
   so their pages, are byte for byte what they were. A bracket's columns stack on a phone and sit two to a row from
@@ -6139,7 +6143,275 @@ The volleyball build at `SCVAL_BUILD_AT=2026-12-12T12:00:00Z`, against the same 
   to 2 m 30 s over five runs after (1 m 32 s the last); field hockey 1 m 23 s and 1 m 16 s before, 1 m 23 s and
   1 m 24 s after. The noise is larger than the change.
 
-### 41.7 The club page as the league's club page (item 6, 2026-12-12)
+### 41.7 A day of play
+
+The plan: "a day's 400 matches will not fit a schedule page, so a day's page shows the local teams' matches and the
+age groups' pages hold the full lists" (Requirements, `assert:budgets`), and the hub's reviewed entry, "a day of play
+`/club-season/<season>/day/<date>` (one page for every event played that day)".
+
+- **Which matches.** The matches of teams that have a page on this site in either seat, in a round whose results are
+  public. A team has a page when its `clubSlug` names a record of the clubs file: the check every team address passes
+  (`teamPath` with `clubHasRecord`), which `dayIndex(league, isClub)` takes as a parameter, and which the prerender
+  gate's day check uses too. The first version counted any `clubSlug` (`clubSlug !== null`), so a team whose club slug
+  had no record (the event file and the clubs file can drift; no team of the committed files is in that state) was
+  "local" on the day page with no page to link (the second review of item 5b). A match of a hidden round is on no page; a day whose every match is hidden has no page
+  (`dayIndex`, lib/ncva/club-day.ts). A day listed in `event.dates` with no match gets no page either: the hub names
+  it, as text with no link (the archived file lists Feb 28 and Mar 1 with no match). The 2026 file has 20 days with
+  matches; the local matches are 178 of 212 on the first (Jan 10), 535 of 593 on the busiest (May 9), 427 of 476 on the
+  last (May 10) and 522 of 594 on the day with most matches in all (Feb 7), so the page cannot hold the whole day, and
+  says so.
+- **Which day.** A match's day is the Pacific date of its start instant, never the UTC date: a match at 11:59 PM PST on
+  Mar 13 is Mar 13, one at 12:00 AM PST is Mar 14, and Mar 14, 2027 is 23 hours long. Within a day, matches are in the
+  order of the instant (`byInstant`: start, then court, then the label in reading order, so match 2 comes before match
+  10), so the fall-back hour's two 1:30 AMs are in the order played. tests/ncva-club-day.test.ts holds both changes.
+- **Grouping.** Age group (the file's order), then site (alphabetical by name), then time. The court is a column of
+  the match row. Each age group heading says how many of the day's matches it holds and links the age group's page.
+- **Two events on one day.** One page per season and day, one section per event (its title, "535 of 593 matches", the
+  note and the age groups under it). The stamp is the oldest `fetchedAt` among the events, so no score is older than
+  the stamp says. The page is built from `dayViewOf(entries, season, day)`, which tests/ui/club-hub.test.ts gives two
+  in-memory events; the archived season has one, so no committed page shows it.
+- **Says what it lists.** Each event's section carries: "This page lists the matches of the local clubs’ teams, the
+  teams that have a page on this site; the other N matches of the day are not listed here. Every match of an age group
+  is on its page and its rounds’ pages." with the age groups' links. N counts the matches of rounds with public
+  results only, and nothing is said of the others: no sentence, number or mark says that a hidden round plays that day
+  (the review of item 5b found the first version's "Not shown: N matches of rounds whose results the NCVA has not made
+  public" gave away a hidden round's schedule; it is gone, and tests/ui/club-hub.test.ts holds a day with a hidden
+  round to the page without it). tests/ncva-club-day-data.test.ts recounts N for every day of the committed file from
+  the JSON alone.
+- **Links.** A team name goes to its season page, a match's "Qualifier Round 1 · Pool 3 · match 2" to its pool or
+  bracket on the round page, the age group heading to its page; previous and next day join the season's days. The
+  day page is linked from the hub's league block (every day), a team page's day strips ("Day of play") and a round
+  page's dates.
+- **Withheld results (§41.3).** A match of a round whose results are not public, or of any round while the event's flag
+  is off, is on no day page, in no count and in no link; a day whose matches are all of that kind has no page and is
+  named nowhere (`dayIndex`). Set points go through `pointsWords`, so a set with a side over 99 prints "score mistyped
+  at the source". A seat filled from a hidden round prints "From <round name>" (`seatSourceWords`). A team's card is
+  one a team and season whatever events hold it, named by the team page's title (its code when a club-mate has the same
+  name), and its day jump goes to its first shown match.
+- **Outline.** h1 the day; h2 "Teams you follow" (the whole block ships `hidden` and a rule shows it once a team is
+  followed, so a reader who follows nothing sees none of it; none is listed when none of the followed plays that day);
+  h2 per event; h3 age group; h4 site. No level is skipped.
+- **Weight.** The largest day (Sat May 9, 2026, 535 local matches of 593) is 1,856,027 B of HTML, 95,594 B gzip
+  (level 9); the smallest is 40,222 B (Jan 11). A new line, 0.9 × `schedule` (§24.6's rule: 95,594 × 1.12 /
+  120,444 = 0.889, rounded up) = 108,400 B: the largest day is 88 % of its line, a headroom of
+  12 %, thin. A season with more local teams, or two events on one day, may need the line looked at.
+  No existing line moved.
+
+### 41.8 The follow list
+
+The plan: "A team's slug does not change during a season: follow lists store it", a team with no code has "its follow
+entry … that slug", "If the source gives it a code mid-season, the code's page takes over and the old slug forwards
+to it", and "/about's Privacy section counts what the browser stores; a follow list for the club season changes the
+count."
+
+- **What is stored.** `scvalfh.clubTeams`: follow entries, space-separated, at most 40 (§35.7's number), each a
+  season and a team slug, `2025-26/g16aaa1nc`, checked against `^\d{4}-\d{2}/[a-z0-9-]+$` where read (the head script
+  and `parseClubFollows` hold the same pattern; an entry of any other form is dropped there, and the next write leaves it
+  out). A follow is of one team in one season: a club gives its code to another group of players the next season, so a
+  slug alone named two teams. The first version stored the bare slug; with a second season's file one stored slug
+  revealed both seasons' cards (and two cards had one React key), and following last season's team marked this
+  season's on the day pages and showed "Following" on its page (the second review of item 5b decided the season is part
+  of the entry). Nothing had shipped, so a stored bare slug is not migrated: it is dropped where it is read, which
+  throws nothing and leaves the page unmarked. /about's Privacy section counts four things in a build with neither the festival
+  nor the club league, five in volleyball's, six in field hockey's (`PrivacySection`; field hockey's text is
+  unchanged). §10.12 notes the key.
+- **The festival's pattern, with a list of its own.** A head script in the root layout (only when `HAS_CLUB_LEAGUE`)
+  stamps `<html data-club-follow="2025-26/slug …">` before first paint; generated CSS in `@layer base` keys every mark
+  off that attribute, with every value quoted (`[data-club-follow~="2025-26/g16aaa1nc"] [data-club-card="2025-26/g16aaa1nc"]`:
+  an entry has no space or quote, so it is one `~=` word; `buildClubFollowCss` throws at build time on anything else).
+  The cards' `data-club-card`, the day rows' `data-club-team` and the `data-club-former` of a card carry entries too.
+  The festival's modules are untouched: another key and another attribute, so a club team and a festival team never
+  mark each other. The script is 504 B in the page (487 B of script; 491 B before the season went into the entry) and
+  ships on every volleyball page; with storage blocked
+  the page is unmarked. It takes the place of the festival's script in the head (a build with both would lose one, so
+  `app/layout.tsx` throws at build time for such a build, and tests/ui/club-follow.test.ts holds that no sport has
+  both).
+- **No layout shift, no hydration mismatch, a no-JS state.** The cards of a day page's "Teams you follow" and of the
+  followed teams' page are in the HTML for every reader, `hidden`; a rule shows a followed team's. A day page's rows
+  star and bold a followed team through a hidden "Following" note. The hub holds no card (below). Nothing is rendered
+  from the list, so the server's HTML is the client's. With no JavaScript the hub and the followed teams' page say how
+  following works and the cards stay hidden; the button is `sx-js-only`. The stamp says only that something is stored:
+  a list that holds only teams this build has no page for (a team a later file dropped, or another season's) still
+  shows the hub's "Your teams" link, and the followed teams' page then shows no card and says "None of the teams saved
+  in this browser has a page on this site." (`[data-club-stale]`, below).
+- **Where it is controlled.** On a team's season page (`FollowTeamButton`, a client component: 2.8 KB of the team
+  page's first-load JS, loaded by that route alone). The button follows PinControl's convention (§7.12), as the festival's does: it says the
+  state ("Following" with a star) and offers the action, is invisible until ready, 44 px tall, and gives one sentence
+  when storage is unavailable. It is one `<button>` element in both states, changing its words and look, so keyboard
+  focus stays on it after Follow or Unfollow (the first version swapped two buttons and lost focus). With 40 teams
+  stored, Follow is disabled and the sentence beside it reads "You follow 40 teams, the most this browser keeps. To
+  follow this one, unfollow another from its page; Your teams lists them.", with "Your teams" a link to the followed
+  teams' page, which also drops the entries of teams the build no longer has (the first version's sentence pointed
+  nowhere, and pruning happens only there). A refused write is said in a `role="status"` line beside the control. Its
+  markup is `FollowTeamView` (no hook), so tests/ui/club-follow.test.ts renders every state. A build with no club
+  league has no chunk: the import sits in a branch the compiler folds on `process.env.SCVAL_SPORT`.
+- **A followed former slug still finds the team.** Every rule is over `aliasesOf(season, team)` (the entries of its
+  slug, then of its `formerSlugs`, all in its season): the generated CSS has a selector per alias, `isFollowing` finds
+  the team under any, following it again writes the current entry in place of the former one, and unfollowing removes
+  all of them. The 2026 file has no
+  former slug; tests/ui/club-follow.test.ts and club-hub.test.ts use one.
+- **The followed teams' page** (`/club-season/your-teams`, the reviewer's decision after item 5b's first version put
+  the 422 cards on the hub, §41.9). One address, not one a season, because a browser keeps one list of entries across
+  seasons: a reader has one page to open, with each card naming its season when the build has several. It carries a
+  hidden card for each team and season of the build (keyed by its entry, so two seasons' teams of one code are two cards
+  with two keys) and the stylesheet that shows a followed team's (a selector per alias; the hub no longer carries it):
+  52,316 B on the 2025-26 file, 25,961 B before the second review (the season in every value is 8,440 B of the
+  difference, the stale line's rules 17,915 B). With nothing followed it says how to follow. With a list that holds no
+  entry of the page's teams it shows `[data-club-stale]`, "None of the teams saved in this browser has a page on this
+  site. Follow a team from its page and it is listed here.": the line ships `hidden`, a rule shows it under any stamp
+  (`[data-club-follow]` sets `--sx-club-stale: block` on `<html>`), and a rule with one `[data-club-follow~="<entry>"]`
+  selector per alias of the page's teams, as specific and later, sets it back to `none`. It is keyed off the stamp, not
+  off the cards, so it needs no `:has()` and no sibling order: every entry of those selectors has a card on the page.
+  Before it, such a list hid the empty state and revealed no card, so the page showed a heading and nothing else until
+  `PruneFollows` ran, and for good when the browser refused the write. `noindex` in its metadata
+  (robots `index: false, follow: false`), no sitemap entry (scripts/assert-vinext-prerender.ts exempts it from "every
+  prerendered page is listed" and fails if the sitemap lists it), `generateStaticParams` none and no params, so
+  `dynamicParams` has nothing to say; it is a fixed page of the volleyball build, in the prerender expectations, the
+  smoke samples (which check the `noindex` and the missing sitemap entry), the axe samples (with a followed team) and
+  the budgets. In the other builds it is what the hub is there: a static route whose page calls `notFound()`
+  (`yourTeamsView()` is null without a league), and its one client import (`PruneFollows`) sits in a branch the
+  compiler folds on `process.env.SCVAL_SPORT`, as the team page's Follow control does (the first version imported it
+  statically).
+- **Pruning (the review's S6).** On that page one client component, `PruneFollows`, renders nothing and, once the stored
+  list is read, applies `pruneFollows` (follow-script.ts, pure) against the page's cards: a stored entry that is a
+  card's entry stays, the entry of a slug a team had earlier in that season becomes the team's current entry (once,
+  however many of its entries were stored; a former slug matches in its own season only, since every entry carries
+  one), and any other entry is dropped, so a team the build no longer has stops counting toward the 40 and stops
+  stamping `data-club-follow` for nothing. A page with no card changes nothing. The cards carry `data-club-former` for the
+  former entries and the component reads the page, so the list is not in the page twice. Its gating (nothing read or
+  written before the list is read or with storage unavailable; a write only when the list changes) is `pruneOnPage`,
+  tested without a DOM. Following from a team page
+  already writes the current slug; before this the rewrite was unreachable (a stored former slug showed "Unfollow").
+  The one page a prune cannot reach is a reader who never opens it: such a list keeps its stale entries until they do.
+  A very old cached copy of the page, open beside a newer build's list, would drop a team the old copy has no card for.
+- **Scope.** A follow is of one team in one season. A new season's team is another record, and its entry another
+  season's even where its code is the same, so last season's entry finds last season's team only: its card on the
+  followed teams' page, never this season's card, marks or "Following" (tests/ui/club-hub.test.ts holds it over two
+  in-memory seasons whose teams share their codes).
+- **What the plan does not fix.** It fixes the entry (the slug; the season beside it is the second review's) and the
+  count; the control's place (the team page
+  only), the cards (a day page's and the followed teams' page) and the limit of 40 are this item's.
+
+### 41.9 The hub's league blocks
+
+The plan: "the league's standings, its next day of play and last season's final standings join it with the pages"
+(item 5b); "Every page says 'Scores as of …' … A 'Live' mark only on a tournament's pages".
+
+- **Order.** High school season, "Your teams" (§41.8), one block per league, the season calendar, the local clubs; the
+  league blocks sit above the season calendar because the league's days are the nearest dates on the page.
+- **A block** holds: the league's name and its first and last day; the stamp; when the league is of another season than
+  the page's (the page is headed "club season 2026-27"; the 2025-26 block is last season's), a sentence saying so; one
+  sentence for where it stood; the day or days to look at; "Days of play" (a link to every day with a page, and the days
+  listed with none); "Age groups", each a link with the top three of its standings, each score labelled ("1341.75
+  points": the bare number meant nothing), under "Final standings" once the league is finished, else "Standings" (an age
+  group with none says why).
+- **Nothing depends on when it is read.** The league's state comes from the file's `fetchedAt`, and the file is
+  rewritten only when a shown fact changes (item 8), so a page can be read days after the scores were. Every
+  time-relative sentence therefore says "when the scores were read" or names a date: "When the scores were read, the
+  league was between days of play", "Next day of play when read", "Most recent day of play when read"; a league's "First
+  day of play" and "Last day of play" are true whenever read. No sentence says "now", "yet", "ahead" or "today"
+  (tests/ui/club-hub.test.ts runs every state's words against that list).
+- **States** are measured against the day the file was read (the Pacific date of `fetchedAt`), never the build's
+  clock, so a rebuild moves no league (`leagueState`). No result shown (with its reason: the event's flag is off, "the
+  NCVA had not made this league's results public"; the flag is on and every round withheld, "no round's results were
+  public"; the flag is on, some rounds withheld and nothing posted in the public ones, "no match of a round with public
+  results had been posted"; the flag is on, no round withheld and no match posted, "no match had been posted"; the
+  first sentence was untrue for the last three, and the last is the state 2026-27 will begin in); with the flag off the
+  block names no day at all, and otherwise the first listed day from the read on is "Next day listed when read", as
+  text with no link. Before the first day: results are public and the first day had not come. A day of play: the read day has a page; it is "Day of play
+  when read" and the next day follows. Between days: the latest past day and the next listed one. Finished: every
+  listed day is past, "Last day of play", no next day, and the standings are final. Partial: every shown day is past
+  but a round's results are not public: the block says neither that the league is finished nor anything about days
+  after, only the days with results and that the NCVA had not made every round's results public (the first version said
+  "The league is finished" and "Final standings" there).
+- **A withheld round, wherever its matches are.** Whether a round is withheld is public (the age group pages list
+  every round, with a note for one not shown); which days its matches are on is not. So the state is told `withheld`
+  whenever the event's results are public and any round of any listed age group is not shown, from the rounds' flags
+  alone, and with it the block names only the days with a page: no listed day without one (in the date range, the days
+  of play or the sentence on days with no match), since naming such a day would tell whether a withheld round plays on
+  it. Every state's sentence then ends "The NCVA had not made every round's results public; only days with public
+  results are named here.", and before the first shown day the day to look at is "First day with public results when
+  read", not "First day of play" (a withheld round may have played earlier). The first version told the state only when
+  some day held withheld matches alone: a withheld round's match on a day that also had a shown one left the league
+  "finished" with "Final standings" (and its age groups' standings withheld), and the words differed with the layout
+  (the second review of item 5b). tests/ui/club-hub.test.ts builds one league with the withheld match on a shown day,
+  on a day of its own before and after, and with none, and holds the four blocks and their day pages equal at three
+  reads. No state carries a
+  "Live" mark. A day listed by the source with no match (Feb 28 and Mar 1 in the archive) is never linked and is named
+  once, in a sentence that says the NCVA listed it and no match was posted when the scores were read; a day whose
+  matches are all in rounds not yet public is not named at all (in no date range, count or sentence; the `emptyNote` and
+  the range are tested with the filter), and a standing is shown only for an age group whose rounds are all public
+  (`noStandingsWords` otherwise, the age group page's own words).
+- **The finished league's record** is the 2026 Power League's final standings per age group: the top three lines, and
+  the age group's page for the rest. "Last season's final standings" is this block while the archive is the only
+  league in the registry; a second league joins as a second block.
+- **Your teams, on the hub, is a sentence and a link.** The first version put a hidden card for each of the 422 teams on
+  the hub: `/` HTML 56.8 KB gzip against 5a's 21.0 (58,158 B; 718,913 B raw, the cards 186,463 B and the reveal stylesheet
+  25,961 B, the one the followed teams' page then carried,
+  and the cards again in the RSC payload, 32.7 KB against 11.9). The reviewer's decision, recorded as a departure for the
+  owner to confirm (docs/MULTI-SPORT.md, 5b): the cards moved to `/club-season/your-teams` (§41.8). The hub keeps the
+  sentence on how to follow and a hidden link "Your teams" to that page; the head script's `data-club-follow` stamp
+  swaps one for the other through a 142-byte stylesheet (it hides `[data-club-empty]` and shows `[data-club-yours]`),
+  before first paint, so no script runs on the hub and nothing moves. The first version's 78-byte sheet showed the link
+  and never hid the sentence: `buildClubFollowCss` wrote the empty state's rule only beside cards, which the hub has
+  none of (the second review of item 5b). Measured before the second review (§41.10): the hub `/` HTML 24,182 B gzip
+  (167,046 B raw), RSC 13,782 B gzip, against 5a's 21.0 KB and 11.9 KB (the difference is the league blocks
+  themselves); the followed teams' page 626,454 B raw, 46,052 B gzip, RSC 26,229 B gzip, 0.5 × `schedule` (rule:
+  46,052 × 1.12 / 120,444 = 0.43, rounded up).
+  A card says only what the team's page shows: the name (the title rule), the age groups, the club and the season when
+  the build has several, and its next day of play when the scores were read (its most recent, once none is ahead),
+  linking the day page ("Day of play when read" when the team plays on the day the file was read: the read may be in
+  the middle of it, and the first version called it "Next day of play"); no place (the standing line has its own gate),
+  and a day only of a shown match, so a hidden round, an event with its flag off or a team with no match gives no day.
+  A card is about 450 B. A card is made only for a team whose `teamPath` is not null (a `clubSlug` with no record in the
+  clubs file has no team page; the first version made a card with no link for it).
+- **Tests.** tests/ncva-club-day.test.ts (every pure function, both DST changes, all states), tests/ncva-club-day-data.test.ts
+  (invariants of every committed file, and the day pages' counts recounted from the JSON), tests/ui/club-hub.test.ts
+  (blocks per state and their words, two events on one day, a followed former slug, the hub block without cards and its
+  stylesheet, a withheld round in four layouts, two seasons whose teams share a code, a club slug with no record, the
+  /about sentence, the sitemap), tests/ui/club-withheld.test.ts (a copy of the committed file with results withheld: no day, standing, place
+  or "finished"), tests/ui/club-follow.test.ts (the head script run in `node:vm`, the list rules, the pruning and its
+  gating, the CSS, the Follow control's every state rendered)
+  and tests/ui/club-league.test.ts, which renders every page, the followed teams' page and each day page, like the others
+  (one h1, no skipped level, the copy rule, the stamp, no "Live").
+
+### 41.10 Measured, item 5b (2026-12-12)
+
+The volleyball build at `SCVAL_BUILD_AT=2026-12-12T12:00:00Z`, against the same build of item 5a as reviewed (the tree this
+item was built on, before items 6 and 7). Every figure here was measured before items 6 and 7 merged and before the
+second review's corrections; KB are `assert:budgets`' own (1,024 B):
+
+- **Pages.** `assert:prerender` 2,444 → 2,465 pages (20 day pages and the followed teams' page added; 7 age groups, 44
+  rounds, 20 days, 422 team seasons; all 493 hold their data); Next's "Generating static pages" 4,332 → 4,353; the sitemap lists
+  2,455 addresses (2,435 before; the followed teams' page is not one).
+- **HTML gzip** (level 9, `assert:budgets`). The day pages: largest 95,594 B (Sat May 9, 2026; 1,856,027 B before
+  compression), smallest 40,222 B (Jan 11); the line is 0.9 × `schedule`, 105.9 KB (§41.7 says how thin). The
+  followed teams' page 46,052 B (45.0 KB; its line 0.5 ×, 58.8 KB). The hub: `/` HTML 21.0 → 23.6 KB (`/club-season` 24,182 B, 167,046 B before
+  compression, from 145,903 B), RSC 11.9 → 13.5 KB, under the existing lines of 109.8 and 67.9 KB (4.4 × `index`). The
+  age group, round and team lines held (35.5, 64.0 and 20.6 KB). No existing line moved.
+- **First-load JS.** The hub, the age group, round and day pages: 470.4 KB, unchanged. The team page 470.4 → 473.2 KB (the
+  Follow button's chunk) and the followed teams' page 472.4 KB (the pruning piece and the hook's shared chunk); no other
+  route loads them. The head script is 491 B on every page.
+- **After the second review, not yet built.** Measured from the components over the committed file (not a build): the
+  followed teams' stylesheet 25,961 → 52,316 B, its page body 214,303 → 244,214 B raw and 13,458 → 15,054 B gzip
+  (level 9); the largest day's stylesheet 32,260 → 42,740 B and its page body 617,944 → 637,032 B raw, 31,926 →
+  32,136 B gzip; the hub's sheet 78 → 142 B; the head script 491 → 504 B. A built page carries its stylesheet and its
+  marks twice (the HTML and the RSC payload, where every quote is escaped), so the built followed teams' page should be
+  about 49,300 B gzip (48.1 KB; about 690,000 B raw) against its line of 60,222 B (58.8 KB), and the largest day about
+  96,000 B gzip (93.8 KB; about 1,900,000 B raw) against 108,400 B (105.9 KB). To be measured by the next build.
+- **The Worker** (gzip, level 9): 2,850.5 KB against its line of 3,166,451 B (3,092.2 KB); its bundle holds none of the
+  event file's strings.
+- **The other builds.** Field hockey and soccer, each built from this tree and from that tree (16,668 and 16,657 files
+  for field hockey, 14,817 and 14,806 for soccer): every HTML page, RSC payload, stylesheet and client chunk is byte for
+  byte the same once the random build id is taken out (compared, not assumed: 0 HTML, 0 CSS, 0 RSC and no static chunk
+  differ). What differs is 45 server modules and 11 new files, the new routes' own (the day route's two files and the
+  followed teams' route, whose page is a 404 in those builds, as the hub's is). The comparison is of the two builds'
+  `.next` trees. The Tailwind stylesheet was also compiled directly from both source trees, documents included (the
+  scanner reads every `.md` file): 102,874 B and the same SHA-1 for that tree and this one, so no sentence of any
+  document of this item makes a class. (The first version of this item wrote one class name with a `!` before it in two
+  documents and a test helper, which made every build's stylesheet one rule longer.)
+
+### 41.11 The club page as the league's club page (item 6, 2026-12-12)
 
 The event has no club pages: a team page's club link leads to `/clubs/<slug>`, which lists the club's teams once a season by age group, with their standings, their next day of play from the days
 their own pages list (none from a hidden round) and the stamp, and its players under their teams (§17.7). A team's

@@ -163,12 +163,27 @@ describe.each(['club-season', 'scores'] as const)('the club season’s hub in th
     expect(texts(hub, 'h2')[0]).toBe('High school season');
   });
 
-  it('has three sections: the high school season, the season calendar and the local clubs, then one per NCVA league', async () => {
-    // The league blocks (DESIGN §41): one per event file, linking each age group's page; item 5b designs the rest.
-    const leagues = (await import('../../components/club-season/league-view')).hubLeagues();
+  it('has the high school season first, then "Your teams" and one block per NCVA league, then the season calendar and the local clubs', async () => {
+    // The league blocks (DESIGN §41.9): one per event file, linking each age group's page and each day of play.
+    const leagues = (await import('../../components/club-season/hub-view')).hubLeagues();
     expect(leagues.length).toBeGreaterThan(0);
-    expect(texts(hub, 'h2')).toEqual(['High school season', 'Season calendar', 'Local clubs', ...leagues.map((l) => l.title)]);
+    expect(texts(hub, 'h2')).toEqual(['High school season', 'Your teams', ...leagues.map((l) => l.title), 'Season calendar', 'Local clubs']);
     for (const l of leagues) for (const a of l.ageGroups) expect(hub).toContain(`href="${a.href}"`);
+  });
+
+  it('labels each standing score, says an earlier season’s league is one, and carries no team card (they are on /club-season/your-teams)', async () => {
+    const leagues = (await import('../../components/club-season/hub-view')).hubLeagues(view.span);
+    const tops = leagues.flatMap((l) => l.ageGroups.flatMap((a) => a.top));
+    expect(tops.some((t) => t.score !== null)).toBe(true);
+    for (const t of tops) if (t.score !== null) expect(t.score).toMatch(/^[\d.]+ points$/);
+    for (const l of leagues) {
+      if (l.season !== view.span) expect(l.seasonNote, l.key).toBe(`The ${l.season} season, not the ${view.span} season this page is about.`);
+      else expect(l.seasonNote, l.key).toBeNull();
+    }
+    expect(leagues.some((l) => l.seasonNote !== null)).toBe(true);
+    expect(hub).toContain('The 2025-26 season, not the');
+    expect(hub).not.toContain('data-club-card');
+    expect(hub).toContain('href="/club-season/your-teams"');
   });
 
   it('prints every event not over on the day the list was read, each with its anchor, and links the calendar', () => {
@@ -182,7 +197,7 @@ describe.each(['club-season', 'scores'] as const)('the club season’s hub in th
   });
 
   it('links every local club once, and no club based elsewhere', () => {
-    const links = [...hub.matchAll(/href="\/clubs\/([^"]+)"/g)].map((m) => m[1]);
+    const links = [...hub.matchAll(/href="\/clubs\/([^"/]+)"/g)].map((m) => m[1]);
     expect(links).toHaveLength(view.clubCount);
     expect(new Set(links).size).toBe(links.length);
     for (const slug of links) {
@@ -326,12 +341,24 @@ describe('/ in the field hockey build', () => {
 });
 
 describe('components/club-season', () => {
-  it('holds no client component', async () => {
+  it('holds no client component but the Follow control, the pruning piece and their hook (follow/), which no page imports statically', async () => {
     const { readdirSync, readFileSync } = await import('node:fs');
     const path = await import('node:path');
     const root = path.join(import.meta.dirname, '../../components/club-season');
     const files = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f));
     expect(files.length).toBeGreaterThan(0);
-    for (const f of files) expect(readFileSync(path.join(root, f), 'utf8'), f).not.toMatch(/^['"]use client['"]/m);
+    const client = files.filter((f) => /^['"]use client['"]/m.test(readFileSync(path.join(root, f), 'utf8'))).map((f) => f.split(path.sep).join('/')).sort();
+    expect(client).toEqual(['follow/FollowTeamButton.tsx', 'follow/PruneFollows.tsx', 'follow/use-club-follows.ts']);
+    // The hub and the day page are server pages: nothing under pages/ or league/ imports a client module, so their first-load JS is the shell's.
+    // The team page and the followed teams' page import theirs (the Follow control, the pruning piece) inside a branch the
+    // bundler folds on the build, so no other build carries a chunk for either.
+    for (const f of files.filter((f) => /^(pages|league)\//.test(f))) {
+      const code = readFileSync(path.join(root, f), 'utf8');
+      expect(code, f).not.toMatch(/from '[^']*(FollowTeamButton|use-club-follows|PruneFollows)'/);
+    }
+    for (const [f, mod] of [['pages/TeamSeasonPage.tsx', 'FollowTeamButton'], ['pages/YourTeamsPage.tsx', 'PruneFollows']]) {
+      const code = readFileSync(path.join(root, f), 'utf8');
+      expect(code, f).toMatch(new RegExp(`if \\(process\\.env\\.SCVAL_SPORT === 'volleyball'\\) \\{\\s*const \\{ default: \\w+ \\} = await import\\('\\.\\./follow/${mod}'\\)`));
+    }
   });
 });

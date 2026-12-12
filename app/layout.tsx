@@ -7,6 +7,7 @@ import SiteHeader from '../components/layout/SiteHeader';
 import { BUILD_INSTANT } from '../components/layout/build-instant';
 import { DISCLOSURE_SCRIPT } from '../components/layout/disclosure-script';
 import { aheadMidnights, aheadTargets, dayAheadScript } from '../components/layout/day-behind';
+import { clubFollowHeadScript } from '../components/club-season/follow/follow-script';
 import { festivalHeadScript } from '../components/festival/follow-script';
 import { festivalNoticeCloses } from '../components/home/FestivalNotice';
 import { buildLeagueScopeCss } from '../components/prefs/league-scope-css';
@@ -21,7 +22,7 @@ import { getFestival } from '../lib/festival/festival';
 import { HOME_IS_SCORES } from '../lib/home';
 import { DEFAULT_REGION } from '../lib/league-config/sections';
 import { LEAGUE_IDS, regionOf } from '../lib/leagues';
-import { HAS_FESTIVAL } from '../lib/sports/current';
+import { HAS_CLUB_LEAGUE, HAS_FESTIVAL } from '../lib/sports/current';
 
 import './globals.css';
 
@@ -126,6 +127,12 @@ const FEST_HEAD_SCRIPT = HAS_FESTIVAL
     ])
   : '';
 
+/** The followed club teams' head script (DESIGN §41.8): the volleyball build's, which has the club league's pages. */
+const CLUB_HEAD_SCRIPT = HAS_CLUB_LEAGUE ? clubFollowHeadScript() : '';
+// The club script takes the festival script's place in the head (so a build with neither renders what it did before the
+// club league): a build with both would lose one of them, so it fails here, at build time, and not silently on the site.
+if (HAS_FESTIVAL && HAS_CLUB_LEAGUE) throw new Error('app/layout.tsx: a build with both the festival and the club league needs both head scripts');
+
 /**
  * The day-ahead head script (components/layout/day-behind.ts): once the reader's Pacific date is past the snapshot's,
  * the date bar's "Today" moves to the reader's day and today's score view (lib/home.ts) opens on the latest game day up
@@ -156,7 +163,15 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             navigation; see components/festival/follow-script.ts. It also stamps data-fest-over once the
             reader's clock is past the home page notice's window, which hides the notice without a rebuild
             (components/home/FestivalNotice.tsx). Field hockey's build only. */}
-        {HAS_FESTIVAL ? <script dangerouslySetInnerHTML={{ __html: FEST_HEAD_SCRIPT }} /> : null}
+        {/* The followed club teams (DESIGN §41.8), the volleyball build's: stamps data-club-follow on <html> before
+            first paint, so the hub's and the day pages' stylesheets reveal and mark them in the first paint and after
+            every client-side navigation (components/club-season/follow/follow-script.ts). It takes the festival's
+            place in the tree (no build has both), so a build with neither renders the same children as before. */}
+        {HAS_FESTIVAL ? (
+          <script dangerouslySetInnerHTML={{ __html: FEST_HEAD_SCRIPT }} />
+        ) : HAS_CLUB_LEAGUE ? (
+          <script dangerouslySetInnerHTML={{ __html: CLUB_HEAD_SCRIPT }} />
+        ) : null}
         {/* The remembered league and region (SPEC §8.2, DESIGN-socal §2.4), a SEPARATE blocking
             script: stamps data-js, data-league, data-region (SoCal only), data-pin and
             data-pin-stale on <html> before first paint, so the scope stylesheet below paints the

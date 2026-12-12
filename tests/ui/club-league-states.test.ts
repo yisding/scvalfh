@@ -21,6 +21,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 
 import { restoreBuild, stubBuild } from '../home-build';
 import { REPO } from '../helpers';
+import { renderAsync } from '../render-async';
 
 type View = typeof import('../../components/club-season/league-view');
 type Ncva = typeof import('../../lib/ncva/ncva');
@@ -72,13 +73,14 @@ function restoreLoader() {
   restoreBuild();
 }
 
-/** A team page's HTML by its gate path ('clubs/<club>/<season>/<team>'), rendered; null for any other page. */
-function teamReader(team: { TeamSeasonPage: (p: { slug: string; season: string; team: string }) => unknown }, pagesToRead: ReadonlySet<string>) {
-  return (page: string): string | null => {
-    if (!pagesToRead.has(page)) return null;
+/** A team page's HTML by its gate path ('clubs/<club>/<season>/<team>'), rendered (the page is async); null for any other page. */
+async function teamReader(team: { TeamSeasonPage: (p: { slug: string; season: string; team: string }) => unknown }, pagesToRead: ReadonlySet<string>) {
+  const html = new Map<string, string>();
+  for (const page of pagesToRead) {
     const [, slug, season, t] = page.split('/');
-    return renderToStaticMarkup(createElement(team.TeamSeasonPage as never, { slug, season, team: t }));
-  };
+    html.set(page, await renderAsync(createElement(team.TeamSeasonPage as never, { slug, season, team: t })));
+  }
+  return (page: string): string | null => html.get(page) ?? null;
 }
 
 describe('every match of a team in a hidden round, the event’s flag on (the 13s’ rounds all hidden)', () => {
@@ -101,12 +103,12 @@ describe('every match of a team in a hidden round, the event’s flag on (the 13
     expect(params.length).toBeGreaterThan(0);
     const read = new Set(params.map((p) => `clubs/${p.slug}/${p.season}/${p.team}`));
     for (const p of params) {
-      const t = textOf(renderToStaticMarkup(createElement(team.TeamSeasonPage, { slug: p.slug, season: p.season, team: p.team })));
+      const t = textOf(await renderAsync(createElement(team.TeamSeasonPage, { slug: p.slug, season: p.season, team: p.team })));
       expect(t).toContain('Not shown: the team’s matches, in ');
       expect(t).not.toMatch(/\b0 matches\b/);
     }
     const failures: string[] = [];
-    expect(checkLeaguePages(list, teamReader(team, read), (m) => failures.push(m))).toBe(params.length);
+    expect(checkLeaguePages(list, await teamReader(team, read), (m) => failures.push(m))).toBe(params.length);
     expect(failures).toEqual([]);
     const fam = leagueFamilies(list);
     expect(new Set(fam.leagueTeams)).toEqual(new Set(view.teamParams().map((p) => `clubs/${p.slug}/${p.season}/${p.team}`)));
@@ -155,11 +157,14 @@ describe('one season with two events, the first with its results held back and a
     const both = b.teams.filter((t: Raw) => !t.byRow && t.clubSlug !== null && t.slug !== twinOf.slug).slice(0, 8);
     const read = new Set([twin, twinOf, ...both].map((t: Raw) => `clubs/${t.clubSlug}/2025-26/${t.slug}`));
     const failures: string[] = [];
-    expect(checkLeaguePages(list, teamReader(team, read), (m) => failures.push(m))).toBe(read.size);
+    expect(checkLeaguePages(list, await teamReader(team, read), (m) => failures.push(m))).toBe(read.size);
     expect(failures).toEqual([]);
 
     // The smoke check's samples are pages the build makes (the largest standings are the second event's).
+    const { dayParams } = await import('../../components/club-season/day-view');
     const made = new Set([
+      '/club-season/your-teams',
+      ...dayParams().map((p) => `/club-season/${p.season}/day/${p.date}`),
       ...view.ageGroupParams().map((p) => `/club-season/${p.season}/${p.key}/${p.ageGroup}`),
       ...view.roundParams().map((p) => `/club-season/${p.season}/${p.key}/${p.ageGroup}/${p.round}`),
       ...paths.map((p) => `/${p}`),
