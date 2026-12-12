@@ -14201,7 +14201,7 @@
       "playerId": "pf14f748bbc",
       "name": "Sterling Sanders",
       "club": "evolve-performance",
-      "clubTeam": "Evolve Performance 2026 15U 15U Scooter HC/ Lonnie AC",
+      "clubTeam": "Evolve Performance 2026 15U",
       "status": "current",
       "asOf": "2025-26",
       "confidence": "medium",
@@ -14223,7 +14223,7 @@
           "sourceDate": null
         }
       ],
-      "basis": "Found 2026-12-12 by pnpm compare-club-rosters:basketball over the copy re-read that day (data/basketball/club-rosters.json): 3Stripes Gold West Open 2026 (Ladera Ranch, CA) (2026-05-01, Ladera Ranch): Evolve Performance 2026 15U 15U Scooter HC/ Lonnie AC (15U, class of 2029). The player's own Passport record (players/by-player-number/84173) and its team history list the team. The record names no high school; it gives the class year the roster's grade agrees with and a hometown of San Francisco, CA, in the Bay Area or on the Central Coast: medium (rule (b), as widened 2026-11-27). No other tracked school has a player of the name. The roster and the record were read live the same day."
+      "basis": "Found 2026-12-12 by pnpm compare-club-rosters:basketball over the copy re-read that day (data/basketball/club-rosters.json): 3Stripes Gold West Open 2026 (Ladera Ranch, CA) (2026-05-01, Ladera Ranch): Evolve Performance 2026 15U 15U Scooter HC/ Lonnie AC (15U, class of 2029). The player's own Passport record (players/by-player-number/84173) and its team history list the team. The record names no high school; it gives the class year the roster's grade agrees with and a hometown of San Francisco, CA, in the Bay Area or on the Central Coast: medium (rule (b), as widened 2026-11-27). No other tracked school has a player of the name. The roster and the record were read live the same day. The team is shown as 'Evolve Performance 2026 15U': The Passport's full team name adds its coaches' first names, which are not shown."
     },
     {
       "playerId": "p6d758e8869",

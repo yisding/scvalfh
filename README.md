@@ -3438,6 +3438,15 @@ row keeps its `playerId`: who it is about is still true. A new record needs only
 its row; the build fills in the `playerId`. A record that named a "Player #12" stand-in follows its person only
 onto a stand-in or a row MaxPreps now names the same way.
 
+**A MaxPreps career page shows on the row of its career (since 2026-12-12).** A person's MaxPreps career page shows
+only on a varsity row one of whose MaxPreps rows is of that career; a page of a career no row lists any more is
+roster drift (`lib/players/rosters.ts` `pagesForRow`). MaxPreps sometimes keeps one player under two careers, one a
+sport (Gilroy's Hailey Moncada: field hockey under one, soccer under the other). Her field hockey career page is
+hers, but no page of her soccer row, and neither a roster that dropped her nor a link that was never hers, so
+`pnpm build-players` leaves it out of the soccer index (`careerOfAnotherSport` in
+`lib/players/player-index-schema.ts`: a career on one of her rows in another sport and on none in this one) and it
+is no drift.
+
 **Filed by person (since 2026-11-26).** What is known about a person beyond one roster row is filed under her
 registry id, so it follows her from season to season, school to school, squad to squad and sport to sport:
 

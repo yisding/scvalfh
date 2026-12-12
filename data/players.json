@@ -35,7 +35,7 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 219,
+    "classOfConflicts": 218,
     "multiSeason": 1294,
     "multiSport": 101,
     "nameOnly": 706,
@@ -496558,18 +496558,7 @@
     {
       "aliases": [],
       "classOf": 2028,
-      "classOfConflicts": [
-        {
-          "classOf": 2027,
-          "kind": "maxpreps",
-          "level": "varsity",
-          "season": "26-27",
-          "sport": "basketball",
-          "src": "profile",
-          "team": "priory",
-          "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/william-guo/?careerid=07q8vu6s3s7n7"
-        }
-      ],
+      "classOfConflicts": [],
       "formerIds": [],
       "id": "pe7c2a00251",
       "identifiers": [
@@ -496611,10 +496600,10 @@
               "src": "maxpreps-stats"
             },
             {
-              "classOf": 2027,
+              "classOf": 2028,
               "kind": "maxpreps",
               "src": "profile",
-              "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/william-guo/?careerid=07q8vu6s3s7n7"
+              "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/marcus-guo/?careerid=07q8vu6s3s7n7"
             },
             {
               "classOf": 2028,

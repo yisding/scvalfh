@@ -31,7 +31,7 @@ import {
 } from '../lib/players/registry-file';
 import { buildTeamRosters } from '../lib/players/team-rosters-build';
 import { TeamRostersFileSchema, formatTeamRosters } from '../lib/players/team-rosters-schema';
-import { buildPlayerIndex, formatPlayerIndex } from '../lib/players/player-index-schema';
+import { buildPlayerIndex, careerOfAnotherSport, formatPlayerIndex } from '../lib/players/player-index-schema';
 import { identifierKey, type PlayersFile } from '../lib/players/registry-schema';
 import { SPORT_IDS, SPORT_LISTS_PLAYERS } from '../lib/sports/current';
 import type { RosterDrift } from '../lib/players/roster-drift';
@@ -108,6 +108,13 @@ describe('data/players.json', () => {
     const read = (rel: string): Rec | null => (existsSync(path.join(ROOT, rel)) ? (JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8')) as Rec) : null);
     const byId = new Map(file.players.map((p) => [p.id, p]));
     const accounts = readAccountsFile(ROOT);
+    // Every sport's committed rosters, as the index reads them (careerOfAnotherSport); the test below holds each current.
+    const committedRosters = new Map(
+      SPORT_IDS.flatMap((sport) => {
+        const rel = teamRostersFile(sport);
+        return existsSync(path.join(ROOT, rel)) ? [[sport, TeamRostersFileSchema.parse(JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8')))] as const] : [];
+      }),
+    );
     const persons: Array<{ where: string; playerId: string; name: string }> = [
       ...(accounts?.players ?? []).map((p) => ({ where: `${PLAYER_ACCOUNTS_FILE} ${p.name}`, playerId: p.playerId, name: p.name })),
       ...SPORT_IDS.flatMap((sport) =>
@@ -141,7 +148,7 @@ describe('data/players.json', () => {
         const committed = ((read(COMMITMENTS_FILE)?.commitments ?? []) as Array<{ playerId: string }>).map((c) => c.playerId);
         const filed = new Set([...(accounts?.players ?? []).map((p) => p.playerId), ...members, ...committed]);
         expect(readFileSync(path.join(ROOT, rel), 'utf8'), `${rel} is stale: run pnpm build-players`).toBe(
-          formatPlayerIndex(buildPlayerIndex(file, sport, 'scripts/build-players.ts', accounts, filed)),
+          formatPlayerIndex(buildPlayerIndex(file, sport, 'scripts/build-players.ts', accounts, filed, careerOfAnotherSport(committedRosters, sport))),
         );
       });
 
