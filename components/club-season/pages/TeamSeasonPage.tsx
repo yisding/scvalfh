@@ -1,4 +1,4 @@
-import { Fragment, createElement, type ReactElement } from 'react';
+import { Fragment, createElement, type ReactElement, type ReactNode } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -21,6 +21,9 @@ import { buildTeamView, type TeamEventView, type TeamView } from '../league-view
  * Privacy (DESIGN §17.2, §41.4): the players are roster rows of this site, by their own spelling, with what the team
  * page already shows (school, grade); never called the team's roster; the title and description name no player. No
  * coach, official or staff member and no work assignment is shown.
+ *
+ * The page carries a Follow control (DESIGN §41.8: the team's slug in this browser's list, which the hub and the day pages
+ * read), and each day of its matches links that day's page.
  *
  * Heading outline: h1 (the team) → h2 Standing → h2 Matches (→ h3 per day) → h2 Players from tracked high school
  * rosters. A team in two events of one season (one team: one code, one page) has an h2 per event instead, each with
@@ -124,7 +127,7 @@ function eventSections(ev: TeamEventView, prefix: string, level: 2 | 3): [ReactE
         {ev.days.length === 0 && ev.noMatches ? <p className="sx-empty max-w-prose">{ev.noMatches}</p> : null}
         {ev.days.map((d) => (
           <div key={d.day} className="mt-4">
-            <SectionHeader strip id={`${prefix}day-${d.day}`} kicker={d.heading} meta={plural(d.matches.length, 'match', 'matches')} {...dayAs} />
+            <SectionHeader strip id={`${prefix}day-${d.day}`} kicker={d.heading} meta={plural(d.matches.length, 'match', 'matches')} action={{ href: d.href, label: 'Day of play' }} {...dayAs} />
             <ul className="m-0 list-none p-0">
               {d.matches.map((m) => (
                 <li key={m.key} className="border-b border-hairline py-2">
@@ -157,9 +160,23 @@ function eventSections(ev: TeamEventView, prefix: string, level: 2 | 3): [ReactE
   ];
 }
 
-export function TeamSeasonPage({ slug, season, team }: { slug: string; season: string; team: string }) {
+/**
+ * The Follow control (DESIGN §41.8), the page's only client module. It is imported inside a branch the bundler folds on
+ * the literal `process.env.SCVAL_SPORT`, so the other builds, whose copy of this route has no params and renders a 404,
+ * carry no client chunk for it (the pattern of app/schedule/page.tsx).
+ */
+async function followControl(view: TeamView): Promise<ReactNode> {
+  if (process.env.SCVAL_SPORT === 'volleyball') {
+    const { default: FollowTeamButton } = await import('../follow/FollowTeamButton');
+    return <FollowTeamButton aliases={view.aliases} name={view.name} />;
+  }
+  return null;
+}
+
+export async function TeamSeasonPage({ slug, season, team }: { slug: string; season: string; team: string }) {
   const view = buildTeamView(slug, season, team, rostersWords());
   if (!view) notFound();
+  const follow = await followControl(view);
   const head = (
     <LeagueHead
       title={view.name}
@@ -190,7 +207,7 @@ export function TeamSeasonPage({ slug, season, team }: { slug: string; season: s
     </section>
   );
   // The page's sections as the div's own children, one level, as the one-event page always had them.
-  return createElement('div', { className: 'pb-section-lg' }, head, ...body, players);
+  return createElement('div', { className: 'pb-section-lg' }, head, <div key="follow" className="sx-js-only mt-3">{follow}</div>, ...body, players);
 }
 
 export default TeamSeasonPage;

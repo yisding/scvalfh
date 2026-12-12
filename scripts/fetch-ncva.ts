@@ -71,7 +71,7 @@
  * Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1 (Node 22.21+).
  */
 
-import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readlinkSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { parseFetchedAtFlag } from '../lib/cli-flags';
@@ -261,18 +261,45 @@ function printReport(label: string, r: NcvaReport): void {
   if (r.resultsLeftOut > 0) log(`  ${r.resultsLeftOut} matches' results left out (their flag is off)`);
 }
 
-/** A path as the file system names it: its realpath where it exists, else its folder's realpath and its name. */
+/** The most links one path may pass through: past it the path is a loop, or a chain too long to say where it lands. */
+const MAX_LINKS = 40;
+
+/**
+ * Where a write to `p` would land: the path walked a name at a time from the root, every link followed whether or not
+ * its target exists yet (a folder this run makes later turns a dangling link, or a link to a folder not yet there, into
+ * a live one), a name that is not there kept as it is. Throws when it passes through more than `MAX_LINKS` links, so a
+ * path that cannot be placed is refused, never taken as written.
+ */
 function realPath(p: string): string {
-  const resolved = path.resolve(p);
-  try {
-    return realpathSync(resolved);
-  } catch {
-    try {
-      return path.join(realpathSync(path.dirname(resolved)), path.basename(resolved));
-    } catch {
-      return resolved;
+  const parts = (abs: string) => abs.slice(path.parse(abs).root.length).split(path.sep);
+  const from = path.isAbsolute(p) ? p : `${process.cwd()}${path.sep}${p}`;
+  let at = path.parse(from).root;
+  const rest = parts(from);
+  let links = 0;
+  while (rest.length > 0) {
+    const name = rest.shift()!;
+    if (name === '' || name === '.') continue;
+    if (name === '..') {
+      at = path.dirname(at);
+      continue;
     }
+    const next = path.join(at, name);
+    let link: string | null = null;
+    try {
+      if (lstatSync(next).isSymbolicLink()) link = readlinkSync(next);
+    } catch {
+      // Not there (yet): a plain name.
+    }
+    if (link === null) {
+      at = next;
+      continue;
+    }
+    links += 1;
+    if (links > MAX_LINKS) throw new Error(`${p} passes through more than ${MAX_LINKS} links: where it lands cannot be told`);
+    if (path.isAbsolute(link)) at = path.parse(link).root;
+    rest.unshift(...parts(path.isAbsolute(link) ? link : `${path.sep}${link}`));
   }
+  return at;
 }
 
 /** Whether two paths name one file (resolved, and as realpaths). */

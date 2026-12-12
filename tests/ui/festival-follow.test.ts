@@ -131,7 +131,11 @@ describe('the head script', () => {
     const css = readFileSync(path.join(REPO, 'app', 'globals.css'), 'utf8');
     expect(css).toContain(`html[${FEST_OVER_ATTR}] [data-festival-notice] { display: none; }`);
     const layout = readFileSync(path.join(REPO, 'app', 'layout.tsx'), 'utf8');
-    expect(layout).toContain('{HAS_FESTIVAL ? <script dangerouslySetInnerHTML={{ __html: FEST_HEAD_SCRIPT }} /> : null}');
+    // The club league's head script takes the festival's place in the tree (no build has both), so a build with
+    // neither renders the same children as before (DESIGN §41.8).
+    expect(layout).toContain(
+      '{HAS_FESTIVAL ? (\n          <script dangerouslySetInnerHTML={{ __html: FEST_HEAD_SCRIPT }} />\n        ) : HAS_CLUB_LEAGUE ? (\n          <script dangerouslySetInnerHTML={{ __html: CLUB_HEAD_SCRIPT }} />\n        ) : null}',
+    );
     expect(layout).toContain('const FEST_HEAD_SCRIPT = HAS_FESTIVAL\n  ? festivalHeadScript(festivalNoticeCloses(getFestival().tournament), [');
     expect(layout).toContain("{ event: 'shootingstar', closesMs: festivalNoticeCloses(getFestival('shootingstar').tournament) },");
     expect(css).toContain('html[data-star-over] [data-star-notice] { display: none; }');

@@ -36,8 +36,9 @@
  *    (`id="player-stats"`) section: every registry team, in every league (a missing one means a team
  *    page went back to showing them for SCVAL only);
  *  - the NCVA league's pages (volleyball only, DESIGN §41): `club-season/<season>/<key>/<age group>.html` for every
- *    age group of every event file, `…/<age group>/<round>.html` for every round with public results and
- *    `clubs/<club>/<season>/<team>.html` for every team with a club record, each family exact by path; and each page
+ *    age group of every event file, `…/<age group>/<round>.html` for every round with public results,
+ *    `club-season/<season>/day/<date>.html` for every day with a match of such a round (worked out from the matches)
+ *    and `clubs/<club>/<season>/<team>.html` for every team with a club record, each family exact by path; and each page
  *    holds its data (checkLeaguePages: a known set score, a match count, the standings rows), so a build whose loader
  *    read nothing fails here;
  *  - no prerendered path contains ':' (a raw `sblive:` id leaking into a URL);
@@ -162,7 +163,7 @@ console.log(
     `shootingstar ${membersOf('shootingstar', expected.starDivisions).length}/${expected.starDivisions.length} divisions, ` +
     `${pagesIn('shootingstar/clubs').length}/${expected.starClubs.length} clubs, ` +
     `${pagesIn('shootingstar/teams').length}/${expected.starTeams.length} teams; ` +
-    `club league ${expected.leagueAgeGroups.length} age groups, ${expected.leagueRounds.length} rounds, ${expected.leagueTeams.length} teams (${leagueChecked} pages hold their data)`,
+    `club league ${expected.leagueAgeGroups.length} age groups, ${expected.leagueRounds.length} rounds, ${expected.leagueDays.length} days, ${expected.leagueTeams.length} teams (${leagueChecked} pages hold their data)`,
 );
 if (problems.length) {
   for (const p of problems) console.error(`FAIL ${p}`);

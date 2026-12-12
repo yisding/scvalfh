@@ -85,6 +85,11 @@ export function ageGroupPath(season: string, key: string, ageGroup: Pick<LeagueA
   return `/club-season/${season}/${key}/${ageGroup.slug}`;
 }
 
+/** A day of play's page: `/club-season/<season>/day/<date>` (`<date>` a Pacific day, 'YYYY-MM-DD'; one page for every event of the season played that day). */
+export function dayPath(season: string, day: string): string {
+  return `/club-season/${season}/day/${day}`;
+}
+
 /**
  * A team's name as its page titles it: with its code, or its first row's id, when another team of its club has the
  * same name in any event of the season ("Danville 13 Mikey (G13DANVB1NC)"); two such teams are two pages, so wherever

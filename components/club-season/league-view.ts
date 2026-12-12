@@ -27,6 +27,7 @@ import {
   ageGroupPath,
   ageGroupTitle,
   bracketColumns,
+  dayPath,
   leagueOf,
   matchNumber,
   ordinal,
@@ -45,6 +46,7 @@ import {
 } from '../../lib/ncva/club-season';
 import { ncvaEventFile, ncvaEvents, pacificDay, type NcvaEventEntry, type NcvaMatch, type NcvaPool, type NcvaSeat, type NcvaTeam } from '../../lib/ncva/ncva';
 import { HAS_CLUB_LEAGUE } from '../../lib/sports/current';
+import { aliasesOf, followEntry } from './follow/follow-script';
 import { numbered, schoolName } from '../words/source-hosts';
 import { sourceLabel, statusWords } from '../clubs/club-view';
 import { playerAnchors } from '../teams/player-anchors';
@@ -56,7 +58,7 @@ export function leagueEntries(): readonly NcvaEventEntry[] {
   return HAS_CLUB_LEAGUE ? ncvaEvents() : [];
 }
 
-function entryOf(season: string, key: string): NcvaEventEntry | undefined {
+export function entryOf(season: string, key: string): NcvaEventEntry | undefined {
   return HAS_CLUB_LEAGUE ? ncvaEventFile(key, season) : undefined;
 }
 
@@ -96,9 +98,33 @@ export function teamParams(): { slug: string; season: string; team: string }[] {
   );
 }
 
+/**
+ * Every team with a page (`teamPath` with `clubHasRecord`: a `clubSlug` with no record in the clubs file has none), once a
+ * season and club whatever events hold it, with its events, in the registry's order.
+ */
+export function seasonTeams(entries: readonly NcvaEventEntry[]): { season: string; found: { entry: NcvaEventEntry; team: NcvaTeam }[] }[] {
+  const seen = new Set<string>();
+  const out: { season: string; found: { entry: NcvaEventEntry; team: NcvaTeam }[] }[] = [];
+  for (const entry of entries) {
+    for (const team of entry.file.teams) {
+      if (team.clubSlug === null || teamPath(entry.season, team, clubHasRecord) === null) continue;
+      const key = `${entry.season}/${team.clubSlug}/${team.slug}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ season: entry.season, found: teamInSeason(team.clubSlug, entry.season, team.slug, entries) });
+    }
+  }
+  return out;
+}
+
 /** The events of a season a team is in, each with its record of the team, in the registry's order. */
-function teamInSeason(clubSlug: string, season: string, teamSlug: string): { entry: NcvaEventEntry; team: NcvaTeam }[] {
-  return leagueEntries().flatMap((entry) => {
+export function teamInSeason(
+  clubSlug: string,
+  season: string,
+  teamSlug: string,
+  entries: readonly NcvaEventEntry[] = leagueEntries(),
+): { entry: NcvaEventEntry; team: NcvaTeam }[] {
+  return entries.flatMap((entry) => {
     if (entry.season !== season) return [];
     const team = entry.file.teams.find((t) => t.slug === teamSlug);
     return team && team.clubSlug === clubSlug ? [{ entry, team }] : [];
@@ -129,11 +155,14 @@ export interface TeamRef {
   club: string | null;
   /** Its season page, or null: a team without a club record is plain text. */
   href: string | null;
+  /** Its follow entry (`<season>/<slug>`, what a follow list stores) when it has a season page, else null. */
+  follow: string | null;
 }
 
-function teamRef(league: LeagueIndex, season: string, row: number): TeamRef {
+export function teamRef(league: LeagueIndex, season: string, row: number): TeamRef {
   const t = league.teamOfRow.get(row)!;
-  return { name: t.row.name, club: t.row.club, href: teamPath(season, t.team, clubHasRecord) };
+  const href = teamPath(season, t.team, clubHasRecord);
+  return { name: t.row.name, club: t.row.club, href, follow: href === null ? null : followEntry(season, t.team.slug) };
 }
 
 /** A pool's or bracket's anchor on its round page: its label in lower case ('16r1g1p1'). */
@@ -141,7 +170,7 @@ export function poolAnchor(pool: Pick<NcvaPool, 'label'>): string {
   return pool.label.toLowerCase();
 }
 
-function roundPath(season: string, key: string, ageGroup: LeagueAgeGroup, round: LeagueRound): string {
+export function roundPath(season: string, key: string, ageGroup: LeagueAgeGroup, round: LeagueRound): string {
   return `${ageGroupPath(season, key, ageGroup)}/${round.slug}`;
 }
 
@@ -185,7 +214,7 @@ export interface MatchView {
   status: string | null;
 }
 
-function matchLabel(match: NcvaMatch, pool: NcvaPool): string {
+export function matchLabel(match: NcvaMatch, pool: NcvaPool): string {
   const n = matchNumber(match, pool);
   return n === null ? pool.name : `Match ${n}`;
 }
@@ -222,7 +251,7 @@ function matchView(league: LeagueIndex, season: string, match: NcvaMatch, pool: 
 
 const siteCache = new WeakMap<LeagueIndex, Map<number, { court: string; site: string }>>();
 
-function courtOf(league: LeagueIndex, courtId: number): { court: string; site: string } {
+export function courtOf(league: LeagueIndex, courtId: number): { court: string; site: string } {
   let map = siteCache.get(league);
   if (!map) {
     const sites = new Map(league.file.sites.map((s) => [s.id, s.name]));
@@ -285,7 +314,7 @@ export interface AgeGroupView {
 const countWords = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** Why an age group has no standings, in one wording for its page and its teams' pages: a round still hidden, or none. */
-function noStandingsWords(roundHidden: boolean): string {
+export function noStandingsWords(roundHidden: boolean): string {
   return roundHidden
     ? 'No standings yet: the NCVA publishes an age group’s standings only once every one of its rounds has public results.'
     : 'No standings: the NCVA has not published standings for this age group.';
@@ -305,7 +334,7 @@ function roundSummary(round: LeagueRound): string {
     .join(' · ');
 }
 
-function datesWords(dates: readonly string[]): string | null {
+export function datesWords(dates: readonly string[]): string | null {
   if (dates.length === 0) return null;
   const sorted = [...dates].sort();
   const first = dateWithYear(`${sorted[0]}T12:00:00`);
@@ -313,7 +342,7 @@ function datesWords(dates: readonly string[]): string | null {
   return first === last ? first : `${first} to ${last}`;
 }
 
-function findAgeGroup(entry: NcvaEventEntry, slug: string): LeagueAgeGroup | undefined {
+export function findAgeGroup(entry: NcvaEventEntry, slug: string): LeagueAgeGroup | undefined {
   return leagueOf(entry.file).ageGroups.find((a) => a.slug === slug);
 }
 
@@ -416,8 +445,8 @@ export interface RoundView {
   round: string;
   event: string;
   stamp: string;
-  /** The round's days: 'Saturday, January 31, 2026' or two of them. */
-  days: string | null;
+  /** The round's days, each with its day page: 'Saturday, January 31, 2026', or two of them. */
+  days: { heading: string; href: string }[];
   groups: GroupView[];
   matchCount: number;
   /** The round before and after it in the age group, with a page. */
@@ -467,10 +496,8 @@ function poolView(league: LeagueIndex, season: string, p: LeaguePool, withDay: b
   };
 }
 
-function daysWords(matches: readonly NcvaMatch[]): string | null {
-  const days = [...new Set(matches.map((m) => pacificDay(m.start)))].sort();
-  if (days.length === 0) return null;
-  return days.map(dayHeading).join(' and ');
+function daysOf(season: string, matches: readonly NcvaMatch[]): { heading: string; href: string }[] {
+  return [...new Set(matches.map((m) => pacificDay(m.start)))].sort().map((d) => ({ heading: dayHeading(d), href: dayPath(season, d) }));
 }
 
 /** A round's page, or null for an address the build does not have (a hidden round has none). */
@@ -493,7 +520,7 @@ export function buildRoundView(season: string, key: string, ageGroupSlugParam: s
     round: round.round.name,
     event: eventWords(entry),
     stamp: stampLine(entry.file.fetchedAt),
-    days: daysWords(all),
+    days: daysOf(season, all),
     groups: round.groups.map((g) => {
       const n = g.pools.reduce((k, p) => k + p.matches.length, 0);
       return {
@@ -538,6 +565,8 @@ export interface TeamMatchView {
 export interface TeamDayView {
   day: string;
   heading: string;
+  /** The day of play's page, which lists the local teams' matches of the day. */
+  href: string;
   matches: TeamMatchView[];
 }
 
@@ -600,6 +629,8 @@ export interface TeamView {
   /** 'varsity rosters and JV lists' */
   rosters: string;
   canonical: string;
+  /** The team's slugs, the current one first, then its former ones: what a follow list stores (components/club-season/follow). */
+  aliases: string[];
 }
 
 function teamMatchView(league: LeagueIndex, season: string, key: string, sm: ReturnType<typeof teamSeason>['days'][number]['matches'][number], twoAgeGroups: boolean): TeamMatchView {
@@ -725,8 +756,12 @@ export function teamSeasonPlayers(clubSlug: string, season: string, teamSlug: st
  * event of the season (not only the events this team is in: two teams of one name under two codes in two events are
  * two pages).
  */
-export function teamTitle(events: readonly { entry: NcvaEventEntry; team: NcvaTeam }[], season: string): string {
-  return teamTitleAmong(leagueEntries(), season, events[0].team);
+export function teamTitle(
+  events: readonly { entry: NcvaEventEntry; team: NcvaTeam }[],
+  season: string,
+  entries: readonly NcvaEventEntry[] = leagueEntries(),
+): string {
+  return teamTitleAmong(entries, season, events[0].team);
 }
 
 /** A team's season page, or null for an address the build does not have (a team without a club record has none). */
@@ -751,6 +786,7 @@ export function buildTeamView(clubSlug: string, season: string, teamSlug: string
     players: seasonPlayers(found),
     rosters,
     canonical: teamPath(season, found[0].team, clubHasRecord)!,
+    aliases: [...new Set(found.flatMap((f) => aliasesOf(season, f.team)))],
   };
 }
 
@@ -801,6 +837,7 @@ function teamEventView(entry: NcvaEventEntry, team: NcvaTeam, season: string): T
     days: s.days.map((d) => ({
       day: d.day,
       heading: dayHeading(d.day),
+      href: dayPath(season, d.day),
       matches: d.matches.map((m) => teamMatchView(league, season, key, m, two)),
     })),
     matchCount,
@@ -818,13 +855,4 @@ function teamEventView(entry: NcvaEventEntry, team: NcvaTeam, season: string): T
         : 'On the NCVA’s team list for this event, with no match in it.',
     hasStanding: s.rows.some((r) => r.standing !== null),
   };
-}
-
-/** The hub's way in: each league's age groups, linked. [] outside the volleyball build. */
-export function hubLeagues(): { key: string; title: string; ageGroups: { name: string; href: string }[] }[] {
-  return leagueEntries().map((e) => ({
-    key: `${e.info.key}-${e.season}`,
-    title: eventWords(e),
-    ageGroups: leagueOf(e.file).ageGroups.map((a) => ({ name: ageGroupTitle(a.ageGroup), href: ageGroupPath(e.season, e.info.key, a) })),
-  }));
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -35,7 +36,23 @@ export function RoundPage({ season, keyParam, ageGroup, round }: { season: strin
     <div className="pb-section-lg">
       <LeagueHead
         title={`${view.ageGroup}, ${view.round}`}
-        meta={view.days ? `${view.event} · ${view.days}` : view.event}
+        meta={
+          view.days.length > 0 ? (
+            <>
+              {view.event} ·{' '}
+              {view.days.map((d, i) => (
+                <Fragment key={d.href}>
+                  {i > 0 ? ' and ' : null}
+                  <Link href={d.href} prefetch={false} className="sx-link">
+                    {d.heading}
+                  </Link>
+                </Fragment>
+              ))}
+            </>
+          ) : (
+            view.event
+          )
+        }
         crumbs={[
           { label: 'Club season', href: '/club-season' },
           { label: `${view.ageGroup} standings and rounds`, href: view.ageGroupHref },

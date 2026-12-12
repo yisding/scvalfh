@@ -34,6 +34,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { restoreBuild, stubBuild } from '../home-build';
 import { REPO } from '../helpers';
+import { renderAsync } from '../render-async';
 
 type View = typeof import('../../components/club-season/league-view');
 
@@ -64,6 +65,8 @@ describe('the NCVA league pages in the volleyball build', () => {
     const age = await import('../../components/club-season/pages/AgeGroupPage');
     const round = await import('../../components/club-season/pages/RoundPage');
     const team = await import('../../components/club-season/pages/TeamSeasonPage');
+    const day = await import('../../components/club-season/pages/DayPage');
+    const dayView = await import('../../components/club-season/day-view');
     const { ncvaEvents } = await import('../../lib/ncva/ncva');
     // The gate's own exemption (scripts/assert-copy.ts ncvaProperNouns): a team or club name the rule would hit.
     properNouns = ncvaEvents()
@@ -95,12 +98,30 @@ describe('the NCVA league pages in the volleyball build', () => {
         description: String(meta.description),
       });
     }
+    for (const p of dayView.dayParams()) {
+      const meta = day.dayMetadata(p.season, p.date);
+      pages.push({
+        path: `/club-season/${p.season}/day/${p.date}`,
+        html: renderToStaticMarkup(createElement(day.DayPage, { season: p.season, date: p.date })),
+        title: String(meta.title),
+        description: String(meta.description),
+      });
+    }
+    // The followed teams' page (DESIGN §41.8): rendered like the others.
+    const yours = await import('../../components/club-season/pages/YourTeamsPage');
+    const yoursMeta = yours.yourTeamsMetadata();
+    pages.push({
+      path: '/club-season/your-teams',
+      html: await renderAsync(createElement(yours.YourTeamsPage)),
+      title: String(yoursMeta.title),
+      description: String(yoursMeta.description),
+    });
     for (const p of view.teamParams()) {
       const meta = team.teamSeasonMetadata(p.slug, p.season, p.team);
       const players = view.teamSeasonPlayers(p.slug, p.season, p.team).map((x) => x.name);
       const rendered = {
         path: `/clubs/${p.slug}/${p.season}/${p.team}`,
-        html: renderToStaticMarkup(createElement(team.TeamSeasonPage, { slug: p.slug, season: p.season, team: p.team })),
+        html: await renderAsync(createElement(team.TeamSeasonPage, { slug: p.slug, season: p.season, team: p.team })),
         title: String(meta.title),
         description: String(meta.description),
         players,
@@ -115,8 +136,27 @@ describe('the NCVA league pages in the volleyball build', () => {
   it('renders every page the build prerenders', () => {
     expect(view.ageGroupParams().length).toBeGreaterThan(0);
     expect(view.roundParams().length).toBeGreaterThan(0);
+    expect(pages.some((p) => p.path.includes('/day/'))).toBe(true);
     expect(teamPages.length).toBeGreaterThan(0);
     for (const p of pages) expect(p.html.length, p.path).toBeGreaterThan(0);
+  });
+
+  it('has a followed teams’ page that is noindex, holds one hidden card for each team page and an empty state', async () => {
+    const yours = pages.find((p) => p.path === '/club-season/your-teams')!;
+    const meta = (await import('../../components/club-season/pages/YourTeamsPage')).yourTeamsMetadata();
+    expect(meta.robots).toEqual({ index: false, follow: false });
+    const cards = [...yours.html.matchAll(/<li hidden="" data-club-card="([^"]+)"/g)].map((m) => m[1]);
+    expect(cards).toHaveLength(new Set(teamPages.map((p) => p.path)).size);
+    expect(new Set(cards).size).toBe(cards.length);
+    expect(yours.html).toContain('data-club-empty');
+    // Every card links its team's page and a team of the build's pages is a card.
+    for (const p of teamPages) expect(yours.html, p.path).toContain(`href="${p.path}"`);
+  });
+
+  it('ships a day page’s "Teams you follow" block hidden, so a reader who follows nothing sees none of it', () => {
+    const days = pages.filter((p) => p.path.includes('/day/'));
+    expect(days.length).toBeGreaterThan(0);
+    for (const p of days) expect(p.html, p.path).toMatch(/<section hidden="" data-club-yours="" aria-labelledby="your-teams"/);
   });
 
   it('gives every page one h1 and skips no heading level', () => {
@@ -315,13 +355,14 @@ function restoreLoader() {
   restoreBuild();
 }
 
-/** A team page's HTML by its gate path ('clubs/<club>/<season>/<team>'), rendered; null for any other page. */
-function teamReader(team: { TeamSeasonPage: (p: { slug: string; season: string; team: string }) => unknown }, pagesToRead: ReadonlySet<string>) {
-  return (page: string): string | null => {
-    if (!pagesToRead.has(page)) return null;
+/** A team page's HTML by its gate path ('clubs/<club>/<season>/<team>'), rendered (the page is async); null for any other page. */
+async function teamReader(team: { TeamSeasonPage: (p: { slug: string; season: string; team: string }) => unknown }, pagesToRead: ReadonlySet<string>) {
+  const html = new Map<string, string>();
+  for (const page of pagesToRead) {
     const [, slug, season, t] = page.split('/');
-    return renderToStaticMarkup(createElement(team.TeamSeasonPage as never, { slug, season, team: t }));
-  };
+    html.set(page, await renderAsync(createElement(team.TeamSeasonPage as never, { slug, season, team: t })));
+  }
+  return (page: string): string | null => html.get(page) ?? null;
 }
 
 describe('a round hidden that a later public round’s seats name (the 14s’ first round)', () => {
@@ -342,7 +383,7 @@ describe('a round hidden that a later public round’s seats name (the 14s’ fi
     expect(texts.length).toBeGreaterThan(0);
     const rows14 = new Set(f.teams.filter((t: Raw) => t.rows.some((r: Raw) => r.ageGroupId === ag.id)).map((t: Raw) => t.slug));
     for (const p of view.teamParams().filter((x) => rows14.has(x.team))) {
-      texts.push(textOf(renderToStaticMarkup(createElement(team.TeamSeasonPage, { slug: p.slug, season: p.season, team: p.team }))));
+      texts.push(textOf(await renderAsync(createElement(team.TeamSeasonPage, { slug: p.slug, season: p.season, team: p.team }))));
     }
     texts.push(textOf(renderToStaticMarkup(createElement(age.AgeGroupPage, { season: '2025-26', keyParam: 'power-league', ageGroup: '14' }))));
     for (const t of texts) expect(t).not.toMatch(leak);
@@ -365,7 +406,7 @@ describe('the event’s flag off', () => {
       const meta = team.teamSeasonMetadata(p.slug, p.season, p.team);
       expect(String(meta.description)).not.toMatch(/day by day|sets|courts|and its standing/);
       expect(String(meta.description)).toContain('not shown until the NCVA makes the results public');
-      const t = textOf(renderToStaticMarkup(createElement(team.TeamSeasonPage, { slug: p.slug, season: p.season, team: p.team })));
+      const t = textOf(await renderAsync(createElement(team.TeamSeasonPage, { slug: p.slug, season: p.season, team: p.team })));
       expect(t).toContain('the NCVA has not made this event’s results public');
       expect(t).not.toMatch(/\b0 matches\b/);
       expect(t).toContain('No standings yet: the NCVA publishes an age group’s standings only once every one of its rounds has public results.');
@@ -373,7 +414,7 @@ describe('the event’s flag off', () => {
     // The prerender gate holds these pages to the note, not to a count they do not print.
     const read = new Set(params.slice(0, 40).map((p) => `clubs/${p.slug}/${p.season}/${p.team}`));
     const failures: string[] = [];
-    expect(checkLeaguePages(list, teamReader(team, read), (m) => failures.push(m))).toBe(read.size);
+    expect(checkLeaguePages(list, await teamReader(team, read), (m) => failures.push(m))).toBe(read.size);
     expect(failures).toEqual([]);
   }, 120_000);
 });
@@ -396,7 +437,7 @@ describe('one season with two events holding the same teams', () => {
     expect(new Set(keys).size).toBe(keys.length);
     // A coded team is in both events: one page, both events on it, each an h2 with its own h3 Standing and Matches.
     const coded = list[0].file.teams.find((t) => t.clubSlug !== null && !t.byRow && view.teamPlayers(list[0], t).length > 0)!;
-    const html = renderToStaticMarkup(createElement(team.TeamSeasonPage, { slug: coded.clubSlug!, season: '2025-26', team: coded.slug }));
+    const html = await renderAsync(createElement(team.TeamSeasonPage, { slug: coded.clubSlug!, season: '2025-26', team: coded.slug }));
     const h2 = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map((m) => textOf(m[1]).trim());
     expect(h2).toEqual(expect.arrayContaining(['NCVA Girls Power League 2025-26', 'NCVA Girls Premier League 2025-26']));
     expect([...html.matchAll(/<h3[^>]*>Standing<\/h3>/g)]).toHaveLength(2);
@@ -418,6 +459,7 @@ describe.each(['field-hockey', 'soccer'] as const)('the NCVA league pages in the
     expect(view.ageGroupParams()).toEqual([]);
     expect(view.roundParams()).toEqual([]);
     expect(view.teamParams()).toEqual([]);
-    expect(view.hubLeagues()).toEqual([]);
+    expect((await import('../../components/club-season/hub-view')).hubLeagues()).toEqual([]);
+    expect((await import('../../components/club-season/day-view')).dayParams()).toEqual([]);
   });
 });

@@ -25,7 +25,7 @@ import { getFreshmanGameSlugs, hasFreshmanLevel } from '../../lib/freshman/fresh
 import { LEAGUE_IDS, TOURNAMENT_LEAGUE_IDS } from '../../lib/leagues';
 import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_FESTIVAL, HAS_RECRUITING } from '../../lib/sports/current';
 import { fromSide, leagueOf, pointsWords, resultsShown, teamPath } from '../../lib/ncva/club-season';
-import { ncvaEvents, type NcvaEventEntry } from '../../lib/ncva/ncva';
+import { ncvaEvents, pacificDay, type NcvaEventEntry } from '../../lib/ncva/ncva';
 import { TEAMS } from '../../lib/teams';
 import type { Snapshot } from '../../lib/types';
 import { ARCHIVE_SEASON } from '../../lib/season';
@@ -43,6 +43,7 @@ const ALL_FIXED_PAGES = [
   'clubs',
   'club-calendar',
   'club-season',
+  'club-season/your-teams',
   'commits',
   'recruiting',
   'jv',
@@ -84,9 +85,17 @@ export const FIXED_PAGES = ALL_FIXED_PAGES.filter(
     (HAS_RECRUITING || !['clubs', 'commits', 'recruiting'].includes(p)) &&
     (HAS_CLUB_CALENDAR || p !== 'club-calendar') &&
     (HAS_CLUB_HUB || p !== 'club-season') &&
+    (HAS_CLUB_LEAGUE || p !== 'club-season/your-teams') &&
     (HAS_FESTIVAL || !FESTIVAL_PAGES.includes(p)) &&
     (hasFreshmanLevel() || p !== 'freshman'),
 );
+
+/**
+ * Prerendered pages that are on purpose no sitemap entry (`noindex`, a view of one browser's list): the followed teams'
+ * page (DESIGN §41.8). assert-vinext-prerender.ts exempts them from "prerendered but not in the sitemap" and fails when
+ * the sitemap lists one.
+ */
+export const NOINDEX_PAGES: readonly string[] = FIXED_PAGES.filter((p) => p === 'club-season/your-teams').map((p) => `${p}.html`);
 
 /** vinext route patterns a build skips because they render a 404 there or have no params (no tournament league). */
 export const SKIPPED_ROUTES: readonly string[] = [
@@ -94,6 +103,8 @@ export const SKIPPED_ROUTES: readonly string[] = [
   ...(HAS_CLUB_CALENDAR ? [] : ['/club-calendar']),
   // The club season's hub (DESIGN §40): volleyball's; any other build renders it as a 404.
   ...(HAS_CLUB_HUB ? [] : ['/club-season']),
+  // The followed teams' page (DESIGN §41.8): the league's, a 404 in any other build.
+  ...(HAS_CLUB_LEAGUE ? [] : ['/club-season/your-teams']),
   // The National Hockey Festival (DESIGN §35): any other build renders the fixed pages as a 404 and has no params.
   ...(HAS_FESTIVAL
     ? []
@@ -114,7 +125,7 @@ export const SKIPPED_ROUTES: readonly string[] = [
   // The NCVA league's pages (DESIGN §41): volleyball's; any other build has no params.
   ...(HAS_CLUB_LEAGUE
     ? []
-    : ['/club-season/:season/:key/:ageGroup', '/club-season/:season/:key/:ageGroup/:round', '/clubs/:slug/:season/:team']),
+    : ['/club-season/:season/:key/:ageGroup', '/club-season/:season/:key/:ageGroup/:round', '/club-season/:season/day/:date', '/clubs/:slug/:season/:team']),
   ...(TOURNAMENT_LEAGUE_IDS.length > 0 ? [] : ['/playoffs/:league']),
   // The freshman level (girls soccer and boys basketball): any other build renders the hub as a 404 and has no params.
   ...(hasFreshmanLevel() ? [] : ['/freshman', '/freshman/:league', '/freshman/game/:id']),
@@ -160,6 +171,8 @@ export interface ExpectedFamilies {
   leagueAgeGroups: readonly string[];
   leagueRounds: readonly string[];
   leagueTeams: readonly string[];
+  /** Each season's days of play (`club-season/<season>/day/<date>`): any event's day with a match whose round shows its results. */
+  leagueDays: readonly string[];
 }
 
 /** The items of `a` not in `b`. */
@@ -243,11 +256,19 @@ const clubHasRecord = (slug: string): boolean => getClub(slug) !== undefined;
  * index's address words), and its teams whose club has a record, once a season (a team in two events of a season has
  * one page).
  */
-export function leagueFamilies(entries: readonly NcvaEventEntry[]): Pick<ExpectedFamilies, 'leagueAgeGroups' | 'leagueRounds' | 'leagueTeams'> {
+export function leagueFamilies(entries: readonly NcvaEventEntry[]): Pick<ExpectedFamilies, 'leagueAgeGroups' | 'leagueRounds' | 'leagueTeams' | 'leagueDays'> {
   const ageGroups: string[] = [];
   const rounds: string[] = [];
   const teams = new Set<string>();
+  const days = new Set<string>();
   for (const { season, info, file } of entries) {
+    // Days are derived from the file's own matches, not from the code the pages use: a match's Pacific day, in a round that shows its results.
+    const shown = new Set(file.rounds.filter((r) => resultsShown(file, r)).map((r) => r.id));
+    const groupRound = new Map(file.groups.map((g) => [g.id, g.roundId]));
+    const poolRound = new Map(file.pools.map((p) => [p.id, groupRound.get(p.groupId)!]));
+    for (const m of file.matches) {
+      if (shown.has(poolRound.get(m.poolId)!)) days.add(`club-season/${season}/day/${pacificDay(m.start)}`);
+    }
     for (const a of leagueOf(file).ageGroups) {
       const base = `club-season/${season}/${info.key}/${a.slug}`;
       ageGroups.push(base);
@@ -258,7 +279,7 @@ export function leagueFamilies(entries: readonly NcvaEventEntry[]): Pick<Expecte
       if (page !== null) teams.add(page.slice(1));
     }
   }
-  return { leagueAgeGroups: ageGroups, leagueRounds: rounds, leagueTeams: [...teams] };
+  return { leagueAgeGroups: ageGroups, leagueRounds: rounds, leagueTeams: [...teams], leagueDays: [...days].sort() };
 }
 
 /**
@@ -336,6 +357,38 @@ export function checkLeaguePages(entries: readonly NcvaEventEntry[], read: (page
     if (!h.includes('Scores as of ')) short.push(`clubs/${club} (no stamp line)`);
     const missing = paths.filter((p) => !h.includes(`href="${p}"`));
     if (missing.length > 0) short.push(`clubs/${club} (no link to ${missing.length} of its ${paths.length} teams, first ${missing[0]})`);
+  }
+  // A day's page (DESIGN §41.7): the stamp, the count of the local teams' matches of the day and the set points of its first
+  // scored one, all worked out here from the matches themselves (a match's Pacific day, a round's flag, and a team's page:
+  // the rule of every team address, `teamPath` with the club check, so a `clubSlug` with no record is not local).
+  const seasons = [...new Set(entries.map((e) => e.season))];
+  for (const season of seasons) {
+    const mine = entries.filter((e) => e.season === season);
+    const byDay = new Map<string, { n: number; points: string | null }>();
+    for (const { file } of mine) {
+      const local = new Map(file.teams.flatMap((t) => t.rows.map((r) => [r.id, teamPath(season, t, clubHasRecord) !== null] as const)));
+      const groupRound = new Map(file.groups.map((g) => [g.id, g.roundId]));
+      const roundOf = new Map(file.pools.map((p) => [p.id, groupRound.get(p.groupId)!]));
+      const rounds = new Map(file.rounds.map((r) => [r.id, r]));
+      for (const m of file.matches) {
+        if (!resultsShown(file, rounds.get(roundOf.get(m.poolId)!)!)) continue;
+        const day = pacificDay(m.start);
+        const rec = byDay.get(day) ?? byDay.set(day, { n: 0, points: null }).get(day)!;
+        if (![m.one.team, m.two.team].some((r) => r !== null && local.get(r) === true)) continue;
+        rec.n += 1;
+        if (rec.points === null && m.points.length > 0) rec.points = pointsWords(m.points);
+      }
+    }
+    for (const [day, rec] of byDay) {
+      const page = `club-season/${season}/day/${day}`;
+      const h = read(page);
+      if (h === null) continue;
+      checked += 1;
+      const n = `${rec.n} ${rec.n === 1 ? 'match' : 'matches'} of local clubs’ teams`;
+      if (!h.includes('Scores as of ')) short.push(`${page} (no stamp line)`);
+      if (!h.includes(n)) short.push(`${page} (no “${n}”)`);
+      if (rec.points !== null && !h.includes(rec.points)) short.push(`${page} (no ${rec.points})`);
+    }
   }
   if (short.length) fail(`league pages without their data: ${sample(short)}`);
   return checked;
@@ -428,7 +481,9 @@ export function makeFamilyChecker(
     family('shootingstar/clubs', expected.starClubs, { og: false });
     family('shootingstar/teams', expected.starTeams, { og: false });
     // The NCVA league's pages (DESIGN §41), all on the root OG card: nested families, checked by full path.
-    nested('club-season age groups', /^club-season\/[^/]+\/[^/]+\/[^/]+$/, expected.leagueAgeGroups);
+    // `day` is no event's key (lib/ncva/events.ts), so `club-season/<season>/day/<date>` is the day pages' alone.
+    nested('club-season age groups', /^club-season\/[^/]+\/(?!day\/)[^/]+\/[^/]+$/, expected.leagueAgeGroups);
+    nested('club-season days', /^club-season\/[^/]+\/day\/[^/]+$/, expected.leagueDays);
     nested('club-season rounds', /^club-season\/[^/]+\/[^/]+\/[^/]+\/[^/]+$/, expected.leagueRounds);
     nested('club team seasons', /^clubs\/[^/]+\/[^/]+\/[^/]+$/, expected.leagueTeams);
   }

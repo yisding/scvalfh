@@ -38,6 +38,7 @@ import {
 import { UPCOMING_EVENT_IDS, UPCOMING_EVENTS } from '../lib/festival/upcoming-events';
 import { HOME_IS_CLUB_SEASON } from '../lib/home';
 import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_FESTIVAL, HAS_RECRUITING } from '../lib/sports/current';
+import { dayParams } from '../components/club-season/day-view';
 import { ageGroupParams, leagueEntries, roundParams, teamParams } from '../components/club-season/league-view';
 import { ARCHIVE_PATH } from '../lib/season';
 
@@ -80,7 +81,8 @@ import { ARCHIVE_PATH } from '../lib/season';
  * later of that day and the clubs file's. While `/` renders the hub (lib/home.ts HOME_IS_CLUB_SEASON) it takes the
  * hub's stamp and its weekly rate too, not the snapshot's: the finished high school season's snapshot no longer moves.
  *
- * The NCVA league's pages (volleyball's, DESIGN §41): each age group's and each round's page with a public result, and
+ * The NCVA league's pages (volleyball's, DESIGN §41): each age group's and each round's page with a public result, each day of
+ * play's page (DESIGN §41.7), and
  * each club team's season page, after the club pages. An age group or round page takes its event file's `fetchedAt`; a
  * team page the later of that and the clubs file's day, since its players come from clubs.json. The hub, which links
  * the age groups, takes the latest event file's too.
@@ -332,6 +334,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
           priority: 0.4,
         })),
     ]),
+    // A day of play's page covers every event of its season played that day, so it takes the latest read of the season's files.
+    ...dayParams().map((p) => ({
+      url: url(`/club-season/${p.season}/day/${p.date}`),
+      lastModified: new Date(Math.max(...leagues.filter((e) => e.season === p.season).map((e) => Date.parse(e.file.fetchedAt)))),
+      changeFrequency: 'weekly' as const,
+      priority: 0.4,
+    })),
     ...teamParams().map((p) => ({
       url: url(`/clubs/${p.slug}/${p.season}/${p.team}`),
       lastModified: new Date(

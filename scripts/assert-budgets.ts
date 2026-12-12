@@ -325,10 +325,22 @@ if (!workerOnly) {
   // every line of this table: the reason the rounds are pages of their own (DESIGN §41.2).
   if (HAS_CLUB_LEAGUE) {
     const sched = baseline.schedule.htmlGzip;
+    // The largest day page (Sat May 9, 2026: 535 of the day's 593 matches, those of local clubs' teams; each followed-team
+    // card hidden in the markup) is 95,594 B at level 9 (1,856,027 B before compression), 0.9 × `schedule`'s 120,444 B
+    // = 108,400 B: it is 88 % of its line (§24.6: 95,594 × 1.12 / 120,444 = 0.889, rounded up), so the headroom is 12 %,
+    // thin: a heavier season's day (more local teams, or a second event the same day) will need the line looked at, and
+    // the day page cannot be cut without dropping matches a family looks for (DESIGN §41.7).
+    const DAY_LINE = 0.9;
     const all = (readdirSync(APP, { recursive: true }) as string[]).map((f) => f.split(path.sep).join('/')).filter((f) => f.endsWith('.html'));
     for (const [what, pattern, times] of [
-      ['/club-season/<season>/<key>/<age group>', /^club-season\/[^/]+\/[^/]+\/[^/]+\.html$/, 0.4],
+      ['/club-season/<season>/<key>/<age group>', /^club-season\/[^/]+\/(?!day\/)[^/]+\/[^/]+\.html$/, 0.4],
       ['/club-season/<season>/<key>/<age group>/<round>', /^club-season\/[^/]+\/[^/]+\/[^/]+\/[^/]+\.html$/, 0.7],
+      ['/club-season/<season>/day/<date>', /^club-season\/[^/]+\/day\/[^/]+\.html$/, DAY_LINE],
+      // The followed teams' page: a hidden card for each of the 422 teams, 46,052 B at level 9 (626,454 B raw) → 0.5 ×
+      // (46,052 × 1.12 / 120,444 = 0.43, rounded up to a tenth), 58.8 KB; the hub that carried the cards weighed 56.8 KB (DESIGN §41.9).
+      // The second review put the season in every follow value and added the stale line's rules (DESIGN §41.8): about
+      // 49,300 B expected, not yet built.
+      ['/club-season/your-teams', /^club-season\/your-teams\.html$/, 0.5],
       ['/clubs/<club>/<season>/<team>', /^clubs\/[^/]+\/[^/]+\/[^/]+\.html$/, 0.2],
     ] as const) {
       const pages = all.filter((f) => pattern.test(f));
@@ -423,9 +435,9 @@ if (!workerOnly) {
       // The club season's hub (DESIGN §40) is a server page with no client module of its own, so it sits with the
       // festival's rows. In a build whose home it is, `/` above is the same page.
       ...(HAS_CLUB_HUB ? [['/club-season', 'standings'] as [string, BaselineName]] : []),
-      // The NCVA league's pages (DESIGN §41): server pages with no client module of their own.
+      // The NCVA league's pages (DESIGN §41): server pages; the followed teams' page and the team page hold one small client module each (DESIGN §41.8).
       ...(HAS_CLUB_LEAGUE
-        ? ['/club-season/[season]/[key]/[ageGroup]', '/club-season/[season]/[key]/[ageGroup]/[round]', '/clubs/[slug]/[season]/[team]'].map(
+        ? ['/club-season/[season]/[key]/[ageGroup]', '/club-season/[season]/[key]/[ageGroup]/[round]', '/club-season/[season]/day/[date]', '/club-season/your-teams', '/clubs/[slug]/[season]/[team]'].map(
             (route): [string, BaselineName] => [route, 'standings'],
           )
         : []),

@@ -39,7 +39,9 @@
  *     its own run; each run also asserts the pre-paint stamp (html[data-league], html[data-pin],
  *     html[data-region]) the run was meant to produce. And /festival with scvalfh.festivalTeams set to the first
  *     festival team of the sitemap: the run asserts html[data-fest-follow] holds it and its "Your teams" card is
- *     rendered, so the card goes through axe as well as the empty state.
+ *     rendered, so the card goes through axe as well as the empty state. In the volleyball build the same for /club-season and
+ *     the day-of-play sample with scvalfh.clubTeams set to a team that plays that day (DESIGN §41.8): html[data-club-follow]
+ *     holds it, its card is rendered and, on the day page, its name is starred in the rows.
  *  3. `/teams` with "mar" typed into the finder (the filtered list and the live region), and with
  *     "la jolla" typed under the default (NorCal) region: the /teams lift must show the SoCal team's
  *     tile (rendered, not display:none) while the finder searches.
@@ -66,7 +68,7 @@
  *
  * Another sport's build (SCVAL_SPORT, as the build was made; DESIGN §41.5). The routes of 1 are that build's: the fixed
  * pages its sitemap lists, the first page of each family it has, and in the volleyball build the NCVA league's samples
- * (scripts/lib/club-season-samples.ts: an age group, a round, a team with players from the tracked rosters, one with
+ * (scripts/lib/club-season-samples.ts: an age group, a round, a day of play, a team with players from the tracked rosters, one with
  * none, one entered under three rows). 2 runs once per league of its snapshot and 'all'; the pin, region and SoCal
  * runs, the "la jolla" lift and the region probe are field hockey's (its teams, its two regions) and are skipped with a
  * printed note; the BVAL keyboard probe and the bval fold run run where the build has a BVAL league. SCVAL_A11Y_ROUTES
@@ -158,12 +160,15 @@ const OTHER_BUILD_ROUTES = ['/', '/standings', '/schedule', '/teams', '/playoffs
  * The NCVA league's sample pages (volleyball, DESIGN §41.5), from the build's own input through
  * scripts/lib/club-season-samples.ts; none in another build, or when the script runs outside the repo.
  */
-function readLeagueSamples() {
-  if (SPORT !== 'volleyball' || !existsSync('scripts/lib/club-season-samples.ts')) return [];
+function readLeagueSamplesFile() {
+  if (SPORT !== 'volleyball' || !existsSync('scripts/lib/club-season-samples.ts')) return { samples: [], follow: null };
   const out = execFileSync('node_modules/.bin/tsx', ['scripts/lib/club-season-samples.ts', '--json'], { encoding: 'utf8', env: process.env });
-  return JSON.parse(out).samples.map((x) => x.path);
+  return JSON.parse(out);
 }
-const LEAGUE_SAMPLES = readLeagueSamples();
+const LEAGUE_FILE = readLeagueSamplesFile();
+const LEAGUE_SAMPLES = LEAGUE_FILE.samples.map((x) => x.path);
+/** The club team of the follow runs (DESIGN §41.8) and the day page it plays on: the hub's and the day page's follow lists. */
+const CLUB_FOLLOW = LEAGUE_FILE.follow ?? null;
 
 /** One page per route family — the families are what differ, not the hundreds of instances of one. */
 const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? null : [
@@ -358,8 +363,20 @@ async function open(context, route, log = direct) {
   return page;
 }
 
-/** axe (serious/critical) and the standalone-target probe on the page as it is now. */
+/**
+ * Lays out every date group before the page is measured. A `.sx-dategroup` below the fold is `content-visibility: auto`
+ * with an estimated height (app/globals.css), so the browser has not laid its rows out; axe measures them anyway, and
+ * rows of a group taller than its estimate then overlap the next group's, which `target-size` reports as a link
+ * "partially obscured". A reader never sees that: a group is laid out at its real height when it nears the viewport.
+ * It showed on a slow run only (one load in twenty of /schedule/scval at 1280px with the CPU slowed six times, none of
+ * 96 with this rule), and failed ci's volleyball job once on a pull request that touched no page. The print stylesheet
+ * turns the same property off for the same reason.
+ */
+const LAY_OUT_DATE_GROUPS = '.sx-dategroup{content-visibility:visible!important}';
+
+/** axe (serious/critical) and the standalone-target probe on the page as it is now, every date group laid out. */
 async function check(page, label, log = direct) {
+  await page.addStyleTag({ content: LAY_OUT_DATE_GROUPS });
   await page.addScriptTag({ content: axeSource });
   await page.addScriptTag({ content: STANDALONE_TARGET_PROBE });
   const violations = await page.evaluate(async () => {
@@ -584,6 +601,40 @@ for (const theme of ['light', 'dark']) {
         }
         await ctx.close();
       } });
+    }
+
+    // The volleyball build's hub, followed teams' page and a day page with one followed club team (DESIGN §41.8): the head
+    // script stamps html[data-club-follow] before paint and the page's generated CSS reveals the hub's link, the card on
+    // the followed teams' page and on the day page, and the day page's "Teams you follow" block (and stars the team's
+    // name in the day's rows), so axe sees the card and the mark, not the empty state.
+    if (CLUB_FOLLOW) {
+      for (const [path, hook] of [['/club-season', 'data-club-yours'], ['/club-season/your-teams', 'data-club-card'], [CLUB_FOLLOW.day, 'data-club-card'], [CLUB_FOLLOW.day, 'data-club-yours']]) {
+        const label = `${path} (clubTeams=${CLUB_FOLLOW.team}, ${hook}) ${tag}`;
+        jobs.push({ label, run: async (log) => {
+          const ctx = await newContext({ theme, width, storage: { 'scvalfh.clubTeams': CLUB_FOLLOW.team } });
+          const page = await open(ctx, path, log);
+          if (page) {
+            const got = await page.evaluate(({ slug, hook }) => {
+              const card = document.querySelector(hook === 'data-club-yours' ? `[${hook}]` : `[${hook}="${slug}"]`);
+              const named = [...document.querySelectorAll(`[data-club-team="${slug}"]`)].filter((e) => e.getClientRects().length > 0);
+              const star = named.map((e) => e.querySelector('.sx-pin-note[hidden]')).find((n) => n && getComputedStyle(n).display !== 'none');
+              return {
+                stamp: document.documentElement.getAttribute('data-club-follow'),
+                card: card ? card.getClientRects().length > 0 : null,
+                named: named.length,
+                star: Boolean(star),
+              };
+            }, { slug: CLUB_FOLLOW.team, hook });
+            if (!(got.stamp ?? '').split(' ').includes(CLUB_FOLLOW.team)) failRun(label, `stamped data-club-follow=${got.stamp}, expected it to hold ${CLUB_FOLLOW.team}`, log);
+            if (got.card === null) failRun(label, `no [${hook}] block on ${path}`, log);
+            else if (!got.card) failRun(label, `the [${hook}] block stays hidden for a followed team on ${path}`, log);
+            if (path === CLUB_FOLLOW.day && hook === 'data-club-card' && (got.named === 0 || !got.star)) failRun(label, `the followed team's name is not starred in the day's rows (${got.named} rows, star ${got.star})`, log);
+            await check(page, label, log);
+            await page.close();
+          }
+          await ctx.close();
+        } });
+      }
     }
 
     for (const run of runs) {
