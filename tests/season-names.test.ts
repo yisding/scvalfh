@@ -5,6 +5,9 @@
  * - a season-named file a page imports is a static import, whose name a bundler needs spelled out. Each one must be
  *   the name `seasonFileNames` computes, in one of the three modules that hold them, and data/<sport>/ must hold no
  *   other season's copy beside it;
+ * - an NCVA event file (`ncva-<key>-<season>.json`, the volleyball build's) is the one season-named kind that is read,
+ *   not imported (lib/ncva/ncva.ts reads it at build time, by the name `seasonFileNames` computes from the registry):
+ *   no module imports one or writes its name out, and data/<sport>/ holds exactly the computed names;
  * - a league's transcribed schedule is `officialSchedulePath`'s, in the league's config and in the script that writes
  *   it, never a path with the year written out;
  * - the archive's address is lib/season.ts ARCHIVE_PATH, never written out in a page or a component. The gate scripts
@@ -62,16 +65,34 @@ describe('season-named files the pages import', () => {
   });
 
   it.each(SPORT_IDS)('%s: each import is the name the season object gives, and all four are imported', (sport) => {
-    const names = seasonFileNames(sport);
+    // The NCVA event files are read at build time, never imported ("the NCVA event files", below).
+    const imported = Object.entries(seasonFileNames(sport)).filter(([kind]) => kind !== 'ncvaEvents').map(([, name]) => name);
     const mine = imports.filter((i) => i.sport === sport).map((i) => i.name).sort();
-    expect(mine).toEqual(Object.values(names).sort());
+    expect(mine).toEqual(imported.sort());
   });
 
   it.each(SPORT_IDS)('%s: data/<sport>/ holds those files and no other season\'s copy of them', (sport) => {
-    const names = Object.values(seasonFileNames(sport));
-    const kinds = /^(ccs-bracket|sds-brackets|history|history-brackets)-\d{4}(?:-\d{2})?\.json$/;
+    const { ncvaEvents, ...imported } = seasonFileNames(sport);
+    const names = [...Object.values(imported), ...ncvaEvents];
+    const kinds = /^(ccs-bracket|sds-brackets|history|history-brackets|ncva-[a-z]+(?:-[a-z]+)*)-\d{4}(?:-\d{2})?\.json$/;
     const present = readdirSync(path.join(REPO, 'data', sport)).filter((f) => kinds.test(f)).sort();
     expect(present).toEqual([...names].sort());
+  });
+});
+
+describe('the NCVA event files', () => {
+  it('are named by seasonFileNames from the registry: the volleyball build\'s, none in any other', () => {
+    for (const sport of SPORT_IDS) {
+      const { ncvaEvents } = seasonFileNames(sport);
+      if (sport !== 'volleyball') expect(ncvaEvents).toEqual([]);
+      for (const name of ncvaEvents) expect(name).toMatch(new RegExp(`^ncva-[a-z]+(?:-[a-z]+)*-(${seasonSpan(sport)}|${archiveSeason(sport)})\\.json$`));
+    }
+    expect(seasonFileNames('volleyball').ncvaEvents).toContain(`ncva-power-league-${archiveSeason('volleyball')}.json`);
+  });
+
+  it('no module writes an event file\'s name out with its season (lib/ncva/ncva.ts computes it)', () => {
+    const written = SOURCES.flatMap(({ file, text }) => [...code(text).matchAll(/ncva-[a-z-]+-\d{4}-\d{2}\.json/g)].map((m) => `${file}: ${m[0]}`));
+    expect(written).toEqual([]);
   });
 });
 

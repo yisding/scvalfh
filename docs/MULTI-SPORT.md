@@ -466,8 +466,8 @@ accounts. The club season has a plan, and its first two pull requests are built:
 ## Club volleyball on the volleyball build (plan, 2026-12-06)
 
 The owner asked for a plan to bring the area's club volleyball onto volleyball.ncfh.net, for the months after the
-high school season (the build's last scheduled refresh was Nov 28; the club season runs January to May). **Only the first two pull
-requests are built** (2026-12-06: the club season's home and the source; "Ready to build", items 1 and 2). Nothing else below is; the plan was read again on 2026-12-12, before the rest is built ("Reviewed before the rest is built" below). The source and what was read from it are DATA-SOURCES §1.18; the map of what the plan reuses is
+high school season (the build's last scheduled refresh was Nov 28; the club season runs January to May). **Only the first three pull
+requests are built** (2026-12-06: the club season's home and the source; 2026-12-12: the event file; "Ready to build", items 1 to 3). Nothing else below is; the plan was read again on 2026-12-12, before the rest is built ("Reviewed before the rest is built" below). The source and what was read from it are DATA-SOURCES §1.18; the map of what the plan reuses is
 DESIGN §35 (`/festival`), §17 (clubs) and §39 (live indicators: none on the season sites, gated ones on the
 tournament pages).
 
@@ -527,7 +527,8 @@ the first pull request ("The home page and the high school season" below).
   opponent and in the tables, as a school outside the site's leagues does.
 - *Age groups: 14s to 18s*, the groups that can hold a high school player and that
   `pnpm fetch-club-rosters:volleyball` already reads. The league also has 10s to 13s (243 of its 844 registered
-  teams).
+  teams). (Last season's archived league keeps its 13s too, this season's freshmen: decided in the plan's review of
+  2026-12-12, "Reviewed before the rest is built", for the owner to confirm.)
 - *Events: the Power League first*; then the Premier League (2587), the one-off tournaments (Golden State
   Challenge 2578, Presidents Day 2589, March Madness 2588, Bid Tournament 2586, Sunset Cup 2579), the Girls 18s
   Sierra National Qualifier (2584; added by the owner on 2026-12-06, after the review below) and the Far Western
@@ -850,6 +851,13 @@ decisions stand. What this review changed or pinned down:
   moving are those whose roster still lists other players and no longer lists her.
 - *The night read after the last day.* The league's last day is May 23 Pacific, and its night read is 07:20 UTC
   on May 24, so the workflow's lines run to May 24 UTC, not "to May 23".
+- *The archive keeps the 13s* (decided in this review, 2026-12-12, while item 3 was open; it departs from the
+  owner's "Age groups: 14s to 18s" for the archive season only, and the owner can reverse it by changing the archive
+  slot's ages). 20 current ties in `clubs.json` (20
+  players of the class of 2030, this fall's freshmen) cite a 13s row of event 2136, and a file of the 14s to 18s
+  could never join them to last season's team (item 4). Last season's 13s are this season's freshmen, so an
+  `archive` entry keeps the 13s to 18s and a `current` entry the 14s to 18s (`NCVA_SLOT_AGES`, lib/ncva/events.ts);
+  "Age groups" above stands for the current season.
 
 **Open for the owner (2026-12-06).** Pull request #300 is merged (2026-12-06): paste `pnpm -s watch-paths` into each Worker's build
 watch paths in the Cloudflare dashboard (option 1, now); read the real build allowance and one Workers Build's time. For option 3, before the Golden State Challenge (Jan 16): a
@@ -872,7 +880,8 @@ requests under "Ready to build".
    its invariants, the loader (an empty file outside the volleyball build). A trimmed fixture captured from event
    2136. The join of ties to teams, on the 2026 league, where 492 players already have one.
    (The source and the roster fetch's move are done, 2026-12-06; their departures are under "Ready to build",
-   item 2. `scripts/fetch-ncva.ts` and the rest of this step are not.)
+   item 2. `scripts/fetch-ncva.ts`, `lib/ncva/` and the fixture are done, 2026-12-12, under item 3; the weekly roster
+   check and the join are not.)
 3. *Pages (to Jan 2; 5a, 5b, 6 and 7).* An age group's page (season standings, then each
    round's groups, pools and brackets, a bracket drawn from the matches' tracking labels, §1.18); a team's page
    (place, league points by round, matches by day with set scores, court and site); then a schedule page per day
@@ -1134,7 +1143,7 @@ tests and green on its own:
    commit's first parent; a fence is sized from the text kept.
 3. *The event file.* `lib/ncva/` (registry, schema, loader), `scripts/fetch-ncva.ts` (the whole-event read only;
    the day read comes with the first tournament), a trimmed fixture from event
-   2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league's 14s to 18s committed as `data/volleyball/ncva-power-league-2025-26.json`, with `seasonFileNames` and
+   2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league's 13s to 18s (the 13s added in the plan's review of 2026-12-12: "Reviewed before the rest is built") committed as `data/volleyball/ncva-power-league-2025-26.json`, with `seasonFileNames` and
    `tests/season-names.test.ts` taught the new kind ("Season names" above), and the volleyball job in ci measuring
    its Worker against a line of its own. Tests: the schema's invariants (every
    match's teams and pool exist, a team's row ids share its code, set points agree with sets won), the
@@ -1146,6 +1155,59 @@ tests and green on its own:
    written before a public flag first turns on, that a flag turned off leaves its results out of the file, that a
    read which changes no shown fact writes nothing, and that every team's club slug is a record's ("Reviewed before
    the rest is built": the content key, the club's slug, and the proof that the file stays out of the Worker).
+   **Done, 2026-12-12** (DATA-SOURCES §1.18, "The whole read"; README, "Girls volleyball"), with these departures:
+   a registry entry names a season slot (`current` or `archive`), not a season, so 2136 is `power-league`'s
+   `archive` and the file's season is computed from the build's; `day` is kept out of the keys, and
+   `seasonFileNames` gives volleyball's names as a list (`ncvaEvents`). Each entry carries its ages, by its slot
+   (`NCVA_SLOT_AGES`): **an archive entry keeps the 13s to 18s, a current one the 14s to 18s** (the plan's review, 2026-12-12; the owner's "Age groups" stands for the current season).
+   Last season's 13s are this season's freshmen: 20 current ties in `data/volleyball/clubs.json` (20 players of the
+   class of 2030) cite a 13s row of event 2136 (Vision 13 Gold, Blue and White, Panda 13-1, Academy West 13s, MVVC G
+   13s, ENCORE 13, Red Rock 13), and with the 14s to 18s alone they could never reach last season's team. The loader does not
+   import the file and so does not join the season-name test's importers: it reads `data/volleyball/` with
+   `node:fs` while the pages are prerendered (inside a render, `generateStaticParams` or `generateMetadata`, never at
+   a module's top), gives no events outside the volleyball build (a literal `process.env.SCVAL_SPORT` fold) and
+   none on the Worker, and a page that shows the file is wholly prerendered (`dynamicParams = false`) and answers
+   `notFound()` for what it does not find. The proof was a throwaway two-route page (built, measured, removed): in
+   the Next build the file was only in the routes' `.nft.json` traces, in no server chunk; the Worker's bundle held
+   none of five strings of the file, while its prerendered pages held the counts; in workerd the listed age group
+   answered 200 with them and an unlisted one 404 (500 at first: vinext's Worker calls `generateStaticParams` for a
+   path not prerendered, which is why the loader gives no events there). `tests/ncva-file.test.ts` keeps any
+   `ncva-*.json` import out of `app/`, `components/`, `lib/`, `scripts/` and `proxy.ts`, a computed `import()` of a
+   name in `data/volleyball/` and an `import.meta.glob` over `data/` with it. The Worker's line is
+   baseline + 1700 KB (volleyball's Worker 2,859,357 B gzip over 347 files; scripts/assert-budgets.ts); with the 13s
+   the file bundled would cross it (about 3,208,076 B, against 3,166,451), but the test is what holds it out. The two
+   exceptions became one rule, read with `teamClubSlots` (`lib/sources/tm2sign.ts`, which `normalize` still
+   leaves out): two rows of one code in one age group are two teams only when both carry a `club_team_id` and the
+   two differ, each then a team by its row id (`power-league-<row id>`), as a code-less row is; otherwise one team
+   holds every row. In the file: TuoCo's `G14TUCVBNC` is two teams (257024, 18 matches; 257026, 13); the five 18s
+   entered twice in "18 Championship" (`G18MANGO1NC`, `G18SFJRS1NC`, `G18ENSPR1NC`, `G18SPARK1NC`, `G18SACVC1NC`)
+   are one team each with all three rows (with the "18/17 League" row), and their matches name the early rows,
+   which have no `club_team_id` (254662, 254664, 254679, 254686, 254689), the later rows none; Danville 13 Mikey
+   (258001 `G13DANVB1NC`, 258110 `G13DANVC1NC`, one `club_team_id`) is two teams until a person joins them, the
+   matches naming 258001 only. Vibe's `G12VVIBE3NC` (one `club_team_id`, two names) is a 12s team, outside the file;
+   read with the 12s (a test), it is one team. The fetch reports each shape, rows of one team named two ways, and
+   the clubs kept rows name that have no `clubSlugs` entry, counted over every kept row. A team's name and club are
+   its first row's, each row keeps its own (All Set and All Set Juniors), and its club slug is the one any row's
+   club maps to, by one rule for the fetch and `--rejoin` (`teamClubSlug`; two records fail both). A slug a team
+   loses is kept in `formerSlugs`, but a slug two teams would each keep (a code that splits into teams by row) goes
+   to neither and is reported for a person. A work team may be a row of an age group the file does not keep (a 13s
+   row works a 14s match, 908167: a team of the archive's file, kept as an id alone in a current one's). A match's
+   day is held to the event's days, since the 13s', 14s', 15s' and 16s' `division_dates` leave out the days of 993
+   of their matches; a match keeps its pool only (its group, round and age group follow from it), drops its end
+   time, and writes `split` and `tiebreaker` only when true; an age group's standings are left out while any of its
+   rounds' flags is off. The fetch exits 3 after a write that found a flag turned off (never on a dry run, which
+   writes nothing); refuses, besides a dropped score (`--allow-dropped-scores`; a flag explains a hidden result, never
+   a match gone), a read that loses a standings line no flag explains or more matches or team rows than 1 % of the
+   committed file's, at least 5 (`--allow-losses`), and writes fewer such losses with a list of them; takes
+   `--capture` (on a dry run too), `--replay` (only with `--out`, so a capture never replaces the committed file) and
+   `--rejoin` (`clubSlugs` applied again, no request); and writes one record a line. Measured: the 14s to 18s read
+   twice (252 requests in 252 seconds each; the second changed no shown fact), then the 13s to 18s once, 286
+   requests in 286 seconds, which wrote the committed file (`fetchedAt` 2026-12-12T07:12:51Z): 654 teams on 787
+   rows (12 with no code, 422 with a club record), 7,695 matches (6 never played), 778 standings lines; 3,497,677 B,
+   348,719 B gzip. All 503 `league-roster` citations in `clubs.json` of a row in the roster copy's 2026 league (20 of
+   them 13s rows) name a row of a team in the file whose club record is the citation's club. The fixture
+   (`tests/fixtures/tm2sign/whole-read-2136-2026-12-12T0615Z.json`) is the first read's capture cut to 25 answers,
+   its envelopes' counts rewritten to the rows kept; its 13s answers are empty, so its 13s team rows have no match.
 4. *The join.* Ties to teams by cited row id, with the check above.
 5. *The club season's pages*, behind `clubLeague`, in two pull requests (split on 2026-12-06), each with its
    prerender expectations, sitemap entries, copy-rule exemptions and budgets:

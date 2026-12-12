@@ -39,6 +39,7 @@ import {
   normalizeRounds,
   normalizeStandings,
   normalizeTeams,
+  teamClubSlots,
   pacedFetch,
   parseListPage,
   poolBracketsUrl,
@@ -754,6 +755,15 @@ describe('normalize', () => {
     for (const bad of [null, [], 'x', {}, { staff: [] }, { players: null }, { message: 'Server Error' }, { players: {} }, { players: [{ first_name: 7 }] }]) {
       expect(() => normalizeRoster(bad), JSON.stringify(bad)).toThrow();
     }
+  });
+
+  it('gives each row\'s club_team_id apart from normalize, for the event file\'s fetch alone', () => {
+    const slots = teamClubSlots(capture('scheduler-teams-2136'), 2136);
+    expect(slots.get(246343)).toBe(24703);
+    expect(slots.get(254773)).toBe(24703);
+    expect(slots.get(256808)).toBeNull();
+    expect(slots.size).toBe((capture('scheduler-teams-2136') as Row[]).length);
+    expect(() => teamClubSlots(capture('scheduler-teams-2136'), 2164)).toThrow(/not 2164/);
   });
 
   it('reads a team\'s code, or none, and keeps a team in two age groups as two rows', () => {

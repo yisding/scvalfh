@@ -36,9 +36,11 @@
  *
  * Dropped on purpose (the plan's list; none is copied, whatever asks): a match's four officials' slots
  * (`officials_position_*`: an id and a user id each); a roster's `staff`; `is_published`; a team's `club_team_id`
- * (the club's slot for an age group, other players a season later: nothing may join on it; the roster fetch still
- * reads a listed-twice team once by it, from the raw rows, within one event). No call here reads the registration
- * list, which holds a phone number and user ids.
+ * (the club's slot for an age group, other players a season later: nothing may join on it, and `normalize` never
+ * gives it). Two readers still look at it within one event and write it nowhere: the roster fetch reads a
+ * listed-twice team once by it, from the raw rows, and `teamClubSlots` gives it to scripts/fetch-ncva.ts, which
+ * tells the two exceptions to "a code is a team" apart by it (DATA-SOURCES §1.18, "What identifies a team"). No
+ * call here reads the registration list, which holds a phone number and user ids.
  *
  * Not read yet (no one decided to drop these; the pull request that needs one adds it): a team's
  * `starting_seed_number` and `final_finish_position_number` (both filled on a finished event, and the only finish a
@@ -801,6 +803,19 @@ export function normalizeTeams(rows: unknown, eventId: number): Tm2Team[] {
     const code = t.alternate_identifier === '' ? null : t.alternate_identifier;
     return { id: t.id, divisionId: t.event_division_id, name: t.name, club: t.club_name, code, age: usavAge(code) };
   });
+}
+
+const TeamSlotSchema = z.looseObject({ id: int, event_id: int, club_team_id: nullableInt });
+
+/**
+ * Each team row's `club_team_id` (null where the row has none), by row id: read only by scripts/fetch-ncva.ts, to
+ * tell the two exceptions to "a code is a team" apart within one event (a code on two rows of one age group with
+ * two of these ids is two teams; one id under two codes is one team the source lists twice). Never written to a
+ * file, and never a key across events or seasons: the next season the same id is the club's team of that age
+ * group with other players (header, "Dropped on purpose").
+ */
+export function teamClubSlots(rows: unknown, eventId: number): Map<number, number | null> {
+  return new Map(eventRows('team', TeamSlotSchema, rows, eventId).map((t) => [t.id, t.club_team_id]));
 }
 
 /** A match's sets, one to five in order: a set is there when either side has points; one side alone, or a gap, fails. */

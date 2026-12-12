@@ -28,7 +28,8 @@
  * | `/shootingstar`, `/shootingstar/schedule`, `/shootingstar/clubs` HTML gzip (field hockey) | ≤ 0.9 ×, 1.2 ×, 0.5 × baseline `schedule` |
  * | largest `/shootingstar/<division>`, `/shootingstar/clubs/<club>`, `/shootingstar/teams/<team>` HTML gzip | ≤ 0.7 ×, 0.5 ×, 0.3 × baseline `schedule` |
  * | first-load JS of the same five `/shootingstar` routes | ≤ baseline `standings` + 24 KB |
- * | Worker gzip (`build:cloudflare`)                               | ≤ baseline + 1600 KB               |
+ * | Worker gzip (`build:cloudflare`)                               | ≤ baseline + 1900 KB               |
+ * | Worker gzip, the volleyball build (`build:cloudflare`)         | ≤ baseline + 1700 KB               |
  *
  * THE SOUTHERN CALIFORNIA AMENDMENT (DESIGN §24), measured 2026-10-06. The 99-team, nine-league
  * build crossed nine lines of this table (the Worker among them) and came within 1 % of a tenth
@@ -130,7 +131,7 @@ import { gzipSync } from 'node:zlib';
 import { LEAGUE_IDS } from '../lib/leagues';
 import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, budgetLabel } from '../lib/pipeline/steps/assemble';
 import { HOME_IS_SCORES } from '../lib/home';
-import { DATA_DIR, HAS_CLUB_HUB, HAS_FESTIVAL } from '../lib/sports/current';
+import { DATA_DIR, HAS_CLUB_HUB, HAS_FESTIVAL, IS_VOLLEYBALL } from '../lib/sports/current';
 
 const APP = '.next/server/app';
 const STATS = '.next/diagnostics/route-bundle-stats.json';
@@ -395,6 +396,17 @@ if (existsSync(WORKER_BUNDLE)) {
   if (baseline.workerGzip == null) {
     rows.push(`info Worker gzip ${fmt(total)} over ${count} files (no baseline: reported only)`);
   } else {
+    // The volleyball build's own line (2026-12-12; docs/MULTI-SPORT.md, "Ready to build", item 3): baseline + 1700 KB,
+    // checked by the volleyball job in ci after its `build:cloudflare`. Measured on this tree at
+    // SCVAL_BUILD_AT=2026-12-12T12:00:00Z: 2,859,357 B over 347 files (13,263,472 B raw; 2,858,328 B before the
+    // registry's per-slot ages). The allowance is the measured bytes plus about 10 %, rounded to 100 KB, the rule of
+    // every move below: baseline + 1700 KB = 3,166,451 B (90 % used). Its NCVA event file
+    // (data/volleyball/ncva-power-league-2025-26.json, the 13s to 18s, 348,719 B gzip -9) is read with node:fs while
+    // the pages are prerendered and never imported (lib/ncva/ncva.ts), so it is not in the Worker; bundled it would
+    // come to about 3,208,076 B, over this line. What keeps it out is tests/ncva-file.test.ts (no module imports an
+    // `ncva-*.json` file); this line would catch it too, and holds the volleyball Worker's growth as the other line
+    // holds the others'.
+    //
     // baseline + 1900 KB since 2026-11-28 (it was + 1600 KB; DESIGN §37.7). Shooting Star Thanksgiving's pages
     // (/shootingstar) bundle its two data files (shootingstar.json, about 640 KB raw, and its clubs file) and about
     // 400 more prerendered paths: ci's cloudflare job measured 3,054,797 B (2983.2 KB) on the PR, against 2,989,466 B
@@ -436,7 +448,11 @@ if (existsSync(WORKER_BUNDLE)) {
     // limits/, read 2026-10-06) is 64 MiB UNCOMPRESSED on both the Free and the Paid plan, and the
     // page says there is no compressed size limit (gzip is shown for reference only), so this line is
     // our own guard against bundle growth, not the platform's: 8.0 MiB raw is 13 % of 64 MiB.
-    check(`Worker gzip (${count} files)`, total, baseline.workerGzip + 1900 * KB, 'baseline + 1900 KB');
+    if (IS_VOLLEYBALL) {
+      check(`Worker gzip (${count} files)`, total, baseline.workerGzip + 1700 * KB, 'baseline + 1700 KB, volleyball');
+    } else {
+      check(`Worker gzip (${count} files)`, total, baseline.workerGzip + 1900 * KB, 'baseline + 1900 KB');
+    }
   }
 } else if (workerOnly) {
   failures.push(`${WORKER_BUNDLE} missing — run \`pnpm build:cloudflare\` first`);

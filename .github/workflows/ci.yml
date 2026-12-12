@@ -36,7 +36,8 @@
 # that every prerendered route was packaged into its Static Assets upload, and runs the Worker
 # locally in workerd (`vite preview`) for the smoke and (outside a pull request) axe passes. The upload
 # itself is Cloudflare Workers Builds' job, on every push to main (README "Cloudflare Workers"). The other sports' jobs also
-# build their sport's Worker and check it is packaged under its own name (one Worker per sport).
+# build their sport's Worker and check it is packaged under its own name (one Worker per sport); volleyball's also
+# weighs it against a line of its own.
 #
 # All three servers — `next start` in a11y, `vinext start` in vinext, workerd in cloudflare — are
 # held to one response contract by the same script, scripts/smoke-server.sh, which names the few
@@ -515,3 +516,9 @@ jobs:
           pnpm exec tsx scripts/assert-vinext-prerender.ts --cloudflare
           name=$(node -p 'require("./.cloudflare/output/v0/workers/default/worker.config.json").name')
           [ "$name" = "scvalfh-$SCVAL_SPORT" ] || { echo "Worker name '$name', expected scvalfh-$SCVAL_SPORT"; exit 1; }
+
+      # The volleyball Worker against a line of its own (scripts/assert-budgets.ts, "the volleyball build's own
+      # line"): its NCVA event files are read while the pages are prerendered and never bundled (lib/ncva/ncva.ts).
+      - name: Assert the Worker's weight
+        if: matrix.sport == 'volleyball'
+        run: pnpm exec tsx scripts/assert-budgets.ts --worker-only

@@ -4487,7 +4487,7 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   profiles) and Lightning's two SportsEngine rosters (its 2025 Fall Season; names only). About 30 requests. MAX Field
   Hockey's California club pages, which give a high school, were mined on 2026-11-16 (§1.1j2) and not re-copied.
 
-### 1.18 NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings (probed; its calls, paging and row shapes are `lib/sources/tm2sign.ts`; its events list is transcribed by hand into the volleyball club calendar; results not yet fetched)
+### 1.18 NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings (probed; its calls, paging and row shapes are `lib/sources/tm2sign.ts`; its events list is transcribed by hand into the volleyball club calendar; the 2026 league read whole by `pnpm fetch-ncva` since 2026-12-12)
 
 Probed 2026-12-05, one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round. The
 question: once the high school volleyball season is over, is there enough public data to follow Northern California
@@ -4501,9 +4501,10 @@ requests to check each call's shape, 18 for the captures and 5 more to settle th
 Premier League's match pages 4, 5, 26 and 30 and match 824778 again), under a generic client name) built
 `lib/sources/tm2sign.ts`: the address of every call below, how a list is paged, and a pure `normalize` of their
 rows, tested over trimmed captures in `tests/fixtures/tm2sign/` (`tests/tm2sign.test.ts`) and held out of the pages
-and of the Worker's entry by `tests/build-only-boundary.test.ts`. No script reads an event with it yet, and no event
-has been read whole: the rows' types come from the pages the captures were cut from. That pass corrected the
-bullets marked "corrected" below.
+and of the Worker's entry by `tests/build-only-boundary.test.ts`. No script read an event with it then, and no event
+had been read whole: the rows' types came from the pages the captures were cut from. That pass corrected the
+bullets marked "corrected" below. On 2026-12-12 `pnpm fetch-ncva` read event 2136 whole ("The whole read", below),
+which settled the bullets marked "2026-12-12".
 
 - **Where.** The NCVA (USA Volleyball's Northern California region) runs its leagues and tournaments on TM2Sign
   (company 11). robots.txt disallows `/app/event/`, `/app/events/`, `/app/admin/`, `/app/company/` and `/app/club/`,
@@ -4608,7 +4609,7 @@ bullets marked "corrected" below.
   page (45 pages of teams, 12 of courts, 17 of groups, the pools and brackets likewise: 22 for the 16s alone) unless
   a list is read with no `page`, which teams and pools and brackets answer whole; with two calls an age group for
   its rounds and standings that is some hundreds of requests at one a second, not the two minutes first written
-  here. The event file's fetch will measure it. One league day is 5 match pages with `filter[date]`, so a refresh on
+  here. 2026-12-12: 252 requests in 252 seconds for the 14s to 18s, 286 in 286 for the 13s to 18s ("The whole read"). One league day is 5 match pages with `filter[date]`, so a refresh on
   a day of play is under ten requests, not the whole season.
 - **The 2027 league on 2026-12-05.** 843 teams are registered (10s through 18s, by their USAV codes; §1.17 read the 594 of 14s
   through 18s on 2026-11-27), but its age groups, rounds and matches are not yet public (`event-divisions` and
@@ -4710,7 +4711,8 @@ bullets marked "corrected" below.
   `is_tiebreaker`, `friendly_label` and its work team's id; a team's place, league score and finish in each round.
   `normalizeRoster` gives a roster's players, two names each (§1.17). **Dropped on purpose** (the plan's list): a
   match's four officials' slots, a roster's staff, `is_published` (not the visibility flag, above) and a team's
-  `club_team_id` (above); no call the module makes returns a phone number, and the registration list, which holds
+  `club_team_id` (above; since 2026-12-12 read apart from `normalize`, by `teamClubSlots`, for the event file's one
+  rule on a code with two rows in one age group: "The whole read"); no call the module makes returns a phone number, and the registration list, which holds
   one and user ids, is not read. **Not read yet** (no decision drops these; the pull request that needs one adds
   it): a team's `starting_seed_number` and `final_finish_position_number` (both filled on the finished league: row
   245850 has 40 and 46; a tournament with no league standings may give its finishes nowhere else), its `region`,
@@ -4719,11 +4721,53 @@ bullets marked "corrected" below.
   `uniform_number`. A row of another event, a row listed twice, a set with one side's points and a time zone other
   than Pacific fail the read. The captures in `tests/fixtures/tm2sign/` had the officials' slots removed before they
   were committed and hold no roster.
+- **The whole read (2026-12-12).** `pnpm fetch-ncva --event power-league --season archive` read event 2136 with the
+  site's User-Agent, one request a second, into `data/volleyball/ncva-power-league-2025-26.json` (README, "Girls
+  volleyball"). Read three times that day: twice for the 14s to 18s (252 requests in 252 seconds each; the second
+  changed no shown fact), then, once the archive was to keep the 13s too (the plan's review of 2026-12-12; MULTI-SPORT, item 3), for the
+  seven age groups of 13s to 18s ("18 Championship", "17 Championship", "16", "15", "14", "13", "18/17 League"):
+  286 requests in 286 seconds. The requests: the event and its age groups (2), each kept age group's rounds and
+  standings (14), the event's groups, courts and teams 20 to a page (17, 12 and 45), and each kept age group's pools
+  and brackets 20 to a page (115) and matches 100 to a page (81). The file: 3,497,677 B, 348,719 B gzip -9, one
+  record a line; 44 rounds, 272 groups, 1,186 pools and 1,053 brackets, 201 courts at 23 sites, 654 teams on 787
+  rows, 7,695 matches and 778 standings lines. What it settled:
+  - *A forfeit is a score.* No field says a match was forfeited; 20 scored matches hold a set at 0, recorded as
+    played (826383: 25-0, 25-0; 833741: 19-25, 0-25). The file keeps them as scored, as the source does.
+  - *A withdrawn team is a row with no match.* No field says a team withdrew. 9 kept rows play no match: the five
+    re-entered 18s rows below, Danville 13 Mikey's second code (258110, below), Butte Elite 17U (247788), Cloud
+    17's team Casey (254950, 18/17 League, no `club_team_id`) and Vibe 15's-5 (256831, no code). They stay in the
+    file as teams, or rows of teams, with no matches.
+  - *An unplayed match is seated with no result.* 6 matches are not scored, all Region Championship bracket
+    matches on May 10, four of the 14s (907100, 907581, 907583, 908186) and two of the 13s (907063, 908189): both
+    seats filled, no `completed_time`, not locked. Every other match of the seven age groups is scored. 14 matches
+    are one set (`scheduler_scoring_method_id` 4 on 13 of them, 3 on one); 4,926 are two sets and 2,749 three. No
+    match is split or a tiebreaker.
+  - *An age group's `division_dates` are not its days.* 993 matches of the 13s, 14s, 15s and 16s (99, 314, 300 and
+    280) start on a day their age group's list leaves out, so the file checks a match's Pacific day against the
+    event's days only.
+  - *A work team can be of another age group.* 908167 (14s) is worked by a 13s row (249271). With the 13s kept it
+    is a team of the file; the file still keeps a work team's row id where it holds no such team (a current entry,
+    14s to 18s).
+  - *A row's club name can differ from its code's other rows'* (`G17ALLST1NC`: All Set and All Set Juniors), so
+    the file keeps each row's club, the team showing its first row's and taking the record any row's maps to.
+  - *One code on two rows of one age group* (the bullet "What identifies a team"): the file's rule is that the two
+    rows are two teams only when both carry a `club_team_id` and the two differ (`G14TUCVBNC`'s 257024 and 257026,
+    each a team of its own, `power-league-<row id>`); otherwise one team carries both rows. The five 18s
+    teams entered twice in "18 Championship" (`G18MANGO1NC`, `G18SFJRS1NC`, `G18ENSPR1NC`, `G18SPARK1NC`,
+    `G18SACVC1NC`; an early row with no `club_team_id`, a later one with one, and a third row in "18/17 League")
+    are one team each with all three rows; their matches name the early rows (254662, 254664, 254679, 254686,
+    254689), the later rows none. Danville 13 Mikey (258001 `G13DANVB1NC` and 258110 `G13DANVC1NC`, one
+    `club_team_id`, both in the 13s) is two teams until a person joins them; the matches name 258001 only. Vibe's
+    `G12VVIBE3NC` (one `club_team_id` on two names) is a 12s team, outside the file; read with the 12s it is one
+    team. The fetch reports each shape.
+  - 50 TM2Sign clubs named by kept rows have no `clubSlugs` entry in `club-rosters.json` (counted over every kept
+    row, as the fetch prints them: RAGE VBC 24 rows, OMNI 17, Force Performance 14, …); 422 of the 654 teams carry
+    a club record. The 503 `league-roster` citations in `clubs.json` of a row in the roster copy's 2026 league (20
+    of them 13s rows) all name a row of a team in the file, and every one's club is that team's record.
 - **Not looked at.** One look by a person at the NCVA's public results view for event 2136 (above); the Far
-  Western weeks' contents and the Sierra qualifier's matches (only its teams were read, above); what a
-  forfeit or a withdrawn team looks like in a match.
-- **What it would take.** Built on 2026-12-06: the source module (above). Not built: a `pnpm fetch-ncva` read into season-named `data/volleyball/ncva-<event>-<season>.json`
-  files (MULTI-SPORT, "Season names") and pages built like
+  Western weeks' contents and the Sierra qualifier's matches (only its teams were read, above).
+- **What it would take.** Built on 2026-12-06: the source module (above); on 2026-12-12 the event file ("The whole
+  read"). Not built: pages built like
   `/festival`'s (DESIGN §35): one per age group (pools and brackets for each league day, then the season standings),
   one per team (its matches with set scores and its place after each round), the club pages (`/clubs/<slug>`) linking
   their teams through §1.17's `clubSlugs`, and the schedule by day, court site and time. Refreshed twice a day, as the

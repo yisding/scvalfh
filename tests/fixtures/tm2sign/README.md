@@ -1,4 +1,4 @@
-# TM2Sign captures (NCVA events, 2026-12-06)
+# TM2Sign captures (NCVA events, 2026-12-06 and 2026-12-12)
 
 Eighteen answers of TM2Sign's public API (`https://tm2sign.com/api/public/`), the input of
 `tests/tm2sign.test.ts` (DATA-SOURCES §1.18); the two made-up files at the end are
@@ -99,3 +99,34 @@ holds it to the bytes it wrote before it moved onto `lib/sources/http.ts`'s `Htt
   `responses` (404 elsewhere), the clock was held at `clock`, and a file holding `previous` stood where it
   writes. It asked for the eight addresses in the order the test lists, and its file passes
   `ClubRostersFileSchema`: 6 teams, 5 players, 3 empty teams.
+
+## The event fetch's whole read (2026-12-12)
+
+`whole-read-2136-2026-12-12T0615Z.json` is the first whole read of the 2026 Power League (2136), in the shape of
+`scripts/fetch-ncva.ts`'s `--capture` file and cut down: `readAt` (the instant the read began) and `answers`, each
+an address and the body as `tm2signJson` parsed it, in the order asked. The read was the fetch's own reader
+(`scripts/lib/ncva-read.ts`), one request a second under the project's own client name (252 requests, 06:15 to
+06:19 UTC); `tests/fetch-ncva.test.ts`,
+`tests/ncva-schema.test.ts` and `tests/ncva-fixture.ts` replay it. 25 answers are kept, of five age groups: the
+14s (10254), 18 Championship (10251) and 18/17 League (11649), with their matches; the 13s (10255), which the
+archive entry keeps since 2026-12-12, and the 12s (10257), which it does not, whose rounds, standings, pools and
+matches are answered empty, so the 13s' team rows are read with no match of theirs and a test that widens the
+ages to the 12s reads them without a request. Trimmed by deleting whole rows, as above:
+
+- `events/2136` whole; `event-divisions` the five age groups named.
+- The kept age groups' rounds whole (3, 8 and 6); their standings the rows of the kept teams (3, 20, 3).
+- Pools and brackets of the kept matches (9) and the groups of every kept round (63); the 10 courts the kept
+  matches are played on.
+- 19 matches: every match of pools 182043, 182017, 182571, 191601 and 180228, plus 907100 (a 14s bracket match
+  never played: seated, no score), 908167 (its work team, 249271, a 13s row), 826383 (a forfeit, recorded as
+  25-0, 25-0) and 836825 (one set, scoring method 4).
+- 32 team rows: those the kept matches and standings name, and the four shapes of one code on two rows of one
+  age group: `G18MANGO1NC` (254662 and 265229 in 18 Championship, the first with no `club_team_id`, and 254790
+  in 18/17 League: one team), `G14TUCVBNC` (257024 and 257026, two different `club_team_id`s: two teams),
+  `G12VVIBE3NC` (256845 and 256846, one `club_team_id`, two names: one team) and Danville's 13s (258001
+  `G13DANVB1NC` and 258110 `G13DANVC1NC`, two codes on one `club_team_id`: two teams); 256808 has no code.
+
+Unlike the captures above, every envelope here is rewritten to the rows kept: `total` and `to` are the kept
+count and `last_page` is 1 (`per_page` and the `links` as received), so the reader sees one whole page. The
+officials' slots and `stripe_account_id` are removed as above, no kept team row carries a free-text note, and
+no roster was read.
