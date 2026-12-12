@@ -86,6 +86,22 @@ export function ageGroupPath(season: string, key: string, ageGroup: Pick<LeagueA
 }
 
 /**
+ * A team's name as its page titles it: with its code, or its first row's id, when another team of its club has the
+ * same name in any event of the season ("Danville 13 Mikey (G13DANVB1NC)"); two such teams are two pages, so wherever
+ * one is named or linked it reads as its page does. `entries` are the build's event entries (any seasons).
+ */
+export function teamTitleAmong(
+  entries: readonly { season: string; file: Pick<NcvaEventFile, 'teams'> }[],
+  season: string,
+  team: Pick<NcvaTeam, 'slug' | 'clubSlug' | 'name' | 'code' | 'rows'>,
+): string {
+  const twin = entries.some(
+    (entry) => entry.season === season && entry.file.teams.some((t) => t.slug !== team.slug && t.clubSlug === team.clubSlug && t.name === team.name),
+  );
+  return twin ? `${team.name} (${team.code ?? `row ${team.rows[0].id}`})` : team.name;
+}
+
+/**
  * Whether a club slug names a record of the clubs file (lib/players/clubs.ts `getClub`). The one check every producer
  * of a team address passes (the params, the links, the sitemap through the params, the redirects and the prerender
  * gate), so a slug with no record is plain text everywhere rather than a link to a page that 404s (DESIGN §41.1).

@@ -44,7 +44,9 @@ import { CLUB_REGIONS, CLUB_REGION_SITE_REGION, clubSiteKey } from '../../lib/pl
 import { getRosters } from '../../lib/players/rosters';
 import { SPORT_ID } from '../../lib/sports/current';
 import type { RegionId, TeamSlug } from '../../lib/types';
+import type { ClubTeamRef } from '../../lib/players/club-team-summary';
 import { soccerClubTeamWords } from '../words/club-team-words';
+import { clubTeamRefs } from './school-club-teams';
 import { capitalized } from '../words/capitalized';
 import { plural } from '../words/plural';
 import { OUTLETS, hostOf, numbered, pathOf, schoolName } from '../words/source-hosts';
@@ -250,6 +252,12 @@ export interface RosterClubGroup {
 export interface RosterClubLink extends ClubLink {
   /** The club team, worded as the club page words it (`clubTeamWords`): "ECNL G2008/09"; null when no source names one. */
   team: string | null;
+  /**
+   * The NCVA league teams the tie's league rosters cite that have a page (volleyball's build, `clubTeamGroups`), newest
+   * season first; absent, not empty, when it cites none, so every other build's rows are what they were
+   * (components/clubs/school-club-teams.ts; DESIGN §17.4).
+   */
+  teamLinks?: ClubTeamRef[];
 }
 
 const GROUP_WORDS = {
@@ -305,7 +313,10 @@ function clubGroups(ties: readonly ClubAffiliation[]): RosterClubGroup[] {
           endYear(y.a.asOf) - endYear(x.a.asOf) ||
           clubDisplayName(x.club).localeCompare(clubDisplayName(y.club)),
       )
-      .map(({ a, club }): RosterClubLink => ({ ...clubLink(club), team: clubTeamWords(a) }));
+      .map(({ a, club }): RosterClubLink => {
+        const teamLinks = clubTeamRefs(a);
+        return { ...clubLink(club), team: clubTeamWords(a), ...(teamLinks.length > 0 ? { teamLinks } : {}) };
+      });
     if (clubs.length === 0) return [];
     const w = GROUP_WORDS[status];
     const many = clubs.length > 1;

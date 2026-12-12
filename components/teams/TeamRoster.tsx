@@ -3,6 +3,7 @@ import { Fragment } from 'react';
 
 import ExternalLink from '../ui/ExternalLink';
 import { JerseyNumber } from '../ui/JerseyNumber';
+import ClubTeamSummary from './ClubTeamSummary';
 import type { RosterFact, RosterRow, RosterView } from './roster-view';
 
 /**
@@ -133,34 +134,64 @@ export function Clubs({ row }: { row: RecruitingLineRow }) {
             {group.label}:
           </span>
           &nbsp;
-          {group.clubs.map((club, j) => (
-            <span key={club.slug}>
-              {j > 0 ? ' ' : null}
-              {/* The comma, or the dot before the next group, inside the link's nowrap span: the
-                  link is inline-flex, an atomic inline, so a line could otherwise start with it. */}
-              <span className="whitespace-nowrap">
-                {/* `prefetch={false}`: a link per row, to a static page (tests/ui/prefetch-policy). */}
-                {/* `title`: hovering the club shows the player's team there ("ECNL G2008/09"), when a
-                    source names one. It never gates a value: the club's page, which the link opens,
-                    lists the team on the player's row. */}
-                <Link
-                  href={club.href}
-                  prefetch={false}
-                  title={club.team ?? undefined}
-                  className="sx-action whitespace-nowrap"
-                >
-                  {/* One span, so inline-flex cannot trim the space after the sr-only name. */}
-                  <span>
-                    <span className="sr-only">
-                      {row.name}&rsquo;s {group.srLabel}:{' '}
-                    </span>
-                    {club.name}
+          {group.clubs.map((club, j) => {
+            // The comma, or the dot before the next group, inside the last link's nowrap span: the link is inline-flex,
+            // an atomic inline, so a line could otherwise start with it.
+            const punctuation = j < group.clubs.length - 1 ? ',' : i < row.clubs.length - 1 ? <>&nbsp;&middot;</> : null;
+            const clubLink = (
+              /* `prefetch={false}`: a link per row, to a static page (tests/ui/prefetch-policy). */
+              /* `title`: hovering the club shows the player's team there ("ECNL G2008/09"), when a
+                  source names one. It never gates a value: the club's page, which the link opens,
+                  lists the team on the player's row. Not beside a team link (volleyball): the tie's free-text team
+                  is often another season's than the one linked ("15-1" beside "2025-26: Panda 16-1"), and the
+                  link says its own season. */
+              <Link href={club.href} prefetch={false} title={club.teamLinks ? undefined : (club.team ?? undefined)} className="sx-action whitespace-nowrap">
+                {/* One span, so inline-flex cannot trim the space after the sr-only name. */}
+                <span>
+                  <span className="sr-only">
+                    {row.name}&rsquo;s {group.srLabel}:{' '}
                   </span>
-                </Link>
-                {j < group.clubs.length - 1 ? ',' : i < row.clubs.length - 1 ? <>&nbsp;&middot;</> : null}
+                  {club.name}
+                </span>
+              </Link>
+            );
+            return (
+              <span key={club.slug}>
+                {j > 0 ? ' ' : null}
+                {club.teamLinks ? (
+                  /* Volleyball's build: the club's link, then each NCVA team her league roster cites, the season said in the
+                      text ("(2025-26: Vision 17 Blue)": last season's team is never worded as this season's). Its own span,
+                      so a line can break between the club and the team, and the link wraps in it (`whitespace-normal`): a
+                      team's name runs to 41 characters, past a 320px row. The punctuation follows the last team, inside the
+                      nowrap span, as the club link's does. */
+                  <>
+                    <span className="whitespace-nowrap">{clubLink}</span>
+                    {club.teamLinks.map((team, k) => (
+                      <Fragment key={team.href}>
+                        {' '}
+                        <span className="whitespace-nowrap">
+                          (
+                          <Link href={team.href} prefetch={false} className="sx-action whitespace-normal">
+                            <span>
+                              <span className="sr-only">{row.name}&rsquo;s club team in </span>
+                              {`${team.season}: ${team.name}`}
+                            </span>
+                          </Link>
+                          )
+                          {k === club.teamLinks!.length - 1 ? punctuation : null}
+                        </span>
+                      </Fragment>
+                    ))}
+                  </>
+                ) : (
+                  <span className="whitespace-nowrap">
+                    {clubLink}
+                    {punctuation}
+                  </span>
+                )}
               </span>
-            </span>
-          ))}
+            );
+          })}
         </span>
       ))}
     </span>
@@ -333,6 +364,24 @@ export function TeamRoster({ view }: TeamRosterProps) {
   // Two digits (and a †) fit 2rem; Valley Christian's "21/88" needs the wider column.
   const numberWidth = view.numberChars > 3 ? 'w-11' : 'w-8';
 
+  // ONE legend line: where the list comes from and what its two marks mean.
+  const legend = (
+    <p className="sx-note">
+      {fromSchool
+        ? `From the school’s list${view.schoolListAsOf ? `, read ${view.schoolListAsOf}` : ''}.`
+        : `From MaxPreps${view.asOf ? `, as of ${view.asOf}` : ''}.`}
+      {hasCaptain ? ' C: captain.' : ''}
+      {view.hasElsewhere ? (
+        <>
+          {' '}
+          <span aria-hidden="true">&dagger;</span>: from another public source, linked under Sources.
+        </>
+      ) : null}
+      {view.jvLeftOut > 0 ? ` The ${view.jvLeftOut} players the school lists as JV are not shown.` : ''}
+      {!fromSchool && view.status === 'carried-forward' ? ' The latest roster update could not read MaxPreps.' : ''}
+    </p>
+  );
+
   return (
     <div>
       {fromSchool ? <SchoolListIntro view={view} /> : null}
@@ -374,21 +423,16 @@ export function TeamRoster({ view }: TeamRosterProps) {
         ))}
       </ul>
 
-      {/* ONE legend line: where the list comes from and what its two marks mean. */}
-      <p className="sx-note">
-        {fromSchool
-          ? `From the school’s list${view.schoolListAsOf ? `, read ${view.schoolListAsOf}` : ''}.`
-          : `From MaxPreps${view.asOf ? `, as of ${view.asOf}` : ''}.`}
-        {hasCaptain ? ' C: captain.' : ''}
-        {view.hasElsewhere ? (
-          <>
-            {' '}
-            <span aria-hidden="true">&dagger;</span>: from another public source, linked under Sources.
-          </>
-        ) : null}
-        {view.jvLeftOut > 0 ? ` The ${view.jvLeftOut} players the school lists as JV are not shown.` : ''}
-        {!fromSchool && view.status === 'carried-forward' ? ' The latest roster update could not read MaxPreps.' : ''}
-      </p>
+      {/* Volleyball's build: the roster's players by club team, after the legend, which stays directly under the list it
+          explains. In a fragment with the legend, so a build without it renders the legend alone, as before. */}
+      {view.clubTeams ? (
+        <>
+          {legend}
+          <ClubTeamSummary groups={view.clubTeams} />
+        </>
+      ) : (
+        legend
+      )}
       <RecruitingLink view={view} />
 
       <Coaches view={view} />

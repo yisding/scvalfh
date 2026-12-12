@@ -37,6 +37,7 @@ import {
   setsWords,
   teamPath,
   teamSeason,
+  teamTitleAmong,
   type LeagueAgeGroup,
   type LeagueIndex,
   type LeaguePool,
@@ -725,14 +726,7 @@ export function teamSeasonPlayers(clubSlug: string, season: string, teamSlug: st
  * two pages).
  */
 export function teamTitle(events: readonly { entry: NcvaEventEntry; team: NcvaTeam }[], season: string): string {
-  const { team } = events[0];
-  const twin = leagueEntries().some(
-    (entry) =>
-      entry.season === season &&
-      entry.file.teams.some((t) => t.slug !== team.slug && t.clubSlug === team.clubSlug && t.name === team.name),
-  );
-  if (!twin) return team.name;
-  return `${team.name} (${team.code ?? `row ${team.rows[0].id}`})`;
+  return teamTitleAmong(leagueEntries(), season, events[0].team);
 }
 
 /** A team's season page, or null for an address the build does not have (a team without a club record has none). */
