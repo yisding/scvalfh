@@ -760,7 +760,7 @@ describe('pnpm moved-club-ties:volleyball: its command line, checked before anyt
     expect(parseArgs([])).toEqual({ write: false, jsonPath: null });
     expect(parseArgs(['--write', '--json', 'out.json'])).toEqual({ write: true, jsonPath: 'out.json' });
     expect(parseArgs(['--json', 'out.json', '--write'])).toEqual({ write: true, jsonPath: 'out.json' });
-    for (const bad of [['--wrtie'], ['--write', '--wrtie'], ['--json', '--write'], ['--json'], ['--json', 'a', '--json', 'b'], ['--write', '--write'], ['extra']]) {
+    for (const bad of [['--wrtie'], ['--write', '--wrtie'], ['--json', '--write'], ['--json'], ['--json', ''], ['--json', 'a', '--json', 'b'], ['--write', '--write'], ['extra']]) {
       expect(parseArgs(bad), bad.join(' ')).toBeNull();
     }
   });

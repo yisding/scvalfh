@@ -44,7 +44,7 @@ export function parseArgs(argv: readonly string[]): { write: boolean; jsonPath: 
   let jsonPath: string | null = null;
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--write' && !write) write = true;
-    else if (argv[i] === '--json' && jsonPath === null && argv[i + 1] !== undefined && !argv[i + 1].startsWith('-')) jsonPath = argv[++i];
+    else if (argv[i] === '--json' && jsonPath === null && argv[i + 1] !== undefined && argv[i + 1] !== '' && !argv[i + 1].startsWith('-')) jsonPath = argv[++i];
     else return null;
   }
   return { write, jsonPath };
