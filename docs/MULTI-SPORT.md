@@ -894,7 +894,8 @@ requests under "Ready to build".
    directions.
    (The age group and team pages are done, 2026-12-12, under item 5a, with the rounds as pages of their own; the day
    page, the follow list and the hub's league blocks are item 5b. The club page and the grouping of its players by
-   team are done in volleyball's build, 2026-12-12, under item 6; soccer's and basketball's grouping is to come.)
+   team are done in volleyball's build, 2026-12-12, under item 6; soccer's and basketball's grouping is to come. The team links on the school's side and the summary are done in
+   volleyball's build, 2026-12-12, under item 7, behind item 6's switch.)
 4. *Launch (the week of Jan 4; 8).* The workflow lands with its two fixed daily lines, writing nothing until event
    2585's flag turns on; its first run after that is the first fetch.
 5. *From January.* The tournaments, each with its frequent lines from its listed days, its day read and "Live"
@@ -1430,6 +1431,88 @@ tests and green on its own:
      page 36,382 B (Vision, every player in a full row). `assert:prerender` 2,444 pages (521 league pages hold their data, 48 of them club pages).
 7. *The links from the school's side.* The roster row, `/recruiting`, and the summary above a roster's footnote
    (on in volleyball's build; the other builds with the recruiting pages take it with the grouping).
+   **Done, 2026-12-12** (DESIGN §17.4 and §17.8; README, "Girls volleyball"), with these departures:
+   - The switch is item 6's `clubTeamGroups`, not one of its own: the plan says the other builds "take it with the
+     grouping", and one line then turns on the club page's grouping, the team links and the summary together. The links
+     also need the event files (`clubLeague`), so a build with the switch on and no file links nothing. With the switch off
+     and the files present (tested) nothing is rendered.
+   - The link follows the club's link, in brackets, and says its season in its text: "Vision (2025-26: Vision 17 Blue)"
+     (the brackets are plain text outside the link), read to a screen reader as "Storey Lewis’s club team in 2025-26:
+     Vision 17 Blue". It is never worded as her team,
+     her current team or this season's. The season-heading words are item 6's ("2025-26 teams"); the season is in the
+     link itself because a roster row has no heading to carry it.
+   - The tie is looked up through the join's citations (`CitationOutcome`), not `byPlayer`: `byPlayer` keeps one tie per
+     team per player, so a player with ties to two clubs that cite one team would lose the agreeing tie's link. The
+     committed data has no such player (the test holds the two equal), so the choice changes no page today. A link is
+     given only when the cited team's `clubSlug` is the tie's club (`clubAgrees`) and `teamPath` gives an address, which is
+     exactly `teamParams`; a team with another club's record or none has no link (tested by altering the file in memory),
+     and the tie's club line is what it was.
+   - A tie of any status that cites a team gets the link: an "Earlier club" entry may carry last season's team, which the
+     season in the text and the entry's own label say. (24 of the 386 rows' links are on past ties, none on a listed one.)
+   - Roster rows and JV rows both carry links (the club line is one component); only the varsity roster has the summary,
+     since the JV list is its own section with its own footnote.
+   - The summary ("Players by club team", an h3 in a `section` of its own) counts each player once on every line she is on;
+     its groups are "2025-26 teams", newest season first, then "Clubs with no team page", whose lines are the clubs of
+     players with a current tie and no linked team, each linking the club's page: the plan says "each linking the club's
+     page, or the team's where there is one". The plan's "No team named" is not used: 70 of the 71 players under that group
+     in the first build named a team in their tie's own free-text field, or cited a 2026-27 roster, so it was untrue of
+     them; the free-text team is never matched by name and so is not made a team line, but it is not denied either. A
+     listed or earlier tie with no team makes no line: it says nothing about where she plays. A player with ties to two
+     clubs is on a line of each. A summary with no team line is not printed (a school with no tied player, a roster whose
+     ties name no team of a file, a build with the switch off). The counts are of the rows' own club lines, so they equal
+     the rows' links by construction, and a test recomputes them from the join.
+   - The summary follows the roster's legend, not precedes it (the plan says "above the footnote"): the legend explains the
+     list's marks and belongs directly under it, and a heading between them would put the legend, the Recruiting link and
+     the coaches under "Players by club team". The summary is a `section` with `aria-labelledby`, so nothing but the
+     summary is under its heading.
+   - A team is worded as its page titles it: the rule (the code, or the row id, added when a club-mate of the season has
+     the name, in any event of the season) is one function, `teamTitleAmong` (lib/ncva/club-season.ts), which the
+     team's page (`teamTitle`, components/club-season/league-view.ts) and `school-club-teams.ts` both call; it is in
+     `lib` because `school-club-teams.ts` cannot import the page's view module (that imports it). None of the 386
+     linked teams is a twin today.
+   - One link per team a season, whatever the event (the key is the page's address); tested with two events of one season.
+   - `/recruiting` has no summary (the plan asks for the summary on the team page); its rows carry the links.
+   - Item 6's join cache in `league-view.ts` is private and `league-view` imports `club-view`, which now imports the
+     links, so `components/clubs/school-club-teams.ts` builds its own join over the same ties: two joins in a build, each
+     a few milliseconds.
+
+   Measured on 2026-12-12 on the tree as committed (805 memberships), `SCVAL_BUILD_AT=2026-12-12T12:00:00Z`:
+   - 386 roster rows on 54 of the 60 school pages carry a team link (362 on current ties, 24 on past, none on a listed
+     one; no row has two, and the longest team name is 41 characters), 116 JV rows on 23 pages, 502 of `/recruiting`'s 828
+     rows; 54 pages carry a summary, with 332 team lines and 61 "Clubs with no team page" lines (71 players, 70 of whom name a team in their tie's own free-text field and 17 cite a 2026-27 roster).
+   - HTML gzip (level 9), against the commit before item 7: the largest school page 47,061 B (St. Ignatius) → 48,451 B (Los
+     Altos, 46,543 B before; the budget's line is 56.7 KB, 6.0 × `teams`), 58 of the 60 school pages grew; `/recruiting` 151,595
+     → 172,265 B (+13.6%; first built at 176,996 B, before the brackets left the link). It now has a line (below).
+   - The soccer build, built before and after: all 2,115 HTML files, every RSC payload, segment and meta file (19,217 of
+     19,267 files under `.next/server/app`) are byte for byte the same once the build id is taken out, and the 34 client
+     chunks, stylesheets and media files have the same content-hashed names; the 50 that differ are server modules (`page.js`
+     and their `.nft.json`, 24 routes' and the sitemap's) whose bundles changed without changing what they print.
+   - The volleyball Worker: gzip 2,841.1 KB against its 3,092.2 KB line; its bundle holds none of the event files' strings;
+     the smoke run passes, and axe over the 28 routes (136 page loads) finds 0 serious or critical issues, and over
+     `/teams/los-altos`, `/teams/st-ignatius`, `/teams/los-gatos` and `/recruiting` (96 page loads, run against the Worker),
+     the pages that carry the links and the summary, 0.
+
+   **Corrected after review, 2026-12-12.**
+   - "No team named" was untrue of 70 of the 71 players under it (they name a team in their tie, 17 cite a 2026-27 roster):
+     the group is now "Clubs with no team page", true of every player under it; the note's quotation of the plan is
+     corrected. (tests/club-team-summary.test.ts, "puts a current tie with no team under “Clubs with no team page”".)
+   - The club link's hover title (the tie's free-text team) is dropped beside a team link, which says its own season; 153
+     varsity ties' free-text team differed from the linked team's name. Kept where there is no team link.
+     (tests/ui/school-club-teams.test.ts, "reads each club line…"; mutant `hover-title-kept`.)
+   - Four surviving mutants are killed: the accessible name is now computed (aria-hidden dropped, sr-only kept), a tie with
+     two seasons' teams is tested for order, the summary's own use of the switch is tested with the links forced on, and the
+     text around each team link (brackets, commas, the dot between groups) is held to a string built from the groups.
+   - The accessible name is "…’s club team in 2025-26: Vision 17 Blue" (the brackets are outside the link and plain text),
+     in DESIGN §17.4 and here; DESIGN §17.4 no longer describes a footnote about clubs that no component prints (the roster
+     ends with its legend and a "Recruiting" link; `hasClubs` and `hasListedClub` in roster-view.ts are read only by tests
+     and left alone).
+   - The copy of the title rule the first version held is gone: the page and the school's side call one function
+     (`teamTitleAmong`), and a test holds a linked team's words to it across every event of the season.
+   - The summary is a `section` after the legend, so the legend stays under its list and nothing but the summary is under
+     the h3 (the plan says "above the footnote"; the legend is the list's key).
+   - The brackets left the link (about 300 B raw a link saved); `/recruiting` has a budget line, 1.7 × `schedule` (204,755 B
+     against 172,265 B measured, by DESIGN §24.6's rule); the comment on `SummaryLine.label` is true again.
+
 8. *Launch.* The 2027 event in the registry (`ncva-power-league-2026-27.json`), `update-data-ncva.yml` with its two fixed
    daily lines, its own concurrency group and retried push, a file written only when a shown fact changed, the scope
    and "not affiliated" text, README, DESIGN's new section and §1.18 brought up to what was

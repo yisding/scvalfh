@@ -3170,10 +3170,23 @@ A player a public page ties to a club gets one line between the facts and the pr
 FHC". Groups run current, listed, earlier; within a group, the latest tie first. It is its own line,
 like the profiles line, so it never dangles. The links are internal, to the club's page on this
 site, with the `sx-action` box and no arrow; the visible label is `aria-hidden` and each link's
-accessible name leads with the player ("Storey Lewis’s club: SF Hawks"). A footnote appears on any
-roster with a club line: club lines link to the club's page, which cites a source for each player;
-what a "listed club" is (only when one appears); and that recall is partial. The Roster section
-header carries a "Club teams" action to `/clubs` on every team page, empty rosters included.
+accessible name leads with the player ("Storey Lewis’s club: SF Hawks"). No footnote about clubs is printed: a roster
+ends with its source legend ("From MaxPreps, as of …") and a "Recruiting" link, the Roster section header carries a "Club
+teams" action to `/clubs` on every team page, empty rosters included, and what a "listed club" is and that recall is
+partial are said on `/about#recruiting` ("Club lines"). The club's own page cites a source for each player.
+
+In the volleyball build (`clubTeamGroups`, §17.8) a club's entry also carries the NCVA team her tie cites, when that team
+has a page: the club's link as before, then a second link, "Vision (2025-26: Vision 17 Blue)" (the brackets are plain text outside
+the link), to `/clubs/<club>/<season>/<team>`. The season is in the link's own text, so last season's team is never worded
+as this season's or as her current team; the accessible name is "Storey Lewis’s club team in 2025-26: Vision 17 Blue", and
+the team is worded as its page titles it (a club-mate of the same name is told apart by its code). A tie gets the link only
+where the join gives a team of an event file whose club record is the tie's own club and whose page the build makes; a
+tie with no such team keeps the line it had, byte for byte. A tie that cites the team in two events of one season has
+one link, a team being one page a season; a tie that cites two seasons' teams has one link each, newest first. The link
+follows the tie whatever its status, so an earlier club's entry may carry last season's team (the entry's own label says
+"Earlier club"). Beside a team link the club's link carries no hover title (the tie's own free-text team is often another
+season's than the one linked, and the link says its season); without one the title is as it was. The same line is on a JV player's row and on `/recruiting`, which draw it with the same component. Each
+link is an `sx-action` target (28px, 44px on touch) that wraps inside itself, a team's name running to 41 characters.
 
 ### 17.5 Layout and accessibility
 
@@ -3203,7 +3216,7 @@ question first, and the first club page in the sitemap is the longest (`/clubs/s
   clinics and private lessons, which are not teams.
 - **No budget for `/clubs`.** The page-weight budgets (§15.10) do not cover every index page
   (`/about` and `/history/2025-26` have none), and `main` has no `/clubs` baseline to measure
-  against. The volleyball build has lines for `/clubs` and its largest club page since 2026-12-12 (§17.7), where the
+  against. The volleyball build has lines for `/clubs` and its largest club page since 2026-12-12 (§17.7), and for `/recruiting` since item 7 (1.7 × `schedule`, 204,755 B against 172,265 B measured, by §24.6's rule), where the
   league's teams make the pages grow with a file; the other builds still have none.
 
 ### 17.7 The club page in the club season (volleyball, 2026-12-12)
@@ -3275,6 +3288,37 @@ Every other build's club pages and `/clubs` are byte for byte what they were.
   places and next days against the file and the team page, each row printed once, each club's own /clubs entry), and
   tests/ui/club-page-league-events.test.ts renders copies of the file with a round hidden, the event's flag off, two
   events in one season, and age groups of one oldest age.
+
+### 17.8 The school's players by club team (volleyball, 2026-12-12)
+
+docs/MULTI-SPORT.md, "Ready to build", item 7. On a school's team page, after the roster's list and its legend, the page
+gains "Players by club team" (an h3 in a `section` of its own, so nothing after it falls under the heading), the roster's
+players by the club teams their ties cite: one line of links per group, each a team's name linking its page and how many of
+the roster's players are on it ("Vision 17 Blue 3 players"). The legend stays directly under the list it explains (the
+plan puts the summary "above the footnote"; the legend is the list's key, so the summary follows it). The groups are
+"2025-26 teams", newest season first (so a player of last season's team is never put under this season's), then "Clubs
+with no team page": the clubs of players whose current tie has no team with a page on this site, each linking the club's
+page. Those words are true of every player under them: such a tie may name a team in its own free-text field (never
+matched by name) or cite a roster of a season with no file, so "no team named" would be untrue of most. The rule is
+`summarizeClubTeams` (`lib/players/club-team-summary.ts`, pure), read from the rows' own club lines, so its counts are the
+rows' links by construction:
+
+- a player counts once on every line she is on; on two teams she is on both lines, and on two clubs' lines she is on
+  both;
+- a tie to a team counts whatever its status (current, listed or earlier), the season heading the group; a tie with no
+  linked team counts under "Clubs with no team page" only when it is current, and a listed or earlier club makes no line;
+- the roster's varsity rows only: the JV list is its own section with its own footnote, and its rows carry the team
+  links but are not in the summary;
+- nothing is printed when no row has a link to a team (a school with no tied player, a build with the switch off, a
+  roster whose ties name no team of a file), since a summary of clubs alone only repeats the club lines;
+- a team's name and a count only: no place, score, standing, schedule or round, so nothing of a round whose results are
+  not public is in it; no player is named, and no title or description names one.
+
+The switch is `clubTeamGroups`, the grouping's own (`HAS_CLUB_TEAM_GROUPS`; a build with the event files and the switch
+off renders neither the links nor the summary), so soccer and basketball take both when they turn it on and feed it
+teams. In the other builds the roster, JV roster and `/recruiting` render byte for byte as before: the new markup sits in
+a fragment with the element that was already there (the legend; the club's own nowrap span). Gates: tests/club-team-summary.test.ts
+holds the rule; tests/ui/school-club-teams.test.ts renders every volleyball school page and `/recruiting`.
 
 ## 18. Teams and standings amendment (2026-10)
 

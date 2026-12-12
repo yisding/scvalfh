@@ -110,7 +110,8 @@ export const DATA_DIR = `data/${SPORT_ID}`;
  * - `clubTeamGroups`: a club page's players grouped by club team (lib/players/club-team-groups.ts; docs/MULTI-SPORT.md,
  *   "One club page", item 6): volleyball's, by the NCVA league's teams, since 2026-12-12. Soccer and basketball take it
  *   in a pull request of their own in mid-season, feeding the rule their own teams; until then their club pages are
- *   what they were. Item 7's summary on a school's team page is to follow the same switch.
+ *   what they were. Item 7's team links on a school's club lines and its summary of players by club team follow the same switch
+ *   (DESIGN §17.4, §17.8): they are the school's side of the same grouping, and need the event files besides (`clubLeague`).
  */
 export const SPORT_FEATURES = bySport<{
   readonly recruiting: boolean;

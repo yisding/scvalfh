@@ -41,6 +41,8 @@ import {
   type RowConflict,
   type RowSourceKind,
 } from '../../lib/players/rosters';
+import { summarizeClubTeams, type SummaryGroup } from '../../lib/players/club-team-summary';
+import { HAS_CLUB_TEAM_GROUPS } from '../../lib/sports/current';
 import type { TeamSlug } from '../../lib/types';
 import { playerClubGroups, type RosterClubGroup } from '../clubs/club-view';
 import { SPORT_WORDS, playerCommitLine, sportLabel, type RosterCommitLine } from '../commits/commit-view';
@@ -297,6 +299,11 @@ export interface RosterView {
   hasClubs: boolean;
   /** Some club line is a "Listed club" (status unknown): the footnote says what that means. */
   hasListedClub: boolean;
+  /**
+   * The listed players by club team, above the footnote (volleyball's build, `clubTeamGroups`; DESIGN §17.8): absent when
+   * the build does not group, or no listed row has a link to a team.
+   */
+  clubTeams?: SummaryGroup[];
   /** Some listed row has a commitment line: the footnote explains them. */
   hasCommitments: boolean;
   /**
@@ -612,6 +619,12 @@ function elsewhereSources(players: MergedPlayer[]): string[] {
   });
 }
 
+/** `{ clubTeams }` for a build that groups and a roster with a link to a team; nothing otherwise, so no other view gains a key. */
+function clubTeamsOf(rows: readonly RosterRow[]): { clubTeams?: SummaryGroup[] } {
+  const groups = HAS_CLUB_TEAM_GROUPS ? summarizeClubTeams(rows) : null;
+  return groups === null ? {} : { clubTeams: groups };
+}
+
 /**
  * The roster section for any registry team, in every league. null only for a slug lib/players/rosters.ts
  * does not hold (not a registry team), so the team page never prints an empty state for something
@@ -647,6 +660,7 @@ export function buildRosterView(slug: TeamSlug): RosterView | null {
     hasClaimedMaxPreps: players.some((p) => p.profiles.some((x) => x.platform === 'maxpreps')),
     hasClubs: rows.some((r) => r.clubs.length > 0),
     hasListedClub: rows.some((r) => r.clubs.some((g) => g.status === 'unknown')),
+    ...clubTeamsOf(rows),
     hasCommitments: rows.some((r) => r.commitment !== null),
     commitsCheckedOn: dateWithYear(getCommitsFile().capturedAt),
     recruitingHref: rows.some((r) => r.commitment !== null || r.clubs.length > 0 || r.profiles.length > 0)

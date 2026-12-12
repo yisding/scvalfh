@@ -31,6 +31,7 @@
  * | largest `/club-season/<season>/<key>/<age group>`, `…/<age group>/<round>`, `/clubs/<club>/<season>/<team>` HTML gzip (volleyball, DESIGN §41) | ≤ 0.4 ×, 0.7 ×, 0.2 × baseline `schedule` |
  * | first-load JS of the same three routes (volleyball)            | ≤ baseline `standings` + 24 KB |
  * | `/clubs`, largest `/clubs/<club>` HTML gzip (volleyball, DESIGN §17.7) | ≤ 0.2 ×, 0.4 × baseline `schedule` |
+ * | `/recruiting` HTML gzip (volleyball, DESIGN §17.4)             | ≤ 1.7 × baseline `schedule`        |
  * | Worker gzip (`build:cloudflare`)                               | ≤ baseline + 1900 KB               |
  * | Worker gzip, the volleyball build (`build:cloudflare`)         | ≤ baseline + 1700 KB               |
  *
@@ -351,6 +352,10 @@ if (!workerOnly) {
   if (HAS_CLUB_TEAM_GROUPS) {
     const sched = baseline.schedule.htmlGzip;
     check('/clubs HTML gzip', gz(file('clubs.html')), 0.2 * sched, '0.2 × schedule');
+    // /recruiting, which has a row per tied player and, since item 7 (DESIGN §17.4), a team link on 502 of its 828 rows: it had
+    // no line. §24.6's rule on 2026-12-12 at level 9: 151,595 B before item 7, 172,265 B after (1.43 × schedule's 120,444 B);
+    // measured × 1.12 / baseline, rounded up to one decimal, is 1.7 × (204,755 B; 84%).
+    check('/recruiting HTML gzip', gz(file('recruiting.html')), 1.7 * sched, '1.7 × schedule');
     const dir = path.join(APP, 'clubs');
     const pages = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.html')) : [];
     if (pages.length === 0) failures.push(`${dir} has no prerendered club pages — run \`pnpm build\` first`);
