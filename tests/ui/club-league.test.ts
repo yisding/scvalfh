@@ -16,8 +16,13 @@
  * Then the committed file changed as the fetch would change it, the loader stubbed (each case its own describe):
  *
  *   - a round hidden that a later public round's seats name: no place or outcome of it on any page;
- *   - the event's flag off: every team page says its matches and standing are not shown, and promises none;
+ *   - the event's flag off: every team page says its matches and standing are not shown, and promises none, and
  *   - one season with two events holding the same teams: one page a team, an h2 per event, the players once.
+ *     with the event's flag off, the prerender gate (scripts/lib/prerender-expectations.ts) holds a team page to the
+ *     not-shown note, not to a count it does not print.
+ *
+ * More states of the file, the pull request's review's, are tests/ui/club-league-states.test.ts (a file of their own,
+ * so one test worker does not hold every reshaped league at once).
  *
  * Structural only: no count of the file is pinned (tests/ncva-club-season-data.test.ts holds the file's invariants).
  */
@@ -198,6 +203,24 @@ describe('the NCVA league pages in the volleyball build', () => {
     expect(splitPools).toBeGreaterThan(0);
   });
 
+  it('counts in an age group page’s description only the matches with a result', async () => {
+    const { leagueOf } = await import('../../lib/ncva/club-season');
+    let fewer = 0;
+    for (const p of view.ageGroupParams()) {
+      const page = pages.find((x) => x.path === `/club-season/${p.season}/${p.key}/${p.ageGroup}`)!;
+      const entry = view.leagueEntries().find((e) => e.season === p.season && e.info.key === p.key)!;
+      const ag = leagueOf(entry.file).ageGroups.find((a) => a.slug === p.ageGroup)!;
+      const all = ag.rounds.filter((r) => r.shown).flatMap((r) => r.groups.flatMap((g) => g.pools.flatMap((x) => x.matches)));
+      const played = all.filter((m) => m.one.sets !== null).length;
+      if (played < all.length) fewer += 1;
+      const said = /([\d,]+) match(?:es)? with results/.exec(page.description);
+      if (played === 0) expect(said, page.path).toBeNull();
+      else expect(said?.[1].replace(/,/g, ''), page.path).toBe(String(played));
+    }
+    // The 13s and the 14s of the archive have public matches with no result (6 in all on 2026-12-12).
+    expect(fewer).toBeGreaterThan(0);
+  });
+
   it('stamps every page with the read, and calls nothing live', () => {
     for (const p of pages) {
       const text = ownWords(rules.visibleText(p.html));
@@ -293,6 +316,15 @@ function restoreLoader() {
   restoreBuild();
 }
 
+/** A team page's HTML by its gate path ('clubs/<club>/<season>/<team>'), rendered; null for any other page. */
+function teamReader(team: { TeamSeasonPage: (p: { slug: string; season: string; team: string }) => unknown }, pagesToRead: ReadonlySet<string>) {
+  return (page: string): string | null => {
+    if (!pagesToRead.has(page)) return null;
+    const [, slug, season, t] = page.split('/');
+    return renderToStaticMarkup(createElement(team.TeamSeasonPage as never, { slug, season, team: t }));
+  };
+}
+
 describe('a round hidden that a later public round’s seats name (the 14s’ first round)', () => {
   afterAll(restoreLoader);
 
@@ -323,9 +355,10 @@ describe('the event’s flag off', () => {
   afterAll(restoreLoader);
 
   it('says on every team page that its matches and standing are not shown, and promises none', async () => {
-    const { view, team } = await withEntries((ncva) => [
+    const { view, team, list } = await withEntries((ncva) => [
       { info: ncva.NCVA_EVENTS[0], season: '2025-26', fileName: 'x.json', file: ncva.loadNcvaEvent('off', hideAsFetched(rawFile(), new Set(), true)) },
     ]);
+    const { checkLeaguePages } = await import('../../scripts/lib/prerender-expectations');
     expect(view.roundParams()).toEqual([]);
     const params = view.teamParams();
     expect(params.length).toBeGreaterThan(0);
@@ -338,6 +371,11 @@ describe('the event’s flag off', () => {
       expect(t).not.toMatch(/\b0 matches\b/);
       expect(t).toContain('No standings yet: the NCVA publishes an age group’s standings only once every one of its rounds has public results.');
     }
+    // The prerender gate holds these pages to the note, not to a count they do not print.
+    const read = new Set(params.slice(0, 40).map((p) => `clubs/${p.slug}/${p.season}/${p.team}`));
+    const failures: string[] = [];
+    expect(checkLeaguePages(list, teamReader(team, read), (m) => failures.push(m))).toBe(read.size);
+    expect(failures).toEqual([]);
   }, 120_000);
 });
 

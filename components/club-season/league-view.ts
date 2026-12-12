@@ -9,8 +9,8 @@
  * build (and on the Worker) `ncvaEvents()` is [], so every params list is [] and every view null: the routes prerender
  * nothing and 404 (HAS_CLUB_LEAGUE).
  *
- * Links. A team with a club record (`clubSlug`) has a season page, and every mention of it links there; any other team
- * is plain text everywhere. A team page links its age groups' pages, its club's page and each opponent that has a page.
+ * Links. A team whose `clubSlug` names a record of the clubs file (`clubHasRecord`, the one check of every producer of a
+ * team address) has a season page, and every mention of it links there; any other team is plain text everywhere. A team page links its age groups' pages, its club's page and each opponent that has a page.
  *
  * Players. A team page lists "Players from tracked high school rosters": the players on this site's varsity rosters and
  * JV lists (the rule /clubs/<slug> names players by, lib/players/clubs.ts) whose club link cites one of the team's rows
@@ -60,6 +60,11 @@ function entryOf(season: string, key: string): NcvaEventEntry | undefined {
   return HAS_CLUB_LEAGUE ? ncvaEventFile(key, season) : undefined;
 }
 
+/** Whether a club slug has a record in the clubs file: the check every team address passes (`teamPath`, DESIGN §41.1). */
+export function clubHasRecord(clubSlug: string): boolean {
+  return getClub(clubSlug) !== undefined;
+}
+
 /** Every age group page: `{ season, key, ageGroup }`. */
 export function ageGroupParams(): { season: string; key: string; ageGroup: string }[] {
   return leagueEntries().flatMap((e) => leagueOf(e.file).ageGroups.map((a) => ({ season: e.season, key: e.info.key, ageGroup: a.slug })));
@@ -75,14 +80,14 @@ export function roundParams(): { season: string; key: string; ageGroup: string; 
 }
 
 /**
- * Every team season page: `{ slug, season, team }` for each team with a club record, once a season: a team (its code)
- * in two events of one season is one team with one page (`buildTeamView` shows each event).
+ * Every team season page: `{ slug, season, team }` for each team with a club record (`clubHasRecord`), once a season: a
+ * team (its code) in two events of one season is one team with one page (`buildTeamView` shows each event).
  */
 export function teamParams(): { slug: string; season: string; team: string }[] {
   const seen = new Set<string>();
   return leagueEntries().flatMap((e) =>
     e.file.teams
-      .filter((t) => t.clubSlug !== null)
+      .filter((t) => teamPath(e.season, t, clubHasRecord) !== null)
       .map((t) => ({ slug: t.clubSlug!, season: e.season, team: t.slug }))
       .filter((p) => {
         const k = `${p.slug}/${p.season}/${p.team}`;
@@ -128,7 +133,7 @@ export interface TeamRef {
 
 function teamRef(league: LeagueIndex, season: string, row: number): TeamRef {
   const t = league.teamOfRow.get(row)!;
-  return { name: t.row.name, club: t.row.club, href: teamPath(season, t.team) };
+  return { name: t.row.name, club: t.row.club, href: teamPath(season, t.team, clubHasRecord) };
 }
 
 /** A pool's or bracket's anchor on its round page: its label in lower case ('16r1g1p1'). */
@@ -137,7 +142,7 @@ export function poolAnchor(pool: Pick<NcvaPool, 'label'>): string {
 }
 
 function roundPath(season: string, key: string, ageGroup: LeagueAgeGroup, round: LeagueRound): string {
-  return `${ageGroupPath(season, key, ageGroup.ageGroup)}/${round.slug}`;
+  return `${ageGroupPath(season, key, ageGroup)}/${round.slug}`;
 }
 
 /** '9:00 AM PT' */
@@ -271,7 +276,10 @@ export interface AgeGroupView {
   noStandings: string | null;
   rounds: RoundLinkView[];
   teamCount: number;
+  /** The matches of its public rounds, played or not. */
   matchCount: number;
+  /** Of those, the matches with a result. */
+  resultCount: number;
 }
 
 const countWords = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -353,6 +361,9 @@ export function buildAgeGroupView(season: string, key: string, slug: string): Ag
     })),
     teamCount: rows.size,
     matchCount: ag.rounds.filter((r) => r.shown).reduce((n, r) => n + r.matchCount, 0),
+    resultCount: ag.rounds
+      .filter((r) => r.shown)
+      .reduce((n, r) => n + r.groups.reduce((k, g) => k + g.pools.reduce((j, p) => j + p.matches.filter((m) => m.one.sets !== null).length, 0), 0), 0),
   };
 }
 
@@ -427,7 +438,7 @@ function poolView(league: LeagueIndex, season: string, p: LeaguePool, withDay: b
     };
   }
   const stated = league.places.get(pool.id);
-  const table = poolTable(p.matches, stated, pool.complete);
+  const table = poolTable(p.matches, stated, pool.complete, pool.teams);
   const hasFinish = table.some((r) => r.finish !== null);
   return {
     kind: 'pool',
@@ -478,7 +489,7 @@ export function buildRoundView(season: string, key: string, ageGroupSlugParam: s
   const withDay = new Set(all.map((m) => pacificDay(m.start))).size > 1;
   return {
     ageGroup: ageGroupTitle(ag.ageGroup),
-    ageGroupHref: ageGroupPath(season, key, ag.ageGroup),
+    ageGroupHref: ageGroupPath(season, key, ag),
     round: round.round.name,
     event: eventWords(entry),
     stamp: stampLine(entry.file.fetchedAt),
@@ -615,6 +626,9 @@ function teamMatchView(league: LeagueIndex, season: string, key: string, sm: Ret
   };
 }
 
+/** Item 4's order of a tie's status (lib/players/club-teams.ts `STATUS_RANK`, not exported): the strongest first. */
+const STATUS_ORDER: Record<ClubAffiliation['status'], number> = { current: 0, unknown: 1, past: 2 };
+
 let joinCache: { entries: readonly NcvaEventEntry[]; join: ReturnType<typeof joinClubTeams> } | null = null;
 
 /** The varsity and JV ties the pages list, each marked: what /clubs/<slug> names players by. */
@@ -652,19 +666,25 @@ export function seasonPlayers(events: readonly { entry: NcvaEventEntry; team: Nc
     if (!anchors.has(school)) anchors.set(school, playerAnchors(getEnrichedTeamRoster(school)?.players ?? []));
     return anchors.get(school)!.get(key);
   };
-  const seen = new Set<string>();
-  return listedTies()
-    .filter((t) => ids.has(t.a.playerId) && cites(t.a))
-    .filter((t) => {
-      const k = `${t.a.teamSlug}\n${t.a.playerId}`;
-      return seen.has(k) ? false : (seen.add(k), true);
-    })
-    .map((t) => {
+  // One row a player and school. Of her ties that cite the team (two clubs can both cite it), the row's status and club
+  // are the strongest tie's, by item 4's join order (lib/players/club-teams.ts: current, then unknown, then past; then
+  // the smaller club slug); its sources are every such tie's, each labelled by its own tie's club, once a URL.
+  const groups = new Map<string, { a: ClubAffiliation; jv: boolean }[]>();
+  for (const t of listedTies()) {
+    if (!ids.has(t.a.playerId) || !cites(t.a)) continue;
+    const k = `${t.a.teamSlug}\n${t.a.playerId}`;
+    (groups.get(k) ?? groups.set(k, []).get(k)!).push(t);
+  }
+  return [...groups.values()]
+    .map((ties) => {
+      const t = [...ties].sort((x, y) => STATUS_ORDER[x.a.status] - STATUS_ORDER[y.a.status] || (x.a.club < y.a.club ? -1 : x.a.club > y.a.club ? 1 : 0))[0];
       const p = getAffiliatedPlayer(t.a);
       const club = getClub(t.a.club)!;
       const anchor = t.jv ? 'jv-roster' : (anchorOf(t.a.teamSlug, p.key) ?? 'roster');
       const urls = new Set<string>();
-      const sources = t.a.sources.filter((s) => (urls.has(s.url) ? false : (urls.add(s.url), true)));
+      const sources = [t, ...ties.filter((x) => x !== t)].flatMap((x) =>
+        x.a.sources.filter((s) => (urls.has(s.url) ? false : (urls.add(s.url), true))).map((s) => ({ s, club: getClub(x.a.club)! })),
+      );
       return {
         sort: [p.lastName ?? p.fullName, p.fullName, schoolName(t.a.teamSlug)] as const,
         row: {
@@ -677,7 +697,7 @@ export function seasonPlayers(events: readonly { entry: NcvaEventEntry; team: Nc
             t.a.club !== team.clubSlug ? `Listed with ${clubDisplayName(club)}` : null,
           ].filter((f): f is string => f !== null),
           status: statusWords(t.a, club),
-          sources: numbered(sources.map((s) => ({ label: sourceLabel(s, club), url: s.url }))),
+          sources: numbered(sources.map(({ s, club: c }) => ({ label: sourceLabel(s, c), url: s.url }))),
         },
       };
     })
@@ -691,11 +711,17 @@ export function teamSeasonPlayers(clubSlug: string, season: string, teamSlug: st
   return events.length === 0 ? [] : seasonPlayers(events);
 }
 
-/** The team's name as its page heads it: with its code, or its row id, when a club-mate of the season shares it. */
-function teamTitle(events: readonly { entry: NcvaEventEntry; team: NcvaTeam }[]): string {
+/**
+ * The team's name as its page heads it: with its code, or its row id, when a club-mate of the season shares it, in any
+ * event of the season (not only the events this team is in: two teams of one name under two codes in two events are
+ * two pages).
+ */
+function teamTitle(events: readonly { entry: NcvaEventEntry; team: NcvaTeam }[], season: string): string {
   const { team } = events[0];
-  const twin = events.some(({ entry }) =>
-    entry.file.teams.some((t) => t !== team && t.slug !== team.slug && t.clubSlug === team.clubSlug && t.name === team.name),
+  const twin = leagueEntries().some(
+    (entry) =>
+      entry.season === season &&
+      entry.file.teams.some((t) => t.slug !== team.slug && t.clubSlug === team.clubSlug && t.name === team.name),
   );
   if (!twin) return team.name;
   return `${team.name} (${team.code ?? `row ${team.rows[0].id}`})`;
@@ -710,7 +736,7 @@ export function buildTeamView(clubSlug: string, season: string, teamSlug: string
   const events = found.map(({ entry, team }) => teamEventView(entry, team, season));
   const ageGroups = events.flatMap((e) => e.ageGroups).filter((a, i, all) => all.findIndex((b) => b.href === a.href) === i);
   return {
-    name: teamTitle(found),
+    name: teamTitle(found, season),
     club: { name: clubDisplayName(club), href: `/clubs/${club.slug}` },
     event: events.map((e) => e.event).join(' and '),
     season,
@@ -722,7 +748,7 @@ export function buildTeamView(clubSlug: string, season: string, teamSlug: string
     hasStanding: events.some((e) => e.hasStanding),
     players: seasonPlayers(found),
     rosters,
-    canonical: teamPath(season, found[0].team)!,
+    canonical: teamPath(season, found[0].team, clubHasRecord)!,
   };
 }
 
@@ -740,7 +766,7 @@ function teamEventView(entry: NcvaEventEntry, team: NcvaTeam, season: string): T
     key: `${key}-${entry.season}`,
     event: eventWords(entry),
     stamp: stampLine(entry.file.fetchedAt),
-    ageGroups: ageGroupIds.map((id) => ({ name: ageGroupTitle(agOf(id).ageGroup), href: ageGroupPath(season, key, agOf(id).ageGroup) })),
+    ageGroups: ageGroupIds.map((id) => ({ name: ageGroupTitle(agOf(id).ageGroup), href: ageGroupPath(season, key, agOf(id)) })),
     standings: s.rows.map(({ row, ageGroup, standing }) => {
       const ag = agOf(ageGroup.id);
       const total = ag.standings.length;
@@ -759,7 +785,7 @@ function teamEventView(entry: NcvaEventEntry, team: NcvaTeam, season: string): T
       return {
         key: String(row.id),
         ageGroup: ageGroupTitle(ageGroup),
-        ageGroupHref: ageGroupPath(season, key, ageGroup),
+        ageGroupHref: ageGroupPath(season, key, ag),
         name: row.name,
         line,
         rounds: (standing?.rounds ?? []).map((x) => ({
@@ -797,6 +823,6 @@ export function hubLeagues(): { key: string; title: string; ageGroups: { name: s
   return leagueEntries().map((e) => ({
     key: `${e.info.key}-${e.season}`,
     title: eventWords(e),
-    ageGroups: leagueOf(e.file).ageGroups.map((a) => ({ name: ageGroupTitle(a.ageGroup), href: ageGroupPath(e.season, e.info.key, a.ageGroup) })),
+    ageGroups: leagueOf(e.file).ageGroups.map((a) => ({ name: ageGroupTitle(a.ageGroup), href: ageGroupPath(e.season, e.info.key, a) })),
   }));
 }

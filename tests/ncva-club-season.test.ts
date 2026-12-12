@@ -12,6 +12,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ageGroupPath,
   ageGroupSlug,
+  ageGroupSlugs,
   ageGroupTitle,
   bracketColumns,
   compareLabels,
@@ -181,7 +182,23 @@ describe('addresses', () => {
     expect(ageGroupSlug({ name: '18/17 League' })).toBe('18-17-league');
     expect(ageGroupTitle({ name: '16' })).toBe('16s');
     expect(ageGroupTitle({ name: '18/17 League' })).toBe('18/17 League');
-    expect(ageGroupPath('2025-26', 'power-league', { name: '18 Championship' })).toBe('/club-season/2025-26/power-league/18-championship');
+    expect(ageGroupPath('2025-26', 'power-league', { slug: '18-championship' })).toBe('/club-season/2025-26/power-league/18-championship');
+  });
+
+  it('gives two age groups whose names slug alike two addresses, the earlier keeping the plain word', () => {
+    const slugs = ageGroupSlugs([
+      { id: 8, name: '18-17 League', order: 8 },
+      { id: 7, name: '18/17 League', order: 7 },
+      { id: 1, name: '16', order: 1 },
+    ]);
+    expect([...slugs.entries()]).toEqual([[8, '18-17-league-8'], [7, '18-17-league'], [1, '16']]);
+    // In the index, every page's address word is its own (the params and the links read it).
+    const file = buildFile();
+    const twin = { ...file.ageGroups[0], id: 999, order: 99 };
+    const league = leagueOf({ ...file, ageGroups: [...file.ageGroups, twin] });
+    const words = league.ageGroups.map((a) => a.slug);
+    expect(new Set(words).size).toBe(words.length);
+    expect(words[0]).toBe(ageGroupSlug(file.ageGroups[0]));
   });
 
   it('slugs rounds by name; of two same-named rounds the first keeps the bare word and the later takes its order', () => {
@@ -194,6 +211,18 @@ describe('addresses', () => {
     expect([...slugs.entries()]).toEqual([[1, 'league-1'], [2, 'region-champs-round-i'], [4, 'round-1-2'], [3, 'round-1']]);
   });
 
+  it('never gives two rounds one word: a later name that slugs to an earlier suffixed word takes another', () => {
+    const slugs = roundSlugs([
+      { id: 1, name: 'Round 1', order: 1 },
+      { id: 2, name: 'Round 1', order: 2 },
+      { id: 3, name: 'Round 1-2', order: 3 },
+      { id: 4, name: 'Round 1-2', order: 3 },
+    ]);
+    expect([...slugs.values()]).toEqual(['round-1', 'round-1-2', 'round-1-2-3', 'round-1-2-3-2']);
+    // Adding the later rounds moved no earlier one.
+    expect(roundSlugs([{ id: 1, name: 'Round 1', order: 1 }, { id: 2, name: 'Round 1', order: 2 }]).get(2)).toBe('round-1-2');
+  });
+
   it('keeps a published round address when a second round of its name is added mid-season', () => {
     const before = roundSlugs([{ id: 1, name: 'League 1', order: 3 }]);
     const after = roundSlugs([
@@ -204,18 +233,22 @@ describe('addresses', () => {
     expect(after.get(9)).toBe('league-1-7');
   });
 
-  it('gives a team with a club record a page and any other none', () => {
-    expect(teamPath('2025-26', { slug: 'g16aaa1nc', clubSlug: 'alpha' })).toBe('/clubs/alpha/2025-26/g16aaa1nc');
-    expect(teamPath('2025-26', { slug: 'g16ddd1nc', clubSlug: null })).toBeNull();
+  it('gives a team whose club slug has a record a page and any other none', () => {
+    const isClub = (slug: string) => slug === 'alpha';
+    expect(teamPath('2025-26', { slug: 'g16aaa1nc', clubSlug: 'alpha' }, isClub)).toBe('/clubs/alpha/2025-26/g16aaa1nc');
+    expect(teamPath('2025-26', { slug: 'g16ddd1nc', clubSlug: null }, isClub)).toBeNull();
+    // A slug with no record (a stale one) is no page.
+    expect(teamPath('2025-26', { slug: 'g16eee1nc', clubSlug: 'gone' }, isClub)).toBeNull();
   });
 
   it('forwards a former slug to the team page, only for a team with a page', () => {
     const file = buildFile();
-    expect(formerSlugRedirects([{ season: '2025-26', file }])).toEqual([
+    expect(formerSlugRedirects([{ season: '2025-26', file }], () => true)).toEqual([
       { source: '/clubs/alpha/2025-26/power-league-11', destination: '/clubs/alpha/2025-26/g16aaa1nc', permanent: true },
     ]);
     const noClub = { ...file, teams: file.teams.map((t) => (t.slug === 'g16aaa1nc' ? { ...t, clubSlug: null } : t)) };
-    expect(formerSlugRedirects([{ season: '2025-26', file: noClub }])).toEqual([]);
+    expect(formerSlugRedirects([{ season: '2025-26', file: noClub }], () => true)).toEqual([]);
+    expect(formerSlugRedirects([{ season: '2025-26', file }], (slug) => slug !== 'alpha')).toEqual([]);
   });
 });
 
@@ -319,7 +352,7 @@ describe('a pool table, counted from the matches', () => {
     const file = buildFile();
     const league = leagueOf(file);
     const p1 = file.matches.filter((m) => m.poolId === 301);
-    const rows = poolTable(p1, league.places.get(301), true);
+    const rows = poolTable(p1, league.places.get(301), true, 3);
     expect(rows.map((r) => [r.row, r.seed, r.won, r.lost, r.setsWon, r.setsLost, r.played])).toEqual([
       [11, 1, 1, 1, 2, 2, 2],
       [12, 2, 1, 1, 2, 3, 2],
@@ -331,11 +364,11 @@ describe('a pool table, counted from the matches', () => {
     const file = buildFile();
     const league = leagueOf(file);
     const p1 = file.matches.filter((m) => m.poolId === 301);
-    expect(poolTable(p1, league.places.get(301), true).map((r) => r.finish)).toEqual([1, 2, 3]);
-    expect(poolTable(p1, league.places.get(301), false).map((r) => r.finish)).toEqual([null, null, null]);
+    expect(poolTable(p1, league.places.get(301), true, 3).map((r) => r.finish)).toEqual([1, 2, 3]);
+    expect(poolTable(p1, league.places.get(301), false, 3).map((r) => r.finish)).toEqual([null, null, null]);
     // Pool 2: one place stated ('16R1G1P2-1st' seats 14), and the pool is not complete.
     const p2 = file.matches.filter((m) => m.poolId === 302);
-    expect(poolTable(p2, league.places.get(302), false).map((r) => [r.row, r.finish, r.played])).toEqual([[14, null, 0]]);
+    expect(poolTable(p2, league.places.get(302), false, 2).map((r) => [r.row, r.finish, r.played])).toEqual([[14, null, 0]]);
   });
 
   it('credits each match to its winner: unequal records, seeds from the team’s own seat', () => {
@@ -346,7 +379,7 @@ describe('a pool table, counted from the matches', () => {
       match(401, 'X2', '2026-03-07T18:00:00Z', seat(33, 2, null, null), seat(31, 3, null, null), [[18, 25], [21, 25]]),
       match(401, 'X3', '2026-03-07T19:00:00Z', seat(32, 1, null, null), seat(33, 2, null, null), [[25, 21], [19, 25], [10, 15]]),
     ];
-    expect(poolTable(ms, undefined, true).map((r) => [r.row, r.seed, r.won, r.lost, r.setsWon, r.setsLost, r.played])).toEqual([
+    expect(poolTable(ms, undefined, true, 3).map((r) => [r.row, r.seed, r.won, r.lost, r.setsWon, r.setsLost, r.played])).toEqual([
       [32, 1, 0, 2, 2, 4, 2],
       [33, 2, 1, 1, 2, 3, 2],
       [31, 3, 2, 0, 4, 1, 2],
@@ -363,8 +396,12 @@ describe('a pool table, counted from the matches', () => {
     const file = buildFile();
     const p1 = file.matches.filter((m) => m.poolId === 301);
     const crossed = new Map([[1, 11], [2, 12], [3, 99]]);
-    expect(poolTable(p1, crossed, true).map((r) => r.finish)).toEqual([null, null, null]);
-    expect(poolTable(p1, new Map([[1, 11], [2, 12]]), true).map((r) => r.finish)).toEqual([null, null, null]);
+    expect(poolTable(p1, crossed, true, 3).map((r) => r.finish)).toEqual([null, null, null]);
+    expect(poolTable(p1, new Map([[1, 11], [2, 12]]), true, 3).map((r) => r.finish)).toEqual([null, null, null]);
+    // A complete pool that declares more teams than its matches seat: its places cover the seated two, still no finish.
+    const two = p1.filter((m) => m.one.team !== 13 && m.two.team !== 13);
+    expect(poolTable(two, new Map([[1, 11], [2, 12]]), true, 2).map((r) => r.finish)).toEqual([1, 2]);
+    expect(poolTable(two, new Map([[1, 11], [2, 12]]), true, 3).map((r) => r.finish)).toEqual([null, null]);
   });
 
   it('drops a place two seats give to two different teams', () => {
@@ -377,7 +414,7 @@ describe('a pool table, counted from the matches', () => {
 
   it('counts a split match for neither side, its sets for both', () => {
     const m: Pick<NcvaMatch, 'one' | 'two' | 'winner' | 'split'> = { one: seat(1, 1, null, 1), two: seat(2, 2, null, 1), winner: null, split: true };
-    expect(poolTable([m], undefined, true).map((r) => [r.won, r.lost, r.setsWon, r.setsLost, r.played])).toEqual([
+    expect(poolTable([m], undefined, true, 2).map((r) => [r.won, r.lost, r.setsWon, r.setsLost, r.played])).toEqual([
       [0, 0, 1, 1, 1],
       [0, 0, 1, 1, 1],
     ]);

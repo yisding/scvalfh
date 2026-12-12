@@ -21,9 +21,18 @@
  *     not cover it (DATA-SOURCES §1.18), the table prints no finish at all;
  *   - with any earlier round hidden as the fetch would hide it, no seat of a public round names a place or an outcome of
  *     a hidden one;
- *   - every tracking label has the shape the Worker scan reads (LABEL_SHAPE).
+ *   - every tracking label has the shape the Worker scan reads (LABEL_SHAPE);
+ *   - every team's club slug is a record of the clubs file (the check every team address passes, DESIGN §41.1).
+ *
+ * Each committed file, and the archive reshaped to two states a new season's file will pass through (so a test that
+ * holds only for a finished league fails here, not on the workflow's first commit): its first public snapshot (every
+ * match scheduled, no result, no standing, no complete pool, a later round's seats not yet filled) and a league seeded
+ * directly (no seat names a source).
  */
-import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import {
   bracketColumns,
@@ -39,15 +48,77 @@ import {
   sourceRound,
   teamPath,
   teamSeason,
+  type LeagueIndex,
 } from '../lib/ncva/club-season';
-import { pacificDay, readNcvaEvents } from '../lib/ncva/ncva';
+import { loadNcvaEvent, ncvaFilePath, pacificDay, readNcvaEvents, type NcvaEventEntry, type NcvaEventFile } from '../lib/ncva/ncva';
 import { REPO } from './helpers';
 
-const entries = readNcvaEvents(REPO);
+const committed = readNcvaEvents(REPO);
+/** The archived league, the one whose counts the tests below may hold (the dated figures of DATA-SOURCES §1.18). */
+const ARCHIVE = committed.find((e) => e.info.key === 'power-league' && e.season === '2025-26');
 
-describe.each(entries.map((e) => [`${e.info.key} ${e.season}`, e] as const))('the league pages of %s', (_, entry) => {
-  const { file, season } = entry;
-  const league = leagueOf(file);
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Raw = any;
+
+/**
+ * The archive's file as read from disk, changed by `change`, then validated as the loader validates it. Made when its
+ * describe starts and let go when it ends, so a test worker holds one reshaped league at a time.
+ */
+function reshaped(label: string, change: (f: Raw) => void): (() => NcvaEventEntry)[] {
+  const archive = ARCHIVE;
+  if (!archive) return [];
+  return [
+    () => {
+      const raw = JSON.parse(readFileSync(path.join(REPO, ncvaFilePath(archive.info)), 'utf8'));
+      change(raw);
+      return { ...archive, fileName: `${archive.fileName} (${label})`, file: loadNcvaEvent(label, raw) };
+    },
+  ];
+}
+
+const firstSnapshot = reshaped('first snapshot', (f) => {
+  const first = new Map<number, number>();
+  for (const r of f.rounds) first.set(r.ageGroupId, Math.min(first.get(r.ageGroupId) ?? Infinity, r.order));
+  const laterRounds = new Set(f.rounds.filter((r: Raw) => r.order !== first.get(r.ageGroupId)).map((r: Raw) => r.id));
+  const roundOfPool = new Map(f.pools.map((p: Raw) => [p.id, f.groups.find((g: Raw) => g.id === p.groupId).roundId]));
+  for (const p of f.pools) p.complete = false;
+  for (const m of f.matches) {
+    const later = laterRounds.has(roundOfPool.get(m.poolId));
+    const seat = (x: Raw) => ({ ...x, sets: null, team: later && x.from !== null ? null : x.team });
+    Object.assign(m, { points: [], winner: null, loser: null, split: false, one: seat(m.one), two: seat(m.two) });
+  }
+  f.standings = [];
+});
+const seededDirectly = reshaped('seeded directly', (f) => {
+  for (const m of f.matches) Object.assign(m, { one: { ...m.one, from: null }, two: { ...m.two, from: null } });
+});
+
+const name = (e: Pick<NcvaEventEntry, 'info' | 'season'>) => `${e.info.key} ${e.season}`;
+const entries = [
+  ...committed.map((e) => [name(e), () => e] as const),
+  ...firstSnapshot.map((make) => [`${name(ARCHIVE!)}, reshaped to a first snapshot`, make] as const),
+  ...seededDirectly.map((make) => [`${name(ARCHIVE!)}, reshaped to a league seeded directly`, make] as const),
+];
+const clubSlugs = new Set<string>(
+  (JSON.parse(readFileSync(path.join(REPO, 'data/volleyball/clubs.json'), 'utf8')) as { clubs: { slug: string }[] }).clubs.map((c) => c.slug),
+);
+const isClub = (slug: string) => clubSlugs.has(slug);
+
+describe.each(entries)('the league pages of %s', (_, make) => {
+  let entry: NcvaEventEntry;
+  let file: NcvaEventFile;
+  let season: string;
+  let league: LeagueIndex;
+  let isArchive: boolean;
+  beforeAll(() => {
+    entry = make();
+    ({ file, season } = entry);
+    league = leagueOf(file);
+    isArchive = entry === ARCHIVE;
+  });
+  afterAll(() => {
+    entry = file = league = undefined as never;
+  });
 
   it('gives every age group, and every round within its age group, an address word of its own', () => {
     const ages = league.ageGroups.map((a) => a.slug);
@@ -58,7 +129,7 @@ describe.each(entries.map((e) => [`${e.info.key} ${e.season}`, e] as const))('th
       expect(new Set(rounds).size, a.slug).toBe(rounds.length);
       for (const r of rounds) expect(r).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     }
-    const teams = file.teams.map((t) => teamPath(season, t)).filter((p) => p !== null);
+    const teams = file.teams.map((t) => teamPath(season, t, isClub)).filter((p) => p !== null);
     expect(new Set(teams).size).toBe(teams.length);
   });
 
@@ -78,7 +149,7 @@ describe.each(entries.map((e) => [`${e.info.key} ${e.season}`, e] as const))('th
   it('counts every pool table so that one side’s win is the other’s loss, and states a finish only where it may', () => {
     for (const p of league.ageGroups.flatMap((a) => a.rounds.flatMap((r) => r.groups.flatMap((g) => g.pools)))) {
       if (p.pool.kind !== 'pool') continue;
-      const rows = poolTable(p.matches, league.places.get(p.pool.id), p.pool.complete);
+      const rows = poolTable(p.matches, league.places.get(p.pool.id), p.pool.complete, p.pool.teams);
       const sum = (f: (r: (typeof rows)[number]) => number) => rows.reduce((n, r) => n + f(r), 0);
       expect(sum((r) => r.won), p.pool.label).toBe(sum((r) => r.lost));
       expect(sum((r) => r.setsWon), p.pool.label).toBe(sum((r) => r.setsLost));
@@ -156,7 +227,7 @@ describe.each(entries.map((e) => [`${e.info.key} ${e.season}`, e] as const))('th
   it('credits every pool match to its winner, and seats each team under one pool seed', () => {
     for (const p of league.ageGroups.flatMap((a) => a.rounds.flatMap((r) => r.groups.flatMap((g) => g.pools)))) {
       if (p.pool.kind !== 'pool') continue;
-      const rows = poolTable(p.matches, league.places.get(p.pool.id), p.pool.complete);
+      const rows = poolTable(p.matches, league.places.get(p.pool.id), p.pool.complete, p.pool.teams);
       for (const r of rows) {
         const won = p.matches.filter((m) => !m.split && m.winner === r.row).length;
         const lost = p.matches.filter((m) => !m.split && m.loser === r.row).length;
@@ -175,15 +246,17 @@ describe.each(entries.map((e) => [`${e.info.key} ${e.season}`, e] as const))('th
       const places = league.places.get(p.pool.id);
       if (!places || places.size === 0) continue;
       stated += 1;
-      const rows = poolTable(p.matches, places, true);
+      const rows = poolTable(p.matches, places, true, p.pool.teams);
       const whole = placesCover(places, rows.map((r) => r.row));
       if (!whole) refused += 1;
       const finished = rows.filter((r) => r.finish !== null).length;
       expect(finished, p.pool.label).toBe(whole ? rows.length : 0);
     }
     // The pools refused are the source's fault, counted and dated in DATA-SOURCES §1.18 (11 of 1,185 on 2026-12-12); the
-    // rule must leave the order of nearly every pool standing.
-    expect(refused).toBeLessThan(stated / 10);
+    // rule must leave the order of nearly every pool that states one standing. A file with no finish stated yet (a first
+    // snapshot) has nothing to hold; the archive must have some.
+    if (stated > 0) expect(refused).toBeLessThan(stated / 10);
+    if (isArchive) expect(stated).toBeGreaterThan(0);
   });
 
   it('names no place or outcome of a hidden round on a public round’s seats', () => {
@@ -208,7 +281,9 @@ describe.each(entries.map((e) => [`${e.info.key} ${e.season}`, e] as const))('th
         expect(seatSourceWords(hiddenLeague, seat.from, pool), seat.from).toBe(`From ${from.name}`);
       }
     }
-    if (copy.rounds.length > copy.ageGroups.length) expect(named).toBeGreaterThan(0);
+    // The archive's later rounds are fed by its earlier ones, so the branch above is exercised there; a league seeded
+    // directly has no such seat, and nothing to hold.
+    if (isArchive) expect(named).toBeGreaterThan(0);
   });
 
   it('gives every tracking label the shape the Worker scan reads', () => {
@@ -217,9 +292,14 @@ describe.each(entries.map((e) => [`${e.info.key} ${e.season}`, e] as const))('th
     expect(bad).toEqual([]);
   });
 
+  it('gives every team a club slug that is a record of the clubs file, or none', () => {
+    const stale = file.teams.filter((t) => t.clubSlug !== null && !isClub(t.clubSlug)).map((t) => `${t.slug} → ${t.clubSlug}`);
+    expect(stale).toEqual([]);
+  });
+
   it('forwards every former slug to a team page, from an address that is no page', () => {
-    const pages = new Set(file.teams.map((t) => teamPath(season, t)).filter((p) => p !== null));
-    for (const r of formerSlugRedirects([entry])) {
+    const pages = new Set(file.teams.map((t) => teamPath(season, t, isClub)).filter((p) => p !== null));
+    for (const r of formerSlugRedirects([entry], isClub)) {
       expect(pages.has(r.destination)).toBe(true);
       expect(pages.has(r.source)).toBe(false);
     }

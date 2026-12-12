@@ -16,7 +16,7 @@
  * contract read by plain bash against any of the three servers.
  */
 
-import { getClubSlugs } from '../../lib/players/clubs';
+import { getClub, getClubSlugs } from '../../lib/players/clubs';
 import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs } from '../../lib/festival/festival';
 import { gameSlug } from '../../lib/game-slug';
 import { gameAliasTable } from '../../lib/game-urls';
@@ -24,7 +24,7 @@ import { getJvGameSlugs } from '../../lib/jv/jv';
 import { getFreshmanGameSlugs, hasFreshmanLevel } from '../../lib/freshman/freshman';
 import { LEAGUE_IDS, TOURNAMENT_LEAGUE_IDS } from '../../lib/leagues';
 import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_FESTIVAL, HAS_RECRUITING } from '../../lib/sports/current';
-import { ageGroupSlug, fromSide, leagueOf, pointsWords, resultsShown, roundSlugs } from '../../lib/ncva/club-season';
+import { fromSide, leagueOf, pointsWords, resultsShown, teamPath } from '../../lib/ncva/club-season';
 import { ncvaEvents, type NcvaEventEntry } from '../../lib/ncva/ncva';
 import { TEAMS } from '../../lib/teams';
 import type { Snapshot } from '../../lib/types';
@@ -235,34 +235,45 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
   };
 }
 
-/** The league pages' expected paths, straight from the event files: the file's age groups, its public rounds and its teams with a club. */
+/** The club check every team address passes (components/club-season/league-view.ts `clubHasRecord`): a record in the clubs file. */
+const clubHasRecord = (slug: string): boolean => getClub(slug) !== undefined;
+
+/**
+ * The league pages' expected paths, straight from the event files: the file's age groups and its public rounds (by the
+ * index's address words), and its teams whose club has a record, once a season (a team in two events of a season has
+ * one page).
+ */
 export function leagueFamilies(entries: readonly NcvaEventEntry[]): Pick<ExpectedFamilies, 'leagueAgeGroups' | 'leagueRounds' | 'leagueTeams'> {
   const ageGroups: string[] = [];
   const rounds: string[] = [];
-  const teams: string[] = [];
+  const teams = new Set<string>();
   for (const { season, info, file } of entries) {
-    for (const a of file.ageGroups) {
-      const base = `club-season/${season}/${info.key}/${ageGroupSlug(a)}`;
+    for (const a of leagueOf(file).ageGroups) {
+      const base = `club-season/${season}/${info.key}/${a.slug}`;
       ageGroups.push(base);
-      const mine = file.rounds.filter((r) => r.ageGroupId === a.id);
-      const slugs = roundSlugs(mine);
-      for (const r of mine) if (resultsShown(file, r)) rounds.push(`${base}/${slugs.get(r.id)}`);
+      for (const r of a.rounds) if (r.shown) rounds.push(`${base}/${r.slug}`);
     }
-    for (const t of file.teams) if (t.clubSlug !== null) teams.push(`clubs/${t.clubSlug}/${season}/${t.slug}`);
+    for (const t of file.teams) {
+      const page = teamPath(season, t, clubHasRecord);
+      if (page !== null) teams.add(page.slice(1));
+    }
   }
-  return { leagueAgeGroups: ageGroups, leagueRounds: rounds, leagueTeams: teams };
+  return { leagueAgeGroups: ageGroups, leagueRounds: rounds, leagueTeams: [...teams] };
 }
 
 /**
  * What each league page must hold, so a page rendered from an empty or unread file fails the gate rather than shipping
  * (DESIGN §41.5): every age group page the stamp line and, where the NCVA gives standings, its first and last standings
- * line's league score or place count; every round page the set points of its first match with a result; every team page
- * its match count and the set points of its first match with a result, from its side. `read` gives a page's HTML by
+ * line's league score or place count; every round page the set points of its first match with a result; every team page,
+ * for each event it is in, its match count and the set points of its first match with a result, from its side, or, where
+ * none is shown because the results are held back (the event's flag off, or every match of the team in a hidden round),
+ * the page's "Not shown:" note in place of a count (the page prints none then). `read` gives a page's HTML by
  * its path without `.html`, or null when it is missing (the family check reports that).
  */
 export function checkLeaguePages(entries: readonly NcvaEventEntry[], read: (page: string) => string | null, fail: (msg: string) => void): number {
   let checked = 0;
   const short: string[] = [];
+  const teamPages = new Set<string>();
   for (const entry of entries) {
     const { season, info, file } = entry;
     const league = leagueOf(file);
@@ -286,18 +297,23 @@ export function checkLeaguePages(entries: readonly NcvaEventEntry[], read: (page
       }
     }
     for (const team of file.teams) {
-      if (team.clubSlug === null) continue;
-      const page = `clubs/${team.clubSlug}/${season}/${team.slug}`;
+      const path = teamPath(season, team, clubHasRecord);
+      if (path === null) continue;
+      const page = path.slice(1);
       const h = read(page);
       if (h === null) continue;
-      checked += 1;
+      if (!teamPages.has(page)) checked += 1;
+      teamPages.add(page);
       const rows = new Set(team.rows.map((r) => r.id));
-      const mine = file.matches.filter((m) => {
-        if (!rows.has(m.one.team ?? -1) && !rows.has(m.two.team ?? -1)) return false;
-        return resultsShown(file, league.round.get(league.group.get(league.pool.get(m.poolId)!.groupId)!.roundId)!);
-      });
-      const n = `${mine.length} ${mine.length === 1 ? 'match' : 'matches'}`;
-      if (!h.includes(n)) short.push(`${page} (no “${n}”)`);
+      const all = file.matches.filter((m) => rows.has(m.one.team ?? -1) || rows.has(m.two.team ?? -1));
+      const mine = all.filter((m) => resultsShown(file, league.round.get(league.group.get(league.pool.get(m.poolId)!.groupId)!.roundId)!));
+      const heldBack = !file.event.resultsPublic || mine.length < all.length;
+      if (mine.length === 0 && heldBack) {
+        if (!h.includes('Not shown: ')) short.push(`${page} (no “Not shown:” note, ${info.key})`);
+      } else {
+        const n = `${mine.length} ${mine.length === 1 ? 'match' : 'matches'}`;
+        if (!h.includes(n)) short.push(`${page} (no “${n}”)`);
+      }
       const first = mine.find((m) => m.points.length > 0);
       if (first) {
         const row = rows.has(first.one.team ?? -1) ? first.one.team! : first.two.team!;

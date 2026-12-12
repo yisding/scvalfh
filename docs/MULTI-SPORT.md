@@ -1327,6 +1327,26 @@ tests and green on its own:
    - *A match's day on a round of two days* (found in the pull request's review): a round page gave each match its time
      only, so in a round played over a weekend a reader could not tell the day. Each row of such a round now says its day.
 
+   From the pull request's automated review (13 findings, each checked against the code; all real, but only the
+   description count shows in the committed file: the other 12 need a state it does not reach yet, such as a second
+   event, results held back, or a first snapshot, which the tests now build by reshaping it):
+   - The prerender gate's team check expected "0 matches" on a page whose matches are held back (the event's flag off,
+     or every match of the team in a hidden round); it now expects the page's "Not shown:" note there (DESIGN §41.5).
+   - An age group's description counts the matches with a result (the 13s and 14s have 6 public matches with none).
+   - Two teams of one club and season with one name, under two codes in two events, are told apart on both pages.
+   - A complete pool whose matches seat fewer teams than it declares prints no finish (none in the 2026 file).
+   - A team page's description says it has its standing whenever an event gives one, even with every match held back.
+   - The gate expects a team page once a season, not once an event; the smoke samples take the chosen age group's
+     own event.
+   - Two age groups whose names slug alike get two addresses, by the rounds' rule; a later round whose name slugs to
+     an earlier round's suffixed word takes another (DESIGN §41.1).
+   - A team has a page only when its club slug names a club record, one check for every producer of a team address;
+     a data test holds every event file's club slugs to the clubs file (all 48 of 2026 have a record).
+   - A player with ties at two clubs both citing the team is one row with every tie's sources and the strongest tie's
+     status, in item 4's order (none in the 2026 data).
+   - Two data tests no longer fail on a first snapshot or a league seeded directly; the data tests also run over the
+     archive reshaped to those two states.
+
    5b. A day of play (`/club-season/<season>/day/<date>`), the follow list (and /about's count of what the
    browser stores) and the hub's league blocks.
 6. *The club page.* `/clubs/<slug>` reworked and `/clubs` gaining each club's teams; the grouping of players by

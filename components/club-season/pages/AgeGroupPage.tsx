@@ -23,10 +23,11 @@ export function ageGroupMetadata(season: string, key: string, ageGroup: string):
   if (!view) return { title: 'Page not found' };
   const title = `${view.title}, ${view.event}`;
   // What the page has: standings and results where the NCVA has published them, and only then (DESIGN §41.3).
+  // The count is of the matches with a result (`resultCount`), not every match of the public rounds (`matchCount`).
   const description =
-    view.standings.length > 0 && view.matchCount > 0
-      ? `${view.title} in the ${view.event}: the NCVA’s season standings for ${plural(view.teamCount, 'team')} and ${plural(view.rounds.length, 'round')} of pools and brackets, ${plural(view.matchCount, 'match', 'matches')} with results. Unofficial.`
-      : `${view.title} in the ${view.event}: ${plural(view.teamCount, 'team')} and ${plural(view.rounds.length, 'round')}${view.matchCount > 0 ? `, ${plural(view.matchCount, 'match', 'matches')} with results` : ''}; ${view.standings.length > 0 ? 'the NCVA’s season standings' : 'no standings'}. Unofficial.`;
+    view.standings.length > 0 && view.resultCount > 0
+      ? `${view.title} in the ${view.event}: the NCVA’s season standings for ${plural(view.teamCount, 'team')} and ${plural(view.rounds.length, 'round')} of pools and brackets, ${plural(view.resultCount, 'match', 'matches')} with results. Unofficial.`
+      : `${view.title} in the ${view.event}: ${plural(view.teamCount, 'team')} and ${plural(view.rounds.length, 'round')}${view.resultCount > 0 ? `, ${plural(view.resultCount, 'match', 'matches')} with results` : ''}; ${view.standings.length > 0 ? 'the NCVA’s season standings' : 'no standings'}. Unofficial.`;
   const url = `/club-season/${season}/${key}/${ageGroup}`;
   return { title, description, alternates: { canonical: url }, openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title, description, url } };
 }

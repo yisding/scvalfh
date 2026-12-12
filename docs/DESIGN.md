@@ -5864,19 +5864,29 @@ every round public and played). Item 5b adds the day page, the follow list and t
   are 404s, and the prerender gates skip their families (`SKIPPED_ROUTES`).
 - **An age group**: `/club-season/<season>/<key>/<age group>` (`/club-season/2025-26/power-league/14`). The age
   group's word is its NCVA name slugged (`14`, `17-championship`, `18-17-league`); a bare-number name is titled with
-  an s ("14s"), as the NCVA says it.
+  an s ("14s"), as the NCVA says it. Two age groups of one event whose names slug alike ("18/17 League" and "18-17
+  League") get two words by the rounds' rule below (`ageGroupSlugs`); the index holds each age group's word, and the
+  params, every link and the prerender gate read it there.
 - **A round of an age group**: `/club-season/<season>/<key>/<age group>/<round>` (`…/14/round-1`), the round's
   name slugged; when two rounds of one age group have one name, the first by order keeps the bare word and each later
-  one gets `-<order>` (`roundSlugs`), so a round added mid-season does not move a published address. Known limit: an
-  age group or round the NCVA renames moves its address with no redirect; only a team's slug has `formerSlugs`.
+  one gets `-<order>` (`roundSlugs`), so a round added mid-season does not move a published address. The words are
+  given in order, each the first of its candidates still free: a later round whose own name slugs to a word an
+  earlier round holds ("Round 1-2" after a second "Round 1") takes `-<order>` in turn, and a taken suffixed word a
+  further `-2`, `-3`; a word is never reserved for a later round, since that would move the earlier one's address.
+  Known limit: an age group or round the NCVA renames, or one inserted before another of its name, moves an address
+  with no redirect; only a team's slug has `formerSlugs`.
 - **A team's season**: `/clubs/<club>/<season>/<team>`, the team's `slug` (its USAV code in lower case) under its
   `clubSlug`. A team has one page for its season, not one per event: a code in two events of one season is one team,
   and its page has a section per event (its name as an h2, that event's standing and matches under it; with one
-  event, as in every committed season, the page is as it was). A team with no `clubSlug` has no page and is plain
-  text wherever it is named. When two teams of one club and season share a name, the title and h1 add the code (or
-  the row id of a team without one). A team's `formerSlugs`
-  are permanent redirects to its page (next.config.ts `redirects()`, `formerSlugRedirects`); the 2026 file has
-  none.
+  event, as in every committed season, the page is as it was). A team has a page only when its `clubSlug` names a
+  record of the clubs file: one check (`teamPath` with `clubHasRecord`, i.e. `getClub`) decides it for every producer
+  of a team address (the params and so the sitemap, every link, the redirects, the prerender gate and the smoke
+  samples); any other team is plain text wherever it is named. That the slugs are good is the data's to hold: item
+  4's check fails the suite when a tied team's club has no record, and tests/ncva-club-season-data.test.ts fails it
+  for any team of any event file whose `clubSlug` has none (all 48 of the 2026 file have one). When two teams of one
+  club and season share a name, in any event of the season, the title and h1 add the code (or the row id of a team
+  without one). A team's `formerSlugs` are permanent redirects to its page (next.config.ts `redirects()`,
+  `formerSlugRedirects`); the 2026 file has none.
 - **The hub** gains one section per league after "Local clubs": its name, "Standings, pools and brackets by age
   group", and a link per age group. Item 5b replaces it with the league blocks.
 
@@ -5903,7 +5913,8 @@ address. A round whose results are not public has no page; the age group page li
   column). Pool tables count matches and sets won and lost from the matches (`poolTable`); a split match (one set
   each) counts in sets for both sides and in matches for neither, and prints "1-1" with no word. A finish prints
   only where a later seat's tracking label states it (`16R1G1P1-2nd`, `placesStated`; a place two seats give to two
-  teams is dropped), only when the source calls the pool complete, and only when the stated places are a whole order
+  teams is dropped), only when the source calls the pool complete, only when its matches seat as many teams as the
+  pool declares (its `teams`; none of the 2026 file's pools differs), and only when the stated places are a whole order
   of the pool's teams (`placesCover`): a place naming a team outside the pool, or places that cover only some of
   its teams, leave the pool with no finish at all rather than a partial column (11 pools of the 2026 file, the
   source's crossed labels, DATA-SOURCES §1.18). Brackets are drawn from the matches' tracking
@@ -5929,7 +5940,10 @@ address. A round whose results are not public has no page; the age group page li
 - **Empty states** say what is missing and why: an age group with no standings yet (one wording on the age group
   page and its teams' pages), an empty bracket ("No match of this bracket is posted."), a team with no linked
   player, a team's hidden rounds, and a team on the NCVA's team list with no match in the event ("On the NCVA’s team
-  list for this event, with no match in it."; two in the 2026 file). A page's description names only what it has.
+  list for this event, with no match in it."; two in the 2026 file). A page's description names only what it has:
+  an age group's counts the matches with a result, not every match of its public rounds (the 13s and 14s of the
+  2026 file have 6 public matches with none), and a team's says it has its standing whenever any event of its season
+  gives one, even when every match of its season is held back.
 
 ### 41.4 Players and privacy
 
@@ -5939,7 +5953,10 @@ with the roster's spelling, school, grade, JV where she is on a JV list (for a t
 union over them, each player once), "Listed with <club>" when the tie's club
 differs, the tie's status and sources, and a link to her row on the school's team page. It is never called the team's
 roster, and the page's title and description name no player. No coach, official, staff member or work assignment is
-shown, though the file has work teams.
+shown, though the file has work teams. A player with ties at two clubs that both cite the team is one row: its status
+and its "Listed with" club are the strongest tie's, in the order item 4's join keeps one link a team by (current,
+unknown, past; then the smaller club slug), and its sources are every such tie's, each labelled by its own club
+(none in the 2026 data).
 
 ### 41.5 Weight, the Worker and the gates
 
@@ -5956,8 +5973,11 @@ shown, though the file has work teams.
   label of every committed file has: tests/ncva-club-season-data.test.ts), and logs the number it searched for.
 - **`assert:prerender`** expects every age group, round and team page (`leagueFamilies`) and checks that a prerendered
   page holds its data (`checkLeaguePages`): the stamp and every standings row on an age group page, the first scored
-  match's points on a round page, the match count and the first scored match's points from the team's side on a team
-  page. The sitemap lists them (age groups 0.5, rounds 0.4, teams 0.3).
+  match's points on a round page, and for each event of a team page the match count and the first scored match's
+  points from the team's side, or, where no match is shown because the results are held back (the event's flag off,
+  or every match of the team in a hidden round), the "Not shown:" note the page prints in place of a count. It expects
+  a team page once a season, however many events it is in, and only for a team with a page (`teamPath`). The sitemap
+  lists them (age groups 0.5, rounds 0.4, teams 0.3).
 - **`assert:copy`** exempts the names the file prints verbatim (event, teams, clubs, sites, courts, age groups,
   rounds, groups, pools) as proper nouns, only those the volleyball rule would hit (none in the 2026 file), and holds
   the league's team names, clubs and slugs on the festival's footing in the elimination-word rule (`EVENT_NAMES`;
@@ -5965,12 +5985,15 @@ shown, though the file has work teams.
 - **Smoke and axe** (`scripts/smoke-server.sh`, `scripts/a11y-axe.mjs`) learned the other builds: the sitemap's named
   paths, anchors and club counts come from the build's own data, and the field hockey probes (the regions, la jolla,
   the festival) run in field hockey's build only. `scripts/lib/club-season-samples.ts` names the league pages both
-  sample: an age group, a round, a team with players, one with none, one with three rows, the former-slug redirects
-  and 404s. CI's sport job runs both against the volleyball Worker under `workerd` (its timeout raised from 20 to 30
+  sample: an age group (the one with the most standings lines over every event, at its own event's address), a
+  round of it, a team with players, one with none, one with three rows, the former-slug redirects and 404s. CI's sport job runs both against the volleyball Worker under `workerd` (its timeout raised from 20 to 30
   minutes).
 - **Tests.** tests/ncva-club-season.test.ts (every pure function, on an in-memory file), tests/ncva-club-season-data.test.ts
-  (invariants over every committed file, no counts), tests/ui/club-league.test.ts (every page rendered: one h1, no
-  skipped level, the copy rule, the stamp, no player named in metadata, links only to pages made, none in other builds).
+  (invariants over every committed file, no counts, and over the archive reshaped to a first snapshot and to a league
+  seeded directly), tests/ui/club-league.test.ts (every page rendered: one h1, no skipped level, the copy rule, the
+  stamp, no player named in metadata, links only to pages made, none in other builds), and
+  tests/ui/club-league-states.test.ts (the pages and the gates over the file reshaped to states a new season passes
+  through: a round's or an event's results held back, two events in one season, colliding names, a stale club slug).
 
 ### 41.6 Measured (2026-12-12)
 

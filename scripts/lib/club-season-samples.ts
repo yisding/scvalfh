@@ -13,7 +13,7 @@
  * `former <old path> <new path>`, then `nope <path>` (addresses in the families that must 404). Outside the volleyball
  * build: `counts 0 0 0` and the 404s alone.
  */
-import { ageGroupParams, buildAgeGroupView, buildRoundView, leagueEntries, roundParams, teamParams, teamSeasonPlayers } from '../../components/club-season/league-view';
+import { ageGroupParams, buildAgeGroupView, buildRoundView, clubHasRecord, leagueEntries, roundParams, teamParams, teamSeasonPlayers } from '../../components/club-season/league-view';
 import { formerSlugRedirects, teamPath } from '../../lib/ncva/club-season';
 
 export interface LeagueSample {
@@ -29,12 +29,13 @@ export function leagueSamples(): { counts: [number, number, number]; samples: Le
   const teams = teamParams();
   const samples: LeagueSample[] = [];
   const entries = leagueEntries();
-  const entry = entries[0];
-  if (entry) {
+  const views = ages.map((a) => ({ a, view: buildAgeGroupView(a.season, a.key, a.ageGroup)! }));
+  // The age group with the most standings lines over every event, and its own event's season and key from here on.
+  const biggest = views.length === 0 ? undefined : views.reduce((m, x) => (x.view.standings.length > m.view.standings.length ? x : m));
+  const entry = biggest && entries.find((e) => e.season === biggest.a.season && e.info.key === biggest.a.key);
+  if (biggest && entry) {
     const { season } = entry;
     const key = entry.info.key;
-    const views = ages.map((a) => ({ a, view: buildAgeGroupView(a.season, a.key, a.ageGroup)! }));
-    const biggest = views.reduce((m, x) => (x.view.standings.length > m.view.standings.length ? x : m));
     samples.push({ kind: 'age-group', path: `/club-season/${season}/${key}/${biggest.a.ageGroup}`, holds: 'id="standings"' });
     const round = rounds.find((r) => r.ageGroup === biggest.a.ageGroup && r.season === season && r.key === key);
     if (round) {
@@ -44,21 +45,21 @@ export function leagueSamples(): { counts: [number, number, number]; samples: Le
     }
     // Each team page's players are its season's (every event it is in), read by its address.
     const withPlayers = entry.file.teams
-      .filter((t) => t.clubSlug !== null)
+      .filter((t) => teamPath(season, t, clubHasRecord) !== null)
       .map((t) => ({ t, players: teamSeasonPlayers(t.clubSlug!, season, t.slug) }));
     const most = withPlayers.reduce((m, x) => (x.players.length > m.players.length ? x : m), withPlayers[0]);
-    if (most && most.players.length > 0) samples.push({ kind: 'team-players', path: teamPath(season, most.t)!, holds: `href="${most.players[0].school.href}"` });
+    if (most && most.players.length > 0) samples.push({ kind: 'team-players', path: teamPath(season, most.t, clubHasRecord)!, holds: `href="${most.players[0].school.href}"` });
     const none = withPlayers.find((x) => x.players.length === 0);
-    if (none) samples.push({ kind: 'team-empty', path: teamPath(season, none.t)!, holds: 'is linked to this team' });
+    if (none) samples.push({ kind: 'team-empty', path: teamPath(season, none.t, clubHasRecord)!, holds: 'is linked to this team' });
     const rows = withPlayers.map((x) => x.t).sort((a, b) => b.rows.length - a.rows.length)[0];
-    if (rows && rows.rows.length > 1) samples.push({ kind: 'team-rows', path: teamPath(season, rows)!, holds: escapeHtml(rows.rows.at(-1)!.name) });
+    if (rows && rows.rows.length > 1) samples.push({ kind: 'team-rows', path: teamPath(season, rows, clubHasRecord)!, holds: escapeHtml(rows.rows.at(-1)!.name) });
   }
   const anyTeam = teams[0];
   const anyAge = ages[0];
   return {
     counts: [ages.length, rounds.length, teams.length],
     samples,
-    former: formerSlugRedirects(entries).map((r) => [r.source, r.destination]),
+    former: formerSlugRedirects(entries, clubHasRecord).map((r) => [r.source, r.destination]),
     nope: [
       '/club-season/2025-26/power-league/nope',
       '/club-season/2025-26/power-league/16/nope',

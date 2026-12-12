@@ -31,12 +31,15 @@ export function teamSeasonMetadata(slug: string, season: string, team: string): 
   const view = buildTeamView(slug, season, team, rostersWords());
   if (!view) return { title: 'Page not found' };
   const title = `${view.name}, ${view.event}`;
-  // What the page has, and nothing it does not: its matches, its standing, or why neither is shown.
+  // What the page has, and nothing it does not: its matches, its standing, or why they are not shown. The standing is
+  // said by `hasStanding` alone (one event can publish it while another's matches are all held back).
   const has =
     view.matchCount > 0
       ? `${plural(view.matchCount, 'match', 'matches')} day by day with sets, courts and times${view.hasStanding ? ', and its standing' : ''}`
       : view.anyHidden
-        ? 'its matches and standing are not shown until the NCVA makes the results public'
+        ? view.hasStanding
+          ? 'its standing; its matches are not shown until the NCVA makes the results public'
+          : 'its matches and standing are not shown until the NCVA makes the results public'
         : `on the NCVA’s team list, with no match${view.hasStanding ? '; its standing' : ''}`;
   const description = `${view.name} of ${view.club.name} in the ${view.event} (${view.ageGroups.map((a) => a.name).join(', ')}): ${has}. Unofficial.`;
   return {
