@@ -254,6 +254,29 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
     }
   });
 
+  it('reads a team listed twice once: its code in a second division, or its club_team_id again; one code twice in one division is two teams', async () => {
+    const rows = fx.responses[teamsUrl(2136)] as Array<Record<string, unknown>>;
+    const near17 = rows.find((r) => r.id === 9001)!;
+    const near16 = rows.find((r) => r.id === 9003)!;
+    const other13 = rows.find((r) => r.id === 9009)!;
+    const extra = [
+      // 9001's code in "18/17 League" with no club_team_id and no region (the 2026 league's three such rows).
+      { ...near17, id: 9011, club_team_id: null, region: null, event_division_id: 11649 },
+      // 9003's code again in its own division, another club_team_id: another team (TuoCo Elite 13/14 and 14s).
+      { ...near16, id: 9012, name: 'Near Club 16 White', club_team_id: 507 },
+      // 9009's club_team_id under another code in its own division: one team entered twice (Danville 13 Mikey).
+      { ...other13, id: 9013, alternate_identifier: 'G13OTHER2NC' },
+    ];
+    const { fetchImpl, calls } = upstream({
+      [teamsUrl(2136)]: { json: [...rows, ...extra] },
+      [rosterUrl(9012)]: { json: fx.responses[rosterUrl(9003)] },
+    });
+    expect(await run(fetchImpl)).toBe(0);
+    expect(calls.map((c) => c.url)).toEqual([...REQUESTS.slice(0, 4), rosterUrl(9009), rosterUrl(9012), ...REQUESTS.slice(5)]);
+    const file = JSON.parse(readFileSync(out, 'utf8')) as { teams: Array<{ teamId: number }> };
+    expect(file.teams.map((t) => t.teamId)).toEqual([9001, 9002, 9003, 9009, 9012, 9101, 9102]);
+  });
+
   it('writes --fetched-at as UTC, whatever offset it is given in', async () => {
     const { fetchImpl } = upstream();
     expect(await main(['--out', out, '--fetched-at', '2026-12-06T13:00:00+01:00'], fetchImpl, sleep, now)).toBe(0);

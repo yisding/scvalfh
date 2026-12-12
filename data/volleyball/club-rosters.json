@@ -6,7 +6,7 @@
   "A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball's Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league's pages again. Never rendered: it names players who are on no tracked roster.",
   "A TM2Sign roster gives each player's first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball's July 1 age definition and California's September 1 school cutoff), so a player playing up on an older team is never matched.",
   "Kept per player: first and last name. Not kept: jerseys, staff, and the 2026 league's 18s and the 2027 league's 13s and younger, which hold no player in high school in 2026-27 (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only).",
-  "2026 NCVA Girls Power League (the 2025-26 club season): 591 teams read on 2026-11-27, 579 listing players.",
+  "2026 NCVA Girls Power League (the 2025-26 club season): 588 teams read on 2026-11-27, 579 listing players.",
   "2027 NCVA Girls Power League (the 2026-27 club season): 594 teams read on 2026-11-27, 42 listing players."
  ],
  "leagues": [
@@ -91,11 +91,11 @@
   "tm2-Element Volleyball Club": "element-volleyball-club"
  },
  "counts": {
-  "teams": 1185,
+  "teams": 1182,
   "players": 7403,
   "hidden": 0,
   "tooYoung": 0,
-  "emptyTeams": 564
+  "emptyTeams": 561
  },
  "teams": [
   {
@@ -55687,51 +55687,6 @@
      "playerType": null
     }
    ]
-  },
-  {
-   "league": "ncva-power-2026",
-   "division": "17s",
-   "teamId": 254765,
-   "teamName": "Diablo 17-1 Gold",
-   "clubId": "Diablo Valley Volleyball Club",
-   "clubName": "Diablo Valley Volleyball Club",
-   "url": "https://tm2sign.com/api/public/scheduler-teams/254765/roster",
-   "classYears": [
-    2027
-   ],
-   "hidden": 0,
-   "tooYoung": 0,
-   "players": []
-  },
-  {
-   "league": "ncva-power-2026",
-   "division": "17s",
-   "teamId": 254798,
-   "teamName": "Main Beach 17 Elite",
-   "clubId": "Main Beach Volleyball Club",
-   "clubName": "Main Beach Volleyball Club",
-   "url": "https://tm2sign.com/api/public/scheduler-teams/254798/roster",
-   "classYears": [
-    2027
-   ],
-   "hidden": 0,
-   "tooYoung": 0,
-   "players": []
-  },
-  {
-   "league": "ncva-power-2026",
-   "division": "17s",
-   "teamId": 254815,
-   "teamName": "NBVA 17 Black Power",
-   "clubId": "North Bay Volleyball Academy",
-   "clubName": "North Bay Volleyball Academy",
-   "url": "https://tm2sign.com/api/public/scheduler-teams/254815/roster",
-   "classYears": [
-    2027
-   ],
-   "hidden": 0,
-   "tooYoung": 0,
-   "players": []
   },
   {
    "league": "ncva-power-2026",
