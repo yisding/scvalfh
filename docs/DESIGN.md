@@ -5653,8 +5653,8 @@ schedule was posted (DATA-SOURCES §1.16b), so both pages stay pre-event pages; 
 - **Clubs the calendar does not carry.** The club calendar is Northern California's and leaves the Winter Escape out,
   but HTC's own page says it takes two West Coast teams (HTC California, a San Diego club in clubs.json). The registry's
   new `clubs` names such a club, with its page among `sources`; the page joins it to the calendar's entrants. The
-  section is headed "Northern California clubs" only when every club listed is one (by `CLUB_REGION_SITE_REGION`), and
-  "California clubs" otherwise; its "Club calendar" link shows only when the calendar supplied a club; its anchor is
+  section is headed "Northern California clubs" only when every club listed is one (by `CLUB_REGION_SITE_REGION`),
+  "California clubs" when every one is in the state, and "Clubs entered" once one is based elsewhere (`clubsHeading`); its "Club calendar" link shows only when the calendar supplied a club; its anchor is
   `#clubs` (was `#norcal`). The About sentence says where the clubs came from.
 - **Left off the pages:** registration status (closed or waitlisted on both) and team check-in, which are the clubs'
   business, not a follower's.

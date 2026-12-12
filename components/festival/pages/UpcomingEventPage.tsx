@@ -13,6 +13,7 @@ import { getClubEvents } from '../../../lib/players/club-events';
 import { getClub } from '../../../lib/players/clubs';
 import { CLUB_REGION_SITE_REGION } from '../../../lib/players/clubs-schema';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
+import type { RegionId } from '../../../lib/types';
 
 /**
  * The page of a tournament whose schedule is not out yet (DESIGN §38): /winterescape and /sunshine, rendered by
@@ -22,9 +23,9 @@ import { HAS_FESTIVAL } from '../../../lib/sports/current';
  * California entrants, and any club the registry names from its own page), where the schedule will appear, and the
  * sources, each quoted.
  *
- * Heading outline: h1 → h2 Schedule → h2 Divisions → h2 Format → h2 Game hours (when posted) → h2 Northern
- * California clubs, or California clubs when one is from elsewhere in the state (when any) → h2 About this page.
- * Field hockey's alone: another sport's build renders a 404. Takes the root OG card.
+ * Heading outline: h1 → h2 Schedule → h2 Divisions → h2 Format → h2 Game hours (when posted) → h2 the clubs
+ * entered, headed by where they all are (`clubsHeading`; when any) → h2 About this page. Field hockey's alone:
+ * another sport's build renders a 404. Takes the root OG card.
  */
 
 /** '2027-01-15'…'2027-01-17' → 'Jan 15–17, 2027' (one year: both events are in January). */
@@ -36,8 +37,18 @@ interface EnteredClub {
   slug: string;
   name: string;
   href: string;
-  /** In Northern California, by the club's region (the section's heading says so only when every club is). */
-  norcal: boolean;
+  /** The half of the state the club's region sits in; null for a club based elsewhere, or one not in clubs.json. */
+  siteRegion: RegionId | null;
+}
+
+/**
+ * The clubs section's heading, which claims only what holds for every club listed: "Northern California clubs" when
+ * each is one, "California clubs" when each is in the state, and "Clubs entered" once one is based elsewhere.
+ */
+export function clubsHeading(siteRegions: ReadonlyArray<RegionId | null>): string {
+  if (siteRegions.every((r) => r === 'norcal')) return 'Northern California clubs';
+  if (siteRegions.every((r) => r !== null)) return 'California clubs';
+  return 'Clubs entered';
 }
 
 /**
@@ -55,7 +66,7 @@ function enteredClubs(e: UpcomingEventInfo): { clubs: EnteredClub[]; fromCalenda
         slug,
         name: club?.name ?? slug,
         href: `/clubs/${slug}`,
-        norcal: club !== undefined && CLUB_REGION_SITE_REGION[club.region] === 'norcal',
+        siteRegion: club === undefined ? null : CLUB_REGION_SITE_REGION[club.region],
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -90,7 +101,7 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
   if (!HAS_FESTIVAL) notFound();
   const e = UPCOMING_EVENTS[event];
   const { clubs, fromCalendar, fromRegistry } = enteredClubs(e);
-  const clubsKicker = clubs.every((c) => c.norcal) ? 'Northern California clubs' : 'California clubs';
+  const clubsKicker = clubsHeading(clubs.map((c) => c.siteRegion));
 
   return (
     <div className="pb-section-lg">

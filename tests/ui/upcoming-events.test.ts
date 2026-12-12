@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 import sitemap from '../../app/sitemap';
 import WinterEscapePage, { generateMetadata as winterMetadata } from '../../app/winterescape/page';
 import SunshinePage, { generateMetadata as sunshineMetadata } from '../../app/sunshine/page';
+import { clubsHeading } from '../../components/festival/pages/UpcomingEventPage';
 import { MORE_LINKS } from '../../components/layout/BottomTabBar';
 import { FESTIVAL_EVENTS } from '../../lib/festival/events';
 import { UPCOMING_EVENT_IDS, UPCOMING_EVENTS } from '../../lib/festival/upcoming-events';
@@ -157,6 +158,17 @@ describe('the pages', () => {
     expect(winter).not.toContain('Northern California clubs');
     expect(winter).not.toContain('href="/club-calendar"');
     expect(stripTags(winter)).toContain('the clubs are from their own pages, listed here too');
+  });
+
+  it('head the clubs by where every one of them is, and claim no state for a club based elsewhere', () => {
+    expect(clubsHeading(['norcal'])).toBe('Northern California clubs');
+    expect(clubsHeading(['norcal', 'norcal'])).toBe('Northern California clubs');
+    expect(clubsHeading(['socal'])).toBe('California clubs');
+    expect(clubsHeading(['norcal', 'socal'])).toBe('California clubs');
+    // A club whose region is `elsewhere` (or one clubs.json does not hold) is in neither half of the state.
+    expect(clubsHeading([null])).toBe('Clubs entered');
+    expect(clubsHeading(['norcal', null])).toBe('Clubs entered');
+    expect(clubsHeading(['socal', null])).toBe('Clubs entered');
   });
 
   it('have their own canonical URL and an unofficial description', () => {
