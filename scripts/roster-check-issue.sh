@@ -7,7 +7,8 @@
 #
 #   scripts/roster-check-issue.sh <sport>
 #
-# The title is "Club roster check: <sport>", found by that exact title in any state; the most recent such issue is the one.
+# The title is "Club roster check: <sport>", found by that exact title in any state among the issues the workflow's own
+# identity opened; the most recent such issue is the one.
 # From the workflow's step outputs, through env:
 #   HELD=true         the run did not refresh the copy (the fetch failed, the stale citations could not be written, the full
 #                     suite or the sanity check refused it): the committed copy was put back and nothing was committed
@@ -50,11 +51,13 @@ run="${RUN_URL:-this run}"
 now="$(date -u +'%Y-%m-%d %H:%M UTC')"
 fenced="$(dirname "$0")/fenced-block.sh"
 
-# "<number> <state> <open issues of the title>" of the issue of exactly this title: the newest open one, else the most
-# recent closed one; empty when there is none. Two open ones (a person opened one by hand): the newest open one is the
-# one, and the log says so.
-found="$(gh issue list --state all --limit 100 --search "in:title \"$title\"" --json number,title,state \
-  --jq "map(select(.title == \"$title\")) | sort_by(.number) | map(select(.state == \"OPEN\")) as \$opened | (\$opened | last) // last | select(. != null) | \"\(.number) \(.state) \(\$opened | length)\"")"
+# "<number> <state> <open issues of the title>" of the issue of exactly this title that the workflow's own identity
+# opened (the Actions bot: gh gives its login as `app/github-actions`; `github-actions` and `github-actions[bot]` are
+# taken too): the newest open one, else the most recent closed one; empty when there is none. An issue a person opened
+# under the title is never written (the NCVA refresh's second review). Two open ones of the bot's: the newest open one
+# is the one, and the log says so.
+found="$(gh issue list --state all --limit 100 --search "in:title \"$title\"" --json number,title,state,author \
+  --jq "map(select(.title == \"$title\" and ((.author.login // \"\") | test(\"^(app/)?github-actions(\\\\[bot\\\\])?$\")))) | sort_by(.number) | map(select(.state == \"OPEN\")) as \$opened | (\$opened | last) // last | select(. != null) | \"\(.number) \(.state) \(\$opened | length)\"")"
 read -r number state open <<< "$found" || true
 if [ "${open:-0}" -gt 1 ]; then echo "club roster check: $sport ($open open issues carry the title; #$number, the newest, is the one this run writes)"; fi
 

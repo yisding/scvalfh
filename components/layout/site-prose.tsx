@@ -7,7 +7,7 @@ import type { LeagueConfig } from '../../lib/league-config/shape';
 import { LEAGUES_PROPER, getSection, publishesNoSchedule } from '../../lib/leagues';
 import { SOURCE_LINKS } from '../../lib/season';
 
-import { SITE_SCOPE_NOTE } from './site';
+import { CLUB_SEASON_BODIES, SITE_SCOPE_NOTE } from './site';
 
 /**
  * The three paragraphs that used to fill the footer (DESIGN §33; SPEC §6), kept word for word and
@@ -114,8 +114,12 @@ export function ScopeProse({ className }: SiteProseProps) {
  * "Unofficial; not affiliated with …". The leagues only: the LA independents are three schools in
  * no league, not an organization (DESIGN §24.9). Each `CIF-XX` code is one nowrap span, so a phone
  * never breaks it at its hyphen; the hyphen stays plain ASCII so copy and search still find "CIF-NCS".
+ * A build that also follows a club season names that season's bodies after SI (CLUB_SEASON_BODIES:
+ * volleyball's "…, MaxPreps, SI, the NCVA, USA Volleyball or TM2Sign", DESIGN §42.4, `ClubDisclaimerProse`);
+ * every other build renders the JSX below, byte for byte the markup it always had (tests/ui/club-scope-text).
  */
 export function DisclaimerProse({ className }: SiteProseProps) {
+  if (CLUB_SEASON_BODIES.length > 0) return <ClubDisclaimerProse className={className} />;
   const names: React.ReactNode[] = [
     ...LEAGUES_PROPER.map((l) => l.shortName),
     ...SECTIONS.map((s) => (
@@ -135,6 +139,35 @@ export function DisclaimerProse({ className }: SiteProseProps) {
         </Fragment>
       ))}{' '}
       or SI. Records are computed from published game results and may differ from official standings.
+    </p>
+  );
+}
+
+/** `DisclaimerProse` on a build that also follows a club season: SI, then the club season's bodies, the last after "or". */
+function ClubDisclaimerProse({ className }: SiteProseProps) {
+  const listed: React.ReactNode[] = [
+    ...LEAGUES_PROPER.map((l) => l.shortName),
+    ...SECTIONS.map((s) => (
+      <span key={s.id} className="whitespace-nowrap">
+        {`CIF-${s.shortName}`}
+      </span>
+    )),
+    'MaxPreps',
+    'SI',
+    ...CLUB_SEASON_BODIES.map((b) => b.short),
+  ];
+  const names = listed.slice(0, -1);
+  const last = listed[listed.length - 1];
+  return (
+    <p className={className}>
+      This is an unofficial site, not affiliated with{' '}
+      {names.map((name, i) => (
+        <Fragment key={i}>
+          {i === 0 ? null : ', '}
+          {name}
+        </Fragment>
+      ))}{' '}
+      or {last}. Records are computed from published game results and may differ from official standings.
     </p>
   );
 }

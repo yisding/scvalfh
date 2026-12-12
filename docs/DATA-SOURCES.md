@@ -4487,7 +4487,7 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   profiles) and Lightning's two SportsEngine rosters (its 2025 Fall Season; names only). About 30 requests. MAX Field
   Hockey's California club pages, which give a high school, were mined on 2026-11-16 (§1.1j2) and not re-copied.
 
-### 1.18 NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings (probed; its calls, paging and row shapes are `lib/sources/tm2sign.ts`; its events list is transcribed by hand into the volleyball club calendar; the 2026 league read whole by `pnpm fetch-ncva` since 2026-12-12)
+### 1.18 NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings (probed; its calls, paging and row shapes are `lib/sources/tm2sign.ts`; its events list is transcribed by hand into the volleyball club calendar; the 2026 league read whole by `pnpm fetch-ncva` since 2026-12-12; the 2027 league read twice a day by `update-data-ncva.yml` once it is on `main`, item 8)
 
 Probed 2026-12-05, one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round. The
 question: once the high school volleyball season is over, is there enough public data to follow Northern California
@@ -4783,10 +4783,51 @@ which settled the bullets marked "2026-12-12".
     row, as the fetch prints them: RAGE VBC 24 rows, OMNI 17, Force Performance 14, …); 422 of the 654 teams carry
     a club record. The 503 `league-roster` citations in `clubs.json` of a row in the roster copy's 2026 league (20
     of them 13s rows) all name a row of a team in the file, and every one's club is that team's record.
+- **The 2027 league on 2026-12-12 (item 8).** One request, `api/public/events/2585` at 11:24 UTC, through the fetch in
+  dry-run (with a generic User-Agent; nothing written but a scratch capture): `is_result_lookup_public_view_enabled`
+  still `false`, and the event record otherwise as on 2026-12-06 (28 `event_dates`, Jan 9 to May 23, 2027,
+  `America/Los_Angeles`). The captures of 2026-12-06 hold the rest: age groups `[]`, matches `total` 0, 845 team rows.
+  So the fetch stops after its first request (`private`) and writes nothing, and no 2026-27 file is committed.
+- **The refresh (2026-12-12, item 8; README, "The NCVA league refresh"; DESIGN §42).** The registry
+  (`lib/ncva/events.ts`) holds the 2027 league as `power-league` `current`, event 2585, 14s to 18s; a current entry may
+  have no file, and the loader skips it until it has one. `.github/workflows/update-data-ncva.yml` runs `pnpm
+  fetch-ncva` at 13:20 and 07:20 UTC, December to May, until the night read of May 23 (a run starts only before
+  2027-05-24T12:00:00Z), on `main` only. With no `--event` the fetch reads the current entries only, so event 2136 is
+  never re-read. Every run is a whole-event read: under the flag, two requests and done while no age group is listed
+  (the 2026 league's 14s to 18s were 252 requests once listed). What the source sends shapes the run in four ways:
+  - *The flag.* While the event's flag has never been on, one request, nothing written (`private`). Once on with no
+    14s to 18s age group listed yet (the 2026 league's pools appeared days before each round), nothing written and an
+    issue (`no-age-groups`): with no file committed, the fetch stops instead of failing. A flag that was on and is now
+    off, for the event or a round, writes the file without those results (exit 3; the workflow decides from the status,
+    per event file). If the gate fails on that read, only the withdrawal goes out: the committed file with just those
+    results and standings taken out (the read's other changes wait for the next run's gate), committed and pushed even
+    when the gate fails on it too, since what the NCVA withdraws must leave the site on the next build (narrowed in the
+    second review of item 8). The issue opens naming the event or round by id. The flag is read as a strict boolean,
+    so a failed, empty, cut or unparsable answer fails the read and is never a withdrawal. A round that was never public
+    opens no issue; the run's summary lists it.
+  - *A change.* The file is written only when a fact of the file changed: its content key (everything but `fetchedAt`,
+    so a fact no page shows counts too) differs. A read that changes only the read's time leaves the committed bytes as
+    they are and commits nothing, so `fetchedAt` is the time of the last change, not of the last read. A changed file
+    is committed only once the gate passes on it: the whole suite and the volleyball build with ci's four checks (not
+    the typecheck, the lint, the Worker build, smoke or axe). Every file of the 2026-27 season, the first included,
+    therefore waits until every 2026-27 citation in `clubs.json` finds a team at the tie's club.
+  - *A failure.* A failed or timed-out read (20 minutes) writes nothing, whole or none, and the committed file stays.
+    A refusal (a scored match dropped; more matches, team rows or standings lines lost than a live season loses)
+    writes nothing until a person reruns it with the matching `--allow-…`.
+  - *The source's text.* Team, club and site names from TM2Sign reach the run's summary and the issue only fenced
+    (`scripts/fenced-block.sh`), and never a commit message, which carries counts only; the workflow decides from the
+    fetch's `--status` file (ids, outcomes and counts), never from its log. The fetch strips control characters and
+    line breaks from every name it logs and prints no workflow command, and the run's log prints every log between
+    `::stop-commands::<token>` and `::<token>::` (a random token each time), so no name can act as a workflow command
+    (corrected after review). The annotation for a flag turned off is a `::warning` printed after that block, from the
+    status: event ids and counts, checked as digits (second review). `runCli`'s `FAILED: <message>` line carries the
+    source's text unsanitized; it is safe only because the log is printed inside the stop-commands block and fenced in
+    the issue.
 - **Not looked at.** One look by a person at the NCVA's public results view for event 2136 (above); the Far
   Western weeks' contents and the Sierra qualifier's matches (only its teams were read, above).
 - **What it would take.** Built on 2026-12-06: the source module (above); on 2026-12-12 the event file ("The whole
-  read"). Not built: pages built like
+  read"), the league's age-group and team pages (DESIGN §41) and the league's twice-daily refresh ("The refresh",
+  above; DESIGN §42). Not built when this bullet was written (some since, DESIGN §41): pages built like
   `/festival`'s (DESIGN §35): one per age group (pools and brackets for each league day, then the season standings),
   one per team (its matches with set scores and its place after each round), the club pages (`/clubs/<slug>`) linking
   their teams through §1.17's `clubSlugs`, and the schedule by day, court site and time. Refreshed twice a day, as the

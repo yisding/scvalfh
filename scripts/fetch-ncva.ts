@@ -3,10 +3,13 @@
  * Read the NCVA events of lib/ncva/events.ts from TM2Sign into their files, `data/volleyball/ncva-<key>-<season>.json`
  * (lib/ncva/schema.ts; DATA-SOURCES §1.18; docs/MULTI-SPORT.md, "Club volleyball on the volleyball build"):
  *
- *   pnpm fetch-ncva                                   read every registered event whole, write what changed
- *   pnpm fetch-ncva --event power-league --season archive   one event (both flags, or neither)
- *   pnpm fetch-ncva --rejoin                          rewrite the committed files' club slugs from clubSlugs; reads nothing
+ *   pnpm fetch-ncva                                   read every `current` event whole (the ones still played), write what changed
+ *   pnpm fetch-ncva --event power-league --season archive   one event, an archived one too (both flags, or neither)
+ *   pnpm fetch-ncva --rejoin                          rewrite every committed file's club slugs from clubSlugs; reads nothing
  *   pnpm fetch-ncva --dry-run                         read and report, write nothing
+ *     --status <file>           write what became of each event to <file> (JSON, the refresh workflow's; below)
+ *     --withdrawals <dir>       for each file written with a flag turned off, also write its withdrawal alone to
+ *                               <dir>/<the event file's name> (the refresh workflow's; below)
  *     --out <path>              write one event's file somewhere else (with --event)
  *     --fetched-at <iso>        stamp the file with this time (tests)
  *     --capture <file>          also save every answer read, in order, to <file> (JSON)
@@ -20,12 +23,22 @@
  * POLITE_USER_AGENT, which names the volleyball site (so the entry refuses any other build), one at a time, each
  * start, a retry's too, a second after the one before (lib/sources/tm2sign.ts `pacedFetch`), as the roster fetch's.
  *
+ * Which events: with no --event, the registry's `current` entries, the events still being played (the 2027 league).
+ * An `archive` entry is a finished event, read once before it was archived; it is read again only when named, since a
+ * re-read can only find the source's later edits (decided in building item 8: the refresh workflow,
+ * .github/workflows/update-data-ncva.yml, runs `pnpm fetch-ncva` twice a day and must not re-read a finished season).
+ *
  * What is written, and when (scripts/lib/ncva-event.ts):
  *   - nothing for an event whose public flag has never been on: with no committed file and the flag off the run
- *     stops after one request and writes nothing;
+ *     stops after one request and writes nothing; with the flag on and no age group the registry keeps listed yet,
+ *     it stops after two and writes nothing either (scripts/lib/ncva-read.ts);
  *   - a flag off (the event's or a round's) leaves the results it covers out of the file; the schedule and the
  *     teams stay. A flag that was on in the committed file and is off now ends the run with exit 3, the file
- *     written, so the refresh workflow can open an issue;
+ *     written, so the refresh workflow can open an issue; with --withdrawals, the withdrawal alone is written too
+ *     (`withdrawalOnly`: the committed file with just those results and standings taken out, nothing else of the
+ *     read), which the workflow commits when the gate fails on the whole read (item 8's second review). A flag is
+ *     read as a strict boolean (lib/sources/tm2sign.ts), so a failed, empty, cut or malformed answer fails the read
+ *     and is never taken for a flag turned off;
  *   - a read that would drop a scored match the committed file holds is refused (exit 1, nothing written), unless a
  *     flag turned off explains it (a result hidden, the match still listed) or --allow-dropped-scores is given;
  *   - a read that loses a standings line of an age group whose results are still public, or more matches or team rows
@@ -44,6 +57,16 @@
  * Exit: 0 done (written, unchanged, or nothing to write yet); 1 failed or refused (the committed file stays as it
  * was); 3 written, and a public flag that was on is now off.
  *
+ * --status <file>: written at the end of every run that got past its flags, a failed one too, so the refresh workflow
+ * never reads the log (whose names are the source's): `{ completed, events: [{ key, slot, season, eventId, file,
+ * outcome, flagsTurnedOff, hidden, matches, scored, withdrawal }] }`. `outcome` is `private` (flag never on, nothing written),
+ * `no-age-groups` (flag on, nothing kept yet, nothing written), `unchanged`, `written`, `refused` or `dry-run`;
+ * `flagsTurnedOff` counts the flags that were on in the committed file and are off now; `hidden` names, by id only
+ * (`event 2585`, `round 12345`), every flag off in the file as read (empty for `private` and `no-age-groups`, which have
+ * no file); `matches` and `scored` count the file's matches; `withdrawal` is `{ matches, scored }` of the withdrawal
+ * alone when --withdrawals wrote one, else null. `completed` is false when the run stopped on an error,
+ * and `events` then holds the events finished before it. Nothing in it is the source's text but ids and counts.
+ *
  * Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1 (Node 22.21+).
  */
 
@@ -58,18 +81,38 @@ import { HttpClient } from '../lib/sources/http';
 import { TM2_SPACING_MS, pacedFetch, tm2signJson } from '../lib/sources/tm2sign';
 import { SPORT_ID } from '../lib/sports/current';
 import { runCliIfMain } from './cli';
-import { assembleEventFile, decideWrite, rejoinClubs, type NcvaReport } from './lib/ncva-event';
+import { assembleEventFile, decideWrite, rejoinClubs, withdrawalOnly, type NcvaReport } from './lib/ncva-event';
 import { readEventWhole, type Tm2Get } from './lib/ncva-read';
 
 const REPO = path.resolve(import.meta.dirname, '..');
 const USAGE =
-  'Usage: pnpm fetch-ncva [--event <key> --season current|archive] [--rejoin] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <file>] [--replay <file> --out <path>] [--allow-dropped-scores] [--allow-losses]\n' +
+  'Usage: pnpm fetch-ncva [--event <key> --season current|archive] [--rejoin] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <file>] [--status <file>] [--withdrawals <dir>] [--replay <file> --out <path>] [--allow-dropped-scores] [--allow-losses]\n' +
   '  --capture <file>  save every answer of the read to <file> (a dry run saves it too)\n' +
   '  --replay <file>   build from a saved capture, no request; needs --out, never a committed event file\'s path, so a capture never replaces one\n' +
-  '  --capture <file>  never an event file\'s path (a committed one, or this run\'s --out)';
+  '  --capture <file>  never an event file\'s path (a committed one, or this run\'s --out)\n' +
+  '  --status <file>   write what became of each event (JSON), never an event file\'s path\n' +
+  '  --withdrawals <dir>  a file written with a flag turned off also goes there as its withdrawal alone (never the event files\' folder)\n' +
+  '  with no --event: the current events (the ones still played); with --rejoin, every registered event';
 
 /** Exit 3: written, and a public flag that was on is now off (the workflow opens an issue). */
 export const EXIT_FLAG_TURNED_OFF = 3;
+
+/**
+ * A line of the log as one line: every control character (a line break, a carriage return, an escape, C1 controls,
+ * the Unicode line and paragraph separators) is a space. The log carries the source's names (teams, clubs, rounds), and
+ * on a GitHub runner a line that starts with `::` is a workflow command: a name with a line break in it must never
+ * start a line of its own (item 8's review, S3).
+ */
+export function oneLine(text: string): string {
+  return text.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ');
+}
+const log = (text: string): void => console.log(oneLine(text));
+const logError = (text: string): void => console.error(oneLine(text));
+
+/** `event 2585` or `round 12345` from a flag line (`round 12345 (League 2, age group 12192)`): ids only, never a name. */
+function flagId(flag: string): string {
+  return /^(?:event|round) \d+/.exec(flag)?.[0] ?? 'a flag';
+}
 
 interface Args {
   events: NcvaEventInfo[];
@@ -79,13 +122,15 @@ interface Args {
   fetchedAt: string | null;
   capture: string | null;
   replay: string | null;
+  status: string | null;
+  withdrawals: string | null;
   allowDroppedScores: boolean;
   allowLosses: boolean;
   help: boolean;
 }
 
 function parseArgs(argv: readonly string[]): Args {
-  const args: Args = { events: [...NCVA_EVENTS], out: null, rejoin: false, dryRun: false, fetchedAt: null, capture: null, replay: null, allowDroppedScores: false, allowLosses: false, help: false };
+  const args: Args = { events: [...NCVA_EVENTS], out: null, rejoin: false, dryRun: false, fetchedAt: null, capture: null, replay: null, status: null, withdrawals: null, allowDroppedScores: false, allowLosses: false, help: false };
   let key: string | null = null;
   let season: string | null = null;
   for (let i = 0; i < argv.length; i++) {
@@ -103,6 +148,8 @@ function parseArgs(argv: readonly string[]): Args {
     else if (flag === '--fetched-at') args.fetchedAt = new Date(parseFetchedAtFlag(value())).toISOString().replace(/\.000Z$/, 'Z');
     else if (flag === '--capture') args.capture = path.resolve(value());
     else if (flag === '--replay') args.replay = path.resolve(value());
+    else if (flag === '--status') args.status = path.resolve(value());
+    else if (flag === '--withdrawals') args.withdrawals = path.resolve(value());
     else if (flag === '--allow-dropped-scores') args.allowDroppedScores = true;
     else if (flag === '--allow-losses') args.allowLosses = true;
     else if (flag === '--help') args.help = true;
@@ -112,14 +159,44 @@ function parseArgs(argv: readonly string[]): Args {
   if (key !== null) {
     if (season !== 'current' && season !== 'archive') throw new Error(`--season is current or archive, not ${season}\n${USAGE}`);
     args.events = [ncvaEvent(key, season as NcvaSeasonSlot)];
+  } else if (!args.rejoin) {
+    // A read with no --event: the events still played. A finished (archive) event is read only when named.
+    args.events = NCVA_EVENTS.filter((e) => e.season === 'current');
   }
   if (args.out !== null && args.events.length !== 1) throw new Error(`--out needs one event (--event and --season)\n${USAGE}`);
   if (args.capture !== null && args.replay !== null) throw new Error(`--capture and --replay do not go together\n${USAGE}`);
-  if (args.rejoin && (args.capture !== null || args.replay !== null)) throw new Error(`--rejoin reads nothing: no --capture or --replay\n${USAGE}`);
+  if (args.rejoin && (args.capture !== null || args.replay !== null || args.status !== null || args.withdrawals !== null)) throw new Error(`--rejoin reads nothing: no --capture, --replay, --status or --withdrawals\n${USAGE}`);
   // A capture is a past read (or a cut fixture): built into the committed file's place it could replace a whole
   // season with what it holds, so it is written only where --out says.
   if (args.replay !== null && args.out === null && !args.help) throw new Error(`--replay needs --out: a capture never replaces the committed file\n${USAGE}`);
   return args;
+}
+
+/** What became of one event in a run (--status; the header). */
+export type NcvaOutcome = 'private' | 'no-age-groups' | 'unchanged' | 'written' | 'refused' | 'dry-run';
+export interface NcvaEventStatus {
+  key: string;
+  slot: NcvaSeasonSlot;
+  season: string;
+  eventId: number;
+  /** The event file's path, from the repository's root (or --out's, from it). */
+  file: string;
+  outcome: NcvaOutcome;
+  flagsTurnedOff: number;
+  hidden: string[];
+  matches: number;
+  scored: number;
+  /** The withdrawal alone's counts, when --withdrawals wrote it (a file written with a flag turned off); else null. */
+  withdrawal: { matches: number; scored: number } | null;
+}
+export interface NcvaRunStatus {
+  completed: boolean;
+  events: NcvaEventStatus[];
+}
+
+/** Every public flag off in a file, by id only: `event <id>`, then `round <id>` in file order. */
+export function hiddenFlags(file: NcvaEventFile): string[] {
+  return [...(file.event.resultsPublic ? [] : [`event ${file.event.id}`]), ...file.rounds.filter((r) => !r.resultsPublic).map((r) => `round ${r.id}`)];
 }
 
 /** A capture: every answer of one run, in the order asked, and when the read began. */
@@ -157,30 +234,30 @@ function readClubSlugs(): Record<string, string> {
 
 function printReport(label: string, r: NcvaReport): void {
   const c = r.counts;
-  console.log(
+  log(
     `${label}: ${c.ageGroups} age groups, ${c.rounds} rounds, ${c.groups} groups, ${c.pools} pools and ${c.brackets} brackets, ` +
       `${c.courts} courts at ${c.sites} sites, ${c.teams} teams on ${c.teamRows} rows (${c.teamsWithoutCode} with no code, ${c.teamsWithClubSlug} with a club record), ` +
       `${c.matches} matches (${c.scoredMatches} scored), ${c.standings} standings lines`,
   );
   for (const s of r.splitCodes) {
-    console.log(`  one code, two teams: ${s.code} is on rows ${s.rows.map((x) => `${x.id} "${x.name}" (club_team_id ${x.clubTeamId}, ${x.matches} matches)`).join(', ')}: each row a team of its own`);
+    log(`  one code, two teams: ${s.code} is on rows ${s.rows.map((x) => `${x.id} "${x.name}" (club_team_id ${x.clubTeamId}, ${x.matches} matches)`).join(', ')}: each row a team of its own`);
   }
   for (const s of r.reentered) {
-    console.log(`  one team, two rows in one age group: ${s.code} in ${s.ageGroupId}: ${s.rows.map((x) => `${x.id} "${x.name}" (club_team_id ${x.clubTeamId}, ${x.matches} matches)`).join(', ')}`);
+    log(`  one team, two rows in one age group: ${s.code} in ${s.ageGroupId}: ${s.rows.map((x) => `${x.id} "${x.name}" (club_team_id ${x.clubTeamId}, ${x.matches} matches)`).join(', ')}`);
   }
   for (const s of r.oneSlotTwoCodes) {
-    console.log(`  one club_team_id, two codes: ${s.clubTeamId} on ${s.rows.map((x) => `${x.id} ${x.code} "${x.name}" (age group ${x.ageGroupId})`).join(', ')}: two teams until a person joins them`);
+    log(`  one club_team_id, two codes: ${s.clubTeamId} on ${s.rows.map((x) => `${x.id} ${x.code} "${x.name}" (age group ${x.ageGroupId})`).join(', ')}: two teams until a person joins them`);
   }
-  for (const s of r.renamedRows) console.log(`  rows of one team named two ways: ${s.slug}: ${s.names.join(' / ')}${s.clubs.length > 1 ? ` (club ${s.clubs.join(' / ')})` : ''}`);
+  for (const s of r.renamedRows) log(`  rows of one team named two ways: ${s.slug}: ${s.names.join(' / ')}${s.clubs.length > 1 ? ` (club ${s.clubs.join(' / ')})` : ''}`);
   if (r.unmappedClubs.length > 0) {
-    console.log(`  clubs a kept row names with no record in clubSlugs (${r.unmappedClubs.length}; rows each): ${r.unmappedClubs.map((u) => `${u.club} (${u.rows})`).join(', ')}`);
+    log(`  clubs a kept row names with no record in clubSlugs (${r.unmappedClubs.length}; rows each): ${r.unmappedClubs.map((u) => `${u.club} (${u.rows})`).join(', ')}`);
   }
-  for (const f of r.flagsOff) console.log(`  public flag off: ${f}`);
+  for (const f of r.flagsOff) log(`  public flag off: ${f}`);
   for (const c of r.contestedFormerSlugs) {
-    console.log(`  former slug ${c.slug} would go to ${c.teams.join(', ')}: kept by none of them; a person decides which team an old address finds`);
+    log(`  former slug ${c.slug} would go to ${c.teams.join(', ')}: kept by none of them; a person decides which team an old address finds`);
   }
-  if (r.outsideRows.length > 0) console.log(`  work teams of an age group the file does not keep (their id kept, no team): ${r.outsideRows.join(', ')}`);
-  if (r.resultsLeftOut > 0) console.log(`  ${r.resultsLeftOut} matches' results left out (their flag is off)`);
+  if (r.outsideRows.length > 0) log(`  work teams of an age group the file does not keep (their id kept, no team): ${r.outsideRows.join(', ')}`);
+  if (r.resultsLeftOut > 0) log(`  ${r.resultsLeftOut} matches' results left out (their flag is off)`);
 }
 
 /** A path as the file system names it: its realpath where it exists, else its folder's realpath and its name. */
@@ -221,7 +298,7 @@ export function writeEventFile(out: string, file: NcvaEventFile, write: (p: stri
 
 function writeFile(out: string, file: NcvaEventFile): void {
   writeEventFile(out, file);
-  console.log(`wrote ${path.relative(process.cwd(), out)}`);
+  log(`wrote ${path.relative(process.cwd(), out)}`);
 }
 
 /**
@@ -249,6 +326,12 @@ export async function main(
   if (args.capture !== null && [...committed, ...args.events.map(outOf)].some((c) => samePath(args.capture!, c))) {
     throw new Error(`--capture ${args.capture} is an event file's path: a capture is saved beside the event files, never over one\n${USAGE}`);
   }
+  if (args.status !== null && [...committed, ...args.events.map(outOf), ...(args.capture ? [args.capture] : [])].some((c) => samePath(args.status!, c))) {
+    throw new Error(`--status ${args.status} is an event file's or the capture's path: the status is written beside them, never over one\n${USAGE}`);
+  }
+  if (args.withdrawals !== null && [...committed, ...args.events.map(outOf)].some((c) => samePath(args.withdrawals!, path.dirname(c)))) {
+    throw new Error(`--withdrawals ${args.withdrawals} is the event files' folder: a withdrawal alone is written beside them, never over one\n${USAGE}`);
+  }
   const clubSlugs = seams.clubSlugs ?? readClubSlugs();
 
   if (args.rejoin) {
@@ -256,13 +339,13 @@ export async function main(
       const out = outOf(info);
       const previous = readPrevious(out);
       if (previous === null) {
-        console.log(`fetch-ncva: no ${path.relative(process.cwd(), out)} to rejoin`);
+        log(`fetch-ncva: no ${path.relative(process.cwd(), out)} to rejoin`);
         continue;
       }
       const next = rejoinClubs(previous, clubSlugs);
       const linked = next.teams.filter((t) => t.clubSlug !== null).length;
-      if (ncvaContentKey(next) === ncvaContentKey(previous)) console.log(`fetch-ncva: ${info.key} ${ncvaSeasonOf(info)}: club slugs unchanged (${linked} teams linked)`);
-      else if (args.dryRun) console.log(`fetch-ncva: ${info.key} ${ncvaSeasonOf(info)}: club slugs would change (${linked} teams linked); dry run, nothing written`);
+      if (ncvaContentKey(next) === ncvaContentKey(previous)) log(`fetch-ncva: ${info.key} ${ncvaSeasonOf(info)}: club slugs unchanged (${linked} teams linked)`);
+      else if (args.dryRun) log(`fetch-ncva: ${info.key} ${ncvaSeasonOf(info)}: club slugs would change (${linked} teams linked); dry run, nothing written`);
       else writeFile(out, next);
     }
     return 0;
@@ -277,27 +360,52 @@ export async function main(
   } else {
     // Every attempt paced a second apart (the client's own gate would space only the first try of each address).
     const paced = pacedFetch(fetchImpl, { spacingMs: TM2_SPACING_MS, ...(seams.sleep ? { sleep: seams.sleep } : {}), ...(seams.now ? { now: seams.now } : {}) });
-    const http = new HttpClient({ concurrency: 1, spacingMs: 0, onLog: (line) => console.log(line), fetchImpl: paced, ...(seams.sleep ? { sleep: seams.sleep } : {}) });
+    const http = new HttpClient({ concurrency: 1, spacingMs: 0, onLog: (line) => log(line), fetchImpl: paced, ...(seams.sleep ? { sleep: seams.sleep } : {}) });
     get = async (url) => {
       requests += 1;
       const body = await tm2signJson(http, url);
       if (args.capture) saved.answers.push({ url, body });
-      if (requests % 50 === 0) console.log(`fetch-ncva: ${requests} requests`);
+      if (requests % 50 === 0) log(`fetch-ncva: ${requests} requests`);
       return body;
     };
   }
 
   let code = 0;
+  const statuses: NcvaEventStatus[] = [];
+  let completed = false;
   try {
     for (const info of args.events) {
       const season = ncvaSeasonOf(info);
       const label = `fetch-ncva: ${info.key} ${season} (event ${info.eventId})`;
       const out = outOf(info);
+      const status = (outcome: NcvaOutcome, file: NcvaEventFile | null, flagsTurnedOff = 0, withdrawal: NcvaEventFile | null = null): void => {
+        statuses.push({
+          key: info.key,
+          slot: info.season,
+          season,
+          eventId: info.eventId,
+          file: path.relative(repo, out),
+          outcome,
+          flagsTurnedOff,
+          hidden: file === null ? [] : hiddenFlags(file),
+          matches: file?.matches.length ?? 0,
+          scored: file?.matches.filter(isScored).length ?? 0,
+          withdrawal: withdrawal === null ? null : { matches: withdrawal.matches.length, scored: withdrawal.matches.filter(isScored).length },
+        });
+      };
       const previous = readPrevious(out);
       const started = Date.now();
       const read = await readEventWhole(get, info, { stopIfPrivate: previous === null });
       if (read.kind === 'private') {
-        console.log(`${label}: the event's public flag is off and has never been on here: nothing written`);
+        log(`${label}: the event's public flag is off and has never been on here: nothing written`);
+        status('private', null);
+        continue;
+      }
+      if (read.kind === 'no-age-groups') {
+        log(
+          `${label}: the event's public flag is on, but it lists no age group of ${info.ages.min} to ${info.ages.max} yet (${read.divisions.length} age groups listed): nothing written`,
+        );
+        status('no-age-groups', null);
         continue;
       }
       const fetchedAt = args.fetchedAt ?? (capture ? capture.readAt.replace(/\.\d{3}Z$/, 'Z') : new Date(started).toISOString().replace(/\.\d{3}Z$/, 'Z'));
@@ -307,39 +415,60 @@ export async function main(
       const illegible = file.matches.filter((m) => m.points.some((p) => !setPointsLegible(p)));
       if (illegible.length > 0) {
         const sets = illegible.reduce((n, m) => n + m.points.filter((p) => !setPointsLegible(p)).length, 0);
-        console.log(`${label}: ${sets} sets with a side over 99 (kept as the source states them; no page prints their points), matches ${illegible.map((m) => m.id).join(', ')}`);
+        log(`${label}: ${sets} sets with a side over 99 (kept as the source states them; no page prints their points), matches ${illegible.map((m) => m.id).join(', ')}`);
       }
-      if (!capture) console.log(`${label}: ${requests} requests so far, ${((Date.now() - started) / 1000).toFixed(0)} s for this event`);
+      if (!capture) log(`${label}: ${requests} requests so far, ${((Date.now() - started) / 1000).toFixed(0)} s for this event`);
       const decision = decideWrite(previous, file, { allowDroppedScores: args.allowDroppedScores, allowLosses: args.allowLosses });
       if (decision.action === 'refuse') {
-        for (const r of decision.reasons) console.error(`FAILED: ${label}: ${r}`);
-        console.error(`FAILED: ${label}: nothing written`);
+        for (const r of decision.reasons) logError(`FAILED: ${label}: ${r}`);
+        logError(`FAILED: ${label}: nothing written`);
+        status('refused', file);
         code = 1;
         continue;
       }
-      for (const f of decision.flagsTurnedOff) console.log(`::warning title=NCVA public flag turned off::${label}: ${f} was public and is not now; its results are left out`);
+      // Ids only on this line. No workflow command is printed here: the refresh workflow prints this log with commands
+      // stopped, and its own ::warning, built from the status (ids and counts), follows the log (item 8's second review).
+      if (decision.flagsTurnedOff.length > 0) {
+        log(`${label}: ${decision.flagsTurnedOff.length} public flag(s) turned off (${decision.flagsTurnedOff.map(flagId).join(', ')}); their results are left out`);
+      }
+      for (const f of decision.flagsTurnedOff) log(`${label}: ${f} was public and is not now; its results are left out`);
       if (decision.action === 'unchanged') {
-        console.log(`${label}: no shown fact changed since ${previous!.fetchedAt}: nothing written`);
+        log(`${label}: no shown fact changed since ${previous!.fetchedAt}: nothing written`);
+        status('unchanged', file);
       } else if (args.dryRun) {
-        console.log(`${label}: would write ${file.matches.filter(isScored).length} scored matches; dry run, nothing written`);
+        log(`${label}: would write ${file.matches.filter(isScored).length} scored matches; dry run, nothing written`);
+        status('dry-run', file, decision.flagsTurnedOff.length);
       } else {
-        if (decision.droppedScored.length > 0) console.log(`${label}: ${decision.droppedScored.length} scored matches dropped (--allow-dropped-scores)`);
+        if (decision.droppedScored.length > 0) log(`${label}: ${decision.droppedScored.length} scored matches dropped (--allow-dropped-scores)`);
         const { matches, teamRows, standings } = decision.losses;
-        if (matches.length > 0) console.log(`${label}: ${matches.length} matches gone since the committed file: ${matches.join(', ')}`);
-        if (teamRows.length > 0) console.log(`${label}: ${teamRows.length} team rows gone since the committed file: ${teamRows.join(', ')}`);
-        if (standings.length > 0) console.log(`${label}: ${standings.length} standings lines gone (--allow-losses): ${standings.join(', ')}`);
+        if (matches.length > 0) log(`${label}: ${matches.length} matches gone since the committed file: ${matches.join(', ')}`);
+        if (teamRows.length > 0) log(`${label}: ${teamRows.length} team rows gone since the committed file: ${teamRows.join(', ')}`);
+        if (standings.length > 0) log(`${label}: ${standings.length} standings lines gone (--allow-losses): ${standings.join(', ')}`);
         writeFile(out, file);
+        // The withdrawal alone, beside the status: what the workflow commits if the gate fails on the whole read.
+        let withdrawal: NcvaEventFile | null = null;
+        if (decision.flagsTurnedOff.length > 0 && args.withdrawals !== null && previous !== null) {
+          withdrawal = withdrawalOnly(previous, file);
+          writeEventFile(path.join(args.withdrawals, path.basename(out)), withdrawal);
+          log(`${label}: the withdrawal alone (${withdrawal.matches.filter(isScored).length} scored matches) written to ${path.join(args.withdrawals, path.basename(out))}`);
+        }
+        status('written', file, decision.flagsTurnedOff.length, withdrawal);
         // Exit 3 says a file was written with a flag turned off; a dry run writes nothing, so it never ends 3.
         if (decision.flagsTurnedOff.length > 0 && code === 0) code = EXIT_FLAG_TURNED_OFF;
       }
     }
+    completed = true;
   } finally {
+    if (args.status) {
+      mkdirSync(path.dirname(args.status), { recursive: true });
+      writeFileSync(args.status, `${JSON.stringify({ completed, events: statuses } satisfies NcvaRunStatus, null, 2)}\n`);
+    }
     if (args.capture) {
       mkdirSync(path.dirname(args.capture), { recursive: true });
       writeFileSync(args.capture, JSON.stringify(saved));
-      console.log(`fetch-ncva: ${saved.answers.length} answers saved to ${args.capture}`);
+      log(`fetch-ncva: ${saved.answers.length} answers saved to ${args.capture}`);
     }
-    if (!capture) console.log(`fetch-ncva: ${requests} requests`);
+    if (!capture) log(`fetch-ncva: ${requests} requests`);
   }
   return code;
 }

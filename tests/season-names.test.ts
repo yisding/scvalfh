@@ -7,7 +7,8 @@
  *   other season's copy beside it;
  * - an NCVA event file (`ncva-<key>-<season>.json`, the volleyball build's) is the one season-named kind that is read,
  *   not imported (lib/ncva/ncva.ts reads it at build time, by the name `seasonFileNames` computes from the registry):
- *   no module imports one or writes its name out, and data/<sport>/ holds exactly the computed names;
+ *   no module imports one or writes its name out, and data/<sport>/ holds the computed names and no other (a current
+ *   event's file may not be written yet: the fetch writes none before its public flag first turns on);
  * - a league's transcribed schedule is `officialSchedulePath`'s, in the league's config and in the script that writes
  *   it, never a path with the year written out;
  * - the archive's address is lib/season.ts ARCHIVE_PATH, never written out in a page or a component. The gate scripts
@@ -20,6 +21,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { NCVA_EVENTS, ncvaFileMayBeAbsent, ncvaFileName } from '../lib/ncva/events';
 import { SPORT_IDS, type SportId } from '../lib/sports/current';
 import { SPORT_SEASONS, archiveSeason, officialSchedulePath, seasonFileNames, seasonSpan, seasonStartYear } from '../lib/sports/seasons';
 import { REPO } from './helpers';
@@ -73,9 +75,13 @@ describe('season-named files the pages import', () => {
 
   it.each(SPORT_IDS)('%s: data/<sport>/ holds those files and no other season\'s copy of them', (sport) => {
     const { ncvaEvents, ...imported } = seasonFileNames(sport);
-    const names = [...Object.values(imported), ...ncvaEvents];
     const kinds = /^(ccs-bracket|sds-brackets|history|history-brackets|ncva-[a-z]+(?:-[a-z]+)*)-\d{4}(?:-\d{2})?\.json$/;
     const present = readdirSync(path.join(REPO, 'data', sport)).filter((f) => kinds.test(f)).sort();
+    // A current NCVA event's file may wait for its flag (lib/ncva/events.ts ncvaFileMayBeAbsent); every other is there.
+    const mayWait = new Set(
+      sport === 'volleyball' ? NCVA_EVENTS.filter(ncvaFileMayBeAbsent).map((e) => ncvaFileName(e.key, seasonSpan(sport))) : [],
+    );
+    const names = [...Object.values(imported), ...ncvaEvents.filter((n) => !mayWait.has(n) || present.includes(n))];
     expect(present).toEqual([...names].sort());
   });
 });

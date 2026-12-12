@@ -16,6 +16,8 @@ import { REPO } from './helpers';
 
 const SCRIPT = path.join(REPO, 'scripts', 'roster-check-issue.sh');
 const TITLE = 'Club roster check: volleyball';
+/** The workflow's own identity as gh 2.89 reports it: a bot's login is `app/<login>`. */
+const BOT = { login: 'app/github-actions', is_bot: true };
 
 const scratch: string[] = [];
 afterAll(() => {
@@ -25,13 +27,16 @@ afterAll(() => {
 /**
  * A stand-in gh: logs each call; `issue list` answers $EXISTING ("7 OPEN", "7 CLOSED": what the script's --jq makes of the
  * most recent issue of the title) when the search names the title and asks for every state, or, with $ISSUES (a JSON
- * list of {number, title, state}), runs the script's own --jq over that list; a body file is kept.
+ * list of {number, title, state, author}), keeps of each issue only the fields the call's --json names (as gh does) and
+ * runs the script's own --jq over that list; a body file is kept.
  */
 const FAKE_GH = `#!/usr/bin/env bash
 printf '%s\\n' "gh $*" >> "$CALLS"
 if [ "$1 $2" = "issue list" ] && [ -n "\${ISSUES:-}" ]; then
-  prev=''
-  for a in "$@"; do [ "$prev" = --jq ] && exec jq -r "$a" <<< "$ISSUES"; prev="$a"; done
+  prev='' fields='' query=''
+  for a in "$@"; do [ "$prev" = --json ] && fields="$a"; [ "$prev" = --jq ] && query="$a"; prev="$a"; done
+  shaped="$(jq -c --arg f "$fields" '($f | split(",")) as $keep | map(with_entries(select(.key as $k | $keep | index($k))))' <<< "$ISSUES")"
+  exec jq -r "$query" <<< "$shaped"
 fi
 if [ "$1 $2" = "issue list" ] && [ -n "\${EXISTING:-}" ]; then
   all=''
@@ -174,18 +179,20 @@ describe('scripts/roster-check-issue.sh', () => {
     // It is found by its exact title in any state.
     const list = readFileSync(r.callsFile, 'utf8').split('\n').find((c) => c.startsWith('gh issue list'))!;
     expect(list).toContain('--state all');
-    expect(list).toContain('select(.title == "Club roster check: volleyball")');
+    expect(list).toContain('select(.title == "Club roster check: volleyball" and ');
   });
 
   it('with two open issues of the title (one opened by hand), edits the newest and says so in the log', () => {
-    const ISSUES = JSON.stringify([
-      { number: 3, title: TITLE, state: 'CLOSED' },
-      { number: 12, title: TITLE, state: 'OPEN' },
-      { number: 9, title: TITLE, state: 'OPEN' },
-      { number: 15, title: `${TITLE} (old)`, state: 'OPEN' },
-      // A newer closed one is not reopened while one is open.
-      { number: 20, title: TITLE, state: 'CLOSED' },
-    ]);
+    const ISSUES = JSON.stringify(
+      [
+        { number: 3, title: TITLE, state: 'CLOSED' },
+        { number: 12, title: TITLE, state: 'OPEN' },
+        { number: 9, title: TITLE, state: 'OPEN' },
+        { number: 15, title: `${TITLE} (old)`, state: 'OPEN' },
+        // A newer closed one is not reopened while one is open.
+        { number: 20, title: TITLE, state: 'CLOSED' },
+      ].map((i) => ({ ...i, author: BOT })),
+    );
     const r = run({ MOVED_ROWS: '1', COMPARE_ROWS: '0', ISSUES }, { moved: 'one\n', compare: 'none\n' });
     expect(r.status, r.stdout + r.stderr).toBe(0);
     expect(r.writes).toEqual([expect.stringMatching(/^gh issue edit 12 --body-file /)]);
@@ -194,11 +201,25 @@ describe('scripts/roster-check-issue.sh', () => {
   });
 
   it('finds the most recent issue of the title through its own jq, closed or open, and nothing for none', () => {
-    const closed = run({ MOVED_ROWS: '1', COMPARE_ROWS: '0', ISSUES: JSON.stringify([{ number: 4, title: TITLE, state: 'CLOSED' }]) }, { moved: 'one\n', compare: 'none\n' });
+    const closed = run({ MOVED_ROWS: '1', COMPARE_ROWS: '0', ISSUES: JSON.stringify([{ number: 4, title: TITLE, state: 'CLOSED', author: BOT }]) }, { moved: 'one\n', compare: 'none\n' });
     expect(closed.writes).toEqual([expect.stringMatching(/^gh issue edit 4 --body-file /), 'gh issue reopen 4']);
     expect(closed.stdout).not.toContain('open issues carry the title');
     const none = run({ MOVED_ROWS: '1', COMPARE_ROWS: '0', ISSUES: '[]' }, { moved: 'one\n', compare: 'none\n' });
     expect(none.writes).toEqual([expect.stringMatching(/^gh issue create /)]);
+  });
+
+  it('writes only an issue the workflow\'s own identity opened: a person\'s issue of the title is never edited or closed', () => {
+    const person = { number: 30, title: TITLE, state: 'OPEN', author: { login: 'a-person', is_bot: false } };
+    const opened = run({ MOVED_ROWS: '1', COMPARE_ROWS: '0', ISSUES: JSON.stringify([person]) }, { moved: 'one\n', compare: 'none\n' });
+    expect(opened.writes).toEqual([expect.stringMatching(/^gh issue create /)]);
+    // A clear week does not close it.
+    expect(run({ MOVED_ROWS: '0', COMPARE_ROWS: '0', ISSUES: JSON.stringify([person]) }, { moved: '', compare: '' }).writes).toEqual([]);
+    // Beside the bot's own, whichever spelling gh gives the bot, the bot's is the one.
+    for (const login of ['app/github-actions', 'github-actions', 'github-actions[bot]']) {
+      const r = run({ MOVED_ROWS: '1', COMPARE_ROWS: '0', ISSUES: JSON.stringify([{ number: 4, title: TITLE, state: 'OPEN', author: { login, is_bot: true } }, person]) }, { moved: 'one\n', compare: 'none\n' });
+      expect(r.writes, login).toEqual([expect.stringMatching(/^gh issue edit 4 --body-file /)]);
+      expect(r.stdout).not.toContain('open issues carry the title');
+    }
   });
 
   it('tells a report that ran and printed nothing from one that did not run, by its row count', () => {

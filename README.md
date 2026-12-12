@@ -495,6 +495,139 @@ group (`update-club-rosters-volleyball`), `contents: write` and `issues: write`,
 The file is under `data/volleyball/`, so a commit of it builds the volleyball Worker and no other; no page imports or
 reads it, so the site it builds is the one already live.
 
+### The NCVA league refresh
+
+`.github/workflows/update-data-ncva.yml` (2026-12-12; docs/MULTI-SPORT.md, club volleyball, item 8; DESIGN §42) keeps the
+volleyball build's club season current: twice a day it reads the 2027 NCVA Girls Power League (TM2Sign event 2585,
+Jan 9 – May 23, 2027) whole with `pnpm fetch-ncva`, and commits `data/volleyball/ncva-power-league-2026-27.json` only
+when a fact of the file changed (`ncvaContentKey`: everything the file holds but the read's time, so a fact no page shows,
+such as a court or a label, counts too). The commit is the deploy: it is under `data/volleyball/`, so Workers Builds
+rebuilds the volleyball Worker and no other. The file's "as of" time (`fetchedAt`) is the time of the last read that
+changed a fact, not of the last read: a read that changed nothing writes nothing.
+
+**The registry.** `lib/ncva/events.ts` holds two entries: `power-league` `archive` (event 2136, the finished 2026 league,
+the committed `ncva-power-league-2025-26.json`) and `power-league` `current` (event 2585, the 2027 league, ages 14s to
+18s). The current entry has **no file yet**: its results are not public (on 2026-12-12 its flag was off, its age groups
+`[]` and its matches 0, DATA-SOURCES §1.18), and no 2026-27 file is committed before they are. A current entry may have no
+file (`ncvaFileMayBeAbsent`): the loader (`lib/ncva/ncva.ts`) skips it, so the pages, the join and the sitemap show the
+archive alone until the first file lands, and the tests allow it (`tests/ncva-file.test.ts`, `tests/season-names.test.ts`).
+An archive entry's missing file still fails the build, and so does a missing `data/volleyball/`.
+
+**What a run does.** Two fixed lines a day, 13:20 and 07:20 UTC (5:20 AM and 11:20 PM Pacific standard time), months
+December to May. A "League window" job, with nothing checked out and no permissions, lets a run through only before
+`2027-05-24T12:00:00Z` (the 07:20 run on May 24 is the night read of May 23, the league's last day) and only on the default
+branch. After that date every run reads nothing, prints a warning ("NCVA league window passed") and says so in its
+summary, until a person turns the registry and the date over (below). Then `scripts/ncva-refresh.sh` runs the fetch (no
+`--event`: the registry's current entries, never the archive) and decides from the fetch's `--status` file and git, never
+from its log, which holds the source's names. On a file that changed it runs **the gate** (`scripts/ncva-gate.sh`): the
+whole suite (`pnpm test`), then the volleyball build and its four checks with ci's commands and env (`SCVAL_SPORT=volleyball
+SCVAL_SKIP_BUILD_TYPECHECK=1`: `pnpm build`, `assert:prerender`, `assert:budgets`, `assert:copy`, `assert:text-runs`). It
+puts back whatever it does not commit. The gate is the suite and the volleyball build with those four checks, and nothing
+else: it does not run the typecheck, the lint, the Worker build, the smoke test or the axe pass, so it does not stand in
+for everything ci would have caught (below). The workflow commits the event file (`data: refresh NCVA <day> · a fact of
+the file changed · power-league 2026-27: <scored> of <matches> matches scored`; `<day>` is the Pacific date five hours
+before the run, so the night read, 00:20 PDT from Mar 14, is dated the league day it follows) and pushes it with the
+festival's retried push (`scripts/ncva-push.sh`: pull with rebase, three tries, never a force; the gate again, once,
+after a rebase that moved the base, with `pnpm install --frozen-lockfile` first when the rebase changed `package.json` or
+`pnpm-lock.yaml`; a base that moves again after that gate holds the push), writes the run's summary and keeps one issue,
+"NCVA league refresh" (`scripts/ncva-refresh-issue.sh`). Its own concurrency group is `update-data-ncva`; its permissions
+`contents: write` and `issues: write`; no secret. One bound, `SUITE_TIMEOUT` (25 minutes, ci's gates job has 20), holds
+the suite in every gate, and `BUILD_TIMEOUT` (20 minutes) the build. The refresh step's timeout (120 minutes) fits the
+fetch and two gates (the whole read, then the withdrawal alone, below); the push step's (65) fits one install and one
+gate; a test ties them together.
+
+**What the NCVA withdraws leaves the site on the next build, and only that skips the gate.** A read that finds a public
+flag turned off (the fetch's status: an event `written` with `flagsTurnedOff` above 0; its exit 3 alone decides nothing)
+writes the file without those results, and the fetch also writes that event's *withdrawal alone*: the committed file with
+just the newly withheld results and standings taken out and the flags as the source now has them, nothing else of the read.
+If the gate passes on the whole read, the whole read is committed (`flag-off`). If it fails, the whole read is held, the
+withdrawal alone is gated, and it is committed and pushed whatever that gate says (`withdrawn`): holding it back would keep
+withdrawn results published. New scores, new or renamed teams and rows whose club is unmapped wait for the next run's
+gate, and the issue says so. The same holds per event file with two current events: another event's new read waits, and
+another event's refused read never holds a withdrawal back. After a rebase, a failed gate (or a base that moved again)
+pushes the withdrawal alone and nothing else. When a gate failed on what went out, the issue says the branch may be red
+until a person fixes it. A failed, empty or cut answer, a server error or an answer that does not parse fails the read
+(the flag is read as a strict boolean), so it is never taken for a withdrawal. If the volleyball build itself fails, the
+deploy fails and the site keeps the old pages until that is fixed.
+
+**What is not gated.** The typecheck and the lint (ci's gates job), the Worker build (`pnpm build:cloudflare`), the smoke
+test and the axe pass are ci's, and a commit pushed with the workflow's token starts no ci run. A failed deploy shows as
+the Workers Builds check on the commit (the commit's checks on GitHub, and the Cloudflare dashboard's build log); nothing
+else reports it.
+
+| The run finds | It writes | The run ends | The issue |
+|---|---|---|---|
+| the flag never on (today) | nothing (one request) | green | closed (or never opened) |
+| the flag on, no 14s–18s age group listed yet | nothing (two requests) | green | open: the NCVA turned the results on before listing the age groups |
+| no fact of the file changed (only the read's time) | nothing: the file is byte for byte as committed | green | closed |
+| a fact changed, the gate passes | the file, committed and pushed | green | closed |
+| a fact changed, the gate fails or times out | nothing: the file is put back | green | open, with the gate's failure |
+| a flag that was on turned off, the gate passes on the whole read | the file, committed and pushed | green | open, naming the flags by id |
+| a flag that was on turned off, the gate fails on the whole read (or another event's read was refused) | the withdrawal alone, committed and pushed whatever its own gate says; the rest waits | green | open; "the branch may be red" when the gate failed on the withdrawal alone or after the rebase |
+| a round never public (its flag off since the league began) | as above, its results left out | green | no issue for it: the summary lists it |
+| the fetch fails or times out, or reads no event, or gives an outcome the script does not know | nothing: the old file stays | green | open, with the fetch's last lines |
+| the fetch refuses the read (a scored match dropped, more lost than a live season loses) | nothing | green | open: a person reads it and reruns by hand (below) |
+| the push held after a rebase (the gate or the install before it failed on the rebased tree, or the base moved again after the one gate; a withdrawal goes out alone instead) | the commit stays in the run only | green | open, with the gate's failure |
+| the rebase conflicted (a person committed the event file during the run) | nothing pushed; not retried | green | open: the branch's file stands, the next run reads again on top of it |
+| the push rejected three times | the commit stays in the run only | red | open |
+| past the last day, or a manual run on another branch | nothing: the refresh job is skipped | green (a warning past the day) | untouched |
+
+**The issue.** One issue, its kind in a marker at the end of its body (the last marker is the one read, and `<!--` in the
+fenced reason is broken first, so no name can forge it). Only an issue the workflow's own identity opened is written; an
+issue a person opens under the same title is left alone. It opens on a failure, a hold, a refused read, a flag that
+turned off in this run or a push that went wrong; a round that was never public opens nothing. While it is open, a new run
+of the same kind edits its body; a different kind (worse, or new) also comments, which notifies. A run that ends clear
+closes it with a comment. A person may close it: the same kind again, run after run, leaves it closed, and a different
+kind reopens it. A clear run also marks a closed issue `clear` (an edit, no comment), so the next finding of any kind,
+the old one included, reopens it and notifies.
+
+**The first file.** The workflow lands before the NCVA makes the results public; its first run after the flag turns on is
+the first fetch and publishes the file once the gate passes on it. A person can make that first fetch by hand instead, or
+check one, from the repository's root on an up-to-date `main`:
+
+```sh
+pnpm fetch-ncva --dry-run --capture /tmp/ncva-2585.json   # what the read would write; nothing written (about 5 minutes)
+pnpm fetch-ncva                                          # writes data/volleyball/ncva-power-league-2026-27.json
+pnpm test                                                # the gate's first half
+SCVAL_SPORT=volleyball SCVAL_SKIP_BUILD_TYPECHECK=1 pnpm build   # its second, then pnpm assert:prerender, assert:budgets,
+                                                         # assert:copy and assert:text-runs; look at /club-season
+```
+
+What to check on that first file, by hand or in the first run's summary and commit:
+
+- the run printed `private` (flag still off: nothing to do) or wrote a file; `--status <file>` says the same as JSON;
+- the age groups are the 14s to 18s, and, for a run that committed, the counts in the commit line are plausible for the
+  first weekend (some matches scored, the rest not). A held run commits nothing and has no commit line: its summary and
+  the issue give the reason;
+- the sets the fetch prints with a side over 99 (a typing error at the source, printed "score mistyped at the source");
+- the gate passes. The first 2026-27 file, and every later one, is committed only once every 2026-27 citation in
+  `clubs.json` resolves to a team at the tie's club (`tests/club-teams.test.ts`, "no exemption"): one row the NCVA has
+  not listed, or one club name `clubSlugs` does not map, holds every result of the season until a person settles it,
+  and the issue names it. If `tests/club-teams.test.ts` fails, a tie in `data/volleyball/clubs.json` cites a row of the
+  new file that does not hold: either no team of the event file has that row (the first 2026-27 file must hold the 10 rows of
+  event 2585 that 36 citations in `clubs.json` cite; a row the NCVA has not listed yet is a wait, a row it renumbered is a
+  citation to correct), or the row's club does not map to the tie's club (add the club's TM2Sign name to `clubSlugs` in
+  `data/volleyball/club-rosters.json`, run `pnpm fetch-ncva --rejoin`, no request, and `pnpm test` again, and commit
+  both);
+- a refused read (exit 1, the reason printed): look at the dropped scores or the losses it lists, and if the source
+  really changed them, run `pnpm fetch-ncva --allow-dropped-scores` or `--allow-losses` once, then the gate, and
+  commit. Exit 3 means written with a flag that was on now off: the issue lists the event or round by id.
+
+The fetch's log, which the run prints with workflow commands stopped and the summary and the issue show fenced, carries
+the source's text unsanitized in one more place: `runCli`'s `FAILED: <message>` line (`scripts/cli.ts`), which is safe
+only because of that stop and that fence. The run's one annotation for a flag turned off is a `::warning` that
+`scripts/ncva-refresh.sh` prints after the log, from the status (event ids and counts, each checked as digits).
+
+A person who commits the event file by hand while a run is in progress (07:20 and 13:20 UTC, up to about three hours at
+worst) makes that run's rebase conflict: the run pushes nothing, says so in its summary and the issue, and does not
+retry; the hand-made file stands and the next run reads the source again on top of it.
+
+**Turning the season over.** For the 2028 league: a new `current` entry in the registry (and the 2027 one becomes
+`archive` when the build rolls, "Rolling a build to a new season"), and `NCVA_READ_BEFORE` in the workflow moved to the
+day after the new league's last day. Rewrite the NCVA block of `tests/workflows.test.ts` with them: it hard-codes the 2027
+dates (it reads the last `event_dates` entry from the captured event 2585 record) and the event-2585 fixture its refresh
+tests run on.
+
 ### Self-hosting the cron
 
 If you're not using GitHub Actions, run the same commands (`fetch-player-stats` and `fetch-jv` are
@@ -2166,7 +2299,11 @@ season", step 2). The hub's league blocks, the league's pages and the refresh ar
 event whole from TM2Sign's public API (DATA-SOURCES §1.18) into `data/volleyball/ncva-<key>-<season>.json`: its age
 groups, rounds, groups, pools and brackets, sites and courts, teams, matches with each set's points, and the league
 standings. Which event a key and a season slot name is `lib/ncva/events.ts`'s registry (`power-league`: the 2026
-Power League, event 2136, as the build's archive season 2025-26). An archive entry keeps the 13s through 18s, a
+Power League, event 2136, as the build's archive season 2025-26, and since item 8 the 2027 league, event 2585, as its
+current season 2026-27, with no file until its results are public: "The NCVA league refresh"). With no `--event` the
+fetch reads the current entries only, never an archive one (`--event power-league --season archive` re-reads 2136), and
+`--status <file>` writes what became of each event as JSON, ids and counts only, for the workflow. A flag that is on
+with no age group the registry keeps listed yet writes nothing, when no file is committed, and says so (`no-age-groups`). An archive entry keeps the 13s through 18s, a
 current one the 14s through 18s: last season's 13s are this season's freshmen, and 20 ties in `clubs.json` cite a
 13s row of 2136 (the plan's review, 2026-12-12). The file's name follows from the build's season
 (`seasonFileNames(...).ncvaEvents`, `lib/sports/seasons.ts`). It reads one request a second as the other TM2Sign

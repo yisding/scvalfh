@@ -11,7 +11,7 @@
  */
 
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -1754,4 +1754,949 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
       expect(r.log).toEqual(['base']);
     });
   });
+});
+
+/**
+ * The NCVA league refresh (update-data-ncva.yml; docs/MULTI-SPORT.md, "Club volleyball on the volleyball build", item 8):
+ * two fixed lines a day, its own concurrency group, the default branch only, a date guard after the league's last night,
+ * and three scripts run here as the workflow runs them: scripts/ncva-refresh.sh (fetch, decide, gate, put back) in a
+ * scratch git repo with a stand-in pnpm, scripts/ncva-push.sh against a scratch origin, and the steps' own shell.
+ * scripts/ncva-refresh-issue.sh has tests/ncva-refresh-issue.test.ts; the fetch itself tests/fetch-ncva.test.ts.
+ */
+describe('the NCVA league refresh (update-data-ncva.yml)', () => {
+  const FILE = 'update-data-ncva.yml';
+  const yml = read(FILE);
+  const code = uncommented(yml);
+  const steps = stepNames(yml);
+  const at = (name: string) => steps.indexOf(name);
+  const crons = [...yml.matchAll(/^ +- cron: '([^']+)'$/gm)].map((m) => m[1]);
+  const OTHERS = readdirSync(path.join(REPO, '.github', 'workflows')).filter((f) => f.endsWith('.yml') && f !== FILE);
+
+  /** One cron field's values within [lo, hi]: `*`, lists, ranges and steps (null for `*`). */
+  function cronField(spec: string, lo: number, hi: number): Set<number> | null {
+    if (spec === '*') return null;
+    const out = new Set<number>();
+    for (const part of spec.split(',')) {
+      const [range, step] = part.split('/');
+      const [a, b] = range === '*' ? [lo, hi] : range.includes('-') ? range.split('-').map(Number) : [Number(range), Number(range)];
+      for (let v = a; v <= b; v += step ? Number(step) : 1) out.add(v);
+    }
+    return out;
+  }
+  /** The UTC instants (minute resolution) a cron line fires at between two instants. */
+  function firings(cron: string, from: number, to: number): string[] {
+    const [min, hour, dom, month, dow] = cron.split(' ');
+    const f = { min: cronField(min, 0, 59), hour: cronField(hour, 0, 23), dom: cronField(dom, 1, 31), month: cronField(month, 1, 12), dow: cronField(dow, 0, 6) };
+    const out: string[] = [];
+    for (let t = from; t < to; t += 60_000) {
+      const d = new Date(t);
+      if (f.min && !f.min.has(d.getUTCMinutes())) continue;
+      if (f.hour && !f.hour.has(d.getUTCHours())) continue;
+      if (f.month && !f.month.has(d.getUTCMonth() + 1)) continue;
+      const day = f.dom && f.dow ? f.dom.has(d.getUTCDate()) || f.dow.has(d.getUTCDay()) : (f.dom?.has(d.getUTCDate()) ?? true) && (f.dow?.has(d.getUTCDay()) ?? true);
+      if (day) out.push(d.toISOString().slice(0, 16));
+    }
+    return out;
+  }
+  const windowStep = stepBody(yml, 'League window');
+  const readBefore = /NCVA_READ_BEFORE: '([^']+)'/.exec(windowStep)?.[1] ?? '';
+  /** The window job's step at an instant: exit status and in_window. */
+  function window(now: string) {
+    const dir = mkdtempSync(path.join(tmpdir(), 'ncva-window-'));
+    try {
+      const out = path.join(dir, 'out');
+      writeFileSync(out, '');
+      const r = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(windowStep)], {
+        encoding: 'utf8',
+        env: { ...process.env, NOW: now, NCVA_READ_BEFORE: readBefore, GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: path.join(dir, 'summary') },
+      });
+      return { status: r.status, inWindow: /in_window=(\w+)/.exec(readFileSync(out, 'utf8'))?.[1] };
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+  /** Which instants a scheduled run does its work at: each cron firing the window lets through. */
+  const working = (from: string, to: string) =>
+    crons
+      .flatMap((c) => firings(c, Date.parse(from), Date.parse(to)))
+      .sort()
+      .filter((t) => window(`${t}:00Z`).inWindow === 'true');
+
+  it('has the plan\'s two fixed lines, 13:20 and 07:20 UTC, every day from December to May, and a manual run with no inputs', () => {
+    expect(crons).toEqual(['20 13 * 1-5,12 *', '20 7 * 1-5,12 *']);
+    const days = (cron: string) => new Set(firings(cron, Date.parse('2026-12-12T00:00:00Z'), Date.parse('2027-05-25T00:00:00Z')).map((t) => t.slice(0, 10)));
+    for (const c of crons) expect(days(c).size, c).toBe(164);
+    expect(firings(crons[0], Date.parse('2027-01-09T00:00:00Z'), Date.parse('2027-01-10T00:00:00Z'))).toEqual(['2027-01-09T13:20']);
+    expect(firings(crons[1], Date.parse('2027-01-09T00:00:00Z'), Date.parse('2027-01-10T00:00:00Z'))).toEqual(['2027-01-09T07:20']);
+    // No run June to November.
+    expect(crons.flatMap((c) => firings(c, Date.parse('2027-06-01T00:00:00Z'), Date.parse('2027-12-01T00:00:00Z')))).toEqual([]);
+    expect(yml).toMatch(/^ {2}workflow_dispatch:\n\npermissions:/m);
+  });
+
+  it('starts on no :00 minute, in hours no other workflow\'s cron uses (clear of the shared update-data group\'s hours)', () => {
+    const hours = new Set(crons.flatMap((c) => [...cronField(c.split(' ')[1], 0, 23)!]));
+    expect([...hours].sort((a, b) => a - b)).toEqual([7, 13]);
+    for (const c of crons) expect(c.split(' ')[0], c).not.toBe('0');
+    for (const other of OTHERS) {
+      for (const m of read(other).matchAll(/^ +- cron: '([^']+)'$/gm)) {
+        const theirs = cronField(m[1].split(' ')[1], 0, 23) ?? new Set<number>();
+        expect([...theirs].filter((h) => hours.has(h)), `${other}: ${m[1]}`).toEqual([]);
+      }
+    }
+  });
+
+  it('works on every run to the night read of the league\'s last day (07:20 UTC on May 24, 2027) and on none after, in any year', () => {
+    // The league's last day as TM2Sign lists it (event 2585's event_dates, captured 2026-12-06).
+    const event = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'tm2sign', 'event-2585-2026-12-06T1318Z.json'), 'utf8')) as { event_dates: string[] };
+    expect(event.event_dates.at(-1)).toBe('2027-05-23');
+    const runs = working('2027-05-22T00:00:00Z', '2027-05-26T00:00:00Z');
+    expect(runs).toEqual(['2027-05-22T07:20', '2027-05-22T13:20', '2027-05-23T07:20', '2027-05-23T13:20', '2027-05-24T07:20']);
+    // 07:20 UTC on May 24 is 00:20 PDT: the night read of May 23, Pacific. GitHub starts a run late: still read hours late.
+    expect(window('2027-05-24T07:20:00Z')).toEqual({ status: 0, inWindow: 'true' });
+    expect(window('2027-05-24T11:59:59Z')).toEqual({ status: 0, inWindow: 'true' });
+    expect(window('2027-05-24T12:00:00Z')).toEqual({ status: 0, inWindow: 'false' });
+    expect(window('2027-05-24T13:20:00Z')).toEqual({ status: 0, inWindow: 'false' });
+    expect(window('2026-12-12T13:20:00Z')).toEqual({ status: 0, inWindow: 'true' });
+    expect(window('2027-01-09T07:20:00Z')).toEqual({ status: 0, inWindow: 'true' });
+    expect(window('2027-12-01T07:20:00Z')).toEqual({ status: 0, inWindow: 'false' });
+    expect(working('2027-05-24T12:00:00Z', '2028-06-01T00:00:00Z')).toEqual([]);
+    // A clock it cannot read stops the job, never runs it.
+    expect(window('yesterday').status).toBe(1);
+    // Every day from the workflow's landing to the league's last night: both lines.
+    const all = working('2026-12-12T00:00:00Z', '2027-05-25T00:00:00Z');
+    expect(all).toHaveLength(2 * 163 + 1);
+  });
+
+  it('says on every run past the window that it read nothing and that the registry and the date must be turned over (review M2)', () => {
+    const at = (now: string) => {
+      const dir = mkdtempSync(path.join(tmpdir(), 'ncva-window-'));
+      try {
+        const summary = path.join(dir, 'summary');
+        const r = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(windowStep)], {
+          encoding: 'utf8',
+          env: { ...process.env, NOW: now, NCVA_READ_BEFORE: readBefore, GITHUB_OUTPUT: path.join(dir, 'out'), GITHUB_STEP_SUMMARY: summary },
+        });
+        return { stdout: r.stdout, summary: readFileSync(summary, 'utf8') };
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    };
+    const past = at('2027-12-01T07:20:00Z');
+    expect(past.stdout.split('\n').filter((l) => l.startsWith('::'))).toEqual([
+      expect.stringMatching(/^::warning title=NCVA league window passed::2027-12-01T07:20:00Z is not before 2027-05-24T12:00:00Z: nothing is read\. .*lib\/ncva\/events\.ts.*NCVA_READ_BEFORE/),
+    ]);
+    expect(past.summary).toContain('this run read nothing. Turn the registry (lib/ncva/events.ts) and NCVA_READ_BEFORE over');
+    const inside = at('2027-01-09T07:20:00Z');
+    expect(inside.stdout).not.toContain('::warning');
+    expect(inside.summary).not.toContain('read nothing');
+  });
+
+  it('writes no ${{ }} expression into any run block: every value reaches a script through env (review S7)', () => {
+    const scripts = runScripts(yml);
+    expect(scripts.length).toBeGreaterThanOrEqual(6);
+    for (const script of scripts) expect(script).not.toContain('${{');
+  });
+
+  it('tells the issue a push that failed with no state of its own as failed, and gives the push step the refresh\'s state (review S7)', () => {
+    const PUSH = "PUSH: ${{ steps.push.outputs.state || (steps.push.outcome == 'failure' && 'failed') || '' }}";
+    expect(stepBody(yml, 'NCVA refresh issue')).toContain(PUSH);
+    expect(stepBody(yml, 'Summary')).toContain(PUSH);
+    expect(stepBody(yml, 'NCVA refresh issue')).toContain('GATE: ${{ steps.refresh.outputs.gate }}');
+    expect(stepBody(yml, 'Push')).toContain('STATE: ${{ steps.refresh.outputs.state }}');
+    // The issue hears the gate on the withdrawal alone and the push's gate after a rebase too (second review, 5), and
+    // the push the withdrawal alone's files and counts (second review, 1).
+    for (const step of ['NCVA refresh issue', 'Summary']) {
+      expect(stepBody(yml, step), step).toContain('WGATE: ${{ steps.refresh.outputs.wgate }}');
+      expect(stepBody(yml, step), step).toContain('REGATE: ${{ steps.push.outputs.gate }}');
+    }
+    expect(stepBody(yml, 'Push')).toContain('WITHDRAWALS: ${{ steps.refresh.outputs.withdrawals }}');
+    expect(stepBody(yml, 'Push')).toContain('WCHANGE: ${{ steps.refresh.outputs.wchange }}');
+  });
+
+  it('names the repository in every step that runs gh (second review, 10)', () => {
+    // What a step runs: its block, or its one-line `run:`, without comments.
+    const command = (name: string) => uncommented(runBlock(stepBody(yml, name)) || (/^\s*run: (.+)$/m.exec(stepBody(yml, name))?.[1] ?? ''));
+    const ghSteps = steps.filter((name) => /(^|[\s;(|&])gh /m.test(command(name)) || /ncva-refresh-issue\.sh/.test(command(name)));
+    expect(ghSteps).toEqual(['NCVA refresh issue']);
+    for (const name of ghSteps) expect(stepBody(yml, name), name).toContain('GH_REPO: ${{ github.repository }}');
+  });
+
+  it('runs only on the default branch: a scheduled run, or a manual run there; the refresh job only inside the window', () => {
+    expect(yml).toMatch(/^ {2}window:\n(?: {4}#.*\n)* {4}if: github\.event_name == 'schedule' \|\| github\.ref_name == github\.event\.repository\.default_branch\n/m);
+    expect(yml).toMatch(/^ {2}refresh:\n {4}needs: window\n {4}if: needs\.window\.outputs\.in_window == 'true'\n/m);
+    // The window job checks nothing out and installs nothing.
+    const windowJob = yml.slice(yml.indexOf('\n  window:\n'), yml.indexOf('\n  refresh:\n'));
+    expect(windowJob).not.toMatch(/uses: |pnpm/);
+    // The checkout is of the branch's tip, so a run queued behind another builds on its commit.
+    expect(stepBody(yml, 'Check out')).toContain('ref: ${{ github.ref_name }}');
+    expect(code).not.toMatch(/\$\{\{\s*inputs\./);
+    expect(yml).not.toMatch(/workflow_dispatch:\n {4}inputs:/);
+  });
+
+  it('has its own concurrency group, update-data-ncva, never cancelled, which no other workflow takes', () => {
+    expect(yml).toMatch(/^concurrency:\n {2}group: update-data-ncva\n {2}cancel-in-progress: false$/m);
+    expect(code).not.toMatch(/group: update-data\b(?!-ncva)/);
+    for (const other of OTHERS) expect(read(other), other).not.toMatch(/group: update-data-ncva\b/);
+  });
+
+  it('holds the least permissions it needs, and needs no secret but the default token', () => {
+    expect(yml).toMatch(/^permissions:\n {2}contents: write\n {2}issues: write\n\n/m);
+    // The window job reads the clock and needs no token (review M4); no other job or step widens the workflow's.
+    expect([...yml.matchAll(/^\s*permissions:.*$/gm)].map((m) => m[0].trim())).toEqual(['permissions:', 'permissions: {}']);
+    expect(yml.slice(yml.indexOf('\n  window:\n'), yml.indexOf('\n  refresh:\n'))).toMatch(/^ {4}permissions: \{\}$/m);
+    expect(code).not.toMatch(/\bsecrets\./);
+    expect([...code.matchAll(/\$\{\{ ([^}]*(?:github\.token|GITHUB_TOKEN)[^}]*) \}\}/g)].map((m) => m[1])).toEqual(['github.token']);
+  });
+
+  it('pins each action as every other workflow pins it', () => {
+    const uses = (text: string) => [...uncommented(text).matchAll(/^\s*(?:- )?uses: ([^\s@]+)@(\S+)$/gm)].map((m) => [m[1], m[2]] as const);
+    const mine = uses(yml);
+    expect(mine).toEqual([
+      ['actions/checkout', 'v7'],
+      ['pnpm/action-setup', 'v6'],
+      ['actions/setup-node', 'v7'],
+    ]);
+    const theirs = new Map<string, Set<string>>();
+    for (const other of OTHERS) for (const [action, pin] of uses(read(other))) theirs.set(action, new Set([...(theirs.get(action) ?? []), pin]));
+    for (const [action, pin] of mine) expect([...(theirs.get(action) ?? [])], action).toEqual([pin]);
+    expect(stepBody(yml, 'Set up Node')).toContain("node-version-file: '.nvmrc'");
+    expect(at('Set up pnpm')).toBeLessThan(at('Set up Node'));
+  });
+
+  it('refreshes, commits, pushes, then summarises, files the issue and gives its verdict, and is red only when nobody would hear of it', () => {
+    const order = ['Check out', 'Install dependencies', 'Refresh the league', 'Commit the data that changed', 'Push', 'Summary', 'NCVA refresh issue', 'Fail the run if the refresh did not finish'].map(at);
+    expect(order.every((i) => i >= 0), steps.join(' | ')).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(stepBody(yml, 'Refresh the league')).toContain('run: bash scripts/ncva-refresh.sh');
+    expect(stepBody(yml, 'Push')).toContain('run: bash scripts/ncva-push.sh "${GITHUB_REF_NAME}"');
+    expect(stepBody(yml, 'NCVA refresh issue')).toContain('run: bash scripts/ncva-refresh-issue.sh');
+    for (const s of ['Commit the data that changed', 'Push']) expect(stepBody(yml, s), s).toContain("if: steps.refresh.outputs.commit == 'true'");
+    for (const s of ['Summary']) expect(stepBody(yml, s), s).toMatch(/^\s+if: always\(\)$/m);
+    for (const s of ['NCVA refresh issue', 'Fail the run if the refresh did not finish']) expect(stepBody(yml, s), s).toContain("if: always() && steps.refresh.outcome != 'skipped'");
+    // Only the issue may fail quietly; the last step says so when it did.
+    expect([...code.matchAll(/continue-on-error: true/g)]).toHaveLength(1);
+    expect(stepBody(yml, 'NCVA refresh issue')).toMatch(/^\s+continue-on-error: true$/m);
+    const final = (env: Record<string, string>) => {
+      const r = spawnSync('bash', ['-e', '-c', runBlock(stepBody(yml, 'Fail the run if the refresh did not finish'))], { encoding: 'utf8', env: { ...process.env, STATE: 'unchanged', COMMIT: 'skipped', ISSUE: 'success', ...env } });
+      return { status: r.status, out: r.stdout };
+    };
+    expect(final({})).toEqual({ status: 0, out: '' });
+    // A failed fetch, a refusal, a held file: green (the issue says it).
+    for (const STATE of ['failed', 'refused', 'held', 'flag-off', 'withdrawn', 'no-age-groups']) expect(final({ STATE }).status, STATE).toBe(0);
+    expect(final({ STATE: '' })).toMatchObject({ status: 1, out: expect.stringContaining('did not reach a verdict') });
+    expect(final({ STATE: 'written', COMMIT: 'failure' })).toMatchObject({ status: 1, out: expect.stringContaining('the commit failed') });
+    expect(final({ ISSUE: 'failure' })).toMatchObject({ status: 1, out: expect.stringContaining('the issue could not be written') });
+    // The timeouts (review S2): ONE bound for each part of the gate, set once on the job, so the gate before the commit and
+    // the gate after a rebase run under the same bounds; the scripts' own defaults are the same numbers; each step holds
+    // what it runs, and the job holds every step.
+    const minutes = (s: string) => Number(/timeout-minutes: (\d+)/.exec(stepBody(yml, s))![1]);
+    const job = yml.slice(yml.indexOf('\n  refresh:\n'), yml.indexOf('\n    steps:\n', yml.indexOf('\n  refresh:\n')));
+    const jobBound = (v: string) => Number(new RegExp(`^ {6}${v}: (\\d+)m$`, 'm').exec(job)?.[1]);
+    const suite = jobBound('SUITE_TIMEOUT');
+    const build = jobBound('BUILD_TIMEOUT');
+    expect(suite).toBe(25);
+    expect(build).toBe(20);
+    expect([...code.matchAll(/SUITE_TIMEOUT: /g)], 'SUITE_TIMEOUT set once').toHaveLength(1);
+    expect([...code.matchAll(/BUILD_TIMEOUT: /g)], 'BUILD_TIMEOUT set once').toHaveLength(1);
+    const gateScript = readFileSync(path.join(REPO, 'scripts', 'ncva-gate.sh'), 'utf8');
+    expect(gateScript).toContain(`suite_timeout="\${SUITE_TIMEOUT:-${suite}m}"`);
+    expect(gateScript).toContain(`build_timeout="\${BUILD_TIMEOUT:-${build}m}"`);
+    for (const other of ['ncva-refresh.sh', 'ncva-push.sh']) expect(readFileSync(path.join(REPO, 'scripts', other), 'utf8'), other).not.toMatch(/SUITE_TIMEOUT:-|BUILD_TIMEOUT:-/);
+    const fetchBound = Number(/FETCH_TIMEOUT: (\d+)m/.exec(stepBody(yml, 'Refresh the league'))![1]);
+    // Every bound is `timeout -k 30s`: half a minute more each. The refresh's worst case is the fetch and two gates (the
+    // whole read, then the withdrawal alone: second review, 1).
+    const kill = 0.5;
+    const gateWorst = suite + kill + build + kill;
+    expect(minutes('Refresh the league')).toBeGreaterThan(fetchBound + kill + 2 * gateWorst);
+    const refreshScript = uncommented(readFileSync(path.join(REPO, 'scripts', 'ncva-refresh.sh'), 'utf8'));
+    expect([...refreshScript.matchAll(/^\s*run_gate /gm)]).toHaveLength(2);
+    // The push gates ONCE a run (second review, 6): one install, when the rebase changed the dependencies, and one gate.
+    const pushScript = uncommented(readFileSync(path.join(REPO, 'scripts', 'ncva-push.sh'), 'utf8'));
+    expect([...pushScript.matchAll(/ncva-gate\.sh/g)]).toHaveLength(1);
+    expect(pushScript).toMatch(/if \[ "\$gated" = true \]; then/);
+    const install = Number(/INSTALL_TIMEOUT: (\d+)m/.exec(stepBody(yml, 'Push'))![1]);
+    expect(pushScript).toContain(`install_timeout="\${INSTALL_TIMEOUT:-${install}m}"`);
+    expect(minutes('Push')).toBeGreaterThan(install + kill + gateWorst);
+    // ...and no more than that with room: it does not hide a second gate.
+    expect(minutes('Push')).toBeLessThan(install + kill + 2 * gateWorst);
+    expect(Number(/^ {4}timeout-minutes: (\d+)$/m.exec(job)![1])).toBeGreaterThan(minutes('Refresh the league') + minutes('Push'));
+  });
+
+  it('commits only the event files the refresh names, under a message of counts, and stages nothing else', () => {
+    const step = stepBody(yml, 'Commit the data that changed');
+    expect(step).toContain('FILES: ${{ steps.refresh.outputs.files }}');
+    expect(uncommented(step)).not.toMatch(/git add (-A|\.)/);
+    // The message's words come through env, never an expression written into the script.
+    expect(runBlock(step)).not.toContain('${{');
+    const dir = mkdtempSync(path.join(tmpdir(), 'ncva-commit-'));
+    try {
+      const git = (...args: string[]) => spawnSync('git', args, { cwd: dir, encoding: 'utf8' });
+      git('init', '-q');
+      git('config', 'user.email', 'a@b.c');
+      git('config', 'user.name', 'n');
+      mkdirSync(path.join(dir, 'data', 'volleyball'), { recursive: true });
+      writeFileSync(path.join(dir, 'data', 'volleyball', 'ncva-power-league-2025-26.json'), 'archive\n');
+      writeFileSync(path.join(dir, 'other.txt'), '1\n');
+      git('add', '.');
+      git('commit', '-qm', 'base');
+      writeFileSync(path.join(dir, 'data', 'volleyball', 'ncva-power-league-2026-27.json'), 'first read\n');
+      writeFileSync(path.join(dir, 'other.txt'), '2\n');
+      const commit = (env: Record<string, string>) => {
+        const r = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(step)], {
+          cwd: dir,
+          encoding: 'utf8',
+          env: { ...process.env, STATE: 'written', FILES: 'data/volleyball/ncva-power-league-2026-27.json', CHANGE: 'power-league 2026-27: 12 of 400 matches scored', ...env },
+        });
+        expect(r.status, r.stderr).toBe(0);
+        return git('show', '--name-only', '--format=%s', 'HEAD').stdout.trim().split('\n');
+      };
+      expect(commit({})).toEqual([
+        expect.stringMatching(/^data: refresh NCVA \d{4}-\d{2}-\d{2} · a fact of the file changed · power-league 2026-27: 12 of 400 matches scored$/),
+        '',
+        'data/volleyball/ncva-power-league-2026-27.json',
+      ]);
+      expect(git('status', '--porcelain').stdout.trim()).toBe('M other.txt');
+      // The withdrawal alone says so.
+      writeFileSync(path.join(dir, 'data', 'volleyball', 'ncva-power-league-2026-27.json'), 'alone\n');
+      expect(commit({ STATE: 'withdrawn', CHANGE: 'power-league 2026-27: 300 of 390 matches scored', NOW: '2027-01-10T07:20:00Z' })[0]).toBe(
+        'data: withdraw NCVA results 2027-01-09 · a public flag turned off · the withdrawal alone · power-league 2026-27: 300 of 390 matches scored',
+      );
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('dates the commit by the league day: the night read after daylight time starts is still the day it follows (second review, 8)', () => {
+    const step = stepBody(yml, 'Commit the data that changed');
+    const line = runBlock(step).split('\n').find((l) => l.includes('DAY='))!;
+    const day = (now: string) => spawnSync('bash', ['-euc', `${line}; echo "$DAY"`], { encoding: 'utf8', env: { ...process.env, NOW: now } }).stdout.trim();
+    // Pacific standard time: the night read (07:20 UTC, 23:20 PST) and the morning read (13:20 UTC, 05:20 PST).
+    expect(day('2027-01-10T07:20:00Z')).toBe('2027-01-09');
+    expect(day('2027-01-09T13:20:00Z')).toBe('2027-01-09');
+    // Pacific daylight time: the night read is 00:20 PDT, already the next day; it is dated the league day it follows.
+    expect(day('2027-05-24T07:20:00Z')).toBe('2027-05-23');
+    expect(day('2027-05-23T13:20:00Z')).toBe('2027-05-23');
+    // The night read of the change itself (Mar 14, 2027) and a run that starts late.
+    expect(day('2027-03-14T07:20:00Z')).toBe('2027-03-13');
+    expect(day('2027-03-15T07:20:00Z')).toBe('2027-03-14');
+    expect(day('2027-05-24T09:20:00Z')).toBe('2027-05-23');
+  });
+
+  it('writes a summary whose source text (the fetch log, the reason) is fenced, and says what is missing', () => {
+    const summary = stepBody(yml, 'Summary');
+    const dir = mkdtempSync(path.join(tmpdir(), 'ncva-summary-'));
+    try {
+      writeFileSync(path.join(dir, 'ncva-fetch.log'), 'fetch-ncva: rows of one team named two ways: g16x: Team ```` Name\n');
+      writeFileSync(path.join(dir, 'ncva-reason.txt'), 'pnpm fetch-ncva failed (exit 1)\n``` closed?\n');
+      const out = path.join(dir, 'summary.md');
+      const r = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(summary)], {
+        cwd: REPO,
+        encoding: 'utf8',
+        env: { ...process.env, RUNNER_TEMP: dir, GITHUB_STEP_SUMMARY: out, STATE: 'failed', FETCH: '1', GATE: 'not run', REGATE: '', CHANGE: '', HIDDEN: '', RESTORED: 'true', COMMIT: 'skipped', PUSH: '' },
+      });
+      expect(r.status, r.stderr).toBe(0);
+      const text = readFileSync(out, 'utf8');
+      expect(text).toContain('- verdict: `failed` (fetch exit `1`; the gate: `not run`; on the withdrawal alone: `not run`; after a rebase: `not run`)');
+      expect(text).toContain('`````\nfetch-ncva: rows of one team named two ways: g16x: Team ```` Name\n`````');
+      expect(text).toContain('````\npnpm fetch-ncva failed (exit 1)\n``` closed?\n````');
+      rmSync(path.join(dir, 'ncva-fetch.log'));
+      rmSync(path.join(dir, 'ncva-reason.txt'));
+      const r2 = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(summary)], { cwd: REPO, encoding: 'utf8', env: { ...process.env, RUNNER_TEMP: dir, GITHUB_STEP_SUMMARY: out, STATE: '' } });
+      expect(r2.status, r2.stderr).toBe(0);
+      expect(readFileSync(out, 'utf8')).toContain('- verdict: `did not finish`');
+      expect(readFileSync(out, 'utf8')).toContain('(the fetch did not run: see the run\'s log)');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+    expect(runBlock(summary)).not.toMatch(/echo '```'/);
+  });
+
+  /**
+   * scripts/ncva-refresh.sh in a scratch git repo holding the archive's file (and the current one's where a case says),
+   * with a stand-in pnpm: `pnpm --silent fetch-ncva --status <file>` runs $FETCH_DO (the files it writes), writes
+   * $FETCH_STATUS to the status file, prints $FETCH_LOG and exits $FETCH_EXIT; `pnpm test` records the tree it ran on,
+   * prints $SUITE_LOG and exits $SUITE_STATUS.
+   */
+  describe('scripts/ncva-refresh.sh', () => {
+    const ARCHIVE = 'data/volleyball/ncva-power-league-2025-26.json';
+    const CURRENT = 'data/volleyball/ncva-power-league-2026-27.json';
+    // A second current event, for the cases of two (the registry holds one today).
+    const OTHER = 'data/volleyball/ncva-premier-league-2026-27.json';
+    type Outcome = 'private' | 'no-age-groups' | 'unchanged' | 'written' | 'refused';
+    const ev = (outcome: Outcome, extra: Record<string, unknown> = {}) => ({
+      key: 'power-league', slot: 'current', season: '2026-27', eventId: 2585, file: CURRENT, outcome, flagsTurnedOff: 0, hidden: [], matches: outcome === 'written' ? 400 : 0, scored: outcome === 'written' ? 12 : 0, withdrawal: null, ...extra,
+    });
+    const other = (outcome: Outcome, extra: Record<string, unknown> = {}) => ev(outcome, { key: 'premier-league', eventId: 2600, file: OTHER, ...extra });
+    /** A withdrawal as the fetch makes it: the read written, exit 3, and its withdrawal alone in the --withdrawals folder. */
+    const withdrawing = (file: string, read: string, alone: string) => `echo "${read}" > ${file}; mkdir -p "$6"; echo "${alone}" > "$6/${path.basename(file)}"`;
+    const off = (extra: Record<string, unknown> = {}) => ev('written', { flagsTurnedOff: 1, hidden: ['event 2585'], scored: 0, withdrawal: { matches: 390, scored: 300 }, ...extra });
+    const status = (completed: boolean, ...events: unknown[]) => JSON.stringify({ completed, events });
+
+    function refresh(opts: { committedCurrent?: string; committedOther?: string; suiteFailOn?: string; fetchDo?: string; status?: string | null; exit?: number; log?: string; suite?: number; suiteSleep?: number; suiteTimeout?: string; fetchSleep?: number; fetchTimeout?: string; buildFailAt?: string; buildLog?: string; suiteLog?: string }) {
+      const dir = mkdtempSync(path.join(tmpdir(), 'ncva-refresh-'));
+      try {
+        const repo = path.join(dir, 'repo');
+        const temp = path.join(dir, 'temp');
+        const bin = path.join(dir, 'bin');
+        for (const d of [path.join(repo, 'data', 'volleyball'), temp, bin]) mkdirSync(d, { recursive: true });
+        writeFileSync(
+          path.join(bin, 'pnpm'),
+          [
+            '#!/usr/bin/env bash',
+            'printf "%s\\n" "pnpm $*" >> "$CALLS"',
+            'if [ "$1" = test ]; then for f in data/volleyball/ncva-*.json; do echo "suite saw $f: $(cat "$f")" >> "$CALLS"; done; printf "%s" "$SUITE_LOG"; [ "$SUITE_SLEEP" = 0 ] || sleep "$SUITE_SLEEP";',
+            // SUITE_FAIL_ON: the suite fails on a tree whose event files hold that text (one read, not its withdrawal alone).
+            '  if [ -n "$SUITE_FAIL_ON" ] && cat data/volleyball/ncva-*.json | grep -qF "$SUITE_FAIL_ON"; then printf " FAIL  tests/club-teams.test.ts > the join\\n"; exit 1; fi',
+            '  exit "$SUITE_STATUS"; fi',
+            // The gate's second part: the volleyball build and its checks, under ci's env.
+            'case "$1" in build | assert:prerender | assert:budgets | assert:copy | assert:text-runs)',
+            '  echo "env $1: SCVAL_SPORT=${SCVAL_SPORT:-} SCVAL_SKIP_BUILD_TYPECHECK=${SCVAL_SKIP_BUILD_TYPECHECK:-} SCVAL_BUILD_AT=${SCVAL_BUILD_AT:+set}" >> "$CALLS"',
+            '  [ "$1" = build ] && for f in data/volleyball/ncva-*.json; do echo "build saw $f: $(cat "$f")" >> "$CALLS"; done',
+            '  printf "%s\\n" "$BUILD_LOG"',
+            '  if [ "$1" = "$BUILD_FAIL_AT" ]; then exit 1; fi',
+            '  exit 0 ;;',
+            'esac',
+            'if [ "$1 $2 $3 $5" = "--silent fetch-ncva --status --withdrawals" ] && [ "$#" = 6 ]; then',
+            '  echo "withdrawals to $6" >> "$CALLS"',
+            '  [ "$FETCH_SLEEP" = 0 ] || sleep "$FETCH_SLEEP"',
+            '  eval "$FETCH_DO"',
+            '  [ "$FETCH_STATUS" = none ] || printf "%s" "$FETCH_STATUS" > "$4"',
+            '  printf "%s\\n" "$FETCH_LOG"',
+            '  exit "$FETCH_EXIT"',
+            'fi',
+            'echo "unexpected: pnpm $*" >&2; exit 99',
+            '',
+          ].join('\n'),
+          { mode: 0o755 },
+        );
+        const git = (...args: string[]) => spawnSync('git', args, { cwd: repo, encoding: 'utf8' });
+        git('init', '-q');
+        git('config', 'user.email', 'a@b.c');
+        git('config', 'user.name', 'n');
+        writeFileSync(path.join(repo, ARCHIVE), 'archive\n');
+        if (opts.committedCurrent !== undefined) writeFileSync(path.join(repo, CURRENT), opts.committedCurrent);
+        if (opts.committedOther !== undefined) writeFileSync(path.join(repo, OTHER), opts.committedOther);
+        git('add', '.');
+        git('commit', '-qm', 'committed');
+        const out = path.join(dir, 'output');
+        const calls = path.join(dir, 'calls');
+        writeFileSync(out, '');
+        writeFileSync(calls, '');
+        const r = spawnSync('bash', [path.join(REPO, 'scripts', 'ncva-refresh.sh')], {
+          cwd: repo,
+          encoding: 'utf8',
+          env: {
+            ...process.env,
+            PATH: `${bin}:${process.env.PATH}`,
+            RUNNER_TEMP: temp,
+            GITHUB_OUTPUT: out,
+            CALLS: calls,
+            FETCH_DO: opts.fetchDo ?? '',
+            FETCH_STATUS: opts.status === null ? 'none' : (opts.status ?? status(true, ev('private'))),
+            FETCH_LOG: opts.log ?? 'fetch-ncva: power-league 2026-27 (event 2585): the event\'s public flag is off and has never been on here: nothing written',
+            FETCH_EXIT: String(opts.exit ?? 0),
+            FETCH_SLEEP: String(opts.fetchSleep ?? 0),
+            SUITE_STATUS: String(opts.suite ?? 0),
+            SUITE_FAIL_ON: opts.suiteFailOn ?? '',
+            SUITE_SLEEP: String(opts.suiteSleep ?? 0),
+            SUITE_LOG: opts.suiteLog ?? (opts.suite ? ' FAIL  tests/club-teams.test.ts > the join\n      Tests  1 failed | 9 passed (10)\n' : ' Test Files  1 passed (1)\n'),
+            BUILD_FAIL_AT: opts.buildFailAt ?? '',
+            BUILD_LOG: opts.buildLog ?? 'built',
+            ...(opts.suiteTimeout ? { SUITE_TIMEOUT: opts.suiteTimeout } : {}),
+            ...(opts.fetchTimeout ? { FETCH_TIMEOUT: opts.fetchTimeout } : {}),
+          },
+        });
+        const raw = readFileSync(out, 'utf8');
+        const reasonFile = path.join(temp, 'ncva-reason.txt');
+        return {
+          status: r.status,
+          stdout: r.stdout,
+          raw,
+          outputs: Object.fromEntries(raw.trim().split('\n').filter(Boolean).map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)])),
+          calls: readFileSync(calls, 'utf8').trim().split('\n').filter(Boolean),
+          dirty: git('status', '--porcelain', '--untracked-files=all').stdout.trim(),
+          current: existsSync(path.join(repo, CURRENT)) ? readFileSync(path.join(repo, CURRENT), 'utf8') : null,
+          other: existsSync(path.join(repo, OTHER)) ? readFileSync(path.join(repo, OTHER), 'utf8') : null,
+          archive: readFileSync(path.join(repo, ARCHIVE), 'utf8'),
+          reason: existsSync(reasonFile) ? readFileSync(reasonFile, 'utf8') : '',
+          log: readFileSync(path.join(temp, 'ncva-fetch.log'), 'utf8'),
+        };
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    }
+    const fetchCalls = (r: ReturnType<typeof refresh>) => r.calls.filter((c) => c.startsWith('pnpm --silent fetch-ncva'));
+    const suiteRan = (r: ReturnType<typeof refresh>) => r.calls.some((c) => c === 'pnpm test');
+    const buildSteps = (r: ReturnType<typeof refresh>) => r.calls.filter((c) => /^pnpm (build|assert:)/.test(c)).map((c) => c.slice(5));
+
+    it('before launch (the flag never on): runs the fetch once, for the current events only, commits nothing and runs no suite', () => {
+      const r = refresh({});
+      expect(r.status).toBe(0);
+      // No --event: the fetch reads the registry's current entries, never the archive.
+      expect(fetchCalls(r)).toEqual([expect.stringMatching(/^pnpm --silent fetch-ncva --status \S+\/ncva-status\.json --withdrawals \S+\/ncva-withdrawal$/)]);
+      expect(r.outputs).toEqual({ state: 'private', commit: 'false', files: '', change: '', hidden: '', fetch: '0', gate: 'not run', wgate: 'not run', withdrawals: '', wchange: '', restored: 'true' });
+      expect(suiteRan(r)).toBe(false);
+      expect(r.dirty).toBe('');
+      expect(r.current).toBeNull();
+      expect(r.log).toContain('nothing written');
+    });
+
+    it('a read that changed no shown fact (the fetch wrote nothing) commits nothing and runs no suite', () => {
+      const r = refresh({ committedCurrent: 'committed\n', status: status(true, ev('unchanged', { matches: 400, scored: 12 })) });
+      expect(r.outputs).toMatchObject({ state: 'unchanged', commit: 'false', files: '', change: '', gate: 'not run' });
+      expect(suiteRan(r)).toBe(false);
+      expect(r.dirty).toBe('');
+      expect(r.current).toBe('committed\n');
+    });
+
+    it('the first read once the flag is on: the new file is gated on the whole suite, on that file, and named to commit', () => {
+      const r = refresh({ fetchDo: `echo "first read" > ${CURRENT}`, status: status(true, ev('written')) });
+      expect(r.outputs).toEqual({ state: 'written', commit: 'true', files: CURRENT, change: 'power-league 2026-27: 12 of 400 matches scored', hidden: '', fetch: '0', gate: 'passed', wgate: 'not run', withdrawals: '', wchange: '', restored: 'true' });
+      expect(r.calls).toContain(`suite saw ${CURRENT}: first read`);
+      expect(r.dirty).toBe(`?? ${CURRENT}`);
+      expect(r.current).toBe('first read\n');
+    });
+
+    it('a changed file: the suite runs on it, and the file stays to be committed', () => {
+      const r = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')) });
+      expect(r.outputs).toMatchObject({ state: 'written', commit: 'true', files: CURRENT, gate: 'passed' });
+      expect(r.calls).toContain(`suite saw ${CURRENT}: second read`);
+      expect(r.dirty).toBe(`M ${CURRENT}`);
+    });
+
+    it('a flag turned off (exit 3) on a read the gate passes: the whole read is committed, the flags named by id', () => {
+      const r = refresh({ committedCurrent: 'committed\n', fetchDo: withdrawing(CURRENT, 'flag off', 'alone'), exit: 3, status: status(true, off()) });
+      expect(r.outputs).toMatchObject({ state: 'flag-off', commit: 'true', files: CURRENT, hidden: 'event 2585', fetch: '3', gate: 'passed', wgate: 'not run', withdrawals: CURRENT, wchange: 'power-league 2026-27: 300 of 390 matches scored' });
+      expect(r.current).toBe('flag off\n');
+    });
+
+    it('only the withdrawal is exempt from the gate: a read the gate fails is held, and the withdrawal alone is gated and committed in its place (second review, 1)', () => {
+      // The suite fails on the whole read and passes on the withdrawal alone.
+      const r = refresh({ committedCurrent: 'committed\n', fetchDo: withdrawing(CURRENT, 'flag off and a new score', 'alone'), exit: 3, status: status(true, off()), suiteFailOn: 'new score' });
+      expect(r.outputs).toMatchObject({ state: 'withdrawn', commit: 'true', files: CURRENT, gate: 'failed', wgate: 'passed', change: 'power-league 2026-27: 300 of 390 matches scored', restored: 'true' });
+      expect(r.current).toBe('alone\n');
+      expect(r.calls).toContain(`suite saw ${CURRENT}: flag off and a new score`);
+      expect(r.calls).toContain(`suite saw ${CURRENT}: alone`);
+      expect(r.reason).toContain('Only the withdrawal was committed');
+      expect(r.reason).toContain('waits for the next run\'s gate');
+      expect(r.reason).not.toContain('red until');
+      // The gate fails on the withdrawal alone too, in the suite, the build or the time: committed anyway, and said.
+      for (const failing of [{ suite: 1 }, { buildFailAt: 'assert:prerender' }, { suiteSleep: 5, suiteTimeout: '1s' }]) {
+        const red = refresh({ committedCurrent: 'committed\n', fetchDo: withdrawing(CURRENT, 'flag off', 'alone'), exit: 3, status: status(true, off()), ...failing });
+        expect(red.outputs, JSON.stringify(failing)).toMatchObject({ state: 'withdrawn', commit: 'true', files: CURRENT, restored: 'true' });
+        expect(red.outputs.gate).not.toBe('passed');
+        expect(red.outputs.wgate).not.toBe('passed');
+        expect(red.current).toBe('alone\n');
+        expect(red.dirty).toBe(`M ${CURRENT}`);
+        expect(red.reason).toContain('the withdrawn results must');
+        expect(red.reason).toContain('red until a person fixes it');
+      }
+      // The same failure on a file that withdraws nothing holds it.
+      const held = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')), buildFailAt: 'assert:prerender' });
+      expect(held.outputs).toMatchObject({ state: 'held', commit: 'false', gate: 'failed', wgate: 'not run' });
+    });
+
+    it('decides per event file from the status: another event\'s new read waits, a refusal of one never drops another\'s withdrawal (second review, 1 and 8)', () => {
+      // Two events written, one withdrawing; the gate fails on the whole read: the other is put back.
+      const two = refresh({
+        committedCurrent: 'committed\n',
+        committedOther: 'other committed\n',
+        fetchDo: `${withdrawing(CURRENT, 'flag off', 'alone')}; echo "other new score" > ${OTHER}`,
+        exit: 3,
+        status: status(true, off(), other('written')),
+        suiteFailOn: 'new score',
+      });
+      expect(two.outputs).toMatchObject({ state: 'withdrawn', commit: 'true', files: CURRENT, gate: 'failed', wgate: 'passed', withdrawals: CURRENT });
+      expect(two.current).toBe('alone\n');
+      expect(two.other).toBe('other committed\n');
+      expect(two.dirty).toBe(`M ${CURRENT}`);
+      // Another event refused (exit 1): the withdrawal still goes out, alone, and the reason says why the rest waits.
+      const refused = refresh({ committedCurrent: 'committed\n', committedOther: 'other committed\n', fetchDo: withdrawing(CURRENT, 'flag off', 'alone'), exit: 1, status: status(true, off(), other('refused')) });
+      expect(refused.outputs).toMatchObject({ state: 'withdrawn', commit: 'true', files: CURRENT, gate: 'not run', wgate: 'passed' });
+      expect(refused.current).toBe('alone\n');
+      expect(refused.other).toBe('other committed\n');
+      expect(refused.reason).toContain('--allow-dropped-scores or --allow-losses');
+      // With two events, the exit code alone exempts nothing: the event that withdrew nothing is held when the gate fails.
+      const plain = refresh({ committedCurrent: 'committed\n', committedOther: 'other committed\n', fetchDo: `${withdrawing(CURRENT, 'flag off', 'alone')}; echo "other new score" > ${OTHER}`, exit: 3, status: status(true, off(), other('written')), suite: 1 });
+      expect(plain.outputs).toMatchObject({ state: 'withdrawn', files: CURRENT });
+      expect(plain.other).toBe('other committed\n');
+    });
+
+    it('never takes the exit code alone for a withdrawal: an exit the status does not call for, or a missing withdrawal alone, fails the run', () => {
+      // Exit 3 with no flag turned off in the status.
+      const three = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, exit: 3, status: status(true, ev('written')) });
+      expect(three.outputs).toMatchObject({ state: 'failed', commit: 'false', restored: 'true' });
+      expect(three.reason).toContain('but its status calls for 0');
+      expect(three.current).toBe('committed\n');
+      expect(suiteRan(three)).toBe(false);
+      // A flag turned off in the status and exit 0; exit 1 with no refusal; a withdrawal with no withdrawal alone.
+      expect(refresh({ committedCurrent: 'committed\n', fetchDo: withdrawing(CURRENT, 'flag off', 'alone'), exit: 0, status: status(true, off()) }).outputs).toMatchObject({ state: 'failed', commit: 'false' });
+      expect(refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, exit: 1, status: status(true, ev('written')) }).outputs).toMatchObject({ state: 'failed', commit: 'false' });
+      const missing = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "flag off" > ${CURRENT}`, exit: 3, status: status(true, off()) });
+      expect(missing.outputs).toMatchObject({ state: 'failed', commit: 'false' });
+      expect(missing.reason).toContain('wrote no withdrawal alone');
+      // A fetch that did not complete is never a withdrawal, whatever its status lists.
+      expect(refresh({ committedCurrent: 'committed\n', fetchDo: withdrawing(CURRENT, 'flag off', 'alone'), exit: 1, status: status(false, off()) }).outputs).toMatchObject({ state: 'failed', commit: 'false' });
+    });
+
+    it('prints one ::warning for a flag turned off, after the fetch\'s stopped log, ids and counts only, checked as digits (second review, 7)', () => {
+      const r = refresh({ committedCurrent: 'committed\n', fetchDo: withdrawing(CURRENT, 'flag off', 'alone'), exit: 3, status: status(true, off()) });
+      const warnings = r.stdout.split('\n').filter((l) => l.startsWith('::warning'));
+      expect(warnings).toEqual([expect.stringMatching(/^::warning title=NCVA public flag turned off::event 2585 \(1 flag\(s\)\): a public flag that was on is off now/)]);
+      // After the fetch's log, outside its block.
+      expect(r.stdout.indexOf(warnings[0])).toBeGreaterThan(r.stdout.indexOf(r.log.trim()));
+      // A status whose id is not digits gives no warning (and no command).
+      const odd = refresh({ committedCurrent: 'committed\n', fetchDo: withdrawing(CURRENT, 'flag off', 'alone'), exit: 3, status: status(true, off({ eventId: '2585\n::error::x' })) });
+      expect(odd.stdout.split('\n').filter((l) => l.startsWith('::warning') || l.startsWith('::error'))).toEqual([]);
+      expect(refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')) }).stdout).not.toContain('::warning');
+    });
+
+    it('gates a changed file on the whole suite AND the volleyball build with its four checks, under ci\'s env (review S4)', () => {
+      const r = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')) });
+      expect(r.outputs).toMatchObject({ state: 'written', commit: 'true', gate: 'passed' });
+      expect(buildSteps(r)).toEqual(['build', 'assert:prerender', 'assert:budgets', 'assert:copy', 'assert:text-runs']);
+      for (const step of buildSteps(r)) expect(r.calls, step).toContain(`env ${step}: SCVAL_SPORT=volleyball SCVAL_SKIP_BUILD_TYPECHECK=1 SCVAL_BUILD_AT=set`);
+      expect(r.calls).toContain(`build saw ${CURRENT}: second read`);
+      // The suite runs first, under no sport (the suite's own default); a red suite builds nothing.
+      expect(r.calls.indexOf('pnpm test')).toBeLessThan(r.calls.indexOf('pnpm build'));
+      expect(buildSteps(refresh({ fetchDo: `echo "first read" > ${CURRENT}`, status: status(true, ev('written')), suite: 1 }))).toEqual([]);
+      // Each failing step holds the file and is named in the reason, with the build's last lines.
+      for (const step of ['build', 'assert:prerender', 'assert:budgets', 'assert:copy', 'assert:text-runs']) {
+        const held = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')), buildFailAt: step, buildLog: `the ${step} log` });
+        expect(held.outputs, step).toMatchObject({ state: 'held', commit: 'false', gate: 'failed', restored: 'true' });
+        expect(held.current, step).toBe('committed\n');
+        expect(held.reason, step).toContain(`The volleyball build or one of its checks failed: pnpm ${step}`);
+        expect(held.reason, step).toContain(`the ${step} log`);
+      }
+      // Nothing is gated when nothing changed.
+      expect(buildSteps(refresh({ committedCurrent: 'committed\n', status: status(true, ev('unchanged')) }))).toEqual([]);
+    });
+
+    it('prints every log with workflow commands stopped, under a token no log can guess (review S3)', () => {
+      const injected = 'fetch-ncva: club MANGO TIDE\n::error title=injected::a club name ran a workflow command\n::warning::x';
+      const r = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')), log: injected, suiteLog: '::error::from a test\n', buildLog: '::error::from the build' });
+      const lines = r.stdout.split('\n');
+      // Every line that starts with :: is a stop or a resume, or inside a stopped block.
+      let stopped: string | null = null;
+      const tokens: string[] = [];
+      for (const line of lines) {
+        const stop = /^::stop-commands::([0-9a-f]{32})$/.exec(line);
+        if (stopped === null && stop) {
+          stopped = stop[1];
+          tokens.push(stop[1]);
+        } else if (stopped !== null && line === `::${stopped}::`) stopped = null;
+        else if (stopped === null) expect(line.startsWith('::') && !line.startsWith('::warning title=NCVA public flag turned off::'), line).toBe(false);
+      }
+      expect(stopped).toBeNull();
+      // The fetch's log, the suite's and the build's: three blocks, three different tokens.
+      expect(tokens).toHaveLength(3);
+      expect(new Set(tokens).size).toBe(3);
+      expect(r.stdout).toContain('::error title=injected::');
+      // Two runs never share a token.
+      const again = refresh({});
+      expect(again.stdout).toMatch(/^::stop-commands::[0-9a-f]{32}$/m);
+      expect(again.stdout).not.toContain(`::stop-commands::${tokens[0]}`);
+    });
+
+    it('reads no event, or an outcome it does not know, as a failure, never as all clear (review S5)', () => {
+      const none = refresh({ status: status(true) });
+      expect(none.outputs).toMatchObject({ state: 'failed', commit: 'false' });
+      expect(none.reason).toContain('read no event');
+      const odd = refresh({ status: status(true, { ...ev('private'), outcome: 'dry-run' }) });
+      expect(odd.outputs).toMatchObject({ state: 'failed', commit: 'false' });
+      expect(odd.reason).toContain('an outcome this script does not know (dry-run)');
+      const newWord = refresh({ status: status(true, ev('private'), { ...ev('private'), key: 'premier-league', outcome: 'skipped' }) });
+      expect(newWord.outputs).toMatchObject({ state: 'failed' });
+      // Private only when every event is private; one private and one unchanged is unchanged.
+      expect(refresh({ status: status(true, ev('private'), { ...ev('private'), key: 'premier-league' }) }).outputs.state).toBe('private');
+      expect(refresh({ committedCurrent: 'c\n', status: status(true, ev('private'), { ...ev('unchanged'), key: 'premier-league' }) }).outputs.state).toBe('unchanged');
+    });
+
+    it('a red suite holds the file: the committed bytes are put back, a first file removed, and the reason names the failing tests', () => {
+      const changed = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "second read" > ${CURRENT}`, status: status(true, ev('written')), suite: 1 });
+      expect(changed.outputs).toMatchObject({ state: 'held', commit: 'false', files: '', gate: 'failed', restored: 'true' });
+      expect(changed.current).toBe('committed\n');
+      expect(changed.dirty).toBe('');
+      expect(changed.reason).toContain('The gate failed on it (the refreshed event file), so it was not committed');
+      expect(changed.reason).toContain('The whole suite (pnpm test) failed. The tests that failed:');
+      expect(changed.reason).toContain('FAIL  tests/club-teams.test.ts > the join');
+      expect(changed.reason).toContain('a person settles it');
+      const first = refresh({ fetchDo: `echo "first read" > ${CURRENT}`, status: status(true, ev('written')), suite: 1 });
+      expect(first.outputs).toMatchObject({ state: 'held', commit: 'false' });
+      expect(first.current).toBeNull();
+      expect(first.dirty).toBe('');
+    });
+
+    it('a suite that does not finish in time holds the file, with a reason, never a step cut off', () => {
+      const r = refresh({ fetchDo: `echo "first read" > ${CURRENT}`, status: status(true, ev('written')), suiteSleep: 5, suiteTimeout: '1s' });
+      expect(r.outputs).toMatchObject({ state: 'held', commit: 'false', gate: 'timed out' });
+      expect(r.reason).toContain('The whole suite (pnpm test) did not finish within 1s');
+      expect(r.current).toBeNull();
+    });
+
+    it('a failed fetch: nothing committed, no suite, any file it left put back, the log\'s last lines in the reason', () => {
+      const log = 'fetch-ncva: 50 requests\nFAILED: tm2sign: https://tm2sign.com/api/public/scheduler-matches?page=3: HTTP 500';
+      const r = refresh({ committedCurrent: 'committed\n', fetchDo: `echo "half" > ${CURRENT}`, status: status(false), exit: 1, log });
+      expect(r.outputs).toMatchObject({ state: 'failed', commit: 'false', fetch: '1', gate: 'not run', restored: 'true' });
+      expect(suiteRan(r)).toBe(false);
+      expect(r.current).toBe('committed\n');
+      expect(r.dirty).toBe('');
+      expect(r.reason).toContain('pnpm fetch-ncva failed (exit 1)');
+      expect(r.reason).toContain('HTTP 500');
+      // No status at all (the fetch died before writing it), and a fetch past its bound: failed the same way.
+      expect(refresh({ status: null, exit: 0 }).outputs).toMatchObject({ state: 'failed', commit: 'false' });
+      const slow = refresh({ fetchSleep: 5, fetchTimeout: '1s' });
+      expect(slow.outputs).toMatchObject({ state: 'failed', fetch: '124' });
+      expect(slow.reason).toContain('did not finish within 1s');
+    });
+
+    it('a refused read (exit 1, the status says refused): nothing committed, the reason says what a person does', () => {
+      const r = refresh({ committedCurrent: 'committed\n', status: status(true, ev('refused', { matches: 390, scored: 380 })), exit: 1, log: 'FAILED: fetch-ncva: power-league 2026-27 (event 2585): 3 scored matches … nothing written' });
+      expect(r.outputs).toMatchObject({ state: 'refused', commit: 'false', gate: 'not run' });
+      expect(r.reason).toContain('--allow-dropped-scores or --allow-losses');
+      expect(r.current).toBe('committed\n');
+    });
+
+    it('the flag on and no age group kept yet: nothing to commit, a reason for the issue', () => {
+      const r = refresh({ status: status(true, ev('no-age-groups')) });
+      expect(r.outputs).toMatchObject({ state: 'no-age-groups', commit: 'false' });
+      expect(r.reason).toContain('lists no age group the registry keeps yet');
+    });
+
+    it('commits only what the fetch says it wrote: a change to another event file (the archive) is put back and fails the run\'s verdict', () => {
+      const r = refresh({ fetchDo: `echo "rewritten" > ${ARCHIVE}`, status: status(true, ev('private')) });
+      expect(r.outputs).toMatchObject({ state: 'failed', commit: 'false', restored: 'true' });
+      expect(r.reason).toContain('not the ones pnpm fetch-ncva says it wrote');
+      expect(r.archive).toBe('archive\n');
+      expect(r.dirty).toBe('');
+      expect(suiteRan(r)).toBe(false);
+    });
+
+    it('writes one record per output, whatever the status holds (a line break cannot set commit=)', () => {
+      const r = refresh({ fetchDo: `echo "x" > ${CURRENT}`, status: status(true, ev('written', { key: 'power-league\ncommit=true\nstate=written' })), suite: 1 });
+      expect(r.raw.trim().split('\n').map((l) => l.slice(0, l.indexOf('=')))).toEqual(['state', 'commit', 'files', 'change', 'hidden', 'fetch', 'gate', 'wgate', 'withdrawals', 'wchange', 'restored']);
+      expect(r.outputs.commit).toBe('false');
+    });
+  });
+
+  /** scripts/ncva-push.sh against a scratch origin: the run's commit on the tip it tested, and what happened meanwhile. */
+  describe('scripts/ncva-push.sh', () => {
+    const CURRENT = 'data/volleyball/ncva-power-league-2026-27.json';
+    const OTHER = 'data/volleyball/ncva-premier-league-2026-27.json';
+    function push(opts: { moved?: boolean; samePatch?: boolean; conflict?: boolean; refuse?: number; suite?: number; buildFailAt?: string; state?: string; withdrawal?: boolean; movedAgain?: boolean; deps?: boolean; install?: number; other?: boolean }) {
+      const dir = mkdtempSync(path.join(tmpdir(), 'ncva-push-'));
+      try {
+        const run = (cwd: string, ...args: string[]) => {
+          const r = spawnSync('git', args, { cwd, encoding: 'utf8' });
+          if (r.status !== 0) throw new Error(`git ${args.join(' ')}: ${r.stderr}`);
+          return r.stdout.trim();
+        };
+        const origin = path.join(dir, 'origin.git');
+        const seed = path.join(dir, 'seed');
+        const repo = path.join(dir, 'repo');
+        const temp = path.join(dir, 'temp');
+        const bin = path.join(dir, 'bin');
+        mkdirSync(temp);
+        mkdirSync(bin);
+        run(dir, 'init', '-q', '--bare', '-b', 'main', origin);
+        run(dir, 'init', '-q', '-b', 'main', seed);
+        run(seed, 'config', 'user.email', 'a@b.c');
+        run(seed, 'config', 'user.name', 'n');
+        mkdirSync(path.join(seed, 'data', 'volleyball'), { recursive: true });
+        writeFileSync(path.join(seed, CURRENT), 'read 1\n');
+        writeFileSync(path.join(seed, 'clubs.txt'), 'ties 1\n');
+        writeFileSync(path.join(seed, 'package.json'), '{"v":1}\n');
+        run(seed, 'add', '.');
+        run(seed, 'commit', '-qm', 'base');
+        run(seed, 'push', '-q', origin, 'main');
+        // A depth-1 clone, as actions/checkout makes it (fetch-depth: 1).
+        run(dir, 'clone', '-q', '--depth', '1', `file://${origin}`, repo);
+        run(repo, 'config', 'user.email', 'bot@b.c');
+        run(repo, 'config', 'user.name', 'bot');
+        writeFileSync(path.join(repo, CURRENT), 'read 2\n');
+        // A second event's first file in the same commit: the withdrawal alone leaves it out.
+        if (opts.other) {
+          writeFileSync(path.join(repo, OTHER), 'other read\n');
+          run(repo, 'add', OTHER);
+        }
+        run(repo, 'commit', '-qam', 'data: refresh NCVA');
+        // The withdrawal alone, as scripts/ncva-refresh.sh leaves it for the push.
+        if (opts.withdrawal) {
+          mkdirSync(path.join(temp, 'ncva-withdrawal'));
+          writeFileSync(path.join(temp, 'ncva-withdrawal', path.basename(CURRENT)), 'read 1, withdrawn\n');
+        }
+        const upstream = (file: string, text: string, message: string) => {
+          writeFileSync(path.join(seed, file), text);
+          run(seed, 'commit', '-qam', message);
+          run(seed, 'push', '-q', origin, 'main');
+        };
+        if (opts.samePatch) upstream(CURRENT, 'read 2\n', 'the same refresh, pushed by hand');
+        if (opts.conflict) upstream(CURRENT, 'read by a person\n', 'a person read it by hand');
+        if (opts.moved) upstream('clubs.txt', 'ties 2\n', 'a tie added');
+        if (opts.deps) upstream('package.json', '{"v":2}\n', 'a dependency bumped');
+        // Refuses the first `refuse` pushes (every one with Infinity), counting each attempt.
+        if (opts.refuse !== undefined) {
+          const limit = Number.isFinite(opts.refuse) ? opts.refuse : 1e9;
+          writeFileSync(
+            path.join(origin, 'hooks', 'pre-receive'),
+            `#!/bin/sh\necho x >> attempts\n[ "$(wc -l < attempts)" -gt ${limit} ] && exit 0\nexit 1\n`,
+            { mode: 0o755 },
+          );
+        }
+        writeFileSync(
+          path.join(bin, 'pnpm'),
+          [
+            '#!/usr/bin/env bash',
+            'if [ "$1" = install ]; then echo "install $2 on $(cat package.json)" >> "$CALLS"; echo "the install log"; exit "$INSTALL_STATUS"; fi',
+            // MOVE_AGAIN: a commit lands on the branch while the gate runs (once).
+            'if [ "$1" = test ] && [ -n "$MOVE_AGAIN" ] && [ ! -e "$MOVE_AGAIN/../moved" ]; then touch "$MOVE_AGAIN/../moved"; (cd "$MOVE_AGAIN" && echo "ties 3" > clubs.txt && git commit -qam "another tie" && git push -q "$MOVE_ORIGIN" main) > /dev/null 2>&1; fi',
+            'if [ "$1" = test ]; then echo "suite on $(cat clubs.txt) / $(cat data/volleyball/ncva-power-league-2026-27.json)" >> "$CALLS"; echo " FAIL  tests/club-teams.test.ts"; exit "$SUITE_STATUS"; fi',
+            'case "$1" in build | assert:*) echo "$1 (${SCVAL_SPORT:-}) on $(cat clubs.txt)" >> "$CALLS"; [ "$1" != "$BUILD_FAIL_AT" ] || { echo "the $1 broke"; exit 1; }; exit 0 ;; esac',
+            'exit 9',
+            '',
+          ].join('\n'),
+          { mode: 0o755 },
+        );
+        const out = path.join(dir, 'output');
+        const calls = path.join(dir, 'calls');
+        writeFileSync(out, '');
+        writeFileSync(calls, '');
+        const r = spawnSync('bash', [path.join(REPO, 'scripts', 'ncva-push.sh'), 'main'], {
+          cwd: repo,
+          encoding: 'utf8',
+          env: {
+            ...process.env,
+            PATH: `${bin}:${process.env.PATH}`,
+            RUNNER_TEMP: temp,
+            GITHUB_OUTPUT: out,
+            PUSH_WAIT: '0',
+            SUITE_STATUS: String(opts.suite ?? 0),
+            INSTALL_STATUS: String(opts.install ?? 0),
+            BUILD_FAIL_AT: opts.buildFailAt ?? '',
+            STATE: opts.state ?? 'written',
+            WITHDRAWALS: opts.withdrawal ? CURRENT : '',
+            WCHANGE: 'power-league 2026-27: 300 of 390 matches scored',
+            MOVE_AGAIN: opts.movedAgain ? seed : '',
+            MOVE_ORIGIN: origin,
+            CALLS: calls,
+          },
+        });
+        const reasonFile = path.join(temp, 'ncva-reason.txt');
+        return {
+          status: r.status,
+          stdout: r.stdout,
+          printed: r.stdout + r.stderr,
+          output: readFileSync(out, 'utf8').trim(),
+          calls: readFileSync(calls, 'utf8').trim().split('\n').filter(Boolean),
+          log: run(dir, '--git-dir', origin, 'log', '--format=%s', 'main').split('\n'),
+          pushed: run(dir, '--git-dir', origin, 'show', `main:${CURRENT}`),
+          pushedFiles: run(dir, '--git-dir', origin, 'ls-tree', '-r', '--name-only', 'main').split('\n'),
+          reason: existsSync(reasonFile) ? readFileSync(reasonFile, 'utf8') : '',
+          attempts: existsSync(path.join(origin, 'attempts')) ? readFileSync(path.join(origin, 'attempts'), 'utf8').trim().split('\n').length : 0,
+        };
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    }
+
+    const BUILT = ['build', 'assert:prerender', 'assert:budgets', 'assert:copy', 'assert:text-runs'].map((s) => `${s} (volleyball) on ties 2`);
+
+    it('pushes the tested commit as it is when nothing moved under it, with no second gate', () => {
+      const r = push({});
+      expect(r).toMatchObject({ status: 0, output: 'state=pushed\ngate=not run', calls: [], pushed: 'read 2' });
+      expect(r.log).toEqual(['data: refresh NCVA', 'base']);
+    });
+
+    it('after a rebase onto a commit pushed during the run, runs the gate (the suite, then the volleyball build and its checks) on the rebased tree, then pushes it', () => {
+      const r = push({ moved: true });
+      expect(r).toMatchObject({ status: 0, output: 'state=pushed\ngate=passed', calls: ['suite on ties 2 / read 2', ...BUILT], pushed: 'read 2' });
+      expect(r.log).toEqual(['data: refresh NCVA', 'a tie added', 'base']);
+    });
+
+    it('pushes nothing when the gate fails after the rebase, in the suite or the build: held, the reason written, the step green', () => {
+      const r = push({ moved: true, suite: 1 });
+      expect(r).toMatchObject({ status: 0, output: 'state=held\ngate=failed', pushed: 'read 1' });
+      expect(r.log).toEqual(['a tie added', 'base']);
+      expect(r.reason).toContain('the gate failed on the tree to push, so nothing');
+      expect(r.reason).toContain('FAIL  tests/club-teams.test.ts');
+      const built = push({ moved: true, buildFailAt: 'assert:copy' });
+      expect(built).toMatchObject({ status: 0, output: 'state=held\ngate=failed', pushed: 'read 1' });
+      expect(built.reason).toContain('failed: pnpm assert:copy');
+    });
+
+    it('a commit that withdraws results goes out as its withdrawal ALONE when the gate fails after the rebase (review B1; second review, 1)', () => {
+      // The whole read (flag-off: it passed the gate before the rebase) fails it now: rewritten to the withdrawal alone.
+      const r = push({ moved: true, suite: 1, state: 'flag-off', withdrawal: true, other: true });
+      expect(r).toMatchObject({ status: 0, output: 'state=withdrawn\ngate=failed', pushed: 'read 1, withdrawn' });
+      expect(r.log).toEqual(['data: withdraw NCVA results · a public flag turned off · the withdrawal alone · power-league 2026-27: 300 of 390 matches scored', 'a tie added', 'base']);
+      expect(r.pushedFiles).not.toContain(OTHER);
+      expect(r.reason).toContain('so its withdrawal alone was pushed anyway');
+      // A commit that is already the withdrawal alone (withdrawn) is pushed as it is.
+      const alone = push({ moved: true, suite: 1, state: 'withdrawn', withdrawal: true });
+      expect(alone).toMatchObject({ status: 0, output: 'state=withdrawn\ngate=failed', pushed: 'read 2' });
+      // Its withdrawal alone missing: nothing pushed.
+      expect(push({ moved: true, suite: 1, state: 'flag-off' })).toMatchObject({ status: 0, output: 'state=held\ngate=failed', pushed: 'read 1' });
+    });
+
+    it('gates once a run: a base that moves again after the gate holds the push, but for a withdrawal, which goes out alone (second review, 6)', () => {
+      const held = push({ moved: true, movedAgain: true });
+      expect(held).toMatchObject({ status: 0, output: 'state=held\ngate=passed', pushed: 'read 1' });
+      expect(held.calls.filter((c) => c.startsWith('suite on'))).toEqual(['suite on ties 2 / read 2']);
+      expect(held.reason).toContain('The branch moved again after the gate');
+      expect(held.log).toEqual(['another tie', 'a tie added', 'base']);
+      const out = push({ moved: true, movedAgain: true, state: 'flag-off', withdrawal: true });
+      expect(out).toMatchObject({ status: 0, output: 'state=withdrawn\ngate=passed', pushed: 'read 1, withdrawn' });
+      expect(out.calls.filter((c) => c.startsWith('suite on'))).toHaveLength(1);
+      expect(out.log.slice(1)).toEqual(['another tie', 'a tie added', 'base']);
+      expect(out.reason).toContain('its withdrawal alone was pushed with no gate on that base');
+    });
+
+    it('installs the dependencies before the gate when the rebase changed package.json or pnpm-lock.yaml; a failed install holds the push (second review, 4)', () => {
+      const r = push({ deps: true });
+      expect(r).toMatchObject({ status: 0, output: 'state=pushed\ngate=passed', pushed: 'read 2' });
+      expect(r.calls[0]).toBe('install --frozen-lockfile on {"v":2}');
+      expect(r.calls[1]).toMatch(/^suite on /);
+      // A move that leaves them alone installs nothing.
+      expect(push({ moved: true }).calls.some((c) => c.startsWith('install'))).toBe(false);
+      const failed = push({ deps: true, install: 1 });
+      expect(failed).toMatchObject({ status: 0, output: 'state=held\ngate=failed', pushed: 'read 1' });
+      expect(failed.calls.some((c) => c.startsWith('suite on'))).toBe(false);
+      expect(failed.reason).toContain('pnpm install --frozen-lockfile failed');
+      expect(failed.reason).toContain('the install log');
+    });
+
+    it('treats a refresh upstream already holds (the rebase dropped the commit) as done, pushing nothing', () => {
+      const r = push({ samePatch: true });
+      expect(r).toMatchObject({ status: 0, output: 'state=already\ngate=not run', calls: [], pushed: 'read 2' });
+      expect(r.log).toEqual(['the same refresh, pushed by hand', 'base']);
+    });
+
+    it('tries again after a refused push, and pushes on the second try', () => {
+      const r = push({ refuse: 1 });
+      expect(r).toMatchObject({ status: 0, output: 'state=pushed\ngate=not run', pushed: 'read 2', attempts: 2 });
+      expect(r.log).toEqual(['data: refresh NCVA', 'base']);
+    });
+
+    it('fails after three tries when the push is refused', () => {
+      const refused = push({ refuse: Infinity });
+      expect(refused).toMatchObject({ status: 1, output: 'state=failed\ngate=not run', pushed: 'read 1', attempts: 3 });
+    });
+
+    it('does not retry a rebase conflict (a person committed the event file by hand): one try, nothing pushed, a reason, the step green (review M1)', () => {
+      const conflict = push({ conflict: true });
+      expect(conflict).toMatchObject({ status: 0, output: 'state=conflict\ngate=not run', pushed: 'read by a person', calls: [] });
+      expect(conflict.printed.match(/CONFLICT \(content\)/g)).toHaveLength(1);
+      const said = conflict.reason.replace(/\s+/g, ' ');
+      expect(said).toContain('The rebase onto the branch conflicted in: data/volleyball/ncva-power-league-2026-27.json');
+      expect(said).toContain('the next run reads the source again on top of it');
+    });
+
+    it('never forces a push, and pushes only HEAD to the branch it was given (review S7)', () => {
+      const script = uncommented(readFileSync(path.join(REPO, 'scripts', 'ncva-push.sh'), 'utf8'));
+      const pushes = [...script.matchAll(/^.*\bgit push\b.*$/gm)].map((m) => m[0].trim());
+      expect(pushes).toEqual(['if git push origin "HEAD:${branch}"; then']);
+      expect(script).not.toMatch(/--force|\s-f\b|\+HEAD|--mirror|--delete/);
+    });
+  });
+
 });
