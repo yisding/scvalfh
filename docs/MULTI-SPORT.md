@@ -467,7 +467,7 @@ accounts. The club season has a plan, and its first two pull requests are built:
 
 The owner asked for a plan to bring the area's club volleyball onto volleyball.ncfh.net, for the months after the
 high school season (the build's last scheduled refresh was Nov 28; the club season runs January to May). **Only the first two pull
-requests are built** (2026-12-06: the club season's home and the source; "Ready to build", items 1 and 2). Nothing else below is. The source and what was read from it are DATA-SOURCES §1.18; the map of what the plan reuses is
+requests are built** (2026-12-06: the club season's home and the source; "Ready to build", items 1 and 2). Nothing else below is; the plan was read again on 2026-12-12, before the rest is built ("Reviewed before the rest is built" below). The source and what was read from it are DATA-SOURCES §1.18; the map of what the plan reuses is
 DESIGN §35 (`/festival`), §17 (clubs) and §39 (live indicators: none on the season sites, gated ones on the
 tournament pages).
 
@@ -785,10 +785,59 @@ December"). What the review changed:
 - *Events.* The Girls Far Western qualifier is on TM2Sign as 2580, 2581 and 2582 (§1.18; missing from the events
   list), so the condition under "Decided", "if TM2Sign lists it", is met and it is among the tournaments.
 
+**Reviewed before the rest is built (2026-12-12).** Read again six days on, against the code and the source. The
+decisions stand. What this review changed or pinned down:
+
+- *Where it stands.* Nothing was built between Dec 6 and Dec 12, and the review above was still an open pull
+  request (#303), so 2b had not started while its window was opening. The 2027 league is still not public
+  (event 2585 on Dec 12: the flag off, no age groups, no matches), so everything is still built on event 2136.
+  Items 2b to 8 are built now, in order, one pull request each, each reviewed by a second reader looking for
+  what is wrong with it before it merges (owner, 2026-12-12).
+- *What "built" covers.* Items 2b, 3, 4, 5a, 5b, 6, 7 and 8. Not 8b, which needs the owner's token and the
+  Worker's build settings; not the tournaments and the Premier League, which follow the launch ("Order of work",
+  step 5); and not soccer's and basketball's grouping by team, which waits until volleyball's has been read on
+  real pages ("One club page", Order). Item 7's summary above a roster's footnote is built for every build with the
+  recruiting pages but turned on in volleyball's only, behind the same switch the grouping uses, so the other
+  builds take both in one line.
+- *One key per event, in the file's name and in every address.* The registry's key for the Power League is
+  `power-league` and the Premier League's `premier-league`; the file is `ncva-<key>-<season>.json` and a code-less
+  team's slug `<key>-<row id>` ("Season names" and "A team with no code" below, changed from `league` and
+  `premier`). The addresses, fixed here so the page items agree and the tournaments add pages without moving the
+  league's: an age group is `/club-season/<season>/<key>/<age group>` (`/club-season/2025-26/power-league/16`), a
+  day of play `/club-season/<season>/day/<date>` (one page for every event played that day), and a team
+  `/clubs/<slug>/<season>/<team>` as already decided. `day` is therefore not a key an event can take.
+- *The league's file is written only when a shown fact changed, from its first run* (option 2 under "Reviewed
+  after pull requests 1 and 2", which had it arrive with the first tournament). The league plays on 28 days of
+  135, so about four runs in five find nothing new, and each commit builds a Worker. `fetch-ncva` writes a
+  file only when its content key (everything but the read's time) differs from the committed one, as
+  `fetch-festival` does, so a quiet run commits nothing. "Scores as of" is then the time of the last read that
+  changed something, which can only understate how fresh the page is.
+- *Where a team's club comes from.* The feed names a club by its name; the tie between that name and a club's
+  record is `clubSlugs` in `club-rosters.json`, which the pages must never read ("What stays as it is"). So the
+  fetch, which is build-only, writes each team's club slug into the event file, and a test holds every slug in
+  an event file to a record in `clubs.json`. A club that gains a record later gets its teams' pages at the next
+  refresh; for a finished event, by running the fetch's re-join on the committed file, which reads nothing from
+  the source.
+- *2b's report.* The weekly run commits the refreshed `club-rosters.json` (the kept copy is what the comparison
+  reads, and a tie cites it), prints both reports in the run's summary, and keeps one issue, edited in place and
+  closed when both reports are empty, as the held-back issues are (`scripts/held-back-issues.sh`). It writes no
+  tie.
+- *A tournament before 8b.* The Golden State Challenge (Jan 16–18) is a week after the league's first day, and 8b
+  waits on the owner. The frequent lines need 8b; until it is in place a tournament is read twice a day like the
+  league, with no "Live". So no tournament waits on the token, and none spends build minutes for want of it.
+- *The Worker's size is settled in item 3, not found out in 5a.* Item 3 adds the volleyball Worker's size line
+  and shows, on a build, that a committed event file can be read by a prerender without entering the Worker;
+  5a then only uses the loader. If that cannot be done, item 3 says so and stops for a decision, before any
+  page is written against it.
+- *A count corrected.* "The tournaments' 22 frequent days" under "Refresh and deploy" was written before the
+  Sierra qualifier's three were added: 25, as everywhere else.
+
 **Open for the owner (2026-12-06).** Merge pull request #300, then paste `pnpm -s watch-paths` into each Worker's build
 watch paths in the Cloudflare dashboard (option 1, now; the two change together); read the real build allowance and one Workers Build's time. For option 3, before the Golden State Challenge (Jan 16): a
 Cloudflare API token that can edit Workers and the account id, as repository secrets, and the volleyball Worker's
-build settings. The Sierra qualifier is in (owner, 2026-12-06).
+build settings. The Sierra qualifier is in (owner, 2026-12-06). Still open on 2026-12-12: all of the above but
+the Sierra qualifier (whether the watch paths were pasted is not visible from the repository); and one look by a
+person at the NCVA's public results view for event 2136 ("Not yet verified").
 
 **Order of work.** The dates are targets: eight pull requests before the launch, across the holidays, is tight,
 and the launch waits on the NCVA's switch (§1.18), not on a date. The numbers after each date are the pull
@@ -844,7 +893,7 @@ requests under "Ready to build".
     season's team and this season's are two records.
   - *A team with no code* (15 of the Power League's 889 rows last season, 209 of the Premier League's 427) has no
     identity across events, so it is a team of one event: its season page is that event's alone, under its club
-    as any team's, and its slug is the event's key and its row id (`premier-48211`), which the event keeps for
+    as any team's, and its slug is the event's key and its row id (`premier-league-48211`), which the event keeps for
     its whole run (the Premier League is one event from January to May). It joins no other event's team, and its
     follow entry is that slug. Two code-less rows of one event (a 17s or 18s team in two divisions) stay two
     teams. If the source gives it a code mid-season, the code's page takes over and the old slug forwards to it.
@@ -855,8 +904,9 @@ requests under "Ready to build".
     (`-\d{4}(-\d{2})?.json`) and is imported by a page as a season file: it may be imported only by the modules
     the test lists, under the name `seasonFileNames` computes, with no other season's copy beside it. A name
     like `ncva-power-2026.json` or `ncva-2585.json` (an event id is four digits too) fails it. So an event's
-    file is `ncva-<event>-<season>.json` (the league's `ncva-league-2026-27.json` and
-    `ncva-league-2025-26.json`), `seasonFileNames` gives volleyball's, `lib/ncva/`'s loader joins the test's
+    file is `ncva-<event>-<season>.json`, `<event>` being the event's key in the registry, the same word its
+    addresses carry (the league's `ncva-power-league-2026-27.json` and `ncva-power-league-2025-26.json`; the
+    Premier League's key is `premier-league`), `seasonFileNames` gives volleyball's, `lib/ncva/`'s loader joins the test's
     importers, and the test's list of season-file kinds gains each `ncva-<event>`. Rolling the build to a new
     season then rolls the event files with it.
   - The feed gives a court's site by name only; a small sourced table gives each site its city.
@@ -897,7 +947,7 @@ requests under "Ready to build".
     This job's push is retried (pull with rebase, three tries, as festival's); only it writes the NCVA files, so a
     rebase never conflicts. The leagues' two daily runs are timed clear of those windows. The cost festival
     accepted for three days, that its push can land between another refresh's pull and push and fail that one
-    (`update-data-sport.yml` pushes once, with no retry), comes back with the tournaments' 22 frequent days, so the
+    (`update-data-sport.yml` pushes once, with no retry), comes back with the tournaments' 25 frequent days, so the
     first tournament's pull request gives `update-data-sport.yml` the same retried push.
   - A write that would drop scored matches is refused, whichever read it comes from. Festival leans on
     TourneyMachine's version stamp, which this feed does not have.
@@ -990,10 +1040,12 @@ tests and green on its own:
 
    2b. *The weekly roster check* (split from item 4 on 2026-12-06; it needs no event file, and its window opens in
    mid December). A weekly workflow, mid December to February, that runs the roster fetch and the comparison for
-   a person to read, and its report of a tie whose cited roster no longer lists the player. It writes no tie.
+   a person to read, and its report of a tie whose cited roster no longer lists the player. It commits the
+   refreshed roster copy and keeps one issue for the two reports ("Reviewed before the rest is built"). It writes
+   no tie.
 3. *The event file.* `lib/ncva/` (registry, schema, loader), `scripts/fetch-ncva.ts` (the whole-event read only;
    the day read comes with the first tournament), a trimmed fixture from event
-   2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league's 14s to 18s committed as `data/volleyball/ncva-league-2025-26.json`, with `seasonFileNames` and
+   2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league's 14s to 18s committed as `data/volleyball/ncva-power-league-2025-26.json`, with `seasonFileNames` and
    `tests/season-names.test.ts` taught the new kind ("Season names" above), and the volleyball job in ci measuring
    its Worker against a line of its own. Tests: the schema's invariants (every
    match's teams and pool exist, a team's row ids share its code, set points agree with sets won), the two
@@ -1001,22 +1053,26 @@ tests and green on its own:
    teams, each by its row id as a code-less row is, and a club's team under two codes in one division (one
    `club_team_id`) is two teams in the file until a person joins them; the fetch reports both kinds, the refusal to
    drop scored matches, that nothing is
-   written before a public flag first turns on, and that a flag turned off leaves its results out of the file.
+   written before a public flag first turns on, that a flag turned off leaves its results out of the file, that a
+   read which changes no shown fact writes nothing, and that every team's club slug is a record's ("Reviewed before
+   the rest is built": the content key, the club's slug, and the proof that the file stays out of the Worker).
 4. *The join.* Ties to teams by cited row id, with the check above.
 5. *The club season's pages*, behind `clubLeague`, in two pull requests (split on 2026-12-06), each with its
    prerender expectations, sitemap entries, copy-rule exemptions and budgets:
 
-   5a. An age group and a team's season, built on the 2026 league; the event files kept out of the Worker; the
-   smoke and axe scripts taught the volleyball build's club pages and run on it in ci.
+   5a. An age group (`/club-season/<season>/<key>/<age group>`) and a team's season
+   (`/clubs/<slug>/<season>/<team>`), built on the 2026 league; the event files kept out of the Worker, by the
+   loader item 3 proved; the smoke and axe scripts taught the volleyball build's club pages and run on it in ci.
 
-   5b. A day of play, the follow list (and /about's count of what the browser stores) and the hub's league
-   blocks.
+   5b. A day of play (`/club-season/<season>/day/<date>`), the follow list (and /about's count of what the
+   browser stores) and the hub's league blocks.
 6. *The club page.* `/clubs/<slug>` reworked and `/clubs` gaining each club's teams; the grouping of players by
    team (volleyball's build first; the rule is shared, so soccer and basketball take it in a pull request of their
    own in mid-season).
-7. *The links from the school's side.* The roster row, `/recruiting`, and the summary above a roster's footnote.
-8. *Launch.* The 2027 event in the registry (`ncva-league-2026-27.json`), `update-data-ncva.yml` with its two fixed
-   daily lines, its own concurrency group and retried push, the scope
+7. *The links from the school's side.* The roster row, `/recruiting`, and the summary above a roster's footnote
+   (on in volleyball's build; the other builds with the recruiting pages take it with the grouping).
+8. *Launch.* The 2027 event in the registry (`ncva-power-league-2026-27.json`), `update-data-ncva.yml` with its two fixed
+   daily lines, its own concurrency group and retried push, a file written only when a shown fact changed, the scope
    and "not affiliated" text, README, DESIGN's new section and §1.18 brought up to what was
    built. The tournaments follow it, from January ("Order of work", step 5), the first bringing the day read, the
    frequent lines from listed days, "Live" inside their windows, the retried push in `update-data-sport.yml` and
