@@ -29,8 +29,10 @@
 #
 # Which branch. A scheduled run is the default branch's. A manual run (workflow_dispatch, no inputs) runs only on the
 # default branch: on another branch both jobs are skipped, so no branch but main ever gains an NCVA commit and the one
-# issue is only ever written from main. A fork does not run it: GitHub leaves a fork's scheduled workflows off, and a
-# manual run there reads TM2Sign under this site's User-Agent, which only this repository should do.
+# issue is only ever written from main. On a fork, GitHub leaves scheduled workflows off by default, but a manual run on
+# the fork's default branch does run, and reads TM2Sign under this site's User-Agent. No guard on the repository's name
+# stops it (decided in building item 8, as the repository's other workflows have none: such a guard would stop the
+# refresh silently if this repository were renamed or transferred).
 #
 # What a run does (scripts/ncva-refresh.sh decides; each script's header has the detail):
 #   1. Fetch, bounded (20 minutes; the 2026 league's 14s to 18s were 252 requests in 252 seconds). The fetch writes a file
@@ -47,7 +49,8 @@
 #      read as one; the one annotation, a ::warning for a flag turned off, is ids and counts only.
 #   3. Commit the event files the refresh names ("data: refresh NCVA <day> · a fact of the file changed · <counts>", or
 #      "data: withdraw NCVA results <day> · …" for the withdrawal alone): counts and ids only, no text from the source.
-#      <day> is the Pacific date five hours before the run, so the night read (00:20 PDT) is dated the league day.
+#      <day> is the Pacific date five hours before the instant the window job judged (its output `now`, not the commit
+#      step's clock), so the night read (00:20 PDT) is dated the league day.
 #   4. Push, three tries, pulling with rebase between them (festival's retried push, scripts/ncva-push.sh; never
 #      --force); a rebase conflict (a commit to the same file during the run) is not retried: nothing is pushed. After a
 #      rebase that moved the base the gate runs again, ONCE a run (after `pnpm install --frozen-lockfile` when the
@@ -98,6 +101,8 @@ jobs:
     permissions: {}
     outputs:
       in_window: ${{ steps.check.outputs.in_window }}
+      # The instant it judged, which also dates the commit (the commit step's clock can be past the date line).
+      now: ${{ steps.check.outputs.now }}
     steps:
       - name: League window
         id: check
@@ -120,6 +125,7 @@ jobs:
             in_window=false
           fi
           echo "in_window=${in_window}" >> "$GITHUB_OUTPUT"
+          echo "now=${now}" >> "$GITHUB_OUTPUT"
           echo "### update-data-ncva: ${now}, in the league's window: \`${in_window}\`" >> "$GITHUB_STEP_SUMMARY"
           if [ "$in_window" = false ]; then
             echo "" >> "$GITHUB_STEP_SUMMARY"
@@ -178,11 +184,18 @@ jobs:
           STATE: ${{ steps.refresh.outputs.state }}
           FILES: ${{ steps.refresh.outputs.files }}
           CHANGE: ${{ steps.refresh.outputs.change }}
+          # The instant the window job judged (its regex checked it), not this step's clock: after a long gate the clock
+          # can be past the date line (the pull request's review).
+          JUDGED: ${{ needs.window.outputs.now }}
         run: |
           set -euo pipefail
-          # The Pacific date five hours before the run: the night read (07:20 UTC, 23:20 PST or 00:20 PDT) is dated the
-          # league day it follows, the morning read (13:20 UTC, 05:20 PST or 06:20 PDT) its own day. NOW is the tests'.
-          DAY=$(TZ=America/Los_Angeles date -d "${NOW:-now} 5 hours ago" +%F)
+          if [[ ! "$JUDGED" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]]; then
+            echo "::error::the window job gave no time to date the commit (${JUDGED})"
+            exit 1
+          fi
+          # The Pacific date five hours before the run's start: the night read (07:20 UTC, 23:20 PST or 00:20 PDT) is
+          # dated the league day it follows, the morning read (13:20 UTC, 05:20 PST or 06:20 PDT) its own day.
+          DAY=$(TZ=America/Los_Angeles date -d "${JUDGED} 5 hours ago" +%F)
           read -ra files <<< "$FILES"
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -6187,9 +6187,11 @@ operator's page.
   from Dec 12, 2026 to Jun 1, 2028, and takes the last day from event 2585's captured `event_dates`.
 - **The default branch only.** The `window` job's condition is `github.event_name == 'schedule' || github.ref_name ==
   github.event.repository.default_branch`: a schedule fires only on the default branch, and a manual run (no inputs) on
-  another branch skips both jobs, so no other branch gains an NCVA commit and the issue is written only from `main`. A fork
-  does not run it: GitHub leaves a fork's schedules off, and a manual run there is the fork owner's. There is no
-  repository-name guard (the other workflows have none).
+  another branch skips both jobs, so no other branch gains an NCVA commit and the issue is written only from `main`. On
+  a fork, GitHub leaves scheduled workflows off by default, but a manual run on the fork's default branch runs and reads
+  TM2Sign under this site's User-Agent. No repository-name guard stops it (decided in building item 8, as the other
+  workflows have none: a guard on the name would stop the refresh silently if the repository were renamed or
+  transferred).
 - **Its own concurrency group**, `update-data-ncva`, never cancelled in progress, shared with no other workflow: the
   shared `update-data` group is busy at the hours a league day starts and ends, and GitHub keeps only one pending run per
   group.
@@ -6238,7 +6240,10 @@ operator's page.
   every other event file is put back, the withdrawal alone is gated and reported, and it is committed whatever that
   says (`withdrawn`); new scores, teams and unmapped clubs of the read wait for the next run's gate. Another event's
   refused read holds nothing back but its own. After a rebase, a failed gate or a base that moved again sends the
-  withdrawal alone (the push rewrites a `flag-off` commit to it) with no further gate, the push's state `withdrawn`. The
+  withdrawal alone (the push rewrites a `flag-off` commit to it) with no further gate, the push's state `withdrawn`,
+  unless a withdrawal's event file changed on the branch during the run (the withdrawal alone, built from the file as
+  checked out, would undo that change) or a step of the rewrite failed: then nothing is pushed (`held`; corrected in
+  the pull request's review). The
   flag is a strict boolean in the source's schema, so a failed, empty, cut, 5xx or unparsable answer fails the read and
   is never a withdrawal. The data tests run
   over the archive reshaped to its event flag off, to one round hidden and to an early file with its event flag off
@@ -6255,9 +6260,11 @@ operator's page.
   repository (`GH_REPO`). The issue's kind is the last marker in its body (`<!--` in the fenced reason is broken first):
   the same kind edits the body, another kind also comments (a comment notifies, an edit does not), a clear run closes it
   with a comment, and a closed issue stays closed while the kind it was closed on repeats with no clear run between; a
-  clear run marks a closed issue `clear` (an edit), so a later finding of any kind reopens it. The issue hears the gate
+  clear run marks a closed issue `clear` (an edit), so a later finding of any kind reopens it. The new kind's marker is
+  written last, after the reopen and the comment, so a failed reopen or comment is tried again by the next run (a
+  comment can then be posted twice). The issue hears the gate
   on the whole read, on the withdrawal alone and after the rebase, and says "the branch may be red" when a withdrawal
-  went out past any of them that failed. The run ends red when the decision step did not finish, the
+  went out past any of them that failed, unless a re-gate after the rebase passed on the tree pushed. The run ends red when the decision step did not finish, the
   commit failed, the push failed three times, or the issue could not be written.
 - **Untrusted text.** The fetch log and the reason go to the summary and the issue only through
   `scripts/fenced-block.sh`; every log printed to the run's log (the fetch's, the suite's, the build's) is between
@@ -6267,8 +6274,8 @@ operator's page.
   stopped log, built from the status: event ids and counts, each checked as digits (an annotation printed inside the
   stopped log would never be processed). `runCli`'s `FAILED: <message>` line (`scripts/cli.ts`) carries the source's text
   unsanitized and is safe only because the log is printed inside the stop-commands block and fenced in the issue. The
-  commit message is the Pacific day (five hours before the run, so the night read is dated the league day it follows
-  after daylight time starts), "a fact of the file changed" and the counts ("data: refresh NCVA <day> · a fact of the file changed · power-league 2026-27: <scored> of <matches> matches
+  commit message is the Pacific day (five hours before the instant the `window` job judged, never the commit step's own
+  clock, so the night read is dated the league day it follows after daylight time starts, however long the gate took), "a fact of the file changed" and the counts ("data: refresh NCVA <day> · a fact of the file changed · power-league 2026-27: <scored> of <matches> matches
   scored"); no `${{ }}` expression appears in any `run:` block (each value reaches the shell as an environment variable;
   a test checks every run block of the workflow).
 

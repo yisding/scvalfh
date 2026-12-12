@@ -4802,7 +4802,9 @@ which settled the bullets marked "2026-12-12".
     per event file). If the gate fails on that read, only the withdrawal goes out: the committed file with just those
     results and standings taken out (the read's other changes wait for the next run's gate), committed and pushed even
     when the gate fails on it too, since what the NCVA withdraws must leave the site on the next build (narrowed in the
-    second review of item 8). The issue opens naming the event or round by id. The flag is read as a strict boolean,
+    second review of item 8). It is held (nothing pushed, the next run reads again) only when it could not be made
+    whole, or when a rebase brought in a commit that changed the same event file during the run: the withdrawal alone
+    was built from the file as checked out and would undo that change. The issue opens naming the event or round by id. The flag is read as a strict boolean,
     so a failed, empty, cut or unparsable answer fails the read and is never a withdrawal. A round that was never public
     opens no issue; the run's summary lists it.
   - *A change.* The file is written only when a fact of the file changed: its content key (everything but `fetchedAt`,

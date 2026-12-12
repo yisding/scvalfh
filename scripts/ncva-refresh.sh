@@ -20,7 +20,8 @@
 #                        `completed` false); its status names no event, or an outcome this script does not know; its exit
 #                        is not the one the status calls for (1 with a refusal, else 3 with a withdrawal, else 0); what
 #                        changed in the work tree is not what the status says was written; or a withdrawal alone is
-#                        missing
+#                        missing, or could not be put in place (an event file not put back, a copy that failed: never
+#                        a withdrawal committed half made)
 #        refused         the fetch refused an event's read (exit 1, the status names it `refused`) and no other event
 #                        withdrew anything: nothing committed
 #        private         nothing written: every current event's public flag has never been on (the state before launch)
@@ -83,9 +84,11 @@ changed_files() {
   git status --porcelain --untracked-files=all -- "$dir" | sed -n 's/^.. //p' | grep -E '^data/volleyball/ncva-[^/]*\.json$' | LC_ALL=C sort || true
 }
 
-# Put back every event file that differs from HEAD; prints true when the work tree then holds none.
+# Put back every event file that differs from HEAD, a withdrawal's included, and remove any copy a withdrawal alone
+# left beside its file; prints true when the work tree then holds none.
 restore() {
   local f
+  rm -f -- "$dir"/.ncva-*.withdrawal.tmp
   while IFS= read -r f; do
     [ -n "$f" ] || continue
     if git ls-files --error-unmatch -- "$f" > /dev/null 2>&1; then
@@ -160,13 +163,22 @@ refused_reason() {
   echo "(README, \"The NCVA league refresh\")."
 }
 
-# Put back one event file: a tracked one from HEAD, a new one removed.
+# Put back one event file: a tracked one from HEAD, a new one removed. Fails when it could not.
 put_back() {
   if git ls-files --error-unmatch -- "$1" > /dev/null 2>&1; then
-    git checkout -- "$1" 2> /dev/null || git show "HEAD:$1" > "$1" 2> /dev/null || true
+    git checkout -- "$1" 2> /dev/null
   else
     rm -f -- "$1"
   fi
+}
+
+# Put a withdrawal alone in place of its event file, whole: a copy beside it, renamed over it. Fails when it could not.
+install_alone() {
+  local new
+  new="$(dirname -- "$1")/.$(basename -- "$1").withdrawal.tmp"
+  if cp -- "$wdir/$(basename -- "$1")" "$new" && mv -- "$new" "$1"; then return 0; fi
+  rm -f -- "$new"
+  return 1
 }
 
 # The gate (scripts/ncva-gate.sh) on the work tree, its logs to the step's log: sets $result to passed, failed or timed
@@ -183,9 +195,22 @@ words() { case "$1" in passed) echo 'passed on it' ;; 'timed out') echo 'did not
 # that tree and reported, and the withdrawal committed whatever it says: what the NCVA withdraws must leave the site.
 # The rest of the read waits for the next run's gate.
 withdraw_alone() { # <why: the first lines of the reason>
-  local f
-  while IFS= read -r f; do [ -z "$f" ] || put_back "$f"; done <<< "$others"
-  while IFS= read -r f; do [ -z "$f" ] || cp -- "$wdir/$(basename -- "$f")" "$f"; done <<< "$withdrawals"
+  local f failed=''
+  while IFS= read -r f; do [ -z "$f" ] || put_back "$f" || failed+="${f} (put back) "; done <<< "$others"
+  while IFS= read -r f; do [ -z "$f" ] || install_alone "$f" || failed+="${f} (its withdrawal alone) "; done <<< "$withdrawals"
+  # A withdrawal alone only partly made is never committed (the pull request's review): the run fails, and the work
+  # tree is put back below.
+  if [ -n "$failed" ]; then
+    state=failed
+    commit=false
+    {
+      printf '%s\n' "$1"
+      echo ""
+      echo "The withdrawal alone could not be made, so nothing was committed: could not write ${failed% }. The next run"
+      echo "reads the source again."
+    } > "$reason"
+    return
+  fi
   run_gate "$tmp/ncva-wgate.txt"
   wgate="$result"
   state=withdrawn

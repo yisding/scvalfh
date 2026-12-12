@@ -28,8 +28,13 @@
 # passed the gate before the rebase) is rewritten to carry each withdrawal ALONE ($RUNNER_TEMP/ncva-withdrawal/<name>,
 # written by the fetch; every other file of the commit back as the base has it), and a STATE=withdrawn commit, which
 # already carries nothing else, is kept; either is then pushed with no further gate (state=withdrawn, the reason saying
-# why). Its later tries pull and push only: still never more than one gate. If the rebase dropped the run's commit
-# because the branch already held the same change, nothing is left to push: state=already.
+# why). Its later tries pull and push only: still never more than one gate. The withdrawal alone was built from the
+# event file as the run checked it out, so when a withdrawal's event file changed on the branch during the run (a
+# rebase that applied cleanly: a person's commit that hid another round, say), it is not laid over that change: nothing
+# is pushed (state=held; the next run reads again on top of the branch's file). A step of the rewrite that fails (a
+# checkout, a removal, a copy, a staging) holds the push the same way; nothing is amended unless every step succeeded
+# (the pull request's review). If the rebase dropped the run's commit because the branch already held the same
+# change, nothing is left to push: state=already.
 #
 # Every log the gate prints is between `::stop-commands::<token>` and `::<token>::` (scripts/ncva-gate.sh).
 #
@@ -59,24 +64,50 @@ finish() { # <state> [exit code]
 }
 
 # The run's commit as its withdrawal alone: each withdrawal's file from $RUNNER_TEMP/ncva-withdrawal, every other file
-# the commit changed as the base has it. Fails (and changes nothing) when a withdrawal alone is missing.
+# the commit changed as the base has it. Returns 1 when a withdrawal alone is missing or a step of the preparation
+# failed, and 2 when a withdrawal's event file differs between the base the run started on and the base it is now on:
+# the withdrawal alone was built from the event file as checked out, so laying it over a change made on the branch
+# during the run (a person's commit that hid another round, say) would undo that change. Every step is checked, each
+# withdrawal file is put in place whole (a copy beside it, renamed over it), and nothing is amended unless all succeeded.
 withdraw_alone() {
-  local f
+  local f new
   for f in "${withdrawals[@]}"; do [ -s "$tmp/ncva-withdrawal/$(basename -- "$f")" ] || return 1; done
+  for f in "${withdrawals[@]}"; do git diff --quiet "$start" HEAD~1 -- "$f" || return 2; done
   while IFS= read -r f; do
     [ -n "$f" ] || continue
-    if git cat-file -e "HEAD~1:$f" 2> /dev/null; then git checkout HEAD~1 -- "$f"; else git rm -q -- "$f"; fi
+    if git cat-file -e "HEAD~1:$f" 2> /dev/null; then
+      git checkout HEAD~1 -- "$f" || return 1
+    else
+      git rm -q -- "$f" || return 1
+    fi
   done <<< "$(git diff --name-only HEAD~1 HEAD)"
-  for f in "${withdrawals[@]}"; do cp -- "$tmp/ncva-withdrawal/$(basename -- "$f")" "$f" && git add -- "$f"; done
+  for f in "${withdrawals[@]}"; do
+    new="$(dirname -- "$f")/.$(basename -- "$f").withdrawal.tmp"
+    if ! { cp -- "$tmp/ncva-withdrawal/$(basename -- "$f")" "$new" && mv -- "$new" "$f"; }; then
+      [ ! -e "$new" ] || rm -- "$new"
+      return 1
+    fi
+    git add -- "$f" || return 1
+  done
   git commit -q --amend -m "data: withdraw NCVA results · a public flag turned off · the withdrawal alone · ${WCHANGE:-see the run}"
 }
 
 # A withdrawal that goes out past a failed gate, or on a base no gate ran on: alone, then pushed with no further gate.
-# Prints nothing to $reason itself; the caller says why.
+# Prints nothing to $reason itself when it goes out; the caller says why.
 exempt() {
+  local code=0
   if [ "$alone" = false ] && [ "${STATE:-}" = flag-off ]; then
-    if ! withdraw_alone; then
-      echo "The withdrawal alone could not be made (a file of \$RUNNER_TEMP/ncva-withdrawal missing, or no change left), so nothing was pushed." >> "$reason"
+    withdraw_alone || code=$?
+    if [ "$code" = 2 ]; then
+      {
+        echo "A withdrawal's event file changed on the branch during the run (a commit pushed after the run's checkout), and"
+        echo "its withdrawal alone was built from the file as checked out: laid over the branch's file it would undo that"
+        echo "change, so nothing was pushed. The next run reads the source again on top of the branch's file."
+      } >> "$reason"
+      echo "::warning::the NCVA withdrawal was not pushed: its event file changed on the branch during the run"
+      finish held
+    elif [ "$code" != 0 ]; then
+      echo "The withdrawal alone could not be made (a file of \$RUNNER_TEMP/ncva-withdrawal missing, a step of its preparation failed, or no change left), so nothing was pushed." >> "$reason"
       echo "::warning::the NCVA withdrawal was not pushed: its withdrawal alone could not be made"
       finish held
     fi
@@ -84,8 +115,10 @@ exempt() {
   alone=true
 }
 
-# The base the gate passed on: the commit under the run's own.
+# The base the gate passed on: the commit under the run's own. `start` keeps the base the run checked out (the
+# withdrawal alone was built from its event files).
 tested="$(git rev-parse HEAD~1)"
+start="$tested"
 for i in 1 2 3; do
   if ! git pull --rebase --autostash origin "$branch"; then
     conflicted="$(git diff --name-only --diff-filter=U 2> /dev/null || true)"

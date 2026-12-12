@@ -1616,6 +1616,42 @@ tests and green on its own:
      its withdrawal included, until a person reruns it; and a fetch that did not complete commits nothing, even for an
      event it finished before the error.
 
+   **Corrected after the pull request's review (2026-12-12):**
+   - The push never lays a withdrawal alone over a change made to its event file on the branch during the run. The
+     withdrawal alone is built from the file as checked out, so when a rebase that applied cleanly brought in a commit
+     to that file (one that hid another round, say), the fallback would have undone it. The push now holds (`held`,
+     nothing pushed, the next run reads again) when a withdrawal's event file differs between the base the run started
+     on and the base it is on.
+   - Every step of the push's withdrawal alone is checked (the checkout, the removal, the copy, the staging), each file
+     is put in place whole (a copy beside it, renamed over it), and nothing is amended unless all succeeded; a failure
+     holds the push. Before, a failed step was ignored and a half-made commit could go out as `withdrawn`.
+   - The refresh's withdrawal alone is checked the same way: an event file not put back, or a withdrawal alone not put
+     in place, fails the run (`failed`, nothing committed), and the work tree is put back, leftover copies included.
+     Before, the whole read could be committed as `withdrawn`. A withdrawal alone made whole is still committed whatever
+     its gate says.
+   - The issue writes the new kind's marker last: it reopens a closed issue, comments, then edits the body. Before, the
+     body went first, so a failed reopen left a closed issue marked with the new kind (read next as a person's close:
+     silence), and a failed comment left a marker that made every later run edit only. A comment can now be posted
+     twice, when the edit after it fails.
+   - A withdrawal alone whose own gate failed, then rebased, gated again and passed is `withdrawn`, not
+     `withdrawn-ungated`: the tree pushed passed. With no passing re-gate after it, the failed gate stands.
+   - The `push-held` headline names every reason a push is held (the gate or the install failed, the base moved again
+     after the one gate, or a withdrawal alone could not go out); before, it said the gate failed, which was false for
+     the other reasons.
+   - The issue's line for the flags off says the read withheld their results and leaves the headline to say whether that
+     reached the branch; before, it said the pages leave them out, also when nothing was pushed.
+   - `pnpm fetch-ncva` refuses a `--status` or `--capture` inside the `--withdrawals` folder, before anything is read.
+   - The commit's day is taken from the instant the `window` job judged (its output `now`, through env, checked again),
+     not the commit step's clock, which can be past the date line after a long gate.
+   - The workflow tests' cron check reads a wildcard hour as every hour; before, it read it as none and would have
+     passed a schedule that collides. No workflow in the repository uses one.
+   - The workflow's header, and DESIGN §42, say what a fork does: its scheduled runs are off by GitHub's default, but a
+     manual run on its default branch runs and reads TM2Sign under this site's User-Agent. No repository-name guard is
+     added (the departure above stands: a guard on the name would stop the refresh silently if the repository were
+     renamed or transferred).
+   - README's season turnover names the command for the event just archived, `pnpm fetch-ncva --event power-league
+     --season archive`: a plain `pnpm fetch-ncva` reads only `current` entries, so it no longer reads that event.
+
    8b. *The volleyball Worker deploys from GitHub Actions* (2026-12-06; option 3 under "Reviewed"), before the
    Golden State Challenge (Jan 16): the NCVA refresh deploys after its push, a workflow deploys people's commits,
    one concurrency group building `main`'s tip, a stale run leaving the upload to the newer one; then the Worker's

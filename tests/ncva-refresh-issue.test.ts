@@ -33,6 +33,8 @@ afterAll(() => {
  */
 const FAKE_GH = `#!/usr/bin/env bash
 printf '%s\\n' "gh $*" >> "$CALLS"
+# GH_FAIL: the one call (\`issue reopen\`, \`issue comment\`) that fails, as a network error would.
+[ -n "\${GH_FAIL:-}" ] && [ "$1 $2" = "$GH_FAIL" ] && exit 1
 if [ "$1 $2" = "issue list" ]; then
   prev='' fields='' query=''
   for a in "$@"; do [ "$prev" = --json ] && fields="$a"; [ "$prev" = --jq ] && query="$a"; prev="$a"; done
@@ -134,7 +136,7 @@ describe('scripts/ncva-refresh-issue.sh', () => {
     expect(clear.body.trim().endsWith('<!-- ncva-kind: clear -->')).toBe(true);
     expect(clear.stdout).toContain('closed issue #7 marked clear');
     // Weeks later, held again: reopened with a comment.
-    expect(run({ STATE: 'held', GATE: 'failed' }, { issues: [{ ...closedAs('held')[0], body: clear.body }] }).calls).toEqual([expect.stringMatching(EDIT), 'gh issue reopen 7', expect.stringMatching(COMMENT)]);
+    expect(run({ STATE: 'held', GATE: 'failed' }, { issues: [{ ...closedAs('held')[0], body: clear.body }] }).calls).toEqual(['gh issue reopen 7', expect.stringMatching(COMMENT), expect.stringMatching(EDIT)]);
     // An issue from before the marker is marked too.
     expect(run({ STATE: 'unchanged' }, { issues: closed7 }).calls).toEqual([expect.stringMatching(EDIT)]);
   });
@@ -189,6 +191,11 @@ describe('scripts/ncva-refresh-issue.sh', () => {
     ['flag-off', { GATE: 'passed', REGATE: 'failed', HIDDEN: 'event 2585', PUSH: 'withdrawn', COMMIT: 'success' }, 'withdrawn-ungated', 'after the rebase: `failed`'],
     ['withdrawn', { GATE: 'failed', WGATE: 'passed', REGATE: 'failed', PUSH: 'pushed', COMMIT: 'success' }, 'withdrawn-ungated', 'after the rebase: `failed`'],
     ['withdrawn', { GATE: 'failed', WGATE: 'passed', REGATE: 'timed out', PUSH: 'pushed', COMMIT: 'success' }, 'withdrawn-ungated', 'after the rebase: `timed out`'],
+    // The withdrawal alone's own gate failed, then a re-gate after the rebase passed on the tree pushed: that pass
+    // stands (the pull request's review). With no re-gate after it, the failed gate stands.
+    ['withdrawn', { GATE: 'failed', WGATE: 'failed', REGATE: 'passed', PUSH: 'pushed', COMMIT: 'success' }, 'withdrawn', 'its withdrawal was committed alone'],
+    ['withdrawn', { GATE: 'failed', WGATE: 'timed out', REGATE: 'not run', PUSH: 'pushed', COMMIT: 'success' }, 'withdrawn-ungated', 'the branch\'s suite or build may now be red'],
+    ['withdrawn', { GATE: 'failed', WGATE: 'failed', REGATE: 'passed', PUSH: 'withdrawn', COMMIT: 'success' }, 'withdrawn-ungated', 'the branch\'s suite or build may now be red'],
     ['written', { PUSH: 'held', COMMIT: 'success' }, 'push-held', 'The commit was not pushed'],
     ['written', { PUSH: 'conflict', COMMIT: 'success' }, 'push-conflict', 'a commit to the same event file reached the branch'],
     ['written', { PUSH: 'failed', COMMIT: 'success' }, 'push-failed', 'The commit could not be pushed'],
@@ -212,17 +219,17 @@ describe('scripts/ncva-refresh-issue.sh', () => {
       ['none', { STATE: 'refused' }],
     ] as const) {
       const r = run(env, { issues: openAs(from) });
-      expect(r.calls, `${from} to ${env.STATE}`).toEqual([expect.stringMatching(EDIT), expect.stringMatching(COMMENT)]);
+      expect(r.calls, `${from} to ${env.STATE}`).toEqual([expect.stringMatching(COMMENT), expect.stringMatching(EDIT)]);
       expect(r.comment).toMatch(/^Now: \*\*/);
       expect(r.comment).toContain('https://github.com/o/r/actions/runs/9');
     }
     // An issue with no marker (written before the marker) is another kind.
-    expect(run({ STATE: 'failed' }, { issues: open7 }).calls).toEqual([expect.stringMatching(EDIT), expect.stringMatching(COMMENT)]);
+    expect(run({ STATE: 'failed' }, { issues: open7 }).calls).toEqual([expect.stringMatching(COMMENT), expect.stringMatching(EDIT)]);
   });
 
   it('reopens a closed issue with a comment for a new kind, never opening a second; one a person closed stays closed on the same kind', () => {
-    expect(run({ STATE: 'failed' }, { issues: closedAs('clear') }).calls).toEqual([expect.stringMatching(EDIT), 'gh issue reopen 7', expect.stringMatching(COMMENT)]);
-    expect(run({ STATE: 'held', GATE: 'failed' }, { issues: closedAs('no-age-groups') }).calls).toEqual([expect.stringMatching(EDIT), 'gh issue reopen 7', expect.stringMatching(COMMENT)]);
+    expect(run({ STATE: 'failed' }, { issues: closedAs('clear') }).calls).toEqual(['gh issue reopen 7', expect.stringMatching(COMMENT), expect.stringMatching(EDIT)]);
+    expect(run({ STATE: 'held', GATE: 'failed' }, { issues: closedAs('no-age-groups') }).calls).toEqual(['gh issue reopen 7', expect.stringMatching(COMMENT), expect.stringMatching(EDIT)]);
     // A person closed it while it said no-age-groups: the same state twelve hours later is no news.
     const left = run({ STATE: 'no-age-groups' }, { issues: closedAs('no-age-groups') });
     expect(left.calls).toEqual([]);
@@ -235,6 +242,39 @@ describe('scripts/ncva-refresh-issue.sh', () => {
     ];
     expect(run({ STATE: 'held', GATE: 'failed' }, { issues: many }).calls).toEqual([expect.stringMatching(/^gh issue edit 5 --body-file /)]);
     expect(run({ STATE: 'unchanged' }, { issues: many }).calls).toEqual([expect.stringMatching(/^gh issue edit 5 /), expect.stringMatching(/^gh issue close 5 /)]);
+  });
+
+  it('writes the new kind\'s marker last: a reopen or a comment that fails leaves the old marker, so the next run tries again (the pull request\'s review)', () => {
+    // The reopen fails: no comment, and the body (with the new marker) is not written.
+    const reopen = run({ STATE: 'failed', GH_FAIL: 'issue reopen' }, { issues: closedAs('held') });
+    expect(reopen.status).not.toBe(0);
+    expect(reopen.calls).toEqual(['gh issue reopen 7']);
+    expect(reopen.body).toBe('');
+    // So the next run still sees a closed issue marked held, not a person's close of failed: it reopens and notifies.
+    expect(run({ STATE: 'failed' }, { issues: closedAs('held') }).calls).toEqual(['gh issue reopen 7', expect.stringMatching(COMMENT), expect.stringMatching(EDIT)]);
+    // The comment fails, on a closed issue or an open one: the body is not written, so the next run comments again.
+    for (const issues of [closedAs('held'), openAs('held')]) {
+      const comment = run({ STATE: 'failed', GH_FAIL: 'issue comment' }, { issues });
+      expect(comment.status).not.toBe(0);
+      expect(comment.calls.some((c) => EDIT.test(c)), issues[0].state).toBe(false);
+      expect(comment.body).toBe('');
+    }
+    // Kept: the same kind on an open issue edits only, and a person's close holds while the same kind repeats.
+    expect(run({ STATE: 'failed' }, { issues: openAs('failed') }).calls).toEqual([expect.stringMatching(EDIT)]);
+    expect(run({ STATE: 'failed' }, { issues: closedAs('failed') }).calls).toEqual([]);
+  });
+
+  it('words a held push so it is true for every hold, and says the flags off were withheld by the read, not that the pages omit them (the pull request\'s review)', () => {
+    // Held with the gate passed (the base moved again after it), and held for a withdrawal's event file changed on the branch.
+    for (const REGATE of ['passed', 'failed']) {
+      const r = run({ STATE: 'flag-off', GATE: 'passed', REGATE, PUSH: 'held', COMMIT: 'success', HIDDEN: 'event 2585' }, { reason: 'why\n' });
+      expect(r.body).toContain('**The commit was not pushed:** the branch moved during the run, and the push was held (why: below;');
+      expect(r.body).not.toContain('failed on the rebased tree.');
+      // The flags off: what the read withheld; the headline says it did not reach the branch.
+      expect(r.body).toContain('**Public flags off in the file as read:** event 2585. The read withheld their results');
+      expect(r.body).not.toContain('left out of the file and the pages');
+    }
+    for (const PUSH of ['conflict', 'failed']) expect(run({ STATE: 'flag-off', GATE: 'passed', PUSH, COMMIT: 'success', HIDDEN: 'event 2585' }).body).not.toContain('left out of the file and the pages');
   });
 
   it('leaves the issue as it is when the refresh reached no verdict: an unknown is not a clear', () => {

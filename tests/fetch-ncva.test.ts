@@ -509,6 +509,28 @@ describe('scripts/fetch-ncva.ts', () => {
     await expect(run(upstream().fetchImpl, ['--withdrawals', dir])).rejects.toThrow(/--withdrawals .* is the event files' folder/);
   });
 
+  it('refuses a --status or --capture inside the --withdrawals folder, before anything is read (the pull request\'s review)', async () => {
+    writeFileSync(out, formatNcvaEventFile(base));
+    const w = path.join(dir, 'w');
+    mkdirSync(w);
+    const alone = path.join(w, 'ncva.json');
+    writeFileSync(alone, 'a withdrawal alone\n');
+    for (const [flag, target] of [
+      ['--status', alone],
+      ['--capture', alone],
+      ['--status', path.join(w, 'sub', 'status.json')],
+      ['--capture', path.join(dir, 'x', '..', 'w', 'capture.json')],
+      ['--status', w],
+    ] as const) {
+      const { fetchImpl, calls } = upstream();
+      await expect(run(fetchImpl, ['--withdrawals', w, flag, target]), `${flag} ${target}`).rejects.toThrow(/is inside the --withdrawals folder/);
+      expect(calls, `${flag} ${target}`).toEqual([]);
+      expect(readFileSync(alone, 'utf8')).toBe('a withdrawal alone\n');
+    }
+    // Beside it is fine.
+    expect(await run(upstream().fetchImpl, ['--withdrawals', w, '--status', path.join(dir, 'status.json'), '--capture', path.join(dir, 'wcapture.json')])).toBe(0);
+  });
+
   it('never reads a failed, empty, cut or malformed answer as a flag turned off: the read fails, nothing is written', async () => {
     const committed = formatNcvaEventFile(base);
     const w = path.join(dir, 'w');

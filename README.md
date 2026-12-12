@@ -526,10 +526,11 @@ puts back whatever it does not commit. The gate is the suite and the volleyball 
 else: it does not run the typecheck, the lint, the Worker build, the smoke test or the axe pass, so it does not stand in
 for everything ci would have caught (below). The workflow commits the event file (`data: refresh NCVA <day> · a fact of
 the file changed · power-league 2026-27: <scored> of <matches> matches scored`; `<day>` is the Pacific date five hours
-before the run, so the night read, 00:20 PDT from Mar 14, is dated the league day it follows) and pushes it with the
-festival's retried push (`scripts/ncva-push.sh`: pull with rebase, three tries, never a force; the gate again, once,
-after a rebase that moved the base, with `pnpm install --frozen-lockfile` first when the rebase changed `package.json` or
-`pnpm-lock.yaml`; a base that moves again after that gate holds the push), writes the run's summary and keeps one issue,
+before the run's start as the window job read it, so the night read, 00:20 PDT from Mar 14, is dated the league day it
+follows, however long the gate took) and pushes it with the festival's retried push (`scripts/ncva-push.sh`: pull with
+rebase, three tries, never a force; the gate again, once, after a rebase that moved the base, with `pnpm install
+--frozen-lockfile` first when the rebase changed `package.json` or `pnpm-lock.yaml`; a base that moves again after that
+gate holds the push), writes the run's summary and keeps one issue,
 "NCVA league refresh" (`scripts/ncva-refresh-issue.sh`). Its own concurrency group is `update-data-ncva`; its permissions
 `contents: write` and `issues: write`; no secret. One bound, `SUITE_TIMEOUT` (25 minutes, ci's gates job has 20), holds
 the suite in every gate, and `BUILD_TIMEOUT` (20 minutes) the build. The refresh step's timeout (120 minutes) fits the
@@ -545,8 +546,10 @@ withdrawal alone is gated, and it is committed and pushed whatever that gate say
 withdrawn results published. New scores, new or renamed teams and rows whose club is unmapped wait for the next run's
 gate, and the issue says so. The same holds per event file with two current events: another event's new read waits, and
 another event's refused read never holds a withdrawal back. After a rebase, a failed gate (or a base that moved again)
-pushes the withdrawal alone and nothing else. When a gate failed on what went out, the issue says the branch may be red
-until a person fixes it. A failed, empty or cut answer, a server error or an answer that does not parse fails the read
+pushes the withdrawal alone and nothing else, unless the withdrawal's event file itself changed on the branch during the
+run: the withdrawal alone was built from the file as checked out and would undo that change, so nothing is pushed and the
+next run reads again. When a gate failed on what went out, and no later gate passed on the tree pushed, the issue says
+the branch may be red until a person fixes it. A failed, empty or cut answer, a server error or an answer that does not parse fails the read
 (the flag is read as a strict boolean), so it is never taken for a withdrawal. If the volleyball build itself fails, the
 deploy fails and the site keeps the old pages until that is fixed.
 
@@ -563,11 +566,11 @@ else reports it.
 | a fact changed, the gate passes | the file, committed and pushed | green | closed |
 | a fact changed, the gate fails or times out | nothing: the file is put back | green | open, with the gate's failure |
 | a flag that was on turned off, the gate passes on the whole read | the file, committed and pushed | green | open, naming the flags by id |
-| a flag that was on turned off, the gate fails on the whole read (or another event's read was refused) | the withdrawal alone, committed and pushed whatever its own gate says; the rest waits | green | open; "the branch may be red" when the gate failed on the withdrawal alone or after the rebase |
+| a flag that was on turned off, the gate fails on the whole read (or another event's read was refused) | the withdrawal alone, committed and pushed whatever its own gate says; the rest waits | green | open; "the branch may be red" when the gate failed after the rebase, or on the withdrawal alone with no passing gate after a rebase |
 | a round never public (its flag off since the league began) | as above, its results left out | green | no issue for it: the summary lists it |
 | the fetch fails or times out, or reads no event, or gives an outcome the script does not know | nothing: the old file stays | green | open, with the fetch's last lines |
 | the fetch refuses the read (a scored match dropped, more lost than a live season loses) | nothing | green | open: a person reads it and reruns by hand (below) |
-| the push held after a rebase (the gate or the install before it failed on the rebased tree, or the base moved again after the one gate; a withdrawal goes out alone instead) | the commit stays in the run only | green | open, with the gate's failure |
+| the push held after a rebase (the gate or the install before it failed on the rebased tree, or the base moved again after the one gate; a withdrawal goes out alone instead, unless its event file changed on the branch during the run or its withdrawal alone could not be made) | the commit stays in the run only | green | open, with the reason |
 | the rebase conflicted (a person committed the event file during the run) | nothing pushed; not retried | green | open: the branch's file stands, the next run reads again on top of it |
 | the push rejected three times | the commit stays in the run only | red | open |
 | past the last day, or a manual run on another branch | nothing: the refresh job is skipped | green (a warning past the day) | untouched |
@@ -624,7 +627,9 @@ retry; the hand-made file stands and the next run reads the source again on top 
 
 **Turning the season over.** For the 2028 league: a new `current` entry in the registry (and the 2027 one becomes
 `archive` when the build rolls, "Rolling a build to a new season"), and `NCVA_READ_BEFORE` in the workflow moved to the
-day after the new league's last day. Rewrite the NCVA block of `tests/workflows.test.ts` with them: it hard-codes the 2027
+day after the new league's last day. Once the 2027 entry is `archive`, neither the workflow nor a plain `pnpm fetch-ncva`
+reads it again (both read only `current` entries): its file under the archive's name is fetched by name, `pnpm
+fetch-ncva --event power-league --season archive`, and the plain `pnpm fetch-ncva` reads the new current event. Rewrite the NCVA block of `tests/workflows.test.ts` with them: it hard-codes the 2027
 dates (it reads the last `event_dates` entry from the captured event 2585 record) and the event-2585 fixture its refresh
 tests run on.
 
@@ -3983,8 +3988,10 @@ object, and `lib/sports/seasons.ts` computes what is named after a season from a
    `scripts/smoke-server.sh`. The archive holds one season: the old address becomes a 404. In the volleyball build
    the NCVA event files move with it: `lib/ncva/events.ts` names each event by season slot (`current`, `archive`), so
    each entry's `eventId` is changed to the event its slot names in the new season, the files are fetched under
-   their new names (`pnpm fetch-ncva`) and the old ones deleted; nothing imports them, and step 3's test lists the
-   names `seasonFileNames` computes.
+   their new names and the old ones deleted. A plain `pnpm fetch-ncva` reads only the `current` entries, so the event
+   just archived is fetched by name, `pnpm fetch-ncva --event power-league --season archive` (each `archive` entry's
+   key), and the new current event by the plain `pnpm fetch-ncva` once its results are public (until then it writes
+   nothing). Nothing imports them, and step 3's test lists the names `seasonFileNames` computes.
 7. **The season's dates and league facts**: each section's `seasonWindow` and key dates and each league's config
    (`lib/league-config/**`; MaxPreps' league ids change every season), and the refresh workflow's months and, for
    field hockey, `SEASON_START` / `SEASON_END` in `.github/workflows/update-data.yml`, which

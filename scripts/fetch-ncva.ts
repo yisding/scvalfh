@@ -46,7 +46,8 @@
  *     given; fewer lost matches or rows are written and listed in the log;
  *   - --replay builds from a capture only into --out, never a registered event's committed file (refused before
  *     anything is read); --capture saves the read's answers, on a dry run and a failure too, never over an event
- *     file (a committed one or this run's --out; refused the same way); a dry run writes no event file and never exits 3;
+ *     file (a committed one or this run's --out; refused the same way); neither --capture nor --status is taken inside
+ *     the --withdrawals folder (refused the same way); a dry run writes no event file and never exits 3;
  *   - the file is written only when its content key (everything but `fetchedAt`) differs from the committed file's,
  *     whole or not at all (a temporary file beside it, renamed over it).
  * Each team's club slug comes from `clubSlugs` in data/volleyball/club-rosters.json (`tm2-<club name>` → a record of
@@ -279,6 +280,15 @@ function samePath(a: string, b: string): boolean {
   return path.resolve(a) === path.resolve(b) || realPath(a) === realPath(b);
 }
 
+/** Whether `p` is the folder `dir` or inside it (resolved, and as realpaths). */
+function isInside(p: string, dir: string): boolean {
+  const within = (a: string, d: string) => {
+    const rel = path.relative(d, a);
+    return rel === '' || (rel !== '..' && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel));
+  };
+  return within(path.resolve(p), path.resolve(dir)) || within(realPath(p), realPath(dir));
+}
+
 /**
  * Write an event file whole or not at all: the text goes to a temporary file beside `out`, then is renamed over it,
  * so a failed write leaves the file as it was (and no temporary file). `write` is the test seam.
@@ -331,6 +341,12 @@ export async function main(
   }
   if (args.withdrawals !== null && [...committed, ...args.events.map(outOf)].some((c) => samePath(args.withdrawals!, path.dirname(c)))) {
     throw new Error(`--withdrawals ${args.withdrawals} is the event files' folder: a withdrawal alone is written beside them, never over one\n${USAGE}`);
+  }
+  // Nor is the status or the capture written inside the withdrawals' folder, where it could land on a withdrawal alone.
+  for (const [flag, file] of [['--status', args.status], ['--capture', args.capture]] as const) {
+    if (args.withdrawals !== null && file !== null && isInside(file, args.withdrawals)) {
+      throw new Error(`${flag} ${file} is inside the --withdrawals folder ${args.withdrawals}: it is written beside the withdrawals, never among them\n${USAGE}`);
+    }
   }
   const clubSlugs = seams.clubSlugs ?? readClubSlugs();
 

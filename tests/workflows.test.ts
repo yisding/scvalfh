@@ -1834,15 +1834,21 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
   });
 
   it('starts on no :00 minute, in hours no other workflow\'s cron uses (clear of the shared update-data group\'s hours)', () => {
-    const hours = new Set(crons.flatMap((c) => [...cronField(c.split(' ')[1], 0, 23)!]));
+    // The hours a line fires in: a wildcard (`*`, null from cronField) is every hour, never none (the pull request's
+    // review: read as none, a schedule of every hour passed).
+    const hoursOf = (cron: string) => cronField(cron.split(' ')[1], 0, 23) ?? new Set(Array.from({ length: 24 }, (_, h) => h));
+    const hours = new Set(crons.flatMap((c) => [...hoursOf(c)]));
     expect([...hours].sort((a, b) => a - b)).toEqual([7, 13]);
     for (const c of crons) expect(c.split(' ')[0], c).not.toBe('0');
+    const clash = (cron: string) => [...hoursOf(cron)].filter((h) => hours.has(h));
     for (const other of OTHERS) {
-      for (const m of read(other).matchAll(/^ +- cron: '([^']+)'$/gm)) {
-        const theirs = cronField(m[1].split(' ')[1], 0, 23) ?? new Set<number>();
-        expect([...theirs].filter((h) => hours.has(h)), `${other}: ${m[1]}`).toEqual([]);
-      }
+      for (const m of read(other).matchAll(/^ +- cron: '([^']+)'$/gm)) expect(clash(m[1]), `${other}: ${m[1]}`).toEqual([]);
     }
+    // The check catches a line of every hour, or every other one, and passes one clear of 7 and 13.
+    expect(clash('15 * * * *')).toEqual([7, 13]);
+    expect(clash('15 */2 * * *')).toEqual([]);
+    expect(clash('15 1-23/2 * * *')).toEqual([7, 13]);
+    expect(clash('15 6,8 * * *')).toEqual([]);
   });
 
   it('works on every run to the night read of the league\'s last day (07:20 UTC on May 24, 2027) and on none after, in any year', () => {
@@ -2045,7 +2051,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
         const r = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(step)], {
           cwd: dir,
           encoding: 'utf8',
-          env: { ...process.env, STATE: 'written', FILES: 'data/volleyball/ncva-power-league-2026-27.json', CHANGE: 'power-league 2026-27: 12 of 400 matches scored', ...env },
+          env: { ...process.env, STATE: 'written', FILES: 'data/volleyball/ncva-power-league-2026-27.json', CHANGE: 'power-league 2026-27: 12 of 400 matches scored', JUDGED: '2027-01-09T13:20:00Z', ...env },
         });
         expect(r.status, r.stderr).toBe(0);
         return git('show', '--name-only', '--format=%s', 'HEAD').stdout.trim().split('\n');
@@ -2058,7 +2064,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(git('status', '--porcelain').stdout.trim()).toBe('M other.txt');
       // The withdrawal alone says so.
       writeFileSync(path.join(dir, 'data', 'volleyball', 'ncva-power-league-2026-27.json'), 'alone\n');
-      expect(commit({ STATE: 'withdrawn', CHANGE: 'power-league 2026-27: 300 of 390 matches scored', NOW: '2027-01-10T07:20:00Z' })[0]).toBe(
+      expect(commit({ STATE: 'withdrawn', CHANGE: 'power-league 2026-27: 300 of 390 matches scored', JUDGED: '2027-01-10T07:20:00Z' })[0]).toBe(
         'data: withdraw NCVA results 2027-01-09 · a public flag turned off · the withdrawal alone · power-league 2026-27: 300 of 390 matches scored',
       );
     } finally {
@@ -2068,8 +2074,31 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
 
   it('dates the commit by the league day: the night read after daylight time starts is still the day it follows (second review, 8)', () => {
     const step = stepBody(yml, 'Commit the data that changed');
-    const line = runBlock(step).split('\n').find((l) => l.includes('DAY='))!;
-    const day = (now: string) => spawnSync('bash', ['-euc', `${line}; echo "$DAY"`], { encoding: 'utf8', env: { ...process.env, NOW: now } }).stdout.trim();
+    // The day comes from the instant the window job judged (its output `now`), through env, never this step's clock.
+    expect(yml).toMatch(/^ {6}now: \$\{\{ steps\.check\.outputs\.now \}\}$/m);
+    expect(runBlock(windowStep)).toContain('echo "now=${now}" >> "$GITHUB_OUTPUT"');
+    expect(step).toContain('JUDGED: ${{ needs.window.outputs.now }}');
+    const block = runBlock(step);
+    // The block up to the day: its check of the time, then DAY. `clock` is what the step's own `date` would read
+    // (NOW, the stand-in the step read before the pull request's review); `judged` the window job's output.
+    const head = block.slice(0, block.indexOf('\n', block.indexOf('DAY=')));
+    const dayAt = (judged: string, clock = judged) => {
+      const r = spawnSync('bash', ['-euc', `${head}\necho "$DAY"`], { encoding: 'utf8', env: { ...process.env, NOW: clock, JUDGED: judged } });
+      return r.status === 0 ? r.stdout.trim() : `exit ${r.status}`;
+    };
+    // The window job's own output for an instant, as the commit step receives it.
+    const judgedBy = (now: string) => {
+      const dir = mkdtempSync(path.join(tmpdir(), 'ncva-window-'));
+      try {
+        const out = path.join(dir, 'out');
+        writeFileSync(out, '');
+        spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(windowStep)], { encoding: 'utf8', env: { ...process.env, NOW: now, NCVA_READ_BEFORE: readBefore, GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: path.join(dir, 'summary') } });
+        return /^now=(.*)$/m.exec(readFileSync(out, 'utf8'))?.[1] ?? '';
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    };
+    const day = (now: string) => dayAt(judgedBy(now));
     // Pacific standard time: the night read (07:20 UTC, 23:20 PST) and the morning read (13:20 UTC, 05:20 PST).
     expect(day('2027-01-10T07:20:00Z')).toBe('2027-01-09');
     expect(day('2027-01-09T13:20:00Z')).toBe('2027-01-09');
@@ -2080,6 +2109,12 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     expect(day('2027-03-14T07:20:00Z')).toBe('2027-03-13');
     expect(day('2027-03-15T07:20:00Z')).toBe('2027-03-14');
     expect(day('2027-05-24T09:20:00Z')).toBe('2027-05-23');
+    // A night read started late, at 12:40 UTC (04:40 PST, the league day Jan 9), whose gate ran past 13:00 UTC, the
+    // date line: it commits at 13:50, and is still dated Jan 9 (the pull request's review).
+    expect(dayAt(judgedBy('2027-01-10T12:40:00Z'), '2027-01-10T13:50:00Z')).toBe('2027-01-09');
+    // No time from the window job (or one its regex would refuse) fails the step rather than dating by the clock.
+    expect(dayAt('', '2027-01-10T13:50:00Z')).toBe('exit 1');
+    expect(dayAt('2027-01-10 12:40', '2027-01-10T13:50:00Z')).toBe('exit 1');
   });
 
   it('writes a summary whose source text (the fetch log, the reason) is fenced, and says what is missing', () => {
@@ -2112,6 +2147,24 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
   });
 
   /**
+   * Stand-ins for a failing step (the pull request's review): `cp` that fails when an argument holds $CP_FAIL, and `git`
+   * whose `checkout` and `show` fail when an argument is $GIT_FAIL (or `HEAD:` it); every other call is the real one.
+   */
+  function failingTools(bin: string, which: { cp?: boolean; git?: boolean }) {
+    const real = (name: string) => spawnSync('bash', ['-c', `command -v ${name}`], { encoding: 'utf8' }).stdout.trim();
+    if (which.cp) {
+      writeFileSync(path.join(bin, 'cp'), `#!/usr/bin/env bash\nfor a in "$@"; do case "$a" in *"$CP_FAIL"*) echo "cp: cannot copy" >&2; exit 1 ;; esac; done\nexec ${real('cp')} "$@"\n`, { mode: 0o755 });
+    }
+    if (which.git) {
+      writeFileSync(
+        path.join(bin, 'git'),
+        `#!/usr/bin/env bash\nfor a in "$@"; do if [ "$a" = "$GIT_FAIL" ] || [ "$a" = "HEAD:$GIT_FAIL" ]; then case "$1" in checkout | show) exit 1 ;; esac; fi; done\nexec ${real('git')} "$@"\n`,
+        { mode: 0o755 },
+      );
+    }
+  }
+
+  /**
    * scripts/ncva-refresh.sh in a scratch git repo holding the archive's file (and the current one's where a case says),
    * with a stand-in pnpm: `pnpm --silent fetch-ncva --status <file>` runs $FETCH_DO (the files it writes), writes
    * $FETCH_STATUS to the status file, prints $FETCH_LOG and exits $FETCH_EXIT; `pnpm test` records the tree it ran on,
@@ -2132,7 +2185,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
     const off = (extra: Record<string, unknown> = {}) => ev('written', { flagsTurnedOff: 1, hidden: ['event 2585'], scored: 0, withdrawal: { matches: 390, scored: 300 }, ...extra });
     const status = (completed: boolean, ...events: unknown[]) => JSON.stringify({ completed, events });
 
-    function refresh(opts: { committedCurrent?: string; committedOther?: string; suiteFailOn?: string; fetchDo?: string; status?: string | null; exit?: number; log?: string; suite?: number; suiteSleep?: number; suiteTimeout?: string; fetchSleep?: number; fetchTimeout?: string; buildFailAt?: string; buildLog?: string; suiteLog?: string }) {
+    function refresh(opts: { committedCurrent?: string; committedOther?: string; suiteFailOn?: string; fetchDo?: string; status?: string | null; exit?: number; log?: string; suite?: number; suiteSleep?: number; suiteTimeout?: string; fetchSleep?: number; fetchTimeout?: string; buildFailAt?: string; buildLog?: string; suiteLog?: string; cpFail?: string; gitFail?: string }) {
       const dir = mkdtempSync(path.join(tmpdir(), 'ncva-refresh-'));
       try {
         const repo = path.join(dir, 'repo');
@@ -2169,6 +2222,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
           ].join('\n'),
           { mode: 0o755 },
         );
+        failingTools(bin, { cp: opts.cpFail !== undefined, git: opts.gitFail !== undefined });
         const git = (...args: string[]) => spawnSync('git', args, { cwd: repo, encoding: 'utf8' });
         git('init', '-q');
         git('config', 'user.email', 'a@b.c');
@@ -2204,6 +2258,8 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
             BUILD_LOG: opts.buildLog ?? 'built',
             ...(opts.suiteTimeout ? { SUITE_TIMEOUT: opts.suiteTimeout } : {}),
             ...(opts.fetchTimeout ? { FETCH_TIMEOUT: opts.fetchTimeout } : {}),
+            CP_FAIL: opts.cpFail ?? '',
+            GIT_FAIL: opts.gitFail ?? '',
           },
         });
         const raw = readFileSync(out, 'utf8');
@@ -2320,6 +2376,33 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       const plain = refresh({ committedCurrent: 'committed\n', committedOther: 'other committed\n', fetchDo: `${withdrawing(CURRENT, 'flag off', 'alone')}; echo "other new score" > ${OTHER}`, exit: 3, status: status(true, off(), other('written')), suite: 1 });
       expect(plain.outputs).toMatchObject({ state: 'withdrawn', files: CURRENT });
       expect(plain.other).toBe('other committed\n');
+    });
+
+    it('never commits a withdrawal alone only partly made: a put-back or a copy that fails fails the run, and the work tree is put back (the pull request\'s review)', () => {
+      // The withdrawal alone's copy fails: before, the whole read (flag off and a new score) was committed as `withdrawn`.
+      const copy = refresh({ committedCurrent: 'committed\n', fetchDo: withdrawing(CURRENT, 'flag off and a new score', 'alone'), exit: 3, status: status(true, off()), suiteFailOn: 'new score', cpFail: 'ncva-withdrawal/' });
+      expect(copy.outputs).toMatchObject({ state: 'failed', commit: 'false', files: '', withdrawals: '', wchange: '', restored: 'true' });
+      expect(copy.current).toBe('committed\n');
+      expect(copy.dirty).toBe('');
+      expect(copy.reason).toContain('The withdrawal alone could not be made, so nothing was committed');
+      expect(copy.reason).toContain(`${CURRENT} (its withdrawal alone)`);
+      // Another event's file cannot be put back: before, its ungated new read was committed beside the withdrawal.
+      const back = refresh({
+        committedCurrent: 'committed\n',
+        committedOther: 'other committed\n',
+        fetchDo: `${withdrawing(CURRENT, 'flag off', 'alone')}; echo "other new score" > ${OTHER}`,
+        exit: 3,
+        status: status(true, off(), other('written')),
+        suiteFailOn: 'new score',
+        gitFail: OTHER,
+      });
+      expect(back.outputs).toMatchObject({ state: 'failed', commit: 'false', files: '' });
+      expect(back.reason).toContain(`${OTHER} (put back)`);
+      // The withdrawal's own file is put back too; the one git would not give back is said.
+      expect(back.current).toBe('committed\n');
+      expect(back.outputs.restored).toBe('false');
+      // Made whole, it is committed as before.
+      expect(refresh({ committedCurrent: 'committed\n', fetchDo: withdrawing(CURRENT, 'flag off and a new score', 'alone'), exit: 3, status: status(true, off()), suiteFailOn: 'new score', cpFail: 'no-such-path' }).outputs).toMatchObject({ state: 'withdrawn', commit: 'true', files: CURRENT });
     });
 
     it('never takes the exit code alone for a withdrawal: an exit the status does not call for, or a missing withdrawal alone, fails the run', () => {
@@ -2483,7 +2566,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
   describe('scripts/ncva-push.sh', () => {
     const CURRENT = 'data/volleyball/ncva-power-league-2026-27.json';
     const OTHER = 'data/volleyball/ncva-premier-league-2026-27.json';
-    function push(opts: { moved?: boolean; samePatch?: boolean; conflict?: boolean; refuse?: number; suite?: number; buildFailAt?: string; state?: string; withdrawal?: boolean; movedAgain?: boolean; deps?: boolean; install?: number; other?: boolean }) {
+    function push(opts: { moved?: boolean; samePatch?: boolean; conflict?: boolean; refuse?: number; suite?: number; buildFailAt?: string; state?: string; withdrawal?: boolean; movedAgain?: boolean; deps?: boolean; install?: number; other?: boolean; base?: string; read?: string; alone?: string; branchEdit?: string; two?: boolean; cpFail?: string; gitFail?: string }) {
       const dir = mkdtempSync(path.join(tmpdir(), 'ncva-push-'));
       try {
         const run = (cwd: string, ...args: string[]) => {
@@ -2503,7 +2586,9 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
         run(seed, 'config', 'user.email', 'a@b.c');
         run(seed, 'config', 'user.name', 'n');
         mkdirSync(path.join(seed, 'data', 'volleyball'), { recursive: true });
-        writeFileSync(path.join(seed, CURRENT), 'read 1\n');
+        writeFileSync(path.join(seed, CURRENT), opts.base ?? 'read 1\n');
+        // A second event whose flag turned off too, committed before the run.
+        if (opts.two) writeFileSync(path.join(seed, OTHER), 'other 1\n');
         writeFileSync(path.join(seed, 'clubs.txt'), 'ties 1\n');
         writeFileSync(path.join(seed, 'package.json'), '{"v":1}\n');
         run(seed, 'add', '.');
@@ -2513,7 +2598,8 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
         run(dir, 'clone', '-q', '--depth', '1', `file://${origin}`, repo);
         run(repo, 'config', 'user.email', 'bot@b.c');
         run(repo, 'config', 'user.name', 'bot');
-        writeFileSync(path.join(repo, CURRENT), 'read 2\n');
+        writeFileSync(path.join(repo, CURRENT), opts.read ?? 'read 2\n');
+        if (opts.two) writeFileSync(path.join(repo, OTHER), 'other 2\n');
         // A second event's first file in the same commit: the withdrawal alone leaves it out.
         if (opts.other) {
           writeFileSync(path.join(repo, OTHER), 'other read\n');
@@ -2523,7 +2609,8 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
         // The withdrawal alone, as scripts/ncva-refresh.sh leaves it for the push.
         if (opts.withdrawal) {
           mkdirSync(path.join(temp, 'ncva-withdrawal'));
-          writeFileSync(path.join(temp, 'ncva-withdrawal', path.basename(CURRENT)), 'read 1, withdrawn\n');
+          writeFileSync(path.join(temp, 'ncva-withdrawal', path.basename(CURRENT)), opts.alone ?? 'read 1, withdrawn\n');
+          if (opts.two) writeFileSync(path.join(temp, 'ncva-withdrawal', path.basename(OTHER)), 'other 1, withdrawn\n');
         }
         const upstream = (file: string, text: string, message: string) => {
           writeFileSync(path.join(seed, file), text);
@@ -2532,6 +2619,8 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
         };
         if (opts.samePatch) upstream(CURRENT, 'read 2\n', 'the same refresh, pushed by hand');
         if (opts.conflict) upstream(CURRENT, 'read by a person\n', 'a person read it by hand');
+        // A change to the event file that the rebase applies cleanly (another part of it).
+        if (opts.branchEdit !== undefined) upstream(CURRENT, opts.branchEdit, 'a person hid another round');
         if (opts.moved) upstream('clubs.txt', 'ties 2\n', 'a tie added');
         if (opts.deps) upstream('package.json', '{"v":2}\n', 'a dependency bumped');
         // Refuses the first `refuse` pushes (every one with Infinity), counting each attempt.
@@ -2557,6 +2646,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
           ].join('\n'),
           { mode: 0o755 },
         );
+        failingTools(bin, { cp: opts.cpFail !== undefined, git: opts.gitFail !== undefined });
         const out = path.join(dir, 'output');
         const calls = path.join(dir, 'calls');
         writeFileSync(out, '');
@@ -2574,7 +2664,9 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
             INSTALL_STATUS: String(opts.install ?? 0),
             BUILD_FAIL_AT: opts.buildFailAt ?? '',
             STATE: opts.state ?? 'written',
-            WITHDRAWALS: opts.withdrawal ? CURRENT : '',
+            WITHDRAWALS: opts.withdrawal ? (opts.two ? `${CURRENT} ${OTHER}` : CURRENT) : '',
+            CP_FAIL: opts.cpFail ?? '',
+            GIT_FAIL: opts.gitFail ?? '',
             WCHANGE: 'power-league 2026-27: 300 of 390 matches scored',
             MOVE_AGAIN: opts.movedAgain ? seed : '',
             MOVE_ORIGIN: origin,
@@ -2590,6 +2682,7 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
           calls: readFileSync(calls, 'utf8').trim().split('\n').filter(Boolean),
           log: run(dir, '--git-dir', origin, 'log', '--format=%s', 'main').split('\n'),
           pushed: run(dir, '--git-dir', origin, 'show', `main:${CURRENT}`),
+          pushedOther: opts.two ? run(dir, '--git-dir', origin, 'show', `main:${OTHER}`) : null,
           pushedFiles: run(dir, '--git-dir', origin, 'ls-tree', '-r', '--name-only', 'main').split('\n'),
           reason: existsSync(reasonFile) ? readFileSync(reasonFile, 'utf8') : '',
           attempts: existsSync(path.join(origin, 'attempts')) ? readFileSync(path.join(origin, 'attempts'), 'utf8').trim().split('\n').length : 0,
@@ -2636,6 +2729,36 @@ describe('the NCVA league refresh (update-data-ncva.yml)', () => {
       expect(alone).toMatchObject({ status: 0, output: 'state=withdrawn\ngate=failed', pushed: 'read 2' });
       // Its withdrawal alone missing: nothing pushed.
       expect(push({ moved: true, suite: 1, state: 'flag-off' })).toMatchObject({ status: 0, output: 'state=held\ngate=failed', pushed: 'read 1' });
+    });
+
+    it('never lays a withdrawal alone over a change made to its event file on the branch during the run: held (the pull request\'s review)', () => {
+      // The run changed the first line; a person's commit during the run changed the last (it hid another round), so the
+      // rebase applied cleanly. The withdrawal alone was built from the file as checked out: laid over the branch's,
+      // it would undo the person's change.
+      const lines = { base: 'a\nb\nc\nd\ne\n', read: 'A\nb\nc\nd\ne\n', alone: 'a\nb\nc\nd\ne\nwithdrawn\n', branchEdit: 'a\nb\nc\nd\nE\n' };
+      const r = push({ ...lines, suite: 1, state: 'flag-off', withdrawal: true });
+      expect(r).toMatchObject({ status: 0, output: 'state=held\ngate=failed', pushed: 'a\nb\nc\nd\nE' });
+      expect(r.log).toEqual(['a person hid another round', 'base']);
+      expect(r.reason).toContain('A withdrawal\'s event file changed on the branch during the run');
+      expect(r.reason).toContain('The next run reads the source again');
+      // The base moved again after a passing gate: held the same way.
+      const again = push({ ...lines, movedAgain: true, state: 'flag-off', withdrawal: true });
+      expect(again).toMatchObject({ status: 0, output: 'state=held\ngate=passed', pushed: 'a\nb\nc\nd\nE' });
+      // The event file unchanged on the branch (only another file moved): the withdrawal alone goes out as before.
+      expect(push({ ...lines, branchEdit: undefined, moved: true, suite: 1, state: 'flag-off', withdrawal: true })).toMatchObject({ output: 'state=withdrawn\ngate=failed', pushed: 'a\nb\nc\nd\ne\nwithdrawn' });
+    });
+
+    it('pushes no withdrawal alone only partly made: a failed copy or checkout holds the push (the pull request\'s review)', () => {
+      // Two withdrawals; the second's copy fails: before, the first went out alone, reported as `withdrawn`.
+      const copy = push({ moved: true, suite: 1, state: 'flag-off', withdrawal: true, two: true, cpFail: 'ncva-withdrawal/ncva-premier' });
+      expect(copy).toMatchObject({ status: 0, output: 'state=held\ngate=failed', pushed: 'read 1', pushedOther: 'other 1' });
+      expect(copy.log).toEqual(['a tie added', 'base']);
+      expect(copy.reason).toContain('The withdrawal alone could not be made');
+      // A file of the commit that cannot be checked out as the base has it.
+      const checkout = push({ moved: true, suite: 1, state: 'flag-off', withdrawal: true, two: true, gitFail: OTHER });
+      expect(checkout).toMatchObject({ status: 0, output: 'state=held\ngate=failed', pushed: 'read 1', pushedOther: 'other 1' });
+      // Both made: both go out alone.
+      expect(push({ moved: true, suite: 1, state: 'flag-off', withdrawal: true, two: true })).toMatchObject({ output: 'state=withdrawn\ngate=failed', pushed: 'read 1, withdrawn', pushedOther: 'other 1, withdrawn' });
     });
 
     it('gates once a run: a base that moves again after the gate holds the push, but for a withdrawal, which goes out alone (second review, 6)', () => {
