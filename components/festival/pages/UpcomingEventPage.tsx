@@ -11,18 +11,21 @@ import { plural } from '../../words/plural';
 import { UPCOMING_EVENTS, type UpcomingEventId, type UpcomingEventInfo } from '../../../lib/festival/upcoming-events';
 import { getClubEvents } from '../../../lib/players/club-events';
 import { getClub } from '../../../lib/players/clubs';
+import { CLUB_REGION_SITE_REGION } from '../../../lib/players/clubs-schema';
 import { HAS_FESTIVAL } from '../../../lib/sports/current';
+import type { RegionId } from '../../../lib/types';
 
 /**
  * The page of a tournament whose schedule is not out yet (DESIGN §38): /winterescape and /sunshine, rendered by
  * their thin route files with their event. One page, not the family of six: there are no teams, pools or games to
  * show until TourneyMachine has them. It says so first, then what the organizer has posted (dates, place,
- * divisions, the format, game hours), the Northern California clubs entered where data/field-hockey/club-events.json
- * names any, where the schedule will appear, and the sources, each quoted.
+ * divisions, the format, game hours), the site's clubs entered (data/field-hockey/club-events.json's Northern
+ * California entrants, and any club the registry names from its own page), where the schedule will appear, and the
+ * sources, each quoted.
  *
- * Heading outline: h1 → h2 Schedule → h2 Divisions → h2 Format → h2 Game hours (when posted) → h2 Northern
- * California clubs (when any) → h2 About this page. Field hockey's alone: another sport's build renders a 404.
- * Takes the root OG card.
+ * Heading outline: h1 → h2 Schedule → h2 Divisions → h2 Format → h2 Game hours (when posted) → h2 the clubs
+ * entered, headed by where they all are (`clubsHeading`; when any) → h2 About this page. Field hockey's alone:
+ * another sport's build renders a 404. Takes the root OG card.
  */
 
 /** '2027-01-15'…'2027-01-17' → 'Jan 15–17, 2027' (one year: both events are in January). */
@@ -30,14 +33,54 @@ function datesWithYear(e: UpcomingEventInfo): string {
   return `${eventDates(e.startDate, e.endDate)}, ${e.startDate.slice(0, 4)}`;
 }
 
-/** The Northern California clubs data/field-hockey/club-events.json says enter the event, A–Z, with their pages. */
-function norcalClubs(e: UpcomingEventInfo): Array<{ slug: string; name: string; href: string }> {
-  if (e.clubEventId === null) return [];
-  const entry = getClubEvents().find((c) => c.id === e.clubEventId);
-  if (!entry) return [];
-  return entry.clubs
-    .map((slug) => ({ slug, name: getClub(slug)?.name ?? slug, href: `/clubs/${slug}` }))
+interface EnteredClub {
+  slug: string;
+  name: string;
+  href: string;
+  /** The half of the state the club's region sits in; null for a club based elsewhere, or one not in clubs.json. */
+  siteRegion: RegionId | null;
+}
+
+/**
+ * The clubs section's heading, which claims only what holds for every club listed: "Northern California clubs" when
+ * each is one, "California clubs" when each is in the state, and "Clubs entered" once one is based elsewhere.
+ */
+export function clubsHeading(siteRegions: ReadonlyArray<RegionId | null>): string {
+  if (siteRegions.every((r) => r === 'norcal')) return 'Northern California clubs';
+  if (siteRegions.every((r) => r !== null)) return 'California clubs';
+  return 'Clubs entered';
+}
+
+/**
+ * The site's clubs whose own pages say they enter the event, A–Z, with their pages: the club calendar's entrants
+ * (data/field-hockey/club-events.json, Northern California's) and the clubs the registry names itself.
+ */
+function enteredClubs(e: UpcomingEventInfo): { clubs: EnteredClub[]; fromCalendar: boolean; fromRegistry: boolean } {
+  const entry = e.clubEventId === null ? undefined : getClubEvents().find((c) => c.id === e.clubEventId);
+  const calendar = entry?.clubs ?? [];
+  const own = e.clubs.filter((slug) => !calendar.includes(slug));
+  const clubs = [...calendar, ...own]
+    .map((slug) => {
+      const club = getClub(slug);
+      return {
+        slug,
+        name: club?.name ?? slug,
+        href: `/clubs/${slug}`,
+        siteRegion: club === undefined ? null : CLUB_REGION_SITE_REGION[club.region],
+      };
+    })
     .sort((a, b) => a.name.localeCompare(b.name));
+  return { clubs, fromCalendar: calendar.length > 0, fromRegistry: own.length > 0 };
+}
+
+/** Where the About section says the clubs come from; empty with none. */
+function clubsCredit(fromCalendar: boolean, fromRegistry: boolean): string {
+  if (fromCalendar && fromRegistry) {
+    return '; the clubs are from the club calendar, which cites each club’s page, and from the clubs’ own pages listed here';
+  }
+  if (fromCalendar) return '; the clubs are from the club calendar, which cites each club’s page';
+  if (fromRegistry) return '; the clubs are from their own pages, listed here too';
+  return '';
 }
 
 export function upcomingEventMetadata(event: UpcomingEventId): Metadata {
@@ -57,7 +100,8 @@ export function upcomingEventMetadata(event: UpcomingEventId): Metadata {
 export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
   if (!HAS_FESTIVAL) notFound();
   const e = UPCOMING_EVENTS[event];
-  const clubs = norcalClubs(e);
+  const { clubs, fromCalendar, fromRegistry } = enteredClubs(e);
+  const clubsKicker = clubsHeading(clubs.map((c) => c.siteRegion));
 
   return (
     <div className="pb-section-lg">
@@ -90,6 +134,11 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
             <p className="m-0">
               Last year’s games: <ExternalLink href={e.lastEdition.url}>{e.lastEdition.label}</ExternalLink>, on
               TourneyMachine.
+            </p>
+          ) : null}
+          {e.coachList ? (
+            <p className="m-0">
+              College coaches signed up to attend: <ExternalLink href={e.coachList.url}>{e.coachList.label}</ExternalLink>.
             </p>
           ) : null}
         </div>
@@ -126,16 +175,21 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
               </li>
             ))}
           </ul>
+          {e.hoursNotes.map((n) => (
+            <p key={n} className="mt-3 mb-0 max-w-prose text-cell text-ink-2">
+              {n}
+            </p>
+          ))}
         </section>
       ) : null}
 
       {clubs.length > 0 ? (
-        <section aria-labelledby="norcal" className="sx-section">
+        <section aria-labelledby="clubs" className="sx-section">
           <SectionHeader
-            id="norcal"
-            kicker="Northern California clubs"
+            id="clubs"
+            kicker={clubsKicker}
             meta={plural(clubs.length, 'club')}
-            action={{ href: '/club-calendar', label: 'Club calendar' }}
+            action={fromCalendar ? { href: '/club-calendar', label: 'Club calendar' } : undefined}
           />
           <p className="mt-0 max-w-prose text-cell text-ink-2">Clubs whose own pages say they are entered.</p>
           <ul className="m-0 flex list-none flex-wrap gap-x-5 p-0">
@@ -154,7 +208,7 @@ export function UpcomingEventPage({ event }: { event: UpcomingEventId }) {
         <SectionHeader id="about" kicker="About this page" meta={`Checked ${eventDates(e.checkedOn, e.checkedOn)}, ${e.checkedOn.slice(0, 4)}`} />
         <div className="flex max-w-prose flex-col gap-3 text-body text-ink-2">
           <p className="m-0">
-            The event’s facts above are the organizers’ own, from these pages{clubs.length > 0 ? '; the clubs are from the club calendar, which cites each club’s page' : ''}:
+            The event’s facts above are the organizers’ own, from these pages{clubsCredit(fromCalendar, fromRegistry)}:
           </p>
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
             {e.sources.map((s) => (

@@ -5611,10 +5611,10 @@ to show. Owner decision, same day: ship a pre-event page for each now, and build
 - **The page.** `/winterescape` and `/sunshine`, thin route files around
   `components/festival/pages/UpcomingEventPage.tsx`. Its status line comes first and says "Schedule not posted yet."
   The sections follow, each an h2: Schedule (where it will appear and what this page will then carry, the venue and
-  organizer, last year's results), Divisions, Format, Game hours (Sunshine only; Eastern, as posted), Northern
-  California clubs (the club calendar's entrants, linked to their /clubs pages: SF Hawks for Sunshine; none for Winter
-  Escape, which the calendar leaves out as an out-of-state club trip) and About this page (each source and its quote,
-  the day checked). There are no tabs, freshness line, follow list or layout: those are the feed's. The site's chrome stays,
+  organizer, last year's results, the organizer's list of college coaches), Divisions, Format, Game hours (Eastern,
+  as posted, with what the organizer says about them; Sunshine only until 2026-12-12, §38.4), the clubs entered,
+  linked to their /clubs pages (SF Hawks for Sunshine, from the club calendar; HTC for Winter Escape, from the
+  registry, §38.4) and About this page (each source and its quote, the day checked). There are no tabs, freshness line, follow list or layout: those are the feed's. The site's chrome stays,
   because the §35.3 phone rule hides the tab bar only where the event's own tabs replace it.
 - **Surfacing.** More sheet rows "Winter Escape" and "Sunshine Showcase" after "Shooting Star" (More tab lit on
   them), the sitemap (stamped with `checkedOn`, weekly), the prerender expectations' fixed pages, smoke's sitemap check
@@ -5638,6 +5638,26 @@ feed first, as DATA-SOURCES §1.16a did), `data/field-hockey/<event>.json` and `
 (components/festival/follow-script.ts), layout, the five other route files, the refresh workflow and its frozen
 slots, and the gates' registries (prerender, smoke, axe, budgets, copy). Its `/base` page then renders `HubPage` in
 place of `UpcomingEventPage`, so the URL stays, and its entry here goes.
+
+### 38.4 Re-check, 2026-12-12
+
+Owner ask, 2026-12-12: "are there any updates on the January ones?", then "Go ahead and update everything." Neither
+schedule was posted (DATA-SOURCES §1.16b), so both pages stay pre-event pages; what the organizers had added is on them.
+
+- **Game hours on both.** The NFHCA page now carries a schedule by day, and Performance Sport Events' page (which
+  answers a plain request) splits Saturday around a 2 to 4 PM showcase break: Winter Escape's `hours`, where it had
+  none. `hoursNotes` is new, a sentence each under the hours: that break, and Sunshine's Sunday end times by division.
+- **Winter Escape's divisions** are the organizer's four (Open 11v11; U14, U12 and U10 7v7), not the NFHCA page's two
+  lines, with the roster sizes and "does not recognize pool winners" in Format.
+- **College coaches.** `coachList` links each organizer's list of coaches signed up, in the Schedule section.
+- **Clubs the calendar does not carry.** The club calendar is Northern California's and leaves the Winter Escape out,
+  but HTC's own page says it takes two West Coast teams (HTC California, a San Diego club in clubs.json). The registry's
+  new `clubs` names such a club, with its page among `sources`; the page joins it to the calendar's entrants. The
+  section is headed "Northern California clubs" only when every club listed is one (by `CLUB_REGION_SITE_REGION`),
+  "California clubs" when every one is in the state, and "Clubs entered" once one is based elsewhere (`clubsHeading`); its "Club calendar" link shows only when the calendar supplied a club; its anchor is
+  `#clubs` (was `#norcal`). The About sentence says where the clubs came from.
+- **Left off the pages:** registration status (closed or waitlisted on both) and team check-in, which are the clubs'
+  business, not a follower's.
 
 ## 39. No live indicators on the season sites; gated ones on the tournament pages (2026-12-03)
 
