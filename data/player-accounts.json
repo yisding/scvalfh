@@ -28,11 +28,12 @@
       ]
     },
     "basketball": {
-      "builtBy": "Research by hand, 2026-11-21: Hudl's public rosters for every school's boys basketball teams, NCSA's school pages and name lookups and a SportsRecruits profile-address probe, over the 279 JV players MaxPreps lists; each Hudl and NCSA page read twice. 2026-12-03: Hudl's school team rosters, a SportsRecruits address probe and NCSA for the JV rows posted since 2026-11-25, then a second Hudl pass (club rosters on Hudl and Hudl's athlete search) over every JV row with no Hudl page, under the owner's rule of that day (a profile without the school, when it is plainly the same person); each kept page read twice.",
-      "capturedAt": "2026-12-03",
+      "builtBy": "Research by hand, 2026-11-21: Hudl's public rosters for every school's boys basketball teams, NCSA's school pages and name lookups and a SportsRecruits profile-address probe, over the 279 JV players MaxPreps lists; each Hudl and NCSA page read twice. 2026-12-03: Hudl's school team rosters, a SportsRecruits address probe and NCSA for the JV rows posted since 2026-11-25, then a second Hudl pass (club rosters on Hudl and Hudl's athlete search) over every JV row with no Hudl page, under the owner's rule of that day (a profile without the school, when it is plainly the same person); each kept page read twice. 2026-12-12: Hudl's school team rosters, the JV rows' own MaxPreps career pages (claimed ones linked), NCSA and a SportsRecruits address probe, for the JV rows posted since 2026-12-05; each kept page read twice.",
+      "capturedAt": "2026-12-12",
       "notes": [
-        "The JV players' own recruiting pages, linked by the rule of data/basketball/rosters-enrichment.json's profiles[]. Joined on team slug + the name the team page's JV list gives. 62 pages for 61 players (2 NCSA, 60 Hudl). No claimed-MaxPreps pages (the JV career pages were not read). A player on both the JV list and the varsity roster has his pages in the varsity file. A JV page stating a class year one ahead of a stale MaxPreps grade is not linked (the JV check has no grade-conflict marker). Recall is partial.",
-        "2026-12-03: the JV boys basketball rows were looked for again (README \"Girls soccer and boys basketball: recruiting\", \"The 2026-12-03 round\"; DATA-SOURCES §1.15). The JV list's footnote dates the profiles from this round; the earlier round was 2026-11-21."
+        "The JV players' own recruiting pages, linked by the rule of data/basketball/rosters-enrichment.json's profiles[]. Joined on team slug + the name the team page's JV list gives. 62 pages for 61 players (2 NCSA, 60 Hudl). No claimed-MaxPreps pages before 2026-12-12 (the JV career pages were not read). A player on both the JV list and the varsity roster has his pages in the varsity file. A JV page stating a class year one ahead of a stale MaxPreps grade is not linked (the JV check has no grade-conflict marker). Recall is partial.",
+        "2026-12-03: the JV boys basketball rows were looked for again (README \"Girls soccer and boys basketball: recruiting\", \"The 2026-12-03 round\"; DATA-SOURCES §1.15). The JV list's footnote dates the profiles from this round; the earlier round was 2026-11-21.",
+        "2026-12-12: the JV boys basketball rows posted since 2026-12-05 were looked for (136 rows): 52 pages for 44 JV players (31 Hudl, 15 claimed MaxPreps career pages, the first on JV rows, 5 NCSA, 1 SportsRecruits). The JV rows' career pages read were these new rows' only; older JV rows' were not read. The JV list's footnote dates the profiles from this round."
       ]
     },
     "volleyball": {
@@ -986,6 +987,24 @@
       ]
     },
     {
+      "playerId": "p035af67180",
+      "name": "Daray Kindle",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/east-palo-alto/east-palo-alto-academy-bulldogs/athletes/daray-kindle/?careerid=7dlfbs3ut1eo8",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p0363167df7",
       "name": "Colton Dirks",
       "accounts": [
@@ -1051,6 +1070,27 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p03a9b243cb",
+      "name": "Mason Lagandaon",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-golf-recruiting/california/san-francisco/balboa-high-school/mason-lagandaon1",
+          "sports": [
+            "golf"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA men's golf profile naming Balboa High School, San Francisco; class of 2027 agrees with the roster. Its athletics list adds four years of varsity basketball. Found by the 2026-12-12 NCSA address probe of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -1152,6 +1192,27 @@
       ]
     },
     {
+      "playerId": "p03f08fad52",
+      "name": "Winston Wang",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25020176",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Wilcox High School's own boys basketball team on Hudl (Wilcox Chargers Boys Basketball, 2024 - Present); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p03fb51586f",
       "name": "Isela Santana",
       "accounts": [
@@ -1206,6 +1267,24 @@
           ],
           "classOf": 2028,
           "note": "On Evergreen Valley High School's own boys basketball team on Hudl (Mens Varsity Basketball, 2026 - Present); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p0422ed4445",
+      "name": "Finn Bland",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/finn-bland/?careerid=ppeclh35d12p9",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -2004,6 +2083,27 @@
           ],
           "classOf": 2027,
           "note": "On Saint Francis High School's own volleyball team on Hudl (Saint Francis High School - Girls Varsity Volleyball); class of 2027 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "p0686a33e34",
+      "name": "Miks Kampenuss",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33344109",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Wilcox High School's own boys basketball team on Hudl (Wilcox Chargers Boys Basketball, 2026 - Present); class of 2030 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -2917,6 +3017,39 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p09ae339039",
+      "name": "Reed Osako",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/sterne-dolphins/athletes/reed-osako/?careerid=3p6ks26d788h1",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-francisco/sterne-school/reed-osako",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA men's basketball profile naming Sterne School, San Francisco; class of 2028 agrees with the roster. Found by the 2026-12-12 NCSA address probe of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -4081,6 +4214,24 @@
       ]
     },
     {
+      "playerId": "p0d79b6c688",
+      "name": "Sebastian Vasquez",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/pajaro-valley-grizzlies/athletes/sebastian-vasquez/?careerid=kvn7lqmejs1bb",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p0d7f1df1d9",
       "name": "Samantha Sanderson",
       "accounts": [
@@ -4390,6 +4541,24 @@
       ]
     },
     {
+      "playerId": "p0e471d4e78",
+      "name": "Brent Khin",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/brent-khin/?careerid=v378pavotgq11",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p0e5a119003",
       "name": "Caroline Williams",
       "accounts": [
@@ -4578,6 +4747,24 @@
           ],
           "classOf": 2029,
           "note": "On Sacred Heart Cathedral High School's own volleyball team on Hudl (Sacred Heart Cathedral High School - Girls JV Volleyball); class of 2029 agrees with the JV list. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "p0f03272414",
+      "name": "Thatcher Nelson",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/sterne-dolphins/athletes/thatcher-nelson/?careerid=c1nppf7ah3ivf",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -5380,6 +5567,40 @@
       ]
     },
     {
+      "playerId": "p11ea125391",
+      "name": "Andy Interian",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22860612",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Burton High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2025 - Present); class of 2027 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/burton-pumas/athletes/andy-interian/?careerid=oqcj1vv3bgoue",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p11ec4e9af8",
       "name": "Alondra Oregon",
       "accounts": [
@@ -5493,6 +5714,28 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p1237e11243",
+      "name": "Jasper Sills",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26672927",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Hillsdale High School's own boys basketball team on Hudl (Men's Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -5944,6 +6187,27 @@
       ]
     },
     {
+      "playerId": "p131488024d",
+      "name": "Matias Kueh",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33248760",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Woodside Priory School's own boys basketball team on Hudl (Priory Varsity Basketball, 2026 - Present); class of 2030 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p13618ac30c",
       "name": "Ella Cabalu",
       "accounts": [
@@ -6141,6 +6405,40 @@
           ],
           "classOf": 2028,
           "note": "Hudl profile with no team of Archbishop Mitty in girls soccer, linked under the owner's rule of 2026-12-03 (a profile without the school, when it is plainly the same person); class of 2028 agrees with the roster. What ties it to the player: (a) page team entry 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)'; clubs.json membership: De Anza Force Soccer Club (Force (CA) ECNL G2009/10, current) ; (c) club team 'De Anza Force Force (CA) ECNL G2009/10 (2024 - 2025)' also carries 4 of this school's players: Avery Richter (Archbishop Mitty), Ayla Briski (Archbishop Mitty), Sally Burns (Archbishop Mitty), Vivian Baker (Archbishop Mitty). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p13c256f780",
+      "name": "Anthony Espino",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30792336",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Burton High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2026 - Present); class of 2030, a high school class this season (the row has no grade). The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/burton-pumas/athletes/anthony-espino/?careerid=179uokvjenr99",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -6511,6 +6809,24 @@
       ]
     },
     {
+      "playerId": "p155c0c36f6",
+      "name": "Taj Conroy",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/wallenberg-bulldogs/athletes/taj-conroy/?careerid=4a08sa691tao8",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p15862c3baf",
       "name": "Micheal Lema",
       "accounts": [
@@ -6672,6 +6988,24 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p15e141b000",
+      "name": "Mateo Aquino",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/mateo-aquino/?careerid=bl0igcjfb1a77",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -6916,6 +7250,27 @@
       ]
     },
     {
+      "playerId": "p16b9ce8081",
+      "name": "Johnny Jentons",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21134956",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Burton High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2023 - Present); class of 2027 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p16bf35a297",
       "name": "Amari Williams",
       "accounts": [
@@ -7149,6 +7504,24 @@
           ],
           "classOf": 2028,
           "note": "On Los Altos High School's own volleyball team on Hudl (Los Altos High School - Girls Varsity Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p1795fc0e02",
+      "name": "Tim Ye",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/tim-ye/?careerid=rdo3jgus74g66",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -7674,6 +8047,28 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p18f56db1c9",
+      "name": "Malik Lujan",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28904602",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On North Salinas High School's own boys basketball team on Hudl (Boys' Freshman Basketball, 2025 - Present); class of 2029 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -8473,6 +8868,24 @@
       ]
     },
     {
+      "playerId": "p1b7b6cbd21",
+      "name": "Roman Burke",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/lincoln-mustangs/athletes/roman-burke/?careerid=mb54ev1khmu55",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p1bc06f2e07",
       "name": "Katherine Buckley",
       "accounts": [
@@ -9079,6 +9492,24 @@
       ]
     },
     {
+      "playerId": "p1d4e28b4fb",
+      "name": "Julian Melgoza",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/pajaro-valley-grizzlies/athletes/julian-melgoza/?careerid=lriifk8g6nvtd",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p1d6e917432",
       "name": "Andrew Nimri",
       "accounts": [
@@ -9657,6 +10088,24 @@
       ]
     },
     {
+      "playerId": "p1ee20e0ee9",
+      "name": "Joseph Maxwell",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/pajaro-valley-grizzlies/athletes/joseph-maxwell/?careerid=h8f8jog8qc8l5",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p1f25e12edd",
       "name": "Soren Grierson",
       "accounts": [
@@ -10171,6 +10620,27 @@
           ],
           "classOf": 2029,
           "note": "On Monta Vista High School's own volleyball team on Hudl (Monta Vista High School - Womens Junior Varsity Volleyball); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p207d241935",
+      "name": "Ray Everroad",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/19443589",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Wilcox High School's own boys basketball team on Hudl (Wilcox Chargers Boys Basketball, 2023 - Present); class of 2027 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -11072,6 +11542,27 @@
       ]
     },
     {
+      "playerId": "p2349d27303",
+      "name": "Lucas Berry",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28850547",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Los Altos High School's own boys basketball team on Hudl (Boys JV Basketball, 2026 - Present; Boys Freshman Basketball, 2025 - Present); class of 2029 agrees with the roster. Hudl writes the name 'Lucas Matteo Berry'. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p234ce69b8f",
       "name": "Tessa Madrigal",
       "accounts": [
@@ -11588,6 +12079,27 @@
       ]
     },
     {
+      "playerId": "p25b0b429f5",
+      "name": "Zyon Hollands",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28904572",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On North Salinas High School's own boys basketball team on Hudl (Boys' Freshman Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p25c6ab8b4f",
       "name": "Liliana Inglin",
       "accounts": [
@@ -12031,6 +12543,24 @@
           ],
           "classOf": 2029,
           "note": "NCSA page that names Leigh High School (San Jose, CA); class of 2029 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p2689e35553",
+      "name": "Tomas Fontes",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/tomas-fontes/?careerid=464qh3n2suk55",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -12557,6 +13087,24 @@
       ]
     },
     {
+      "playerId": "p286e57d97f",
+      "name": "Eli Stone",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/eli-stone/?careerid=hplb27pfpm299",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p28743e81c7",
       "name": "Brooke Whitesell",
       "accounts": [
@@ -13072,6 +13620,24 @@
           ],
           "classOf": 2027,
           "note": "On Pioneer High School's own volleyball team on Hudl (Pioneer High School - Girls Varsity Volleyball); class of 2027 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p2ad421d356",
+      "name": "Carter Pruett",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/hillbrook-bears/athletes/carter-pruett/?careerid=fpv7kt7aekv77",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -13628,6 +14194,24 @@
       ]
     },
     {
+      "playerId": "p2c293419bf",
+      "name": "Juanito Montiel",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/pajaro-valley-grizzlies/athletes/juanito-montiel/?careerid=q2mn9lv20peh1",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p2c55a2b72c",
       "name": "Kurt Nguyen",
       "accounts": [
@@ -13722,6 +14306,39 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p2cf011a7c1",
+      "name": "Jeremy Tao",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21371874",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Wilcox High School's own boys basketball team on Hudl (Wilcox Chargers Boys Basketball, 2023 - Present); class of 2027 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/santa-clara/wilcox-chargers/athletes/jeremy-tao/?careerid=4kss0prlo9gk4",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -13848,6 +14465,28 @@
           ],
           "classOf": 2028,
           "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2028 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2026 - Present); Burlingame High School Boys' JV Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p2d58cc4f85",
+      "name": "Eitan Litvin",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22832912",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Wilcox High School's own boys basketball team on Hudl (Wilcox Chargers Boys Basketball, 2024 - Present); class of 2028 agrees with the roster. The page also shows the school's football team. The player has more than one Hudl account; this one has the longest run on the school's team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -14466,6 +15105,24 @@
           ],
           "classOf": 2028,
           "note": "On Kathleen MacDonald High School's own girls soccer team on Hudl (Womens JV Soccer); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "p2fe9ff751c",
+      "name": "Joseph Zhang",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/joseph-zhang/?careerid=pp2gkj5v38mi2",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -15246,6 +15903,24 @@
       ]
     },
     {
+      "playerId": "p32495b3f6f",
+      "name": "Riaan Shetty",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/menlo-park/silicon-valley-international-dragons/athletes/riaan-shetty/?careerid=qo7pbhan8oucc",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p326139154d",
       "name": "Rebecca Li",
       "accounts": [
@@ -15296,6 +15971,27 @@
           ],
           "classOf": null,
           "note": "Hudl profile on San Dieguito Academy High School - Varsity Field Hockey (Hudl team 911424), Encinitas, CA; page gives no class year but the name carries grade 11; roster has no grade, so the page is accepted on school plus sport. Page spells the name 'Ava Cavallero'."
+        }
+      ]
+    },
+    {
+      "playerId": "p326e9f5c26",
+      "name": "Jordan Villareal",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22509442",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Mission High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2023 - Present); class of 2027 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -15404,6 +16100,27 @@
           ],
           "classOf": 2030,
           "note": "On Menlo-Atherton High School's own boys basketball team on Hudl (Boys JV Basketball, 2026 - Present); class of 2030 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p32d7a27d9e",
+      "name": "Efe Kesen",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33212029",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Archbishop Riordan High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -15536,6 +16253,24 @@
           ],
           "classOf": 2029,
           "note": "On Kathleen MacDonald High School's own volleyball team on Hudl (Kathleen MacDonald High School - Women's Junior Varsity); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p335e4dcec4",
+      "name": "Tyko Mellquist",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/tyko-mellquist/?careerid=7cjicui3cld66",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -16428,6 +17163,24 @@
       ]
     },
     {
+      "playerId": "p36b1617eb4",
+      "name": "Manvik Gurung",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/galileo-lions/athletes/manvik-gurung/?careerid=8eajfsar1md66",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p36b85b3b63",
       "name": "Madeline Phillips",
       "accounts": [
@@ -16512,6 +17265,24 @@
       ]
     },
     {
+      "playerId": "p36d99e126b",
+      "name": "Preston Wong",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/preston-wong/?careerid=n0o3gjkhc1sqa",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p36dad768eb",
       "name": "Mia Jose",
       "accounts": [
@@ -16529,6 +17300,24 @@
           ],
           "classOf": 2028,
           "note": "Hudl softball profile: class of 2028; on Stevenson's girls varsity softball team (RLS Girls Varsity Softball, 2025 - Present, the page's most relevant team), plus its JV basketball (2024 - Present), JV volleyball (2025) and freshman volleyball (2024) teams on Hudl and it names Stevenson School, so it is linked on that. Found by the 2026-11-26 Hudl team-roster read and read twice. One Hudl page covers her three sports; it is filed under softball, the page's own most relevant team. Found by the 2026-11-26 sweep of the rows no sweep had reached."
+        }
+      ]
+    },
+    {
+      "playerId": "p36e1d0a7b4",
+      "name": "Max McGovern",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/max-mcgovern/?careerid=h03sdgqnifl55",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -17061,6 +17850,24 @@
       ]
     },
     {
+      "playerId": "p3900c2cf88",
+      "name": "Clayton Chau",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/clayton-chau/?careerid=34lkcaen46hi2",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p392596523e",
       "name": "Matthew Mendoza",
       "accounts": [
@@ -17564,6 +18371,39 @@
       ]
     },
     {
+      "playerId": "p3a81c520eb",
+      "name": "Jakobe Johnson",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28904563",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On North Salinas High School's own boys basketball team on Hudl (Boys' Freshman Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/salinas/north-salinas-vikings/athletes/jakobe-johnson/?careerid=g8rmeugd0es11",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p3a9e36f78f",
       "name": "Paxton Pardo de Zela",
       "accounts": [
@@ -17600,6 +18440,24 @@
       ]
     },
     {
+      "playerId": "p3ac575a8dc",
+      "name": "Eddie Ornelas",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/south-san-francisco/el-camino-colts/athletes/eddie-ornelas/?careerid=ap9ms7rr5v0n7",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p3ad7457aa2",
       "name": "Harper Morris",
       "accounts": [
@@ -17617,6 +18475,24 @@
           ],
           "classOf": 2029,
           "note": "NCSA field hockey profile headed \"HARPER MORRIS '29 RECRUITING PROFILE\", Newport Harbor High School, Newport Beach, CA, midfielder/defender, age 15; listed on NCSA's Newport Harbor field hockey athlete list (the slug is misspelled haper-morris). CAUTION: Hudl's 2025 Newport Harbor field hockey roster lists a private Harper Morris entry with class of 2028; the two sources disagree by a year and the NCSA page gives her age as 15 on 2026-11-26, which fits 2029, not 2028."
+        }
+      ]
+    },
+    {
+      "playerId": "p3ae23912db",
+      "name": "Eamon Connor",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/galileo-lions/athletes/eamon-connor/?careerid=k669f6m93ghaa",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -18915,6 +19791,24 @@
       ]
     },
     {
+      "playerId": "p3e1992750f",
+      "name": "Caleb Chu",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/caleb-chu/?careerid=su9rlu8c6s2n7",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p3e2d640963",
       "name": "Mariah Wooden",
       "accounts": [
@@ -19139,6 +20033,45 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p3eef7e3816",
+      "name": "Raymond Montoya",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/hollister/hollister-high-school/raymond-montoya2",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA men's basketball profile naming Hollister High School, Hollister; class of 2029 agrees with the roster. Its Club Information line gives one season, 2025, with 'Elev8 (16u)', a club with no record here. Found by the 2026-12-12 NCSA address probe of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p3ef4aaa078",
+      "name": "Trevor Kenney",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/santa-clara/wilcox-chargers/athletes/trevor-kenney/?careerid=edc41tm2cqtg0",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -19637,6 +20570,27 @@
           ],
           "classOf": 2029,
           "note": "On Kathleen MacDonald High School's own volleyball team on Hudl (Kathleen MacDonald High School - Women's Junior Varsity); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p40905474d5",
+      "name": "Nathan Hoch",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33252811",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Woodside Priory School's own boys basketball team on Hudl (Priory Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -20181,6 +21135,24 @@
       ]
     },
     {
+      "playerId": "p42234e6b51",
+      "name": "Lucas Jiang",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/lucas-jiang/?careerid=kbp3k6q21oc99",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p4225757ac6",
       "name": "Kate Watkins",
       "accounts": [
@@ -20387,6 +21359,27 @@
           ],
           "classOf": 2028,
           "note": "SportsRecruits field hockey profile: class of 2028, Huntington Beach; the personal statement says she attends Marina High School and plays varsity field hockey, and the TEAMS block lists Marina High School (Huntington Beach, CA). Her statement (10th grade in fall 2025) agrees."
+        }
+      ]
+    },
+    {
+      "playerId": "p42bedded10",
+      "name": "Isaiah Smith",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21506525",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Wilcox High School's own boys basketball team on Hudl (Wilcox Chargers Boys Basketball, 2023 - Present); class of 2027 agrees with the roster. The player has more than one Hudl account; this one has the longest run on the school's team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -20721,6 +21714,27 @@
       ]
     },
     {
+      "playerId": "p4394bd1133",
+      "name": "Marco Labrador",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22459215",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Mission High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2023 - Present); class of 2027 agrees with the roster. The player has more than one Hudl account; this one has the longest run on the school's team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p439ca669d3",
       "name": "Caylin Thomas",
       "accounts": [
@@ -20918,6 +21932,24 @@
           ],
           "classOf": 2027,
           "note": "NCSA Women's Soccer profile naming Soquel High School (Soquel, CA); class of 2027 agrees with the roster. Found by the 2026-11-21 NCSA name lookup; two separate loads agree."
+        }
+      ]
+    },
+    {
+      "playerId": "p444df4ebd8",
+      "name": "Noah Cabato",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/south-san-francisco/el-camino-colts/athletes/noah-cabato/?careerid=93shc0ffosn11",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -22356,6 +23388,27 @@
       ]
     },
     {
+      "playerId": "p487611275f",
+      "name": "Prince Jackson",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24846407",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Burton High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2024 - Present); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p488b1a0730",
       "name": "Lula Polak",
       "accounts": [
@@ -22469,6 +23522,61 @@
           ],
           "classOf": 2028,
           "note": "On St. Francis High School (Watsonville)'s own boys basketball team on Hudl (SF Boys Varsity Basketball, 2025-2026; SF Boys Freshmen Basketball, 2023-2024); class of 2028, which agrees with the roster. Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "p48cb06a32d",
+      "name": "Fidel Rocha",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/pajaro-valley-grizzlies/athletes/fidel-rocha/?careerid=iss7rc91fbu77",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-volleyball-recruiting/california/watsonville/pajaro-valley-high-school/fidel-rocha",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA men's volleyball profile naming Pajaro Valley High School, Watsonville; class of 2027 agrees with the roster. Found by the 2026-12-12 NCSA address probe of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p48d9624778",
+      "name": "Jaxson Murillo",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27431381",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Wilcox High School's own boys basketball team on Hudl (Wilcox Chargers Boys Basketball, 2025 - Present); class of 2029 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -23444,6 +24552,24 @@
       ]
     },
     {
+      "playerId": "p4bbbd54f4e",
+      "name": "Ja’shiair White",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/oconnell-boilermakers/athletes/jashiair-white/?careerid=obmb3dqrdl2j3",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p4bbf236736",
       "name": "Hailey Schmidt",
       "accounts": [
@@ -23590,6 +24716,27 @@
           ],
           "classOf": 2028,
           "note": "Hudl profile lists \"Womens Varsity FieldHockey\" (Clairemont High School, 2024 - Present), class of 2028, San Diego, CA, jersey 13; page name \"Olivia Seamane\". The roster row has no grade, so the page's class year is accepted as any of 2027-2030."
+        }
+      ]
+    },
+    {
+      "playerId": "p4c6992c767",
+      "name": "Gabriel Silva",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24848202",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Burton High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2024 - Present); class of 2027 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -24082,6 +25229,27 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p4f1b0563a5",
+      "name": "Mark Tomas",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30949848",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Hillsdale High School's own boys basketball team on Hudl (Men's Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -24705,6 +25873,27 @@
       ]
     },
     {
+      "playerId": "p50a72dd6fc",
+      "name": "Deven Bhatia",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28850514",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Los Altos High School's own boys basketball team on Hudl (Boys JV Basketball, 2026 - Present; Boys Freshman Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p50b06e9d98",
       "name": "Jamie Johnson",
       "accounts": [
@@ -25140,6 +26329,27 @@
       ]
     },
     {
+      "playerId": "p52142a5724",
+      "name": "Lucas Atienza",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33126988",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Los Altos High School's own boys basketball team on Hudl (Boys JV Basketball, 2026 - Present); class of 2030 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p523137dae4",
       "name": "Lezlie Manzo",
       "accounts": [
@@ -25268,6 +26478,42 @@
           ],
           "classOf": 2027,
           "note": "On Mountain View High School's own volleyball team on Hudl (Mountain View High School - Girls Varsity Volleyball); class of 2027 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p528a666d62",
+      "name": "Prasiddha Chand",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28089017",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "On Wilcox High School's own boys basketball team on Hudl (Wilcox Chargers Boys Basketball, 2025 - Present); the page shows no class year. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/santa-clara/wilcox-hign-school/prasiddha-chand",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA men's basketball profile naming Wilcox High School, Santa Clara; class of 2029 agrees with the roster. Found by the 2026-12-12 NCSA address probe of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -25448,6 +26694,24 @@
           ],
           "classOf": 2027,
           "note": "On Half Moon Bay's own girls soccer team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Half Moon Bay High School Girls Varsity/JV Soccer (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p534939a106",
+      "name": "Kardae Pettway",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/lincoln-mustangs/athletes/kardae-pettway/?careerid=67eagi7q3c7bb",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -26099,6 +27363,24 @@
       ]
     },
     {
+      "playerId": "p558e62bd8e",
+      "name": "Cameron Janke-Bueno",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/cameron-janke-bueno/?careerid=5nba75tucp611",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p5590c7d06d",
       "name": "Ben Camara",
       "accounts": [
@@ -26465,6 +27747,27 @@
       ]
     },
     {
+      "playerId": "p56a6256e04",
+      "name": "Arjun Hemanth",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28850518",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Los Altos High School's own boys basketball team on Hudl (Boys JV Basketball, 2026 - Present; Boys Freshman Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p56b28a082a",
       "name": "Catalina Cortes",
       "accounts": [
@@ -26779,6 +28082,24 @@
       ]
     },
     {
+      "playerId": "p5792f94d9d",
+      "name": "Jamir Francisco",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/south-san-francisco/el-camino-colts/athletes/jamir-francisco/?careerid=46u5kvidqtt11",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p579b7fef9a",
       "name": "Melanie Henderson",
       "accounts": [
@@ -26929,6 +28250,24 @@
       ]
     },
     {
+      "playerId": "p5868f2d82c",
+      "name": "Alec Fayard",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/alec-fayard/?careerid=tdf3jjfls9s99",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p586ef1f26f",
       "name": "Stella Klein",
       "accounts": [
@@ -27006,6 +28345,27 @@
           ],
           "classOf": 2028,
           "note": "Claimed MaxPreps career page (Monterey (CA); Girls Soccer (Varsity, Junior), Girls Flag Football (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p58993b949f",
+      "name": "Riley Ramsey",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29172193",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "On Wilcox High School's own boys basketball team on Hudl (Wilcox Chargers Boys Basketball, 2025 - Present); the page shows no class year. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -27447,6 +28807,24 @@
           ],
           "classOf": 2028,
           "note": "MAX Field Hockey athlete page: class of 2028, midfield and forward, hometown San Diego, CA; high school Canyon Hills, club Rush, committed to University of California- Berkeley. It names the school (Canyon Hills), and the class year agrees with the roster. The page spells her Eva Jo Allen. Found by the 2026-11-16 MAX Field Hockey sweep (its California high school, club and player-directory pages) and re-read the same day."
+        }
+      ]
+    },
+    {
+      "playerId": "p5a245877f5",
+      "name": "Dominic Mercado",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/dominic-mercado/?careerid=sigqb62qga644",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -28747,6 +30125,24 @@
       ]
     },
     {
+      "playerId": "p5e2fe9cc12",
+      "name": "Isaac Yang",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/galileo-lions/athletes/isaac-yang/?careerid=vi3k108rsfjff",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p5e7776fdad",
       "name": "Anderson Chavez",
       "accounts": [
@@ -29173,6 +30569,24 @@
       ]
     },
     {
+      "playerId": "p5fd4350c2b",
+      "name": "Zachary Fan",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/hillbrook-bears/athletes/zachary-fan/?careerid=b9d3kbjuih1o8",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p5fd8fd0cb3",
       "name": "Samantha Cohen",
       "accounts": [
@@ -29464,6 +30878,24 @@
       ]
     },
     {
+      "playerId": "p6141eb32ac",
+      "name": "James Coleman",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/james-coleman/?careerid=deujk4v65a833",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p615dab2c94",
       "name": "Ilyn Covarrubias",
       "accounts": [
@@ -29511,6 +30943,27 @@
           ],
           "classOf": null,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p619b5361ea",
+      "name": "Jason Zhang",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29171227",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Wilcox High School's own boys basketball team on Hudl (Wilcox Chargers Boys Basketball, 2025 - Present); class of 2027 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -29859,6 +31312,39 @@
           ],
           "classOf": 2028,
           "note": "On Valley Christian's varsity field hockey team on Hudl (VCHS Girls Varsity Field Hockey, San Jose); class of 2028 agrees with the roster. The profile also lists basketball. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p6266d509f4",
+      "name": "Carl McGehee",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/mission-bears/athletes/carl-mcgehee/?careerid=91b9jk7aiijee",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/football-recruiting/california/san-francisco/mission-high-school/carl-mcgehee1",
+          "sports": [
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA football profile naming Mission High School, San Francisco; class of 2029 agrees with the roster. Its athletics list adds basketball, four years on a club or travel team. Found by the 2026-12-12 NCSA address probe of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -30939,6 +32425,24 @@
           ],
           "classOf": 2030,
           "note": "NCSA page that names Hollister High School (Hollister, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p6587f739b0",
+      "name": "Christian Guenther",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/christian-guenther/?careerid=igmkgpjjj9t33",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -32637,6 +34141,27 @@
       ]
     },
     {
+      "playerId": "p6b342f258d",
+      "name": "Asante McAllister",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29297755",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Mission High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2025 - Present); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p6b3c2b06ed",
       "name": "Allie Lai",
       "accounts": [
@@ -32849,6 +34374,27 @@
           ],
           "classOf": 2028,
           "note": "On St. Ignatius College Prep's own boys basketball team on Hudl (Men's Basketball Varsity, 2026 - Present); class of 2028 agrees with the roster. The page's name is \"Wes Edwards\", the roster's \"Weston Edwards\": kept because school and class year both agree. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p6bb708d9b0",
+      "name": "Darian Arbabi",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33251723",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Woodside Priory School's own boys basketball team on Hudl (Priory Varsity Basketball, 2026 - Present); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -33431,6 +34977,28 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p6d96b08592",
+      "name": "Benjamin Hepler",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26634388",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Hillsdale High School's own boys basketball team on Hudl (Men's Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -34617,6 +36185,24 @@
       ]
     },
     {
+      "playerId": "p71f011c7ef",
+      "name": "Teague McLennan",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/menlo-park/silicon-valley-international-dragons/athletes/teague-mclennan/?careerid=4feoor344qs22",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p72039494fc",
       "name": "Isabel Cruz",
       "accounts": [
@@ -35500,6 +37086,24 @@
       ]
     },
     {
+      "playerId": "p74ce6e0372",
+      "name": "Jase Puente",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/gilroy/gilroy-mustangs/athletes/jase-puente/?careerid=cuigt8048gsi2",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p74d58ef75a",
       "name": "Maya Onalfo",
       "accounts": [
@@ -35736,6 +37340,24 @@
           ],
           "classOf": 2029,
           "note": "Claimed MaxPreps career page (KIPP San Jose Collegiate (San Jose, CA); Boys Basketball (Varsity, Sophomore)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p75b423cd15",
+      "name": "Adam Nguyen",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/burton-pumas/athletes/adam-nguyen/?careerid=6u9tdai71reqa",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -37831,6 +39453,28 @@
       ]
     },
     {
+      "playerId": "p7d6d348cc3",
+      "name": "Derrick Jones",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/27707224",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Hollister High School's own boys basketball team on Hudl ( Boys Varsity Basketball, 2026 - Present); class of 2028 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p7d8b2bf3ac",
       "name": "Clayton Kelso",
       "accounts": [
@@ -38083,6 +39727,27 @@
       ]
     },
     {
+      "playerId": "p7dec93206f",
+      "name": "Lucas Araujo",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29172192",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Wilcox High School's own boys basketball team on Hudl (Wilcox Chargers Boys Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p7dfc4413ef",
       "name": "Miyako Szwarc",
       "accounts": [
@@ -38247,6 +39912,27 @@
           ],
           "classOf": 2027,
           "note": "On Lincoln's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2027 agrees with the roster. Team entries: Lincoln High School Boys Basketball (2025 - Present); Lincoln High School Boys Varsity Football (2025 - Present); Lincoln High School Boys' FS Football (2023 - 2024). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p7ef5ba3d79",
+      "name": "Markus Abayan",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30949849",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Hillsdale High School's own boys basketball team on Hudl (Men's Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -40001,6 +41687,27 @@
       ]
     },
     {
+      "playerId": "p8515071cfc",
+      "name": "Yair Freund",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25019783",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Wilcox High School's own boys basketball team on Hudl (Wilcox Chargers Boys Basketball, 2024 - Present); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p8519d5c1a6",
       "name": "Soraya June Berent",
       "accounts": [
@@ -41706,6 +43413,27 @@
       ]
     },
     {
+      "playerId": "p8aea9ef941",
+      "name": "Timothy Kanda",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28850503",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Los Altos High School's own boys basketball team on Hudl (Boys JV Basketball, 2026 - Present; Boys Freshman Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p8b04f33ff3",
       "name": "Amelia Ortiz",
       "accounts": [
@@ -42155,6 +43883,24 @@
           ],
           "classOf": 2030,
           "note": "On Alisal's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2030 agrees with the roster. Team entries: Alisal High School Boys' Varsity Basketball (2026 - Present). Name on the page: Juan de Dios Chaidez. Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p8cfdd48b0f",
+      "name": "Kody Fort",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/galileo-lions/athletes/kody-fort/?careerid=pljrc8cvff1qa",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -43453,6 +45199,58 @@
       ]
     },
     {
+      "playerId": "p9134e730de",
+      "name": "Maeson Rensch",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24025402",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Burton High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2024 - Present); class of 2028 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/burton-pumas/athletes/maeson-rensch/?careerid=0606pru8i5222",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p914bc1b412",
+      "name": "Abner Cruz",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/kipp-sf-college-prep-phoenix/athletes/abner-cruz/?careerid=8ci3a81r6icn7",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p915aef00c5",
       "name": "Delaney Phillips",
       "accounts": [
@@ -43956,6 +45754,24 @@
           ],
           "classOf": 2027,
           "note": "On Saint Francis High School's own boys basketball team on Hudl (Boys Varsity Basketball, 2024 - Present); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p931e6e569d",
+      "name": "Paulos Fsahaye",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/paulos-fsahaye/?careerid=hjij3o2pc5q77",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -44938,6 +46754,24 @@
       ]
     },
     {
+      "playerId": "p9590ea6d30",
+      "name": "Dominick Lorencillo",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/wallenberg-bulldogs/athletes/dominick-lorencillo/?careerid=echd85sldod88",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p95af20e2b6",
       "name": "Santino Venezia",
       "accounts": [
@@ -45009,6 +46843,54 @@
           ],
           "classOf": null,
           "note": "On Gunn High School's own boys basketball team on Hudl (Varsity Boys Basketball, 2026 - Present); the page states no class year. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p95e58701d6",
+      "name": "Abhiveer Singh",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28850519",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Los Altos High School's own boys basketball team on Hudl (Boys JV Basketball, 2026 - Present; Boys Freshman Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/los-altos/los-altos-eagles/athletes/abhiveer-singh/?careerid=v6ngkg795v7l5",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/los-altos/los-altos-high-school-los-altos/abhiveer-singh",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA men's basketball profile naming Los Altos High School, Los Altos; class of 2029 agrees with the roster. Found by the 2026-12-12 NCSA address probe of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -45252,6 +47134,40 @@
           ],
           "classOf": 2028,
           "note": "On Palo Alto High School's own boys basketball team on Hudl (Boy's Varsity Basketball, 2026 - Present); the page states class of 2028, a grade above the one MaxPreps' 2026-27 roster still shows (last season's: see the row's grade conflict). Found by the 2026-11-21 Hudl team-roster sweep; re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "p96ed86a9f0",
+      "name": "Angel Ramirez Marroquin",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26598653",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Hillsdale High School's own boys basketball team on Hudl (Men's Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/angel-ramirez-marroquin/?careerid=k1rol3187pfqa",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -45537,6 +47453,27 @@
           ],
           "classOf": 2029,
           "note": "On Sacred Heart Cathedral High School's own volleyball team on Hudl (Sacred Heart Cathedral High School - Girls Frosh Volleyball); class of 2029 agrees with the JV list. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "p9826a4fe97",
+      "name": "Jerold Yu",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33071083",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Burton High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2026 - Present); class of 2027 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -46879,6 +48816,28 @@
       ]
     },
     {
+      "playerId": "p9d3299b3cd",
+      "name": "Jacob Kuboyama",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24476094",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Hillsdale High School's own boys basketball team on Hudl (Men's Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p9d3346e22f",
       "name": "Isabella Reyes",
       "accounts": [
@@ -47341,6 +49300,27 @@
           ],
           "classOf": 2027,
           "note": "MAX Field Hockey athlete page: class of 2027, midfield and forward, hometown SAN DIEGO, CA; high school Scripps Ranch, club Rush, committed to Michigan State University. It names the school (Scripps Ranch), and the class year agrees with the roster. The page spells her Sammy Ippolito. Found by the 2026-11-16 MAX Field Hockey sweep (its California high school, club and player-directory pages) and re-read the same day."
+        }
+      ]
+    },
+    {
+      "playerId": "p9de844d45f",
+      "name": "Tay'vion Lawrence",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-francisco/thurgood-marshall-high-school2/tayvion-lawrence",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "NCSA men's basketball profile naming Thurgood Marshall High School, San Francisco; class of 2027. The roster row has no grade, so the class year is checked only as a high school class this season (owner's decision, 2026-11-25). Found by the 2026-12-12 NCSA address probe of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -49164,6 +51144,27 @@
       ]
     },
     {
+      "playerId": "pa377235d6b",
+      "name": "Elliot Kawamoto",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28850531",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Los Altos High School's own boys basketball team on Hudl (Boys JV Basketball, 2026 - Present; Boys Freshman Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pa37ae59fa5",
       "name": "Vignesh Reddy",
       "accounts": [
@@ -50481,6 +52482,27 @@
       ]
     },
     {
+      "playerId": "pa8e75769b1",
+      "name": "Lonnie Moore",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22504989",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Mission High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2023 - Present); class of 2027 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pa8f24fd188",
       "name": "Chase Amaral",
       "accounts": [
@@ -51315,6 +53337,24 @@
       ]
     },
     {
+      "playerId": "pab3a0f44ae",
+      "name": "Jayden Rubio",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/east-palo-alto/east-palo-alto-academy-bulldogs/athletes/jayden-rubio/?careerid=jqm749hsa7hk4",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pab46e99c63",
       "name": "Riley Jackson",
       "accounts": [
@@ -51891,6 +53931,24 @@
       ]
     },
     {
+      "playerId": "pad62dc66d6",
+      "name": "Adrian Sahagun",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/east-palo-alto/east-palo-alto-academy-bulldogs/athletes/adrian-sahagun/?careerid=6451iusl1ondd",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "padc7363324",
       "name": "Jayden Guevara",
       "accounts": [
@@ -51986,6 +54044,28 @@
           ],
           "classOf": 2029,
           "note": "On Branham High School's own girls soccer team on Hudl (Girls JV Soccer); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice in separate runs."
+        }
+      ]
+    },
+    {
+      "playerId": "pae070a6223",
+      "name": "Marcel Robertson",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26810775",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Hillsdale High School's own boys basketball team on Hudl (Men's Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -52355,6 +54435,28 @@
           ],
           "classOf": 2028,
           "note": "On Carmel High School Boys' Varsity Basketball (2024 - Present)'s own boys basketball team on Hudl (Carmel High School Boys' Varsity Basketball (2024 - Present)); class of 2028 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "paf301c2930",
+      "name": "Alex Roan",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21119722",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Burton High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2023 - Present); class of 2027 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -52893,6 +54995,27 @@
       ]
     },
     {
+      "playerId": "pb1b2753f8c",
+      "name": "Mason Napoles",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28904608",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On North Salinas High School's own boys basketball team on Hudl (Boys' Freshman Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pb1c3684ea4",
       "name": "Erabella Harrison",
       "accounts": [
@@ -53009,6 +55132,27 @@
           ],
           "classOf": 2029,
           "note": "NCSA Women's Soccer profile naming Carlmont High School (Belmont, CA); class of 2029 agrees with the roster. Found by the 2026-11-21 NCSA name lookup; two separate loads agree."
+        }
+      ]
+    },
+    {
+      "playerId": "pb22e25885e",
+      "name": "Azariah Girma",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28942768",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Hollister High School's own boys basketball team on Hudl ( Boys Varsity Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -53138,6 +55282,27 @@
           ],
           "classOf": 2029,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pb27d6e9272",
+      "name": "Keanu Antonio",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/gilroy/gilroy-high-school/keanu-antonio",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "NCSA men's basketball profile naming Gilroy High School, Gilroy; class of 2030 agrees with the roster. Found by the 2026-12-12 NCSA address probe of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -53560,6 +55725,27 @@
       ]
     },
     {
+      "playerId": "pb456a83f8e",
+      "name": "Montae Powell",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33126122",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Burton High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2026 - Present); class of 2030, a high school class this season (the row has no grade). Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pb46a57ae24",
       "name": "Dash Baker",
       "accounts": [
@@ -53920,6 +56106,40 @@
       ]
     },
     {
+      "playerId": "pb67c287d1a",
+      "name": "Tobias Escobar-Cortez",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21114821",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Burton High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2023 - Present); class of 2027 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/burton-pumas/athletes/tobias-escobar-cortez/?careerid=q8197a0k4parb",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pb69dbfc398",
       "name": "Evalina MacLennan",
       "accounts": [
@@ -54123,6 +56343,24 @@
           ],
           "classOf": 2030,
           "note": "SportsRecruits lacrosse profile: class of 2030, San Mateo, CA (club: STEPS California); it gives a hometown in the school's own area. Found by the 2026-11-06 address probe and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "pb7bb27618b",
+      "name": "Andrew Jones",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/sterne-dolphins/athletes/andrew-jones/?careerid=0c98sre911jtd",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -54811,6 +57049,24 @@
       ]
     },
     {
+      "playerId": "pb9f459a56a",
+      "name": "Liam Rogers",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/sterne-dolphins/athletes/liam-rogers/?careerid=2cavpc40oqttd",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pb9f5a8561d",
       "name": "Gabrielius Kerys",
       "accounts": [
@@ -55492,6 +57748,27 @@
       ]
     },
     {
+      "playerId": "pbba01a217e",
+      "name": "Ghabriel Pastor",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24847205",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Burton High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2024 - Present); class of 2027 agrees with the roster. Hudl writes the name 'Ghabriel Xyrene Pastor'. The player has more than one Hudl account; this one has the longest run on the school's team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pbba20946bb",
       "name": "Margaux Schlumberger",
       "accounts": [
@@ -55863,6 +58140,24 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pbcf4d5a6e4",
+      "name": "Christopher Guzman",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/pajaro-valley-grizzlies/athletes/christopher-guzman/?careerid=oiur68hdne9ee",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -56333,6 +58628,24 @@
       ]
     },
     {
+      "playerId": "pbea34e917f",
+      "name": "Marcos McCannon",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/marcos-mccannon/?careerid=9d1v1e528lntd",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pbeb43cdabe",
       "name": "Anthony Frediani",
       "accounts": [
@@ -56748,6 +59061,24 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pbf88c58042",
+      "name": "Deshon Grayson",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/marshall-phoenix/athletes/deshon-grayson/?careerid=7ggn3k7m0h0td",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -57431,6 +59762,24 @@
           ],
           "classOf": 2028,
           "note": "Claimed MaxPreps career page (Terra Nova (Pacifica, CA); Boys Basketball (Varsity, Junior), Boys Football (Varsity, Junior)); the row's own career. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pc1b8f4f324",
+      "name": "Sebastian Esperanzate",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/sebastian-esperanzate/?careerid=s43jr445jrt44",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -58743,6 +61092,24 @@
       ]
     },
     {
+      "playerId": "pc649d71a0a",
+      "name": "Will Peterson",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/will-peterson/?careerid=feknp03ava744",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pc652282ae3",
       "name": "Delaney Pound",
       "accounts": [
@@ -58757,6 +61124,24 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "pc664b2751c",
+      "name": "Lukas Cash Dhillon",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/lukas-cash-dhillon/?careerid=eaor4ljcfenaa",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -59127,6 +61512,27 @@
       ]
     },
     {
+      "playerId": "pc78f728158",
+      "name": "Garrett Tao",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28131184",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Wilcox High School's own boys basketball team on Hudl (Wilcox Chargers Boys Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pc7a96f5bc1",
       "name": "Ellie Deleon",
       "accounts": [
@@ -59309,6 +61715,27 @@
           ],
           "classOf": 2027,
           "note": "On Pacific Grove High School's own boys basketball team on Hudl (PGHS Boys Varsity Basketball, 2023-2026); class of 2027, which agrees with the roster. Found by the 2026-11-25 Hudl team-roster sweep of the PCAL and PSAL teams; read from the data in the server's HTML."
+        }
+      ]
+    },
+    {
+      "playerId": "pc87c86efcb",
+      "name": "Gavin Pouw",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33387113",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Santa Cruz High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2026 - Present); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -59846,6 +62273,27 @@
       ]
     },
     {
+      "playerId": "pca6bf15aae",
+      "name": "Laith Huzayyan",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/25020165",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Wilcox High School's own boys basketball team on Hudl (Wilcox Chargers Boys Basketball, 2024 - Present); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pca931aa184",
       "name": "Lauren Graham",
       "accounts": [
@@ -59881,6 +62329,28 @@
           ],
           "classOf": 2028,
           "note": "Hudl page: Harvard-Westlake School - Field Hockey - Varsity, class of 2028, Los Angeles, CA; roster class 2028. Jersey #29."
+        }
+      ]
+    },
+    {
+      "playerId": "pcac087b950",
+      "name": "Samuel Lackey",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30885944",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Hillsdale High School's own boys basketball team on Hudl (Men's Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -60131,6 +62601,40 @@
       ]
     },
     {
+      "playerId": "pcbddbc11aa",
+      "name": "Diamonte Romero",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23513367",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Burton High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2025 - Present); class of 2028 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/burton-pumas/athletes/diamonte-romero/?careerid=sumri983gdi33",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pcbe0c0fdfd",
       "name": "Blake Rigel",
       "accounts": [
@@ -60148,6 +62652,27 @@
           ],
           "classOf": 2028,
           "note": "NCSA men's basketball profile naming Henry M. Gunn High School; class of 2028 agrees with the roster. Found by the 2026-11-21 NCSA pass and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pcbed3fd470",
+      "name": "Dominic Mack",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30949844",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Hillsdale High School's own boys basketball team on Hudl (Men's Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -60298,6 +62823,24 @@
           ],
           "classOf": 2027,
           "note": "On Westmont High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2025 - Present); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pcc900dcd97",
+      "name": "Dylan Wong",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/dylan-wong/?careerid=ug8ngeeq7gg99",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -62492,6 +65035,27 @@
       ]
     },
     {
+      "playerId": "pd4c066189e",
+      "name": "Nam Nguyen",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24862055",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Burton High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2024 - Present); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pd4e3840005",
       "name": "Nik Dimaano",
       "accounts": [
@@ -63086,6 +65650,39 @@
           ],
           "classOf": 2028,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pd735c2d30a",
+      "name": "L.J Legan",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21140451",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "On Santa Cruz High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2024 - Present; Boys Varsity Basketball, 2023 - Present); class of 2027 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/santa-cruz/santa-cruz-cardinals/athletes/lj-legan/?careerid=4ajfi575dh844",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2027,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -64488,6 +67085,24 @@
       ]
     },
     {
+      "playerId": "pdb407daa01",
+      "name": "Erikson Yap",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/erikson-yap/?careerid=agvt4ofsgnqj3",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pdb42b12c38",
       "name": "Alison Paul",
       "accounts": [
@@ -64562,6 +67177,24 @@
           ],
           "classOf": 2027,
           "note": "SportsRecruits lacrosse profile: class of 2027, San Anselmo, CA. Its summary line names no school, so it is linked on the class year plus a hometown in the school's own area. Found by the 2026-10-12 address probe and re-read."
+        }
+      ]
+    },
+    {
+      "playerId": "pdb7652c882",
+      "name": "Elijah Nguyen",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/elijah-nguyen/?careerid=91886f87jb0p9",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -64871,6 +67504,24 @@
           ],
           "classOf": 2027,
           "note": "On Terra Nova High School Mens Varsity Basketball (2025 - Present)'s own boys basketball team on Hudl (Terra Nova High School Mens Varsity Basketball (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pdc39810793",
+      "name": "Charles Zhou",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/charles-zhou/?careerid=bhtbt9qe0gmm6",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -65327,6 +67978,27 @@
           ],
           "classOf": 2029,
           "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2025 - Present). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pddd683ace6",
+      "name": "Henry Kelly",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33354793",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "On Hillsdale High School's own boys basketball team on Hudl (Men's Varsity Basketball, 2026 - Present); the page shows no class year. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -66615,6 +69287,28 @@
       ]
     },
     {
+      "playerId": "pe2f0c98fd2",
+      "name": "Ian Klauer",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/22722118",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Hollister High School's own boys basketball team on Hudl ( Boys Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pe305e5df50",
       "name": "Colton Jones",
       "accounts": [
@@ -66738,6 +69432,24 @@
       ]
     },
     {
+      "playerId": "pe345edad62",
+      "name": "Josh Gonzalez",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/athletes/josh-gonzalez/?careerid=5kihui2d1fedd",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pe36a911536",
       "name": "Alonso Pena",
       "accounts": [
@@ -66807,6 +69519,42 @@
       ]
     },
     {
+      "playerId": "pe39407a3f0",
+      "name": "Alan Tang",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/28850525",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Los Altos High School's own boys basketball team on Hudl (Boys JV Basketball, 2026 - Present; Boys Freshman Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        },
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/alan_tang",
+          "sports": [
+            "golf"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "SportsRecruits golf page that names no high school; hometown Mountain View, CA (94040), next to Los Altos; class of 2029 agrees with the roster. Found by the 2026-12-12 SportsRecruits address probe of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pe3c1a3c00d",
       "name": "Luke St. Clair",
       "accounts": [
@@ -66825,6 +69573,24 @@
           ],
           "classOf": 2029,
           "note": "On Burlingame's own boys basketball team on Hudl, found by Hudl's athlete search, not by the school's team rosters; class of 2029 agrees with the roster. Team entries: Burlingame High School Boys' Varsity Basketball (2025 - Present); Burlingame High School JV Football (2025 - Present); Burlingame High School Boys' JV Basketball (2025 - Present); Burlingame High School Freshman Football (2025). Found by the 2026-12-03 second Hudl pass (club rosters on Hudl and Hudl's athlete search) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pe3d1c05c0a",
+      "name": "Ryan Murphy",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/south-san-francisco/el-camino-colts/athletes/ryan-murphy/?careerid=9gmsfetakdbm6",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -67130,6 +69896,24 @@
       ]
     },
     {
+      "playerId": "pe56d15a828",
+      "name": "Jayden Peterson",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/south-san-francisco/el-camino-colts/athletes/jayden-peterson/?careerid=hl0d35jebrprb",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pe5cd405668",
       "name": "Rachel Flynn",
       "accounts": [
@@ -67423,6 +70207,24 @@
           ],
           "classOf": 2027,
           "note": "On Pinewood High School's own boys basketball team on Hudl (Boys Varsity Basketball, 2024 - Present); class of 2027 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pe65261171a",
+      "name": "Max Rogers",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/max-rogers/?careerid=1jmiuq5uno166",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -67870,6 +70672,22 @@
           ],
           "classOf": 2027,
           "note": null
+        },
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/23952963",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Woodside Priory School's own boys basketball team on Hudl (Priory Varsity Basketball, 2026 - Present); class of 2028 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -68737,6 +71555,24 @@
       ]
     },
     {
+      "playerId": "pea8e207617",
+      "name": "Justin Chiu",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/justin-chiu/?careerid=mr3m43hvb31m6",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pea9f547f91",
       "name": "Adrian Payne",
       "accounts": [
@@ -69451,6 +72287,24 @@
       ]
     },
     {
+      "playerId": "pecff024f7b",
+      "name": "John Armstrong",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/john-armstrong/?careerid=e3p0ftihd7999",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2030,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "ped0bd9a773",
       "name": "Chris Dashiell",
       "accounts": [
@@ -69753,6 +72607,24 @@
           ],
           "classOf": 2029,
           "note": "SportsRecruits lacrosse profile: class of 2029, Carmichael, CA. Its summary line names no school, so it is linked on the class year plus a hometown in the school's own area. Found by the 2026-10-12 address probe and re-read."
+        }
+      ]
+    },
+    {
+      "playerId": "pee42f96f49",
+      "name": "Delmond Carter",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/mission-bears/athletes/delmond-carter/?careerid=5vr07feoa2n22",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -70171,6 +73043,27 @@
       ]
     },
     {
+      "playerId": "pefb8a81b69",
+      "name": "Jack Lynch",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/33296308",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Woodside Priory School's own boys basketball team on Hudl (Priory Varsity Basketball, 2026 - Present); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pefebfab3bb",
       "name": "Anson Hulme",
       "accounts": [
@@ -70297,6 +73190,28 @@
           ],
           "classOf": 2029,
           "note": "On Leland High School's own boys basketball team on Hudl (Boys JV Basketball, 2026 - Present); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pf0922a2ce9",
+      "name": "Burke Martin",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/31850191",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Los Altos High School's own boys basketball team on Hudl (Boys JV Basketball, 2026 - Present); class of 2030 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -70531,6 +73446,24 @@
           ],
           "classOf": 2029,
           "note": "On Los Altos High School's own volleyball team on Hudl (Los Altos High School - Girls Varsity Volleyball); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "pf14f748bbc",
+      "name": "Sterling Sanders",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/sterling-sanders/?careerid=vgl7ortnkscff",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -71399,6 +74332,27 @@
       ]
     },
     {
+      "playerId": "pf52a12ff2c",
+      "name": "Emrys Chung",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-volleyball-recruiting/california/san-jose/hillbrook-school/emrys-chung",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA men's volleyball profile naming Hillbrook School, San Jose; class of 2028 agrees with the roster. Found by the 2026-12-12 NCSA address probe of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pf52ceb331e",
       "name": "Jordan Jackson",
       "accounts": [
@@ -72149,6 +75103,46 @@
       ]
     },
     {
+      "playerId": "pf786b1aca0",
+      "name": "Nairo Quintero-Murakoshi",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/nairo-quintero-murakoshi/?careerid=42i7g0nggnvp9",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": null,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pf79114e56e",
+      "name": "Will Cook",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26943292",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "On Woodside Priory School's own boys basketball team on Hudl (Priory Varsity Basketball, 2026 - Present); class of 2029 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pf791b38b74",
       "name": "Arlette Gomez",
       "accounts": [
@@ -72334,6 +75328,24 @@
           ],
           "classOf": 2029,
           "note": "SportsRecruits field hockey profile: class of 2029, midfield, Gilroy, CA. It names no school (its TEAMS block, rendered, shows only 'High School Team'), so it is linked on the class year plus a hometown in the school's own city. Created 2026-10-25. Found by the 2026-11-26 address probe and read twice, rendered. Found by the 2026-11-26 sweep of the rows no sweep had reached."
+        }
+      ]
+    },
+    {
+      "playerId": "pf8a1f3f37e",
+      "name": "Alan Cervantes",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/watsonville/pajaro-valley-grizzlies/athletes/alan-cervantes/?careerid=ihcq9hsjpffi2",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },
@@ -73220,6 +76232,28 @@
       ]
     },
     {
+      "playerId": "pfb9dcb4e6c",
+      "name": "Eli Ali",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/26943277",
+          "sports": [
+            "basketball",
+            "football"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Woodside Priory School's own boys basketball team on Hudl (Priory Varsity Basketball, 2026 - Present); class of 2028 agrees with the roster. The page also shows the school's football team. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pfba1babeae",
       "name": "Maddie Saada",
       "accounts": [
@@ -73402,6 +76436,27 @@
           ],
           "classOf": 2028,
           "note": "On Santa Clara High School's own boys basketball team on Hudl (Boys JV Basketball, 2026 - Present); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pfc7530266c",
+      "name": "Rex Moore",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29297764",
+          "sports": [
+            "basketball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Mission High School's own boys basketball team on Hudl (Boys' Varsity Basketball, 2025 - Present); class of 2028 agrees with the roster. Found by the 2026-12-12 Hudl team-roster sweep and read twice."
         }
       ]
     },
@@ -73691,6 +76746,24 @@
       ]
     },
     {
+      "playerId": "pfd6fa7987f",
+      "name": "Ahmed Homran",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/wallenberg-bulldogs/athletes/ahmed-homran/?careerid=lg805sfq2iavf",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2028,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pfd933bd0f2",
       "name": "Roshan Ramachandran",
       "accounts": [
@@ -73756,6 +76829,57 @@
           ],
           "classOf": 2027,
           "note": "The page (basketball, class of 2027, Gilroy, CA 95020) lists Monte Vista Christian Boys Basketball (Watsonville), Varsity; class of 2027 agrees with the roster's grade 12. Club: Team Elite 3SSB. Found by the 2026-11-25 SportsRecruits address probe of the PCAL and PSAL rows; read through the page's own profile call in a browser, twice, agreeing."
+        }
+      ]
+    },
+    {
+      "playerId": "pfdb4cf8337",
+      "name": "Estevao Freitas",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/estevao-freitas/?careerid=p2lh10r75g6bb",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
+        },
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/mens-volleyball-recruiting/california/san-mateo/hillsdale-high-school3/estevao-freitas",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA men's volleyball profile naming Hillsdale High School, San Mateo; class of 2029 agrees with the roster. Found by the 2026-12-12 NCSA address probe of rows new since 2026-12-05 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pfdc8d7fbb0",
+      "name": "Edmund Hu",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-francisco/galileo-lions/athletes/edmund-hu/?careerid=tm1vr3h0ralcc",
+          "linkedBy": [
+            {
+              "build": "basketball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; the row's own career. Found by the 2026-12-12 sweep of rows new since 2026-12-05 and read twice."
         }
       ]
     },

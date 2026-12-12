@@ -39,7 +39,7 @@
     "multiSeason": 1294,
     "multiSport": 101,
     "nameOnly": 689,
-    "observations": 20189,
+    "observations": 20354,
     "players": 9889,
     "review": 103,
     "stintConflicts": 131,
@@ -6596,6 +6596,12 @@
               "jersey": "30",
               "name": "Daray Kindle",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/east-palo-alto/east-palo-alto-academy-bulldogs/athletes/daray-kindle/?careerid=7dlfbs3ut1eo8"
             }
           ],
           "positions": [],
@@ -7560,6 +7566,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-golf-recruiting/california/san-francisco/balboa-high-school/mason-lagandaon1"
             }
           ],
           "positions": [
@@ -8150,6 +8162,12 @@
               "jersey": "1",
               "name": "Winston Wang",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25020176"
             }
           ],
           "positions": [],
@@ -8671,6 +8689,11 @@
               "jersey": "23",
               "name": "F. Bland",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/finn-bland/?careerid=ppeclh35d12p9"
             }
           ],
           "positions": [
@@ -13156,6 +13179,12 @@
               "jersey": "2",
               "name": "Miks Kampenuss",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33344109"
             }
           ],
           "positions": [],
@@ -19884,6 +19913,18 @@
               "jersey": "15",
               "name": "Reed Osako",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/sterne-dolphins/athletes/reed-osako/?careerid=3p6ks26d788h1"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-francisco/sterne-school/reed-osako"
             }
           ],
           "positions": [],
@@ -27929,6 +27970,12 @@
               "jersey": "20",
               "name": "Sebastian Vasquez",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/watsonville/pajaro-valley-grizzlies/athletes/sebastian-vasquez/?careerid=kvn7lqmejs1bb"
             }
           ],
           "positions": [],
@@ -29561,6 +29608,11 @@
               "jersey": "21",
               "name": "B. Khin",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/brent-khin/?careerid=v378pavotgq11"
             }
           ],
           "positions": [
@@ -31247,6 +31299,12 @@
               "jersey": "44",
               "name": "Thatcher Nelson",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/sterne-dolphins/athletes/thatcher-nelson/?careerid=c1nppf7ah3ivf"
             }
           ],
           "positions": [],
@@ -37522,6 +37580,18 @@
                 "P"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22860612"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/burton-pumas/athletes/andy-interian/?careerid=oqcj1vv3bgoue"
             }
           ],
           "positions": [
@@ -38001,6 +38071,12 @@
               "jersey": "33",
               "name": "Jasper Sills",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26672927"
             }
           ],
           "positions": [],
@@ -40347,6 +40423,12 @@
               "jersey": "30",
               "name": "M. Kueh",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33248760"
             }
           ],
           "positions": [
@@ -41912,7 +41994,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p13c256f780",
@@ -41942,6 +42024,18 @@
               "jersey": "21",
               "name": "Anthony Espino",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30792336"
+            },
+            {
+              "classOf": 2030,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/burton-pumas/athletes/anthony-espino/?careerid=179uokvjenr99"
             }
           ],
           "positions": [],
@@ -45129,6 +45223,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/wallenberg-bulldogs/athletes/taj-conroy/?careerid=4a08sa691tao8"
             }
           ],
           "positions": [
@@ -46189,6 +46289,11 @@
               "jersey": "1",
               "name": "M. Aquino",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/mateo-aquino/?careerid=bl0igcjfb1a77"
             }
           ],
           "positions": [
@@ -47920,6 +48025,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21134956"
             }
           ],
           "positions": [
@@ -49744,6 +49855,12 @@
               "jersey": "13",
               "name": "T. Ye",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/tim-ye/?careerid=rdo3jgus74g66"
             }
           ],
           "positions": [
@@ -53295,6 +53412,12 @@
               "jersey": "15",
               "name": "Malik Lujan",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28904602"
             }
           ],
           "positions": [],
@@ -58978,6 +59101,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/lincoln-mustangs/athletes/roman-burke/?careerid=mb54ev1khmu55"
             }
           ],
           "positions": [
@@ -62511,6 +62640,12 @@
               "jersey": "5",
               "name": "Julian Melgoza",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/watsonville/pajaro-valley-grizzlies/athletes/julian-melgoza/?careerid=lriifk8g6nvtd"
             }
           ],
           "positions": [],
@@ -65932,6 +66067,12 @@
               "jersey": "0",
               "name": "Joseph Maxwell",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/watsonville/pajaro-valley-grizzlies/athletes/joseph-maxwell/?careerid=h8f8jog8qc8l5"
             }
           ],
           "positions": [],
@@ -68882,6 +69023,12 @@
               "jersey": "0",
               "name": "Ray Everroad",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/19443589"
             }
           ],
           "positions": [],
@@ -75208,6 +75355,12 @@
                 "F"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28850547"
             }
           ],
           "positions": [
@@ -80640,6 +80793,12 @@
               "jersey": "23",
               "name": "Zyon Hollands",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28904572"
             }
           ],
           "positions": [],
@@ -82951,6 +83110,12 @@
               "jersey": "1",
               "name": "Tomas Fontes",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/tomas-fontes/?careerid=464qh3n2suk55"
             }
           ],
           "positions": [],
@@ -86885,6 +87050,12 @@
               "grade": 12,
               "name": "Eli Stone",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/eli-stone/?careerid=hplb27pfpm299"
             }
           ],
           "positions": [],
@@ -91429,6 +91600,12 @@
               "jersey": "3",
               "name": "Carter Pruett",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-jose/hillbrook-bears/athletes/carter-pruett/?careerid=fpv7kt7aekv77"
             }
           ],
           "positions": [],
@@ -94492,6 +94669,12 @@
               "jersey": "21",
               "name": "Juanito Montiel",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/watsonville/pajaro-valley-grizzlies/athletes/juanito-montiel/?careerid=q2mn9lv20peh1"
             }
           ],
           "positions": [],
@@ -96066,6 +96249,18 @@
               "jersey": "3",
               "name": "Jeremy Tao",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21371874"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/santa-clara/wilcox-chargers/athletes/jeremy-tao/?careerid=4kss0prlo9gk4"
             }
           ],
           "positions": [],
@@ -97114,6 +97309,12 @@
               "jersey": "34",
               "name": "Eitan Litvin",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22832912"
             }
           ],
           "positions": [],
@@ -102185,6 +102386,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/joseph-zhang/?careerid=pp2gkj5v38mi2"
             }
           ],
           "positions": [
@@ -107422,6 +107629,12 @@
               "jersey": "23",
               "name": "R. Shetty",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/menlo-park/silicon-valley-international-dragons/athletes/riaan-shetty/?careerid=qo7pbhan8oucc"
             }
           ],
           "positions": [
@@ -107854,6 +108067,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22509442"
             }
           ],
           "positions": [
@@ -108625,6 +108844,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33212029"
             }
           ],
           "positions": [
@@ -109831,6 +110056,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/tyko-mellquist/?careerid=7cjicui3cld66"
             }
           ],
           "positions": [
@@ -116404,6 +116634,12 @@
                 "G"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/galileo-lions/athletes/manvik-gurung/?careerid=8eajfsar1md66"
             }
           ],
           "positions": [
@@ -116713,6 +116949,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/preston-wong/?careerid=n0o3gjkhc1sqa"
             }
           ],
           "positions": [
@@ -116836,6 +117078,12 @@
               "grade": 12,
               "name": "Max McGovern",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/max-mcgovern/?careerid=h03sdgqnifl55"
             }
           ],
           "positions": [],
@@ -121458,6 +121706,11 @@
               "jersey": "12",
               "name": "C. Chau",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/clayton-chau/?careerid=34lkcaen46hi2"
             }
           ],
           "positions": [
@@ -124784,6 +125037,18 @@
               "jersey": "25",
               "name": "Jakobe Johnson",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28904563"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/salinas/north-salinas-vikings/athletes/jakobe-johnson/?careerid=g8rmeugd0es11"
             }
           ],
           "positions": [],
@@ -125372,6 +125637,12 @@
                 "C"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/south-san-francisco/el-camino-colts/athletes/eddie-ornelas/?careerid=ap9ms7rr5v0n7"
             }
           ],
           "positions": [
@@ -125747,6 +126018,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/galileo-lions/athletes/eamon-connor/?careerid=k669f6m93ghaa"
             }
           ],
           "positions": [
@@ -134047,6 +134324,12 @@
               "jersey": "0",
               "name": "Caleb Chu",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/caleb-chu/?careerid=su9rlu8c6s2n7"
             }
           ],
           "positions": [],
@@ -135587,6 +135870,12 @@
               "jersey": "4",
               "name": "Raymond Montoya",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/hollister/hollister-high-school/raymond-montoya2"
             }
           ],
           "positions": [],
@@ -135629,6 +135918,12 @@
               "jersey": "50",
               "name": "Trevor Kenney",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/santa-clara/wilcox-chargers/athletes/trevor-kenney/?careerid=edc41tm2cqtg0"
             }
           ],
           "positions": [],
@@ -139498,6 +139793,12 @@
               "jersey": "55",
               "name": "N. Hoch",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33252811"
             }
           ],
           "positions": [
@@ -142893,6 +143194,12 @@
               "jersey": "20",
               "name": "L. Jiang",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/lucas-jiang/?careerid=kbp3k6q21oc99"
             }
           ],
           "positions": [
@@ -144195,6 +144502,12 @@
               "jersey": "2",
               "name": "Isaiah Smith",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21506525"
             }
           ],
           "positions": [],
@@ -146541,6 +146854,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22459215"
             }
           ],
           "positions": [
@@ -147901,6 +148220,12 @@
               "jersey": "11",
               "name": "Noah Cabato",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/south-san-francisco/el-camino-colts/athletes/noah-cabato/?careerid=93shc0ffosn11"
             }
           ],
           "positions": [],
@@ -157500,6 +157825,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24846407"
             }
           ],
           "positions": [
@@ -158347,6 +158678,18 @@
               "jersey": "10",
               "name": "Fidel Rocha",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/watsonville/pajaro-valley-grizzlies/athletes/fidel-rocha/?careerid=iss7rc91fbu77"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-volleyball-recruiting/california/watsonville/pajaro-valley-high-school/fidel-rocha"
             }
           ],
           "positions": [],
@@ -158536,6 +158879,12 @@
               "jersey": "3",
               "name": "Jaxson Murillo",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27431381"
             }
           ],
           "positions": [],
@@ -165123,7 +165472,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p4bbbd54f4e",
@@ -165156,6 +165505,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/oconnell-boilermakers/athletes/jashiair-white/?careerid=obmb3dqrdl2j3"
             }
           ],
           "positions": [
@@ -166259,6 +166614,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24848202"
             }
           ],
           "positions": [
@@ -171990,6 +172351,12 @@
               "jersey": "34",
               "name": "Mark Tomas",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30949848"
             }
           ],
           "positions": [],
@@ -175748,6 +176115,12 @@
                 "F"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28850514"
             }
           ],
           "positions": [
@@ -179233,6 +179606,12 @@
                 "F"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33126988"
             }
           ],
           "positions": [
@@ -180120,6 +180499,17 @@
               "jersey": "32",
               "name": "Prasiddha Chand",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28089017"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/santa-clara/wilcox-hign-school/prasiddha-chand"
             }
           ],
           "positions": [],
@@ -181414,7 +181804,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p534939a106",
@@ -181447,6 +181837,12 @@
                 "F"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/lincoln-mustangs/athletes/kardae-pettway/?careerid=67eagi7q3c7bb"
             }
           ],
           "positions": [
@@ -186419,6 +186815,12 @@
               "jersey": "10",
               "name": "C. Janke-Bueno",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/cameron-janke-bueno/?careerid=5nba75tucp611"
             }
           ],
           "positions": [
@@ -189014,6 +189416,12 @@
                 "F"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28850518"
             }
           ],
           "positions": [
@@ -190854,6 +191262,12 @@
                 "F"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/south-san-francisco/el-camino-colts/athletes/jamir-francisco/?careerid=46u5kvidqtt11"
             }
           ],
           "positions": [
@@ -192583,6 +192997,12 @@
               "jersey": "15",
               "name": "A. Fayard",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/alec-fayard/?careerid=tdf3jjfls9s99"
             }
           ],
           "positions": [
@@ -193022,6 +193442,11 @@
               "jersey": "11",
               "name": "Riley Ramsey",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29172193"
             }
           ],
           "positions": [],
@@ -196296,6 +196721,12 @@
               "grade": 11,
               "name": "Dominic Mercado",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/dominic-mercado/?careerid=sigqb62qga644"
             }
           ],
           "positions": [],
@@ -204897,6 +205328,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/galileo-lions/athletes/isaac-yang/?careerid=vi3k108rsfjff"
             }
           ],
           "positions": [
@@ -208334,6 +208771,12 @@
               "jersey": "15",
               "name": "Zachary Fan",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-jose/hillbrook-bears/athletes/zachary-fan/?careerid=b9d3kbjuih1o8"
             }
           ],
           "positions": [],
@@ -211387,6 +211830,11 @@
               "jersey": "32",
               "name": "J. Coleman",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/james-coleman/?careerid=deujk4v65a833"
             }
           ],
           "positions": [
@@ -212157,6 +212605,12 @@
               "jersey": "25",
               "name": "Jason Zhang",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29171227"
             }
           ],
           "positions": [],
@@ -213823,6 +214277,18 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/mission-bears/athletes/carl-mcgehee/?careerid=91b9jk7aiijee"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/football-recruiting/california/san-francisco/mission-high-school/carl-mcgehee1"
             }
           ],
           "positions": [
@@ -220950,6 +221416,12 @@
               "jersey": "0",
               "name": "C. Guenther",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/christian-guenther/?careerid=igmkgpjjj9t33"
             }
           ],
           "positions": [
@@ -233128,6 +233600,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29297755"
             }
           ],
           "positions": [
@@ -234140,6 +234618,12 @@
               "jersey": "24",
               "name": "D. Arbabi",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33251723"
             }
           ],
           "positions": [
@@ -238266,6 +238750,12 @@
               "jersey": "14",
               "name": "Benjamin Hepler",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26634388"
             }
           ],
           "positions": [],
@@ -246465,6 +246955,12 @@
               "jersey": "1",
               "name": "T. McLennan",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/menlo-park/silicon-valley-international-dragons/athletes/teague-mclennan/?careerid=4feoor344qs22"
             }
           ],
           "positions": [
@@ -252861,6 +253357,12 @@
               "jersey": "23",
               "name": "Jase Puente",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/gilroy/gilroy-mustangs/athletes/jase-puente/?careerid=cuigt8048gsi2"
             }
           ],
           "positions": [],
@@ -254661,6 +255163,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/burton-pumas/athletes/adam-nguyen/?careerid=6u9tdai71reqa"
             }
           ],
           "positions": [
@@ -270612,6 +271120,12 @@
               "jersey": "0",
               "name": "D. Jones",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27707224"
             }
           ],
           "positions": [
@@ -271705,6 +272219,12 @@
               "jersey": "4",
               "name": "Lucas Araujo",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29172192"
             }
           ],
           "positions": [],
@@ -273226,6 +273746,12 @@
               "jersey": "3",
               "name": "Markus Abayan",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30949849"
             }
           ],
           "positions": [],
@@ -286081,6 +286607,12 @@
               "jersey": "22",
               "name": "Yair Freund",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25019783"
             }
           ],
           "positions": [],
@@ -299699,6 +300231,12 @@
                 "G"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28850503"
             }
           ],
           "positions": [
@@ -304110,6 +304648,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/galileo-lions/athletes/kody-fort/?careerid=pljrc8cvff1qa"
             }
           ],
           "positions": [
@@ -314338,6 +314882,18 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24025402"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/burton-pumas/athletes/maeson-rensch/?careerid=0606pru8i5222"
             }
           ],
           "positions": [
@@ -314450,7 +315006,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p914bc1b412",
@@ -314484,6 +315040,12 @@
                 "PF"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/kipp-sf-college-prep-phoenix/athletes/abner-cruz/?careerid=8ci3a81r6icn7"
             }
           ],
           "positions": [
@@ -318282,6 +318844,12 @@
               "jersey": "11",
               "name": "P. Fsahaye",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/paulos-fsahaye/?careerid=hjij3o2pc5q77"
             }
           ],
           "positions": [
@@ -323402,6 +323970,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/wallenberg-bulldogs/athletes/dominick-lorencillo/?careerid=echd85sldod88"
             }
           ],
           "positions": [
@@ -324013,6 +324587,24 @@
                 "F"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28850519"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/los-altos/los-altos-eagles/athletes/abhiveer-singh/?careerid=v6ngkg795v7l5"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/los-altos/los-altos-high-school-los-altos/abhiveer-singh"
             }
           ],
           "positions": [
@@ -326043,6 +326635,18 @@
               "jersey": "10",
               "name": "Angel Ramirez Marroquin",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26598653"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/angel-ramirez-marroquin/?careerid=k1rol3187pfqa"
             }
           ],
           "positions": [],
@@ -328080,6 +328684,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33071083"
             }
           ],
           "positions": [
@@ -337722,6 +338332,12 @@
               "jersey": "5",
               "name": "Jacob Kuboyama",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24476094"
             }
           ],
           "positions": [],
@@ -339493,7 +340109,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p9de844d45f",
@@ -339527,6 +340143,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/san-francisco/thurgood-marshall-high-school2/tayvion-lawrence"
             }
           ],
           "positions": [
@@ -350662,6 +351284,12 @@
                 "G"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28850531"
             }
           ],
           "positions": [
@@ -361667,6 +362295,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22504989"
             }
           ],
           "positions": [
@@ -367047,6 +367681,12 @@
               "jersey": "4",
               "name": "Jayden Rubio",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/east-palo-alto/east-palo-alto-academy-bulldogs/athletes/jayden-rubio/?careerid=jqm749hsa7hk4"
             }
           ],
           "positions": [],
@@ -372159,6 +372799,12 @@
               "jersey": "24",
               "name": "Adrian Sahagun",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/east-palo-alto/east-palo-alto-academy-bulldogs/athletes/adrian-sahagun/?careerid=6451iusl1ondd"
             }
           ],
           "positions": [],
@@ -373011,6 +373657,12 @@
               "jersey": "4",
               "name": "Marcel Robertson",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26810775"
             }
           ],
           "positions": [],
@@ -375792,6 +376444,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21119722"
             }
           ],
           "positions": [
@@ -381132,6 +381790,12 @@
               "jersey": "20",
               "name": "Mason Napoles",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28904608"
             }
           ],
           "positions": [],
@@ -382085,6 +382749,12 @@
               "jersey": "3",
               "name": "Azariah Girma",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28942768"
             }
           ],
           "positions": [],
@@ -382952,6 +383622,12 @@
               "jersey": "0",
               "name": "Keanu Antonio",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-basketball-recruiting/california/gilroy/gilroy-high-school/keanu-antonio"
             }
           ],
           "positions": [],
@@ -386161,7 +386837,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pb456a83f8e",
@@ -386191,6 +386867,12 @@
               "jersey": "32",
               "name": "Montae Powell",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33126122"
             }
           ],
           "positions": [],
@@ -389533,6 +390215,18 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21114821"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/burton-pumas/athletes/tobias-escobar-cortez/?careerid=q8197a0k4parb"
             }
           ],
           "positions": [
@@ -391388,6 +392082,12 @@
               "jersey": "11",
               "name": "Andrew Jones",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/sterne-dolphins/athletes/andrew-jones/?careerid=0c98sre911jtd"
             }
           ],
           "positions": [],
@@ -396360,6 +397060,12 @@
               "jersey": "14",
               "name": "Liam Rogers",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/sterne-dolphins/athletes/liam-rogers/?careerid=2cavpc40oqttd"
             }
           ],
           "positions": [],
@@ -400139,6 +400845,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24847205"
             }
           ],
           "positions": [
@@ -402734,6 +403446,12 @@
               "jersey": "33",
               "name": "Christopher Guzman",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/watsonville/pajaro-valley-grizzlies/athletes/christopher-guzman/?careerid=oiur68hdne9ee"
             }
           ],
           "positions": [],
@@ -406916,6 +407634,12 @@
               "grade": 11,
               "name": "Marcos McCannon",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/marcos-mccannon/?careerid=9d1v1e528lntd"
             }
           ],
           "positions": [],
@@ -409522,6 +410246,11 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/marshall-phoenix/athletes/deshon-grayson/?careerid=7ggn3k7m0h0td"
             }
           ],
           "positions": [
@@ -413746,6 +414475,11 @@
               "jersey": "3",
               "name": "S. Esperanzate",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/sebastian-esperanzate/?careerid=s43jr445jrt44"
             }
           ],
           "positions": [
@@ -422853,6 +423587,11 @@
               "jersey": "3",
               "name": "W. Peterson",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/will-peterson/?careerid=feknp03ava744"
             }
           ],
           "positions": [
@@ -423028,6 +423767,11 @@
               "jersey": "5",
               "name": "L. Dhillon",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/lukas-cash-dhillon/?careerid=eaor4ljcfenaa"
             }
           ],
           "positions": [
@@ -425866,6 +426610,12 @@
               "jersey": "21",
               "name": "Garrett Tao",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28131184"
             }
           ],
           "positions": [],
@@ -427328,6 +428078,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33387113"
             }
           ],
           "positions": [
@@ -431429,6 +432185,12 @@
               "jersey": "12",
               "name": "Laith Huzayyan",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/25020165"
             }
           ],
           "positions": [],
@@ -431989,6 +432751,12 @@
               "jersey": "21",
               "name": "Samuel Lackey",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30885944"
             }
           ],
           "positions": [],
@@ -434380,6 +435148,17 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23513367"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/burton-pumas/athletes/diamonte-romero/?careerid=sumri983gdi33"
             }
           ],
           "positions": [
@@ -434519,6 +435298,12 @@
               "jersey": "2",
               "name": "Dominic Mack",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/30949844"
             }
           ],
           "positions": [],
@@ -435697,6 +436482,12 @@
               "jersey": "22",
               "name": "D. Wong",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/lowell-cardinals/athletes/dylan-wong/?careerid=ug8ngeeq7gg99"
             }
           ],
           "positions": [
@@ -452675,6 +453466,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/24862055"
             }
           ],
           "positions": [
@@ -457428,6 +458225,18 @@
               "jersey": "0",
               "name": "L. Legan",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2027,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/21140451"
+            },
+            {
+              "classOf": 2027,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/santa-cruz/santa-cruz-cardinals/athletes/lj-legan/?careerid=4ajfi575dh844"
             }
           ],
           "positions": [
@@ -466250,6 +467059,11 @@
               "jersey": "0",
               "name": "E. Yap",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/erikson-yap/?careerid=agvt4ofsgnqj3"
             }
           ],
           "positions": [
@@ -466687,6 +467501,12 @@
               "jersey": "4",
               "name": "E. Nguyen",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/elijah-nguyen/?careerid=91886f87jb0p9"
             }
           ],
           "positions": [
@@ -468557,6 +469377,12 @@
               "jersey": "32",
               "name": "C. Zhou",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/charles-zhou/?careerid=bhtbt9qe0gmm6"
             }
           ],
           "positions": [
@@ -471564,6 +472390,11 @@
               "jersey": "23",
               "name": "Henry Kelly",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33354793"
             }
           ],
           "positions": [],
@@ -480423,6 +481254,12 @@
               "jersey": "1",
               "name": "I. Klauer",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/22722118"
             }
           ],
           "positions": [
@@ -481152,6 +481989,12 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/aptos/aptos-mariners/athletes/josh-gonzalez/?careerid=5kihui2d1fedd"
             }
           ],
           "positions": [
@@ -482037,6 +482880,18 @@
                 "G"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/28850525"
+            },
+            {
+              "classOf": 2029,
+              "kind": "sportsrecruits",
+              "src": "profile",
+              "url": "https://my.sportsrecruits.com/athlete/alan_tang"
             }
           ],
           "positions": [
@@ -482289,6 +483144,12 @@
                 "F"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/south-san-francisco/el-camino-colts/athletes/ryan-murphy/?careerid=9gmsfetakdbm6"
             }
           ],
           "positions": [
@@ -485220,6 +486081,12 @@
                 "G"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/south-san-francisco/el-camino-colts/athletes/jayden-peterson/?careerid=hl0d35jebrprb"
             }
           ],
           "positions": [
@@ -486833,6 +487700,12 @@
               "jersey": "25",
               "name": "M. Rogers",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/max-rogers/?careerid=1jmiuq5uno166"
             }
           ],
           "positions": [
@@ -490021,6 +490894,12 @@
               "kind": "maxpreps",
               "src": "profile",
               "url": "https://www.maxpreps.com/ca/portola-valley/priory-panthers/athletes/william-guo/?careerid=07q8vu6s3s7n7"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/23952963"
             }
           ],
           "positions": [
@@ -496004,6 +496883,11 @@
               "jersey": "2",
               "name": "J. Chiu",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/justin-chiu/?careerid=mr3m43hvb31m6"
             }
           ],
           "positions": [
@@ -501289,6 +502173,12 @@
               "jersey": "5",
               "name": "J. Armstrong",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2030,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-jose/apostles-lutheran-falcons/athletes/john-armstrong/?careerid=e3p0ftihd7999"
             }
           ],
           "positions": [
@@ -504288,6 +505178,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/mission-bears/athletes/delmond-carter/?careerid=5vr07feoa2n22"
             }
           ],
           "positions": [
@@ -507584,6 +508480,12 @@
               "jersey": "11",
               "name": "J. Lynch",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/33296308"
             }
           ],
           "positions": [
@@ -508659,6 +509561,12 @@
                 "F"
               ],
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2030,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/31850191"
             }
           ],
           "positions": [
@@ -510394,6 +511302,12 @@
               "grade": 10,
               "name": "Sterling Sanders",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/balboa-buccaneers/athletes/sterling-sanders/?careerid=vgl7ortnkscff"
             }
           ],
           "positions": [],
@@ -517677,6 +518591,12 @@
               "jersey": "12",
               "name": "Emrys Chung",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-volleyball-recruiting/california/san-jose/hillbrook-school/emrys-chung"
             }
           ],
           "positions": [],
@@ -523056,6 +523976,11 @@
               "jersey": "4",
               "name": "N. Quintero-Murakoshi",
               "src": "maxpreps-stats"
+            },
+            {
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/washington-eagles/athletes/nairo-quintero-murakoshi/?careerid=42i7g0nggnvp9"
             }
           ],
           "positions": [
@@ -523239,6 +524164,12 @@
               "jersey": "12",
               "name": "W. Cook",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26943292"
             }
           ],
           "positions": [
@@ -525027,6 +525958,12 @@
               "jersey": "4",
               "name": "Alan Cervantes",
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/watsonville/pajaro-valley-grizzlies/athletes/alan-cervantes/?careerid=ihcq9hsjpffi2"
             }
           ],
           "positions": [],
@@ -532129,6 +533066,12 @@
               "jersey": "0",
               "name": "E. Ali",
               "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/26943277"
             }
           ],
           "positions": [
@@ -533506,6 +534449,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/29297764"
             }
           ],
           "positions": [
@@ -535559,6 +536508,12 @@
                 "G"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2028,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/wallenberg-bulldogs/athletes/ahmed-homran/?careerid=lg805sfq2iavf"
             }
           ],
           "positions": [
@@ -536312,6 +537267,18 @@
               "jersey": "24",
               "name": "Estevao Freitas",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/estevao-freitas/?careerid=p2lh10r75g6bb"
+            },
+            {
+              "classOf": 2029,
+              "kind": "ncsa",
+              "src": "profile",
+              "url": "https://www.ncsasports.org/mens-volleyball-recruiting/california/san-mateo/hillsdale-high-school3/estevao-freitas"
             }
           ],
           "positions": [],
@@ -536408,6 +537375,12 @@
                 "F"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/san-francisco/galileo-lions/athletes/edmund-hu/?careerid=tm1vr3h0ralcc"
             }
           ],
           "positions": [
