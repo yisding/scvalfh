@@ -1,0 +1,39 @@
+#!/usr/bin/env tsx
+/**
+ * Whether a refetched kept copy of the club rosters says anything the committed one does not (the weekly roster check,
+ * .github/workflows/update-club-rosters-volleyball.yml; lib/players/club-rosters-change.ts):
+ *
+ *   pnpm club-rosters-changed <committed copy> <refetched copy>
+ *
+ * Prints one line, and exits 0 on each:
+ *   unchanged: ...   the two differ at most in the read's time and the notes' dates: nothing to commit
+ *   changed: ...     a roster, a team or a count differs: commit it
+ *   refused: ...     a league lost more than a tenth of its teams: a feed that answered short, not committed
+ * A file that is not the kept copy's shape fails (exit 1). Reads and reports only: the workflow puts the committed
+ * bytes back on `unchanged` and `refused`.
+ */
+
+import { readFileSync } from 'node:fs';
+
+import { validateData } from '../lib/data-file';
+import { ClubRostersFileSchema } from '../lib/players/club-rosters';
+import { changeLine, describeChange } from '../lib/players/club-rosters-change';
+import { runCliIfMain } from './cli';
+
+const USAGE = 'Usage: pnpm club-rosters-changed <committed copy> <refetched copy>';
+
+const load = (file: string) => validateData('club-rosters', ClubRostersFileSchema, JSON.parse(readFileSync(file, 'utf8')));
+
+export function main(argv: readonly string[] = process.argv.slice(2)): number {
+  if (argv.length !== 2) {
+    console.error(USAGE);
+    return 2;
+  }
+  const change = describeChange(load(argv[0]), load(argv[1]));
+  if (change.shrunk.length > 0) console.log(`refused: ${change.shrunk.join('; ')} (a league that lost more than a tenth of its teams; ${changeLine(change)})`);
+  else if (change.changed) console.log(`changed: ${changeLine(change)}`);
+  else console.log('unchanged: only the read\'s time and the notes\' dates differ');
+  return 0;
+}
+
+runCliIfMain(import.meta.url, main);

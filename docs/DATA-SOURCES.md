@@ -4366,6 +4366,26 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   the earlier script wrote from a made-up set of answers. The event-registration list the app loads gives each club's city, used to tell clubs of one name apart (RAGE VBC is
   Ripon's, NCVC Grass Valley's). A row has no class year: the team's age group admits two classes (USA Volleyball's
   July 1 age definition and California's September 1 cutoff), `classYears` in the file.
+- **The weekly check of the TM2Sign copy** (volleyball; built 2026-12-12; README, "The weekly volleyball roster check").
+  `update-club-rosters-volleyball.yml` runs the fetch above on Tuesdays at 10:23 UTC from Dec 15 2026 to Feb 23 2027 (11
+  runs; about 1,190 requests, a second apart, so 20 to 25 minutes) and commits the file only when its content changed:
+  the fetch dates its read (`fetchedAt`, and each league's note, "588 teams read on 2026-11-27"), so the content key
+  (`lib/players/club-rosters-change.ts`) leaves those two out (the stored list below and each team's `carriedForward` are in it: a team newly carried is a change, the same team carried the next week is not), and a week in which no roster changed commits nothing. A
+  league that lost more than a tenth of its teams is a short answer and is not committed. `pnpm moved-club-ties:volleyball` names each current tie whose
+  cited roster (found by the team's row id in the citation's address) the copy no longer backs: *not listed* (she changed
+  teams), *roster gone* (the copy does not have it), *club differs* or *team differs* (the team's name or age
+  group is not the one the tie's quote gives), with where the copy lists her now (a roster the source emptied or dropped is carried forward by the fetch, the owner's decision of 2026-12-12, so it still lists her: the tie is no finding, and the report names it apart, with the carried roster and since when the source stopped listing it; such ties neither open the issue nor keep it open); a citation of a season the copy does not keep (the 2023-24 roster behind one past tie) is not a finding. On the
+  copy of 2026-12-12 it finds no tie whose roster no longer backs it, among the citations of a kept roster by current ties of players on this
+  season's rosters, and names two ties resting on a carried roster (Morgan Hill's `MORGAN HILL 15 BLACK`, emptied since 2026-12-12, last listed
+  2026-11-27); the comparison finds one match waiting for a tie (a JV row at Homestead). With `--write` it stores the
+  findings in the copy as `staleCitations` (player, roster address, kind; sorted; the key is omitted when none, as in
+  the committed copy), which the workflow runs right after the fetch, and `tests/club-rosters-file.test.ts` holds every
+  citation of a kept roster to be backed or named there and every finding to be named, so a committed refetch cannot turn
+  the suite red whatever the league did; what refuses a copy is the file's own contract, season, classes, address form
+  and clubs map. The report and the comparison go to
+  the run's summary and to one issue, edited in place and closed when both are empty. Nothing in the weekly run writes a
+  tie. The first run reads the 2027 league's rosters as they stand in mid December, which is also the first test of the
+  workflow itself (it cannot run before it is on `main`).
 - **AES** (Advanced Event Systems, `results.advancedeventsystems.com`), volleyball's national events: an OData event
   list and a roster per team (`api/event/<key>/division/<id>/team/<id>/roster`, "Last, First" and jersey, coaches
   mixed in), NorCal teams told by a team code ending "nc" (30 at the 2026 18s Junior Nationals, 76 at the Girls West

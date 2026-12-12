@@ -6,6 +6,13 @@
  * in clubs.json that cites it. The rule that compares a file with the high school rosters is tested on made-up
  * rosters in tests/club-rosters.test.ts.
  * Reads the files from disk, whatever sport the run is for.
+ *
+ * Volleyball's copy is refetched weekly (.github/workflows/update-club-rosters-volleyball.yml) and a refetch can leave a
+ * tie's citation unbacked: she changed teams, the club emptied or renamed the team, the league dropped it. The copy then
+ * names such citations itself (`staleCitations`, written by `pnpm moved-club-ties:volleyball --write`), and the test below
+ * asks of every citation that the copy back it or name it; and of every finding the copy's own check computes, that it is
+ * named. A refetch the workflow commits therefore passes whatever the league did; a tie a person adds that the copy does not
+ * back fails. Everything else here is about the file alone, and a refetch that fails it is held back.
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -25,6 +32,7 @@ import {
   teamTier,
   type SchoolRow,
 } from '../lib/players/club-rosters';
+import { findMovedTies, staleCitationsOf } from '../lib/players/moved-ties';
 import { nameKey } from '../lib/players/name-compare';
 import { recaseName } from '../lib/sources/person-name';
 import { eventUrl, rosterTeamId, rosterUrl } from '../lib/sources/tm2sign';
@@ -91,12 +99,15 @@ for (const { sport, sources } of SPORTS) {
     }
     if (sport === 'soccer') return;
 
-    it('backs every tie that cites a kept roster: the page is in the copy, at the tie\'s club, and lists the player with that class year', () => {
+    it('backs every tie that cites a kept roster, or names it in staleCitations: the page is in the copy, at the tie\'s club, and lists the player with that class year', () => {
+      const stored = new Set((file.staleCitations ?? []).map((c) => `${c.playerId}\n${c.url}`));
       const teamByUrl = new Map(file.teams.map((t) => [t.url, t]));
       const cited = [...clubs.affiliations, ...(clubs.jvAffiliations ?? [])].flatMap((a) =>
         a.sources.filter((s) => teamByUrl.has(s.url)).map((s) => ({ a, s, team: teamByUrl.get(s.url)! })),
       );
       for (const { a, s, team } of cited) {
+        // A citation the copy names as not backed is the report's, not this test's (see the header).
+        if (stored.has(`${a.playerId}\n${s.url}`)) continue;
         const label = `${a.teamSlug} / ${a.fullName} (${a.club}) cites ${team.teamName}`;
         expect(file.clubSlugs[clubKey(team)], label).toBe(a.club);
         // A roster that lists the player under another form of the name (lib/players/clubs-schema.ts `rosterName`) names it on the source.
@@ -118,6 +129,16 @@ for (const { sport, sources } of SPORTS) {
         }
       }
     });
+
+    if (sport === 'volleyball') {
+      it('names every citation its own check finds not backed, in staleCitations, sorted and without repeats', () => {
+        const found = findMovedTies([...clubs.affiliations, ...(clubs.jvAffiliations ?? [])], file);
+        const stored = new Set((file.staleCitations ?? []).map((c) => `${c.playerId}\n${c.url}\n${c.kind}`));
+        for (const f of found) expect(stored.has(`${f.playerId}\n${f.url}\n${f.kind}`), `${f.teamSlug} / ${f.fullName}: ${f.kind} ${f.url}: run pnpm moved-club-ties:volleyball --write`).toBe(true);
+        // Written by the command, so as it writes it.
+        expect(file.staleCitations ?? []).toEqual(staleCitationsOf((file.staleCitations ?? []).map((c) => ({ ...c, fullName: '', teamSlug: '', club: '', clubTeam: null, citedTeam: null, rosterPlayers: null, nowOn: [] }))));
+      });
+    }
   });
 }
 

@@ -1071,3 +1071,281 @@ describe.each(REFRESH_SUITES)('$label', (suite) => {
     expect(push).toContain('git rebase --abort');
   });
 });
+
+/**
+ * The weekly club roster check (update-club-rosters-volleyball.yml, item 2b of docs/MULTI-SPORT.md's club volleyball plan):
+ * what it must keep, read from the YAML, and its "Decide what to commit" step's own shell, run in a scratch git repo
+ * on real copies of the kept roster file (the fetch's fixture) and the real comparison script.
+ */
+describe('the weekly club roster check (update-club-rosters-volleyball.yml)', () => {
+  const FILE = 'update-club-rosters-volleyball.yml';
+  const yml = read(FILE);
+  const code = uncommented(yml);
+  const steps = stepNames(yml);
+  const at = (name: string) => steps.indexOf(name);
+
+  /** One cron field's values: `*`, lists, ranges and steps, within [lo, hi]. */
+  function field(spec: string, lo: number, hi: number): Set<number> | null {
+    if (spec === '*') return null;
+    const out = new Set<number>();
+    for (const part of spec.split(',')) {
+      const [range, step] = part.split('/');
+      const [a, b] = range === '*' ? [lo, hi] : range.includes('-') ? range.split('-').map(Number) : [Number(range), Number(range)];
+      for (let v = a; v <= b; v += step ? Number(step) : 1) out.add(v);
+    }
+    return out;
+  }
+  /** Whether a cron line fires on a UTC date, as GitHub's cron does: a restricted day of month and day of week fire on either. */
+  function firesOn(cron: string, d: Date): boolean {
+    const [, , dom, month, dow] = cron.split(' ');
+    const [days, months, weekdays] = [field(dom, 1, 31), field(month, 1, 12), field(dow, 0, 6)];
+    if (months && !months.has(d.getUTCMonth() + 1)) return false;
+    if (days && weekdays) return days.has(d.getUTCDate()) || weekdays.has(d.getUTCDay());
+    if (days) return days.has(d.getUTCDate());
+    if (weekdays) return weekdays.has(d.getUTCDay());
+    return true;
+  }
+  const crons = [...yml.matchAll(/^ +- cron: '([^']+)'$/gm)].map((m) => m[1]);
+  /** Every date, Dec 1 2026 to Dec 31 2028, on which some line fires. */
+  const fired: string[] = [];
+  for (let t = Date.UTC(2026, 11, 1); t <= Date.UTC(2028, 11, 31); t += 86_400_000) {
+    const d = new Date(t);
+    if (crons.some((c) => firesOn(c, d))) fired.push(d.toISOString().slice(0, 10));
+  }
+
+  it('runs weekly from Dec 15 to the end of February, on a Tuesday after Dec 15, and in no other month, in any year', () => {
+    expect(crons).toHaveLength(2);
+    expect(fired.filter((d) => ![12, 1, 2].includes(Number(d.slice(5, 7))))).toEqual([]);
+    const first = fired.filter((d) => d >= '2026-12-01' && d <= '2027-02-28');
+    expect(first).toEqual(['2026-12-15', '2026-12-22', '2026-12-29', '2027-01-05', '2027-01-12', '2027-01-19', '2027-01-26', '2027-02-02', '2027-02-09', '2027-02-16', '2027-02-23']);
+    for (let i = 1; i < first.length; i++) expect((Date.parse(first[i]) - Date.parse(first[i - 1])) / 86_400_000, first[i]).toBe(7);
+    // A later year keeps the same lines: three December dates (the 15th on) and every Tuesday of January and February.
+    expect(fired.filter((d) => d.startsWith('2027-12'))).toEqual(['2027-12-15', '2027-12-22', '2027-12-29']);
+    expect(fired.filter((d) => d.startsWith('2028-0') && d < '2028-03')).toHaveLength(9);
+    expect(yml).toMatch(/^ {2}workflow_dispatch:$/m);
+  });
+
+  it('starts on no :00 minute, in an hour no other workflow’s cron uses', () => {
+    for (const c of crons) expect(c.split(' ')[0], c).not.toBe('0');
+    const hours = new Set(crons.flatMap((c) => [...(field(c.split(' ')[1], 0, 23) ?? [])]));
+    expect([...hours]).toEqual([10]);
+    for (const other of ['ci.yml', 'update-data.yml', 'update-data-basketball.yml', 'update-data-festival.yml', 'update-data-shootingstar.yml', 'update-data-soccer.yml', 'update-data-val-soccer.yml', 'update-data-volleyball.yml']) {
+      for (const m of read(other).matchAll(/^ +- cron: '([^']+)'$/gm)) {
+        const theirs = field(m[1].split(' ')[1], 0, 23) ?? new Set<number>();
+        expect([...theirs].filter((h) => hours.has(h)), `${other}: ${m[1]}`).toEqual([]);
+      }
+    }
+  });
+
+  it('has its own concurrency group, never cancelled, and runs for longer than its fetch', () => {
+    expect(yml).toMatch(/^concurrency:\n {2}group: update-club-rosters-volleyball\n {2}cancel-in-progress: false$/m);
+    expect(code).not.toMatch(/group: update-data\b(?!-)/);
+    const job = Number(/^ {4}timeout-minutes: (\d+)$/m.exec(yml)![1]);
+    const fetch = Number(/timeout-minutes: (\d+)/.exec(stepBody(yml, 'Fetch the rosters'))![1]);
+    // About 1,190 requests, one a second, a retry's wait on top: 25 minutes, and a margin.
+    expect(fetch).toBeGreaterThanOrEqual(30);
+    expect(job).toBeGreaterThan(fetch);
+  });
+
+  it('holds the least permissions it needs, and needs no secret but the default token', () => {
+    expect(yml).toMatch(/^permissions:\n {2}contents: write\n {2}issues: write\n\n/m);
+    expect(code).not.toMatch(/\bsecrets\./);
+    expect(code).not.toMatch(/\$\{\{\s*inputs\./);
+    expect([...code.matchAll(/\$\{\{ ([^}]*(?:github\.token|GITHUB_TOKEN)[^}]*) \}\}/g)].map((m) => m[1])).toEqual(['github.token']);
+  });
+
+  it('fetches, tests, decides, reports, commits, pushes, then summarises and files the issue', () => {
+    const order = ['Fetch the rosters', 'Record the stale citations', 'Test the refetched copy', 'Decide what to commit', 'Moved ties', 'Roster comparison', 'Commit the data that changed', 'Push', 'Summary', 'Club roster check issue', 'Fail the run if the check did not finish'].map(at);
+    expect(order.every((i) => i >= 0), steps.join(' | ')).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(at('Install dependencies')).toBeLessThan(at('Fetch the rosters'));
+    // A failed fetch, a refused copy and a failed report are outcomes the later steps read, never the end of the run.
+    for (const s of ['Fetch the rosters', 'Record the stale citations', 'Test the refetched copy', 'Moved ties', 'Roster comparison', 'Club roster check issue']) expect(stepBody(yml, s), s).toMatch(/^\s+continue-on-error: true$/m);
+    for (const s of ['Decide what to commit', 'Commit the data that changed', 'Push', 'Fail the run if the check did not finish']) expect(uncommented(stepBody(yml, s)), s).not.toMatch(/continue-on-error/);
+    // The summary, the issue and the closing verdict come even after a failed push.
+    for (const s of ['Summary', 'Club roster check issue', 'Fail the run if the check did not finish']) expect(stepBody(yml, s), s).toMatch(/^\s+if: (always\(\)|always\(\) && .*)$/m);
+  });
+
+  it('ends green when the copy was held back (the issue is the signal), and red only for a report that did not run or an issue not written', () => {
+    const final = stepBody(yml, 'Fail the run if the check did not finish');
+    expect(final).not.toContain('HELD');
+    expect(final).toContain('ISSUE: ${{ steps.issue.outcome }}');
+    expect(runBlock(final)).toContain('"$ISSUE" != success');
+    expect(runBlock(final)).toContain('-z "$MOVED_ROWS"');
+    expect(stepBody(yml, 'Decide what to commit')).not.toMatch(/exit [1-9]/);
+  });
+
+  it('runs the fetch as the volleyball build and the tests a refetched copy must pass, with the one relaxation', () => {
+    expect(runBlock(stepBody(yml, 'Fetch the rosters'))).toContain('pnpm fetch-club-rosters:volleyball');
+    const test = stepBody(yml, 'Test the refetched copy');
+    expect(runBlock(test)).toContain("pnpm exec vitest run tests/club-rosters-file.test.ts -t 'data/volleyball/'");
+    // No switch anywhere: the suite and the gate are one test, which the stored list makes pass.
+    expect(code).not.toContain('CLUB_ROSTERS_REFRESH');
+    for (const f of ['tests/club-rosters-file.test.ts', 'tests/moved-club-ties.test.ts', 'scripts/moved-club-ties.ts']) expect(readFileSync(path.join(REPO, f), 'utf8'), f).not.toContain('CLUB_ROSTERS_REFRESH');
+    expect(runBlock(stepBody(yml, 'Record the stale citations'))).toContain('pnpm --silent moved-club-ties:volleyball --write');
+    // Both reports are the scripts a person runs by hand, and their scripts exist.
+    const movedStep = runBlock(stepBody(yml, 'Moved ties'));
+    expect(movedStep).toContain('pnpm --silent moved-club-ties:volleyball --json');
+    // The findings open the issue; the carried-forward ties are counted apart and never are a finding.
+    expect(movedStep).toContain("jq '.findings | length'");
+    expect(movedStep).toContain("jq '.carried | length'");
+    expect(runBlock(stepBody(yml, 'Roster comparison'))).toContain('pnpm --silent compare-club-rosters:volleyball --json');
+    const scripts = JSON.parse(readFileSync(path.join(REPO, 'package.json'), 'utf8')).scripts as Record<string, string>;
+    for (const name of ['fetch-club-rosters:volleyball', 'moved-club-ties:volleyball', 'compare-club-rosters:volleyball', 'club-rosters-changed']) expect(scripts[name], name).toBeDefined();
+  });
+
+  it('writes both reports to the run’s summary, even a report that did not run', () => {
+    const summary = stepBody(yml, 'Summary');
+    expect(summary).toContain('GITHUB_STEP_SUMMARY');
+    for (const f of ['moved.txt', 'compare.txt', 'held-reason.txt']) expect(summary).toContain(f);
+    expect(summary).toContain('the report did not run');
+  });
+
+  it('commits and stages only the roster copy, with a data: refresh message, and pushes as the festival does', () => {
+    const paths = [...code.matchAll(/\bdata\/[\w./-]+\.json/g)].map((m) => m[0]);
+    expect(paths.length).toBeGreaterThan(0);
+    for (const p of paths) expect(p, p).toBe('data/volleyball/club-rosters.json');
+    const commit = stepBody(yml, 'Commit the data that changed');
+    expect(commit).toContain('if: steps.keep.outputs.changed == \'true\'');
+    expect(commit).toContain('git add data/volleyball/club-rosters.json');
+    expect(commit).toContain('git commit -m "data: refresh volleyball club rosters ${DAY} · ${CHANGE}"');
+    expect(uncommented(commit)).not.toMatch(/git add (-A|\.)/);
+    const push = stepBody(yml, 'Push');
+    expect(push).toContain("if: steps.keep.outputs.changed == 'true'");
+    expect(push).toContain('for i in 1 2 3; do');
+    expect(push).toContain('git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"');
+    expect(push).toContain('git rebase --abort');
+    expect(push).toContain('exit 1');
+  });
+
+  it('keeps one issue through scripts/roster-check-issue.sh, with the default token and the reports', () => {
+    const step = stepBody(yml, 'Club roster check issue');
+    expect(step).toContain('run: scripts/roster-check-issue.sh volleyball');
+    expect(step).toContain('GH_TOKEN: ${{ github.token }}');
+    for (const v of ['HELD', 'HELD_REASON', 'MOVED_ROWS', 'CARRIED_ROWS', 'COMPARE_ROWS', 'MOVED_REPORT', 'COMPARE_REPORT', 'COMMITTED', 'CHANGE', 'RUN_URL']) expect(step, v).toMatch(new RegExp(`^\\s+${v}: `, 'm'));
+    expect(existsSync(path.join(REPO, 'scripts', 'roster-check-issue.sh'))).toBe(true);
+  });
+
+  /** The "Decide what to commit" step, in a scratch git repo that has the committed copy, with the real comparison script. */
+  describe('Decide what to commit', () => {
+    const step = stepBody(yml, 'Decide what to commit');
+    const FILE_PATH = 'data/volleyball/club-rosters.json';
+    const copy = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'tm2sign', 'roster-fetch-expected.json'), 'utf8'));
+    const bytes = (c: unknown) => `${JSON.stringify(c, null, 1)}\n`;
+
+    function decide(opts: { fetch: string; stale?: string; test: string; working: string | null; logs?: { fetch?: string; test?: string } }) {
+      const dir = mkdtempSync(path.join(tmpdir(), 'club-roster-check-'));
+      try {
+        const repo = path.join(dir, 'repo');
+        const temp = path.join(dir, 'temp');
+        mkdirSync(path.join(repo, 'data', 'volleyball'), { recursive: true });
+        mkdirSync(temp);
+        // Stands in for pnpm: the one script the step runs, as the real tsx script.
+        const bin = path.join(dir, 'bin');
+        mkdirSync(bin);
+        writeFileSync(path.join(bin, 'pnpm'), `#!/usr/bin/env bash\n[ "$1" = --silent ] && shift\n[ "$1" = club-rosters-changed ] && shift\nexec ${path.join(REPO, 'node_modules', '.bin', 'tsx')} ${path.join(REPO, 'scripts', 'club-rosters-changed.ts')} "$@"\n`, { mode: 0o755 });
+        const git = (...args: string[]) => spawnSync('git', args, { cwd: repo, encoding: 'utf8' });
+        git('init', '-q');
+        git('config', 'user.email', 'a@b.c');
+        git('config', 'user.name', 'n');
+        writeFileSync(path.join(repo, FILE_PATH), bytes(copy));
+        git('add', '.');
+        git('commit', '-qm', 'committed');
+        if (opts.working !== null) writeFileSync(path.join(repo, FILE_PATH), opts.working);
+        if (opts.logs?.fetch) writeFileSync(path.join(temp, 'fetch.log'), opts.logs.fetch);
+        if (opts.logs?.test) writeFileSync(path.join(temp, 'test.log'), opts.logs.test);
+        const out = path.join(dir, 'output');
+        writeFileSync(out, '');
+        const r = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(step)], {
+          cwd: repo,
+          encoding: 'utf8',
+          env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, RUNNER_TEMP: temp, GITHUB_OUTPUT: out, FETCH: opts.fetch, STALE: opts.stale ?? 'success', TEST: opts.test },
+        });
+        const outputs = Object.fromEntries(readFileSync(out, 'utf8').trim().split('\n').map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]));
+        return {
+          status: r.status,
+          stdout: r.stdout,
+          outputs,
+          file: readFileSync(path.join(repo, FILE_PATH), 'utf8'),
+          reason: readFileSync(path.join(temp, 'held-reason.txt'), 'utf8'),
+          dirty: git('status', '--porcelain').stdout.trim(),
+        };
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    }
+    const committed = bytes(copy);
+
+    it('puts back the committed copy and holds when the fetch failed, saying why', () => {
+      const r = decide({ fetch: 'failure', test: 'skipped', working: '{ half a file', logs: { fetch: 'one\ntwo\nFAILED: tm2sign: 503\n' } });
+      expect(r.status).toBe(0);
+      expect(r.outputs).toMatchObject({ held: 'true', changed: 'false', change: '' });
+      expect(r.file).toBe(committed);
+      expect(r.dirty).toBe('');
+      expect(r.reason).toContain('the fetch did not finish');
+      expect(r.reason).toContain('FAILED: tm2sign: 503');
+    });
+
+    it('puts back the committed copy and holds when the tests refuse the new one, naming what they refused', () => {
+      const edited = structuredClone(copy);
+      edited.teams[0].players.push({ firstName: 'New', lastName: 'Player', gradYear: null, position: null, playerType: null });
+      const r = decide({ fetch: 'success', test: 'failure', working: bytes(edited), logs: { test: ' FAIL  tests/club-rosters-file.test.ts > x\nAssertionError: expected 1 to be 2\nnoise\n' } });
+      expect(r.outputs).toMatchObject({ held: 'true', changed: 'false' });
+      expect(r.file).toBe(committed);
+      expect(r.reason).toContain('the tests refused the refetched copy');
+      expect(r.reason).toContain('AssertionError: expected 1 to be 2');
+      expect(r.reason).not.toContain('noise');
+    });
+
+    it('commits nothing, and puts back the committed bytes, when only the read’s time and the notes’ dates changed', () => {
+      const later = structuredClone(copy);
+      later.fetchedAt = '2026-12-22T10:31:00.000Z';
+      later.notes = later.notes.map((n: string) => n.replace(/read on \d{4}-\d{2}-\d{2}/, 'read on 2026-12-22'));
+      expect(bytes(later)).not.toBe(committed);
+      const r = decide({ fetch: 'success', test: 'success', working: bytes(later) });
+      expect(r.outputs).toMatchObject({ held: 'false', changed: 'false' });
+      expect(r.outputs.change).toMatch(/^unchanged \(/);
+      expect(r.file).toBe(committed);
+      expect(r.dirty).toBe('');
+    });
+
+    it('keeps the new copy to commit when a roster changed, with a line saying what', () => {
+      const edited = structuredClone(copy);
+      edited.fetchedAt = '2026-12-22T10:31:00.000Z';
+      edited.teams[0].players.push({ firstName: 'New', lastName: 'Player', gradYear: null, position: null, playerType: null });
+      edited.counts.players += 1;
+      const r = decide({ fetch: 'success', test: 'success', working: bytes(edited) });
+      expect(r.outputs).toMatchObject({ held: 'false', changed: 'true' });
+      expect(r.outputs.change).toMatch(/^\d+ teams, \d+ players \(\d+ before\); 1 rosters changed, 0 added, 0 dropped$/);
+      expect(r.file).toBe(bytes(edited));
+    });
+
+    it('refuses a copy that lost more than a tenth of a league’s teams, a short answer, and puts the committed one back', () => {
+      const short = structuredClone(copy);
+      const league = short.teams[0].league;
+      short.teams = short.teams.filter((t: { league: string }, i: number) => !(t.league === league && i === 0));
+      short.counts.teams = short.teams.length;
+      short.counts.players = short.teams.reduce((n: number, t: { players: unknown[] }) => n + t.players.length, 0);
+      const r = decide({ fetch: 'success', test: 'success', working: bytes(short) });
+      expect(r.outputs).toMatchObject({ held: 'true', changed: 'false' });
+      expect(r.reason).toContain('the refetched copy was refused');
+      expect(r.reason).toContain(`${league}:`);
+      expect(r.file).toBe(committed);
+    });
+
+    it('holds, and commits nothing, when the stale citations could not be written', () => {
+      const r = decide({ fetch: 'success', stale: 'failure', test: 'skipped', working: bytes(copy) });
+      expect(r.outputs).toMatchObject({ held: 'true', changed: 'false' });
+      expect(r.reason).toContain('the stale citations could not be written');
+      expect(r.file).toBe(committed);
+    });
+
+    it('holds, rather than committing, a copy it cannot read', () => {
+      const r = decide({ fetch: 'success', test: 'success', working: '{ not json' });
+      expect(r.status).toBe(0);
+      expect(r.outputs).toMatchObject({ held: 'true', changed: 'false' });
+      expect(r.reason).toContain('the two copies could not be compared');
+      expect(r.file).toBe(committed);
+    });
+  });
+});

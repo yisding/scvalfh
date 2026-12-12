@@ -1062,6 +1062,36 @@ tests and green on its own:
    a person to read, and its report of a tie whose cited roster no longer lists the player. It commits the
    refreshed roster copy and keeps one issue for the two reports ("Reviewed before the rest is built"). It writes
    no tie.
+   **Done, 2026-12-12** (README, "The weekly volleyball roster check"; DATA-SOURCES §1.17), with these departures:
+   the workflow is `update-club-rosters-volleyball.yml`, on Tuesdays at 10:23 UTC (2:23 AM Pacific): cron cannot say
+   "weekly from the 15th", so December has the dates 15, 22 and 29 and January and February every Tuesday, 11 runs from
+   Dec 15 2026 to Feb 23 2027, and in a later year the same lines fire on whatever weekday the December dates fall
+   until the fetch's league list is rolled (it then finds nothing new, and commits and opens nothing); the owner's
+   decision that emptied or dropped rosters are carried forward (#318) arrived the same day, after the check was first built,
+   and changes what it reports: a tie on a carried roster is no finding, the report names such ties in a section of their own
+   (the carried roster, since when the source stopped listing it; two Morgan Hill ties on 2026-12-12) and they neither open
+   the issue nor keep it open, `emptied` is no kind of finding (a roster that lists nobody and is not carried is `not-listed`
+   with 0 players), and `roster-gone` remains only for a team the copy never held or the fetch never kept (a read-once
+   skip, a team that never listed anyone, an old copy, a tie added by hand); the content key carries `carriedForward`, so a team
+   newly carried is a change and one carried again with the same days is not; a
+   commit by the check never turns the suite red: the copy records the citations it no longer backs in a new
+   `staleCitations` list (`ClubRostersFileSchema`; written by `pnpm moved-club-ties:volleyball --write`, which the workflow
+   runs right after the fetch; omitted when empty), and `tests/club-rosters-file.test.ts` holds every citation of a kept
+   roster to be backed by the copy (player listed, club the tie's, the team's name and age group the tie's quote gives) or
+   named in the list, and every finding to be named, with no environment switch, so the tests a refetched copy must
+   pass are that test's volleyball part and what refuses a copy is only about the file alone (contract, season, classes,
+   address form, a clubs map naming a club the copy no longer holds); a copy is committed only when its content key differs
+   (`lib/players/club-rosters-change.ts`: everything but `fetchedAt` and the notes' dates; the plan left "changed" to
+   the fetch's stamp), and a league that lost more than a tenth of its teams is refused as a short answer, which the plan
+   did not ask for; the moved-ties report (`lib/players/moved-ties.ts`, `pnpm moved-club-ties:volleyball`) reads the
+   ties of players on this season's rosters (the pages' affiliations, 505 citations of a kept roster on 2026-12-12), not
+   every membership, and tells a season the copy does not keep by the source's `sourceDate` against the copy's
+   `clubSeason`, since a TM2Sign address names no event; it gives where she is now from her club's teams, else from the
+   league's teams of her exact name, which the plan did not ask for; the issue is `scripts/roster-check-issue.sh`, a
+   mirror of `scripts/held-back-issues.sh` for one title with two reports, not a call of it; and a copy held
+   back ends the run green, as the held-back refreshes do (red only for a push that fails, a report that crashed or an
+   issue that could not be written). The file is in no build (`tests/moved-club-ties.test.ts` walks the build's imports), so the weekly
+   commit rebuilds the volleyball Worker and changes no page.
 3. *The event file.* `lib/ncva/` (registry, schema, loader), `scripts/fetch-ncva.ts` (the whole-event read only;
    the day read comes with the first tournament), a trimmed fixture from event
    2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league's 14s to 18s committed as `data/volleyball/ncva-power-league-2025-26.json`, with `seasonFileNames` and

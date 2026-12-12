@@ -374,6 +374,51 @@ Nov 27-29, Glen Allen and Midlothian, Va.): `pnpm fetch-festival --event shootin
 commits `data: refresh shootingstar <day> · <finals> of <games> games final` only on a content change, in its own
 concurrency group. Its crons are `pnpm festival-crons --event shootingstar` over the slots as first published
 (`tests/fixtures/shootingstar/slots-2026.json`). Like every scheduled workflow it runs only from `main` (DESIGN §37).
+
+### The weekly volleyball roster check
+
+`.github/workflows/update-club-rosters-volleyball.yml` (2026-12-12; docs/MULTI-SPORT.md, club volleyball, item 2b) re-reads
+the NCVA Girls Power League's rosters while the 2027 league's fill, and tells a person what the new copy turned up. It runs
+Tuesdays at 10:23 UTC (2:23 AM Pacific): December 15, 22 and 29 and every Tuesday of January and February, 11 runs from
+Dec 15 2026 to Feb 23 2027, and no other month in any year (the lines carry no year, so a later winter fires the same
+dates until the fetch's league list is rolled, and finds nothing new). Its steps:
+
+- `pnpm fetch-club-rosters:volleyball` (about 1,190 requests, a second apart: 20 to 25 minutes) rewrites
+  `data/volleyball/club-rosters.json`;
+- `pnpm moved-club-ties:volleyball --write` stores the report's findings in the copy as `staleCitations` (the key is
+  left out when there are none, so today's file is unchanged). The fetch writes no such list, so **run `--write` after a
+  fetch you run by hand too**;
+- `tests/club-rosters-file.test.ts`, volleyball's part, runs on it, with no switch. It holds every citation of a kept
+  roster in `clubs.json` to be backed by the copy (the player listed, the club the tie's, the team's name and age group
+  the tie's quote gives) or named in `staleCitations`, and every finding the check computes to be named there. So a
+  player who moved, a team a club renamed or emptied and a roster the league dropped are recorded and committed, never
+  refused, and a commit by this workflow never turns `pnpm test` red; a tie a person adds that the copy does not back
+  still fails, and a person who moves a tie runs nothing (a stored entry that is no longer a finding is allowed, and the
+  next weekly run drops it). What refuses a copy is about the file alone: its contract, season, classes and address
+  form, and a clubs map naming a club the copy no longer holds;
+- `pnpm club-rosters-changed <committed> <refetched>` decides whether the copy changed. The fetch dates the read, so a
+  week with no roster change still writes different bytes: the copy is judged by its content key (everything but
+  `fetchedAt` and the dates in the notes, so the stored list and each team's `carriedForward` are in it: a team newly carried is a
+  change, the same team carried the next week with the same `lastListed` and `since` is not, `lib/players/club-rosters-change.ts`, as the festival fetch's key leaves out
+  its read's time), and when only the dates differ the committed bytes are put back and nothing is committed. A league
+  that lost more than a tenth of its teams is a short answer and is refused;
+- the two reports: `pnpm compare-club-rosters:volleyball` (a high school player a league roster lists who has no tie
+  to that club yet) and `pnpm moved-club-ties:volleyball` (below), both written to the run's summary;
+- the copy is committed (`data: refresh volleyball club rosters <day> · <teams and players, rosters changed>`) and
+  pushed with the festival's retried push (pull with rebase, three tries) only when it changed;
+- one issue, "Club roster check: volleyball" (`scripts/roster-check-issue.sh`, after `scripts/held-back-issues.sh`),
+  is opened when either report has findings (not the ties resting on carried rosters) or the copy was not refreshed, edited in place by every later run, and closed
+  with a comment by the first run that finds both reports empty.
+
+When the fetch fails, the list cannot be written, the tests refuse the copy, or the copy is refused as short, the
+committed copy is put back, nothing is committed, and the summary and the issue say why; the run stays green, as the
+held-back refreshes do, and ends red only for a push that fails three times, a report that crashed, or an issue that could
+not be written. The workflow writes
+no tie: a person adds or moves each one in `data/volleyball/clubs.json`. It has its own concurrency group
+(`update-club-rosters-volleyball`), `contents: write` and `issues: write`, and needs no secret but the default token.
+The file is under `data/volleyball/`, so a commit of it builds the volleyball Worker and no other; no page imports or
+reads it, so the site it builds is the one already live.
+
 ### Self-hosting the cron
 
 If you're not using GitHub Actions, run the same commands (`fetch-player-stats` and `fetch-jv` are
@@ -3027,11 +3072,33 @@ pnpm fetch-club-rosters:basketball      # data/basketball/club-rosters.json (The
 pnpm fetch-club-rosters:basketball-circuitstats  # adds the EYBL and UAA teams to it (Circuit Stats; about 15 seconds)
 pnpm fetch-club-rosters:field-hockey    # data/field-hockey/club-rosters.json (the clubs' own pages; about a minute)
 pnpm compare-club-rosters:volleyball    # …:basketball, …:field-hockey: what pnpm compare-club-rosters is for soccer
+pnpm moved-club-ties:volleyball         # the ties whose cited TM2Sign roster no longer backs them (below); --write stores them in the copy
+pnpm club-rosters-changed <a> <b>       # whether a refetched copy differs from the committed one beyond its dates
 ```
 
-None of them is on a cron: run one when its club season turns over (volleyball in January, when the 2027 Power League
-fills; basketball in the spring) and compare again after a school's roster changes. Each fetch carries `clubSlugs`
-(a source's club → its `clubs.json` record, kept by hand) over from the file it replaces.
+Volleyball's is on a weekly cron from December 15 to the end of February ("The weekly volleyball roster check", above);
+the other two are not: run one when its club season turns over (basketball in the spring) and compare again after a
+school's roster changes. Each fetch carries `clubSlugs` (a source's club → its `clubs.json` record, kept by hand) over
+from the file it replaces.
+
+`pnpm moved-club-ties:volleyball` (`lib/players/moved-ties.ts`, `scripts/moved-club-ties.ts`) prints, for each current
+tie of a player on this season's rosters that cites a TM2Sign league roster, the ones whose roster the copy no longer
+lists her on. It finds a roster by the team's row id in the citation's address, never by the free-text `clubTeam`.
+Four findings, kept apart: *not listed* (the roster is in the copy and no row of it is her: she changed teams; a roster that
+lists nobody and is not carried is one), *roster gone* (the copy does not have it: a row the fetch's read-once rule leaves
+unread, a team that never listed anyone, a tie added by hand to an address not in the copy), *club differs* (its team is
+another club's now, or a club the copy does not map) and *team differs* (the team's name or age group is not the one the
+tie's quote gives). A roster the source emptied, or dropped from the league, is not a finding: the fetch carries it forward
+("An emptied roster is carried forward", above), the copy still lists her, and the tie stands (owner decision, 2026-12-12).
+The report names such ties in a section of their own, with the carried roster and since when the source stopped listing it,
+so a person knows they rest on that decision and not on today's source; on the committed copy of 2026-12-12 they are two
+Morgan Hill ties on `MORGAN HILL 15 BLACK`. They are in the run's summary and in the issue's body when it is open for another
+reason, and they neither open the issue nor keep it open. A roster lists her by the
+comparison's own name rule (the same name once folded, the name the tie says the roster spells hers as, or another form
+of it by `isAnotherFormOf`). A citation of a club season the copy does not keep (a 2023-24 roster behind a past tie) and
+a tie that is not current are not findings. Each finding gives the player, her school, the tie's club and club team,
+the cited roster, what is wrong, and the team of her club (else of the league, by her exact name) the copy lists her on
+now. It reads and reports only. On the committed copy of 2026-11-27 it finds none.
 
 **An emptied roster is carried forward (owner decision, 2026-12-12).** Clubs empty their team rosters between
 seasons, so every fetch above (and soccer's) keeps what it knew: a team of a league the fetch reads that an earlier
@@ -3594,8 +3661,9 @@ object, and `lib/sports/seasons.ts` computes what is named after a season from a
 
 What the test in step 3 does not find, because it is a season's own research and not a name: the JV season id and
 the tournament page's path in the season object, the CCS bracket ids in `lib/league-config/sections.ts`, the
-festival and upcoming-event configs (`lib/festival/`), the club-roster scripts' season constants, and volleyball's
-home page switch and the sitemap fixture of step 2.
+festival and upcoming-event configs (`lib/festival/`), the club-roster scripts' season constants (the fetch's
+`LEAGUES`, and so the weekly roster check's December dates, which fire on whatever weekday they fall until the league
+list is rolled), and volleyball's home page switch and the sitemap fixture of step 2.
 
 ### BVAL in the winter builds
 
@@ -4790,6 +4858,10 @@ Copy `.env.example` to `.env` (or set the same variables in the host's dashboard
 - **The National Hockey Festival.** `update-data-festival.yml` commits `data/field-hockey/festival.json` up to
   three times an hour while the festival's games are on (Nov 26-28, 2026; see "The festival refresh"). Only the
   field hockey build reads it, so only that project rebuilds.
+- **The weekly volleyball roster check.** `update-club-rosters-volleyball.yml` commits
+  `data/volleyball/club-rosters.json` on Tuesdays from Dec 15 to the end of February, only when its content changed (see
+  "The weekly volleyball roster check"). Only the volleyball Worker watches that folder, so only it rebuilds, and no
+  page reads the file.
 - **Rosters refresh for the winter sports.** `update-data-soccer.yml` and `update-data-basketball.yml` also
   run `pnpm fetch-rosters` and `pnpm fetch-rosters --level jv` on every run and commit
   `data/<sport>/rosters.json` and `data/<sport>/jv-rosters.json` when their content changed: coaches post
