@@ -12,6 +12,10 @@ import type { ClubIndexRow } from './club-view';
  * each. The clubs with no tied player follow in ONE plain line of names, each still a link to its
  * page: an entry apiece would be a column of "none found".
  *
+ * In volleyball's build each club gains its teams in the NCVA league (`league`: "21 teams in the NCVA Girls Power
+ * League 2025-26"), a line of its entry, or in brackets after its name in the line of clubs with no tied player
+ * (docs/MULTI-SPORT.md, "One club page": "each row gaining its teams in the league"). Absent in every other build.
+ *
  * The name link is the main way into every club page, so it is 44px tall on a touch screen. It
  * carries `prefetch={false}` for the reason every per-row link does (tests/ui/prefetch-policy):
  * Next would otherwise download each club page as the list scrolls into view. Nothing here is
@@ -45,7 +49,22 @@ export function ClubList({ clubs }: ClubListProps) {
               ) : null}
               {' '}
               <span className="block text-cell text-ink">{club.countLine}</span>{' '}
-              {club.schools.length > 0 ? (
+              {/* Volleyball's: the club's teams in the NCVA league, one line per event, in one fragment with the schools'
+                  line, so an entry with none is the very tree it always was (another build's pages stay byte for byte
+                  what they were). */}
+              {club.league && club.league.length > 0 ? (
+                <>
+                  {club.schools.length > 0 ? (
+                    <span className="block text-cell text-ink-2">Schools: {listWords(club.schools)}</span>
+                  ) : null}
+                  {club.league.map((line) => (
+                    <Fragment key={line}>
+                      {' '}
+                      <span className="block text-cell text-ink-2">{line}</span>
+                    </Fragment>
+                  ))}
+                </>
+              ) : club.schools.length > 0 ? (
                 <span className="block text-cell text-ink-2">Schools: {listWords(club.schools)}</span>
               ) : null}
             </li>
@@ -55,14 +74,24 @@ export function ClubList({ clubs }: ClubListProps) {
       {rest.length > 0 ? (
         <p className="sx-note max-w-prose">
           {rest[0].countLine}:{' '}
-          {rest.map((club, i) => (
-            <Fragment key={club.slug}>
-              {i > 0 ? ', ' : null}
-              <Link href={club.href} prefetch={false}>
-                {club.name}
-              </Link>
-            </Fragment>
-          ))}
+          {rest.map((club, i) =>
+            club.league && club.league.length > 0 ? (
+              <Fragment key={club.slug}>
+                {i > 0 ? ', ' : null}
+                <Link href={club.href} prefetch={false}>
+                  {club.name}
+                </Link>
+                {` (${club.league.join('; ')})`}
+              </Fragment>
+            ) : (
+              <Fragment key={club.slug}>
+                {i > 0 ? ', ' : null}
+                <Link href={club.href} prefetch={false}>
+                  {club.name}
+                </Link>
+              </Fragment>
+            ),
+          )}
         </p>
       ) : null}
     </>

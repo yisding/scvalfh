@@ -4,7 +4,8 @@
  * from a server: an age group page (the one with the most standings lines), a round page (that age group's first
  * public round), a team page with players from the tracked rosters (the one with the most), a team page with none (the
  * empty state), and a team entered under three rows (an 18s team in 18 Championship twice and in 18/17 League), or two
- * when no team has three. Plus the counts of each family and every former slug's redirect.
+ * when no team has three; and two club pages (item 6), the club with the most teams in the file and a club with teams
+ * and no tracked player. Plus the counts of each family and every former slug's redirect.
  *
  *   SCVAL_SPORT=volleyball node_modules/.bin/tsx scripts/lib/club-season-samples.ts          # lines, for bash
  *   SCVAL_SPORT=volleyball node_modules/.bin/tsx scripts/lib/club-season-samples.ts --json   # for a11y-axe.mjs
@@ -15,9 +16,11 @@
  */
 import { ageGroupParams, buildAgeGroupView, buildRoundView, clubHasRecord, leagueEntries, roundParams, teamParams, teamSeasonPlayers } from '../../components/club-season/league-view';
 import { formerSlugRedirects, teamPath } from '../../lib/ncva/club-season';
+import type { NcvaTeam } from '../../lib/ncva/ncva';
+import { getClubAffiliations, getClubJvAffiliations } from '../../lib/players/clubs';
 
 export interface LeagueSample {
-  kind: 'age-group' | 'round' | 'team-players' | 'team-empty' | 'team-rows';
+  kind: 'age-group' | 'round' | 'team-players' | 'team-empty' | 'team-rows' | 'club-teams' | 'club-teams-empty';
   path: string;
   /** A string the page must hold. */
   holds: string;
@@ -53,6 +56,15 @@ export function leagueSamples(): { counts: [number, number, number]; samples: Le
     if (none) samples.push({ kind: 'team-empty', path: teamPath(season, none.t, clubHasRecord)!, holds: 'is linked to this team' });
     const rows = withPlayers.map((x) => x.t).sort((a, b) => b.rows.length - a.rows.length)[0];
     if (rows && rows.rows.length > 1) samples.push({ kind: 'team-rows', path: teamPath(season, rows, clubHasRecord)!, holds: escapeHtml(rows.rows.at(-1)!.name) });
+    // The club pages, the league's one home of a club (item 6): the club with the most teams in the file (its page the
+    // longest team list) and the first club with teams and no tracked player (its teams beside the players' empty state).
+    const teamsOf = new Map<string, NcvaTeam[]>();
+    for (const t of entry.file.teams) if (t.clubSlug !== null && clubHasRecord(t.clubSlug)) teamsOf.set(t.clubSlug, [...(teamsOf.get(t.clubSlug) ?? []), t]);
+    const clubs = [...teamsOf].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1));
+    if (clubs[0]) samples.push({ kind: 'club-teams', path: `/clubs/${clubs[0][0]}`, holds: `href="${teamPath(season, clubs[0][1][0], clubHasRecord)}"` });
+    const tied = new Set(withPlayers.filter((x) => x.players.length > 0).map((x) => x.t.clubSlug));
+    const lone = clubs.find(([club]) => !tied.has(club) && getClubAffiliations(club).length + getClubJvAffiliations(club).length === 0);
+    if (lone) samples.push({ kind: 'club-teams-empty', path: `/clubs/${lone[0]}`, holds: `href="${teamPath(season, lone[1][0], clubHasRecord)}"` });
   }
   const anyTeam = teams[0];
   const anyAge = ages[0];

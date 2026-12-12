@@ -30,6 +30,7 @@
  * | first-load JS of the same five `/shootingstar` routes | ≤ baseline `standings` + 24 KB |
  * | largest `/club-season/<season>/<key>/<age group>`, `…/<age group>/<round>`, `/clubs/<club>/<season>/<team>` HTML gzip (volleyball, DESIGN §41) | ≤ 0.4 ×, 0.7 ×, 0.2 × baseline `schedule` |
  * | first-load JS of the same three routes (volleyball)            | ≤ baseline `standings` + 24 KB |
+ * | `/clubs`, largest `/clubs/<club>` HTML gzip (volleyball, DESIGN §17.7) | ≤ 0.2 ×, 0.4 × baseline `schedule` |
  * | Worker gzip (`build:cloudflare`)                               | ≤ baseline + 1900 KB               |
  * | Worker gzip, the volleyball build (`build:cloudflare`)         | ≤ baseline + 1700 KB               |
  *
@@ -133,7 +134,7 @@ import { gzipSync } from 'node:zlib';
 import { LEAGUE_IDS } from '../lib/leagues';
 import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, budgetLabel } from '../lib/pipeline/steps/assemble';
 import { HOME_IS_SCORES } from '../lib/home';
-import { DATA_DIR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_FESTIVAL, IS_VOLLEYBALL } from '../lib/sports/current';
+import { DATA_DIR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_TEAM_GROUPS, HAS_FESTIVAL, IS_VOLLEYBALL } from '../lib/sports/current';
 
 const APP = '.next/server/app';
 const STATS = '.next/diagnostics/route-bundle-stats.json';
@@ -336,6 +337,26 @@ if (!workerOnly) {
       }
       const largest = pages.map((f) => ({ f, bytes: gz(file(f)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
       check(`${what} HTML gzip, largest of ${pages.length}`, largest.bytes, times * sched, `${times.toFixed(1)} × schedule: ${largest.f}`);
+    }
+  }
+
+  // The club pages with the club's league teams (DESIGN §17.7; docs/MULTI-SPORT.md, item 6), volleyball's build only: the
+  // other builds' /clubs pages have no line (DESIGN §17.6). Each line is a multiple of `schedule`, as the league pages'
+  // are, set on 2026-12-12 by §24.6's rule (measured × 1.12 / baseline, rounded up to one decimal) at level 9 on the
+  // archived 2026 Power League and main's clubs.json of 805 memberships: /clubs 20,695 B with the teams (0.17 → 0.2 ×);
+  // the largest club page 33,696 B (MVVC: its 21 teams, its players by name under them, the rest in full rows; 0.28 ×,
+  // × 1.12 = 0.313 → 0.4 ×). Before the teams, on the 736 memberships of the day before: /clubs 19,559 B, the largest
+  // club page 36,382 B (Vision, every player in a full row). The 2026-27 file adds a season's section to each club page
+  // from January, so these are the lines that will move first.
+  if (HAS_CLUB_TEAM_GROUPS) {
+    const sched = baseline.schedule.htmlGzip;
+    check('/clubs HTML gzip', gz(file('clubs.html')), 0.2 * sched, '0.2 × schedule');
+    const dir = path.join(APP, 'clubs');
+    const pages = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.html')) : [];
+    if (pages.length === 0) failures.push(`${dir} has no prerendered club pages — run \`pnpm build\` first`);
+    else {
+      const largest = pages.map((f) => ({ f, bytes: gz(file(`clubs/${f}`)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
+      check(`/clubs/<club> HTML gzip, largest of ${pages.length}`, largest.bytes, 0.4 * sched, `0.4 × schedule: ${largest.f}`);
     }
   }
 
