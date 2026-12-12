@@ -4658,6 +4658,16 @@ which settled the bullets marked "2026-12-12".
   `scheduler-pool-bracket-teams` are 404. So a pool's wins and losses are counted from its matches, and its
   finishing order is the one the source gives: `league-standings` for a standings round, and the bracket labels
   (`…P1-1st`) once the next matches name their teams. No order is worked out from a tiebreak here.
+- **Known fault: crossed place labels (2026-12-12).** In the 2026 league's file 48 later seats state a place in a pool
+  their team never played, and the stated places of 11 complete pools do not cover them one each: 10 in the 18/17
+  League's third round, whose Odd and Even groups' later labels are crossed at the source (`1817R3G1P15`, `P16` and
+  `P18` to `P20`, and the same five of `1817R3G2`), and one in the 17 Championship (`17R1G2P5`). The pages treat such a pool's
+  places as unstated and print no finish for it, never a partial column (DESIGN §41.3, `placesCover`);
+  `tests/ncva-club-season-data.test.ts` holds the rule over every committed file.
+- **Shapes of the labels (2026-12-12).** Of the file's 9,934 pool and match labels, most are `<age><round>G<group>`
+  then `P<n>`, `B<n>` and `M<n>`, but 688 are not: crossovers (`13R1G3X1M1`), one-match brackets lettered
+  `BA`/`BB`/`BC` (`1817R4G1BA`), finals `F<n><letter>`, `FIA` and `FIB`, and `C<n>`. A scan for labels reads them
+  all by one shape (`LABEL_SHAPE`, lib/ncva/club-season.ts).
 - **Sets (2026-12-06; corrected 2026-12-06).** No match read had `is_split` true: 235 of the league's, 100 of a
   tournament's and 100 of the Premier League's. No match holds a fourth set: `filter[not_null]=position_one_score_four`
   counts 0 in the league, Presidents Day and the Premier League. The 3-0 results first read here as longer matches

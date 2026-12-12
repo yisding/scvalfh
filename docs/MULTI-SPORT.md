@@ -892,6 +892,8 @@ requests under "Ready to build".
    of play, the follow list and the hub's league blocks. The club's page, which is `/clubs/<slug>` reworked ("One
    club page" above), and the grouping of its players by team in every build. The players' links in both
    directions.
+   (The age group and team pages are done, 2026-12-12, under item 5a, with the rounds as pages of their own; the day
+   page, the follow list and the hub's league blocks are item 5b.)
 4. *Launch (the week of Jan 4; 8).* The workflow lands with its two fixed daily lines, writing nothing until event
    2585's flag turns on; its first run after that is the first fetch.
 5. *From January.* The tournaments, each with its frequent lines from its listed days, its day read and "Live"
@@ -991,7 +993,8 @@ requests under "Ready to build".
     measured in ci against a line of its own.
 - *Gates.*
   - `assert:prerender` (an entry per route family in `scripts/lib/prerender-expectations.ts`), the sitemap, the
-    smoke and axe samples (run on the volleyball build in ci from 5a; today they run on field hockey's only),
+    smoke and axe samples (run on the volleyball build in ci since 5a, 2026-12-12; this said they ran on field
+    hockey's only, true until then),
     `tests/data-boundary.test.ts` and `tests/build-only-boundary.test.ts`.
   - `assert:budgets`: a day's 400 matches will not fit a schedule page, so a day's page shows the local teams'
     matches and the age groups' pages hold the full lists.
@@ -1269,6 +1272,58 @@ tests and green on its own:
    5a. An age group (`/club-season/<season>/<key>/<age group>`) and a team's season
    (`/clubs/<slug>/<season>/<team>`), built on the 2026 league; the event files kept out of the Worker, by the
    loader item 3 proved; the smoke and axe scripts taught the volleyball build's club pages and run on it in ci.
+   **Done, 2026-12-12** (DESIGN §41; README, "Live routes" and "Girls volleyball"), with these departures:
+   - The rounds are pages of their own, `/club-season/<season>/<key>/<age group>/<round>` (44 for 2025-26), and the age
+     group page holds the standings and a link per round. One page per age group would be 92,187 to 443,288 B of HTML
+     gzip (level 6; the 14s 7.57 MB before compression), up to 3.7 × `schedule`'s baseline, past the 2.0 × line, which
+     is the largest any page has (DESIGN §41.2).
+   - A round whose results are not public has no page; the age group page lists it with a note. None is hidden in 2136.
+   - A bare-number age group is titled with an s ("14s"); its address word is the number (`/14`).
+   - A pool's finish is shown only where a later seat's tracking label states it and the pool is complete. The
+     standings' per-round finishes are shown in the standings table, as given.
+   - No city: the file's sites have none, and no sourced table gives one. The court and the site's name are shown.
+   - The stamp is plain text with no link to the source.
+   - The hub's league entry is one section per league with a link per age group; item 5b replaces it.
+   - CI's sport job's timeout is raised from 20 to 30 minutes for the volleyball Worker's smoke and axe steps.
+   - The smoke and axe scripts' branches for builds other than field hockey were run on the volleyball build only.
+     The local axe run used axe-core 4.14 with the system Chrome; CI pins 4.13.
+   - The join (`lib/players/club-teams.ts`), the fetch script and the schema are unchanged.
+
+   Measured on 2026-12-12 at `SCVAL_BUILD_AT=2026-12-12T12:00:00Z`, against the commit before:
+   - Volleyball: `assert:prerender` 1,971 → 2,444 pages (7 age groups, 44 rounds, 422 team seasons; all 473 hold their
+     data), "Generating static pages" 3,859 → 4,332. The largest pages, HTML gzip level 9: age group 36,080 B (line
+     0.4 × schedule, 48,178 B), round 65,099 B (0.7 ×, 84,311 B), team 20,436 B (0.2 ×, 24,089 B). First-load JS of the
+     three routes 470.4 KB, the hub's. The Worker 2,859,357 → 2,879,174 B, under its line of 3,166,451 B; its bundle
+     holds none of the event file's strings. Build time 2 m 50 s before, 1 m 24 s to 2 m 30 s over five runs
+     after, on a machine shared with other builds (its noise is larger than the change).
+   - Field hockey and soccer, each built before and after: the same pages (field hockey 2,364 by `assert:prerender`,
+     4,112 generated; soccer 2,112 and 4,086), and every page, RSC payload, stylesheet and client chunk byte for byte
+     the same once the random build id is taken out. Only server modules differ: the three new routes' (no params:
+     404s), the sitemap's and the hub's (their code reads the league; they print the same), and those of `/`,
+     `/game/[id]` and `/jv/game/[id]`, whose server bundles changed without changing what they print. Field
+     hockey's smoke (`next start`) and axe (264 page loads, 0 serious or critical) pass before and after; the smoke
+     run gains the league's 404 lines.
+   - The volleyball Worker under `workerd`: the smoke run passes (every page of the sitemap, the league's samples,
+     their 404s) and axe finds 0 serious or critical issues over 128 page loads of 26 routes, 5 of them league pages. The team
+     pages' former-slug redirects are checked by the script but none exists in the 2026 file.
+
+   **Corrected after review, 2026-12-12.**
+   - A seat of a public round whose source is in a hidden round now names only that round ("From Round 1"), never
+     its place or outcome; a hidden round's whole schedule stays off the pages (DESIGN §41.3).
+   - A team has one page a season, with a section per event when it is in two; its players are the union over them.
+   - A pool's finish prints only as a whole order of its teams: 11 complete pools of the 2026 file, whose later seats'
+     labels are crossed or partial at the source, print none (DATA-SOURCES §1.18).
+   - A team with no match says it is on the NCVA's team list with no match; a page's description names only what the
+     page has; two club-mates of one name are told apart by their codes in the title and h1; the age group and team
+     pages share one wording for standings not yet published; with the event's flag off, a team page says its
+     matches, standing and schedule are not shown.
+   - Of two same-named rounds the first keeps the bare address; a renamed age group or round still moves with no
+     redirect (DESIGN §41.1).
+   - The Worker scan reads every label shape (688 of the 9,934 were missed) and logs the number it searched.
+   - Tests: a pool with unequal records and seats out of seed order; each pool's W and L against its matches'
+     winners; a hidden round over the real file; two events in one season; teams with no match.
+   - A set with a side over 99 points (18 sets on 18 matches, typed so at the source) prints "score mistyped at the
+     source" in place of its points; the result, the sets count and the other sets stay (DESIGN §41.3).
 
    5b. A day of play (`/club-season/<season>/day/<date>`), the follow list (and /about's count of what the
    browser stores) and the hub's league blocks.

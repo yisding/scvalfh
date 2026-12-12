@@ -103,18 +103,23 @@ export const DATA_DIR = `data/${SPORT_ID}`;
  * - `clubHub`: /club-season, the club season's hub (DESIGN §40): volleyball's. It is also what `/` renders while
  *   SPORT_HOME is 'club-season'; the page keeps its address when `/` goes back to the scores. Every other build
  *   renders it as a 404.
+ * - `clubLeague`: the NCVA league's pages (DESIGN §41): an age group's page and its rounds' pages under
+ *   /club-season/<season>/<key>/, and a club team's season page under /clubs/<slug>/<season>/<team>, read from the
+ *   NCVA event files at build time (lib/ncva/ncva.ts): volleyball's. Every other build prerenders none of them and
+ *   links to none.
  */
 export const SPORT_FEATURES = bySport<{
   readonly recruiting: boolean;
   readonly clubCalendar: boolean;
   readonly festival: boolean;
   readonly clubHub: boolean;
+  readonly clubLeague: boolean;
 }>({
-  'field-hockey': { recruiting: true, clubCalendar: true, festival: true, clubHub: false },
-  soccer: { recruiting: true, clubCalendar: false, festival: false, clubHub: false },
-  basketball: { recruiting: true, clubCalendar: false, festival: false, clubHub: false },
-  volleyball: { recruiting: true, clubCalendar: true, festival: false, clubHub: true },
-  'val-soccer': { recruiting: false, clubCalendar: false, festival: false, clubHub: false },
+  'field-hockey': { recruiting: true, clubCalendar: true, festival: true, clubHub: false, clubLeague: false },
+  soccer: { recruiting: true, clubCalendar: false, festival: false, clubHub: false, clubLeague: false },
+  basketball: { recruiting: true, clubCalendar: false, festival: false, clubHub: false, clubLeague: false },
+  volleyball: { recruiting: true, clubCalendar: true, festival: false, clubHub: true, clubLeague: true },
+  'val-soccer': { recruiting: false, clubCalendar: false, festival: false, clubHub: false, clubLeague: false },
 });
 
 /**
@@ -144,6 +149,9 @@ export const HAS_FESTIVAL = SPORT_FEATURES.festival;
 
 /** /club-season, the club season's hub (SPORT_FEATURES.clubHub). */
 export const HAS_CLUB_HUB = SPORT_FEATURES.clubHub;
+
+/** The NCVA league's age group, round and team season pages (SPORT_FEATURES.clubLeague). */
+export const HAS_CLUB_LEAGUE = SPORT_FEATURES.clubLeague;
 
 /**
  * What `/` is in this build (docs/MULTI-SPORT.md, "The home page and the high school season", owner, 2026-12-06;

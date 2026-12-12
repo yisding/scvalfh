@@ -8,6 +8,7 @@ import { OG_BASE, ROOT_OG_IMAGE, SITE_NAME, SITE_WORDMARK } from '../../layout/s
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
 import { buildClubSeasonView } from '../club-season-view';
+import { hubLeagues } from '../league-view';
 import { canonicalPath } from '../../../lib/home';
 import { HAS_CLUB_HUB, SPORT, SPORT_SEASON } from '../../../lib/sports/current';
 
@@ -26,11 +27,13 @@ import { HAS_CLUB_HUB, SPORT, SPORT_SEASON } from '../../../lib/sports/current';
  *   - "Season calendar": the events of the build's club-events.json not over on the day the list was read
  *     (/club-calendar's list, never the build's clock: DESIGN §34.2), each with its `id`, so `/#<event>` works as on
  *     /club-calendar. The earlier events, where fixtures are posted and how the list is made stay on /club-calendar;
- *   - "Local clubs": the clubs based in LOCAL_REGIONS, by area, each linking its club page.
+ *   - "Local clubs": the clubs based in LOCAL_REGIONS, by area, each linking its club page;
+ *   - one block per NCVA league the build has a file for (HAS_CLUB_LEAGUE; DESIGN §41): its name and a link to each
+ *     age group's page. Only that, until the hub's league blocks are designed (the plan's item 5b).
  *
  * Heading outline: the visually hidden h1 (it starts with the site name, as on every score page; the header's lit
  * item and the first section head are the visible title) → h2 High school season → h2 Season calendar (→ h3 per
- * month → h4 per event) → h2 Local clubs (→ h3 per area). Nothing on it is a client component. `/club-season` takes
+ * month → h4 per event) → h2 Local clubs (→ h3 per area) → h2 per NCVA league. Nothing on it is a client component. `/club-season` takes
  * the root OG card; `/` has the root card as its own file image (app/opengraph-image.tsx).
  */
 export function clubSeasonMetadata(at: '/' | '/club-season'): Metadata {
@@ -118,6 +121,21 @@ export function ClubSeasonPage() {
           </div>
         ))}
       </section>
+
+      {hubLeagues().map((league) => (
+        <section key={league.key} aria-labelledby={`league-${league.key}`} className="sx-section">
+          <SectionHeader id={`league-${league.key}`} kicker={league.title} meta="Standings, pools and brackets by age group" />
+          <ul className="sx-linkrow">
+            {league.ageGroups.map((a) => (
+              <li key={a.href}>
+                <Link href={a.href} prefetch={false} className="sx-action whitespace-normal">
+                  {a.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

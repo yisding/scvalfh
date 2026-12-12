@@ -1,0 +1,90 @@
+/**
+ * The NCVA league's pages that scripts/smoke-server.sh and scripts/a11y-axe.mjs sample (DESIGN §41.5), chosen from the
+ * build's input (the event files as lib/ncva/ncva.ts reads them, the clubs file through lib/players/clubs.ts), never
+ * from a server: an age group page (the one with the most standings lines), a round page (that age group's first
+ * public round), a team page with players from the tracked rosters (the one with the most), a team page with none (the
+ * empty state), and a team entered under three rows (an 18s team in 18 Championship twice and in 18/17 League), or two
+ * when no team has three. Plus the counts of each family and every former slug's redirect.
+ *
+ *   SCVAL_SPORT=volleyball node_modules/.bin/tsx scripts/lib/club-season-samples.ts          # lines, for bash
+ *   SCVAL_SPORT=volleyball node_modules/.bin/tsx scripts/lib/club-season-samples.ts --json   # for a11y-axe.mjs
+ *
+ * Lines: `counts <age groups> <rounds> <teams>`, then `sample <kind> <path> [<what it must hold>]`, then
+ * `former <old path> <new path>`, then `nope <path>` (addresses in the families that must 404). Outside the volleyball
+ * build: `counts 0 0 0` and the 404s alone.
+ */
+import { ageGroupParams, buildAgeGroupView, buildRoundView, leagueEntries, roundParams, teamParams, teamSeasonPlayers } from '../../components/club-season/league-view';
+import { formerSlugRedirects, teamPath } from '../../lib/ncva/club-season';
+
+export interface LeagueSample {
+  kind: 'age-group' | 'round' | 'team-players' | 'team-empty' | 'team-rows';
+  path: string;
+  /** A string the page must hold. */
+  holds: string;
+}
+
+export function leagueSamples(): { counts: [number, number, number]; samples: LeagueSample[]; former: [string, string][]; nope: string[] } {
+  const ages = ageGroupParams();
+  const rounds = roundParams();
+  const teams = teamParams();
+  const samples: LeagueSample[] = [];
+  const entries = leagueEntries();
+  const entry = entries[0];
+  if (entry) {
+    const { season } = entry;
+    const key = entry.info.key;
+    const views = ages.map((a) => ({ a, view: buildAgeGroupView(a.season, a.key, a.ageGroup)! }));
+    const biggest = views.reduce((m, x) => (x.view.standings.length > m.view.standings.length ? x : m));
+    samples.push({ kind: 'age-group', path: `/club-season/${season}/${key}/${biggest.a.ageGroup}`, holds: 'id="standings"' });
+    const round = rounds.find((r) => r.ageGroup === biggest.a.ageGroup && r.season === season && r.key === key);
+    if (round) {
+      const view = buildRoundView(round.season, round.key, round.ageGroup, round.round)!;
+      const first = view.groups.flatMap((g) => g.pools).find((p) => p.kind === 'pool');
+      samples.push({ kind: 'round', path: `/club-season/${season}/${key}/${round.ageGroup}/${round.round}`, holds: first ? `id="${first.anchor}"` : 'id="main"' });
+    }
+    // Each team page's players are its season's (every event it is in), read by its address.
+    const withPlayers = entry.file.teams
+      .filter((t) => t.clubSlug !== null)
+      .map((t) => ({ t, players: teamSeasonPlayers(t.clubSlug!, season, t.slug) }));
+    const most = withPlayers.reduce((m, x) => (x.players.length > m.players.length ? x : m), withPlayers[0]);
+    if (most && most.players.length > 0) samples.push({ kind: 'team-players', path: teamPath(season, most.t)!, holds: `href="${most.players[0].school.href}"` });
+    const none = withPlayers.find((x) => x.players.length === 0);
+    if (none) samples.push({ kind: 'team-empty', path: teamPath(season, none.t)!, holds: 'is linked to this team' });
+    const rows = withPlayers.map((x) => x.t).sort((a, b) => b.rows.length - a.rows.length)[0];
+    if (rows && rows.rows.length > 1) samples.push({ kind: 'team-rows', path: teamPath(season, rows)!, holds: escapeHtml(rows.rows.at(-1)!.name) });
+  }
+  const anyTeam = teams[0];
+  const anyAge = ages[0];
+  return {
+    counts: [ages.length, rounds.length, teams.length],
+    samples,
+    former: formerSlugRedirects(entries).map((r) => [r.source, r.destination]),
+    nope: [
+      '/club-season/2025-26/power-league/nope',
+      '/club-season/2025-26/power-league/16/nope',
+      '/club-season/1999-00/power-league/16',
+      '/club-season/2025-26/nope/16',
+      '/clubs/nope/2025-26/nope',
+      ...(anyTeam ? [`/clubs/${anyTeam.slug}/${anyTeam.season}/nope`, `/clubs/${anyTeam.slug}/1999-00/${anyTeam.team}`] : []),
+      ...(anyAge ? [`/club-season/${anyAge.season}/${anyAge.key}/${anyAge.ageGroup}/nope`] : ['/club-season/2025-26/power-league/16']),
+    ],
+  };
+}
+
+/** A name as React writes it into HTML text. */
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
+}
+
+const isMain = process.argv[1]?.endsWith('club-season-samples.ts');
+if (isMain) {
+  const s = leagueSamples();
+  if (process.argv.includes('--json')) {
+    console.log(JSON.stringify(s));
+  } else {
+    console.log(`counts ${s.counts.join(' ')}`);
+    for (const x of s.samples) console.log(`sample ${x.kind} ${x.path} ${x.holds}`);
+    for (const [a, b] of s.former) console.log(`former ${a} ${b}`);
+    for (const p of s.nope) console.log(`nope ${p}`);
+  }
+}

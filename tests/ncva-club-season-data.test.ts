@@ -1,0 +1,227 @@
+/**
+ * The NCVA league's pages as data (lib/ncva/club-season.ts; DESIGN §41), held over every committed event file. Each
+ * assertion is an invariant that must hold for ANY valid file, this archived 2026 league's and the 2027 league's when it
+ * is registered: no count of teams, matches or pages is pinned (docs/MULTI-SPORT.md has the numbers, dated).
+ *
+ *   - addresses: every age group and every round within its age group has its own address word, none of them a word the
+ *     routes reserve; a team page's address is unique;
+ *   - pool tables: every pool's wins equal its losses and its sets won its sets lost (one side's win is the other's
+ *     loss), each team's matches played are its pool matches with a result, every stated finish is a place no other
+ *     team of the pool holds, within the pool's size, and only on a complete pool;
+ *   - brackets: every match of a bracket is drawn once, a match fed by another of the same bracket sits right of it;
+ *   - seat sources: every `from` reads as a place or a match, and its words never print the raw tracking label when the
+ *     label names a pool, a bracket or a match of the file;
+ *   - a team's season: every match of every row of the team in a round with public results, once, by instant, each on
+ *     its Pacific day, every day one of the event's;
+ *   - a hidden round: no page, no match on a team page;
+ *   - former slugs: each forwards to a team page, from an address that is no page;
+ *   - every match is credited to its winner: each pool's W and L agree with its matches' `winner` and `loser`, and a
+ *     team's pool seed is one number in every seat of the pool (so which seat it is read from cannot matter);
+ *   - a pool's finish is a whole order or none: where the later seats' stated places name a team outside the pool or do
+ *     not cover it (DATA-SOURCES §1.18), the table prints no finish at all;
+ *   - with any earlier round hidden as the fetch would hide it, no seat of a public round names a place or an outcome of
+ *     a hidden one;
+ *   - every tracking label has the shape the Worker scan reads (LABEL_SHAPE).
+ */
+import { describe, expect, it } from 'vitest';
+
+import {
+  bracketColumns,
+  formerSlugRedirects,
+  LABEL_SHAPE,
+  leagueOf,
+  placesCover,
+  pointsWords,
+  poolTable,
+  readSeatSource,
+  resultsShown,
+  seatSourceWords,
+  sourceRound,
+  teamPath,
+  teamSeason,
+} from '../lib/ncva/club-season';
+import { pacificDay, readNcvaEvents } from '../lib/ncva/ncva';
+import { REPO } from './helpers';
+
+const entries = readNcvaEvents(REPO);
+
+describe.each(entries.map((e) => [`${e.info.key} ${e.season}`, e] as const))('the league pages of %s', (_, entry) => {
+  const { file, season } = entry;
+  const league = leagueOf(file);
+
+  it('gives every age group, and every round within its age group, an address word of its own', () => {
+    const ages = league.ageGroups.map((a) => a.slug);
+    expect(new Set(ages).size).toBe(ages.length);
+    for (const a of league.ageGroups) {
+      expect(a.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+      const rounds = a.rounds.map((r) => r.slug);
+      expect(new Set(rounds).size, a.slug).toBe(rounds.length);
+      for (const r of rounds) expect(r).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    }
+    const teams = file.teams.map((t) => teamPath(season, t)).filter((p) => p !== null);
+    expect(new Set(teams).size).toBe(teams.length);
+  });
+
+  it('indexes every round, group, pool and match once, in the source order', () => {
+    const rounds = league.ageGroups.flatMap((a) => a.rounds);
+    expect(rounds.length).toBe(file.rounds.length);
+    const pools = rounds.flatMap((r) => r.groups.flatMap((g) => g.pools));
+    expect(pools.length).toBe(file.pools.length);
+    expect(pools.reduce((n, p) => n + p.matches.length, 0)).toBe(file.matches.length);
+    for (const a of league.ageGroups) {
+      expect(a.standings).toEqual(file.standings.filter((s) => s.ageGroupId === a.ageGroup.id));
+      // The schema's rule, which the age group page's empty state rests on: no standings while a round is hidden.
+      if (a.rounds.some((r) => !r.shown)) expect(a.standings).toEqual([]);
+    }
+  });
+
+  it('counts every pool table so that one side’s win is the other’s loss, and states a finish only where it may', () => {
+    for (const p of league.ageGroups.flatMap((a) => a.rounds.flatMap((r) => r.groups.flatMap((g) => g.pools)))) {
+      if (p.pool.kind !== 'pool') continue;
+      const rows = poolTable(p.matches, league.places.get(p.pool.id), p.pool.complete);
+      const sum = (f: (r: (typeof rows)[number]) => number) => rows.reduce((n, r) => n + f(r), 0);
+      expect(sum((r) => r.won), p.pool.label).toBe(sum((r) => r.lost));
+      expect(sum((r) => r.setsWon), p.pool.label).toBe(sum((r) => r.setsLost));
+      const scored = p.matches.filter((m) => m.one.sets !== null && m.two.sets !== null && m.one.team !== null && m.two.team !== null).length;
+      expect(sum((r) => r.played), p.pool.label).toBe(2 * scored);
+      const finishes = rows.map((r) => r.finish).filter((f): f is number => f !== null);
+      expect(new Set(finishes).size, p.pool.label).toBe(finishes.length);
+      for (const f of finishes) expect(f).toBeLessThanOrEqual(Math.max(p.pool.teams, rows.length));
+      if (!p.pool.complete) expect(finishes).toEqual([]);
+      const seeds = rows.map((r) => r.seed ?? Number.MAX_SAFE_INTEGER);
+      expect(seeds, p.pool.label).toEqual([...seeds].sort((a, b) => a - b));
+    }
+  });
+
+  it('draws every bracket match once, each fed match right of the match that feeds it', () => {
+    for (const p of league.ageGroups.flatMap((a) => a.rounds.flatMap((r) => r.groups.flatMap((g) => g.pools)))) {
+      if (p.pool.kind !== 'bracket') continue;
+      const columns = bracketColumns(p.matches);
+      const drawn = columns.flat().map((m) => m.id);
+      expect(drawn.sort(), p.pool.label).toEqual(p.matches.map((m) => m.id).sort());
+      const columnOf = new Map(columns.flatMap((c, i) => c.map((m) => [m.label, i] as const)));
+      for (const m of p.matches) {
+        for (const seat of [m.one, m.two]) {
+          if (seat.from === null) continue;
+          const src = readSeatSource(seat.from);
+          if (src.kind === 'match' && columnOf.has(src.label)) expect(columnOf.get(m.label)!, m.label).toBeGreaterThan(columnOf.get(src.label)!);
+        }
+      }
+    }
+  });
+
+  it('reads every seat source, and words every one that names something of the file', () => {
+    for (const m of file.matches) {
+      const here = league.pool.get(m.poolId)!;
+      for (const seat of [m.one, m.two]) {
+        if (seat.from === null) continue;
+        const src = readSeatSource(seat.from);
+        expect(src.kind, `${m.label} ${seat.from}`).not.toBe('other');
+        if (src.kind === 'other') continue;
+        const known = league.poolByLabel.has(src.label) || league.matchByLabel.has(src.label);
+        const words = seatSourceWords(league, seat.from, here);
+        if (known) expect(words, seat.from).not.toContain(src.label);
+      }
+    }
+  });
+
+  it('gives every team its season: each of its matches in a public round once, by instant, on its Pacific day', () => {
+    for (const team of file.teams) {
+      const rows = new Set(team.rows.map((r) => r.id));
+      const expected = file.matches.filter((m) => {
+        if (!rows.has(m.one.team ?? -1) && !rows.has(m.two.team ?? -1)) return false;
+        const round = league.round.get(league.group.get(league.pool.get(m.poolId)!.groupId)!.roundId)!;
+        return resultsShown(file, round);
+      });
+      const s = teamSeason(league, team);
+      const got = s.days.flatMap((d) => d.matches);
+      expect(got.map((x) => x.match.id).sort(), team.slug).toEqual(expected.map((m) => m.id).sort());
+      const starts = got.map((x) => x.match.start);
+      expect(starts, team.slug).toEqual([...starts].sort());
+      for (const d of s.days) {
+        expect(file.event.dates, team.slug).toContain(d.day);
+        for (const x of d.matches) {
+          expect(pacificDay(x.match.start)).toBe(d.day);
+          expect(rows.has(x.row)).toBe(true);
+          // The team's side: its sets, from its seat.
+          const mine = x.match.one.team === x.row ? x.match.one : x.match.two;
+          expect(x.side.mine).toBe(mine);
+          if (x.side.points.length > 0) expect(pointsWords(x.side.points).split(', ')).toHaveLength(x.match.points.length);
+        }
+      }
+      expect(s.rows.map((r) => r.row.id)).toEqual(team.rows.map((r) => r.id));
+    }
+  });
+
+  it('credits every pool match to its winner, and seats each team under one pool seed', () => {
+    for (const p of league.ageGroups.flatMap((a) => a.rounds.flatMap((r) => r.groups.flatMap((g) => g.pools)))) {
+      if (p.pool.kind !== 'pool') continue;
+      const rows = poolTable(p.matches, league.places.get(p.pool.id), p.pool.complete);
+      for (const r of rows) {
+        const won = p.matches.filter((m) => !m.split && m.winner === r.row).length;
+        const lost = p.matches.filter((m) => !m.split && m.loser === r.row).length;
+        expect([r.won, r.lost], `${p.pool.label} row ${r.row}`).toEqual([won, lost]);
+        const seeds = new Set(p.matches.flatMap((m) => [m.one, m.two]).filter((x) => x.team === r.row && x.poolSeed !== null).map((x) => x.poolSeed));
+        expect(seeds.size, `${p.pool.label} row ${r.row}`).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
+  it('prints a pool’s finish as a whole order of its teams or not at all', () => {
+    let refused = 0;
+    let stated = 0;
+    for (const p of league.ageGroups.flatMap((a) => a.rounds.flatMap((r) => r.groups.flatMap((g) => g.pools)))) {
+      if (p.pool.kind !== 'pool' || !p.pool.complete) continue;
+      const places = league.places.get(p.pool.id);
+      if (!places || places.size === 0) continue;
+      stated += 1;
+      const rows = poolTable(p.matches, places, true);
+      const whole = placesCover(places, rows.map((r) => r.row));
+      if (!whole) refused += 1;
+      const finished = rows.filter((r) => r.finish !== null).length;
+      expect(finished, p.pool.label).toBe(whole ? rows.length : 0);
+    }
+    // The pools refused are the source's fault, counted and dated in DATA-SOURCES §1.18 (11 of 1,185 on 2026-12-12); the
+    // rule must leave the order of nearly every pool standing.
+    expect(refused).toBeLessThan(stated / 10);
+  });
+
+  it('names no place or outcome of a hidden round on a public round’s seats', () => {
+    // Every round but each age group's last hidden, as the fetch would hide them (their results gone; the later
+    // rounds' seats keep their teams and labels). The file object is copied, not validated: the words read only flags.
+    const copy = structuredClone(file);
+    const last = new Map<number, number>();
+    for (const r of copy.rounds) if ((last.get(r.ageGroupId) ?? -Infinity) < r.order) last.set(r.ageGroupId, r.order);
+    for (const r of copy.rounds) if (r.order !== last.get(r.ageGroupId)) r.resultsPublic = false;
+    const hiddenLeague = leagueOf(copy);
+    let named = 0;
+    for (const m of copy.matches) {
+      const pool = hiddenLeague.pool.get(m.poolId)!;
+      if (!resultsShown(copy, hiddenLeague.round.get(hiddenLeague.group.get(pool.groupId)!.roundId)!)) continue;
+      for (const seat of [m.one, m.two]) {
+        if (seat.from === null) continue;
+        const src = readSeatSource(seat.from);
+        if (src.kind === 'other') continue;
+        const from = sourceRound(hiddenLeague, src.label);
+        if (!from || resultsShown(copy, from)) continue;
+        named += 1;
+        expect(seatSourceWords(hiddenLeague, seat.from, pool), seat.from).toBe(`From ${from.name}`);
+      }
+    }
+    if (copy.rounds.length > copy.ageGroups.length) expect(named).toBeGreaterThan(0);
+  });
+
+  it('gives every tracking label the shape the Worker scan reads', () => {
+    const whole = new RegExp(`^${LABEL_SHAPE.source}$`);
+    const bad = [...file.pools.map((p) => p.label), ...file.matches.map((m) => m.label)].filter((l) => !whole.test(l));
+    expect(bad).toEqual([]);
+  });
+
+  it('forwards every former slug to a team page, from an address that is no page', () => {
+    const pages = new Set(file.teams.map((t) => teamPath(season, t)).filter((p) => p !== null));
+    for (const r of formerSlugRedirects([entry])) {
+      expect(pages.has(r.destination)).toBe(true);
+      expect(pages.has(r.source)).toBe(false);
+    }
+  });
+});

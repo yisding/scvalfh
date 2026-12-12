@@ -35,6 +35,11 @@
  *  - every `teams/<slug>.html` carries both a Roster (`id="roster"`) and a Player stats
  *    (`id="player-stats"`) section: every registry team, in every league (a missing one means a team
  *    page went back to showing them for SCVAL only);
+ *  - the NCVA league's pages (volleyball only, DESIGN §41): `club-season/<season>/<key>/<age group>.html` for every
+ *    age group of every event file, `…/<age group>/<round>.html` for every round with public results and
+ *    `clubs/<club>/<season>/<team>.html` for every team with a club record, each family exact by path; and each page
+ *    holds its data (checkLeaguePages: a known set score, a match count, the standings rows), so a build whose loader
+ *    read nothing fails here;
  *  - no prerendered path contains ':' (a raw `sblive:` id leaking into a URL);
  *  - OG/page parity BY NAME per family with an image: `game/X.html` ⇔ `game/X/opengraph-image`,
  *    and the same for `standings/<id>`, `schedule/<id>`, `playoffs/<id>`, `teams/<slug>` and
@@ -58,7 +63,9 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 import { getSnapshot } from '../lib/data';
-import { FIXED_PAGES, expectedFamilies, makeFamilyChecker, sample } from './lib/prerender-expectations';
+import { HAS_CLUB_LEAGUE } from '../lib/sports/current';
+import { ncvaEvents } from '../lib/ncva/ncva';
+import { FIXED_PAGES, checkLeaguePages, expectedFamilies, makeFamilyChecker, sample } from './lib/prerender-expectations';
 
 const APP = '.next/server/app';
 
@@ -114,6 +121,13 @@ for (const p of FIXED_PAGES) if (!fileSet.has(`${p}.html`)) fail(`fixed page not
 const { pagesIn, membersOf, allFamilies } = makeFamilyChecker(files, { cardSuffix: '/opengraph-image.body', fail });
 allFamilies(expected);
 
+// The league pages hold their data (an empty loader renders pages with no match: DESIGN §41.5).
+const leagueChecked = checkLeaguePages(
+  HAS_CLUB_LEAGUE ? ncvaEvents() : [],
+  (page) => (fileSet.has(`${page}.html`) ? readFileSync(path.join(APP, `${page}.html`), 'utf8') : null),
+  fail,
+);
+
 // Roster and Player stats on every team page, every league (the empty states count: a team
 // nothing has been collected for still says so, rather than dropping the section). A build that lists no
 // players (the VAL's middle schools: SPORT_LISTS_PLAYERS) is held to the opposite: no team page has either.
@@ -147,7 +161,8 @@ console.log(
     `${pagesIn('festival/teams').length}/${expected.festivalTeams.length} teams; ` +
     `shootingstar ${membersOf('shootingstar', expected.starDivisions).length}/${expected.starDivisions.length} divisions, ` +
     `${pagesIn('shootingstar/clubs').length}/${expected.starClubs.length} clubs, ` +
-    `${pagesIn('shootingstar/teams').length}/${expected.starTeams.length} teams`,
+    `${pagesIn('shootingstar/teams').length}/${expected.starTeams.length} teams; ` +
+    `club league ${expected.leagueAgeGroups.length} age groups, ${expected.leagueRounds.length} rounds, ${expected.leagueTeams.length} teams (${leagueChecked} pages hold their data)`,
 );
 if (problems.length) {
   for (const p of problems) console.error(`FAIL ${p}`);

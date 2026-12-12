@@ -20,12 +20,18 @@
 # page but a 308 to that slug, with its OG image, and is kept out of the sitemap), and data/field-hockey/clubs.json's count of /clubs/<slug> (DESIGN §17; no
 # OG card of its own, so none is fetched), and in the field hockey build the National Hockey Festival's three fixed pages and
 # data/field-hockey/festival.json's count of /festival/<division>, /festival/clubs/<club> and /festival/teams/<team>
-# (DESIGN §35; the root OG card, so none is fetched), and /club-season in the build that has it (DESIGN §40); the old anchors resolve without JavaScript (/standings
+# (DESIGN §35; the root OG card, so none is fetched), and /club-season in the build that has it (DESIGN §40), and in the
+# volleyball build the NCVA league's pages (DESIGN §41): exactly the event files' count of age group, round and club
+# team season pages, a sample of each holding its own content (scripts/lib/club-season-samples.ts: an age group, a
+# round, a team with players from the tracked rosters, one with none, one entered under three rows), each former
+# team slug a 308 to its team's page, and an unknown age group, round, season, club or team a 404 (in every other
+# build the family is all 404s); the old anchors resolve without JavaScript (in field hockey's build: /standings
 # #de-anza #el-camino and the other section/league/division ids, the two region wrappers #norcal
 # #socal and the Southern California sections, leagues and divisions (DESIGN-socal §2.4) and the Southern
 # Section independents' block #independents (DESIGN §24.9), /standings/scval,
 # /standings/bval, /playoffs #scval #bval #pcal #eal (the EAL's Super Regional card) #key-dates and
-# the SoCal cards #sunset #city #north-county #metro #independents, a /schedule row per game day); every page the sitemap
+# the SoCal cards #sunset #city #north-county #metro #independents, a /schedule row per game day; in another sport's
+# build, each of its leagues' ids on /standings and /playoffs); every page the sitemap
 # lists answers 200 with its own content (a <main>, one <h1>
 # and the canonical URL of that path, the bare origin for the page / renders) and the next.config headers() cache rule, as do the metadata
 # routes and Route Handlers, whose images must be real PNGs of the declared size; hashed assets keep
@@ -199,17 +205,18 @@ facts=$(node_modules/.bin/tsx -e '
   import { gameIdToParam as param } from "./lib/game-id";
   import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs } from "./lib/festival/festival";
   import { HOME_PAGE_PATH } from "./lib/home";
-  import { HAS_CLUB_HUB, HAS_FESTIVAL } from "./lib/sports/current";
+  import { DATA_DIR, HAS_CLUB_HUB, HAS_FESTIVAL } from "./lib/sports/current";
   // The snapshot as the site loads it: lib/data.ts adds a game for each official fixture and each
   // configured game the feeds lack, and every one of them has a page.
   const s = getSnapshot();
-  const clubs = JSON.parse(fs.readFileSync("data/field-hockey/clubs.json", "utf8")).clubs;
+  const clubs = JSON.parse(fs.readFileSync(DATA_DIR + "/clubs.json", "utf8")).clubs;
   console.log([s.games.length, new Set(s.games.map((g) => g.dateKey)).size, s.teams.length, s.season.leagues.length,
     s.season.leagues.filter((l) => l.postseasonKind === "league-tournament").length, clubs.length,
     ...(HAS_FESTIVAL ? [festivalDivisionSlugs().length, festivalClubSlugs().length, festivalTeamSlugs().length] : [0, 0, 0]),
     ...(HAS_FESTIVAL ? [festivalDivisionSlugs("shootingstar").length, festivalClubSlugs("shootingstar").length, festivalTeamSlugs("shootingstar").length] : [0, 0, 0]),
     HOME_PAGE_PATH, HAS_CLUB_HUB ? 1 : 0].join(" "));
   console.log(s.season.leagues.filter((l) => l.postseasonKind === "league-tournament").map((l) => l.id).join(" "));
+  console.log(s.season.leagues.map((l) => l.id).join(" "));
   const old = new Map<string, string>();
   for (const g of s.games) {
     const official = g.contestId === "official:" + g.slug ? [param(g.contestId)] : [];
@@ -219,7 +226,13 @@ facts=$(node_modules/.bin/tsx -e '
   for (const [segment, slug] of old) console.log(segment + " " + slug);')
 read -r n_games n_dates n_teams n_leagues n_tournaments n_clubs n_fest_divisions n_fest_clubs n_fest_teams \
   n_star_divisions n_star_clubs n_star_teams home_page has_hub <<< "$(sed -n 1p <<< "$facts")"
-aliases=$(sed -n '3,$p' <<< "$facts")
+league_ids=$(sed -n 3p <<< "$facts")
+aliases=$(sed -n '4,$p' <<< "$facts")
+sport=${SCVAL_SPORT:-field-hockey}
+# The NCVA league's pages (DESIGN §41), from the event files as the build read them: counts, samples, former slugs
+# and the addresses that must 404 (scripts/lib/club-season-samples.ts; counts 0 0 0 outside the volleyball build).
+league=$(node_modules/.bin/tsx scripts/lib/club-season-samples.ts)
+read -r _ n_league_ages n_league_rounds n_league_teams <<< "$(grep '^counts ' <<< "$league")"
 
 # Every page the sitemap lists: the fixed routes (plus a few per-league pages by name), and each
 # generateStaticParams family with EXACTLY the snapshot's count, or data/field-hockey/clubs.json's for /clubs/
@@ -230,10 +243,18 @@ from_build /sitemap.xml
 locs=$(grep -oE '<loc>[^<]+</loc>' "$tmp/b" | sed -E 's#</?loc>##g' || true)
 paths=$(grep -F "$origin/" <<< "$locs" | sed "s#^$origin##" || true)
 [ "$(grep -c . <<< "$locs")" = "$(grep -c . <<< "$paths")" ] || fail /sitemap.xml "a <loc> is not on $origin"
-for path in / /about /standings /schedule /playoffs /teams /leaders /history/2025-26 /clubs /commits /recruiting \
-  /standings/bval /standings/mcal /standings/eal /schedule/scval /schedule/mcal /schedule/eal /playoffs/mcal \
-  /standings/sunset /standings/city /standings/north-county /standings/metro /standings/independents \
-  /schedule/sunset /schedule/city /schedule/north-county /schedule/metro /schedule/independents; do
+for path in / /about /standings /schedule /playoffs /teams /leaders /history/2025-26 /clubs /commits /recruiting; do
+  grep -qxF "$path" <<< "$paths" || fail /sitemap.xml "does not list $path"
+done
+# A few per-league pages by name: field hockey's own leagues; in another build, each league's standings and schedule.
+if [ "$sport" = field-hockey ]; then
+  named='/standings/bval /standings/mcal /standings/eal /schedule/scval /schedule/mcal /schedule/eal /playoffs/mcal
+    /standings/sunset /standings/city /standings/north-county /standings/metro /standings/independents
+    /schedule/sunset /schedule/city /schedule/north-county /schedule/metro /schedule/independents'
+else
+  named=$(for id in $league_ids; do echo "/standings/$id /schedule/$id"; done)
+fi
+for path in $named; do
   grep -qxF "$path" <<< "$paths" || fail /sitemap.xml "does not list $path"
 done
 # The festival's fixed pages, in the build that has it (DESIGN §35); none in any other.
@@ -283,6 +304,14 @@ for family in "shootingstar:$n_star_divisions" "shootingstar/clubs:$n_star_clubs
   n=$(grep -E "^/${family%:*}/[^/]+$" <<< "$paths" | grep -cvxE '/shootingstar/(schedule|clubs)' || true)
   [ "$n" = "${family#*:}" ] || fail /sitemap.xml "lists $n /${family%:*}/ pages, expected ${family#*:} (from data/field-hockey/shootingstar.json)"
   families+=" $n /${family%:*}/"
+done
+# The NCVA league's families (DESIGN §41), nested below /club-season and /clubs/<club>: exact counts, none elsewhere.
+for family in "club-season/[^/]+/[^/]+/[^/]+:$n_league_ages:age group" "club-season/[^/]+/[^/]+/[^/]+/[^/]+:$n_league_rounds:round" \
+  "clubs/[^/]+/[^/]+/[^/]+:$n_league_teams:club team season"; do
+  IFS=: read -r pattern want what <<< "$family"
+  n=$(grep -cE "^/$pattern$" <<< "$paths" || true)
+  [ "$n" = "$want" ] || fail /sitemap.xml "lists $n $what pages, expected $want (from the NCVA event files)"
+  families+=" $n ${what}s"
 done
 listed_aliases=$(grep -xFf <(sed -n 's#^\([^ ]*\) .*#/game/\1#p' <<< "$aliases") <<< "$paths" || true)
 [ -z "$listed_aliases" ] || fail /sitemap.xml "lists a redirected game alias: $(sed -n 1p <<< "$listed_aliases")"
@@ -337,7 +366,15 @@ if [ -n "$aliases" ]; then
     fail "/game/$from?utm_source=share" "location '$(header location)' lost the query string"
 fi
 
-# Anchors that old links and the jump links rely on, with no JavaScript (SPEC §8.1).
+# Anchors that old links and the jump links rely on, with no JavaScript (SPEC §8.1). Field hockey's are named one by
+# one; another sport's build is held to its leagues' ids on /standings and /playoffs (DESIGN §41.5: the volleyball run
+# that failed on field hockey's names, DESIGN §40.6).
+if [ "$sport" != field-hockey ]; then
+  for page_path in /standings /playoffs; do
+    expect "$page_path" 200 text/html "$public"
+    for id in $league_ids; do grep -qF "id=\"$id\"" "$tmp/b" || fail "$page_path" "no id=\"$id\" (anchor $page_path#$id)"; done
+  done
+else
 expect /standings 200 text/html "$public"
 for id in ccs ncs ns scval de-anza el-camino bval mt-hamilton santa-teresa pcal mcal marin-county eal \
   norcal socal ss sds sunset city north-county metro independents \
@@ -362,6 +399,22 @@ while read -r day; do
   grep -qF "id=\"$day\"" "$tmp/b" || { missing_days=$((missing_days + 1)); [ "$missing_days" -gt 3 ] || fail /schedule "no id=\"$day\" (old /schedule#$day link)"; }
 done < <(grep -oE '^/scores/[0-9-]+$' <<< "$paths" | sed 's#^/scores/##')
 [ "$missing_days" -le 3 ] || fail /schedule "$missing_days game days have no anchor"
+fi
+
+# The NCVA league's samples (DESIGN §41.5): each a page of the sitemap (fetched above as a page), here held to its own
+# content: the standings, a pool's anchor, a player's school link, the empty state, a team's third row.
+while read -r _ kind path holds; do
+  [ -n "$path" ] || continue
+  page "$path"
+  grep -qF "$holds" "$tmp/b" || fail "$path" "the $kind sample does not hold '$holds'"
+  grep -qF 'Scores as of ' "$tmp/b" || fail "$path" "no 'Scores as of' line"
+done < <(grep '^sample ' <<< "$league" || true)
+# A former team slug is a 308 to the team's page (next.config.ts redirects(), lib/ncva/club-season.ts).
+while read -r _ from to; do
+  [ -n "$from" ] || continue
+  expect "$from" 308 '' ''
+  [ "$(header location)" = "$to" ] || fail "$from" "location '$(header location)', expected $to"
+done < <(grep '^former ' <<< "$league" || true)
 
 png /icon 32 32
 png /apple-icon 180 180
@@ -427,7 +480,8 @@ for path in /no-such-page /game/not-a-real-id /scores/1999-01-01 /teams/nope /hi
   /standings/nope /schedule/nope /playoffs/nope /playoffs/scval /playoffs/eal /playoffs/sunset /playoffs/city \
   /playoffs/independents /playoffs/ccs /playoffs/socal /game/sblive-0 /clubs/nope \
   /festival/nope /festival/clubs/nope /festival/teams/nope /shootingstar/nope /shootingstar/clubs/nope /shootingstar/teams/nope \
-  /game/00000000-0000-4000-8000-000000000000 /game/cifsds-nobody-at-nowhere /game/1999-01-01-nobody-at-nowhere; do
+  /game/00000000-0000-4000-8000-000000000000 /game/cifsds-nobody-at-nowhere /game/1999-01-01-nobody-at-nowhere \
+  $(sed -n 's/^nope //p' <<< "$league"); do
   expect "$path" 404 text/html "$nostore"
   grep -qF '>Page not found</h1>' "$tmp/b" || fail "$path" "not the root not-found page"
   got_og=$(grep -oE '<meta property="og:image" content="[^"]+"' "$tmp/b" | sed -n 1p || true)

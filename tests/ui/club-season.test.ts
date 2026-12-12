@@ -163,8 +163,12 @@ describe.each(['club-season', 'scores'] as const)('the club season’s hub in th
     expect(texts(hub, 'h2')[0]).toBe('High school season');
   });
 
-  it('has three sections: the high school season, the season calendar and the local clubs', () => {
-    expect(texts(hub, 'h2')).toEqual(['High school season', 'Season calendar', 'Local clubs']);
+  it('has three sections: the high school season, the season calendar and the local clubs, then one per NCVA league', async () => {
+    // The league blocks (DESIGN §41): one per event file, linking each age group's page; item 5b designs the rest.
+    const leagues = (await import('../../components/club-season/league-view')).hubLeagues();
+    expect(leagues.length).toBeGreaterThan(0);
+    expect(texts(hub, 'h2')).toEqual(['High school season', 'Season calendar', 'Local clubs', ...leagues.map((l) => l.title)]);
+    for (const l of leagues) for (const a of l.ageGroups) expect(hub).toContain(`href="${a.href}"`);
   });
 
   it('prints every event not over on the day the list was read, each with its anchor, and links the calendar', () => {
