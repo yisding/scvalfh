@@ -1301,6 +1301,23 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
       expect(text).toContain('`````\nTeam ```` Name\n`````');
       expect(text).toContain('(the report did not run');
       expect(text).toContain('No tie was written: a person moves or adds each one (README, "Club rosters in the other sports").');
+      // A held copy: put back, or said not to be when the restore failed (never both).
+      const heldSummary = (restored: string): string => {
+        const file = path.join(dir, `held-${restored}.md`);
+        writeFileSync(path.join(dir, 'held-reason.txt'), 'the suite failed\n');
+        const h = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(summary)], {
+          cwd: REPO,
+          encoding: 'utf8',
+          env: { ...process.env, RUNNER_TEMP: dir, GITHUB_STEP_SUMMARY: file, FETCH: 'success', SUITE: 'failed', HELD: 'true', RESTORED: restored, ON_DEFAULT: 'true', CHANGE: '', PUSH: '', MOVED_ROWS: '0', PAST_ROWS: '0', CARRIED_ROWS: '0', COMPARE_ROWS: '0' },
+        });
+        expect(h.status, h.stderr).toBe(0);
+        return readFileSync(file, 'utf8');
+      };
+      expect(heldSummary('true')).toContain('The committed copy was put back and nothing was committed');
+      const notRestored = heldSummary('false');
+      expect(notRestored).not.toContain('The committed copy was put back');
+      expect(notRestored).toContain('the committed copy could not be put back in the run\'s working tree');
+      expect(notRestored).toContain('the reports below are of the refetched copy');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

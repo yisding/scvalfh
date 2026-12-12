@@ -440,7 +440,9 @@ jobs:
             if [ "${ON_DEFAULT:-}" != true ]; then echo "- this run is on \`${REF_NAME:-?}\`, not the default branch: the issue was not written, and this summary is the run's only report"; fi
             if [ "${HELD:-}" = true ] || [ "${PUSH:-}" = held ]; then
               echo ""
-              if [ "${HELD:-}" = true ]; then
+              if [ "${HELD:-}" = true ] && [ "${RESTORED:-}" = false ]; then
+                echo "**The copy was not refreshed.** Nothing was committed, and the committed copy could not be put back in the run's working tree:"
+              elif [ "${HELD:-}" = true ]; then
                 echo "**The copy was not refreshed.** The committed copy was put back and nothing was committed:"
               else
                 echo "**The copy was committed in this run but not pushed.** After the rebase:"
