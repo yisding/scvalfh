@@ -267,7 +267,8 @@ export function leagueFamilies(entries: readonly NcvaEventEntry[]): Pick<Expecte
  * line's league score or place count; every round page the set points of its first match with a result; every team page,
  * for each event it is in, its match count and the set points of its first match with a result, from its side, or, where
  * none is shown because the results are held back (the event's flag off, or every match of the team in a hidden round),
- * the page's "Not shown:" note in place of a count (the page prints none then). `read` gives a page's HTML by
+ * the page's "Not shown:" note in place of a count (the page prints none then); every club page of a club with a
+ * team in a file the stamp line and a link to each of its teams' season pages. `read` gives a page's HTML by
  * its path without `.html`, or null when it is missing (the family check reports that).
  */
 export function checkLeaguePages(entries: readonly NcvaEventEntry[], read: (page: string) => string | null, fail: (msg: string) => void): number {
@@ -321,6 +322,20 @@ export function checkLeaguePages(entries: readonly NcvaEventEntry[], read: (page
         if (!h.includes(words)) short.push(`${page} (no ${words}, match ${first.id})`);
       }
     }
+  }
+  // A club's page is its one home in the league (docs/MULTI-SPORT.md, "One club page", item 6): every club with a team in
+  // a file holds, on `clubs/<club>`, the stamp and a link to each of its teams' season pages.
+  const clubTeams = new Map<string, string[]>();
+  for (const { season, file } of entries) {
+    for (const t of file.teams) if (t.clubSlug !== null) clubTeams.set(t.clubSlug, [...(clubTeams.get(t.clubSlug) ?? []), `/clubs/${t.clubSlug}/${season}/${t.slug}`]);
+  }
+  for (const [club, paths] of clubTeams) {
+    const h = read(`clubs/${club}`);
+    if (h === null) continue;
+    checked += 1;
+    if (!h.includes('Scores as of ')) short.push(`clubs/${club} (no stamp line)`);
+    const missing = paths.filter((p) => !h.includes(`href="${p}"`));
+    if (missing.length > 0) short.push(`clubs/${club} (no link to ${missing.length} of its ${paths.length} teams, first ${missing[0]})`);
   }
   if (short.length) fail(`league pages without their data: ${sample(short)}`);
   return checked;

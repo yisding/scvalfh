@@ -329,6 +329,11 @@ export interface ClubIndexRow {
   countLine: string;
   /** The tied players' schools, by registry name, distinct and alphabetical. */
   schools: string[];
+  /**
+   * The club's teams in each NCVA event the build shows ('21 teams in the NCVA Girls Power League 2025-26'), added by
+   * /clubs in volleyball's build (components/clubs/club-league-view.ts clubIndexLeagueLines); absent in every other.
+   */
+  league?: string[];
 }
 
 export interface ClubRegionGroup {

@@ -95,9 +95,16 @@ function PlayerRow({ row }: { row: ClubPlayerRow }) {
 
 export interface ClubPlayersProps {
   view: ClubPageView;
+  /**
+   * How many of the club's rows are listed under a team above, when the build groups a club's players by team
+   * (components/clubs/club-league-view.ts): `view.groups` then holds the rest, the rows on no team with a page here. 0 or left
+   * out: the list as it always was.
+   */
+  underTeams?: number;
 }
 
-export function ClubPlayers({ view }: ClubPlayersProps) {
+export function ClubPlayers({ view, underTeams = 0 }: ClubPlayersProps) {
+  if (underTeams > 0) return <GroupedRest view={view} underTeams={underTeams} />;
   if (view.groups.length === 0) {
     return (
       <p className="sx-empty max-w-prose">
@@ -124,6 +131,43 @@ export function ClubPlayers({ view }: ClubPlayersProps) {
           </ul>
         </div>
       ))}
+    </div>
+  );
+}
+
+/**
+ * The players' section when the club's players are grouped by team: the lede, a sentence saying how many are under their
+ * team above, then the rest under "No team page" (the plan's "No team named": many of them print the team their tie
+ * names, a team with no page here, a club's own list or a season with no file, so the heading says what they lack), split into current and earlier as always (h4 labels
+ * when both exist, under the h3).
+ */
+function GroupedRest({ view, underTeams }: { view: ClubPageView; underTeams: number }) {
+  const rest = view.groups.reduce((n, g) => n + g.rows.length, 0);
+  const labelled = view.groups.length > 1;
+  return (
+    <div>
+      <p className="sx-note mt-0 mb-2 max-w-prose">
+        Only players on the {view.trackedTeams} {view.rosters} this site tracks, each with the public pages that tie
+        them to {view.name}. Recall is partial: a player not listed here may still play for {view.name}.{' '}
+        {rest === 0
+          ? `Each is listed above, under the team whose league roster names her.`
+          : `${underTeams === 1 ? '1 is listed above, under' : `${underTeams} are listed above, each under`} the team whose league roster names her; ${rest === 1 ? 'the one below has' : `the ${rest} below have`} no team page here.`}
+      </p>
+      {rest > 0 ? (
+        <>
+          <h3 className="m-0 text-lead text-ink">No team page</h3>
+          {view.groups.map((group, i) => (
+            <div key={group.id} className={i > 0 ? 'mt-6' : undefined}>
+              {labelled ? <h4 className="m-0 text-lead text-ink">{group.heading}</h4> : null}
+              <ul className="sx-auto m-0 list-none p-0">
+                {group.rows.map((row) => (
+                  <PlayerRow key={row.key} row={row} />
+                ))}
+              </ul>
+            </div>
+          ))}
+        </>
+      ) : null}
     </div>
   );
 }

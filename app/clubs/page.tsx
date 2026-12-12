@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import ClubList from '../../components/clubs/ClubList';
 import { buildClubsIndexView, trackedRostersWords } from '../../components/clubs/club-view';
+import { clubIndexLeagueLines, leagueClubsNote } from '../../components/clubs/club-league-view';
 import PageHeader from '../../components/layout/PageHeader';
 import ScopeBar from '../../components/prefs/ScopeBar';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../components/layout/site';
@@ -43,6 +44,10 @@ const PAGE_TITLE = 'Club teams';
  * Under the tabs, a link to /club-calendar (DESIGN §34): the clubs'
  * tournaments and leagues.
  *
+ * In volleyball's build (DESIGN §17.7; docs/MULTI-SPORT.md, "One club page", item 6) each club gains its teams
+ * in the NCVA league (components/clubs/club-league-view.ts), and one line per event after the regions counts the
+ * league's clubs with no record here, which are not listed.
+ *
  * The page is not in the nav; /teams, every team page's roster and /about link it. It takes the
  * root OG card: there is no clubs card (DESIGN §17.6).
  */
@@ -57,6 +62,20 @@ export default function ClubsPage() {
   // Every high school build's (club teams): the VAL's middle school build renders this route as a 404 (lib/sports/current.ts HAS_RECRUITING).
   if (!HAS_RECRUITING) notFound();
   const view = buildClubsIndexView();
+  // Volleyball's build: each club's teams in the NCVA league, and one line per event counting the clubs with no record
+  // (components/clubs/club-league-view.ts; [] and nothing added in every other build).
+  const notes = leagueClubsNote();
+  const matchedRow = (
+    <ul className="sx-linkrow mt-6">
+      <li>
+        <Link href="/about#clubs-matched" prefetch={false} className="sx-action">
+          How players are matched
+        </Link>
+      </li>
+    </ul>
+  );
+  const withLeague = (clubs: typeof view.regions[number]['clubs']) =>
+    notes.length === 0 ? clubs : clubs.map((c) => ({ ...c, league: clubIndexLeagueLines(c.slug) }));
 
   return (
     <div className="pb-section-lg">
@@ -87,17 +106,25 @@ export default function ClubsPage() {
           className="sx-section"
         >
           <SectionHeader id={region.id} kicker={region.heading} meta={region.meta} />
-          <ClubList clubs={region.clubs} />
+          <ClubList clubs={withLeague(region.clubs)} />
         </section>
       ))}
 
-      <ul className="sx-linkrow mt-6">
-        <li>
-          <Link href="/about#clubs-matched" prefetch={false} className="sx-action">
-            How players are matched
-          </Link>
-        </li>
-      </ul>
+      {/* The league's notes go in one fragment with the last link row, so a build with none renders the very tree it
+          always did (an empty list is a child of its own in the RSC payload, and every other build's pages stay byte
+          for byte what they were). */}
+      {notes.length > 0 ? (
+        <>
+          {notes.map((note) => (
+            <p key={note} className="sx-note max-w-prose">
+              {note}
+            </p>
+          ))}
+          {matchedRow}
+        </>
+      ) : (
+        matchedRow
+      )}
     </div>
   );
 }

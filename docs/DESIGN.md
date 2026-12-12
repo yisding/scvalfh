@@ -3110,6 +3110,9 @@ empty state says what was and was not found (§8).
   that page is another. Each link's accessible name is its own: a row's leads with the program ("U19
   Hawks Blue: SportsRecruits team page"), the shared one with the section ("Teams and programs:
   Program overview"), so it never reads as the same-named link under "Pages about the club".
+- **In the volleyball build** (since 2026-12-12, §17.7) `/clubs/[slug]` is also the club's one page in the NCVA
+  league: its teams by season and age group come after the club's links, its players are grouped by team, and `/clubs`
+  gives each club its count of teams in the league.
 - **Links in, not nav.** The tab bar and the desktop nav are unchanged and light nothing on these
   pages. `/clubs` is linked from `/teams` (one quiet line), from the Roster section of every team
   page (the "Club teams" header action, §17.4), and from `/about`'s sources (`#clubs-coverage`).
@@ -3200,7 +3203,78 @@ question first, and the first club page in the sitemap is the longest (`/clubs/s
   clinics and private lessons, which are not teams.
 - **No budget for `/clubs`.** The page-weight budgets (§15.10) do not cover every index page
   (`/about` and `/history/2025-26` have none), and `main` has no `/clubs` baseline to measure
-  against.
+  against. The volleyball build has lines for `/clubs` and its largest club page since 2026-12-12 (§17.7), where the
+  league's teams make the pages grow with a file; the other builds still have none.
+
+### 17.7 The club page in the club season (volleyball, 2026-12-12)
+
+docs/MULTI-SPORT.md, "One club page, and what the other sports get", and "Ready to build", item 6. In the volleyball
+build `/clubs/<slug>` is the only page a club has in the NCVA league: the event has no club pages of its own, and its
+standings, rounds and team pages link here (§41). Two switches decide it: `clubLeague` gives the event files (§41.1)
+and `clubTeamGroups` (`SPORT_FEATURES`, `HAS_CLUB_TEAM_GROUPS`; volleyball's alone) turns on the teams and the grouping.
+Every other build's club pages and `/clubs` are byte for byte what they were.
+
+- **Order.** Who the club is and its links, as before; then one section per season the event files hold, newest first
+  (a team in two events of a season is listed once in it, as it has one page, its events named on its line);
+  then "Players from tracked high school rosters"; then "Teams and programs", "Tournaments and leagues" and "Where
+  this comes from", as before.
+- **The season is said, not assumed.** A season's section is headed "2025-26 teams", with the event and its team count
+  in the meta ("NCVA Girls Power League 2025-26 · 49 teams"; both events, joined, in a season of two) and the read's stamp under it ("Scores as of …, from the
+  NCVA’s results on TM2Sign", §41.3). Today the files hold the archived 2025-26 league only, so every team and every
+  player under one is last season's; from January the 2026-27 file adds a section above it with the same code.
+- **Teams by age group, oldest first.** An h3 strip per age group (its NCVA name, "16s" for a bare age), ordered by the
+  oldest age it holds, then the file's order of its age groups; its action links the age group's standings (in a
+  season of two events, a strip is by the age group's name and links the first event's page that has it). A team sits under its
+  first row's age group (a 17s team entered in 17 Championship and 18/17 League is under 17 Championship) and, within
+  it, by name. Every team of the club in the file is listed, one with no tracked player included.
+- **A team's entry** (the roster's grid card, as the players' and programs'): its name as its page's title gives it
+  (`teamTitle`: two club-mates of one name with their codes, "Danville 13 Mikey (G13DANVB1NC)") linking its season page
+  (`/clubs/<slug>/<season>/<team>`), then on one line its standing in each age group with published standings, a line
+  a row, worded as its page words it: "Place 15 of 55" in its own age group, "18/17 League: place 66 of 128" in another,
+  "No place given", "Not in the NCVA’s standings", and for a team with two rows in one age group each by the name it is
+  entered under ("18 Championship as SF Juniors 18 Black: place …"); its next day of play when one is still to come
+  ("Next day of play: Jan 9, 2027": the first day its page lists on or after the build's day, so never a day of a round
+  or an event whose results are not public, §41.3; none for a finished season); and how many of this site's tracked
+  players its page lists ("4 tracked players"). An age group with no standings (none published, or a round hidden: the
+  file then holds none) gives no line. The plan's "its place, its next day of play"
+  is the line; no court and no hour (MULTI-SPORT, "Decided": a name meets a court and an hour only on the team's page).
+- **Players by team.** When the club's players are grouped (below), each team's players follow its line, name and
+  school only ("Amelie Bellemans (Castilleja), …", "(Monta Vista, JV)" for a JV player), each name linking her row on
+  the school's team page (`#player-…`, `#jv-roster`); the grade, the status words and the sources are on the team's
+  page. The list is the team page's own (`teamSeasonPlayers`, components/club-season/league-view.ts, the union over the
+  season's events): the same players by the same function, a player under every team whose league roster her listing
+  cites, a team of each season. It is never
+  called the team's roster.
+- **The rule** (lib/players/club-team-groups.ts, `groupByTeam`; the plan's "one rule for every build"): a club's players
+  are grouped by team when at least two thirds of its rows with a current listing are on a team (all its rows when none
+  is current); otherwise the teams show their counts only and the players are listed as before. Grouped, the players'
+  section keeps its h2 and count, says how many are listed under their team above, and lists the rest under an h3 "No
+  team page", split current and earlier as before (h4 labels when both exist): a listing from the club's site or
+  another source, a roster of a season with no file (the 2026-27 league's until it has one), an earlier club. The plan
+  says "No team named", but most of these rows print the team their tie names (155 of the 233 on the 2025-26 file:
+  "Academy West 18 National"); what they lack is a team with a page here, so the heading says that, and the sentence
+  above it ends "the N below have no team page here". The rule
+  reads rows and team lists only, so soccer and basketball can feed it their own teams.
+- **"Teams and programs" stays whole.** The plan has the club's programs "less the team lists the feed now gives". The
+  feed gives last season's teams and the clubs' own lists are this season's, from 9s to 18s and of other leagues and
+  tiers, with their tryouts and dates, so no row is wholly a list the feed gives; dropping one would lose facts that
+  have no other home on the page.
+- **`/clubs`.** Each club's entry gains a line per season it has teams in ("49 teams in the NCVA Girls Power League
+  2025-26"); a club in the line of clubs with no tied player carries it in brackets after its name. After the regions,
+  one note per season counts its teams (a team in two of its events once) and the clubs with no record here, which are not listed ("…: 422 of the 48 clubs
+  above that count teams in it, and 232 of 49 clubs with no record here, which are not listed. Teams as of …").
+- **Metadata.** A club page's description adds "Its 49 teams in the NCVA Girls Power League 2025-26 are listed, each
+  linking its page." (not "with their places": two teams have none). No title or description names a player.
+- **Names.** The pages add no name of a coach, official or staff member. A team's name is printed as the NCVA gives it,
+  and many hold a coach's first name ("Red Rock 18 Katie - Redwood City"), as on the team pages.
+- **Gates.** `assert:prerender` holds every club page of a club with a team in a file to the stamp and a link to each
+  of its teams (`checkLeaguePages`); smoke and axe sample the club with the most teams and a club with teams and no
+  tracked player (`scripts/lib/club-season-samples.ts`); `assert:budgets` has volleyball lines for `/clubs` and the
+  largest club page; tests/club-team-groups.test.ts holds the rule, tests/ui/club-page-league.test.ts renders every
+  club page (headings, the copy rule, no player in metadata, links only to pages made, each team's players its page's,
+  places and next days against the file and the team page, each row printed once, each club's own /clubs entry), and
+  tests/ui/club-page-league-events.test.ts renders copies of the file with a round hidden, the event's flag off, two
+  events in one season, and age groups of one oldest age.
 
 ## 18. Teams and standings amendment (2026-10)
 
@@ -6019,3 +6093,10 @@ The volleyball build at `SCVAL_BUILD_AT=2026-12-12T12:00:00Z`, against the same 
 - **Build time** (`pnpm build`, on a machine shared with other builds and tests): volleyball 2 m 50 s before, 1 m 24 s
   to 2 m 30 s over five runs after (1 m 32 s the last); field hockey 1 m 23 s and 1 m 16 s before, 1 m 23 s and
   1 m 24 s after. The noise is larger than the change.
+
+### 41.7 The club page as the league's club page (item 6, 2026-12-12)
+
+The event has no club pages: a team page's club link leads to `/clubs/<slug>`, which lists the club's teams once a season by age group, with their standings, their next day of play from the days
+their own pages list (none from a hidden round) and the stamp, and its players under their teams (§17.7). A team's
+players on the club page and on the team's page are one list (`teamSeasonPlayers`), and its name one title (`teamTitle`). `checkLeaguePages`
+counts the club pages among the league pages that must hold their data (521 on the 2025-26 file: 473 and 48 club pages).

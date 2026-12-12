@@ -107,6 +107,10 @@ export const DATA_DIR = `data/${SPORT_ID}`;
  *   /club-season/<season>/<key>/, and a club team's season page under /clubs/<slug>/<season>/<team>, read from the
  *   NCVA event files at build time (lib/ncva/ncva.ts): volleyball's. Every other build prerenders none of them and
  *   links to none.
+ * - `clubTeamGroups`: a club page's players grouped by club team (lib/players/club-team-groups.ts; docs/MULTI-SPORT.md,
+ *   "One club page", item 6): volleyball's, by the NCVA league's teams, since 2026-12-12. Soccer and basketball take it
+ *   in a pull request of their own in mid-season, feeding the rule their own teams; until then their club pages are
+ *   what they were. Item 7's summary on a school's team page is to follow the same switch.
  */
 export const SPORT_FEATURES = bySport<{
   readonly recruiting: boolean;
@@ -114,12 +118,13 @@ export const SPORT_FEATURES = bySport<{
   readonly festival: boolean;
   readonly clubHub: boolean;
   readonly clubLeague: boolean;
+  readonly clubTeamGroups: boolean;
 }>({
-  'field-hockey': { recruiting: true, clubCalendar: true, festival: true, clubHub: false, clubLeague: false },
-  soccer: { recruiting: true, clubCalendar: false, festival: false, clubHub: false, clubLeague: false },
-  basketball: { recruiting: true, clubCalendar: false, festival: false, clubHub: false, clubLeague: false },
-  volleyball: { recruiting: true, clubCalendar: true, festival: false, clubHub: true, clubLeague: true },
-  'val-soccer': { recruiting: false, clubCalendar: false, festival: false, clubHub: false, clubLeague: false },
+  'field-hockey': { recruiting: true, clubCalendar: true, festival: true, clubHub: false, clubLeague: false, clubTeamGroups: false },
+  soccer: { recruiting: true, clubCalendar: false, festival: false, clubHub: false, clubLeague: false, clubTeamGroups: false },
+  basketball: { recruiting: true, clubCalendar: false, festival: false, clubHub: false, clubLeague: false, clubTeamGroups: false },
+  volleyball: { recruiting: true, clubCalendar: true, festival: false, clubHub: true, clubLeague: true, clubTeamGroups: true },
+  'val-soccer': { recruiting: false, clubCalendar: false, festival: false, clubHub: false, clubLeague: false, clubTeamGroups: false },
 });
 
 /**
@@ -152,6 +157,9 @@ export const HAS_CLUB_HUB = SPORT_FEATURES.clubHub;
 
 /** The NCVA league's age group, round and team season pages (SPORT_FEATURES.clubLeague). */
 export const HAS_CLUB_LEAGUE = SPORT_FEATURES.clubLeague;
+
+/** A club page's players grouped by club team (SPORT_FEATURES.clubTeamGroups). */
+export const HAS_CLUB_TEAM_GROUPS = SPORT_FEATURES.clubTeamGroups;
 
 /**
  * What `/` is in this build (docs/MULTI-SPORT.md, "The home page and the high school season", owner, 2026-12-06;

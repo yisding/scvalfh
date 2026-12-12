@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import ClubPlayers from '../../../components/clubs/ClubPlayers';
 import ClubPrograms from '../../../components/clubs/ClubPrograms';
 import ClubSources from '../../../components/clubs/ClubSources';
+import ClubTeams from '../../../components/clubs/ClubTeams';
+import { clubLeagueDescription, clubLeagueView, withoutTeamRows } from '../../../components/clubs/club-league-view';
 import { buildClubPageView, rostersWords } from '../../../components/clubs/club-view';
 import { clubEventLines } from '../../../components/club-calendar/calendar-view';
 import PageHeader from '../../../components/layout/PageHeader';
@@ -38,7 +40,15 @@ import { getClubInstagram, instagramUrl } from '../../../lib/social/instagram';
  * names no player at all: a title or description travels further than the page. The club record
  * itself names no individual.
  *
- * Heading outline: h1 → h2 Players (→ an h3 per group, only when there are two) → h2 Teams and
+ * The club's teams in the league (volleyball's build, DESIGN §17.7; docs/MULTI-SPORT.md, "One club page", item
+ * 6): after the club's links and before its players, one section per season of the NCVA event files, each team linking
+ * its season page with its place, next day of play and its tracked players (components/clubs/ClubTeams.tsx). When the
+ * club's players are grouped by team (lib/players/club-team-groups.ts), a player whose listing cites a team's league
+ * roster is listed under that team, and the players' section keeps the rest under "No team page". In every other build
+ * `clubLeagueView` is null and the page is what it was.
+ *
+ * Heading outline: h1 → (h2 "<season> teams" → h3 per age group, volleyball) → h2 Players (→ an h3 per group, only
+ * when there are two; grouped by team: h3 No team page → an h4 per group when there are two) → h2 Teams and
  * programs (when the club lists any) → h2 Tournaments and leagues (when data/field-hockey/club-events.json has an
  * event the club hosts or whose page says the club enters it; each links /club-calendar#<event>,
  * DESIGN §34) → h2 Where this comes from (→ h3 labels). The page takes the
@@ -63,7 +73,9 @@ export async function generateMetadata({ params }: PageProps<'/clubs/[slug]'>): 
   const tied = n
     ? `${plural(n, 'player')} on this site’s ${rosters} ${n === 1 ? 'is tied to it, with a source' : 'are tied to it, each with a source'}.`
     : `No player on this site’s ${rosters} is tied to it by a public page we found.`;
-  const description = `${club.name}${club.city ? `, ${club.city}` : ''}. ${club.description} ${tied} Unofficial and incomplete.`;
+  // In a build that shows the club's league teams (volleyball's), one sentence counts them; null in every other build.
+  const teams = clubLeagueDescription(slug);
+  const description = `${club.name}${club.city ? `, ${club.city}` : ''}. ${club.description} ${tied}${teams ? ` ${teams}` : ''} Unofficial and incomplete.`;
   return {
     // The full name, never "<short name> club field hockey": "Lions club field hockey" reads as the
     // service club, and "Performance Field Hockey field hockey" repeats itself.
@@ -82,8 +94,22 @@ export async function generateMetadata({ params }: PageProps<'/clubs/[slug]'>): 
 
 export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
   const { slug } = await params;
-  const view = buildClubPageView(slug);
-  if (!view) notFound();
+  const built = buildClubPageView(slug);
+  if (!built) notFound();
+  // The club's teams in the NCVA league and its players grouped by them (volleyball's build; null in every other build
+  // and for a club with no league team): when grouped, the players' section keeps the rows on no team with a page here.
+  const league = clubLeagueView(slug, built.groups.flatMap((g) => g.rows.map((r) => ({ key: r.key, status: r.statusKind }))));
+  const view = league?.grouped ? withoutTeamRows(built, league.rest) : built;
+  const players = (
+    <section aria-labelledby="players" className="sx-section">
+      <SectionHeader
+        id="players"
+        kicker="Players from tracked high school rosters"
+        meta={view.playerCount > 0 ? plural(view.playerCount, 'player') : undefined}
+      />
+      <ClubPlayers view={view} underTeams={league?.underTeams} />
+    </section>
+  );
   const events = clubEventLines(slug);
   const instagram = getClubInstagram(slug);
   // The festival clubs this club is (data/field-hockey/festival-clubs.json `siteClub`, field hockey only): one, or
@@ -158,14 +184,19 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
         </ul>
       ) : null}
 
-      <section aria-labelledby="players" className="sx-section">
-        <SectionHeader
-          id="players"
-          kicker="Players from tracked high school rosters"
-          meta={view.playerCount > 0 ? plural(view.playerCount, 'player') : undefined}
-        />
-        <ClubPlayers view={view} />
-      </section>
+      {/* The league's sections go in one fragment with the players' section, so a build with none renders the very
+          tree it always did (an absent child is still a child in the RSC payload, and every other build's club pages
+          stay byte for byte what they were). */}
+      {league ? (
+        <>
+          {league.seasons.map((season) => (
+            <ClubTeams key={season.id} season={season} />
+          ))}
+          {players}
+        </>
+      ) : (
+        players
+      )}
 
       {view.programs.length > 0 ? (
         <section aria-labelledby="programs" className="sx-section">

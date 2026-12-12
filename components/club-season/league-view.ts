@@ -724,7 +724,7 @@ export function teamSeasonPlayers(clubSlug: string, season: string, teamSlug: st
  * event of the season (not only the events this team is in: two teams of one name under two codes in two events are
  * two pages).
  */
-function teamTitle(events: readonly { entry: NcvaEventEntry; team: NcvaTeam }[], season: string): string {
+export function teamTitle(events: readonly { entry: NcvaEventEntry; team: NcvaTeam }[], season: string): string {
   const { team } = events[0];
   const twin = leagueEntries().some(
     (entry) =>
