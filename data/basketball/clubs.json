@@ -8386,7 +8386,7 @@
       "basis": "Found 2026-12-01 by pnpm compare-club-rosters:basketball over the kept copy (data/basketball/club-rosters.json): The Stage The Preview NorCal 2026 (2026-03-21, Oakland): South Bay Reapers 15U (15U, class of 2029) lists a player of this name and class year, and no other tracked school has the name. The player's own Passport record names no high school; it gives the class of 2029 and a hometown of Gilroy, CA, in the Bay Area or on the Central Coast, so rule (b) (class year plus a hometown near the schools, widened 2026-11-27) is met with the league-roster rule (one club that season, near the schools); medium. The roster was read again live with the record and its team history, 2026-12-01."
     },
     {
-      "playerId": "pac6cd5cbaf",
+      "playerId": "pc039d81a40",
       "name": "Naol Benti",
       "club": "south-bay-reapers",
       "clubTeam": "South Bay Reapers 15U",

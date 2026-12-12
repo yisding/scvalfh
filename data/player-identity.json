@@ -1235,6 +1235,27 @@
       "name": "Kyle Nguyen",
       "careerId": "77pqscd0kvk77",
       "basis": "One player. \"Kyle Nguyen\": basketball 25-26 varsity #4 grade 11 (MaxPreps stat sheet, career ov2r3o73qn6bb; MaxPreps' 25-26 varsity roster page lists him the same). \"Kyle N\": basketball 26-27 varsity #4 grade 12 (MaxPreps roster, career 77pqscd0kvk77), the 26-27 roster giving every player's last name as its initial. Same school, same number, both class of 2027. No other player of the school is a Kyle, and his last name starts with N. A junior and then a senior under a new MaxPreps career. Decided 2026-12-08."
+    },
+    {
+      "sport": "basketball",
+      "team": "pacific-grove",
+      "name": "Sergen Serttunc",
+      "careerId": "takoq2n390fvf",
+      "basis": "One player. Pacific Grove's MaxPreps varsity roster listed \"Sergen Serttunc\" (#23, grade 12) under career 0csg90hr4t188 until 2026-12-08; read 2026-12-12 the same row (athleteId 6a56db1d-c045-4085-9789-63ed614c3842, #23, grade 12) is under career takoq2n390fvf, the career MaxPreps' stat sheet already filed \"S. Serttunc\" (#23) under. Same row, same number, same school: MaxPreps moved him to his stats career. Decided 2026-12-12."
+    },
+    {
+      "sport": "basketball",
+      "team": "christopher",
+      "name": "Soren Kazemi",
+      "careerId": "gu1t09fhaehj3",
+      "basis": "One player. Christopher's two rows swapped names between 2026-12-08 and 2026-12-12. Read 2026-12-08: row c3fe6a82 (career eqnmbc7qkcbj3) was \"Soren Kazemi\" #12, grade 12, and row ec1968d5 (career gu1t09fhaehj3) \"Naol Benti\", grade 10. Read 2026-12-12: row c3fe6a82 is \"Naol Benti\" #12, grade 10, SG, and row ec1968d5 \"Soren Kazemi\" #24, grade 12, PG. Both career pages are claimed and now agree with the rows (gu1t09fhaehj3: \"Soren Kazemi\", graduatingClass 2027, #24, PG; eqnmbc7qkcbj3: \"Naol Benti\", graduatingClass 2029, #12, SG), and MaxPreps' stat sheet has filed \"N. Benti\" #12 under eqnmbc7qkcbj3 all season, so the 2026-12-12 rows are taken as right: Soren Kazemi, class of 2027 as his Hudl page says, is career gu1t09fhaehj3. The gu1t09fhaehj3 page read 2026-12-03 named Naol Benti with sophomore basketball and football seasons; it now names Soren Kazemi and still lists football, which MaxPreps' pages alone do not settle. Decided 2026-12-12 on MaxPreps' current pages; to be re-read."
+    },
+    {
+      "sport": "basketball",
+      "team": "christopher",
+      "name": "Naol Benti",
+      "careerId": "eqnmbc7qkcbj3",
+      "basis": "One player, the other half of the Christopher swap (see Soren Kazemi's entry): read 2026-12-12, Christopher's MaxPreps row c3fe6a82 under career eqnmbc7qkcbj3 is \"Naol Benti\" #12, grade 10, SG; the career's page is claimed and names him (graduatingClass 2029, #12, SG), and MaxPreps' stat sheet files \"N. Benti\" #12 under it. Until 2026-12-08 he was on row ec1968d5 under career gu1t09fhaehj3, which is now Soren Kazemi's. Class of 2029, as his Hudl page says. Decided 2026-12-12."
     }
   ],
   "rowSplits": [

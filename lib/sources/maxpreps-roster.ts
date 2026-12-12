@@ -340,7 +340,9 @@ const urlPath = (u: string): string => u.replace(/^https?:\/\/[^/]+/i, '');
  */
 export function jerseyOf(v: string | null): string | null {
   if (v === null) return null;
-  return !/[\p{L}\p{N}]/u.test(v) || /^n\s*\.?\s*\/?\s*a\s*\.?$/i.test(v) ? null : v;
+  // "Unknown", which MaxPreps' five-character jersey field keeps as "Unkno" (Priory boys basketball's stat-entry
+  // "Player #Unknown", 2026-12-12), is no number either.
+  return !/[\p{L}\p{N}]/u.test(v) || /^n\s*\.?\s*\/?\s*a\s*\.?$/i.test(v) || /^unkno(wn?)?$/i.test(v.trim()) ? null : v;
 }
 
 /**

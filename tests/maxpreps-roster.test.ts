@@ -542,7 +542,7 @@ describe('maxpreps roster: the current layout (38 columns, isClaimed)', () => {
       expect(() => parseIt(marked), typed).toThrow(new RegExp(`${first.fullName}: jersey is "null" in athleteData`));
     }
     for (const real of ['00', '21/88', '#12', 'GK', 'Sub', 'G1', 'Nate', 'NA1']) expect(jerseyOf(real), real).toBe(real);
-    for (const none of ['n/a', 'na', 'N/A', 'n / a', 'N.A.', '-', '.', '#', '-!', null]) expect(jerseyOf(none), String(none)).toBeNull();
+    for (const none of ['n/a', 'na', 'N/A', 'n / a', 'N.A.', '-', '.', '#', '-!', 'Unkno', 'Unknown', null]) expect(jerseyOf(none), String(none)).toBeNull();
   });
 
   it('reads a jersey typed as "-" as no number, as the table prints a blank one', () => {
