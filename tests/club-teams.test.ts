@@ -185,6 +185,11 @@ describe('the join, on teams built in memory', () => {
     expect(join.citations).toEqual([]);
     expect(join.byPlayer.size).toBe(0);
     expect(join.tiedTeams).toEqual([]);
+    // A league-roster source no row id can be read from is listed, in tie order, and nowhere else; another kind is not.
+    expect(join.unread).toEqual([
+      { playerId: 'p1', tieClub: 'vision', url: 'https://rankings.gotsport.com/teams/248401/roster', sourceDate: '2025-26' },
+      { playerId: 'p1', tieClub: 'vision', url: `${rosterUrl(248401)}?x=1`, sourceDate: '2025-26' },
+    ]);
   });
 
   it('gives nothing for no files', () => {
@@ -250,8 +255,8 @@ describe('the module', () => {
 
 describe('the committed ties and event files: the check', () => {
   const entries = readNcvaEvents(REPO);
-  const clubs = clubsViewOf('volleyball');
-  const ties: TieToJoin[] = [...clubs.affiliations, ...(clubs.jvAffiliations ?? [])];
+  // Every membership of the file, not the pages' view of it: a tie of a player who is on no roster this season is checked too.
+  const ties = (JSON.parse(readFileSync(path.join(REPO, 'data/volleyball/clubs.json'), 'utf8')) as { memberships: TieToJoin[] }).memberships;
   const join = joinClubTeams(entries, ties);
   const seasons = new Set(entries.map((e) => e.season));
 
@@ -263,6 +268,18 @@ describe('the committed ties and event files: the check', () => {
   it('finds the citations: ties cite league rosters, of the 2025-26 league at least', () => {
     expect(join.citations.length).toBeGreaterThan(0);
     expect(join.citations.some((c) => c.sourceDate === '2025-26' && c.result.kind === 'team')).toBe(true);
+  });
+
+  it('reads a row id from every league-roster source: none is at an address the join cannot read', () => {
+    expect(join.unread.map((u) => `${u.playerId} (${u.tieClub}): ${u.url}`)).toEqual([]);
+  });
+
+  it('checks every membership the pages show: the pages\' ties are among the file\'s', () => {
+    const clubs = clubsViewOf('volleyball');
+    const shown = [...clubs.affiliations, ...(clubs.jvAffiliations ?? [])];
+    expect(shown.length).toBeGreaterThan(0);
+    const inFile = new Set(ties.map((t) => `${t.playerId}\n${t.club}`));
+    expect(shown.filter((t) => !inFile.has(`${t.playerId}\n${t.club}`)).map((t) => `${t.playerId} ${t.club}`)).toEqual([]);
   });
 
   it('holds every league-roster source\'s sourceDate to the club-season form, which picks the file a row id is looked up in', () => {

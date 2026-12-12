@@ -1226,8 +1226,11 @@ tests and green on its own:
    files when a source gives none. The result per player is her `ClubTeamLink`s (the event's key, the season, the team's
    slug and club slug, the tie's club and whether the two agree, the tie's currency, the row cited; newest season first,
    then current, unknown, past), per team its players in playerId order, `tiedTeams` (every team with a tied player, with
-   the clubs of its ties), `clubEvents(clubSlug)` (the second level, from the teams' `clubSlug` alone) and every citation
-   with what became of it. A season with no file (the 2027 league, a 2024 roster) is `no-event` and no error. The plan's
+   the clubs of its ties), `clubEvents(clubSlug)` (the second level, from the teams' `clubSlug` alone), every citation
+   with what became of it, and `unread`: every `league-roster` source no row id can be read from (none today: all 540 are
+   TM2Sign roster addresses, and a test holds it at none, over every membership of the file and not only the ties the pages
+   show). A link names no event on purpose: the page is one per club, season and team slug, so a code in two events of one
+   season is one team. A season with no file (the 2027 league, a 2024 roster) is `no-event` and no error. The plan's
    "510 of 511 citations are of a kept roster" counted the kept copy's rosters, which hold the 13s. The event file keeps the
    13s of the 2026 league too (the archive entry's `ages` 13 to 18), decided in the plan's review of 2026-12-12: 20 current
    ties (20 players, class of 2030) cite last season's 13s rows, which are this season's freshmen, and could never resolve

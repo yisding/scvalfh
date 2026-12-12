@@ -55,7 +55,11 @@ export interface TieToJoin {
   sources: ReadonlyArray<{ url: string; kind: string; sourceDate: string | null }>;
 }
 
-/** One club team a player's tie cites. */
+/**
+ * One club team a player's tie cites. A link is one team of one event; the team's page is one per club, season and slug
+ * (`/clubs/<clubSlug>/<season>/<teamSlug>`), whatever the event: a code found in two events of one season is one team (the
+ * plan joins the league and the tournaments by code), so two links of one player that differ only by event name one page.
+ */
 export interface ClubTeamLink {
   /** The event's key ('power-league') and the season's years ('2025-26'): `/clubs/<clubSlug>/<season>/<teamSlug>`. */
   eventKey: string;
@@ -130,6 +134,19 @@ export interface ClubTeamJoin {
   clubEvents(clubSlug: string): readonly ClubEventPlay[];
   /** Every league-roster citation of every tie, in tie order, with what it found. */
   citations: readonly CitationOutcome[];
+  /**
+   * The league-roster sources whose address is not a TM2Sign roster's (no row id can be read from it), in tie order: they are
+   * in no other list, so a mistyped address is seen here and nowhere else. The check holds the committed ties to none.
+   */
+  unread: readonly UnreadCitation[];
+}
+
+/** A league-roster source the join could not read a row id from. */
+export interface UnreadCitation {
+  playerId: string;
+  tieClub: string;
+  url: string;
+  sourceDate: string | null;
 }
 
 const STATUS_RANK: Record<TieToJoin['status'], number> = { current: 0, unknown: 1, past: 2 };
@@ -156,6 +173,7 @@ export function joinClubTeams(entries: readonly NcvaEventEntry[], ties: readonly
   }
 
   const citations: CitationOutcome[] = [];
+  const unread: UnreadCitation[] = [];
   const links = new Map<string, Map<string, ClubTeamLink>>();
   const teamKey = (eventKey: string, season: string, teamSlug: string) => `${eventKey}\n${season}\n${teamSlug}`;
   const tied = new Map<string, { entry: NcvaEventEntry; team: NcvaTeam; clubs: Set<string>; players: Set<string> }>();
@@ -164,7 +182,10 @@ export function joinClubTeams(entries: readonly NcvaEventEntry[], ties: readonly
     for (const source of tie.sources) {
       if (source.kind !== LEAGUE_ROSTER) continue;
       const rowId = rosterTeamId(source.url);
-      if (rowId === null) continue;
+      if (rowId === null) {
+        unread.push({ playerId: tie.playerId, tieClub: tie.club, url: source.url, sourceDate: source.sourceDate });
+        continue;
+      }
       const base = { playerId: tie.playerId, tieClub: tie.club, status: tie.status, url: source.url, rowId, sourceDate: source.sourceDate };
       const seasonHasFile = source.sourceDate === null ? entries.length > 0 : rowsOfSeason.has(source.sourceDate);
       const hit = (source.sourceDate === null ? rowsOfAll : rowsOfSeason.get(source.sourceDate))?.get(rowId);
@@ -250,5 +271,6 @@ export function joinClubTeams(entries: readonly NcvaEventEntry[], ties: readonly
     tiedTeamSlugs: (eventKey, season) => new Set(tiedTeams.filter((t) => t.eventKey === eventKey && t.season === season).map((t) => t.teamSlug)),
     clubEvents: (clubSlug) => playsByClub.get(clubSlug) ?? NONE,
     citations,
+    unread,
   };
 }
