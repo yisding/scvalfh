@@ -234,7 +234,10 @@ function SideLine({ side, at }: { side: MatchSideView; at: 'away' | 'home' }) {
   );
 }
 
-/** A pool's matches as game rows: the time and court in the status slot, the two seats with sets won, the points under. */
+/**
+ * A pool's matches as game rows: the time and match number in the status slot, the two seats with sets won, and under
+ * them the day (in a round played on more than one), the points and the court.
+ */
 export function MatchList({ matches }: { matches: readonly MatchView[] }) {
   return (
     <div className="sx-gamelist sx-fest-games mt-2">
@@ -248,7 +251,7 @@ export function MatchList({ matches }: { matches: readonly MatchView[] }) {
               <SideLine side={m.sides[0]} at="away" />{' '}
               <SideLine side={m.sides[1]} at="home" />{' '}
               <div className="sx-game-note">
-                {[m.points ?? m.status, `${m.court}, ${m.site}`].filter(Boolean).join(' · ')}
+                {[m.day, m.points ?? m.status, `${m.court}, ${m.site}`].filter(Boolean).join(' · ')}
               </div>
             </div>
           </li>
@@ -297,7 +300,7 @@ export function LeagueBracket({ bracket, label }: { bracket: BracketView; label:
               <li key={m.key}>
                 <div className="sx-tie" data-state={m.status === null ? 'final' : undefined}>
                   <div className="flex min-h-7 flex-wrap items-center gap-x-2 px-2 text-cell text-ink-2">
-                    <span className="font-semibold text-ink">{m.label}</span> <time dateTime={m.dateTime}>{m.time}</time>{' '}
+                    <span className="font-semibold text-ink">{m.label}</span> <time dateTime={m.dateTime}>{m.day ? `${m.day}, ${m.time}` : m.time}</time>{' '}
                     <span>{m.court}, {m.site}</span>
                   </div>{' '}
                   <BoxLine side={m.sides[0]} /> <BoxLine side={m.sides[1]} />{' '}

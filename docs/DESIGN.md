@@ -5892,6 +5892,11 @@ address. A round whose results are not public has no page; the age group page li
 
 ### 41.3 What the pages show
 
+- **A match says its day where the round has more than one.** A round's heading names its days. When there is more
+  than one (a weekend: 114 pools of the 2026 file have matches on two days), each pool row prints its day before the
+  points ("Jan 10 · 25-22, 25-20 · Court 3, …") and each bracket box before the time ("Jan 11, 9:00 AM PT"); a
+  one-day round prints none (`MatchView.day`, `startDay`). The status slot is too narrow for a date, so a row's day
+  is on its note line.
 - **Every number is the file's.** Standings in the NCVA's order, with place, finish and league score as given
   (fractions as given; no tiebreak is recomputed). Under each round with a column, each team's finish and, when any
   line has a non-zero score, the points it earned there (the 18 Championship's are all 0, so it has no points

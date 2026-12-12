@@ -158,6 +158,46 @@ describe('the NCVA league pages in the volleyball build', () => {
     }
   });
 
+  it('says each match’s day on a round played on more than one day, and no day on a one-day round', () => {
+    const matchesOf = (round: NonNullable<ReturnType<View['buildRoundView']>>) =>
+      round.groups.flatMap((g) => g.pools.flatMap((p) => (p.kind === 'bracket' ? p.columns.flat() : p.matches)));
+    const pacific = (iso: string) => new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric' }).format(new Date(iso));
+    let multi = 0;
+    let single = 0;
+    let splitPools = 0;
+    for (const p of view.roundParams()) {
+      const round = view.buildRoundView(p.season, p.key, p.ageGroup, p.round)!;
+      const matches = matchesOf(round);
+      const days = new Set(matches.map((m) => pacific(m.dateTime)));
+      const where = `${p.ageGroup}/${p.round}`;
+      if (days.size > 1) {
+        multi += 1;
+        // Each row's day is its own start's Pacific day, not the round's first.
+        for (const m of matches) expect(m.day, `${where} ${m.key}`).toBe(pacific(m.dateTime));
+        for (const g of round.groups) for (const pool of g.pools) {
+          const own = pool.kind === 'bracket' ? pool.columns.flat() : pool.matches;
+          if (new Set(own.map((m) => m.day)).size > 1) splitPools += 1;
+        }
+        // And the page prints it: every day of the round is on the page beside a match.
+        const page = pages.find((x) => x.path === `/club-season/${p.season}/${p.key}/${p.ageGroup}/${p.round}`)!;
+        const text = rules.visibleText(page.html);
+        const count = (needle: string) => text.split(needle).length - 1;
+        for (const day of days) {
+          const rows = matches.filter((m) => m.day === day).length;
+          // A pool row prints 'Jan 10 · …' under the teams; a bracket box 'Jan 10, 9:00 AM PT' in its head.
+          expect(count(`${day} ·`) + count(`${day}, `), `${where} ${day}`).toBeGreaterThanOrEqual(rows);
+        }
+      } else {
+        single += 1;
+        for (const m of matches) expect(m.day, `${where} ${m.key}`).toBeNull();
+      }
+    }
+    // The committed league has both kinds, and pools whose own matches fall on two days (18/17 League, Qualifier Round 2).
+    expect(multi).toBeGreaterThan(0);
+    expect(single).toBeGreaterThan(0);
+    expect(splitPools).toBeGreaterThan(0);
+  });
+
   it('stamps every page with the read, and calls nothing live', () => {
     for (const p of pages) {
       const text = ownWords(rules.visibleText(p.html));

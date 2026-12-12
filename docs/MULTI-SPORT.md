@@ -1324,6 +1324,8 @@ tests and green on its own:
      winners; a hidden round over the real file; two events in one season; teams with no match.
    - A set with a side over 99 points (18 sets on 18 matches, typed so at the source) prints "score mistyped at the
      source" in place of its points; the result, the sets count and the other sets stay (DESIGN §41.3).
+   - *A match's day on a round of two days* (found in the pull request's review): a round page gave each match its time
+     only, so in a round played over a weekend a reader could not tell the day. Each row of such a round now says its day.
 
    5b. A day of play (`/club-season/<season>/day/<date>`), the follow list (and /about's count of what the
    browser stores) and the hub's league blocks.

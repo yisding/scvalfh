@@ -23,7 +23,7 @@ import { getClub, clubDisplayName, getAffiliatedPlayer, getJvClubAffiliations, g
 import { joinClubTeams } from '../../lib/players/club-teams';
 import { getEnrichedTeamRoster } from '../../lib/players/rosters';
 import { rosterTeamId } from '../../lib/players/tm2-roster-address';
-import { dateWithYear, gradeWord, longDate, timeOfDayPT, toLocalTimestamp } from '../../lib/format';
+import { dateWithYear, gradeWord, longDate, monthDay, timeOfDayPT, toLocalTimestamp } from '../../lib/format';
 import {
   ageGroupPath,
   ageGroupTitle,
@@ -167,6 +167,8 @@ export interface MatchView {
   /** 'Match 3', or the bracket's name for a one-match bracket. */
   label: string;
   time: string;
+  /** 'Jan 10' when the round is played on more than one day, so a row says which; null in a one-day round. */
+  day: string | null;
   /** The start as an ISO instant, for `<time dateTime>`. */
   dateTime: string;
   court: string;
@@ -192,12 +194,18 @@ function sideView(league: LeagueIndex, season: string, seat: NcvaSeat, winner: n
   };
 }
 
-function matchView(league: LeagueIndex, season: string, match: NcvaMatch, pool: NcvaPool): MatchView {
+/** 'Jan 10': a match's Pacific day, for a row of a round that is played on more than one. */
+export function startDay(start: string): string {
+  return monthDay(toLocalTimestamp(start));
+}
+
+function matchView(league: LeagueIndex, season: string, match: NcvaMatch, pool: NcvaPool, withDay: boolean): MatchView {
   const { court, site } = courtOf(league, match.courtId);
   return {
     key: String(match.id),
     label: matchLabel(match, pool),
     time: startTime(match.start),
+    day: withDay ? startDay(match.start) : null,
     dateTime: match.start,
     court,
     site,
@@ -406,7 +414,7 @@ export interface RoundView {
   next: { name: string; href: string } | null;
 }
 
-function poolView(league: LeagueIndex, season: string, p: LeaguePool): PoolView | BracketView {
+function poolView(league: LeagueIndex, season: string, p: LeaguePool, withDay: boolean): PoolView | BracketView {
   const { pool } = p;
   if (pool.kind === 'bracket') {
     return {
@@ -415,7 +423,7 @@ function poolView(league: LeagueIndex, season: string, p: LeaguePool): PoolView 
       anchor: poolAnchor(pool),
       name: pool.name,
       note: pool.winnerFinishes === null ? null : `The winner finishes ${ordinal(pool.winnerFinishes)}`,
-      columns: bracketColumns(p.matches).map((col) => col.map((m) => matchView(league, season, m, pool))),
+      columns: bracketColumns(p.matches).map((col) => col.map((m) => matchView(league, season, m, pool, withDay))),
     };
   }
   const stated = league.places.get(pool.id);
@@ -444,7 +452,7 @@ function poolView(league: LeagueIndex, season: string, p: LeaguePool): PoolView 
       setsWon: r.setsWon,
       setsLost: r.setsLost,
     })),
-    matches: p.matches.map((m) => matchView(league, season, m, pool)),
+    matches: p.matches.map((m) => matchView(league, season, m, pool, withDay)),
   };
 }
 
@@ -466,6 +474,8 @@ export function buildRoundView(season: string, key: string, ageGroupSlugParam: s
   if (!round || !round.shown) return null;
   const link = (r: LeagueRound | undefined) => (r && r.shown ? { name: r.round.name, href: roundPath(season, key, ag, r) } : null);
   const all = round.groups.flatMap((g) => g.pools.flatMap((p) => p.matches));
+  // A round on two days (114 pools of the 2025-26 league are split over a weekend): each row then says its day.
+  const withDay = new Set(all.map((m) => pacificDay(m.start))).size > 1;
   return {
     ageGroup: ageGroupTitle(ag.ageGroup),
     ageGroupHref: ageGroupPath(season, key, ag.ageGroup),
@@ -480,7 +490,7 @@ export function buildRoundView(season: string, key: string, ageGroupSlugParam: s
         anchor: `group-${g.group.abbreviation.toLowerCase() || g.group.id}`,
         name: g.group.name,
         meta: countWords(n, 'match', 'matches'),
-        pools: g.pools.map((p) => poolView(league, season, p)),
+        pools: g.pools.map((p) => poolView(league, season, p, withDay)),
       };
     }),
     matchCount: round.matchCount,
