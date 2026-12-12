@@ -31,6 +31,8 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { carryForward, withCarryNote } from './lib/club-rosters-carry.mjs';
+
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'data', 'basketball', 'club-rosters.json');
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -147,6 +149,12 @@ async function main() {
     });
     if (read % 50 === 0) console.log(`${read}/${latest.size} rosters read`);
   }
+  // A team whose roster an earlier read listed and this one does not is kept (scripts/lib/club-rosters-carry.mjs).
+  const passportLeagues = new Set([...leagues.map((l) => l.id), ...(previous?.leagues ?? []).map((l) => l.id).filter((id) => id.startsWith('passport-'))]);
+  const carried = carryForward({ previous, teams, leagues, readLeagues: passportLeagues, today });
+  teams.splice(0, teams.length, ...carried.teams);
+  leagues.splice(0, leagues.length, ...carried.leagues);
+  if (carried.emptied + carried.gone > 0) console.log(`carried forward: ${carried.emptied} emptied, ${carried.gone} gone`);
   // The Circuit Stats part of the file (scripts/fetch-club-rosters-circuitstats.mjs) is its own fetch's: carried over,
   // with clubSlugs, from the file as it is now (re-read after the network reads, written with nothing awaited in
   // between), so a Circuit Stats fetch or a clubSlugs edit made during this half-hour run is kept.
@@ -163,7 +171,7 @@ async function main() {
       'A kept copy of the public boys club basketball team rosters on The Passport, so a high school roster can be compared with them (pnpm compare-club-rosters:basketball). Never rendered: it names players who are on no tracked roster.',
       'A Passport roster gives each player\'s name, positions, height and class year, and no school. A team is read at the latest event it played (its roster as it stood then); the events are listed in leagues[], each with the club season it is for (the spring and summer 2026 events are the 2025-26 club season, the fall events the 2026-27 season).',
       `Kept per player: name, positions, class year. Not kept: jerseys, heights, photos, ids, coaches, and players outside the classes of ${FIRST_CLASS}-${LAST_CLASS} (counted in tooYoung). Read ${today}.`,
-      ...(current?.notes ?? []).filter((n) => n.startsWith('Circuit Stats ')),
+      ...withCarryNote((current?.notes ?? []).filter((n) => n.startsWith('Circuit Stats ')), carried.note),
     ],
     leagues: [
       ...leagues.filter((l) => used.has(l.id)).map((l) => ({ id: l.id, name: l.name, eventId: l.eventId, url: l.url, clubSeason: l.clubSeason })),

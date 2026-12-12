@@ -129,7 +129,9 @@ lazily, one request per game, never in the scheduled run).
 
 **(j) Team rosters** — `GET https://www.maxpreps.com/<teamCanonicalUrl path>/roster/` (HTML; captured
 and verified 2026-10-02). There is **no ghost-API roster endpoint**: `gatewayweb/react/team-roster/v1`,
-`roster/v1` and `team-roster/v2` all 404 **[V]**. The page's `__NEXT_DATA__` → `props.pageProps` carries
+`roster/v1` and `team-roster/v2` all 404 **[V]**. The page's `__NEXT_DATA__` → `props.pageProps` (since MaxPreps moved
+the page to the Next.js App Router, found 2026-12-12, there is no `__NEXT_DATA__`; the same object is the `pageProps` prop
+of the page wrapper's element in the flight stream, `self.__next_f`, read by `flightRosterNextData`) carries
 `countData {teamId, sportSeasonId, athleteCount, staffCount}`, `schoolId`, `canonicalUrl` and
 `athleteData`: an array of **38-element positional arrays** (37 until MaxPreps added `isClaimed`, between
 2026-11-10 and 2026-11-12), one per athlete — the same tuple encoding

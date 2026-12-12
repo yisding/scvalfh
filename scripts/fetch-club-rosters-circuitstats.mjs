@@ -33,6 +33,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { carryForward } from './lib/club-rosters-carry.mjs';
+
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'data', 'basketball', 'club-rosters.json');
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -170,12 +172,22 @@ async function main() {
   const used = new Set(teams.map((t) => t.league));
   const note = `Circuit Stats (pnpm fetch-club-rosters:basketball-circuitstats, scripts/fetch-club-rosters-circuitstats.mjs, read ${new Date().toISOString().slice(0, 10)}): the EYBL and UAA teams of programs clubs.json has a record for, each with the players who recorded a box score in the ${CIRCUIT_SEASON} circuit season (the ${clubSeason} club season). A name only; a team carries the classes its grade-based age group admits and the class below it (classYears).`;
   const kept = file.teams.filter((t) => !isOurs(t));
+  // A team whose roster an earlier read listed and this one does not is kept (scripts/lib/club-rosters-carry.mjs).
+  const carried = carryForward({
+    previous: { fetchedAt: file.fetchedAt, teams: file.teams.filter(isOurs), leagues: file.leagues },
+    teams,
+    leagues: leagues.filter((l) => used.has(l.id)),
+    readLeagues: new Set(file.teams.filter(isOurs).map((t) => t.league)),
+    today: new Date().toISOString().slice(0, 10),
+  });
+  if (carried.emptied + carried.gone > 0) console.log(`Circuit Stats carried forward: ${carried.emptied} emptied, ${carried.gone} gone`);
+  const carryNote = carried.note === null ? [] : [`Circuit Stats ${carried.note.charAt(0).toLowerCase()}${carried.note.slice(1)}`];
   const out = {
     ...file,
     fetchedAt: new Date().toISOString(),
-    notes: [...file.notes.filter((n) => !n.startsWith('Circuit Stats ')), note],
-    leagues: [...file.leagues.filter((l) => !l.id.startsWith('circuitstats-')), ...leagues.filter((l) => used.has(l.id))],
-    teams: [...kept, ...teams],
+    notes: [...file.notes.filter((n) => !n.startsWith('Circuit Stats ')), note, ...carryNote],
+    leagues: [...file.leagues.filter((l) => !l.id.startsWith('circuitstats-')), ...carried.leagues],
+    teams: [...kept, ...carried.teams],
   };
   out.counts = {
     teams: out.teams.length,

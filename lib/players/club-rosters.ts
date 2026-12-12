@@ -193,6 +193,21 @@ export const ClubRosterTeamSchema = z
     /** Players too young to be in high school this season: counted, never kept. */
     tooYoung: z.number().int().min(0),
     players: z.array(ClubRosterPlayerSchema),
+    /**
+     * Set where the source no longer lists the players an earlier read did (scripts/lib/club-rosters-carry.mjs; owner
+     * decision, 2026-12-12: clubs empty their rosters for a new season, so what we knew is kept and ties stand for
+     * now): `emptied`, the page now lists nobody; `gone`, the team is no longer in its league's team list. `players`
+     * are those of the read of `lastListed`; `since` is the first read that found them missing. A read that lists
+     * players again replaces the team.
+     */
+    carriedForward: z
+      .object({
+        reason: z.enum(['emptied', 'gone']),
+        lastListed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        since: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 

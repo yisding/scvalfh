@@ -20,6 +20,7 @@ import {
   OtherSeasonRosterError,
   ROSTER_ROW_LENGTH,
   careerIdFromUrl,
+  flightRosterNextData,
   jerseyOf,
   parseRosterPage,
   pendingRoster,
@@ -645,5 +646,41 @@ describe('parseRosterPage: the sport season a page must be for', () => {
     expect(() => parseRosterPage(page(SPORT_SEASON_ID), { sportSeasonId: JV_SPORT_SEASON_ID })).toThrow(
       new RegExp(`expected ${JV_SPORT_SEASON_ID}`),
     );
+  });
+});
+
+describe('maxpreps roster: the App Router page (Mitty girls soccer, 2026-12-12)', () => {
+  // MaxPreps' roster pages stopped shipping __NEXT_DATA__ by 2026-12-12 (every roster read of that day's soccer
+  // refresh failed on it); the same pageProps is a prop of the page wrapper's element in the flight stream.
+  const html = fixture('app-router-2026-12-mitty-soccer');
+  const SOCCER_GIRLS_2026_27 = '893e6888-5e0c-48eb-b952-16ac29e0ae0a';
+  const MITTY = '0f63870a-34f3-4d5b-9dbf-653c8410f969';
+  const parseIt = (h: string) => parseRosterPage(h, { expectedTeamId: MITTY, sportSeasonId: SOCCER_GIRLS_2026_27, url: 'test' });
+  const fail = (message: string): never => {
+    throw new MaxPrepsError(message, { url: 'test' });
+  };
+
+  it('has no __NEXT_DATA__, and reads every row from the flight stream, each checked against the rendered table', () => {
+    expect(html).not.toContain('__NEXT_DATA__');
+    const page = parseIt(html);
+    expect(page.players).toHaveLength(26);
+    expect(page.warnings).toEqual([]);
+    expect(page.players[0]).toMatchObject({ fullName: 'Megan Azevedo', grade: 12, positions: ['GK'], jersey: '0' });
+  });
+
+  it('reads the same players as the Pages Router page carrying the same pageProps', () => {
+    const data = flightRosterNextData(html, fail);
+    const pages = html.replace('</body>', `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify(data)}</script></body>`);
+    expect(parseIt(pages)).toEqual(parseIt(html));
+  });
+
+  it('fails loudly on a flight reference inside a roster row, rather than guessing at it', () => {
+    const referenced = html.replace('\\"Azevedo\\"', '\\"$12:3:lastName\\"');
+    expect(referenced).not.toBe(html);
+    expect(() => parseIt(referenced)).toThrow(/athleteData\[0\]\[6\] holds "\$12:3:lastName", a reference this parser does not follow/);
+  });
+
+  it('says so when a page has neither __NEXT_DATA__ nor a flight stream', () => {
+    expect(() => parseIt('<html><body><table></table></body></html>')).toThrow(/neither a __NEXT_DATA__ script tag nor a flight stream/);
   });
 });

@@ -1,11 +1,11 @@
 {
  "builtBy": "pnpm fetch-club-rosters:field-hockey (scripts/fetch-club-rosters-field-hockey.mjs): the California field hockey clubs' own public roster pages, on SportsRecruits and their own sites. clubSlugs is kept by hand and carried over.",
- "fetchedAt": "2026-12-07T05:52:24.174Z",
+ "fetchedAt": "2026-12-12T05:46:21.514Z",
  "season": "26-27",
  "notes": [
   "A kept copy of the public roster pages of the California field hockey clubs that publish one, so a high school roster can be compared with them (pnpm compare-club-rosters:field-hockey). No league or event publishes California club rosters, so this is far from every club player: the Los Angeles, Orange County and Ventura clubs, and most Northern California clubs, post none. Never rendered: it names players who are on no tracked roster.",
   "SportsRecruits lists only the players who linked their own profile to the club, each with a class year; the club pages list their current players (SF Hawks, by class year; NorCal Impact and RUSH, each with a graduation year); Lightning's SportsEngine rosters (its 2025 Fall Season, the latest it posts, and its 2025 Spring Season U16/U19 and U14/U16 Girls) give names only and never link on a name alone in the comparison (the owner had them linked by hand as past ties, 2026-12-07).",
-  "Kept per player: name, class year where the page gives one, position. Not kept: jerseys, photos, commitments, HTC's teams outside California, and players outside the classes of 2027-2030 (counted in tooYoung). Read 2026-12-07."
+  "Kept per player: name, class year where the page gives one, position. Not kept: jerseys, photos, commitments, HTC's teams outside California, and players outside the classes of 2027-2030 (counted in tooYoung). Read 2026-12-12."
  ],
  "leagues": [
   {
@@ -227,7 +227,7 @@
      "firstName": "Olivia",
      "lastName": "Van de Braak",
      "gradYear": 2028,
-     "position": "Midfield, Defense, Forward",
+     "position": "Defense, Midfield, Forward",
      "playerType": null
     },
     {

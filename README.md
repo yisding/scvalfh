@@ -487,7 +487,7 @@ height and captain flag, whatever the coach entered on MaxPreps — built by `pn
 from the 102 MaxPreps roster pages (every registry team, all nine leagues and the five independents; one entry per team) and
 committed, like the history file, rather than refreshed by the cron (rosters change a few times a
 season; run it by hand or weekly). The page encodes each athlete as a 38-element positional array (37 until
-MaxPreps added `isClaimed` in November 2026; the parser reads both layouts and nothing else), so
+MaxPreps added `isClaimed` in November 2026; the parser reads both layouts and nothing else; since MaxPreps moved the page to the Next.js App Router, found 2026-12-12 when every roster read of that day's refresh failed, the same `pageProps` is read from the page's flight stream, `self.__next_f`, where there is no `__NEXT_DATA__`), so
 `lib/sources/maxpreps-roster.ts` decodes it with MaxPreps' own column list and cross-checks every
 row against the page's rendered table, failing the team rather than publishing a wrong grade beside
 a name. Blanks are `null`, never guessed; soft-deleted rows are dropped; the "null Player #4" rows
@@ -3032,6 +3032,16 @@ pnpm compare-club-rosters:volleyball    # …:basketball, …:field-hockey: what
 None of them is on a cron: run one when its club season turns over (volleyball in January, when the 2027 Power League
 fills; basketball in the spring) and compare again after a school's roster changes. Each fetch carries `clubSlugs`
 (a source's club → its `clubs.json` record, kept by hand) over from the file it replaces.
+
+**An emptied roster is carried forward (owner decision, 2026-12-12).** Clubs empty their team rosters between
+seasons, so every fetch above (and soccer's) keeps what it knew: a team of a league the fetch reads that an earlier
+read listed players for, and that the source now serves with nobody on it (`emptied`) or no longer lists at all
+(`gone`), keeps its last-read players, marked `carriedForward` with the day they were last listed and the day the
+source first stopped listing them (`scripts/lib/club-rosters-carry.mjs`, `tests/club-rosters-carry.test.ts`). A TM2Sign
+or Passport team that moved to another event is found there by its id and is not carried. The ties that cite a carried
+team stand for now; a read that lists players again replaces it. The 2026-12-12 reads carried three 2027 NCVA teams
+whose TM2Sign rosters came back empty (EBS Cesar, Main Beach 15 Elite and MORGAN HILL 15 BLACK, which backs Sydney
+Walczak's and Skye Hunter's Morgan Hill ties).
 
 - **Girls volleyball: the NCVA Girls Power League (1,185 teams, 7,403 players).** The NCVA (USA Volleyball's
   Northern California region) runs its events on TM2Sign, whose public JSON API (`tm2sign.com/api/public/…`) lists
