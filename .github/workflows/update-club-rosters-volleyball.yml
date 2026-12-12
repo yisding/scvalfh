@@ -31,7 +31,10 @@
 # same lines fire on their own: December 15, 22 and 29 on whatever weekday they fall, and every Tuesday of January and
 # February, still weekly. Until the roster fetch's league list is rolled to the new club season (README, "Rolling a
 # build to a new season", which the roll adds a step to), a run re-reads the same two events and finds nothing new: it
-# commits nothing and opens nothing, at a cost of one runner for half an hour a week.
+# commits nothing once the copy is as the fetch writes it (the FIRST run commits once even if no roster changed: the 2026
+# league's note in the committed copy was edited by hand, and the fetch writes it again; DATA-SOURCES §1.17), and it opens
+# nothing new, but the issue stays open, edited each week, while the comparison's matches that wait for a tie (23 on
+# 2026-12-12) remain. The cost is one runner for half an hour a week.
 # Scheduled workflows run only from the default branch: none of this fires until this file is on main.
 #
 # What a run does, and what each failure leaves:
@@ -105,9 +108,10 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    # The fetch is 20 to 25 minutes (a retried request waits at most about 36 s more); the whole suite 3 to 5, once at the
-    # gate and again after a rebase that moved the base (at most three times); the install, the reports and the push a few more.
-    timeout-minutes: 90
+    # The fetch is 20 to 25 minutes (a retried request waits at most about 36 s more, the step's bound 40); the whole suite
+    # 3 to 5, once at the gate (bounded at 15 minutes, the step at 20) and again after a rebase that moved the base (at most
+    # three times, each bounded at 10 minutes, the step at 40); the install, the reports and the push a few more.
+    timeout-minutes: 120
 
     steps:
       - name: Check out
@@ -152,10 +156,13 @@ jobs:
       # back for everything else. Always exits 0: it records, in outputs; see the header, step 3.
       - name: Decide what to commit
         id: keep
-        timeout-minutes: 15
+        timeout-minutes: 20
         env:
           FETCH: ${{ steps.fetch.outcome }}
           STALE: ${{ steps.stale.outcome }}
+          # The suite's own bound, under the step's: a hung suite is a held copy with a reason, never a step cut off
+          # with no outputs.
+          SUITE_TIMEOUT: 15m
         run: |
           # GitHub runs this under bash -e: every command here that may fail is tested by an if, a case or an ||, so a
           # failure is a held copy in the outputs, never the end of the step.
@@ -169,7 +176,11 @@ jobs:
           suite='not run'
           if [ "$FETCH" != success ]; then
             held=true
-            { echo "the fetch did not finish (pnpm fetch-club-rosters:volleyball: ${FETCH}); its last lines:"; tail -n 20 "$RUNNER_TEMP/fetch.log" 2>/dev/null || true; } > "$reason"
+            {
+              echo "the fetch did not finish (pnpm fetch-club-rosters:volleyball: ${FETCH}); its last lines:"
+              tail -n 20 "$RUNNER_TEMP/fetch.log" 2>/dev/null || true
+              echo "If this repeats week after week with a 404 on a league's team list, the event is gone: remove it from the fetch's LEAGUES (README, \"The weekly volleyball roster check\", when a refresh is refused or fails every week)."
+            } > "$reason"
           elif [ "$STALE" != success ]; then
             held=true
             echo "the stale citations could not be written (pnpm moved-club-ties:volleyball --write: ${STALE}); nothing was committed" > "$reason"
@@ -182,20 +193,47 @@ jobs:
             case "$verdict" in
               changed:*)
                 change="${verdict#changed: }"
-                # The gate: the whole suite on the tree to be committed, the branch's tip and this copy.
-                if pnpm test 2>&1 | tee "$RUNNER_TEMP/test.log"; then
+                # The gate: the whole suite on the tree to be committed, the branch's tip and this copy. Into a file, not a
+                # pipe: a process the suite left behind cannot hold a pipe open past the bound. 124: the bound was reached
+                # (137: and the suite had to be killed after it).
+                status=0
+                timeout -k 30s "$SUITE_TIMEOUT" pnpm test > "$RUNNER_TEMP/test.log" 2>&1 || status=$?
+                cat "$RUNNER_TEMP/test.log"
+                if [ "$status" = 0 ]; then
                   suite=passed
                   changed=true
                 else
-                  suite=failed
                   held=true
-                  {
-                    echo "the whole suite (pnpm test) failed on the tree to be committed, so the copy was not committed. The tests that failed:"
-                    sed 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/test.log" | grep -E '^ *(FAIL|×) |^ *(Test Files|Tests) ' | head -n 40 || true
-                  } > "$reason"
+                  if [ "$status" = 124 ] || [ "$status" = 137 ]; then
+                    suite='timed out'
+                    echo "the whole suite (pnpm test) did not finish within ${SUITE_TIMEOUT} on the tree to be committed, so the copy was not committed; the run's log has its output" > "$reason"
+                  else
+                    suite=failed
+                    {
+                      echo "the whole suite (pnpm test) failed on the tree to be committed, so the copy was not committed. The tests that failed:"
+                      sed 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/test.log" | grep -E '^ *(FAIL|×) |^ *(Test Files|Tests) ' | head -n 40 || true
+                    } > "$reason"
+                  fi
                 fi
                 ;;
               unchanged:*) change="unchanged (${verdict#unchanged: })" ;;
+              refused:*" not listed now"*)
+                held=true
+                {
+                  echo "the refetched copy was refused: ${verdict}"
+                  echo ""
+                  echo "What to do. A short answer from the source (a list cut off for a week): nothing; the next weekly run reads again."
+                  echo "The league's event really gone, or the fetch's LEAGUES rolled to a new season (the refusal then repeats every"
+                  echo "week and holds every league's refresh): refresh by hand, check, and commit the copy with its stale list written:"
+                  echo "  pnpm fetch-club-rosters:volleyball"
+                  echo "  pnpm --silent moved-club-ties:volleyball --write"
+                  echo "  git show HEAD:data/volleyball/club-rosters.json > /tmp/committed.json"
+                  echo "  pnpm club-rosters-changed /tmp/committed.json data/volleyball/club-rosters.json"
+                  echo "  pnpm test"
+                  echo "  git add data/volleyball/club-rosters.json && git commit -m 'data: refresh volleyball club rosters by hand'"
+                  echo "(club-rosters-changed still prints refused: read its counts; it is the check you are overriding)."
+                } > "$reason"
+                ;;
               *) held=true; echo "the refetched copy was refused: ${verdict}" > "$reason" ;;
             esac
           fi
@@ -246,7 +284,10 @@ jobs:
       - name: Push
         id: push
         if: steps.keep.outputs.changed == 'true'
-        timeout-minutes: 30
+        timeout-minutes: 40
+        env:
+          # Each run of the suite here is bounded under the step's limit (at most three): a hung suite holds the copy.
+          SUITE_TIMEOUT: 10m
         run: |
           set -uo pipefail
           file=data/volleyball/club-rosters.json
@@ -272,9 +313,12 @@ jobs:
                 git add "$file"
                 git commit -q --amend --no-edit
               fi
-              if ! pnpm test 2>&1 | tee "$RUNNER_TEMP/retest.log"; then
+              status=0
+              timeout -k 30s "$SUITE_TIMEOUT" pnpm test > "$RUNNER_TEMP/retest.log" 2>&1 || status=$?
+              cat "$RUNNER_TEMP/retest.log"
+              if [ "$status" != 0 ]; then
                 {
-                  echo "after rebasing onto ${base} (commits pushed during the run), the whole suite (pnpm test) failed, so nothing was pushed. The tests that failed:"
+                  echo "after rebasing onto ${base} (commits pushed during the run), the whole suite (pnpm test) failed or did not finish within ${SUITE_TIMEOUT}, so nothing was pushed. The tests that failed:"
                   sed 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/retest.log" | grep -E '^ *(FAIL|×) |^ *(Test Files|Tests) ' | head -n 40 || true
                 } > "$reason"
                 echo "state=held" >> "$GITHUB_OUTPUT"
@@ -339,7 +383,7 @@ jobs:
       # not pushed), closed when both are empty. Bookkeeping only: never fatal.
       - name: Club roster check issue
         id: issue
-        if: always() && steps.keep.outcome == 'success'
+        if: always() && steps.keep.outcome != 'skipped'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -360,7 +404,7 @@ jobs:
       # the held-back refreshes do), a report that did not run or an issue that could not be written leaves nobody told. A push
       # that failed three times has already made the run red.
       - name: Fail the run if the check did not finish
-        if: always() && steps.keep.outcome == 'success'
+        if: always() && steps.keep.outcome != 'skipped'
         env:
           MOVED_ROWS: ${{ steps.moved.outputs.rows }}
           COMPARE_ROWS: ${{ steps.compare.outputs.rows }}

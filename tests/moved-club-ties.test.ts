@@ -3,13 +3,16 @@
  * its reports, on made-up rosters and ties: a player who moved to another team of her club, a roster that lists nobody
  * she is, a roster the copy no longer has, a form of her name the roster now uses (`name-differs`, never taken for her), a
  * citation with two problems, a past tie (checked and stored, printed apart), a season the copy does not keep, and the
- * report a person reads. Then copies of volleyball's committed copy built the way the weekly run builds them (the real
- * carry rule, the real `--write`), each held to every expectation the suite has of the live copy
- * (tests/club-rosters-expectations.ts): a commit the run makes cannot turn the suite red, and a wrong tie added by hand
- * still does.
+ * report a person reads. Then copies built the way the weekly run builds them (the real carry rule, the fetch's club map
+ * rule, the real `--write`) from a small frozen base (the fetch's fixture copy plus made-up teams and ties, never the live
+ * copy or clubs.json), each held to every expectation the suite has of the live copy (tests/club-rosters-expectations.ts):
+ * a commit the run makes cannot turn the suite red, and a wrong tie added by hand still does. Last, the pull-request
+ * check that stops `--write` excusing a tie the same change wrote.
  */
 
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -17,23 +20,26 @@ import { describe, expect, it } from 'vitest';
 import { ClubRostersFileSchema, rosterName, type ClubRostersFile } from '../lib/players/club-rosters';
 import { clubRostersContentKey, describeChange } from '../lib/players/club-rosters-change';
 import type { ClubAffiliation } from '../lib/players/clubs-schema';
-import { nameKey } from '../lib/players/name-compare';
 import {
   checkCitations,
   findCarriedTies,
   findMovedTies,
   formatCarriedTies,
   formatMovedTies,
+  formatNewlyStored,
   formatPastFindings,
   staleCitationsOf,
+  staleEntriesForEditedTies,
   writeStaleCitations,
-  type CheckedCitation,
+  type MembershipForCheck,
+  type StaleCitation,
   type TieToCheck,
 } from '../lib/players/moved-ties';
-import { rosterUrl } from '../lib/sources/tm2sign';
+import { rosterTeamId, rosterUrl } from '../lib/sources/tm2sign';
+import { keptClubSlugs } from '../scripts/fetch-club-rosters-ncva.mjs';
 import { carryForward, withCarryNote } from '../scripts/lib/club-rosters-carry.mjs';
 import { copyFailures, type ClubsForCopy } from './club-rosters-expectations';
-import { REPO, clubsViewOf } from './helpers';
+import { REPO, runScript } from './helpers';
 import { repoPath, resolveFile, runtimeImports, sourceFiles, specifierBase, stripComments } from './import-graph';
 
 type Team = ClubRostersFile['teams'][number];
@@ -128,6 +134,11 @@ describe('findMovedTies', () => {
     expect(kinds([tie('Ann Lee', 100)], [elsewhere])).toEqual(['Ann Lee: club-differs']);
     const unmapped = team(100, { club: 'New Name VBC', name: 'Rock 16 Red', players: [['Ann', 'Lee']] });
     expect(kinds([tie('Ann Lee', 100)], [unmapped])).toEqual(['Ann Lee: club-differs']);
+    // The report names the team's club now, and tells a name mapped to no record (perhaps her club renamed: the remedy is
+    // the club map) from one mapped to another record.
+    const report = (t: Team) => formatMovedTies(findMovedTies([tie('Ann Lee', 100)], copy([t])), copy([t]));
+    expect(report(unmapped)).toContain('problem: the source now calls the team\'s club "New Name VBC", which no record is mapped to: if it is rock renamed, add it to clubSlugs in the copy; otherwise the team is another club\'s now');
+    expect(report(elsewhere)).toContain('problem: the team is "Other VBC"\'s now, which the copy maps to other, not rock');
   });
 
   it('gives a citation with two problems both, and the copy stores both: a stored not-listed never excuses a wrong club', () => {
@@ -162,13 +173,18 @@ describe('findMovedTies', () => {
     ]);
   });
 
-  it('ignores a source that is not a TM2Sign league roster of the copy', () => {
+  it('ignores a source that is not a TM2Sign roster address, and checks one that is whatever its kind', () => {
     const t = tie('Dee Fox', 100);
     t.sources = [
       { url: 'https://example.com/team', kind: 'league-roster', sourceDate: '2026-27' },
-      { url: rosterUrl(105), kind: 'club-site', sourceDate: '2026-27' },
+      { url: 'https://rockvbc.example/teams/16-red', kind: 'club-site', sourceDate: '2026-27' },
     ];
     expect(findMovedTies([t], copy([home]))).toEqual([]);
+    // A TM2Sign roster address the copy does not hold, cited as a club site or "other": the roster is gone, as for a league roster.
+    for (const kind of ['club-site', 'other']) {
+      const cited = tie('Dee Fox', 100, { sources: [{ url: rosterUrl(105), kind, sourceDate: '2026-27' }] });
+      expect(kinds([cited], [home]), kind).toEqual(['Dee Fox: roster-gone']);
+    }
   });
 
   it('checks the club of a citation of any kind whose address is a roster of the copy', () => {
@@ -188,9 +204,25 @@ describe('findMovedTies', () => {
       const roster = team(100, { players: [['Gigi', 'Rossi'], ['Ranvijay', 'Sinha'], ['Lil', 'Whelan']] });
       const found = findMovedTies([tie('Giuliana Rossi', 100), tie('Ranvijay Abhimanyu Sinha', 100), tie('Lily Whelan', 100)], copy([roster]));
       expect(found.map((f) => `${f.fullName}: ${f.kinds.join('+')} ${f.spelledAs.join('|')}`)).toEqual(['Giuliana Rossi: name-differs Gigi Rossi', 'Lily Whelan: name-differs Lil Whelan', 'Ranvijay Abhimanyu Sinha: name-differs Ranvijay Sinha']);
-      expect(formatMovedTies(found, copy([roster]))).toContain('problem: the roster now spells her name "Lil Whelan": set the tie\'s rosterName, or she is another player');
+      // Never taken for her: the report leads with the caution.
+      expect(formatMovedTies(found, copy([roster]))).toContain('problem: this may be another player: check the school roster before setting the tie\'s rosterName to "Lil Whelan"');
       // Set as the report says, the tie is backed.
       expect(kinds([tie('Lily Whelan', 100, { rosterName: 'Lil Whelan' })], [roster])).toEqual([]);
+    });
+    it('the roster back to her own name, where the tie gives a rosterName, is name-differs: remove the rosterName', () => {
+      const roster = team(100, { players: [['Lily', 'Whelan']] });
+      const found = findMovedTies([tie('Lily Whelan', 100, { rosterName: 'Lil Whelan' })], copy([roster]));
+      expect(found.map((f) => [f.kinds, f.spelledAs, f.reverted])).toEqual([[['name-differs'], ['Lily Whelan'], true]]);
+      const text = formatMovedTies(found, copy([roster]));
+      expect(text).toContain('problem: the roster lists her under her own name again, "Lily Whelan": remove the tie\'s rosterName');
+      expect(text).not.toContain('may be another player');
+      expect(kinds([tie('Lily Whelan', 100)], [roster])).toEqual([]);
+    });
+    it('a third spelling, where the tie gives a rosterName, is name-differs with the caution, not a revert', () => {
+      const roster = team(100, { players: [['Lilly', 'Whelan']] });
+      const found = findMovedTies([tie('Lily Whelan', 100, { rosterName: 'Lil Whelan' })], copy([roster]));
+      expect(found.map((f) => [f.kinds, f.spelledAs, f.reverted])).toEqual([[['name-differs'], ['Lilly Whelan'], false]]);
+      expect(formatMovedTies(found, copy([roster]))).toContain('problem: this may be another player: check the school roster before setting the tie\'s rosterName to "Lilly Whelan"');
     });
     it('a teammate with her surname and a nickname-form first name, left behind when she moved, is not her', () => {
       expect(kinds([tie('Elizabeth Fox', 100)], [team(100, { players: [['Liz', 'Fox'], ['Cy', 'Day']] })])).toEqual(['Elizabeth Fox: name-differs']);
@@ -285,212 +317,290 @@ describe('formatMovedTies', () => {
 });
 
 /**
- * The property the weekly run rests on: a copy it commits never turns the suite red. Each copy below is built from the
- * committed one the way the run builds it (what the source serves, edited; the real carry rule and note; the real `--write`),
- * and held to every expectation the suite has of the live copy (tests/club-rosters-expectations.ts, which
- * tests/club-rosters-file.test.ts runs on the committed copy). Dates come from the committed copy's own `fetchedAt`.
+ * The property the weekly run rests on: a copy it commits never turns the suite red, and a wrong tie added by hand still
+ * does. Each copy below is built the way the run builds it (what the source serves, edited; the real carry rule and note;
+ * the fetch's real club map rule; the real `--write`) from a small frozen base: the fetch's fixture copy
+ * (tests/fixtures/tm2sign/roster-fetch-expected.json) plus made-up teams, against made-up ties, so no case depends on what
+ * the live copy or clubs.json hold this week. Each is held to every expectation the suite has of the live copy
+ * (tests/club-rosters-expectations.ts `copyFailures`, which tests/club-rosters-file.test.ts runs on the committed copy),
+ * with the exact list `--write` stores.
  */
-describe('copies the weekly run could commit pass every expectation the suite has of the live copy', () => {
-  const TEXT = readFileSync(path.join(REPO, 'data', 'volleyball', 'club-rosters.json'), 'utf8');
-  const committed = ClubRostersFileSchema.parse(JSON.parse(TEXT));
-  const clubs = clubsViewOf('volleyball');
-  const ties: ClubAffiliation[] = [...clubs.affiliations, ...(clubs.jvAffiliations ?? [])];
-  const day = (days: number) => new Date(Date.parse(committed.fetchedAt) + days * 86_400_000).toISOString();
-  const lastRead = committed.fetchedAt.slice(0, 10);
+describe('copies the weekly run could commit pass every expectation the suite has of a copy', () => {
+  const FIXTURE = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'tm2sign', 'roster-fetch-expected.json'), 'utf8')) as Record<string, unknown>;
+  const L26 = 'ncva-power-2026';
+  const L27 = 'ncva-power-2027';
+  const SEASON_OF: Record<string, string> = { [L26]: '2025-26', [L27]: '2026-27' };
+  const made = (id: number, league: string, club: string, name: string, division: string, players: string[]): Team => ({
+    league,
+    division,
+    teamId: id,
+    teamName: name,
+    clubId: club,
+    clubName: club,
+    url: rosterUrl(id),
+    classYears: [2028, 2029],
+    hidden: 0,
+    tooYoung: 0,
+    players: players.map((n) => ({ firstName: n.split(' ')[0], lastName: n.split(' ')[1], gradYear: null, position: null, playerType: null })),
+  });
+  const MADE: Team[] = [
+    made(9201, L26, 'Rock VBC', 'Rock 16 Red', '16s', ['Ann Lee', 'Bo Park', 'Cara Diaz']),
+    made(9202, L26, 'Rock VBC', 'Rock 15 Blue', '15s', ['Dana Cole', 'Eve Moss']),
+    made(9203, L27, 'Rock VBC', 'Rock 15 Gold', '15s', ['Lily Whelan', 'Fran Hall']),
+    made(9204, L27, 'Other VBC', 'Other 16', '16s', ['Gwen Ito', 'Hana Oda']),
+    made(9205, L26, 'Other VBC', 'Other 15', '15s', ['Liv Nash', 'Ivy Roe']),
+    made(9206, L26, 'Rock VBC', 'Rock 17 Black', '16s', ['Jo Kim', 'Kay Lin']),
+    made(9207, L27, 'Near Club', 'Near 16 Gold', '16s', ['Mia Sato', 'Nia Ford']),
+  ];
+  const byId = new Map([...(FIXTURE.teams as Team[]), ...MADE].map((t) => [t.teamId as number, t]));
+  /** A tie of the fixture, citing its roster as the league's tie-making writes it ("Team (div) | Last, First"). */
+  const madeTie = (fullName: string, id: number, club: string, o: Partial<ClubAffiliation> = {}, rosterAs?: string): ClubAffiliation => {
+    const t = byId.get(id)!;
+    const [first, last] = (rosterAs ?? fullName).split(' ');
+    return {
+      teamSlug: 'gunn',
+      playerId: `p-${fullName.toLowerCase().replace(' ', '-')}`,
+      fullName,
+      club,
+      clubTeam: t.teamName,
+      status: 'current',
+      asOf: SEASON_OF[t.league],
+      confidence: 'high',
+      sources: [{ url: t.url, kind: 'league-roster', quote: `${t.teamName} (${t.division}) | ${last}, ${first}`, statedSchool: null, statedClassYear: null, sourceDate: SEASON_OF[t.league], ...(rosterAs ? { rosterName: rosterAs } : {}) }],
+      basis: 'made up for the test',
+      ...o,
+    };
+  };
+  const TIES: ClubAffiliation[] = [
+    madeTie('Ann Lee', 9201, 'rock'),
+    madeTie('Bo Park', 9201, 'rock'),
+    madeTie('Dana Cole', 9202, 'rock'),
+    madeTie('Lily Whelan', 9203, 'rock'),
+    madeTie('Gwen Ito', 9204, 'other'),
+    madeTie('Liv Nash', 9205, 'other', { status: 'past' }),
+    madeTie('Jo Kim', 9206, 'rock'),
+    madeTie('Mia Sato', 9207, 'near-club'),
+    madeTie('Ada Example', 9001, 'near-club'),
+  ];
+  const id = (fullName: string) => TIES.find((t) => t.fullName === fullName)!.playerId;
+  const view = (ties: ClubAffiliation[] = TIES): ClubsForCopy => ({
+    season: '26-27',
+    clubs: ['rock', 'other', 'near-club'].map((slug) => ({ slug }) as ClubsForCopy['clubs'][number]),
+    affiliations: ties,
+    jvAffiliations: [],
+  });
+  const parse = (text: string) => ClubRostersFileSchema.parse(JSON.parse(text));
+  const failures = (text: string, clubs: ClubsForCopy = view()) => Object.entries(copyFailures('volleyball', text, clubs)).filter(([, f]) => f.length > 0);
+  const DAY0 = FIXTURE.fetchedAt as string;
+  const day = (days: number) => new Date(Date.parse(DAY0) + days * 86_400_000).toISOString();
 
-  /** What the source served at the committed read: an emptied team lists nobody, a gone one is not listed. */
-  const served = (): Team[] =>
-    committed.teams.filter((t) => t.carriedForward?.reason !== 'gone').map(({ carriedForward, ...t }) => (carriedForward ? { ...structuredClone(t), players: [] } : structuredClone(t)));
+  /** What the source served at `previous`'s read: an emptied team lists nobody, a gone one is not listed. */
+  const served = (previous: ClubRostersFile): Team[] =>
+    previous.teams.filter((t) => t.carriedForward?.reason !== 'gone').map(({ carriedForward, ...t }) => (carriedForward ? { ...structuredClone(t), players: [] } : structuredClone(t)));
 
-  /** The copy a refetch at `at` writes when the source serves `serve(served())`, then what `--write` makes of it: the text committed. */
-  function refetch(serve: (teams: Team[]) => Team[], at = day(7)): string {
+  /** The copy a refetch at `at` writes after `previous` when the source serves `serve(...)`, then what `--write` makes of it. */
+  function refetch(previousText: string, serve: (teams: Team[]) => Team[], at: string, ties: ClubAffiliation[] = TIES): string {
+    const previous = parse(previousText);
     const today = at.slice(0, 10);
-    const read = serve(served());
-    const carry = carryForward({ previous: committed as never, teams: read as never, leagues: committed.leagues as never, readLeagues: new Set(committed.leagues.map((l) => l.id)), today });
+    const carry = carryForward({ previous: previous as never, teams: serve(served(previous)) as never, leagues: previous.leagues as never, readLeagues: new Set(previous.leagues.map((l) => l.id)), today });
     const teams = carry.teams as unknown as Team[];
     const fetched: Record<string, unknown> = {
-      ...(JSON.parse(TEXT) as Record<string, unknown>),
+      ...(JSON.parse(previousText) as Record<string, unknown>),
       fetchedAt: at,
-      notes: withCarryNote(committed.notes.map((n) => n.replace(/read on \d{4}-\d{2}-\d{2}/g, `read on ${today}`)), carry.note),
+      notes: withCarryNote(previous.notes.filter((n) => !n.startsWith('Carried forward ')).map((n) => n.replace(/read on \d{4}-\d{2}-\d{2}/g, `read on ${today}`)), carry.note),
       leagues: carry.leagues,
-      counts: { ...committed.counts, teams: teams.length, players: teams.reduce((n, t) => n + t.players.length, 0), emptyTeams: teams.filter((t) => t.players.length === 0).length },
+      clubSlugs: keptClubSlugs(previous.clubSlugs, previous.teams, teams).clubSlugs,
+      counts: { ...previous.counts, teams: teams.length, players: teams.reduce((n, t) => n + t.players.length, 0), emptyTeams: teams.filter((t) => t.players.length === 0).length },
       teams,
     };
     delete fetched.staleCitations; // the fetch writes no list
     return writeStaleCitations(`${JSON.stringify(fetched, null, 1)}\n`, ties).text;
   }
 
-  const parse = (text: string) => ClubRostersFileSchema.parse(JSON.parse(text));
-  const failures = (text: string, view: ClubsForCopy = clubs) => Object.entries(copyFailures('volleyball', text, view)).filter(([, f]) => f.length > 0);
-
-  /** Backed citations of distinct, uncarried rosters of 2 players or more, of current ties (or `status`), for the edits below. */
-  const used = new Set<string>();
-  function pick(ok: (c: CheckedCitation) => boolean = () => true, status: TieToCheck['status'] = 'current'): CheckedCitation | undefined {
-    const c = checkCitations(ties, committed).find(
-      (x) => x.tie.status === status && x.problems.length === 0 && x.team !== undefined && !x.team.carriedForward && x.team.players.length >= 2 && !used.has(x.team.url) && ok(x),
-    );
-    if (c) used.add(c.team!.url);
-    return c;
-  }
-  const her = (c: CheckedCitation) => nameKey(c.source.rosterName ?? c.tie.fullName);
-  const on = (teams: Team[], c: CheckedCitation) => teams.find((t) => t.url === c.source.url)!;
-  /** She leaves her roster; somebody else joins it. */
-  const leaves = (c: CheckedCitation) => (teams: Team[]) => {
-    const t = on(teams, c);
-    t.players = [...t.players.filter((p) => nameKey(rosterName(p)) !== her(c)), { firstName: 'Some', lastName: 'Body', gradYear: null, position: null, playerType: null }];
+  /** The frozen base, as committed: the fixture and the made-up teams read a week before the base's own read, then Rock 17 Black emptied (carried). */
+  const seedTeams = [...(FIXTURE.teams as Team[]), ...MADE];
+  const seed = `${JSON.stringify(
+    {
+      ...FIXTURE,
+      fetchedAt: day(-7),
+      clubSlugs: { ...(FIXTURE.clubSlugs as object), 'tm2-Other VBC': 'other', 'tm2-Rock VBC': 'rock' },
+      counts: { teams: seedTeams.length, players: seedTeams.reduce((n, t) => n + t.players.length, 0), hidden: 0, tooYoung: 0, emptyTeams: seedTeams.filter((t) => t.players.length === 0).length },
+      teams: seedTeams,
+    },
+    null,
+    1,
+  )}\n`;
+  const BASE = refetch(seed, (teams) => teams.map((t) => (t.teamId === 9206 ? { ...t, players: [] } : t)), DAY0);
+  const base = parse(BASE);
+  const lastRead = DAY0.slice(0, 10);
+  const AT = day(7);
+  const next = (serve: (teams: Team[]) => Team[], ties?: ClubAffiliation[]) => refetch(BASE, serve, AT, ties);
+  const stored = (text: string) => (parse(text).staleCitations ?? []).map((c) => `${c.playerId} ${c.kind} ${rosterTeamId(c.url)}`);
+  const edit = (ids: number[], change: (t: Team) => void) => (teams: Team[]) => {
+    for (const t of teams) if (ids.includes(t.teamId as number)) change(t);
     return teams;
   };
-  /** The roster now spells her first name in a shorter form ("Lily Whelan" as "Lil Whelan"). */
-  const respelled = (c: CheckedCitation) => (teams: Team[]) => {
-    for (const p of on(teams, c).players) if (nameKey(rosterName(p)) === her(c)) p.firstName = p.firstName.slice(0, 3);
-    return teams;
+  const without = (who: string) => (t: Team) => {
+    t.players = [...t.players.filter((p) => rosterName(p) !== who), { firstName: 'Some', lastName: 'Body', gradYear: null, position: null, playerType: null }];
   };
-  const carriedUrls = new Set(committed.teams.filter((t) => t.carriedForward).map((t) => t.url));
-  /** Every carried roster listed again by the source, with the players it last listed. */
-  const refills = (teams: Team[]) => [
-    ...teams.filter((t) => !carriedUrls.has(t.url)),
-    ...committed.teams.filter((t) => t.carriedForward).map(({ carriedForward, ...t }) => (void carriedForward, structuredClone(t))),
-  ];
 
-  const leaving = pick();
-  const leavingPast = pick(() => true, 'past');
-  const spelled = pick((c) => c.source.rosterName === undefined && c.tie.fullName.split(' ')[0].length >= 5);
-  const renamed = pick();
-  const moved = pick();
-  const both = pick();
-
-  it('the committed copy itself, and the same copy read a week later with nothing changed', () => {
-    expect(failures(TEXT)).toEqual([]);
-    const later = refetch((t) => t);
+  it('the base: every made-up tie backed, one carried, and the same copy read a week later with nothing changed', () => {
+    expect(failures(BASE)).toEqual([]);
+    expect(stored(BASE)).toEqual([]);
+    expect(base.teams.filter((t) => t.carriedForward).map((t) => [t.teamId, t.carriedForward])).toEqual([[9206, { reason: 'emptied', lastListed: day(-7).slice(0, 10), since: lastRead }]]);
+    expect(findCarriedTies(TIES, base).map((c) => c.fullName)).toEqual(['Jo Kim']);
+    const later = next((t) => t);
     expect(failures(later)).toEqual([]);
-    expect(describeChange(committed, parse(later))).toMatchObject({ changed: false, shrunk: [] });
-    // Writing again changes nothing, with or without a stored list.
-    expect(writeStaleCitations(later, ties).text).toBe(later);
+    expect(describeChange(base, parse(later))).toMatchObject({ changed: false, shrunk: [] });
+    expect(writeStaleCitations(later, TIES).text).toBe(later);
   });
 
-  const cases: Array<[string, (teams: Team[]) => Team[], (file: ClubRostersFile) => void]> = [
+  const cases: Array<[string, (teams: Team[]) => Team[], string[], (file: ClubRostersFile) => void]> = [
+    ['a tied player leaves her roster', edit([9201], without('Ann Lee')), [`${id('Ann Lee')} not-listed 9201`], () => {}],
+    ['a roster respells her name in a shorter form', edit([9203], (t) => void (t.players[0].firstName = 'Lil')), [`${id('Lily Whelan')} name-differs 9203`], () => {}],
+    ['a team is renamed', edit([9202], (t) => void (t.teamName = 'Rock 15 Blue Renamed')), [`${id('Dana Cole')} team-differs 9202`], () => {}],
     [
-      'a tied player leaves her roster',
-      leaving ? leaves(leaving) : (t) => t,
-      (f) => expect(f.staleCitations?.some((c) => c.playerId === leaving!.tie.playerId && c.kind === 'not-listed')).toBe(true),
+      'a team is a club the copy maps to no record (the club renamed at the source, or another club)',
+      edit([9204], (t) => Object.assign(t, { clubId: 'Brand New VBC', clubName: 'Brand New VBC' })),
+      [`${id('Gwen Ito')} club-differs 9204`],
+      (f) => expect(f.clubSlugs).toEqual({ 'tm2-Near Club': 'near-club', 'tm2-Other VBC': 'other', 'tm2-Rock VBC': 'rock' }),
     ],
     [
-      'every carried roster is listed again, so nothing is carried',
-      refills,
+      'two problems on one citation: she leaves and the team is another club’s',
+      edit([9207], (t) => {
+        without('Mia Sato')(t);
+        Object.assign(t, { clubId: 'Another New VBC', clubName: 'Another New VBC' });
+      }),
+      [`${id('Mia Sato')} club-differs 9207`, `${id('Mia Sato')} not-listed 9207`],
+      () => {},
+    ],
+    ['a past tie’s roster drops her (stored, printed apart)', edit([9205], without('Liv Nash')), [`${id('Liv Nash')} not-listed 9205`], () => {}],
+    [
+      'the carried roster is listed again',
+      (teams) => teams.map((t) => (t.teamId === 9206 ? structuredClone(byId.get(9206)!) : t)),
+      [],
       (f) => {
         expect(f.teams.filter((t) => t.carriedForward)).toEqual([]);
         expect(f.notes.filter((n) => n.startsWith('Carried forward '))).toEqual([]);
       },
     ],
     [
-      'every carried team is no longer in its league’s list (carried as gone)',
-      (teams) => teams.filter((t) => !carriedUrls.has(t.url)),
-      (f) => expect(f.teams.filter((t) => t.carriedForward).every((t) => t.carriedForward!.reason === 'gone' && t.carriedForward!.lastListed <= lastRead)).toBe(true),
+      'the carried team is no longer in its league’s list (carried as gone)',
+      (teams) => teams.filter((t) => t.teamId !== 9206),
+      [],
+      (f) => expect(f.teams.filter((t) => t.carriedForward).map((t) => [t.teamId, t.carriedForward!.reason])).toEqual([[9206, 'gone']]),
     ],
     [
-      'a tied player leaves AND every carried roster refills',
-      (teams) => refills(leaving ? leaves(leaving)(teams) : teams),
-      (f) => expect(f.teams.some((t) => t.carriedForward)).toBe(false),
+      'the 2026 league’s clubs empty every roster for the new season (a wave of emptied teams, carried)',
+      edit([9001, 9009, 9201, 9202, 9205], (t) => void (t.players = [])),
+      [],
+      (f) => expect(f.teams.filter((t) => t.league === L26 && t.players.length > 0).every((t) => t.carriedForward?.reason === 'emptied')).toBe(true),
     ],
     [
-      'a stale list of several kinds: a player leaves, a roster respells a name, a team is renamed, a team is another club’s, two problems on one citation, a past tie’s roster drops her',
-      (teams) => {
-        if (leaving) leaves(leaving)(teams);
-        if (spelled) respelled(spelled)(teams);
-        if (renamed) on(teams, renamed).teamName = `${on(teams, renamed).teamName} Renamed`;
-        if (moved) Object.assign(on(teams, moved), { clubId: 'Brand New VBC', clubName: 'Brand New VBC' });
-        if (both) {
-          leaves(both)(teams);
-          Object.assign(on(teams, both), { clubId: 'Another New VBC', clubName: 'Another New VBC' });
-        }
-        if (leavingPast) leaves(leavingPast)(teams);
-        return teams;
-      },
-      (f) => {
-        const kinds = new Set(f.staleCitations?.map((c) => c.kind));
-        for (const [c, k] of [[leaving, 'not-listed'], [spelled, 'name-differs'], [renamed, 'team-differs'], [moved, 'club-differs'], [both, 'club-differs'], [leavingPast, 'not-listed']] as const) {
-          if (c) expect(f.staleCitations?.some((s) => s.playerId === c.tie.playerId && s.url === c.source.url && s.kind === k), `${c.tie.fullName}: ${k}`).toBe(true);
-        }
-        if (both) expect(f.staleCitations?.filter((s) => s.playerId === both.tie.playerId && s.url === both.source.url).map((s) => s.kind)).toEqual(['club-differs', 'not-listed']);
-        expect(kinds.size).toBeGreaterThanOrEqual(3);
-      },
+      'every kind at once',
+      (teams) =>
+        edit([9201], without('Ann Lee'))(
+          edit([9203], (t) => void (t.players[0].firstName = 'Lil'))(
+            edit([9202], (t) => void (t.teamName = 'Rock 15 Blue Renamed'))(edit([9204], (t) => Object.assign(t, { clubId: 'Brand New VBC', clubName: 'Brand New VBC' }))(edit([9205], without('Liv Nash'))(teams))),
+          ),
+        ),
+      [`${id('Ann Lee')} not-listed 9201`, `${id('Dana Cole')} team-differs 9202`, `${id('Gwen Ito')} club-differs 9204`, `${id('Liv Nash')} not-listed 9205`, `${id('Lily Whelan')} name-differs 9203`],
+      () => {},
     ],
   ];
-  for (const [what, serve, check] of cases) {
-    it(`${what}: the written copy passes every expectation, and is committed (not refused)`, () => {
-      const text = refetch(serve);
+  for (const [what, serve, expected, check] of cases) {
+    it(`${what}: --write stores exactly what changed, the copy passes every expectation, and is committed (not refused)`, () => {
+      const text = next(serve);
+      expect(stored(text).sort()).toEqual([...expected].sort());
       check(parse(text));
       expect(failures(text)).toEqual([]);
-      expect(describeChange(committed, parse(text)).shrunk).toEqual([]);
+      expect(describeChange(base, parse(text)).shrunk).toEqual([]);
     });
   }
 
-  it('the stored list is what makes the copy pass: without it the same copy fails, naming each citation', () => {
-    const text = refetch((teams) => (leaving ? leaves(leaving)(teams) : teams));
+  it('--write prints each entry it adds under a warning, and nothing when it adds none', () => {
+    const text = next(edit([9201], without('Ann Lee')));
+    const lines = formatNewlyStored(base.staleCitations ?? [], parse(text).staleCitations ?? [], TIES);
+    expect(lines[0]).toMatch(/^newly stored, so now excused from the test suite \(1\): each must be a tie the source moved, not one just added or edited by hand/);
+    expect(lines.slice(1)).toEqual([`  ${id('Ann Lee')} (Ann Lee) not-listed ${rosterUrl(9201)}`]);
+    expect(formatNewlyStored(parse(text).staleCitations ?? [], parse(text).staleCitations ?? [], TIES)).toEqual([]);
+  });
+
+  it('the stored list is what makes the copy pass: without it the same copy fails, naming each citation; stored as another kind it fails too', () => {
+    const text = next(edit([9201], without('Ann Lee')));
     const file = JSON.parse(text) as Record<string, unknown>;
-    if (file.staleCitations === undefined) return; // no tie to move in this copy
     delete file.staleCitations;
     const stripped = failures(`${JSON.stringify(file, null, 1)}\n`);
     expect(stripped.map(([group]) => group)).toEqual(['citations']);
-    expect(stripped[0][1].join('\n')).toContain(`${leaving!.tie.fullName} (`);
-    // A stored entry excuses only its own kind: storing it as another kind does not.
+    expect(stripped[0][1].join('\n')).toContain('Ann Lee (rock, current) cites Rock 16 Red: not-listed');
     const wrongKind = JSON.parse(text) as { staleCitations: Array<{ kind: string }> };
-    for (const c of wrongKind.staleCitations) c.kind = c.kind === 'not-listed' ? 'team-differs' : 'not-listed';
+    for (const c of wrongKind.staleCitations) c.kind = 'team-differs';
     expect(failures(`${JSON.stringify(wrongKind, null, 1)}\n`).map(([group]) => group)).toContain('citations');
   });
 
   it('a stored citation excuses nothing about the tie’s own quote: a quote naming another player still fails', () => {
-    if (!leaving) return;
-    const text = refetch(leaves(leaving));
-    const edited = structuredClone(clubs);
-    for (const a of [...edited.affiliations, ...(edited.jvAffiliations ?? [])]) {
-      if (a.playerId !== leaving.tie.playerId) continue;
-      for (const s of a.sources) if (s.url === leaving.source.url) s.quote = `${s.quote.slice(0, s.quote.indexOf(' | '))} | Body, Some`;
-    }
-    expect(failures(text, edited).flatMap(([, f]) => f).join('\n')).toContain('the quote names another player');
+    const text = next(edit([9201], without('Ann Lee')));
+    const edited = TIES.map((t) => (t.fullName === 'Ann Lee' ? { ...t, sources: [{ ...t.sources[0], quote: 'Rock 16 Red (16s) | Body, Some' }] } : t));
+    expect(failures(text, view(edited)).flatMap(([, f]) => f).join('\n')).toContain('the quote names another player');
   });
 
-  it('a tie a person adds that cites a roster which does not list the player still fails', () => {
-    const c = pick() ?? leaving;
-    if (!c) return;
-    const added: ClubAffiliation = { ...(c.tie as ClubAffiliation), playerId: 'p-new-tie', fullName: 'Nobody Listed', sources: [{ ...(c.source as ClubAffiliation['sources'][number]), quote: `${(c.source.quote ?? '').slice(0, (c.source.quote ?? '').indexOf(' | '))} | Listed, Nobody` }] };
-    const view = { ...clubs, affiliations: [...clubs.affiliations, added] };
-    const failed = failures(TEXT, view);
-    expect(failed.map(([group]) => group)).toEqual(['citations']);
-    expect(failed[0][1].join('\n')).toContain('Nobody Listed');
+  it('a tie a person adds that cites a roster which does not list the player still fails, on the base and on every copy above', () => {
+    const added = madeTie('Nobody Listed', 9201, 'rock');
+    const ties = [...TIES, added];
+    for (const text of [BASE, ...cases.map(([, serve]) => next(serve))]) {
+      const failed = failures(text, view(ties));
+      expect(failed.map(([group]) => group)).toEqual(['citations']);
+      expect(failed[0][1].join('\n')).toContain('Nobody Listed');
+    }
+    // A tie that names the wrong club for its roster fails as well.
+    const wrongClub = failures(BASE, view([...TIES, madeTie('Cara Diaz', 9201, 'other')]));
+    expect(wrongClub[0][1].join('\n')).toContain('Cara Diaz (other, current) cites Rock 16 Red: club-differs');
   });
 
   it('a person who has moved the tie needs to run nothing: a stored entry that is no longer a finding is allowed, and the next write drops it', () => {
-    if (!leaving) return;
-    const text = refetch(leaves(leaving));
-    const view = { ...clubs, affiliations: clubs.affiliations.filter((a) => a.playerId !== leaving.tie.playerId), jvAffiliations: (clubs.jvAffiliations ?? []).filter((a) => a.playerId !== leaving.tie.playerId) };
-    expect(failures(text, view)).toEqual([]);
-    const rewritten = writeStaleCitations(text, [...view.affiliations, ...view.jvAffiliations]);
-    expect(rewritten.stale.some((s) => s.playerId === leaving.tie.playerId)).toBe(false);
+    const text = next(edit([9201], without('Ann Lee')));
+    const moved = TIES.filter((t) => t.fullName !== 'Ann Lee');
+    expect(failures(text, view(moved))).toEqual([]);
+    expect(writeStaleCitations(text, moved).stale).toEqual([]);
+  });
+
+  it('a club renamed at the source: a person adds the new name to clubSlugs by hand, the copy passes, and the next fetch keeps the entry', () => {
+    const renamed = edit([9204, 9205], (t) => Object.assign(t, { clubId: 'Other Volleyball', clubName: 'Other Volleyball' }));
+    const text = next(renamed);
+    // The fetch drops the name no team has now; the change line names both.
+    expect(parse(text).clubSlugs).toEqual({ 'tm2-Near Club': 'near-club', 'tm2-Rock VBC': 'rock' });
+    expect(describeChange(base, parse(text)).clubs).toEqual({ gone: ['tm2-Other VBC'], unmapped: ['tm2-Other Volleyball'] });
+    expect(stored(text)).toEqual([`${id('Gwen Ito')} club-differs 9204`, `${id('Liv Nash')} club-differs 9205`]);
+    expect(failures(text)).toEqual([]);
+    // The hand edit: the new name mapped, keys in the order the file keeps them.
+    const handEdited = JSON.parse(text) as { clubSlugs: Record<string, string> };
+    handEdited.clubSlugs = Object.fromEntries(Object.entries({ ...handEdited.clubSlugs, 'tm2-Other Volleyball': 'other' }).sort(([a], [b]) => a.localeCompare(b)));
+    const edited = `${JSON.stringify(handEdited, null, 1)}\n`;
+    expect(failures(edited)).toEqual([]);
+    expect(findMovedTies(TIES, parse(edited))).toEqual([]);
+    // The next weekly fetch keeps the entry, and its write drops the stored entries the map now backs.
+    const after = refetch(edited, (t) => t, day(14));
+    expect(parse(after).clubSlugs['tm2-Other Volleyball']).toBe('other');
+    expect(stored(after)).toEqual([]);
+    expect(failures(after)).toEqual([]);
   });
 
   it('keeps the stored list in the content key, so a list that moved is a change', () => {
-    if (!leaving) return;
-    const later = parse(refetch((t) => t));
-    const withList = parse(refetch(leaves(leaving)));
+    const later = parse(next((t) => t));
+    const withList = parse(next(edit([9201], without('Ann Lee'))));
     expect(withList.staleCitations?.length).toBeGreaterThan(0);
     expect(clubRostersContentKey({ ...withList, teams: later.teams })).not.toBe(clubRostersContentKey(later));
   });
 
   it('a roster the source empties is carried forward: no finding, no stored list for it, and the tie is named apart, with the read days', () => {
-    const c = pick();
-    if (!c) return;
-    const text = refetch((teams) => {
-      on(teams, c).players = [];
-      return teams;
-    });
+    const text = next(edit([9201], (t) => void (t.players = [])));
     const file = parse(text);
-    expect(on(file.teams, c).carriedForward).toEqual({ reason: 'emptied', lastListed: lastRead, since: day(7).slice(0, 10) });
-    expect((file.staleCitations ?? []).filter((s) => s.url === c.source.url)).toEqual([]);
+    expect(file.teams.find((t) => t.teamId === 9201)!.carriedForward).toEqual({ reason: 'emptied', lastListed: lastRead, since: AT.slice(0, 10) });
+    expect(stored(text)).toEqual([]);
     expect(failures(text)).toEqual([]);
-    const carried = findCarriedTies(ties, file).filter((x) => x.url === c.source.url);
-    expect(carried.length).toBeGreaterThan(0);
-    expect(formatCarriedTies(carried)).toContain(`since ${day(7).slice(0, 10)}; the players are those of the read of ${lastRead}`);
+    const carried = findCarriedTies(TIES, file).filter((x) => rosterTeamId(x.url) === 9201);
+    expect(carried.map((c) => c.fullName).sort()).toEqual(['Ann Lee', 'Bo Park']);
+    expect(formatCarriedTies(carried)).toContain(`since ${AT.slice(0, 10)}; the players are those of the read of ${lastRead}`);
   });
 });
 
@@ -528,5 +638,78 @@ describe('the kept roster copy is outside every build', () => {
   it('is named, in the code the build runs, by no file path', () => {
     const naming = [...reached].filter((f) => /\.(ts|tsx|js|mjs|jsx)$/.test(f) && /club-rosters/.test(stripComments(readFileSync(f, 'utf8'))));
     expect(naming.map((f) => repoPath(f, REPO))).toEqual([]);
+  });
+});
+
+/**
+ * `--write` stores whatever the copy does not back, so run after a hand edit it would excuse a wrong tie. On a pull request,
+ * `ci`'s "Stale citations" step (scripts/stale-citations-check.ts, the rule lib/players/moved-ties.ts
+ * `staleEntriesForEditedTies`) fails when the change stores an entry for a tie source the same change adds or edits.
+ */
+describe('a stored entry for a tie the same change wrote (the pull-request check)', () => {
+  const URL_A = rosterUrl(9201);
+  const URL_B = rosterUrl(9202);
+  const m = (playerId: string, url: string, o: Partial<MembershipForCheck> = {}): MembershipForCheck => ({ playerId, club: 'rock', clubTeam: 'Rock 16 Red', status: 'current', sources: [{ url, quote: 'Rock 16 Red (16s) | Lee, Ann' } as { url: string }], ...o });
+  const s = (playerId: string, url: string, kind: StaleCitation['kind'] = 'not-listed'): StaleCitation => ({ playerId, url, kind });
+  const before = { memberships: [m('p-ann', URL_A), m('p-bo', URL_B)], stale: [] as StaleCitation[] };
+
+  it('names an entry for a tie the change adds', () => {
+    const after = { memberships: [...before.memberships, m('p-new', URL_A)], stale: [s('p-new', URL_A)] };
+    expect(staleEntriesForEditedTies(before, after)).toEqual([s('p-new', URL_A)]);
+  });
+
+  it('names an entry for a tie the change edits: its club, its team, its status, or the source it cites there', () => {
+    for (const edit of [{ club: 'other' }, { clubTeam: 'Rock 16 Blue' }, { status: 'past' }, { sources: [{ url: URL_A, quote: 'Rock 16 Red (16s) | Lee, Anne' }] }]) {
+      const after = { memberships: [m('p-ann', URL_A, edit as Partial<MembershipForCheck>), m('p-bo', URL_B)], stale: [s('p-ann', URL_A, 'club-differs')] };
+      expect(staleEntriesForEditedTies(before, after), JSON.stringify(edit)).toEqual([s('p-ann', URL_A, 'club-differs')]);
+    }
+  });
+
+  it('allows an entry for a tie the change leaves as it was (the copy moved under it), an entry the base had, and an entry for a tie the change removes', () => {
+    expect(staleEntriesForEditedTies(before, { memberships: before.memberships, stale: [s('p-ann', URL_A)] })).toEqual([]);
+    const had = { ...before, stale: [s('p-ann', URL_A)] };
+    expect(staleEntriesForEditedTies(had, { memberships: [m('p-ann', URL_A, { club: 'other' }), m('p-bo', URL_B)], stale: [s('p-ann', URL_A)] })).toEqual([]);
+    expect(staleEntriesForEditedTies(before, { memberships: [m('p-bo', URL_B)], stale: [s('p-ann', URL_A)] })).toEqual([]);
+    // A field the citation does not rest on (its basis, its confidence) is no edit of it.
+    expect(staleEntriesForEditedTies(before, { memberships: [{ ...m('p-ann', URL_A), basis: 'reworded' } as MembershipForCheck, m('p-bo', URL_B)], stale: [s('p-ann', URL_A)] })).toEqual([]);
+  });
+
+  it('the script compares the working tree with the base in git, fails on such an entry, and says so for GitHub', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'stale-citations-check-'));
+    try {
+      const git = (...args: string[]) => {
+        const r = spawnSync('git', args, { cwd: dir, encoding: 'utf8' });
+        if (r.status !== 0) throw new Error(r.stderr);
+        return r.stdout.trim();
+      };
+      git('init', '-q', '-b', 'main');
+      git('config', 'user.email', 'a@b.c');
+      git('config', 'user.name', 'n');
+      mkdirSync(path.join(dir, 'data', 'volleyball'), { recursive: true });
+      const write = (memberships: MembershipForCheck[], stale: StaleCitation[]) => {
+        writeFileSync(path.join(dir, 'data', 'volleyball', 'clubs.json'), JSON.stringify({ memberships }));
+        writeFileSync(path.join(dir, 'data', 'volleyball', 'club-rosters.json'), JSON.stringify(stale.length > 0 ? { staleCitations: stale } : {}));
+      };
+      write(before.memberships, []);
+      git('add', '.');
+      git('commit', '-qm', 'base');
+      const run = (...args: string[]) => runScript('scripts/stale-citations-check.ts', args, { cwd: dir });
+
+      // The pull-request skew: the entry is for a tie the change does not touch.
+      write(before.memberships, [s('p-ann', URL_A)]);
+      expect(run('--base', 'main')).toMatchObject({ status: 0 });
+      // A tie added by hand, then --write.
+      write([...before.memberships, m('p-new', URL_B)], [s('p-new', URL_B)]);
+      const r = run('--base', 'main', '--github');
+      expect(r.status).toBe(1);
+      expect(r.stdout).toContain(`staleCitations stores not-listed for p-new ${URL_B}, a tie source this change adds or edits`);
+      expect(r.stdout).toContain('::error file=data/volleyball/club-rosters.json::');
+      expect(r.stdout).toContain('stale citations: 1 stored for a tie this change adds or edits (against main)');
+      // A base that is not a commit here is a usage error, never a base with no ties.
+      expect(run('--base', 'origin/nowhere').status).toBe(2);
+      expect(run().status).toBe(2);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

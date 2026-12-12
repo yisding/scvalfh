@@ -1066,31 +1066,36 @@ tests and green on its own:
    the workflow is `update-club-rosters-volleyball.yml`, on Tuesdays at 10:23 UTC (2:23 AM Pacific): cron cannot say
    "weekly from the 15th", so December has the dates 15, 22 and 29 and January and February every Tuesday, 11 runs from
    Dec 15 2026 to Feb 23 2027, and in a later year the same lines fire on whatever weekday the December dates fall
-   until the fetch's league list is rolled (it then finds nothing new, and commits and opens nothing); the owner's
-   decision that emptied or dropped rosters are carried forward (#318) arrived the same day, after the check was first built,
-   and changes what it reports: a tie on a carried roster is no finding, the report names such ties in a section of their own
-   (the carried roster, since when the source stopped listing it; two Morgan Hill ties on 2026-12-12) and they neither open
-   the issue nor keep it open, `emptied` is no kind of finding (a roster that lists nobody and is not carried is `not-listed`
-   with 0 players), and `roster-gone` remains only for a team the copy never held or the fetch never kept (a read-once
-   skip, a team that never listed anyone, an old copy, a tie added by hand); the content key carries `carriedForward`, so a team
-   newly carried is a change and one carried again with the same days is not; a
+   until the fetch's league list is rolled (until then a run finds no new roster and commits nothing, but the issue
+   stays open, edited each week, while the comparison's matches remain: 23 on 2026-12-12; and the first run commits
+   once even if no roster changed, because the 2026 league's note was edited by hand). The owner's decision that
+   emptied or dropped rosters are carried forward (#318) arrived the same day, after the check was first built, and
+   changes what it reports: a tie on a carried roster is no finding, the report names such ties in a section of their
+   own (the carried roster, since when the source stopped listing it; two Morgan Hill ties on 2026-12-12) and they
+   neither open the issue nor keep it open, `emptied` is no kind of finding (a roster that lists nobody and is not
+   carried is `not-listed` with 0 players), and `roster-gone` remains only for a team the copy never held or the fetch
+   never kept (a read-once skip, a team that never listed anyone, an old copy, a tie added by hand); the content key
+   carries `carriedForward`, so a team newly carried is a change and one carried again with the same days is not. A
    commit by the check never turns the suite red: the copy records the citations it no longer backs in a new
-   `staleCitations` list (`ClubRostersFileSchema`; written by `pnpm moved-club-ties:volleyball --write`, which the workflow
-   runs right after the fetch; omitted when empty), and `tests/club-rosters-file.test.ts` holds every citation of a kept
-   roster to be backed by the copy (player listed, club the tie's, the team's name and age group the tie's quote gives) or
-   named in the list, and every finding to be named, with no environment switch, so the tests a refetched copy must
-   pass are that test's volleyball part and what refuses a copy is only about the file alone (contract, season, classes,
-   address form, a clubs map naming a club the copy no longer holds); a copy is committed only when its content key differs
-   (`lib/players/club-rosters-change.ts`: everything but `fetchedAt` and the notes' dates; the plan left "changed" to
-   the fetch's stamp), and a league that lost more than a tenth of its teams is refused as a short answer, which the plan
-   did not ask for; the moved-ties report (`lib/players/moved-ties.ts`, `pnpm moved-club-ties:volleyball`) reads the
-   ties of players on this season's rosters (the pages' affiliations, 505 citations of a kept roster on 2026-12-12), not
-   every membership, and tells a season the copy does not keep by the source's `sourceDate` against the copy's
-   `clubSeason`, since a TM2Sign address names no event; it gives where she is now from her club's teams, else from the
-   league's teams of her exact name, which the plan did not ask for; the issue is `scripts/roster-check-issue.sh`, a
-   mirror of `scripts/held-back-issues.sh` for one title with two reports, not a call of it; and a copy held
-   back ends the run green, as the held-back refreshes do (red only for a push that fails, a report that crashed or an
-   issue that could not be written). The file is in no build (`tests/moved-club-ties.test.ts` walks the build's imports), so the weekly
+   `staleCitations` list (`ClubRostersFileSchema`; written by `pnpm moved-club-ties:volleyball --write`, which the
+   workflow runs right after the fetch; omitted when empty), `tests/club-rosters-file.test.ts` holds every citation of
+   a kept roster to be backed by the copy (player listed under her name as the tie gives it, club the tie's, the team's
+   name and age group the tie's quote gives) or stored in the list, kind for kind, and the gate before the commit is
+   the whole suite, `pnpm test`, on the tree to be committed. What refuses a copy regardless of the ties is only about
+   the file alone: its contract, season, classes, address form, and a clubs map naming a club the copy no longer holds
+   (which the fetch no longer writes: it drops such an entry, and prints the new club names no record is mapped to, for
+   a person to add by hand). A copy is committed only when its content key differs (`lib/players/club-rosters-change.ts`:
+   everything but `fetchedAt` and the notes' dates; the plan left "changed" to the fetch's stamp), and a league for which
+   more than a tenth of the teams it listed are not listed now (absent, or carried as `gone`) is refused as a short
+   answer, which the plan did not ask for. The moved-ties report (`lib/players/moved-ties.ts`,
+   `pnpm moved-club-ties:volleyball`) reads the ties of players on this season's rosters (the pages' affiliations, 509
+   citations of a kept roster on 2026-12-12: 505 by current ties, 4 by past ones, all backed), not every membership, and
+   tells a season the copy does not keep by the source's `sourceDate` against the copy's `clubSeason`, since a TM2Sign
+   address names no event; it gives where she is now from her club's teams, else from the league's teams of her exact
+   name, which the plan did not ask for. The issue is `scripts/roster-check-issue.sh`, a mirror of
+   `scripts/held-back-issues.sh` for one title with two reports, not a call of it; and a copy held back ends the run
+   green, as the held-back refreshes do (red only for a push that fails, a report that crashed or an issue that could
+   not be written). The file is in no build (`tests/moved-club-ties.test.ts` walks the build's imports), so the weekly
    commit rebuilds the volleyball Worker and changes no page.
    **Corrected after three reviews, 2026-12-12.** The first version could commit a copy that turned `pnpm test` red on
    `main`: its gate ran one test file, and other tests read the live copy and counted today's state. What changed: one rule
@@ -1107,6 +1112,20 @@ tests and green on its own:
    source no longer lists, carried as `gone` or absent, because the carry kept the team count from moving; rosters newly
    emptied are committed and counted in the commit line. The issue is found by its title in any state and reopened, never
    opened twice; it tells a refresh committed but not pushed; and the reports are fenced so a name cannot close the block.
+   A fourth review the same day found what was left. The simulation of the copies the run can commit had picked its ties
+   from the live copy (an emptied wave or renamed teams there made it fail or crash): it now edits made-up teams and ties
+   added to the fetch's fixture copy, with exact stored lists, and only `copyFailures` reads the live copy. A club renamed
+   at the source left a clubs map nobody could repair: the fetch now keeps an entry while a team of the copy names the
+   club, drops the rest, and names the new club names in its log, the commit line and the issue; a `club-differs` row names
+   the team's club now and whether it is mapped; the remedy, a hand edit of `clubSlugs`, is documented. `--write` after a
+   hand edit was a silent way past the suite: it now prints every entry it adds, and `ci`'s "Stale citations" step fails a
+   pull request that stores an entry for a tie it adds or edits. The refusal tells a person what to do (nothing for a
+   short answer; a hand refresh, with the commands, for an event gone or a rolled league list). A `name-differs` row says
+   "remove the tie's rosterName" when the roster is back to her own name, and otherwise leads with "this may be another
+   player". The suite is bounded by `timeout` in both steps that run it, so a hung suite is a held copy with a reason, and
+   the issue is written whenever the decision step ran. A source of any kind whose address is a TM2Sign roster is checked.
+   The issue's body is edited before a reopen, a report that ran and printed nothing is told from one that did not run, and
+   with two open issues of the title the newest is edited and the log says so.
 3. *The event file.* `lib/ncva/` (registry, schema, loader), `scripts/fetch-ncva.ts` (the whole-event read only;
    the day read comes with the first tournament), a trimmed fixture from event
    2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league's 14s to 18s committed as `data/volleyball/ncva-power-league-2025-26.json`, with `seasonFileNames` and

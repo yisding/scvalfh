@@ -22,7 +22,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ClubRostersFileSchema } from '../lib/players/club-rosters';
 import { POLITE_USER_AGENT } from '../lib/sources/http';
 import { rosterUrl, teamsUrl } from '../lib/sources/tm2sign';
-import { main, readOnce } from '../scripts/fetch-club-rosters-ncva.mjs';
+import { keptClubSlugs, main, readOnce } from '../scripts/fetch-club-rosters-ncva.mjs';
 import { REPO, runScript } from './helpers';
 
 const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'tm2sign');
@@ -299,6 +299,39 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
     expect(dropped.teams.find((t) => t.teamId === 9011)?.carriedForward?.reason).toBe('gone');
   });
 
+  it('keeps the club map for the clubs the copy holds: drops a name no team has now, keeps a mapped name, and names the new names no record is mapped to', async () => {
+    const logged = () => (console.log as unknown as { mock: { calls: unknown[][] } }).mock.calls.map((c) => String(c[0]));
+    const before = JSON.parse(EXPECTED) as { clubSlugs: Record<string, string>; teams: Array<Record<string, unknown>> };
+    // A name no team of the read has (the club renamed at the source, or gone), and a name the read still has, mapped.
+    before.clubSlugs = { 'tm2-Near Club': 'near-club', 'tm2-Old Club': 'old-club', 'tm2-Other Club': 'other-club' };
+    writeFileSync(out, JSON.stringify(before));
+    expect(await run(upstream().fetchImpl)).toBe(0);
+    const file = JSON.parse(readFileSync(out, 'utf8')) as { clubSlugs: Record<string, string> };
+    expect(file.clubSlugs).toEqual({ 'tm2-Near Club': 'near-club', 'tm2-Other Club': 'other-club' });
+    expect(logged()).toContain('clubSlugs: dropped 1 club name no team of the copy has now: tm2-Old Club');
+    expect(logged().filter((l) => l.includes('with no record mapped'))).toEqual([]);
+
+    // The league renames a club: the old name goes, the new one is named for a person to map by hand.
+    const renamed = JSON.parse(EXPECTED) as { clubSlugs: Record<string, string>; teams: Array<Record<string, unknown>> };
+    renamed.teams = renamed.teams.map((t) => (t.clubId === 'Other Club' ? { ...t, clubId: 'Other Club Old', clubName: 'Other Club Old' } : t));
+    renamed.clubSlugs = { 'tm2-Near Club': 'near-club', 'tm2-Other Club Old': 'other-club' };
+    writeFileSync(out, JSON.stringify(renamed));
+    vi.mocked(console.log).mockClear();
+    expect(await run(upstream().fetchImpl)).toBe(0);
+    expect((JSON.parse(readFileSync(out, 'utf8')) as { clubSlugs: unknown }).clubSlugs).toEqual({ 'tm2-Near Club': 'near-club' });
+    expect(logged()).toContain('clubSlugs: dropped 1 club name no team of the copy has now: tm2-Other Club Old');
+    expect(logged()).toContain('clubSlugs: 1 new club name with no record mapped: tm2-Other Club');
+
+    // A person maps the new name by hand: the next fetch keeps it.
+    const mapped = JSON.parse(readFileSync(out, 'utf8')) as { clubSlugs: Record<string, string> };
+    mapped.clubSlugs['tm2-Other Club'] = 'other-club';
+    writeFileSync(out, JSON.stringify(mapped));
+    vi.mocked(console.log).mockClear();
+    expect(await run(upstream().fetchImpl)).toBe(0);
+    expect((JSON.parse(readFileSync(out, 'utf8')) as { clubSlugs: unknown }).clubSlugs).toEqual({ 'tm2-Near Club': 'near-club', 'tm2-Other Club': 'other-club' });
+    expect(logged().filter((l) => l.startsWith('clubSlugs:'))).toEqual([]);
+  });
+
   it('writes --fetched-at as UTC, whatever offset it is given in', async () => {
     const { fetchImpl } = upstream();
     expect(await main(['--out', out, '--fetched-at', '2026-12-06T13:00:00+01:00'], fetchImpl, sleep, now)).toBe(0);
@@ -372,5 +405,18 @@ describe('readOnce: each team of an event once', () => {
     const rows = [row(3, 'G16AAAC1NC', 10, 502), row(1, 'G16AAAA1NC', 10, 500), row(2, 'G16AAAB1NC', 10, 501)];
     expect(ids(rows)).toEqual([1, 2, 3]);
     expect(rows.map((t) => t.id)).toEqual([3, 1, 2]);
+  });
+});
+
+describe('keptClubSlugs: the club map the fetch writes', () => {
+  const t = (clubId: string, id: number) => ({ clubId, url: rosterUrl(id) });
+  it('keeps an entry some team of the written copy names (a carried team counts), and drops the others', () => {
+    // 9003 stands for a carried team: it is in the teams the fetch writes, whatever the source served.
+    const kept = keptClubSlugs({ 'tm2-A': 'a', 'tm2-B': 'b', 'tm2-C': 'c' }, [t('A', 1), t('B', 2), t('C', 3)], [t('A', 1), t('C', 3)]);
+    expect(kept).toEqual({ clubSlugs: { 'tm2-A': 'a', 'tm2-C': 'c' }, dropped: ['tm2-B'], unmapped: [] });
+  });
+  it('names only the new names with no entry: a name the copy already held unmapped is not new', () => {
+    const kept = keptClubSlugs({ 'tm2-A': 'a' }, [t('A', 1), t('Held', 2)], [t('A', 1), t('Held', 2), t('New', 3), t('New', 4)]);
+    expect(kept).toEqual({ clubSlugs: { 'tm2-A': 'a' }, dropped: [], unmapped: ['tm2-New'] });
   });
 });

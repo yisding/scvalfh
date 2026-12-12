@@ -1138,6 +1138,16 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     }
   });
 
+  it('ci checks each pull request for a stale citation stored for a tie the same change wrote, against the base branch', () => {
+    const ci = read('ci.yml');
+    const step = stepBody(ci, 'Stale citations');
+    expect(step).toContain("if: github.base_ref != ''");
+    expect(step).toContain('git fetch --no-tags --depth=1 origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"');
+    expect(runBlock(step)).toContain('pnpm -s stale-citations-check --base "origin/$BASE_REF" --github');
+    expect(uncommented(step)).not.toMatch(/continue-on-error/);
+    expect(ci.indexOf('- name: Stale citations')).toBeGreaterThan(ci.indexOf('- name: Roster drift'));
+  });
+
   it('has its own concurrency group, never cancelled, and runs for longer than its fetch', () => {
     expect(yml).toMatch(/^concurrency:\n {2}group: update-club-rosters-volleyball\n {2}cancel-in-progress: false$/m);
     expect(code).not.toMatch(/group: update-data\b(?!-)/);
@@ -1182,14 +1192,19 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     const push = runBlock(stepBody(yml, 'Push'));
     // `pnpm test`, as ci runs it: no file named, no -t filter, no part of the suite left out.
     for (const block of [decide, push]) {
-      expect(block).toMatch(/\bpnpm test 2>&1 \| tee /);
-      expect(block).not.toMatch(/vitest run|pnpm test [^2]/);
+      expect(block).toMatch(/\btimeout -k 30s "\$SUITE_TIMEOUT" pnpm test > "\$RUNNER_TEMP\/\w+\.log" 2>&1 \|\| status=\$\?/);
+      expect(block).not.toMatch(/vitest run|pnpm test [^>]/);
     }
     expect(push).toContain('pnpm --silent moved-club-ties:volleyball --write');
     // The suite takes 3 to 5 minutes: the steps that run it have room, and the job has room for the fetch and three of them.
-    expect(Number(/timeout-minutes: (\d+)/.exec(stepBody(yml, 'Decide what to commit'))![1])).toBeGreaterThanOrEqual(10);
-    expect(Number(/timeout-minutes: (\d+)/.exec(stepBody(yml, 'Push'))![1])).toBeGreaterThanOrEqual(20);
-    expect(Number(/^ {4}timeout-minutes: (\d+)$/m.exec(yml)![1])).toBeGreaterThanOrEqual(80);
+    // Each suite's own bound sits under its step's, so a hung suite is a held copy with a reason, not a step cut off.
+    const minutes = (s: string) => Number(/timeout-minutes: (\d+)/.exec(stepBody(yml, s))![1]);
+    const bound = (s: string) => Number(/SUITE_TIMEOUT: (\d+)m/.exec(stepBody(yml, s))![1]);
+    expect(minutes('Decide what to commit')).toBeGreaterThan(bound('Decide what to commit'));
+    expect(minutes('Push')).toBeGreaterThan(3 * bound('Push'));
+    expect(Number(/^ {4}timeout-minutes: (\d+)$/m.exec(yml)![1])).toBeGreaterThan(minutes('Fetch the rosters') + minutes('Decide what to commit') + minutes('Push'));
+    // The issue is written whenever Decide ran, cut off or not: never only on the job's success.
+    for (const s of ['Club roster check issue', 'Fail the run if the check did not finish']) expect(stepBody(yml, s), s).toContain("if: always() && steps.keep.outcome != 'skipped'");
     expect(at('Test the refetched copy')).toBe(-1);
     // No switch anywhere: the suite and the gate are one test, which the stored list makes pass.
     expect(code).not.toContain('CLUB_ROSTERS_REFRESH');
@@ -1267,11 +1282,12 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
    */
   describe('Decide what to commit', () => {
     const step = stepBody(yml, 'Decide what to commit');
+    const stepEnv = step;
     const FILE_PATH = 'data/volleyball/club-rosters.json';
     const copy = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'tm2sign', 'roster-fetch-expected.json'), 'utf8'));
     const bytes = (c: unknown) => `${JSON.stringify(c, null, 1)}\n`;
 
-    function decide(opts: { fetch: string; stale?: string; working: string | null; suite?: { status: number; log: string }; logs?: { fetch?: string } }) {
+    function decide(opts: { fetch: string; stale?: string; working: string | null; suite?: { status: number; log: string; sleep?: number }; timeout?: string; logs?: { fetch?: string } }) {
       const dir = mkdtempSync(path.join(tmpdir(), 'club-roster-check-'));
       try {
         const repo = path.join(dir, 'repo');
@@ -1286,7 +1302,7 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
           [
             '#!/usr/bin/env bash',
             '[ "$1" = --silent ] && shift',
-            'if [ "$1" = test ]; then echo "ran on $(git hash-object data/volleyball/club-rosters.json)" >> "$SUITE_RAN"; printf "%s" "$SUITE_LOG"; exit "$SUITE_STATUS"; fi',
+            'if [ "$1" = test ]; then echo "ran on $(git hash-object data/volleyball/club-rosters.json)" >> "$SUITE_RAN"; printf "%s" "$SUITE_LOG"; [ "$SUITE_SLEEP" = 0 ] || exec sleep "$SUITE_SLEEP"; exit "$SUITE_STATUS"; fi',
             '[ "$1" = club-rosters-changed ] && shift',
             `exec ${path.join(REPO, 'node_modules', '.bin', 'tsx')} ${path.join(REPO, 'scripts', 'club-rosters-changed.ts')} "$@"`,
             '',
@@ -1318,6 +1334,9 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
             STALE: opts.stale ?? 'success',
             SUITE_STATUS: String(opts.suite?.status ?? 0),
             SUITE_LOG: opts.suite?.log ?? ' Test Files  1 passed (1)\n',
+            SUITE_SLEEP: String(opts.suite?.sleep ?? 0),
+            // The step's own value unless a case bounds the suite tighter.
+            SUITE_TIMEOUT: opts.timeout ?? /SUITE_TIMEOUT: (\S+)/.exec(stepEnv)![1],
             SUITE_RAN: ran,
           },
         });
@@ -1380,6 +1399,35 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
       expect(r.reason).not.toContain('tests/a.test.ts');
     });
 
+    it('bounds the suite: one that does not finish in time is a held copy with a reason, never a step cut off with no outputs', () => {
+      expect(step).toMatch(/^\s+SUITE_TIMEOUT: \d+m$/m);
+      expect(step).toContain('timeout -k 30s "$SUITE_TIMEOUT" pnpm test');
+      const r = decide({ fetch: 'success', working: withPlayer(), suite: { status: 0, log: ' RUN  v4\n', sleep: 30 }, timeout: '1s' });
+      expect(r.status).toBe(0);
+      expect(r.outputs).toMatchObject({ held: 'true', changed: 'false', suite: 'timed out' });
+      expect(r.file).toBe(committed);
+      expect(r.dirty).toBe('');
+      expect(r.reason).toContain('the whole suite (pnpm test) did not finish within 1s on the tree to be committed');
+    });
+
+    it('says what a person does when a league is refused as short: nothing for a short answer, the commands for an event gone or a rolled league list', () => {
+      const short = structuredClone(copy);
+      const league = short.teams[0].league;
+      short.teams = short.teams.filter((t: { league: string }, i: number) => !(t.league === league && i === 0));
+      short.counts.teams = short.teams.length;
+      short.counts.players = short.teams.reduce((n: number, t: { players: unknown[] }) => n + t.players.length, 0);
+      const r = decide({ fetch: 'success', working: bytes(short) });
+      expect(r.outputs).toMatchObject({ held: 'true', changed: 'false' });
+      expect(r.reason).toContain('A short answer from the source (a list cut off for a week): nothing');
+      expect(r.reason).toContain('LEAGUES rolled to a new season');
+      for (const command of ['pnpm fetch-club-rosters:volleyball', 'pnpm --silent moved-club-ties:volleyball --write', 'pnpm club-rosters-changed /tmp/committed.json data/volleyball/club-rosters.json', 'pnpm test', 'git commit -m']) expect(r.reason).toContain(command);
+    });
+
+    it('points a fetch that fails on a 404 week after week at the league list', () => {
+      const r = decide({ fetch: 'failure', working: null, logs: { fetch: 'FAILED: tm2sign: 404\n' } });
+      expect(r.reason).toContain('remove it from the fetch\'s LEAGUES');
+    });
+
     it('commits nothing, runs no suite, and puts back the committed bytes, when only the read’s time and the notes’ dates changed', () => {
       const later = structuredClone(copy);
       later.fetchedAt = '2026-12-22T10:31:00.000Z';
@@ -1432,7 +1480,7 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     const step = stepBody(yml, 'Push');
     const FILE_PATH = 'data/volleyball/club-rosters.json';
 
-    function push(opts: { moved?: boolean; rewrite?: boolean; suite?: number; refuse?: boolean }) {
+    function push(opts: { moved?: boolean; rewrite?: boolean; suite?: number; sleep?: number; timeout?: string; refuse?: boolean }) {
       const dir = mkdtempSync(path.join(tmpdir(), 'club-roster-push-'));
       try {
         const run = (cwd: string, ...args: string[]) => {
@@ -1477,7 +1525,7 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
           [
             '#!/usr/bin/env bash',
             '[ "$1" = --silent ] && shift',
-            'if [ "$1" = test ]; then echo "suite on $(cat clubs.txt) / $(cat data/volleyball/club-rosters.json)" >> "$CALLS"; exit "$SUITE_STATUS"; fi',
+            'if [ "$1" = test ]; then echo "suite on $(cat clubs.txt) / $(cat data/volleyball/club-rosters.json)" >> "$CALLS"; [ "$SUITE_SLEEP" = 0 ] || exec sleep "$SUITE_SLEEP"; exit "$SUITE_STATUS"; fi',
             'if [ "$1" = moved-club-ties:volleyball ] && [ "$2" = --write ]; then echo "write" >> "$CALLS"; [ -z "$REWRITE" ] || echo \'{"copy": 2, "staleCitations": 1}\' > data/volleyball/club-rosters.json; exit 0; fi',
             'exit 9',
             '',
@@ -1491,7 +1539,7 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
         const r = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(step).replace(/sleep \$\(\(i \* 5\)\)/g, 'true')], {
           cwd: repo,
           encoding: 'utf8',
-          env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, RUNNER_TEMP: temp, GITHUB_OUTPUT: out, GITHUB_REF_NAME: 'main', SUITE_STATUS: String(opts.suite ?? 0), REWRITE: opts.rewrite ? '1' : '', CALLS: calls },
+          env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, RUNNER_TEMP: temp, GITHUB_OUTPUT: out, GITHUB_REF_NAME: 'main', SUITE_STATUS: String(opts.suite ?? 0), SUITE_SLEEP: String(opts.sleep ?? 0), SUITE_TIMEOUT: opts.timeout ?? /SUITE_TIMEOUT: (\S+)/.exec(step)![1], REWRITE: opts.rewrite ? '1' : '', CALLS: calls },
         });
         const reasonFile = path.join(temp, 'held-reason.txt');
         return {
@@ -1538,7 +1586,16 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
       expect(r.output).toBe('state=held\n');
       expect(r.log).toEqual(['a tie moved', 'base']);
       expect(r.pushed).toBe('{"copy": 1}');
-      expect(r.reason).toContain('the whole suite (pnpm test) failed, so nothing was pushed');
+      expect(r.reason).toContain('the whole suite (pnpm test) failed or did not finish within 10m, so nothing was pushed');
+    });
+
+    it('holds, and pushes nothing, when the suite does not finish in time after the rebase', () => {
+      expect(step).toMatch(/^\s+SUITE_TIMEOUT: \d+m$/m);
+      const r = push({ moved: true, sleep: 30, timeout: '1s' });
+      expect(r.status).toBe(0);
+      expect(r.output).toBe('state=held\n');
+      expect(r.log).toEqual(['a tie moved', 'base']);
+      expect(r.reason).toContain('did not finish within 1s, so nothing was pushed');
     });
 
     it('fails the step after three refused pushes, saying so in its output for the issue', () => {

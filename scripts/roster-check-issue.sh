@@ -41,11 +41,13 @@ run="${RUN_URL:-this run}"
 now="$(date -u +'%Y-%m-%d %H:%M UTC')"
 fenced="$(dirname "$0")/fenced-block.sh"
 
-# "<number> <state>" of the most recent issue of exactly this title, open or closed; empty when there is none.
+# "<number> <state> <open issues of the title>" of the issue of exactly this title: the newest open one, else the most
+# recent closed one; empty when there is none. Two open ones (a person opened one by hand): the newest open one is the
+# one, and the log says so.
 found="$(gh issue list --state all --limit 100 --search "in:title \"$title\"" --json number,title,state \
-  --jq "map(select(.title == \"$title\")) | sort_by(.number) | last | select(. != null) | \"\(.number) \(.state)\"")"
-number="${found%% *}"
-state="${found#* }"
+  --jq "map(select(.title == \"$title\")) | sort_by(.number) | map(select(.state == \"OPEN\")) as \$opened | (\$opened | last) // last | select(. != null) | \"\(.number) \(.state) \(\$opened | length)\"")"
+read -r number state open <<< "$found" || true
+if [ "${open:-0}" -gt 1 ]; then echo "club roster check: $sport ($open open issues carry the title; #$number, the newest, is the one this run writes)"; fi
 
 isnum() { [[ "${1:-}" =~ ^[0-9]+$ ]]; }
 # A count as the heading shows it: a number, or "did not run".
@@ -58,6 +60,10 @@ isnum "${MOVED_ROWS:-}" && isnum "${COMPARE_ROWS:-}" || ran=false
 push="${PUSH:-}"
 
 reason() { bash "$fenced" "${HELD_REASON:-}" 6000 "(no reason recorded: see the run's log)"; }
+# A report's text: a report that ran (its row count is a number) and printed nothing is not one that did not run.
+report() { # <file> <rows>
+  if isnum "${2:-}"; then bash "$fenced" "${1:-}" 25000 "(the report ran and printed nothing)"; else bash "$fenced" "${1:-}" 25000; fi
+}
 
 if [ "${HELD:-}" = true ] || [ "$push" = held ] || [ "$push" = failed ] || [ "$moved" -gt 0 ] || [ "$compared" -gt 0 ]; then
   body="$(mktemp)"
@@ -93,22 +99,23 @@ if [ "${HELD:-}" = true ] || [ "$push" = held ] || [ "$push" = failed ] || [ "$m
     fi
     echo "**Current ties whose cited league roster no longer backs them ($(shown "${MOVED_ROWS:-}")); past ties stored in the copy: $(shown "${PAST_ROWS:-}"); ties resting on a carried-forward roster: $(shown "${CARRIED_ROWS:-}") (neither of the last two is a reason to keep this open)**"
     echo
-    bash "$fenced" "${MOVED_REPORT:-}" 25000
+    report "${MOVED_REPORT:-}" "${MOVED_ROWS:-}"
     echo
     echo "**Matches clubs.json does not cite yet ($(shown "${COMPARE_ROWS:-}"); pnpm compare-club-rosters:$sport)**"
     echo
-    bash "$fenced" "${COMPARE_REPORT:-}" 25000
+    report "${COMPARE_REPORT:-}" "${COMPARE_ROWS:-}"
     echo
     echo "This issue is edited in place by each weekly run, closed by the first run that finds both reports empty, and reopened by the next run that finds something (scripts/roster-check-issue.sh)."
   } > "$body"
   if [ -n "$number" ]; then
+    # The body first: a failure between the two never leaves a reopened issue showing an old body.
+    gh issue edit "$number" --body-file "$body" >/dev/null
     if [ "$state" != OPEN ]; then
       gh issue reopen "$number" >/dev/null
       verb=reopened
     else
       verb=updated
     fi
-    gh issue edit "$number" --body-file "$body" >/dev/null
     echo "club roster check: $sport (issue #$number $verb)"
   else
     gh issue create --title "$title" --body-file "$body" >/dev/null

@@ -26,6 +26,7 @@
     "compare-club-rosters:volleyball": "SCVAL_SPORT=volleyball tsx scripts/compare-club-rosters.ts",
     "moved-club-ties:volleyball": "SCVAL_SPORT=volleyball tsx scripts/moved-club-ties.ts",
     "club-rosters-changed": "tsx scripts/club-rosters-changed.ts",
+    "stale-citations-check": "tsx scripts/stale-citations-check.ts",
     "fetch-club-rosters:basketball": "node scripts/fetch-club-rosters-passport.mjs",
     "fetch-club-rosters:basketball-circuitstats": "node scripts/fetch-club-rosters-circuitstats.mjs",
     "compare-club-rosters:basketball": "SCVAL_SPORT=basketball tsx scripts/compare-club-rosters.ts",

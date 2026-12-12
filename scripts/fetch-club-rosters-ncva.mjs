@@ -54,7 +54,11 @@
  * The 2026 league's 18s (classes 2025 and 2026) and the 2027 league's 13s (2031 and 2032) are not read.
  *
  * `clubSlugs` (a TM2Sign club name → the club's slug in data/volleyball/clubs.json) is hand-kept in the file
- * and carried over; a club with no entry is compared but never linked. The file is never rendered.
+ * and carried over, all but a name no team of the written copy has (carried teams count): when the source renames a
+ * club, its old name's entry is dropped and printed, so the copy never maps a club it holds no team of (a test
+ * refuses that), and the club names that are new and unmapped are printed. A person adds the new name to `clubSlugs` in
+ * the committed copy by hand; the next fetch keeps it. A club with no entry is compared but never linked. The file is
+ * never rendered.
  */
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -62,6 +66,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { parseFetchedAtFlag } from '../lib/cli-flags';
+import { clubKey } from '../lib/players/club-rosters';
 import { HttpClient } from '../lib/sources/http';
 import {
   TM2_SPACING_MS,
@@ -79,6 +84,23 @@ import {
 import { SPORT_ID } from '../lib/sports/current';
 import { runCliIfMain } from './cli';
 import { carryForward, withCarryNote } from './lib/club-rosters-carry.mjs';
+
+/**
+ * The `clubSlugs` a written copy keeps: the previous copy's entries for the clubs its teams (carried ones too) still
+ * name. `dropped`: the previous entries of a club no team names now (the source renamed it, or it left the league);
+ * `unmapped`: the clubs no team of the previous copy named that have no entry (new to the league, or a new name).
+ * @param {Record<string, string>} previous
+ * @param {Array<{ clubId: string | number, url: string }>} previousTeams
+ * @param {Array<{ clubId: string | number, url: string }>} teams
+ */
+export function keptClubSlugs(previous, previousTeams, teams) {
+  const named = new Set(teams.map((t) => clubKey(t)));
+  const before = new Set(previousTeams.map((t) => clubKey(t)));
+  const clubSlugs = Object.fromEntries(Object.entries(previous).filter(([k]) => named.has(k)));
+  const dropped = Object.keys(previous).filter((k) => !named.has(k)).sort();
+  const unmapped = [...named].filter((k) => !(k in clubSlugs) && !before.has(k)).sort();
+  return { clubSlugs, dropped, unmapped };
+}
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'volleyball', 'club-rosters.json');
 const USAGE = 'Usage: pnpm fetch-club-rosters:volleyball [--dry-run] [--out <path>] [--fetched-at <iso>]';
@@ -261,6 +283,9 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
   });
   teams.splice(0, teams.length, ...carried.teams);
   if (carried.emptied + carried.gone > 0) console.log(`carried forward: ${carried.emptied} emptied, ${carried.gone} gone`);
+  const slugs = keptClubSlugs(previous?.clubSlugs ?? {}, previous?.teams ?? [], teams);
+  if (slugs.dropped.length > 0) console.log(`clubSlugs: dropped ${slugs.dropped.length} club name${slugs.dropped.length === 1 ? '' : 's'} no team of the copy has now: ${slugs.dropped.join(', ')}`);
+  if (slugs.unmapped.length > 0) console.log(`clubSlugs: ${slugs.unmapped.length} new club name${slugs.unmapped.length === 1 ? '' : 's'} with no record mapped: ${slugs.unmapped.join(', ')}`);
   const counts = {
     teams: teams.length,
     players: teams.reduce((n, t) => n + t.players.length, 0),
@@ -280,7 +305,7 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
       ...withCarryNote(notes, carried.note),
     ],
     leagues: carried.leagues,
-    clubSlugs: previous?.clubSlugs ?? {},
+    clubSlugs: slugs.clubSlugs,
     counts,
     teams,
   };

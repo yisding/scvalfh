@@ -14,8 +14,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ClubRostersFileSchema } from '../lib/players/club-rosters';
 import { changeLine, clubRostersContentKey, describeChange } from '../lib/players/club-rosters-change';
 import { main as changed } from '../scripts/club-rosters-changed';
-import { main as fetchRosters } from '../scripts/fetch-club-rosters-ncva.mjs';
+import { keptClubSlugs, main as fetchRosters } from '../scripts/fetch-club-rosters-ncva.mjs';
 import { carryForward, withCarryNote } from '../scripts/lib/club-rosters-carry.mjs';
+import { rosterUrl } from '../lib/sources/tm2sign';
 import { REPO } from './helpers';
 
 const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'tm2sign');
@@ -196,5 +197,35 @@ describe('a copy with carried-forward teams (owner decision, 2026-12-12)', () =>
     const again = refetch(first.after, (fresh) => fresh.slice(1), '2026-12-22T10:30:00.000Z');
     // Of the 36 listed, 1 more is not listed now; the 4 carried before stay carried and are not counted.
     expect(describeChange(first.after, again)).toMatchObject({ shrunk: [], newlyCarried: { emptied: 0, gone: 1 } });
+  });
+});
+
+describe('the change line names the club names that went and came (the club map is a person’s to repair)', () => {
+  const base = read(path.join(FIXTURES, 'roster-fetch-expected.json'));
+  const before = { ...base, clubSlugs: { ...base.clubSlugs, 'tm2-Other Club': 'other-club' } };
+  /** The league renames `from` as `to` in every team: the fetch drops the entry no team names now (keptClubSlugs). */
+  const renamed = (names: Record<string, string>) => {
+    const teams = before.teams.map((t) => (String(t.clubId) in names ? { ...t, clubId: names[String(t.clubId)], clubName: names[String(t.clubId)] } : t));
+    return { ...before, teams, clubSlugs: keptClubSlugs(before.clubSlugs, before.teams, teams).clubSlugs };
+  };
+
+  it('a club renamed at the source: its old name no longer in the league, its new one with no record mapped', () => {
+    const c = describeChange(before, renamed({ 'Other Club': 'Other Club VBC' }));
+    expect(c.clubs).toEqual({ gone: ['tm2-Other Club'], unmapped: ['tm2-Other Club VBC'] });
+    expect(changeLine(c)).toContain('; 1 club names no longer in the league: Other Club; 1 new club names with no record mapped: Other Club VBC');
+  });
+
+  it('names neither once a person maps the new name, nor for a name the copy already held unmapped', () => {
+    const after = renamed({ 'Other Club': 'Other Club VBC' });
+    const mapped = { ...after, clubSlugs: { ...after.clubSlugs, 'tm2-Other Club VBC': 'other-club' } };
+    expect(describeChange(after, mapped).clubs).toEqual({ gone: [], unmapped: [] });
+    expect(describeChange(base, base).clubs).toEqual({ gone: [], unmapped: [] });
+    expect(changeLine(describeChange(base, base))).not.toContain('club names');
+  });
+
+  it('shows five names, then how many more', () => {
+    const teams = Array.from({ length: 7 }, (_, i) => ({ ...base.teams[0], clubId: `New ${i}`, clubName: `New ${i}`, teamId: 9500 + i, url: rosterUrl(9500 + i) }));
+    const c = describeChange(base, { ...base, teams: [...base.teams, ...teams] });
+    expect(changeLine(c)).toContain('; 7 new club names with no record mapped: New 0, New 1, New 2, New 3, New 4 and 2 more');
   });
 });

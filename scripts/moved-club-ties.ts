@@ -9,8 +9,10 @@
  *   pnpm moved-club-ties:volleyball --json <path>    also write {findings, past, carried} to <path>
  *   pnpm moved-club-ties:volleyball --write          store the findings in the copy (`staleCitations`), then print the report
  *
- * Run `--write` after every fetch of the copy (the weekly workflow does, right after its fetch, and again after a rebase;
- * README, "Club rosters in the other sports"): tests/club-rosters-file.test.ts requires every problem `checkCitations` finds
+ * Run `--write` after a fetch of the copy (the weekly workflow does, right after its fetch, and again after a rebase;
+ * README, "Club rosters in the other sports"), and for the pull-request skew (a tie merged after the weekly commit), never to
+ * make a hand-edited tie pass: it prints each entry it newly stores, and `ci` fails a pull request that stores an entry for
+ * a tie it adds or edits (scripts/stale-citations-check.ts). tests/club-rosters-file.test.ts requires every problem `checkCitations` finds
  * to be named in `staleCitations`, so a copy fresh from the fetch, which writes no list, fails it until the list is written.
  * The list is written by this command and never by hand; it is left out when there are no findings. `--write` changes
  * nothing else in the file. Without it the command reads and reports only: a person moves the tie in clubs.json.
@@ -29,7 +31,7 @@ import path from 'node:path';
 import { validateData } from '../lib/data-file';
 import { ClubRostersFileSchema } from '../lib/players/club-rosters';
 import { getClubsFile } from '../lib/players/clubs';
-import { findCarriedTies, findMovedTies, formatCarriedTies, formatMovedTies, formatPastFindings, writeStaleCitations } from '../lib/players/moved-ties';
+import { findCarriedTies, findMovedTies, formatCarriedTies, formatMovedTies, formatNewlyStored, formatPastFindings, writeStaleCitations } from '../lib/players/moved-ties';
 import { DATA_DIR } from '../lib/sports/current';
 import { getTeamBySlug } from '../lib/teams';
 import { runCliIfMain } from './cli';
@@ -53,6 +55,8 @@ export function main(argv: readonly string[] = process.argv.slice(2)): number {
     const written = writeStaleCitations(text, ties);
     if (written.text !== text) writeFileSync(at, written.text);
     console.log(`stored ${written.stale.length} stale citations in ${path.relative(process.cwd(), at)}${written.text === text ? ' (unchanged)' : ''}`);
+    // Never a silent bypass: each entry this write adds is a tie the suite no longer asks the copy to back.
+    for (const line of formatNewlyStored(file.staleCitations ?? [], written.stale, ties)) console.log(line);
   }
   const school = (slug: string) => getTeamBySlug(slug)?.name ?? slug;
   const carried = findCarriedTies(ties, file);

@@ -132,6 +132,20 @@ jobs:
             pnpm -s roster-drift --all --github
           fi
 
+      # A pull request that stores a stale citation (data/volleyball/club-rosters.json `staleCitations`) for a tie it adds
+      # or edits in data/volleyball/clubs.json fails here: `pnpm moved-club-ties:volleyball --write` stores whatever the
+      # copy does not back, so run after a hand edit it would excuse a wrong tie from the suite. The comparison with the
+      # base is Roster drift's (git show of the base branch's files). The weekly roster check's commits are pushes to main,
+      # so they are not subject to it.
+      - name: Stale citations
+        if: github.base_ref != ''
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
+          pnpm -s stale-citations-check --base "origin/$BASE_REF" --github
+
   # The field hockey `next build`, its three build assertions, then the server: the smoke and, outside a pull
   # request, the axe pass. One build serves all of them (it used to be made twice, here and in gates).
   a11y:

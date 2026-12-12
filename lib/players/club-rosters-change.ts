@@ -20,6 +20,7 @@
  */
 
 import { contentKey, normalizeKeys } from '../stable-json';
+import { clubKey } from './club-rosters';
 
 /** The parts of the file this module reads (the schema, lib/players/club-rosters.ts, holds the rest). */
 export interface CopyShape {
@@ -27,7 +28,8 @@ export interface CopyShape {
   notes: readonly string[];
   /** The citations the copy does not back (lib/players/moved-ties.ts): part of the content key like everything else. */
   staleCitations?: readonly unknown[] | undefined;
-  teams: ReadonlyArray<{ league: string; url: string; players: readonly unknown[]; carriedForward?: { reason: 'emptied' | 'gone' } | undefined }>;
+  clubSlugs?: Readonly<Record<string, string>> | undefined;
+  teams: ReadonlyArray<{ league: string; url: string; clubId?: string | number | undefined; players: readonly unknown[]; carriedForward?: { reason: 'emptied' | 'gone' } | undefined }>;
 }
 
 /** A league in which more than this share of the teams it listed are newly not listed is not committed. */
@@ -52,6 +54,12 @@ export interface CopyChange {
   rosters: { added: number; dropped: number; changed: number };
   /** Teams carried forward in the new copy that were not carried in the committed one, by why (emptied at the source, or no longer listed). */
   newlyCarried: { emptied: number; gone: number };
+  /**
+   * Club names: `gone`, the mapped names the new copy no longer maps (no team of it names them now: the source renamed the
+   * club, or it left; the fetch drops such an entry); `unmapped`, the names no team of the committed copy had that no
+   * record is mapped to (a new club, or a club's new name: a person adds it to clubSlugs in the copy by hand).
+   */
+  clubs: { gone: string[]; unmapped: string[] };
   /** A league the source answered short for, as "ncva-power-2026: 520 of the 588 teams it listed are not listed now"; empty for a refetch fit to commit. */
   shrunk: string[];
 }
@@ -76,6 +84,12 @@ export function describeChange(before: CopyShape, after: CopyShape): CopyChange 
     .filter(([league, n]) => (unlisted.get(league) ?? 0) > n * SHRINK_LIMIT)
     .map(([league, n]) => `${league}: ${unlisted.get(league)} of the ${n} teams it listed are not listed now`);
   const newly = after.teams.filter((t) => t.carriedForward && !was.get(t.url)?.carriedForward);
+  const keysOf = (file: CopyShape) => new Set(file.teams.flatMap((t) => (t.clubId === undefined ? [] : [clubKey({ clubId: t.clubId, url: t.url })])));
+  const [clubsBefore, clubsAfter] = [keysOf(before), keysOf(after)];
+  const clubs = {
+    gone: Object.keys(before.clubSlugs ?? {}).filter((k) => !(k in (after.clubSlugs ?? {})) && !clubsAfter.has(k)).sort(),
+    unmapped: [...clubsAfter].filter((k) => !clubsBefore.has(k) && !(k in (after.clubSlugs ?? {}))).sort(),
+  };
   const sum = (file: CopyShape) => file.teams.reduce((n, t) => n + t.players.length, 0);
   return {
     changed: clubRostersContentKey(before) !== clubRostersContentKey(after),
@@ -87,10 +101,17 @@ export function describeChange(before: CopyShape, after: CopyShape): CopyChange 
       dropped: [...was.keys()].filter((u) => !now.has(u)).length,
       changed: [...now].filter(([u, t]) => was.has(u) && teamKey(was.get(u)!) !== teamKey(t)).length,
     },
+    clubs,
     newlyCarried: { emptied: newly.filter((t) => t.carriedForward?.reason === 'emptied').length, gone: newly.filter((t) => t.carriedForward?.reason === 'gone').length },
     shrunk,
   };
 }
+
+/** Up to five club names as a person reads them ("RAGE VBC"), then how many more. */
+const names = (keys: readonly string[]): string => {
+  const shown = keys.slice(0, 5).map((k) => k.replace(/^tm2-/, ''));
+  return keys.length > 5 ? `${shown.join(', ')} and ${keys.length - 5} more` : shown.join(', ');
+};
 
 /** One line for the commit message and the run's summary. */
 export function changeLine(c: CopyChange): string {
@@ -99,6 +120,8 @@ export function changeLine(c: CopyChange): string {
   return (
     `${c.teams.after} teams, ${c.players.after} players (${c.players.before} before); ${r.changed} rosters changed, ${r.added} added, ${r.dropped} dropped` +
     (carried > 0 ? `; ${carried} newly carried forward (${c.newlyCarried.emptied} emptied at the source, ${c.newlyCarried.gone} no longer listed: their last-read players kept, owner decision 2026-12-12)` : '') +
-    (c.stale.after > 0 ? `; ${c.stale.after} citations not backed` : '')
+    (c.stale.after > 0 ? `; ${c.stale.after} citations not backed` : '') +
+    (c.clubs.gone.length > 0 ? `; ${c.clubs.gone.length} club names no longer in the league: ${names(c.clubs.gone)}` : '') +
+    (c.clubs.unmapped.length > 0 ? `; ${c.clubs.unmapped.length} new club names with no record mapped: ${names(c.clubs.unmapped)}` : '')
   );
 }

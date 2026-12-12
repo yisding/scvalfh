@@ -23,7 +23,8 @@
  *
  * Which citations: a tie of ANY status (current, past, unknown) and a source of any kind whose address is a team of the
  * copy (found by address, and a TM2Sign roster also by the team's row id in it, lib/sources/tm2sign.ts `rosterTeamId`);
- * and a `league-roster` source with a TM2Sign roster address the copy does not have, unless its `sourceDate` is a club
+ * and a source of any kind (`league-roster`, `other`, `club-site`) with a TM2Sign roster address the copy does not have,
+ * unless its `sourceDate` is a club
  * season ("2025-26") the copy does not keep (`leagues[].clubSeason`): a 2023-24 roster behind a past tie names a season the
  * copy never held. A `sourceDate` of any other form is checked, not skipped (the clubs schema leaves it free text). Only a
  * current tie's problem is a row of the report that a person must act on (`findMovedTies` gives `status`); a past tie's is
@@ -48,6 +49,7 @@ import {
   type ClubRostersFile,
   type StaleCitationKind,
 } from './club-rosters';
+import { normalizeKeys } from '../stable-json';
 import { nameKey } from './name-compare';
 
 /** What the check reads of a tie: the pages' `ClubAffiliation`, or a membership with the row's name and school added. */
@@ -85,6 +87,10 @@ export interface CheckedCitation {
   spelledAs: string[];
 }
 
+/** Whether a `name-differs` finding is the roster going back to her own name, where the tie gives another (`rosterName`). */
+const isRevert = (tie: Pick<TieToCheck, 'fullName'>, source: Pick<Source, 'rosterName'>, spelledAs: readonly string[]): boolean =>
+  source.rosterName !== undefined && spelledAs.some((n) => nameKey(n) === nameKey(tie.fullName));
+
 /** A club season as a source dates a league roster ("2025-26"). */
 const SEASON = /^\d{4}-\d{2}$/;
 
@@ -105,7 +111,7 @@ export function checkCitations(ties: readonly TieToCheck[], file: ClubRostersFil
       const rowId = rosterTeamId(source.url);
       const team = byUrl.get(source.url) ?? (rowId === null ? undefined : byRowId.get(rowId));
       if (team === undefined) {
-        if (source.kind !== LEAGUE_ROSTER_KIND || rowId === null) continue;
+        if (rowId === null) continue;
         if (source.sourceDate !== null && SEASON.test(source.sourceDate) && !kept.has(source.sourceDate)) continue;
       }
       seen.add(source.url);
@@ -133,7 +139,8 @@ function problemsOf(file: ClubRostersFile, team: ClubRosterTeam | undefined, tie
     const rows = team.classYears !== undefined ? team.players : team.players.filter((p) => p.gradYear === stated);
     const key = nameKey(listedAs(tie, source));
     if (!rows.some((p) => nameKey(rosterName(p)) === key)) {
-      spelledAs = rows.map(rosterName).filter((n) => anotherFormOfHer(tie, source, n));
+      // Her own name, where the tie says the roster spelled it otherwise, is the roster going back to it.
+      spelledAs = rows.map(rosterName).filter((n) => anotherFormOfHer(tie, source, n) || (source.rosterName !== undefined && nameKey(n) === nameKey(tie.fullName)));
       problems.push(spelledAs.length > 0 ? 'name-differs' : 'not-listed');
     }
   }
@@ -173,6 +180,11 @@ export interface MovedTie {
   rosterPlayers: number | null;
   /** For `name-differs`: how the roster spells her name now. */
   spelledAs: string[];
+  /** For `name-differs`: the roster lists her own name again, where the tie gives a `rosterName` (remove it). */
+  reverted: boolean;
+  /** The cited team's club as the source names it now, and the record the copy maps that name to (null: none). */
+  teamClub: string | null;
+  teamClubMappedTo: string | null;
   nowOn: NowOn[];
 }
 
@@ -196,6 +208,9 @@ export function findMovedTies(ties: readonly TieToCheck[], file: ClubRostersFile
       citedTeam: team?.teamName ?? null,
       rosterPlayers: team?.players.length ?? null,
       spelledAs,
+      reverted: isRevert(tie, source, spelledAs),
+      teamClub: team?.clubName ?? null,
+      teamClubMappedTo: team === undefined ? null : (file.clubSlugs[clubKey(team)] ?? null),
       nowOn: nowOn(file, tie, source, team?.league ?? leaguesOfSeason(file, source.sourceDate), source.url),
     });
   }
@@ -292,8 +307,14 @@ function nowOn(file: ClubRostersFile, tie: TieToCheck, source: Source, leagues: 
 const PROBLEM: Record<StaleCitationKind, (f: MovedTie) => string> = {
   'roster-gone': () => 'roster gone from the kept copy (the league dropped the team, or the fetch now reads another of its rows)',
   'not-listed': (f) => (f.rosterPlayers === 0 ? 'the roster lists no players (it never did, or the copy was written before emptied rosters were carried forward)' : `the roster lists ${f.rosterPlayers} players and none is her`),
-  'name-differs': (f) => `the roster now spells her name ${f.spelledAs.map((n) => `"${n}"`).join(' or ')}: set the tie's rosterName, or she is another player`,
-  'club-differs': () => "the roster's team is another club's now (or a club the copy does not map)",
+  'name-differs': (f) =>
+    f.reverted
+      ? `the roster lists her under her own name again, ${f.spelledAs.map((n) => `"${n}"`).join(' or ')}: remove the tie's rosterName`
+      : `this may be another player: check the school roster before setting the tie's rosterName to ${f.spelledAs.map((n) => `"${n}"`).join(' or ')} (the roster now lists that, not her name as the tie gives it)`,
+  'club-differs': (f) =>
+    f.teamClubMappedTo === null
+      ? `the source now calls the team's club "${f.teamClub}", which no record is mapped to: if it is ${f.club} renamed, add it to clubSlugs in the copy; otherwise the team is another club's now`
+      : `the team is "${f.teamClub}"'s now, which the copy maps to ${f.teamClubMappedTo}, not ${f.club}`,
   'team-differs': () => "the team's name or age group is not the one the tie's quote gives (renamed, or moved to another age group)",
 };
 
@@ -357,4 +378,62 @@ export function formatCarriedTies(carried: readonly CarriedTie[], school: (slug:
     lines.push(`  the source ${c.reason === 'emptied' ? 'lists nobody on it' : 'no longer lists the team'} since ${c.since}; the players are those of the read of ${c.lastListed}`);
   }
   return `${lines.join('\n')}\n`;
+}
+
+/**
+ * What `--write` prints of the entries it adds (none when it adds none): a warning line, then each entry with the tie's
+ * name, so a write after a hand edit is never a silent way past the suite.
+ */
+export function formatNewlyStored(previous: readonly StaleCitation[], stored: readonly StaleCitation[], ties: readonly Pick<TieToCheck, 'playerId' | 'fullName'>[]): string[] {
+  const entry = (c: StaleCitation) => `${c.playerId}\n${c.url}\n${c.kind}`;
+  const had = new Set(previous.map(entry));
+  const added = stored.filter((c) => !had.has(entry(c)));
+  if (added.length === 0) return [];
+  const name = new Map(ties.map((t) => [t.playerId, t.fullName]));
+  return [
+    `newly stored, so now excused from the test suite (${added.length}): each must be a tie the source moved, not one just added or edited by hand (a pull request that stores an entry for a tie it adds or edits fails ci's Stale citations step):`,
+    ...added.map((c) => `  ${c.playerId} (${name.get(c.playerId) ?? '?'}) ${c.kind} ${c.url}`),
+  ];
+}
+
+/** What the pull-request check reads of a membership of clubs.json: who, which club, and the sources. */
+export interface MembershipForCheck {
+  playerId: string;
+  club: string;
+  clubTeam?: string | null;
+  status: string;
+  sources: ReadonlyArray<{ url: string }>;
+}
+
+/** Each (player, address) a membership cites, with what the tie says there: the club, its team, the status, the source. */
+function citedAs(memberships: readonly MembershipForCheck[]): Map<string, string> {
+  const out = new Map<string, string[]>();
+  for (const m of memberships) {
+    for (const s of m.sources) {
+      const key = `${m.playerId}\n${s.url}`;
+      out.set(key, [...(out.get(key) ?? []), JSON.stringify(normalizeKeys({ club: m.club, clubTeam: m.clubTeam ?? null, status: m.status, source: s }))]);
+    }
+  }
+  return new Map([...out].map(([k, v]) => [k, v.sort().join('\n')]));
+}
+
+/**
+ * The stale-citation entries a change (a pull request) adds for a tie source that the same change adds or edits in
+ * clubs.json: `--write` run after a hand edit stores whatever the copy does not back, so an entry of a tie the change itself
+ * wrote is a tie the source never moved, excused from the suite by the change that made it (scripts/stale-citations-check.ts,
+ * the `ci` step on a pull request). The weekly run's entries are pushes to main, never a pull request's, and an entry a
+ * change adds for a tie it leaves as it was (the pull-request skew: the copy moved under it) is allowed.
+ */
+export function staleEntriesForEditedTies(
+  before: { memberships: readonly MembershipForCheck[]; stale: readonly StaleCitation[] },
+  after: { memberships: readonly MembershipForCheck[]; stale: readonly StaleCitation[] },
+): StaleCitation[] {
+  const entry = (c: StaleCitation) => `${c.playerId}\n${c.url}\n${c.kind}`;
+  const had = new Set(before.stale.map(entry));
+  const [then, now] = [citedAs(before.memberships), citedAs(after.memberships)];
+  return after.stale.filter((c) => {
+    if (had.has(entry(c))) return false;
+    const key = `${c.playerId}\n${c.url}`;
+    return now.has(key) && now.get(key) !== then.get(key);
+  });
 }

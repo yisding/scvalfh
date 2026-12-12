@@ -388,7 +388,9 @@ dates until the fetch's league list is rolled, and finds nothing new). Its steps
 - `pnpm moved-club-ties:volleyball --write` stores in the copy, as `staleCitations`, every problem that
   `lib/players/moved-ties.ts` `checkCitations` (the one rule for "the copy backs this citation") finds with a citation of
   one of its rosters, by a tie of any status, kind for kind (the key is left out when there are none, so today's file is
-  unchanged). The fetch writes no such list, so **run `--write` after a fetch you run by hand too**;
+  unchanged). The fetch writes no such list, so **run `--write` after a fetch you run by hand too**. It is for after a
+  fetch (and for the pull-request skew below), never after a hand edit of `clubs.json`: it prints each entry it adds under
+  a warning, and `ci` fails a pull request that stores an entry for a tie it adds or edits (below);
 - `pnpm club-rosters-changed <committed> <refetched>` decides whether the copy changed. The fetch dates the read, so a
   week with no roster change still writes different bytes: the copy is judged by its content key (everything but
   `fetchedAt` and the dates in the notes, so the stored list and each team's `carriedForward` are in it: a team newly
@@ -433,6 +435,50 @@ could not be written. One skew this workflow cannot close: a pull request whose 
 that merges after it is a tree nobody tested. If it adds or edits a tie on a roster the commit changed, `ci` on `main`
 goes red on `tests/club-rosters-file.test.ts` ("… not in staleCitations"); a person runs `pnpm moved-club-ties:volleyball
 --write` and commits the copy (or fixes the tie), or waits for the next weekly run, which stores the citation.
+
+**`--write` is no way past the suite.** A tie a person adds or edits that the copy does not back fails
+`tests/club-rosters-file.test.ts`; `--write` run after that edit would store the citation and make the test pass. So
+`--write` prints every entry it adds ("newly stored, so now excused from the test suite (N): …", one line per entry with
+the player's name), and `ci`'s "Stale citations" step (`pnpm stale-citations-check --base origin/main`,
+`scripts/stale-citations-check.ts`, the rule `lib/players/moved-ties.ts` `staleEntriesForEditedTies`) fails a pull request
+that stores an entry for a tie source the same change adds or edits (its club, club team, status or the source itself). An
+entry for a tie the change leaves as it was is allowed: that is the skew above, the copy moved under the tie. After a
+hand edit, fix the tie until the suite passes; never store its citation.
+
+**When a refresh is refused, or fails every week.** The issue's first block says why and what to do:
+
+- *Refused as short* ("… not listed now"). A short answer from the source, a list cut off for a week: do nothing; the
+  next weekly run reads again. If it repeats because the league's event is really gone, or because the fetch's `LEAGUES`
+  was rolled to a new season (the 2026 league's teams are then all "not listed now"), refresh by hand, check, and commit:
+
+  ```sh
+  pnpm fetch-club-rosters:volleyball
+  pnpm --silent moved-club-ties:volleyball --write
+  git show HEAD:data/volleyball/club-rosters.json > /tmp/committed.json
+  pnpm club-rosters-changed /tmp/committed.json data/volleyball/club-rosters.json   # still prints refused: read its counts
+  pnpm test
+  git add data/volleyball/club-rosters.json && git commit -m 'data: refresh volleyball club rosters by hand'
+  ```
+
+  There is no per-league override: one hand refresh is the decision that the league's answer is real.
+- *The fetch fails* every week with a 404 on a league's team list: the event is gone. Remove it from `LEAGUES` in
+  `scripts/fetch-club-rosters-ncva.mjs` (and its ties' citations go `roster-gone` once a hand refresh is committed as
+  above).
+
+**A club renamed at the source.** The copy maps a league's club to its `clubs.json` record through `clubSlugs`, kept by
+hand. The fetch keeps an entry only while a team of the copy (a carried one included) names the club, and prints the
+entries it drops and the new names no record is mapped to; the commit line and the issue say "N club names no longer in
+the league: …; M new club names with no record mapped: …". The ties on the renamed club's teams turn up as
+`club-differs`, whose row names the team's club now and says whether that name is mapped to no record (the club renamed,
+or a new club) or to another record. The remedy is a hand edit: add the new name (`"tm2-<club name>": "<slug>"`) to
+`clubSlugs` in `data/volleyball/club-rosters.json` and commit it; the copy then holds a team of that name, so the suite
+passes, the next fetch keeps the entry, and the next `--write` drops the stored `club-differs` entries the map now backs.
+
+**The first weekly run commits once** even if no roster changed: the 2026 league's note in the committed copy was edited
+by hand (its count of second rows), and the fetch writes the note again. The content key keeps the notes' words (only
+their read dates are left out), so that one week reads as a change; every week after that with no roster change commits
+nothing.
+
 The workflow writes no tie: a person adds or moves each one in `data/volleyball/clubs.json`. It has its own concurrency
 group (`update-club-rosters-volleyball`), `contents: write` and `issues: write`, and needs no secret but the default token.
 The file is under `data/volleyball/`, so a commit of it builds the volleyball Worker and no other; no page imports or
@@ -3098,7 +3144,8 @@ pnpm club-rosters-changed <a> <b>       # whether a refetched copy differs from 
 Volleyball's is on a weekly cron from December 15 to the end of February ("The weekly volleyball roster check", above);
 the other two are not: run one when its club season turns over (basketball in the spring) and compare again after a
 school's roster changes. Each fetch carries `clubSlugs` (a source's club → its `clubs.json` record, kept by hand) over
-from the file it replaces.
+from the file it replaces; volleyball's keeps only the entries for clubs the new copy holds, and prints the ones it drops
+and the new club names no record is mapped to ("A club renamed at the source", above).
 
 `pnpm moved-club-ties:volleyball` (`lib/players/moved-ties.ts`, `scripts/moved-club-ties.ts`) prints, for the ties of
 players on this season's rosters, each citation of a roster of the kept copy that the copy no longer backs. One rule,
@@ -3687,7 +3734,10 @@ What the test in step 3 does not find, because it is a season's own research and
 the tournament page's path in the season object, the CCS bracket ids in `lib/league-config/sections.ts`, the
 festival and upcoming-event configs (`lib/festival/`), the club-roster scripts' season constants (the fetch's
 `LEAGUES`, and so the weekly roster check's December dates, which fire on whatever weekday they fall until the league
-list is rolled), and volleyball's home page switch and the sitemap fixture of step 2.
+list is rolled), and volleyball's home page switch and the sitemap fixture of step 2. **Rolling volleyball's `LEAGUES`**
+drops a league whose teams the committed copy lists, so the weekly roster check refuses every refresh after it as short
+until a person refreshes by hand once and commits the copy ("The weekly volleyball roster check", "When a refresh is
+refused": the commands are there and in the issue).
 
 ### BVAL in the winter builds
 
