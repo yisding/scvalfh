@@ -14083,8 +14083,8 @@
       "basis": "Prep Hoops player page (server HTML) names Eamon Connor, class of 2028, who attends 'Galileo highschool in Northern California' (named in plain text, with no team link; the owner's decision of 2026-12-05 lets a page that names the school in plain text count) and 'plays club basketball for Bay City Warriors', linked to Prep Hoops' Bay City Warriors program page, a name of this club's. The page says the player has claimed it. The class year agrees with the roster's grade (11, the class of 2028), so rule (a); high. The page gives no date for the club line (the profile was created on 2025-06-30), so the status is unknown. Found 2026-12-07 by a probe of prephoops.com/player/<first-last>/ for every row of the schools added that day (the San Francisco AAA and the CCS independents); the page was read twice the same day."
     },
     {
-      "playerId": "pdd26bff1ea",
-      "name": "Rudy Lopez",
+      "playerId": "pe9caa30dba",
+      "name": "Rudy Lopez Jr.",
       "club": "south-bay-h2g",
       "clubTeam": "South Bay H2G 15U",
       "status": "current",
