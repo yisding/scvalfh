@@ -2550,7 +2550,8 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   a row that no roster row is named as, in a tier, is also compared with the roster rows named **another form of its
   name** (`isAnotherFormOf`: a nickname, a short form, a respelling, a middle name, or the same first name and a
   last name one letter apart; **since 2026-12-12** a trailing Jr., Sr., II, III or IV is no part of the last name,
-  so "Rudy Lopez Jr." is another form of "Rudy Lopez", never of "Randy Lopez"), under the same rules, and listed apart ("other-form match") for a person to check: a
+  so "Rudy Lopez Jr." is another form of "Rudy Lopez", never of "Randy Lopez", and two generations, "Jr." and "Sr.",
+  are two people), under the same rules, and listed apart ("other-form match") for a person to check: a
   nickname is weaker than a name. A row's own name always comes first; a roster row a tracked row is named as is
   never offered to another row at that school; a roster row two schools' rows could claim is `name-at-two-schools`
   (a row of the same last name comes before one whose last name is only close); and a row with no grade never takes
