@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T05:44:21.711Z",
+  "fetchedAt": "2026-12-12T06:37:07.467Z",
   "fixtures": [
     {
       "claims": {
@@ -17495,8 +17495,8 @@
             "away": {
               "city": "Salinas",
               "name": "North Salinas",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 4,
               "slug": "north-salinas",
               "teamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34"
             },
@@ -17509,13 +17509,13 @@
             "dateKey": "2026-12-11",
             "dateLocal": "2026-12-11T18:30:00",
             "dateUtc": "2026-12-12T02:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "San Jose",
               "name": "Cristo Rey San Jose Jesuit",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 1,
               "slug": "cristo-rey-san-jose",
               "teamId": "49ac8af1-0277-4a5c-bb79-7da46365404e"
             },
@@ -17528,13 +17528,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-10-27T15:00:47",
+              "maxprepsModifiedOn": "2026-12-12T06:00:21",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "neutral",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/cristo-rey-san-jose-jesuit-na-vs-north-salinas/12-11-2026/?c=a4ee019e-a27b-4fa4-9c19-cf30248b69bb",
@@ -17693,8 +17693,8 @@
             "away": {
               "city": "Monterey",
               "name": "Santa Catalina",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "santa-catalina",
               "teamId": "c3f83b47-6bab-4e25-ba49-9c3ffda74be8"
             },
@@ -17707,13 +17707,13 @@
             "dateKey": "2026-12-11",
             "dateLocal": "2026-12-11T13:00:00",
             "dateUtc": "2026-12-11T21:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Firebaugh",
               "name": "Firebaugh",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 1,
               "slug": null,
               "teamId": "87383687-b6d0-496d-be29-8613f9a90d3f"
             },
@@ -17726,13 +17726,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-09-21T16:13:22",
+              "maxprepsModifiedOn": "2026-12-12T06:05:28",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "neutral",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/firebaugh-vs-santa-catalina-monterey/12-11-2026/?c=df979a61-2e72-4fcb-867f-671180bc5087",
@@ -17825,8 +17825,8 @@
             "away": {
               "city": "Seaside",
               "name": "Seaside",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": "seaside",
               "teamId": "c8520624-627b-4936-a892-fdc7ccdefea7"
             },
@@ -17839,13 +17839,13 @@
             "dateKey": "2026-12-11",
             "dateLocal": "2026-12-11T17:00:00",
             "dateUtc": "2026-12-12T01:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Firebaugh",
               "name": "Firebaugh",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 2,
               "slug": null,
               "teamId": "87383687-b6d0-496d-be29-8613f9a90d3f"
             },
@@ -17858,13 +17858,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-09-21T16:13:37",
+              "maxprepsModifiedOn": "2026-12-12T06:00:24",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "neutral",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/firebaugh-vs-seaside/12-11-2026/?c=c838c039-8abb-4376-881b-26abd52bb133",
