@@ -163,6 +163,8 @@ describe('one season with two events, the first with its results held back and a
       ...view.ageGroupParams().map((p) => `/club-season/${p.season}/${p.key}/${p.ageGroup}`),
       ...view.roundParams().map((p) => `/club-season/${p.season}/${p.key}/${p.ageGroup}/${p.round}`),
       ...paths.map((p) => `/${p}`),
+      // A club's own page (item 6: the samples take two of them), made for every record of the clubs file.
+      ...(await import('../../lib/players/clubs')).getClubSlugs().map((slug) => `/clubs/${slug}`),
     ]);
     const { samples } = leagueSamples();
     expect(samples.length).toBeGreaterThan(2);
