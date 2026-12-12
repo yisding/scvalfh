@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T06:37:07.467Z",
+  "fetchedAt": "2026-12-12T07:12:06.134Z",
   "fixtures": [
     {
       "claims": {
@@ -18023,8 +18023,8 @@
             "away": {
               "city": "Soledad",
               "name": "Soledad",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 1,
               "slug": "soledad",
               "teamId": "41b63d87-2795-4ed9-9264-e6d7e19c5971"
             },
@@ -18037,13 +18037,13 @@
             "dateKey": "2026-12-11",
             "dateLocal": "2026-12-11T17:30:00",
             "dateUtc": "2026-12-12T01:30:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Selma",
               "name": "Selma",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 0,
               "slug": null,
               "teamId": "c8ad5e42-1eb1-4af4-a193-9d0a859b6123"
             },
@@ -18056,13 +18056,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-10T17:20:35",
+              "maxprepsModifiedOn": "2026-12-12T06:59:05",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/soccer/girls/match/selma-vs-soledad/12-11-2026/?c=13004279-6d6a-4c80-87be-15afbe2cb173",
