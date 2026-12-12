@@ -14,9 +14,10 @@ import { NCVA_EVENTS } from '../lib/ncva/events';
 import { ncvaFilePath } from '../lib/ncva/ncva';
 import { NcvaEventFileSchema, formatNcvaEventFile, isScored, type NcvaEventFile } from '../lib/ncva/schema';
 import { POLITE_USER_AGENT } from '../lib/sources/http';
-import { eventUrl } from '../lib/sources/tm2sign';
-import { EXIT_FLAG_TURNED_OFF, main, writeEventFile, type NcvaCapture } from '../scripts/fetch-ncva';
-import { decideWrite, lossAllowance, rejoinClubs } from '../scripts/lib/ncva-event';
+import { divisionsUrl, eventUrl } from '../lib/sources/tm2sign';
+import { EXIT_FLAG_TURNED_OFF, main, oneLine, replayGet, writeEventFile, type NcvaCapture, type NcvaRunStatus } from '../scripts/fetch-ncva';
+import { decideWrite, lossAllowance, rejoinClubs, withdrawalOnly, withholdResults } from '../scripts/lib/ncva-event';
+import { readEventWhole } from '../scripts/lib/ncva-read';
 import { REPO, runScript } from './helpers';
 import { POWER_LEAGUE, answer, committedClubSlugs, fixtureCapture, loadAssembledFixture } from './ncva-fixture';
 
@@ -319,6 +320,69 @@ describe('the decision to write', () => {
   });
 });
 
+/** Item 8's second review: only the withdrawal itself is exempt from the refresh's gate. */
+describe('the withdrawal alone', () => {
+  /** The fixture read with one round's flag off: that round's id, and the file the fetch makes of it. */
+  async function roundOff(edit: (capture: NcvaCapture) => void = () => {}) {
+    const capture = fixtureCapture();
+    const m = base.matches.find((x) => x.id === 826442)!;
+    const roundId = base.groups.find((g) => g.id === base.pools.find((p) => p.id === m.poolId)!.groupId)!.roundId;
+    answer<Row[]>(capture, 'scheduler-rounds?filter[event_division_id]=10254').find((r) => r.id === roundId)!.is_result_lookup_public_view_enabled = false;
+    edit(capture);
+    return { roundId, file: (await loadAssembledFixture({ capture })).file };
+  }
+
+  it('shapes a file under its flags as the fetch does: the assembly is withholdResults of the whole read', async () => {
+    const { file } = await roundOff();
+    // The same rule applied to the public file with the round's flag turned off gives the fetch's own file.
+    const turned = { ...clone(base), rounds: base.rounds.map((r) => ({ ...r, resultsPublic: file.rounds.find((x) => x.id === r.id)!.resultsPublic })) };
+    expect(withholdResults(turned).file).toEqual({ ...file, fetchedAt: base.fetchedAt });
+    expect(withholdResults(base)).toEqual({ file: base, leftOut: 0 });
+  });
+
+  it('is the committed file with exactly the newly withheld results and standings taken out, the flags as the source has them', async () => {
+    const { file: roundHidden } = await roundOff();
+    expect(withdrawalOnly(base, roundHidden)).toEqual({ ...roundHidden, fetchedAt: base.fetchedAt });
+    const capture = fixtureCapture();
+    (answer<{ schedulerEventProfile: Row }>(capture, 'events/2136').schedulerEventProfile).is_result_lookup_public_view_enabled = false;
+    const eventHidden = (await loadAssembledFixture({ capture })).file;
+    expect(withdrawalOnly(base, eventHidden)).toEqual({ ...eventHidden, fetchedAt: base.fetchedAt });
+    // The fetch's own decision takes it as a write of the same withdrawal, never a refusal.
+    expect(decideWrite(base, withdrawalOnly(base, eventHidden))).toMatchObject({ action: 'write', flagsTurnedOff: ['event 2136 (2026 NCVA Girls Power League)'], droppedScored: [] });
+  });
+
+  it('carries nothing else of the read: a new score in another round, a renamed team, an unmapped club all wait', async () => {
+    const { file: clean, roundId } = await roundOff();
+    const { file: busy } = await roundOff((capture) => {
+      // A score corrected in another age group's round, and a team row renamed with a club no record maps.
+      const page = answer<Envelope>(capture, 'scheduler-matches?filter[event_id]=2136&filter[event_division_id]=10251&page=1');
+      page.data.find((m) => m.id === 866043)!.position_two_score_one = 23;
+      const row = answer<Envelope>(capture, 'scheduler-teams?filter[event_id]=2136&page=1').data.find((t) => t.id === 265229)!;
+      row.name = 'A NEW NAME';
+      row.club_name = 'A CLUB NOBODY MAPPED';
+    });
+    expect(busy).not.toEqual(clean);
+    const alone = withdrawalOnly(base, busy);
+    expect(alone).toEqual(withdrawalOnly(base, clean));
+    expect(alone.matches.find((m) => m.id === 866043)!.points[0]).toEqual([25, 22]);
+    expect(JSON.stringify(alone)).not.toContain('A NEW NAME');
+    expect(alone.rounds.find((r) => r.id === roundId)!.resultsPublic).toBe(false);
+  });
+
+  it('turns no flag on: a round public in the read and hidden in the committed file stays hidden', async () => {
+    const { file: committed, roundId } = await roundOff();
+    // The committed file has the round hidden; the read has it public again and another round hidden.
+    const { file: read } = await roundOff();
+    const roundOfPool = (poolId: number) => read.groups.find((g) => g.id === read.pools.find((p) => p.id === poolId)!.groupId)!.roundId;
+    const other = read.rounds.find((r) => r.id !== roundId && r.resultsPublic && committed.matches.some((m) => isScored(m) && roundOfPool(m.poolId) === r.id))!;
+    const next = withholdResults({ ...clone(base), rounds: base.rounds.map((r) => (r.id === other.id ? { ...r, resultsPublic: false } : r)) }).file;
+    const alone = withdrawalOnly(committed, next);
+    expect(alone.rounds.find((r) => r.id === roundId)!.resultsPublic).toBe(false);
+    expect(alone.rounds.find((r) => r.id === other.id)!.resultsPublic).toBe(false);
+    expect(alone.matches.filter(isScored).length).toBeLessThan(committed.matches.filter(isScored).length);
+  });
+});
+
 describe('re-joining clubs', () => {
   it('rewrites only the club slugs, from the clubSlugs it is given', () => {
     const slugs = committedClubSlugs();
@@ -398,6 +462,100 @@ describe('scripts/fetch-ncva.ts', () => {
     const written = NcvaEventFileSchema.parse(JSON.parse(readFileSync(out, 'utf8')));
     expect(written.event.resultsPublic).toBe(false);
     expect(written.matches.filter(isScored)).toEqual([]);
+  });
+
+  it('prints no text from the source as a workflow command: names on one line, the flag warning by ids (review S3)', async () => {
+    writeFileSync(out, formatNcvaEventFile(base));
+    const capture = fixtureCapture();
+    const inject = '\n::error title=injected::a name ran a workflow command\r\n::stop-commands::x';
+    // A club no clubSlugs maps (printed in the report) and a round that was public and now is not (printed with its name).
+    answer<Envelope>(capture, 'scheduler-teams?filter[event_id]=2136&page=1').data.find((t) => t.id === 265229)!.club_name = `MANGO TIDE${inject}`;
+    const rounds = answer<Row[]>(capture, 'scheduler-rounds?filter[event_division_id]=10254');
+    const m = base.matches.find((x) => x.id === 826442)!;
+    const roundId = base.groups.find((g) => g.id === base.pools.find((p) => p.id === m.poolId)!.groupId)!.roundId;
+    const round = rounds.find((r) => r.id === roundId)!;
+    round.is_result_lookup_public_view_enabled = false;
+    round.name = `${String(round.name)}${inject}`;
+    expect(await run(upstream(capture).fetchImpl)).toBe(EXIT_FLAG_TURNED_OFF);
+    const printed = [...vi.mocked(console.log).mock.calls, ...vi.mocked(console.error).mock.calls].map((c) => c.map(String).join(' '));
+    const lines = printed.join('\n').split(/\r?\n|\r/);
+    // The names were printed (so the test reads the lines that carry them), each inside a line of its own.
+    expect(lines.filter((l) => l.includes('::error title=injected::')).length).toBeGreaterThanOrEqual(2);
+    // No workflow command at all: the refresh workflow prints this log with commands stopped, and its own ::warning,
+    // from the status, follows the log (item 8's second review). The ids-only line is still in the log.
+    expect(lines.filter((l) => l.startsWith('::'))).toEqual([]);
+    expect(lines).toContain(`fetch-ncva: power-league 2025-26 (event 2136): 1 public flag(s) turned off (round ${roundId}); their results are left out`);
+    expect(oneLine('a\nb\rc\u0085d\u2028e\u001bf')).toBe('a b c d e f');
+  });
+
+  it('with --withdrawals, a file written with a flag turned off also has its withdrawal alone there, its counts in the status', async () => {
+    writeFileSync(out, formatNcvaEventFile(base));
+    const w = path.join(dir, 'w');
+    const status = path.join(dir, 'status.json');
+    const capture = fixtureCapture();
+    (answer<{ schedulerEventProfile: Row }>(capture, 'events/2136').schedulerEventProfile).is_result_lookup_public_view_enabled = false;
+    expect(await run(upstream(capture).fetchImpl, ['--withdrawals', w, '--status', status])).toBe(EXIT_FLAG_TURNED_OFF);
+    const alone = NcvaEventFileSchema.parse(JSON.parse(readFileSync(path.join(w, 'ncva.json'), 'utf8')));
+    const written = NcvaEventFileSchema.parse(JSON.parse(readFileSync(out, 'utf8')));
+    expect(alone).toEqual(withdrawalOnly(base, written));
+    expect((JSON.parse(readFileSync(status, 'utf8')) as NcvaRunStatus).events[0].withdrawal).toEqual({ matches: alone.matches.length, scored: 0 });
+    // A write with no flag turned off writes none, and says so.
+    rmSync(w, { recursive: true });
+    writeFileSync(out, formatNcvaEventFile({ ...clone(base), matches: base.matches.slice(1) }));
+    expect(await run(upstream().fetchImpl, ['--withdrawals', w, '--status', status])).toBe(0);
+    expect(existsSync(w)).toBe(false);
+    expect((JSON.parse(readFileSync(status, 'utf8')) as NcvaRunStatus).events[0]).toMatchObject({ outcome: 'written', flagsTurnedOff: 0, withdrawal: null });
+    // Never the event files' folder.
+    await expect(run(upstream().fetchImpl, ['--withdrawals', dir])).rejects.toThrow(/--withdrawals .* is the event files' folder/);
+  });
+
+  it('refuses a --status or --capture inside the --withdrawals folder, before anything is read (the pull request\'s review)', async () => {
+    writeFileSync(out, formatNcvaEventFile(base));
+    const w = path.join(dir, 'w');
+    mkdirSync(w);
+    const alone = path.join(w, 'ncva.json');
+    writeFileSync(alone, 'a withdrawal alone\n');
+    for (const [flag, target] of [
+      ['--status', alone],
+      ['--capture', alone],
+      ['--status', path.join(w, 'sub', 'status.json')],
+      ['--capture', path.join(dir, 'x', '..', 'w', 'capture.json')],
+      ['--status', w],
+    ] as const) {
+      const { fetchImpl, calls } = upstream();
+      await expect(run(fetchImpl, ['--withdrawals', w, flag, target]), `${flag} ${target}`).rejects.toThrow(/is inside the --withdrawals folder/);
+      expect(calls, `${flag} ${target}`).toEqual([]);
+      expect(readFileSync(alone, 'utf8')).toBe('a withdrawal alone\n');
+    }
+    // Beside it is fine.
+    expect(await run(upstream().fetchImpl, ['--withdrawals', w, '--status', path.join(dir, 'status.json'), '--capture', path.join(dir, 'wcapture.json')])).toBe(0);
+  });
+
+  it('never reads a failed, empty, cut or malformed answer as a flag turned off: the read fails, nothing is written', async () => {
+    const committed = formatNcvaEventFile(base);
+    const w = path.join(dir, 'w');
+    for (const flag of [null, 'false', 0, undefined]) {
+      writeFileSync(out, committed);
+      const capture = fixtureCapture();
+      const profile = answer<{ schedulerEventProfile: Row }>(capture, 'events/2136').schedulerEventProfile;
+      if (flag === undefined) delete profile.is_result_lookup_public_view_enabled;
+      else profile.is_result_lookup_public_view_enabled = flag;
+      await expect(run(upstream(capture).fetchImpl, ['--withdrawals', w]), String(flag)).rejects.toThrow();
+      expect(readFileSync(out, 'utf8')).toBe(committed);
+      expect(existsSync(w)).toBe(false);
+    }
+    // An empty answer for the event, and a server error on it.
+    for (const body of [{}, null]) {
+      writeFileSync(out, committed);
+      const capture = fixtureCapture();
+      capture.answers.find((a) => a.url === eventUrl(2136))!.body = body;
+      await expect(run(upstream(capture).fetchImpl, ['--withdrawals', w])).rejects.toThrow();
+      expect(readFileSync(out, 'utf8')).toBe(committed);
+    }
+    const failing = (async () => new Response('busy', { status: 503 })) as typeof fetch;
+    await expect(run(failing, ['--withdrawals', w])).rejects.toThrow();
+    expect(readFileSync(out, 'utf8')).toBe(committed);
+    expect(existsSync(w)).toBe(false);
   });
 
   it('leaves the file as it was when no shown fact changed', async () => {
@@ -503,7 +661,7 @@ describe('scripts/fetch-ncva.ts', () => {
     expect(readFileSync(committed, 'utf8')).toBe(bytes);
     expect(readFileSync(out, 'utf8')).toBe(bytes);
     const saved = path.join(dir, 'saved.json');
-    expect(await main(['--dry-run', '--capture', saved], fetchImpl, opts)).toBe(0);
+    expect(await main(['--event', 'power-league', '--season', 'archive', '--dry-run', '--capture', saved], fetchImpl, opts)).toBe(0);
     expect((JSON.parse(readFileSync(saved, 'utf8')) as NcvaCapture).answers).toHaveLength(21);
   });
 
@@ -540,6 +698,192 @@ describe('scripts/fetch-ncva.ts', () => {
 
   it('knows only the registry\'s events', async () => {
     await expect(run(upstream().fetchImpl, ['--event', 'day', '--season', 'archive'])).rejects.toThrow(/no NCVA event day/);
-    expect(NCVA_EVENTS.map((e) => [e.key, e.season, e.eventId])).toEqual([['power-league', 'archive', 2136]]);
+    expect(NCVA_EVENTS.map((e) => [e.key, e.season, e.eventId])).toEqual([
+      ['power-league', 'archive', 2136],
+      ['power-league', 'current', 2585],
+    ]);
+  });
+});
+
+/**
+ * The refresh's half of the fetch (item 8; .github/workflows/update-data-ncva.yml): which events a read with no --event
+ * reads, the 2027 league before its flag turns on, the status the workflow reads instead of the log, and what a read
+ * leaves when it changes nothing or fails. `repo` is a temporary folder, so the committed paths are its own.
+ */
+describe('scripts/fetch-ncva.ts for the refresh workflow', () => {
+  let dir: string;
+  let clock: number;
+  const now = () => clock;
+  const sleep = async (ms: number) => {
+    clock += ms;
+  };
+  const CURRENT = NCVA_EVENTS.find((e) => e.key === 'power-league' && e.season === 'current')!;
+  const archivePath = () => path.join(dir, ncvaFilePath(POWER_LEAGUE));
+  const currentPath = () => path.join(dir, ncvaFilePath(CURRENT));
+  const statusPath = () => path.join(dir, 'status.json');
+  const readStatus = () => JSON.parse(readFileSync(statusPath(), 'utf8')) as NcvaRunStatus;
+
+  beforeEach(() => {
+    dir = mkdtempSync(path.join(tmpdir(), 'scvalfh-ncva-refresh-'));
+    clock = 1_000_000;
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  /** The 2027 league's event as captured on 2026-12-06 (flag off), edited by `edit`, and its age groups as given. */
+  function event2585(edit: (profile: Row) => void = () => {}, divisions: unknown = []): NcvaCapture {
+    const body = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'tm2sign', 'event-2585-2026-12-06T1318Z.json'), 'utf8')) as { schedulerEventProfile: Row };
+    edit(body.schedulerEventProfile);
+    return {
+      readAt: '2026-12-12T11:00:00.000Z',
+      answers: [
+        { url: eventUrl(2585), body },
+        { url: divisionsUrl(2585), body: divisions },
+      ],
+    };
+  }
+  /** TM2Sign answering from captures; a URL no capture holds answers 404 (which the client fails at once). */
+  function upstream(...captures: NcvaCapture[]) {
+    const byUrl = new Map(captures.flatMap((c) => c.answers.map((a) => [a.url, a.body] as const)));
+    const calls: string[] = [];
+    const fetchImpl = (async (input: RequestInfo | URL) => {
+      const url = String(input);
+      calls.push(url);
+      if (!byUrl.has(url)) return new Response('not found', { status: 404 });
+      return new Response(JSON.stringify(byUrl.get(url)), { headers: { 'content-type': 'application/json' } });
+    }) as typeof fetch;
+    return { fetchImpl, calls };
+  }
+  const opts = () => ({ repo: dir, sleep, now, clubSlugs: committedClubSlugs() });
+  /** The archive event into its own committed path (named: a read with no --event never reads it). */
+  const runArchive = (fetchImpl: typeof fetch, extra: string[] = []) =>
+    main(['--event', 'power-league', '--season', 'archive', '--status', statusPath(), ...extra], fetchImpl, opts());
+
+  it('with no --event reads the current events only, never the archive: the 2027 league, one request while its flag is off, nothing written', async () => {
+    mkdirSync(path.dirname(archivePath()), { recursive: true });
+    const archived = formatNcvaEventFile(base);
+    writeFileSync(archivePath(), archived);
+    // Both events answer: a read of the archive would show in the calls.
+    const { fetchImpl, calls } = upstream(event2585(), fixtureCapture());
+    expect(await main(['--status', statusPath()], fetchImpl, opts())).toBe(0);
+    expect(calls).toEqual([eventUrl(2585)]);
+    expect(existsSync(currentPath())).toBe(false);
+    expect(readFileSync(archivePath(), 'utf8')).toBe(archived);
+    expect(readStatus()).toEqual({
+      completed: true,
+      events: [{ key: 'power-league', slot: 'current', season: '2026-27', eventId: 2585, file: 'data/volleyball/ncva-power-league-2026-27.json', outcome: 'private', flagsTurnedOff: 0, hidden: [], matches: 0, scored: 0, withdrawal: null }],
+    });
+    expect(readdirSync(path.dirname(archivePath()))).toEqual([path.basename(archivePath())]);
+  });
+
+  it('with the flag on and no age group of 14 to 18 listed yet: two requests, nothing written, exit 0, outcome no-age-groups', async () => {
+    const on = event2585((p) => {
+      p.is_result_lookup_public_view_enabled = true;
+    });
+    const { fetchImpl, calls } = upstream(on);
+    expect(await main(['--status', statusPath()], fetchImpl, opts())).toBe(0);
+    expect(calls).toEqual([eventUrl(2585), divisionsUrl(2585)]);
+    expect(existsSync(currentPath())).toBe(false);
+    expect(readStatus().events.map((e) => e.outcome)).toEqual(['no-age-groups']);
+    // Age groups listed, none of them kept (the 10s to 13s only): the same.
+    const young = event2585(
+      (p) => {
+        p.is_result_lookup_public_view_enabled = true;
+      },
+      (fixtureCapture().answers.find((a) => a.url === divisionsUrl(2136))!.body as Row[]).slice(0, 2).map((row, i) => ({ ...row, id: 12190 + i, event_id: 2585, name: String(12 + i), abbreviation: String(12 + i) })),
+    );
+    expect(await main(['--status', statusPath()], upstream(young).fetchImpl, opts())).toBe(0);
+    expect(readStatus().events.map((e) => e.outcome)).toEqual(['no-age-groups']);
+    expect(existsSync(currentPath())).toBe(false);
+  });
+
+  it('with a file committed, an event that lists no kept age group fails the read: age groups a file holds do not vanish', async () => {
+    const capture = fixtureCapture();
+    capture.answers.find((a) => a.url === divisionsUrl(2136))!.body = [];
+    await expect(readEventWhole(replayGet(capture), POWER_LEAGUE, { stopIfPrivate: false })).rejects.toThrow(/lists no age group of 13 to 18/);
+    const stopped = await readEventWhole(replayGet(capture), POWER_LEAGUE, { stopIfPrivate: true });
+    expect(stopped.kind).toBe('no-age-groups');
+  });
+
+  it('a re-read that changes only the read\'s time leaves the file byte for byte as it was; a changed score writes it, with the new time', async () => {
+    const { fetchImpl } = upstream(fixtureCapture());
+    expect(await runArchive(fetchImpl, ['--fetched-at', '2026-12-12T06:15:28Z'])).toBe(0);
+    const first = readFileSync(archivePath(), 'utf8');
+    expect(first).toBe(formatNcvaEventFile(base));
+    expect(readStatus().events).toEqual([expect.objectContaining({ outcome: 'written', slot: 'archive', season: '2025-26', matches: base.matches.length, scored: base.matches.filter(isScored).length, hidden: [] })]);
+    // A day later, the same answers: nothing written, not even the time.
+    expect(await runArchive(upstream(fixtureCapture()).fetchImpl, ['--fetched-at', '2026-12-13T06:15:28Z'])).toBe(0);
+    expect(readFileSync(archivePath(), 'utf8')).toBe(first);
+    expect(readStatus().events.map((e) => e.outcome)).toEqual(['unchanged']);
+    expect(readdirSync(path.dirname(archivePath()))).toEqual([path.basename(archivePath())]);
+    // One set's points corrected at the source: written, with the read's time.
+    const capture = fixtureCapture();
+    const page = answer<Envelope>(capture, 'scheduler-matches?filter[event_id]=2136&filter[event_division_id]=10251&page=1');
+    const match = page.data.find((m) => m.id === 866043)!;
+    match.position_two_score_one = 23;
+    expect(await runArchive(upstream(capture).fetchImpl, ['--fetched-at', '2026-12-14T06:15:28Z'])).toBe(0);
+    const written = NcvaEventFileSchema.parse(JSON.parse(readFileSync(archivePath(), 'utf8')));
+    expect(written.fetchedAt).toBe('2026-12-14T06:15:28Z');
+    expect(written.matches.find((m) => m.id === 866043)!.points[0]).toEqual([25, 23]);
+    expect(readStatus().events.map((e) => e.outcome)).toEqual(['written']);
+  });
+
+  it('a read that fails part way leaves the committed file as it was, writes no other, and says in its status that it did not complete', async () => {
+    mkdirSync(path.dirname(archivePath()), { recursive: true });
+    const committed = formatNcvaEventFile({ ...base, fetchedAt: '2026-12-01T00:00:00Z' });
+    writeFileSync(archivePath(), committed);
+    // The last answer the read asks for (a match page) is missing: TM2Sign answers 404 there.
+    const capture = fixtureCapture();
+    capture.answers = capture.answers.filter((a) => !a.url.includes('scheduler-matches?filter[event_id]=2136&filter[event_division_id]=10251&page=1'));
+    const { fetchImpl, calls } = upstream(capture);
+    await expect(runArchive(fetchImpl)).rejects.toThrow(/404/);
+    expect(calls.length).toBeGreaterThan(10);
+    expect(readFileSync(archivePath(), 'utf8')).toBe(committed);
+    expect(readdirSync(path.dirname(archivePath()))).toEqual([path.basename(archivePath())]);
+    expect(readStatus()).toEqual({ completed: false, events: [] });
+  });
+
+  it('names a refused read and a flag turned off in its status, by ids and counts only', async () => {
+    mkdirSync(path.dirname(archivePath()), { recursive: true });
+    const previous = clone(base);
+    previous.matches.push({ ...previous.matches.find(isScored)!, id: 999999999 });
+    writeFileSync(archivePath(), formatNcvaEventFile(NcvaEventFileSchema.parse(previous)));
+    expect(await runArchive(upstream(fixtureCapture()).fetchImpl)).toBe(1);
+    expect(readStatus()).toEqual({ completed: true, events: [expect.objectContaining({ outcome: 'refused', eventId: 2136 })] });
+
+    writeFileSync(archivePath(), formatNcvaEventFile(base));
+    const off = fixtureCapture();
+    (answer<{ schedulerEventProfile: Row }>(off, 'events/2136').schedulerEventProfile).is_result_lookup_public_view_enabled = false;
+    expect(await runArchive(upstream(off).fetchImpl)).toBe(EXIT_FLAG_TURNED_OFF);
+    const [st] = readStatus().events;
+    expect(st).toMatchObject({ outcome: 'written', flagsTurnedOff: 1, hidden: ['event 2136'] });
+    expect(st.scored).toBe(0);
+    // No text of the source: the status is ids, counts and the registry's words.
+    expect(readFileSync(statusPath(), 'utf8')).not.toMatch(/Power League|Championship|Vision|club/i);
+  });
+
+  it('--status never lands on an event file or the capture, and --rejoin takes none', async () => {
+    const { fetchImpl, calls } = upstream(fixtureCapture());
+    await expect(main(['--status', currentPath()], fetchImpl, opts())).rejects.toThrow(/--status .* is an event file's or the capture's path/);
+    await expect(main(['--status', archivePath()], fetchImpl, opts())).rejects.toThrow(/is an event file's or the capture's path/);
+    const cap = path.join(dir, 'cap.json');
+    await expect(main(['--capture', cap, '--status', cap], fetchImpl, opts())).rejects.toThrow(/is an event file's or the capture's path/);
+    await expect(main(['--rejoin', '--status', statusPath()], fetchImpl, opts())).rejects.toThrow(/--rejoin reads nothing/);
+    expect(calls).toEqual([]);
+  });
+
+  it('--rejoin with no --event rewrites every registered event\'s committed file, the archive\'s too, and passes over one not written yet', async () => {
+    mkdirSync(path.dirname(archivePath()), { recursive: true });
+    writeFileSync(archivePath(), formatNcvaEventFile({ ...clone(base), teams: base.teams.map((t) => ({ ...t, clubSlug: null })) }));
+    const { fetchImpl, calls } = upstream();
+    expect(await main(['--rejoin'], fetchImpl, opts())).toBe(0);
+    expect(calls).toEqual([]);
+    expect(readFileSync(archivePath(), 'utf8')).toBe(formatNcvaEventFile(base));
+    expect(existsSync(currentPath())).toBe(false);
+    expect(vi.mocked(console.log).mock.calls.map((c) => String(c[0]))).toContain(`fetch-ncva: no ${path.relative(process.cwd(), currentPath())} to rejoin`);
   });
 });

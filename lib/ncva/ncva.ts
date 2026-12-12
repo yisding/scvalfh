@@ -34,12 +34,12 @@
  * built in memory. No lib/data import (tests/data-boundary.test.ts) and no lib/sources import (build-only).
  */
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { validateData } from '../data-file';
 import { archiveSeason, seasonSpan } from '../sports/seasons';
-import { NCVA_EVENTS, ncvaFileName, type NcvaEventInfo } from './events';
+import { NCVA_EVENTS, ncvaFileMayBeAbsent, ncvaFileName, type NcvaEventInfo } from './events';
 import {
   NcvaEventFileSchema,
   type NcvaAgeGroup,
@@ -85,26 +85,33 @@ export function ncvaFilePath(info: Pick<NcvaEventInfo, 'key' | 'season'>): strin
 
 /**
  * Every registered event's file, read from `root` (the project folder) and validated: what `ncvaEvents` reads in the
- * volleyball build. A file not there throws: the registry and the committed files move together, and a missing one
- * on a Worker means a page was rendered on a request (the header).
+ * volleyball build. A `current` entry whose file is not there yet is left out (`ncvaFileMayBeAbsent`: the fetch writes
+ * nothing before the event's public flag first turns on, lib/ncva/events.ts), so the build has no page of that season
+ * until the first refresh commits it. Any other file not there throws: an archive's file is always committed, and a
+ * missing one, or a root with no data/volleyball/ folder (a Worker, or a script run from elsewhere), means a page was
+ * rendered somewhere other than the build's prerender (the header).
  */
 export function readNcvaEvents(root: string): NcvaEventEntry[] {
-  return NCVA_EVENTS.map((info) => {
+  const unreadable = (rel: string, why: string) =>
+    new Error(
+      `lib/ncva/ncva.ts: cannot read ${rel} (${why}). An NCVA event file is read at build time only, from the project folder: a page must not be rendered on a request (lib/ncva/ncva.ts).`,
+    );
+  if (!existsSync(path.join(root, 'data', 'volleyball'))) throw unreadable('data/volleyball/', `no such folder under ${root}`);
+  return NCVA_EVENTS.flatMap((info) => {
     const season = ncvaSeasonOf(info);
     const rel = ncvaFilePath(info);
+    if (ncvaFileMayBeAbsent(info) && !existsSync(path.join(root, rel))) return [];
     let text: string;
     try {
       text = readFileSync(path.join(root, rel), 'utf8');
     } catch (err) {
-      throw new Error(
-        `lib/ncva/ncva.ts: cannot read ${rel} (${(err as Error).message}). An NCVA event file is read at build time only, from the project folder: a page must not be rendered on a request (lib/ncva/ncva.ts).`,
-      );
+      throw unreadable(rel, (err as Error).message);
     }
     const file = loadNcvaEvent(rel, JSON.parse(text) as unknown);
     if (file.key !== info.key || file.season !== season || file.event.id !== info.eventId) {
       throw new Error(`lib/ncva/ncva.ts: ${rel} is ${file.key} ${file.season} (event ${file.event.id}), the registry says ${info.key} ${season} (event ${info.eventId})`);
     }
-    return { info, season, fileName: path.basename(rel), file };
+    return [{ info, season, fileName: path.basename(rel), file }];
   });
 }
 

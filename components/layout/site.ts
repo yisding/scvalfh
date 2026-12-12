@@ -22,7 +22,7 @@ import { SEASON_YEARS_DISPLAY } from '../../lib/season';
 import { TEAMS } from '../../lib/teams';
 
 import { OG_SIZE } from '../metadata/og-theme';
-import { bySport, SPORT, SPORT_AUDIENCE, SPORT_ID } from '../../lib/sports/current';
+import { bySport, HAS_CLUB_LEAGUE, SPORT, SPORT_AUDIENCE, SPORT_ID } from '../../lib/sports/current';
 import { programName } from '../../lib/sports/sites';
 import { SECOND_LEVEL } from '../words/level-words';
 
@@ -104,14 +104,40 @@ export const NAV_LABELS = {
 export const SITE_SHORT_NAME = `${SITE_HEAD.short} ${SPORT.abbr}`;
 
 /**
+ * The organizations behind the club season a build also follows (DESIGN §42.4), in the order the "not affiliated"
+ * text names them after the school season's: the league's own body, its national body and the site that publishes
+ * its results. Volleyball's: the NCVA (USA Volleyball's Northern California region) runs the Girls Power League on
+ * TM2Sign (DATA-SOURCES §1.18). [] on a build with no club league (`HAS_CLUB_LEAGUE`), whose text is unchanged.
+ */
+export const CLUB_SEASON_BODIES: readonly { readonly short: string; readonly full: string }[] = HAS_CLUB_LEAGUE
+  ? [
+      { short: 'the NCVA', full: 'the Northern California Volleyball Association (NCVA)' },
+      { short: 'USA Volleyball', full: 'USA Volleyball' },
+      { short: 'TM2Sign', full: 'TM2Sign' },
+    ]
+  : [];
+
+/**
+ * The club season in one sentence, for the scope note and the site description (DESIGN §42.4): what it is and
+ * which seasons a reader finds, promising nothing the files do not hold. Last season's league is the archive file;
+ * this season's is shown once the NCVA makes its results public (until then its file does not exist, item 8). null
+ * on a build with no club league.
+ */
+const CLUB_SEASON_SCOPE: string | null = HAS_CLUB_LEAGUE
+  ? 'The club season pages follow the NCVA’s Girls Power League: last season’s results, and this season’s once the NCVA makes them public.'
+  : null;
+
+/**
  * The footer's sources sentence: every high school build's (MaxPreps, si.com, no section), and a build read from a
- * league's own site, which names the site and no section (the VAL's middle schools belong to none).
+ * league's own site, which names the site and no section (the VAL's middle schools belong to none). Volleyball's
+ * adds the club season's source and the bodies behind it (CLUB_SEASON_BODIES, DESIGN §42.4).
  */
 export const SOURCE_LINE = bySport<string>({
   'field-hockey': HIGH_SCHOOL_SOURCE_LINE,
   soccer: HIGH_SCHOOL_SOURCE_LINE,
   basketball: HIGH_SCHOOL_SOURCE_LINE,
-  volleyball: HIGH_SCHOOL_SOURCE_LINE,
+  volleyball:
+    'Scores come from MaxPreps and SI.com, club results from the NCVA on TM2Sign. This is an unofficial site, not affiliated with any school, league, CIF section, the NCVA, USA Volleyball or TM2Sign.',
   'val-soccer':
     'Scores come from the Valley Athletic League’s own site, valleyal.org. This is an unofficial site, not affiliated with any school, school district or league.',
 });
@@ -206,7 +232,14 @@ export const SITE_DESCRIPTION = (() => {
     return `the ${count} ${noun} in ${leaguesBySectionWords('short', region.id)}`;
   });
   // Two regions: 'for A, and for B'. The comma keeps the second 'for' from reading as part of A's list.
-  return `Scores, standings, schedules and playoff pictures for ${clauses.join(', and for ')}. Rebuilt twice daily from MaxPreps; unofficial.`;
+  const schools = `Scores, standings, schedules and playoff pictures for ${clauses.join(', and for ')}.`;
+  // A build that also follows a club season says so, and where those results come from (DESIGN §42.4). It promises
+  // no cadence: the league is read only in its season's window, and the school season's twice-daily rebuild does not
+  // hold all year (review S6), so "Built from" is true whatever the month.
+  if (HAS_CLUB_LEAGUE) {
+    return `${schools} Also the club season, the NCVA’s Girls Power League. Built from MaxPreps and the NCVA’s results on TM2Sign; unofficial.`;
+  }
+  return `${schools} Rebuilt twice daily from MaxPreps; unofficial.`;
 })();
 
 /**
@@ -221,6 +254,10 @@ export const SITE_DESCRIPTION = (() => {
  * Section’s Glendora, Harvard-Westlake and Thousand Oaks, appear only as opponents." The independents are
  * covered now (owner decision: every California team with a 2026 varsity game), so the note names them as
  * covered, and "outside these nine leagues" would no longer be the whole of what appears only as an opponent.
+ *
+ * The volleyball build adds one sentence after it, the club season (CLUB_SEASON_SCOPE, DESIGN §42.4): "The club
+ * season pages follow the NCVA’s Girls Power League: last season’s results, and this season’s once the NCVA makes
+ * them public." Every other build's note is unchanged.
  */
 export const SITE_SCOPE_NOTE = (() => {
   const parts = SECTIONS.flatMap((section, i) => {
@@ -233,7 +270,8 @@ export const SITE_SCOPE_NOTE = (() => {
     return `the ${getSection(g.sectionId).name}’s ${numberWord(teams)} independents (${listWords(names)}), schools in no ${SPORT.noun} league`;
   });
   const covers = `Covers ${listWords(parts)}${plus.length ? `, plus ${listWords(plus)}` : ''}.`;
-  return `${covers} Other teams appear only as opponents.`;
+  // The club season after the school season's opponents sentence, so that sentence still ends the schools' part.
+  return `${covers} Other teams appear only as opponents.${CLUB_SEASON_SCOPE === null ? '' : ` ${CLUB_SEASON_SCOPE}`}`;
 })();
 
 /**

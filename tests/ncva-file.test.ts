@@ -2,19 +2,21 @@
  * The NCVA event files as committed, the registry (lib/ncva/events.ts) and the loader (lib/ncva/ncva.ts):
  *
  * - every registered event's file is in data/volleyball/ under its computed name, validates, and is written in the
- *   fetch's one layout (so a refresh over the same answers rewrites the same bytes);
+ *   fetch's one layout (so a refresh over the same answers rewrites the same bytes); a `current` event's file may not
+ *   be there yet (the fetch writes none before its public flag first turns on), and the loader then leaves it out;
  * - every team's club slug in an event file is a record of data/volleyball/clubs.json;
  * - the loader reads the files in the volleyball build and nothing in any other;
  * - no module of the site or the scripts imports an event file: they are read at build time and
  *   stay out of the Worker (lib/ncva/ncva.ts says why), and an `import` would put megabytes of matches in it;
  * - the registry's rules: one entry per key and season, `day` never a key, each slot's ages.
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { NCVA_EVENTS, NCVA_RESERVED_KEYS, NCVA_SLOT_AGES, agesOfDivision, keepsDivision, ncvaEvent, ncvaFileName } from '../lib/ncva/events';
+import { NCVA_EVENTS, NCVA_RESERVED_KEYS, NCVA_SLOT_AGES, agesOfDivision, keepsDivision, ncvaEvent, ncvaFileMayBeAbsent, ncvaFileName } from '../lib/ncva/events';
 import { ncvaFilePath, readNcvaEvents } from '../lib/ncva/ncva';
 import { formatNcvaEventFile, isScored, setPointsLegible } from '../lib/ncva/schema';
 import { SLUG_PATTERN } from '../lib/schema-primitives';
@@ -25,11 +27,17 @@ import { sourceFiles } from './import-graph';
 const entries = readNcvaEvents(REPO);
 
 describe('the committed NCVA event files', () => {
-  it('data/volleyball/ holds exactly the registered events\' files, under the names seasonFileNames computes', () => {
+  it('data/volleyball/ holds every archive event\'s file and no file the registry does not name, under the names seasonFileNames computes', () => {
     const present = readdirSync(path.join(REPO, 'data', 'volleyball')).filter((f) => /^ncva-.*\.json$/.test(f)).sort();
-    expect(present).toEqual([...seasonFileNames('volleyball').ncvaEvents].sort());
-    expect(entries.map((e) => e.fileName)).toEqual(seasonFileNames('volleyball').ncvaEvents);
-    expect(seasonFileNames('volleyball').ncvaEvents).toEqual(['ncva-power-league-2025-26.json']);
+    const named = seasonFileNames('volleyball').ncvaEvents;
+    expect(named).toEqual(['ncva-power-league-2025-26.json', 'ncva-power-league-2026-27.json']);
+    expect(present.filter((f) => !named.includes(f))).toEqual([]);
+    // A file may be missing only for a current event (its flag never on yet): the archive's is always there.
+    const missing = NCVA_EVENTS.filter((e) => !present.includes(path.basename(ncvaFilePath(e))));
+    expect(missing.filter((e) => !ncvaFileMayBeAbsent(e))).toEqual([]);
+    // The loader reads exactly the files present, in registry order.
+    expect(entries.map((e) => e.fileName)).toEqual(named.filter((f) => present.includes(f)));
+    expect(entries.map((e) => e.fileName)).toContain('ncva-power-league-2025-26.json');
   });
 
   it.each(entries.map((e) => [e.fileName, e] as const))('%s validates and is written in the fetch\'s layout', (_, e) => {
@@ -96,7 +104,8 @@ describe('the loader', () => {
     vi.stubEnv('SCVAL_SPORT', 'volleyball');
     vi.resetModules();
     const { ncvaEvents, ncvaEventFile, indexNcvaEvent } = await import('../lib/ncva/ncva');
-    expect(ncvaEvents().map((e) => e.fileName)).toEqual(['ncva-power-league-2025-26.json']);
+    expect(ncvaEvents().map((e) => e.fileName)).toEqual(entries.map((e) => e.fileName));
+    expect(ncvaEvents().map((e) => e.fileName)).toContain('ncva-power-league-2025-26.json');
     const entry = ncvaEventFile('power-league', '2025-26')!;
     const ix = indexNcvaEvent(entry.file);
     const m = entry.file.matches[0];
@@ -112,6 +121,60 @@ describe('the loader', () => {
 
   it('a read that cannot find a file says it is build-time only (as on a Worker, which has no project folder)', () => {
     expect(() => readNcvaEvents('/nonexistent')).toThrow(/read at build time only/);
+  });
+
+  describe('a registered event with no file', () => {
+    let root: string;
+    const archive = NCVA_EVENTS.find((e) => e.season === 'archive')!;
+    const current = NCVA_EVENTS.find((e) => e.season === 'current')!;
+    afterEach(() => rmSync(root, { recursive: true, force: true }));
+    const project = (files: Array<[string, string]>) => {
+      root = mkdtempSync(path.join(tmpdir(), 'scvalfh-ncva-root-'));
+      mkdirSync(path.join(root, 'data', 'volleyball'), { recursive: true });
+      for (const [rel, from] of files) copyFileSync(from, path.join(root, rel));
+      return root;
+    };
+
+    it('is left out when it is a current event (its flag never on yet): the archive is read, nothing of the season with no file', () => {
+      const r = project([[ncvaFilePath(archive), path.join(REPO, ncvaFilePath(archive))]]);
+      const read = readNcvaEvents(r);
+      expect(read.map((e) => [e.info.season, e.season, e.fileName])).toEqual([['archive', '2025-26', 'ncva-power-league-2025-26.json']]);
+      expect(read.some((e) => e.season === '2026-27')).toBe(false);
+    });
+
+    it('fails the read when it is an archive event, or when the project has no data/volleyball/ folder', () => {
+      expect(() => readNcvaEvents(project([]))).toThrow(/cannot read data\/volleyball\/ncva-power-league-2025-26\.json .*read at build time only/);
+      rmSync(path.join(root, 'data'), { recursive: true });
+      expect(() => readNcvaEvents(root)).toThrow(/cannot read data\/volleyball\/ .*read at build time only/);
+    });
+
+    it('once its file is there, it is read and held to the registry like any other', () => {
+      const r = project([[ncvaFilePath(archive), path.join(REPO, ncvaFilePath(archive))]]);
+      // The 2026 league's file under the 2027 league's name: the registry says another event and season.
+      copyFileSync(path.join(REPO, ncvaFilePath(archive)), path.join(r, ncvaFilePath(current)));
+      expect(() => readNcvaEvents(r)).toThrow(/ncva-power-league-2026-27\.json is power-league 2025-26 \(event 2136\), the registry says power-league 2026-27 \(event 2585\)/);
+      const file = JSON.parse(readFileSync(path.join(REPO, ncvaFilePath(archive)), 'utf8')) as Record<string, unknown> & { event: Record<string, unknown> };
+      writeFileSync(path.join(r, ncvaFilePath(current)), JSON.stringify({ ...file, season: '2026-27', event: { ...file.event, id: 2585 } }));
+      expect(readNcvaEvents(r).map((e) => [e.season, e.info.eventId, e.file.event.id])).toEqual([
+        ['2025-26', 2136, 2136],
+        ['2026-27', 2585, 2585],
+      ]);
+    });
+
+    it('is left out by the volleyball build\'s loader too: ncvaEvents() and ncvaEventFile() find no 2026-27 league', async () => {
+      vi.stubEnv('SCVAL_SPORT', 'volleyball');
+      vi.resetModules();
+      const r = project([[ncvaFilePath(archive), path.join(REPO, ncvaFilePath(archive))]]);
+      const cwd = vi.spyOn(process, 'cwd').mockReturnValue(r);
+      try {
+        const { ncvaEvents, ncvaEventFile } = await import('../lib/ncva/ncva');
+        expect(ncvaEvents().map((e) => e.fileName)).toEqual(['ncva-power-league-2025-26.json']);
+        expect(ncvaEventFile('power-league', '2026-27')).toBeUndefined();
+        expect(ncvaEventFile('power-league', '2025-26')).toBeDefined();
+      } finally {
+        cwd.mockRestore();
+      }
+    });
   });
 });
 
@@ -184,7 +247,17 @@ describe('the registry', () => {
       expect(e.ages).toEqual(NCVA_SLOT_AGES[e.season]);
     }
     expect(NCVA_SLOT_AGES).toEqual({ current: { min: 14, max: 18 }, archive: { min: 13, max: 18 } });
-    expect(() => ncvaEvent('power-league', 'current')).toThrow(/no NCVA event power-league for the current season/);
+    expect(() => ncvaEvent('premier-league', 'current')).toThrow(/no NCVA event premier-league for the current season: the registry holds power-league \(archive\), power-league \(current\)/);
+  });
+
+  it('holds the 2026 league as the archive and the 2027 league (event 2585, 14s to 18s) as the current season, the only one whose file may wait', () => {
+    expect(NCVA_EVENTS.map((e) => ({ key: e.key, season: e.season, eventId: e.eventId, ages: e.ages }))).toEqual([
+      { key: 'power-league', season: 'archive', eventId: 2136, ages: { min: 13, max: 18 } },
+      { key: 'power-league', season: 'current', eventId: 2585, ages: { min: 14, max: 18 } },
+    ]);
+    expect(ncvaEvent('power-league', 'current').eventId).toBe(2585);
+    expect(NCVA_EVENTS.map(ncvaFileMayBeAbsent)).toEqual([false, true]);
+    expect(ncvaFilePath(ncvaEvent('power-league', 'current'))).toBe('data/volleyball/ncva-power-league-2026-27.json');
   });
 
   it('keeps an age group when every age its name gives is in the range', () => {

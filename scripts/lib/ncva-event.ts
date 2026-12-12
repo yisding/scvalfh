@@ -147,16 +147,15 @@ export function assembleEventFile(input: AssembleInput): { file: NcvaEventFile; 
   });
   const poolById = new Map(n.poolBrackets.map((p) => [p.id, p]));
 
-  // Matches: each one's chain agrees with its pool's; the results of a hidden round or event are left out.
-  const hidden = (roundId: number) => !n.event.resultsPublic || roundById.get(roundId)?.resultsPublic === false;
-  let resultsLeftOut = 0;
+  // Matches: each one's chain agrees with its pool's. The results of a hidden round or event are left out below, by
+  // `withholdResults`, once the file is whole.
   const matches: NcvaMatch[] = n.matches.map((m) => {
     const p = poolById.get(m.poolBracketId);
     if (!p || p.groupId !== m.groupId || p.roundId !== m.roundId || p.divisionId !== m.divisionId || p.kind !== m.kind) {
       fail(`match ${m.id} names pool ${m.poolBracketId}, group ${m.groupId}, round ${m.roundId}, age group ${m.divisionId} and kind ${m.kind}, which its pool does not`);
     }
     const seat = (s: (typeof m.sides)[number]) => ({ team: s.teamId, seed: s.seed, poolSeed: s.poolSeed, from: s.trackingLabel, sets: s.setsWon });
-    const match: NcvaMatch = {
+    return {
       id: m.id,
       poolId: m.poolBracketId,
       courtId: m.courtId,
@@ -171,11 +170,6 @@ export function assembleEventFile(input: AssembleInput): { file: NcvaEventFile; 
       tiebreaker: m.isTiebreaker,
       workTeam: m.workTeamId,
     };
-    if (hidden(m.roundId) && isScored(match)) {
-      resultsLeftOut += 1;
-      return { ...match, one: { ...match.one, sets: null }, two: { ...match.two, sets: null }, points: [], winner: null, loser: null };
-    }
-    return match;
   });
 
   // Courts and sites: those the matches use.
@@ -206,7 +200,7 @@ export function assembleEventFile(input: AssembleInput): { file: NcvaEventFile; 
   for (const m of matches) for (const t of [m.one.team, m.two.team]) if (t !== null) matchCount.set(t, (matchCount.get(t) ?? 0) + 1);
   const slotOf = (id: number) => slots.get(id) ?? null;
 
-  const report: Omit<NcvaReport, 'counts'> = { splitCodes: [], reentered: [], oneSlotTwoCodes: [], renamedRows: [], unmappedClubs: [], flagsOff, resultsLeftOut, outsideRows, contestedFormerSlugs: [] };
+  const report: Omit<NcvaReport, 'counts'> = { splitCodes: [], reentered: [], oneSlotTwoCodes: [], renamedRows: [], unmappedClubs: [], flagsOff, resultsLeftOut: 0, outsideRows, contestedFormerSlugs: [] };
 
   // One club_team_id under two codes (among every row of the event: the report is the event's).
   const codesBySlot = new Map<number, Tm2Team[]>();
@@ -291,11 +285,10 @@ export function assembleEventFile(input: AssembleInput): { file: NcvaEventFile; 
   teams.sort((a, b) => (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0));
   report.unmappedClubs = [...unmapped].map(([club, count]) => ({ club, rows: count })).sort((a, b) => b.rows - a.rows || (a.club < b.club ? -1 : 1));
 
-  // Standings: an age group whose results are all public; its rows by place, then row id.
-  const hiddenAgeGroups = new Set(rounds.filter((r) => hidden(r.id)).map((r) => r.ageGroupId));
-  if (!n.event.resultsPublic) for (const a of ageGroups) hiddenAgeGroups.add(a.id);
+  // Standings: the kept age groups' (`withholdResults` drops those of an age group whose results are not all public);
+  // its rows by place, then row id.
   const standings: NcvaStanding[] = n.standings
-    .filter((s) => keptIds.has(s.divisionId) && !hiddenAgeGroups.has(s.divisionId))
+    .filter((s) => keptIds.has(s.divisionId))
     .flatMap((s) =>
       s.rows.map((r) => ({
         ageGroupId: s.divisionId,
@@ -306,7 +299,7 @@ export function assembleEventFile(input: AssembleInput): { file: NcvaEventFile; 
       })),
     );
 
-  const file: NcvaEventFile = {
+  const whole: NcvaEventFile = {
     fetchedAt: input.fetchedAt,
     key: info.key,
     season: input.season,
@@ -322,6 +315,8 @@ export function assembleEventFile(input: AssembleInput): { file: NcvaEventFile; 
     matches: matches.sort((a, b) => a.id - b.id),
     standings,
   };
+  const { file, leftOut } = withholdResults(whole);
+  report.resultsLeftOut = leftOut;
   const parsed = NcvaEventFileSchema.safeParse(file);
   if (!parsed.success) {
     const issues = parsed.error.issues.slice(0, 20).map((i) => `${i.path.join('.')}: ${i.message}`);
@@ -350,6 +345,51 @@ export function assembleEventFile(input: AssembleInput): { file: NcvaEventFile; 
       },
     },
   };
+}
+
+/**
+ * A file shaped under its own flags: every result of a round whose flag is off, or of every round when the event's is
+ * off, left out (the match stays, with its schedule, seats and work team; its sets, sets won, winner and loser go), and
+ * the standings of an age group with any round hidden, or of every age group when the event's flag is off. The one rule
+ * of the fetch (`assembleEventFile`) and of a withdrawal (`withdrawalOnly`). `leftOut` counts the matches whose result
+ * it took out.
+ */
+export function withholdResults(file: NcvaEventFile): { file: NcvaEventFile; leftOut: number } {
+  const roundOfGroup = new Map(file.groups.map((g) => [g.id, g.roundId]));
+  const roundOfPool = new Map(file.pools.map((p) => [p.id, roundOfGroup.get(p.groupId)]));
+  const hiddenRounds = new Set(file.rounds.filter((r) => !file.event.resultsPublic || !r.resultsPublic).map((r) => r.id));
+  const hidden = (poolId: number) => {
+    const roundId = roundOfPool.get(poolId);
+    return !file.event.resultsPublic || (roundId !== undefined && hiddenRounds.has(roundId));
+  };
+  let leftOut = 0;
+  const matches = file.matches.map((m) => {
+    if (!hidden(m.poolId) || !isScored(m)) return m;
+    leftOut += 1;
+    return { ...m, one: { ...m.one, sets: null }, two: { ...m.two, sets: null }, points: [], winner: null, loser: null };
+  });
+  const hiddenAgeGroups = new Set(file.rounds.filter((r) => hiddenRounds.has(r.id)).map((r) => r.ageGroupId));
+  if (!file.event.resultsPublic) for (const a of file.ageGroups) hiddenAgeGroups.add(a.id);
+  const standings = file.standings.filter((s) => !hiddenAgeGroups.has(s.ageGroupId));
+  return { file: { ...file, matches, standings }, leftOut };
+}
+
+/**
+ * The withdrawal alone (item 8's second review): the committed file with only the flags that turned off in `next`
+ * turned off, and `withholdResults` applied, so the results and standings those flags now withhold leave it and nothing
+ * else changes: no new score, team, row or club of `next` rides along. A flag that turned ON in `next` stays off here
+ * (publishing what it covers waits for the gate, with the rest of the read), and a round `next` no longer lists keeps
+ * its flag. The read's time stays the committed file's, since every fact but the flags is the committed file's.
+ * Validated. Used by the refresh workflow when the gate fails on the whole read (scripts/ncva-refresh.sh).
+ */
+export function withdrawalOnly(previous: NcvaEventFile, next: NcvaEventFile): NcvaEventFile {
+  const nextRounds = new Map(next.rounds.map((r) => [r.id, r]));
+  const turned: NcvaEventFile = {
+    ...previous,
+    event: { ...previous.event, resultsPublic: previous.event.resultsPublic && next.event.resultsPublic },
+    rounds: previous.rounds.map((r) => ({ ...r, resultsPublic: r.resultsPublic && nextRounds.get(r.id)?.resultsPublic !== false })),
+  };
+  return NcvaEventFileSchema.parse(withholdResults(turned).file);
 }
 
 /** A committed file with each team's club slug rewritten from `clubSlugs` (no read of the source), validated. */

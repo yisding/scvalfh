@@ -7,7 +7,10 @@
  * The order (DATA-SOURCES §1.18):
  *   1. `events/<id>`: the event and its public flag. When the flag is off and the caller says nothing has been
  *      written for the event yet (`stopIfPrivate`), the read stops here: one request.
- *   2. `event-divisions`: the age groups; the registry's `ages` choose which are kept (lib/ncva/events.ts).
+ *   2. `event-divisions`: the age groups; the registry's `ages` choose which are kept (lib/ncva/events.ts). When
+ *      none is kept and nothing has been written for the event yet (`stopIfPrivate` again: the flag has just turned
+ *      on, the age groups not yet posted), the read stops here too: two requests, nothing to write yet. With a file
+ *      written, no kept age group fails the read (the age groups a file holds do not vanish).
  *   3. For each kept age group: its rounds and its league standings (two bare arrays, never paged).
  *   4. The event's groups (no age-group filter is known to the API), its courts and its team rows, each read page
  *      by page to its last page and held to the `total` the source counts (`readPaged`).
@@ -59,14 +62,25 @@ export interface NcvaPrivateRead {
 }
 
 /**
- * Read one event whole (see the header). `stopIfPrivate`: stop after the event when its public flag is off (the
- * caller has written nothing for it yet). Throws on any answer the source module refuses.
+ * A read that stopped after the age groups: the event's flag is on, nothing has been written for it yet, and it lists
+ * no age group the registry keeps (the 2027 league's list was empty while its flag was off, 2026-12-12).
+ */
+export interface NcvaNoAgeGroupRead {
+  kind: 'no-age-groups';
+  event: Tm2Event;
+  divisions: Tm2Division[];
+}
+
+/**
+ * Read one event whole (see the header). `stopIfPrivate`: the caller has written nothing for it yet, so stop after the
+ * event when its public flag is off, and after the age groups when none is kept. Throws on any answer the source
+ * module refuses.
  */
 export async function readEventWhole(
   get: Tm2Get,
   info: Pick<NcvaEventInfo, 'eventId' | 'ages'>,
   opts: { stopIfPrivate: boolean },
-): Promise<NcvaWholeRead | NcvaPrivateRead> {
+): Promise<NcvaWholeRead | NcvaPrivateRead | NcvaNoAgeGroupRead> {
   const id = info.eventId;
   const eventRaw = await get(eventUrl(id));
   const event = normalizeEvent(eventRaw);
@@ -77,6 +91,7 @@ export async function readEventWhole(
   const divisions = normalizeDivisions(divisionRows, id);
   const kept = divisions.filter((d) => keepsDivision(info, d.name)).sort((a, b) => a.order - b.order || a.id - b.id);
   if (kept.length === 0) {
+    if (opts.stopIfPrivate) return { kind: 'no-age-groups', event, divisions };
     throw new Error(`tm2sign: event ${id} lists no age group of ${info.ages.min} to ${info.ages.max} (${divisions.map((d) => d.name).join(', ') || 'none'})`);
   }
 

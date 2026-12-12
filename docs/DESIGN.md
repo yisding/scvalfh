@@ -5963,8 +5963,9 @@ volleyball build", "The home page and the high school season"). This section is 
 the smoke and axe passes had not run in CI on the volleyball build. Both are now false, §41.)
 
 - The league's standings, its next day of play and last season's final standings on the hub; the day pages; the
-  reworked club page; the "not affiliated" and scope text; the refresh (pull requests 5b to 8; the source they read,
-  pull request 2, is built: DATA-SOURCES §1.18). The age-group and team pages are built (§41).
+  reworked club page (pull requests 5b to 7; the source they read, pull request 2, is built: DATA-SOURCES §1.18). The
+  age-group and team pages are built (§41); the "not affiliated" and scope text and the refresh are built (§42, item 8,
+  2026-12-12).
 - A local smoke run of the volleyball build on 2026-12-06 failed only the 44 lines it failed before this change
   (field hockey constants on /sitemap.xml, /standings and /playoffs). Since 2026-12-12 the smoke script reads those
   from the build, passes on the volleyball build, and runs with axe in CI's volleyball job (§41.5).
@@ -6144,3 +6145,169 @@ The event has no club pages: a team page's club link leads to `/clubs/<slug>`, w
 their own pages list (none from a hidden round) and the stamp, and its players under their teams (§17.7). A team's
 players on the club page and on the team's page are one list (`teamSeasonPlayers`), and its name one title (`teamTitle`). `checkLeaguePages`
 counts the club pages among the league pages that must hold their data (521 on the 2025-26 file: 473 and 48 club pages).
+
+## 42. Launch: the NCVA league's refresh and the club season's scope text (2026-12-12)
+
+docs/MULTI-SPORT.md, "Club volleyball on the volleyball build", item 8. The 2027 Power League (TM2Sign event 2585) in the
+registry with no file yet, `update-data-ncva.yml` to read it twice a day, and the text that says the volleyball build also
+follows the club season. On 2026-12-12 the event's results were not public (DATA-SOURCES §1.18), so nothing here has
+read a 2027 match yet: the workflow lands first, and its first run after the NCVA turns the results on is the first fetch.
+Every decision below not attributed to the plan was decided in building item 8. README, "The NCVA league refresh", is the
+operator's page.
+
+### 42.1 A registered event with no file
+
+- `lib/ncva/events.ts` holds `power-league` `current` (event 2585, `NCVA_SLOT_AGES.current`: 14s to 18s) beside the
+  archive entry (2136). Its file, `ncva-power-league-2026-27.json`, is named by `seasonFileNames` as every event file is,
+  and is **not committed**: a file written before the results are public would be empty or, worse, hold results the NCVA
+  has not published.
+- **A current entry may have no file; an archive one may not** (`ncvaFileMayBeAbsent`). The loader skips a missing
+  current file, so the hub, the league pages, the sitemap and the join show the archive alone, exactly as before the
+  entry; a missing archive file, or a missing `data/volleyball/`, still throws at build time. The tests that walk the
+  registry (`tests/ncva-file.test.ts`, `tests/season-names.test.ts`) allow the one and still fail the other.
+- **The fetch reads the current entries by default** (no `--event`), never an archive one: the finished league does
+  not change, and re-reading its 286 pages twice a day would cost TM2Sign requests and the run five minutes for nothing.
+  `--event power-league --season archive` still reads it by hand; `--rejoin` with no `--event` re-joins every file.
+- **The flag on with no age group listed** (the NCVA can turn the results on before posting the 14s to 18s) writes
+  nothing when no file is committed (`no-age-groups`, exit 0, two requests) instead of failing every run; with a file
+  committed, an age group gone is still an error.
+
+### 42.2 The workflow's lines, its window and its branch
+
+- **Two fixed lines**, `20 13 * 1-5,12 *` and `20 7 * 1-5,12 *` (the plan's 13:20 and 07:20 UTC): 5:20 AM and 11:20 PM
+  Pacific standard time, an hour later from Mar 14. The night line follows a league day's last match (near 10 PM); both
+  are clear of the shared `update-data` group's hours and of every other workflow's cron hours, and neither is on :00.
+- **The window is a job, not a note.** The month field runs December to May in any year, so a `window` job with nothing
+  checked out compares the run's start with `NCVA_READ_BEFORE: '2027-05-24T12:00:00Z'` and skips the refresh job (its
+  checkout included) from then on: May 24's 07:20 run, the night read of May 23 (the league's last day), still reads, even
+  started up to 4 h 40 min late; its 13:20 run and every one after read nothing until a person turns the registry and the
+  date over for the next league, and each says so: a `::warning` ("NCVA league window passed") and a paragraph in the
+  run's summary, so a forgotten turnover is seen (corrected after review). A malformed clock fails the job rather than
+  reading. `tests/workflows.test.ts` runs the step for every firing
+  from Dec 12, 2026 to Jun 1, 2028, and takes the last day from event 2585's captured `event_dates`.
+- **The default branch only.** The `window` job's condition is `github.event_name == 'schedule' || github.ref_name ==
+  github.event.repository.default_branch`: a schedule fires only on the default branch, and a manual run (no inputs) on
+  another branch skips both jobs, so no other branch gains an NCVA commit and the issue is written only from `main`. On
+  a fork, GitHub leaves scheduled workflows off by default, but a manual run on the fork's default branch runs and reads
+  TM2Sign under this site's User-Agent. No repository-name guard stops it (decided in building item 8, as the other
+  workflows have none: a guard on the name would stop the refresh silently if the repository were renamed or
+  transferred).
+- **Its own concurrency group**, `update-data-ncva`, never cancelled in progress, shared with no other workflow: the
+  shared `update-data` group is busy at the hours a league day starts and ends, and GitHub keeps only one pending run per
+  group.
+- **Permissions** `contents: write` and `issues: write` for the refresh job, none (`permissions: {}`) for the `window`
+  job, and no secret. The actions are pinned exactly as every other
+  workflow pins them (the test holds them equal).
+
+### 42.3 What a run commits, and who hears of it
+
+- **One decision script**, `scripts/ncva-refresh.sh`, from the fetch's `--status` file (ids, outcomes and counts;
+  JSON), its exit code and `git status`, never from its log, which holds the source's names: `failed`, `refused`,
+  `private`, `no-age-groups`, `unchanged`, `written`, `flag-off`, `withdrawn` or `held`. Each event file is decided from
+  the status; the exit code must be the one the status calls for (1 with a refusal, else 3 with a flag turned off, else
+  0), or the run is `failed`. What changed in the work tree must be exactly what the status says was written, or the run
+  is `failed`. `private` needs at least one event read and every outcome `private`;
+  no event read, or an outcome the script does not know, is `failed` with that reason, never a clear (corrected after
+  review).
+- **A file is written only when a fact of the file changed.** The fetch compares content keys (`ncvaContentKey`:
+  everything but `fetchedAt`, so a fact no page shows, such as a court or a label, counts too) and writes whole or not at
+  all, so a read that changes only its time leaves the bytes as committed and git sees no change; there is nothing to
+  commit. Tested at both layers: the fetch (a replayed read with a new `--fetched-at` leaves the file byte for byte, one
+  changed score writes it) and the script (a stand-in fetch that writes nothing commits nothing).
+- **The "as of" time is the last change's, not the last read's.** `fetchedAt` moves only with a write, so between writes
+  the file says when its facts last changed. Every page that words something relative to the file's time ("as of", a
+  round "in progress", a day "today") must stay true for as long as no fact changes: it may say what was so at that time,
+  never what a reader should take to be so now.
+- **The gate** (`scripts/ncva-gate.sh`) is the whole suite (`pnpm test`) and then the volleyball build with ci's four
+  checks, under ci's commands and env (`SCVAL_SPORT=volleyball SCVAL_SKIP_BUILD_TYPECHECK=1`: `pnpm build`,
+  `assert:prerender`, `assert:budgets`, `assert:copy`, `assert:text-runs`), on exactly the tree to be committed, and
+  nothing more: it does not run the typecheck, the lint, the Worker build, smoke or axe, so it is not all that ci would
+  have caught. A failure or a timeout holds the file. After a rebase that moved the base, the push runs the same gate
+  again, once a run (decided in the second review: at most one re-gate), after `pnpm install --frozen-lockfile` when the
+  rebase changed `package.json` or `pnpm-lock.yaml` (a failed install holds like a failed gate); a failure, or a base
+  that moves again after that gate, pushes nothing (`held`) but a withdrawal (below). One bound each, set once in the
+  workflow: `SUITE_TIMEOUT` 25 minutes (ci's gates job has 20) and `BUILD_TIMEOUT` 20 minutes. The refresh step's
+  timeout (120 minutes) fits the fetch and two gates, the push step's (65) one install of 10 minutes and one gate, each
+  bound with its 30-second kill window; a test ties them together and holds the push script to one gate call. Not
+  gated: the typecheck, the lint, the Worker build, the smoke test and axe, which only ci runs and a pushed commit does
+  not start; a failed deploy shows as the Workers Builds check on the commit. The gate's build is a departure from the plan, which named the suite alone
+  (docs/MULTI-SPORT.md item 8, for the owner to confirm).
+- **What the NCVA withdraws leaves the site on the next build, and only the withdrawal skips the gate** (narrowed in the
+  second review). An event file `written` with a flag turned off is a withdrawal; the fetch also writes its withdrawal
+  alone (`withdrawalOnly` in `scripts/lib/ncva-event.ts`: the committed file with only the flags that turned off turned
+  off and `withholdResults`, the one rule that shapes every file under its flags, applied; a flag turned on stays off
+  there, and the time stays the committed file's). A whole read the gate passes is committed (`flag-off`). Otherwise
+  every other event file is put back, the withdrawal alone is gated and reported, and it is committed whatever that
+  says (`withdrawn`); new scores, teams and unmapped clubs of the read wait for the next run's gate. Another event's
+  refused read holds nothing back but its own. After a rebase, a failed gate or a base that moved again sends the
+  withdrawal alone (the push rewrites a `flag-off` commit to it) with no further gate, the push's state `withdrawn`,
+  unless a withdrawal's event file changed on the branch during the run (the withdrawal alone, built from the file as
+  checked out, would undo that change) or a step of the rewrite failed: then nothing is pushed (`held`; corrected in
+  the pull request's review). The
+  flag is a strict boolean in the source's schema, so a failed, empty, cut, 5xx or unparsable answer fails the read and
+  is never a withdrawal. The data tests run
+  over the archive reshaped to its event flag off, to one round hidden and to an early file with its event flag off
+  (`tests/ncva-club-season-data.test.ts`), so a page assertion that fails on such a file fails in ci first.
+- **The retried push** is festival's: pull with rebase, three tries, a failed rebase undone, a wait between tries, never
+  a force; `scripts/ncva-push.sh`. A rebase that dropped the commit because the branch already held it counts as
+  pushed. A rebase that conflicts (a person committed the event file during the run) is not retried: nothing is pushed,
+  the branch's file stands and the next run reads again on top of it (`conflict`).
+- **Green with an issue, red only when nobody would otherwise hear.** A failed or refused fetch, a held file, a flag
+  turned off in this run, a flag on with no age group and a push held or conflicted all end the run green and open (or
+  edit, or reopen) the one issue, "NCVA league refresh" (`scripts/ncva-refresh-issue.sh`). A round that was never public
+  opens nothing; the summary lists it. Only an issue the workflow's own identity opened is written (`gh` gives the bot's
+  login as `app/github-actions`; `github-actions` and `github-actions[bot]` are taken too), and every `gh` call names the
+  repository (`GH_REPO`). The issue's kind is the last marker in its body (`<!--` in the fenced reason is broken first):
+  the same kind edits the body, another kind also comments (a comment notifies, an edit does not), a clear run closes it
+  with a comment, and a closed issue stays closed while the kind it was closed on repeats with no clear run between; a
+  clear run marks a closed issue `clear` (an edit), so a later finding of any kind reopens it. The new kind's marker is
+  written last, after the reopen and the comment, so a failed reopen or comment is tried again by the next run (a
+  comment can then be posted twice). The issue hears the gate
+  on the whole read, on the withdrawal alone and after the rebase, and says "the branch may be red" when a withdrawal
+  went out past any of them that failed, unless a re-gate after the rebase passed on the tree pushed. The run ends red when the decision step did not finish, the
+  commit failed, the push failed three times, or the issue could not be written.
+- **Untrusted text.** The fetch log and the reason go to the summary and the issue only through
+  `scripts/fenced-block.sh`; every log printed to the run's log (the fetch's, the suite's, the build's) is between
+  `::stop-commands::<token>` and `::<token>::`, a token read from `/dev/urandom` each time, so no line of the source can
+  act as a workflow command; the fetch strips control characters and line breaks from every name it logs and prints no
+  workflow command. The run's one annotation is a `::warning` that `scripts/ncva-refresh.sh` prints after the fetch's
+  stopped log, built from the status: event ids and counts, each checked as digits (an annotation printed inside the
+  stopped log would never be processed). `runCli`'s `FAILED: <message>` line (`scripts/cli.ts`) carries the source's text
+  unsanitized and is safe only because the log is printed inside the stop-commands block and fenced in the issue. The
+  commit message is the Pacific day (five hours before the instant the `window` job judged, never the commit step's own
+  clock, so the night read is dated the league day it follows after daylight time starts, however long the gate took), "a fact of the file changed" and the counts ("data: refresh NCVA <day> · a fact of the file changed · power-league 2026-27: <scored> of <matches> matches
+  scored"); no `${{ }}` expression appears in any `run:` block (each value reaches the shell as an environment variable;
+  a test checks every run block of the workflow).
+
+### 42.4 The scope and "not affiliated" text (volleyball only)
+
+The plan: "The NCVA, USA Volleyball and TM2Sign join the 'Unofficial, not affiliated' text; the scope note
+(`SITE_SCOPE_NOTE`), the site description and /about say the site also follows the club season." On the volleyball
+build (`HAS_CLUB_LEAGUE`), from `components/layout/site.ts`:
+
+| Where | Volleyball build |
+|---|---|
+| Footer (`SOURCE_LINE`) | "Scores come from MaxPreps and SI.com, club results from the NCVA on TM2Sign. This is an unofficial site, not affiliated with any school, league, CIF section, the NCVA, USA Volleyball or TM2Sign." |
+| Disclaimer (`DisclaimerProse`, /about#not-affiliated) | "… CIF-CCS, MaxPreps, SI, the NCVA, USA Volleyball or TM2Sign. Records are computed …" |
+| /about's "In full" | "… MaxPreps, Sports Illustrated, the Northern California Volleyball Association (NCVA), USA Volleyball and TM2Sign; none of them endorses or operates this site. All team names, colors and marks belong to their respective schools and clubs. … On the club season pages, the NCVA’s own results and standings are the source of truth for anything that matters competitively." |
+| Scope note (`SITE_SCOPE_NOTE`, footer and /about#sources) | "… Other teams appear only as opponents. The club season pages follow the NCVA’s Girls Power League: last season’s results, and this season’s once the NCVA makes them public." |
+| Description (`SITE_DESCRIPTION`: meta, manifest, structured data) | "… (CCS). Also the club season, the NCVA’s Girls Power League. Built from MaxPreps and the NCVA’s results on TM2Sign; unofficial." |
+
+- The bodies are one list (`CLUB_SEASON_BODIES`), empty on every other build. `DisclaimerProse` and
+  `NotAffiliatedSection` render their old JSX unchanged when the list is empty and a club variant when it is not, so
+  every other build's markup is byte for byte what it was (a rewritten JSX shifts React's text-node markers even where
+  the words agree); `tests/ui/club-scope-text.test.ts` pins every other build's five texts, as strings and as
+  `renderToString` markup, against `tests/fixtures/club-scope-text-before.json` (taken before this item), and the volleyball
+  wording.
+- Every volleyball text holds whatever the month: the description promises no cadence ("Built from", not "Rebuilt twice
+  daily": the league is read only in its window), the scope promises no "in full", the footer's list has one "or", and
+  /about gives the marks to "schools and clubs", since club names appear on the club pages (corrected after review).
+- The scope sentence follows the schools' "Other teams appear only as opponents.", which still ends the schools' part,
+  and promises no more than the files hold: last season's league is the committed archive, this season's waits on the
+  NCVA. It names no age group, so it never needs changing when the registry's ages do.
+
+### 42.5 Not built
+
+- 8b, the volleyball Worker deployed from GitHub Actions: the commit is still the deploy through Workers Builds.
+- The tournaments, the Premier League, the day read, the frequent lines, "Live", and any change to
+  `update-data-sport.yml` ("Order of work", step 5).

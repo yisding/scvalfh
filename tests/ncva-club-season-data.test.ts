@@ -24,10 +24,11 @@
  *   - every tracking label has the shape the Worker scan reads (LABEL_SHAPE);
  *   - every team's club slug is a record of the clubs file (the check every team address passes, DESIGN §41.1).
  *
- * Each committed file, and the archive reshaped to two states a new season's file will pass through (so a test that
+ * Each committed file, and the archive reshaped to four states a new season's file will pass through (so a test that
  * holds only for a finished league fails here, not on the workflow's first commit): its first public snapshot (every
- * match scheduled, no result, no standing, no complete pool, a later round's seats not yet filled) and a league seeded
- * directly (no seat names a source).
+ * match scheduled, no result, no standing, no complete pool, a later round's seats not yet filled), a league seeded
+ * directly (no seat names a source), the event's flag turned off and one round's flag turned off (results withdrawn
+ * as the fetch withdraws them: what the NCVA withdraws must leave the site on the next build, so such a file must pass).
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -76,7 +77,7 @@ function reshaped(label: string, change: (f: Raw) => void): (() => NcvaEventEntr
   ];
 }
 
-const firstSnapshot = reshaped('first snapshot', (f) => {
+function toFirstSnapshot(f: Raw): void {
   const first = new Map<number, number>();
   for (const r of f.rounds) first.set(r.ageGroupId, Math.min(first.get(r.ageGroupId) ?? Infinity, r.order));
   const laterRounds = new Set(f.rounds.filter((r: Raw) => r.order !== first.get(r.ageGroupId)).map((r: Raw) => r.id));
@@ -88,9 +89,39 @@ const firstSnapshot = reshaped('first snapshot', (f) => {
     Object.assign(m, { points: [], winner: null, loser: null, split: false, one: seat(m.one), two: seat(m.two) });
   }
   f.standings = [];
-});
+}
+const firstSnapshot = reshaped('first snapshot', toFirstSnapshot);
 const seededDirectly = reshaped('seeded directly', (f) => {
   for (const m of f.matches) Object.assign(m, { one: { ...m.one, from: null }, two: { ...m.two, from: null } });
+});
+
+/**
+ * Results hidden as the fetch hides them (scripts/fetch-ncva.ts, the schema's resultsPublic): with the event's flag off,
+ * every match's result and every standing goes; with a round's flag off, that round's results and its age group's
+ * standings. A file the NCVA withdraws must pass here, or the refresh would hold back the withdrawal (review B1).
+ */
+function hideAsFetched(f: Raw, rounds: Set<number>, eventOff: boolean): void {
+  if (eventOff) f.event.resultsPublic = false;
+  for (const r of f.rounds) if (rounds.has(r.id)) r.resultsPublic = false;
+  const pool = new Map(f.pools.map((p: Raw) => [p.id, p]));
+  const group = new Map(f.groups.map((g: Raw) => [g.id, g]));
+  const hiddenAgeGroups = new Set(f.rounds.filter((r: Raw) => eventOff || rounds.has(r.id)).map((r: Raw) => r.ageGroupId));
+  for (const m of f.matches) {
+    const roundId = (group.get((pool.get(m.poolId) as Raw).groupId) as Raw).roundId;
+    if (eventOff || rounds.has(roundId)) Object.assign(m, { points: [], winner: null, loser: null, one: { ...m.one, sets: null }, two: { ...m.two, sets: null } });
+  }
+  f.standings = f.standings.filter((x: Raw) => !hiddenAgeGroups.has(x.ageGroupId));
+}
+const eventOff = reshaped('event flag off', (f) => hideAsFetched(f, new Set(), true));
+/** The shape of the withdrawal the review found held back (B1): an early file, its event's flag then turned off. */
+const earlyEventOff = reshaped('first snapshot, event flag off', (f) => {
+  toFirstSnapshot(f);
+  hideAsFetched(f, new Set(), true);
+});
+/** The first round of the first age group with a later round: a hidden round whose winners seat a public one. */
+const roundHidden = reshaped('one round hidden', (f) => {
+  const later = f.rounds.find((r: Raw) => f.rounds.some((x: Raw) => x.ageGroupId === r.ageGroupId && x.order > r.order));
+  hideAsFetched(f, new Set([later.id]), false);
 });
 
 const name = (e: Pick<NcvaEventEntry, 'info' | 'season'>) => `${e.info.key} ${e.season}`;
@@ -98,6 +129,9 @@ const entries = [
   ...committed.map((e) => [name(e), () => e] as const),
   ...firstSnapshot.map((make) => [`${name(ARCHIVE!)}, reshaped to a first snapshot`, make] as const),
   ...seededDirectly.map((make) => [`${name(ARCHIVE!)}, reshaped to a league seeded directly`, make] as const),
+  ...eventOff.map((make) => [`${name(ARCHIVE!)}, reshaped to its event flag off`, make] as const),
+  ...roundHidden.map((make) => [`${name(ARCHIVE!)}, reshaped to one round hidden`, make] as const),
+  ...earlyEventOff.map((make) => [`${name(ARCHIVE!)}, reshaped to a first snapshot with its event flag off`, make] as const),
 ];
 const clubSlugs = new Set<string>(
   (JSON.parse(readFileSync(path.join(REPO, 'data/volleyball/clubs.json'), 'utf8')) as { clubs: { slug: string }[] }).clubs.map((c) => c.slug),

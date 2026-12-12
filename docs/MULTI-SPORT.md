@@ -898,6 +898,8 @@ requests under "Ready to build".
    volleyball's build, 2026-12-12, under item 7, behind item 6's switch.)
 4. *Launch (the week of Jan 4; 8).* The workflow lands with its two fixed daily lines, writing nothing until event
    2585's flag turns on; its first run after that is the first fetch.
+   (Built 2026-12-12 under item 8, ahead of the week of Jan 4: it runs once it is merged to `main`; on 2026-12-12 the
+   flag was still off, so it writes nothing until it turns on. 8b is not built.)
 5. *From January.* The tournaments, each with its frequent lines from its listed days, its day read and "Live"
    inside its windows; the first, the Golden State Challenge (Jan 16–18), is a week after the league's first day,
    so the volleyball Worker deploys from GitHub Actions before it (8b; "Reviewed" above). The Sierra qualifier
@@ -1519,6 +1521,136 @@ tests and green on its own:
    built. The tournaments follow it, from January ("Order of work", step 5), the first bringing the day read, the
    frequent lines from listed days, "Live" inside their windows, the retried push in `update-data-sport.yml` and
    commits only on a shown change (option 2 under "Reviewed").
+   **Done, 2026-12-12** (DESIGN §42; README, "The NCVA league refresh"; DATA-SOURCES §1.18, "The refresh"), with these
+   departures (each decided in building item 8):
+   - Event 2585's results were not public on 2026-12-12 (one request that day: its flag still off), so no
+     `ncva-power-league-2026-27.json` is committed. The registry holds the entry with no file: a `current` entry may have
+     none and the loader skips it, an `archive` entry's missing file still fails the build.
+   - `pnpm fetch-ncva` with no `--event` reads the `current` entries only; the archive is read only when named.
+   - A flag on with no 14s to 18s age group listed, with no file committed, writes nothing and opens the issue
+     (`no-age-groups`) instead of failing.
+   - The fetch writes a `--status` file (ids, outcomes, counts), and the workflow decides from it, never from the
+     log, which holds the source's names.
+   - "Until May 23" is a job, not a note: a run starts only before 2027-05-24T12:00:00Z, so May 24's 07:20 UTC run
+     (the night read of May 23) is the last, and the month field runs December to May.
+   - The gate before a commit is the whole suite, as item 2b's, and again after a rebase that moved the base.
+   - A failed or refused fetch, or a held file, ends the run green with the one issue, "NCVA league refresh"; red only
+     when no verdict was reached, the commit or the push failed, or the issue could not be written. The issue stays open
+     while any public flag is off in the file as read.
+   - The workflow runs only on the default branch, a manual run included; there is no repository-name guard for forks.
+   - The scope sentence names no age group, and the description and the footer say where the club results come from.
+
+   **Corrected after review** (2026-12-12, the adversarial review of item 8; rebased onto the reviewed 5a):
+   - What the NCVA withdraws leaves the site on the next build. A flag turned off is committed and pushed even when the
+     gate fails on it, before and after a rebase (the issue says the branch is red); the data tests run over the
+     archive reshaped to its event flag off, to one round hidden and to an early file with its event flag off. With 5a
+     under it, a flag-off 2026-27 file in each of the reviewer's five shapes passes every NCVA test file.
+   - The issue opens only on a failure, a hold, a push gone wrong, a flag that turned off in this run, or a flag on with
+     no age group; a round never public goes in the summary only. Its kind is a marker in its body: another kind
+     comments (which notifies), the same kind edits, and an issue a person closed stays closed while its kind repeats.
+     The departure above, "The issue stays open while any public flag is off in the file as read", is withdrawn.
+   - **The gate is the whole suite and the volleyball build with ci's four checks** (`assert:prerender`,
+     `assert:budgets`, `assert:copy`, `assert:text-runs`, under ci's commands and env), before the commit and again
+     after a rebase that moved the base; a failure holds the file. This replaces the departure above, "The gate before
+     a commit is the whole suite, as item 2b's". It is a departure from the plan, which named the suite alone, for the
+     owner to confirm. Decision (mine, as reviewer of the plan): a pushed commit is the deploy and starts no ci run, so
+     the build ci would have run is run before the push. Still not gated: the Worker build, the smoke test and axe; a
+     failed deploy shows as the Workers Builds check on the commit (README).
+   - One bound, `SUITE_TIMEOUT` (25 minutes; ci's gates job has 20), for both suite runs, and `BUILD_TIMEOUT` (20
+     minutes) for the build, each set once in the workflow; the step and job timeouts fit two gates, and a test ties
+     them together. Item 2b's `update-data-sport.yml` keeps its own 10-minute bound (not touched here).
+   - Every log printed to the run's log is between `::stop-commands::<token>` and `::<token>::` (a random token each
+     time); the fetch strips control characters and line breaks from the names it logs, and its `::warning` names flags
+     by id only.
+   - `private` only when at least one event was read and every outcome is `private`; anything else unknown is `failed`
+     with its reason.
+   - The description promises no cadence and the scope note no "in full"; the footer's list has one "or"; /about gives
+     the marks to "schools and clubs" on volleyball. Every other build's text and markup is byte for byte what it was
+     before this item, pinned by `tests/ui/club-scope-text.test.ts`.
+   - A rebase conflict (a person committed the event file during the run) is not retried: nothing is pushed, with the
+     reason. The `window` job has no permissions, and past the window each run warns and says so in its summary. The
+     commit message says "a fact of the file changed" (the content key holds facts no page shows), and the file's time
+     is the last change's (DESIGN §42.3).
+
+   **Corrected after a second review (2026-12-12)** (the second adversarial review of item 8):
+   - Only the withdrawal itself skips the gate. This narrows the first list's "A flag turned off is committed and pushed
+     even when the gate fails on it", which let every other change of that read through ungated. The fetch writes, beside
+     a file with a flag turned off, its withdrawal alone (`withdrawalOnly`: the committed file with only the newly
+     withheld results and standings taken out, shaped by `withholdResults`, which the assembly now uses too). A whole
+     read the gate passes is committed (`flag-off`); otherwise the withdrawal alone is gated, reported and committed
+     whatever its gate says (`withdrawn`), and the rest waits for the next run's gate. The push falls back to it the same
+     way after a failed re-gate. Each event file is decided from the `--status` file, and the exit code must agree with
+     it, so another event's refusal no longer drops a withdrawal; a non-boolean flag still fails the read.
+   - The issue writes only an issue the workflow's own identity opened (`gh` 2.89 prints the bot's login as
+     `app/github-actions`; `github-actions` and `github-actions[bot]` are taken too), reads the last kind marker, and
+     breaks `<!--` in the reason before fencing it. `scripts/roster-check-issue.sh` got the same author filter.
+   - A clear run marks a closed issue `clear` (an edit, no comment), so a kind that recurs after a clear run reopens it;
+     a person's close still holds while the same kind repeats with no clear run between.
+   - The push runs `pnpm install --frozen-lockfile` before its gate when the rebase changed `package.json` or
+     `pnpm-lock.yaml`; a failed install holds the push.
+   - The issue hears the push's gate after the rebase and the gate on the withdrawal alone, and says the branch may be
+     red when a withdrawal went out past a failed one.
+   - The push gates at most once a run (decided in review); a base that moves again after it holds the push, but for a
+     withdrawal, which goes out alone with no further gate. The refresh step's timeout is 120 minutes (the fetch and two
+     gates) and the push step's 65 (one install and one gate); the test ties them to that worst case. This replaces the
+     first list's "the step and job timeouts fit two gates".
+   - The fetch prints no workflow command; `scripts/ncva-refresh.sh` prints the one `::warning` for a flag turned off
+     after the fetch's stopped log, from the status, ids and counts checked as digits. This replaces the first list's
+     "its `::warning` names flags by id only" (that line was printed inside the stopped block and never processed).
+     `runCli`'s `FAILED:` line carries source text and is safe only inside that block and the issue's fence.
+   - The commit's day is the Pacific date five hours before the run, so the night read after Mar 14 (00:20 PDT) is dated
+     the league day it follows.
+   - README names the Worker build `pnpm build:cloudflare`, says the gate is the suite and the volleyball build with
+     its four checks and not the typecheck, lint, Worker build, smoke or axe, and says that every 2026-27 file, the first
+     included, waits until every 2026-27 citation in `clubs.json` resolves to a team at the tie's club.
+   - The issue step sets `GH_REPO`, and a test holds every step that runs `gh` to it.
+   - Known and not changed: the refresh job holds `issues: write` and the persisted `contents: write` token through the
+     install, the suite and the build, as the repository's other data workflows do, which pin actions the same way.
+   - Known and not changed: past the season window every scheduled run is green with a warning and no issue, and there is
+     no manual override input; the turnover is a person's edit of the registry and `NCVA_READ_BEFORE`.
+   - Known and not changed: with issues turned off in the repository the issue step fails and each run is red; the data
+     push comes first and is not affected.
+   - Known and not changed: the tests' `gh` stand-in ignores `--search` and `--state` (the script's `--jq` does the
+     selecting); it now keeps only the fields `--json` names, so a filter on a field the call does not ask for fails.
+   - Not changed: a read the fetch refuses (a dropped score) while a flag also turned off commits nothing for that event,
+     its withdrawal included, until a person reruns it; and a fetch that did not complete commits nothing, even for an
+     event it finished before the error.
+
+   **Corrected after the pull request's review (2026-12-12):**
+   - The push never lays a withdrawal alone over a change made to its event file on the branch during the run. The
+     withdrawal alone is built from the file as checked out, so when a rebase that applied cleanly brought in a commit
+     to that file (one that hid another round, say), the fallback would have undone it. The push now holds (`held`,
+     nothing pushed, the next run reads again) when a withdrawal's event file differs between the base the run started
+     on and the base it is on.
+   - Every step of the push's withdrawal alone is checked (the checkout, the removal, the copy, the staging), each file
+     is put in place whole (a copy beside it, renamed over it), and nothing is amended unless all succeeded; a failure
+     holds the push. Before, a failed step was ignored and a half-made commit could go out as `withdrawn`.
+   - The refresh's withdrawal alone is checked the same way: an event file not put back, or a withdrawal alone not put
+     in place, fails the run (`failed`, nothing committed), and the work tree is put back, leftover copies included.
+     Before, the whole read could be committed as `withdrawn`. A withdrawal alone made whole is still committed whatever
+     its gate says.
+   - The issue writes the new kind's marker last: it reopens a closed issue, comments, then edits the body. Before, the
+     body went first, so a failed reopen left a closed issue marked with the new kind (read next as a person's close:
+     silence), and a failed comment left a marker that made every later run edit only. A comment can now be posted
+     twice, when the edit after it fails.
+   - A withdrawal alone whose own gate failed, then rebased, gated again and passed is `withdrawn`, not
+     `withdrawn-ungated`: the tree pushed passed. With no passing re-gate after it, the failed gate stands.
+   - The `push-held` headline names every reason a push is held (the gate or the install failed, the base moved again
+     after the one gate, or a withdrawal alone could not go out); before, it said the gate failed, which was false for
+     the other reasons.
+   - The issue's line for the flags off says the read withheld their results and leaves the headline to say whether that
+     reached the branch; before, it said the pages leave them out, also when nothing was pushed.
+   - `pnpm fetch-ncva` refuses a `--status` or `--capture` inside the `--withdrawals` folder, before anything is read.
+   - The commit's day is taken from the instant the `window` job judged (its output `now`, through env, checked again),
+     not the commit step's clock, which can be past the date line after a long gate.
+   - The workflow tests' cron check reads a wildcard hour as every hour; before, it read it as none and would have
+     passed a schedule that collides. No workflow in the repository uses one.
+   - The workflow's header, and DESIGN §42, say what a fork does: its scheduled runs are off by GitHub's default, but a
+     manual run on its default branch runs and reads TM2Sign under this site's User-Agent. No repository-name guard is
+     added (the departure above stands: a guard on the name would stop the refresh silently if the repository were
+     renamed or transferred).
+   - README's season turnover names the command for the event just archived, `pnpm fetch-ncva --event power-league
+     --season archive`: a plain `pnpm fetch-ncva` reads only `current` entries, so it no longer reads that event.
 
    8b. *The volleyball Worker deploys from GitHub Actions* (2026-12-06; option 3 under "Reviewed"), before the
    Golden State Challenge (Jan 16): the NCVA refresh deploys after its push, a workflow deploys people's commits,
