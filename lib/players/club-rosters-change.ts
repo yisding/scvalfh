@@ -6,8 +6,15 @@
  * The content key leaves those two out (lib/stable-json.ts `contentKey`, as the festival fetch's does) and compares
  * everything else: a note's counts come from the teams, so they change only when the teams do.
  *
- * Also the one sanity check on a refetch before it is committed: a league that lost more than a tenth of its teams is
- * a feed that answered short, not a league that shrank (the 2026 league's finished roster set does not).
+ * Also the one sanity check on a refetch before it is committed, on what the source answered this run: a league in which
+ * more than a tenth of the teams it listed in the committed copy (those not already carried there) are newly not listed (the
+ * new copy has no team at that address, or carries it forward as `gone`, scripts/lib/club-rosters-carry.mjs) is a feed that
+ * answered short, not a league that shrank (the 2026 league's finished roster set does not). Counting the teams of the new
+ * copy would not do: the fetch carries a dropped team that had players forward as `gone`, so the count hardly moves. A team
+ * that listed nobody is never carried, so a feed that drops it leaves it absent, and it counts the same way. A team the
+ * source still lists with nobody on it (carried as `emptied`) is NOT counted: clubs empty their rosters before a new season,
+ * the case the carry rule was made for (owner decision, 2026-12-12), so a wave of them is committed, and the change line
+ * says how many were newly carried and why.
  *
  * Pure: it reads nothing and writes nothing. Never imported by the site's build.
  */
@@ -20,10 +27,10 @@ export interface CopyShape {
   notes: readonly string[];
   /** The citations the copy does not back (lib/players/moved-ties.ts): part of the content key like everything else. */
   staleCitations?: readonly unknown[] | undefined;
-  teams: ReadonlyArray<{ league: string; url: string; players: readonly unknown[] }>;
+  teams: ReadonlyArray<{ league: string; url: string; players: readonly unknown[]; carriedForward?: { reason: 'emptied' | 'gone' } | undefined }>;
 }
 
-/** A league that lost more than this share of its teams is not committed. */
+/** A league in which more than this share of the teams it listed are newly not listed is not committed. */
 export const SHRINK_LIMIT = 0.1;
 
 /** `notes` with each "read on 2026-11-27" date left out: the one place the file dates a read besides `fetchedAt`. */
@@ -43,7 +50,9 @@ export interface CopyChange {
   stale: { before: number; after: number };
   /** Rosters (by address) added, dropped, or differing in any way (their players, name, age group or classes). */
   rosters: { added: number; dropped: number; changed: number };
-  /** A league that lost too many teams, as "ncva-power-2026: 588 → 12 teams"; empty for a refetch fit to commit. */
+  /** Teams carried forward in the new copy that were not carried in the committed one, by why (emptied at the source, or no longer listed). */
+  newlyCarried: { emptied: number; gone: number };
+  /** A league the source answered short for, as "ncva-power-2026: 520 of the 588 teams it listed are not listed now"; empty for a refetch fit to commit. */
   shrunk: string[];
 }
 
@@ -53,15 +62,20 @@ const teamKey = (t: CopyShape['teams'][number]): string => JSON.stringify(normal
 export function describeChange(before: CopyShape, after: CopyShape): CopyChange {
   const was = new Map(before.teams.map((t) => [t.url, t]));
   const now = new Map(after.teams.map((t) => [t.url, t]));
-  const count = (file: CopyShape) => {
-    const out = new Map<string, number>();
-    for (const t of file.teams) out.set(t.league, (out.get(t.league) ?? 0) + 1);
-    return out;
-  };
-  const [teamsBefore, teamsAfter] = [count(before), count(after)];
-  const shrunk = [...teamsBefore]
-    .filter(([league, n]) => (teamsAfter.get(league) ?? 0) < n * (1 - SHRINK_LIMIT))
-    .map(([league, n]) => `${league}: ${n} → ${teamsAfter.get(league) ?? 0} teams`);
+  // What the source answered: of the teams a league listed in the committed copy (not carried there), how many the new
+  // copy no longer has, or keeps only as carried because the league's list no longer names them.
+  const listed = new Map<string, number>();
+  const unlisted = new Map<string, number>();
+  for (const t of before.teams) {
+    if (t.carriedForward) continue;
+    listed.set(t.league, (listed.get(t.league) ?? 0) + 1);
+    const n = now.get(t.url);
+    if (n === undefined || n.carriedForward?.reason === 'gone') unlisted.set(t.league, (unlisted.get(t.league) ?? 0) + 1);
+  }
+  const shrunk = [...listed]
+    .filter(([league, n]) => (unlisted.get(league) ?? 0) > n * SHRINK_LIMIT)
+    .map(([league, n]) => `${league}: ${unlisted.get(league)} of the ${n} teams it listed are not listed now`);
+  const newly = after.teams.filter((t) => t.carriedForward && !was.get(t.url)?.carriedForward);
   const sum = (file: CopyShape) => file.teams.reduce((n, t) => n + t.players.length, 0);
   return {
     changed: clubRostersContentKey(before) !== clubRostersContentKey(after),
@@ -73,6 +87,7 @@ export function describeChange(before: CopyShape, after: CopyShape): CopyChange 
       dropped: [...was.keys()].filter((u) => !now.has(u)).length,
       changed: [...now].filter(([u, t]) => was.has(u) && teamKey(was.get(u)!) !== teamKey(t)).length,
     },
+    newlyCarried: { emptied: newly.filter((t) => t.carriedForward?.reason === 'emptied').length, gone: newly.filter((t) => t.carriedForward?.reason === 'gone').length },
     shrunk,
   };
 }
@@ -80,5 +95,10 @@ export function describeChange(before: CopyShape, after: CopyShape): CopyChange 
 /** One line for the commit message and the run's summary. */
 export function changeLine(c: CopyChange): string {
   const r = c.rosters;
-  return `${c.teams.after} teams, ${c.players.after} players (${c.players.before} before); ${r.changed} rosters changed, ${r.added} added, ${r.dropped} dropped${c.stale.after > 0 ? `; ${c.stale.after} citations not backed` : ''}`;
+  const carried = c.newlyCarried.emptied + c.newlyCarried.gone;
+  return (
+    `${c.teams.after} teams, ${c.players.after} players (${c.players.before} before); ${r.changed} rosters changed, ${r.added} added, ${r.dropped} dropped` +
+    (carried > 0 ? `; ${carried} newly carried forward (${c.newlyCarried.emptied} emptied at the source, ${c.newlyCarried.gone} no longer listed: their last-read players kept, owner decision 2026-12-12)` : '') +
+    (c.stale.after > 0 ? `; ${c.stale.after} citations not backed` : '')
+  );
 }

@@ -7,16 +7,19 @@
 #   - the comparison (`pnpm compare-club-rosters:volleyball`): a high school player a league roster lists who has no tie
 #     to that club yet (a new tie is a person's decision, as it has been since 2026-12-06);
 #   - the moved ties (`pnpm moved-club-ties:volleyball`, lib/players/moved-ties.ts): a current tie whose cited league
-#     roster no longer lists the player (she changed teams), and one whose cited roster the kept copy no longer has, with the
-#     team of her club the copy lists her on now. A team whose source emptied its roster or dropped it is carried forward by
-#     the fetch (owner decision, 2026-12-12), so a tie citing it still stands and is no finding: the report lists such ties in
-#     a section of their own (the carried roster, since when the source stopped listing it), in the summary and in the issue
-#     when it is open, and they neither open the issue nor keep it open.
+#     roster no longer backs it (she is not listed, the roster spells her name otherwise, the team is another club's or was
+#     renamed, the roster is gone), with the team of her club the copy lists her on now. A past tie's such citation is
+#     stored too and shown in a short section of its own (nothing to do). A team whose source emptied its roster or dropped
+#     it is carried forward by the fetch (owner decision, 2026-12-12), so a tie citing it still stands and is no finding:
+#     the report lists such ties in a section of their own (the carried roster, since when the source stopped listing it).
+#     Neither of those two sections opens the issue or keeps it open.
 #
 # It writes no tie. Both reports go to the run's summary, and ONE issue, "Club roster check: volleyball", holds them while
-# either has rows: opened by the first run that has any, edited in place by each run after (an edit sends no mail), and
-# closed with a comment by the first run that finds both empty (scripts/roster-check-issue.sh, the pattern of
-# scripts/held-back-issues.sh). A week with nothing to report opens nothing.
+# either has rows: opened by the first run that has any, edited in place by each run after (an edit sends no mail),
+# closed with a comment by the first run that finds both empty, and reopened, never opened twice, by the next run that
+# finds something (scripts/roster-check-issue.sh, the pattern of scripts/held-back-issues.sh). A week with nothing to
+# report opens nothing. A report's text comes from a public site: it is fenced by scripts/fenced-block.sh, whose fence no
+# name in it can close.
 #
 # Schedule. Cron fields are UTC, and the lines carry no year. Tuesdays at 10:23 UTC (2:23 AM Pacific, all of December
 # to February being standard time), a quiet hour for TM2Sign and clear of the other refreshes: the winter ones start at
@@ -34,32 +37,41 @@
 # What a run does, and what each failure leaves:
 #   1. Fetch. Writes data/volleyball/club-rosters.json only when every roster was read (an answer that is not a roster
 #      stops the run), so a failed fetch leaves the committed copy as it was.
-#   2. Record the stale citations (`pnpm moved-club-ties:volleyball --write`): the findings of the moved-ties report,
-#      computed from clubs.json and the refetched copy, are stored in the copy as `staleCitations` (the key is left out
-#      when there are none). The fetch writes no such list, so this runs right after it.
-#   3. Test the refetched copy: tests/club-rosters-file.test.ts, volleyball's part, which needs no switch. It holds every
-#      citation of a kept roster in clubs.json to be backed by the copy (the player listed, the team's name and age group
-#      the tie's quote gives, the team the tie's club's) OR named in `staleCitations`, and every finding named there. So a
-#      player who moved, a team a club renamed, a team another club has now, a roster the copy never held, are written down and committed, never
-#      refused, and a commit by this workflow cannot turn `pnpm test` red on main or in a pull request. What refuses a copy is
-#      what is about the file alone: its contract, its season, its classes, its address form, and a clubs map naming a club the
-#      copy no longer holds (a person removes the entry).
-#   4. Decide (scripts/club-rosters-changed.ts). The fetch dates its read (`fetchedAt`) and each league's note ("588
-#      teams read on 2026-11-27"), so a week in which no roster changed still writes different bytes. The copy is
-#      judged changed by its content key (lib/stable-json.ts contentKey over everything but `fetchedAt` and the notes'
-#      dates, the festival fetch's rule): when only the dates differ, the committed bytes are put back and nothing is
-#      committed. A league that lost more than a tenth of its teams is a feed that answered short, and is refused.
-#   5. Both reports, on the copy as decided, never fatal alone: a report that fails leaves the issue as it is.
-#   6. Commit and push the copy, only when it changed ("data: refresh volleyball club rosters <day> · <what changed>").
-#      The push is the festival's: pull with rebase, three tries, a failed rebase undone between them. Only this run
-#      writes the file, so a rebase never conflicts.
+#   2. Record the stale citations (`pnpm moved-club-ties:volleyball --write`): every problem lib/players/moved-ties.ts
+#      `checkCitations` (the one rule) finds with a citation in clubs.json of a roster of the copy, by a tie of any status,
+#      is stored in the copy as `staleCitations`, kind for kind (the key is left out when there are none). The fetch writes
+#      no such list, so this runs right after it. tests/club-rosters-file.test.ts requires each such problem to be stored,
+#      so a player who moved, a roster that spells her name otherwise, a team renamed or now another club's are written
+#      down and committed, never refused; a wrong tie added by hand still fails.
+#   3. Decide, and the gate. The fetch dates its read (`fetchedAt`) and each league's note ("588 teams read on
+#      2026-11-27"), so a week in which no roster changed still writes different bytes: the copy is judged changed by its
+#      content key (scripts/club-rosters-changed.ts, lib/players/club-rosters-change.ts: everything but `fetchedAt` and the
+#      notes' dates, the festival fetch's rule), and when only the dates differ the committed bytes are put back and nothing
+#      is committed. A league the source answered short for is refused: more than a tenth of the teams it listed in the
+#      committed copy (those not already carried there) are not listed now, absent or carried forward as `gone` (the carry
+#      keeps a dropped team, so the count of teams would hardly move). A wave of rosters the source lists with nobody on
+#      them (carried as `emptied`: clubs emptying their rosters for a new season, the owner's decision of 2026-12-12) is not
+#      refused; the change line says how many were newly carried and why. A copy that changed is then held to the WHOLE
+#      suite, `pnpm test`, on exactly the tree to be committed (the branch's tip as checked out, and this copy): the commit
+#      is made only if it passes, so a commit by this workflow cannot turn `pnpm test` red on main. A red suite holds the
+#      copy and the issue names the tests that failed.
+#   4. Both reports, on the copy as decided, never fatal alone: a report that fails leaves the issue as it is.
+#   5. Commit the copy, only when it changed and passed ("data: refresh volleyball club rosters <day> · <what changed>").
+#   6. Push, three tries, pull with rebase between them, a failed rebase undone. The stale citations are computed against
+#      clubs.json as checked out, and a person or a merged pull request can change the ties during the half hour the run
+#      takes: so after a rebase that moved the base, `--write` runs again (amending this run's commit when the stored list
+#      changed) and the whole suite again, and what is pushed is always a tree that passed. If the suite fails there, nothing
+#      is pushed: the copy is held, the issue says why, and the run stays green as for any held copy. The reverse cannot be
+#      closed from here: a pull request tested before this run's commit and merged after it is a tree nobody tested, and a
+#      tie it adds or edits on a roster this commit changed can fail on main; `ci` on main shows it, and the next weekly run
+#      stores the citation (a person may run `pnpm moved-club-ties:volleyball --write` and commit the copy sooner).
 #   7. The summary, then the issue.
-# When the fetch fails, the stale citations cannot be written, the tests refuse the copy, or the sanity check refuses it, the
+# When the fetch fails, the stale citations cannot be written, the copy is refused as short, or the suite fails on it, the
 # committed copy is put back (git checkout), nothing is committed, the summary and the issue say why (the issue's first
 # block), the reports still run on the committed copy, and the run ends GREEN, as the held-back refreshes do
 # (scripts/held-back-issues.sh): the issue is the signal. The run ends red only for a real failure: a push that fails three
-# times, a report step that crashed, or an issue that could not be written, each after the summary is written. No step
-# waits on a secret.
+# times (the issue then says the refresh was committed in the run but not pushed, and does not close), a report step that
+# crashed, or an issue that could not be written, each after the summary is written. No step waits on a secret.
 #
 # The commit and the Worker. data/volleyball/ is in the volleyball Worker's build watch paths and in no other Worker's
 # (scripts/build-watch-paths.ts), so a weekly commit of the file builds one Worker, about the cost of one sport refresh.
@@ -67,7 +79,8 @@
 # ties in clubs.json and never the roster copy (tests/moved-club-ties.test.ts walks the build's imports to hold that).
 # The site is therefore unchanged by the build the commit starts; the commit is for the comparison and for the tests,
 # which read the copy. A commit pushed with this workflow's own token starts no other workflow, so `ci` does not run
-# on it, and the suite stays green on a commit of it (step 3). The issue names each tie a person should move.
+# on it: the gate in step 3 (and again in step 6 after a rebase) is the whole of `ci`'s test step. The issue names each
+# tie a person should move.
 #
 # Concurrency: its own group, never cancelled. The refreshes' shared `update-data` group is busy at the daily hours, and
 # this job writes one file nothing else writes. Its push can race another refresh's push; the retry is the answer.
@@ -92,9 +105,9 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    # The fetch is 20 to 25 minutes (a retried request waits at most about 36 s more); the install, the tests, the two
-    # reports and the push are a few more.
-    timeout-minutes: 50
+    # The fetch is 20 to 25 minutes (a retried request waits at most about 36 s more); the whole suite 3 to 5, once at the
+    # gate and again after a rebase that moved the base (at most three times); the install, the reports and the push a few more.
+    timeout-minutes: 90
 
     steps:
       - name: Check out
@@ -126,7 +139,7 @@ jobs:
           set -euo pipefail
           pnpm fetch-club-rosters:volleyball 2>&1 | tee "$RUNNER_TEMP/fetch.log"
 
-      # The findings of the moved-ties report, stored in the copy (lib/players/moved-ties.ts); see the header, step 2.
+      # The problems of every citation, stored in the copy (lib/players/moved-ties.ts); see the header, step 2.
       - name: Record the stale citations
         id: stale
         if: steps.fetch.outcome == 'success'
@@ -135,24 +148,17 @@ jobs:
           set -euo pipefail
           pnpm --silent moved-club-ties:volleyball --write
 
-      - name: Test the refetched copy
-        id: test
-        if: steps.fetch.outcome == 'success' && steps.stale.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 10
-        run: |
-          set -euo pipefail
-          pnpm exec vitest run tests/club-rosters-file.test.ts -t 'data/volleyball/' 2>&1 | tee "$RUNNER_TEMP/test.log"
-
-      # What to commit, and the committed copy put back for everything else. Always exits 0: it records, in outputs.
+      # What to commit, the gate on it (the whole suite, on exactly the tree to be committed), and the committed copy put
+      # back for everything else. Always exits 0: it records, in outputs; see the header, step 3.
       - name: Decide what to commit
         id: keep
+        timeout-minutes: 15
         env:
           FETCH: ${{ steps.fetch.outcome }}
           STALE: ${{ steps.stale.outcome }}
-          TEST: ${{ steps.test.outcome }}
         run: |
-          # Not -e: a failed comparison is a held copy below, not the end of the step.
+          # GitHub runs this under bash -e: every command here that may fail is tested by an if, a case or an ||, so a
+          # failure is a held copy in the outputs, never the end of the step.
           set -uo pipefail
           file=data/volleyball/club-rosters.json
           reason="$RUNNER_TEMP/held-reason.txt"
@@ -160,32 +166,44 @@ jobs:
           held=false
           changed=false
           change=''
+          suite='not run'
           if [ "$FETCH" != success ]; then
             held=true
             { echo "the fetch did not finish (pnpm fetch-club-rosters:volleyball: ${FETCH}); its last lines:"; tail -n 20 "$RUNNER_TEMP/fetch.log" 2>/dev/null || true; } > "$reason"
           elif [ "$STALE" != success ]; then
             held=true
             echo "the stale citations could not be written (pnpm moved-club-ties:volleyball --write: ${STALE}); nothing was committed" > "$reason"
-          elif [ "$TEST" != success ]; then
-            held=true
-            { echo "the tests refused the refetched copy (tests/club-rosters-file.test.ts):"; grep -E '(^ *(FAIL|×) )|(AssertionError|Error):' "$RUNNER_TEMP/test.log" 2>/dev/null | head -n 30 || true; } > "$reason"
           else
-            git show "HEAD:${file}" > "$RUNNER_TEMP/committed.json"
+            git show "HEAD:${file}" > "$RUNNER_TEMP/committed.json" 2>"$RUNNER_TEMP/changed.err" || true
             # The verdict is the script's one line on stdout; a warning on stderr must not become part of it.
             verdict="$(pnpm --silent club-rosters-changed "$RUNNER_TEMP/committed.json" "$file" 2>"$RUNNER_TEMP/changed.err")" \
-              || verdict="refused: the two copies could not be compared: $(head -c 500 "$RUNNER_TEMP/changed.err")"
+              || verdict="refused: the two copies could not be compared: $(head -c 500 "$RUNNER_TEMP/changed.err" | tr '\n' ' ')"
             echo "$verdict"
             case "$verdict" in
-              changed:*) changed=true; change="${verdict#changed: }" ;;
+              changed:*)
+                change="${verdict#changed: }"
+                # The gate: the whole suite on the tree to be committed, the branch's tip and this copy.
+                if pnpm test 2>&1 | tee "$RUNNER_TEMP/test.log"; then
+                  suite=passed
+                  changed=true
+                else
+                  suite=failed
+                  held=true
+                  {
+                    echo "the whole suite (pnpm test) failed on the tree to be committed, so the copy was not committed. The tests that failed:"
+                    sed 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/test.log" | grep -E '^ *(FAIL|×) |^ *(Test Files|Tests) ' | head -n 40 || true
+                  } > "$reason"
+                fi
+                ;;
               unchanged:*) change="unchanged (${verdict#unchanged: })" ;;
               *) held=true; echo "the refetched copy was refused: ${verdict}" > "$reason" ;;
             esac
           fi
           # Anything but a change to commit puts the committed bytes back: a refused or failed copy, and a copy whose
           # only difference is the date, so the working tree is the committed one and nothing is staged by accident.
-          if [ "$changed" != true ]; then git checkout -- "$file"; fi
-          { echo "held=${held}"; echo "changed=${changed}"; echo "change=${change}"; } >> "$GITHUB_OUTPUT"
-          [ "$held" = true ] && echo "::warning::the club roster copy was not refreshed: $(head -n 1 "$reason")"
+          if [ "$changed" != true ]; then git checkout -- "$file" || true; fi
+          { echo "held=${held}"; echo "changed=${changed}"; echo "change=${change}"; echo "suite=${suite}"; } >> "$GITHUB_OUTPUT"
+          if [ "$held" = true ]; then echo "::warning::the club roster copy was not refreshed: $(head -n 1 "$reason")"; fi
           exit 0
 
       # Never fatal: a failed report is an unknown, and the issue is left as it is (scripts/roster-check-issue.sh).
@@ -196,6 +214,7 @@ jobs:
           set -euo pipefail
           pnpm --silent moved-club-ties:volleyball --json "$RUNNER_TEMP/moved.json" | tee "$RUNNER_TEMP/moved.txt"
           echo "rows=$(jq '.findings | length' "$RUNNER_TEMP/moved.json")" >> "$GITHUB_OUTPUT"
+          echo "past=$(jq '.past | length' "$RUNNER_TEMP/moved.json")" >> "$GITHUB_OUTPUT"
           echo "carried=$(jq '.carried | length' "$RUNNER_TEMP/moved.json")" >> "$GITHUB_OUTPUT"
 
       # The matches clubs.json does not cite yet: a row whose outcome is a match and whose tie is not already linked.
@@ -221,19 +240,56 @@ jobs:
           git commit -m "data: refresh volleyball club rosters ${DAY} · ${CHANGE}"
 
       # Rebase-then-push, three tries, as the festival's: another refresh can push between the pull and the push (its own
-      # group does not wait for this one). A failed rebase is undone before the next try.
+      # group does not wait for this one). A failed rebase is undone before the next try. After a rebase that moved the
+      # base, the stored list is written again and the whole suite runs again, so what is pushed has passed on exactly the
+      # tree pushed; a red suite there holds the copy (state=held: nothing pushed, the run stays green). See the header, step 6.
       - name: Push
         id: push
         if: steps.keep.outputs.changed == 'true'
+        timeout-minutes: 30
         run: |
           set -uo pipefail
+          file=data/volleyball/club-rosters.json
+          reason="$RUNNER_TEMP/held-reason.txt"
+          # The base the gate passed on: the commit under this run's own.
+          tested="$(git rev-parse HEAD~1)"
           for i in 1 2 3; do
-            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+            if ! git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; then
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 5))
+              continue
+            fi
+            base="$(git rev-parse HEAD~1)"
+            if [ "$base" != "$tested" ]; then
+              echo "the branch moved under this run's commit (${tested} to ${base}): the stale citations and the suite again"
+              if ! pnpm --silent moved-club-ties:volleyball --write; then
+                echo "after rebasing onto ${base}, the stale citations could not be written again; nothing was pushed" > "$reason"
+                echo "state=held" >> "$GITHUB_OUTPUT"
+                echo "::warning::the club roster copy was not pushed: $(head -n 1 "$reason")"
+                exit 0
+              fi
+              if ! git diff --quiet -- "$file"; then
+                git add "$file"
+                git commit -q --amend --no-edit
+              fi
+              if ! pnpm test 2>&1 | tee "$RUNNER_TEMP/retest.log"; then
+                {
+                  echo "after rebasing onto ${base} (commits pushed during the run), the whole suite (pnpm test) failed, so nothing was pushed. The tests that failed:"
+                  sed 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/retest.log" | grep -E '^ *(FAIL|×) |^ *(Test Files|Tests) ' | head -n 40 || true
+                } > "$reason"
+                echo "state=held" >> "$GITHUB_OUTPUT"
+                echo "::warning::the club roster copy was not pushed: $(head -n 1 "$reason")"
+                exit 0
+              fi
+              tested="$base"
+            fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "state=pushed" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            git rebase --abort 2>/dev/null || true
             sleep $((i * 5))
           done
+          echo "state=failed" >> "$GITHUB_OUTPUT"
           echo "::error::could not push the club roster commit after three tries"
           exit 1
 
@@ -241,29 +297,34 @@ jobs:
         if: always()
         env:
           FETCH: ${{ steps.fetch.outcome }}
-          TEST: ${{ steps.test.outcome }}
+          SUITE: ${{ steps.keep.outputs.suite }}
           HELD: ${{ steps.keep.outputs.held }}
           CHANGE: ${{ steps.keep.outputs.change }}
-          COMMITTED: ${{ steps.push.outcome == 'success' && 'true' || 'false' }}
+          PUSH: ${{ steps.push.outputs.state || (steps.push.outcome == 'failure' && 'failed') || '' }}
           MOVED_ROWS: ${{ steps.moved.outputs.rows }}
+          PAST_ROWS: ${{ steps.moved.outputs.past }}
           CARRIED_ROWS: ${{ steps.moved.outputs.carried }}
           COMPARE_ROWS: ${{ steps.compare.outputs.rows }}
         run: |
-          # A report that is missing is said so, never skipped.
-          fenced() { echo '```'; if [ -s "$1" ]; then cat "$1"; else echo "(the report did not run: see the log)"; fi; echo '```'; }
+          # A report that is missing is said so, never skipped. Its text is a public site's: scripts/fenced-block.sh fences it.
+          fenced() { bash scripts/fenced-block.sh "$1"; }
           {
             echo "### update-club-rosters-volleyball"
             echo ""
-            echo "- fetch: \`${FETCH}\`; tests: \`${TEST}\`"
+            echo "- fetch: \`${FETCH}\`; the whole suite on the copy: \`${SUITE:-not run}\`"
             echo "- copy: ${CHANGE:-not refreshed}"
-            echo "- committed: \`${COMMITTED}\`"
-            if [ "${HELD:-}" = true ]; then
+            echo "- pushed: \`${PUSH:-nothing to push}\`"
+            if [ "${HELD:-}" = true ] || [ "${PUSH:-}" = held ]; then
               echo ""
-              echo "**The copy was not refreshed.** The committed copy was put back and nothing was committed:"
+              if [ "${HELD:-}" = true ]; then
+                echo "**The copy was not refreshed.** The committed copy was put back and nothing was committed:"
+              else
+                echo "**The copy was committed in this run but not pushed.** After the rebase:"
+              fi
               fenced "$RUNNER_TEMP/held-reason.txt"
             fi
             echo ""
-            echo "#### Moved ties (${MOVED_ROWS:-did not run}), and ties resting on a carried-forward roster (${CARRIED_ROWS:-did not run})"
+            echo "#### Moved ties (current: ${MOVED_ROWS:-did not run}; past, stored: ${PAST_ROWS:-did not run}), and ties resting on a carried-forward roster (${CARRIED_ROWS:-did not run})"
             echo ""
             fenced "$RUNNER_TEMP/moved.txt"
             echo ""
@@ -271,11 +332,11 @@ jobs:
             echo ""
             fenced "$RUNNER_TEMP/compare.txt"
             echo ""
-            echo "No tie was written: a person moves or adds each one (README, "Club rosters in the other sports")."
+            echo 'No tie was written: a person moves or adds each one (README, "Club rosters in the other sports").'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # The one issue: opened or edited in place while either report has rows (or the copy was not refreshed), closed when both are
-      # empty. Bookkeeping only: never fatal.
+      # The one issue: opened, reopened or edited in place while either report has rows (or the copy was not refreshed or
+      # not pushed), closed when both are empty. Bookkeeping only: never fatal.
       - name: Club roster check issue
         id: issue
         if: always() && steps.keep.outcome == 'success'
@@ -286,8 +347,9 @@ jobs:
           HELD: ${{ steps.keep.outputs.held }}
           HELD_REASON: ${{ runner.temp }}/held-reason.txt
           CHANGE: ${{ steps.keep.outputs.change }}
-          COMMITTED: ${{ steps.push.outcome == 'success' && 'true' || '' }}
+          PUSH: ${{ steps.push.outputs.state || (steps.push.outcome == 'failure' && 'failed') || '' }}
           MOVED_ROWS: ${{ steps.moved.outputs.rows }}
+          PAST_ROWS: ${{ steps.moved.outputs.past }}
           CARRIED_ROWS: ${{ steps.moved.outputs.carried }}
           COMPARE_ROWS: ${{ steps.compare.outputs.rows }}
           MOVED_REPORT: ${{ runner.temp }}/moved.txt
@@ -295,7 +357,8 @@ jobs:
         run: scripts/roster-check-issue.sh volleyball
 
       # Last, so the issue is written first. Red only for a real failure: a held copy is the issue's to say (the run stays green, as
-      # the held-back refreshes do), a report that did not run or an issue that could not be written leaves nobody told.
+      # the held-back refreshes do), a report that did not run or an issue that could not be written leaves nobody told. A push
+      # that failed three times has already made the run red.
       - name: Fail the run if the check did not finish
         if: always() && steps.keep.outcome == 'success'
         env:

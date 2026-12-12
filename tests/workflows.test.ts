@@ -1074,8 +1074,9 @@ describe.each(REFRESH_SUITES)('$label', (suite) => {
 
 /**
  * The weekly club roster check (update-club-rosters-volleyball.yml, item 2b of docs/MULTI-SPORT.md's club volleyball plan):
- * what it must keep, read from the YAML, and its "Decide what to commit" step's own shell, run in a scratch git repo
- * on real copies of the kept roster file (the fetch's fixture) and the real comparison script.
+ * what it must keep, read from the YAML; its "Decide what to commit" step's own shell, run in a scratch git repo on real
+ * copies of the kept roster file (the fetch's fixture) and the real comparison script, with a stand-in for the whole suite;
+ * and its "Push" step's, against a scratch origin that moves under it.
  */
 describe('the weekly club roster check (update-club-rosters-volleyball.yml)', () => {
   const FILE = 'update-club-rosters-volleyball.yml';
@@ -1154,13 +1155,13 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     expect([...code.matchAll(/\$\{\{ ([^}]*(?:github\.token|GITHUB_TOKEN)[^}]*) \}\}/g)].map((m) => m[1])).toEqual(['github.token']);
   });
 
-  it('fetches, tests, decides, reports, commits, pushes, then summarises and files the issue', () => {
-    const order = ['Fetch the rosters', 'Record the stale citations', 'Test the refetched copy', 'Decide what to commit', 'Moved ties', 'Roster comparison', 'Commit the data that changed', 'Push', 'Summary', 'Club roster check issue', 'Fail the run if the check did not finish'].map(at);
+  it('fetches, writes the stale citations, decides (with the whole suite as its gate), reports, commits, pushes, then summarises and files the issue', () => {
+    const order = ['Fetch the rosters', 'Record the stale citations', 'Decide what to commit', 'Moved ties', 'Roster comparison', 'Commit the data that changed', 'Push', 'Summary', 'Club roster check issue', 'Fail the run if the check did not finish'].map(at);
     expect(order.every((i) => i >= 0), steps.join(' | ')).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(at('Install dependencies')).toBeLessThan(at('Fetch the rosters'));
     // A failed fetch, a refused copy and a failed report are outcomes the later steps read, never the end of the run.
-    for (const s of ['Fetch the rosters', 'Record the stale citations', 'Test the refetched copy', 'Moved ties', 'Roster comparison', 'Club roster check issue']) expect(stepBody(yml, s), s).toMatch(/^\s+continue-on-error: true$/m);
+    for (const s of ['Fetch the rosters', 'Record the stale citations', 'Moved ties', 'Roster comparison', 'Club roster check issue']) expect(stepBody(yml, s), s).toMatch(/^\s+continue-on-error: true$/m);
     for (const s of ['Decide what to commit', 'Commit the data that changed', 'Push', 'Fail the run if the check did not finish']) expect(uncommented(stepBody(yml, s)), s).not.toMatch(/continue-on-error/);
     // The summary, the issue and the closing verdict come even after a failed push.
     for (const s of ['Summary', 'Club roster check issue', 'Fail the run if the check did not finish']) expect(stepBody(yml, s), s).toMatch(/^\s+if: (always\(\)|always\(\) && .*)$/m);
@@ -1175,10 +1176,21 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     expect(stepBody(yml, 'Decide what to commit')).not.toMatch(/exit [1-9]/);
   });
 
-  it('runs the fetch as the volleyball build and the tests a refetched copy must pass, with the one relaxation', () => {
+  it('runs the fetch as the volleyball build, and gates a changed copy on the WHOLE suite, before the commit and after a rebase', () => {
     expect(runBlock(stepBody(yml, 'Fetch the rosters'))).toContain('pnpm fetch-club-rosters:volleyball');
-    const test = stepBody(yml, 'Test the refetched copy');
-    expect(runBlock(test)).toContain("pnpm exec vitest run tests/club-rosters-file.test.ts -t 'data/volleyball/'");
+    const decide = runBlock(stepBody(yml, 'Decide what to commit'));
+    const push = runBlock(stepBody(yml, 'Push'));
+    // `pnpm test`, as ci runs it: no file named, no -t filter, no part of the suite left out.
+    for (const block of [decide, push]) {
+      expect(block).toMatch(/\bpnpm test 2>&1 \| tee /);
+      expect(block).not.toMatch(/vitest run|pnpm test [^2]/);
+    }
+    expect(push).toContain('pnpm --silent moved-club-ties:volleyball --write');
+    // The suite takes 3 to 5 minutes: the steps that run it have room, and the job has room for the fetch and three of them.
+    expect(Number(/timeout-minutes: (\d+)/.exec(stepBody(yml, 'Decide what to commit'))![1])).toBeGreaterThanOrEqual(10);
+    expect(Number(/timeout-minutes: (\d+)/.exec(stepBody(yml, 'Push'))![1])).toBeGreaterThanOrEqual(20);
+    expect(Number(/^ {4}timeout-minutes: (\d+)$/m.exec(yml)![1])).toBeGreaterThanOrEqual(80);
+    expect(at('Test the refetched copy')).toBe(-1);
     // No switch anywhere: the suite and the gate are one test, which the stored list makes pass.
     expect(code).not.toContain('CLUB_ROSTERS_REFRESH');
     for (const f of ['tests/club-rosters-file.test.ts', 'tests/moved-club-ties.test.ts', 'scripts/moved-club-ties.ts']) expect(readFileSync(path.join(REPO, f), 'utf8'), f).not.toContain('CLUB_ROSTERS_REFRESH');
@@ -1194,11 +1206,30 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     for (const name of ['fetch-club-rosters:volleyball', 'moved-club-ties:volleyball', 'compare-club-rosters:volleyball', 'club-rosters-changed']) expect(scripts[name], name).toBeDefined();
   });
 
-  it('writes both reports to the run’s summary, even a report that did not run', () => {
+  it('writes both reports to the run’s summary, even a report that did not run, in fences their text cannot close', () => {
     const summary = stepBody(yml, 'Summary');
     expect(summary).toContain('GITHUB_STEP_SUMMARY');
     for (const f of ['moved.txt', 'compare.txt', 'held-reason.txt']) expect(summary).toContain(f);
-    expect(summary).toContain('the report did not run');
+    expect(summary).toContain('bash scripts/fenced-block.sh');
+    expect(runBlock(summary)).not.toMatch(/echo '```'/);
+    // The block runs as a script (it was once a line whose nested double quotes were lost).
+    const dir = mkdtempSync(path.join(tmpdir(), 'club-roster-summary-'));
+    try {
+      writeFileSync(path.join(dir, 'moved.txt'), 'Team ```` Name\n');
+      const out = path.join(dir, 'summary.md');
+      const r = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(summary)], {
+        cwd: REPO,
+        encoding: 'utf8',
+        env: { ...process.env, RUNNER_TEMP: dir, GITHUB_STEP_SUMMARY: out, FETCH: 'success', SUITE: 'passed', HELD: 'false', CHANGE: 'x', PUSH: 'pushed', MOVED_ROWS: '0', PAST_ROWS: '0', CARRIED_ROWS: '0', COMPARE_ROWS: '' },
+      });
+      expect(r.status, r.stderr).toBe(0);
+      const text = readFileSync(out, 'utf8');
+      expect(text).toContain('`````\nTeam ```` Name\n`````');
+      expect(text).toContain('(the report did not run');
+      expect(text).toContain('No tie was written: a person moves or adds each one (README, "Club rosters in the other sports").');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('commits and stages only the roster copy, with a data: refresh message, and pushes as the festival does', () => {
@@ -1213,37 +1244,55 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
     const push = stepBody(yml, 'Push');
     expect(push).toContain("if: steps.keep.outputs.changed == 'true'");
     expect(push).toContain('for i in 1 2 3; do');
-    expect(push).toContain('git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"');
+    expect(push).toContain('git pull --rebase --autostash origin "${GITHUB_REF_NAME}"');
+    expect(push).toContain('git push origin "HEAD:${GITHUB_REF_NAME}"');
     expect(push).toContain('git rebase --abort');
     expect(push).toContain('exit 1');
+    expect(uncommented(push)).not.toMatch(/continue-on-error/);
   });
 
   it('keeps one issue through scripts/roster-check-issue.sh, with the default token and the reports', () => {
     const step = stepBody(yml, 'Club roster check issue');
     expect(step).toContain('run: scripts/roster-check-issue.sh volleyball');
     expect(step).toContain('GH_TOKEN: ${{ github.token }}');
-    for (const v of ['HELD', 'HELD_REASON', 'MOVED_ROWS', 'CARRIED_ROWS', 'COMPARE_ROWS', 'MOVED_REPORT', 'COMPARE_REPORT', 'COMMITTED', 'CHANGE', 'RUN_URL']) expect(step, v).toMatch(new RegExp(`^\\s+${v}: `, 'm'));
+    for (const v of ['HELD', 'HELD_REASON', 'MOVED_ROWS', 'PAST_ROWS', 'CARRIED_ROWS', 'COMPARE_ROWS', 'MOVED_REPORT', 'COMPARE_REPORT', 'PUSH', 'CHANGE', 'RUN_URL']) expect(step, v).toMatch(new RegExp(`^\\s+${v}: `, 'm'));
+    // The push's outcome, so a refresh committed but not pushed is never told as "had not changed", and never closes the issue.
+    expect(step).toContain("PUSH: ${{ steps.push.outputs.state || (steps.push.outcome == 'failure' && 'failed') || '' }}");
     expect(existsSync(path.join(REPO, 'scripts', 'roster-check-issue.sh'))).toBe(true);
   });
 
-  /** The "Decide what to commit" step, in a scratch git repo that has the committed copy, with the real comparison script. */
+  /**
+   * The "Decide what to commit" step, in a scratch git repo that has the committed copy, with the real comparison script
+   * and a stand-in for the whole suite (`pnpm test`: exits $SUITE_STATUS after printing $SUITE_LOG, and logs that it ran).
+   */
   describe('Decide what to commit', () => {
     const step = stepBody(yml, 'Decide what to commit');
     const FILE_PATH = 'data/volleyball/club-rosters.json';
     const copy = JSON.parse(readFileSync(path.join(REPO, 'tests', 'fixtures', 'tm2sign', 'roster-fetch-expected.json'), 'utf8'));
     const bytes = (c: unknown) => `${JSON.stringify(c, null, 1)}\n`;
 
-    function decide(opts: { fetch: string; stale?: string; test: string; working: string | null; logs?: { fetch?: string; test?: string } }) {
+    function decide(opts: { fetch: string; stale?: string; working: string | null; suite?: { status: number; log: string }; logs?: { fetch?: string } }) {
       const dir = mkdtempSync(path.join(tmpdir(), 'club-roster-check-'));
       try {
         const repo = path.join(dir, 'repo');
         const temp = path.join(dir, 'temp');
         mkdirSync(path.join(repo, 'data', 'volleyball'), { recursive: true });
         mkdirSync(temp);
-        // Stands in for pnpm: the one script the step runs, as the real tsx script.
+        // Stands in for pnpm: the comparison as the real tsx script; `test` as the suite, whose tree it records.
         const bin = path.join(dir, 'bin');
         mkdirSync(bin);
-        writeFileSync(path.join(bin, 'pnpm'), `#!/usr/bin/env bash\n[ "$1" = --silent ] && shift\n[ "$1" = club-rosters-changed ] && shift\nexec ${path.join(REPO, 'node_modules', '.bin', 'tsx')} ${path.join(REPO, 'scripts', 'club-rosters-changed.ts')} "$@"\n`, { mode: 0o755 });
+        writeFileSync(
+          path.join(bin, 'pnpm'),
+          [
+            '#!/usr/bin/env bash',
+            '[ "$1" = --silent ] && shift',
+            'if [ "$1" = test ]; then echo "ran on $(git hash-object data/volleyball/club-rosters.json)" >> "$SUITE_RAN"; printf "%s" "$SUITE_LOG"; exit "$SUITE_STATUS"; fi',
+            '[ "$1" = club-rosters-changed ] && shift',
+            `exec ${path.join(REPO, 'node_modules', '.bin', 'tsx')} ${path.join(REPO, 'scripts', 'club-rosters-changed.ts')} "$@"`,
+            '',
+          ].join('\n'),
+          { mode: 0o755 },
+        );
         const git = (...args: string[]) => spawnSync('git', args, { cwd: repo, encoding: 'utf8' });
         git('init', '-q');
         git('config', 'user.email', 'a@b.c');
@@ -1253,13 +1302,24 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
         git('commit', '-qm', 'committed');
         if (opts.working !== null) writeFileSync(path.join(repo, FILE_PATH), opts.working);
         if (opts.logs?.fetch) writeFileSync(path.join(temp, 'fetch.log'), opts.logs.fetch);
-        if (opts.logs?.test) writeFileSync(path.join(temp, 'test.log'), opts.logs.test);
         const out = path.join(dir, 'output');
+        const ran = path.join(dir, 'suite-ran');
         writeFileSync(out, '');
+        writeFileSync(ran, '');
         const r = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(step)], {
           cwd: repo,
           encoding: 'utf8',
-          env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, RUNNER_TEMP: temp, GITHUB_OUTPUT: out, FETCH: opts.fetch, STALE: opts.stale ?? 'success', TEST: opts.test },
+          env: {
+            ...process.env,
+            PATH: `${bin}:${process.env.PATH}`,
+            RUNNER_TEMP: temp,
+            GITHUB_OUTPUT: out,
+            FETCH: opts.fetch,
+            STALE: opts.stale ?? 'success',
+            SUITE_STATUS: String(opts.suite?.status ?? 0),
+            SUITE_LOG: opts.suite?.log ?? ' Test Files  1 passed (1)\n',
+            SUITE_RAN: ran,
+          },
         });
         const outputs = Object.fromEntries(readFileSync(out, 'utf8').trim().split('\n').map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]));
         return {
@@ -1269,83 +1329,223 @@ describe('the weekly club roster check (update-club-rosters-volleyball.yml)', ()
           file: readFileSync(path.join(repo, FILE_PATH), 'utf8'),
           reason: readFileSync(path.join(temp, 'held-reason.txt'), 'utf8'),
           dirty: git('status', '--porcelain').stdout.trim(),
+          suiteRan: readFileSync(ran, 'utf8').trim().split('\n').filter(Boolean),
+          blob: (text: string) => spawnSync('git', ['hash-object', '--stdin'], { input: text, encoding: 'utf8' }).stdout.trim(),
         };
       } finally {
         rmSync(dir, { recursive: true, force: true });
       }
     }
     const committed = bytes(copy);
-
-    it('puts back the committed copy and holds when the fetch failed, saying why', () => {
-      const r = decide({ fetch: 'failure', test: 'skipped', working: '{ half a file', logs: { fetch: 'one\ntwo\nFAILED: tm2sign: 503\n' } });
-      expect(r.status).toBe(0);
-      expect(r.outputs).toMatchObject({ held: 'true', changed: 'false', change: '' });
-      expect(r.file).toBe(committed);
-      expect(r.dirty).toBe('');
-      expect(r.reason).toContain('the fetch did not finish');
-      expect(r.reason).toContain('FAILED: tm2sign: 503');
-    });
-
-    it('puts back the committed copy and holds when the tests refuse the new one, naming what they refused', () => {
-      const edited = structuredClone(copy);
-      edited.teams[0].players.push({ firstName: 'New', lastName: 'Player', gradYear: null, position: null, playerType: null });
-      const r = decide({ fetch: 'success', test: 'failure', working: bytes(edited), logs: { test: ' FAIL  tests/club-rosters-file.test.ts > x\nAssertionError: expected 1 to be 2\nnoise\n' } });
-      expect(r.outputs).toMatchObject({ held: 'true', changed: 'false' });
-      expect(r.file).toBe(committed);
-      expect(r.reason).toContain('the tests refused the refetched copy');
-      expect(r.reason).toContain('AssertionError: expected 1 to be 2');
-      expect(r.reason).not.toContain('noise');
-    });
-
-    it('commits nothing, and puts back the committed bytes, when only the read’s time and the notes’ dates changed', () => {
-      const later = structuredClone(copy);
-      later.fetchedAt = '2026-12-22T10:31:00.000Z';
-      later.notes = later.notes.map((n: string) => n.replace(/read on \d{4}-\d{2}-\d{2}/, 'read on 2026-12-22'));
-      expect(bytes(later)).not.toBe(committed);
-      const r = decide({ fetch: 'success', test: 'success', working: bytes(later) });
-      expect(r.outputs).toMatchObject({ held: 'false', changed: 'false' });
-      expect(r.outputs.change).toMatch(/^unchanged \(/);
-      expect(r.file).toBe(committed);
-      expect(r.dirty).toBe('');
-    });
-
-    it('keeps the new copy to commit when a roster changed, with a line saying what', () => {
+    const withPlayer = () => {
       const edited = structuredClone(copy);
       edited.fetchedAt = '2026-12-22T10:31:00.000Z';
       edited.teams[0].players.push({ firstName: 'New', lastName: 'Player', gradYear: null, position: null, playerType: null });
       edited.counts.players += 1;
-      const r = decide({ fetch: 'success', test: 'success', working: bytes(edited) });
-      expect(r.outputs).toMatchObject({ held: 'false', changed: 'true' });
-      expect(r.outputs.change).toMatch(/^\d+ teams, \d+ players \(\d+ before\); 1 rosters changed, 0 added, 0 dropped$/);
-      expect(r.file).toBe(bytes(edited));
+      return bytes(edited);
+    };
+
+    it('puts back the committed copy and holds when the fetch failed, saying why, and runs no suite', () => {
+      const r = decide({ fetch: 'failure', working: '{ half a file', logs: { fetch: 'one\ntwo\nFAILED: tm2sign: 503\n' } });
+      expect(r.status).toBe(0);
+      expect(r.outputs).toMatchObject({ held: 'true', changed: 'false', change: '', suite: 'not run' });
+      expect(r.file).toBe(committed);
+      expect(r.dirty).toBe('');
+      expect(r.reason).toContain('the fetch did not finish');
+      expect(r.reason).toContain('FAILED: tm2sign: 503');
+      expect(r.suiteRan).toEqual([]);
     });
 
-    it('refuses a copy that lost more than a tenth of a league’s teams, a short answer, and puts the committed one back', () => {
+    it('keeps the new copy to commit when a roster changed and the whole suite passed ON THAT COPY, with a line saying what', () => {
+      const working = withPlayer();
+      const r = decide({ fetch: 'success', working });
+      expect(r.outputs).toMatchObject({ held: 'false', changed: 'true', suite: 'passed' });
+      expect(r.outputs.change).toMatch(/^\d+ teams, \d+ players \(\d+ before\); 1 rosters changed, 0 added, 0 dropped$/);
+      expect(r.file).toBe(working);
+      expect(r.suiteRan).toEqual([`ran on ${r.blob(working)}`]);
+    });
+
+    it('puts back the committed copy and holds when the whole suite fails on the new one, naming the tests that failed', () => {
+      const log = [' ✓ tests/a.test.ts (3 tests)', ' FAIL  tests/moved-club-ties.test.ts > a case > its name', '\u001b[31mAssertionError: expected 1 to be 2\u001b[39m', 'noise', ' Test Files  1 failed | 300 passed (301)', '      Tests  2 failed | 9000 passed (9002)', ''].join('\n');
+      const r = decide({ fetch: 'success', working: withPlayer(), suite: { status: 1, log } });
+      expect(r.status).toBe(0);
+      expect(r.outputs).toMatchObject({ held: 'true', changed: 'false', suite: 'failed' });
+      expect(r.file).toBe(committed);
+      expect(r.dirty).toBe('');
+      expect(r.reason).toContain('the whole suite (pnpm test) failed on the tree to be committed');
+      expect(r.reason).toContain('FAIL  tests/moved-club-ties.test.ts > a case > its name');
+      expect(r.reason).toContain('Test Files  1 failed | 300 passed (301)');
+      expect(r.reason).toContain('Tests  2 failed | 9000 passed (9002)');
+      expect(r.reason).not.toContain('noise');
+      expect(r.reason).not.toContain('tests/a.test.ts');
+    });
+
+    it('commits nothing, runs no suite, and puts back the committed bytes, when only the read’s time and the notes’ dates changed', () => {
+      const later = structuredClone(copy);
+      later.fetchedAt = '2026-12-22T10:31:00.000Z';
+      later.notes = later.notes.map((n: string) => n.replace(/read on \d{4}-\d{2}-\d{2}/, 'read on 2026-12-22'));
+      expect(bytes(later)).not.toBe(committed);
+      const r = decide({ fetch: 'success', working: bytes(later) });
+      expect(r.outputs).toMatchObject({ held: 'false', changed: 'false', suite: 'not run' });
+      expect(r.outputs.change).toMatch(/^unchanged \(/);
+      expect(r.file).toBe(committed);
+      expect(r.dirty).toBe('');
+      expect(r.suiteRan).toEqual([]);
+    });
+
+    it('refuses a copy in which more than a tenth of a league’s listed teams are not listed, a short answer, and puts the committed one back', () => {
       const short = structuredClone(copy);
       const league = short.teams[0].league;
       short.teams = short.teams.filter((t: { league: string }, i: number) => !(t.league === league && i === 0));
       short.counts.teams = short.teams.length;
       short.counts.players = short.teams.reduce((n: number, t: { players: unknown[] }) => n + t.players.length, 0);
-      const r = decide({ fetch: 'success', test: 'success', working: bytes(short) });
+      const r = decide({ fetch: 'success', working: bytes(short) });
       expect(r.outputs).toMatchObject({ held: 'true', changed: 'false' });
       expect(r.reason).toContain('the refetched copy was refused');
-      expect(r.reason).toContain(`${league}:`);
+      expect(r.reason).toContain(`${league}: 1 of the `);
       expect(r.file).toBe(committed);
+      expect(r.suiteRan).toEqual([]);
     });
 
     it('holds, and commits nothing, when the stale citations could not be written', () => {
-      const r = decide({ fetch: 'success', stale: 'failure', test: 'skipped', working: bytes(copy) });
+      const r = decide({ fetch: 'success', stale: 'failure', working: bytes(copy) });
       expect(r.outputs).toMatchObject({ held: 'true', changed: 'false' });
       expect(r.reason).toContain('the stale citations could not be written');
       expect(r.file).toBe(committed);
     });
 
     it('holds, rather than committing, a copy it cannot read', () => {
-      const r = decide({ fetch: 'success', test: 'success', working: '{ not json' });
+      const r = decide({ fetch: 'success', working: '{ not json' });
       expect(r.status).toBe(0);
       expect(r.outputs).toMatchObject({ held: 'true', changed: 'false' });
       expect(r.reason).toContain('the two copies could not be compared');
       expect(r.file).toBe(committed);
+    });
+  });
+
+  /**
+   * The "Push" step, in a clone of a scratch origin, after the run's own commit: the origin can move under it (another
+   * commit pushed during the run), refuse every push, or stay as it was. Stand-ins for pnpm: `--write` rewrites the copy when
+   * $REWRITE is set (the ties changed under it), and `test` is the whole suite (exits $SUITE_STATUS, logs the tree it ran on).
+   */
+  describe('Push', () => {
+    const step = stepBody(yml, 'Push');
+    const FILE_PATH = 'data/volleyball/club-rosters.json';
+
+    function push(opts: { moved?: boolean; rewrite?: boolean; suite?: number; refuse?: boolean }) {
+      const dir = mkdtempSync(path.join(tmpdir(), 'club-roster-push-'));
+      try {
+        const run = (cwd: string, ...args: string[]) => {
+          const r = spawnSync('git', args, { cwd, encoding: 'utf8' });
+          if (r.status !== 0) throw new Error(`git ${args.join(' ')}: ${r.stderr}`);
+          return r.stdout.trim();
+        };
+        const origin = path.join(dir, 'origin.git');
+        const seed = path.join(dir, 'seed');
+        const repo = path.join(dir, 'repo');
+        const temp = path.join(dir, 'temp');
+        mkdirSync(temp);
+        run(dir, 'init', '-q', '--bare', '-b', 'main', origin);
+        run(dir, 'init', '-q', '-b', 'main', seed);
+        for (const r of [seed]) {
+          run(r, 'config', 'user.email', 'a@b.c');
+          run(r, 'config', 'user.name', 'n');
+        }
+        mkdirSync(path.join(seed, 'data', 'volleyball'), { recursive: true });
+        writeFileSync(path.join(seed, FILE_PATH), '{"copy": 1}\n');
+        writeFileSync(path.join(seed, 'clubs.txt'), 'ties 1\n');
+        run(seed, 'add', '.');
+        run(seed, 'commit', '-qm', 'base');
+        run(seed, 'push', '-q', origin, 'main');
+        run(dir, 'clone', '-q', origin, repo);
+        run(repo, 'config', 'user.email', 'bot@b.c');
+        run(repo, 'config', 'user.name', 'bot');
+        // The run's own commit, made after the gate passed on the base.
+        writeFileSync(path.join(repo, FILE_PATH), '{"copy": 2}\n');
+        run(repo, 'commit', '-qam', 'data: refresh volleyball club rosters');
+        if (opts.moved) {
+          // A person's commit, pushed during the run: it changes the ties.
+          writeFileSync(path.join(seed, 'clubs.txt'), 'ties 2\n');
+          run(seed, 'commit', '-qam', 'a tie moved');
+          run(seed, 'push', '-q', origin, 'main');
+        }
+        if (opts.refuse) writeFileSync(path.join(origin, 'hooks', 'pre-receive'), '#!/bin/sh\nexit 1\n', { mode: 0o755 });
+        const bin = path.join(dir, 'bin');
+        mkdirSync(bin);
+        writeFileSync(
+          path.join(bin, 'pnpm'),
+          [
+            '#!/usr/bin/env bash',
+            '[ "$1" = --silent ] && shift',
+            'if [ "$1" = test ]; then echo "suite on $(cat clubs.txt) / $(cat data/volleyball/club-rosters.json)" >> "$CALLS"; exit "$SUITE_STATUS"; fi',
+            'if [ "$1" = moved-club-ties:volleyball ] && [ "$2" = --write ]; then echo "write" >> "$CALLS"; [ -z "$REWRITE" ] || echo \'{"copy": 2, "staleCitations": 1}\' > data/volleyball/club-rosters.json; exit 0; fi',
+            'exit 9',
+            '',
+          ].join('\n'),
+          { mode: 0o755 },
+        );
+        const out = path.join(dir, 'output');
+        const calls = path.join(dir, 'calls');
+        writeFileSync(out, '');
+        writeFileSync(calls, '');
+        const r = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', runBlock(step).replace(/sleep \$\(\(i \* 5\)\)/g, 'true')], {
+          cwd: repo,
+          encoding: 'utf8',
+          env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, RUNNER_TEMP: temp, GITHUB_OUTPUT: out, GITHUB_REF_NAME: 'main', SUITE_STATUS: String(opts.suite ?? 0), REWRITE: opts.rewrite ? '1' : '', CALLS: calls },
+        });
+        const reasonFile = path.join(temp, 'held-reason.txt');
+        return {
+          status: r.status,
+          output: readFileSync(out, 'utf8'),
+          calls: readFileSync(calls, 'utf8').trim().split('\n').filter(Boolean),
+          // The origin's history, newest first, and its copy.
+          log: run(dir, '--git-dir', origin, 'log', '--format=%s', 'main').split('\n'),
+          pushed: run(dir, '--git-dir', origin, 'show', `main:${FILE_PATH}`),
+          reason: existsSync(reasonFile) ? readFileSync(reasonFile, 'utf8') : '',
+        };
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    }
+
+    it('pushes the tested commit as it is when nothing moved under it: no second write, no second suite', () => {
+      const r = push({});
+      expect(r.status).toBe(0);
+      expect(r.output).toBe('state=pushed\n');
+      expect(r.calls).toEqual([]);
+      expect(r.log).toEqual(['data: refresh volleyball club rosters', 'base']);
+    });
+
+    it('after a rebase onto a commit pushed during the run, writes the stale citations again and runs the whole suite on the tree it then pushes', () => {
+      const r = push({ moved: true });
+      expect(r.status).toBe(0);
+      expect(r.output).toBe('state=pushed\n');
+      expect(r.calls).toEqual(['write', 'suite on ties 2 / {"copy": 2}']);
+      expect(r.log).toEqual(['data: refresh volleyball club rosters', 'a tie moved', 'base']);
+    });
+
+    it('amends its own commit when the stored list changed after the rebase, and tests and pushes that', () => {
+      const r = push({ moved: true, rewrite: true });
+      expect(r.output).toBe('state=pushed\n');
+      expect(r.calls).toEqual(['write', 'suite on ties 2 / {"copy": 2, "staleCitations": 1}']);
+      expect(r.pushed).toBe('{"copy": 2, "staleCitations": 1}');
+      expect(r.log).toEqual(['data: refresh volleyball club rosters', 'a tie moved', 'base']);
+    });
+
+    it('pushes nothing when the suite fails after the rebase: the copy is held, the reason written, and the step (the run) stays green', () => {
+      const r = push({ moved: true, suite: 1 });
+      expect(r.status).toBe(0);
+      expect(r.output).toBe('state=held\n');
+      expect(r.log).toEqual(['a tie moved', 'base']);
+      expect(r.pushed).toBe('{"copy": 1}');
+      expect(r.reason).toContain('the whole suite (pnpm test) failed, so nothing was pushed');
+    });
+
+    it('fails the step after three refused pushes, saying so in its output for the issue', () => {
+      const r = push({ refuse: true });
+      expect(r.status).toBe(1);
+      expect(r.output).toBe('state=failed\n');
+      expect(r.log).toEqual(['base']);
     });
   });
 });

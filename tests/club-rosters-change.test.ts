@@ -12,9 +12,10 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ClubRostersFileSchema } from '../lib/players/club-rosters';
-import { clubRostersContentKey, describeChange } from '../lib/players/club-rosters-change';
+import { changeLine, clubRostersContentKey, describeChange } from '../lib/players/club-rosters-change';
 import { main as changed } from '../scripts/club-rosters-changed';
 import { main as fetchRosters } from '../scripts/fetch-club-rosters-ncva.mjs';
+import { carryForward, withCarryNote } from '../scripts/lib/club-rosters-carry.mjs';
 import { REPO } from './helpers';
 
 const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'tm2sign');
@@ -86,12 +87,12 @@ describe('a week with no roster change commits nothing', () => {
     expect(verdict(a, edit((f) => void (f.notes[0] = `${f.notes[0]} Changed.`)))).toMatch(/^changed:/);
   });
 
-  it('refuses a league that lost more than a tenth of its teams: a short answer, not a shrunk league', () => {
+  it('refuses a league in which more than a tenth of the teams it listed are not listed now: a short answer, not a shrunk league', () => {
     const league = (id: string, n: number) => Array.from({ length: n }, (_, i) => ({ league: id, url: `https://x/${id}/${i}`, players: [] as unknown[] }));
     const copy = (a: number, b: number) => ({ fetchedAt: '2026-12-15T10:00:00.000Z', notes: [] as string[], teams: [...league('l1', a), ...league('l2', b)] });
     expect(describeChange(copy(100, 50), copy(90, 50)).shrunk).toEqual([]);
-    expect(describeChange(copy(100, 50), copy(89, 50)).shrunk).toEqual(['l1: 100 → 89 teams']);
-    expect(describeChange(copy(100, 50), copy(100, 0)).shrunk).toEqual(['l2: 50 → 0 teams']);
+    expect(describeChange(copy(100, 50), copy(89, 50)).shrunk).toEqual(['l1: 11 of the 100 teams it listed are not listed now']);
+    expect(describeChange(copy(100, 50), copy(100, 0)).shrunk).toEqual(['l2: 50 of the 50 teams it listed are not listed now']);
     expect(describeChange(copy(100, 50), copy(120, 60)).shrunk).toEqual([]);
   });
 
@@ -102,48 +103,98 @@ describe('a week with no roster change commits nothing', () => {
   });
 });
 
+/**
+ * A copy with carried-forward teams (owner decision, 2026-12-12), built from the fetch's fixture copy
+ * (tests/fixtures/tm2sign/roster-fetch-expected.json) by the real carry rule, never from the committed copy's own state: what
+ * the committed copy holds is asked only as invariants (tests/club-rosters-expectations.ts).
+ */
 describe('a copy with carried-forward teams (owner decision, 2026-12-12)', () => {
-  const committed = read(path.join(REPO, 'data', 'volleyball', 'club-rosters.json'));
-  const carried = committed.teams.filter((t) => t.carriedForward);
+  type File = ReturnType<typeof read>;
+  type Team = File['teams'][number];
+  const base = read(path.join(FIXTURES, 'roster-fetch-expected.json'));
+  const READ_LEAGUES = new Set(base.leagues.map((l) => l.id));
+  /** The fetch a week after `previous`, with the source serving `serve(teams as read fresh)`, through the real carry rule and note. */
+  function refetch(previous: File, serve: (teams: Team[]) => Team[], at: string): File {
+    const fresh = previous.teams.filter((t) => t.carriedForward?.reason !== 'gone').map(({ carriedForward, ...t }) => (carriedForward ? { ...structuredClone(t), players: [] } : structuredClone(t)));
+    const today = at.slice(0, 10);
+    const carry = carryForward({ previous: previous as never, teams: serve(fresh) as never, leagues: previous.leagues as never, readLeagues: READ_LEAGUES, today });
+    const teams = carry.teams as unknown as Team[];
+    return {
+      ...previous,
+      fetchedAt: at,
+      notes: withCarryNote(previous.notes.map((n) => n.replace(/read on \d{4}-\d{2}-\d{2}/g, `read on ${today}`)), carry.note),
+      leagues: carry.leagues as File['leagues'],
+      counts: { ...previous.counts, teams: teams.length, players: teams.reduce((n, t) => n + t.players.length, 0) },
+      teams,
+    };
+  }
+  const withPlayers = base.teams.find((t) => t.players.length > 0)!;
+  const emptied = refetch(base, (teams) => teams.map((t) => (t.url === withPlayers.url ? { ...t, players: [] } : t)), '2026-12-13T10:30:00.000Z');
 
-  it('has carried teams and the carry note, which carry no date of a read', () => {
-    expect(carried.length).toBeGreaterThan(0);
-    const note = committed.notes.find((n) => n.startsWith('Carried forward '))!;
+  it('has the carried team and the carry note, which carries no date of a read', () => {
+    expect(emptied.teams.filter((t) => t.carriedForward).map((t) => [t.url, t.carriedForward])).toEqual([[withPlayers.url, { reason: 'emptied', lastListed: '2026-12-06', since: '2026-12-13' }]]);
+    const note = emptied.notes.find((n) => n.startsWith('Carried forward '))!;
     expect(note).toBeDefined();
     expect(note).not.toMatch(/read on \d{4}/);
   });
 
-  it('the same teams carried the next week, with the same lastListed and since, are not a change', () => {
-    const next = { ...structuredClone(committed), fetchedAt: '2026-12-22T10:24:30.000Z', notes: committed.notes.map((n) => n.replace(/read on \d{4}-\d{2}-\d{2}/, 'read on 2026-12-22')) };
-    expect(describeChange(committed, next)).toMatchObject({ changed: false, shrunk: [], rosters: { added: 0, dropped: 0, changed: 0 } });
+  it('the same team carried the next week, with the same lastListed and since, is not a change', () => {
+    const next = refetch(emptied, (teams) => teams, '2026-12-20T10:30:00.000Z');
+    expect(next.teams.find((t) => t.url === withPlayers.url)!.carriedForward).toEqual({ reason: 'emptied', lastListed: '2026-12-06', since: '2026-12-13' });
+    expect(describeChange(emptied, next)).toMatchObject({ changed: false, shrunk: [], rosters: { added: 0, dropped: 0, changed: 0 }, newlyCarried: { emptied: 0, gone: 0 } });
   });
 
-  it('a team newly carried, or carried for another reason, or one a read lists again, is a change', () => {
-    const edit = (change: (f: typeof committed) => void) => {
-      const f = structuredClone(committed);
-      change(f);
-      return describeChange(committed, f);
-    };
-    expect(edit((f) => void delete f.teams.find((t) => t.carriedForward)!.carriedForward)).toMatchObject({ changed: true, rosters: { changed: 1 } });
-    expect(edit((f) => void (f.teams.find((t) => t.carriedForward)!.carriedForward!.since = '2026-12-19'))).toMatchObject({ changed: true, rosters: { changed: 1 } });
-    expect(edit((f) => void (f.teams.find((t) => t.carriedForward)!.carriedForward!.reason = 'gone'))).toMatchObject({ changed: true });
+  it('a team newly carried, or carried for another reason, or one a read lists again, is a change, and the line says how many were newly carried and why', () => {
+    const c = describeChange(base, emptied);
+    expect(c).toMatchObject({ changed: true, rosters: { changed: 1 }, newlyCarried: { emptied: 1, gone: 0 }, shrunk: [] });
+    expect(changeLine(c)).toContain('; 1 newly carried forward (1 emptied at the source, 0 no longer listed: their last-read players kept, owner decision 2026-12-12)');
+    const gone = refetch(emptied, (teams) => teams.filter((t) => t.url !== withPlayers.url), '2026-12-20T10:30:00.000Z');
+    expect(gone.teams.find((t) => t.url === withPlayers.url)!.carriedForward?.reason).toBe('gone');
+    expect(describeChange(emptied, gone)).toMatchObject({ changed: true });
+    const back = refetch(emptied, (teams) => teams.map((t) => (t.url === withPlayers.url ? structuredClone(withPlayers) : t)), '2026-12-20T10:30:00.000Z');
+    expect(back.teams.some((t) => t.carriedForward)).toBe(false);
+    expect(back.notes.some((n) => n.startsWith('Carried forward '))).toBe(false);
+    expect(describeChange(emptied, back)).toMatchObject({ changed: true, rosters: { changed: 1 } });
   });
 
-  it('counts a carried team as a team for the shrink refusal: dropping carried teams and nothing else is a shrink only past a tenth', () => {
-    const f = structuredClone(committed);
-    const league = carried[0].league;
-    const inLeague = committed.teams.filter((t) => t.league === league).length;
-    f.teams = f.teams.filter((t) => !t.carriedForward);
-    expect(describeChange(committed, f).shrunk).toEqual(carried.length > inLeague * 0.1 ? [`${league}: ${inLeague} → ${inLeague - carried.length} teams`] : []);
-    expect(describeChange(committed, f).teams.before).toBe(committed.teams.length);
-  });
-});
+  /** A league of `n` teams of 3 players each, as the fetch writes it, then a read in which `drop` teams are not listed and `empty` list nobody. */
+  function league(n: number, drop: number, empty: number) {
+    const proto = base.teams.find((t) => t.players.length > 0)!;
+    const teams: Team[] = Array.from({ length: n }, (_, i) => ({
+      ...structuredClone(proto),
+      league: 'ncva-power-2027',
+      teamId: 900_000 + i,
+      teamName: `Team ${i}`,
+      url: `https://tm2sign.com/api/public/scheduler-teams/${900_000 + i}/roster`,
+      players: [1, 2, 3].map((k) => ({ firstName: `P${k}`, lastName: `T${i}`, gradYear: null, position: null, playerType: null })),
+    }));
+    const before: File = { ...base, teams, counts: { ...base.counts, teams: n, players: 3 * n } };
+    const after = refetch(before, (fresh) => fresh.slice(drop).map((t, i) => (i < empty ? { ...t, players: [] } : t)), '2026-12-15T10:30:00.000Z');
+    return { before, after, change: describeChange(before, after) };
+  }
 
-describe('the committed copy', () => {
-  it('is unchanged against itself with any other read time', () => {
-    const file = read(path.join(REPO, 'data', 'volleyball', 'club-rosters.json'));
-    const later = { ...file, fetchedAt: '2026-12-22T10:24:30.000Z', notes: file.notes.map((n) => n.replace(/read on \d{4}-\d{2}-\d{2}/, 'read on 2026-12-22')) };
-    expect(file.notes.some((n) => /read on \d{4}-\d{2}-\d{2}/.test(n))).toBe(true);
-    expect(describeChange(file, later)).toMatchObject({ changed: false, shrunk: [], rosters: { added: 0, dropped: 0, changed: 0 } });
+  it('refuses on what the source answered: a league that dropped more than a tenth of the teams it listed, though the carry keeps them all', () => {
+    const at = league(40, 4, 0);
+    // The carry keeps every dropped team that had players, so the count of teams does not move.
+    expect(at.after.teams).toHaveLength(40);
+    expect(at.after.teams.filter((t) => t.carriedForward?.reason === 'gone')).toHaveLength(4);
+    expect(at.change.shrunk).toEqual([]);
+    const over = league(40, 5, 0);
+    expect(over.after.teams).toHaveLength(40);
+    expect(over.change.shrunk).toEqual(['ncva-power-2027: 5 of the 40 teams it listed are not listed now']);
+  });
+
+  it('does not refuse a wave of rosters newly emptied at the source (the case the carry rule is for), and says how many and why', () => {
+    const wave = league(40, 0, 30);
+    expect(wave.change.shrunk).toEqual([]);
+    expect(wave.change.newlyCarried).toEqual({ emptied: 30, gone: 0 });
+    expect(changeLine(wave.change)).toContain('30 newly carried forward (30 emptied at the source, 0 no longer listed');
+  });
+
+  it('counts only the teams a league listed: a team already carried in the committed copy and then dropped is not counted again', () => {
+    const first = league(40, 4, 0);
+    const again = refetch(first.after, (fresh) => fresh.slice(1), '2026-12-22T10:30:00.000Z');
+    // Of the 36 listed, 1 more is not listed now; the 4 carried before stay carried and are not counted.
+    expect(describeChange(first.after, again)).toMatchObject({ shrunk: [], newlyCarried: { emptied: 0, gone: 1 } });
   });
 });

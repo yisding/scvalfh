@@ -1092,6 +1092,21 @@ tests and green on its own:
    back ends the run green, as the held-back refreshes do (red only for a push that fails, a report that crashed or an
    issue that could not be written). The file is in no build (`tests/moved-club-ties.test.ts` walks the build's imports), so the weekly
    commit rebuilds the volleyball Worker and changes no page.
+   **Corrected after three reviews, 2026-12-12.** The first version could commit a copy that turned `pnpm test` red on
+   `main`: its gate ran one test file, and other tests read the live copy and counted today's state. What changed: one rule
+   decides whether the copy backs a citation (`checkCitations` in `lib/players/moved-ties.ts`), and the file test asks that
+   rule and requires each problem it finds to be stored, kind for kind; a citation with two problems stores both. The rule
+   asks for her name exactly as the tie gives it, and a row that is only another form of her name is a new finding,
+   `name-differs` (set the tie's `rosterName`, or it is another player). Ties of every status are checked, and a past tie's
+   finding is stored and shown in a short section of its own that opens nothing. A `sourceDate` skips a citation only when it
+   is a club season the copy does not keep. What does not depend on the copy is checked on every citation, stored or not.
+   Every expectation the suite has of the live copy is in `tests/club-rosters-expectations.ts`, invariants only, and
+   `tests/moved-club-ties.test.ts` holds copies built the way the run builds them to the same list. The gate is the whole
+   suite on the tree to be committed, and again after a rebase that moved the base (the stored list written again, the
+   commit amended); a red suite holds the copy and names the failed tests. The short-answer refusal counts the teams the
+   source no longer lists, carried as `gone` or absent, because the carry kept the team count from moving; rosters newly
+   emptied are committed and counted in the commit line. The issue is found by its title in any state and reopened, never
+   opened twice; it tells a refresh committed but not pushed; and the reports are fenced so a name cannot close the block.
 3. *The event file.* `lib/ncva/` (registry, schema, loader), `scripts/fetch-ncva.ts` (the whole-event read only;
    the day read comes with the first tournament), a trimmed fixture from event
    2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league's 14s to 18s committed as `data/volleyball/ncva-power-league-2025-26.json`, with `seasonFileNames` and

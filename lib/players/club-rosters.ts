@@ -212,12 +212,15 @@ export const ClubRosterTeamSchema = z
   .strict();
 
 /**
- * Why a citation of a kept roster is no longer backed by the copy (lib/players/moved-ties.ts, which finds them): she is
- * not on the roster (`not-listed`; a roster that lists nobody and is not carried forward is one), the team's name or age group is not the one the
- * tie's quote gives (`team-differs`), the team is another club's now (`club-differs`), or the copy no longer has the
- * roster (`roster-gone`).
+ * Why a citation of a kept roster is no longer backed by the copy (lib/players/moved-ties.ts `checkCitations`, the one
+ * rule): the roster does not list her exactly as the tie names her (`rosterName`, else her name) and no row is another
+ * form of her name (`not-listed`; a roster that lists nobody and is not carried forward is one); it does not list her
+ * exactly but a row is another form of her name (`name-differs`: the roster spells her name otherwise now, so the tie's
+ * `rosterName` wants setting, or the row is another player); the team's name or age group is not the one the tie's quote
+ * gives (`team-differs`); the team is another club's now (`club-differs`); or the copy no longer has the roster
+ * (`roster-gone`). A citation with two problems is stored once for each.
  */
-export const STALE_CITATION_KINDS = ['not-listed', 'team-differs', 'club-differs', 'roster-gone'] as const;
+export const STALE_CITATION_KINDS = ['not-listed', 'name-differs', 'team-differs', 'club-differs', 'roster-gone'] as const;
 export type StaleCitationKind = (typeof STALE_CITATION_KINDS)[number];
 
 /** A tie's citation the copy does not back: the tie's player (her registry id), the cited roster's address, and why. */
@@ -258,10 +261,11 @@ export const ClubRostersFileSchema = z
       .object({ teams: z.number().int(), players: z.number().int(), hidden: z.number().int(), tooYoung: z.number().int(), emptyTeams: z.number().int() })
       .strict(),
     /**
-     * The citations in clubs.json this copy does not back, written by `pnpm moved-club-ties:volleyball --write` and never by
-     * hand (omitted when there are none): the weekly roster check commits a copy in which a tied player left her roster, and
-     * tests/club-rosters-file.test.ts holds every citation to be backed or named here, so such a commit never turns the suite
-     * red. Sorted by player, address and kind.
+     * The citations in clubs.json this copy does not back, by ties of any status, written by `pnpm moved-club-ties:volleyball
+     * --write` and never by hand (omitted when there are none): the weekly roster check commits a copy in which a tied player
+     * left her roster, and tests/club-rosters-file.test.ts holds every problem lib/players/moved-ties.ts `checkCitations` finds
+     * to be named here (player, address and that kind), so such a commit never turns the suite red. One entry per problem of
+     * a citation; sorted by player, address and kind.
      */
     staleCitations: z.array(StaleCitationSchema).min(1).optional(),
     teams: z.array(ClubRosterTeamSchema),

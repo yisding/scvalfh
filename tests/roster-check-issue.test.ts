@@ -1,7 +1,9 @@
 /**
  * scripts/roster-check-issue.sh: the weekly club roster check's one issue (.github/workflows/update-club-rosters-volleyball.yml),
- * opened while either report has rows or the copy was not refreshed, edited in place after that, closed with a comment when
- * a run finds both reports empty, and left alone when a report did not run. Run against a stand-in `gh`.
+ * opened while either report has rows or the copy was not refreshed or not pushed, edited in place after that, closed with a
+ * comment when a run finds both reports empty, reopened (never opened twice) by the next run with something, and left alone
+ * when a report did not run. Its reports are fenced so no name in them can close the block (scripts/fenced-block.sh). Run
+ * against a stand-in `gh`.
  */
 import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -20,11 +22,16 @@ afterAll(() => {
   for (const dir of scratch) rmSync(dir, { recursive: true, force: true });
 });
 
-/** A stand-in gh: logs each call; `issue list` finds #7 when $OPEN is set and the search names the title; a body file is kept. */
+/**
+ * A stand-in gh: logs each call; `issue list` answers $EXISTING ("7 OPEN", "7 CLOSED": what the script's --jq makes of the
+ * most recent issue of the title) when the search names the title and asks for every state; a body file is kept.
+ */
 const FAKE_GH = `#!/usr/bin/env bash
 printf '%s\\n' "gh $*" >> "$CALLS"
-if [ "$1 $2" = "issue list" ] && [ -n "\${OPEN:-}" ]; then
-  for a in "$@"; do case "$a" in *"\\"$OPEN\\""*) echo 7; exit 0 ;; esac; done
+if [ "$1 $2" = "issue list" ] && [ -n "\${EXISTING:-}" ]; then
+  all=''
+  for a in "$@"; do [ "$a" = all ] && all=1; done
+  for a in "$@"; do case "$a" in *"\\"$TITLE\\""*) [ -n "$all" ] && echo "$EXISTING"; exit 0 ;; esac; done
 fi
 prev=''
 for a in "$@"; do
@@ -34,7 +41,7 @@ done
 exit 0
 `;
 
-function run(env: Record<string, string>, opts: { open?: boolean; moved?: string; compare?: string; reason?: string } = {}) {
+function run(env: Record<string, string>, opts: { open?: boolean; closed?: boolean; moved?: string; compare?: string; reason?: string } = {}) {
   const dir = mkdtempSync(path.join(tmpdir(), 'roster-check-issue-'));
   scratch.push(dir);
   const bin = path.join(dir, 'bin');
@@ -57,7 +64,8 @@ function run(env: Record<string, string>, opts: { open?: boolean; moved?: string
       HOME: process.env.HOME,
       CALLS: calls,
       BODY: body,
-      OPEN: opts.open ? TITLE : '',
+      TITLE,
+      EXISTING: opts.open ? '7 OPEN' : opts.closed ? '7 CLOSED' : '',
       RUN_URL: 'https://github.com/o/r/actions/runs/9',
       MOVED_REPORT: files.moved,
       COMPARE_REPORT: files.compare,
@@ -66,17 +74,17 @@ function run(env: Record<string, string>, opts: { open?: boolean; moved?: string
     },
   });
   const ghCalls = readFileSync(calls, 'utf8').trim().split('\n').filter(Boolean);
-  return { ...res, writes: ghCalls.filter((c) => !c.startsWith('gh issue list')), body: existsSync(body) ? readFileSync(body, 'utf8') : '' };
+  return { ...res, callsFile: calls, writes: ghCalls.filter((c) => !c.startsWith('gh issue list')), body: existsSync(body) ? readFileSync(body, 'utf8') : '' };
 }
 
 describe('scripts/roster-check-issue.sh', () => {
   it('opens one issue when a tie’s cited roster dropped its player, with the report and the run', () => {
-    const r = run({ MOVED_ROWS: '1', COMPARE_ROWS: '0', COMMITTED: 'true', CHANGE: '1190 teams, 7500 players' }, { moved: 'Dee Fox (p1), Gunn [gunn]: tied to rock\n', compare: 'nothing\n' });
+    const r = run({ MOVED_ROWS: '1', COMPARE_ROWS: '0', PUSH: 'pushed', CHANGE: '1190 teams, 7500 players' }, { moved: 'Dee Fox (p1), Gunn [gunn]: tied to rock\n', compare: 'nothing\n' });
     expect(r.status, r.stdout + r.stderr).toBe(0);
     expect(r.writes).toEqual([expect.stringMatching(/^gh issue create --title Club roster check: volleyball --body-file /)]);
     expect(r.body).toContain('Dee Fox (p1), Gunn [gunn]');
     expect(r.body).toContain('https://github.com/o/r/actions/runs/9');
-    expect(r.body).toContain('Ties whose cited league roster no longer lists the player (1)');
+    expect(r.body).toContain('Current ties whose cited league roster no longer backs them (1); past ties stored in the copy: did not run;');
     expect(r.body).toContain('The copy was refreshed and committed:** 1190 teams, 7500 players');
     expect(r.body).toContain('It writes no tie');
   });
@@ -101,7 +109,7 @@ describe('scripts/roster-check-issue.sh', () => {
   });
 
   it('closes the open issue with a comment when both reports are empty and the copy was read', () => {
-    const r = run({ MOVED_ROWS: '0', COMPARE_ROWS: '0', COMMITTED: 'true' }, { open: true, moved: 'none\n', compare: 'none\n' });
+    const r = run({ MOVED_ROWS: '0', COMPARE_ROWS: '0', PUSH: 'pushed' }, { open: true, moved: 'none\n', compare: 'none\n' });
     expect(r.writes).toHaveLength(1);
     expect(r.writes[0]).toMatch(/^gh issue close 7 --comment Clear: https:\/\/github.com\/o\/r\/actions\/runs\/9 .* both reports are empty/);
   });
@@ -120,6 +128,8 @@ describe('scripts/roster-check-issue.sh', () => {
     const open = run({ ...quiet, COMPARE_ROWS: '1' }, { moved: 'Ties resting on a carried-forward roster (3)\n', compare: 'one\n' });
     expect(open.writes).toHaveLength(1);
     expect(open.body).toContain('ties resting on a carried-forward roster: 3');
+    // Past ties' findings, stored in the copy, are no reason either.
+    expect(run({ MOVED_ROWS: '0', COMPARE_ROWS: '0', PAST_ROWS: '4' }, { moved: 'past\n', compare: 'none\n' }).writes).toEqual([]);
     expect(open.body).toContain('Ties resting on a carried-forward roster (3)');
   });
 
@@ -136,9 +146,64 @@ describe('scripts/roster-check-issue.sh', () => {
     expect(r.body).toContain('(the report did not run');
   });
 
-  it('cuts a report at 25,000 bytes so the issue fits GitHub’s limit', () => {
-    const r = run({ MOVED_ROWS: '9', COMPARE_ROWS: '9' }, { moved: 'x'.repeat(40_000), compare: 'y'.repeat(40_000) });
+  it('cuts a report at 25,000 bytes on a line boundary, saying how many lines were cut, so the issue fits GitHub’s limit', () => {
+    // Lines of three-byte characters: a byte cut would split one.
+    const line = 'é'.repeat(50) + '中'.repeat(30);
+    const moved = Array.from({ length: 400 }, () => line).join('\n') + '\n';
+    const r = run({ MOVED_ROWS: '9', COMPARE_ROWS: '9' }, { moved, compare: 'y'.repeat(40_000) });
     expect(r.body.length).toBeLessThan(65_000);
+    expect(r.body).not.toContain('\uFFFD');
+    const kept = r.body.split('\n').filter((l) => l === line).length;
+    expect(kept).toBeGreaterThan(100);
+    expect(r.body).toContain(`(cut: ${400 - kept} more lines; see the run)`);
+    // One line longer than the cap is cut whole.
+    expect(r.body).toContain('(cut: 1 more lines; see the run)');
+  });
+
+  it('reopens the closed issue and edits it, rather than opening a second one', () => {
+    const r = run({ MOVED_ROWS: '1', COMPARE_ROWS: '0' }, { closed: true, moved: 'one\n', compare: 'none\n' });
+    expect(r.status, r.stdout + r.stderr).toBe(0);
+    expect(r.writes).toEqual(['gh issue reopen 7', expect.stringMatching(/^gh issue edit 7 --body-file /)]);
+    expect(r.stdout).toContain('issue #7 reopened');
+    // It is found by its exact title in any state.
+    const list = readFileSync(r.callsFile, 'utf8').split('\n').find((c) => c.startsWith('gh issue list'))!;
+    expect(list).toContain('--state all');
+    expect(list).toContain('select(.title == "Club roster check: volleyball")');
+  });
+
+  it('leaves a closed issue closed on a clear week', () => {
+    const r = run({ MOVED_ROWS: '0', COMPARE_ROWS: '0' }, { closed: true, moved: 'none\n', compare: 'none\n' });
+    expect(r.writes).toEqual([]);
+  });
+
+  it('says a report did not run, never "(0)", in its heading', () => {
+    const r = run({ HELD: 'true', MOVED_ROWS: '', COMPARE_ROWS: '' }, { reason: 'the fetch did not finish' });
+    expect(r.body).toContain('Current ties whose cited league roster no longer backs them (did not run)');
+    expect(r.body).toContain('Matches clubs.json does not cite yet (did not run;');
+    expect(r.body).not.toMatch(/\(0[;)]/);
+  });
+
+  it('says a refresh committed in the run but not pushed (three failed pushes), shows the unpushed copy’s reports, and never closes', () => {
+    const r = run({ PUSH: 'failed', MOVED_ROWS: '0', COMPARE_ROWS: '0', CHANGE: '1188 teams' }, { open: true, moved: 'none\n', compare: 'none\n' });
+    expect(r.writes).toEqual([expect.stringMatching(/^gh issue edit 7 /)]);
+    expect(r.body).toContain('The refreshed copy was committed in this run but could not be pushed');
+    expect(r.body).toContain('reports\nbelow are of that unpushed copy (1188 teams)');
+    expect(r.body).not.toContain('had not changed');
+  });
+
+  it('says a copy held after the rebase (the suite failed on the rebased tree), with the reason', () => {
+    const r = run({ PUSH: 'held', MOVED_ROWS: '0', COMPARE_ROWS: '0' }, { moved: 'none\n', compare: 'none\n', reason: 'after rebasing onto abc, the whole suite failed: FAIL tests/x.test.ts' });
+    expect(r.writes).toEqual([expect.stringMatching(/^gh issue create /)]);
+    expect(r.body).toContain('committed in this run but not pushed');
+    expect(r.body).toContain('FAIL tests/x.test.ts');
+  });
+
+  it('fences a report so a name holding three or four backticks cannot close the block, and strips control characters', () => {
+    const moved = 'Team ``` Three\nTeam ```` Four\x1b[31m red\x07\r\n';
+    const r = run({ MOVED_ROWS: '1', COMPARE_ROWS: '0' }, { moved, compare: 'Name ``` x\n' });
+    expect(r.body).toContain('`````\nTeam ``` Three\nTeam ```` Four[31m red\n`````');
+    expect(r.body).toContain('````\nName ``` x\n````');
+    expect(r.body).not.toMatch(/[\x00-\x08\x0b-\x1f\x7f]/);
   });
 
   it('refuses to run without a sport', () => {
