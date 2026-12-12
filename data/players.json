@@ -39,7 +39,7 @@
     "multiSeason": 1294,
     "multiSport": 101,
     "nameOnly": 689,
-    "observations": 20194,
+    "observations": 20196,
     "players": 9889,
     "review": 102,
     "stintConflicts": 132,
@@ -75177,6 +75177,11 @@
               "rejected": true,
               "src": "enrichment",
               "url": "https://www.hudl.com/profile/19515164"
+            },
+            {
+              "jersey": "24",
+              "name": "L. Race",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2027,
@@ -481282,6 +481287,11 @@
                 "C"
               ],
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "J. Gonzalez",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [

@@ -9,7 +9,7 @@
     "withJersey": 1667,
     "withPosition": 994
   },
-  "fetchedAt": "2026-12-12T07:41:27.639Z",
+  "fetchedAt": "2026-12-12T08:13:58.736Z",
   "season": "26-27",
   "source": {
     "builtBy": "scripts/fetch-rosters.ts",
@@ -28,7 +28,7 @@
       "deletedRows": 0,
       "division": "de-anza",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "bc239f20-79b3-42db-a2f0-0a8ec0ec0821",
       "name": "Gunn",
       "players": [
@@ -313,7 +313,7 @@
       "deletedRows": 0,
       "division": "de-anza",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "738a2432-7acb-4ad6-b041-115ec0f331c2",
       "name": "Homestead",
       "players": [
@@ -687,7 +687,7 @@
       "deletedRows": 0,
       "division": "de-anza",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "bdb0b593-ef7f-4c69-8c2a-e0a48c934ca7",
       "name": "Los Gatos",
       "players": [
@@ -1019,7 +1019,7 @@
       "deletedRows": 0,
       "division": "de-anza",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "d7c7f7a1-06be-44fb-a4a2-64599519aa4c",
       "name": "Lynbrook",
       "players": [
@@ -1295,7 +1295,7 @@
       "deletedRows": 0,
       "division": "de-anza",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "8ff5a211-5896-4289-9596-760a8179c34d",
       "name": "Milpitas",
       "players": [
@@ -1604,7 +1604,7 @@
       "deletedRows": 0,
       "division": "de-anza",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "09beba1b-240a-45b8-aa6e-281decefa275",
       "name": "Mountain View",
       "players": [
@@ -1927,7 +1927,7 @@
       "deletedRows": 0,
       "division": "de-anza",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "a38a628c-c65f-487f-a65e-7264b6804ce0",
       "name": "Palo Alto",
       "players": [
@@ -2320,7 +2320,7 @@
       "deletedRows": 0,
       "division": "el-camino",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "97ffffbe-54ba-4c25-86bb-41332627f64e",
       "name": "Cupertino",
       "players": [
@@ -2547,7 +2547,7 @@
       "deletedRows": 0,
       "division": "el-camino",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "a97c219c-2fbe-4fa4-9a0c-cc18502a8d24",
       "name": "Fremont",
       "players": [
@@ -2817,7 +2817,7 @@
       "deletedRows": 0,
       "division": "el-camino",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "0279f2de-d5ce-484d-b210-2286ded42058",
       "name": "Los Altos",
       "players": [
@@ -3107,7 +3107,7 @@
       "deletedRows": 0,
       "division": "el-camino",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "69890515-0a8d-4a73-b798-b6ed4fe4d2ef",
       "name": "MacDonald",
       "players": [
@@ -3390,7 +3390,7 @@
       "deletedRows": 0,
       "division": "el-camino",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "405614ad-a015-4270-b527-18e899c90824",
       "name": "Monta Vista",
       "players": [
@@ -3706,7 +3706,7 @@
       "deletedRows": 0,
       "division": "el-camino",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "17fad4fb-c82b-4b5a-8a31-3ce13c0ede13",
       "name": "Santa Clara",
       "players": [
@@ -4011,7 +4011,7 @@
       "deletedRows": 0,
       "division": "el-camino",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "12a470ab-e17d-4e5a-b74b-055d1f46d46b",
       "name": "Saratoga",
       "players": [
@@ -4312,7 +4312,7 @@
       "deletedRows": 0,
       "division": "el-camino",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "4169ba3d-78d4-48ed-a4a4-2b79af41d3ee",
       "name": "Wilcox",
       "players": [
@@ -4538,7 +4538,7 @@
       "deletedRows": 0,
       "division": "mt-hamilton",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "773e862d-e186-44aa-b268-461b4064ce52",
       "name": "Christopher",
       "players": [
@@ -4805,7 +4805,7 @@
       "deletedRows": 0,
       "division": "mt-hamilton",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "554a6e7c-06b6-473a-9461-9f155294d249",
       "name": "Evergreen Valley",
       "players": [
@@ -5165,7 +5165,7 @@
       "deletedRows": 0,
       "division": "mt-hamilton",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "bd6662e8-a2ee-45ca-b0e8-dd03dec005c9",
       "name": "Leigh",
       "players": [
@@ -5419,7 +5419,7 @@
       "deletedRows": 0,
       "division": "mt-hamilton",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "dd1fc5bd-c075-4fe3-86dc-70112b7e6217",
       "name": "Pioneer",
       "players": [
@@ -5683,7 +5683,7 @@
       "deletedRows": 0,
       "division": "mt-hamilton",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "fa386930-cf18-4a7d-8b90-1dbddfd399da",
       "name": "Santa Teresa",
       "players": [],
@@ -5699,7 +5699,7 @@
       "deletedRows": 0,
       "division": "mt-hamilton",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "1959d651-408f-4764-94a5-144cea89c499",
       "name": "Westmont",
       "players": [
@@ -6019,7 +6019,7 @@
       "deletedRows": 0,
       "division": "mt-hamilton",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "e0d5f596-a80c-4142-9c2a-e2bee576fdc9",
       "name": "Willow Glen",
       "players": [
@@ -6312,7 +6312,7 @@
       "deletedRows": 0,
       "division": "santa-teresa",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "c81780c9-d396-45a1-a7f9-0aae05905a97",
       "name": "Branham",
       "players": [
@@ -6557,7 +6557,7 @@
       "deletedRows": 0,
       "division": "santa-teresa",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "177cef60-d6fd-4dd6-ace9-59ff72a4e0e6",
       "name": "Independence",
       "players": [],
@@ -6573,7 +6573,7 @@
       "deletedRows": 0,
       "division": "santa-teresa",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "cb6e2cbf-71b1-4ef0-9c63-feef33010bf2",
       "name": "Leland",
       "players": [
@@ -6884,7 +6884,7 @@
       "deletedRows": 0,
       "division": "santa-teresa",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "a52c60ac-fbe9-438f-b052-c1eba43afacd",
       "name": "Live Oak",
       "players": [
@@ -7153,7 +7153,7 @@
       "deletedRows": 0,
       "division": "santa-teresa",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "30d65e43-1478-45b5-90de-fd69689344f8",
       "name": "Silver Creek",
       "players": [
@@ -7246,7 +7246,7 @@
       "deletedRows": 0,
       "division": "santa-teresa",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "01bf9fda-9b10-4f04-9eef-3195d7d501dc",
       "name": "Ann Sobrato",
       "players": [
@@ -7575,7 +7575,7 @@
       "deletedRows": 0,
       "division": "almaden-valley",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "fa72c6cc-34dc-4bb4-a184-9c4efaa643d3",
       "name": "Gilroy",
       "players": [
@@ -7865,7 +7865,7 @@
       "deletedRows": 0,
       "division": "almaden-valley",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "23723b27-4092-4f9b-8f32-892896c67a84",
       "name": "Lincoln",
       "players": [
@@ -8171,7 +8171,7 @@
       "deletedRows": 0,
       "division": "almaden-valley",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "b5c6ef6d-8399-41f6-99b5-2b536ea2b71a",
       "name": "Oak Grove",
       "players": [
@@ -8473,7 +8473,7 @@
       "deletedRows": 0,
       "division": "almaden-valley",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "e1adcbbb-7b19-4e93-976e-5b963ed5f866",
       "name": "Overfelt",
       "players": [
@@ -8658,7 +8658,7 @@
       "deletedRows": 0,
       "division": "almaden-valley",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "2bbd7758-7073-4238-9aaf-8d4d7360b6b1",
       "name": "Piedmont Hills",
       "players": [
@@ -9015,7 +9015,7 @@
       "deletedRows": 0,
       "division": "almaden-valley",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "24d74484-a18f-450e-9f4a-ccbd5299bf1f",
       "name": "Prospect",
       "players": [],
@@ -9031,7 +9031,7 @@
       "deletedRows": 0,
       "division": "west-valley",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "847b67d2-64a0-459a-b726-484e88392ba6",
       "name": "Andrew Hill",
       "players": [
@@ -9305,7 +9305,7 @@
       "deletedRows": 0,
       "division": "west-valley",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "8c56113f-9229-43a2-a56e-4f8443494857",
       "name": "Del Mar",
       "players": [],
@@ -9321,7 +9321,7 @@
       "deletedRows": 0,
       "division": "west-valley",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "aa94942a-3659-42ea-8c1a-463de8693f1f",
       "name": "Gunderson",
       "players": [],
@@ -9337,7 +9337,7 @@
       "deletedRows": 0,
       "division": "west-valley",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "f0fce34f-ad2a-43af-9d22-3672ae34f237",
       "name": "James Lick",
       "players": [],
@@ -9353,7 +9353,7 @@
       "deletedRows": 0,
       "division": "west-valley",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "1c9b4d85-17ea-4aa4-8665-0fb4da2d465d",
       "name": "Mt. Pleasant",
       "players": [
@@ -9617,7 +9617,7 @@
       "deletedRows": 0,
       "division": "west-valley",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "aede8bb3-d592-4aaf-949a-dd3f8fbe3b62",
       "name": "San Jose",
       "players": [
@@ -9892,7 +9892,7 @@
       "deletedRows": 0,
       "division": "west-valley",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "9c5e65a2-4b73-4672-a5da-a9c61745d19d",
       "name": "Yerba Buena",
       "players": [
@@ -10156,7 +10156,7 @@
       "deletedRows": 0,
       "division": "wcal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "0f63870a-34f3-4d5b-9dbf-653c8410f969",
       "name": "Archbishop Mitty",
       "players": [
@@ -10499,7 +10499,7 @@
       "deletedRows": 0,
       "division": "wcal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "ea81d3e5-b4ae-4673-afda-207b10865ffe",
       "name": "Archbishop Riordan",
       "players": [
@@ -10809,7 +10809,7 @@
       "deletedRows": 0,
       "division": "wcal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "032ce3ae-f13d-47f2-ad35-57d995127648",
       "name": "Bellarmine College Prep",
       "players": [
@@ -11120,7 +11120,7 @@
       "deletedRows": 0,
       "division": "wcal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "16e16363-66d8-45af-b777-7820b3256850",
       "name": "Junípero Serra",
       "players": [],
@@ -11136,7 +11136,7 @@
       "deletedRows": 0,
       "division": "wcal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "1806a4eb-3371-4e7c-a755-835229bc515e",
       "name": "Sacred Heart Cathedral",
       "players": [
@@ -11480,7 +11480,7 @@
       "deletedRows": 0,
       "division": "wcal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "de6d3780-e8f6-4a2a-93f2-b5d89499f9b0",
       "name": "Saint Francis",
       "players": [
@@ -11817,7 +11817,7 @@
       "deletedRows": 0,
       "division": "wcal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "1dc4836b-4daf-4573-b525-27b474bd5366",
       "name": "St. Ignatius",
       "players": [
@@ -12162,7 +12162,7 @@
       "deletedRows": 0,
       "division": "wcal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "8a8c04d2-5606-44cf-9993-34db55474240",
       "name": "Valley Christian",
       "players": [
@@ -12475,7 +12475,7 @@
       "deletedRows": 0,
       "division": "wbal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "67c08b6d-5f06-432a-a783-aee8b2a7a939",
       "name": "Crystal Springs Uplands",
       "players": [
@@ -12796,7 +12796,7 @@
       "deletedRows": 0,
       "division": "wbal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "aabdd1c5-8378-485d-91d3-75827048bf70",
       "name": "Eastside College Prep",
       "players": [],
@@ -12812,7 +12812,7 @@
       "deletedRows": 0,
       "division": "wbal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "8c578d8d-b5c7-4f3a-a428-6ed79089ccaa",
       "name": "Harker",
       "players": [
@@ -13083,7 +13083,7 @@
       "deletedRows": 0,
       "division": "wbal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9",
       "name": "The King’s Academy",
       "players": [
@@ -13416,7 +13416,7 @@
       "deletedRows": 0,
       "division": "wbal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "f133ba52-590e-4f91-b798-d9c06fd9fc4c",
       "name": "Menlo School",
       "players": [
@@ -13684,7 +13684,7 @@
       "deletedRows": 0,
       "division": "wbal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "ac9c9167-10bf-4859-bc74-7eb0f69517c6",
       "name": "Pinewood",
       "players": [
@@ -13932,7 +13932,7 @@
       "deletedRows": 0,
       "division": "wbal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "b22f99e1-f106-4b39-8d64-35983d4da891",
       "name": "Priory",
       "players": [
@@ -14292,14 +14292,16 @@
       "staffCount": 5,
       "status": "ok",
       "teamId": "b22f99e1-f106-4b39-8d64-35983d4da891",
-      "warnings": []
+      "warnings": [
+        "1 stat-entry placeholder row with no name on MaxPreps: Player #Unknown"
+      ]
     },
     {
       "athleteCount": 12,
       "deletedRows": 0,
       "division": "wbal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "27d82a51-2b44-492e-b2cf-114730027de3",
       "name": "Sacred Heart Prep",
       "players": [
@@ -14568,7 +14570,7 @@
       "deletedRows": 0,
       "division": "bay",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "ea49685b-2ffd-4ba3-80c5-d4c1ce3a8fa9",
       "name": "Aragon",
       "players": [
@@ -14937,7 +14939,7 @@
       "deletedRows": 0,
       "division": "bay",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "e7e9de5f-0d5a-4d23-9e65-def42bf5ebbc",
       "name": "Burlingame",
       "players": [
@@ -15274,7 +15276,7 @@
       "deletedRows": 0,
       "division": "bay",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "74939af2-b0e3-417e-8e46-2222fbb6d0eb",
       "name": "Carlmont",
       "players": [
@@ -15557,7 +15559,7 @@
       "deletedRows": 0,
       "division": "bay",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "700a8b1d-c836-44f0-9b24-c255c186d926",
       "name": "Half Moon Bay",
       "players": [
@@ -15952,7 +15954,7 @@
       "deletedRows": 0,
       "division": "bay",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "fb747c6f-7019-4f7c-bfde-e7412e2627b6",
       "name": "Hillsdale",
       "players": [
@@ -16273,7 +16275,7 @@
       "deletedRows": 0,
       "division": "bay",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "1a39c6b4-e457-463a-9cfc-8dc568876c5a",
       "name": "Menlo-Atherton",
       "players": [
@@ -16632,7 +16634,7 @@
       "deletedRows": 0,
       "division": "bay",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "2f946069-e32d-4680-8027-3a77cdb0f2a1",
       "name": "Sequoia",
       "players": [
@@ -16944,7 +16946,7 @@
       "deletedRows": 0,
       "division": "bay",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "a35649f4-23d3-4986-bf27-8b517521d021",
       "name": "Woodside",
       "players": [
@@ -17255,7 +17257,7 @@
       "deletedRows": 0,
       "division": "ocean",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "410b7fd0-8dfd-4912-9563-468206e7e75a",
       "name": "Capuchino",
       "players": [
@@ -17579,7 +17581,7 @@
       "deletedRows": 0,
       "division": "ocean",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "f78ab2a3-b319-43a1-9bc4-29b19ec87189",
       "name": "El Camino",
       "players": [
@@ -17824,7 +17826,7 @@
       "deletedRows": 0,
       "division": "ocean",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "c88b0d9e-48e6-4dc5-86b0-274410c5823a",
       "name": "Jefferson",
       "players": [],
@@ -17840,7 +17842,7 @@
       "deletedRows": 0,
       "division": "ocean",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "b15b7b84-7935-47d0-ba1d-21dcbb513666",
       "name": "Mills",
       "players": [
@@ -18142,7 +18144,7 @@
       "deletedRows": 0,
       "division": "ocean",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "55853f70-2545-4bfe-a107-4142093e929a",
       "name": "San Mateo",
       "players": [
@@ -18537,7 +18539,7 @@
       "deletedRows": 0,
       "division": "ocean",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "4bd3309b-73f2-4f94-bfc1-632440acefc3",
       "name": "South San Francisco",
       "players": [
@@ -18896,7 +18898,7 @@
       "deletedRows": 0,
       "division": "ocean",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "1a9eb7d4-e018-4d80-9059-2c5b6e13ec34",
       "name": "Terra Nova",
       "players": [
@@ -19198,7 +19200,7 @@
       "deletedRows": 0,
       "division": "ocean",
       "error": null,
-      "fetchedAt": "2026-12-12T07:41:27.639Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "d4260a64-7216-4919-8a8f-678899199df8",
       "name": "Westmoor",
       "players": [
@@ -19513,7 +19515,7 @@
       "deletedRows": 0,
       "division": "sccal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "ebb8c443-1d2c-41d8-b859-67bce76d43b2",
       "name": "Aptos",
       "players": [
@@ -19763,7 +19765,7 @@
       "deletedRows": 0,
       "division": "sccal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "f0378a8c-c57d-4759-a27b-d53843f786a5",
       "name": "Harbor",
       "players": [
@@ -19995,7 +19997,7 @@
       "deletedRows": 0,
       "division": "sccal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "1b3a82da-476f-4a32-9652-c238da7764c7",
       "name": "San Lorenzo Valley",
       "players": [
@@ -20308,7 +20310,7 @@
       "deletedRows": 0,
       "division": "sccal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "1773c871-ed53-4aae-8f45-9fa13cb9836a",
       "name": "Santa Cruz",
       "players": [
@@ -20725,7 +20727,7 @@
       "deletedRows": 0,
       "division": "sccal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "83a217c2-c6de-4103-8da0-7d4e4761e121",
       "name": "Scotts Valley",
       "players": [
@@ -20914,7 +20916,7 @@
       "deletedRows": 0,
       "division": "sccal",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "a8cc3305-2fa6-4e76-91ea-5bea8583505a",
       "name": "Soquel",
       "players": [
@@ -21161,7 +21163,7 @@
       "deletedRows": 0,
       "division": "gabilan",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "91994f1e-57af-4fda-9fe0-45c923078af6",
       "name": "Carmel",
       "players": [
@@ -21511,7 +21513,7 @@
       "deletedRows": 0,
       "division": "gabilan",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "3f8f38fb-88f9-44ee-9af1-c1203fce437b",
       "name": "Hollister",
       "players": [
@@ -21865,7 +21867,7 @@
       "deletedRows": 0,
       "division": "gabilan",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "1ddbdf6d-84fd-4dfa-942f-f833193e2626",
       "name": "Monterey",
       "players": [
@@ -22110,7 +22112,7 @@
       "deletedRows": 0,
       "division": "gabilan",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "5041038f-a821-4209-90af-196b6d756e48",
       "name": "Pacific Grove",
       "players": [
@@ -22317,7 +22319,7 @@
       "deletedRows": 0,
       "division": "gabilan",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "84efa0b6-81c1-4c6b-9546-f538cc132645",
       "name": "Palma",
       "players": [
@@ -22527,7 +22529,7 @@
       "deletedRows": 0,
       "division": "gabilan",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "1f152b3b-38dc-4d34-b260-9663dc3006a4",
       "name": "Salinas",
       "players": [
@@ -22791,7 +22793,7 @@
       "deletedRows": 0,
       "division": "gabilan",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "907cf09d-6f40-4fab-a06e-fcfb1f185047",
       "name": "Oakwood",
       "players": [
@@ -23150,7 +23152,7 @@
       "deletedRows": 0,
       "division": "mission",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "67ecee2b-27a0-4bb1-af2c-0eefe9197f9a",
       "name": "Alisal",
       "players": [
@@ -23484,7 +23486,7 @@
       "deletedRows": 0,
       "division": "mission",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "a474e593-af4b-4140-92d5-ec9221920834",
       "name": "Marina",
       "players": [
@@ -23520,7 +23522,7 @@
       "deletedRows": 0,
       "division": "mission",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "617febb3-8e69-4ba1-b05b-fd886614be21",
       "name": "Monte Vista Christian",
       "players": [
@@ -23896,7 +23898,7 @@
       "deletedRows": 0,
       "division": "mission",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34",
       "name": "North Salinas",
       "players": [
@@ -23934,7 +23936,7 @@
       "deletedRows": 0,
       "division": "mission",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "df328832-de09-4e7a-b24a-aff523ff6aa5",
       "name": "Rancho San Juan",
       "players": [
@@ -24203,7 +24205,7 @@
       "deletedRows": 0,
       "division": "mission",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "41b63d87-2795-4ed9-9264-e6d7e19c5971",
       "name": "Soledad",
       "players": [
@@ -24423,7 +24425,7 @@
       "deletedRows": 0,
       "division": "mission",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "6d65925e-66af-471f-b5d9-ccb35f534eff",
       "name": "St. Francis",
       "players": [
@@ -24692,7 +24694,7 @@
       "deletedRows": 0,
       "division": "mission",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "78ab1d8a-38ee-4c32-a9a5-ea05afd088a4",
       "name": "Watsonville",
       "players": [
@@ -25010,7 +25012,7 @@
       "deletedRows": 0,
       "division": "cypress",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "783e6de8-bd47-447c-9a87-3923e84f99e0",
       "name": "Everett Alvarez",
       "players": [],
@@ -25026,7 +25028,7 @@
       "deletedRows": 0,
       "division": "cypress",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "eea80135-d43b-4ba1-b650-4c4e1b38eea2",
       "name": "Gonzales",
       "players": [],
@@ -25042,7 +25044,7 @@
       "deletedRows": 0,
       "division": "cypress",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "0bb5dbd8-6792-415b-8118-196ee0132b56",
       "name": "Greenfield",
       "players": [
@@ -25317,7 +25319,7 @@
       "deletedRows": 0,
       "division": "cypress",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "0539f031-d94b-48f4-bd7f-7f9374edacb8",
       "name": "King City",
       "players": [],
@@ -25333,7 +25335,7 @@
       "deletedRows": 0,
       "division": "cypress",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "03d12475-a2f6-44c3-9332-0f682de3a31f",
       "name": "North Monterey County",
       "players": [],
@@ -25349,7 +25351,7 @@
       "deletedRows": 0,
       "division": "cypress",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "42da7c92-54e6-4c5a-9bd7-c62a5ff40f8d",
       "name": "Pajaro Valley",
       "players": [
@@ -25651,7 +25653,7 @@
       "deletedRows": 0,
       "division": "cypress",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "c8520624-627b-4936-a892-fdc7ccdefea7",
       "name": "Seaside",
       "players": [
@@ -26060,7 +26062,7 @@
       "deletedRows": 0,
       "division": "cypress",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4",
       "name": "Stevenson",
       "players": [
@@ -26375,7 +26377,7 @@
       "deletedRows": 0,
       "division": "santa-lucia",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "340cc25b-8dce-4532-a929-4b8358283933",
       "name": "Anzar",
       "players": [],
@@ -26391,7 +26393,7 @@
       "deletedRows": 0,
       "division": "santa-lucia",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "7fc8780b-014e-4870-a43f-e2f444a853bc",
       "name": "Monterey Bay Academy",
       "players": [],
@@ -26407,7 +26409,7 @@
       "deletedRows": 0,
       "division": "santa-lucia",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "eddcc26a-1a48-4c33-a8e9-7cd666f7d42a",
       "name": "Pacific Collegiate",
       "players": [],
@@ -26423,7 +26425,7 @@
       "deletedRows": 0,
       "division": "santa-lucia",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "e9a91bc8-5999-4321-9e21-d6cdc8aafcb2",
       "name": "York",
       "players": [
@@ -26649,7 +26651,7 @@
       "deletedRows": 0,
       "division": "santa-lucia",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "2c2fa8ba-a22b-4979-bfa9-0321cae496cd",
       "name": "Ceiba College Preparatory Academy",
       "players": [],
@@ -26665,7 +26667,7 @@
       "deletedRows": 0,
       "division": "santa-lucia",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "7183d93f-3632-41bb-8d10-f158f2eb0889",
       "name": "Chartwell",
       "players": [
@@ -26792,7 +26794,7 @@
       "deletedRows": 0,
       "division": "santa-lucia",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "e0e64a76-72d8-451e-ac0f-5e8017b2c51c",
       "name": "Kirby Prep",
       "players": [
@@ -27011,7 +27013,7 @@
       "deletedRows": 0,
       "division": "santa-lucia",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "bc77f6b7-1674-4bf9-b06e-812926f746ad",
       "name": "Trinity Christian",
       "players": [
@@ -27234,7 +27236,7 @@
       "deletedRows": 0,
       "division": "psal-bay",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "ccd2acd7-1720-4166-bcf3-cdd292bbdb36",
       "name": "Design Tech",
       "players": [
@@ -27536,7 +27538,7 @@
       "deletedRows": 0,
       "division": "psal-bay",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "96a51c1e-ee84-4714-a22a-f8dd898b5789",
       "name": "Oceana",
       "players": [
@@ -27784,7 +27786,7 @@
       "deletedRows": 0,
       "division": "psal-bay",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "71f8a5a3-7d91-4b95-9d41-3b0fbdcf1d82",
       "name": "Summit Shasta",
       "players": [
@@ -28119,7 +28121,7 @@
       "deletedRows": 0,
       "division": "psal-bay",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "4c310f02-1ea4-4c58-95a6-cd632c9c055b",
       "name": "Thomas More",
       "players": [
@@ -28413,7 +28415,7 @@
       "deletedRows": 0,
       "division": "psal-bay",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "6934218c-981b-42db-97e7-887e6ea8457d",
       "name": "BASIS Independent Silicon Valley",
       "players": [
@@ -28715,7 +28717,7 @@
       "deletedRows": 0,
       "division": "psal-bay",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "42f5c2a4-6e6d-4acf-af58-1e7516c28a34",
       "name": "University Prep Academy",
       "players": [
@@ -29052,7 +29054,7 @@
       "deletedRows": 0,
       "division": "psal-coast",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "49ac8af1-0277-4a5c-bb79-7da46365404e",
       "name": "Cristo Rey San Jose Jesuit",
       "players": [
@@ -29390,7 +29392,7 @@
       "deletedRows": 0,
       "division": "psal-coast",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "1d8a7dd7-de9b-48f0-8ac9-69bdef86e0f3",
       "name": "KIPP San Jose Collegiate",
       "players": [
@@ -29680,7 +29682,7 @@
       "deletedRows": 0,
       "division": "psal-coast",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "32102f3d-6d77-4ed8-abad-27f4e864d72e",
       "name": "The Nueva School",
       "players": [
@@ -30001,7 +30003,7 @@
       "deletedRows": 0,
       "division": "psal-coast",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "91b64650-3cb0-4ddc-ab18-5bf203734def",
       "name": "Mountain View Academy",
       "players": [
@@ -30151,7 +30153,7 @@
       "deletedRows": 0,
       "division": "psal-coast",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "5a1f56a0-bb6d-40b1-9965-fb377989ed00",
       "name": "North Valley Baptist",
       "players": [
@@ -30384,7 +30386,7 @@
       "deletedRows": 0,
       "division": "psal-coast",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "84555b97-0698-4957-af80-97c1c60762fe",
       "name": "The Kehillah School",
       "players": [
@@ -30610,7 +30612,7 @@
       "deletedRows": 0,
       "division": "psal-north",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "1f690420-95b8-4d69-8130-ba161d4ef703",
       "name": "KIPP Esperanza",
       "players": [
@@ -30817,7 +30819,7 @@
       "deletedRows": 0,
       "division": "psal-north",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "fdc893f7-899d-4fef-87c7-225a20013de7",
       "name": "Summit Preparatory",
       "players": [],
@@ -30833,7 +30835,7 @@
       "deletedRows": 0,
       "division": "psal-north",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "66384f4b-72d0-4348-aefa-e9c9d0362ccf",
       "name": "Pacific Bay Christian",
       "players": [
@@ -30869,7 +30871,7 @@
       "deletedRows": 0,
       "division": "psal-north",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "7480e790-84cc-48ce-bf55-4126dac053f1",
       "name": "Pescadero",
       "players": [
@@ -31095,7 +31097,7 @@
       "deletedRows": 0,
       "division": "psal-north",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "923d1847-1ccb-4125-9e0c-2a1b3cb0ce51",
       "name": "San Francisco Christian",
       "players": [
@@ -31302,7 +31304,7 @@
       "deletedRows": 0,
       "division": "psal-south",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "4db6f5a7-a1c2-4dbc-bf61-2dd36a9e0865",
       "name": "Cindy Avitia",
       "players": [
@@ -31547,7 +31549,7 @@
       "deletedRows": 0,
       "division": "psal-south",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "4953d6fd-9e58-4bbe-9210-7f34b8bcbac5",
       "name": "KIPP Navigate College Prep",
       "players": [
@@ -31735,7 +31737,7 @@
       "deletedRows": 0,
       "division": "psal-south",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "03aa8fd2-9ca7-4853-bd33-9391806cd3c3",
       "name": "Summit Tahoma",
       "players": [
@@ -31944,7 +31946,7 @@
       "deletedRows": 0,
       "division": "psal-south",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "95ced4cf-1cce-4eea-aacf-dd046216df07",
       "name": "East Palo Alto Academy",
       "players": [
@@ -32132,7 +32134,7 @@
       "deletedRows": 0,
       "division": "psal-south",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "2c817f3b-7c83-4413-8b33-bb4b702dac18",
       "name": "Mid-Peninsula",
       "players": [
@@ -32338,7 +32340,7 @@
       "deletedRows": 0,
       "division": "psal-south",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "6c1116b7-c57c-42cd-8510-57529b2fac23",
       "name": "Stratford Prep",
       "players": [
@@ -32621,7 +32623,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "002aed14-a824-4e03-9f22-c07fd4c125c1",
       "name": "Balboa",
       "players": [
@@ -32929,7 +32931,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5",
       "name": "Galileo",
       "players": [
@@ -33219,7 +33221,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "6d0ef7d8-f13e-4931-a4d9-6e7c0db0b990",
       "name": "KIPP SF College Prep",
       "players": [
@@ -33257,7 +33259,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "79ab6d94-2736-4050-9aa8-bdef51d35557",
       "name": "Lincoln (San Francisco)",
       "players": [
@@ -33551,7 +33553,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172",
       "name": "Lowell",
       "players": [
@@ -33928,7 +33930,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "5d645474-afc8-430b-8723-3dad06ef8854",
       "name": "Marshall",
       "players": [
@@ -34008,7 +34010,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "33f2fb06-f7d6-45db-804d-06ef97fd258a",
       "name": "Mission",
       "players": [
@@ -34277,7 +34279,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "86208533-284d-4eff-a8c1-eefe598e3a10",
       "name": "O'Connell",
       "players": [
@@ -34445,7 +34447,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "feef61ab-6a43-442c-8d86-75512d7fadf6",
       "name": "Wallenberg",
       "players": [
@@ -34732,7 +34734,7 @@
       "deletedRows": 0,
       "division": "aaa-d1",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "b0583c73-e6f5-4d2c-95d1-8d7406652719",
       "name": "Washington",
       "players": [
@@ -35064,7 +35066,7 @@
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "feb89b14-0af4-4872-92b0-428bb67d71ed",
       "name": "Burton",
       "players": [
@@ -35333,7 +35335,7 @@
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "8d1223dd-ea49-4f2f-964b-16751caa8238",
       "name": "City Arts and Leadership Academy",
       "players": [],
@@ -35349,7 +35351,7 @@
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "063c0f68-fce6-455b-bd26-13251f13afe0",
       "name": "June Jordan School of Equity",
       "players": [],
@@ -35365,7 +35367,7 @@
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "024e9d08-45ac-4150-b8fa-e29902c7c7f5",
       "name": "Lycee Francais",
       "players": [],
@@ -35381,7 +35383,7 @@
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "74050c39-4859-4770-8b9d-6bb15829471d",
       "name": "Ruth Asawa San Francisco School of the Arts",
       "players": [],
@@ -35397,7 +35399,7 @@
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "26181128-698f-4d19-aee1-083d0b762ec5",
       "name": "San Francisco International",
       "players": [],
@@ -35413,7 +35415,7 @@
       "deletedRows": 0,
       "division": "aaa-d2",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "54bcf628-a49d-49fb-96e8-7f304e042938",
       "name": "Sterne",
       "players": [
@@ -35677,7 +35679,7 @@
       "deletedRows": 0,
       "division": "ccs-independents",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "7d0f697c-4ed9-4a9c-a4e7-6be2d7aee5d3",
       "name": "Apostles Lutheran",
       "players": [
@@ -36075,7 +36077,7 @@
       "deletedRows": 0,
       "division": "ccs-independents",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "ea5f0f8b-7935-41f4-be70-a9e6f3c4df8f",
       "name": "Calvary Christian Academy",
       "players": [],
@@ -36091,7 +36093,7 @@
       "deletedRows": 0,
       "division": "ccs-independents",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "4e07b2b9-5d0d-42b0-954c-71f020c41f63",
       "name": "Chesterton Academy of St. James",
       "players": [
@@ -36344,7 +36346,7 @@
       "deletedRows": 0,
       "division": "ccs-independents",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "9068ff30-e14a-40f0-95be-13545927a78b",
       "name": "Granada Islamic School",
       "players": [],
@@ -36360,7 +36362,7 @@
       "deletedRows": 0,
       "division": "ccs-independents",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "0bb457ed-1498-43b1-a989-e6306fe873b5",
       "name": "Hillbrook",
       "players": [
@@ -36567,7 +36569,7 @@
       "deletedRows": 0,
       "division": "ccs-independents",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "88e2a958-bac3-4eed-92d6-1c3f1e021d8b",
       "name": "Khan Lab",
       "players": [],
@@ -36583,7 +36585,7 @@
       "deletedRows": 0,
       "division": "ccs-independents",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "b691aae4-797d-46d0-9822-7e50bc006373",
       "name": "Rise University Prep",
       "players": [
@@ -36752,7 +36754,7 @@
       "deletedRows": 0,
       "division": "ccs-independents",
       "error": null,
-      "fetchedAt": "2026-12-12T07:11:03.840Z",
+      "fetchedAt": "2026-12-12T08:13:58.736Z",
       "maxprepsTeamId": "7b4ec628-9e8b-4f0d-a506-c0608c0ae07c",
       "name": "Silicon Valley International",
       "players": [

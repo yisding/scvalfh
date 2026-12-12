@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T07:37:39.632Z",
+  "fetchedAt": "2026-12-12T07:57:58.647Z",
   "fixtures": [
     {
       "claims": {
@@ -29200,8 +29200,8 @@
             "away": {
               "city": "San Francisco",
               "name": "University",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 67,
               "slug": null,
               "teamId": "7ad2b4f5-955e-4a92-ac1f-a1acced4df4b"
             },
@@ -29214,13 +29214,13 @@
             "dateKey": "2026-12-11",
             "dateLocal": "2026-12-11T17:00:00",
             "dateUtc": "2026-12-12T01:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Palo Alto",
               "name": "Palo Alto",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 58,
               "slug": "palo-alto",
               "teamId": "a38a628c-c65f-487f-a65e-7264b6804ce0"
             },
@@ -29233,13 +29233,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-12-11T05:55:39",
+              "maxprepsModifiedOn": "2026-12-12T07:49:41",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "neutral",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/palo-alto-vs-university-san-francisco/12-11-2026/?c=c0b17d19-515e-4fa1-a57d-6cd79514b501",
@@ -29530,8 +29530,8 @@
             "away": {
               "city": "San Francisco",
               "name": "Sacred Heart Cathedral",
-              "result": null,
-              "score": null,
+              "result": "L",
+              "score": 34,
               "slug": "sacred-heart-cathedral",
               "teamId": "1806a4eb-3371-4e7c-a755-835229bc515e"
             },
@@ -29544,13 +29544,13 @@
             "dateKey": "2026-12-11",
             "dateLocal": "2026-12-11T19:00:00",
             "dateUtc": "2026-12-12T03:00:00Z",
-            "decider": null,
+            "decider": "REG",
             "forfeitBy": null,
             "home": {
               "city": "Concord",
               "name": "De La Salle",
-              "result": null,
-              "score": null,
+              "result": "W",
+              "score": 46,
               "slug": null,
               "teamId": "c510b298-3a73-4bcf-8855-96c998d8e26e"
             },
@@ -29563,13 +29563,13 @@
             "otPeriods": 0,
             "postseason": null,
             "provenance": {
-              "maxprepsModifiedOn": "2026-10-19T17:07:09",
+              "maxprepsModifiedOn": "2026-12-12T07:50:18",
               "schedule": "maxpreps-api",
               "scores": "maxpreps-api"
             },
             "shootout": null,
             "site": "home",
-            "status": "score-pending",
+            "status": "final",
             "urls": {
               "goFan": null,
               "maxpreps": "https://www.maxpreps.com/ca/basketball/game/de-la-salle-concord-vs-sacred-heart-cathedral-preparatory-san-francisco/12-11-2026/?c=80b4b01a-4a85-45e2-86a1-cc69d352e331",

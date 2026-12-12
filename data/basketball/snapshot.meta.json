@@ -7,7 +7,7 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
-  "contentHash": "2a357f66a95a319f485c48035c36623908ea4246f6e9b9a85f6f7b20ba9a59b2",
+  "contentHash": "b65b45b671b03e2f049bb81085409a13b24081cc9198a8b3f52744db0e6c1dad",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -61,7 +61,7 @@
       },
       "scval": {
         "backfilled": 0,
-        "finals": 65,
+        "finals": 66,
         "games": 228,
         "leagueGames": 98,
         "teams": 15
@@ -75,17 +75,17 @@
       },
       "wcal": {
         "backfilled": 0,
-        "finals": 36,
+        "finals": 37,
         "games": 119,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 424,
+    "finals": 426,
     "games": 1668,
     "leagueGames": 837,
     "mismatches": 6,
-    "pending": 30,
+    "pending": 28,
     "teams": 158
   },
   "crossCheck": {
@@ -95,7 +95,7 @@
     "conflicts": 1,
     "sbliveOnlyScored": 2
   },
-  "fetchedAt": "2026-12-12T07:37:39.632Z",
+  "fetchedAt": "2026-12-12T07:57:58.647Z",
   "leagues": [
     {
       "backfilled": 0,
