@@ -6,8 +6,8 @@
     "conflicts": 1,
     "notOnMaxPreps": 0
   },
-  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +2 · Independents +0",
-  "contentHash": "d644c57e195d0d504e4d22a109fc4c303ec8b14402db22ebbbeaa6edf91d37dc",
+  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0 · Independents +0",
+  "contentHash": "2a357f66a95a319f485c48035c36623908ea4246f6e9b9a85f6f7b20ba9a59b2",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -20,7 +20,7 @@
       "bval": {
         "backfilled": 0,
         "finals": 115,
-        "games": 350,
+        "games": 351,
         "leagueGames": 138,
         "teams": 26
       },
@@ -33,15 +33,15 @@
       },
       "pal": {
         "backfilled": 0,
-        "finals": 67,
+        "finals": 69,
         "games": 242,
         "leagueGames": 110,
         "teams": 16
       },
       "pcal": {
         "backfilled": 0,
-        "finals": 87,
-        "games": 323,
+        "finals": 89,
+        "games": 324,
         "leagueGames": 154,
         "teams": 31
       },
@@ -54,21 +54,21 @@
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 33,
-        "games": 95,
+        "finals": 34,
+        "games": 96,
         "leagueGames": 29,
         "teams": 6
       },
       "scval": {
         "backfilled": 0,
         "finals": 65,
-        "games": 229,
+        "games": 228,
         "leagueGames": 98,
         "teams": 15
       },
       "wbal": {
         "backfilled": 0,
-        "finals": 45,
+        "finals": 46,
         "games": 134,
         "leagueGames": 40,
         "teams": 8
@@ -76,26 +76,26 @@
       "wcal": {
         "backfilled": 0,
         "finals": 36,
-        "games": 118,
+        "games": 119,
         "leagueGames": 56,
         "teams": 8
       }
     },
-    "finals": 420,
-    "games": 1666,
+    "finals": 424,
+    "games": 1668,
     "leagueGames": 837,
     "mismatches": 6,
-    "pending": 35,
+    "pending": 30,
     "teams": 158
   },
   "crossCheck": {
-    "agreements": 113,
+    "agreements": 116,
     "backfilled": 0,
-    "compared": 227,
+    "compared": 213,
     "conflicts": 1,
     "sbliveOnlyScored": 2
   },
-  "fetchedAt": "2026-12-12T06:51:23.775Z",
+  "fetchedAt": "2026-12-12T07:37:39.632Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -172,7 +172,7 @@
     {
       "backfilled": 0,
       "countedFinals": 10,
-      "finalsDelta": 2,
+      "finalsDelta": 0,
       "id": "aaa",
       "missingPast": 3,
       "reasons": [],
@@ -408,7 +408,7 @@
     },
     {
       "label": "live-oak schedule",
-      "rowCount": 29,
+      "rowCount": 30,
       "status": "ok"
     },
     {
@@ -538,7 +538,7 @@
     },
     {
       "label": "mitty schedule",
-      "rowCount": 21,
+      "rowCount": 22,
       "status": "ok"
     },
     {
@@ -738,7 +738,7 @@
     },
     {
       "label": "aptos schedule",
-      "rowCount": 19,
+      "rowCount": 22,
       "status": "ok"
     },
     {
@@ -878,7 +878,7 @@
     },
     {
       "label": "watsonville schedule",
-      "rowCount": 27,
+      "rowCount": 28,
       "status": "ok"
     },
     {
@@ -1348,7 +1348,7 @@
     },
     {
       "label": "sblive 2282-scval-de-anza scoreboard 2026-12-11",
-      "rowCount": 7,
+      "rowCount": 8,
       "status": "ok"
     },
     {
@@ -1358,12 +1358,12 @@
     },
     {
       "label": "sblive 2283-scval-el-camino scoreboard 2026-12-11",
-      "rowCount": 7,
+      "rowCount": 8,
       "status": "ok"
     },
     {
       "label": "sblive 2284-sccal scoreboard 2026-12-11",
-      "rowCount": 4,
+      "rowCount": 5,
       "status": "ok"
     },
     {
@@ -1502,8 +1502,8 @@
       "status": "ok"
     },
     {
-      "label": "sblive harbor games",
-      "rowCount": 22,
+      "label": "sblive june-jordan games",
+      "rowCount": 10,
       "status": "ok"
     },
     {
