@@ -97,8 +97,7 @@ describe('the NCVA league pages in the volleyball build', () => {
     }
     for (const p of view.teamParams()) {
       const meta = team.teamSeasonMetadata(p.slug, p.season, p.team);
-      const entry = view.leagueEntries().find((e) => e.season === p.season)!;
-      const players = view.teamPlayers(entry, entry.file.teams.find((t) => t.slug === p.team)!).map((x) => x.name);
+      const players = view.teamSeasonPlayers(p.slug, p.season, p.team).map((x) => x.name);
       const rendered = {
         path: `/clubs/${p.slug}/${p.season}/${p.team}`,
         html: renderToStaticMarkup(createElement(team.TeamSeasonPage, { slug: p.slug, season: p.season, team: p.team })),

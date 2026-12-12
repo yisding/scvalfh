@@ -5955,8 +5955,11 @@ differs, the tie's status and sources, and a link to her row on the school's tea
 roster, and the page's title and description name no player. No coach, official, staff member or work assignment is
 shown, though the file has work teams. A player with ties at two clubs that both cite the team is one row: its status
 and its "Listed with" club are the strongest tie's, in the order item 4's join keeps one link a team by (current,
-unknown, past; then the smaller club slug), and its sources are every such tie's, each labelled by its own club
-(none in the 2026 data).
+unknown, past; then the smaller club slug), and its sources are every such tie's, the strongest tie's first and a
+shared address once, each worded as its own tie's club page words it (a league roster reads "league team roster",
+with no club's name; none in the 2026 data). A tie cites the team only where the join read its roster as this team in
+one of the page's events, by the source's own season: a tie whose roster is of a season with no file adds neither its
+status nor its sources to an older team's page.
 
 ### 41.5 Weight, the Worker and the gates
 
@@ -5986,8 +5989,9 @@ unknown, past; then the smaller club slug), and its sources are every such tie's
   paths, anchors and club counts come from the build's own data, and the field hockey probes (the regions, la jolla,
   the festival) run in field hockey's build only. `scripts/lib/club-season-samples.ts` names the league pages both
   sample: an age group (the one with the most standings lines over every event, at its own event's address), a
-  round of it, a team with players, one with none, one with three rows, the former-slug redirects and 404s. CI's sport job runs both against the volleyball Worker under `workerd` (its timeout raised from 20 to 30
-  minutes).
+  round of it, a team with players, one with none, one with three rows. Smoke alone also follows each former slug's
+  redirect (the committed file has none) and asks for the addresses that must be 404s; axe reads the samples only.
+  CI's sport job runs both against the volleyball Worker under `workerd` (its timeout raised from 20 to 30 minutes).
 - **Tests.** tests/ncva-club-season.test.ts (every pure function, on an in-memory file), tests/ncva-club-season-data.test.ts
   (invariants over every committed file, no counts, and over the archive reshaped to a first snapshot and to a league
   seeded directly), tests/ui/club-league.test.ts (every page rendered: one h1, no skipped level, the copy rule, the

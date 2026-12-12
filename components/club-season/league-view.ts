@@ -22,7 +22,6 @@
 import { getClub, clubDisplayName, getAffiliatedPlayer, getJvClubAffiliations, getVarsityClubAffiliations, type ClubAffiliation } from '../../lib/players/clubs';
 import { joinClubTeams } from '../../lib/players/club-teams';
 import { getEnrichedTeamRoster } from '../../lib/players/rosters';
-import { rosterTeamId } from '../../lib/players/tm2-roster-address';
 import { dateWithYear, gradeWord, longDate, monthDay, timeOfDayPT, toLocalTimestamp } from '../../lib/format';
 import {
   ageGroupPath,
@@ -658,9 +657,17 @@ export function seasonPlayers(events: readonly { entry: NcvaEventEntry; team: Nc
   const ids = new Set(events.flatMap(({ entry, team }) => join.playersOf(entry.info.key, entry.season, team.slug)));
   if (ids.size === 0) return [];
   const team = events[0].team;
-  const rowIds = new Set(events.flatMap((e) => e.team.rows.map((r) => r.id)));
+  // A tie cites the team when the join read one of its league-roster sources as this team, in one of these events: by
+  // the source's own season, not by the row id alone (a tie whose roster is of a season with no file cites no team).
+  const here = new Set(events.map(({ entry, team: t }) => `${entry.info.key}\n${entry.season}\n${t.slug}`));
+  const citeKey = (playerId: string, club: string, url: string, sourceDate: string | null) => `${playerId}\n${club}\n${url}\n${sourceDate ?? ''}`;
+  const resolved = new Set(
+    join.citations
+      .filter((c) => c.result.kind === 'team' && here.has(`${c.result.eventKey}\n${c.result.season}\n${c.result.teamSlug}`))
+      .map((c) => citeKey(c.playerId, c.tieClub, c.url, c.sourceDate)),
+  );
   const cites = (a: ClubAffiliation) =>
-    a.sources.some((s) => s.kind === 'league-roster' && rowIds.has(rosterTeamId(s.url) ?? -1));
+    a.sources.some((s) => s.kind === 'league-roster' && resolved.has(citeKey(a.playerId, a.club, s.url, s.sourceDate ?? null)));
   const anchors = new Map<string, ReadonlyMap<string, string>>();
   const anchorOf = (school: ClubAffiliation['teamSlug'], key: string) => {
     if (!anchors.has(school)) anchors.set(school, playerAnchors(getEnrichedTeamRoster(school)?.players ?? []));
@@ -668,7 +675,8 @@ export function seasonPlayers(events: readonly { entry: NcvaEventEntry; team: Nc
   };
   // One row a player and school. Of her ties that cite the team (two clubs can both cite it), the row's status and club
   // are the strongest tie's, by item 4's join order (lib/players/club-teams.ts: current, then unknown, then past; then
-  // the smaller club slug); its sources are every such tie's, each labelled by its own tie's club, once a URL.
+  // the smaller club slug); its sources are every such tie's, the strongest tie's first, a URL once, each worded as its
+  // own tie's club page words it (`sourceLabel`: a league roster reads "league team roster", with no club's name).
   const groups = new Map<string, { a: ClubAffiliation; jv: boolean }[]>();
   for (const t of listedTies()) {
     if (!ids.has(t.a.playerId) || !cites(t.a)) continue;

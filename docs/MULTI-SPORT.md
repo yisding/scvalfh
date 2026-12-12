@@ -1346,6 +1346,10 @@ tests and green on its own:
      status, in item 4's order (none in the 2026 data).
    - Two data tests no longer fail on a first snapshot or a league seeded directly; the data tests also run over the
      archive reshaped to those two states.
+   - From its second pass (6 findings, all real, none showing in the committed file): a tie adds its status and
+     sources to a team's page only where the join read its roster as that team, by the source's own season, not by
+     the row id alone; the finish test's own rule counts the pool's declared teams; the page test reads players by
+     the team's season; DESIGN and README say what a source's label, the axe samples and a JV player's link are.
 
    5b. A day of play (`/club-season/<season>/day/<date>`), the follow list (and /about's count of what the
    browser stores) and the hub's league blocks.

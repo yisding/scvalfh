@@ -286,5 +286,38 @@ describe('a player whose ties at two clubs both cite the team', () => {
     expect(rows[0].sources.map((s) => s.url)).toEqual(expect.arrayContaining([...first.sources.map((s) => s.url), extraUrl]));
     expect(rows[0].status).toBe(statusWords(first, actual.getClub(first.club)!));
   }, 120_000);
+
+  it('takes nothing from a tie that cites the same row for a season with no file', async () => {
+    stubBuild('volleyball');
+    vi.resetModules();
+    type Clubs = typeof import('../../lib/players/clubs');
+    const actual = await vi.importActual<Clubs>('../../lib/players/clubs');
+    const { rosterTeamId } = await import('../../lib/players/tm2-roster-address');
+    // Her tie cites a team of the archive. A second tie of hers, at another club and current, cites the same row id on a
+    // roster of a season no event file holds, with a source of its own: the join reads it as no team, so the page must too.
+    const ties = actual.getVarsityClubAffiliations();
+    const isRoster = (s: (typeof ties)[number]['sources'][number]) => s.kind === 'league-roster' && rosterTeamId(s.url) !== null;
+    const first = ties.find((t) => t.sources.some(isRoster))!;
+    const cited = first.sources.find(isRoster)!;
+    const other = actual.getClubSlugs().find((c) => c !== first.club)!;
+    const extraUrl = 'https://example.invalid/other-season-tie';
+    const second = {
+      ...first,
+      club: other,
+      status: 'current' as const,
+      sources: [{ ...cited, sourceDate: '1999-00' }, { ...cited, kind: 'club-site', url: extraUrl }],
+    };
+    vi.doMock('../../lib/players/clubs', async () => ({ ...actual, getVarsityClubAffiliations: () => [second, ...ties] }));
+    const view = await import('../../components/club-season/league-view');
+    const { statusWords } = await import('../../components/clubs/club-view');
+    const row = rosterTeamId(cited.url)!;
+    const entry = view.leagueEntries().find((e) => e.file.teams.some((t) => t.rows.some((r) => r.id === row)))!;
+    const t = entry.file.teams.find((x) => x.rows.some((r) => r.id === row))!;
+    const rows = view.teamPlayers(entry, t).filter((p) => p.key.endsWith(`${first.teamSlug}-${first.playerId}`));
+    expect(rows).toHaveLength(1);
+    expect(rows[0].sources.map((s) => s.url)).not.toContain(extraUrl);
+    expect(rows[0].status).toBe(statusWords(first, actual.getClub(first.club)!));
+    expect(rows[0].facts.join(' ')).not.toContain('Listed with');
+  }, 120_000);
 });
 

@@ -247,7 +247,7 @@ describe.each(entries)('the league pages of %s', (_, make) => {
       if (!places || places.size === 0) continue;
       stated += 1;
       const rows = poolTable(p.matches, places, true, p.pool.teams);
-      const whole = placesCover(places, rows.map((r) => r.row));
+      const whole = rows.length === p.pool.teams && placesCover(places, rows.map((r) => r.row));
       if (!whole) refused += 1;
       const finished = rows.filter((r) => r.finish !== null).length;
       expect(finished, p.pool.label).toBe(whole ? rows.length : 0);
