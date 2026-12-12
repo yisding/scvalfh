@@ -841,6 +841,13 @@ decisions stand. What this review changed or pinned down:
   is its registered row's (`readOnce`, with a test of each shape). The kept copy is unchanged by it, checked on
   both leagues' live lists. The copy's own note said 588 teams were read on 2026-11-27; 591 were, and 588 are
   kept.
+- *The roster copy was read again while this review was open* (#318, 2026-12-12, with the owner's decision of
+  that day: an emptied or dropped club roster is carried forward, marked `carriedForward`, and its ties stand).
+  That read used the rule as it was on `main`, so it read the three empty "18/17 League" rows again; the kept copy
+  is that read without them (1,188 teams, 7,872 players; 81 of the 2027 league's 600 teams list players, and three
+  more are carried). It changes what 2b reports: a tie whose roster was emptied or left the league now rests on a
+  carried copy and still stands, so the report names it as carried, for a person to know, and the ties that need
+  moving are those whose roster still lists other players and no longer lists her.
 - *The night read after the last day.* The league's last day is May 23 Pacific, and its night read is 07:20 UTC
   on May 24, so the workflow's lines run to May 24 UTC, not "to May 23".
 

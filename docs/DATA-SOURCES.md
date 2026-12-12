@@ -129,7 +129,9 @@ lazily, one request per game, never in the scheduled run).
 
 **(j) Team rosters** — `GET https://www.maxpreps.com/<teamCanonicalUrl path>/roster/` (HTML; captured
 and verified 2026-10-02). There is **no ghost-API roster endpoint**: `gatewayweb/react/team-roster/v1`,
-`roster/v1` and `team-roster/v2` all 404 **[V]**. The page's `__NEXT_DATA__` → `props.pageProps` carries
+`roster/v1` and `team-roster/v2` all 404 **[V]**. The page's `__NEXT_DATA__` → `props.pageProps` (since MaxPreps moved
+the page to the Next.js App Router, found 2026-12-12, there is no `__NEXT_DATA__`; the same object is the `pageProps` prop
+of the page wrapper's element in the flight stream, `self.__next_f`, read by `flightRosterNextData`) carries
 `countData {teamId, sportSeasonId, athleteCount, staffCount}`, `schoolId`, `canonicalUrl` and
 `athleteData`: an array of **38-element positional arrays** (37 until MaxPreps added `isClaimed`, between
 2026-11-10 and 2026-11-12), one per athlete — the same tuple encoding
@@ -4307,6 +4309,10 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   The 2026 league: 591 NC-region girls teams 13s-17s read, 579 with players (588 kept since 2026-12-06: the three
   second rows in "18/17 League" that have no `club_team_id`, whose rosters answered empty, are left out); the 2027 league: 594 teams 14s-18s, 42
   with players on 2026-11-27 (it starts Jan 9, 2027). 1,185 roster requests and 2 team lists, no 403 or 429.
+  Read again on 2026-12-12: 591 and 600 teams, 579 and 81 listing players, and three 2027 rosters that came back
+  empty carried forward with the players they listed on 2026-11-27 (README, "An emptied roster is carried forward");
+  the kept copy again leaves out the three "18/17 League" rows, which the fetch's rule no longer reads: 1,188 teams,
+  7,872 players.
   Since 2026-12-06 the fetch (`scripts/fetch-club-rosters-ncva.mjs`) goes through `lib/sources/http.ts`: the
   site's descriptive User-Agent (the command runs it as the volleyball build, which the User-Agent names), a 15 s
   timeout, three tries of a 429, a 5xx, a timeout or a dropped connection (any other 4xx, or an answer that is not

@@ -277,6 +277,28 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
     expect(file.teams.map((t) => t.teamId)).toEqual([9001, 9002, 9003, 9009, 9012, 9101, 9102]);
   });
 
+  it('does not carry forward a row the read-once rule leaves unread, though an earlier copy listed players for it', async () => {
+    const rows = fx.responses[teamsUrl(2136)] as Array<Record<string, unknown>>;
+    const near17 = rows.find((r) => r.id === 9001)!;
+    // 9001's code again in "18/17 League": the same team, still in the league's list, not read.
+    const again = { ...near17, id: 9011, club_team_id: null, region: null, event_division_id: 11649 };
+    // The copy being replaced read that row once, with players: a team the league dropped would be carried forward.
+    const before = JSON.parse(EXPECTED) as { teams: Array<Record<string, unknown>> };
+    const first = before.teams.find((t) => t.teamId === 9001)!;
+    before.teams.push({ ...first, teamId: 9011, url: rosterUrl(9011) });
+    writeFileSync(out, JSON.stringify(before));
+    const { fetchImpl } = upstream({ [teamsUrl(2136)]: { json: [...rows, again] } });
+    expect(await run(fetchImpl)).toBe(0);
+    const file = JSON.parse(readFileSync(out, 'utf8')) as { teams: Array<{ teamId: number; carriedForward?: unknown }> };
+    expect(file.teams.map((t) => t.teamId)).toEqual([9001, 9002, 9003, 9009, 9101, 9102]);
+    expect(file.teams.some((t) => t.carriedForward)).toBe(false);
+    // The same copy with the row gone from the league's list: a dropped team, carried.
+    writeFileSync(out, JSON.stringify(before));
+    expect(await run(upstream().fetchImpl)).toBe(0);
+    const dropped = JSON.parse(readFileSync(out, 'utf8')) as { teams: Array<{ teamId: number; carriedForward?: { reason: string } }> };
+    expect(dropped.teams.find((t) => t.teamId === 9011)?.carriedForward?.reason).toBe('gone');
+  });
+
   it('writes --fetched-at as UTC, whatever offset it is given in', async () => {
     const { fetchImpl } = upstream();
     expect(await main(['--out', out, '--fetched-at', '2026-12-06T13:00:00+01:00'], fetchImpl, sleep, now)).toBe(0);

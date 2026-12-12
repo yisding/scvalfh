@@ -42,6 +42,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { carryForward, withCarryNote } from './lib/club-rosters-carry.mjs';
+
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'soccer', 'club-rosters.json');
 const CHROME = process.env.CHROME_BIN ?? '/usr/bin/chromium';
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -252,8 +254,13 @@ async function main() {
       leagues.push(got.league);
       teams.push(...got.teams);
     }
-    // The hand-kept leagues (Girls Academy's), carried over as they are.
+    // A team whose roster an earlier read listed and this one does not is kept (scripts/lib/club-rosters-carry.mjs).
     const read = new Set(LEAGUES.map((l) => l.id));
+    const carried = carryForward({ previous, teams, leagues, readLeagues: read, today: new Date().toISOString().slice(0, 10) });
+    teams.splice(0, teams.length, ...carried.teams);
+    leagues.splice(0, leagues.length, ...carried.leagues);
+    if (carried.emptied + carried.gone > 0) console.log(`carried forward: ${carried.emptied} emptied, ${carried.gone} gone`);
+    // The hand-kept leagues (Girls Academy's), carried over as they are.
     const handKept = (previous?.teams ?? []).filter((t) => !read.has(t.league));
     leagues.push(...(previous?.leagues ?? []).filter((l) => !read.has(l.id)));
     teams.push(...handKept);
@@ -264,7 +271,7 @@ async function main() {
         'pnpm fetch-club-rosters (scripts/fetch-club-rosters.mjs): the public team rosters of ECNL Girls Northern Cal and of ECNL Regional League Girls NorCal and Golden State, read through each league\'s own Schedules & Standings page in a local Chromium. The Girls Academy and NorCal Premier teams (leagues ga, n1, norcal-fall; GotSport Rankings rosters, and Hudl\'s where a club keeps a team there) are kept by hand and carried over; so is clubSlugs.',
       fetchedAt,
       season: SEASON,
-      notes: previous?.notes ?? [],
+      notes: withCarryNote(previous?.notes ?? [], carried.note),
       leagues,
       clubSlugs: previous?.clubSlugs ?? {},
       counts: {

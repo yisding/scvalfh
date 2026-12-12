@@ -78,6 +78,7 @@ import {
 } from '../lib/sources/tm2sign';
 import { SPORT_ID } from '../lib/sports/current';
 import { runCliIfMain } from './cli';
+import { carryForward, withCarryNote } from './lib/club-rosters-carry.mjs';
 
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'volleyball', 'club-rosters.json');
 const USAGE = 'Usage: pnpm fetch-club-rosters:volleyball [--dry-run] [--out <path>] [--fetched-at <iso>]';
@@ -197,6 +198,8 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
   const previous = existsSync(args.out) ? JSON.parse(readFileSync(args.out, 'utf8')) : null;
   const teams = [];
   const notes = [];
+  /** @type {Set<string>} `<league>#<row id>`: the rows a league still lists that the read-once rule leaves unread */
+  const unread = new Set();
   for (const league of LEAGUES) {
     const all = await teamRows(get, league.eventId);
     const ncClubs = new Set(all.filter((t) => t.region === 'NC').map((t) => t.club_name));
@@ -211,6 +214,7 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
     }
     const once = new Set(readOnce(eligible.map(({ t }) => t)).map((t) => t.id));
     const wanted = eligible.filter(({ t }) => once.has(t.id)).sort((a, b) => a.t.id - b.t.id);
+    for (const { t } of eligible) if (!once.has(t.id)) unread.add(`${league.id}#${t.id}`);
     let read = 0;
     let filled = 0;
     for (const { t, age, classYears } of wanted) {
@@ -245,6 +249,18 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
     console.log(`${league.id}: ${read} rosters read, ${filled} with players`);
     notes.push(`${league.name}: ${read} teams read on ${new Date(stamp()).toISOString().slice(0, 10)}, ${filled} listing players.`);
   }
+  const leagueEntries = LEAGUES.map((l) => ({ id: l.id, name: l.name, eventId: l.eventId, url: eventUrl(l.eventId), clubSeason: l.clubSeason }));
+  // A row the rule leaves unread is the same team as a row that was read, so it is not a team the league dropped:
+  // it is never carried forward, whatever an earlier copy read from it.
+  const carried = carryForward({
+    previous: previous && { ...previous, teams: (previous.teams ?? []).filter((t) => !unread.has(`${t.league}#${t.teamId}`)) },
+    teams,
+    leagues: leagueEntries,
+    readLeagues: new Set(LEAGUES.map((l) => l.id)),
+    today: new Date(stamp()).toISOString().slice(0, 10),
+  });
+  teams.splice(0, teams.length, ...carried.teams);
+  if (carried.emptied + carried.gone > 0) console.log(`carried forward: ${carried.emptied} emptied, ${carried.gone} gone`);
   const counts = {
     teams: teams.length,
     players: teams.reduce((n, t) => n + t.players.length, 0),
@@ -261,9 +277,9 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
       'A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball\'s Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league\'s pages again. Never rendered: it names players who are on no tracked roster.',
       'A TM2Sign roster gives each player\'s first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball\'s July 1 age definition and California\'s September 1 school cutoff), so a player playing up on an older team is never matched.',
       'Kept per player: first and last name. Not kept: jerseys, staff, and the 2026 league\'s 18s and the 2027 league\'s 13s and younger, which hold no player in high school in 2026-27 (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only).',
-      ...notes,
+      ...withCarryNote(notes, carried.note),
     ],
-    leagues: LEAGUES.map((l) => ({ id: l.id, name: l.name, eventId: l.eventId, url: eventUrl(l.eventId), clubSeason: l.clubSeason })),
+    leagues: carried.leagues,
     clubSlugs: previous?.clubSlugs ?? {},
     counts,
     teams,
