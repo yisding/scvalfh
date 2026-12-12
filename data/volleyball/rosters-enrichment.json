@@ -2,7 +2,7 @@
   "builtBy": "Research by hand, 2026-11-13 and 2026-11-14: the players' own recruiting pages (profiles[]), one entry per volleyball registry team. Hudl's public team rosters for every school's girls volleyball teams, NCSA's women's volleyball school pages and a name search on NCSA, a SportsRecruits profile-address probe and MaxPreps' claimed career pages; each Hudl and NCSA page re-read by a second reader. No roster value is enriched by hand.",
   "capturedAt": "2026-11-14",
   "notes": [
-    "profiles[] only: the players' own recruiting pages, linked by the rule of field hockey's file (lib/players/rosters-schema.ts PlayerProfileSchema): the page names the player and a sport, and either names the school or shows the roster's class year with a hometown in the school's own area. A volleyball profile names no sport; a profile in another sport does. No grade, height, number, position or coach is added by hand, and no school athletics site was swept.",
+    "profiles[] only: the players' own recruiting pages, linked by the rule of field hockey's file (lib/players/rosters-schema.ts PlayerProfileSchema): the page names the player and a sport, and either names the school or shows the roster's class year with a hometown in the school's own area. A volleyball profile names no sport; a profile in another sport does. Until 2026-12-12 no grade, height, number, position or coach was added by hand and no school athletics site was swept (see the 2026-12-12 note below).",
     "2026-11-13, Hudl: every school's girls volleyball teams' public rosters (91 team-season rosters at the 40 schools Hudl lists; 23 schools have a non-empty one), matched by name, then each profile page read. Kept when the page's own team list has a volleyball team of the player's school and its class year, when shown, is the roster's. 75 rostered players have only private Hudl profiles; two pages state a class year that disagrees and are not linked.",
     "2026-11-13, NCSA: the women's volleyball page of each of the 38 schools with players (45 pages), each matched athlete's page read. Kept when the page names the school and the roster's class year. Seven listed athletes' addresses were not found. Beach volleyball pages were not read.",
     "2026-11-13, SportsRecruits: a profile-address probe in every sport for 870 of the 891 varsity and JV rows (4,472 addresses on my.sportsrecruits.com; 1,017 live pages, each read through the JSON the page itself loads; the kept ones read four times). About 530 live pages show at most a class year and are not linked. One page (a hyphenated surname's) was reached by the commitment-list sweep instead.",
@@ -10,7 +10,8 @@
     "FieldLevel: 140 addresses probed at six schools and stopped; the four live pages show no school or class year, so none is linked.",
     "2026-11-14, the 19 WCAL and WBAL schools: Hudl (18 of the 19 schools matched, Notre Dame San Jose not found; 77 team-season rosters at 16 schools, 59 with members; 206 of 208 public pages kept, two ruled out by class year; 52 matched players' profiles are private), a SportsRecruits address probe of the 379 named varsity and JV rows (1,747 addresses, 465 live pages, 45 kept; 133 state a class year that disagrees), every varsity row's MaxPreps career page for the claimed flag, and NCSA. A Hudl page whose name is a nickname or another spelling of the roster's (Momo for Momoko, Chin for Chinn) is kept when its school and class year agree, and its note says so.",
     "2026-11-14, NCSA, all 60 schools: read through a headless browser (one page every few seconds, no login). The school pages list each athlete's exact address, but not every athlete, and an athlete address is global, so every named varsity and JV row was also looked up by name (the plain address, suffixes 1 and 2, and 3 to 6 where an earlier one was someone else's): 3,377 page loads. Kept when the page names the school and the roster's class year (two ungraded rows on the school alone); four pages spell the name differently (Olivia for Olive, Genevieve for Vivi, Sophia Rin for Rin, Thornton for Thorton) and their notes say so. Each kept page read in two runs that agree. 15 pages naming another school, or a class year that disagrees, are not linked.",
-    "Every Hudl and NCSA page linked was re-read by a second reader. The SportsRecruits and MaxPreps pages were read more than once by the pass that found them; the 2026-11-14 ones were also re-read at assembly by a separate script, which found each as the pass did."
+    "Every Hudl and NCSA page linked was re-read by a second reader. The SportsRecruits and MaxPreps pages were read more than once by the pass that found them; the 2026-11-14 ones were also re-read at assembly by a separate script, which found each as the pass did.",
+    "2026-12-12, school roster pages (owner decision that day: “Use grades and positions from school sources when MaxPreps doesn’t have them and the school does”): every team’s schoolRoster page with status found (22) was read again, twice, and seven of the teams with no page were looked at once more. Where a page for this season names a MaxPreps player, it fills only what MaxPreps leaves blank (kind school-site): 15 grades, Willow Glen’s whole roster, from its 2026-27 Home Campus roster. A value that differs from MaxPreps’ is recorded under the player’s conflicts and MaxPreps kept (1 grade, 2 positions, 7 numbers). Names on a school list that MaxPreps lacks are not added; each team’s notes say who they are."
   ],
   "season": "26-27",
   "teams": [
@@ -18,19 +19,27 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 20 linked for 14 of the 16 players (3 NCSA, 1 SportsRecruits, 10 Hudl, 6 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists 15 names; each player’s profile (read twice) gives a grade and, on her 2026 row, a number and position. 14 are MaxPreps players, and every grade, number and position agrees; MaxPreps has every one, so nothing is filled (the profiles give no heights). Tamanna Kathuria (grade 11) is on the school’s list only and is not added; MaxPreps’ Kailyn Tsui and Claire Park are not on it."
       ],
       "players": [],
       "slug": "gunn",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "gunnathletics.com — Home Campus, Volleyball, Girls, Varsity roster, season selector on 2026-27: 15 names; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.gunnathletics.com/varsity/volleyball-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.gunnathletics.com/varsity/volleyball-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Volleyball, Girls Varsity ... Roster ... season dropdown 2024-25 / 2025-26 / 2026-27 (2026-27 selected)",
+        "seasonEvidence": "Volleyball, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Home Campus site linked from gunn.pausd.org."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 15 names; grade, number and position are on each player’s profile page."
       }
     },
     {
@@ -52,58 +61,198 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 28 linked for 18 of the 19 players (5 NCSA, 2 SportsRecruits, 15 Hudl, 6 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster (VNN, read twice) lists 17 players by name and grade, all MaxPreps players (its Lulu Farwell is the school’s Lyndon (Lulu) Farwell); every grade agrees and MaxPreps has them all. The page gives no positions or heights, so MaxPreps’ blank ones stay blank. MaxPreps’ Chancey Cappello and Emma Cassidy are not on the school’s list."
       ],
       "players": [],
       "slug": "los-gatos",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "losgatosathletics.org — the school’s athletics site (VNN), Varsity Girls Volleyball roster, school year 2026-2027: 17 players by name and grade; no number or position (read twice 2026-12-12)",
+          "url": "https://www.losgatosathletics.org/sport/volleyball/girls/?tab=roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.losgatosathletics.org/sport/volleyball/girls/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": "Varsity Girls Volleyball SCHEDULE 2026-2027 (school-year selector)",
         "listsPlayers": true,
-        "note": "Mascot Media site. 2025-26 also available (16)."
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12 (twice): 17 players with grade."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 22 linked for 15 of the 16 players (4 NCSA, 15 Hudl, 3 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists MaxPreps’ 16 players; each player’s profile (read twice) gives a grade and, on her 2026 row, a number and position. Every grade agrees and MaxPreps has every value, so nothing is filled. Five numbers differ and are recorded, MaxPreps kept: Laila Cheung (school #30), Nicole Guo (#26), Ivy Kuo (#44), Emmy Liu (#12) and Keyi Xue (#20), each the number her profile shows on her earlier season rows too, so possibly an older one; Emmy Liu’s position (OH; MaxPreps OPP) is recorded too."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "0ee0380a-0c84-426f-bf5d-462e97ef8e37",
+          "playerId": "p6797918e1d",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "32",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "30",
+              "source": "https://www.lynbrookvikings.com/varsity/volleyball-girls/roster"
+            }
+          ],
+          "fullName": "Laila Cheung",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "2ddd6984-d69a-40cb-b051-c91ea6906c76",
+          "playerId": "pf23f4cd09e",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "2",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "26",
+              "source": "https://www.lynbrookvikings.com/varsity/volleyball-girls/roster"
+            }
+          ],
+          "fullName": "Nicole Guo",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "2a3f4d12-dac0-40f6-8da9-27800104611e",
+          "playerId": "p0f68351c77",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "23",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "44",
+              "source": "https://www.lynbrookvikings.com/varsity/volleyball-girls/roster"
+            }
+          ],
+          "fullName": "Ivy Kuo",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "0b35a760-a4c1-421d-9660-7d6321646644",
+          "playerId": "p7a3a95c4f6",
+          "conflicts": [
+            {
+              "field": "position",
+              "kept": "OPP",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "OH",
+              "source": "https://www.lynbrookvikings.com/varsity/volleyball-girls/roster"
+            },
+            {
+              "field": "jersey",
+              "kept": "20",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "12",
+              "source": "https://www.lynbrookvikings.com/varsity/volleyball-girls/roster"
+            }
+          ],
+          "fullName": "Emmy Liu",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "47ff4183-1147-4ab9-91e9-04a22ce764d4",
+          "playerId": "p778c8622f6",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "36",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "20",
+              "source": "https://www.lynbrookvikings.com/varsity/volleyball-girls/roster"
+            }
+          ],
+          "fullName": "Keyi Xue",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "lynbrook",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "lynbrookvikings.com — Home Campus, Volleyball, Girls, Varsity roster, season selector on 2026-27: 16 names; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.lynbrookvikings.com/varsity/volleyball-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.lynbrookvikings.com/varsity/volleyball-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Volleyball, Girls Varsity ... Roster ... season dropdown 2024-25 / 2025-26 / 2026-27 (2026-27 selected)",
+        "seasonEvidence": "Volleyball, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Home Campus site linked from lhs.fuhsd.org."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 16 names; grade, number and position are on each player’s profile page."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 15 linked for 14 of the 20 players (2 NCSA, 13 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own.",
-        "2026-11-14: MaxPreps' stat-entry stand-ins \"Player #1\", \"#6\", \"#10\", \"#14\" and \"#15\" (all from the 2026-09-03 match at Santa Clara) are not named: no source ties a name to these numbers on the 2026 varsity. Looked at MaxPreps' 2025-26 and 2026-27 varsity, JV and freshman rosters, the box scores of both seasons, Hudl (Milpitas has no volleyball team there) and local news. Candidate not used: #1 Julia Zamudio, #1 and a libero on the 2026 JV roster, who played JV against Santa Clara that day; nothing puts her on varsity. JV #15 Leila Stout is a hitter, and the #15 line is a setter's."
+        "2026-11-14: MaxPreps' stat-entry stand-ins \"Player #1\", \"#6\", \"#10\", \"#14\" and \"#15\" (all from the 2026-09-03 match at Santa Clara) are not named: no source ties a name to these numbers on the 2026 varsity. Looked at MaxPreps' 2025-26 and 2026-27 varsity, JV and freshman rosters, the box scores of both seasons, Hudl (Milpitas has no volleyball team there) and local news. Candidate not used: #1 Julia Zamudio, #1 and a libero on the 2026 JV roster, who played JV against Santa Clara that day; nothing puts her on varsity. JV #15 Leila Stout is a hitter, and the #15 line is a setter's.",
+        "2026-12-12, school roster: the school’s athletics site still has no 2026-27 varsity roster (read twice; its newest list is 2025-26), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "milpitas",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.mhstrojanathletics.com/sport/volleyball/girls/?tab=roster",
         "season": "2025-26",
         "seasonEvidence": "Varsity Girls Volleyball SCHEDULE 2026-2027 / school-year selector; 2025-2026 roster lists players",
         "listsPlayers": true,
-        "note": "Mascot Media site linked from mhs.musd.org. Default 2026-27 roster is EMPTY; 15 players under 2025-2026 via selector (2024-25: 14)."
+        "note": "Mascot Media site linked from mhs.musd.org. Default 2026-27 roster is EMPTY; 15 players under 2025-2026 via selector (2024-25: 14). Re-read 2026-12-12 (twice): the page opens on 2026-2027, whose varsity roster reads “No information is currently available”; 2025-26 is still the newest season with players, and nothing from it is used."
       }
     },
     {
@@ -125,38 +274,78 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 34 linked for 16 of the 19 players (7 NCSA, 8 SportsRecruits, 16 Hudl, 3 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster (VNN, read twice) lists 16 players with number, position and grade, all MaxPreps players with the same values; MaxPreps has no blanks, so nothing is filled. MaxPreps’ Eve Dixon, Amelia Lyon and Maia Wadhwani are not on it."
       ],
       "players": [],
       "slug": "palo-alto",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "palyathletics.com — the school’s athletics site (VNN), Varsity Girls Volleyball roster, school year 2026-2027: 16 players with number, position and grade (read twice 2026-12-12)",
+          "url": "https://www.palyathletics.com/sport/volleyball/girls/?tab=roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.palyathletics.com/sport/volleyball/girls/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": "Varsity Girls Volleyball SCHEDULE 2026-2027 (school-year selector)",
         "listsPlayers": true,
-        "note": "Mascot Media site linked from paly.net."
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12 (twice): 16 players with number, position and grade."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 (README, \"Girls volleyball: recruiting\"): 5 linked for 4 of the 18 players (3 SportsRecruits, 2 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s girls volleyball page (read twice) lists 13 varsity players with grade, all MaxPreps players; MaxPreps has every grade and position, so nothing is filled. One grade differs and is recorded, MaxPreps kept: Kaylin McCulloch (school 10, MaxPreps 11). MaxPreps’ Zoe Wang is not on the school’s varsity list, and its Charlotte Bethea, Yubeen Kwon, Dora Avar and Noelle Lee are on the school’s JV list."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "2b0858cd-041d-4ded-9984-da559d4cf7f8",
+          "playerId": "p8825904bad",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "10",
+              "source": "https://chs.fuhsd.org/student-life/athletics/fall-sports/volleyball-girls"
+            }
+          ],
+          "fullName": "Kaylin McCulloch",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "cupertino",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "chs.fuhsd.org — the school’s girls volleyball page (Finalsite, read in a headless browser), Rosters, Varsity panel: 13 players by name and year (grade); no number or position (read twice 2026-12-12)",
+          "url": "https://chs.fuhsd.org/student-life/athletics/fall-sports/volleyball-girls"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://chs.fuhsd.org/student-life/athletics/fall-sports/volleyball-girls",
         "season": "2026",
-        "seasonEvidence": "Rosters Varsity JV ... Printable Schedule updated on 8/31/26",
+        "seasonEvidence": null,
         "listsPlayers": true,
-        "note": "School page on district (fuhsd.org) domain. Roster table itself has no season label; schedule on page is the 2026-27 one (updated 8/31/26, file in Athletics_26-27)."
+        "note": "School page on district (fuhsd.org) domain. Roster table itself has no season label; schedule on page is the 2026-27 one. Re-read 2026-12-12 (twice): the Varsity panel lists 13 players with year, the JV panel 12."
       }
     },
     {
@@ -178,95 +367,198 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 24 linked for 14 of the 14 players (1 NCSA, 5 SportsRecruits, 14 Hudl, 4 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "los-altos",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.losaltossports.com/sport/girls-volleyball/roster?team=7814354",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "lahs.mvla.net/girls-volleyball (coaches, tryout info, no roster); PlayOn site losaltossports.com/sport/girls-volleyball/roster?team=7814354 says 'No roster for 2026-2027' and only the 2026/2027 team exists. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.)"
+        "note": "lahs.mvla.net/girls-volleyball (coaches, tryout info, no roster); PlayOn site losaltossports.com/sport/girls-volleyball/roster?team=7814354 says 'No roster for 2026-2027' and only the 2026/2027 team exists. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.) Re-read 2026-12-12 (twice): still “No roster for 2026-2027 Varsity Girls Volleyball.”"
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 9 linked for 6 of the 11 players (1 NCSA, 3 Hudl, 5 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists MaxPreps’ 11 players (its Yaleyanah Koroma is the school’s Yaleyanh Koroma, grade 9); each player’s profile (read twice) gives a grade and, for some, a number and position on the 2026 row. MaxPreps has every value, so nothing is filled; every grade and number agrees, and one position differs and is recorded, MaxPreps kept: Yaleyanah Koroma (school OH, MaxPreps RS)."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "ee5c06a9-6a9a-42e1-8ba1-11c5af197fa3",
+          "playerId": "p7fd07ea7af",
+          "conflicts": [
+            {
+              "field": "position",
+              "kept": "RS",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "OH",
+              "source": "https://macdonald.homecampus.com/varsity/volleyball-girls/roster"
+            }
+          ],
+          "fullName": "Yaleyanah Koroma",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "macdonald",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "macdonald.homecampus.com — Home Campus, Volleyball, Girls, Varsity roster, season selector on 2026-27: 11 names; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://macdonald.homecampus.com/varsity/volleyball-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://macdonald.homecampus.com/varsity/volleyball-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Volleyball, Girls Varsity ... Roster ... season dropdown 2024-25 / 2025-26 / 2026-27 (2026-27 selected)",
+        "seasonEvidence": "Volleyball, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Kathleen MacDonald HS; Home Campus site linked from macdonald.santaclarausd.org ('Athletics Website on Home Campus')."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 11 names; grade, number and position are on each player’s profile page."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 24 linked for 17 of the 19 players (1 NCSA, 17 Hudl, 6 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists 16 names, all MaxPreps players; each player’s profile (read twice) gives a grade and, for some, a number and position on the 2026 row. Every value agrees. MaxPreps’ blank positions stay blank: Mia Wang’s profile gives none, and Yana Jeleva, Elizabeth Qiu and Olivia Wang are not on the school’s list. Nothing is filled (the profiles give no heights)."
       ],
       "players": [],
       "slug": "monta-vista",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "matadorathletics.org — Home Campus, Volleyball, Girls, Varsity roster, season selector on 2026-27: 16 names; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.matadorathletics.org/varsity/volleyball-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.matadorathletics.org/varsity/volleyball-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Volleyball, Girls Varsity ... Roster ... season dropdown 2024-25 / 2025-26 / 2026-27 (2026-27 selected)",
+        "seasonEvidence": "Volleyball, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Home Campus site linked from mvhs.fuhsd.org."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 16 names; grade, number and position are on each player’s profile page."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 12 linked for 9 of the 13 players (2 NCSA, 7 Hudl, 3 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 (read twice) lists MaxPreps’ 13 players with number, grade and position; every grade and position agrees and MaxPreps has every value, so nothing is filled. Two numbers differ and are recorded, MaxPreps kept: Sadhana Arun (school #11, MaxPreps #7) and Niya Udinoor (school #25, which the school also gives Cosima Buchser; MaxPreps #23)."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "a6bb52c3-a0db-424d-b8aa-64e0a1bd1aad",
+          "playerId": "p65a563af43",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "7",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "11",
+              "source": "https://www.schsathletics.com/varsity/volleyball-girls/roster"
+            }
+          ],
+          "fullName": "Sadhana Arun",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "9f2ad1b7-16de-4dd8-9014-5db568b035a1",
+          "playerId": "p35cc47bf21",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "23",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "25",
+              "source": "https://www.schsathletics.com/varsity/volleyball-girls/roster"
+            }
+          ],
+          "fullName": "Niya Udinoor",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "santa-clara",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "schsathletics.com — Home Campus, Volleyball, Girls, Varsity roster, season selector on 2026-27: 13 players with number, grade and position (read twice 2026-12-12)",
+          "url": "https://www.schsathletics.com/varsity/volleyball-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.schsathletics.com/varsity/volleyball-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Volleyball, Girls Varsity ... Roster ... season dropdown 2024-25 / 2025-26 / 2026-27 (2026-27 selected)",
+        "seasonEvidence": "Volleyball, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Home Campus site 'Santa Clara - GO BRUINS!'."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12 (twice): 13 players with number, grade and position."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 (README, \"Girls volleyball: recruiting\"): 22 linked for 13 of the 14 players (2 NCSA, 2 SportsRecruits, 13 Hudl, 5 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists 13 names; each player’s profile (read twice) gives a grade and, for some, a number and position on the 2026 row. 12 are MaxPreps players and every value agrees; MaxPreps has every grade and position, so nothing is filled (the profiles give no heights). Yuenjen Li (grade 11) is very likely MaxPreps’ Jen Li (#6, grade 11), but the names differ, so she is not matched; MaxPreps’ Shria Raman is not on the list."
       ],
       "players": [],
       "slug": "saratoga",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "shs-athletics.com — Home Campus, Volleyball, Girls, Varsity roster, season selector on 2026-27: 13 names; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.shs-athletics.com/varsity/volleyball-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.shs-athletics.com/varsity/volleyball-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Volleyball, Girls Varsity ... Roster ... season dropdown 2024-25 / 2025-26 / 2026-27 (2026-27 selected)",
+        "seasonEvidence": "Volleyball, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Home Campus site linked from saratogahigh.org."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 13 names; grade, number and position are on each player’s profile page."
       }
     },
     {
@@ -355,47 +647,371 @@
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "santateresahigh.esuhsd.org/athletics/teams/volleyball-girls: tryout notice ('girls who have been chosen for the varsity team'), clearance info - no player list."
+        "checkedOn": "2026-12-12",
+        "note": "santateresahigh.esuhsd.org/athletics/teams/volleyball-girls: tryout notice ('girls who have been chosen for the varsity team'), clearance info - no player list. Re-checked 2026-12-12 (twice): unchanged, the tryout notice and clearance information with no player list."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 11 linked for 8 of the 14 players (4 NCSA, 1 SportsRecruits, 2 Hudl, 4 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s athletics site still has no 2026-27 varsity roster (read twice; its newest list is 2024-25), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "westmont",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.westmontathletics.com/sport/volleyball/girls/?tab=roster",
         "season": "2024-25",
         "seasonEvidence": "Varsity Girls Volleyball SCHEDULE 2026-2027 / SCHOOL YEAR selector; 2024-2025 roster lists players",
         "listsPlayers": true,
-        "note": "Mascot Media site. Default 2026-27 roster and 2025-26 roster are both EMPTY; newest roster with players is 2024-2025 (select it in the school-year dropdown)."
+        "note": "Mascot Media site. Default 2026-27 roster and 2025-26 roster are both EMPTY; newest roster with players is 2024-2025 (select it in the school-year dropdown). Re-read 2026-12-12 (twice): the page opens on 2026-2027, whose varsity roster reads “No information is currently available”; 2024-25 is still the newest season with players, and nothing from it is used."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 17 linked for 13 of the 15 players (2 NCSA, 2 SportsRecruits, 8 Hudl, 5 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own.",
-        "2026-11-25, rows with no grade (README, \"Girls soccer and boys basketball: recruiting\"): 1 more linked for 1 player (1 SportsRecruits)."
+        "2026-11-25, rows with no grade (README, \"Girls soccer and boys basketball: recruiting\"): 1 more linked for 1 player (1 SportsRecruits).",
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s Home Campus varsity roster for 2026-27 (read twice) lists 16 players with grade, MaxPreps’ 15 (its Lauren Delacruz written Lauren DeLaCruz) and Sophia Huckaby (grade 11, not added). MaxPreps has no grade for any of them, so all 15 take the school’s; the players’ profile pages give the same grades. The page gives no numbers, heights or positions, which MaxPreps also lacks."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "b6f73477-109e-4fa9-97d6-1cff5001fa92",
+          "playerId": "p09b8daf44e",
+          "conflicts": [],
+          "fullName": "Gianna Beretta",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "93dc8ce5-4592-423c-905f-1661d073cfbe",
+          "playerId": "p910ffb83e9",
+          "conflicts": [],
+          "fullName": "Kenley Christensen",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "4a6f5a90-59a1-4a25-85fd-c69c2742f7bc",
+          "playerId": "pe618c49d64",
+          "conflicts": [],
+          "fullName": "Alexys Cornish",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "42031278-fe69-46b8-8b20-897d87553cd3",
+          "playerId": "pd598aab516",
+          "conflicts": [],
+          "fullName": "Lauren Delacruz",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "0698ac41-2c4e-4165-b8a2-38d57d5be5f1",
+          "playerId": "pc33cbf53b3",
+          "conflicts": [],
+          "fullName": "Zoe Fetterhoff",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "5cd2dd4b-2d45-48b0-af78-3896f9197d77",
+          "playerId": "pea52394ebe",
+          "conflicts": [],
+          "fullName": "Bella Flynn",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "7b688dd9-0195-489f-b882-916ff33f125d",
+          "playerId": "p014afa4e6b",
+          "conflicts": [],
+          "fullName": "Helen Hoppe",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "be41b24d-95e2-4f42-83c4-70e01a06a495",
+          "playerId": "p47c54dd6d6",
+          "conflicts": [],
+          "fullName": "Makaela Keslar",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "228629cd-4902-4af5-a4c1-d579a6d727de",
+          "playerId": "p68f0a68955",
+          "conflicts": [],
+          "fullName": "Sophia Leif",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "83b3ea0a-033b-4f74-a801-f7db37473346",
+          "playerId": "p19aca9a3aa",
+          "conflicts": [],
+          "fullName": "Emily Maertens",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "1dfdb215-9233-4b19-bf2c-45eae063f342",
+          "playerId": "pc37bce8414",
+          "conflicts": [],
+          "fullName": "Evie Malone",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "e6db9d76-78a4-4a3c-a0da-996272eed556",
+          "playerId": "p3a7a8f9eb5",
+          "conflicts": [],
+          "fullName": "Reese Murdock",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "c7ad4541-af8e-4a22-821b-d64e893bbbee",
+          "playerId": "pe7b959b9d1",
+          "conflicts": [],
+          "fullName": "Makayla Negrete",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "ea4c3413-ab3b-4beb-b621-c0fbc24e62ca",
+          "playerId": "p3fdc705a0a",
+          "conflicts": [],
+          "fullName": "Olivia Pitkin",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "dedc6990-2ddc-4aee-900c-9e769cfd34eb",
+          "playerId": "pf37153ff61",
+          "conflicts": [],
+          "fullName": "Emmy Truong",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "willow-glen",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "willowglenathletics.com — Home Campus, Volleyball, Girls, Varsity roster, season selector on 2026-27: 16 players with grade; no number, height or position (read twice 2026-12-12)",
+          "url": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.willowglenathletics.com/varsity/volleyball-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Volleyball, Girls / Varsity / Roster, season selector 2026-27 selected",
+        "seasonEvidence": "Volleyball, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Official athletics site linked from wghs.sjusd.org; selector also has 2024-25, 2025-26."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12 (twice): 16 players with grade; no number, height or position."
       }
     },
     {
@@ -432,19 +1048,27 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 18 linked for 10 of the 12 players (3 NCSA, 1 SportsRecruits, 10 Hudl, 4 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 (read twice) lists 12 players with grade; 10 are MaxPreps players with the same grade, and MaxPreps has every grade, so nothing is filled. Jiayin Zhu (grade 9) and Kexin Zhu (grade 12) may be MaxPreps’ Jessica Zhu (#6, grade 9) and Katherine Zhu (#11, grade 12), but the names differ, so they are not matched or added."
       ],
       "players": [],
       "slug": "leland",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "lelandathletics.com — Home Campus, Volleyball, Girls, Varsity roster, season selector on 2026-27: 12 players with grade; no number, height or position (read twice 2026-12-12)",
+          "url": "https://www.lelandathletics.com/varsity/volleyball-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.lelandathletics.com/varsity/volleyball-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Volleyball, Girls Varsity ... Roster ... season dropdown 2024-25 / 2025-26 / 2026-27 (2026-27 selected)",
+        "seasonEvidence": "Volleyball, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Home Campus site linked from leland.sjusd.org."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12 (twice): 12 players with grade; no number, height or position."
       }
     },
     {
@@ -481,19 +1105,19 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 and 2026-11-14 (README, \"Girls volleyball: recruiting\"): 17 linked for 12 of the 15 players (2 NCSA, 12 Hudl, 3 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s varsity girls volleyball roster page (read twice) lists 16 names and no number, year, height or position: MaxPreps’ 15 (its Sophia Chattha written sophia Chatta) and Daniela Larsen, who is not added. Nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "sobrato",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://sobratoathletics.olinesports.com/roster.php?sport=603",
         "season": null,
-        "seasonEvidence": "Volleyball - Girls Varsity ... Roster (Number / Name / Year / Ht/Wt / Position)",
+        "seasonEvidence": null,
         "listsPlayers": true,
-        "note": "O-Line Sports site linked from sobrato.mhusd.org/student-life/athletics. Roster page shows no season; the same team's schedule page shows 2026 dates (08/07/26 onward), so it is likely the fall 2026 roster."
+        "note": "O-Line Sports site linked from sobrato.mhusd.org/student-life/athletics. Roster page shows no season. Re-read 2026-12-12 (twice): 16 names, with the number, year, height and position columns empty."
       }
     },
     {
@@ -578,8 +1202,8 @@
       ],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "gilroyhs.gilroyunified.org/mustang-athletics: calendar and coach list (Girls Volleyball Coach Susie MacDonald), Hudl/GoFan/BSN links; no roster."
+        "checkedOn": "2026-12-12",
+        "note": "gilroyhs.gilroyunified.org/mustang-athletics: calendar and coach list (Girls Volleyball Coach Susie MacDonald), Hudl/GoFan/BSN links; no roster. Re-checked 2026-12-12 (twice): unchanged, clearance information and coach list with no roster."
       }
     },
     {
@@ -616,19 +1240,19 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-13 (README, \"Girls volleyball: recruiting\"): 2 linked for 2 of the 15 players (2 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-27 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "overfelt",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://wcoathletics.com/varsity/volleyball-girls/roster",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "Official site wcoathletics.com/varsity/volleyball-girls/roster (linked from school site) shows 'No Roster found!' for 2026-27, 2025-26 and 2024-25."
+        "note": "Official site wcoathletics.com/varsity/volleyball-girls/roster (linked from school site) shows 'No Roster found!' for 2026-27, 2025-26 and 2024-25. Re-read 2026-12-12 (twice): 2026-27 still shows “No Roster found!”."
       }
     },
     {
@@ -762,8 +1386,8 @@
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "School site links 'YB Sports Page' ybsn.org (student sports-news site); https://ybsn.org/girls-volleyball-26-27 has 'Final roster' / 'ROSTER PICTURES' only as images, no text player list; yerbabuena.esuhsd.org has no roster."
+        "checkedOn": "2026-12-12",
+        "note": "School site links 'YB Sports Page' ybsn.org (student sports-news site); https://ybsn.org/girls-volleyball-26-27 has 'Final roster' / 'ROSTER PICTURES' only as images, no text player list; yerbabuena.esuhsd.org has no roster. Re-checked 2026-12-12: ybsn.org/girls-volleyball-26-27 still has “FINAL ROSTER” and “ROSTER PICTURES” only as images (one of the two reads got a 502 from the site; the other read the page)."
       }
     },
     {
@@ -777,103 +1401,143 @@
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "mitty.com/athletics/womens-volleyball: program info and coach; says rosters are in the Archbishop Mitty Athletics app; no roster on the website."
+        "checkedOn": "2026-12-12",
+        "note": "mitty.com/athletics/womens-volleyball: program info and coach; says rosters are in the Archbishop Mitty Athletics app; no roster on the website. Re-checked 2026-12-12 (twice): unchanged; rosters are still only in the school’s athletics app."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-14 (README, \"Girls volleyball: recruiting\"): 16 linked for 11 of the 14 players (2 NCSA, 2 SportsRecruits, 11 Hudl, 1 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026 varsity roster (Sidearm, read twice) lists 19 players with number and class. 11 are MaxPreps players with the same number and grade (its Luisa Garcia is the school’s Maria Luisa Garcia). MaxPreps lists Isabella Saavedra twice, as Izzy Saavedra (#2) and as Isabella Saavedra with no number; the school’s Isabella Saavedra is #2, so the second row is not given a number. The school’s Georgina Haungatau-Rios (#21, grade 10) and Alliel Schaumkel (#25, grade 12) may be MaxPreps’ Kepafingo Haungatau-Rios (#21, grade 10) and Ella Schaumkel (#15, grade 12), but the names differ, so they are not matched. Those two and Atene Dabkute, Anastasija Lazic, Melelia Victorio, Migle Gaileviciute, Claudia Perez and Guste Preiksaityte (8 names) are on the school’s list only and are not added. The page gives no positions or heights, so nothing is filled."
       ],
       "players": [],
       "slug": "riordan",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "riordanathletics.com — the school’s Sidearm site, 2026 Varsity Girls’ Volleyball roster: 19 players with number and class; no position or height (read twice 2026-12-12)",
+          "url": "https://riordanathletics.com/sports/girls-volleyball/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://riordanathletics.com/sports/girls-volleyball/roster",
         "season": "2026",
         "seasonEvidence": "2026 Varsity Girls' Volleyball Roster",
         "listsPlayers": true,
-        "note": "Sidearm site linked from riordanhs.org."
+        "note": "Sidearm site linked from riordanhs.org. Re-read 2026-12-12 (twice): 19 players with number and class."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-14 (README, \"Girls volleyball: recruiting\"): 19 linked for 12 of the 15 players (2 NCSA, 2 SportsRecruits, 12 Hudl, 3 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-27 varsity roster (Sidearm, read twice) lists 16 players and five managers with number, position and class. 15 are MaxPreps’ 15 (its Mymy Lapuz and Sophie Kapelavich are the school’s Mileena Lapuz and Sophie Kapelevich, same number and grade), with the same number and grade; MaxPreps has every grade and position, and the page gives no heights, so nothing is filled. Stella Polyzos (#21, Middle, class “Rs.”) is on the school’s list only and is not added."
       ],
       "players": [],
       "slug": "sacred-heart-cathedral",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "shcathletics.com — the school’s Sidearm site, 2026-27 Girls Volleyball (Varsity) roster: 16 players and 5 managers, with number, position and class; no height (read twice 2026-12-12)",
+          "url": "https://shcathletics.com/sports/womens-volleyball/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://shcathletics.com/sports/womens-volleyball/roster",
         "season": "2026-27",
         "seasonEvidence": "2026-27 Girls Volleyball (Varsity) Roster",
         "listsPlayers": true,
-        "note": "Sidearm site; older seasons labeled 2025, 2024."
+        "note": "Sidearm site; older seasons labeled 2025, 2024. Re-read 2026-12-12 (twice): 16 players and 5 managers with number, position and class."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-14 (README, \"Girls volleyball: recruiting\"): 23 linked for 17 of the 17 players (1 NCSA, 3 SportsRecruits, 17 Hudl, 2 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster (Sidearm, read twice) lists MaxPreps’ 17 players (its Victoria Tuipulotu, Vivi Casamento and Millie Young are the school’s Victoria Tuipolotu, Genevieve (Vivi) Casamento and Kamillie (Millie) Young) with number, position, class and height, all as MaxPreps has them; MaxPreps has no blanks, so nothing is filled."
       ],
       "players": [],
       "slug": "saint-francis",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "sfhsathletics.com — the school’s Sidearm site, 2026-2027 Women’s Varsity Volleyball roster: 17 players with number, position, class and height (read twice 2026-12-12)",
+          "url": "https://sfhsathletics.com/sports/womens-volleyball/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://sfhsathletics.com/sports/womens-volleyball/roster",
         "season": "2026-27",
         "seasonEvidence": "2026-2027 Women's Varsity Volleyball Roster",
         "listsPlayers": true,
-        "note": "Sidearm site (Saint Francis Lancers, Mountain View)."
+        "note": "Sidearm site (Saint Francis Lancers, Mountain View). Re-read 2026-12-12 (twice): 17 players with number, position, class and height."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-14 (README, \"Girls volleyball: recruiting\"): 38 linked for 17 of the 23 players (4 NCSA, 21 SportsRecruits, 10 Hudl, 3 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026 varsity roster (Sidearm, read twice) lists 17 players with number, class and height, each one of MaxPreps’ 17 named players with the same values; MaxPreps’ six unnamed rows (Player #8, #18, #20, #23, #25, #30) carry numbers the school’s list does not have, so nothing is filled."
       ],
       "players": [],
       "slug": "st-ignatius",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "siwildcats.com — the school’s Sidearm site, 2026 Women’s Volleyball (Varsity) roster: 17 players with number, class and height; no position (read twice 2026-12-12)",
+          "url": "https://siwildcats.com/sports/womens-volleyball/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://siwildcats.com/sports/womens-volleyball/roster",
         "season": "2026",
         "seasonEvidence": "2026 Women's Volleyball (Varsity) Roster",
         "listsPlayers": true,
-        "note": "Sidearm site linked from siprep.org/athletics/teams."
+        "note": "Sidearm site linked from siprep.org/athletics/teams. Re-read 2026-12-12 (twice): 17 players with number, class and height."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-14 (README, \"Girls volleyball: recruiting\"): 18 linked for 12 of the 15 players (3 NCSA, 12 Hudl, 3 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026 varsity roster (Sidearm, read twice) lists MaxPreps’ 15 players with the same numbers but no grade, position or height (two players’ class reads “Rs.”), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "valley-christian",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "gowarriors.net — the school’s Sidearm site, 2026 Varsity Women’s Volleyball roster: 15 players with number, and a class for two (“Rs.”); no grade, position or height (read twice 2026-12-12)",
+          "url": "https://gowarriors.net/sports/womens-volleyball/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://gowarriors.net/sports/womens-volleyball/roster",
         "season": "2026",
         "seasonEvidence": "2026 Varsity Women's Volleyball Roster",
         "listsPlayers": true,
-        "note": "Sidearm site linked from vcs.net high-school athletics page."
+        "note": "Sidearm site linked from vcs.net high-school athletics page. Re-read 2026-12-12 (twice): the same 15 players with number only."
       }
     },
     {
@@ -902,8 +1566,8 @@
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "https://www.tka.org/athletics/teams/team-details/~athletics-team-id/60 'Girls Varsity Volleyball Team 2026-2027' shows coaches and record (9-9) only; no player list."
+        "checkedOn": "2026-12-12",
+        "note": "https://www.tka.org/athletics/teams/team-details/~athletics-team-id/60 'Girls Varsity Volleyball Team 2026-2027' shows coaches and record (9-9) only; no player list. Re-checked 2026-12-12 (twice): still “Girls Varsity Volleyball Team 2026-2027” with coaches and record, no player list."
       }
     },
     {
@@ -955,19 +1619,27 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-14 (README, \"Girls volleyball: recruiting\"): 3 linked for 2 of the 13 players (1 SportsRecruits, 2 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-27 varsity roster PDF (read twice) lists 12 players with number and class year, all MaxPreps players (its Isabella Beatz is the PDF’s Bella Beatz) with the same number and grade; the PDF gives no positions or heights, so MaxPreps’ blank ones stay blank. MaxPreps’ Abigail Newland is not on it."
       ],
       "players": [],
       "slug": "presentation",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "presentationhs.org — the school’s PDF “2026-27 Varsity Volleyball Roster” (updated 08/21/2026): 12 players with number and class year; no position or height (read twice 2026-12-12)",
+          "url": "https://www.presentationhs.org/uploaded/website_pdfs/Athletics/26-27_Rosters/2026-27_Varsity_Volleyball_Roster.pdf"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.presentationhs.org/uploaded/website_pdfs/Athletics/26-27_Rosters/2026-27_Varsity_Volleyball_Roster.pdf",
         "season": "2026-27",
         "seasonEvidence": "2026-27 Varsity Volleyball Roster",
         "listsPlayers": true,
-        "note": "School's own PDF on presentationhs.org (pres-net.com is down), linked as 'Team Roster' from https://www.presentationhs.org/athletics/schedules/volleyball ; the HTML page itself has no player list."
+        "note": "School's own PDF on presentationhs.org (pres-net.com is down), linked as 'Team Roster' from https://www.presentationhs.org/athletics/schedules/volleyball ; the HTML page itself has no player list. Re-read 2026-12-12 (twice): 12 players with number and class year (updated 08/21/2026)."
       }
     },
     {
@@ -981,8 +1653,8 @@
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "https://www.shschools.org/page/z-2021-hpr-shp-team-detail?Team=144890 'SHP Girls Volleyball Varsity' 2026-2027: coach, schedule, record; no roster."
+        "checkedOn": "2026-12-12",
+        "note": "https://www.shschools.org/page/z-2021-hpr-shp-team-detail?Team=144890 'SHP Girls Volleyball Varsity' 2026-2027: coach, schedule, record; no roster. Re-checked 2026-12-12 (twice): still coach, schedule and record, no roster."
       }
     },
     {
@@ -996,8 +1668,8 @@
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "https://www.castilleja.org/athletics/teams/us/volleyball: varsity/JV team calendar with season selector (to 2026-2027) only; no roster."
+        "checkedOn": "2026-12-12",
+        "note": "https://www.castilleja.org/athletics/teams/us/volleyball: varsity/JV team calendar with season selector (to 2026-2027) only; no roster. Re-checked 2026-12-12 (twice): still the varsity/JV team calendar only, no roster."
       }
     },
     {

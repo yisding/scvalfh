@@ -2,14 +2,15 @@
   "builtBy": "Research by hand, 2026-11-21: the players' own recruiting pages (profiles[]), one entry per boys basketball registry team. Hudl's public team rosters for every school's boys basketball teams, NCSA's school pages and name lookups, a SportsRecruits profile-address probe and MaxPreps' claimed career pages, read by separate passes and assembled with a second read; rows whose MaxPreps grade is last season's carry a grade conflict. No roster value is enriched by hand.",
   "capturedAt": "2026-11-21",
   "notes": [
-    "profiles[] only: the players' own recruiting pages, linked by the rule of field hockey's file (lib/players/rosters-schema.ts PlayerProfileSchema): the page names the player and a sport, and either names the school or shows the roster's class year with a hometown in the school's own area. A basketball profile names no sport; a profile in another sport does. No grade, height, number, position or coach is added by hand, and no school athletics site was swept. Scouting and recruiting-news pages (Prep Hoops, Prep Redzone, On3) are not profiles and are never linked here.",
+    "profiles[] only: the players' own recruiting pages, linked by the rule of field hockey's file (lib/players/rosters-schema.ts PlayerProfileSchema): the page names the player and a sport, and either names the school or shows the roster's class year with a hometown in the school's own area. A basketball profile names no sport; a profile in another sport does. Until 2026-12-12 no grade, height, number, position or coach was added by hand and no school athletics site was swept (see the 2026-12-12 note below). Scouting and recruiting-news pages (Prep Hoops, Prep Redzone, On3) are not profiles and are never linked here.",
     "Linked: 834 pages for 569 varsity players (103 NCSA, 13 SportsRecruits, 467 Hudl, 251 claimed MaxPreps); in a sport other than basketball: 7 football, 7 baseball, 1 track and field, 1 lacrosse, 1 water polo. JV players' pages are in data/basketball/jv-profiles.json.",
     "2026-11-21, Hudl: the 58 schools with a MaxPreps basketball roster were looked up on Hudl (57 found; Westmoor not found; Homestead, Cupertino and El Camino show no boys basketball team; Monta Vista, Mt. Pleasant and Yerba Buena only empty rosters). 272 team-season rosters of 139 boys basketball teams (7,641 member rows) were matched by name, then each public profile page read. Kept when the page's own team list has a boys basketball team of the player's school and its class year, when shown, is the roster's (a nickname or other spelling only when school and class year both agree; the note says so). 67 matched rows have only private profiles; four pages redirect to Hudl's fan site and could not be read. Every kept page was read twice in separate runs that agree.",
     "2026-11-21, MaxPreps: every varsity row's career page read twice for MaxPreps' own claimed flag (772 of 782; Burlingame's 10 career addresses lead to MaxPreps' 'Inactive Careers' notice and were not read); a claimed page is linked as a MaxPreps profile (always the row's own careerUrl).",
     "2026-11-21, SportsRecruits: a profile-address probe in every sport for all 1,061 varsity and JV rows (both winter builds together: 10,736 addresses, 1,676 live pages, each read through the JSON the page itself loads; kept pages read four times). Most live pages show at most a class year and are not linked; 576 basketball-row matches state a class year that disagrees.",
     "2026-11-21, NCSA: server-rendered pages read with plain requests (2.5-3 s apart, no login): the men's basketball page of each school found on NCSA, and every varsity and JV row looked up by name at its athlete address (3,621 athlete-address loads for both winter builds, 866 live pages). Kept when the page names the school with its city (or the roster's class year with a hometown in the school's area) and its class year agrees; each kept page loaded twice. Its Club Information lines give the dated club ties in data/basketball/clubs.json.",
     "Grades that are last season's: MaxPreps' 2026-27 rosters at several schools still carry the 2025-26 grades (a page naming the school puts the player a class ahead; Archbishop Mitty's roster, for one, has no senior). Where a page that names the right school (Hudl: the profile's own team list has the school's boys basketball team; a scouting page: its school link is the school's own page in the right city) states a class exactly one year earlier than the roster's, the row carries one grade conflict marked rosterBehind, citing the strongest such page (the player's own profile first), and the pages and ties stating either class are linked. 109 varsity rows at 23 schools carry one (Archbishop Mitty High School 17, Palo Alto High School 15, St. Ignatius College Preparatory 8, Sacred Heart Prep 8, Aptos High School 8, Woodside Priory School 7, Junípero Serra High School 6, Crystal Springs Uplands School 6, Aragon High School 6, Lincoln High School 5, Leigh High School 4, Milpitas High School 3, Scotts Valley High School 3, Santa Clara High School 2, Branham High School 2, San Lorenzo Valley High School 2, MacDonald High School 1, Ann Sobrato High School 1, Valley Christian High School 1, The King’s Academy 1, Woodside High School 1, Capuchino High School 1, Mills High School 1); the roster keeps MaxPreps' grade. Each page let in this way was re-read at assembly. Never for a JV row, a two-year gap, a page a year later, or a roster grade 12.",
-    "Second read at assembly (scripts separate from the passes'): every page let in by a grade conflict, all SportsRecruits pages linked, a random 40 of the kept varsity Hudl pages and a random 15 of the kept NCSA pages were fetched again; all confirmed."
+    "Second read at assembly (scripts separate from the passes'): every page let in by a grade conflict, all SportsRecruits pages linked, a random 40 of the kept varsity Hudl pages and a random 15 of the kept NCSA pages were fetched again; all confirmed.",
+    "2026-12-12, school roster pages (owner decision that day: “Use grades and positions from school sources when MaxPreps doesn’t have them and the school does”): every team’s schoolRoster page with status found was read again, twice, and the teams with blank MaxPreps grades and no page were looked at once more (47 teams’ schoolRoster records re-checked; 30 pages now list players for the season they show). Where a page for this season names a MaxPreps player, it fills only what MaxPreps leaves blank (kind school-site; high confidence from a season-dated roster, medium from a Home Campus player profile or a page that shows no season): 18 grades, 3 positions and 14 heights for 35 players at 7 schools. A value that differs from MaxPreps’ is recorded under the player’s conflicts and MaxPreps kept (7 grades, 12 positions, 8 numbers, 21 heights). Names on a school list that MaxPreps lacks are not added; each team’s notes say who they are. Serra’s listed players gained the class, number and height its page gives, and Everett Alvarez, for which MaxPreps lists nobody, now has the school’s 2026-2027 list of 17 as its listed roster (otherRosters)."
   ],
   "season": "26-27",
   "teams": [
@@ -17,76 +18,627 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 15 linked for 11 of the 14 players (8 NCSA, 7 Hudl).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s Home Campus varsity roster for 2026-27 lists 19 names; each player’s profile (read twice) gives a grade, and for most a number on his 2026 row. All 14 of MaxPreps’ players are on it, and their blank grades take the profile’s (14 grades, medium confidence: a profile grade is not dated to a season). Every number agrees; neither source gives positions for them. Albert Du, Christopher Jewett, Roger Jones, Andrew Wang and Jake Wood are on the school’s list only and are not added."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "75952845-766d-495e-a3b9-6014f9c6a43a",
+          "playerId": "p0cc41542f0",
+          "conflicts": [],
+          "fullName": "Konstantin Antonov",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "c81eb181-68ba-4d8d-8fee-f8ba35a25931",
+          "playerId": "p139b876177",
+          "conflicts": [],
+          "fullName": "Nishan Dhaliwal",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "40ef004d-c447-4450-846b-f6fa28852ed9",
+          "playerId": "p7db7e27c7e",
+          "conflicts": [],
+          "fullName": "Elliot Engstrom",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "f12e51f2-9e03-4df5-b01f-34cb49c3a3d9",
+          "playerId": "p95daa00fec",
+          "conflicts": [],
+          "fullName": "Yixuan Feng",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "ebbc403c-540d-44f7-8e95-88a78f8eece7",
+          "playerId": "p80150328f7",
+          "conflicts": [],
+          "fullName": "Isaac Fredericson",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "a7e15401-14f6-42a1-95fa-5ec1abf30386",
+          "playerId": "pafaf9f5408",
+          "conflicts": [],
+          "fullName": "William Khavari",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "94392c19-ff3a-4fce-a063-d7d3b6d85b64",
+          "playerId": "pbd17799305",
+          "conflicts": [],
+          "fullName": "Adam Kushnir",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "b4fe5b40-22a4-47b9-9e81-b8ed93229265",
+          "playerId": "p079cd77f7f",
+          "conflicts": [],
+          "fullName": "Timothy Landt",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "721bd22a-470e-4d76-a5c4-aeb3adee2598",
+          "playerId": "pdaa7cae7c7",
+          "conflicts": [],
+          "fullName": "Tobias Lobell",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "0b9ff1a5-2943-4a41-bdfd-f6c11e7b5ba3",
+          "playerId": "pd22aba1c4a",
+          "conflicts": [],
+          "fullName": "Benjamin Lu",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "befbdd4c-01e4-49e0-9f7b-8b3e3ca5067a",
+          "playerId": "pcbe0c0fdfd",
+          "conflicts": [],
+          "fullName": "Blake Rigel",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "75e510f8-c336-4f32-a302-018f6a663f86",
+          "playerId": "p10469c064b",
+          "conflicts": [],
+          "fullName": "Anthony Tilghman",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "1598ddf8-8f6d-4700-8f7c-1060b205f2d6",
+          "playerId": "p27b64072e4",
+          "conflicts": [],
+          "fullName": "Diego Villegas",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "3e453a3c-7f7c-41a5-8c9d-2db6be12fd3f",
+          "playerId": "paa6f47c054",
+          "conflicts": [],
+          "fullName": "Albert Zhang",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "gunn",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "gunnathletics.com — Home Campus, Basketball, Boys, Varsity roster, season selector on 2026-27: 19 names; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.gunnathletics.com/varsity/basketball-boys/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.gunnathletics.com/varsity/basketball-boys/roster",
         "season": "2026-27",
-        "seasonEvidence": "Roster - season selector shows 2026-27 (selected)",
+        "seasonEvidence": "Basketball, Boys, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "HomeCampus roster page; season dropdown (2024-25, 2025-26, 2026-27) with 2026-27 selected; varsity boys basketball. 2025-26 view (selected_year=2025) shows a different 20-player list."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 19 names; grade, number and position are on each player’s profile page."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 1 linked for 1 of the 17 players (1 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "homestead",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.homesteadmustangs.com/sport/boys-basketball/roster?team=7813650&year=2026-2027",
         "season": "2026-27",
-        "seasonEvidence": null,
+        "seasonEvidence": "2026-2027 Roster",
         "listsPlayers": false,
-        "note": "Official PlayOn site homesteadmustangs.com: /sport/boys-basketball/roster?team=7813650&year=2026-2027 says 'No roster for 2026-2027 Varsity Boys Basketball'; 2025-26 team (team=5200849) also 'No roster'. hhs.fuhsd.org athletics page and hhsathletics.com (boosters Google Site) have no roster. homesteadathletics.com is a different (Indiana) school. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.)"
+        "note": "Official PlayOn site homesteadmustangs.com: /sport/boys-basketball/roster?team=7813650&year=2026-2027 says 'No roster for 2026-2027 Varsity Boys Basketball'; 2025-26 team (team=5200849) also 'No roster'. hhs.fuhsd.org athletics page and hhsathletics.com (boosters Google Site) have no roster. homesteadathletics.com is a different (Indiana) school. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.) Re-read 2026-12-12 (twice): still “No roster for 2026-2027 Varsity Boys Basketball.”"
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 22 linked for 14 of the 15 players (5 NCSA, 13 Hudl, 4 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s 2026-2027 varsity roster (VNN, read twice) lists the same 15 players with number, grade, position and height. Jack Shapiro’s blank grade takes the school’s (10). MaxPreps has every other grade (all agree), number and position; six positions and one number differ and are recorded as disagreements, MaxPreps kept (the school uses PG, SG, SF, PF and C where MaxPreps mostly has G and F). Every height agrees."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "ab8e6328-8092-4a75-a538-0f457c50b6a6",
+          "playerId": "pe03ef0d259",
+          "conflicts": [
+            {
+              "field": "position",
+              "kept": "G",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "SF",
+              "source": "https://www.losgatosathletics.org/sport/basketball/boys/?tab=roster"
+            }
+          ],
+          "fullName": "Jonah Coven",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "799541fa-508e-401b-a55c-ebc2ce788271",
+          "playerId": "p818fa97c4a",
+          "conflicts": [
+            {
+              "field": "position",
+              "kept": "F",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "C",
+              "source": "https://www.losgatosathletics.org/sport/basketball/boys/?tab=roster"
+            }
+          ],
+          "fullName": "Jack Siri",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "23c2c9af-260c-4682-abfd-141ce7b50728",
+          "playerId": "p2122f4c650",
+          "conflicts": [
+            {
+              "field": "position",
+              "kept": "F",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "SG",
+              "source": "https://www.losgatosathletics.org/sport/basketball/boys/?tab=roster"
+            }
+          ],
+          "fullName": "Patrick Slone",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "0cade8c2-ed73-4e7b-8a62-ffae2ae72aa6",
+          "playerId": "p776b527ee3",
+          "conflicts": [
+            {
+              "field": "position",
+              "kept": "SF",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "SG",
+              "source": "https://www.losgatosathletics.org/sport/basketball/boys/?tab=roster"
+            },
+            {
+              "field": "jersey",
+              "kept": "33",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "13",
+              "source": "https://www.losgatosathletics.org/sport/basketball/boys/?tab=roster"
+            }
+          ],
+          "fullName": "Jack Shapiro",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.losgatosathletics.org/sport/basketball/boys/?tab=roster",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "21aa8592-69f0-435b-9757-40ec304c51f9",
+          "playerId": "p3378192475",
+          "conflicts": [
+            {
+              "field": "position",
+              "kept": "G",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "SF",
+              "source": "https://www.losgatosathletics.org/sport/basketball/boys/?tab=roster"
+            }
+          ],
+          "fullName": "Zach Fan",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "1783d8b4-5437-473d-a26c-736d2eb3ddca",
+          "playerId": "p1cbb6b0787",
+          "conflicts": [
+            {
+              "field": "position",
+              "kept": "F",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "SG",
+              "source": "https://www.losgatosathletics.org/sport/basketball/boys/?tab=roster"
+            }
+          ],
+          "fullName": "Ryan Jamieson",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "los-gatos",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "losgatosathletics.org — the school’s athletics site (VNN), Varsity Boys Basketball roster, school year 2026-2027: 15 players with number, grade, and a position and height after each name (read twice 2026-12-12)",
+          "url": "https://www.losgatosathletics.org/sport/basketball/boys/?tab=roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.losgatosathletics.org/sport/basketball/boys/?tab=roster",
-        "season": "2025-26",
-        "seasonEvidence": "Varsity Boys Basketball - school year selector 2025-2026",
+        "season": "2026-27",
+        "seasonEvidence": "VARSITY BOYS BASKETBALL ROSTER, school year 2026-2027",
         "listsPlayers": true,
-        "note": "Mascot Media site. Default 2026-2027 view lists no players; selecting 2025-2026 in the page's school-year dropdown shows 13 players (2024-25 shows 17)."
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12: the 2026-2027 varsity roster now lists 15 players with number, grade, position and height (on 2026-11-28 the newest season with players was 2025-26)."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 11 linked for 8 of the 13 players (7 Hudl, 4 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists 12 names; each player’s profile (read twice) gives a grade, and three give a number and position on the 2026 row. 11 are MaxPreps players (its Daniel Yu is the profile’s Liuen Daniel Yu, grade 12 on both). Every grade agrees and MaxPreps has them all, so nothing is filled. Three numbers differ and are recorded, MaxPreps kept: Itay Kesar (school #12), Aaron Lung (#14) and Patrick McCahill (#50), each the number his profile shows on every season row back to his JV or freshman year, so likely an older one; Itay Kesar’s position (SF; MaxPreps G) is recorded too. Guan-Sheng Wu (#42, grade 10) is on the school’s list only and is not added; MaxPreps’ Johanson Wu is not on it."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "c56b558e-80a3-4288-8d0d-977a6888274b",
+          "playerId": "p8a9301d4d1",
+          "conflicts": [
+            {
+              "field": "position",
+              "kept": "G",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "SF",
+              "source": "https://www.lynbrookvikings.com/varsity/basketball-boys/roster"
+            },
+            {
+              "field": "jersey",
+              "kept": "22",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "12",
+              "source": "https://www.lynbrookvikings.com/varsity/basketball-boys/roster"
+            }
+          ],
+          "fullName": "Itay Kesar",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "48e39983-ded6-4db0-90d0-2242703d66fa",
+          "playerId": "p63dda2c254",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "30",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "14",
+              "source": "https://www.lynbrookvikings.com/varsity/basketball-boys/roster"
+            }
+          ],
+          "fullName": "Aaron Lung",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "0c7765af-9be3-40f4-9ff7-753c53f3c383",
+          "playerId": "p4f3a0c93f5",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "21",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "50",
+              "source": "https://www.lynbrookvikings.com/varsity/basketball-boys/roster"
+            }
+          ],
+          "fullName": "Patrick McCahill",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "lynbrook",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "lynbrookvikings.com — Home Campus, Basketball, Boys, Varsity roster, season selector on 2026-27: 12 names; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.lynbrookvikings.com/varsity/basketball-boys/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.lynbrookvikings.com/varsity/basketball-boys/roster",
         "season": "2026-27",
-        "seasonEvidence": "Roster - season selector shows 2026-27 (selected)",
+        "seasonEvidence": "Basketball, Boys, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "HomeCampus roster page; season dropdown (2024-25, 2025-26, 2026-27) with 2026-27 selected. (lynbrookathletics.com is a PlayOn site that returns 'School Not Found'.)"
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 12 names; grade, number and position are on each player’s profile page."
       }
     },
     {
@@ -94,7 +646,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 11 linked for 6 of the 15 players (4 NCSA, 4 Hudl, 3 claimed MaxPreps).",
         "3 rows carry a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s athletics site (mhstrojanathletics.com) has a 2026-2027 varsity boys basketball roster page, which lists nobody yet (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [
         {
@@ -173,28 +725,40 @@
       "slug": "milpitas",
       "sources": [],
       "schoolRoster": {
-        "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "School site is a Google Site (sites.google.com/musd.org/mhs) that requires sign-in; milpitasathletics.com does not resolve; searches found no official athletics/roster page."
+        "status": "found",
+        "checkedOn": "2026-12-12",
+        "url": "https://www.mhstrojanathletics.com/sport/basketball/boys/?tab=roster",
+        "season": "2026-27",
+        "seasonEvidence": "Varsity Boys Basketball roster, school year 2026-2027 selected",
+        "listsPlayers": false,
+        "note": "Found 2026-12-12: the school’s VNN athletics site (mhstrojanathletics.com, the site its girls soccer roster is on; on 2026-11-28 the school’s Google Site needed sign-in and milpitasathletics.com did not resolve). Read twice: the 2026-2027 varsity roster reads “No information is currently available.”"
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 23 linked for 15 of the 16 players (4 NCSA, 14 Hudl, 5 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the CCS Home Campus roster widget the school’s boys basketball page embeds (read twice) lists 17 players with grade and no number or position. 12 are MaxPreps players under the same name; four more are very likely MaxPreps’ Kethan Lebana, Nico O’Sullivan, Dominik Kristof and Aneesh Vasuvaden (the widget’s Kethan Labana, Nicholas O’Sullivan, Dominik Milan Kristof and Aneesh Vasudevan, same grade). Every grade agrees and MaxPreps has them all, so nothing is filled. Vikram Rajagopalan (grade 11) is on the widget only and is not added."
       ],
       "players": [],
       "slug": "mountain-view",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "cifccshome.org — the CCS Home Campus roster widget the school’s boys basketball page (mvhs.mvla.net/boys-basketball) embeds as its Varsity tab: 17 players by last name, first name and grade; its number and position columns are empty (read twice 2026-12-12)",
+          "url": "https://www.cifccshome.org/widget/rosters?school_id=869&sport_id=3&level_id=1&columns=firstname,lastname&roster_item_columns=19,20,23"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://mvhs.mvla.net/boys-basketball",
         "season": null,
         "seasonEvidence": null,
         "listsPlayers": true,
-        "note": "School page (district domain) embeds a CIF-CCS roster widget (cifccshome.org widget, Varsity tab, school_id=869) listing 17 players; the widget shows no season label. The schedule widget on the same page defaults to a 2023-24 season, so the roster's season is unconfirmed."
+        "note": "The school page embeds the CIF-CCS roster widget (cifccshome.org/widget/rosters?school_id=869&sport_id=3&level_id=1). Re-read 2026-12-12 (twice): 17 players by last name, first name and grade; its number and position columns are empty, and it shows no season label."
       }
     },
     {
@@ -202,7 +766,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 28 linked for 17 of the 18 players (4 NCSA, 17 Hudl, 7 claimed MaxPreps).",
         "15 rows carry a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s 2026-2027 varsity roster (VNN, read twice) lists 19 players by name and grade, with no number or position. 13 are on MaxPreps under the same name and three under another spelling (the school’s Gabe Andrade, Roshon Gautham and Aadi Tripanthi are MaxPreps’ Gabriel Andrade, Roshan Gautham and Aadi Tripathi, same grade); every grade agrees and MaxPreps has them all, so nothing is filled. Noah Bush, Quentin Studdert and Albert Xu are on the school’s list only and are not added; MaxPreps’ Jacob Domingo, Joshua Lui and Justin Fung are not on it."
       ],
       "players": [
         {
@@ -567,15 +1131,23 @@
         }
       ],
       "slug": "palo-alto",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "palyathletics.com — the school’s athletics site (VNN), Varsity Boys Basketball roster, school year 2026-2027: 19 players with grade; no number or position (read twice 2026-12-12)",
+          "url": "https://www.palyathletics.com/sport/basketball/boys/?tab=roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.palyathletics.com/sport/basketball/boys/?tab=roster",
         "season": "2026-27",
-        "seasonEvidence": "Varsity Boys Basketball SCHEDULE 2026-2027",
+        "seasonEvidence": "VARSITY BOYS BASKETBALL ROSTER, school year 2026-2027",
         "listsPlayers": true,
-        "note": "Mascot Media site."
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12: 19 players with grade."
       }
     },
     {
@@ -669,19 +1241,118 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 1 linked for 1 of the 14 players (1 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists 13 names; each player’s profile (read twice) gives a grade and, on his 2026 row, a number and for some a position. All 13 are MaxPreps players (its Ani Menon and Ben Werhle are the school’s Anirudh Menon and Benjamin Wehrle). Edward Fan’s blank grade takes his profile’s (12; MaxPreps also lists him as Eddie Fan, #34, grade 12, under another career). Three numbers differ and are recorded, MaxPreps kept: Adarsh Inampudi (school #24), Ethan Lin (#1) and Vikram Menon (#2), each the number his profile shows on every season row back to 2024, so likely an older one."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "1a50f68a-cc02-4f2b-82ce-32d8305b962f",
+          "playerId": "pa06f3e83b8",
+          "conflicts": [],
+          "fullName": "Edward Fan",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.matadorathletics.org/varsity/basketball-boys/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "e7933d31-54b5-4bcc-89e3-0edd321c6d2e",
+          "playerId": "p0b76794bcd",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "2",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "24",
+              "source": "https://www.matadorathletics.org/varsity/basketball-boys/roster"
+            }
+          ],
+          "fullName": "Adarsh Inampudi",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "d02070a8-effe-42d1-848e-0af2aa52904e",
+          "playerId": "p5d870ba704",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "11",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "1",
+              "source": "https://www.matadorathletics.org/varsity/basketball-boys/roster"
+            }
+          ],
+          "fullName": "Ethan Lin",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "d926fa29-3af1-456e-aa75-637ff01fa889",
+          "playerId": "p4dc0684a70",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "23",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "2",
+              "source": "https://www.matadorathletics.org/varsity/basketball-boys/roster"
+            }
+          ],
+          "fullName": "Vikram Menon",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "monta-vista",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "matadorathletics.org — Home Campus, Basketball, Boys, Varsity roster, season selector on 2026-27: 13 names; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.matadorathletics.org/varsity/basketball-boys/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.matadorathletics.org/varsity/basketball-boys/roster",
         "season": "2026-27",
-        "seasonEvidence": "Roster - season selector shows 2026-27 (selected)",
+        "seasonEvidence": "Basketball, Boys, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "HomeCampus roster page; season dropdown (2024-25, 2025-26, 2026-27) with 2026-27 selected."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 13 names; grade, number and position are on each player’s profile page."
       }
     },
     {
@@ -689,7 +1360,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 24 linked for 12 of the 14 players (4 NCSA, 11 Hudl, 9 claimed MaxPreps).",
         "2 rows carry a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s Home Campus varsity roster for 2026-27 (read twice) lists the same 14 players (MaxPreps’ Adrian Seaborn is its Adrian Seabron, #33) with number and grade, and a position for some. Every grade and number agrees. MaxPreps’ five blank positions are blank on the school’s list too, so nothing is filled; two positions differ and are recorded, MaxPreps kept (Toni Toivonen SF for MaxPreps’ SG, Amaan Khan C for SF)."
       ],
       "players": [
         {
@@ -739,37 +1410,99 @@
           "note": null,
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "cf3039fd-5bd8-4003-bd15-048b3e874d26",
+          "playerId": "p6ce97a2e8b",
+          "conflicts": [
+            {
+              "field": "position",
+              "kept": "SG",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "SF",
+              "source": "https://www.schsathletics.com/varsity/basketball-boys/roster"
+            }
+          ],
+          "fullName": "Toni Toivonen",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "98a15449-aa2f-4f58-b655-90e543f2cbd0",
+          "playerId": "pece3e9b802",
+          "conflicts": [
+            {
+              "field": "position",
+              "kept": "SF",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "C",
+              "source": "https://www.schsathletics.com/varsity/basketball-boys/roster"
+            }
+          ],
+          "fullName": "Amaan Khan",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
         }
       ],
       "slug": "santa-clara",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "schsathletics.com — Home Campus, Basketball, Boys, Varsity roster, season selector on 2026-27: 14 players with number and grade, and a position for some (read twice 2026-12-12)",
+          "url": "https://www.schsathletics.com/varsity/basketball-boys/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.schsathletics.com/varsity/basketball-boys/roster",
         "season": "2026-27",
-        "seasonEvidence": "Roster - season selector shows 2026-27 (selected)",
+        "seasonEvidence": "Basketball, Boys, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "HomeCampus roster page; season dropdown (2024-25, 2025-26, 2026-27) with 2026-27 selected."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 14 players with number and grade, positions for some."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 20 linked for 13 of the 13 players (2 NCSA, 12 Hudl, 6 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists 14 names; each player’s profile (read twice) gives a grade but no number or position. All 13 MaxPreps players are on it (its Benji Zinman is the school’s Benjamin Zinman) with the same grade, so nothing is filled. Connor Chiang (grade 11) is on the school’s list only and is not added."
       ],
       "players": [],
       "slug": "saratoga",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "shs-athletics.com — Home Campus, Basketball, Boys, Varsity roster, season selector on 2026-27: 14 names; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.shs-athletics.com/varsity/basketball-boys/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.shs-athletics.com/varsity/basketball-boys/roster",
         "season": "2026-27",
-        "seasonEvidence": "Roster - season selector shows 2026-27 (selected)",
+        "seasonEvidence": "Basketball, Boys, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "HomeCampus roster page; season dropdown (2024-25, 2025-26, 2026-27) with 2026-27 selected."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 14 names; grade, number and position are on each player’s profile page."
       }
     },
     {
@@ -932,19 +1665,20 @@
     {
       "coaches": [],
       "notes": [
-        "No hand-checked addition for this roster yet: every row shown is MaxPreps' own."
+        "No hand-checked addition for this roster yet: every row shown is MaxPreps' own.",
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "pioneer",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.pioneermustangathletics.com/sport/boys-basketball/roster?team=7815880&year=2026-2027",
         "season": "2026-27",
-        "seasonEvidence": null,
+        "seasonEvidence": "2026-2027 Roster",
         "listsPlayers": false,
-        "note": "pioneermustangathletics.com (official VNN/PlayOn athletics site): roster?team=boys-basketball-7815880&year=2026-2027 says 'No roster for 2026-2027 Varsity Boys Basketball'; 2025-26, 2024-25, 2023-24, 2022-23 varsity rosters also empty. pioneer.sjusd.org athletics page has no rosters. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.)"
+        "note": "pioneermustangathletics.com (official VNN/PlayOn athletics site): roster?team=boys-basketball-7815880&year=2026-2027 says 'No roster for 2026-2027 Varsity Boys Basketball'; 2025-26, 2024-25, 2023-24, 2022-23 varsity rosters also empty. pioneer.sjusd.org athletics page has no rosters. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.) Re-read 2026-12-12 (twice): still “No roster for 2026-2027 Varsity Boys Basketball.”"
       }
     },
     {
@@ -965,38 +1699,46 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 18 linked for 14 of the 15 players (14 Hudl, 4 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "westmont",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://westmontathletics.com/sport/basketball/boys/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "westmontathletics.com/sport/basketball/boys/?tab=roster (Mascot Media) is the roster page with a school-year selector, but it lists no players for 2026-27, 2025-26 or 2024-25 (checked via the page's roster data endpoint)."
+        "note": "westmontathletics.com/sport/basketball/boys/?tab=roster (Mascot Media) is the roster page with a school-year selector, but it lists no players for 2026-27, 2025-26 or 2024-25 (checked via the page's roster data endpoint). Re-read 2026-12-12 (twice): the 2026-2027 varsity roster still reads “No information is currently available.”"
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 19 linked for 11 of the 13 players (3 NCSA, 6 Hudl, 10 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 (read twice) lists 12 players with grade, 11 under MaxPreps’ names and Nanjappa Jayadev as MaxPreps’ Nanji Jayadev; every grade agrees and MaxPreps has every grade, number and position, so nothing is filled. MaxPreps’ Augie Lanzarotto is not on the school’s list."
       ],
       "players": [],
       "slug": "willow-glen",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "willowglenathletics.com — Home Campus, Basketball, Boys, Varsity roster, season selector on 2026-27: 12 players with grade; no number or position (read twice 2026-12-12)",
+          "url": "https://www.willowglenathletics.com/varsity/basketball-boys/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.willowglenathletics.com/varsity/basketball-boys/roster",
         "season": "2026-27",
-        "seasonEvidence": "Roster - season selector shows 2026-27 (selected)",
+        "seasonEvidence": "Basketball, Boys, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "HomeCampus roster page; season dropdown (2024-25, 2025-26, 2026-27) with 2026-27 selected."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 12 players with grade."
       }
     },
     {
@@ -1082,19 +1824,27 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 23 linked for 15 of the 18 players (3 NCSA, 14 Hudl, 6 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 (read twice) lists 13 players with number and position, 11 under MaxPreps’ names and two as MaxPreps’ Ranvi Sinha and Alex Kolubelov (the school’s Ranvijay Abhimanyu Sinha and Alexander Kolubelov, same number and position). Every number and position agrees. MaxPreps’ one blank position, Malachi Charles’, cannot be filled: he is not on the school’s list."
       ],
       "players": [],
       "slug": "leland",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "lelandathletics.com — Home Campus, Basketball, Boys, Varsity roster, season selector on 2026-27: 13 players with number and position; no grade (read twice 2026-12-12)",
+          "url": "https://www.lelandathletics.com/varsity/basketball-boys/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.lelandathletics.com/varsity/basketball-boys/roster",
         "season": "2026-27",
-        "seasonEvidence": "Roster - season selector shows 2026-27 (selected)",
+        "seasonEvidence": "Basketball, Boys, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "HomeCampus roster page; season dropdown (2024-25, 2025-26, 2026-27) with 2026-27 selected."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 13 players with number and position."
       }
     },
     {
@@ -1123,8 +1873,8 @@
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "silvercreekhigh.esuhsd.org/athletics/winter-sports has no roster; silvercreekathletics.com is a different (Dragons) school."
+        "checkedOn": "2026-12-12",
+        "note": "silvercreekhigh.esuhsd.org/athletics/winter-sports has no roster; silvercreekathletics.com is a different (Dragons) school. Re-checked 2026-12-12 (twice): silvercreekhigh.esuhsd.org/athletics/winter-sports lists the winter sports and the athletic directors, with no roster."
       }
     },
     {
@@ -1132,7 +1882,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 20 linked for 14 of the 15 players (1 NCSA, 13 Hudl, 6 claimed MaxPreps).",
         "1 row carries a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s varsity roster page (read twice) shows no season, but lists MaxPreps’ 15 players (its Raj Saini is the page’s Rajveer Saini) with the same number and year for every one, so it is read as this season’s, at medium confidence. Three blank positions take the page’s (Tristan Knox SF, Micheal Lema SF, Joshua Charles C) and Tyler Le’s blank height its 5'8\". Eight heights differ by an inch or two and are recorded, MaxPreps kept; the page’s SG for players MaxPreps calls G agrees with it."
       ],
       "players": [
         {
@@ -1147,6 +1897,14 @@
               "source": "https://www.hudl.com/profile/21107134",
               "note": "The player's own Hudl profile, on Ann Sobrato High School's boys basketball team (Boys' Varsity Basketball), states class of 2027; MaxPreps' 2026-27 roster shows grade 11, last season's (re-read 2026-11-21).",
               "rosterBehind": true
+            },
+            {
+              "field": "height",
+              "kept": "5'10\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "5'8\"",
+              "source": "https://sobratoathletics.olinesports.com/roster.php?sport=573"
             }
           ],
           "fullName": "Jaden Smith",
@@ -1158,18 +1916,246 @@
           "note": null,
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "29f030eb-676f-4e6a-becb-0fbe52396ff5",
+          "playerId": "pd543d2f2b0",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "6'2\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'1\"",
+              "source": "https://sobratoathletics.olinesports.com/roster.php?sport=573"
+            }
+          ],
+          "fullName": "Tristan Knox",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": "source text: SF; from the school’s varsity roster page, which shows no season but gives every player the number and year MaxPreps’ 2026-27 roster does",
+            "source": "https://sobratoathletics.olinesports.com/roster.php?sport=573",
+            "value": [
+              "SF"
+            ]
+          },
+          "sourceName": null
+        },
+        {
+          "athleteId": "de4298f3-1832-40bb-9997-f27bb65af257",
+          "playerId": "p97f63ed521",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "5'10\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "5'9\"",
+              "source": "https://sobratoathletics.olinesports.com/roster.php?sport=573"
+            }
+          ],
+          "fullName": "Tobby Lim",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "705bdeed-113b-456b-aab5-d4f523e5c831",
+          "playerId": "pa237980cef",
+          "conflicts": [],
+          "fullName": "Tyler Le",
+          "grade": null,
+          "height": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://sobratoathletics.olinesports.com/roster.php?sport=573",
+            "inches": 68,
+            "value": "5'8\""
+          },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "9c7e961c-b83e-4c2e-b1c2-f2f0af3e404f",
+          "playerId": "p15862c3baf",
+          "conflicts": [],
+          "fullName": "Micheal Lema",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": "source text: SF; from the school’s varsity roster page, which shows no season but gives every player the number and year MaxPreps’ 2026-27 roster does",
+            "source": "https://sobratoathletics.olinesports.com/roster.php?sport=573",
+            "value": [
+              "SF"
+            ]
+          },
+          "sourceName": null
+        },
+        {
+          "athleteId": "0d455587-5c00-4b9e-bd5a-6496bf1cd1d2",
+          "playerId": "p4edfcfae49",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "6'4\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'5\"",
+              "source": "https://sobratoathletics.olinesports.com/roster.php?sport=573"
+            }
+          ],
+          "fullName": "Mateo Downs",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "2be935b2-0d12-4036-87c4-36dbeaf21b80",
+          "playerId": "p1e5be13e20",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "5'9\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "5'10\"",
+              "source": "https://sobratoathletics.olinesports.com/roster.php?sport=573"
+            }
+          ],
+          "fullName": "Evan Guerrero",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "ac32d4ac-69d9-46d4-8125-cac5b7c36f20",
+          "playerId": "p8720ddb8d6",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "6'1\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'2\"",
+              "source": "https://sobratoathletics.olinesports.com/roster.php?sport=573"
+            }
+          ],
+          "fullName": "Skylar Tat",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "95485452-c24b-4bd9-83df-b27799709542",
+          "playerId": "pc43bc6eb08",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "6'6\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'5\"",
+              "source": "https://sobratoathletics.olinesports.com/roster.php?sport=573"
+            }
+          ],
+          "fullName": "Joshua Charles",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": "source text: C; from the school’s varsity roster page, which shows no season but gives every player the number and year MaxPreps’ 2026-27 roster does",
+            "source": "https://sobratoathletics.olinesports.com/roster.php?sport=573",
+            "value": [
+              "C"
+            ]
+          },
+          "sourceName": null
+        },
+        {
+          "athleteId": "671e3659-dc9e-4c51-a1ac-557d06878c14",
+          "playerId": "p1c5d396661",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "6'1\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'2\"",
+              "source": "https://sobratoathletics.olinesports.com/roster.php?sport=573"
+            }
+          ],
+          "fullName": "Cameron Green",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
         }
       ],
       "slug": "sobrato",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "medium",
+          "kind": "school-site",
+          "title": "sobratoathletics.olinesports.com — the school’s athletics site (OlineSports), Basketball - Boys Varsity roster: 15 players with number, year, height and position; no season shown (read twice 2026-12-12)",
+          "url": "https://sobratoathletics.olinesports.com/roster.php?sport=573"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://sobratoathletics.olinesports.com/roster.php?sport=573",
         "season": null,
         "seasonEvidence": null,
         "listsPlayers": true,
-        "note": "Official Ann Sobrato athletics site (OlineSports), 'Basketball - Boys Varsity' roster with head coach Sean Tate; the page shows no season/year."
+        "note": "Official Ann Sobrato athletics site (OlineSports), ‘Basketball - Boys Varsity’ roster with head coach Sean Tate; the page shows no season/year. Re-read 2026-12-12 (twice): 15 players with number, year, height and position; every number and year is the one MaxPreps’ 2026-27 roster gives."
       }
     },
     {
@@ -1340,11 +2326,20 @@
     {
       "coaches": [],
       "notes": [
-        "No hand-checked addition for this roster yet: every row shown is MaxPreps' own."
+        "No hand-checked addition for this roster yet: every row shown is MaxPreps' own.",
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists only 4 names, each with a grade on the player’s profile (read twice) and no number or position. Mesihas Tillmon (grade 12) is very likely MaxPreps’ Mesihas Julian-Tillmon (#3, grade 12), but the names differ, so he is not matched; nothing would be filled either way. Edwin Gonzalez, Kinnaree Muangchanh and Keyontae Slayton (grade 11) are on the school’s list only and are not added; the other seven MaxPreps players are not on it."
       ],
       "players": [],
       "slug": "overfelt",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "wcoathletics.com — Home Campus, Basketball, Boys, Varsity roster, season selector on 2026-27: 4 names; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.wcoathletics.com/varsity/basketball-boys/roster"
+        }
+      ],
       "otherRosters": {
         "status": "partial",
         "checkedOn": "2026-11-28",
@@ -1353,12 +2348,12 @@
       },
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.wcoathletics.com/varsity/basketball-boys/roster",
         "season": "2026-27",
-        "seasonEvidence": "Official Overfelt athletics site (wcoathletics.com, HomeCampus). Page heading 'Roster' under Varsity Basketball, Boys with season dropdown selected '2026-27' (options 2024-25, 2025-26, 2026-27); print view /varsity/basketball-boys/print-rosters?selected_year=2026 shows 'Basketball, Boys' with the s…",
+        "seasonEvidence": "Basketball, Boys, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "The page otherRosters reads (partial): The school’s athletics site (wcoathletics.com) has a 2026-27 varsity boys basketball roster with only four names so far: Edwin Gonzalez, Kinnaree Muangchanh, Keyontae Slayton and Mesihas Tillmon. MaxPreps lists nobody."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 4 names; grade, number and position are on each player’s profile page."
       }
     },
     {
@@ -1919,38 +2914,68 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 13 linked for 10 of the 14 players (2 NCSA, 9 Hudl, 2 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Sidearm roster page (read twice) still offers only its 2025-26 season, so nothing from it is used; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "riordan",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://riordanathletics.com/sports/mens-basketball/roster",
         "season": "2025-26",
         "seasonEvidence": "2025-26 Varsity Boys' Basketball Roster",
         "listsPlayers": true,
-        "note": "Sidearm site; newest season in selector is 2025-26."
+        "note": "Sidearm site; newest season in selector is 2025-26. Re-read 2026-12-12 (twice): the season selector still offers only 2025-26."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 19 linked for 14 of the 14 players (1 NCSA, 14 Hudl, 4 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-27 varsity roster (Sidearm, read twice) lists the same 14 players with number, position, class and height. Every value MaxPreps has agrees; its one blank height, Gus Anderson’s, takes the school’s (6'6\")."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "e7a9d704-b847-4014-b569-530c0df3e179",
+          "playerId": "p81e867f790",
+          "conflicts": [],
+          "fullName": "Gus Anderson",
+          "grade": null,
+          "height": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://bcpathletics.com/sports/mens-basketball/roster",
+            "inches": 78,
+            "value": "6'6\""
+          },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "bellarmine",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "bcpathletics.com — the school’s Sidearm site, 2026-27 Varsity Basketball roster: 14 players with number, position, class and height (read twice 2026-12-12)",
+          "url": "https://bcpathletics.com/sports/mens-basketball/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://bcpathletics.com/sports/mens-basketball/roster",
         "season": "2026-27",
         "seasonEvidence": "2026-27 Varsity Basketball Roster",
         "listsPlayers": true,
-        "note": "Sidearm site."
+        "note": "Sidearm site. Re-read 2026-12-12: 14 players with number, position, class and height."
       }
     },
     {
@@ -1958,7 +2983,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 12 linked for 9 of the 17 players (1 NCSA, 1 SportsRecruits, 7 Hudl, 3 claimed MaxPreps).",
         "6 rows carry a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-27 varsity roster (Sidearm, read twice) still lists the same 19 names, and MaxPreps still lists nobody. The class, number and height it gives are now on the listed players (19 grades, 16 numbers, 16 heights); Jordan Coney, Owen Schwalbach and Matteo Topalian have “m” in the number place and no position or height (perhaps managers; the site does not say), so no number is kept for them."
       ],
       "players": [
         {
@@ -2107,157 +3132,533 @@
         }
       ],
       "slug": "serra",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "padreathletics.com — the school’s Sidearm site, 2026-27 Varsity Basketball roster: 19 names with class, and position, number and height for 16 (read twice 2026-12-12)",
+          "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27"
+        }
+      ],
       "otherRosters": {
         "status": "listed",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "source": "https://padreathletics.com/sports/mens-basketball/roster/2026-27",
-        "summary": "The school’s athletics site lists these 19 players on its 2026-27 varsity basketball roster. MaxPreps’ 2026-27 Serra roster was emptied between the 2026-11-24 and 2026-11-28 reads (0 athletes, 4 staff). Positions are the site’s own; it gives Jordan Coney, Owen Schwalbach and Matteo Topalian no position.",
+        "summary": "The school’s athletics site lists these 19 players on its 2026-27 varsity basketball roster, with class, and number and height for all but Jordan Coney, Owen Schwalbach and Matteo Topalian, whose number place reads “m” (re-read 2026-12-12). MaxPreps’ 2026-27 Serra roster was emptied between the 2026-11-24 and 2026-11-28 reads (0 athletes, 4 staff) and still lists nobody. Positions are the site’s own; it gives those three no position.",
         "players": [
           {
             "firstName": "Payton",
             "lastName": "Langridge",
-            "position": "forward"
+            "position": "forward",
+            "jersey": "0",
+            "grade": 12,
+            "height": "6'1\""
           },
           {
             "firstName": "Tillman",
             "lastName": "Langridge",
-            "position": "forward"
+            "position": "forward",
+            "jersey": "1",
+            "grade": 12,
+            "height": "6'1\""
           },
           {
             "firstName": "Blake",
             "lastName": "Baldi",
-            "position": "guard"
+            "position": "guard",
+            "jersey": "2",
+            "grade": 12,
+            "height": "5'11\""
           },
           {
             "firstName": "RJ",
             "lastName": "Guldbech",
-            "position": "guard"
+            "position": "guard",
+            "jersey": "3",
+            "grade": 12,
+            "height": "5'8\""
           },
           {
             "firstName": "Cayden",
             "lastName": "Carlos",
-            "position": "guard"
+            "position": "guard",
+            "jersey": "4",
+            "grade": 11,
+            "height": "5'9\""
           },
           {
             "firstName": "Timo",
             "lastName": "Stepanenkov",
-            "position": "forward"
+            "position": "forward",
+            "jersey": "5",
+            "grade": 11,
+            "height": "6'3\""
           },
           {
             "firstName": "Luke",
             "lastName": "De Guzman",
-            "position": "guard"
+            "position": "guard",
+            "jersey": "10",
+            "grade": 11,
+            "height": "6'0\""
           },
           {
             "firstName": "Caleb",
             "lastName": "Bandel",
-            "position": "forward"
+            "position": "forward",
+            "jersey": "11",
+            "grade": 12,
+            "height": "6'5\""
           },
           {
             "firstName": "Rylan",
             "lastName": "Cruz",
-            "position": "guard"
+            "position": "guard",
+            "jersey": "12",
+            "grade": 11,
+            "height": "5'10\""
           },
           {
             "firstName": "Amari",
             "lastName": "Hill",
-            "position": "guard"
+            "position": "guard",
+            "jersey": "13",
+            "grade": 10,
+            "height": "5'10\""
           },
           {
             "firstName": "Nathan",
             "lastName": "Miller",
-            "position": "guard"
+            "position": "guard",
+            "jersey": "14",
+            "grade": 11,
+            "height": "5'9\""
           },
           {
             "firstName": "Aiden",
             "lastName": "Kwan",
-            "position": "guard"
+            "position": "guard",
+            "jersey": "22",
+            "grade": 11,
+            "height": "6'0\""
           },
           {
             "firstName": "Maximo",
             "lastName": "Haas",
-            "position": "forward"
+            "position": "forward",
+            "jersey": "23",
+            "grade": 11,
+            "height": "6'6\""
           },
           {
             "firstName": "Matias",
             "lastName": "Barcelona",
-            "position": "forward"
+            "position": "forward",
+            "jersey": "24",
+            "grade": 11,
+            "height": "6'2\""
           },
           {
             "firstName": "Sam",
             "lastName": "McReynolds",
-            "position": "forward"
+            "position": "forward",
+            "jersey": "33",
+            "grade": 11,
+            "height": "6'8\""
           },
           {
             "firstName": "Roy",
             "lastName": "Simpson",
-            "position": "forward"
+            "position": "forward",
+            "jersey": "34",
+            "grade": 11,
+            "height": "6'3\""
           },
           {
             "firstName": "Jordan",
             "lastName": "Coney",
-            "position": null
+            "position": null,
+            "grade": 11
           },
           {
             "firstName": "Owen",
             "lastName": "Schwalbach",
-            "position": null
+            "position": null,
+            "grade": 12
           },
           {
             "firstName": "Matteo",
             "lastName": "Topalian",
-            "position": null
+            "position": null,
+            "grade": 12
           }
         ]
       },
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://padreathletics.com/sports/mens-basketball/roster/2026-27",
         "season": "2026-27",
-        "seasonEvidence": null,
+        "seasonEvidence": "2026-27 Varsity Basketball Roster",
         "listsPlayers": true,
-        "note": "The page otherRosters reads (listed): The school’s athletics site lists these 19 players on its 2026-27 varsity basketball roster. MaxPreps’ 2026-27 Serra roster was emptied between the 2026-11-24 and 2026-11-28 reads (0 athletes, 4 staff). Positions are the site’s own; it gives Jordan Coney, Owen Schwalbach and Matteo Topalian no posi…"
+        "note": "Sidearm site; it is the page otherRosters reads (listed). Re-read 2026-12-12: 19 names with class, and position, number and height for 16."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 20 linked for 15 of the 16 players (1 NCSA, 15 Hudl, 4 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-27 varsity roster (Sidearm, read twice) lists 15 players and a manager (Chase Yen) with number, position, class and height. 14 are MaxPreps players and every number, grade and position agrees; MaxPreps has no blanks, so nothing is filled. Seven heights differ by an inch and are recorded, MaxPreps kept. The school’s Marquez Gray Jr (#11, grade 12, Guard/Forward) is very likely MaxPreps’ Noah Gray (#11, grade 12, G), but the names differ, so he is not matched."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "888dc14e-4a28-4b6a-8bab-a6172f5e65dc",
+          "playerId": "pb2316162c0",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "5'10\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "5'11\"",
+              "source": "https://shcathletics.com/sports/mens-basketball/roster"
+            }
+          ],
+          "fullName": "Andre Daniels",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "72a374af-d1fb-4ff1-bc85-c9345a10f3bf",
+          "playerId": "pe84413e1cd",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "5'11\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'0\"",
+              "source": "https://shcathletics.com/sports/mens-basketball/roster"
+            }
+          ],
+          "fullName": "Isayah Kennedy",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "9af24a4d-fd21-46af-94f8-fb14b0651516",
+          "playerId": "p8d68beb457",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "5'10\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "5'11\"",
+              "source": "https://shcathletics.com/sports/mens-basketball/roster"
+            }
+          ],
+          "fullName": "Trey Carey",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "836a6ea4-05d0-40fb-9814-73244937e9db",
+          "playerId": "p84efed1910",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "6'3\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'4\"",
+              "source": "https://shcathletics.com/sports/mens-basketball/roster"
+            }
+          ],
+          "fullName": "Ollie Harrison-Curran",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "c0cf0d8b-5183-464c-ae19-8bf54a843c3c",
+          "playerId": "p05115d21bc",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "6'4\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'3\"",
+              "source": "https://shcathletics.com/sports/mens-basketball/roster"
+            }
+          ],
+          "fullName": "Ellis Olson",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "84f6e0b7-bf27-4e71-8ac1-b650c012ce23",
+          "playerId": "p9ef519cd03",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "6'5\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'6\"",
+              "source": "https://shcathletics.com/sports/mens-basketball/roster"
+            }
+          ],
+          "fullName": "Jaden Hector",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "4618a5cd-37a8-46c0-85e8-f22f3800cbdf",
+          "playerId": "pafa8bbce60",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "6'3\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'2\"",
+              "source": "https://shcathletics.com/sports/mens-basketball/roster"
+            }
+          ],
+          "fullName": "Alec Salazar",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "sacred-heart-cathedral",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "shcathletics.com — the school’s Sidearm site, 2026-27 Boys Basketball (Varsity) roster: 15 players and a manager, with number, position, class and height (read twice 2026-12-12)",
+          "url": "https://shcathletics.com/sports/mens-basketball/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://shcathletics.com/sports/mens-basketball/roster",
         "season": "2026-27",
         "seasonEvidence": "2026-27 Boys Basketball (Varsity) Roster",
         "listsPlayers": true,
-        "note": "Sidearm site."
+        "note": "Sidearm site. Re-read 2026-12-12: 15 players and a manager with number, position, class and height."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 23 linked for 14 of the 15 players (5 NCSA, 14 Hudl, 4 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own.",
-        "2026-12-05: the team’s own Instagram (sfhs_boysbasketball) posted its 2026-27 varsity roster graphic (“Saint Francis Varsity Boys Basketball … Official Roster”, captioned “The 2026-2027 Boys Varsity Basketball roster!!”; four days old in the owner’s screenshot, sent 2026-12-05). Its 15 players, numbers and grades are MaxPreps’ 15 exactly (MaxPreps’ “Dalton Beckley, Jr” is its “Dalton Beckley Jr”), so it fills nothing and records no conflict. It names no coach and gives no position or height."
+        "2026-12-05: the team’s own Instagram (sfhs_boysbasketball) posted its 2026-27 varsity roster graphic (“Saint Francis Varsity Boys Basketball … Official Roster”, captioned “The 2026-2027 Boys Varsity Basketball roster!!”; four days old in the owner’s screenshot, sent 2026-12-05). Its 15 players, numbers and grades are MaxPreps’ 15 exactly (MaxPreps’ “Dalton Beckley, Jr” is its “Dalton Beckley Jr”), so it fills nothing and records no conflict. It names no coach and gives no position or height.",
+        "2026-12-12, school roster: the school’s Sidearm roster now shows 2026-2027 (read twice; on 2026-11-28 the newest season was 2025-26) and lists MaxPreps’ 15 players (its Jack Laptalo is the school’s Jackson Laptalo) with number, position, class and height. Every number and grade agrees; MaxPreps has no blanks, so nothing is filled. Four heights differ by an inch and two positions differ (John Weaver: school G, MaxPreps W; Yidi Qin: school W, MaxPreps PG, SG); all are recorded, MaxPreps kept."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "7833b934-060f-4483-aa8f-0c499a81bd62",
+          "playerId": "p93a9cdee2b",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "6'3\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'2\"",
+              "source": "https://sfhsathletics.com/sports/mens-basketball/roster"
+            }
+          ],
+          "fullName": "Gianni Rivas",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "ac2d7ab5-bb57-4622-9b7f-41f836a9a00f",
+          "playerId": "pc57a23d524",
+          "conflicts": [
+            {
+              "field": "position",
+              "kept": "W",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "G",
+              "source": "https://sfhsathletics.com/sports/mens-basketball/roster"
+            }
+          ],
+          "fullName": "John Weaver",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "99f2d7d5-caf6-47b8-822d-d49a5686b99e",
+          "playerId": "pfb9cc987aa",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "6'1\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'2\"",
+              "source": "https://sfhsathletics.com/sports/mens-basketball/roster"
+            }
+          ],
+          "fullName": "James Wilson",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "20d3fc2d-2c29-4af4-ab14-f2ba57b4a29c",
+          "playerId": "p218133b8b1",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "6'4\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'5\"",
+              "source": "https://sfhsathletics.com/sports/mens-basketball/roster"
+            }
+          ],
+          "fullName": "Jackson Corbett",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "e27a0ff3-e3c0-4414-867a-41bf50dc0427",
+          "playerId": "p931d271bde",
+          "conflicts": [
+            {
+              "field": "position",
+              "kept": "PG, SG",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "W",
+              "source": "https://sfhsathletics.com/sports/mens-basketball/roster"
+            }
+          ],
+          "fullName": "Yidi Qin",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "e03a08e9-1163-47b5-8ad3-cd1622f8951b",
+          "playerId": "p9519ffbe99",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "6'4\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'3\"",
+              "source": "https://sfhsathletics.com/sports/mens-basketball/roster"
+            }
+          ],
+          "fullName": "Devin Gates",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "saint-francis",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "sfhsathletics.com — the school’s Sidearm site, 2026-2027 Men’s Varsity Basketball roster: 15 players with number, position, class and height (read twice 2026-12-12)",
+          "url": "https://sfhsathletics.com/sports/mens-basketball/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://sfhsathletics.com/sports/mens-basketball/roster",
-        "season": "2025-26",
-        "seasonEvidence": "2025-26 Men's Varsity Basketball Roster",
+        "season": "2026-27",
+        "seasonEvidence": "2026-2027 Men's Varsity Basketball Roster",
         "listsPlayers": true,
-        "note": "Sidearm site; newest season in selector is 2025-26."
+        "note": "Sidearm site. Re-read 2026-12-12: the selector now shows 2026-2027, with 15 players, number, position, class and height (2025-26 was the newest on 2026-11-28)."
       }
     },
     {
@@ -2265,7 +3666,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 26 linked for 16 of the 17 players (5 NCSA, 5 SportsRecruits, 16 Hudl).",
         "8 rows carry a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-27 varsity roster (Sidearm, read twice) lists MaxPreps’ 17 players (its Grant Coblin, Nick Coblin and Pedro Silva are the school’s Grantham Coblin, Nicholas Coblin and Pedro Godoy Alves Silva) with number and class only, so MaxPreps’ blank positions stay blank. Every number agrees and every grade but two: Sawyer Muzzy and Dominic McDonough are grade 12 on the school’s list and 11 on MaxPreps (recorded, MaxPreps kept; their Hudl profiles say the same)."
       ],
       "players": [
         {
@@ -2328,6 +3729,14 @@
               "source": "https://www.hudl.com/profile/21207229",
               "note": "The player's own Hudl profile, on St. Ignatius College Prep's boys basketball team (Mens Basketball Freshman Red), states class of 2027; MaxPreps' 2026-27 roster shows grade 11, last season's (re-read 2026-11-21).",
               "rosterBehind": true
+            },
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "school-site",
+              "note": "The school’s 2026-27 varsity roster gives grade 12; MaxPreps’ 11 may be last season’s. MaxPreps is kept and the school value recorded.",
+              "other": "12",
+              "source": "https://siwildcats.com/sports/mens-basketball/roster"
             }
           ],
           "fullName": "Sawyer Muzzy",
@@ -2400,6 +3809,14 @@
               "source": "https://www.hudl.com/profile/19855567",
               "note": "The player's own Hudl profile, on St. Ignatius College Prep's boys basketball team (Men's Basketball Varsity), states class of 2027; MaxPreps' 2026-27 roster shows grade 11, last season's (re-read 2026-11-21).",
               "rosterBehind": true
+            },
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "school-site",
+              "note": "The school’s 2026-27 varsity roster gives grade 12; MaxPreps’ 11 may be last season’s. MaxPreps is kept and the school value recorded.",
+              "other": "12",
+              "source": "https://siwildcats.com/sports/mens-basketball/roster"
             }
           ],
           "fullName": "Dominic McDonough",
@@ -2462,15 +3879,23 @@
         }
       ],
       "slug": "st-ignatius",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "siwildcats.com — the school’s Sidearm site, 2026-27 Men’s Basketball (Varsity) roster: 17 players with number and class; no position or height (read twice 2026-12-12)",
+          "url": "https://siwildcats.com/sports/mens-basketball/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://siwildcats.com/sports/mens-basketball/roster",
         "season": "2026-27",
         "seasonEvidence": "2026-27 Men's Basketball (Varsity) Roster",
         "listsPlayers": true,
-        "note": "Sidearm site."
+        "note": "Sidearm site. Re-read 2026-12-12: 17 players with number and class."
       }
     },
     {
@@ -2478,7 +3903,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 18 linked for 13 of the 14 players (2 NCSA, 1 SportsRecruits, 13 Hudl, 2 claimed MaxPreps).",
         "1 row carries a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-27 varsity roster (Sidearm, read twice) lists 15 players with number and class, and height for 13. All 14 MaxPreps players are on it (its Kaydin Ramirez Ramirez is the school’s Kaydin Ramirez, #5, grade 11); MaxPreps’ one blank height, Michael Gonzales’, is blank on the school’s list too, so nothing is filled. Jadon Shabaglian’s grade (school 11, MaxPreps 12), number (#12, MaxPreps #23) and height (6'3\", MaxPreps 6'4\") differ and are recorded, MaxPreps kept; every other value agrees. Trevon Colmon (#1, grade 10, the number and grade of Trey Coleman, who is also on it) is on the school’s list only and is not added."
       ],
       "players": [
         {
@@ -2493,6 +3918,30 @@
               "source": "https://www.hudl.com/profile/20002548",
               "note": "The player's own Hudl profile, on Valley Christian High School's boys basketball team (Boys Varsity Basketball), states class of 2027; MaxPreps' 2026-27 roster shows grade 11, last season's (re-read 2026-11-21).",
               "rosterBehind": true
+            },
+            {
+              "field": "grade",
+              "kept": "12",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "11",
+              "source": "https://gowarriors.net/sports/mens-basketball/roster"
+            },
+            {
+              "field": "jersey",
+              "kept": "23",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "12",
+              "source": "https://gowarriors.net/sports/mens-basketball/roster"
+            },
+            {
+              "field": "height",
+              "kept": "6'4\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6'3\"",
+              "source": "https://gowarriors.net/sports/mens-basketball/roster"
             }
           ],
           "fullName": "Jadon Shabaglian",
@@ -2507,15 +3956,23 @@
         }
       ],
       "slug": "valley-christian",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "gowarriors.net — the school’s Sidearm site, 2026-27 Varsity Men’s Basketball roster: 15 players with number and class, and height for 13; no position (read twice 2026-12-12)",
+          "url": "https://gowarriors.net/sports/mens-basketball/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://gowarriors.net/sports/mens-basketball/roster",
         "season": "2026-27",
         "seasonEvidence": "2026-27 Varsity Men's Basketball Roster",
         "listsPlayers": true,
-        "note": "Sidearm site (linked from vcs.net athletics)."
+        "note": "Sidearm site (linked from vcs.net athletics). Re-read 2026-12-12: 15 players with number and class, height for 13."
       }
     },
     {
@@ -2713,7 +4170,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 18 linked for 14 of the 18 players (1 NCSA, 1 SportsRecruits, 8 Hudl, 8 claimed MaxPreps).",
         "1 row carries a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: looked again for a school roster page and found none (see the team’s schoolRoster note), so every value shown is MaxPreps’ own."
       ],
       "players": [
         {
@@ -2745,8 +4202,8 @@
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "tka.org/athletics/teams/team-details/~athletics-team-id/73 (Basketball - Varsity Boys): heading 'Boys Varsity Basketball Team 2025-2026', head coach and schedule only, no player list."
+        "checkedOn": "2026-12-12",
+        "note": "tka.org/athletics/teams/team-details/~athletics-team-id/73 (Basketball - Varsity Boys): heading 'Boys Varsity Basketball Team 2025-2026', head coach and schedule only, no player list. Re-checked 2026-12-12 (twice): the page still heads “Boys Varsity Basketball Team 2025-2026” and has no player list."
       }
     },
     {
@@ -3179,7 +4636,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 10 linked for 9 of the 16 players (1 NCSA, 6 Hudl, 3 claimed MaxPreps).",
         "6 rows carry a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [
         {
@@ -3331,55 +4788,89 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.aragonathletics.com/sport/basketball/boys/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "aragonathletics.com (Mascot Media, linked from ahs.smuhsd.org) Varsity Boys Basketball roster tab has a school-year selector but lists no players for 2026-27, 2025-26 or 2024-25. ahs.smuhsd.org team page lists coaches only."
+        "note": "aragonathletics.com (Mascot Media, linked from ahs.smuhsd.org) Varsity Boys Basketball roster tab has a school-year selector but lists no players for 2026-27, 2025-26 or 2024-25. ahs.smuhsd.org team page lists coaches only. Re-read 2026-12-12 (twice): the 2026-2027 varsity roster still reads “No information is currently available.”"
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): none linked.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster (VNN, read twice; empty on 2026-11-28) lists the same 15 players with number, grade, height and position. MaxPreps already has every value and all agree but one position, recorded as a disagreement, MaxPreps kept: Lucca Maher (C on the school’s list, G, F on MaxPreps)."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "eedc3107-febb-4aa3-b0bc-95d17489ca2d",
+          "playerId": "p7b5598a0d4",
+          "conflicts": [
+            {
+              "field": "position",
+              "kept": "G, F",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "C",
+              "source": "https://www.burlingameathletics.com/sport/basketball/boys/?tab=roster"
+            }
+          ],
+          "fullName": "Lucca Maher",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "burlingame",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "burlingameathletics.com — the school’s athletics site (VNN), Varsity Boys Basketball roster, school year 2026-2027: 15 players with number, grade, height and a position after the name (read twice 2026-12-12)",
+          "url": "https://www.burlingameathletics.com/sport/basketball/boys/?tab=roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.burlingameathletics.com/sport/basketball/boys/?tab=roster",
         "season": "2026-27",
-        "seasonEvidence": null,
-        "listsPlayers": false,
-        "note": "burlingameathletics.com (linked from bhs.smuhsd.org) Varsity Boys Basketball roster tab has a school-year selector but empty table for 2026-27, 2025-26, 2024-25."
+        "seasonEvidence": "VARSITY BOYS BASKETBALL, school year 2026-2027",
+        "listsPlayers": true,
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12: the roster, empty on 2026-11-28, now lists 15 players with number, grade, height and position."
       }
     },
     {
       "coaches": [],
       "notes": [
-        "No hand-checked addition for this roster yet: every row shown is MaxPreps' own."
+        "No hand-checked addition for this roster yet: every row shown is MaxPreps' own.",
+        "2026-12-12, school roster: the school’s athletics site still has no 2026-27 roster (read twice; its newest list is 2024-25), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "carlmont",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.carlmontathletics.org/sport/boys-basketball/roster?team=boys-basketball-4450300&year=2024-2025",
         "season": "2024-25",
         "seasonEvidence": "Most recent varsity roster with players: 'Boys Varsity Basketball Roster' 2024-2025 (13 players).",
         "listsPlayers": true,
-        "note": "carlmontathletics.org (official VNN/PlayOn site): roster?team=boys-basketball-7811400&year=2026-2027 says 'No roster for 2026-2027 Varsity Boys Basketball'; 2025-2026 varsity (team 5198219) also 'No roster'. Latest populated varsity roster is 2024-2025."
+        "note": "carlmontathletics.org (official VNN/PlayOn site): roster?team=boys-basketball-7811400&year=2026-2027 says 'No roster for 2026-2027 Varsity Boys Basketball'; 2025-2026 varsity (team 5198219) also 'No roster'. Latest populated varsity roster is 2024-2025. Re-read 2026-12-12 (twice): the 2026-2027 roster address (roster?team=boys-basketball-4450300&year=2026-2027) now opens the team’s home page instead of a roster, so 2024-25 is still the newest season with players; nothing from it is used."
       }
     },
     {
       "coaches": [],
       "notes": [
-        "2026-12-03: the Hudl sweep of rows new since 2026-11-25 marked grade conflicts (rosterBehind) where the player's own Hudl page on the school's team states the class a year before MaxPreps' grade."
+        "2026-12-03: the Hudl sweep of rows new since 2026-11-25 marked grade conflicts (rosterBehind) where the player's own Hudl page on the school's team states the class a year before MaxPreps' grade.",
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [
         {
@@ -3411,50 +4902,58 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.hmbhsathletics.com/sport/boys-basketball/roster?team=7813504&year=2026-2027",
         "season": "2026-27",
-        "seasonEvidence": null,
+        "seasonEvidence": "2026-2027 Roster",
         "listsPlayers": false,
-        "note": "hmbhsathletics.com (PlayOn site, linked from hmbhs.cabrillo.us): 'No roster for 2026-2027 Varsity Boys Basketball'; same message for 2025-2026 and 2024-2025."
+        "note": "hmbhsathletics.com (PlayOn site, linked from hmbhs.cabrillo.us): 'No roster for 2026-2027 Varsity Boys Basketball'; same message for 2025-2026 and 2024-2025. Re-read 2026-12-12 (twice): still “No roster for 2026-2027 Varsity Boys Basketball.”"
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 22 linked for 14 of the 16 players (1 NCSA, 2 SportsRecruits, 13 Hudl, 6 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s varsity boys basketball list (read twice) gives 17 players by name and grade level; MaxPreps’ 16 are all on it with the same grade, so nothing is filled (the school gives no positions, which MaxPreps lacks). Dante Vittori (grade 12) is on the school’s list only and is not added."
       ],
       "players": [],
       "slug": "hillsdale",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "hillsdaleathletics.com — the school’s athletics site, boys basketball rosters page, varsity tab: 17 players by first name, last name and grade level; no number or position (read twice 2026-12-12)",
+          "url": "https://www.hillsdaleathletics.com/boysbasketball-rosters"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.hillsdaleathletics.com/boysbasketball-rosters",
         "season": "2026-27",
-        "seasonEvidence": "VARSITY BOYS 2026-27",
+        "seasonEvidence": null,
         "listsPlayers": true,
-        "note": "SportsEngine site; Varsity tab of Boy's Basketball Team Rosters page (loaded via tab)."
+        "note": "The school’s athletics site. Re-read 2026-12-12: 17 players by first name, last name and grade level."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 22 linked for 16 of the 18 players (1 NCSA, 1 SportsRecruits, 13 Hudl, 7 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "menlo-atherton",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.bearsathletics.com/sport/basketball/boys/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "bearsathletics.com (linked from mabears.org) Varsity Boys Basketball roster tab has a school-year selector but empty table for 2026-27, 2025-26, 2024-25."
+        "note": "bearsathletics.com (linked from mabears.org) Varsity Boys Basketball roster tab has a school-year selector but empty table for 2026-27, 2025-26, 2024-25. Re-read 2026-12-12 (twice): the 2026-2027 varsity roster still reads “No information is currently available.”"
       }
     },
     {
@@ -3477,7 +4976,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 18 linked for 11 of the 15 players (2 NCSA, 10 Hudl, 6 claimed MaxPreps).",
         "1 row carries a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own.",
+        "2026-12-12, school roster: looked again for a school roster page and found none (see the team’s schoolRoster note), so every value shown is MaxPreps’ own.",
         "2026-11-25, rows with no grade (README, \"Girls soccer and boys basketball: recruiting\"): 1 more linked for 1 player (1 SportsRecruits)."
       ],
       "players": [
@@ -3510,8 +5009,8 @@
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "woodsidehs.org/athletics/winter-sports/boys-basketball: coaches bios, 2026-27 schedules link to MaxPreps; no roster."
+        "checkedOn": "2026-12-12",
+        "note": "woodsidehs.org/athletics/winter-sports/boys-basketball: coaches bios, 2026-27 schedules link to MaxPreps; no roster. Re-checked 2026-12-12 (twice): still coach bios and “2026-27 Schedules” links to MaxPreps; no roster."
       }
     },
     {
@@ -3519,7 +5018,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 5 linked for 4 of the 6 players (1 NCSA, 4 claimed MaxPreps).",
         "1 row carries a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s athletics site still has no 2026-27 roster (read twice; its newest list is 2024-25), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [
         {
@@ -3551,27 +5050,27 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.capuchinoathletics.com/sport/boys-basketball/roster?team=4450259&year=2024-2025",
         "season": "2024-25",
         "seasonEvidence": "Boys Varsity Basketball Roster - 2024-2025 roster",
         "listsPlayers": true,
-        "note": "capuchinoathletics.com (PlayOn site): 2026-2027 and 2025-2026 varsity pages say \"No roster for ... Varsity Boys Basketball\"; newest roster with players is 2024-2025 (players rendered from page data)."
+        "note": "capuchinoathletics.com (PlayOn site): 2026-2027 and 2025-2026 varsity pages say \"No roster for ... Varsity Boys Basketball\"; newest roster with players is 2024-2025 (players rendered from page data). Re-read 2026-12-12 (twice): the 2026-2027 roster address (roster?team=4450259&year=2026-2027) now opens the team’s home page instead of a roster, so 2024-25 is still the newest season with players; nothing from it is used."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): none linked.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: looked again for a school roster page and found none (see the team’s schoolRoster note), so every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "el-camino-ssf",
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "elcamino.ssfusd.org/athletics/teams-seasons: Basketball (Boys) section says \"Coming soon!\"; no roster or separate athletics site."
+        "checkedOn": "2026-12-12",
+        "note": "elcamino.ssfusd.org/athletics/teams-seasons: Basketball (Boys) section says \"Coming soon!\"; no roster or separate athletics site. Re-checked 2026-12-12 (twice): the Basketball (Boys) section still says “Coming soon!”."
       }
     },
     {
@@ -3593,7 +5092,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 16 linked for 10 of the 15 players (3 NCSA, 4 Hudl, 9 claimed MaxPreps).",
         "1 row carries a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [
         {
@@ -3625,31 +5124,315 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.millsathletics.com/sport/basketball/boys/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "millsathletics.com (linked from mhs.smuhsd.org) Varsity Boys Basketball roster tab has a school-year selector but empty table for 2026-27, 2025-26, 2024-25."
+        "note": "millsathletics.com (linked from mhs.smuhsd.org) Varsity Boys Basketball roster tab has a school-year selector but empty table for 2026-27, 2025-26, 2024-25. Re-read 2026-12-12 (twice): the 2026-2027 varsity roster still reads “No information is currently available.”"
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 18 linked for 11 of the 13 players (1 NCSA, 7 Hudl, 10 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s 2026-2027 varsity roster (VNN, read twice) lists the same 13 players with number, grade, position and height. MaxPreps has every number, grade and position (all agree) and one height; the school’s heights fill the other 12. Rossing Chen’s height differs (school 5'9\", MaxPreps 5'8\") and is recorded, MaxPreps kept. (MaxPreps’ San Mateo rows are the ones carried forward from its last good read.)"
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "1275244d-3446-468f-8407-4a8cca15cc82",
+          "playerId": "p44bce49634",
+          "conflicts": [],
+          "fullName": "Rishi Bangera",
+          "grade": null,
+          "height": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster",
+            "inches": 67,
+            "value": "5'7\""
+          },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "329ae99e-0e35-4b8b-a310-a9bdd4b5b590",
+          "playerId": "pf28891d601",
+          "conflicts": [],
+          "fullName": "Aditya Parashar",
+          "grade": null,
+          "height": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster",
+            "inches": 68,
+            "value": "5'8\""
+          },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "36214f45-7904-47f4-92a8-7eb9f5332ae4",
+          "playerId": "p392596523e",
+          "conflicts": [],
+          "fullName": "Matthew Mendoza",
+          "grade": null,
+          "height": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster",
+            "inches": 69,
+            "value": "5'9\""
+          },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "32ef8715-d97f-4955-a750-f65261dca9a2",
+          "playerId": "p6538b4f26d",
+          "conflicts": [],
+          "fullName": "Neel Bangera",
+          "grade": null,
+          "height": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster",
+            "inches": 70,
+            "value": "5'10\""
+          },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "1f0d3754-1ace-4784-93d7-28043605faee",
+          "playerId": "p5df254ac56",
+          "conflicts": [],
+          "fullName": "Elijah Wong",
+          "grade": null,
+          "height": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster",
+            "inches": 67,
+            "value": "5'7\""
+          },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "eff55041-251e-42ac-bc64-b4c80ad98479",
+          "playerId": "p944f94edab",
+          "conflicts": [
+            {
+              "field": "height",
+              "kept": "5'8\"",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "5'9\"",
+              "source": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster"
+            }
+          ],
+          "fullName": "Rossing Chen",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "3136a823-0f52-4fb8-bc2b-3743bb48a96f",
+          "playerId": "p583c3d579a",
+          "conflicts": [],
+          "fullName": "Apollo Lee",
+          "grade": null,
+          "height": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster",
+            "inches": 72,
+            "value": "6'0\""
+          },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "fd5ef2a4-9fd5-40d2-9b7b-21d6e7769d21",
+          "playerId": "pbe94c2c409",
+          "conflicts": [],
+          "fullName": "Nate Zhu",
+          "grade": null,
+          "height": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster",
+            "inches": 67,
+            "value": "5'7\""
+          },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "246e78aa-023b-45ad-b4f6-5dde3d5a3e09",
+          "playerId": "pfb32a7a55e",
+          "conflicts": [],
+          "fullName": "Jaxon Patel",
+          "grade": null,
+          "height": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster",
+            "inches": 74,
+            "value": "6'2\""
+          },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "bd2bebf2-9490-4936-a557-b6299ed75881",
+          "playerId": "pfd0069934c",
+          "conflicts": [],
+          "fullName": "Daniel Villeda",
+          "grade": null,
+          "height": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster",
+            "inches": 75,
+            "value": "6'3\""
+          },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "b9877faf-42fc-481e-99e1-73f1253ad9f9",
+          "playerId": "p40b213378f",
+          "conflicts": [],
+          "fullName": "Julio Zepeda",
+          "grade": null,
+          "height": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster",
+            "inches": 71,
+            "value": "5'11\""
+          },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "e4202101-c425-4d0c-bfa3-84ccb9df097a",
+          "playerId": "p29cda69273",
+          "conflicts": [],
+          "fullName": "CJ Shaumkel",
+          "grade": null,
+          "height": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster",
+            "inches": 76,
+            "value": "6'4\""
+          },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "7835503d-b876-4363-a356-d437924c305b",
+          "playerId": "pe80603ed6a",
+          "conflicts": [],
+          "fullName": "Tui Shaumkel",
+          "grade": null,
+          "height": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster",
+            "inches": 74,
+            "value": "6'2\""
+          },
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "san-mateo",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "sanmateoathletics.org — the school’s athletics site (VNN), Varsity Boys Basketball roster, school year 2026-2027: 13 players with number and grade, and a position and height after each name (read twice 2026-12-12)",
+          "url": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.sanmateoathletics.org/sport/basketball/boys/?tab=roster",
         "season": "2026-27",
-        "seasonEvidence": "Varsity Boys Basketball ROSTER, SCHOOL YEAR: 2026-2027",
+        "seasonEvidence": "VARSITY BOYS BASKETBALL ROSTER, school year 2026-2027",
         "listsPlayers": true,
-        "note": "Mascot Media site linked from smhs.smuhsd.org; roster table loads for Varsity level, 2026-2027 selected."
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12: 13 players with number, grade, position and height."
       }
     },
     {
@@ -3669,19 +5452,20 @@
     {
       "coaches": [],
       "notes": [
-        "No hand-checked addition for this roster yet: every row shown is MaxPreps' own."
+        "No hand-checked addition for this roster yet: every row shown is MaxPreps' own.",
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "terra-nova",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.terranovasports.com/sport/boys-basketball/roster?team=7817115&year=2026-2027",
         "season": "2026-27",
-        "seasonEvidence": null,
+        "seasonEvidence": "2026-2027 Roster",
         "listsPlayers": false,
-        "note": "terranovasports.com (PlayOn site, linked from tnhs.juhsd.net): 'No roster for 2026-2027 Varsity Boys Basketball'; same for 2025-2026 and 2024-2025."
+        "note": "terranovasports.com (PlayOn site, linked from tnhs.juhsd.net): 'No roster for 2026-2027 Varsity Boys Basketball'; same for 2025-2026 and 2024-2025. Re-read 2026-12-12 (twice): still “No roster for 2026-2027 Varsity Boys Basketball.”"
       }
     },
     {
@@ -3704,7 +5488,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 14 linked for 10 of the 14 players (1 NCSA, 8 Hudl, 5 claimed MaxPreps).",
         "8 rows carry a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [
         {
@@ -3904,12 +5688,12 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.aptosathletics.com/sport/basketball/boys/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "aptosathletics.com (official AHS athletics site, linked from aptoshs.net) Varsity Boys Basketball roster tab has a school-year selector but empty table for 2026-27, 2025-26, 2024-25."
+        "note": "aptosathletics.com (official AHS athletics site, linked from aptoshs.net) Varsity Boys Basketball roster tab has a school-year selector but empty table for 2026-27, 2025-26, 2024-25. Re-read 2026-12-12 (twice): the 2026-2027 varsity roster still reads “No information is currently available.”"
       }
     },
     {
@@ -4011,7 +5795,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (the boys basketball recruiting round): 6 linked for 6 of the 7 players (4 Hudl, 2 claimed MaxPreps).",
         "3 rows carry a grade conflict: a page that names the school states a class one year ahead of the grade MaxPreps' 2026-27 roster shows, which is last season's. The roster keeps MaxPreps' grade.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s team page (read twice) still lists 8 varsity names under “2026/27 VARSITY ROSTER”, MaxPreps’ 8 (its Avier Bray-Zoreque is written Avier Blay-Zure), with no grade, number, position or height, so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [
         {
@@ -4091,12 +5875,12 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/basketball-boys",
         "season": "2026-27",
         "seasonEvidence": "2026/27 VARSITY ROSTER",
         "listsPlayers": true,
-        "note": "Apptegy team page on district domain; roster is a name list under the heading."
+        "note": "Apptegy team page on district domain; roster is a name list under the heading. Re-read 2026-12-12 (twice): the same 8 varsity names, and an 11-name JV list under “2026/27 JV ROSTER”."
       }
     },
     {
@@ -4198,7 +5982,8 @@
     {
       "coaches": [],
       "notes": [
-        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): 8 linked for 8 of the 10 players (8 Hudl); 3 rows carry a rosterBehind grade conflict."
+        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): 8 linked for 8 of the 10 players (8 Hudl); 3 rows carry a rosterBehind grade conflict.",
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s 2026-27 roster (Sidearm, read twice) lists MaxPreps’ 10 players with number and class. Jacob Diaz’s and Patrick Driscoll’s blank grades take the school’s (12). Four grades are one above MaxPreps’ and are recorded, MaxPreps kept: Tai Suich, Chase Amaral and Santiago Vides (12; MaxPreps 11) and Ashton Marshall (11; MaxPreps 10). Every number agrees; the page gives no positions or heights."
       ],
       "players": [
         {
@@ -4213,6 +5998,14 @@
               "source": "https://www.hudl.com/profile/29006495",
               "note": "The player's own Hudl profile, on Palma High School's boys basketball team (PHS Palma Basketball, 2025-2026), states class of 2028; MaxPreps' 2026-27 roster shows grade 10, last season's (read 2026-11-25).",
               "rosterBehind": true
+            },
+            {
+              "field": "grade",
+              "kept": "10",
+              "kind": "school-site",
+              "note": "The school’s 2026-27 varsity roster gives grade 11; MaxPreps’ 10 may be last season’s. MaxPreps is kept and the school value recorded.",
+              "other": "11",
+              "source": "https://palmaathletics.org/sports/mens-basketball/roster"
             }
           ],
           "fullName": "Ashton Marshall",
@@ -4237,6 +6030,14 @@
               "source": "https://www.hudl.com/profile/20011018",
               "note": "The player's own Hudl profile, on Palma High School's boys basketball team (PHS Palma Basketball, 2023-2026), states class of 2027; MaxPreps' 2026-27 roster shows grade 11, last season's (read 2026-11-25).",
               "rosterBehind": true
+            },
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "school-site",
+              "note": "The school’s 2026-27 varsity roster gives grade 12; MaxPreps’ 11 may be last season’s. MaxPreps is kept and the school value recorded.",
+              "other": "12",
+              "source": "https://palmaathletics.org/sports/mens-basketball/roster"
             }
           ],
           "fullName": "Chase Amaral",
@@ -4261,6 +6062,14 @@
               "source": "https://www.hudl.com/profile/20010487",
               "note": "The player's own Hudl profile, on Palma High School's boys basketball team (PHS Palma Basketball, 2025-2026; PHS Boys Freshman Basketball, 2023-2026), states class of 2027; MaxPreps' 2026-27 roster shows grade 11, last season's (read 2026-11-25).",
               "rosterBehind": true
+            },
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "school-site",
+              "note": "The school’s 2026-27 varsity roster gives grade 12; MaxPreps’ 11 may be last season’s. MaxPreps is kept and the school value recorded.",
+              "other": "12",
+              "source": "https://palmaathletics.org/sports/mens-basketball/roster"
             }
           ],
           "fullName": "Santiago Vides",
@@ -4272,42 +6081,125 @@
           "note": null,
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "182822c4-da4c-44a4-ac68-bde3127d3d54",
+          "playerId": "pd80b4250ca",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "school-site",
+              "note": "The school’s 2026-27 varsity roster gives grade 12; MaxPreps’ 11 may be last season’s. MaxPreps is kept and the school value recorded.",
+              "other": "12",
+              "source": "https://palmaathletics.org/sports/mens-basketball/roster"
+            }
+          ],
+          "fullName": "Tai Suich",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "df077dc2-b875-4171-9154-84c52d3fe19f",
+          "playerId": "p784dc77c9b",
+          "conflicts": [],
+          "fullName": "Jacob Diaz",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://palmaathletics.org/sports/mens-basketball/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "ddde8bcf-d47b-4550-8f74-55b72ee1105f",
+          "playerId": "p73e6f264c5",
+          "conflicts": [],
+          "fullName": "Patrick Driscoll",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://palmaathletics.org/sports/mens-basketball/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
         }
       ],
       "slug": "palma",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "palmaathletics.org — the school’s Sidearm site, 2026-27 Boys Basketball roster: 10 players with number and class; no position or height (read twice 2026-12-12)",
+          "url": "https://palmaathletics.org/sports/mens-basketball/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://palmaathletics.org/sports/mens-basketball/roster",
         "season": "2026-27",
         "seasonEvidence": "2026-27 Boys Basketball Roster",
         "listsPlayers": true,
-        "note": "Sidearm site."
+        "note": "Sidearm site. Re-read 2026-12-12: 10 players with number and class."
       }
     },
     {
       "coaches": [],
       "notes": [
-        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): none linked."
+        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): none linked.",
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists 10 names, each with a grade on the player’s profile (read twice) and no number or position, and none of them is one of MaxPreps’ 13 (whose grades are all blank). Nothing is filled and none of the school’s names is added; which of the two lists is this season’s Salinas varsity is for a person to settle."
       ],
       "players": [],
       "slug": "salinas",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "salinascowboys.com — Home Campus, Basketball, Boys, Varsity roster, season selector on 2026-27: 10 names; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.salinascowboys.com/varsity/basketball-boys/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.salinascowboys.com/varsity/basketball-boys/roster",
         "season": "2026-27",
-        "seasonEvidence": "Basketball, Boys Varsity Roster, season selector 2026-27 (selected)",
+        "seasonEvidence": "Basketball, Boys, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "HomeCampus site linked from shs.salinasuhsd.org."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 10 names; grade, number and position are on each player’s profile page."
       }
     },
     {
       "coaches": [],
       "notes": [
-        "2026-12-03: the Hudl sweep of rows new since 2026-11-25 marked grade conflicts (rosterBehind) where the player's own Hudl page on the school's team states the class a year before MaxPreps' grade."
+        "2026-12-03: the Hudl sweep of rows new since 2026-11-25 marked grade conflicts (rosterBehind) where the player's own Hudl page on the school's team states the class a year before MaxPreps' grade.",
+        "2026-12-12, school roster: the school’s boys basketball page still has an empty varsity roster panel (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [
         {
@@ -4387,12 +6279,12 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.oakwoodway.org/athletics/teams-schedules/high-school/boys-basketball",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "oakwoodway.org/athletics/teams-schedules/high-school/boys-basketball (Oakwood School, Morgan Hill): Varsity section has Schedule/Coaches/Roster panels; Coaches says 'There is no information for this team' and the Roster panel is empty. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.)"
+        "note": "oakwoodway.org/athletics/teams-schedules/high-school/boys-basketball (Oakwood School, Morgan Hill): Varsity section has Schedule/Coaches/Roster panels; Coaches says 'There is no information for this team' and the Roster panel is empty. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.) Re-read 2026-12-12 (twice): the Varsity Roster panel is still empty and Coaches still says “There is no information for this team.”"
       }
     },
     {
@@ -4724,25 +6616,35 @@
     {
       "coaches": [],
       "notes": [
-        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): 10 linked for 10 of the 12 players (10 Hudl)."
+        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): 10 linked for 10 of the 12 players (10 Hudl).",
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 still lists only 4 names, each with a grade on the player’s profile (read twice) and no number or position: MaxPreps’ Francis John Iguban, Benjamin Rose, Johnny Jordan and Edward Torres (the school’s John Jordan and Eddie Torres). Every grade agrees and MaxPreps has them all, so nothing is filled."
       ],
       "players": [],
       "slug": "st-francis-watsonville",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "stfrancisscp.homecampus.com — Home Campus, Basketball, Boys, Varsity roster, season selector on 2026-27: 4 names; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://stfrancisscp.homecampus.com/varsity/basketball-boys/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://stfrancisscp.homecampus.com/varsity/basketball-boys/roster",
         "season": "2026-27",
-        "seasonEvidence": "Basketball, Boys Varsity Roster, season selector 2026-27 (selected)",
+        "seasonEvidence": "Basketball, Boys, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Official athletics site (HomeCampus) linked as Athletics from stfrancishigh.net via sharks.stfrancishigh.net; only 4 players listed so far."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 4 names; grade, number and position are on each player’s profile page."
       }
     },
     {
       "coaches": [],
       "notes": [
-        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): 2 linked for 2 of the 8 players (2 Hudl); 1 rows carry a rosterBehind grade conflict."
+        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): 2 linked for 2 of the 8 players (2 Hudl); 1 rows carry a rosterBehind grade conflict.",
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [
         {
@@ -4774,30 +6676,164 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.watsonvilleathletics.com/sport/basketball/boys/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "watsonvilleathletics.com (linked from watsonvillehs.net) Varsity Boys Basketball roster tab has a school-year selector but empty table for 2026-27, 2025-26, 2024-25."
+        "note": "watsonvilleathletics.com (linked from watsonvillehs.net) Varsity Boys Basketball roster tab has a school-year selector but empty table for 2026-27, 2025-26, 2024-25. Re-read 2026-12-12 (twice): the 2026-2027 varsity roster still reads “No information is currently available.”"
       }
     },
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the basketball build yet (PCAL and PSAL teams added 2026-11-25)."
+        "2026-12-12, school roster: MaxPreps lists nobody for Everett Alvarez’s varsity, and the school’s 2026-2027 roster, empty on 2026-11-28, now lists 17 players with grade and number (15 seniors; the 2025-26 list, read the same day for comparison, is a different team, on which Jared Gil was a junior and Damien Aguilar-Reyes a freshman). It is the team’s listed roster (otherRosters), as the rule for a team MaxPreps lists nobody for has it."
       ],
       "players": [],
       "slug": "everett-alvarez",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "everettalvarezathletics.com — the school’s athletics site, Varsity Boys Basketball roster, school year 2026-2027: 17 players with grade and a number for 16 (read twice 2026-12-12)",
+          "url": "https://www.everettalvarezathletics.com/sport/basketball/boys/?tab=roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.everettalvarezathletics.com/sport/basketball/boys/?tab=roster",
-        "season": "2025-26",
-        "seasonEvidence": "Varsity Boys Basketball roster tab: school year 2026-2027 returns an empty roster table; school year 2025-2026 shows 17 players (e.g. 'DAMIEN AGUILAR-REYES', grades FRESHMAN-SENIOR).",
+        "season": "2026-27",
+        "seasonEvidence": "VARSITY BOYS BASKETBALL, SCHOOL YEAR: 2026-2027 selected; 17 players",
         "listsPlayers": true,
-        "note": "everettalvarezathletics.com (official rSchoolToday-style site) roster endpoint RefreshRosterAthleteStyle1ViewComponent/113279 for 2026-2027 (empty) and 2025-2026 (populated). eahs.salinasuhsd.org athletics has no roster; alvarezeagles.com shows 'School Not Found'. The URL opens on 2026-27, which lists nobody yet; 2025-26 is the newest season with players."
+        "note": "everettalvarezathletics.com (the school’s athletics site). Re-read 2026-12-12: the 2026-2027 roster, empty on 2026-11-28, now lists 17 players with grade and number; it is the page otherRosters reads (listed)."
+      },
+      "otherRosters": {
+        "status": "listed",
+        "checkedOn": "2026-12-12",
+        "source": "https://www.everettalvarezathletics.com/sport/basketball/boys/?tab=roster",
+        "summary": "The school’s athletics site (everettalvarezathletics.com) lists these 17 players on its 2026-2027 Varsity Boys Basketball roster, with grade and, for all but Jaylen Ward, a number (read twice 2026-12-12; the same page listed nobody for 2026-2027 on 2026-11-28). MaxPreps lists nobody. Names are written in capitals on the page; it gives no position or height.",
+        "players": [
+          {
+            "firstName": "Jaylen",
+            "lastName": "Ward",
+            "position": null,
+            "grade": 12
+          },
+          {
+            "firstName": "Jared",
+            "lastName": "Gil",
+            "position": null,
+            "jersey": "0",
+            "grade": 12
+          },
+          {
+            "firstName": "Christopher",
+            "lastName": "Montoya",
+            "position": null,
+            "jersey": "1",
+            "grade": 12
+          },
+          {
+            "firstName": "Adrian",
+            "lastName": "Estrada",
+            "position": null,
+            "jersey": "2",
+            "grade": 12
+          },
+          {
+            "firstName": "Sean",
+            "lastName": "Chavez",
+            "position": null,
+            "jersey": "5",
+            "grade": 12
+          },
+          {
+            "firstName": "Isaiah",
+            "lastName": "Reyes",
+            "position": null,
+            "jersey": "9",
+            "grade": 12
+          },
+          {
+            "firstName": "George",
+            "lastName": "Ortiz",
+            "position": null,
+            "jersey": "10",
+            "grade": 12
+          },
+          {
+            "firstName": "Justin",
+            "lastName": "Lizaola",
+            "position": null,
+            "jersey": "11",
+            "grade": 12
+          },
+          {
+            "firstName": "Kian",
+            "lastName": "Vener Silao",
+            "position": null,
+            "jersey": "12",
+            "grade": 12
+          },
+          {
+            "firstName": "Angel",
+            "lastName": "Cisneros-Becerra",
+            "position": null,
+            "jersey": "15",
+            "grade": 12
+          },
+          {
+            "firstName": "Kai",
+            "lastName": "Cabutage",
+            "position": null,
+            "jersey": "20",
+            "grade": 12
+          },
+          {
+            "firstName": "Aaron",
+            "lastName": "Cortes",
+            "position": null,
+            "jersey": "21",
+            "grade": 11
+          },
+          {
+            "firstName": "Jonathan",
+            "lastName": "Desoito",
+            "position": null,
+            "jersey": "22",
+            "grade": 12
+          },
+          {
+            "firstName": "Juan",
+            "lastName": "Herrera-Rodriguez",
+            "position": null,
+            "jersey": "23",
+            "grade": 12
+          },
+          {
+            "firstName": "Devin",
+            "lastName": "Olivares",
+            "position": null,
+            "jersey": "24",
+            "grade": 12
+          },
+          {
+            "firstName": "Jayden",
+            "lastName": "Mendez",
+            "position": null,
+            "jersey": "30",
+            "grade": 12
+          },
+          {
+            "firstName": "Damien",
+            "lastName": "Aguilar-Reyes",
+            "position": null,
+            "jersey": "33",
+            "grade": 10
+          }
+        ]
       }
     },
     {
@@ -5255,19 +7291,28 @@
     {
       "coaches": [],
       "notes": [
-        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): none linked."
+        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): none linked.",
+        "2026-12-12, school roster: the school’s Google Doc roster for 2026-2027 (read twice) still lists the same 15 players with grade (MaxPreps’ Sky Stewart is its Skylar Stewart); every grade agrees and MaxPreps has them all, so nothing is filled. It gives no number, position or height."
       ],
       "players": [],
       "slug": "design-tech",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "docs.google.com — the Google Doc the school’s athletics site links as its varsity team roster, “2026-2027 VARSITY BOYS BASKETBALL ROSTER”: 15 players with grade (read twice 2026-12-12, as plain text)",
+          "url": "https://docs.google.com/document/d/1t4jT0yR6D6bDNeQzhuixTovaBvyUFBSWxOEmflUKIiQ"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://docs.google.com/document/d/1t4jT0yR6D6bDNeQzhuixTovaBvyUFBSWxOEmflUKIiQ",
         "season": "2026-27",
         "seasonEvidence": "2026-2027 VARSITY BOYS BASKETBALL ROSTER",
         "listsPlayers": true,
-        "note": "A Google Doc, linked as “Varsity Team Roster” from the school’s athletics site (dtechathletics.com/winter); 15 players, read 2026-11-28."
+        "note": "A Google Doc, linked as “Varsity Team Roster” from the school’s athletics site (dtechathletics.com/winter). Re-read 2026-12-12 (twice, as plain text): the same 15 players with grade; it also names the coaches and two team managers."
       }
     },
     {
@@ -5357,19 +7402,19 @@
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the basketball build yet (PCAL and PSAL teams added 2026-11-25)."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "kipp-san-jose",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.ksjcathletics.com/sport/boys-basketball/roster?team=7898350&year=2026-2027",
         "season": "2026-27",
-        "seasonEvidence": null,
+        "seasonEvidence": "2026-2027 Roster",
         "listsPlayers": false,
-        "note": "Official athletics site (PlayOn/VNN) linked from kippnorcal.org: https://www.ksjcathletics.com/sport/boys-basketball/roster?team=7898350&year=2026-2027 shows heading 'Boys Varsity Basketball Roster 2026-2027' with only coach Josue Gil-Fernandez and the text 'No roster for 2026-2027 Varsity Boys Basketball'. Page exists but has no players."
+        "note": "Official athletics site (PlayOn/VNN) linked from kippnorcal.org: https://www.ksjcathletics.com/sport/boys-basketball/roster?team=7898350&year=2026-2027 shows heading 'Boys Varsity Basketball Roster 2026-2027' with only coach Josue Gil-Fernandez and the text 'No roster for 2026-2027 Varsity Boys Basketball'. Page exists but has no players. Re-read 2026-12-12 (twice): still “No roster for 2026-2027 Varsity Boys Basketball.”"
       }
     },
     {
