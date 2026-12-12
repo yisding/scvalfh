@@ -1827,6 +1827,10 @@ into its server code, each imported by its read module, so no server reads `data
 | `data/field-hockey/sds-brackets-2026.json` | `lib/postseason/sds-bracket.ts` |
 | `data/field-hockey/instagram.json` (teams' and clubs' official Instagram accounts) | `lib/social/instagram.ts` |
 
+Nor is volleyball's NCVA event file (`data/volleyball/ncva-<key>-<season>.json`, "Girls volleyball"): it is
+read with `node:fs` while the pages are prerendered (`lib/ncva/ncva.ts`) and never imported, so the Worker does not
+carry it.
+
 `data/field-hockey/claims.json` is not one of the seventeen, and neither is `data/<sport>/claims.json`. It is the
 pipeline's working state, written beside each snapshot by `pnpm fetch-data` and read only by the
 next `fetch-data` run (with `node:fs`, in `lib/claims/file.ts`); no build imports it and the site
@@ -2075,6 +2079,7 @@ SCVAL_SPORT=volleyball pnpm fetch-player-stats                   # data/volleyba
 SCVAL_SPORT=volleyball pnpm fetch-prior-season                   # data/volleyball/prior-season.json (2025, seeds the ratings)
 SCVAL_SPORT=volleyball pnpm fetch-prior-players                  # data/volleyball/prior-players.json
 SCVAL_SPORT=volleyball pnpm build-history --from tests/fixtures/volleyball/scval-history   # data/volleyball/history-2025-26.json
+pnpm fetch-ncva --event power-league --season archive           # data/volleyball/ncva-power-league-2025-26.json (about 5 minutes)
 SCVAL_SPORT=volleyball pnpm build                                # or pnpm build:vinext / build:cloudflare
 SCVAL_SPORT=volleyball pnpm exec tsx scripts/assert-prerender.ts # and assert-budgets, assert-copy
 ```
@@ -2153,6 +2158,35 @@ other address of the build keeps its page: `tests/sitemap-club-home.test.ts` hol
 from before the switch (`tests/fixtures/volleyball/sitemap-before-club-home.json`) but `/` to a prerendered page
 of the same kind. The test and its fixture last until the build rolls to 2027-28 ("Rolling a build to a new
 season", step 2). The hub's league blocks, the league's pages and the refresh are later pull requests of the plan.
+
+**The NCVA event file** (2026-12-12; docs/MULTI-SPORT.md, "Ready to build", item 3). `pnpm fetch-ncva` reads one NCVA
+event whole from TM2Sign's public API (DATA-SOURCES §1.18) into `data/volleyball/ncva-<key>-<season>.json`: its age
+groups, rounds, groups, pools and brackets, sites and courts, teams, matches with each set's points, and the league
+standings. Which event a key and a season slot name is `lib/ncva/events.ts`'s registry (`power-league`: the 2026
+Power League, event 2136, as the build's archive season 2025-26). An archive entry keeps the 13s through 18s, a
+current one the 14s through 18s: last season's 13s are this season's freshmen, and 20 ties in `clubs.json` cite a
+13s row of 2136 (the plan's review, 2026-12-12). The file's name follows from the build's season
+(`seasonFileNames(...).ncvaEvents`, `lib/sports/seasons.ts`). It reads one request a second as the other TM2Sign
+fetch does (`lib/sources/http.ts`): 286 requests and about five minutes for event 2136, a file of 3.5 MB (349 KB
+gzip), one record a line. It writes only when what the file shows changes (`ncvaContentKey`), writes nothing for an
+event whose public results flag has never been on, leaves out the results of a round or event whose flag is off, and
+exits 3 after a write that found a flag turned off. A write is whole or none (a temporary file beside the file,
+renamed over it). It refuses (exit 1, nothing written) a read that would drop a
+scored match (`--allow-dropped-scores` accepts one once a person has looked), and one that loses a standings line no
+flag explains or more matches or team rows than a live season loses, 1 % of the committed file's and at least 5
+(`--allow-losses`); fewer lost matches or rows are written and listed. `--dry-run`, `--out` and `--fetched-at` as
+the other fetches take them; `--capture <file>` keeps every answer of the read (on a dry run and a failure too; a
+`<file>` that is an event file, a registered event's committed file or the run's `--out`, is refused before the read
+as a usage error), `--replay <file> --out <path>` builds from such a file with no request (an `--out` that is a
+registered event's committed file, by path or realpath, is refused the same way), and `--rejoin` applies
+`club-rosters.json`'s `clubSlugs` to the committed file again with no request. The run prints the sets with a side
+over 99, a typing error at the source the file keeps as stated (DATA-SOURCES §1.18). A team is a USA
+Volleyball code within the event (its slug the code, lowercased), or one row (`<key>-<row id>`) when it has no code
+or when one code names two rows of one age group with two different `club_team_id`s; every row id is kept on its team,
+and its club record is the one any of its rows' clubs maps to.
+**The file is read at build time only** (`lib/ncva/ncva.ts`, with `node:fs`, never imported), so it is never in the
+Cloudflare Worker: a page that shows it is prerendered (`dynamicParams = false`), and on the Worker the loader gives
+no events. `tests/ncva-file.test.ts` fails on any import of an `ncva-*.json` file. No page shows it yet.
 
 Not done yet: the hosting project and its domain, the CCS Volleyball Bylaws'
 allocation of the field, and the smoke and axe passes on this build. Both scripts follow the home switch
@@ -3767,7 +3801,11 @@ object, and `lib/sports/seasons.ts` computes what is named after a season from a
    sport's imports in `lib/history/history.ts`, and set the season object's `archive`. The page is
    `app/history/[season]/`, so its address follows `archive` (`/history/2026-27`), and every link to it reads
    `ARCHIVE_PATH`. Two gate scripts cannot import that and write the address out: `scripts/a11y-axe.mjs` and
-   `scripts/smoke-server.sh`. The archive holds one season: the old address becomes a 404.
+   `scripts/smoke-server.sh`. The archive holds one season: the old address becomes a 404. In the volleyball build
+   the NCVA event files move with it: `lib/ncva/events.ts` names each event by season slot (`current`, `archive`), so
+   each entry's `eventId` is changed to the event its slot names in the new season, the files are fetched under
+   their new names (`pnpm fetch-ncva`) and the old ones deleted; nothing imports them, and step 3's test lists the
+   names `seasonFileNames` computes.
 7. **The season's dates and league facts**: each section's `seasonWindow` and key dates and each league's config
    (`lib/league-config/**`; MaxPreps' league ids change every season), and the refresh workflow's months and, for
    field hockey, `SEASON_START` / `SEASON_END` in `.github/workflows/update-data.yml`, which

@@ -7,10 +7,13 @@
  * calendar year a parser adds to a date printed without one (`seasonStartYear`). A file a page imports is still a
  * static import with its name spelled out, because a bundler needs the literal: tests/season-names.test.ts fails
  * when one of those is not the name computed here, and README "Rolling a build to a new season" is the procedure.
+ * The NCVA event files (lib/ncva/) are the exception: they are read at build time by their computed name, never
+ * imported (lib/ncva/ncva.ts says why), so their names are used as computed here.
  *
- * An import-free leaf apart from the sport definitions.
+ * An import-free leaf apart from the sport definitions and the NCVA event registry (itself import-free).
  */
 
+import { NCVA_EVENTS, ncvaFileName } from '../ncva/events';
 import { BASKETBALL_BOYS_SEASON } from './basketball';
 import type { SportId } from './current';
 import { FIELD_HOCKEY_GIRLS_SEASON } from './field-hockey';
@@ -62,14 +65,18 @@ export function officialSchedulePath(sport: SportId, league: string): string {
 }
 
 /**
- * The season-named files in data/<sport>/ that the pages import: the section bracket files (lib/postseason/) are
- * the season's own, and the archive's two (lib/history/history.ts) are the archived season's.
+ * The season-named files in data/<sport>/ that the pages read: the section bracket files (lib/postseason/) are
+ * the season's own, and the archive's two (lib/history/history.ts) are the archived season's; those four are
+ * imported. `ncvaEvents` are the volleyball build's NCVA event files (lib/ncva/events.ts), each
+ * `ncva-<key>-<season>.json` for its entry's season (`seasonSpan` for `current`, `archiveSeason` for `archive`),
+ * read at build time by lib/ncva/ncva.ts and never imported; [] in every other build.
  */
 export function seasonFileNames(sport: SportId): {
   readonly ccsBracket: string;
   readonly sdsBrackets: string;
   readonly history: string;
   readonly historyBrackets: string;
+  readonly ncvaEvents: readonly string[];
 } {
   const year = seasonStartYear(sport);
   const archive = archiveSeason(sport);
@@ -78,5 +85,9 @@ export function seasonFileNames(sport: SportId): {
     sdsBrackets: `sds-brackets-${year}.json`,
     history: `history-${archive}.json`,
     historyBrackets: `history-brackets-${archive}.json`,
+    ncvaEvents:
+      sport === 'volleyball'
+        ? NCVA_EVENTS.map((e) => ncvaFileName(e.key, e.season === 'current' ? seasonSpan(sport) : archive))
+        : [],
   };
 }
