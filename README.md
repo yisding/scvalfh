@@ -1259,20 +1259,19 @@ pages its `sources` and `resources` cite (the SF Hawks list and the Stick Togeth
 new events), edit the file by hand, move `capturedAt` to the day you read them, and run `pnpm test`.
 
 **Volleyball's file** (2026-12-06) holds the NCVA's girls' events of the 2026-27 club season that the plan lists
-(docs/MULTI-SPORT.md, "Club volleyball on the volleyball build"): **8 events** (the Girls' Power League with its 28
-days, the Premier League, the Golden State Challenge, Presidents Day, March Madness, the Girls' Far Western National
-Qualifier with its nine days in Reno, the Bid Tournament and the Sunset Cup) and **4 places** (the NCVA's calendar of
+(docs/MULTI-SPORT.md, "Club volleyball on the volleyball build"): **9 events** (the Girls' Power League with its 28
+days, the Premier League, the Golden State Challenge, Presidents Day, the Girls 18s Sierra National Qualifier, March
+Madness, the Girls' Far Western National Qualifier with its nine days in Reno, the Bid Tournament and the Sunset Cup) and **4 places** (the NCVA's calendar of
 events, its Power League and Premier League pages and its venues page). It was read by hand on 2026-12-06 from
 TM2Sign's public list of the NCVA's events (`https://tm2sign.com/api/public/events?filter[company_id]=11&limit=100`,
-pages 1 and 2, and events 2580 to 2582, which the list leaves out) and from ncva.com's calendar and each event's own
-page (`docs/DATA-SOURCES.md` §1.18). Its rules, in the file's `notes`: no club is named on an event (`hostClub` null,
+pages 1 and 2, and events 2580 to 2582 and 2584, the Far Western's three weekends and the Sierra qualifier, which
+the list leaves out) and from ncva.com's calendar and each event's own page (`docs/DATA-SOURCES.md` §1.18). Its rules, in the file's `notes`: no club is named on an event (`hostClub` null,
 `clubs` empty: the NCVA runs them all), so no club page gains a "Tournaments and leagues" section; the NCVA's dates
 are `confirmed`, and `tentative` where its page and its TM2Sign listing disagree (the Premier League, whose league
 days are then left out); no `tm2sign.com/app/` address is read or linked, and no registration or results page is
-linked (each event's NCVA page carries them); the NCVA's boys' events, the Girls 18s Sierra National Qualifier (not
-on the owner's list) and the beach events are left out. Its rendered words keep to volleyball's copy rule (no
+linked (each event's NCVA page carries them); the NCVA's boys' events and the beach events are left out. Its rendered words keep to volleyball's copy rule (no
 "boys", no tie words, no other sport's name). To refresh it, re-read the NCVA pages it cites, TM2Sign's two list
-pages (`...&page=1` and `&page=2`: an event can move between them) and events 2580 to 2582, which the list leaves out
+pages (`...&page=1` and `&page=2`: an event can move between them) and events 2580 to 2582 and 2584, which the list leaves out
 (`api/public/events/<id>`), one request at a time, edit it by hand, move `capturedAt`, and run `pnpm test`. An event
 reads as coming up until `capturedAt` passes its first day, so re-read it once the Power League starts on Jan 9, 2027.
 
@@ -2112,8 +2111,8 @@ by source. Counted from the files on 2026-11-14:
   stored rows respelled); and Ellie Lee (Crystal Springs) is not the "Eleanor Lee" of ENCORE 17 Navy Wolfpack: she
   is an Elizabeth, her SportsRecruits page (linked the same day) is titled so, and the roster row is ruled out for
   her in `clubs.json`'s new `notSame` list, which `compare-club-rosters` reads (below, "Club rosters"). Palo Alto's
-  JV Elle Martin ("Elle Maslin", Academy West 15 HP-2) is the one left, and reads as two girls (`clubs.json`'s
-  note of the day). The 56 league clubs with no record are outside
+  JV Elle Martin ("Elle Maslin", Academy West 15 HP-2), the one left, reads as two girls and is ruled out the same
+  way, on the owner's decision of the same day (`notSame`'s second entry). The 56 league clubs with no record are outside
   those regions: the Sacramento area 21, San Joaquin and Stanislaus counties and the foothills 13, Sonoma, Napa
   and Solano 6, Merced to Visalia 6, the North State 6, Northern Nevada 4.
 - **College commitments** (`commits.json`): **12 players at 10 schools, to 12 colleges** (counted 2026-11-25). From the
@@ -3044,7 +3043,7 @@ team stand for now; a read that lists players again replaces it. The 2026-12-12 
 whose TM2Sign rosters came back empty (EBS Cesar, Main Beach 15 Elite and MORGAN HILL 15 BLACK, which backs Sydney
 Walczak's and Skye Hunter's Morgan Hill ties).
 
-- **Girls volleyball: the NCVA Girls Power League (1,185 teams, 7,403 players).** The NCVA (USA Volleyball's
+- **Girls volleyball: the NCVA Girls Power League (1,188 teams, 7,872 players).** The NCVA (USA Volleyball's
   Northern California region) runs its events on TM2Sign, whose public JSON API (`tm2sign.com/api/public/…`) lists
   an event's teams and each team's roster with no login. The fetch reads it one request at a time, a second apart,
   with the site's User-Agent (`lib/sources/http.ts`); the package script runs it with `tsx` as the volleyball build,
@@ -3052,8 +3051,8 @@ Walczak's and Skye Hunter's Morgan Hill ties).
   (DATA-SOURCES §1.17, §1.18). `--out <path>`, `--fetched-at <iso>` and `--dry-run` as the other fetch scripts take
   them. Read: every NC-region girls team, 13s through 17s of the
   2026 league (event 2136, the 2025-26 club season, January to May 2026) and 14s through 18s of the 2027 league
-  (event 2585, the 2026-27 season, from January 2027; 42 of its 594 teams had posted a roster
-  by 2026-11-27). A roster gives a name and a jersey only, so a team carries the classes its age group admits
+  (event 2585, the 2026-27 season, from January 2027; 81 of its 600 teams had posted a roster
+  by 2026-12-12, up from 42 of 594 on 2026-11-27, and three more are carried forward, above). A roster gives a name and a jersey only, so a team carries the classes its age group admits
   (`classYears`: USA Volleyball's July 1 age definition and California's September 1 school cutoff make a 16s team of
   the 2026 league the classes of 2027 and 2028), and a row is compared on those; a player playing up on an older team
   is never matched. Where both leagues list a player at different clubs, the 2027 league's club is the one compared

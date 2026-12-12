@@ -1,12 +1,12 @@
 {
-  "builtBy": "By hand on 2026-12-06: TM2Sign’s public list of the NCVA’s events (api/public/events, company 11, two pages) and its entries for events 2580 to 2582, and ncva.com’s calendar of events and each event’s own page, each read that day.",
+  "builtBy": "By hand on 2026-12-06: TM2Sign’s public list of the NCVA’s events (api/public/events, company 11, two pages) and its entries for events 2580 to 2582 and 2584, and ncva.com’s calendar of events and each event’s own page, each read that day.",
   "capturedAt": "2026-12-06",
   "notes": [
-    "Scope: the NCVA’s girls’ events of the 2026-27 club season that the plan of 2026-12-06 lists (docs/MULTI-SPORT.md, “Club volleyball on the volleyball build”, “Events”): the Power League, the Premier League, the five one-off tournaments (Golden State Challenge, Presidents Day, March Madness, the Bid Tournament, the Sunset Cup) and the Girls Far Western National Qualifier. The NCVA’s boys’ events are out: the build is the girls’ season.",
+    "Scope: the NCVA’s girls’ events of the 2026-27 club season that the plan of 2026-12-06 lists (docs/MULTI-SPORT.md, “Club volleyball on the volleyball build”, “Events”): the Power League, the Premier League, the five one-off tournaments (Golden State Challenge, Presidents Day, March Madness, the Bid Tournament, the Sunset Cup), the Girls 18s Sierra National Qualifier (added on the owner’s decision of 2026-12-06) and the Girls Far Western National Qualifier. The NCVA’s boys’ events are out: the build is the girls’ season.",
     "No club is named on an event (`hostClub` null, `clubs` empty): the NCVA runs them all, and which clubs enter is the league’s own list, not a club page’s claim.",
-    "Dates are the NCVA’s own. An event is `confirmed` even under the NCVA’s “subject to change” wording, which its summary repeats; it is `tentative` where the NCVA’s page and its TM2Sign listing give different days (the Premier League), and then no day is listed that one of the two lacks (`sessions` is empty). The Power League’s 28 days are TM2Sign’s `event_dates`, which the league page’s age-group tables agree with; the Far Western’s nine are its three weekends on ncva.com and in TM2Sign events 2580 to 2582, which the list pages did not include.",
+    "Dates are the NCVA’s own. An event is `confirmed` even under the NCVA’s “subject to change” wording, which its summary repeats; it is `tentative` where the NCVA’s page and its TM2Sign listing give different days (the Premier League), and then no day is listed that one of the two lacks (`sessions` is empty). The Power League’s 28 days are TM2Sign’s `event_dates`, which the league page’s age-group tables agree with; the Far Western’s nine are its three weekends on ncva.com and in TM2Sign events 2580 to 2582, which the list pages did not include, as they do not include the Sierra qualifier (2584).",
     "Social media is never a source. Nothing under tm2sign.com/app/ was read; registration and results pages (TM2Sign’s, OttoEvent’s) are not linked, because each event’s NCVA page carries them. Sites are as the NCVA’s page names them, with the TM2Sign listing’s `venues` where the page says only “additional sites”.",
-    "Left out: the Girls 18s Sierra National Qualifier (TM2Sign 2584, Feb 26-28, 2027, SAFE Credit Union Convention Center, Sacramento: found on 2026-12-06, not on the owner’s list); the Boys Far Western National Qualifier (2583, Dec 12-13, 2026); the 2026 fall youth league and the beach events."
+    "Left out: the Boys Far Western National Qualifier (2583, Dec 12-13, 2026); the 2026 fall youth league and the beach events."
   ],
   "resources": [
     {
@@ -236,6 +236,57 @@
           "url": "https://tm2sign.com/api/public/events?filter[company_id]=11&limit=100&page=2",
           "what": "TM2Sign’s public list of NCVA events",
           "quote": "\"name\":\"2027 NCVA Presidents Day\",\"stripe_description\":\"27PresidentsDay\",\"state\":\"CA\",\"event_dates\":[\"2027-02-13\",\"2027-02-14\",\"2027-02-15\"]"
+        }
+      ],
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "id": "sierra-qualifier-2027",
+      "name": "Girls’ 18s Sierra National Qualifier",
+      "organizer": "Northern California Volleyball Association (NCVA)",
+      "hostClub": null,
+      "clubs": [],
+      "kind": "tournament",
+      "level": "youth",
+      "divisions": "18 Open, 18 USA, 18 Liberty, 18 American and 18 No Dinx",
+      "dateStatus": "confirmed",
+      "start": "2027-02-26",
+      "end": "2027-02-28",
+      "sessions": [],
+      "expectedWhen": null,
+      "lastHeld": null,
+      "venue": "SAFE Credit Union Convention Center",
+      "place": "Sacramento, CA",
+      "inNorCal": true,
+      "summary": "A national qualifier for the 18s only: every division plays all three days, and each but No Dinx plays for bids to USA Volleyball’s championships.",
+      "url": "https://ncva.com/sierra/",
+      "fixturesUrl": null,
+      "registrationUrl": null,
+      "sources": [
+        {
+          "url": "https://ncva.com/sierra/",
+          "what": "NCVA Sierra National Qualifier page",
+          "quote": "No Dinx/NCVA Sierra National Qualifier February 26 - 27 - 28, 2027 SAFE Credit Union Center, Sacramento California"
+        },
+        {
+          "url": "https://ncva.com/sierra/",
+          "what": "NCVA Sierra National Qualifier page, its divisions",
+          "quote": "Divisions offered, in order of strength, are: Open | USA | Liberty | American | No Dinx (Non-Bid)"
+        },
+        {
+          "url": "https://ncva.com/sierra/",
+          "what": "NCVA Sierra National Qualifier page, its days of play",
+          "quote": "All divisions play all three days."
+        },
+        {
+          "url": "https://ncva.com/events/",
+          "what": "NCVA calendar of events",
+          "quote": "Sierra 18's National Qualifier Feb 26-27-28, 2027 SAFE Credit Union CC, Sacramento"
+        },
+        {
+          "url": "https://tm2sign.com/api/public/events/2584",
+          "what": "TM2Sign’s entry for the event (not in its public list of NCVA events)",
+          "quote": "\"name\":\"2027 NCVA Girls 18s Sierra National Qualifier\""
         }
       ],
       "checkedOn": "2026-12-06"

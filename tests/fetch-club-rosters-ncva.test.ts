@@ -22,7 +22,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ClubRostersFileSchema } from '../lib/players/club-rosters';
 import { POLITE_USER_AGENT } from '../lib/sources/http';
 import { rosterUrl, teamsUrl } from '../lib/sources/tm2sign';
-import { main } from '../scripts/fetch-club-rosters-ncva.mjs';
+import { main, readOnce } from '../scripts/fetch-club-rosters-ncva.mjs';
 import { REPO, runScript } from './helpers';
 
 const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'tm2sign');
@@ -254,6 +254,51 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
     }
   });
 
+  it('reads a team listed twice once: its code in a second division, or its club_team_id again; one code twice in one division is two teams', async () => {
+    const rows = fx.responses[teamsUrl(2136)] as Array<Record<string, unknown>>;
+    const near17 = rows.find((r) => r.id === 9001)!;
+    const near16 = rows.find((r) => r.id === 9003)!;
+    const other13 = rows.find((r) => r.id === 9009)!;
+    const extra = [
+      // 9001's code in "18/17 League" with no club_team_id and no region (the 2026 league's three such rows).
+      { ...near17, id: 9011, club_team_id: null, region: null, event_division_id: 11649 },
+      // 9003's code again in its own division, another club_team_id: another team (TuoCo Elite 13/14 and 14s).
+      { ...near16, id: 9012, name: 'Near Club 16 White', club_team_id: 507 },
+      // 9009's club_team_id under another code in its own division: one team entered twice (Danville 13 Mikey).
+      { ...other13, id: 9013, alternate_identifier: 'G13OTHER2NC' },
+    ];
+    const { fetchImpl, calls } = upstream({
+      [teamsUrl(2136)]: { json: [...rows, ...extra] },
+      [rosterUrl(9012)]: { json: fx.responses[rosterUrl(9003)] },
+    });
+    expect(await run(fetchImpl)).toBe(0);
+    expect(calls.map((c) => c.url)).toEqual([...REQUESTS.slice(0, 4), rosterUrl(9009), rosterUrl(9012), ...REQUESTS.slice(5)]);
+    const file = JSON.parse(readFileSync(out, 'utf8')) as { teams: Array<{ teamId: number }> };
+    expect(file.teams.map((t) => t.teamId)).toEqual([9001, 9002, 9003, 9009, 9012, 9101, 9102]);
+  });
+
+  it('does not carry forward a row the read-once rule leaves unread, though an earlier copy listed players for it', async () => {
+    const rows = fx.responses[teamsUrl(2136)] as Array<Record<string, unknown>>;
+    const near17 = rows.find((r) => r.id === 9001)!;
+    // 9001's code again in "18/17 League": the same team, still in the league's list, not read.
+    const again = { ...near17, id: 9011, club_team_id: null, region: null, event_division_id: 11649 };
+    // The copy being replaced read that row once, with players: a team the league dropped would be carried forward.
+    const before = JSON.parse(EXPECTED) as { teams: Array<Record<string, unknown>> };
+    const first = before.teams.find((t) => t.teamId === 9001)!;
+    before.teams.push({ ...first, teamId: 9011, url: rosterUrl(9011) });
+    writeFileSync(out, JSON.stringify(before));
+    const { fetchImpl } = upstream({ [teamsUrl(2136)]: { json: [...rows, again] } });
+    expect(await run(fetchImpl)).toBe(0);
+    const file = JSON.parse(readFileSync(out, 'utf8')) as { teams: Array<{ teamId: number; carriedForward?: unknown }> };
+    expect(file.teams.map((t) => t.teamId)).toEqual([9001, 9002, 9003, 9009, 9101, 9102]);
+    expect(file.teams.some((t) => t.carriedForward)).toBe(false);
+    // The same copy with the row gone from the league's list: a dropped team, carried.
+    writeFileSync(out, JSON.stringify(before));
+    expect(await run(upstream().fetchImpl)).toBe(0);
+    const dropped = JSON.parse(readFileSync(out, 'utf8')) as { teams: Array<{ teamId: number; carriedForward?: { reason: string } }> };
+    expect(dropped.teams.find((t) => t.teamId === 9011)?.carriedForward?.reason).toBe('gone');
+  });
+
   it('writes --fetched-at as UTC, whatever offset it is given in', async () => {
     const { fetchImpl } = upstream();
     expect(await main(['--out', out, '--fetched-at', '2026-12-06T13:00:00+01:00'], fetchImpl, sleep, now)).toBe(0);
@@ -277,5 +322,55 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
   it('is run with tsx as the volleyball build', () => {
     const pkg = JSON.parse(readFileSync(path.join(REPO, 'package.json'), 'utf8')) as { scripts: Record<string, string> };
     expect(pkg.scripts['fetch-club-rosters:volleyball']).toBe('SCVAL_SPORT=volleyball tsx scripts/fetch-club-rosters-ncva.mjs');
+  });
+});
+
+/** A team row as `readOnce` reads it. */
+function row(id: number, code: string, division: number, clubTeamId: number | null) {
+  return { id, alternate_identifier: code, event_division_id: division, club_team_id: clubTeamId };
+}
+
+describe('readOnce: each team of an event once', () => {
+  const ids = (rows: ReturnType<typeof row>[]) => readOnce(rows).map((t) => t.id);
+
+  it("skips a code's row in a second division whether or not that row has a club_team_id", () => {
+    // The 2026 league's 17s and 18s: a championship row and an "18/17 League" row, with the same club_team_id, with
+    // another, or with none.
+    expect(ids([row(1, 'G17AAAA1NC', 10, 500), row(2, 'G17AAAA1NC', 99, 500)])).toEqual([1]);
+    expect(ids([row(1, 'G17AAAA1NC', 10, 500), row(2, 'G17AAAA1NC', 99, 501)])).toEqual([1]);
+    expect(ids([row(1, 'G17AAAA1NC', 10, 500), row(2, 'G17AAAA1NC', 99, null)])).toEqual([1]);
+    expect(ids([row(1, 'G17AAAA1NC', 10, null), row(2, 'G17AAAA1NC', 99, null)])).toEqual([1]);
+  });
+
+  it('reads the row with a club_team_id, not the one without, whichever comes first', () => {
+    // The 2026 league's five 18s teams: "18 Championship" with no club_team_id, "18/17 League" with none, then "18
+    // Championship" again with one.
+    expect(ids([row(1, 'G18AAAA1NC', 10, null), row(2, 'G18AAAA1NC', 99, null), row(3, 'G18AAAA1NC', 10, 500)])).toEqual([3]);
+    expect(ids([row(1, 'G18AAAA1NC', 10, 500), row(2, 'G18AAAA1NC', 10, null)])).toEqual([1]);
+    // The row without one comes first and in the other division: the registered row's division is the code's.
+    expect(ids([row(1, 'G18AAAA1NC', 99, null), row(2, 'G18AAAA1NC', 10, 500)])).toEqual([2]);
+  });
+
+  it('reads one of two rows of a code that both lack a club_team_id', () => {
+    expect(ids([row(1, 'G18AAAA1NC', 10, null), row(2, 'G18AAAA1NC', 10, null)])).toEqual([1]);
+  });
+
+  it('reads two rows of one code in one division with two club_team_ids as two teams', () => {
+    expect(ids([row(1, 'G14AAAA1NC', 10, 500), row(2, 'G14AAAA1NC', 10, 501)])).toEqual([1, 2]);
+  });
+
+  it('reads a club_team_id once, under two codes or under one', () => {
+    expect(ids([row(1, 'G13AAAA1NC', 10, 500), row(2, 'G13AAAB1NC', 10, 500)])).toEqual([1]);
+    expect(ids([row(1, 'G12AAAA1NC', 10, 500), row(2, 'G12AAAA1NC', 10, 500)])).toEqual([1]);
+    // The second code's row in another division is still not read, though its first row was skipped for its
+    // club_team_id: the code's division is its first registered row's, read or not.
+    expect(ids([row(1, 'G17AAAA1NC', 10, 500), row(2, 'G17AAAB1NC', 10, 500), row(3, 'G17AAAB1NC', 99, 501)])).toEqual([1]);
+    expect(ids([row(1, 'G17AAAA1NC', 10, 500), row(2, 'G17AAAB1NC', 10, 500), row(3, 'G17AAAB1NC', 99, null)])).toEqual([1]);
+  });
+
+  it('answers in id order and leaves its argument as it was', () => {
+    const rows = [row(3, 'G16AAAC1NC', 10, 502), row(1, 'G16AAAA1NC', 10, 500), row(2, 'G16AAAB1NC', 10, 501)];
+    expect(ids(rows)).toEqual([1, 2, 3]);
+    expect(rows.map((t) => t.id)).toEqual([3, 1, 2]);
   });
 });
