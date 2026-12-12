@@ -7,48 +7,48 @@
     "notOnMaxPreps": 0
   },
   "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0",
-  "contentHash": "601a89b6c78c777d34f3026905e9b19a27044394980a8f008344952d09d89543",
+  "contentHash": "c906ed963770c03ba530f15b56f16dd705a51daf79ffff3ce96642491b2476f9",
   "counts": {
     "byLeague": {
       "aaa": {
         "backfilled": 0,
-        "finals": 14,
-        "games": 45,
+        "finals": 15,
+        "games": 46,
         "leagueGames": 26,
         "teams": 13
       },
       "bval": {
         "backfilled": 1,
-        "finals": 69,
+        "finals": 70,
         "games": 271,
         "leagueGames": 190,
         "teams": 26
       },
       "pal": {
         "backfilled": 1,
-        "finals": 52,
+        "finals": 53,
         "games": 168,
         "leagueGames": 111,
         "teams": 16
       },
       "pcal": {
         "backfilled": 3,
-        "finals": 63,
-        "games": 236,
+        "finals": 71,
+        "games": 235,
         "leagueGames": 124,
         "teams": 27
       },
       "psal": {
         "backfilled": 1,
-        "finals": 21,
+        "finals": 22,
         "games": 115,
         "leagueGames": 76,
         "teams": 14
       },
       "sccal": {
         "backfilled": 0,
-        "finals": 23,
-        "games": 76,
+        "finals": 24,
+        "games": 75,
         "leagueGames": 30,
         "teams": 6
       },
@@ -61,7 +61,7 @@
       },
       "wbal": {
         "backfilled": 4,
-        "finals": 47,
+        "finals": 49,
         "games": 131,
         "leagueGames": 54,
         "teams": 13
@@ -74,21 +74,21 @@
         "teams": 6
       }
     },
-    "finals": 235,
+    "finals": 246,
     "games": 1073,
     "leagueGames": 722,
     "mismatches": 17,
-    "pending": 8,
+    "pending": 15,
     "teams": 136
   },
   "crossCheck": {
-    "agreements": 48,
+    "agreements": 51,
     "backfilled": 7,
-    "compared": 108,
+    "compared": 109,
     "conflicts": 2,
     "sbliveOnlyScored": 4
   },
-  "fetchedAt": "2026-12-11T22:18:54.884Z",
+  "fetchedAt": "2026-12-12T05:44:21.711Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -1037,7 +1037,7 @@
     },
     {
       "label": "galileo schedule",
-      "rowCount": 14,
+      "rowCount": 15,
       "status": "ok"
     },
     {
@@ -1367,7 +1367,7 @@
     },
     {
       "label": "cifsshome.org Southern Section field hockey",
-      "rowCount": 1185,
+      "rowCount": 1186,
       "status": "ok"
     },
     {

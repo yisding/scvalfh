@@ -2,11 +2,11 @@
   "counts": {
     "errors": 11,
     "goalkeepers": 0,
-    "players": 531,
+    "players": 529,
     "teams": 136,
     "teamsWithStats": 54
   },
-  "fetchedAt": "2026-12-11T22:27:39.761Z",
+  "fetchedAt": "2026-12-12T05:52:53.549Z",
   "season": "26-27",
   "source": {
     "builtBy": "scripts/fetch-player-stats.ts",
@@ -24,7 +24,7 @@
   "teams": [
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "1fbe99b3-77a6-42a3-8376-5432ae6eb13a",
@@ -297,7 +297,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "6274ad69-cb50-46d5-8d6a-b896ca666bf5",
@@ -966,7 +966,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "0c7e31fe-6df9-4ebd-a4e3-c1aa27ddca9c",
@@ -1400,7 +1400,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "bdb0b593-ef7f-4c69-8c2a-e0a48c934ca7",
       "name": "Los Gatos",
@@ -1421,7 +1421,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "63abe961-c009-4f03-8da1-555a82f1577d",
@@ -2504,7 +2504,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a38a628c-c65f-487f-a65e-7264b6804ce0",
       "name": "Palo Alto",
@@ -2525,7 +2525,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "0d847aa4-abc0-48e8-b21a-3fc708feb64c",
@@ -3581,7 +3581,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "97ffffbe-54ba-4c25-86bb-41332627f64e",
       "name": "Cupertino",
@@ -3602,7 +3602,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "093a25a6-9b02-40e4-9de8-115d8a7ffbd8",
@@ -3752,7 +3752,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "3cfad5c3-848a-4863-8a28-cef2f01ef0fe",
@@ -4157,7 +4157,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "69890515-0a8d-4a73-b798-b6ed4fe4d2ef",
       "name": "MacDonald",
@@ -4178,7 +4178,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "84bef7f7-50cf-4282-a61e-ded5a085fbd6",
@@ -5025,7 +5025,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "405614ad-a015-4270-b527-18e899c90824",
       "name": "Monta Vista",
@@ -5046,7 +5046,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "12aee138-170d-4de2-bd7e-3ae67d82dfeb",
@@ -5310,7 +5310,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "47b0bef4-a25e-43b1-a1bf-7649c11736bc",
@@ -5825,7 +5825,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "9556c017-de53-4c65-9207-86749c8f777d",
@@ -6252,7 +6252,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "c5dbffdc-bcdf-484b-a34d-2e16e974d9ec",
@@ -6405,7 +6405,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "05ad1c57-d5ad-4ddb-93d3-088c4e36f9a9",
@@ -6578,7 +6578,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "97640661-b992-4f42-9c84-ad3bda2a4a16",
@@ -7026,7 +7026,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "73a998a0-447e-4f70-a4d3-ea82f42ffa6c",
@@ -7265,7 +7265,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1959d651-408f-4764-94a5-144cea89c499",
       "name": "Westmont",
@@ -7286,18 +7286,15 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
-          "contestId": "6fbce2df-6521-4d8b-b020-08db2e1c8e42",
+          "contestId": "6ed1d601-a601-4a66-91c1-a2d5d294bf0d",
           "players": [
             {
               "field": {
-                "assists": 0,
-                "goals": 0,
-                "points": 0,
-                "shots": 1,
-                "shotsOnGoal": 1
+                "assists": 1,
+                "points": 1
               },
               "goalkeeping": null,
               "jersey": "6",
@@ -7305,11 +7302,8 @@
             },
             {
               "field": {
-                "assists": 0,
                 "goals": 1,
-                "points": 2,
-                "shots": 1,
-                "shotsOnGoal": 1
+                "points": 2
               },
               "goalkeeping": null,
               "jersey": "5",
@@ -7317,23 +7311,8 @@
             },
             {
               "field": {
-                "assists": 0,
-                "goals": 1,
-                "points": 2,
-                "shots": 1,
-                "shotsOnGoal": 1
-              },
-              "goalkeeping": null,
-              "jersey": "21",
-              "name": "Anna Lindsey"
-            },
-            {
-              "field": {
-                "assists": 0,
-                "goals": 1,
-                "points": 2,
-                "shots": 6,
-                "shotsOnGoal": 3
+                "goals": 4,
+                "points": 8
               },
               "goalkeeping": null,
               "jersey": "15",
@@ -7341,11 +7320,8 @@
             },
             {
               "field": {
-                "assists": 0,
-                "goals": 1,
-                "points": 2,
-                "shots": 5,
-                "shotsOnGoal": 3
+                "assists": 2,
+                "points": 2
               },
               "goalkeeping": null,
               "jersey": "17",
@@ -7353,47 +7329,96 @@
             },
             {
               "field": {
-                "assists": 1,
-                "goals": 0,
-                "points": 1,
-                "shots": 1,
-                "shotsOnGoal": 0
-              },
-              "goalkeeping": null,
-              "jersey": "3",
-              "name": "Alina Buckelew"
-            },
-            {
-              "field": {
                 "assists": 2,
-                "goals": 0,
-                "points": 2,
-                "shots": 1,
-                "shotsOnGoal": 0
+                "points": 2
               },
               "goalkeeping": null,
               "jersey": "10",
               "name": "Sierra Wilser"
-            },
-            {
-              "field": {
-                "goals": 0,
-                "shots": 2,
-                "shotsOnGoal": 0
-              },
-              "goalkeeping": null,
-              "jersey": "9",
-              "name": "Mia Tally"
             }
           ],
-          "rowKey": "b4515dff",
+          "rowKey": "05f91b4c",
           "tracked": {
             "field": [
               "goals",
               "assists",
-              "points",
-              "shots",
-              "shotsOnGoal"
+              "points"
+            ],
+            "goalkeeping": []
+          },
+          "warnings": [
+            "Field Stats: ignored unknown column CornerKicks",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksMade",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
+            "Field Stats / Field Stats (2): ignored unknown column YellowCards",
+            "Field Stats / Field Stats (2): ignored unknown column RedCards",
+            "ignored stats group \"Goaltending\""
+          ]
+        },
+        {
+          "contestId": "6fbce2df-6521-4d8b-b020-08db2e1c8e42",
+          "players": [
+            {
+              "field": {
+                "assists": 2,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "6",
+              "name": "Milan Pedroza"
+            },
+            {
+              "field": {
+                "goals": 1,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "5",
+              "name": "Madelyn Riggs"
+            },
+            {
+              "field": {
+                "goals": 1,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "21",
+              "name": "Anna Lindsey"
+            },
+            {
+              "field": {
+                "goals": 1,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "15",
+              "name": "Story Mettee"
+            },
+            {
+              "field": {
+                "goals": 1,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "17",
+              "name": "Aaliyah Flores"
+            },
+            {
+              "field": {
+                "assists": 2,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "10",
+              "name": "Sierra Wilser"
+            }
+          ],
+          "rowKey": "4c28474f",
+          "tracked": {
+            "field": [
+              "goals",
+              "assists",
+              "points"
             ],
             "goalkeeping": []
           },
@@ -7464,7 +7489,7 @@
               "name": "Sierra Wilser"
             }
           ],
-          "rowKey": "44ec2187",
+          "rowKey": "04660104",
           "tracked": {
             "field": [
               "goals",
@@ -7540,7 +7565,7 @@
               "name": "Aaliyah Flores"
             }
           ],
-          "rowKey": "baf8192c",
+          "rowKey": "85d41b9d",
           "tracked": {
             "field": [
               "goals",
@@ -7555,13 +7580,11 @@
             "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
             "Field Stats / Field Stats (2): ignored unknown column YellowCards",
             "Field Stats / Field Stats (2): ignored unknown column RedCards",
-            "ignored stats group \"Goaltending\"",
-            "field assists: players add up to 3, above MaxPreps' team total of 2; both as published",
-            "field points: players add up to 9, above MaxPreps' team total of 8; both as published"
+            "ignored stats group \"Goaltending\""
           ]
         }
       ],
-      "lastUpdated": "2026-12-11T10:05:12",
+      "lastUpdated": "2026-12-11T19:11:16",
       "maxprepsTeamId": "e0d5f596-a80c-4142-9c2a-e2bee576fdc9",
       "name": "Willow Glen",
       "players": [
@@ -7572,7 +7595,7 @@
           "field": {
             "assists": 1,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 4,
             "goals": 0,
             "minutes": null,
             "points": 1,
@@ -7590,14 +7613,14 @@
           "careerId": "ct4f5jnfqo022",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/willow-glen-rams/athletes/milan-pedroza/?careerid=ct4f5jnfqo022",
           "field": {
-            "assists": 0,
+            "assists": 3,
             "gameWinningGoals": null,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "goals": 0,
             "minutes": null,
-            "points": 0,
-            "shots": 1,
-            "shotsOnGoal": 1
+            "points": 3,
+            "shots": null,
+            "shotsOnGoal": null
           },
           "fullName": "Milan Pedroza",
           "goalkeeping": null,
@@ -7612,12 +7635,12 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 3,
-            "goals": 3,
+            "gamesPlayed": 4,
+            "goals": 4,
             "minutes": null,
-            "points": 6,
-            "shots": 1,
-            "shotsOnGoal": 1
+            "points": 8,
+            "shots": null,
+            "shotsOnGoal": null
           },
           "fullName": "Madelyn Riggs",
           "goalkeeping": null,
@@ -7652,12 +7675,12 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "goals": 1,
             "minutes": null,
             "points": 2,
-            "shots": 1,
-            "shotsOnGoal": 1
+            "shots": null,
+            "shotsOnGoal": null
           },
           "fullName": "Anna Lindsey",
           "goalkeeping": null,
@@ -7672,12 +7695,12 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 4,
             "goals": 1,
             "minutes": null,
             "points": 2,
-            "shots": 0,
-            "shotsOnGoal": 0
+            "shots": null,
+            "shotsOnGoal": null
           },
           "fullName": "Marley Lipps",
           "goalkeeping": null,
@@ -7692,12 +7715,12 @@
           "field": {
             "assists": 1,
             "gameWinningGoals": null,
-            "gamesPlayed": 3,
-            "goals": 2,
+            "gamesPlayed": 4,
+            "goals": 6,
             "minutes": null,
-            "points": 5,
-            "shots": 6,
-            "shotsOnGoal": 3
+            "points": 13,
+            "shots": null,
+            "shotsOnGoal": null
           },
           "fullName": "Story Mettee",
           "goalkeeping": null,
@@ -7712,7 +7735,7 @@
           "field": {
             "assists": 1,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 4,
             "goals": 0,
             "minutes": null,
             "points": 1,
@@ -7730,14 +7753,14 @@
           "careerId": "o8penklcsgj11",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/willow-glen-rams/athletes/aaliyah-flores/?careerid=o8penklcsgj11",
           "field": {
-            "assists": 0,
+            "assists": 2,
             "gameWinningGoals": null,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "goals": 4,
             "minutes": null,
-            "points": 8,
-            "shots": 5,
-            "shotsOnGoal": 3
+            "points": 10,
+            "shots": null,
+            "shotsOnGoal": null
           },
           "fullName": "Aaliyah Flores",
           "goalkeeping": null,
@@ -7752,12 +7775,12 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 3,
             "goals": 1,
             "minutes": null,
             "points": 2,
-            "shots": 0,
-            "shotsOnGoal": 0
+            "shots": null,
+            "shotsOnGoal": null
           },
           "fullName": "Clara Cohen",
           "goalkeeping": null,
@@ -7766,64 +7789,24 @@
           "shortName": "C. Cohen"
         },
         {
-          "athleteId": "20e27060-8eb4-4351-9fee-b44d07cb420d",
-          "careerId": "ravsd121eeuff",
-          "careerUrl": "https://www.maxpreps.com/ca/san-jose/willow-glen-rams/athletes/alina-buckelew/?careerid=ravsd121eeuff",
-          "field": {
-            "assists": 1,
-            "gameWinningGoals": null,
-            "gamesPlayed": 3,
-            "goals": 0,
-            "minutes": null,
-            "points": 1,
-            "shots": 1,
-            "shotsOnGoal": 0
-          },
-          "fullName": "Alina Buckelew",
-          "goalkeeping": null,
-          "jersey": "3",
-          "onRoster": true,
-          "shortName": "A. Buckelew"
-        },
-        {
           "athleteId": "40745129-dcbf-4384-aca0-027ad904871d",
           "careerId": "pk6b0v53nqraa",
           "careerUrl": "https://www.maxpreps.com/ca/san-jose/willow-glen-rams/athletes/sierra-wilser/?careerid=pk6b0v53nqraa",
           "field": {
-            "assists": 4,
+            "assists": 6,
             "gameWinningGoals": null,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "goals": 0,
             "minutes": null,
-            "points": 4,
-            "shots": 1,
-            "shotsOnGoal": 0
+            "points": 6,
+            "shots": null,
+            "shotsOnGoal": null
           },
           "fullName": "Sierra Wilser",
           "goalkeeping": null,
           "jersey": "10",
           "onRoster": true,
           "shortName": "S. Wilser"
-        },
-        {
-          "athleteId": "74409dbd-7059-4c23-a696-668ce659698c",
-          "careerId": "47897o4lbl5vf",
-          "careerUrl": "https://www.maxpreps.com/ca/san-jose/willow-glen-rams/athletes/mia-tally/?careerid=47897o4lbl5vf",
-          "field": {
-            "assists": null,
-            "gameWinningGoals": null,
-            "gamesPlayed": 3,
-            "goals": 0,
-            "minutes": null,
-            "points": null,
-            "shots": 2,
-            "shotsOnGoal": 0
-          },
-          "fullName": "Mia Tally",
-          "goalkeeping": null,
-          "jersey": "9",
-          "onRoster": true,
-          "shortName": "M. Tally"
         }
       ],
       "slug": "willow-glen",
@@ -7832,12 +7815,10 @@
       "teamId": "e0d5f596-a80c-4142-9c2a-e2bee576fdc9",
       "totals": {
         "field": {
-          "assists": 8,
-          "gamesPlayed": 3,
-          "goals": 12,
-          "points": 32,
-          "shots": 18,
-          "shotsOnGoal": 9
+          "assists": 15,
+          "gamesPlayed": 4,
+          "goals": 17,
+          "points": 49
         },
         "goalkeeping": {}
       },
@@ -7846,9 +7827,7 @@
           "gamesPlayed",
           "goals",
           "assists",
-          "points",
-          "shots",
-          "shotsOnGoal"
+          "points"
         ],
         "goalkeeping": []
       },
@@ -7858,14 +7837,12 @@
         "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
         "Field Stats / Field Stats (2): ignored unknown column YellowCards",
         "Field Stats / Field Stats (2): ignored unknown column RedCards",
-        "ignored stats group \"Goaltending\"",
-        "field assists: players add up to 9, above MaxPreps' team total of 8; both as published",
-        "field points: players add up to 33, above MaxPreps' team total of 32; both as published"
+        "ignored stats group \"Goaltending\""
       ]
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "773e862d-e186-44aa-b268-461b4064ce52",
       "name": "Christopher",
@@ -7886,7 +7863,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "5e3e3b58-344d-4f29-b2e4-45b1f64e9f88",
@@ -8025,7 +8002,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "a4cedb60-2fbe-4ea7-9a1b-d79c6a56fe1f",
@@ -8151,7 +8128,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a52c60ac-fbe9-438f-b052-c1eba43afacd",
       "name": "Live Oak",
@@ -8172,7 +8149,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "b5c6ef6d-8399-41f6-99b5-2b536ea2b71a",
       "name": "Oak Grove",
@@ -8214,7 +8191,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "074b05b7-582d-4929-9b07-0dbda6bb945e",
@@ -8542,7 +8519,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "01bf9fda-9b10-4f04-9eef-3195d7d501dc",
       "name": "Ann Sobrato",
@@ -8563,7 +8540,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "093a25a6-9b02-40e4-9de8-115d8a7ffbd8",
@@ -8972,7 +8949,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "75439247-0b2b-42d9-9d2c-f8be4713279c",
@@ -9593,7 +9570,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "aa94942a-3659-42ea-8c1a-463de8693f1f",
       "name": "Gunderson",
@@ -9614,7 +9591,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "0b0e496a-d4d7-46d2-8b51-c03196f900cb",
@@ -9804,7 +9781,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "f0fce34f-ad2a-43af-9d22-3672ae34f237",
       "name": "James Lick",
@@ -9825,7 +9802,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1c9b4d85-17ea-4aa4-8665-0fb4da2d465d",
       "name": "Mt. Pleasant",
@@ -9846,7 +9823,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "0b17ff04-9ed6-40b5-b645-94877c9f9d2f",
@@ -10365,7 +10342,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "80bd6de3-036f-4d46-a155-355fd719f2aa",
@@ -10759,7 +10736,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "089966ba-455b-4c1d-81a8-d595e27aa4aa",
@@ -11248,7 +11225,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "57bf3fb7-12f3-4bb4-85b5-ada66e51938b",
@@ -11681,7 +11658,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "4f3f7ee5-a7b7-40ac-b08e-6ffadcc9491b",
@@ -12547,7 +12524,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "ea81d3e5-b4ae-4673-afda-207b10865ffe",
       "name": "Archbishop Riordan",
@@ -12568,7 +12545,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1806a4eb-3371-4e7c-a755-835229bc515e",
       "name": "Sacred Heart Cathedral",
@@ -12589,7 +12566,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "de6d3780-e8f6-4a2a-93f2-b5d89499f9b0",
       "name": "Saint Francis",
@@ -12610,7 +12587,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1dc4836b-4daf-4573-b525-27b474bd5366",
       "name": "St. Ignatius",
@@ -12631,7 +12608,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "8abd428e-cb77-412d-8e8d-129fe78cea74",
@@ -13124,7 +13101,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "65205c0e-02f1-4b46-8b8a-e310b62d1249",
       "name": "Castilleja",
@@ -13145,7 +13122,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "67c08b6d-5f06-432a-a783-aee8b2a7a939",
       "name": "Crystal Springs Uplands",
@@ -13166,7 +13143,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "5e75f63f-09f0-4922-8a9d-78e239e9c1f9",
       "name": "The King’s Academy",
@@ -13187,7 +13164,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "2d4d38c1-2fea-4593-9493-b334e689d246",
@@ -13649,7 +13626,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "6ffd5704-345e-4ec2-bfa4-0aff6800306b",
       "name": "Notre Dame Belmont",
@@ -13670,7 +13647,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "e1db3a4f-3bcf-4281-a574-d313212296a1",
       "name": "Presentation",
@@ -13691,7 +13668,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "27d82a51-2b44-492e-b2cf-114730027de3",
       "name": "Sacred Heart Prep",
@@ -13712,7 +13689,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "aabdd1c5-8378-485d-91d3-75827048bf70",
       "name": "Eastside College Prep",
@@ -13733,7 +13710,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "8c578d8d-b5c7-4f3a-a428-6ed79089ccaa",
       "name": "Harker",
@@ -13754,7 +13731,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "5425a880-9125-4ac4-940c-6f878c548a68",
@@ -14182,7 +14159,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "ac9c9167-10bf-4859-bc74-7eb0f69517c6",
       "name": "Pinewood",
@@ -14203,7 +14180,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "b22f99e1-f106-4b39-8d64-35983d4da891",
       "name": "Priory",
@@ -14224,7 +14201,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "2af3940c-328d-4d24-b1f5-6a61366a39ab",
@@ -14739,7 +14716,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "e7e9de5f-0d5a-4d23-9e65-def42bf5ebbc",
       "name": "Burlingame",
@@ -14760,7 +14737,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "74939af2-b0e3-417e-8e46-2222fbb6d0eb",
       "name": "Carlmont",
@@ -14781,7 +14758,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "fb747c6f-7019-4f7c-bfde-e7412e2627b6",
       "name": "Hillsdale",
@@ -14802,7 +14779,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "1fbe99b3-77a6-42a3-8376-5432ae6eb13a",
@@ -15283,7 +15260,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "2f946069-e32d-4680-8027-3a77cdb0f2a1",
       "name": "Sequoia",
@@ -15304,7 +15281,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "553eee13-d828-4436-9c14-960e49b25bc2",
@@ -15478,7 +15455,7 @@
       "totals": {
         "field": {
           "assists": 3,
-          "gamesPlayed": 5,
+          "gamesPlayed": 6,
           "goals": 3,
           "points": 9
         },
@@ -15504,7 +15481,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "410b7fd0-8dfd-4912-9563-468206e7e75a",
       "name": "Capuchino",
@@ -15525,7 +15502,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "f78ab2a3-b319-43a1-9bc4-29b19ec87189",
       "name": "El Camino",
@@ -15567,7 +15544,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "c88b0d9e-48e6-4dc5-86b0-274410c5823a",
       "name": "Jefferson",
@@ -15609,7 +15586,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "4aaa81a1-4e71-4da1-a277-09857c37b611",
@@ -16005,7 +15982,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "4bd3309b-73f2-4f94-bfc1-632440acefc3",
       "name": "South San Francisco",
@@ -16026,7 +16003,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "304497f1-e4c3-4a80-9d16-6956beb97d63",
@@ -17031,7 +17008,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "d4260a64-7216-4919-8a8f-678899199df8",
       "name": "Westmoor",
@@ -17052,7 +17029,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "ebb8c443-1d2c-41d8-b859-67bce76d43b2",
       "name": "Aptos",
@@ -17073,7 +17050,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "08ce1cff-1cb3-4a2e-864c-5589843cbf36",
@@ -17231,7 +17208,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "14334429-2277-499a-bd4f-9d3a35284757",
@@ -17659,7 +17636,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1773c871-ed53-4aae-8f45-9fa13cb9836a",
       "name": "Santa Cruz",
@@ -17680,7 +17657,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "38c2e1b0-812c-4624-9d47-c76559621fb1",
@@ -18221,7 +18198,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "4f3f7ee5-a7b7-40ac-b08e-6ffadcc9491b",
@@ -18336,7 +18313,7 @@
           ]
         }
       ],
-      "lastUpdated": "2026-12-04T11:33:59",
+      "lastUpdated": "2026-12-11T16:31:12",
       "maxprepsTeamId": "a8cc3305-2fa6-4e76-91ea-5bea8583505a",
       "name": "Soquel",
       "players": [
@@ -18567,7 +18544,7 @@
       "teamId": "a8cc3305-2fa6-4e76-91ea-5bea8583505a",
       "totals": {
         "field": {
-          "gamesPlayed": 1,
+          "gamesPlayed": 4,
           "goals": 1,
           "minutes": 810,
           "points": 2
@@ -18594,7 +18571,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "783e6de8-bd47-447c-9a87-3923e84f99e0",
       "name": "Everett Alvarez",
@@ -18615,7 +18592,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "50a6539d-4400-4380-91cf-44bf075e715d",
@@ -18855,7 +18832,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "00cbd17a-6f62-450d-99b7-1b16bd639a08",
@@ -19039,7 +19016,32 @@
           "players": [
             {
               "field": {
+                "minutes": 38
+              },
+              "goalkeeping": null,
+              "jersey": "21",
+              "name": "Mya Moncada Jimenez"
+            },
+            {
+              "field": {
+                "minutes": 75
+              },
+              "goalkeeping": null,
+              "jersey": "13",
+              "name": "Johanna Hernandez"
+            },
+            {
+              "field": {
+                "minutes": 25
+              },
+              "goalkeeping": null,
+              "jersey": "6",
+              "name": "Xochilt Guzman Coronel"
+            },
+            {
+              "field": {
                 "goals": 1,
+                "minutes": 15,
                 "points": 2
               },
               "goalkeeping": null,
@@ -19049,6 +19051,7 @@
             {
               "field": {
                 "assists": 1,
+                "minutes": 60,
                 "points": 1
               },
               "goalkeeping": null,
@@ -19057,8 +19060,25 @@
             },
             {
               "field": {
+                "minutes": 12
+              },
+              "goalkeeping": null,
+              "jersey": "3",
+              "name": "Melissa Sariles"
+            },
+            {
+              "field": {
+                "minutes": 68
+              },
+              "goalkeeping": null,
+              "jersey": "15",
+              "name": "Diana Aragon Jimenez"
+            },
+            {
+              "field": {
                 "assists": 1,
                 "goals": 1,
+                "minutes": 75,
                 "points": 3
               },
               "goalkeeping": null,
@@ -19069,6 +19089,7 @@
               "field": {
                 "gameWinningGoals": 1,
                 "goals": 2,
+                "minutes": 50,
                 "points": 4
               },
               "goalkeeping": null,
@@ -19077,8 +19098,25 @@
             },
             {
               "field": {
+                "minutes": 70
+              },
+              "goalkeeping": null,
+              "jersey": null,
+              "name": "Lesly Zarazua Martinez"
+            },
+            {
+              "field": {
+                "minutes": 75
+              },
+              "goalkeeping": null,
+              "jersey": "5",
+              "name": "Aylen Rodriguez-Muniz"
+            },
+            {
+              "field": {
                 "assists": 1,
                 "goals": 1,
+                "minutes": 59,
                 "points": 3
               },
               "goalkeeping": null,
@@ -19089,6 +19127,7 @@
               "field": {
                 "assists": 1,
                 "goals": 2,
+                "minutes": 68,
                 "points": 5
               },
               "goalkeeping": null,
@@ -19097,7 +19136,24 @@
             },
             {
               "field": {
+                "minutes": 25
+              },
+              "goalkeeping": null,
+              "jersey": "11",
+              "name": "Maria Perez Mejia"
+            },
+            {
+              "field": {
+                "minutes": 60
+              },
+              "goalkeeping": null,
+              "jersey": "24",
+              "name": "Ciara Daly"
+            },
+            {
+              "field": {
                 "assists": 1,
+                "minutes": 25,
                 "points": 1
               },
               "goalkeeping": null,
@@ -19105,13 +19161,154 @@
               "name": "Camila Cuevas Coronel"
             }
           ],
-          "rowKey": "8c4e37f1",
+          "rowKey": "66b22237",
           "tracked": {
             "field": [
+              "minutes",
               "goals",
               "assists",
               "points",
               "gameWinningGoals"
+            ],
+            "goalkeeping": []
+          },
+          "warnings": [
+            "Field Stats: ignored unknown column CornerKicks",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksMade",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
+            "Field Stats / Field Stats (2): ignored unknown column YellowCards",
+            "Field Stats / Field Stats (2): ignored unknown column RedCards",
+            "ignored stats group \"Goaltending\""
+          ]
+        },
+        {
+          "contestId": "d114a0d6-5d35-4208-a9e8-de5c96cf16c0",
+          "players": [
+            {
+              "field": {
+                "minutes": 12
+              },
+              "goalkeeping": null,
+              "jersey": "21",
+              "name": "Mya Moncada Jimenez"
+            },
+            {
+              "field": {
+                "minutes": 80
+              },
+              "goalkeeping": null,
+              "jersey": "13",
+              "name": "Johanna Hernandez"
+            },
+            {
+              "field": {
+                "minutes": 13
+              },
+              "goalkeeping": null,
+              "jersey": "6",
+              "name": "Xochilt Guzman Coronel"
+            },
+            {
+              "field": {
+                "minutes": 8
+              },
+              "goalkeeping": null,
+              "jersey": null,
+              "name": "Kylee Williams"
+            },
+            {
+              "field": {
+                "minutes": 70
+              },
+              "goalkeeping": null,
+              "jersey": "37",
+              "name": "Alicia Hernandez"
+            },
+            {
+              "field": {
+                "minutes": 80
+              },
+              "goalkeeping": null,
+              "jersey": "15",
+              "name": "Diana Aragon Jimenez"
+            },
+            {
+              "field": {
+                "minutes": 80
+              },
+              "goalkeeping": null,
+              "jersey": "17",
+              "name": "Belen Rodriguez-Muniz"
+            },
+            {
+              "field": {
+                "minutes": 69
+              },
+              "goalkeeping": null,
+              "jersey": "8",
+              "name": "Elena Arguelles"
+            },
+            {
+              "field": {
+                "minutes": 80
+              },
+              "goalkeeping": null,
+              "jersey": null,
+              "name": "Lesly Zarazua Martinez"
+            },
+            {
+              "field": {
+                "minutes": 80
+              },
+              "goalkeeping": null,
+              "jersey": "5",
+              "name": "Aylen Rodriguez-Muniz"
+            },
+            {
+              "field": {
+                "minutes": 68
+              },
+              "goalkeeping": null,
+              "jersey": "13",
+              "name": "Ellice Chao"
+            },
+            {
+              "field": {
+                "minutes": 80
+              },
+              "goalkeeping": null,
+              "jersey": "22",
+              "name": "Annalisa Redler-Medina"
+            },
+            {
+              "field": {
+                "minutes": 15
+              },
+              "goalkeeping": null,
+              "jersey": "4",
+              "name": "Bella Garcia"
+            },
+            {
+              "field": {
+                "minutes": 59
+              },
+              "goalkeeping": null,
+              "jersey": "24",
+              "name": "Ciara Daly"
+            },
+            {
+              "field": {
+                "minutes": 6
+              },
+              "goalkeeping": null,
+              "jersey": "14",
+              "name": "Camila Cuevas Coronel"
+            }
+          ],
+          "rowKey": "9653b10a",
+          "tracked": {
+            "field": [
+              "minutes"
             ],
             "goalkeeping": []
           },
@@ -19303,7 +19500,7 @@
           ]
         }
       ],
-      "lastUpdated": "2026-12-07T22:47:06",
+      "lastUpdated": "2026-12-11T15:42:09",
       "maxprepsTeamId": "1ddbdf6d-84fd-4dfa-942f-f833193e2626",
       "name": "Monterey",
       "players": [
@@ -19314,9 +19511,9 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 4,
             "goals": 0,
-            "minutes": 44,
+            "minutes": 94,
             "points": 0,
             "shots": null,
             "shotsOnGoal": null
@@ -19334,9 +19531,9 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 4,
             "goals": 0,
-            "minutes": 148,
+            "minutes": 303,
             "points": 0,
             "shots": null,
             "shotsOnGoal": null
@@ -19354,9 +19551,9 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 4,
             "goals": 0,
-            "minutes": 46,
+            "minutes": 84,
             "points": 0,
             "shots": null,
             "shotsOnGoal": null
@@ -19374,9 +19571,9 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": 0,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "goals": 1,
-            "minutes": 28,
+            "minutes": 51,
             "points": 2,
             "shots": null,
             "shotsOnGoal": null
@@ -19394,9 +19591,9 @@
           "field": {
             "assists": 1,
             "gameWinningGoals": null,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "goals": 0,
-            "minutes": 93,
+            "minutes": 223,
             "points": 1,
             "shots": null,
             "shotsOnGoal": null
@@ -19414,9 +19611,9 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 3,
             "goals": 0,
-            "minutes": 28,
+            "minutes": 40,
             "points": 0,
             "shots": null,
             "shotsOnGoal": null
@@ -19434,9 +19631,9 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 4,
             "goals": 0,
-            "minutes": 128,
+            "minutes": 276,
             "points": 0,
             "shots": null,
             "shotsOnGoal": null
@@ -19454,9 +19651,9 @@
           "field": {
             "assists": 2,
             "gameWinningGoals": 0,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "goals": 1,
-            "minutes": 134,
+            "minutes": 289,
             "points": 4,
             "shots": null,
             "shotsOnGoal": null
@@ -19474,9 +19671,9 @@
           "field": {
             "assists": 1,
             "gameWinningGoals": 1,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "goals": 2,
-            "minutes": 106,
+            "minutes": 225,
             "points": 5,
             "shots": null,
             "shotsOnGoal": null
@@ -19494,9 +19691,9 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 4,
             "goals": 0,
-            "minutes": 97,
+            "minutes": 247,
             "points": 0,
             "shots": null,
             "shotsOnGoal": null
@@ -19514,9 +19711,9 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 4,
             "goals": 0,
-            "minutes": 131,
+            "minutes": 286,
             "points": 0,
             "shots": null,
             "shotsOnGoal": null
@@ -19534,9 +19731,9 @@
           "field": {
             "assists": 1,
             "gameWinningGoals": 2,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "goals": 5,
-            "minutes": 113,
+            "minutes": 240,
             "points": 11,
             "shots": null,
             "shotsOnGoal": null
@@ -19554,9 +19751,9 @@
           "field": {
             "assists": 2,
             "gameWinningGoals": 0,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "goals": 5,
-            "minutes": 113,
+            "minutes": 261,
             "points": 12,
             "shots": null,
             "shotsOnGoal": null
@@ -19594,9 +19791,9 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 3,
             "goals": 0,
-            "minutes": 45,
+            "minutes": 70,
             "points": 0,
             "shots": null,
             "shotsOnGoal": null
@@ -19614,9 +19811,9 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 3,
             "goals": 0,
-            "minutes": 64,
+            "minutes": 79,
             "points": 0,
             "shots": null,
             "shotsOnGoal": null
@@ -19634,9 +19831,9 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 2,
+            "gamesPlayed": 4,
             "goals": 0,
-            "minutes": 111,
+            "minutes": 230,
             "points": 0,
             "shots": null,
             "shotsOnGoal": null
@@ -19654,9 +19851,9 @@
           "field": {
             "assists": 1,
             "gameWinningGoals": null,
-            "gamesPlayed": 3,
+            "gamesPlayed": 4,
             "goals": 0,
-            "minutes": 59,
+            "minutes": 90,
             "points": 1,
             "shots": null,
             "shotsOnGoal": null
@@ -19676,9 +19873,9 @@
         "field": {
           "assists": 8,
           "gameWinningGoals": 3,
-          "gamesPlayed": 3,
+          "gamesPlayed": 4,
           "goals": 16,
-          "minutes": 1564,
+          "minutes": 3164,
           "points": 40
         },
         "goalkeeping": {}
@@ -19705,7 +19902,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "eddcc26a-1a48-4c33-a8e9-7cd666f7d42a",
       "name": "Pacific Collegiate",
@@ -19949,7 +20146,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": "2026-12-09T07:06:18",
       "maxprepsTeamId": "1f152b3b-38dc-4d34-b260-9663dc3006a4",
       "name": "Salinas",
@@ -19978,7 +20175,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "78ab1d8a-38ee-4c32-a9a5-ea05afd088a4",
       "name": "Watsonville",
@@ -19999,7 +20196,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "0d7052d7-f386-4038-b604-e6de9b87094b",
@@ -20941,7 +21138,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "123c710a-30d4-412a-9c24-5f416a580b21",
@@ -21482,7 +21679,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "04643178-9e83-4414-983d-377fd3990db9",
@@ -22532,7 +22729,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "7c4ac7f0-0134-4f8c-8d00-6d2c6ec223fd",
@@ -22893,7 +23090,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "42da7c92-54e6-4c5a-9bd7-c62a5ff40f8d",
       "name": "Pajaro Valley",
@@ -22914,7 +23111,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "c1cc3f0b-2bf8-46a6-b4e3-84bbe9fcada4",
@@ -23480,7 +23677,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "08ce1cff-1cb3-4a2e-864c-5589843cbf36",
@@ -24022,7 +24219,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "0bb5dbd8-6792-415b-8118-196ee0132b56",
       "name": "Greenfield",
@@ -24043,7 +24240,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "0539f031-d94b-48f4-bd7f-7f9374edacb8",
       "name": "King City",
@@ -24063,7 +24260,7 @@
       "warnings": []
     },
     {
-      "error": "player stats: Field Stats / M. Murphy: steals is 12 here, undefined in another table",
+      "error": "player stats: Field Stats / M. Murphy: steals is 14 here, undefined in another table",
       "fetchedAt": "2026-12-01T05:47:36.029Z",
       "lastUpdated": null,
       "maxprepsTeamId": "03d12475-a2f6-44c3-9332-0f682de3a31f",
@@ -24085,7 +24282,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34",
       "name": "North Salinas",
@@ -24106,8 +24303,56 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
+        {
+          "contestId": "068ace53-1700-4d42-81c8-1ad74d49a3fa",
+          "players": [
+            {
+              "field": {
+                "goals": 1,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "22",
+              "name": "Gigi Richert"
+            },
+            {
+              "field": {
+                "goals": 1,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "9",
+              "name": "Zoey Head"
+            },
+            {
+              "field": {
+                "goals": 2,
+                "points": 4
+              },
+              "goalkeeping": null,
+              "jersey": "1",
+              "name": "Natalie Valencia"
+            }
+          ],
+          "rowKey": "88979cfb",
+          "tracked": {
+            "field": [
+              "goals",
+              "points"
+            ],
+            "goalkeeping": []
+          },
+          "warnings": [
+            "Field Stats: ignored unknown column CornerKicks",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksMade",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
+            "Field Stats / Field Stats (2): ignored unknown column YellowCards",
+            "Field Stats / Field Stats (2): ignored unknown column RedCards",
+            "ignored stats group \"Goaltending\""
+          ]
+        },
         {
           "contestId": "5e3152f9-766c-4b8f-91f3-763d14ce8560",
           "players": [
@@ -24669,9 +24914,57 @@
             "Field Stats / Field Stats (2): ignored unknown column RedCards",
             "ignored stats group \"Goaltending\""
           ]
+        },
+        {
+          "contestId": "db0303d4-991e-47c5-86ce-8149691ec0b3",
+          "players": [
+            {
+              "field": {
+                "goals": 1,
+                "points": 2
+              },
+              "goalkeeping": null,
+              "jersey": "15",
+              "name": "Amalia Phillips"
+            },
+            {
+              "field": {
+                "goals": 2,
+                "points": 4
+              },
+              "goalkeeping": null,
+              "jersey": "22",
+              "name": "Gigi Richert"
+            },
+            {
+              "field": {
+                "goals": 2,
+                "points": 4
+              },
+              "goalkeeping": null,
+              "jersey": "1",
+              "name": "Natalie Valencia"
+            }
+          ],
+          "rowKey": "464a884f",
+          "tracked": {
+            "field": [
+              "goals",
+              "points"
+            ],
+            "goalkeeping": []
+          },
+          "warnings": [
+            "Field Stats: ignored unknown column CornerKicks",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksMade",
+            "Field Stats / Field Stats (2): ignored unknown column PenaltyKicksAttempted",
+            "Field Stats / Field Stats (2): ignored unknown column YellowCards",
+            "Field Stats / Field Stats (2): ignored unknown column RedCards",
+            "ignored stats group \"Goaltending\""
+          ]
         }
       ],
-      "lastUpdated": "2026-12-07T20:36:13",
+      "lastUpdated": "2026-12-11T21:24:11",
       "maxprepsTeamId": "84efa0b6-81c1-4c6b-9546-f538cc132645",
       "name": "Palma",
       "players": [
@@ -24702,10 +24995,10 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 4,
-            "goals": 3,
+            "gamesPlayed": 5,
+            "goals": 4,
             "minutes": 320,
-            "points": 6,
+            "points": 8,
             "shots": null,
             "shotsOnGoal": null
           },
@@ -24722,10 +25015,10 @@
           "field": {
             "assists": 2,
             "gameWinningGoals": null,
-            "gamesPlayed": 4,
-            "goals": 7,
+            "gamesPlayed": 6,
+            "goals": 10,
             "minutes": 265,
-            "points": 16,
+            "points": 22,
             "shots": null,
             "shotsOnGoal": null
           },
@@ -24742,7 +25035,7 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 4,
+            "gamesPlayed": 5,
             "goals": 0,
             "minutes": 320,
             "points": 0,
@@ -24774,26 +25067,6 @@
           "jersey": "5",
           "onRoster": true,
           "shortName": "A. Rodriguez-Castro"
-        },
-        {
-          "athleteId": "782f7b84-2414-48f8-a7a6-c748922038c1",
-          "careerId": "fcf86ae506v99",
-          "careerUrl": "https://www.maxpreps.com/ca/salinas/palma-chieftains/athletes/natalie-valencia/?careerid=fcf86ae506v99",
-          "field": {
-            "assists": 1,
-            "gameWinningGoals": null,
-            "gamesPlayed": 4,
-            "goals": 7,
-            "minutes": 255,
-            "points": 15,
-            "shots": null,
-            "shotsOnGoal": null
-          },
-          "fullName": "Natalie Valencia",
-          "goalkeeping": null,
-          "jersey": "1",
-          "onRoster": true,
-          "shortName": "N. Valencia"
         },
         {
           "athleteId": "2fd3d237-4db3-40a5-a541-be19659ff7fd",
@@ -24962,10 +25235,10 @@
           "field": {
             "assists": 0,
             "gameWinningGoals": null,
-            "gamesPlayed": 4,
-            "goals": 0,
+            "gamesPlayed": 5,
+            "goals": 1,
             "minutes": 275,
-            "points": 0,
+            "points": 2,
             "shots": null,
             "shotsOnGoal": null
           },
@@ -24974,6 +25247,26 @@
           "jersey": "9",
           "onRoster": true,
           "shortName": "Z. Head"
+        },
+        {
+          "athleteId": "782f7b84-2414-48f8-a7a6-c748922038c1",
+          "careerId": "fcf86ae506v99",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/palma-chieftains/athletes/natalie-valencia/?careerid=fcf86ae506v99",
+          "field": {
+            "assists": 1,
+            "gameWinningGoals": null,
+            "gamesPlayed": 6,
+            "goals": 11,
+            "minutes": 255,
+            "points": 23,
+            "shots": null,
+            "shotsOnGoal": null
+          },
+          "fullName": "Natalie Valencia",
+          "goalkeeping": null,
+          "jersey": "1",
+          "onRoster": true,
+          "shortName": "N. Valencia"
         }
       ],
       "slug": "palma",
@@ -24983,10 +25276,10 @@
       "totals": {
         "field": {
           "assists": 10,
-          "gamesPlayed": 4,
-          "goals": 20,
+          "gamesPlayed": 6,
+          "goals": 29,
           "minutes": 3520,
-          "points": 50
+          "points": 68
         },
         "goalkeeping": {}
       },
@@ -25011,7 +25304,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "c8520624-627b-4936-a892-fdc7ccdefea7",
       "name": "Seaside",
@@ -25032,7 +25325,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "340cc25b-8dce-4532-a929-4b8358283933",
       "name": "Anzar",
@@ -25053,7 +25346,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "a474e593-af4b-4140-92d5-ec9221920834",
       "name": "Marina",
@@ -25074,7 +25367,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "7fc8780b-014e-4870-a43f-e2f444a853bc",
       "name": "Monterey Bay Academy",
@@ -25116,7 +25409,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "c3f83b47-6bab-4e25-ba49-9c3ffda74be8",
       "name": "Santa Catalina",
@@ -25137,7 +25430,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "6d65925e-66af-471f-b5d9-ccb35f534eff",
       "name": "St. Francis",
@@ -25158,7 +25451,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "e9a91bc8-5999-4321-9e21-d6cdc8aafcb2",
       "name": "York",
@@ -25200,7 +25493,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "ccd2acd7-1720-4166-bcf3-cdd292bbdb36",
       "name": "Design Tech",
@@ -25221,7 +25514,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "0d6a2ae5-40cc-4df5-a7a4-4fa4cb54df80",
@@ -25506,7 +25799,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "36f62164-b782-40a9-b6c2-d29585e40901",
@@ -25874,7 +26167,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "63570790-9861-41dd-920c-f2f732a50014",
@@ -26079,7 +26372,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "32102f3d-6d77-4ed8-abad-27f4e864d72e",
       "name": "The Nueva School",
@@ -26100,7 +26393,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "4c310f02-1ea4-4c58-95a6-cd632c9c055b",
       "name": "Thomas More",
@@ -26121,7 +26414,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "2b6a30cf-2b1d-4cee-92b8-da73dd638fe8",
       "name": "ACE Charter",
@@ -26142,7 +26435,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "4db6f5a7-a1c2-4dbc-bf61-2dd36a9e0865",
       "name": "Cindy Avitia",
@@ -26163,7 +26456,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "1f690420-95b8-4d69-8130-ba161d4ef703",
       "name": "KIPP Esperanza",
@@ -26184,7 +26477,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": "2026-12-11T09:43:16",
       "maxprepsTeamId": "4953d6fd-9e58-4bbe-9210-7f34b8bcbac5",
       "name": "KIPP Navigate College Prep",
@@ -26213,7 +26506,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "fdc893f7-899d-4fef-87c7-225a20013de7",
       "name": "Summit Preparatory",
@@ -26234,7 +26527,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "71f8a5a3-7d91-4b95-9d41-3b0fbdcf1d82",
       "name": "Summit Shasta",
@@ -26255,7 +26548,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "03aa8fd2-9ca7-4853-bd33-9391806cd3c3",
       "name": "Summit Tahoma",
@@ -26276,7 +26569,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "002aed14-a824-4e03-9f22-c07fd4c125c1",
       "name": "Balboa",
@@ -26297,7 +26590,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "games": [
         {
           "contestId": "05da856f-a47e-4f77-9425-54f7babd76c1",
@@ -26781,7 +27074,7 @@
           },
           "fullName": "Ashly Oliva",
           "goalkeeping": null,
-          "jersey": "24",
+          "jersey": "13",
           "onRoster": true,
           "shortName": "A. Oliva"
         },
@@ -26907,7 +27200,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "414f8402-a041-484e-8605-33399d3579e4",
       "name": "Immaculate Conception",
@@ -27514,7 +27807,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "b0583c73-e6f5-4d2c-95d1-8d7406652719",
       "name": "Washington",
@@ -27535,7 +27828,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "feb89b14-0af4-4872-92b0-428bb67d71ed",
       "name": "Burton",
@@ -27556,7 +27849,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "8d1223dd-ea49-4f2f-964b-16751caa8238",
       "name": "City Arts and Leadership Academy",
@@ -27577,7 +27870,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "5d645474-afc8-430b-8723-3dad06ef8854",
       "name": "Marshall",
@@ -27598,7 +27891,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "33f2fb06-f7d6-45db-804d-06ef97fd258a",
       "name": "Mission",
@@ -27619,7 +27912,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "86208533-284d-4eff-a8c1-eefe598e3a10",
       "name": "O'Connell",
@@ -27640,7 +27933,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "74050c39-4859-4770-8b9d-6bb15829471d",
       "name": "Ruth Asawa San Francisco School of the Arts",
@@ -27661,7 +27954,7 @@
     },
     {
       "error": null,
-      "fetchedAt": "2026-12-11T22:27:39.761Z",
+      "fetchedAt": "2026-12-12T05:52:53.549Z",
       "lastUpdated": null,
       "maxprepsTeamId": "26181128-698f-4d19-aee1-083d0b762ec5",
       "name": "San Francisco International",
