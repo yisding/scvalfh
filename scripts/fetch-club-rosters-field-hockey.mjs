@@ -30,6 +30,8 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { carryForward, withCarryNote } from './lib/club-rosters-carry.mjs';
+
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'field-hockey', 'club-rosters.json');
 const DRY_RUN = process.argv.includes('--dry-run');
 const PAUSE_MS = 1000;
@@ -208,8 +210,16 @@ async function lightning() {
 
 async function main() {
   const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
-  const teams = [...(await sportsRecruits()), ...(await sfHawks()), ...(await norcalImpact()), ...(await rush()), ...(await lightning())];
+  const read = [...(await sportsRecruits()), ...(await sfHawks()), ...(await norcalImpact()), ...(await rush()), ...(await lightning())];
   const today = new Date().toISOString().slice(0, 10);
+  const leagues = [
+    { id: 'sportsrecruits', name: 'SportsRecruits club players lists (SF Hawks, Myto, HTC California)', eventId: 0, url: 'https://nfhca.sportsrecruits.com/organization/San_Francisco_Youth_FHC/embed/?type=players&teamid=all' },
+    { id: 'club-sites', name: 'The clubs\' own roster pages (SF Hawks, NorCal Impact, RUSH, Lightning)', eventId: 0, url: 'https://sfyouthfieldhockey.com/current-players/' },
+  ];
+  // A team whose roster an earlier read listed and this one does not is kept (scripts/lib/club-rosters-carry.mjs).
+  const carried = carryForward({ previous, teams: read, leagues, readLeagues: new Set(leagues.map((l) => l.id)), today });
+  const teams = carried.teams;
+  if (carried.emptied + carried.gone > 0) console.log(`carried forward: ${carried.emptied} emptied, ${carried.gone} gone`);
   const file = {
     builtBy:
       'pnpm fetch-club-rosters:field-hockey (scripts/fetch-club-rosters-field-hockey.mjs): the California field hockey clubs\' own public roster pages, on SportsRecruits and their own sites. clubSlugs is kept by hand and carried over.',
@@ -219,11 +229,9 @@ async function main() {
       'A kept copy of the public roster pages of the California field hockey clubs that publish one, so a high school roster can be compared with them (pnpm compare-club-rosters:field-hockey). No league or event publishes California club rosters, so this is far from every club player: the Los Angeles, Orange County and Ventura clubs, and most Northern California clubs, post none. Never rendered: it names players who are on no tracked roster.',
       'SportsRecruits lists only the players who linked their own profile to the club, each with a class year; the club pages list their current players (SF Hawks, by class year; NorCal Impact and RUSH, each with a graduation year); Lightning\'s SportsEngine rosters (its 2025 Fall Season, the latest it posts, and its 2025 Spring Season U16/U19 and U14/U16 Girls) give names only and never link on a name alone in the comparison (the owner had them linked by hand as past ties, 2026-12-07).',
       `Kept per player: name, class year where the page gives one, position. Not kept: jerseys, photos, commitments, HTC's teams outside California, and players outside the classes of ${FIRST_CLASS}-${LAST_CLASS} (counted in tooYoung). Read ${today}.`,
+      ...withCarryNote([], carried.note),
     ],
-    leagues: [
-      { id: 'sportsrecruits', name: 'SportsRecruits club players lists (SF Hawks, Myto, HTC California)', eventId: 0, url: 'https://nfhca.sportsrecruits.com/organization/San_Francisco_Youth_FHC/embed/?type=players&teamid=all' },
-      { id: 'club-sites', name: 'The clubs\' own roster pages (SF Hawks, NorCal Impact, RUSH, Lightning)', eventId: 0, url: 'https://sfyouthfieldhockey.com/current-players/' },
-    ],
+    leagues: carried.leagues,
     clubSlugs: previous?.clubSlugs ?? {},
     counts: {
       teams: teams.length,
