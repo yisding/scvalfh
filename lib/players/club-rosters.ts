@@ -523,8 +523,17 @@ function sameSurname(rowName: string, rosterName: string): boolean {
   return short.length === 1 && long.length > 1 && nameKey(short[0]) === nameKey(long.at(-1)!);
 }
 
-/** Every word after the first that has a letter in it: the surname, and any middle name before it. */
-const surnameWords = (name: string): string[] => name.trim().split(/\s+/).slice(1).filter((w) => nameKey(w) !== '');
+/**
+ * Every word after the first that has a letter in it: the surname, and any middle name before it. A generational
+ * suffix after it ("Jr.", "Sr", "II" to "IV") is not part of the surname: Hollister's "Rudy Lopez Jr." is the
+ * "Rudy Lopez" of his club's roster (2026-12-12).
+ */
+const surnameWords = (name: string): string[] => {
+  const words = name.trim().split(/\s+/).slice(1).filter((w) => nameKey(w) !== '');
+  return words.length > 1 && GENERATIONAL.test(words.at(-1)!) ? words.slice(0, -1) : words;
+};
+
+const GENERATIONAL = /^(jr|sr|ii|iii|iv)\.?,?$/i;
 
 /**
  * The keys two names must share one of for `isAnotherFormOf` to hold, so that a comparison need not try every
