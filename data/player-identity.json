@@ -1238,6 +1238,20 @@
     },
     {
       "sport": "basketball",
+      "team": "santa-cruz",
+      "name": "Zachary Kelly",
+      "careerId": "pthde90iju7p9",
+      "basis": "One player. Read 2026-12-12, Santa Cruz's 2026-27 MaxPreps varsity roster lists #32 twice: \"Zach Kelly\" (grade 12, F, 6'2\", career pthde90iju7p9, row created 2026-11-18, the career MaxPreps' stat sheet files #32 under) and \"Zachary Kelly\" (grade 11, PF, no height, career l5c3gb1acblm6, row created 2026-12-10). Santa Cruz's 2025-26 MaxPreps roster, read the same day, lists \"Zachary Kelly\" (#25, Jr., PF) under career l5c3gb1acblm6: last season's junior is this season's senior, so the new grade-11 row is his junior-season record entered again, and its grade is a class-year conflict the registry keeps, not a second player. Same school, same number this season. Decided 2026-12-12 (flagged by a CodeRabbit review on PR #322)."
+    },
+    {
+      "sport": "basketball",
+      "team": "hollister",
+      "name": "Rudy Lopez",
+      "careerId": "o1705jlcmt9dd",
+      "basis": "One player. Read 2026-12-12, Hollister's 2026-27 MaxPreps varsity roster lists #20 twice: \"Rudy Lopez Jr.\" (grade 10, SF, 6'4\", career o1705jlcmt9dd, row created 2026-11-15, the career MaxPreps' stat sheet files #20 under) and \"Rudy Lopez\" (grade 10, F, no height, career 47udh261ppr66, row created 2026-12-09). Both career pages say sophomore, class of 2029, Hollister varsity. Same school, number, grade and name but the suffix. Decided 2026-12-12 (flagged by a CodeRabbit review on PR #322)."
+    },
+    {
+      "sport": "basketball",
       "team": "pacific-grove",
       "name": "Sergen Serttunc",
       "careerId": "takoq2n390fvf",
@@ -1326,6 +1340,13 @@
     }
   ],
   "names": [
+    {
+      "sport": "basketball",
+      "team": "santa-cruz",
+      "name": "Zach Kelly",
+      "official": "Zach Kelly",
+      "basis": "Santa Cruz's 2026-27 MaxPreps varsity roster lists him twice (sameAs, 2026-12-12): \"Zach Kelly\", his current row (#32, grade 12, F, 6'2\"; the career MaxPreps' stat sheet files him under, as \"Z. Kelly\") and \"Zachary Kelly\", last season's junior row entered again (#32, grade 11). The rule took the longer spelling, which named his line by the stale row; his current row, his stat line and his linked recruiting profile say Zach. Decided 2026-12-12."
+    },
     {
       "sport": "volleyball",
       "team": "fremont",

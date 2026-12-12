@@ -35,15 +35,15 @@
   ],
   "builtBy": "scripts/build-players.ts",
   "counts": {
-    "classOfConflicts": 202,
+    "classOfConflicts": 205,
     "multiSeason": 1294,
     "multiSport": 101,
     "nameOnly": 689,
-    "observations": 20189,
+    "observations": 20194,
     "players": 9889,
-    "review": 103,
-    "stintConflicts": 131,
-    "stints": 12195,
+    "review": 102,
+    "stintConflicts": 132,
+    "stints": 12198,
     "withCareer": 9200
   },
   "notes": [
@@ -42672,6 +42672,28 @@
         {
           "captain": false,
           "conflicts": [],
+          "grade": null,
+          "height": "5'8\"",
+          "jersey": "35",
+          "level": "varsity",
+          "name": "Brandon Sallaku",
+          "observations": [
+            {
+              "athleteId": "ca728ef6-125e-4bda-b4d9-b52477b25464",
+              "height": "5'8\"",
+              "jersey": "35",
+              "name": "Brandon Sallaku",
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-mateo"
+        },
+        {
+          "captain": false,
+          "conflicts": [],
           "grade": 9,
           "height": null,
           "jersey": "35",
@@ -78872,6 +78894,52 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p24da3bf65e",
+      "identifiers": [
+        {
+          "careerId": "6setl49c3detd",
+          "careerProfileId": "8a5db088-db17-4ea8-8833-eda4052bb661",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Brian Zamudio",
+      "names": [
+        "Brian Zamudio"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "5",
+          "level": "varsity",
+          "name": "Brian Zamudio",
+          "observations": [
+            {
+              "athleteId": "c8c3655e-7557-4977-af93-9ad40010e2de",
+              "jersey": "5",
+              "name": "Brian Zamudio",
+              "positions": [
+                "PG"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "PG"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-mateo"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -112745,12 +112813,31 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "variant",
+          "name": "Zachary Kelly"
+        }
+      ],
       "classOf": 2027,
-      "classOfConflicts": [],
+      "classOfConflicts": [
+        {
+          "classOf": 2028,
+          "level": "varsity",
+          "season": "26-27",
+          "sport": "basketball",
+          "src": "maxpreps-roster",
+          "team": "santa-cruz"
+        }
+      ],
       "formerIds": [],
       "id": "p34db5a5c48",
       "identifiers": [
+        {
+          "careerId": "l5c3gb1acblm6",
+          "careerProfileId": "54ff1fcd-354c-4fdb-b82d-ebcbf3e2ebd5",
+          "kind": "maxpreps-career"
+        },
         {
           "careerId": "pthde90iju7p9",
           "careerProfileId": "f477bd94-c129-48a9-8a4a-7aadd9c8a45c",
@@ -112759,18 +112846,36 @@
       ],
       "name": "Zach Kelly",
       "names": [
-        "Zach Kelly"
+        "Zach Kelly",
+        "Zachary Kelly"
       ],
       "stints": [
         {
           "captain": false,
-          "conflicts": [],
-          "grade": 12,
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "other": "12",
+              "src": "maxpreps-roster"
+            }
+          ],
+          "grade": 11,
           "height": "6'2\"",
           "jersey": "32",
           "level": "varsity",
-          "name": "Zach Kelly",
+          "name": "Zachary Kelly",
           "observations": [
+            {
+              "athleteId": "d4b2a4ef-2360-4376-9513-8046c18e9dc2",
+              "grade": 11,
+              "jersey": "32",
+              "name": "Zachary Kelly",
+              "positions": [
+                "PF"
+              ],
+              "src": "maxpreps-roster"
+            },
             {
               "athleteId": "1e65a568-d712-4c70-a8e4-19443e271d78",
               "grade": 12,
@@ -112795,7 +112900,7 @@
             }
           ],
           "positions": [
-            "F"
+            "PF"
           ],
           "season": "26-27",
           "sport": "basketball",
@@ -338865,8 +338970,17 @@
     },
     {
       "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
+      "classOf": 2030,
+      "classOfConflicts": [
+        {
+          "classOf": 2029,
+          "level": "jv",
+          "season": "26-27",
+          "sport": "basketball",
+          "src": "maxpreps-jv-roster",
+          "team": "san-mateo"
+        }
+      ],
       "formerIds": [],
       "id": "p9d9e4c68ea",
       "identifiers": [
@@ -338881,6 +338995,33 @@
         "Hayden La"
       ],
       "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "3",
+          "level": "varsity",
+          "name": "Hayden La",
+          "observations": [
+            {
+              "athleteId": "27d94944-0ad3-49b8-89b1-57b7e659b0c6",
+              "grade": 9,
+              "jersey": "3",
+              "name": "Hayden La",
+              "positions": [
+                "SG"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "SG"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-mateo"
+        },
         {
           "captain": false,
           "conflicts": [],
@@ -366841,8 +366982,17 @@
     },
     {
       "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
+      "classOf": 2030,
+      "classOfConflicts": [
+        {
+          "classOf": 2029,
+          "level": "jv",
+          "season": "26-27",
+          "sport": "basketball",
+          "src": "maxpreps-jv-roster",
+          "team": "san-mateo"
+        }
+      ],
       "formerIds": [],
       "id": "pab234ebc77",
       "identifiers": [
@@ -366857,6 +367007,35 @@
         "Lorenzo Gueco"
       ],
       "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "15",
+          "level": "varsity",
+          "name": "Lorenzo Gueco",
+          "observations": [
+            {
+              "athleteId": "fa178970-305f-4ee8-b10a-880dd23b387c",
+              "grade": 9,
+              "jersey": "15",
+              "name": "Lorenzo Gueco",
+              "positions": [
+                "PG",
+                "SG"
+              ],
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [
+            "PG",
+            "SG"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-mateo"
+        },
         {
           "captain": false,
           "conflicts": [],
@@ -369842,6 +370021,70 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "westmont"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2029,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pac6cd5cbaf",
+      "identifiers": [
+        {
+          "careerId": "eqnmbc7qkcbj3",
+          "careerProfileId": "2d078a19-78a2-4052-bae6-766c98d0b220",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Naol Benti",
+      "names": [
+        "Naol Benti"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 10,
+          "height": null,
+          "jersey": "12",
+          "level": "varsity",
+          "name": "Naol Benti",
+          "observations": [
+            {
+              "athleteId": "c3fe6a82-9087-4c82-8fc0-37c0651b1e5c",
+              "grade": 10,
+              "jersey": "12",
+              "name": "Naol Benti",
+              "positions": [
+                "SG"
+              ],
+              "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "12",
+              "name": "N. Benti",
+              "src": "maxpreps-stats"
+            },
+            {
+              "classOf": 2029,
+              "kind": "hudl",
+              "src": "profile",
+              "url": "https://www.hudl.com/profile/27975720"
+            },
+            {
+              "classOf": 2029,
+              "kind": "maxpreps",
+              "src": "profile",
+              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/athletes/naol-benti/?careerid=eqnmbc7qkcbj3"
+            }
+          ],
+          "positions": [
+            "SG"
+          ],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "christopher"
         }
       ]
     },
@@ -410795,72 +411038,6 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "macdonald"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [
-        "pac6cd5cbaf"
-      ],
-      "id": "pc039d81a40",
-      "identifiers": [
-        {
-          "careerId": "eqnmbc7qkcbj3",
-          "careerProfileId": "2d078a19-78a2-4052-bae6-766c98d0b220",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Naol Benti",
-      "names": [
-        "Naol Benti"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "12",
-          "level": "varsity",
-          "name": "Naol Benti",
-          "observations": [
-            {
-              "athleteId": "c3fe6a82-9087-4c82-8fc0-37c0651b1e5c",
-              "grade": 10,
-              "jersey": "12",
-              "name": "Naol Benti",
-              "positions": [
-                "SG"
-              ],
-              "src": "maxpreps-roster"
-            },
-            {
-              "jersey": "12",
-              "name": "N. Benti",
-              "src": "maxpreps-stats"
-            },
-            {
-              "classOf": 2029,
-              "kind": "hudl",
-              "src": "profile",
-              "url": "https://www.hudl.com/profile/27975720"
-            },
-            {
-              "classOf": 2029,
-              "kind": "maxpreps",
-              "src": "profile",
-              "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/athletes/naol-benti/?careerid=eqnmbc7qkcbj3"
-            }
-          ],
-          "positions": [
-            "SG"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "christopher"
         }
       ]
     },
@@ -470443,53 +470620,6 @@
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
-      "id": "pdd26bff1ea",
-      "identifiers": [
-        {
-          "careerId": "47udh261ppr66",
-          "careerProfileId": "b109ac8e-9ece-447f-963c-b8db0220d8c3",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Rudy Lopez",
-      "names": [
-        "Rudy Lopez"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 10,
-          "height": null,
-          "jersey": "20",
-          "level": "varsity",
-          "name": "Rudy Lopez",
-          "observations": [
-            {
-              "athleteId": "b764ed4d-37c4-4869-a1e3-30bb4e9754a7",
-              "grade": 10,
-              "jersey": "20",
-              "name": "Rudy Lopez",
-              "positions": [
-                "F"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "F"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "hollister"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2029,
-      "classOfConflicts": [],
-      "formerIds": [],
       "id": "pdd2e3950b3",
       "identifiers": [
         {
@@ -494426,12 +494556,22 @@
       ]
     },
     {
-      "aliases": [],
+      "aliases": [
+        {
+          "kind": "variant",
+          "name": "Rudy Lopez"
+        }
+      ],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pe9caa30dba",
       "identifiers": [
+        {
+          "careerId": "47udh261ppr66",
+          "careerProfileId": "b109ac8e-9ece-447f-963c-b8db0220d8c3",
+          "kind": "maxpreps-career"
+        },
         {
           "careerId": "o1705jlcmt9dd",
           "careerProfileId": "113d6b6d-7225-450f-9d37-b138c3b6bffd",
@@ -494440,7 +494580,8 @@
       ],
       "name": "Rudy Lopez Jr.",
       "names": [
-        "Rudy Lopez Jr."
+        "Rudy Lopez Jr.",
+        "Rudy Lopez"
       ],
       "stints": [
         {
@@ -494450,8 +494591,18 @@
           "height": "6'4\"",
           "jersey": "20",
           "level": "varsity",
-          "name": "Rudy Lopez Jr.",
+          "name": "Rudy Lopez",
           "observations": [
+            {
+              "athleteId": "b764ed4d-37c4-4869-a1e3-30bb4e9754a7",
+              "grade": 10,
+              "jersey": "20",
+              "name": "Rudy Lopez",
+              "positions": [
+                "F"
+              ],
+              "src": "maxpreps-roster"
+            },
             {
               "athleteId": "ace7e1cc-34c4-4183-98bf-aecc3beba602",
               "captain": true,
@@ -494477,7 +494628,7 @@
             }
           ],
           "positions": [
-            "SF"
+            "F"
           ],
           "season": "26-27",
           "sport": "basketball",
@@ -507457,6 +507608,48 @@
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
+      "id": "pef9ac2238b",
+      "identifiers": [
+        {
+          "careerId": "pb7pdl1u55ij3",
+          "careerProfileId": "8f3a7121-600d-4bf5-8634-6eda1bfcfaf4",
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "Julez Zepeda",
+      "names": [
+        "Julez Zepeda"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": 9,
+          "height": null,
+          "jersey": "33",
+          "level": "varsity",
+          "name": "Julez Zepeda",
+          "observations": [
+            {
+              "athleteId": "eb72e87b-6b40-4bfe-87db-fba0db82d059",
+              "grade": 9,
+              "jersey": "33",
+              "name": "Julez Zepeda",
+              "src": "maxpreps-roster"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "basketball",
+          "team": "san-mateo"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": 2030,
+      "classOfConflicts": [],
+      "formerIds": [],
       "id": "pefa9eb7b26",
       "identifiers": [
         {
@@ -515163,53 +515356,6 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "galileo"
-        }
-      ]
-    },
-    {
-      "aliases": [],
-      "classOf": 2028,
-      "classOfConflicts": [],
-      "formerIds": [],
-      "id": "pf404b95f64",
-      "identifiers": [
-        {
-          "careerId": "l5c3gb1acblm6",
-          "careerProfileId": "54ff1fcd-354c-4fdb-b82d-ebcbf3e2ebd5",
-          "kind": "maxpreps-career"
-        }
-      ],
-      "name": "Zachary Kelly",
-      "names": [
-        "Zachary Kelly"
-      ],
-      "stints": [
-        {
-          "captain": false,
-          "conflicts": [],
-          "grade": 11,
-          "height": null,
-          "jersey": "32",
-          "level": "varsity",
-          "name": "Zachary Kelly",
-          "observations": [
-            {
-              "athleteId": "d4b2a4ef-2360-4376-9513-8046c18e9dc2",
-              "grade": 11,
-              "jersey": "32",
-              "name": "Zachary Kelly",
-              "positions": [
-                "PF"
-              ],
-              "src": "maxpreps-roster"
-            }
-          ],
-          "positions": [
-            "PF"
-          ],
-          "season": "26-27",
-          "sport": "basketball",
-          "team": "santa-cruz"
         }
       ]
     },
@@ -540800,23 +540946,6 @@
     {
       "kind": "possible-match",
       "names": [
-        "Rudy Lopez",
-        "Rudy Lopez Jr."
-      ],
-      "note": "\"Rudy Lopez\" (26-27) and \"Rudy Lopez Jr.\" (26-27) may be one player of this team; both wear #20; each has its own MaxPreps career id: not joined. If they are one, say so in data/player-identity.json sameAs.",
-      "players": [
-        "pdd26bff1ea",
-        "pe9caa30dba"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "basketball",
-      "team": "hollister"
-    },
-    {
-      "kind": "possible-match",
-      "names": [
         "Akash Ramani",
         "Atish Ramani"
       ],
@@ -540852,6 +540981,23 @@
     {
       "kind": "possible-match",
       "names": [
+        "Julio Zepeda",
+        "Julez Zepeda"
+      ],
+      "note": "\"Julio Zepeda\" (26-27) and \"Julez Zepeda\" (26-27) may be one player of this team; both wear #33; each has its own MaxPreps career id: not joined. If they are one, say so in data/player-identity.json sameAs.",
+      "players": [
+        "p40b213378f",
+        "pef9ac2238b"
+      ],
+      "seasons": [
+        "26-27"
+      ],
+      "sport": "basketball",
+      "team": "san-mateo"
+    },
+    {
+      "kind": "possible-match",
+      "names": [
         "Wyatt Wyatt",
         "Wyatt Hawley"
       ],
@@ -540859,23 +541005,6 @@
       "players": [
         "p6302d7fd1e",
         "p00d7baa78d"
-      ],
-      "seasons": [
-        "26-27"
-      ],
-      "sport": "basketball",
-      "team": "santa-cruz"
-    },
-    {
-      "kind": "possible-match",
-      "names": [
-        "Zachary Kelly",
-        "Zach Kelly"
-      ],
-      "note": "\"Zachary Kelly\" (26-27) and \"Zach Kelly\" (26-27) may be one player of this team; both wear #32; each has its own MaxPreps career id: not joined. If they are one, say so in data/player-identity.json sameAs.",
-      "players": [
-        "pf404b95f64",
-        "p34db5a5c48"
       ],
       "seasons": [
         "26-27"

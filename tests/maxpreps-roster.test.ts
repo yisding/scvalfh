@@ -251,6 +251,52 @@ describe('maxpreps roster: the 15 captures of 2026-10-02', () => {
     });
   });
 
+  describe('a grade outside 9–12 (San Mateo boys basketball, 2026-12-12: Brian Zamudio, classYear 8, "8th")', () => {
+    const OLD = ROSTER_LAYOUTS.get(ROSTER_KEYS_2026_10.length)!;
+    const SF = getTeamBySlug('saint-francis')!.id;
+    const path0 = (u: string) => u.replace(/^https?:\/\/[^/]+/i, '');
+    /** Saint Francis with its first player made `classYear`/`label` in athleteData and `cell` in the table's grade column. */
+    function graded(classYear: number | null, label: string | null, cell: string) {
+      let href = '';
+      const edited = withPageProps(fixture('saint-francis'), (pp) => {
+        const r = rows(pp)[0];
+        r[OLD.classYear] = classYear;
+        r[OLD.formattedClassYear] = label;
+        href = path0(String(r[OLD.canonicalUrl]));
+      });
+      const at = parseRosterTable(edited)!.findIndex((t) => t.href !== null && path0(t.href) === href);
+      expect(at).toBeGreaterThanOrEqual(0);
+      let n = -1;
+      const html = edited.replace(/<tbody[^>]*>[\s\S]*?<\/tbody>/, (body) =>
+        body.replace(/<tr[^>]*>[\s\S]*?<\/tr>/g, (tr) => {
+          n += 1;
+          if (n !== at) return tr;
+          let td = -1;
+          return tr.replace(/(<td[^>]*>)([\s\S]*?)(<\/td>)/g, (m, open: string, _inner: string, close: string) => {
+            td += 1;
+            return td === 2 ? `${open}${cell}${close}` : m;
+          });
+        }),
+      );
+      return parseRosterPage(html, { expectedTeamId: SF, url: 'test' });
+    }
+
+    it('stores the grade as null with a warning, and reads the rest of the team', () => {
+      const page = graded(8, '8th', '8th');
+      expect(page.players[0].grade).toBeNull();
+      expect(page.players[0].gradeClass).toBeNull();
+      expect(page.warnings.some((w) => /classYear 8 is outside 9–12, stored as null/.test(w))).toBe(true);
+      expect(page.players.length).toBeGreaterThan(1);
+    });
+
+    it('still throws when the label is not that grade\'s, or the table shows another', () => {
+      expect(() => graded(8, 'Fr.', 'Fr.')).toThrow(/classYear 8 and formattedClassYear "Fr\." disagree/);
+      expect(() => graded(8, null, '')).toThrow(/classYear 8 and formattedClassYear null disagree/);
+      expect(() => graded(null, '8th', '8th')).toThrow(/classYear null and formattedClassYear "8th" disagree/);
+      expect(() => graded(8, '8th', '7th')).toThrow(/grade is "8th" in athleteData but "7th" in the rendered table/);
+    });
+  });
+
   it('keeps the jersey a string, so "00" and "21/88" survive', () => {
     const vc = parse('valley-christian');
     expect(vc.players.some((p) => p.jersey === '21/88')).toBe(true);
