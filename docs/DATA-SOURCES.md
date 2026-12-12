@@ -4760,6 +4760,15 @@ which settled the bullets marked "2026-12-12".
     `club_team_id`, both in the 13s) is two teams until a person joins them; the matches name 258001 only. Vibe's
     `G12VVIBE3NC` (one `club_team_id` on two names) is a 12s team, outside the file; read with the 12s it is one
     team. The fetch reports each shape.
+  - *A known fault of the source: mistyped set points.* 18 sets on 18 matches have a three-digit side (826408:
+    26-24, 23-252, 15-13; the others 151, 158, 161, 225 four times, 251, 252 five times, 253, 256 and 262 three
+    times), "25" with a stray digit typed at the source; the highest real side is 37. No played match lacks its
+    points. The file keeps each as the source states it (nothing guessed, dropped or rewritten, so a later read
+    never "restores" one), and its sets won and winner still agree with its points. The rule
+    (`setPointsLegible`, `lib/ncva/schema.ts`): a set with a side over 99 is not legible, and the pages (item 5a)
+    print no points for such a set; the fetch prints their count and match ids, a note, never a refusal. Sets
+    with an unusual margin (28-16, 26-21, 34-36, 37-35, 23-28, 28-17, 28-25) are possible or unprovable and are
+    left alone.
   - 50 TM2Sign clubs named by kept rows have no `clubSlugs` entry in `club-rosters.json` (counted over every kept
     row, as the fetch prints them: RAGE VBC 24 rows, OMNI 17, Force Performance 14, …); 422 of the 654 teams carry
     a club record. The 503 `league-roster` citations in `clubs.json` of a row in the roster copy's 2026 league (20

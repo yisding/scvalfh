@@ -16,7 +16,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { NCVA_EVENTS, NCVA_RESERVED_KEYS, NCVA_SLOT_AGES, agesOfDivision, keepsDivision, ncvaEvent, ncvaFileName } from '../lib/ncva/events';
 import { ncvaFilePath, readNcvaEvents } from '../lib/ncva/ncva';
-import { formatNcvaEventFile, isScored } from '../lib/ncva/schema';
+import { formatNcvaEventFile, isScored, setPointsLegible } from '../lib/ncva/schema';
 import { SLUG_PATTERN } from '../lib/schema-primitives';
 import { seasonFileNames } from '../lib/sports/seasons';
 import { REPO } from './helpers';
@@ -48,6 +48,24 @@ describe('the committed NCVA event files', () => {
     expect(file.teams.filter((t) => t.rows.some((r) => r.id === 258001 || r.id === 258110)).map((t) => t.slug).sort()).toEqual(['g13danvb1nc', 'g13danvc1nc']);
     // The 13s row that works a 14s match (908167) is a team of the file now.
     expect(file.teams.some((t) => t.rows.some((r) => r.id === 249271))).toBe(true);
+  });
+
+  it('a set no page prints (a side over 99) is a source\'s typing error: a three-digit side, its match\'s result still agreeing with its points', () => {
+    for (const e of entries) {
+      const faulty = e.file.matches.flatMap((m) => m.points.filter((p) => !setPointsLegible(p)).map((p) => ({ m, p })));
+      for (const { m, p } of faulty) {
+        expect(p.some((x) => x >= 100 && x <= 999), `${e.fileName}: match ${m.id}`).toBe(true);
+        const won = (side: 0 | 1) => m.points.filter((q) => q[side] > q[1 - side]).length;
+        expect([won(0), won(1)], `${e.fileName}: match ${m.id}`).toEqual([m.one.sets, m.two.sets]);
+        if (m.winner !== null) expect(m.winner === m.one.team ? won(0) > won(1) : won(1) > won(0), `${e.fileName}: match ${m.id}`).toBe(true);
+      }
+    }
+    // The 2026 league's: 18 sets on 18 matches (DATA-SOURCES §1.18, "A known fault of the source"); 826408 is one.
+    const archive = entries.find((e) => e.fileName === 'ncva-power-league-2025-26.json')!;
+    const archiveFaulty = archive.file.matches.filter((m) => m.points.some((p) => !setPointsLegible(p)));
+    expect(archiveFaulty.flatMap((m) => m.points.filter((p) => !setPointsLegible(p)))).toHaveLength(18);
+    expect(archiveFaulty).toHaveLength(18);
+    expect(archiveFaulty.find((m) => m.id === 826408)!.points).toEqual([[26, 24], [23, 252], [15, 13]]);
   });
 
   it('every team\'s club slug is a record of data/volleyball/clubs.json', () => {

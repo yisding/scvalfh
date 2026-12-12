@@ -31,12 +31,15 @@
  *   - a read that loses a standings line of an age group whose results are still public, or more matches or team rows
  *     than a live season loses (`lossAllowance`: 1 %, at least 5), is refused the same way unless --allow-losses is
  *     given; fewer lost matches or rows are written and listed in the log;
- *   - --replay builds from a capture only into --out, never the committed file; --capture saves the read's answers,
- *     on a dry run too; a dry run writes no event file and never exits 3;
- *   - the file is written only when its content key (everything but `fetchedAt`) differs from the committed file's.
+ *   - --replay builds from a capture only into --out, never a registered event's committed file (refused before
+ *     anything is read); --capture saves the read's answers, on a dry run and a failure too, never over an event
+ *     file (a committed one or this run's --out; refused the same way); a dry run writes no event file and never exits 3;
+ *   - the file is written only when its content key (everything but `fetchedAt`) differs from the committed file's,
+ *     whole or not at all (a temporary file beside it, renamed over it).
  * Each team's club slug comes from `clubSlugs` in data/volleyball/club-rosters.json (`tm2-<club name>` → a record of
  * data/volleyball/clubs.json): the fetch is build-only, so the pages never read that file. The run log reports the
- * shapes of team rows that are not one row a team (scripts/lib/ncva-event.ts), clubs with no slug, and each flag off.
+ * shapes of team rows that are not one row a team (scripts/lib/ncva-event.ts), clubs with no slug, each flag off, and
+ * the sets with a side over 99 (`setPointsLegible`: a typing error at the source, kept as stated; a note, not a refusal).
  *
  * Exit: 0 done (written, unchanged, or nothing to write yet); 1 failed or refused (the committed file stays as it
  * was); 3 written, and a public flag that was on is now off.
@@ -44,13 +47,13 @@
  * Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1 (Node 22.21+).
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { parseFetchedAtFlag } from '../lib/cli-flags';
 import { NCVA_EVENTS, ncvaEvent, type NcvaEventInfo, type NcvaSeasonSlot } from '../lib/ncva/events';
 import { ncvaFilePath, ncvaSeasonOf } from '../lib/ncva/ncva';
-import { NcvaEventFileSchema, formatNcvaEventFile, isScored, ncvaContentKey, type NcvaEventFile } from '../lib/ncva/schema';
+import { NcvaEventFileSchema, formatNcvaEventFile, isScored, ncvaContentKey, setPointsLegible, type NcvaEventFile } from '../lib/ncva/schema';
 import { HttpClient } from '../lib/sources/http';
 import { TM2_SPACING_MS, pacedFetch, tm2signJson } from '../lib/sources/tm2sign';
 import { SPORT_ID } from '../lib/sports/current';
@@ -62,7 +65,8 @@ const REPO = path.resolve(import.meta.dirname, '..');
 const USAGE =
   'Usage: pnpm fetch-ncva [--event <key> --season current|archive] [--rejoin] [--dry-run] [--out <path>] [--fetched-at <iso>] [--capture <file>] [--replay <file> --out <path>] [--allow-dropped-scores] [--allow-losses]\n' +
   '  --capture <file>  save every answer of the read to <file> (a dry run saves it too)\n' +
-  '  --replay <file>   build from a saved capture, no request; needs --out, so a capture never replaces the committed file';
+  '  --replay <file>   build from a saved capture, no request; needs --out, never a committed event file\'s path, so a capture never replaces one\n' +
+  '  --capture <file>  never an event file\'s path (a committed one, or this run\'s --out)';
 
 /** Exit 3: written, and a public flag that was on is now off (the workflow opens an issue). */
 export const EXIT_FLAG_TURNED_OFF = 3;
@@ -179,9 +183,44 @@ function printReport(label: string, r: NcvaReport): void {
   if (r.resultsLeftOut > 0) console.log(`  ${r.resultsLeftOut} matches' results left out (their flag is off)`);
 }
 
-function writeFile(out: string, file: NcvaEventFile): void {
+/** A path as the file system names it: its realpath where it exists, else its folder's realpath and its name. */
+function realPath(p: string): string {
+  const resolved = path.resolve(p);
+  try {
+    return realpathSync(resolved);
+  } catch {
+    try {
+      return path.join(realpathSync(path.dirname(resolved)), path.basename(resolved));
+    } catch {
+      return resolved;
+    }
+  }
+}
+
+/** Whether two paths name one file (resolved, and as realpaths). */
+function samePath(a: string, b: string): boolean {
+  return path.resolve(a) === path.resolve(b) || realPath(a) === realPath(b);
+}
+
+/**
+ * Write an event file whole or not at all: the text goes to a temporary file beside `out`, then is renamed over it,
+ * so a failed write leaves the file as it was (and no temporary file). `write` is the test seam.
+ */
+export function writeEventFile(out: string, file: NcvaEventFile, write: (p: string, text: string) => void = (p, text) => writeFileSync(p, text, 'utf8')): void {
   mkdirSync(path.dirname(out), { recursive: true });
-  writeFileSync(out, formatNcvaEventFile(file), 'utf8');
+  const text = formatNcvaEventFile(file);
+  const temp = path.join(path.dirname(out), `.${path.basename(out)}.${process.pid}.${Date.now()}.tmp`);
+  try {
+    write(temp, text);
+    renameSync(temp, out);
+  } catch (err) {
+    rmSync(temp, { force: true });
+    throw err;
+  }
+}
+
+function writeFile(out: string, file: NcvaEventFile): void {
+  writeEventFile(out, file);
   console.log(`wrote ${path.relative(process.cwd(), out)}`);
 }
 
@@ -200,8 +239,17 @@ export async function main(
     return 0;
   }
   const repo = seams.repo ?? REPO;
-  const clubSlugs = seams.clubSlugs ?? readClubSlugs();
   const outOf = (info: NcvaEventInfo) => args.out ?? path.join(repo, ncvaFilePath(info));
+  // Before anything is read: a replay never writes a committed event file, and a capture never lands on an event
+  // file (a committed one, or this run's output), since it is saved on a dry run and a failure too.
+  const committed = NCVA_EVENTS.map((info) => path.join(repo, ncvaFilePath(info)));
+  if (args.replay !== null && args.out !== null && committed.some((c) => samePath(args.out!, c))) {
+    throw new Error(`--replay --out ${args.out} is a committed event file: a capture never replaces one\n${USAGE}`);
+  }
+  if (args.capture !== null && [...committed, ...args.events.map(outOf)].some((c) => samePath(args.capture!, c))) {
+    throw new Error(`--capture ${args.capture} is an event file's path: a capture is saved beside the event files, never over one\n${USAGE}`);
+  }
+  const clubSlugs = seams.clubSlugs ?? readClubSlugs();
 
   if (args.rejoin) {
     for (const info of args.events) {
@@ -255,6 +303,12 @@ export async function main(
       const fetchedAt = args.fetchedAt ?? (capture ? capture.readAt.replace(/\.\d{3}Z$/, 'Z') : new Date(started).toISOString().replace(/\.\d{3}Z$/, 'Z'));
       const { file, report } = assembleEventFile({ read, info, season, clubSlugs, fetchedAt, previous });
       printReport(label, report);
+      // Sets with a side over 99 (a typing error at the source): kept as stated, printed by no page; a note, never a refusal.
+      const illegible = file.matches.filter((m) => m.points.some((p) => !setPointsLegible(p)));
+      if (illegible.length > 0) {
+        const sets = illegible.reduce((n, m) => n + m.points.filter((p) => !setPointsLegible(p)).length, 0);
+        console.log(`${label}: ${sets} sets with a side over 99 (kept as the source states them; no page prints their points), matches ${illegible.map((m) => m.id).join(', ')}`);
+      }
       if (!capture) console.log(`${label}: ${requests} requests so far, ${((Date.now() - started) / 1000).toFixed(0)} s for this event`);
       const decision = decideWrite(previous, file, { allowDroppedScores: args.allowDroppedScores, allowLosses: args.allowLosses });
       if (decision.action === 'refuse') {

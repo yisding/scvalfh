@@ -278,6 +278,16 @@ export function isScored(m: Pick<NcvaMatch, 'points' | 'winner' | 'loser' | 'one
   return m.points.length > 0 || m.winner !== null || m.loser !== null || m.one.sets !== null || m.two.sets !== null;
 }
 
+/**
+ * Whether a set's points can be printed: true unless either side is over 99. No real set reaches 99 (the highest
+ * real score in the 2026 file is 37); a three-digit side is a typing error at the source ("252" for 25 and a stray
+ * digit; 18 sets of 2136, DATA-SOURCES §1.18). The file keeps the source's value as stated, so a later fetch never
+ * "restores" anything; a page prints no points for such a set.
+ */
+export function setPointsLegible(set: readonly [number, number]): boolean {
+  return set[0] <= 99 && set[1] <= 99;
+}
+
 /** The slug of a team by code: the code in lower case. */
 export const codeSlug = (code: string): string => code.toLowerCase();
 /** The slug of a team by row: the event's key and the row id. */
@@ -351,10 +361,12 @@ export const NcvaEventFileSchema = NcvaEventFileShape.superRefine((f, ctx) => {
       if (!ageGroups.has(r.ageGroupId)) issue(['teams', i, 'rows', j, 'ageGroupId'], `team row ${r.id}: no age group ${r.ageGroupId}`);
       if (j > 0 && t.rows[j - 1].id >= r.id) issue(['teams', i, 'rows', j], `${t.slug}: its rows are not in id order`);
     });
-    if (t.name !== t.rows[0].name || t.club !== t.rows[0].club) issue(['teams', i, 'name'], `${t.slug}: its name and club are not its first row's`);
+    // A team with no rows has its min-length issue already; the checks of its first row are skipped, not thrown.
+    const first = t.rows.length > 0 ? t.rows[0] : null;
+    if (first && (t.name !== first.name || t.club !== first.club)) issue(['teams', i, 'name'], `${t.slug}: its name and club are not its first row's`);
     if (t.byRow) {
       if (t.rows.length !== 1) issue(['teams', i, 'rows'], `${t.slug}: a team by row has one row`);
-      if (t.slug !== rowSlug(f.key, t.rows[0].id)) issue(['teams', i, 'slug'], `${t.slug}: a team by row is ${rowSlug(f.key, t.rows[0].id)}`);
+      if (first && t.slug !== rowSlug(f.key, first.id)) issue(['teams', i, 'slug'], `${t.slug}: a team by row is ${rowSlug(f.key, first.id)}`);
       if (t.code !== null) rowTeamCodes.set(t.code, (rowTeamCodes.get(t.code) ?? 0) + 1);
     } else {
       if (t.code === null) issue(['teams', i, 'code'], `${t.slug}: a team with no code is a team by row`);
@@ -389,7 +401,8 @@ export const NcvaEventFileSchema = NcvaEventFileShape.superRefine((f, ctx) => {
     if (!courts.has(m.courtId)) issue(at('courtId'), `match ${m.id}: no court ${m.courtId}`);
     courtsUsed.add(m.courtId);
     const { round, ageGroup } = ageGroupOfPool(m.poolId);
-    if (ageGroup && !f.event.dates.includes(pacificDay(m.start))) {
+    // A start that is not a real UTC time has its own issue already; it has no Pacific day to check.
+    if (ageGroup && utcTime.safeParse(m.start).success && !f.event.dates.includes(pacificDay(m.start))) {
       issue(at('start'), `match ${m.id}: ${m.start} is on ${pacificDay(m.start)}, not one of the event's days`);
     }
     for (const [name, rowId] of [['one', m.one.team], ['two', m.two.team], ['winner', m.winner], ['loser', m.loser]] as const) {

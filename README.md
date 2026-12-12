@@ -2170,13 +2170,17 @@ current one the 14s through 18s: last season's 13s are this season's freshmen, a
 fetch does (`lib/sources/http.ts`): 286 requests and about five minutes for event 2136, a file of 3.5 MB (349 KB
 gzip), one record a line. It writes only when what the file shows changes (`ncvaContentKey`), writes nothing for an
 event whose public results flag has never been on, leaves out the results of a round or event whose flag is off, and
-exits 3 after a write that found a flag turned off. It refuses (exit 1, nothing written) a read that would drop a
+exits 3 after a write that found a flag turned off. A write is whole or none (a temporary file beside the file,
+renamed over it). It refuses (exit 1, nothing written) a read that would drop a
 scored match (`--allow-dropped-scores` accepts one once a person has looked), and one that loses a standings line no
 flag explains or more matches or team rows than a live season loses, 1 % of the committed file's and at least 5
 (`--allow-losses`); fewer lost matches or rows are written and listed. `--dry-run`, `--out` and `--fetched-at` as
-the other fetches take them; `--capture <file>` keeps every answer of the read (on a dry run too), `--replay <file>
---out <path>` builds from such a file with no request (never into the committed file), and `--rejoin` applies
-`club-rosters.json`'s `clubSlugs` to the committed file again with no request. A team is a USA
+the other fetches take them; `--capture <file>` keeps every answer of the read (on a dry run and a failure too; a
+`<file>` that is an event file, a registered event's committed file or the run's `--out`, is refused before the read
+as a usage error), `--replay <file> --out <path>` builds from such a file with no request (an `--out` that is a
+registered event's committed file, by path or realpath, is refused the same way), and `--rejoin` applies
+`club-rosters.json`'s `clubSlugs` to the committed file again with no request. The run prints the sets with a side
+over 99, a typing error at the source the file keeps as stated (DATA-SOURCES §1.18). A team is a USA
 Volleyball code within the event (its slug the code, lowercased), or one row (`<key>-<row id>`) when it has no code
 or when one code names two rows of one age group with two different `club_team_id`s; every row id is kept on its team,
 and its club record is the one any of its rows' clubs maps to.

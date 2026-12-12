@@ -5,7 +5,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { NcvaEventFileSchema, formatNcvaEventFile, isScored, ncvaContentKey, pacificDay, type NcvaEventFile } from '../lib/ncva/schema';
+import { NcvaEventFileSchema, formatNcvaEventFile, isScored, ncvaContentKey, pacificDay, setPointsLegible, type NcvaEventFile } from '../lib/ncva/schema';
 import { loadAssembledFixture } from './ncva-fixture';
 
 let assembled: NcvaEventFile;
@@ -275,5 +275,38 @@ describe('each invariant, broken alone', () => {
     const f = base();
     const message = breakIt(f);
     expect(issues(f)).toContain(message);
+  });
+});
+
+describe('input the field checks reject never throws in the file checks', () => {
+  /** safeParse of a file that should fail: issues, never an exception. */
+  const fails = (f: unknown) => {
+    const parsed = NcvaEventFileSchema.safeParse(f);
+    expect(parsed.success).toBe(false);
+    return parsed.success ? [] : parsed.error.issues;
+  };
+
+  it('a team with no rows fails with its min-length issue', () => {
+    for (const byRow of [false, true]) {
+      const f = base();
+      const i = f.teams.findIndex((t) => t.byRow === byRow);
+      f.teams[i].rows = [];
+      expect(fails(f).some((x) => x.path.join('.') === `teams.${i}.rows`)).toBe(true);
+    }
+  });
+
+  it('a match whose start is not a real UTC time fails with its issue', () => {
+    for (const start of ['2026-99-99T16:00:00Z', '2026-02-30T16:00:00Z', 'not a time']) {
+      const f = base();
+      f.matches[0].start = start;
+      expect(fails(f).some((x) => x.path.join('.') === 'matches.0.start')).toBe(true);
+    }
+  });
+});
+
+describe('setPointsLegible', () => {
+  it('is true unless a side is over 99 (a typing error at the source; the file keeps it)', () => {
+    expect([[25, 22], [37, 35], [25, 0], [99, 97], [0, 0]].every((p) => setPointsLegible(p as [number, number]))).toBe(true);
+    expect([[23, 252], [100, 98], [262, 24], [151, 13]].some((p) => setPointsLegible(p as [number, number]))).toBe(false);
   });
 });

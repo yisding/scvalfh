@@ -4,17 +4,18 @@
  * needs it. No test touches the network or reads the clock: `main` is driven through its fetch, sleep and clock
  * seams, as the field hockey build, with `--out` in a temporary folder and `clubSlugs` handed in.
  */
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { NCVA_EVENTS } from '../lib/ncva/events';
+import { ncvaFilePath } from '../lib/ncva/ncva';
 import { NcvaEventFileSchema, formatNcvaEventFile, isScored, type NcvaEventFile } from '../lib/ncva/schema';
 import { POLITE_USER_AGENT } from '../lib/sources/http';
 import { eventUrl } from '../lib/sources/tm2sign';
-import { EXIT_FLAG_TURNED_OFF, main, type NcvaCapture } from '../scripts/fetch-ncva';
+import { EXIT_FLAG_TURNED_OFF, main, writeEventFile, type NcvaCapture } from '../scripts/fetch-ncva';
 import { decideWrite, lossAllowance, rejoinClubs } from '../scripts/lib/ncva-event';
 import { REPO, runScript } from './helpers';
 import { POWER_LEAGUE, answer, committedClubSlugs, fixtureCapture, loadAssembledFixture } from './ncva-fixture';
@@ -288,6 +289,17 @@ describe('the decision to write', () => {
     expect(file.teams.find((t) => t.slug === 'g14stray9nc')!.formerSlugs).toEqual(['power-league-256808']);
   });
 
+  it('a team by code keeps its former slugs when it re-enters under new row ids', async () => {
+    // The committed file had MANGO TIDE (a code) with a former slug, under rows the read no longer lists.
+    const previous = clone(base);
+    const mango = previous.teams.find((t) => t.code === 'G18MANGO1NC')!;
+    mango.formerSlugs = ['power-league-990000001'];
+    mango.rows = mango.rows.map((r, i) => ({ ...r, id: 990000001 + i }));
+    const { file, report } = await loadAssembledFixture({ previous });
+    expect(file.teams.find((t) => t.slug === 'g18mango1nc')!.formerSlugs).toEqual(['power-league-990000001']);
+    expect(report.contestedFormerSlugs).toEqual([]);
+  });
+
   it('a code that splits into teams by row gives its old slug to neither, and reports it for a person', async () => {
     // The committed file had TuoCo's two rows as one team by code; the read splits them (two club_team_ids).
     const previous = clone(base);
@@ -404,6 +416,20 @@ describe('scripts/fetch-ncva.ts', () => {
     expect(readFileSync(out, 'utf8')).toBe(committed);
   });
 
+  it('reports the sets with a side over 99 (a typing error at the source), keeps them as stated, and still writes', async () => {
+    const capture = fixtureCapture();
+    const page = answer<Envelope>(capture, 'scheduler-matches?filter[event_id]=2136&filter[event_division_id]=10251&page=1');
+    const match = page.data.find((m) => m.id === 866043)!;
+    expect([match.position_one_score_one, match.position_two_score_one]).toEqual([25, 22]);
+    match.position_one_score_one = 251;
+    const log = vi.mocked(console.log);
+    expect(await run(upstream(capture).fetchImpl)).toBe(0);
+    expect(NcvaEventFileSchema.parse(JSON.parse(readFileSync(out, 'utf8'))).matches.find((m) => m.id === 866043)!.points[0]).toEqual([251, 22]);
+    // The fixture holds one already (866045, as 2136 states it); the edit adds a second.
+    expect(base.matches.filter((m) => m.points.some((p) => p.some((x) => x > 99))).map((m) => m.id)).toEqual([866045]);
+    expect(log.mock.calls.map((c) => String(c[0])).filter((l) => l.includes('over 99'))).toEqual([expect.stringMatching(/: 2 sets with a side over 99 .*, matches 866043, 866045$/)]);
+  });
+
   it('--rejoin reads nothing and rewrites the club slugs only', async () => {
     const stale = { ...clone(base), teams: base.teams.map((t) => ({ ...t, clubSlug: null })) };
     writeFileSync(out, formatNcvaEventFile(stale));
@@ -437,6 +463,70 @@ describe('scripts/fetch-ncva.ts', () => {
     expect(await run(fetchImpl, ['--replay', replay])).toBe(0);
     expect(calls).toEqual([]);
     expect(readFileSync(out, 'utf8')).toBe(formatNcvaEventFile(base));
+  });
+
+  it('--replay never writes a registered event\'s committed file, however the path is spelled, and reads nothing first', async () => {
+    const committed = path.join(dir, ncvaFilePath(POWER_LEAGUE));
+    mkdirSync(path.dirname(committed), { recursive: true });
+    const bytes = formatNcvaEventFile(base);
+    writeFileSync(committed, bytes);
+    symlinkSync(path.dirname(committed), path.join(dir, 'link'));
+    const missing = path.join(dir, 'no-such-capture.json');
+    const { fetchImpl, calls } = upstream();
+    for (const spelled of [committed, path.join(dir, 'data', '..', ncvaFilePath(POWER_LEAGUE)), path.join(dir, 'link', path.basename(committed))]) {
+      // The capture does not exist: a refusal that came after reading it would fail on the read instead.
+      await expect(main(['--event', 'power-league', '--season', 'archive', '--replay', missing, '--out', spelled], fetchImpl, { repo: dir, clubSlugs: committedClubSlugs() })).rejects.toThrow(
+        /is a committed event file: a capture never replaces one\nUsage:/,
+      );
+    }
+    // The real repository's committed path too (refused before anything is read, so the file is not touched).
+    await expect(main(['--event', 'power-league', '--season', 'archive', '--replay', missing, '--out', path.join(REPO, ncvaFilePath(POWER_LEAGUE))], fetchImpl, { clubSlugs: committedClubSlugs() })).rejects.toThrow(
+      /is a committed event file/,
+    );
+    expect(calls).toEqual([]);
+    expect(readFileSync(committed, 'utf8')).toBe(bytes);
+  });
+
+  it('--capture is never an event file\'s path, a committed one or this run\'s --out; another path is saved on a dry run', async () => {
+    const committed = path.join(dir, ncvaFilePath(POWER_LEAGUE));
+    mkdirSync(path.dirname(committed), { recursive: true });
+    const bytes = formatNcvaEventFile(base);
+    writeFileSync(committed, bytes);
+    writeFileSync(out, bytes);
+    const { fetchImpl, calls } = upstream();
+    const opts = { repo: dir, sleep, now, clubSlugs: committedClubSlugs() };
+    await expect(main(['--dry-run', '--capture', committed], fetchImpl, opts)).rejects.toThrow(/is an event file's path: .*\nUsage:/);
+    await expect(main(['--event', 'power-league', '--season', 'archive', '--out', out, '--dry-run', '--capture', committed], fetchImpl, opts)).rejects.toThrow(/is an event file's path/);
+    await expect(main(['--event', 'power-league', '--season', 'archive', '--out', out, '--dry-run', '--capture', out], fetchImpl, opts)).rejects.toThrow(/is an event file's path/);
+    await expect(main(['--dry-run', '--capture', path.join(REPO, ncvaFilePath(POWER_LEAGUE))], fetchImpl, { sleep, now, clubSlugs: committedClubSlugs() })).rejects.toThrow(/is an event file's path/);
+    expect(calls).toEqual([]);
+    expect(readFileSync(committed, 'utf8')).toBe(bytes);
+    expect(readFileSync(out, 'utf8')).toBe(bytes);
+    const saved = path.join(dir, 'saved.json');
+    expect(await main(['--dry-run', '--capture', saved], fetchImpl, opts)).toBe(0);
+    expect((JSON.parse(readFileSync(saved, 'utf8')) as NcvaCapture).answers).toHaveLength(21);
+  });
+
+  it('writes the event file whole or not at all: a failed write leaves the file as it was and no temporary file', async () => {
+    const before = formatNcvaEventFile({ ...base, fetchedAt: '2026-12-01T00:00:00Z' });
+    writeFileSync(out, before);
+    const next = { ...clone(base), fetchedAt: '2026-12-13T00:00:00Z' };
+    expect(() =>
+      writeEventFile(out, next, (p, text) => {
+        writeFileSync(p, text.slice(0, 100));
+        throw new Error('disk full');
+      }),
+    ).toThrow('disk full');
+    expect(readFileSync(out, 'utf8')).toBe(before);
+    expect(readdirSync(dir)).toEqual(['ncva.json']);
+    writeEventFile(out, next);
+    expect(readFileSync(out, 'utf8')).toBe(formatNcvaEventFile(next));
+    expect(readdirSync(dir)).toEqual(['ncva.json']);
+    // A run's write leaves no temporary file either.
+    rmSync(out);
+    expect(await run(upstream().fetchImpl)).toBe(0);
+    expect(readFileSync(out, 'utf8')).toBe(formatNcvaEventFile(base));
+    expect(readdirSync(dir)).toEqual(['ncva.json']);
   });
 
   it('its entry refuses any build but volleyball, whose site the User-Agent names; pnpm fetch-ncva runs it as volleyball', () => {

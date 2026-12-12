@@ -241,9 +241,11 @@ export function assembleEventFile(input: AssembleInput): { file: NcvaEventFile; 
     groupsOfRows.push({ byRow: false, code, rows });
   }
 
-  // Former slugs: a row whose team had another slug in the committed file keeps it, so a stored address finds it.
+  // Former slugs: a row whose team had another slug in the committed file keeps it, so a stored address finds it; a
+  // team keeps its own former slugs from the committed team of its slug too (a code re-entered under new row ids).
   const previousSlugOfRow = new Map<number, NcvaTeam>();
   for (const t of input.previous?.teams ?? []) for (const r of t.rows) previousSlugOfRow.set(r.id, t);
+  const previousTeamOfSlug = new Map((input.previous?.teams ?? []).map((t) => [t.slug, t]));
 
   const unmapped = new Map<string, number>();
   const teams: NcvaTeam[] = groupsOfRows.map(({ byRow, code, rows }) => {
@@ -260,7 +262,7 @@ export function assembleEventFile(input: AssembleInput): { file: NcvaEventFile; 
     const names = [...new Set(sorted.map((r) => r.name))];
     const clubs = [...new Set(sorted.map((r) => r.club))];
     if (names.length > 1 || clubs.length > 1) report.renamedRows.push({ slug, names, clubs });
-    const formers = new Set<string>();
+    const formers = new Set<string>(previousTeamOfSlug.get(slug)?.formerSlugs ?? []);
     for (const r of sorted) {
       const before = previousSlugOfRow.get(r.id);
       if (!before) continue;
