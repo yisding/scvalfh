@@ -1793,6 +1793,15 @@ tests and green on its own:
    - README's season turnover names the command for the event just archived, `pnpm fetch-ncva --event power-league
      --season archive`: a plain `pnpm fetch-ncva` reads only `current` entries, so it no longer reads that event.
 
+   **Corrected after it was merged (2026-12-12; in item 5b's pull request):**
+   - `pnpm fetch-ncva`'s refusal of a `--status` or `--capture` inside the `--withdrawals` folder follows a link whose
+     target does not exist yet. Before, such a link was compared by its own path, so a link outside the folder pointing
+     into it passed, and the file was then written inside the folder.
+   - The axe pass lays out every date group before it measures (`scripts/a11y-axe.mjs`). ci's volleyball job failed once
+     on this item's pull request on `/schedule/scval`, a page it does not touch: axe measured the rows of date groups
+     the browser had not laid out (`content-visibility: auto`) and read two links as overlapping. It showed about one
+     load in twenty with the CPU slowed six times, and none of 96 with the groups laid out. The pages are unchanged.
+
    8b. *The volleyball Worker deploys from GitHub Actions* (2026-12-06; option 3 under "Reviewed"), before the
    Golden State Challenge (Jan 16): the NCVA refresh deploys after its push, a workflow deploys people's commits,
    one concurrency group building `main`'s tip, a stale run leaving the upload to the newer one; then the Worker's

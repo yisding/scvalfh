@@ -2041,7 +2041,10 @@ starts `next start` on that build, holds it to the response contract with `scrip
 (see "vinext" under "Deploy notes"; its thousands of URLs are fetched one shard per core) and runs
 `axe-core` against it (`scripts/a11y-axe.mjs`, one page per core at a time) across every route family,
 both themes, both a phone and a desktop viewport, failing on any serious/critical accessibility
-violation. Two more jobs, one per vinext target, run beside them (not after `gates`, so a vinext
+violation. Before it measures a page, the script lays out every date group (`.sx-dategroup`, which is
+`content-visibility: auto` below the fold): axe measures rows the browser has not laid out, and on a slow
+runner that once read as two links overlapping on `/schedule/scval`, which no reader sees (2026-12-12).
+Two more jobs, one per vinext target, run beside them (not after `gates`, so a vinext
 regression shows even when Next is red). On a pull request the axe pass runs once, against the
 `vinext start` server, which serves the same vinext prerender the Worker ships; a push to `main` (what
 the deploy waits for) and a manual run put all three servers through it.

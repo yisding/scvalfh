@@ -71,7 +71,7 @@
  * Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1 (Node 22.21+).
  */
 
-import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readlinkSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { parseFetchedAtFlag } from '../lib/cli-flags';
@@ -261,14 +261,25 @@ function printReport(label: string, r: NcvaReport): void {
   if (r.resultsLeftOut > 0) log(`  ${r.resultsLeftOut} matches' results left out (their flag is off)`);
 }
 
-/** A path as the file system names it: its realpath where it exists, else its folder's realpath and its name. */
-function realPath(p: string): string {
+/**
+ * A path as the file system names it: its realpath where it exists; for a link whose target does not exist yet, where a
+ * write through it would land (the link followed, a few hops at most); else its folder's realpath and its name.
+ */
+function realPath(p: string, hops = 0): string {
   const resolved = path.resolve(p);
   try {
     return realpathSync(resolved);
   } catch {
     try {
-      return path.join(realpathSync(path.dirname(resolved)), path.basename(resolved));
+      const dir = realpathSync(path.dirname(resolved));
+      const here = path.join(dir, path.basename(resolved));
+      let link: string | null = null;
+      try {
+        if (hops < 8 && lstatSync(here).isSymbolicLink()) link = readlinkSync(here);
+      } catch {
+        // Not there at all: the name in its folder is the path.
+      }
+      return link === null ? here : realPath(path.resolve(dir, link), hops + 1);
     } catch {
       return resolved;
     }

@@ -527,6 +527,15 @@ describe('scripts/fetch-ncva.ts', () => {
       expect(calls, `${flag} ${target}`).toEqual([]);
       expect(readFileSync(alone, 'utf8')).toBe('a withdrawal alone\n');
     }
+    // Nor through a link whose target, a withdrawal not yet written, does not exist: the write would follow it.
+    for (const flag of ['--status', '--capture'] as const) {
+      const link = path.join(dir, `dangling${flag}.json`);
+      symlinkSync(path.join(w, 'not-yet.json'), link);
+      const { fetchImpl, calls } = upstream();
+      await expect(run(fetchImpl, ['--withdrawals', w, flag, link]), `${flag} through a dangling link`).rejects.toThrow(/is inside the --withdrawals folder/);
+      expect(calls).toEqual([]);
+      expect(existsSync(path.join(w, 'not-yet.json'))).toBe(false);
+    }
     // Beside it is fine.
     expect(await run(upstream().fetchImpl, ['--withdrawals', w, '--status', path.join(dir, 'status.json'), '--capture', path.join(dir, 'wcapture.json')])).toBe(0);
   });

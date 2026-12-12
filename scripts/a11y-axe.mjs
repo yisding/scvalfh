@@ -363,8 +363,20 @@ async function open(context, route, log = direct) {
   return page;
 }
 
-/** axe (serious/critical) and the standalone-target probe on the page as it is now. */
+/**
+ * Lays out every date group before the page is measured. A `.sx-dategroup` below the fold is `content-visibility: auto`
+ * with an estimated height (app/globals.css), so the browser has not laid its rows out; axe measures them anyway, and
+ * rows of a group taller than its estimate then overlap the next group's, which `target-size` reports as a link
+ * "partially obscured". A reader never sees that: a group is laid out at its real height when it nears the viewport.
+ * It showed on a slow run only (one load in twenty of /schedule/scval at 1280px with the CPU slowed six times, none of
+ * 96 with this rule), and failed ci's volleyball job once on a pull request that touched no page. The print stylesheet
+ * turns the same property off for the same reason.
+ */
+const LAY_OUT_DATE_GROUPS = '.sx-dategroup{content-visibility:visible!important}';
+
+/** axe (serious/critical) and the standalone-target probe on the page as it is now, every date group laid out. */
 async function check(page, label, log = direct) {
+  await page.addStyleTag({ content: LAY_OUT_DATE_GROUPS });
   await page.addScriptTag({ content: axeSource });
   await page.addScriptTag({ content: STANDALONE_TARGET_PROBE });
   const violations = await page.evaluate(async () => {
