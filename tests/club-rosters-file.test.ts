@@ -6,16 +6,24 @@
  * in clubs.json that cites it. The rule that compares a file with the high school rosters is tested on made-up
  * rosters in tests/club-rosters.test.ts.
  * Reads the files from disk, whatever sport the run is for.
+ *
+ * What is asked of each copy is tests/club-rosters-expectations.ts `copyFailures`, one `it` per group here: volleyball's copy
+ * is refetched and committed weekly (.github/workflows/update-club-rosters-volleyball.yml), and tests/moved-club-ties.test.ts
+ * holds copies built the way that run builds them to the same list, so a commit the run makes cannot turn this file red.
+ * A refetch can leave a tie's citation unbacked (she changed teams, the roster spells her name otherwise, a club renamed
+ * the team, the team is another club's): the copy then names it itself (`staleCitations`, written by
+ * `pnpm moved-club-ties:volleyball --write` from lib/players/moved-ties.ts `checkCitations`, the one rule), and the
+ * citations group asks of every problem that rule finds that it be stored, kind for kind. A tie a person adds that the copy
+ * does not back fails; what does not depend on the copy (the tie's quote and fields) is asked of every citation always.
  */
 
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
 import {
   ClubRostersFileSchema,
   LEAGUE_ROSTER_KIND,
-  birthYearClassYears,
   birthYearsAdmit,
   clubKey,
   compareClubRosters,
@@ -26,98 +34,30 @@ import {
   type SchoolRow,
 } from '../lib/players/club-rosters';
 import { nameKey } from '../lib/players/name-compare';
-import { recaseName } from '../lib/sources/person-name';
-import { eventUrl, rosterTeamId, rosterUrl } from '../lib/sources/tm2sign';
+import { copyChecksFor, copyFailures, type CopyCheck, type CopySport } from './club-rosters-expectations';
 import { clubsViewOf, publishedRosters } from './helpers';
 
 const json = (rel: string): unknown => JSON.parse(readFileSync(rel, 'utf8'));
 
-/** Each sport's file, and for the three with one kind of page per source, the sources its rosters are read from. */
-const SPORTS: ReadonlyArray<{ sport: 'soccer' | 'volleyball' | 'basketball' | 'field-hockey'; sources?: readonly string[] }> = [
-  { sport: 'soccer' },
-  { sport: 'volleyball', sources: ['tm2'] },
-  { sport: 'basketball', sources: ['passport', 'circuitstats'] },
-  { sport: 'field-hockey', sources: ['sportsrecruits', 'club-site'] },
-];
+/** What each group asks, as the tests are named. */
+const NAMES: Record<CopyCheck, string> = {
+  contract: 'exists and passes the contract',
+  season: 'is for this season, from its own sources, and keeps only players who can be in high school now',
+  'player fields': 'keeps nothing but a name, a class year, a position and the roster label for a player',
+  'club map': 'maps a club only to a record clubs.json has, and only a club the copy holds',
+  addresses: "holds TM2Sign's addresses as lib/sources/tm2sign.ts writes them",
+  citations: "backs every tie that cites a kept roster (the page is in the copy, at the tie's club, and lists the player as the tie names her), or names each problem in staleCitations; and the tie's own quote and fields hold, stored or not",
+  'as written': 'is as pnpm moved-club-ties:volleyball --write writes it: writing the stored list again changes nothing',
+  carried: 'says which teams are carried forward, in a note that dates no read, and no tie resting on one is a finding',
+  'content key': 'is no change against itself read a week later',
+};
 
-for (const { sport, sources } of SPORTS) {
+for (const sport of ['soccer', 'volleyball', 'basketball', 'field-hockey'] as const satisfies readonly CopySport[]) {
   const at = `data/${sport}/club-rosters.json`;
   describe(at, () => {
-    it('exists and passes the contract', () => {
-      expect(existsSync(at)).toBe(true);
-      expect(ClubRostersFileSchema.safeParse(json(at)).success).toBe(true);
-    });
-    if (!existsSync(at)) return;
-    const file = ClubRostersFileSchema.parse(json(at));
-    const clubs = clubsViewOf(sport);
-
-    it('is for this season, from its own sources, and keeps only players who can be in high school now', () => {
-      expect(file.season).toBe(clubs.season);
-      expect(file.teams.length).toBeGreaterThan(0);
-      if (sources) expect(new Set(file.teams.map((t) => rosterSource(t)))).toEqual(new Set(sources));
-      const first = 2000 + Number(file.season.slice(3));
-      for (const t of file.teams) {
-        for (const p of t.players) if (p.gradYear !== null) expect(p.gradYear, `${t.teamName}: ${rosterName(p)}`).toBeLessThanOrEqual(first + 3);
-        // A soccer league roster keeps a graduate its page still lists; the other sports' copies hold this season's classes only.
-        if (sport !== 'soccer') for (const p of t.players) if (p.gradYear !== null) expect(p.gradYear, `${t.teamName}: ${rosterName(p)}`).toBeGreaterThanOrEqual(first);
-        for (const y of t.classYears ?? []) expect(y >= first && y <= first + 3, t.teamName).toBe(true);
-        if (t.birthYears) expect(birthYearClassYears(t.birthYears).first, t.teamName).toBeLessThanOrEqual(first + 3);
-      }
-    });
-
-    it('keeps nothing but a name, a class year, a position and the roster label for a player', () => {
-      const keys = new Set(file.teams.flatMap((t) => t.players.flatMap((p) => Object.keys(p))));
-      expect([...keys].sort()).toEqual(['firstName', 'gradYear', 'lastName', 'playerType', 'position']);
-    });
-
-    it('maps a club only to a record clubs.json has, and only a club the copy holds', () => {
-      const slugs = new Set(clubs.clubs.map((c) => c.slug));
-      const keys = new Set(file.teams.map((t) => clubKey(t)));
-      expect(Object.keys(file.clubSlugs).length).toBeGreaterThan(0);
-      for (const [key, slug] of Object.entries(file.clubSlugs)) {
-        expect(keys.has(key), `club ${key}`).toBe(true);
-        expect(slugs.has(slug), slug).toBe(true);
-      }
-    });
-    if (sport === 'volleyball') {
-      it('holds TM2Sign\'s addresses as lib/sources/tm2sign.ts writes them', () => {
-        for (const t of file.teams) {
-          expect(t.url, t.teamName).toBe(rosterUrl(t.teamId as number));
-          expect(rosterTeamId(t.url), t.teamName).toBe(t.teamId);
-        }
-        for (const l of file.leagues) if (l.eventId !== undefined) expect(l.url, l.id).toBe(eventUrl(l.eventId));
-        expect(file.leagues.filter((l) => l.eventId !== undefined).length).toBeGreaterThan(0);
-      });
-    }
-    if (sport === 'soccer') return;
-
-    it('backs every tie that cites a kept roster: the page is in the copy, at the tie\'s club, and lists the player with that class year', () => {
-      const teamByUrl = new Map(file.teams.map((t) => [t.url, t]));
-      const cited = [...clubs.affiliations, ...(clubs.jvAffiliations ?? [])].flatMap((a) =>
-        a.sources.filter((s) => teamByUrl.has(s.url)).map((s) => ({ a, s, team: teamByUrl.get(s.url)! })),
-      );
-      for (const { a, s, team } of cited) {
-        const label = `${a.teamSlug} / ${a.fullName} (${a.club}) cites ${team.teamName}`;
-        expect(file.clubSlugs[clubKey(team)], label).toBe(a.club);
-        // A roster that lists the player under another form of the name (lib/players/clubs-schema.ts `rosterName`) names it on the source.
-        if (s.rosterName !== undefined) expect(isAnotherFormOf(a.fullName, s.rosterName), `${label}: ${s.rosterName} is not another form of ${a.fullName}`).toBe(true);
-        const listedAs = s.rosterName ?? a.fullName;
-        const named = team.players.filter((p) => nameKey(rosterName(p)) === nameKey(listedAs));
-        if (team.classYears !== undefined) {
-          // A TM2Sign roster states no class year: the tie's quote names the team and the age group, then the row as
-          // "Last, First". That row is the tied player's (her name as the site spells it, after NAME_SPELLINGS), and
-          // the roster lists her: another player on the roster never stands in for her.
-          const [last, first] = s.quote.slice(s.quote.indexOf(' | ') + 3).split(', ');
-          expect(nameKey(recaseName(`${first} ${last}`)), `${label}: the quote names another player`).toBe(nameKey(listedAs));
-          expect(named.length, `${label}: the roster does not list her`).toBeGreaterThan(0);
-          expect(s.statedClassYear, label).toBeNull();
-          expect(s.quote.startsWith(`${team.teamName} (${team.division}) | `), label).toBe(true);
-        } else if (s.statedClassYear !== null) {
-          // A page whose quote is the player's own row (not a club page an older tie quotes in another shape).
-          if (s.kind === 'league-roster') expect(named.some((p) => p.gradYear === s.statedClassYear), `${label}: not listed with ${s.statedClassYear}`).toBe(true);
-        }
-      }
-    });
+    let failures: Record<CopyCheck, string[]> | undefined;
+    const of = (c: CopyCheck) => (failures ??= copyFailures(sport, readFileSync(at, 'utf8'), clubsViewOf(sport)))[c];
+    for (const c of copyChecksFor(sport)) it(NAMES[c], () => expect(of(c)).toEqual([]));
   });
 }
 

@@ -4386,6 +4386,56 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   the earlier script wrote from a made-up set of answers. The event-registration list the app loads gives each club's city, used to tell clubs of one name apart (RAGE VBC is
   Ripon's, NCVC Grass Valley's). A row has no class year: the team's age group admits two classes (USA Volleyball's
   July 1 age definition and California's September 1 cutoff), `classYears` in the file.
+- **The weekly check of the TM2Sign copy** (volleyball; built 2026-12-12, its gates corrected the same day; README, "The
+  weekly volleyball roster check"). `update-club-rosters-volleyball.yml` runs the fetch above on Tuesdays at 10:23 UTC from
+  Dec 15 2026 to Feb 23 2027 (11 runs; about 1,190 requests, a second apart, so 20 to 25 minutes) and commits the file only
+  when its content changed: the fetch dates its read (`fetchedAt`, and each league's note, "588 teams read on 2026-11-27"),
+  so the content key (`lib/players/club-rosters-change.ts`) leaves those two out (the stored list below and each team's
+  `carriedForward` are in it: a team newly carried is a change, the same team carried the next week is not), and a week in
+  which no roster changed commits nothing, save once: the first run commits even if no roster changed, because the 2026
+  league's note in the committed copy was edited by hand (its count of second rows) and the fetch writes the note again.
+  The notes' words stay in the key on purpose (a reworded note is a change), so that one commit is expected. A league the source answered short for is not committed: more than a tenth of
+  the teams it listed in the committed copy (those not carried there) are not listed now, absent or carried forward as
+  `gone`; the team count alone would hide it, since the carry keeps every dropped team that had players. Rosters the source
+  lists with nobody on them (carried as `emptied`) are committed however many, as the carry rule intends, and the commit
+  line says how many were newly carried. `lib/players/moved-ties.ts` `checkCitations` is the one rule for whether the copy
+  backs a citation in `clubs.json` of one of its rosters (found by the team's row id in the citation's address), by a tie of
+  any status, and of a source of any kind whose address is a TM2Sign roster: *not listed* (no row of her name as the tie
+  gives it), *name differs* (no such row, but a row that is another form of her name: the report leads with "this may be
+  another player: check the school roster before setting rosterName", or, when the row is her own name and the tie has a
+  `rosterName`, says to remove the `rosterName`), *roster gone*, *club differs* (the report names the team's club now, and
+  whether that name is mapped to no record or to another one), *team differs* (the team's name or age group is not the one
+  the tie's quote gives); a citation can have several. A roster the source emptied
+  or dropped is carried forward by the fetch (the owner's decision of 2026-12-12), so it still lists her: the tie is no
+  finding, and the report names it apart, with the carried roster and since when the source stopped listing it. A citation
+  of a club season the copy does not keep (the 2023-24 roster behind one past tie) is not checked. On the copy of
+  2026-12-12 the rule checks 509 citations (505 by current ties of players on this season's rosters, 4 by past ties) and
+  finds none not backed; two current ties rest on a carried roster (Morgan Hill's `MORGAN HILL 15 BLACK`, emptied since
+  2026-12-12, last listed 2026-11-27). The comparison finds 23 matches waiting for a tie (8 varsity, 15 JV), so the first
+  run opens the issue with those 23 rows. `pnpm moved-club-ties:volleyball --write` stores every problem in the copy as
+  `staleCitations` (player, roster address, kind; sorted; the key is omitted when none, as in the committed copy), which the
+  workflow runs right after the fetch and again after a rebase, and `tests/club-rosters-file.test.ts` asks the same rule and
+  requires each problem stored, kind for kind; what does not depend on the copy (the quote names the player, the tie's other
+  fields) is asked of every citation, stored or not. The gate before the commit is the whole suite, `pnpm test`, on the
+  tree to be committed, run again after a rebase that moved the base (with `--write` and the comparison against the new
+  base's copy, a refusal or no change left holding the copy; a refresh the branch already held, its commit dropped by the
+  rebase, counts as pushed): a copy that fails it is held, not committed, and the issue names the failed tests; a `git
+  commit` that fails is said like a failed push and never closes the issue, which only a run on the default branch writes. Only the current ties' findings and the comparison's matches go to the issue as rows (a
+  past tie's finding is shown in its own short section, nothing to do); the issue is one, edited in place, closed when both
+  are empty and reopened by the next run with rows. Nothing in the weekly run writes a tie. `--write` is for after a fetch
+  (and for a pull request tested before a weekly commit that merged after it), never after a hand edit: it prints each
+  entry it adds, and `ci`'s "Stale citations" step fails a pull request that stores an entry for a tie it adds or edits
+  (`scripts/stale-citations-check.ts`). The club map (`clubSlugs`) is kept by hand: the fetch keeps an entry while a team
+  of the copy, carried or not, names the club, drops the others, and prints the new club names no record is mapped to; the
+  commit line and the issue say "N club names no longer in the league: …; M new club names with no record mapped: …". A
+  club renamed at the source is repaired by hand: a person adds the new name to `clubSlugs`, which the suite accepts once
+  the copy holds teams of that name, and the next fetch keeps. A refresh refused as short is, for a short answer, nothing
+  to act on (the next run reads again); when the league's event is gone or the fetch's `LEAGUES` was rolled to a new
+  season, the refusal repeats and a person refreshes by hand once (the issue and the README give the commands: fetch,
+  `--write`, `club-rosters-changed`, `pnpm test`, commit); there is no per-league override. A fetch that fails every week
+  on a 404 for a league's list means the event is gone: remove it from `LEAGUES`. The first run reads the 2027
+  league's rosters as they stand in mid December, which is also the first test of the workflow itself (it cannot run
+  before it is on `main`).
 - **AES** (Advanced Event Systems, `results.advancedeventsystems.com`), volleyball's national events: an OData event
   list and a roster per team (`api/event/<key>/division/<id>/team/<id>/roster`, "Last, First" and jersey, coaches
   mixed in), NorCal teams told by a team code ending "nc" (30 at the 2026 18s Junior Nationals, 76 at the Girls West

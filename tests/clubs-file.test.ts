@@ -37,6 +37,7 @@ import {
   getPlayerClubs,
   getTeamClubAffiliations,
   getVarsityClubAffiliations,
+  loadClubTiesForCopy,
   loadClubs,
   type ClubJoinRows,
 } from '../lib/players/clubs';
@@ -319,6 +320,14 @@ describe('a bad file is refused at load', () => {
     expect(loadError(onlyTie(classOf(season, 11) + 1), rows)).toContain(
       `clubs: ${tie.teamSlug} / ${tie.fullName} (${tie.club}): ${kind} source says class of ${classOf(season, 11) + 1}, the roster shows grade 11`,
     );
+  });
+
+  it('leaves a tie its row no longer supports out of the pages, and keeps it in the ties the kept club-roster copy answers for', () => {
+    const rows = rowsWith({ grade: 11, provenance: { ...rowOf(tie)!.provenance, grade: 'list' } });
+    const off = onlyTie(classOf(season, 11) + 1);
+    expect(loadClubs(off, rows).affiliations).toEqual([]);
+    // What --write and the file test both read (tests/helpers.ts clubsViewOf keeps it too): never fewer than the test asks.
+    expect(loadClubTiesForCopy(off, rows).map((a) => [a.playerId, a.club])).toEqual([[tie.playerId, tie.club]]);
   });
 
   it('checks a class year against a grade from another source when her list gives none', () => {
