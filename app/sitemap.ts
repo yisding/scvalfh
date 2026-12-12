@@ -38,6 +38,7 @@ import {
 import { UPCOMING_EVENT_IDS, UPCOMING_EVENTS } from '../lib/festival/upcoming-events';
 import { HOME_IS_CLUB_SEASON } from '../lib/home';
 import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_FESTIVAL, HAS_RECRUITING } from '../lib/sports/current';
+import { ageGroupParams, leagueEntries, roundParams, teamParams } from '../components/club-season/league-view';
 import { ARCHIVE_PATH } from '../lib/season';
 
 /**
@@ -78,6 +79,11 @@ import { ARCHIVE_PATH } from '../lib/season';
  * the calendar takes the day its events file was last checked, and the hub, which also lists the local clubs, the
  * later of that day and the clubs file's. While `/` renders the hub (lib/home.ts HOME_IS_CLUB_SEASON) it takes the
  * hub's stamp and its weekly rate too, not the snapshot's: the finished high school season's snapshot no longer moves.
+ *
+ * The NCVA league's pages (volleyball's, DESIGN §41): each age group's and each round's page with a public result, and
+ * each club team's season page, after the club pages. An age group or round page takes its event file's `fetchedAt`; a
+ * team page the later of that and the clubs file's day, since its players come from clubs.json. The hub, which links
+ * the age groups, takes the latest event file's too.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(getFetchedAt());
@@ -97,7 +103,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const starClubsStamp = new Date(Math.max(starStamp.getTime(), Date.parse(getFestivalClubsFile('shootingstar').checkedOn)));
 
   // The club season's hub (DESIGN §40): the later of the club events file's and the clubs file's days.
-  const hubStamp = HAS_CLUB_HUB ? new Date(Math.max(Date.parse(getClubEventsLastChecked()), clubsStamp.getTime())) : null;
+  const leagues = leagueEntries();
+  const hubStamp = HAS_CLUB_HUB
+    ? new Date(Math.max(Date.parse(getClubEventsLastChecked()), clubsStamp.getTime(), ...leagues.map((e) => Date.parse(e.file.fetchedAt))))
+    : null;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     // `/` is the score view, stamped by the snapshot, or the hub while the club season is home, stamped as the hub is.
@@ -303,6 +312,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }))
     : [];
 
+  // The NCVA league's pages (DESIGN §41): none outside the volleyball build (leagueEntries() is []).
+  const leagueStamp = (season: string, key: string) =>
+    new Date(leagues.find((e) => e.season === season && e.info.key === key)!.file.fetchedAt);
+  const clubLeagueRoutes: MetadataRoute.Sitemap = [
+    ...ageGroupParams().flatMap((p) => [
+      {
+        url: url(`/club-season/${p.season}/${p.key}/${p.ageGroup}`),
+        lastModified: leagueStamp(p.season, p.key),
+        changeFrequency: 'weekly' as const,
+        priority: 0.5,
+      },
+      ...roundParams()
+        .filter((r) => r.season === p.season && r.key === p.key && r.ageGroup === p.ageGroup)
+        .map((r) => ({
+          url: url(`/club-season/${r.season}/${r.key}/${r.ageGroup}/${r.round}`),
+          lastModified: leagueStamp(r.season, r.key),
+          changeFrequency: 'weekly' as const,
+          priority: 0.4,
+        })),
+    ]),
+    ...teamParams().map((p) => ({
+      url: url(`/clubs/${p.slug}/${p.season}/${p.team}`),
+      lastModified: new Date(
+        Math.max(clubsStamp.getTime(), ...leagues.filter((e) => e.season === p.season).map((e) => Date.parse(e.file.fetchedAt))),
+      ),
+      changeFrequency: 'weekly' as const,
+      priority: 0.3,
+    })),
+  ];
+
   return [
     ...staticRoutes,
     ...festivalRoutes,
@@ -312,6 +351,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...tournamentRoutes,
     ...teamRoutes,
     ...clubRoutes,
+    ...clubLeagueRoutes,
     ...dateRoutes,
     ...gameRoutes,
     ...jvGameRoutes,

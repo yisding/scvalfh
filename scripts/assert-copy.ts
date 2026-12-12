@@ -9,7 +9,8 @@
  *    lowercase slug inside a MaxPreps URL (`…/pacific-coast--gabilan/…`), so every maxpreps.com URL
  *    is removed first and then no "gabilan" in any case may remain;
  *  - no /eliminat/i, outside the tournaments' own team and club names (Shooting Star's "SOMD Eliminators", its pages'
- *    words and its slugs: a club's name, not this site's copy; EVENT_NAMES, DESIGN §37);
+ *    words and its slugs: a club's name, not this site's copy; EVENT_NAMES, DESIGN §37; the NCVA league's team and
+ *    club names and team slugs are held the same way, DESIGN §41);
  *  - no division label on a single-division league ("PCAL Division", "MCAL Division",
  *    "Marin County Division", "EAL Division").
  * Inside the `<main>` element only (the site-wide footer, Attribution, is outside it and exempt) of
@@ -94,6 +95,7 @@ import { SPORT_WORDS } from '../components/commits/commit-view';
 import { getCommitsFile } from '../lib/players/commits';
 import { getSnapshot } from '../lib/data';
 import { FESTIVAL_EVENT_IDS, festivalClubs, getFestival } from '../lib/festival/festival';
+import { ncvaEvents } from '../lib/ncva/ncva';
 import { gameSentence } from '../components/history/bracket-view';
 import { getHistoryBrackets, getHistoryLeagues, getHistoryTournaments, type HistoryBracketDivision } from '../lib/history/history';
 import { getPlayerStats } from '../lib/players/player-stats';
@@ -245,7 +247,33 @@ const PROPER_NOUNS: string[] = [
   // about the player, printed as the sport's word on /commits, the roster line and /recruiting, not this site naming
   // another build's program.
   ...[...new Set(commitsFile.commitments.filter((c) => c.sport !== SPORT.id).map((c) => SPORT_WORDS[c.sport]))],
+  // The NCVA league's names (volleyball's event files, DESIGN §41): its teams', clubs', sites', courts', age groups',
+  // rounds', groups' and pools' names as the source prints them. A club called "… Boys and Girls Club", or a team named
+  // for a tie-dye pattern, is the source's name, not this site's copy. [] outside the volleyball build.
+  ...ncvaProperNouns(),
 ];
+
+/**
+ * Every name an NCVA event file prints verbatim (lib/ncva/ncva.ts reads the files; [] outside the volleyball build)
+ * that the rule would read as copy: only those are cut, so the thousands of names that hold no rule word cost the gate
+ * nothing (none does on 2136's file).
+ */
+function ncvaProperNouns(): string[] {
+  return [
+    ...new Set(
+      ncvaEvents().flatMap(({ file }) => [
+        file.event.name,
+        ...file.teams.flatMap((t) => [t.name, t.club, ...t.rows.flatMap((r) => [r.name, r.club])]),
+        ...file.sites.map((x) => x.name),
+        ...file.courts.map((x) => x.name),
+        ...file.ageGroups.map((x) => x.name),
+        ...file.rounds.map((x) => x.name),
+        ...file.groups.map((x) => x.name),
+        ...file.pools.map((x) => x.name),
+      ]),
+    ),
+  ].filter((n): n is string => typeof n === 'string' && n.length > 0 && noTiesSportClaims(n).length > 0);
+}
 
 /**
  * The tournaments' team and club names (and slugs, and a club website's host) that hold "eliminat" (lib/festival/events.ts:
@@ -253,10 +281,14 @@ const PROPER_NOUNS: string[] = [
  * somdeliminators.sportngin.com): proper nouns TourneyMachine and the club print, cut from a page before the /eliminat/i check, so only this site's own words are held to it.
  * Longest first, so a team name goes before its club's shorter one.
  */
-const EVENT_NAMES: string[] = FESTIVAL_EVENT_IDS.flatMap((event) => [
-  ...getFestival(event).teams.flatMap((t) => [t.name, t.slug]),
-  ...festivalClubs(event).flatMap((c) => [c.name, c.slug, ...(c.website ? [c.website.replace(/^https:\/\//, '')] : [])]),
-])
+const EVENT_NAMES: string[] = [
+  ...FESTIVAL_EVENT_IDS.flatMap((event) => [
+    ...getFestival(event).teams.flatMap((t) => [t.name, t.slug]),
+    ...festivalClubs(event).flatMap((c) => [c.name, c.slug, ...(c.website ? [c.website.replace(/^https:\/\//, '')] : [])]),
+  ]),
+  // The NCVA league's team, club and team slug names (DESIGN §41), on the same footing: none holds "eliminat" today.
+  ...ncvaEvents().flatMap(({ file }) => file.teams.flatMap((t) => [t.slug, t.name, t.club ?? '', ...t.rows.flatMap((r) => [r.name, r.club ?? ''])])).filter((n) => n !== ''),
+]
   .filter((n) => /eliminat/i.test(n))
   .sort((a, b) => b.length - a.length);
 const withoutEventNames = (html: string): string => EVENT_NAMES.reduce((h, n) => h.split(n).join(''), html);

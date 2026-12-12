@@ -51,7 +51,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { getSnapshot } from '../lib/data';
-import { FIXED_PAGES, expectedFamilies, makeFamilyChecker, sample, SKIPPED_ROUTES } from './lib/prerender-expectations';
+import { HAS_CLUB_LEAGUE } from '../lib/sports/current';
+import { ncvaEvents } from '../lib/ncva/ncva';
+import { LABEL_SHAPE } from '../lib/ncva/club-season';
+import { FIXED_PAGES, checkLeaguePages, expectedFamilies, makeFamilyChecker, sample, SKIPPED_ROUTES } from './lib/prerender-expectations';
 
 interface PrerenderRoute {
   route: string;
@@ -102,6 +105,13 @@ const expected = expectedFamilies(getSnapshot(), fail);
 const { gameParams, redirectParams } = expected;
 const { allFamilies, counts } = makeFamilyChecker(files, { cardSuffix: '/opengraph-image.route', fail });
 allFamilies(expected);
+// The NCVA league's pages hold their data (DESIGN §41.5): an empty loader fails here, not on the site.
+const leagueChecked = checkLeaguePages(
+  HAS_CLUB_LEAGUE ? ncvaEvents() : [],
+  (page) => (fileSet.has(`${page}.html`) ? fs.readFileSync(path.join(dir, `${page}.html`), 'utf8') : null),
+  fail,
+);
+if (HAS_CLUB_LEAGUE) console.log(`league pages holding their data: ${leagueChecked}`);
 console.log(`prerendered: ${routes.length} routes; ${counts.join('; ')} ` +
   `(game = ${gameParams.length} games; ${redirectParams.length} aliases redirected)`);
 
@@ -205,4 +215,42 @@ function checkCloudflare(): void {
   if (mascotsExtra.length) fail(`${mascotsOut} holds files that are not mascot tiles in public/mascots: ${mascotsExtra.slice(0, 5).join(', ')}`);
   if (mascotsMissing.length) fail(`${mascotsMissing.length} mascot tiles are missing from ${mascotsOut}: ${mascotsMissing.slice(0, 5).join(', ')}`);
   console.log(`assets: top level ${fs.readdirSync(assets).filter((f) => !ignored.has(f)).join(', ')}; kept out by .assetsignore: ${[...ignored].join(', ')}`);
+  if (HAS_CLUB_LEAGUE) checkWorkerHoldsNoEventFile();
+}
+
+/**
+ * The NCVA event files stay out of the Worker (lib/ncva/ncva.ts; DESIGN §41.5): its pages are prerendered from them and
+ * the Worker serves those pages, so no byte of a file may be in its code. Every match label, the read's time and the
+ * source address of every file are looked for in every file of the Worker bundle; a static or dynamic import of a file
+ * would put all of them there.
+ */
+function checkWorkerHoldsNoEventFile(): void {
+  const bundle = '.cloudflare/output/v0/workers/default/bundle';
+  if (!fs.existsSync(bundle)) {
+    fail(`${bundle} does not exist; run \`pnpm build:cloudflare\` first`);
+    return;
+  }
+  const entries = ncvaEvents();
+  const strings = entries.flatMap(({ file }) => [file.fetchedAt, file.source]);
+  // A label is read off the text by its shape (LABEL_SHAPE: '16R1G1P1M1', '13R1G3X1M1', '1817R4G1BA') and looked up,
+  // one pass per file. A run of capitals or digits after a label could lengthen the match, so each of its prefixes is
+  // looked up too. Only the labels the shape can find are counted as searched.
+  const all = new Set(entries.flatMap(({ file }) => [...file.matches.map((m) => m.label), ...file.pools.map((p) => p.label)]));
+  const whole = new RegExp(`^${LABEL_SHAPE.source}$`);
+  const labels = new Set([...all].filter((l) => whole.test(l)));
+  if (labels.size !== all.size) fail(`${all.size - labels.size} NCVA labels do not have the shape the Worker scan reads (lib/ncva/club-season.ts LABEL_SHAPE)`);
+  const found: string[] = [];
+  let files = 0;
+  for (const rel of fs.readdirSync(bundle, { recursive: true }) as string[]) {
+    const p = path.join(bundle, rel);
+    if (!fs.statSync(p).isFile()) continue;
+    files += 1;
+    const text = fs.readFileSync(p, 'latin1');
+    for (const str of strings) if (text.includes(str)) found.push(`${str} in ${rel}`);
+    for (const [run] of text.matchAll(LABEL_SHAPE)) {
+      for (let n = run.length; n >= 6; n--) if (labels.has(run.slice(0, n))) found.push(`${run.slice(0, n)} in ${rel}`);
+    }
+  }
+  if (found.length) fail(`the Worker bundle holds NCVA event file content: ${sample(found)}`);
+  console.log(`worker bundle: ${files} files, none holding the read time, the source address or any of the ${labels.size} match and pool labels of the NCVA event files`);
 }

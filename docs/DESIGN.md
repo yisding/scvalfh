@@ -5835,13 +5835,187 @@ volleyball build", "The home page and the high school season"). This section is 
   weigh the hub in volleyball. No multiplier moved.
 - The smoke run reads which page is canonically `/` from lib/home.ts (`HOME_PAGE_PATH`) and whether the hub exists
   from lib/sports/current.ts (`HAS_CLUB_HUB`); the axe run aims its
-  score-view probes at `SCVAL_A11Y_SCORE_VIEW` (default `/`; `/schedule` for volleyball). Field hockey's runs, the
-  only ones CI makes, are unchanged.
+  score-view probes at `SCVAL_A11Y_SCORE_VIEW` (default `/`; `/schedule` for volleyball). Field hockey's runs were
+  unchanged by this section. (Corrected 2026-12-12: this said field hockey's runs were the only ones CI makes; CI
+  has run both on the volleyball build too since item 5a, §41.5.)
 
 ### 40.6 Not built
 
-- The league's standings, its next day of play and last season's final standings on the hub; the age-group, team
-  and day pages; the reworked club page; the "not affiliated" and scope text; the refresh (pull requests 3 to 8; the source they read, pull request 2, is built: DATA-SOURCES §1.18).
-- The smoke and axe passes have still not been run in CI on the volleyball build. A local smoke run of the volleyball
-  build on 2026-12-06 failed only the 44 lines it failed before this change (field hockey constants on
-  /sitemap.xml, /standings and /playoffs).
+(Corrected 2026-12-12, when item 5a was built: this list said the age-group and team pages were not built and that
+the smoke and axe passes had not run in CI on the volleyball build. Both are now false, §41.)
+
+- The league's standings, its next day of play and last season's final standings on the hub; the day pages; the
+  reworked club page; the "not affiliated" and scope text; the refresh (pull requests 5b to 8; the source they read,
+  pull request 2, is built: DATA-SOURCES §1.18). The age-group and team pages are built (§41).
+- A local smoke run of the volleyball build on 2026-12-06 failed only the 44 lines it failed before this change
+  (field hockey constants on /sitemap.xml, /standings and /playoffs). Since 2026-12-12 the smoke script reads those
+  from the build, passes on the volleyball build, and runs with axe in CI's volleyball job (§41.5).
+
+## 41. The NCVA league's pages on the volleyball build (2026-12-12)
+
+docs/MULTI-SPORT.md, "Ready to build", item 5a. The first pages that show an NCVA event file (`lib/ncva/`, DATA-SOURCES
+§1.18), built on the archived 2026 Power League (event 2136, `data/volleyball/ncva-power-league-2025-26.json`,
+every round public and played). Item 5b adds the day page, the follow list and the hub's league blocks.
+
+### 41.1 The flag and the addresses
+
+- **`clubLeague`** (`SPORT_FEATURES`, `HAS_CLUB_LEAGUE`; volleyball's alone) says the league's pages exist. In
+  every other build their routes have no params (the loader `ncvaEvents()` gives `[]` outside volleyball), so they
+  are 404s, and the prerender gates skip their families (`SKIPPED_ROUTES`).
+- **An age group**: `/club-season/<season>/<key>/<age group>` (`/club-season/2025-26/power-league/14`). The age
+  group's word is its NCVA name slugged (`14`, `17-championship`, `18-17-league`); a bare-number name is titled with
+  an s ("14s"), as the NCVA says it. Two age groups of one event whose names slug alike ("18/17 League" and "18-17
+  League") get two words by the rounds' rule below (`ageGroupSlugs`); the index holds each age group's word, and the
+  params, every link and the prerender gate read it there.
+- **A round of an age group**: `/club-season/<season>/<key>/<age group>/<round>` (`…/14/round-1`), the round's
+  name slugged; when two rounds of one age group have one name, the first by order keeps the bare word and each later
+  one gets `-<order>` (`roundSlugs`), so a round added mid-season does not move a published address. The words are
+  given in order, each the first of its candidates still free: a later round whose own name slugs to a word an
+  earlier round holds ("Round 1-2" after a second "Round 1") takes `-<order>` in turn, and a taken suffixed word a
+  further `-2`, `-3`; a word is never reserved for a later round, since that would move the earlier one's address.
+  Known limit: an age group or round the NCVA renames, or one inserted before another of its name, moves an address
+  with no redirect; only a team's slug has `formerSlugs`.
+- **A team's season**: `/clubs/<club>/<season>/<team>`, the team's `slug` (its USAV code in lower case) under its
+  `clubSlug`. A team has one page for its season, not one per event: a code in two events of one season is one team,
+  and its page has a section per event (its name as an h2, that event's standing and matches under it; with one
+  event, as in every committed season, the page is as it was). A team has a page only when its `clubSlug` names a
+  record of the clubs file: one check (`teamPath` with `clubHasRecord`, i.e. `getClub`) decides it for every producer
+  of a team address (the params and so the sitemap, every link, the redirects, the prerender gate and the smoke
+  samples); any other team is plain text wherever it is named. That the slugs are good is the data's to hold: item
+  4's check fails the suite when a tied team's club has no record, and tests/ncva-club-season-data.test.ts fails it
+  for any team of any event file whose `clubSlug` has none (all 48 of the 2026 file have one). When two teams of one
+  club and season share a name, in any event of the season, the title and h1 add the code (or the row id of a team
+  without one). A team's `formerSlugs` are permanent redirects to its page (next.config.ts `redirects()`,
+  `formerSlugRedirects`); the 2026 file has none.
+- **The hub** gains one section per league after "Local clubs": its name, "Standings, pools and brackets by age
+  group", and a link per age group. Item 5b replaces it with the league blocks.
+
+### 41.2 One page per round, not one per age group
+
+The plan asked for one page per age group, split by round if the budgets would not hold it. They would not. Measured
+on the 2026 file, an age group page with every round's pools, brackets and matches would be, in HTML gzip (level 6):
+13s 364,495 B; 14s 443,288 B; 15s 432,257 B; 16s 413,356 B; 17 Championship 99,745 B; 18 Championship 92,187 B; 18/17
+League 343,430 B. The 14s are 7.57 MB of HTML before compression. The largest is 3.7 × `schedule`'s baseline
+(120,444 B), and the largest line any page has is 2.0 ×. So the age group page holds the standings and a link per
+round with what it holds (pools, brackets, matches), and each round is a page of its own under the age group's
+address. A round whose results are not public has no page; the age group page lists it with a note.
+
+### 41.3 What the pages show
+
+- **A match says its day where the round has more than one.** A round's heading names its days. When there is more
+  than one (a weekend: 114 pools of the 2026 file have matches on two days), each pool row prints its day before the
+  points ("Jan 10 · 25-22, 25-20 · Court 3, …") and each bracket box before the time ("Jan 11, 9:00 AM PT"); a
+  one-day round prints none (`MatchView.day`, `startDay`). The status slot is too narrow for a date, so a row's day
+  is on its note line.
+- **Every number is the file's.** Standings in the NCVA's order, with place, finish and league score as given
+  (fractions as given; no tiebreak is recomputed). Under each round with a column, each team's finish and, when any
+  line has a non-zero score, the points it earned there (the 18 Championship's are all 0, so it has no points
+  column). Pool tables count matches and sets won and lost from the matches (`poolTable`); a split match (one set
+  each) counts in sets for both sides and in matches for neither, and prints "1-1" with no word. A finish prints
+  only where a later seat's tracking label states it (`16R1G1P1-2nd`, `placesStated`; a place two seats give to two
+  teams is dropped), only when the source calls the pool complete, only when its matches seat as many teams as the
+  pool declares (its `teams`; none of the 2026 file's pools differs), and only when the stated places are a whole order
+  of the pool's teams (`placesCover`): a place naming a team outside the pool, or places that cover only some of
+  its teams, leave the pool with no finish at all rather than a partial column (11 pools of the 2026 file, the
+  source's crossed labels, DATA-SOURCES §1.18). Brackets are drawn from the matches' tracking
+  labels: a match fed by another match of the same bracket sits a column to its right (`bracketColumns`), and each
+  seat's source is in words ("Winner of match 1", "2nd in Qualifier Round 1, Seeds 1-6, Pool 1"; a label that names
+  nothing in the file prints as given).
+- **A hidden round stays hidden everywhere.** A seat of a public round whose source is a place or an outcome in a
+  round whose results are not public prints only that round's name ("From Round 1"), never "2nd in" or "Winner of";
+  the team in the seat stays, since the source publishes it in the public round (`seatSourceWords`, `sourceRound`).
+  A hidden round's whole schedule is withheld: it has no page, and a team page lists none of its matches. That is
+  stricter than the schema's rule, under which the schedule and the teams stay in the file. With the event's flag
+  off, a team page says its matches, standing and schedule are not shown and its description promises none.
+- **A mistyped set prints no points.** A set with a side over 99 points (`23-252`; 18 sets on 18 matches of the 2026
+  file, typing errors at the source, which the file keeps as stated) prints "score mistyped at the source" in its
+  place, as text a screen reader reads there; the match's result, its sets count and its other sets print as given
+  (`setPointsLegible`, `pointsWords`).
+- **Courts and sites.** The court and the site's name. No city: the file's sites have none, and the plan's "city
+  where the sourced table gives it" has no sourced table yet.
+- **Times** are the start in Pacific time; a team's days are Pacific days, ordered by the instant (a day across the
+  DST change orders as played).
+- **The stamp.** Every page prints "Scores as of <fetchedAt, PT>, from the NCVA’s results on TM2Sign", as plain
+  text (no link to the source). Nothing on these pages says "Live" (§39).
+- **Empty states** say what is missing and why: an age group with no standings yet (one wording on the age group
+  page and its teams' pages), an empty bracket ("No match of this bracket is posted."), a team with no linked
+  player, a team's hidden rounds, and a team on the NCVA's team list with no match in the event ("On the NCVA’s team
+  list for this event, with no match in it."; two in the 2026 file). A page's description names only what it has:
+  an age group's counts the matches with a result, not every match of its public rounds (the 13s and 14s of the
+  2026 file have 6 public matches with none), and a team's says it has its standing whenever any event of its season
+  gives one, even when every match of its season is held back.
+
+### 41.4 Players and privacy
+
+A team page's last section is "Players from tracked high school rosters": the players whose club tie (§17.2) cites
+one of the team's league-roster rows, from `joinClubTeams(...).playersOf` (`lib/players/club-teams.ts`, item 4), each
+with the roster's spelling, school, grade, JV where she is on a JV list (for a team in two events of a season, the
+union over them, each player once), "Listed with <club>" when the tie's club
+differs, the tie's status and sources, and a link to her row on the school's team page. It is never called the team's
+roster, and the page's title and description name no player. No coach, official, staff member or work assignment is
+shown, though the file has work teams. A player with ties at two clubs that both cite the team is one row: its status
+and its "Listed with" club are the strongest tie's, in the order item 4's join keeps one link a team by (current,
+unknown, past; then the smaller club slug), and its sources are every such tie's, the strongest tie's first and a
+shared address once, each worded as its own tie's club page words it (a league roster reads "league team roster",
+with no club's name; none in the 2026 data). A tie cites the team only where the join read its roster as this team in
+one of the page's events, by the source's own season: a tie whose roster is of a season with no file adds neither its
+status nor its sources to an older team's page.
+
+### 41.5 Weight, the Worker and the gates
+
+- **Server components only**; components/club-season/** holds no `'use client'`. The pages read the loader at build
+  time (`components/club-season/league-view.ts`); none imports a data file. Their first-load JS is the hub's.
+- **No new CSS.** Every class the pages use was already in the shared stylesheet, so the other builds' CSS, and
+  so their pages, are byte for byte what they were. A bracket's columns stack on a phone and sit two to a row from
+  1024px, the festival's placement bracket's layout (§35); a first draft with one row of all columns added three
+  Tailwind rules to every build's stylesheet (+29 B gzip) and was dropped for that reason. A bracket's team link is
+  at least 24px tall (`min-h-6`), since a seat with no source line holds it alone (the first axe run on the Worker
+  found 41 links under 24px on one round page).
+- **The Worker** holds no part of the event file: `assert-vinext-prerender.ts --cloudflare` scans the bundle for the
+  file's `fetchedAt`, its source and every match and pool label, read by their shape (`LABEL_SHAPE`, which every
+  label of every committed file has: tests/ncva-club-season-data.test.ts), and logs the number it searched for.
+- **`assert:prerender`** expects every age group, round and team page (`leagueFamilies`) and checks that a prerendered
+  page holds its data (`checkLeaguePages`): the stamp and every standings row on an age group page, the first scored
+  match's points on a round page, and for each event of a team page the match count and the first scored match's
+  points from the team's side, or, where no match is shown because the results are held back (the event's flag off,
+  or every match of the team in a hidden round), the "Not shown:" note the page prints in place of a count. It expects
+  a team page once a season, however many events it is in, and only for a team with a page (`teamPath`). The sitemap
+  lists them (age groups 0.5, rounds 0.4, teams 0.3).
+- **`assert:copy`** exempts the names the file prints verbatim (event, teams, clubs, sites, courts, age groups,
+  rounds, groups, pools) as proper nouns, only those the volleyball rule would hit (none in the 2026 file), and holds
+  the league's team names, clubs and slugs on the festival's footing in the elimination-word rule (`EVENT_NAMES`;
+  none holds the word today).
+- **Smoke and axe** (`scripts/smoke-server.sh`, `scripts/a11y-axe.mjs`) learned the other builds: the sitemap's named
+  paths, anchors and club counts come from the build's own data, and the field hockey probes (the regions, la jolla,
+  the festival) run in field hockey's build only. `scripts/lib/club-season-samples.ts` names the league pages both
+  sample: an age group (the one with the most standings lines over every event, at its own event's address), a
+  round of it, a team with players, one with none, one with three rows. Smoke alone also follows each former slug's
+  redirect (the committed file has none) and asks for the addresses that must be 404s; axe reads the samples only.
+  CI's sport job runs both against the volleyball Worker under `workerd` (its timeout raised from 20 to 30 minutes).
+- **Tests.** tests/ncva-club-season.test.ts (every pure function, on an in-memory file), tests/ncva-club-season-data.test.ts
+  (invariants over every committed file, no counts, and over the archive reshaped to a first snapshot and to a league
+  seeded directly), tests/ui/club-league.test.ts (every page rendered: one h1, no skipped level, the copy rule, the
+  stamp, no player named in metadata, links only to pages made, none in other builds), and
+  tests/ui/club-league-states.test.ts (the pages and the gates over the file reshaped to states a new season passes
+  through: a round's or an event's results held back, two events in one season, colliding names, a stale club slug).
+
+### 41.6 Measured (2026-12-12)
+
+The volleyball build at `SCVAL_BUILD_AT=2026-12-12T12:00:00Z`, against the same build of the commit before:
+
+- **Pages.** `assert:prerender` 1,971 → 2,444 pages (7 age groups, 44 rounds, 422 team seasons; all 473 hold their
+  data); Next's "Generating static pages" 3,859 → 4,332. The Worker build prerenders 4,340 routes and its sitemap
+  lists 2,435 addresses.
+- **HTML gzip** (level 9, `assert:budgets`), each line by §24.6's rule (measured × 1.12 / baseline, rounded up to
+  one decimal): the largest age group page (14s) 36,080 B, line 0.4 × schedule (48,178 B); the largest round page
+  (14s League 2, 1,382,750 B before compression) 65,099 B, line 0.7 × (84,311 B; 0.61 by the rule, rounded up); the
+  largest team page 20,436 B, line 0.2 × (24,089 B). No existing line moved.
+- **First-load JS** of the three routes: 470.4 KB, the hub's, under `standings` + 24 KB (482.9 KB).
+- **The Worker** (gzip, level 9): 2,859,357 → 2,879,174 B (+19,817 B: the routes' code, no data), under its line of
+  3,166,451 B (baseline + 1700 KB).
+- **The other builds.** Field hockey and soccer, each built before and after: the same pages (2,364 and 2,112), and
+  every page, RSC payload, stylesheet and client chunk byte for byte the same once the random build id is taken out.
+  Only server modules differ (the new routes', the sitemap's, the hub's and three whose bundles moved).
+- **Build time** (`pnpm build`, on a machine shared with other builds and tests): volleyball 2 m 50 s before, 1 m 24 s
+  to 2 m 30 s over five runs after (1 m 32 s the last); field hockey 1 m 23 s and 1 m 16 s before, 1 m 23 s and
+  1 m 24 s after. The noise is larger than the change.

@@ -64,14 +64,27 @@
  * them one at a time), and each prints in the order listed. 4-6 run one at a time after them: the
  * keyboard probes wait on timeouts and the measurements are best taken on a quiet machine.
  *
+ * Another sport's build (SCVAL_SPORT, as the build was made; DESIGN §41.5). The routes of 1 are that build's: the fixed
+ * pages its sitemap lists, the first page of each family it has, and in the volleyball build the NCVA league's samples
+ * (scripts/lib/club-season-samples.ts: an age group, a round, a team with players from the tracked rosters, one with
+ * none, one entered under three rows). 2 runs once per league of its snapshot and 'all'; the pin, region and SoCal
+ * runs, the "la jolla" lift and the region probe are field hockey's (its teams, its two regions) and are skipped with a
+ * printed note; the BVAL keyboard probe and the bval fold run run where the build has a BVAL league. SCVAL_A11Y_ROUTES
+ * still replaces the routes of 1 in any build.
+ *
  * What it does not cover: §10.9(b) grayscale and (c) forced-colors are visual comparisons that a
  * machine cannot judge for us. The token-contrast half of the gate is a unit test
  * (tests/ui/contrast.test.ts) and the never-0-0 half is tests/ui/rendered-never-00.test.ts.
  */
 
 import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
+
+/** The build being checked (lib/sports/current.ts SPORT_ID's rule): field hockey unless SCVAL_SPORT names another. */
+const SPORT = process.env.SCVAL_SPORT || 'field-hockey';
+const FIELD_HOCKEY = SPORT === 'field-hockey';
 
 const require = createRequire(import.meta.url);
 const BASE = process.env.SCVAL_BASE_URL ?? 'http://127.0.0.1:3117';
@@ -94,7 +107,7 @@ const CONCURRENCY = Math.max(1, Number(process.env.SCVAL_A11Y_CONCURRENCY) || av
  */
 function readSnapshot() {
   // An empty SCVAL_SNAPSHOT means the bundled file, as lib/data.ts load() (the canonical rule) reads it.
-  const file = process.env.SCVAL_SNAPSHOT || 'data/field-hockey/snapshot.json';
+  const file = process.env.SCVAL_SNAPSHOT || `data/${SPORT}/snapshot.json`;
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
 }
 const snapshot = readSnapshot();
@@ -121,6 +134,7 @@ const SOCAL_QUERY = 'la jolla';
  * ties through). Read like the snapshot, from this tree; none (and no extra run) when the script runs outside the repo.
  */
 function readEmptyClubs() {
+  if (!FIELD_HOCKEY) return new Set();
   const file = 'data/field-hockey/clubs.json';
   const rostersFile = 'data/field-hockey/team-rosters.json';
   if (!existsSync(file) || !existsSync(rostersFile)) return new Set();
@@ -133,8 +147,26 @@ function readEmptyClubs() {
 }
 const EMPTY_CLUBS = readEmptyClubs();
 
+/**
+ * Another build's fixed pages, kept where its sitemap lists them (`/` always): the pages every build or one of them
+ * has, none of field hockey's league, team or event pages.
+ */
+const OTHER_BUILD_ROUTES = ['/', '/standings', '/schedule', '/teams', '/playoffs', '/leaders', '/jv', '/freshman', '/about', '/history/2025-26',
+  '/clubs', '/club-calendar', '/club-season', '/commits', '/recruiting'];
+
+/**
+ * The NCVA league's sample pages (volleyball, DESIGN §41.5), from the build's own input through
+ * scripts/lib/club-season-samples.ts; none in another build, or when the script runs outside the repo.
+ */
+function readLeagueSamples() {
+  if (SPORT !== 'volleyball' || !existsSync('scripts/lib/club-season-samples.ts')) return [];
+  const out = execFileSync('node_modules/.bin/tsx', ['scripts/lib/club-season-samples.ts', '--json'], { encoding: 'utf8', env: process.env });
+  return JSON.parse(out).samples.map((x) => x.path);
+}
+const LEAGUE_SAMPLES = readLeagueSamples();
+
 /** One page per route family — the families are what differ, not the hundreds of instances of one. */
-const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? [
+const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? (!FIELD_HOCKEY ? null : [
   '/',
   '/standings',
   '/standings/bval',
@@ -175,7 +207,7 @@ const ROUTES = process.env.SCVAL_A11Y_ROUTES?.split(',') ?? [
   // The January 2027 events' pre-event pages (DESIGN §38).
   '/winterescape',
   '/sunshine',
-];
+]);
 
 function load() {
   try {
@@ -263,13 +295,29 @@ async function sampleDynamicRoutes() {
     first('/shootingstar/clubs/'),
     first('/shootingstar/teams/'),
   ];
-  return [first('/game/'), first('/jv/game/'), first('/scores/'), first('/teams/'), backfilled, first('/clubs/'), firstEmptyClub, ...freshman, ...festival]
-    .filter((p, i, all) => p && !ROUTES.includes(p) && all.indexOf(p) === i);
+  // Another build: its fixed pages as its sitemap lists them, and the first per-league page of each family.
+  const fixed = ROUTES ?? OTHER_BUILD_ROUTES.filter((p) => p === '/' || locs.includes(p));
+  const perLeague = FIELD_HOCKEY ? [] : [first('/standings/'), first('/schedule/'), first('/playoffs/')];
+  const clubPages = (p) => /^\/clubs\/[^/]+$/.test(p);
+  return {
+    fixed,
+    dynamic: [first('/game/'), first('/jv/game/'), first('/scores/'), first('/teams/'), backfilled, locs.find(clubPages), firstEmptyClub, ...freshman, ...festival, ...perLeague, ...LEAGUE_SAMPLES]
+      .filter((p, i, all) => p && !fixed.includes(p) && all.indexOf(p) === i),
+  };
 }
 
 const { axeSource, chromium } = load();
-const dynamicRoutes = await sampleDynamicRoutes();
-const routes = [...ROUTES, ...dynamicRoutes];
+const sampled = await sampleDynamicRoutes();
+const dynamicRoutes = sampled.dynamic;
+const routes = [...sampled.fixed, ...dynamicRoutes];
+if (!FIELD_HOCKEY) {
+  console.log(
+    `${SPORT} build: ${routes.length} routes (${LEAGUE_SAMPLES.length} NCVA league samples); the pin, region and SoCal runs, ` +
+      'the "la jolla" lift and the region probe are field hockey\'s and are skipped',
+  );
+}
+/** Whether the build has a BVAL league: the keyboard probe and a fold run use it. */
+const HAS_BVAL = LEAGUES.includes('bval');
 /** The team of the festival follow run: the first /festival/teams/ page in the sitemap (none outside field hockey). */
 const FEST_TEAM = dynamicRoutes.find((p) => p.startsWith('/festival/teams/'))?.slice('/festival/teams/'.length) ?? null;
 /** Shooting Star Thanksgiving's (DESIGN §37): the first /shootingstar/teams/ page, followed on its own list. */
@@ -438,7 +486,7 @@ for (const theme of ['light', 'dark']) {
     // (`[data-teams-page]:has(search[data-searching]) #team-list [data-region-scope]`) must show the
     // SoCal list, so the tile the finder's live region announces is rendered, not display:none.
     const lifted = `/teams (typed "${SOCAL_QUERY}") ${tag}`;
-    jobs.push({ label: lifted, run: async (log) => {
+    if (FIELD_HOCKEY) jobs.push({ label: lifted, run: async (log) => {
       const lift = await open(context, '/teams', log);
       if (!lift) return;
       const input = lift.locator('#main input[type="search"]').first();
@@ -465,10 +513,13 @@ for (const theme of ['light', 'dark']) {
     // `/` under each remembered league, 'all', a pin alone (the prefs script derives the league), and
     // the region runs (DESIGN-socal §2.4). Each has a context of its own: its storage is the point.
     const runs = [
-      ...[...new Set([...LEAGUES, 'city'])].map((id) => ({
+      ...[...new Set([...LEAGUES, ...(FIELD_HOCKEY ? ['city'] : [])])].map((id) => ({
         label: `league=${id}`, storage: { 'scvalfh.league': id }, league: id, pin: null, region: regionStampOf(id),
       })),
       { label: 'league=all', storage: { 'scvalfh.league': 'all' }, league: null, pin: null, region: null },
+    ];
+    // The pin and region runs: field hockey's team and its two regions.
+    if (FIELD_HOCKEY) runs.push(
       { label: `pinnedTeam=${PIN}`, storage: { 'scvalfh.pinnedTeam': PIN }, league: PIN_LEAGUE, pin: PIN, region: regionStampOf(PIN_LEAGUE) },
       // The SoCal first-visit view: no league, region SoCal.
       { label: 'region=socal', storage: { 'scvalfh.region': 'socal' }, league: null, pin: null, region: 'socal' },
@@ -480,7 +531,7 @@ for (const theme of ['light', 'dark']) {
         pin: PIN,
         region: 'socal',
       },
-    ];
+    );
     // /festival with one followed team (DESIGN §35): the head script stamps html[data-fest-follow] before paint and
     // the festival layout's generated CSS reveals that team's "Your teams" card, so axe sees the card, not the empty state.
     if (FEST_TEAM) {
@@ -565,7 +616,7 @@ await runPool(jobs);
 for (const context of sharedContexts) await context.close();
 
 // ---------------------------------------------------------------- 4: keyboard: the league row
-{
+if (HAS_BVAL) {
   const label = `keyboard: ${SCORE_VIEW} (no stored league) Tab to the BVAL tab, Enter`;
   const ctx = await newContext({ width: 390, height: 844 });
   const page = await open(ctx, SCORE_VIEW);
@@ -615,7 +666,7 @@ for (const context of sharedContexts) await context.close();
 }
 
 // ---------------------------------------------------------------- 4b: keyboard: the region switcher
-{
+if (FIELD_HOCKEY) {
   const label = `keyboard: ${SCORE_VIEW} (no stored region) Tab to "SoCal", Enter`;
   const ctx = await newContext({ width: 390, height: 844 });
   const page = await open(ctx, SCORE_VIEW);
@@ -692,9 +743,15 @@ async function measureFold(storage, height) {
 }
 const within = (y, limit) => y != null && y <= limit;
 const foldRuns = [
-  { label: `pinned (${PIN})`, storage: { 'scvalfh.pinnedTeam': PIN }, height: 664, target: (m) => within(m.mine, m.fold), goal: 'the pinned team’s row starts above the fold' },
-  { label: `pinned (${PIN})`, storage: { 'scvalfh.pinnedTeam': PIN }, height: 844, target: (m) => within(m.firstRow, 300), goal: 'first game row within 300px of the top' },
-  { label: 'no pin, league=bval', storage: { 'scvalfh.league': 'bval' }, height: 664, target: (m) => within(m.firstRow, 300), goal: 'first game row within 300px of the top' },
+  ...(FIELD_HOCKEY
+    ? [
+        { label: `pinned (${PIN})`, storage: { 'scvalfh.pinnedTeam': PIN }, height: 664, target: (m) => within(m.mine, m.fold), goal: 'the pinned team’s row starts above the fold' },
+        { label: `pinned (${PIN})`, storage: { 'scvalfh.pinnedTeam': PIN }, height: 844, target: (m) => within(m.firstRow, 300), goal: 'first game row within 300px of the top' },
+      ]
+    : []),
+  ...(HAS_BVAL
+    ? [{ label: 'no pin, league=bval', storage: { 'scvalfh.league': 'bval' }, height: 664, target: (m) => within(m.firstRow, 300), goal: 'first game row within 300px of the top' }]
+    : []),
   { label: 'first visit', storage: {}, height: 844, target: (m) => within(m.firstRow, 300 + 120), goal: 'first game row within 420px of the top (under "Find your team")' },
 ];
 for (const run of foldRuns) {

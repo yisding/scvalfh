@@ -197,6 +197,9 @@ Per-league pages show their own region's league chips.
 | `/clubs/[slug]` | One club (28 pages, a club with no tied player included): what it is, the players from the tracked varsity rosters a public page ties to it, each with a status and the pages it rests on, its teams and programs, and its own roster pages, then the tournaments and leagues it hosts or its own pages list, each linking `/club-calendar` |
 | `/club-calendar` | "When and where do Northern California club teams play?" The club tournaments, league days and national events of `data/field-hockey/club-events.json`, as the organizers' own pages listed them on the day it was read (the header prints it): a league part-way through its season that day (`#under-way`), then one section per month with an event coming up (`#month-2026-12`; each event its own anchor, `#<event id>`), with its dates, place, who plays, host club and the clubs whose own pages list it, and links to the event page, its fixtures and results, and registration; then the recurring events whose next dates are not posted (`#not-announced`), where club fixtures are posted (`#where-posted`: the association calendars, tournament sites and the national events calendar), the events already over (`#earlier`) and how the list is made (`#how-made`). Field hockey and volleyball, each from its own `data/<sport>/club-events.json` (volleyball's since 2026-12-06: the NCVA's girls' events) |
 | `/club-season` | The club season's hub (DESIGN §40): "High school season" first (links to the final scores at `/schedule`, standings, playoffs and teams), then the season calendar (`/club-calendar`'s coming events, each its own anchor) and the local clubs by area, each linking its club page. `/` renders the same page while the club season is the build's home, and its canonical URL is then `/`. Volleyball only; a 404 elsewhere |
+| `/club-season/[season]/[key]/[ageGroup]` | Volleyball build only (`clubLeague`, DESIGN §41). One age group of an NCVA league, built from the committed event file (`/club-season/2025-26/power-league/14`; 7 pages for the 2026 Power League: 13s to 16s, 17 Championship, 18 Championship, 18/17 League; two names that slug alike get two addresses, the earlier keeping the plain one): the NCVA's season standings in its order, with place, finish and league points per round as given (fractions as given, no tiebreak recomputed), then a link per round with its pools, brackets and matches counted. A round whose results the NCVA has not made public is listed with a note and has no page. Stamped "Scores as of …, from the NCVA's results on TM2Sign" |
+| `/club-season/[season]/[key]/[ageGroup]/[round]` | One round of an age group (`…/14/round-1`; 44 pages): each group, then its pools (seed, team, matches and sets won and lost counted from the matches, and a finish only where later seats' tracking labels state a whole order of the pool's teams and the pool is complete) and its matches, then its brackets drawn from the tracking labels (each seat's source in words: "Winner of match 1", "2nd in Pool 3"; a source in a round whose results are not public reads only "From <round>"), with court, site and start time (PT). A split match prints "1-1" |
+| `/clubs/[slug]/[season]/[team]` | One club team's season (422 pages for 2025-26, every team of the file whose club slug has a record in the clubs file; `/clubs/enspire-volleyball-club/2025-26/g18enspr1nc`; one page a season, with a section per event when a team is in two): its standing in each age group it played, its matches day by day (round, pool or bracket, opponent, sets and points from its side, court, site, start PT), and "Players from tracked high school rosters", the players a public league roster ties to the team, each linked to her row on her school's roster (a JV player to the school's JV roster, whose rows have no anchors). It is not the team's roster, and its title and description name no player. No coach, official or work assignment. A team with no page is plain text wherever it is named. A team's former slugs (`formerSlugs`) forward to it (308) |
 | `/festival` | The 2026 National Hockey Festival (USA Field Hockey, Nov 26–28, Naples, Fla.), from TourneyMachine's public results (`data/field-hockey/festival.json`, refreshed while games are on; DESIGN §35): a status line from the data ("Day 2 of 3 · 143 of 295 games final"), "Your teams" (the teams you follow, saved in this browser only), the California teams (Northern, then Southern California), the latest results, what is up next, every division, the clubs and how the results are read. Times are venue time, labelled ET, with PT beside them in slot headings. Field hockey only |
 | `/festival/schedule` | Every festival game by day and time slot, with links to jump to each day, each slot headed in ET and PT; an "Only my teams" filter (no JavaScript shows every game) |
 | `/festival/clubs` | The clubs at the festival A–Z, the California clubs first (Northern, then Southern California), each with its hometown where known (this site's region for a California club), its teams, their combined record and the other festival clubs that are the same club here (HTC and HTC CA) |
@@ -2186,7 +2189,21 @@ or when one code names two rows of one age group with two different `club_team_i
 and its club record is the one any of its rows' clubs maps to.
 **The file is read at build time only** (`lib/ncva/ncva.ts`, with `node:fs`, never imported), so it is never in the
 Cloudflare Worker: a page that shows it is prerendered (`dynamicParams = false`), and on the Worker the loader gives
-no events. `tests/ncva-file.test.ts` fails on any import of an `ncva-*.json` file. No page shows it yet.
+no events. `tests/ncva-file.test.ts` fails on any import of an `ncva-*.json` file.
+**The league's pages** (2026-12-12; DESIGN §41; docs/MULTI-SPORT.md, "Ready to build", item 5a), behind
+`SPORT_FEATURES.clubLeague` (volleyball only): an age group's page, one page per round of it, and a team's season page
+(routes above), and on `/club-season` one block per league linking its age groups. Every number on them is the file's:
+the standings as the NCVA gives them, pool tables counted from the matches, brackets drawn from the matches' tracking
+labels (`lib/ncva/club-season.ts`, pure; `components/club-season/league-view.ts` builds what the pages print). The pages
+import no data file: they read the loader at build time, so the event file stays out of the Worker
+(`assert-vinext-prerender.ts --cloudflare` scans the bundle for the file's strings). To build and check them:
+
+```bash
+SCVAL_SPORT=volleyball pnpm build && SCVAL_SPORT=volleyball pnpm assert:prerender && SCVAL_SPORT=volleyball pnpm assert:budgets
+SCVAL_SPORT=volleyball pnpm exec tsx scripts/lib/club-season-samples.ts     # the pages smoke and axe sample
+SCVAL_SPORT=volleyball bash scripts/smoke-server.sh http://127.0.0.1:3000 next
+SCVAL_SPORT=volleyball SCVAL_A11Y_SCORE_VIEW=/schedule node scripts/a11y-axe.mjs
+```
 **How a tie reaches a team's page** (2026-12-12; "Ready to build", item 4). A tie made from a league roster cites its address
 (`…/scheduler-teams/<id>/roster`), and `<id>` is a row id of a team in the event file; `joinClubTeams`
 (`lib/players/club-teams.ts`, pure, given `ncvaEvents()` and the ties) gives `playerId → club teams`, `club team → playerIds`
@@ -2194,10 +2211,10 @@ and the events a club plays, from the row id and the source's `sourceDate` (the 
 team and never from `club-rosters.json`. A season with no file (the 2027 league until it has one) links nothing.
 `tests/club-teams.test.ts` holds every citation of a season with a file to a team of it at the tie's club.
 
-Not done yet: the hosting project and its domain, the CCS Volleyball Bylaws'
-allocation of the field, and the smoke and axe passes on this build. Both scripts follow the home switch
-(`scripts/smoke-server.sh` reads it from `lib/home.ts`); to aim axe's score-view probes at the score view here, run
-it with `SCVAL_A11Y_SCORE_VIEW=/schedule`.
+Not done yet: the hosting project and its domain, and the CCS Volleyball Bylaws' allocation of the field. The smoke
+and axe passes run on this build in ci's sport job (volleyball), against the Worker under `workerd` (2026-12-12, item
+5a). Both scripts follow the home switch (`scripts/smoke-server.sh` reads it from `lib/home.ts`); axe's score-view
+probes are aimed at the score view here with `SCVAL_A11Y_SCORE_VIEW=/schedule`.
 
 ### Girls volleyball: recruiting
 

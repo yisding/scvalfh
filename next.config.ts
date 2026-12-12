@@ -4,6 +4,9 @@ import { awardsRedirects } from './lib/awards';
 import { getGames } from './lib/data';
 import { renamedGameRedirects } from './lib/game-aliases';
 import { renamedTeamRedirects } from './lib/team-aliases';
+import { formerSlugRedirects } from './lib/ncva/club-season';
+import { ncvaEvents } from './lib/ncva/ncva';
+import { getClub } from './lib/players/clubs';
 import { getTeamBySlug } from './lib/teams';
 import { SPORT_HOME } from './lib/sports/current';
 
@@ -130,6 +133,11 @@ const nextConfig: NextConfig = {
    * A team whose slug changed (lib/team-aliases.ts) has the same: its old `/teams/<slug>` and OG image are 308s to
    * the new ones.
    *
+   * In volleyball's build, a club team whose slug changed during an NCVA league (a row with no code given one: the
+   * event file's `formerSlugs`) has its old season page address 308 to the new one (lib/ncva/club-season.ts
+   * formerSlugRedirects, for a team whose club has a record: the pages' own check; DESIGN §41). Read from the event files here, in Node, as the prerender reads them; another
+   * build reads none (`ncvaEvents()` is []).
+   *
    * In field hockey's build, the awards draft's old address, `/draft/awards`, is a 307 to the published post on
    * Stick Together (lib/awards.ts).
    */
@@ -138,6 +146,7 @@ const nextConfig: NextConfig = {
       ...renamedGameRedirects(getGames()),
       ...renamedTeamRedirects((slug) => getTeamBySlug(slug) !== undefined),
       ...awardsRedirects(),
+      ...formerSlugRedirects(ncvaEvents(), (slug) => getClub(slug) !== undefined),
     ];
   },
 

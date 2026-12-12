@@ -28,6 +28,8 @@
  * | `/shootingstar`, `/shootingstar/schedule`, `/shootingstar/clubs` HTML gzip (field hockey) | ≤ 0.9 ×, 1.2 ×, 0.5 × baseline `schedule` |
  * | largest `/shootingstar/<division>`, `/shootingstar/clubs/<club>`, `/shootingstar/teams/<team>` HTML gzip | ≤ 0.7 ×, 0.5 ×, 0.3 × baseline `schedule` |
  * | first-load JS of the same five `/shootingstar` routes | ≤ baseline `standings` + 24 KB |
+ * | largest `/club-season/<season>/<key>/<age group>`, `…/<age group>/<round>`, `/clubs/<club>/<season>/<team>` HTML gzip (volleyball, DESIGN §41) | ≤ 0.4 ×, 0.7 ×, 0.2 × baseline `schedule` |
+ * | first-load JS of the same three routes (volleyball)            | ≤ baseline `standings` + 24 KB |
  * | Worker gzip (`build:cloudflare`)                               | ≤ baseline + 1900 KB               |
  * | Worker gzip, the volleyball build (`build:cloudflare`)         | ≤ baseline + 1700 KB               |
  *
@@ -131,7 +133,7 @@ import { gzipSync } from 'node:zlib';
 import { LEAGUE_IDS } from '../lib/leagues';
 import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, budgetLabel } from '../lib/pipeline/steps/assemble';
 import { HOME_IS_SCORES } from '../lib/home';
-import { DATA_DIR, HAS_CLUB_HUB, HAS_FESTIVAL, IS_VOLLEYBALL } from '../lib/sports/current';
+import { DATA_DIR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_FESTIVAL, IS_VOLLEYBALL } from '../lib/sports/current';
 
 const APP = '.next/server/app';
 const STATS = '.next/diagnostics/route-bundle-stats.json';
@@ -312,6 +314,31 @@ if (!workerOnly) {
     }
   }
 
+  // The NCVA league's pages (DESIGN §41), volleyball's build only. No baseline on `main`, so each line is a multiple
+  // of `schedule`, the long match list, as the festival's are. Set on 2026-12-12 by §24.6's rule (measured × 1.12 /
+  // baseline, rounded up to one decimal) on the archived 2026 Power League (event 2136, every round public and
+  // played), at level 9: the largest age group page (14s: its standings and its rounds' links) 36,080 B → 0.4 ×;
+  // the largest round page (14s League 2) 65,099 B → 0.7 × (0.61); the largest team page 20,436 B → 0.2 × (DESIGN
+  // §41.6). One page per age group holding every round would be 0.4 MB of gzip for the 14s, 3.7 × schedule, past
+  // every line of this table: the reason the rounds are pages of their own (DESIGN §41.2).
+  if (HAS_CLUB_LEAGUE) {
+    const sched = baseline.schedule.htmlGzip;
+    const all = (readdirSync(APP, { recursive: true }) as string[]).map((f) => f.split(path.sep).join('/')).filter((f) => f.endsWith('.html'));
+    for (const [what, pattern, times] of [
+      ['/club-season/<season>/<key>/<age group>', /^club-season\/[^/]+\/[^/]+\/[^/]+\.html$/, 0.4],
+      ['/club-season/<season>/<key>/<age group>/<round>', /^club-season\/[^/]+\/[^/]+\/[^/]+\/[^/]+\.html$/, 0.7],
+      ['/clubs/<club>/<season>/<team>', /^clubs\/[^/]+\/[^/]+\/[^/]+\.html$/, 0.2],
+    ] as const) {
+      const pages = all.filter((f) => pattern.test(f));
+      if (pages.length === 0) {
+        failures.push(`no prerendered ${what} pages — run \`pnpm build\` first`);
+        continue;
+      }
+      const largest = pages.map((f) => ({ f, bytes: gz(file(f)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
+      check(`${what} HTML gzip, largest of ${pages.length}`, largest.bytes, times * sched, `${times.toFixed(1)} × schedule: ${largest.f}`);
+    }
+  }
+
   // ------------------------------------------------------------ first-load client JS
   if (!existsSync(STATS)) {
     failures.push(`${STATS} missing — run \`pnpm build\` first`);
@@ -370,6 +397,12 @@ if (!workerOnly) {
       // The club season's hub (DESIGN §40) is a server page with no client module of its own, so it sits with the
       // festival's rows. In a build whose home it is, `/` above is the same page.
       ...(HAS_CLUB_HUB ? [['/club-season', 'standings'] as [string, BaselineName]] : []),
+      // The NCVA league's pages (DESIGN §41): server pages with no client module of their own.
+      ...(HAS_CLUB_LEAGUE
+        ? ['/club-season/[season]/[key]/[ageGroup]', '/club-season/[season]/[key]/[ageGroup]/[round]', '/clubs/[slug]/[season]/[team]'].map(
+            (route): [string, BaselineName] => [route, 'standings'],
+          )
+        : []),
     ];
     for (const [route, base] of js) {
       const row = stats.find((r) => r.route === route);

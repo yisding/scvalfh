@@ -1,0 +1,196 @@
+import { Fragment, createElement, type ReactElement } from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+
+import { SCHOOL_LINK, SchoolFace, SourcesLine } from '../../clubs/ClubPlayers';
+import { rostersWords } from '../../clubs/club-view';
+import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
+import SectionHeader from '../../ui/SectionHeader';
+import { plural } from '../../words/plural';
+import { FactLine, LeagueHead, TeamName } from '../league/LeagueParts';
+import { buildTeamView, type TeamEventView, type TeamView } from '../league-view';
+
+/**
+ * /clubs/<club>/<season>/<team> — one club team's season in an NCVA league (DESIGN §41): its standing in each age group
+ * it is entered in, its matches day by day (the pool or bracket, the opponent, the sets and points from its side, the
+ * court and site, the start in Pacific time), and the players from this site's tracked high school rosters whose club
+ * link cites the team. One page per team with a club record in the event file; a team without one has no page and is
+ * plain text wherever it is named.
+ *
+ * Privacy (DESIGN §17.2, §41.4): the players are roster rows of this site, by their own spelling, with what the team
+ * page already shows (school, grade); never called the team's roster; the title and description name no player. No
+ * coach, official or staff member and no work assignment is shown.
+ *
+ * Heading outline: h1 (the team) → h2 Standing → h2 Matches (→ h3 per day) → h2 Players from tracked high school
+ * rosters. A team in two events of one season (one team: one code, one page) has an h2 per event instead, each with
+ * its h3 Standing and h3 Matches (→ h4 per day); the players are the union over the events. Takes the root OG card.
+ * Volleyball's alone (HAS_CLUB_LEAGUE).
+ */
+export function teamSeasonMetadata(slug: string, season: string, team: string): Metadata {
+  const view = buildTeamView(slug, season, team, rostersWords());
+  if (!view) return { title: 'Page not found' };
+  const title = `${view.name}, ${view.event}`;
+  // What the page has, and nothing it does not: its matches, its standing, or why they are not shown. The standing is
+  // said by `hasStanding` alone (one event can publish it while another's matches are all held back).
+  const has =
+    view.matchCount > 0
+      ? `${plural(view.matchCount, 'match', 'matches')} day by day with sets, courts and times${view.hasStanding ? ', and its standing' : ''}`
+      : view.anyHidden
+        ? view.hasStanding
+          ? 'its standing; its matches are not shown until the NCVA makes the results public'
+          : 'its matches and standing are not shown until the NCVA makes the results public'
+        : `on the NCVA’s team list, with no match${view.hasStanding ? '; its standing' : ''}`;
+  const description = `${view.name} of ${view.club.name} in the ${view.event} (${view.ageGroups.map((a) => a.name).join(', ')}): ${has}. Unofficial.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: view.canonical },
+    openGraph: { ...OG_BASE, ...ROOT_OG_IMAGE, title, description, url: view.canonical },
+  };
+}
+
+function Players({ view }: { view: TeamView }) {
+  if (view.players.length === 0) {
+    return (
+      <p className="sx-empty max-w-prose">
+        No player on this site’s {view.rosters} is linked to this team. Only a public league roster page that names a
+        tracked player links her here; that does not mean none of them plays on it.
+      </p>
+    );
+  }
+  return (
+    <>
+      <p className="sx-note mt-0 mb-2 max-w-prose">
+        Only players on the {view.rosters} this site tracks whose club listing cites this team’s NCVA league roster, each
+        with the public pages behind it. Not the team’s full list of players.
+      </p>
+      <ul className="sx-auto m-0 list-none p-0">
+        {view.players.map((row) => (
+          <li key={row.key} className="min-w-0 border-b border-hairline py-1.5">
+            <span className="block text-body font-semibold text-ink">{row.name}</span>{' '}
+            <span className="flex flex-wrap items-center gap-x-3 text-cell text-ink-2">
+              <Link href={row.school.href} prefetch={false} className={SCHOOL_LINK}>
+                <SchoolFace school={row.school} />
+              </Link>
+              {row.facts.map((fact, i) => (
+                <Fragment key={i}>
+                  {' '}
+                  <span>{fact}</span>
+                </Fragment>
+              ))}
+            </span>{' '}
+            <span className="block text-cell text-ink-2">{row.status}</span> <SourcesLine name={row.name} sources={row.sources} />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+/**
+ * One event's standing and matches, as two sections. With one event (every committed season), they are the page's own
+ * (h2, days h3, ids as they were); with several, each event's sit under its own h2, one level down, ids prefixed.
+ * Returned as a pair, not a component or a fragment, so the one-event page's markup and payload are what they were.
+ */
+function eventSections(ev: TeamEventView, prefix: string, level: 2 | 3): [ReactElement, ReactElement] {
+  const as = level === 3 ? { as: 'h3' as const } : {};
+  const dayAs = level === 3 ? { as: 'h4' as const } : {};
+  return [
+    // eslint-disable-next-line react/jsx-key -- spread into createElement's arguments: unkeyed, as written inline before
+      <section aria-labelledby={`${prefix}standing`} className="sx-section">
+        <SectionHeader id={`${prefix}standing`} kicker="Standing" {...as} />
+        <ul className="m-0 list-none p-0">
+          {ev.standings.map((s) => (
+            <li key={s.key} className="border-b border-hairline py-2">
+              <Link href={s.ageGroupHref} prefetch={false} className="sx-link text-body font-semibold">
+                {s.ageGroup}
+              </Link>{' '}
+              <span className="text-cell text-ink-2">as {s.name}</span> <span className="block text-body text-ink">{s.line}</span>{' '}
+              {s.rounds.length > 0 ? (
+                <span className="block text-cell text-ink-2">
+                  <FactLine facts={s.rounds.map((r) => [r.name, r.finish, r.score === null ? null : `${r.score} points`].filter(Boolean).join(' '))} />
+                </span>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </section>,
+
+    // eslint-disable-next-line react/jsx-key -- as above
+      <section aria-labelledby={`${prefix}matches`} className="sx-section">
+        <SectionHeader id={`${prefix}matches`} kicker="Matches" meta={ev.matchCount > 0 || !ev.hiddenNote ? `${plural(ev.matchCount, 'match', 'matches')} · times PT` : undefined} {...as} />
+        {ev.hiddenNote ? <p className="sx-note max-w-prose">{ev.hiddenNote}</p> : null}
+        {ev.days.length === 0 && ev.noMatches ? <p className="sx-empty max-w-prose">{ev.noMatches}</p> : null}
+        {ev.days.map((d) => (
+          <div key={d.day} className="mt-4">
+            <SectionHeader strip id={`${prefix}day-${d.day}`} kicker={d.heading} meta={plural(d.matches.length, 'match', 'matches')} {...dayAs} />
+            <ul className="m-0 list-none p-0">
+              {d.matches.map((m) => (
+                <li key={m.key} className="border-b border-hairline py-2">
+                  <span className="flex flex-wrap items-baseline gap-x-2">
+                    <time dateTime={m.dateTime} className="text-body font-semibold text-ink">
+                      {m.time}
+                    </time>{' '}
+                    <span className="text-body text-ink">
+                      {m.result ? <strong>{m.result}</strong> : null}
+                      {m.result ? ' ' : null}
+                      {m.sets ?? m.status}
+                      {' vs '}
+                      {m.opponent ? <TeamName team={m.opponent} /> : <span>{m.opponentSlot ?? 'To be decided'}</span>}
+                    </span>
+                  </span>{' '}
+                  {m.points ? <span className="block text-cell text-ink-2">{m.points}</span> : null}{' '}
+                  <span className="block text-cell text-ink-2">
+                    {m.ageGroup ? `${m.ageGroup} · ` : null}
+                    <Link href={m.whereHref} prefetch={false} className="sx-link">
+                      {m.where}
+                    </Link>
+                    {` · ${m.court}, ${m.site}`}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>,
+  ];
+}
+
+export function TeamSeasonPage({ slug, season, team }: { slug: string; season: string; team: string }) {
+  const view = buildTeamView(slug, season, team, rostersWords());
+  if (!view) notFound();
+  const head = (
+    <LeagueHead
+      title={view.name}
+      meta={<FactLine facts={[view.club.name, view.event]} />}
+      crumbs={[
+        { label: view.club.name, href: view.club.href },
+        ...view.ageGroups.map((a) => ({ label: `${a.name} standings and rounds`, href: a.href })),
+      ]}
+      stamp={view.stamp}
+    />
+  );
+  const body =
+    view.events.length === 1
+      ? eventSections(view.events[0], '', 2)
+      : view.events.map((ev) =>
+          createElement(
+            'section',
+            { key: ev.key, 'aria-labelledby': ev.key, className: 'sx-section' },
+            <SectionHeader id={ev.key} kicker={ev.event} />,
+            <p className="sx-note mt-0 mb-2 max-w-prose">{ev.stamp}</p>,
+            ...eventSections(ev, `${ev.key}-`, 3),
+          ),
+        );
+  const players = (
+    <section aria-labelledby="players" className="sx-section">
+      <SectionHeader id="players" kicker="Players from tracked high school rosters" meta={view.players.length > 0 ? plural(view.players.length, 'player') : undefined} />
+      <Players view={view} />
+    </section>
+  );
+  // The page's sections as the div's own children, one level, as the one-event page always had them.
+  return createElement('div', { className: 'pb-section-lg' }, head, ...body, players);
+}
+
+export default TeamSeasonPage;

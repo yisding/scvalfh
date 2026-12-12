@@ -60,9 +60,10 @@
 # field hockey), the weight budgets, copy honesty. The typecheck, lint and test suite are sport-independent
 # (tests/soccer.test.ts, tests/basketball*.test.ts, tests/volleyball.test.ts and tests/val-soccer.test.ts load each
 # sport's configuration, tests/refresh loads every sport's data, and the VAL's pipeline runs offline in
-# tests/pipeline), so gates runs them once. The smoke and
-# axe passes are not run on these builds yet: scripts/smoke-server.sh and scripts/a11y-axe.mjs name field hockey's
-# leagues, regions and pages.
+# tests/pipeline), so gates runs them once. The volleyball entry also serves its Worker in workerd and runs the smoke
+# and axe passes on it (DESIGN §41.5): scripts/smoke-server.sh and scripts/a11y-axe.mjs read SCVAL_SPORT, check that
+# build's own leagues and pages, and sample the NCVA league's pages. The other sports' builds are not smoked or put
+# through axe yet: the two scripts' other-sport branch has only been run on volleyball's.
 
 name: ci
 
@@ -442,7 +443,7 @@ jobs:
   sport:
     name: ${{ matrix.sport }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     strategy:
       fail-fast: false
@@ -522,3 +523,34 @@ jobs:
       - name: Assert the Worker's weight
         if: matrix.sport == 'volleyball'
         run: pnpm exec tsx scripts/assert-budgets.ts --worker-only
+
+      # The volleyball Worker served in workerd, as the cloudflare job serves field hockey's, then held to the response
+      # contract and put through axe (DESIGN §41.5): the NCVA league's age group, round and team pages are only
+      # prerendered, so a Worker that rendered one on request, or lost one, fails here. axe runs on every event here:
+      # this build has no other server it runs on. Today's score view is /schedule while the build's home is the club
+      # season (DESIGN §40).
+      - name: Install axe-core and Chromium
+        if: matrix.sport == 'volleyball'
+        uses: ./.github/actions/install-axe
+
+      - name: Start the Worker (workerd)
+        if: matrix.sport == 'volleyball'
+        run: |
+          set -euo pipefail
+          pnpm exec vite preview --mode cloudflare --port 3119 --strictPort --host 127.0.0.1 > "$RUNNER_TEMP/preview.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS -o /dev/null http://127.0.0.1:3119/; then echo "up"; exit 0; fi
+            sleep 1
+          done
+          echo "Worker did not come up"; cat "$RUNNER_TEMP/preview.log"; exit 1
+
+      - name: Smoke the Worker
+        if: matrix.sport == 'volleyball'
+        run: bash scripts/smoke-server.sh http://127.0.0.1:3119 workers
+
+      - name: axe (serious and critical only)
+        if: matrix.sport == 'volleyball'
+        run: node scripts/a11y-axe.mjs
+        env:
+          SCVAL_BASE_URL: http://127.0.0.1:3119
+          SCVAL_A11Y_SCORE_VIEW: /schedule

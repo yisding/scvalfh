@@ -6,7 +6,8 @@
  *
  * The expectations come from the build's INPUT, never from its output: the snapshot (as lib/data.ts
  * loads it), the league config (`lib/leagues.ts`), the team registry (`lib/teams.ts`) and the clubs
- * file (through lib/players/clubs.ts), and the festival file (through lib/festival/festival.ts). Games take their slug (`Game.slug`, lib/game-slug.ts), which
+ * file (through lib/players/clubs.ts), the festival file (through lib/festival/festival.ts), and in the volleyball build
+ * the NCVA event files (through lib/ncva/ncva.ts, read as the prerender reads them). Games take their slug (`Game.slug`, lib/game-slug.ts), which
  * tests/game-urls.test.ts holds and both gates' ':' check backs up (a contest id never reaches a path).
  *
  * Three other places list routes and stay as they are, on purpose: app/sitemap.ts is the subject a
@@ -15,14 +16,16 @@
  * contract read by plain bash against any of the three servers.
  */
 
-import { getClubSlugs } from '../../lib/players/clubs';
+import { getClub, getClubSlugs } from '../../lib/players/clubs';
 import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs } from '../../lib/festival/festival';
 import { gameSlug } from '../../lib/game-slug';
 import { gameAliasTable } from '../../lib/game-urls';
 import { getJvGameSlugs } from '../../lib/jv/jv';
 import { getFreshmanGameSlugs, hasFreshmanLevel } from '../../lib/freshman/freshman';
 import { LEAGUE_IDS, TOURNAMENT_LEAGUE_IDS } from '../../lib/leagues';
-import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_FESTIVAL, HAS_RECRUITING } from '../../lib/sports/current';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_FESTIVAL, HAS_RECRUITING } from '../../lib/sports/current';
+import { fromSide, leagueOf, pointsWords, resultsShown, teamPath } from '../../lib/ncva/club-season';
+import { ncvaEvents, type NcvaEventEntry } from '../../lib/ncva/ncva';
 import { TEAMS } from '../../lib/teams';
 import type { Snapshot } from '../../lib/types';
 import { ARCHIVE_SEASON } from '../../lib/season';
@@ -108,6 +111,10 @@ export const SKIPPED_ROUTES: readonly string[] = [
       ]),
   // The January 2027 events' pre-event pages (DESIGN §38).
   ...(HAS_FESTIVAL ? [] : ['/winterescape', '/sunshine']),
+  // The NCVA league's pages (DESIGN §41): volleyball's; any other build has no params.
+  ...(HAS_CLUB_LEAGUE
+    ? []
+    : ['/club-season/:season/:key/:ageGroup', '/club-season/:season/:key/:ageGroup/:round', '/clubs/:slug/:season/:team']),
   ...(TOURNAMENT_LEAGUE_IDS.length > 0 ? [] : ['/playoffs/:league']),
   // The freshman level (girls soccer and boys basketball): any other build renders the hub as a 404 and has no params.
   ...(hasFreshmanLevel() ? [] : ['/freshman', '/freshman/:league', '/freshman/game/:id']),
@@ -145,6 +152,14 @@ export interface ExpectedFamilies {
   starDivisions: readonly string[];
   starClubs: readonly string[];
   starTeams: readonly string[];
+  /**
+   * The NCVA league's pages (DESIGN §41), as paths without `.html`: each age group's
+   * (`club-season/<season>/<key>/<age group>`), each round's with public results (`…/<age group>/<round>`) and each
+   * club team's season page (`clubs/<club>/<season>/<team>`, a team with a club record). None outside volleyball.
+   */
+  leagueAgeGroups: readonly string[];
+  leagueRounds: readonly string[];
+  leagueTeams: readonly string[];
 }
 
 /** The items of `a` not in `b`. */
@@ -216,7 +231,99 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
     starDivisions: HAS_FESTIVAL ? festivalDivisionSlugs('shootingstar') : [],
     starClubs: HAS_FESTIVAL ? festivalClubSlugs('shootingstar') : [],
     starTeams: HAS_FESTIVAL ? festivalTeamSlugs('shootingstar') : [],
+    ...leagueFamilies(HAS_CLUB_LEAGUE ? ncvaEvents() : []),
   };
+}
+
+/** The club check every team address passes (components/club-season/league-view.ts `clubHasRecord`): a record in the clubs file. */
+const clubHasRecord = (slug: string): boolean => getClub(slug) !== undefined;
+
+/**
+ * The league pages' expected paths, straight from the event files: the file's age groups and its public rounds (by the
+ * index's address words), and its teams whose club has a record, once a season (a team in two events of a season has
+ * one page).
+ */
+export function leagueFamilies(entries: readonly NcvaEventEntry[]): Pick<ExpectedFamilies, 'leagueAgeGroups' | 'leagueRounds' | 'leagueTeams'> {
+  const ageGroups: string[] = [];
+  const rounds: string[] = [];
+  const teams = new Set<string>();
+  for (const { season, info, file } of entries) {
+    for (const a of leagueOf(file).ageGroups) {
+      const base = `club-season/${season}/${info.key}/${a.slug}`;
+      ageGroups.push(base);
+      for (const r of a.rounds) if (r.shown) rounds.push(`${base}/${r.slug}`);
+    }
+    for (const t of file.teams) {
+      const page = teamPath(season, t, clubHasRecord);
+      if (page !== null) teams.add(page.slice(1));
+    }
+  }
+  return { leagueAgeGroups: ageGroups, leagueRounds: rounds, leagueTeams: [...teams] };
+}
+
+/**
+ * What each league page must hold, so a page rendered from an empty or unread file fails the gate rather than shipping
+ * (DESIGN §41.5): every age group page the stamp line and, where the NCVA gives standings, its first and last standings
+ * line's league score or place count; every round page the set points of its first match with a result; every team page,
+ * for each event it is in, its match count and the set points of its first match with a result, from its side, or, where
+ * none is shown because the results are held back (the event's flag off, or every match of the team in a hidden round),
+ * the page's "Not shown:" note in place of a count (the page prints none then). `read` gives a page's HTML by
+ * its path without `.html`, or null when it is missing (the family check reports that).
+ */
+export function checkLeaguePages(entries: readonly NcvaEventEntry[], read: (page: string) => string | null, fail: (msg: string) => void): number {
+  let checked = 0;
+  const short: string[] = [];
+  const teamPages = new Set<string>();
+  for (const entry of entries) {
+    const { season, info, file } = entry;
+    const league = leagueOf(file);
+    for (const ag of league.ageGroups) {
+      const base = `club-season/${season}/${info.key}/${ag.slug}`;
+      const html = read(base);
+      if (html !== null) {
+        checked += 1;
+        if (!html.includes('Scores as of ')) short.push(`${base} (no stamp line)`);
+        const standingRows = (html.match(/<tr>/g) ?? []).length - 1;
+        if (ag.standings.length > 0 && standingRows < ag.standings.length) short.push(`${base} (${standingRows} standings rows of ${ag.standings.length})`);
+      }
+      for (const r of ag.rounds) {
+        if (!r.shown) continue;
+        const page = `${base}/${r.slug}`;
+        const h = read(page);
+        if (h === null) continue;
+        checked += 1;
+        const first = r.groups.flatMap((g) => g.pools.flatMap((p) => p.matches)).find((m) => m.points.length > 0);
+        if (first && !h.includes(pointsWords(first.points))) short.push(`${page} (no ${pointsWords(first.points)}, match ${first.id})`);
+      }
+    }
+    for (const team of file.teams) {
+      const path = teamPath(season, team, clubHasRecord);
+      if (path === null) continue;
+      const page = path.slice(1);
+      const h = read(page);
+      if (h === null) continue;
+      if (!teamPages.has(page)) checked += 1;
+      teamPages.add(page);
+      const rows = new Set(team.rows.map((r) => r.id));
+      const all = file.matches.filter((m) => rows.has(m.one.team ?? -1) || rows.has(m.two.team ?? -1));
+      const mine = all.filter((m) => resultsShown(file, league.round.get(league.group.get(league.pool.get(m.poolId)!.groupId)!.roundId)!));
+      const heldBack = !file.event.resultsPublic || mine.length < all.length;
+      if (mine.length === 0 && heldBack) {
+        if (!h.includes('Not shown: ')) short.push(`${page} (no “Not shown:” note, ${info.key})`);
+      } else {
+        const n = `${mine.length} ${mine.length === 1 ? 'match' : 'matches'}`;
+        if (!h.includes(n)) short.push(`${page} (no “${n}”)`);
+      }
+      const first = mine.find((m) => m.points.length > 0);
+      if (first) {
+        const row = rows.has(first.one.team ?? -1) ? first.one.team! : first.two.team!;
+        const words = pointsWords(fromSide(first, row).points);
+        if (!h.includes(words)) short.push(`${page} (no ${words}, match ${first.id})`);
+      }
+    }
+  }
+  if (short.length) fail(`league pages without their data: ${sample(short)}`);
+  return checked;
 }
 
 /**
@@ -305,7 +412,22 @@ export function makeFamilyChecker(
     family('shootingstar', expected.starDivisions, { og: false });
     family('shootingstar/clubs', expected.starClubs, { og: false });
     family('shootingstar/teams', expected.starTeams, { og: false });
+    // The NCVA league's pages (DESIGN §41), all on the root OG card: nested families, checked by full path.
+    nested('club-season age groups', /^club-season\/[^/]+\/[^/]+\/[^/]+$/, expected.leagueAgeGroups);
+    nested('club-season rounds', /^club-season\/[^/]+\/[^/]+\/[^/]+\/[^/]+$/, expected.leagueRounds);
+    nested('club team seasons', /^clubs\/[^/]+\/[^/]+\/[^/]+$/, expected.leagueTeams);
   }
 
-  return { pagesIn, membersOf, cardsIn, family, allFamilies, counts };
+  /** Exact page set for a family nested deeper than one folder: the `.html` pages whose path (no extension) matches. */
+  function nested(name: string, pattern: RegExp, expected: readonly string[]): void {
+    const got = files.filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -'.html'.length)).filter((f) => pattern.test(f));
+    counts.push(`${name} ${got.length}/${expected.length}`);
+    const missing = diff(expected, got);
+    const extra = diff(got, expected);
+    if (missing.length) fail(`${name}: ${missing.length} expected page(s) not prerendered: ${sample(missing)}`);
+    if (extra.length) fail(`${name}: ${extra.length} unexpected page(s) prerendered: ${sample(extra)}`);
+    if (new Set(expected).size !== expected.length) fail(`${name}: the expected params contain duplicates`);
+  }
+
+  return { pagesIn, membersOf, cardsIn, family, nested, allFamilies, counts };
 }
