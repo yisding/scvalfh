@@ -2418,6 +2418,39 @@ Stevenson, Half Moon Bay, Carmel, Oakwood, Terra Nova and Carlmont among others 
   college's release of Dec 2). Now soccer 31 commitments, basketball 6. The Mercury News' list of Dec 2 signees is
   paywalled here and is not cited; Jace Cannon's USC commitment stays as it was.
 
+**The 2026-12-12 round** (the owner asked for a roster refresh of soccer and basketball and another club and
+recruiting page search for all four sports; DATA-SOURCES §1.15, last entry), over the rosters MaxPreps posted since
+2026-12-05 first and then the rows with no page:
+
+- **Recruiting pages.** Soccer 257 (Hudl 98, claimed MaxPreps 120, SportsRecruits 18, NCSA 15, claimed PrepSoccer
+  6); basketball 165 for 148 people (claimed MaxPreps 85, Hudl 68, NCSA 11, SportsRecruits 1; 52 on JV-only
+  players, the first claimed MaxPreps pages linked on JV rows); field hockey 227 (Hudl 161, claimed MaxPreps 32,
+  NCSA 20, SportsRecruits 12, FieldLevel 2); volleyball 38 (claimed MaxPreps 26 and Hudl 5, all JV; SportsRecruits
+  4, NCSA 3). Every kept page read twice. Four Gilroy Hudl and MaxPreps pages found by both the soccer and field
+  hockey passes are one account each, linked for both sports.
+- **Club ties.** Soccer 683 → 717 (37 added; 3 duplicate Los Gatos United ties of split Los Gatos JV persons
+  removed), basketball 405 → 431, field hockey 209 → 217, volleyball 736 → 805. **Owner decision, 2026-12-12: "Go
+  ahead and link club ties using your best judgment"** — matches earlier rounds had left out for want of a hometown
+  or a page beyond the roster were weighed one by one and linked at medium where the rest agreed (each basis says
+  what was weighed); the ones still left, and why, are in each `clubs.json`'s round note. **Owner decision,
+  2026-12-12: an emptied club roster is carried forward** ("Club rosters in the other sports"), so the ties it made
+  stand. Three volleyball ties resting only on Fusion Volleyball's SportsRecruits player list were dropped at
+  assembly, because that list's class years run a year off the teams' age groups, and the Fusion ties already on
+  file were kept as they were.
+- **Commitments: 4 new, 1 changed, all soccer.** Billie McCann (Hillsdale) to Louisville and Kenna Owen
+  (Burlingame) to Columbia (claimed PrepSoccer pages and TopDrawerSoccer); Alice Forster (Sacred Heart Cathedral)
+  signed with Northern Colorado and Francesca Johnson's Duke commitment is now signed (SHC's Early Signing Day story
+  of Dec 4); Kelilah Spirn (Lowell) to UC Santa Cruz (her own SportsRecruits page). Northern Colorado and UC Santa
+  Cruz are new colleges. No new basketball, field hockey or volleyball commitment was found.
+- **School pages, where MaxPreps gives no grade or position** (owner decision, 2026-12-12, after Cupertino's girls
+  soccer page): soccer 28 grades (Cupertino 17), 11 positions and 1 number; basketball 18 grades, 3 positions and
+  14 heights, and Everett Alvarez's own 17-player list, MaxPreps listing nobody; volleyball 15 grades (Willow Glen);
+  field hockey 63 grades, 8 positions and 1 number. Each is a `school-site` fill in `rosters-enrichment.json`; a
+  school value that disagrees with MaxPreps' is a conflict, never a fill.
+- **Registry.** Christopher's Soren Kazemi and Naol Benti, whose rows MaxPreps had swapped, are joined to their own
+  careers, and BVAL's box scores were read again so the #12 line is Naol Benti's; Hollister's Rudy Lopez Jr. and
+  Santa Cruz's Zachary Kelly are each one person across two MaxPreps rows (`player-identity.json`).
+
 What the research did not reach, so that an absence here says little:
 
 - **Soccer.**
@@ -2516,7 +2549,8 @@ pnpm compare-club-rosters --all     # every row that shares a name, or another f
   says where a match's class year came from ("class year from the profile", "from the roster"). **Since 2026-12-03**
   a row that no roster row is named as, in a tier, is also compared with the roster rows named **another form of its
   name** (`isAnotherFormOf`: a nickname, a short form, a respelling, a middle name, or the same first name and a
-  last name one letter apart), under the same rules, and listed apart ("other-form match") for a person to check: a
+  last name one letter apart; **since 2026-12-12** a trailing Jr., Sr., II, III or IV is no part of the last name,
+  so "Rudy Lopez Jr." is another form of "Rudy Lopez", never of "Randy Lopez"), under the same rules, and listed apart ("other-form match") for a person to check: a
   nickname is weaker than a name. A row's own name always comes first; a roster row a tracked row is named as is
   never offered to another row at that school; a roster row two schools' rows could claim is `name-at-two-schools`
   (a row of the same last name comes before one whose last name is only close); and a row with no grade never takes
