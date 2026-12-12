@@ -1490,9 +1490,12 @@ tests and green on its own:
      `update`, which reads, checks and writes, and which Follow and Unfollow use too).
    - The followed teams' page printed one stamp, the oldest read of the event files, but chose each card's day against
      that team's own latest read. With two files read on different days, a card's "when read" meant a read the page
-     did not name. Such a card's label now says its read ("Next day of play when read on Jan 5, 2027:"); a card read
-     on the stamp's day is unchanged, so the one-file build's page is too.
-   - Tests added: a day whose one public match is not local, and a day with a withheld round, for the links; the links
+     did not name. Where the cards were read on more than one day, every card's label now says its own read ("Next
+     day of play when read on Jan 5, 2027:"); cards all read on one day are unchanged, so the one-file build's page is
+     too. (A second look at these fixes made it every card: naming the read on some cards and not on their neighbours
+     left the neighbours to be misread.)
+   - Tests added: a day whose one public match is not local, a day of withheld matches alone, and an age group whose
+     one round is withheld beside one that is shown (the test files gained a second age group for it), for the links; the links
      counted for every day of the committed file from the JSON alone; a team followed under another event's former
      slug on a day page; a follow stored in another tab before the pruning writes, and storage unavailable at the
      write; two seasons' files read on different days on the followed teams' page.

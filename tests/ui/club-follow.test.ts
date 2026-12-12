@@ -281,7 +281,7 @@ describe('the pruning piece’s gating (PruneFollows)', () => {
     }
   });
 
-  it('reads storage once where it writes and changes nothing when it is unavailable', async () => {
+  it('changes nothing, and does not ask for a change, when storage cannot be read where it writes', async () => {
     const { updateFollows } = await import('../../components/club-season/follow/use-club-follows');
     vi.stubGlobal('window', {
       localStorage: { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); }, removeItem: () => {} },

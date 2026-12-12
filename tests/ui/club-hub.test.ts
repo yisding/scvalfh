@@ -315,6 +315,17 @@ describe('the hub and the day page, from files built in memory', () => {
     expect(e.note).toBe('No match of a team with a page on this site. Every match of an age group is on its page and its rounds’ pages.');
     // A day whose only match is of a withheld round has no page, so nothing links from it.
     expect(day.dayViewOf([entry], '2026-27', '2027-01-11')).toBeNull();
+    // An age group whose one round is withheld is not linked from a day it plays, beside an age group that is shown.
+    const two = (second: 'public' | 'withheld') =>
+      day.dayViewOf(
+        [entryOf(buildDayFile({ second, matches: [{ start: '2027-01-09T17:00:00Z', one: 13, two: 14, scored: true }, { start: '2027-01-09T18:00:00Z', one: 15, two: 16, pool: 303 }] }))],
+        '2026-27',
+        '2027-01-09',
+      )!.events[0];
+    expect(two('public').ageGroupLinks.map((l) => l.name)).toEqual([local.ageGroupLinks[0].name, expect.stringContaining('17')]);
+    expect(two('public').counts).toBe('0 of 2 matches');
+    expect(two('withheld').ageGroupLinks).toEqual(local.ageGroupLinks);
+    expect(two('withheld').counts).toBe('0 of 1 match');
   });
 
   it('marks a team followed under a former slug of any event of the season on a day page, not only the event it plays that day', async () => {
@@ -336,11 +347,11 @@ describe('the hub and the day page, from files built in memory', () => {
     const last = entryOf(buildDayFile({ season: '2025-26', fetchedAt: '2026-03-14T20:00:00Z', matches: [{ start: '2026-03-07T17:00:00Z', one: 11, two: 12, scored: true }] }));
     const next = entryOf(buildDayFile({ season: '2026-27', fetchedAt: '2027-01-05T20:00:00Z', matches: [{ start: '2027-01-09T17:00:00Z', one: 11, two: 12 }] }));
     const view = hub.yourTeamsView([last, next])!;
-    // The stamp is the older read; last season's cards were read that day and say nothing more.
+    // The stamp is the older read.
     expect(view.stamp).toContain('Mar 14, 2026');
     const card = (entry: string) => view.cards.find((c) => c.entry === entry)!.day!;
-    expect(card('2025-26/g16aaa1nc').label).toBe('Most recent day of play when read');
-    // This season's were read on Jan 5, 2027, which the stamp does not say: the label does.
+    // The cards were read on two days, so each names its own, the stamp's included: no card is left to be read as its neighbour's.
+    expect(card('2025-26/g16aaa1nc').label).toBe('Most recent day of play when read on Mar 14, 2026:');
     expect(card('2026-27/g16aaa1nc').label).toBe('Next day of play when read on Jan 5, 2027:');
     expect(card('2026-27/g16aaa1nc').link.day).toBe('2027-01-09');
     // One read: every card's label as before.

@@ -6372,9 +6372,9 @@ The plan: "the league's standings, its next day of play and last season's final 
   the build has several, and its next day of play when the scores were read (its most recent, once none is ahead),
   linking the day page ("Day of play when read" when the team plays on the day the file was read: the read may be in
   the middle of it, and the first version called it "Next day of play"). A card's day is chosen against its own team's
-  latest read and the page's stamp is the oldest read, so a card whose read is on another day than the stamp's names it:
-  "Next day of play when read on Jan 5, 2027:" (until the pull request's review of item 5b such a card's "when read" meant
-  a read the page did not name; with one file every card is read on the stamp's day and none changes); no place (the standing line has its own gate),
+  latest read and the page's stamp is the oldest read, so where the cards were read on more than one day every card names its own:
+  "Next day of play when read on Jan 5, 2027:" (until the pull request's review of item 5b a card of another read said "when read"
+  of a read the page did not name; with one file every card is read on one day and none changes); no place (the standing line has its own gate),
   and a day only of a shown match, so a hidden round, an event with its flag off or a team with no match gives no day.
   A card is about 450 B. A card is made only for a team whose `teamPath` is not null (a `clubSlug` with no record in the
   clubs file has no team page; the first version made a card with no link for it).

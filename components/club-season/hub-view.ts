@@ -336,18 +336,18 @@ export function hubFollow(entries: readonly NcvaEventEntry[] = leagueEntries()):
 
 /**
  * What the "Your teams" page prints: the cards, and the stamp of the oldest file they were read from; null where the build
- * has no league. A card's day is chosen against its own team's read, so where that read is on another day than the
- * stamp's (a second file read at another time) its label says which: 'Next day of play when read on Jan 3, 2027:'. The
- * first version printed the oldest read alone, and such a card's "when read" meant a read the page did not name (the pull
- * request's review of item 5b). A card read on the stamp's day is unchanged, so the one-file build's page is too.
+ * has no league. A card's day is chosen against its own team's read, so where the cards were read on more than one day
+ * (a second file read at another time) every card's label says its own: 'Next day of play when read on Jan 3, 2027:'. The
+ * first version printed the oldest read alone, and a card of another read said "when read" of a read the page did not
+ * name (the pull request's review of item 5b). Cards all read on one day are unchanged, so the one-file build's page is too.
  */
 export function yourTeamsView(entries: readonly NcvaEventEntry[] = leagueEntries()): (HubFollow & { stamp: string }) | null {
   if (entries.length === 0) return null;
   const oldest = [...entries].sort((a, b) => a.file.fetchedAt.localeCompare(b.file.fetchedAt))[0];
-  const stampDay = entryState(oldest).readDay;
   const follow = hubFollow(entries);
-  const cards = follow.cards.map((c) =>
-    c.day === null || c.day.readDay === stampDay ? c : { ...c, day: { ...c.day, label: `${c.day.label} on ${dateWithYear(`${c.day.readDay}T12:00:00`)}:` } },
-  );
+  const several = new Set(follow.cards.flatMap((c) => (c.day ? [c.day.readDay] : []))).size > 1;
+  const cards = !several
+    ? follow.cards
+    : follow.cards.map((c) => (c.day === null ? c : { ...c, day: { ...c.day, label: `${c.day.label} on ${dateWithYear(`${c.day.readDay}T12:00:00`)}:` } }));
   return { ...follow, cards, stamp: stampLine(oldest.file.fetchedAt) };
 }
