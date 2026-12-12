@@ -2,7 +2,7 @@
   "builtBy": "Research by hand, 2026-11-21: the players' own recruiting pages (profiles[]), one entry per soccer registry team. Hudl's public team rosters for every school's girls soccer teams, MaxPreps' claimed career pages, a SportsRecruits profile-address probe and NCSA; each page read at least twice by the pass that found it, and a sample re-read at assembly by a separate script. No roster value is enriched by hand.",
   "capturedAt": "2026-11-21",
   "notes": [
-    "profiles[] only: the players' own recruiting pages, linked by the rule of field hockey's file (lib/players/rosters-schema.ts PlayerProfileSchema): the page names the player and a sport, and either names the school (with the right city where the name has namesakes) or shows the roster's class year with a hometown in the school's own area. A soccer profile names no sport; a profile in another sport does. No grade, height, number, position or coach is added by hand, and no school athletics site was swept.",
+    "profiles[] only: the players' own recruiting pages, linked by the rule of field hockey's file (lib/players/rosters-schema.ts PlayerProfileSchema): the page names the player and a sport, and either names the school (with the right city where the name has namesakes) or shows the roster's class year with a hometown in the school's own area. A soccer profile names no sport; a profile in another sport does. Until 2026-12-12 no grade, height, number, position or coach was added by hand and no school athletics site was swept (see the 2026-12-12 note below).",
     "2026-11-21, Hudl: the girls soccer teams of the 35 schools with a soccer roster (34 found on Hudl; Notre Dame San Jose not found; five have no girls soccer team there and nine only empty rosters): 93 team-season rosters, 1,827 member rows, matched by name to the MaxPreps rows, then each public profile read. Kept when the profile's own team list has the school's girls soccer team and its class year, when shown, is the roster's; a nickname or another spelling only when school and class year both agree. 79 matched players' profiles are private. Every kept page was read twice in separate runs that agree.",
     "2026-11-21, MaxPreps: every varsity row's career page (634) read twice for MaxPreps' own claimed flag; a claimed page is linked as a MaxPreps profile (always the row's own careerUrl).",
     "2026-11-21/22, SportsRecruits: a profile-address probe for all 1,338 named varsity and JV rows (5,572 addresses, 815 live pages), each live page read through the JSON the page itself loads, and every kept page read four times in separate runs that agree. 356 pages stating a class year that disagrees with the roster are not linked.",
@@ -10,7 +10,8 @@
     "Roster grades that are last season's (owner decision, 2026-11-21): MaxPreps' 2026-27 rosters at several schools still show 2025-26 grades. A page refused only because its class year is exactly one year earlier than the roster's (the player a grade above what MaxPreps shows), which names the player's school, is linked, and the row records a grade conflict marked rosterBehind (the roster keeps MaxPreps' grade). 2 rows: Kayleen Shamoun (Santa Clara), Avery Schwalen (Ann Sobrato). Pages a year later, two or more years apart, or on JV-list rows are not linked.",
     "Second reader at assembly (2026-11-21): a separate script re-read every page accepted under the stale-grade rule and a fixed random sample of 40 of the 234 other kept Hudl and SportsRecruits pages (name, class year, school), and a separate sample of 15 of the 84 kept NCSA pages (the header's name, class year, school, city and sport); every one confirmed.",
     "Counts as written: 394 varsity profiles for 285 players at 32 schools (76 NCSA, 42 SportsRecruits, 164 Hudl, 112 claimed MaxPreps); JV profiles are in data/soccer/jv-profiles.json.",
-    "2026-12-03, PrepSoccer (owner decision that day: a PrepSoccer player page is linked as a profile where the page says the player has claimed it; it is a scouting site's page, written for any player it covers, so an unclaimed one is not the player's own). An address probe of prepsoccer.com/player/<first-last>[-N]/ for every varsity and JV row under every name the registry has for the person (2,352 addresses, one request at a time; 141 live, 72 claimed). Linked when the page's own block reads \"Player Claimed: This player is currently claimed\", its school link leads to the team page of the row's own school in its own city, and its class year agrees with the roster (or the row has no grade): 33 pages (data/player-accounts.json, platform prepsoccer), 32 varsity players' and one JV player's, each read twice that day. Jessica Lashgari's (Valley Christian) is at the full name Bay Area Surf's roster lists, jessica-ariana-lashgari."
+    "2026-12-03, PrepSoccer (owner decision that day: a PrepSoccer player page is linked as a profile where the page says the player has claimed it; it is a scouting site's page, written for any player it covers, so an unclaimed one is not the player's own). An address probe of prepsoccer.com/player/<first-last>[-N]/ for every varsity and JV row under every name the registry has for the person (2,352 addresses, one request at a time; 141 live, 72 claimed). Linked when the page's own block reads \"Player Claimed: This player is currently claimed\", its school link leads to the team page of the row's own school in its own city, and its class year agrees with the roster (or the row has no grade): 33 pages (data/player-accounts.json, platform prepsoccer), 32 varsity players' and one JV player's, each read twice that day. Jessica Lashgari's (Valley Christian) is at the full name Bay Area Surf's roster lists, jessica-ariana-lashgari.",
+    "2026-12-12, school roster pages (owner decision that day: “Use grades and positions from school sources when MaxPreps doesn’t have them and the school does”): every team’s schoolRoster page with status found was read again, twice, and a few teams without one were looked at once more (45 teams’ schoolRoster records re-checked; 28 pages now list players for the season they show). Where a page for this season names a MaxPreps player, it fills only what MaxPreps leaves blank (kind school-site; high confidence from a season-dated roster, medium from a Home Campus player profile, whose grade is not dated to a season): 28 grades, 11 positions and one number for 38 players at 6 schools. A value that differs from MaxPreps’ is recorded under the player’s conflicts and MaxPreps kept (6 grades, 11 numbers). Names on a school list that MaxPreps lacks are not added; each team’s notes say who they are. Sacred Heart Cathedral’s listed players also gained the class, number and height its page gives. Positions keep the page’s text in the note (“source text: …”)."
   ],
   "season": "26-27",
   "teams": [
@@ -18,94 +19,189 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 6 linked for 5 of the 17 players (1 SportsRecruits, 5 Hudl).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s Home Campus varsity roster for 2026-27 lists the same 18 players by name; each player’s profile (read twice) gives a grade and no number or position for this season. MaxPreps already has every grade and number, so nothing is filled; it has no positions and neither does the school. One grade differs and is recorded, MaxPreps kept: Isadora Zhao (profile grade 9, MaxPreps 10)."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "5166ebaa-f78c-4c3f-a04f-8c866b232a55",
+          "playerId": "p311e4b2668",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "10",
+              "kind": "school-site",
+              "note": "The player’s profile on the school’s Home Campus site (“Grade N”, not dated to a season); MaxPreps is kept and the school value recorded.",
+              "other": "9",
+              "source": "https://www.gunnathletics.com/varsity/soccer-girls/roster"
+            }
+          ],
+          "fullName": "Isadora Zhao",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "gunn",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "gunnathletics.com — Home Campus, Soccer, Girls, Varsity roster, season selector on 2026-27: 18 names only; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.gunnathletics.com/varsity/soccer-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.gunnathletics.com/varsity/soccer-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Soccer, Girls / Varsity / Roster, season selector 2026-27 selected",
+        "seasonEvidence": "Soccer, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Linked from gunn.pausd.org. Selector also offers 2024-25 and 2025-26."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 18 names; the grade, number and position are on each player’s profile page."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 8 linked for 7 of the 21 players (3 NCSA, 1 SportsRecruits, 4 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "homestead",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
-        "url": "https://www.homesteadmustangs.com/sport/200820/roster?team=7813655",
+        "checkedOn": "2026-12-12",
+        "url": "https://www.homesteadmustangs.com/sport/girls-soccer/roster?team=7813655&year=2026-2027",
         "season": "2026-27",
-        "seasonEvidence": null,
+        "seasonEvidence": "2026-2027 Roster",
         "listsPlayers": false,
-        "note": "Official athletics site homesteadmustangs.com (PlayOn Sites): Girls Varsity Soccer 2026/2027 roster page (/sport/200820/roster?team=7813655) has an empty player list. hhs.fuhsd.org/student-life/athletics and hhsathletics.com (booster Google Site) have no rosters. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.)"
+        "note": "Official athletics site homesteadmustangs.com (PlayOn Sites). Re-read 2026-12-12 (twice): the 2026-11-28 address (/sport/200820/roster?team=7813655) now redirects to the home page; the team’s roster at this address reads “No roster for 2026-2027 Varsity Girls Soccer” (coach John Luotto). hhs.fuhsd.org/student-life/athletics and hhsathletics.com (booster Google Site) had no rosters on 2026-11-28."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 13 linked for 9 of the 22 players (4 NCSA, 3 SportsRecruits, 6 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: looked again for a school roster page and found none (see the team’s schoolRoster note), so every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "los-altos",
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "lahs.mvla.net/girls-soccer: coaching staff, season details and a CCS schedule widget only, no roster."
+        "checkedOn": "2026-12-12",
+        "note": "lahs.mvla.net/girls-soccer: coaching staff, season details and a CCS schedule widget only, no roster. Re-read 2026-12-12: still coaching staff, season details and the CCS schedule widget (cifccshome.org event-list), no roster."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 1 linked for 1 of the 18 players (1 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own.",
         "2026-11-25: the Hudl profiles of Madison Harrington (as Maddie) and Caliana Nelson (as Callie), found on Los Gatos' own Hudl girls soccer rosters (varsity team 80122, JV 629633) and linked on the owner's decision, as the rows have no grade to confirm a nickname by class year (README, 'Club rosters').",
-        "2026-11-25, rows with no grade (README, \"Girls soccer and boys basketball: recruiting\"): 1 more linked for 1 player (1 SportsRecruits)."
+        "2026-11-25, rows with no grade (README, \"Girls soccer and boys basketball: recruiting\"): 1 more linked for 1 player (1 SportsRecruits).",
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s 2026-2027 varsity roster (VNN, read twice) lists the same 20 players with number and grade and no position. MaxPreps has every grade, and all 20 agree; it has the positions the school does not give. Two numbers differ and are recorded as disagreements, MaxPreps kept: Madison Harrington (#2 on the school’s list, which also gives #2 to Mariana Nanez) and Elise Nyland (#6, which it also gives to Elizabeth Leitch)."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "c9095245-9a51-4a3e-abb2-01f25a238eb7",
+          "playerId": "p22f6759187",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "19",
+              "kind": "school-site",
+              "note": "The school’s 2026-2027 varsity roster gives her #2, a number it also gives Mariana Nanez; MaxPreps (#19) is kept and the school value recorded.",
+              "other": "2",
+              "source": "https://www.losgatosathletics.org/sport/soccer/girls/?tab=roster"
+            }
+          ],
+          "fullName": "Madison Harrington",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "f9afbc2f-c732-4bb9-9166-b8ec2f5671d6",
+          "playerId": "pd74dd479e4",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "14",
+              "kind": "school-site",
+              "note": "The school’s 2026-2027 varsity roster gives her #6, a number it also gives Elizabeth Leitch; MaxPreps (#14) is kept and the school value recorded.",
+              "other": "6",
+              "source": "https://www.losgatosathletics.org/sport/soccer/girls/?tab=roster"
+            }
+          ],
+          "fullName": "Elise Nyland",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "los-gatos",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "losgatosathletics.org — the school’s athletics site (VNN), Varsity Girls Soccer roster, school year 2026-2027: 20 players with number and grade, no position (read twice 2026-12-12)",
+          "url": "https://www.losgatosathletics.org/sport/soccer/girls/?tab=roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.losgatosathletics.org/sport/soccer/girls/?tab=roster",
-        "season": "2025-26",
-        "seasonEvidence": "Varsity Girls Soccer ROSTER, school-year selector 2025-2026",
+        "season": "2026-27",
+        "seasonEvidence": "VARSITY GIRLS SOCCER ROSTER 2026-2027",
         "listsPlayers": true,
-        "note": "This is the roster page with a season selector. The default 2026-2027 roster is empty (no athletes yet); 2025-2026 lists 19. Linked from lghs.net."
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12: the 2026-2027 varsity roster now lists 20 players with number and grade (on 2026-11-28 the newest season shown was 2025-26)."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 24 linked for 21 of the 24 players (3 NCSA, 21 Hudl).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own.",
-        "2026-11-25, rows with no grade (README, \"Girls soccer and boys basketball: recruiting\"): 1 more linked for 1 player (1 SportsRecruits)."
+        "2026-11-25, rows with no grade (README, \"Girls soccer and boys basketball: recruiting\"): 1 more linked for 1 player (1 SportsRecruits).",
+        "2026-12-12, school roster: the CCS Home Campus roster widget the school’s girls soccer page embeds as its Varsity tab (read twice) lists the same 24 players with grade; every grade agrees with MaxPreps, which already has every grade, number and position, so nothing is filled."
       ],
       "players": [],
       "slug": "mountain-view",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "cifccshome.org — the CCS Home Campus roster widget the school’s girls soccer page (mvhs.mvla.net/girls-soccer) embeds as its Varsity tab: 24 players by last name, first name and grade; its number and position columns are empty (read twice 2026-12-12)",
+          "url": "https://www.cifccshome.org/widget/rosters?school_id=869&sport_id=25&level_id=1&columns=firstname,lastname&roster_item_columns=76,77,78"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://mvhs.mvla.net/girls-soccer",
         "season": null,
         "seasonEvidence": null,
         "listsPlayers": true,
-        "note": "The school page's Varsity tab embeds the CIF-CCS roster widget (cifccshome.org/widget/rosters?school_id=869&sport_id=25&level_id=1) listing 24 players (name, grade). No season label shown; it's presumably the current season."
+        "note": "The school page’s Varsity tab embeds the CIF-CCS roster widget (cifccshome.org/widget/rosters?school_id=869&sport_id=25&level_id=1). Re-read 2026-12-12 (twice): 24 players by last name, first name and grade; its number and position columns are empty, and it shows no season label."
       }
     },
     {
@@ -118,12 +214,12 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.palyathletics.com/sport/soccer/girls/?tab=roster",
         "season": "2026-27",
-        "seasonEvidence": null,
+        "seasonEvidence": "VARSITY GIRLS SOCCER ROSTER 2026-2027",
         "listsPlayers": false,
-        "note": "palyathletics.com (official Paly athletics, Bound/Mascot Media) girls soccer roster tab, Varsity, season 2026-2027: roster table (NUMBER/ATHLETES/GRADE) is empty. Same site renders other 2026-27 rosters (e.g., football), so no 2026-27 girls soccer roster is published yet. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.)"
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12 (twice): the varsity roster for 2026-2027 still reads “No information is currently available.”"
       }
     },
     {
@@ -131,7 +227,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 16 linked for 14 of the 18 players (3 NCSA, 5 Hudl, 8 claimed MaxPreps).",
         "MaxPreps' 2026-27 roster still shows last season's grade for Kayleen Shamoun: the grade stays MaxPreps', and the conflict records the page that shows the player a grade above it.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s Home Campus varsity roster for 2026-27 (read twice) lists the same 17 players with grade, and a number and position for 9. The 9 positions fill MaxPreps’ blanks at medium confidence: Home Campus carries a player’s number and position forward from season to season (Natalie Suresh’s profile shows #1 F,D on every row from 2023 to 2026), so they may be older than this season. Its grade is a year above MaxPreps’ for Natalie Suresh, Kayla Hartwick, Kathelyn Garnica and Kayleen Shamoun, and its number differs for 6 players: each recorded as a disagreement, MaxPreps kept."
       ],
       "players": [
         {
@@ -146,6 +242,14 @@
               "source": "https://www.hudl.com/profile/28751915",
               "note": "Her Hudl profile (on Santa Clara High School's own girls soccer team, Santa Clara, CA) states class of 2027: she is a senior, one grade above the 11 MaxPreps' 2026-27 roster still shows.",
               "rosterBehind": true
+            },
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "12",
+              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster"
             }
           ],
           "fullName": "Kayleen Shamoun",
@@ -157,37 +261,700 @@
           "note": null,
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "361847f1-aefd-4696-a630-26380f66debf",
+          "playerId": "pfa799dc562",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "12",
+              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster"
+            },
+            {
+              "field": "jersey",
+              "kept": "11",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "1",
+              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster"
+            }
+          ],
+          "fullName": "Natalie Suresh",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": "source text: F,D; from the 2026-27 roster of the school’s Home Campus site, which keeps number and position per player per season (some players show the same values back to 2023)",
+            "source": "https://www.schsathletics.com/varsity/soccer-girls/roster",
+            "value": [
+              "FORW",
+              "D"
+            ]
+          },
+          "sourceName": null
+        },
+        {
+          "athleteId": "93894c4f-c5bd-4832-8358-2943b2a15942",
+          "playerId": "pd43c2dc638",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "12",
+              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster"
+            },
+            {
+              "field": "jersey",
+              "kept": "16",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "5",
+              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster"
+            }
+          ],
+          "fullName": "Kayla Hartwick",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": "source text: F,M; from the 2026-27 roster of the school’s Home Campus site, which keeps number and position per player per season (some players show the same values back to 2023)",
+            "source": "https://www.schsathletics.com/varsity/soccer-girls/roster",
+            "value": [
+              "FORW",
+              "MF"
+            ]
+          },
+          "sourceName": null
+        },
+        {
+          "athleteId": "8cbefcb3-a006-4d33-9d16-2834c6f2b4ed",
+          "playerId": "pa81cabff0a",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "4",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "6",
+              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster"
+            }
+          ],
+          "fullName": "Jaydynn Hagberg",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": "source text: M; from the 2026-27 roster of the school’s Home Campus site, which keeps number and position per player per season (some players show the same values back to 2023)",
+            "source": "https://www.schsathletics.com/varsity/soccer-girls/roster",
+            "value": [
+              "MF"
+            ]
+          },
+          "sourceName": null
+        },
+        {
+          "athleteId": "6f30382c-f787-4562-8f30-2770982e1b1d",
+          "playerId": "pf0c651be9c",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "6",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "9",
+              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster"
+            }
+          ],
+          "fullName": "Zoe Nesvacil",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": "source text: GK,F; from the 2026-27 roster of the school’s Home Campus site, which keeps number and position per player per season (some players show the same values back to 2023)",
+            "source": "https://www.schsathletics.com/varsity/soccer-girls/roster",
+            "value": [
+              "GK",
+              "FORW"
+            ]
+          },
+          "sourceName": null
+        },
+        {
+          "athleteId": "72b6d0ce-febc-4fe9-b409-efa866edc391",
+          "playerId": "p696bf2afe8",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "13",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "9",
+              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster"
+            }
+          ],
+          "fullName": "Litzy Vazquez",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": "source text: M; from the 2026-27 roster of the school’s Home Campus site, which keeps number and position per player per season (some players show the same values back to 2023)",
+            "source": "https://www.schsathletics.com/varsity/soccer-girls/roster",
+            "value": [
+              "MF"
+            ]
+          },
+          "sourceName": null
+        },
+        {
+          "athleteId": "85b139f9-8c07-42aa-9045-d3e488fd9d4e",
+          "playerId": "p8f0d390392",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "12",
+              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster"
+            },
+            {
+              "field": "jersey",
+              "kept": "14",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "11",
+              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster"
+            }
+          ],
+          "fullName": "Kathelyn Garnica",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": "source text: D; from the 2026-27 roster of the school’s Home Campus site, which keeps number and position per player per season (some players show the same values back to 2023)",
+            "source": "https://www.schsathletics.com/varsity/soccer-girls/roster",
+            "value": [
+              "D"
+            ]
+          },
+          "sourceName": null
+        },
+        {
+          "athleteId": "aab3f46b-255e-431d-950c-c8cb0be9d9b2",
+          "playerId": "pee5e6105be",
+          "conflicts": [],
+          "fullName": "Malia Perez",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": "source text: M; from the 2026-27 roster of the school’s Home Campus site, which keeps number and position per player per season (some players show the same values back to 2023)",
+            "source": "https://www.schsathletics.com/varsity/soccer-girls/roster",
+            "value": [
+              "MF"
+            ]
+          },
+          "sourceName": null
+        },
+        {
+          "athleteId": "ff4ced56-1cd9-4783-bf8c-b6101275ab0d",
+          "playerId": "p174eb7f9ff",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "8",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "13",
+              "source": "https://www.schsathletics.com/varsity/soccer-girls/roster"
+            }
+          ],
+          "fullName": "Kalliana Flora",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": "source text: F; from the 2026-27 roster of the school’s Home Campus site, which keeps number and position per player per season (some players show the same values back to 2023)",
+            "source": "https://www.schsathletics.com/varsity/soccer-girls/roster",
+            "value": [
+              "FORW"
+            ]
+          },
+          "sourceName": null
+        },
+        {
+          "athleteId": "c1e0b3b1-7a60-4439-99e7-40d6904e4de7",
+          "playerId": "pd5df76dc59",
+          "conflicts": [],
+          "fullName": "Helen Kao",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": "source text: D,M; from the 2026-27 roster of the school’s Home Campus site, which keeps number and position per player per season (some players show the same values back to 2023)",
+            "source": "https://www.schsathletics.com/varsity/soccer-girls/roster",
+            "value": [
+              "D",
+              "MF"
+            ]
+          },
+          "sourceName": null
         }
       ],
       "slug": "santa-clara",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "schsathletics.com — Home Campus, Soccer, Girls, Varsity roster, season selector on 2026-27: 17 players with grade; number and position for 9 (F, M, D, GK, two to some), kept on each player’s profile (read twice 2026-12-12)",
+          "url": "https://www.schsathletics.com/varsity/soccer-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.schsathletics.com/varsity/soccer-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Varsity roster, season selector 2026-27 selected",
+        "seasonEvidence": "Soccer, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Athletics site run by the Athletic Boosters, linked from santaclara.santaclarausd.org/athletics-website/athletics/girls-soccer."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 17 players with grade, and number and position for 9."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 2 linked for 2 of the 17 players (1 NCSA, 1 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s girls soccer page (chs.fuhsd.org, Rosters, Varsity tab, read twice) lists 18 players by name and year, no number or position. Its 17 named on MaxPreps (Anhadh Kaur Aujla and Nour Bahnas written “Aujla Anhadh Kaur” and “Bahnas Nour”) take the school’s grade, as MaxPreps gives none: 17 grades filled. Ariana Vazquez (year 11) is on the school’s list and not on MaxPreps, and is not added. The JV tab lists nobody."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "1caa6bf3-29dc-4263-ac8a-bb0e24d361e0",
+          "playerId": "pbe75d64c89",
+          "conflicts": [],
+          "fullName": "Zeynep Akbulut",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "f1b392e9-d6bf-445a-87ef-a5abcdfe3ad0",
+          "playerId": "p704d564968",
+          "conflicts": [],
+          "fullName": "Anhadh Kaur Aujla",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "fbc003b3-fa09-4ca3-9ffb-4fb8f223cec4",
+          "playerId": "p158476abd8",
+          "conflicts": [],
+          "fullName": "Nour Bahnas",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "71d57bec-cab1-4b66-9882-a9fb358f21b1",
+          "playerId": "p64462439dc",
+          "conflicts": [],
+          "fullName": "Katelyn Cheng",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "65b0461a-b3d0-4ab9-a7c1-5d8f0c03c79a",
+          "playerId": "p170b0a470c",
+          "conflicts": [],
+          "fullName": "Megan Chiu",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "057dcfe1-41a3-45b9-a15c-a3df6f51df76",
+          "playerId": "pd8148fe0b5",
+          "conflicts": [],
+          "fullName": "Isaline Guerard",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "ed29dbe2-8a9d-4e97-a554-e515ef03a75f",
+          "playerId": "pfcc987f2d5",
+          "conflicts": [],
+          "fullName": "Prisha Jain",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "3ba74066-a6f2-441c-a321-a48f9e87fdc8",
+          "playerId": "p2e5c33ea92",
+          "conflicts": [],
+          "fullName": "Nanami Kai",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "bfed6f35-3190-412c-a211-3f4ebfce08e3",
+          "playerId": "pd89637aa7e",
+          "conflicts": [],
+          "fullName": "Ayelet Lee",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "6d33415e-ed82-4899-b483-412f365cbb4a",
+          "playerId": "p466479e888",
+          "conflicts": [],
+          "fullName": "Jaanavi Prakash",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "43714f69-e74c-4ec5-8fe3-3dd98f3d8761",
+          "playerId": "p7ef120844b",
+          "conflicts": [],
+          "fullName": "Esha Singh",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "cd5660a8-e9a5-4980-8dae-f74e12c87dc1",
+          "playerId": "p24c8abcf7f",
+          "conflicts": [],
+          "fullName": "Emily Sugimura",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "cb038c61-2c1f-44dc-ae5d-edff690726ed",
+          "playerId": "p4e2ecf5256",
+          "conflicts": [],
+          "fullName": "Inika Sumesh",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "1ac4c5a8-a4a5-4df9-b70b-a6a3fd6b688e",
+          "playerId": "p4f5bf2529f",
+          "conflicts": [],
+          "fullName": "Giana Thyagarajan",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "f89e8221-4638-48f2-b127-101ab48da0b5",
+          "playerId": "p7099c40515",
+          "conflicts": [],
+          "fullName": "Arisha Verma",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "e18972e7-f973-4b02-baa1-395dead06e1a",
+          "playerId": "pe9ab12ce94",
+          "conflicts": [],
+          "fullName": "Zenaida Viray",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "d3cb3533-bf97-43c8-a394-16fc63d7f7c4",
+          "playerId": "p16c36f1deb",
+          "conflicts": [],
+          "fullName": "Yi Yang",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "cupertino",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "chs.fuhsd.org — the school’s girls soccer page, Rosters, Varsity tab (Name / Year): 18 players by name and grade (9-12); no number or position (read twice 2026-12-12)",
+          "url": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls",
         "season": "2026-27",
-        "seasonEvidence": null,
-        "listsPlayers": false,
-        "note": "chs.fuhsd.org/student-life/athletics/spring-sports/soccer-girls: Rosters section shows 'Varsity: Name / Year: To be determined'. The only PDF is the 2026-27 schedule. cupertinoathletics.com shows 'School Not Found'. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.)"
+        "seasonEvidence": "Rosters: Varsity tab (Name / Year), no season label; the page’s schedule is /uploaded/Athletics_26-27/soccer_girls_26.pdf, “updated on 11/11/26”, and its coaching staff is this season’s",
+        "listsPlayers": true,
+        "note": "The school’s own girls soccer page (Finalsite, behind a Cloudflare check: read in headless Chromium). Re-read 2026-12-12: the Varsity tab, empty on 2026-11-28 (“To be determined”), lists 18 players by name and year; the JV tab lists nobody. cupertinoathletics.com answers “School Not Found”."
       }
     },
     {
@@ -236,95 +1003,173 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 11 linked for 8 of the 22 players (3 NCSA, 4 SportsRecruits, 4 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s athletics site now opens on its 2026-2027 varsity roster, which lists nobody yet (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "milpitas",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.mhstrojanathletics.com/sport/soccer/girls/?tab=roster",
-        "season": "2025-26",
-        "seasonEvidence": "Varsity Girls Soccer ROSTER, school-year selector 2025-2026",
-        "listsPlayers": true,
-        "note": "Roster page with a season selector. The default 2026-2027 roster is empty; 2025-2026 lists 21."
+        "season": "2026-27",
+        "seasonEvidence": "VARSITY GIRLS SOCCER ROSTERS 2026-2027",
+        "listsPlayers": false,
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12 (twice): the selector now opens on 2026-2027, whose varsity roster reads “No information is currently available” (on 2026-11-28 the page showed 2025-26’s players)."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 18 linked for 13 of the 18 players (2 NCSA, 13 Hudl, 3 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists 16 names; each player’s profile (read twice) gives a grade and, for 11, a number on her 2026 row, and no position. 14 are on MaxPreps under the same name and two as MaxPreps’ Lily Frefel and Stella Kougiouris (the school’s Lily Ann Frefel and Styliani Kougiouris, each with the same number and grade). Every grade agrees; MaxPreps has every grade and number and no positions, and the school gives none, so nothing is filled. Keira Liu’s number differs (school #3, MaxPreps #10) and is recorded, MaxPreps kept. MaxPreps’ Elektra Masegian is not on the school’s list."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "72f689db-7881-443e-8e9e-675a7722efb2",
+          "playerId": "p9220790277",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "10",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "3",
+              "source": "https://www.matadorathletics.org/varsity/soccer-girls/roster"
+            }
+          ],
+          "fullName": "Keira Liu",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "monta-vista",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "matadorathletics.org — Home Campus, Soccer, Girls, Varsity roster, season selector on 2026-27: 16 names only; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.matadorathletics.org/varsity/soccer-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.matadorathletics.org/varsity/soccer-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Soccer, Girls / Varsity / Roster, season selector 2026-27 selected",
+        "seasonEvidence": "Soccer, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Linked from mvhs.fuhsd.org/student-life/athletics."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 16 names; the grade, number and position are on each player’s profile page."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 10 linked for 8 of the 24 players (1 SportsRecruits, 7 Hudl, 2 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s Home Campus varsity roster for 2026-27 lists the same 24 players by name; each player’s profile (read twice) gives a grade and no number or position. Giada Hubbard’s blank grade takes the profile’s (10, medium confidence: a profile grade is not dated to a season); the other 23 agree with MaxPreps. Neither source gives positions."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "5244fb8f-48fe-47c8-b30d-c0087057be1e",
+          "playerId": "p5cda7ff521",
+          "conflicts": [],
+          "fullName": "Giada Hubbard",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.shs-athletics.com/varsity/soccer-girls/roster",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "saratoga",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "shs-athletics.com — Home Campus, Soccer, Girls, Varsity roster, season selector on 2026-27: 24 names only; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.shs-athletics.com/varsity/soccer-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.shs-athletics.com/varsity/soccer-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Soccer, Girls / Varsity / Roster, season selector 2026-27 selected",
+        "seasonEvidence": "Soccer, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Linked from saratogahigh.org."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 24 names; the grade, number and position are on each player’s profile page."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 18 linked for 13 of the 24 players (1 NCSA, 12 Hudl, 5 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s girls soccer page (“Varsity Roster as of 11/14/26”, read twice) lists 24 players by full name and grade. MaxPreps lists 20, by first name and last initial (“Piper M”); each of its 20 fits one school name with the same first name, initial and grade, and MaxPreps already has every grade and position, so nothing is filled and nothing disagrees. Melanie Adler, Analia Nevarez, Kayzia Amen and Anina Molter are on the school’s list only and are not added. No overlay record ties an initial to a full name: the registry’s own name rules decide who a row is."
       ],
       "players": [],
       "slug": "wilcox",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "wilcox.santaclarausd.org — the school’s girls soccer page, “Varsity Roster as of 11/14/26”: 24 players by name and grade; no number or position (read twice 2026-12-12)",
+          "url": "https://wilcox.santaclarausd.org/athletics/girls-soccer"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://wilcox.santaclarausd.org/athletics/girls-soccer",
         "season": "2026-27",
         "seasonEvidence": "Varsity Roster as of 11/14/26",
         "listsPlayers": true,
-        "note": "Season inferred from the date 11/14/26 (winter 2026-27)."
+        "note": "The school’s own athletics page. Re-read 2026-12-12: 24 players by name and grade (an asterisk marks some names; the page does not say what it means)."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 26 linked for 17 of the 26 players (4 NCSA, 4 SportsRecruits, 16 Hudl, 2 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the Google Doc the school links as its 2026-2027 girls varsity soccer roster (read twice) lists 26 players by last name, first name and grade; all 26 are on MaxPreps with the same grade (Zoé Jauregui as Zoe). MaxPreps already has every grade and position, so nothing is filled. MaxPreps’ two freshman goalkeepers, Samantha Erickson and Lucy Freccero, are not on the Doc."
       ],
       "players": [],
       "slug": "branham",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "docs.google.com — “BRANHAM GIRLS VARSITY SOCCER 2026-2027 ROSTER”, the Google Doc the school’s athletics site links as the roster: last name, first name, grade; no number or position (read twice 2026-12-12)",
+          "url": "https://docs.google.com/document/d/1MrZJJsCY71QLTZmJrO3LKIECr22avLBU57J9TbWYB2E"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://docs.google.com/document/d/1MrZJJsCY71QLTZmJrO3LKIECr22avLBU57J9TbWYB2E",
         "season": "2026-27",
         "seasonEvidence": "BRANHAM GIRLS VARSITY SOCCER 2026-2027 ROSTER",
         "listsPlayers": true,
-        "note": "A Google Doc, linked as the varsity roster from the school’s winter sports page (branham.cuhsd.org/apps/pages/winter_sports); read 2026-11-28."
+        "note": "A Google Doc, linked as the varsity roster from the school’s winter sports page (branham.cuhsd.org/apps/pages/winter_sports); read 2026-11-28. Re-read 2026-12-12 (twice): 26 players by last name, first name and grade."
       }
     },
     {
@@ -359,19 +1204,27 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 20 linked for 15 of the 19 players (3 NCSA, 2 SportsRecruits, 13 Hudl, 2 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists 18 of MaxPreps’ 19 players by name; each one’s profile (read twice) gives a grade, every one the same as MaxPreps’, and no number or position for this season. MaxPreps already has every grade, so nothing is filled; neither source gives positions. MaxPreps’ Kiana Van Every is not on the school’s list."
       ],
       "players": [],
       "slug": "leland",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "lelandathletics.com — Home Campus, Soccer, Girls, Varsity roster, season selector on 2026-27: 18 names only; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.lelandathletics.com/varsity/soccer-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.lelandathletics.com/varsity/soccer-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Soccer, Girls / Varsity / Roster, season selector 2026-27 selected",
+        "seasonEvidence": "Soccer, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Linked from leland.sjusd.org/extracurriculuar/athletics."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 18 names; the grade, number and position are on each player’s profile page."
       }
     },
     {
@@ -392,19 +1245,19 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 20 linked for 12 of the 17 players (4 NCSA, 3 SportsRecruits, 11 Hudl, 2 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "pioneer",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
-        "url": "https://www.pioneermustangathletics.com/sport/234016/roster?team=7815886",
+        "checkedOn": "2026-12-12",
+        "url": "https://www.pioneermustangathletics.com/sport/girls-soccer/roster?team=7815886&year=2026-2027",
         "season": "2026-27",
-        "seasonEvidence": null,
+        "seasonEvidence": "2026-2027 Roster",
         "listsPlayers": false,
-        "note": "Official athletics site pioneermustangathletics.com (PlayOn Sites): Girls Varsity Soccer 2026/2027 roster page (/sport/234016/roster?team=7815886) has an empty player list. pioneer.sjusd.org/extracurriculuar/athletics has only general info and links to Hudl and GoFan. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.)"
+        "note": "Official athletics site pioneermustangathletics.com (PlayOn Sites). Re-read 2026-12-12 (twice): the 2026-11-28 address (/sport/234016/roster?team=7815886) now redirects to the home page; the team’s roster at this address reads “No roster for 2026-2027 Varsity Girls Soccer”."
       }
     },
     {
@@ -417,30 +1270,39 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.westmontathletics.com/sport/soccer/girls/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "westmontathletics.com (Bound) Varsity Girls Soccer roster tab, school year 2026-2027: roster table empty. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.)"
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12 (twice): the 2026-2027 varsity roster still reads “No information is currently available.”"
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 14 linked for 12 of the 21 players (2 NCSA, 3 SportsRecruits, 9 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 (read twice) lists 19 players with grade; 17 are on MaxPreps under the same name and two as MaxPreps’ Gigi Mercado and Gabby Tamondong (the school’s Giselle Mercado and Gabrielle Tamondong, same grade). Every grade agrees, and MaxPreps already has every grade and position, so nothing is filled. MaxPreps’ Sydney Zaelit and Milan Pedroza are not on the school’s list."
       ],
       "players": [],
       "slug": "willow-glen",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "willowglenathletics.com — Home Campus, Soccer, Girls, Varsity roster, season selector on 2026-27: 19 players with grade; no number or position (read twice 2026-12-12)",
+          "url": "https://www.willowglenathletics.com/varsity/soccer-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.willowglenathletics.com/varsity/soccer-girls/roster",
         "season": "2026-27",
         "seasonEvidence": "Soccer, Girls / Varsity / Roster, season selector 2026-27 selected",
-        "listsPlayers": true
+        "listsPlayers": true,
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12 (twice): 19 players with grade."
       }
     },
     {
@@ -490,15 +1352,15 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 3 linked for 2 of the 11 players (1 NCSA, 2 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: looked again for a school roster page and found none (see the team’s schoolRoster note), so every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "live-oak",
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "liveoak.mhusd.org/athletics/athletics-website has no roster. Search points to liveoakathletics.com as the athletics site, but it doesn't resolve from this session (DNS failure), so I couldn't check it."
+        "checkedOn": "2026-12-12",
+        "note": "liveoak.mhusd.org/athletics/athletics-website has no roster. Search points to liveoakathletics.com as the athletics site, but it doesn't resolve from this session (DNS failure), so I couldn't check it. Tried again 2026-12-12: liveoakathletics.com still cannot be reached from this session (the proxy refuses the connection)."
       }
     },
     {
@@ -549,7 +1411,7 @@
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 3 linked for 3 of the 22 players (2 NCSA, 1 claimed MaxPreps).",
         "MaxPreps' 2026-27 roster still shows last season's grade for Avery Schwalen: the grade stays MaxPreps', and the conflict records the page that shows the player a grade above it.",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s athletics site still lists no players for girls varsity soccer (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [
         {
@@ -581,12 +1443,12 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://sobratoathletics.olinesports.com/roster.php?sport=587",
         "season": null,
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "Official athletics site sobratoathletics.olinesports.com/roster.php?sport=587 (Soccer - Girls Varsity) lists coaches but no players, and shows no season."
+        "note": "Official athletics site (olinesports), Soccer - Girls Varsity. Re-read 2026-12-12 (twice): the coaches (Allison Bass, Isabellla Apolinar) and an empty player table; no season shown."
       }
     },
     {
@@ -636,15 +1498,15 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 6 linked for 4 of the 39 players (2 NCSA, 1 SportsRecruits, 3 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: looked again for a school roster page and found none (see the team’s schoolRoster note), so every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "independence",
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "independence.esuhsd.org athletics links only to a Google Site (sites.google.com/esuhsd.org/sixerathletics) with general info/coaching staff/forms pages; no team or roster pages found."
+        "checkedOn": "2026-12-12",
+        "note": "independence.esuhsd.org athletics links only to a Google Site (sites.google.com/esuhsd.org/sixerathletics) with general info/coaching staff/forms pages; no team or roster pages found. Re-checked 2026-12-12: the Google Site’s pages still have no team or roster page."
       }
     },
     {
@@ -679,19 +1541,27 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 3 linked for 2 of the 10 players (1 NCSA, 2 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists 5 of MaxPreps’ 20 players by name; each one’s profile (read twice) gives a grade, every one the same as MaxPreps’, and no number or position for this season. MaxPreps already has every grade, so nothing is filled; neither source gives positions. The school’s list still names only five players."
       ],
       "players": [],
       "slug": "overfelt",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "wcoathletics.com — Home Campus, Soccer, Girls, Varsity roster, season selector on 2026-27: 5 names only; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.wcoathletics.com/varsity/soccer-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.wcoathletics.com/varsity/soccer-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Soccer, Girls - Varsity - Roster; season selector 2026-27 selected",
+        "seasonEvidence": "Soccer, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Overfelt official athletics site (Home Campus), linked from williamcoverfelt.esuhsd.org. Only 5 players listed so far."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 5 names; the grade, number and position are on each player’s profile page."
       }
     },
     {
@@ -756,165 +1626,242 @@
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (WCAL and WBAL teams added 2026-11-14)."
+        "2026-12-12, school roster: the school’s Sidearm roster page (read twice) still offers only its 2025-26 season, so nothing from it is used; MaxPreps lists nobody for 2026-27."
       ],
       "players": [],
       "slug": "riordan",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://riordanathletics.com/sports/womens-soccer/roster",
         "season": "2025-26",
         "seasonEvidence": "2025-26 Varsity Girls' Soccer Roster",
         "listsPlayers": true,
-        "note": "riordanathletics.com (Sidearm) girls soccer roster: latest/only season in selector is '2025-26 Varsity Girls' Soccer Roster'; no 2026-27 roster yet."
+        "note": "riordanathletics.com (Sidearm) girls soccer roster: latest/only season in selector is '2025-26 Varsity Girls' Soccer Roster'; no 2026-27 roster yet. Re-read 2026-12-12 (twice): the season selector still offers only 2025-26."
       }
     },
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (WCAL and WBAL teams added 2026-11-14)."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s 2026-27 varsity roster (shcathletics.com, Sidearm; read twice) still lists the same 24 players, now writing Ruthie (Sara) Latterman and Sasha (Alexandra) Synanska as Ruthie Latterman and Sasha Synanska. The class, number and height it gives each are now on the listed players (24 grades, 21 numbers, 24 heights; the three goalkeepers have no number); MaxPreps still lists nobody."
       ],
       "players": [],
       "slug": "sacred-heart-cathedral",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "shcathletics.com — the school’s Sidearm site, 2026-27 Girls Soccer (Varsity) roster: 24 players with position, class and height, and a number for 21 (read twice 2026-12-12)",
+          "url": "https://shcathletics.com/sports/girls-soccer/roster"
+        }
+      ],
       "otherRosters": {
         "status": "listed",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "source": "https://shcathletics.com/sports/girls-soccer/roster",
-        "summary": "The school’s athletics site (shcathletics.com) lists these 24 players on its 2026-27 Girls Soccer (Varsity) roster; MaxPreps lists nobody. Positions are the site’s own; Violet Rodriguez’s position field repeats her name, so it is left blank.",
+        "summary": "The school’s athletics site (shcathletics.com) lists these 24 players on its 2026-27 Girls Soccer (Varsity) roster, with class, height and, for all but its three goalkeepers, a number (re-read 2026-12-12); MaxPreps lists nobody. Positions are the site’s own; Violet Rodriguez’s position field repeats her name, so it is left blank.",
         "players": [
           {
             "firstName": "Stella",
             "lastName": "Woo",
-            "position": "Midfield"
+            "position": "Midfield",
+            "jersey": "2",
+            "grade": 11,
+            "height": "5'2\""
           },
           {
             "firstName": "Ruthie (Sara)",
             "lastName": "Latterman",
-            "position": "Midfielder"
+            "position": "Midfielder",
+            "jersey": "3",
+            "grade": 11,
+            "height": "5'2\""
           },
           {
             "firstName": "Sophia",
             "lastName": "Wilson",
-            "position": "Outside back"
+            "position": "Outside back",
+            "jersey": "5",
+            "grade": 11,
+            "height": "5'2\""
           },
           {
             "firstName": "Alice",
             "lastName": "Forster",
-            "position": "Midfielder"
+            "position": "Midfielder",
+            "jersey": "6",
+            "grade": 12,
+            "height": "5'3\""
           },
           {
             "firstName": "Simone",
             "lastName": "Myers",
-            "position": "Winger/Striker"
+            "position": "Winger/Striker",
+            "jersey": "7",
+            "grade": 12,
+            "height": "5'5\""
           },
           {
             "firstName": "Jordyn",
             "lastName": "Bernabe",
-            "position": "Winger/Striker"
+            "position": "Winger/Striker",
+            "jersey": "8",
+            "grade": 10,
+            "height": "5'3\""
           },
           {
             "firstName": "Amaiya",
             "lastName": "Magan",
-            "position": "Outside back"
+            "position": "Outside back",
+            "jersey": "9",
+            "grade": 11,
+            "height": "5'5\""
           },
           {
             "firstName": "Tatiana",
             "lastName": "Marta",
-            "position": "Midfield"
+            "position": "Midfield",
+            "jersey": "10",
+            "grade": 10,
+            "height": "5'3\""
           },
           {
             "firstName": "Margaret",
             "lastName": "Manuel",
-            "position": "Midfield"
+            "position": "Midfield",
+            "jersey": "11",
+            "grade": 12,
+            "height": "5'10\""
           },
           {
             "firstName": "Lily",
             "lastName": "Toscanini",
-            "position": "Winger"
+            "position": "Winger",
+            "jersey": "12",
+            "grade": 11,
+            "height": "5'6\""
           },
           {
             "firstName": "Kali",
             "lastName": "Ventura",
-            "position": "Defender"
+            "position": "Defender",
+            "jersey": "13",
+            "grade": 12,
+            "height": "5'4\""
           },
           {
             "firstName": "Ava",
             "lastName": "Lindner",
-            "position": "Wing/striker"
+            "position": "Wing/striker",
+            "jersey": "14",
+            "grade": 11,
+            "height": "5'8\""
           },
           {
             "firstName": "Violet",
             "lastName": "Rodriguez",
-            "position": null
+            "position": null,
+            "jersey": "15",
+            "grade": 11,
+            "height": "5'5\""
           },
           {
             "firstName": "Eleanor",
             "lastName": "Borek",
-            "position": "Center Back/CDM"
+            "position": "Center Back/CDM",
+            "jersey": "16",
+            "grade": 11,
+            "height": "5'5\""
           },
           {
             "firstName": "Francesca",
             "lastName": "Rinaudo",
-            "position": "Wing/Outside back"
+            "position": "Wing/Outside back",
+            "jersey": "17",
+            "grade": 12,
+            "height": "5'6\""
           },
           {
             "firstName": "Contessa",
             "lastName": "Carrizalez",
-            "position": "Defense/Defense"
+            "position": "Defense/Defense",
+            "jersey": "19",
+            "grade": 10,
+            "height": "5'3\""
           },
           {
             "firstName": "Madison",
             "lastName": "Munoz",
-            "position": "Winger/Striker"
+            "position": "Winger/Striker",
+            "jersey": "20",
+            "grade": 11,
+            "height": "5'3\""
           },
           {
             "firstName": "Arden",
             "lastName": "Dumbleton",
-            "position": "Outside back"
+            "position": "Outside back",
+            "jersey": "21",
+            "grade": 11,
+            "height": "5'5\""
           },
           {
             "firstName": "Sakura",
             "lastName": "Kapla",
-            "position": "Attacking Mid/Foward"
+            "position": "Attacking Mid/Foward",
+            "jersey": "22",
+            "grade": 10,
+            "height": "5'6\""
           },
           {
             "firstName": "Francesca",
             "lastName": "Johnson",
-            "position": "Forward"
+            "position": "Forward",
+            "jersey": "23",
+            "grade": 12,
+            "height": "5'5\""
           },
           {
             "firstName": "Sasha (Alexandra)",
             "lastName": "Synanska",
-            "position": "Center Midfielder"
+            "position": "Center Midfielder",
+            "jersey": "25",
+            "grade": 10,
+            "height": "5'5\""
           },
           {
             "firstName": "Whitney",
             "lastName": "O'Reilly",
-            "position": "Goal Keeper"
+            "position": "Goal Keeper",
+            "grade": 10,
+            "height": "5'7\""
           },
           {
             "firstName": "Francesca",
             "lastName": "Roland",
-            "position": "Goalie"
+            "position": "Goalie",
+            "grade": 9,
+            "height": "5'8\""
           },
           {
             "firstName": "Jemma",
             "lastName": "Schwind",
-            "position": "Goalie"
+            "position": "Goalie",
+            "grade": 10,
+            "height": "5'5\""
           }
         ]
       },
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://shcathletics.com/sports/girls-soccer/roster",
         "season": "2026-27",
         "seasonEvidence": "Page title and season selector: '2026-27 Girls Soccer (Varsity) Roster - Sacred Heart Cathedral Preparatory'",
         "listsPlayers": true,
-        "note": "The page otherRosters reads (listed): The school’s athletics site (shcathletics.com) lists these 24 players on its 2026-27 Girls Soccer (Varsity) roster; MaxPreps lists nobody. Positions are the site’s own; Violet Rodriguez’s position field repeats her name, so it is left blank."
+        "note": "The page otherRosters reads (listed): The school’s athletics site (shcathletics.com) lists these 24 players on its 2026-27 Girls Soccer (Varsity) roster; MaxPreps lists nobody. Positions are the site’s own; Violet Rodriguez’s position field repeats her name, so it is left blank. Re-read 2026-12-12 (twice): the same 24 players, with number (21), position, class and height; the grades, numbers and heights are now on the listed players."
       }
     },
     {
@@ -936,9 +1883,9 @@
         }
       ],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (WCAL and WBAL teams added 2026-11-14).",
         "2026-12-05: the team’s own Instagram (sfhs_girlssoccer, linked from the school’s athletics site; data/soccer/instagram.json) posted its varsity roster graphic, “SFHS Girls Varsity Soccer 2026 Team Roster”, captioned “Introducing your 2026-2027 Girls Varsity Soccer Roster!” (two days old in the owner’s screenshot of the post, sent 2026-12-05). Its 21 players are otherRosters `listed`, with the post’s numbers, grades and positions (the numbers and grades added 2026-12-05, from the same graphic), and its coaches are the coaches here (team managers and the athletic director are left out).",
-        "2026-12-05, recruiting (README, \"Girls soccer and boys basketball: recruiting\"): the 21 listed players searched on PrepSoccer, NCSA, SportsRecruits, Hudl, SoccerWire, TopDrawerSoccer and the clubs' pages. 18 recruiting pages for 14 players (data/player-accounts.json: 11 claimed PrepSoccer pages, 6 NCSA, 1 Hudl; Sophie Dettling's and Emmy Salita's PrepSoccer pages name the school and city in plain text with no school link, which counts by the owner's decision of 2026-12-05); 20 club ties from the kept league rosters (MVLA 16, Bay Area Surf 2, De Anza Force 1, Almaden FC 1), 10 of them high where a page names school and club; seven commitments (data/commitments.json). Nothing found for Sloane Guido or Payton Hahn; Cho Morales is left untied (the rosters' Chandra Morales, class of 2030, is on both MVLA's and Bay Area Surf's teams, and no page ties either name to the school)."
+        "2026-12-05, recruiting (README, \"Girls soccer and boys basketball: recruiting\"): the 21 listed players searched on PrepSoccer, NCSA, SportsRecruits, Hudl, SoccerWire, TopDrawerSoccer and the clubs' pages. 18 recruiting pages for 14 players (data/player-accounts.json: 11 claimed PrepSoccer pages, 6 NCSA, 1 Hudl; Sophie Dettling's and Emmy Salita's PrepSoccer pages name the school and city in plain text with no school link, which counts by the owner's decision of 2026-12-05); 20 club ties from the kept league rosters (MVLA 16, Bay Area Surf 2, De Anza Force 1, Almaden FC 1), 10 of them high where a page names school and club; seven commitments (data/commitments.json). Nothing found for Sloane Guido or Payton Hahn; Cho Morales is left untied (the rosters' Chandra Morales, class of 2030, is on both MVLA's and Bay Area Surf's teams, and no page ties either name to the school).",
+        "2026-12-12, school roster: the school’s own athletics site (sfhsathletics.com, Sidearm) now has its “2026-2027 Women’s Varsity Soccer Roster” (read twice): 20 players, each the listed player of the same name with the same number, grade and position as the Instagram graphic, plus a height for each. Kiyomi Yoshimura (#10 on the graphic) is not on it. The listed list is left as the Instagram’s (MaxPreps still lists nobody); whether to read the team’s list from the school’s page instead, which would add the heights and drop Kiyomi Yoshimura, is the owner’s call."
       ],
       "players": [],
       "slug": "saint-francis",
@@ -1100,49 +2047,57 @@
       },
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://sfhsathletics.com/sports/womens-soccer/roster",
-        "season": "2025-26",
-        "seasonEvidence": "2025-26 Women's Varsity Soccer Roster",
+        "season": "2026-27",
+        "seasonEvidence": "2026-2027 Women's Varsity Soccer Roster",
         "listsPlayers": true,
-        "note": "sfhs.com blocks automated access (403); official athletics site sfhsathletics.com (Sidearm) women's soccer roster newest season is '2025-26 Women's Varsity Soccer Roster'."
+        "note": "The school’s Sidearm athletics site. Re-read 2026-12-12 (twice): the 2026-2027 varsity roster is now up, 20 players with number, position (GK, DEF, MID, FWD), class and height. sfhs.com blocks automated access (403)."
       }
     },
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (WCAL and WBAL teams added 2026-11-14)."
+        "2026-12-12, school roster: the school’s Sidearm roster page (read twice) still shows 2025-26 as its newest season, so nothing from it is used; MaxPreps lists nobody for 2026-27."
       ],
       "players": [],
       "slug": "st-ignatius",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://siwildcats.com/sports/womens-soccer/roster",
         "season": "2025-26",
         "seasonEvidence": "2025-26 Women's Soccer (Varsity) Roster",
         "listsPlayers": true,
-        "note": "siprep.org athletics points to siwildcats.com (Sidearm). Women's soccer roster selector's newest season is '2025-26 Women's Soccer (Varsity) Roster'; no 2026-27 roster."
+        "note": "siprep.org athletics points to siwildcats.com (Sidearm). Women's soccer roster selector's newest season is '2025-26 Women's Soccer (Varsity) Roster'; no 2026-27 roster. Re-read 2026-12-12 (twice): the newest season in the selector is still 2025-26."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 11 linked for 7 of the 19 players (5 NCSA, 2 SportsRecruits, 4 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s Sidearm roster for 2026-27 (read twice) lists the same 17 players with number and class (Giuliana (GiGi) Borello and Jessica Lashgari written Giuliana Borello and Jessica Ariana Lashgari). Every number and grade agrees with MaxPreps, which already has every grade and position, so nothing is filled."
       ],
       "players": [],
       "slug": "valley-christian",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "gowarriors.net — the school’s Sidearm site, “2026-27 Varsity Women’s Soccer Roster”: 17 players with number and class; no position or height (read twice 2026-12-12)",
+          "url": "https://gowarriors.net/sports/womens-soccer/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://gowarriors.net/sports/womens-soccer/roster",
-        "season": "2025-26",
-        "seasonEvidence": "2025-26 Varsity Women's Soccer Roster",
+        "season": "2026-27",
+        "seasonEvidence": "2026-27 Varsity Women's Soccer Roster",
         "listsPlayers": true,
-        "note": "Sidearm site; season selector tops out at 2025-26 (2026-27 not posted yet)."
+        "note": "The school’s Sidearm athletics site. Re-read 2026-12-12: the 2026-27 roster is now up (17 players with number and class); on 2026-11-28 the newest was 2025-26."
       }
     },
     {
@@ -1218,19 +2173,50 @@
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (WCAL and WBAL teams added 2026-11-14)."
+        "2026-12-12, school roster: the school’s “2026-27 Varsity Soccer Roster” PDF (updated 11/18/2026, read twice) lists the same 19 players with number and graduation year (MaxPreps’ Elilana Garcia is its Eliana Garcia, #7, class of 2028). Every grade and number agrees with MaxPreps. MaxPreps gives no positions; the PDF gives one, “Goalie” for Lyndl Burke, which fills hers (GK)."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "b255c7e2-2694-4292-b989-fae077320f15",
+          "playerId": "p0d6c17a814",
+          "conflicts": [],
+          "fullName": "Lyndl Burke",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": "source text: Goalie",
+            "source": "https://www.presentationhs.org/uploaded/2026-27_Varsity_Soccer_Roster.pdf",
+            "value": [
+              "GK"
+            ]
+          },
+          "sourceName": null
+        }
+      ],
       "slug": "presentation",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "presentationhs.org — “2026-27 Varsity Soccer Roster” (PDF linked from the school’s soccer page, “Updated 11/18/2026”): 19 players with number (one written “Goalie” in the number column) and graduation year; no other position (read twice 2026-12-12)",
+          "url": "https://www.presentationhs.org/uploaded/2026-27_Varsity_Soccer_Roster.pdf"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
-        "url": "https://www.presentationhs.org/uploaded/2025-26/2025-26_Varsity_Soccer_Roster.pdf",
-        "season": "2025-26",
-        "seasonEvidence": "The PDF is the “2025-26 Varsity Soccer Roster” (its file name and heading), linked as “Team Roster” from the soccer page.",
+        "checkedOn": "2026-12-12",
+        "url": "https://www.presentationhs.org/uploaded/2026-27_Varsity_Soccer_Roster.pdf",
+        "season": "2026-27",
+        "seasonEvidence": "2026-27 Varsity Soccer Roster (PDF heading), “Updated 11/18/2026”",
         "listsPlayers": true,
-        "note": "presentationhs.org/athletics/schedules/soccer: Varsity 'Team Roster' section has no names, only a download link to /uploaded/2025-26/2025-26_Varsity_Soccer_Roster.pdf (2025-26)."
+        "note": "Linked as the Varsity roster from presentationhs.org/athletics/schedules/soccer (re-read 2026-12-12; the page is behind a bot check, read in headless Chromium), which also links a 2026-27 JV roster PDF. On 2026-11-28 the page linked only the 2025-26 PDF."
       }
     },
     {
@@ -1350,38 +2336,46 @@
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (PAL and SCCAL teams added 2026-11-21)."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster (VNN, read twice) lists the same 26 players and a manager, with grade, number and a position after the name. Every grade, number and position agrees with MaxPreps (D, MF and F with MaxPreps’ D, FB, MF and FORW), which already has them all, so nothing is filled."
       ],
       "players": [],
       "slug": "burlingame",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "burlingameathletics.com — the school’s athletics site (VNN), Varsity Girls Soccer roster, school year 2026-2027: 26 players (and a manager) with grade, a number for 25 and a position written after the name for 24 (GK, D, MF, F) (read twice 2026-12-12)",
+          "url": "https://www.burlingameathletics.com/sport/soccer/girls/?tab=roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.burlingameathletics.com/sport/soccer/girls/?tab=roster",
         "season": "2026-27",
-        "seasonEvidence": null,
-        "listsPlayers": false,
-        "note": "burlingameathletics.com (Bound) Varsity Girls Soccer roster tab, school year 2026-2027: roster table empty (football roster on same site is populated). (The page is the school’s roster page for 2026-27, set up with nobody on it yet.)"
+        "seasonEvidence": "VARSITY GIRLS SOCCER, school year 2026-2027",
+        "listsPlayers": true,
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12: the roster, empty on 2026-11-28, now lists 26 players and a manager (Audrey Wei, marked MGR)."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 25 linked for 16 of the 21 players (5 NCSA, 4 SportsRecruits, 14 Hudl, 2 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s athletics site still has no 2026-27 roster (read twice; its newest list is 2024-25), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "carlmont",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.carlmontathletics.org/sport/girls-soccer/roster?team=4450308&year=2024-2025",
         "season": "2024-25",
         "seasonEvidence": "Girls Varsity Soccer Roster - 2024-2025 roster",
         "listsPlayers": true,
-        "note": "Official PlayOn site (linked from seq.org). 2026-27 and 2025-26 pages say 'No roster for ... Varsity Girls Soccer'; newest with players is 2024-25. Page has a year selector."
+        "note": "Official PlayOn site (linked from seq.org). 2026-27 and 2025-26 pages say 'No roster for ... Varsity Girls Soccer'; newest with players is 2024-25. Page has a year selector. Re-read 2026-12-12 (twice): the 2026-2027 roster address now opens the team’s home page instead of a roster, so 2024-25 is still the newest season with players; nothing from it is used."
       }
     },
     {
@@ -1541,31 +2535,31 @@
       },
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.hillsdaleathletics.com/girlssoccer-rosters",
         "season": "2026-27",
         "seasonEvidence": "Varsity tab heading: 'VARSITY GIRLS SOCCER 2026-27' (tab content at /layout_container/show_layout_tab?layout_container_id=101183989&page_node_id=5359324&tab_element_id=303625)",
         "listsPlayers": true,
-        "note": "The page otherRosters reads (listed): The school’s athletics site (hillsdaleathletics.com) lists these 23 players under “VARSITY GIRLS SOCCER 2026-27”, by name and grade level; MaxPreps lists nobody."
+        "note": "The page otherRosters reads (listed): The school’s athletics site (hillsdaleathletics.com) lists these 23 players under “VARSITY GIRLS SOCCER 2026-27”, by name and grade level; MaxPreps lists nobody. Re-read 2026-12-12 (twice): the same 23 players by first name, last name and grade level."
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 17 linked for 10 of the 18 players (4 NCSA, 2 SportsRecruits, 7 Hudl, 4 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "menlo-atherton",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.bearsathletics.com/sport/soccer/girls/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "Official site bearsathletics.com (Mascot Media) /sport/soccer/girls/?tab=roster: roster table empty for 2026-27, 2025-26 and 2024-25. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.)"
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12 (twice): the varsity roster table still reads “No information is currently available.”"
       }
     },
     {
@@ -1600,19 +2594,19 @@
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 3 linked for 3 of the 19 players (1 SportsRecruits, 2 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s athletics site still has no 2026-27 roster (read twice; its newest list is 2024-25), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "capuchino",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.capuchinoathletics.com/sport/girls-soccer/roster?team=4450266&year=2024-2025",
         "season": "2024-25",
         "seasonEvidence": "Girls Varsity Soccer Roster - 2024-2025 roster",
         "listsPlayers": true,
-        "note": "Official PlayOn site. 2026-27 and 2025-26 show 'No roster'; 2024-25 is newest with players. Page has a year selector."
+        "note": "Official PlayOn site. 2026-27 and 2025-26 show 'No roster'; 2024-25 is newest with players. Page has a year selector. Re-read 2026-12-12 (twice): the 2026-2027 roster address now opens the team’s home page instead of a roster, so 2024-25 is still the newest season with players; nothing from it is used."
       }
     },
     {
@@ -1661,38 +2655,38 @@
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (PAL and SCCAL teams added 2026-11-21)."
+        "2026-12-12, school roster: the school’s varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "mills",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.millsathletics.com/sport/soccer/girls/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "Official site millsathletics.com (Mascot Media) /sport/soccer/girls/?tab=roster: roster table empty for 2026-27, 2025-26, 2024-25. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.)"
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12 (twice): the 2026-2027 varsity roster table still reads “No information is currently available.”"
       }
     },
     {
       "coaches": [],
       "notes": [
         "Recruiting pages swept 2026-11-21 (README, \"Girls soccer and boys basketball: recruiting\"): 11 linked for 7 of the 23 players (3 NCSA, 4 SportsRecruits, 4 claimed MaxPreps).",
-        "No school-athletics roster sweep (grade, height, number, position, coaches) has been done, so every other value shown is MaxPreps’ own."
+        "2026-12-12, school roster: the school’s varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "san-mateo",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.sanmateoathletics.org/sport/soccer/girls/?tab=roster",
         "season": "2026-27",
-        "seasonEvidence": null,
+        "seasonEvidence": "VARSITY GIRLS SOCCER ROSTER 2026-2027",
         "listsPlayers": false,
-        "note": "Official site sanmateoathletics.org (Mascot Media, linked from smhs.smuhsd.org) /sport/soccer/girls/?tab=roster: roster table empty for 2026-27, 2025-26, 2024-25. (The page is the school’s roster page for 2026-27, set up with nobody on it yet.)"
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12 (twice): the varsity roster for 2026-2027 still reads “No information is currently available.”"
       }
     },
     {
@@ -1712,19 +2706,19 @@
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (PAL and SCCAL teams added 2026-11-21)."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "terra-nova",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.terranovasports.com/sport/girls-soccer/roster?team=7817118&year=2026-2027",
         "season": "2026-27",
-        "seasonEvidence": null,
+        "seasonEvidence": "2026-2027 Roster",
         "listsPlayers": false,
-        "note": "Official site terranovasports.com (VNN/PlayOn, linked from tnhs.juhsd.net). Girls Varsity Soccer 2026/2027 team (id 7817118) roster page https://www.terranovasports.com/sport/girls-soccer/roster?team=7817118&year=2026-2027 exists but has no players listed (empty roster)."
+        "note": "Official PlayOn site. Re-read 2026-12-12 (twice): “No roster for 2026-2027 Varsity Girls Soccer.”"
       }
     },
     {
@@ -1744,19 +2738,19 @@
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (PAL and SCCAL teams added 2026-11-21)."
+        "2026-12-12, school roster: the school’s 2026-2027 varsity roster page still lists nobody (read twice), and MaxPreps lists nobody either, so there is nothing to fill."
       ],
       "players": [],
       "slug": "aptos",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.aptosathletics.com/sport/soccer/girls/?tab=roster",
         "season": "2026-27",
-        "seasonEvidence": null,
+        "seasonEvidence": "VARSITY GIRLS SOCCER ROSTER 2026-2027",
         "listsPlayers": false,
-        "note": "Official site aptosathletics.com (linked from aptoshs.net). https://www.aptosathletics.com/sport/soccer/girls/?tab=roster shows 'Varsity Girls Soccer' with 2026-2027 selected, but the roster table is empty (other sports, e.g. girls volleyball, render rosters server-side, so it is genuinely empty)."
+        "note": "The school’s VNN athletics site. Re-read 2026-12-12 (twice): the varsity roster for 2026-2027 still reads “No information is currently available.”"
       }
     },
     {
@@ -1790,19 +2784,19 @@
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (PAL and SCCAL teams added 2026-11-21)."
+        "2026-12-12, school roster: the school’s girls soccer page (read twice) still links only its 2025/2026 roster, so nothing from it is used; MaxPreps lists nobody for 2026-27."
       ],
       "players": [],
       "slug": "santa-cruz",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.schs.sccs.net/about-5",
         "season": "2025-26",
         "seasonEvidence": "2025/2026 Rosters",
         "listsPlayers": true,
-        "note": "https://www.schs.sccs.net/about-5 (Girls Soccer page) lists coaches and links '25/26 Soccer Schedule' and '2025/2026 Rosters' (a Google Doc). Latest roster labeled 2025/2026; no 2026-27 roster."
+        "note": "https://www.schs.sccs.net/about-5 (Girls Soccer page) lists coaches and links '25/26 Soccer Schedule' and '2025/2026 Rosters' (a Google Doc). Latest roster labeled 2025/2026; no 2026-27 roster. Re-read 2026-12-12 (twice): the page still links “2025/2026 Rosters”; no 2026-27 list."
       }
     },
     {
@@ -1923,12 +2917,12 @@
       },
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://svhs.scottsvalleyusd.org/o/svhs/page/soccer-girls",
         "season": "2026-27",
         "seasonEvidence": "Soccer - Girls page, heading '2026/27 VARSITY ROSTER' (separate '2026/27 JV ROSTER' heading follows)",
         "listsPlayers": true,
-        "note": "The page otherRosters reads (listed): the school’s own site lists 19 players under “2026/27 VARSITY ROSTER” on its girls soccer page, by name only."
+        "note": "The page otherRosters reads (listed): the school’s own site lists 19 players under “2026/27 VARSITY ROSTER” on its girls soccer page, by name only. Re-read 2026-12-12 (twice): the same 19 names under “2026/27 VARSITY ROSTER”."
       }
     },
     {
@@ -1949,19 +2943,64 @@
     {
       "coaches": [],
       "notes": [
-        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): none linked."
+        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): none linked.",
+        "2026-12-12, school roster: the school’s varsity list for 2026-2027 (read twice) names 22 players with number, position and grade; MaxPreps names one of them, Samantha Garcia Diaz, whose blank grade, number and position it fills (12, #99, Goalkeeper). The other 21 are on the school’s list only and are not added (MaxPreps is the list of record while it lists anyone): whether the school’s list should be the team’s list of record is the owner’s call."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "80be3949-83d4-47f0-9eba-dc886adccd43",
+          "playerId": "pa21dd75fce",
+          "conflicts": [],
+          "fullName": "Samantha Garcia Diaz",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.everettalvarezathletics.com/sport/soccer/girls/?tab=roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.everettalvarezathletics.com/sport/soccer/girls/?tab=roster",
+            "value": "99"
+          },
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": "source text: Goalkeeper",
+            "source": "https://www.everettalvarezathletics.com/sport/soccer/girls/?tab=roster",
+            "value": [
+              "GK"
+            ]
+          },
+          "sourceName": null
+        }
+      ],
       "slug": "everett-alvarez",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "everettalvarezathletics.com — the school’s athletics site (VNN), Varsity Girls Soccer, school year 2026-2027: 22 players with number, position and grade (read twice 2026-12-12)",
+          "url": "https://www.everettalvarezathletics.com/sport/soccer/girls/?tab=roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.everettalvarezathletics.com/sport/soccer/girls/?tab=roster",
         "season": "2026-27",
-        "seasonEvidence": "Varsity Girls Soccer - 2026-2027",
+        "seasonEvidence": "Varsity Girls Soccer, school year 2026-2027 selected",
         "listsPlayers": true,
-        "note": "Mascot Media site linked from eahs.salinasuhsd.org; default team is Varsity Girls, school year 2026-2027."
+        "note": "Mascot Media site linked from eahs.salinasuhsd.org. Re-read 2026-12-12: 22 players with number, position and grade."
       }
     },
     {
@@ -2002,8 +3041,8 @@
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "pacificcollegiate.com/program/athletics lists sports offered (Soccer - Girls V) and an athletic calendar; no rosters."
+        "checkedOn": "2026-12-12",
+        "note": "pacificcollegiate.com/program/athletics lists sports offered (Soccer - Girls V) and an athletic calendar; no rosters. Re-checked 2026-12-12: unchanged, no rosters."
       }
     },
     {
@@ -2023,37 +3062,70 @@
     {
       "coaches": [],
       "notes": [
-        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): none linked."
+        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): none linked.",
+        "2026-12-12, school roster: the school’s Home Campus varsity roster for 2026-27 lists the same 18 players by name; each one’s profile (read twice) gives a grade and no number or position for this season. MaxPreps already has every grade, so nothing is filled, and neither source gives positions. One grade differs and is recorded, MaxPreps kept: Samantha Torres (profile grade 12, with varsity soccer rows back to 2023; MaxPreps 11)."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "8a40ffbb-1a17-4dc0-ba59-c29b0945fc06",
+          "playerId": "pf94702f8a4",
+          "conflicts": [
+            {
+              "field": "grade",
+              "kept": "11",
+              "kind": "school-site",
+              "note": "The player’s profile on the school’s Home Campus site (“Grade N”, not dated to a season); MaxPreps is kept and the school value recorded.",
+              "other": "12",
+              "source": "https://www.salinascowboys.com/varsity/soccer-girls/roster"
+            }
+          ],
+          "fullName": "Samantha Torres",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "salinas",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "salinascowboys.com — Home Campus, Soccer, Girls, Varsity roster, season selector on 2026-27: 18 names only; each player’s profile page (read twice) gives a grade and a row per season with number and position",
+          "url": "https://www.salinascowboys.com/varsity/soccer-girls/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.salinascowboys.com/varsity/soccer-girls/roster",
         "season": "2026-27",
-        "seasonEvidence": "Soccer, Girls - Varsity - Roster; season selector 2026-27 selected",
+        "seasonEvidence": "Soccer, Girls, Varsity roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Home Campus site salinascowboys.com (Salinas HS, linked to salinasuhsd.org)."
+        "note": "The school’s Home Campus athletics site. Re-read 2026-12-12: 18 names; the grade, number and position are on each player’s profile page."
       }
     },
     {
       "coaches": [],
       "notes": [
-        "No roster is enriched by hand for the soccer build yet (PCAL and PSAL teams added 2026-11-25)."
+        "2026-12-12, school roster: the school’s varsity roster page still lists nobody (read twice), so nothing is filled; every value shown is MaxPreps’ own."
       ],
       "players": [],
       "slug": "watsonville",
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.watsonvilleathletics.com/sport/soccer/girls/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "Official site watsonvilleathletics.com (Mascot Media). https://www.watsonvilleathletics.com/sport/soccer/girls/?tab=roster shows Varsity Girls Soccer, school year 2026-2027, but roster table is empty."
+        "note": "Official site (Mascot Media). Re-read 2026-12-12 (twice): the varsity girls soccer roster table still reads “No information is currently available.”"
       }
     },
     {
@@ -2164,8 +3236,8 @@
       "sources": [],
       "schoolRoster": {
         "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "greenfieldhs.org/teams lists 'Soccer - Girls' with '0 Staff' and no link/roster."
+        "checkedOn": "2026-12-12",
+        "note": "greenfieldhs.org/teams lists 'Soccer - Girls' with '0 Staff' and no link/roster. Re-checked 2026-12-12: unchanged (“Soccer - Girls’ 0 Staff”, no roster)."
       }
     },
     {
@@ -2213,19 +3285,52 @@
     {
       "coaches": [],
       "notes": [
-        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): none linked."
+        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): none linked.",
+        "2026-12-12, school roster: the school’s Sidearm roster for 2026-27 (read twice) lists 19 players with number and class; 18 are MaxPreps’ 18, every grade agrees, and MaxPreps has every grade and position, so nothing is filled. Isabella Vaca’s number differs (school #10, MaxPreps #24) and is recorded, MaxPreps kept. Arianna Baglin (#25, grade 10) is on the school’s list only and is not added."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "e417761b-4c72-4508-bd4c-28678bd16712",
+          "playerId": "pa2539cba4e",
+          "conflicts": [
+            {
+              "field": "jersey",
+              "kept": "24",
+              "kind": "school-site",
+              "note": "An official school source disagrees with MaxPreps; MaxPreps is kept and the school value recorded.",
+              "other": "10",
+              "source": "https://palmaathletics.org/sports/womens-soccer/roster"
+            }
+          ],
+          "fullName": "Isabella Vaca",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "palma",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "palmaathletics.org — the school’s Sidearm site, “2026-27 Girls Soccer Roster”: 19 players with number and class; no position (read twice 2026-12-12)",
+          "url": "https://palmaathletics.org/sports/womens-soccer/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://palmaathletics.org/sports/womens-soccer/roster",
         "season": "2026-27",
         "seasonEvidence": "2026-27 Girls Soccer Roster",
         "listsPlayers": true,
-        "note": "Sidearm site palmaathletics.org (linked from palmaschool.org). Heading says 'Girls Soccer Roster' without a level label."
+        "note": "Sidearm site palmaathletics.org (linked from palmaschool.org). Re-read 2026-12-12: 19 players with number and class."
       }
     },
     {
@@ -2315,15 +3420,218 @@
     {
       "coaches": [],
       "notes": [
-        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): 1 linked for 1 of the 8 players (1 SportsRecruits)."
+        "Recruiting pages swept 2026-11-25 (README, \"Girls soccer and boys basketball: recruiting\", the PCAL and PSAL sweep: Hudl's team rosters and a SportsRecruits address probe; NCSA and MaxPreps' claimed flag could not be read): 1 linked for 1 of the 8 players (1 SportsRecruits).",
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none): the school’s Home Campus site (stfrancisscp.homecampus.com, the address its boys basketball roster is on) has a 2026-27 girls varsity soccer roster of 13 names (read twice). All 9 of MaxPreps’ players are on it, and their blank grades take the grade on each player’s profile page (9 grades, medium confidence: a profile grade is not dated to a season). Eden Findrick, Anna Rose Samarani, Michelle Tannaci and Alyssandra Peterson are on the school’s list only and are not added."
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "79ff979e-ec0a-4927-b2f4-98a5493d6481",
+          "playerId": "pdcc6566ae7",
+          "conflicts": [],
+          "fullName": "Abigail Bedolla",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://stfrancisscp.homecampus.com/varsity/soccer-girls/roster",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "140ea23e-4148-4766-89d7-e59289d5d082",
+          "playerId": "p0090793475",
+          "conflicts": [],
+          "fullName": "Gabriella Bocanegra",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://stfrancisscp.homecampus.com/varsity/soccer-girls/roster",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "a9b3c091-aab3-4971-ba33-9cc0fa27790d",
+          "playerId": "p6453be9b4d",
+          "conflicts": [],
+          "fullName": "Avery Campbell",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://stfrancisscp.homecampus.com/varsity/soccer-girls/roster",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "e33b157d-d8cc-4e27-b4c7-f52cda4336a8",
+          "playerId": "pccb0f6ce55",
+          "conflicts": [],
+          "fullName": "Ella Dewig",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://stfrancisscp.homecampus.com/varsity/soccer-girls/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "9ca9dec0-8053-43b6-aa57-3858552f1ee0",
+          "playerId": "pae7de7c689",
+          "conflicts": [],
+          "fullName": "Alia Gutierrez",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://stfrancisscp.homecampus.com/varsity/soccer-girls/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "24e0cd70-5b0c-4726-9913-340519dbff4f",
+          "playerId": "pe6cc71581c",
+          "conflicts": [],
+          "fullName": "Mia Willow Martinez",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://stfrancisscp.homecampus.com/varsity/soccer-girls/roster",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "3caf48fa-d3fe-47cd-8059-8d99b85553ef",
+          "playerId": "pb88d43e2b1",
+          "conflicts": [],
+          "fullName": "Lea Rose Padilla",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://stfrancisscp.homecampus.com/varsity/soccer-girls/roster",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "14b988fa-8d15-47e7-a2c4-af78647b0734",
+          "playerId": "p7000af2147",
+          "conflicts": [],
+          "fullName": "Bella Valentina Vargas-Sanchez",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://stfrancisscp.homecampus.com/varsity/soccer-girls/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "e2960595-8ca6-4db1-ab71-cad42d8faa39",
+          "playerId": "pb957666b65",
+          "conflicts": [],
+          "fullName": "Caitlin Zanger",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://stfrancisscp.homecampus.com/varsity/soccer-girls/roster",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "st-francis-watsonville",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "stfrancisscp.homecampus.com — the school’s Home Campus athletics site, Soccer, Girls, Varsity roster with the season selector on 2026-27: 13 names; each player’s profile page (read twice) gives a grade, and no number or position",
+          "url": "https://stfrancisscp.homecampus.com/varsity/soccer-girls/roster"
+        }
+      ],
       "schoolRoster": {
-        "status": "none",
-        "checkedOn": "2026-11-28",
-        "note": "No official site found: the athletics domain listed on Wikipedia (go-sharks.net) does not resolve; sfcchs.org returns HTTP 500; searches return only MaxPreps/news."
+        "status": "found",
+        "checkedOn": "2026-12-12",
+        "url": "https://stfrancisscp.homecampus.com/varsity/soccer-girls/roster",
+        "season": "2026-27",
+        "seasonEvidence": "Soccer, Girls, Varsity roster, season selector 2026-27 selected",
+        "listsPlayers": true,
+        "note": "Found 2026-12-12: the school’s Home Campus athletics site (the address its boys basketball roster is on; go-sharks.net does not resolve). 13 names; each player’s grade is on her profile page."
       }
     },
     {

@@ -20,7 +20,8 @@
     "2026-11-13: Hudl's public team rosters and NCSA's field hockey school pages, for all 102 schools. Hudl was read through its public GraphQL endpoint (the one its public fan pages use; the doc's EAL route), every field hockey team of the 88 schools with rows, the current season's roster or, where a team has none, its latest (Christopher's team is labelled 2023 and Convent & Stuart Hall's 2022 even on profiles created in 2026). 78 public profiles of varsity-file rows not linked before were kept, each listing a field hockey team at the row's school, its overview naming the school, and its class year agreeing with the roster (Christopher's Johanna Canseco's page gives none; it names the school): Christopher 15, University 15, Saint Francis 13, Gilroy 9, Valley Christian 7, Berkeley 5 (all on Berkeley's JV team on Hudl; Sage Murphy was on the JV list when the sweep ran and joined the varsity roster the same day), Convent 5, Mitty 4, St. Ignatius 3, Marin Catholic 1 (Lexie Schmidt, class of 2027) and Pleasant Valley 1. Given-name pages (Madison McDougall, Addison Paradiso, Alexandra Pires, Lexie Osaki) are linked on the school and class year. NCSA's school pages (read through WebFetch, 99 pages for the 88 schools, with the right slugs where a name redirects to a namesake school elsewhere: Valley Christian's are -10 and -7, Southwest's is southwest-senior-high-school) added four field hockey pages, each naming the school with a class year that agrees: Samantha Brunsell (St. Ignatius), Eleanor Navarrette (Mitty), Junali Dutta (Lynbrook) and Myla McCandless (Bishop's). An independent refuter re-opened every page and kept every one. Not linked: 96 Hudl roster entries of rostered players whose profiles are private (Valley Christian 22, La Costa Canyon 16, Pleasant Valley 9 and others); Hudl pages whose class year disagrees with the roster (among them four La Jolla Country Day pages a year earlier than the rows, which may mean the grades are off); second Hudl profiles for rows that already link one; NCSA listings with no profile address that answers (Dylan Powell, Maggie Magnano, Brooklyn Barnard, Charlotte Painter, Kasia Umholtz); and 16 FieldLevel pages from an address probe of the 1,688 varsity rows then on file, which give no class year or school. JV players' pages from the same sweep are in data/jv-profiles.json.",
     "2026-11-13, a search of four schools (Sobrato, Cupertino, Lynbrook and Homestead; 116 players: 72 varsity rows, 44 JV), the 20 Sobrato rows new to the roster that day: a SportsRecruits address probe in every sport (4,550 addresses, name variants and suffixes 1 to 12, every live page read, the bare ones also rendered twice under the 2026-11-13 rule), every Hudl team of the four schools in every sport for 2022 to 2026 and a Hudl name search for every player, NCSA's field hockey, lacrosse, soccer, softball, volleyball and basketball school pages and a guessed address for every player, and FieldLevel in eight sports. Six pages for five players were kept, each naming the school with a class year that agrees, and an independent refuter kept all six: Sobrato's Cameron Isle (Hudl and NCSA basketball), Lynbrook's Grace Cho (Hudl soccer), Cupertino's Allenah Watkins (NCSA field hockey, not on NCSA's school list), and Homestead's Olivia Leyton Bravo (NCSA field hockey) and Aalya Jain (NCSA softball). Not linked: an NCSA address under Sobrato goalkeeper Kinzie Rasley's name that serves a page headed 'Regan Stuart '28' (Sobrato field hockey goalkeeper, class of 2028) with her name nowhere on it; bare SportsRecruits pages (a class year, no school or place, even rendered); a private Hudl profile (Rebecca Frelich); namesakes. Grades the same day: Homestead's Sarah Anton (12), Sahana Gopinath (11), Renee Lam (10) and Elle Correia (10) from Stick Together's 2025 all-league lists (derived), and Olivia Leyton Bravo (10) and Rhea Ananthateerta (10) from The Epitaph's Nov 2, 2026 game review; Lynbrook's Trishna Sinha and Sahana Rajamani keep the school site's grade 11 (owner decision), with Stick Together's 2025 list, which would make Sinha 12 and Rajamani 10, recorded as conflicts.",
     "2026-11-26, the players no sweep had reached: the 75 varsity rows MaxPreps added on 2026-11-13 at 22 schools (not Sobrato’s 20, searched that day, nor the six JV-list players who joined their varsity rosters), and the 40 players of Marina’s and Newport Harbor’s own 2026 varsity lists (otherRosters `listed`). Sources: a SportsRecruits address probe in every sport (about 2,650 addresses, suffixes to 12 or 15, nicknames), every Hudl team of the 24 schools in every sport and season 2021 to 2026 through its public GraphQL endpoint plus a Hudl name search for every player, NCSA’s school pages and a name address for every player, FieldLevel, MAX Field Hockey, and each MaxPreps row’s career page for its claimed flag (MaxPreps answered 403 to about half the requests; every page loaded on spaced retries). Each kept page was read twice by the pass that found it and re-opened by an independent refuter, which kept all 34. Linked: 19 pages for 14 MaxPreps rows (8 claimed MaxPreps pages: Hollister’s Gabriella Sanchez, Corning’s Harley Slye, Shelby Peterson, Makayla Lodin, Aliza Thuemler and Anaya Sherrod, Lassen’s Austan Mueller and Mt. Carmel’s Aashi Gauba; 5 Hudl pages, among them Stevenson’s Mia Jose filed under softball, the sport of the page’s own headline team; 3 SportsRecruits, among them Gilroy’s Claudia Lei on class of 2029 and a Gilroy hometown, the page naming no school; 2 NCSA; 1 FieldLevel), and 15 pages for 13 listed players (Marina 1, Newport Harbor 12), each naming the player and the school, as the rule asks of a player with no grade. Harper Morris’s NCSA page (2029) and Teagan Joob’s (2028) each disagree by a year with a private Hudl roster entry; both stay linked with the conflict in their note. 20 of the 75 rows also sit on MaxPreps’ JV rosters, as 147 varsity rows do; pages go on the varsity row as before. Not linked: Lassen’s Austan Mueller’s softball page (class 2030, no school or California place), Westview’s Navaeh Sotto’s (spelled Nevaeh, no school or place); 329 other pages, namesakes or bare. Private Hudl profiles: Corning’s Jade Prado and Vanessa Espinoza; Newport Harbor’s Clark, Davidson, Joob, Morris.",
-    "2026-12-05, reconciled with a fresh read of every MaxPreps roster: MaxPreps now lists Marina (20 varsity rows, names only: the 20 names of the school’s own list, which otherRosters keeps) and respells Saint Francis’ Nora Lagenfeld as Langenfeld, the spelling the NFHCA watchlist already gave; Westview gained a row and a Hollister row a number. No record was added."
+    "2026-12-05, reconciled with a fresh read of every MaxPreps roster: MaxPreps now lists Marina (20 varsity rows, names only: the 20 names of the school’s own list, which otherRosters keeps) and respells Saint Francis’ Nora Lagenfeld as Langenfeld, the spelling the NFHCA watchlist already gave; Westview gained a row and a Hollister row a number. No record was added.",
+    "2026-12-12, school roster pages, rows still blank (owner decision that day: “Use grades and positions from school sources when MaxPreps doesn’t have them and the school does”): the 39 schoolRoster pages of teams with a blank grade or position were read again, twice, Home Campus ones with every player’s profile, and only rows still blank after MaxPreps and this file were filled: 63 grades, 8 positions and one number for 70 players at 12 schools (most at Southern California schools never swept before: Marina 20, Mira Mesa 17, Clairemont 8, Leland 6, Point Loma 5, Scripps Ranch 4). A grade sources already disagree on stays blank and the school’s value is recorded with them (Point Loma’s Ellie Kay is the one new such record). Home Campus profile grades are medium confidence; a profile position repeated on every season row is low, as in October."
   ],
   "season": "26-27",
   "teams": [
@@ -1053,12 +1054,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://gowarriors.net/sports/field-hockey/roster",
         "season": "2026",
         "seasonEvidence": "2026 Varsity Field Hockey Roster",
         "listsPlayers": true,
-        "note": "Sidearm site; season labeled by single year (2026)."
+        "note": "Sidearm site; season labeled by single year (2026). Re-read 2026-12-12 (twice) for the rows still blank: the page gives nothing they lack (no positions, and no grade, number or height that MaxPreps or this file does not already have)."
       }
     },
     {
@@ -1446,12 +1447,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://chs.fuhsd.org/student-life/athletics/fall-sports/field-hockey",
         "season": "2026",
         "seasonEvidence": "Rosters: Varsity (no season label); the page’s schedule reads “Printable Schedule updated on 9/9/26”",
         "listsPlayers": true,
-        "note": "The school’s own field hockey page lists 15 varsity players by name and year (read 2026-11-28). The PlayOn site cupertinoathletics.com answers “School Not Found”."
+        "note": "The school’s own field hockey page lists 15 varsity players by name and year (read 2026-11-28). The PlayOn site cupertinoathletics.com answers “School Not Found”. Re-read 2026-12-12 (twice) for the rows still blank: the page gives nothing they lack (no positions, and no grade, number or height that MaxPreps or this file does not already have)."
       }
     },
     {
@@ -3145,12 +3146,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.losgatosathletics.org/sport/field%20hockey/girls/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": "Varsity Girls Field Hockey - 2026-2027",
         "listsPlayers": true,
-        "note": "Mascot Media site linked from lghs.net."
+        "note": "Mascot Media site linked from lghs.net. Re-read 2026-12-12 (twice) for the rows still blank: the page gives nothing they lack (no positions, and no grade, number or height that MaxPreps or this file does not already have)."
       }
     },
     {
@@ -3230,12 +3231,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.palyathletics.com/sport/field%20hockey/girls/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": "Varsity Girls Field Hockey - 2026-2027",
         "listsPlayers": true,
-        "note": "Mascot Media site palyathletics.com."
+        "note": "Mascot Media site palyathletics.com. Re-read 2026-12-12 (twice) for the rows still blank: the page gives nothing they lack (no positions, and no grade, number or height that MaxPreps or this file does not already have)."
       }
     },
     {
@@ -3310,7 +3311,9 @@
           "source": "https://www.schsathletics.com/varsity/field-hockey/coaches"
         }
       ],
-      "notes": [],
+      "notes": [
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none), rows still blank re-checked: the school’s page (2026-27 varsity roster, 17 players with grade; read twice) fills 1 grade: Maya Gat (grade 10)."
+      ],
       "players": [
         {
           "athleteId": "63efad28-52ba-4172-8e2e-3be05a4e420d",
@@ -3640,6 +3643,27 @@
           "note": null,
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "e44a4eb3-b82c-4d9c-9b31-e573ff082387",
+          "playerId": "p918ed78020",
+          "conflicts": [],
+          "fullName": "Maya Gat",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.schsathletics.com/varsity/field-hockey/roster",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
         }
       ],
       "slug": "santa-clara",
@@ -3661,12 +3685,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.schsathletics.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Field Hockey - Varsity - Roster; season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Home Campus site schsathletics.com ('Santa Clara - GO BRUINS!', Santa Clara, CA 95051)."
+        "note": "Home Campus site schsathletics.com ('Santa Clara - GO BRUINS!', Santa Clara, CA 95051). Re-read 2026-12-12 (twice) for the rows still blank: 2026-27 varsity roster, 17 players with grade."
       }
     },
     {
@@ -3773,7 +3797,8 @@
         }
       ],
       "notes": [
-        "The 4 positions come from a profile-level field on the school site that is not tied to the 2026 season."
+        "The 4 positions come from a profile-level field on the school site that is not tied to the 2026 season.",
+        "2026-12-12, school roster, rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 15 names, and each player’s profile page; read twice) has nothing for them, so nothing is filled."
       ],
       "players": [
         {
@@ -4147,6 +4172,13 @@
       "slug": "lynbrook",
       "sources": [
         {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "lynbrookvikings.com — Home Campus, Field Hockey, Varsity roster, 2026-27 selected: 15 names; each player’s profile page (read twice 2026-12-12) gives a grade and a row per season with number and position",
+          "url": "https://www.lynbrookvikings.com/varsity/field-hockey/roster"
+        },
+        {
           "capturedAt": "2026-10-02",
           "confidence": "high",
           "kind": "school-site",
@@ -4163,12 +4195,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.lynbrookvikings.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Field Hockey Varsity Roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Official HomeCampus site linked from lhs.fuhsd.org."
+        "note": "Official HomeCampus site linked from lhs.fuhsd.org. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 15 names, and each player’s profile page."
       }
     },
     {
@@ -4190,7 +4222,8 @@
         }
       ],
       "notes": [
-        "The school site's player profiles show a different number for 6 of 16 players; MaxPreps' numbers are kept and the school's recorded as conflicts."
+        "The school site's player profiles show a different number for 6 of 16 players; MaxPreps' numbers are kept and the school's recorded as conflicts.",
+        "2026-12-12, school roster, rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 16 names, and each player’s profile page; read twice) has nothing for them, so nothing is filled."
       ],
       "players": [
         {
@@ -4454,12 +4487,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.matadorathletics.org/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Field Hockey Varsity Roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Official HomeCampus site linked from mvhs.fuhsd.org."
+        "note": "Official HomeCampus site linked from mvhs.fuhsd.org. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 16 names, and each player’s profile page."
       }
     },
     {
@@ -4507,12 +4540,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://docs.google.com/document/d/1sipmyHSTzIoC0hW3FuhuT5qq-Hx2Tp_UlN_gF_ZG6_g/edit?usp=sharing",
         "season": "2026-27",
         "seasonEvidence": "BRANHAM GIRLS VARSITY FIELD HOCKEY 2026-2027 ROSTER (dated 9/11/2026)",
         "listsPlayers": true,
-        "note": "A Google Doc, linked as the varsity roster from the school’s Fall Sports page (branham.cuhsd.org/apps/pages/fall_sports); 17 players, re-read 2026-11-28 (the source this team has cited since 2026-10-03)."
+        "note": "A Google Doc, linked as the varsity roster from the school’s Fall Sports page (branham.cuhsd.org/apps/pages/fall_sports); 17 players, re-read 2026-11-28 (the source this team has cited since 2026-10-03). Re-read 2026-12-12 (twice) for the rows still blank: the page gives nothing they lack (no positions, and no grade, number or height that MaxPreps or this file does not already have)."
       }
     },
     {
@@ -4644,7 +4677,8 @@
         "Two grades are left blank because their sources disagree, and each disagreement is recorded under the player's conflicts: Anna Lychagina (school profile 11; MaxPreps' 2025-26 JV row grade 9, so 10 now) and Michaela Reichmuth (school profile 10, as is a MaxPreps soccer entry; MaxPreps' 2025-26 JV field hockey row grade 10, so 11 now).",
         "Grades come from the school's per-player profile pages (the roster table itself has none); 16 are confirmed by MaxPreps' 2025-26 rosters or a dated class year on the career page, 2 are medium (Sophia Avery Chu and Hajin Audrey Kim rest on the profile alone), 2 are left blank (see above).",
         "MaxPreps' 26-27 Leland row has no grade, number, position or height for any of the 20 players. No source publishes 2026-27 numbers or positions; MaxPreps' 2025-26 roster lists a position for 8 returning players but, being a different season, none was filled. 'Avery Chu' and 'Audrey Kim' on the 2025-26 JV roster are different careerids from 'Sophia Avery Chu' and 'Hajin Audrey Kim' and were not joined.",
-        "No field hockey profile found: NCSA direct lookups (Leland school page 'leland-high-school1') 404 or belong to another sport or school; one bare SportsRecruits '11v11 Roster Member' page for Taytem Condit was not linked."
+        "No field hockey profile found: NCSA direct lookups (Leland school page 'leland-high-school1') 404 or belong to another sport or school; one bare SportsRecruits '11v11 Roster Member' page for Taytem Condit was not linked.",
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none), rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 26 names, and each player’s profile page; read twice) fills 6 grades: Scarlett Eliasi (grade 10); Arya Khan (grade 10); Allison Piramoon (grade 9); Riley Salgado (grade 9); Alayna Wang (grade 9); Arianna Paola Wheeler (grade 9). Anna Lychagina’s grade stays blank, as sources already disagree on it (the school’s 11 was already recorded and is unchanged); Michaela Reichmuth’s grade stays blank, as sources already disagree on it (the school’s 10 was already recorded and is unchanged)."
       ],
       "players": [
         {
@@ -5086,6 +5120,132 @@
           "note": "Grade left blank: the sources disagree (11 against 10); see the conflicts.",
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "cb86c076-e4c7-4513-b8b4-a713d4354aa2",
+          "playerId": "p9f80adc6d8",
+          "conflicts": [],
+          "fullName": "Scarlett Eliasi",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.lelandathletics.com/player/scarlett-eliasi/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "caab1fd9-cf46-41d4-ba06-217b31f6aa54",
+          "playerId": "p3fc5e0481b",
+          "conflicts": [],
+          "fullName": "Arya Khan",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.lelandathletics.com/player/arya-khan/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "2b373ab8-af9a-4e3d-96f8-e6fa887aa2f5",
+          "playerId": "p57dccd0df3",
+          "conflicts": [],
+          "fullName": "Allison Piramoon",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.lelandathletics.com/player/allison-piramoon/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "11dd28ee-ba2f-40d2-86f8-faa42e319158",
+          "playerId": "p5d65961569",
+          "conflicts": [],
+          "fullName": "Riley Salgado",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.lelandathletics.com/player/riley-salgado/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "85b123bb-5b0f-4a92-afcd-b3d3e14959df",
+          "playerId": "p88a2680486",
+          "conflicts": [],
+          "fullName": "Alayna Wang",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.lelandathletics.com/player/alayna-wang/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "fc1a2a9a-3958-4623-825e-8ae4d9e60a62",
+          "playerId": "paac0ad2e1d",
+          "conflicts": [],
+          "fullName": "Arianna Paola Wheeler",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.lelandathletics.com/player/arianna-paola-wheeler/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
         }
       ],
       "slug": "leland",
@@ -5121,12 +5281,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.lelandathletics.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Field Hockey Varsity Roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Official HomeCampus site linked from leland.sjusd.org."
+        "note": "Official HomeCampus site linked from leland.sjusd.org. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 26 names, and each player’s profile page."
       }
     },
     {
@@ -5196,12 +5356,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.willowglenathletics.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Field Hockey Varsity Roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Official HomeCampus site linked from wghs.sjusd.org."
+        "note": "Official HomeCampus site linked from wghs.sjusd.org. Re-read 2026-12-12 (twice) for the rows still blank: the page gives nothing they lack (no positions, and no grade, number or height that MaxPreps or this file does not already have)."
       }
     },
     {
@@ -5539,12 +5699,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.westmontathletics.com/sport/field%20hockey/girls?tab=roster",
         "season": "2024-25",
         "seasonEvidence": "Varsity Girls Field Hockey ROSTER, school year selector 2024-2025",
         "listsPlayers": true,
-        "note": "Official Bound site. Default 2026-2027 and 2025-2026 school years show an empty roster; newest year with players is 2024-2025 (selected via the page's school-year dropdown)."
+        "note": "Official Bound site. Default 2026-2027 and 2025-2026 school years show an empty roster; newest year with players is 2024-2025 (selected via the page's school-year dropdown). Re-read 2026-12-12 (twice) for the rows still blank: the 2026-2027 roster still reads “No information is currently available”."
       }
     },
     {
@@ -5786,7 +5946,8 @@
         "Jersey numbers and positions are blank on every Home Campus page. MaxPreps' 2025-26 roster (same career ids) lists a position for 8 returning players; it is a different season, so none was filled, and 2025-26 numbers are not carried forward.",
         "Coaches: the school's directory lists Stan Marple for Field Hockey, but MaxPreps' team page names L. Prevatt as head coach and C. Babcock as assistant. The directory is undated, so the two were not reconciled.",
         "No SportsRecruits, Hudl or NCSA field hockey profile was found for any current Salinas player (the Salinas NCSA field hockey profiles that exist are class of 2020 and earlier, and North Salinas).",
-        "Lillian Isbell is on the varsity roster and is also the only player on MaxPreps' 2026-27 Salinas JV roster (same career id); she is listed here as varsity."
+        "Lillian Isbell is on the varsity roster and is also the only player on MaxPreps' 2026-27 Salinas JV roster (same career id); she is listed here as varsity.",
+        "2026-12-12, school roster, rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 21 names, and each player’s profile page; read twice) has nothing for them, so nothing is filled. Kaylah Arriola’s grade stays blank, as sources already disagree on it (the school’s 11 was already recorded and is unchanged); Teagan Dickison Elias’s grade stays blank, as sources already disagree on it (the school’s 12 was already recorded and is unchanged); Ana Garcia’s grade stays blank, as sources already disagree on it (the school’s 11 was already recorded and is unchanged); Mireille Gonzalez-Morales’s grade stays blank, as sources already disagree on it (the school’s 12 was already recorded and is unchanged)."
       ],
       "players": [
         {
@@ -6304,12 +6465,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.salinascowboys.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Field Hockey Varsity Roster, season selector 2026-27 selected",
         "listsPlayers": true,
-        "note": "Official HomeCampus site linked from shs.salinasuhsd.org."
+        "note": "Official HomeCampus site linked from shs.salinasuhsd.org. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 21 names, and each player’s profile page."
       }
     },
     {
@@ -7770,11 +7931,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.marincatholic.org/athletics/athletics/team-pages?team=120936&fromId=148925&BlockId=146300",
         "season": "2026-27",
         "seasonEvidence": "Field Hockey - Varsity, season selector 2026 - 2027 selected",
-        "listsPlayers": true
+        "listsPlayers": true,
+        "note": "Re-read 2026-12-12 (twice) for the rows still blank: the page gives nothing they lack (no positions, and no grade, number or height that MaxPreps or this file does not already have)."
       }
     },
     {
@@ -7887,12 +8049,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-10-03",
+        "checkedOn": "2026-12-12",
         "url": "https://www.ma.org/athletics/athletic-teams/team-details/~athletics-team-id/175",
         "season": "2026-27",
         "seasonEvidence": "Field Hockey - Varsity Girls; schedule shows games from Aug 18 2026 to Oct 26 2026 (MCAL Playoffs)",
         "listsPlayers": true,
-        "note": "The page otherRosters reads (partial): The school's team page lists 18 current players, but only by first name, last initial and class year, so they cannot be matched to MaxPreps and are not listed here."
+        "note": "The page otherRosters reads (partial): The school's team page lists 18 current players, but only by first name, last initial and class year, so they cannot be matched to MaxPreps and are not listed here. Re-read 2026-12-12 (twice) for the rows still blank: the page gives nothing they lack (no positions, and no grade, number or height that MaxPreps or this file does not already have)."
       }
     },
     {
@@ -8049,12 +8211,12 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.fvhsathletics.com/sport/girls-field-hockey/roster?team=7813003&year=2026-2027",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": false,
-        "note": "Official PlayOn site roster page https://www.fvhsathletics.com/sport/girls-field-hockey/roster?team=7813003&year=2026-2027 shows '2026-2027 roster' with coaches but 'No roster for 2026-2027 Varsity Girls Field Hockey'; earlier years not available (Team Roster Not Found)."
+        "note": "Official PlayOn site roster page https://www.fvhsathletics.com/sport/girls-field-hockey/roster?team=7813003&year=2026-2027 shows '2026-2027 roster' with coaches but 'No roster for 2026-2027 Varsity Girls Field Hockey'; earlier years not available (Team Roster Not Found). Re-read 2026-12-12 (twice): unchanged; MaxPreps lists nobody."
       }
     },
     {
@@ -8414,12 +8576,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.gohsathletics.com/fieldhockey-roster",
         "season": "2026",
         "seasonEvidence": "Varsity Field Hockey 2026",
         "listsPlayers": true,
-        "note": "Official GOHS athletics site (SportsEngine). Same page also lists JV 2026 and 2025/2024 rosters below; count is the Varsity 2026 list only."
+        "note": "Official GOHS athletics site (SportsEngine). Same page also lists JV 2026 and 2025/2024 rosters below; count is the Varsity 2026 list only. Re-read 2026-12-12 (twice) for the rows still blank: the VARSITY FIELD HOCKEY 2026 list gives names and grades only, which MaxPreps already has."
       }
     },
     {
@@ -8464,12 +8626,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.hbfieldhockey.com/",
         "season": "2026",
         "seasonEvidence": "Official Fall 2026 Team / Varsity:",
         "listsPlayers": true,
-        "note": "Program-run site (site123, booster-run) linked as the field hockey site from the school girls-sports page on hboilers.com; not on the school domain. hboilers.com itself has only coach info."
+        "note": "Program-run site (site123, booster-run) linked as the field hockey site from the school girls-sports page on hboilers.com; not on the school domain. hboilers.com itself has only coach info. Re-read 2026-12-12 (twice) for the rows still blank: the page gives nothing they lack (no positions, and no grade, number or height that MaxPreps or this file does not already have)."
       }
     },
     {
@@ -8479,7 +8641,7 @@
         "MaxPreps lists no varsity players, so there is nobody to link. Hudl has a Marina High School (Huntington Beach) Girls Varsity Field Hockey team (644367, 2021 season) with an empty roster; FieldLevel's Marina team page lists one athlete (HS 2025) and 3 alumni.",
         "2026-11-26, a search for a current roster outside MaxPreps (MaxPreps answered 403 that day): the school’s athletics site (marinavikingsathletics.org, its Varsity roster with the year selector on 2026-27) lists 20 players by first and last name, no number, grade or position, read twice the same; its 2025-26 view is empty and its 2026-27 JV view lists one other player. Hudl’s team 644367 still has only its empty 2021 season. Recorded as otherRosters `listed`, shown on the team page while MaxPreps lists nobody.",
         "2026-11-26, recruiting pages and club ties for the 20 listed players: one page, Anna Schwab’s SportsRecruits field hockey profile (Marina High School, class of 2028), linked on her listed row. No Marina player is on any of the school’s 21 Hudl teams. Club: her own SportsRecruits CLUB block reads “VCRD, VCRD” (Ventura County Red Devils, club vcrd, current, high; clubTeam none, as for Eleanor Levy’s); in data/field-hockey/clubs.json listedAffiliations, shown on her listed row and on VCRD’s club page.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none), rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 20 names, and each player’s profile page; read twice) fills 20 grades: Ravyn Arazi (grade 9); Leyna Bui Le (grade 11); Sharaya Dunsford (grade 10); Ellene Elgindi (grade 11); Nina Endl (grade 10); Grace Fernandez (grade 12); Madian Fernandez (grade 11); Jonier Gebraeel (grade 12); Claira Ko (grade 9); Lillian Le (grade 9); Hannah Ly (grade 11); Alina Martin (grade 9); Kaila Martin (grade 12); Lily McEwen (grade 9); Reagan McEwen (grade 11); Tanith Quesada (grade 12); Aurelia Sawyer (grade 9); Anna Schwab (grade 11); Kailyn Scott-Schubert (grade 9); Bailey Uriarte (grade 9). (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],
       "otherRosters": {
         "checkedOn": "2026-11-26",
@@ -8589,17 +8751,446 @@
         "status": "listed",
         "summary": "The school’s athletics site lists these 20 players on its 2026-27 varsity field hockey roster, by name only."
       },
-      "players": [],
+      "players": [
+        {
+          "athleteId": "0a5e34c8-5b3e-4ae5-b6f9-4ab1038946d7",
+          "playerId": "p8374c042bb",
+          "conflicts": [],
+          "fullName": "Ravyn Arazi",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/ravyn-arazi/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "ade66beb-16b1-49c5-9c8e-191b5bf74c60",
+          "playerId": "pb11ba9a925",
+          "conflicts": [],
+          "fullName": "Leyna Bui Le",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/leyna-bui-le/",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "21da57a2-daee-4572-a859-8c722626abaa",
+          "playerId": "pedec7bcde0",
+          "conflicts": [],
+          "fullName": "Sharaya Dunsford",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/sharaya-dunsford/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "c342a0cc-38ad-4c32-9698-ff684884a5d9",
+          "playerId": "p54313a3dbc",
+          "conflicts": [],
+          "fullName": "Ellene Elgindi",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/ellene-elgindi/",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "158cb39f-f5b0-412c-89f1-788cb483fb51",
+          "playerId": "p7c7ee7e6bd",
+          "conflicts": [],
+          "fullName": "Nina Endl",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/nina-endl/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "61106c40-463a-48ea-a38e-8f311c9a46e1",
+          "playerId": "pe87e5cfdd2",
+          "conflicts": [],
+          "fullName": "Grace Fernandez",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/grace-fernandez/",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "96fcfe6e-eb0d-4731-9734-2a2a39874d15",
+          "playerId": "p5208b8bdc5",
+          "conflicts": [],
+          "fullName": "Madian Fernandez",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/madian-fernandez/",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "0bd6d9c7-59de-4729-bc85-f19f904852b9",
+          "playerId": "p30b7f258f2",
+          "conflicts": [],
+          "fullName": "Jonier Gebraeel",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/jonier-gebraeel/",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "9fc08251-58ee-4a87-a2d8-fdadff843321",
+          "playerId": "p435614fc33",
+          "conflicts": [],
+          "fullName": "Claira Ko",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/claira-ko/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "7b649e7e-4078-44f5-bc3a-76e02064573e",
+          "playerId": "pcedfc34dd9",
+          "conflicts": [],
+          "fullName": "Lillian Le",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/lillian-le/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "7d21f733-a310-45da-a5e0-6574daeaf7ec",
+          "playerId": "p6aaf235cb8",
+          "conflicts": [],
+          "fullName": "Hannah Ly",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/hannah-ly/",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "04e845a7-48a2-4785-bab7-06abe8c5b13f",
+          "playerId": "p2e39cd520c",
+          "conflicts": [],
+          "fullName": "Alina Martin",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/alina-martin/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "60bd7234-fc74-4b0a-b9de-42bf9c1c90c9",
+          "playerId": "p7b1c643eb4",
+          "conflicts": [],
+          "fullName": "Kaila Martin",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/kaila-martin/",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "709d5596-6634-48b0-b3cc-d1bbe73ae146",
+          "playerId": "pc6916714cc",
+          "conflicts": [],
+          "fullName": "Lily McEwen",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/lily-mcewen/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "77cbedf3-2262-4422-9237-ddf8cfc0c214",
+          "playerId": "pe8b53d0056",
+          "conflicts": [],
+          "fullName": "Reagan McEwen",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/reagan-mcewen/",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "159a0777-0352-4525-8ddd-e2cdaa6905f1",
+          "playerId": "p864b7f8f3e",
+          "conflicts": [],
+          "fullName": "Tanith Quesada",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/tanith-quesada/",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "67f70e6b-462f-44e8-971c-b7164349a0fe",
+          "playerId": "pc91d300633",
+          "conflicts": [],
+          "fullName": "Aurelia Sawyer",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/aurelia-sawyer/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "3701ebfe-bc8f-40c5-802b-f71c9716f942",
+          "playerId": "p42a1709039",
+          "conflicts": [],
+          "fullName": "Anna Schwab",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/anna-schwab/",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "2ecfe54a-4ffc-4c93-bd47-e285ef8203aa",
+          "playerId": "p2f6e1a50c4",
+          "conflicts": [],
+          "fullName": "Kailyn Scott-Schubert",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/kailyn-scott-schubert/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "d6aadb15-cad0-4a05-96c2-78fc14e6a3d3",
+          "playerId": "pd7442136d0",
+          "conflicts": [],
+          "fullName": "Bailey Uriarte",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.marinavikingsathletics.org/player/bailey-uriarte/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        }
+      ],
       "slug": "marina",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "marinavikingsathletics.org — Home Campus, Field Hockey, Varsity roster, 2026-27 selected: 20 names; each player’s profile page (read twice 2026-12-12) gives a grade and a row per season with number and position",
+          "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-26",
+        "checkedOn": "2026-12-12",
         "url": "https://www.marinavikingsathletics.org/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": null,
         "listsPlayers": true,
-        "note": "The page otherRosters reads (listed): The school’s athletics site lists these 20 players on its 2026-27 varsity field hockey roster, by name only."
+        "note": "The page otherRosters reads (listed): The school’s athletics site lists these 20 players on its 2026-27 varsity field hockey roster, by name only. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 20 names, and each player’s profile page."
       }
     },
     {
@@ -8791,12 +9382,12 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.bishops.com/athletics/athletic-details-page/~athletics-team-id/199",
         "season": "2026",
         "seasonEvidence": "Field Hockey (Varsity) page; schedule on same page runs Aug 8 2026 - Nov 14 2026; roster class years 2027-2030",
         "listsPlayers": true,
-        "note": "Finalsite school page with Schedule/Roster/Coaches. Roster itself has no season label; season inferred from the 2026 schedule on the same page and grad years."
+        "note": "Finalsite school page with Schedule/Roster/Coaches. Roster itself has no season label; season inferred from the 2026 schedule on the same page and grad years. Re-read 2026-12-12 (twice) for the rows still blank: the page gives nothing they lack (no positions, and no grade, number or height that MaxPreps or this file does not already have)."
       }
     },
     {
@@ -8805,7 +9396,7 @@
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: 4 linked for 3 of 18 players (1 NCSA, 3 SportsRecruits). Each page was re-read by two independent verifiers, one checking it against the rule and one trying to refute it, and kept only when both kept it.",
         "3 SportsRecruits (Rylie Storm, Reese Roldan and Eva Allen, under Eva Jo Allen; each TEAMS block names Canyon Hills) and 1 NCSA (Eva Allen, filed under Serra High School (San Diego), the school's name before the 2021 rename to Canyon Hills; class '28 and San Diego, CA agree with the roster). Reese Roldan's page shows a \"Committed\" badge but no college name; a second bare Reese Roldan page (reese_roldan2) is not linked.",
         "Not linked: Abigail Krause's SportsRecruits page (2029, Pittsburgh, Pennsylvania). The school's Hudl field hockey team (814200, 2023) has an empty roster; Hudl athlete searches found only basketball, soccer and volleyball profiles for Sophia Wilson, Eva Allen, Sami Lee and Morgan Parker. The NCSA school page lists no field hockey athletes.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "2026-12-12, school roster, rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 18 names, and each player’s profile page; read twice) has nothing for them, so nothing is filled. (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],
       "players": [
         {
@@ -8824,15 +9415,23 @@
         }
       ],
       "slug": "canyon-hills",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "chrattlers.com — Home Campus, Field Hockey, Varsity roster, 2026-27 selected: 18 names; each player’s profile page (read twice 2026-12-12) gives a grade and a row per season with number and position",
+          "url": "https://www.chrattlers.com/varsity/field-hockey/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.chrattlers.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Roster page, level dropdown \"Varsity\" selected, year dropdown \"2026-27\" selected",
         "listsPlayers": true,
-        "note": "Home Campus athletics site; year selector offers older seasons."
+        "note": "Home Campus athletics site; year selector offers older seasons. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 18 names, and each player’s profile page."
       }
     },
     {
@@ -8841,7 +9440,7 @@
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: 6 linked for 3 of 21 players (3 NCSA, 2 SportsRecruits, 1 Hudl). Each page was re-read by two independent verifiers, one checking it against the rule and one trying to refute it, and kept only when both kept it.",
         "Emma Forster has SportsRecruits, NCSA and Hudl (2024 varsity team 757022, class 2027); Lilly Morton has SportsRecruits and NCSA (both name Cathedral Catholic High School); Campbell Trocha has NCSA only. All MaxPreps rows are ungraded, so class years 2027-2030 were accepted.",
         "Not linked: Kate Friedman's SportsRecruits page (2028, hometown \"Poway,\" and \"11v11 Roster Member\", no state or school), Emily MacDonald's SportsRecruits page (Wrentham, MA). Hudl athlete searches found basketball or lacrosse profiles at the school (Emily Zettle, Lia Palecek, Campbell Trocha, Kate Friedman), not field hockey. The 2023 team roster on Hudl is empty and the 2024 roster (11) holds graduates apart from Emma Forster.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none), rows still blank re-checked: the school’s page (2026-27 varsity roster, 23 players with grade; read twice) fills 2 grades: Makenna Clark (grade 10); Olivia Rashidian (grade 10). The page gives no positions. (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],
       "players": [
         {
@@ -9284,6 +9883,48 @@
           "note": null,
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "ee99c36a-d5ad-4219-93af-f450ff8f3de3",
+          "playerId": "p3376e77af5",
+          "conflicts": [],
+          "fullName": "Makenna Clark",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.cchsdonsathletics.com/varsity/field-hockey/roster",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "ad138ddc-3843-4ec5-8cf1-8a6fb56fa3bc",
+          "playerId": "pa92f1f396a",
+          "conflicts": [],
+          "fullName": "Olivia Rashidian",
+          "grade": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.cchsdonsathletics.com/varsity/field-hockey/roster",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
         }
       ],
       "slug": "cathedral-catholic",
@@ -9298,12 +9939,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.cchsdonsathletics.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Roster page, level dropdown \"Varsity\" selected, year dropdown \"2026-27\" selected",
         "listsPlayers": true,
-        "note": "Home Campus athletics site; year selector offers older seasons. Old Sidearm URL cchsdonsathletics.com/sports/field-hockey/roster now 404s."
+        "note": "Home Campus athletics site; year selector offers older seasons. Old Sidearm URL cchsdonsathletics.com/sports/field-hockey/roster now 404s. Re-read 2026-12-12 (twice) for the rows still blank: 2026-27 varsity roster, 23 players with grade."
       }
     },
     {
@@ -9312,19 +9953,27 @@
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: 3 linked for 2 of 20 players (2 NCSA, 1 SportsRecruits). Each page was re-read by two independent verifiers, one checking it against the rule and one trying to refute it, and kept only when both kept it.",
         "Adalee Branstetter: SportsRecruits (adalee_branstetter2, names La Jolla High School) and NCSA; Lucy Ferrari: NCSA only (class '30 agrees with grade 9).",
         "Near misses: bare SportsRecruits pages for Allison Wittkow (2027), Maya Askim (2028), Shayne Schoenberger (2028), Sydney Hersman (2028) and a bare duplicate adalee_branstetter; each has no hometown or school and was not linked. NCSA's Ella Pearl page is class '19, University High School, Irvine (different person). Hudl's La Jolla field hockey team (2022) has an empty roster; Hudl basketball profiles for Talia Snider, Reese Lejuwaan and Ella Pearl at La Jolla High School are not field hockey.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "2026-12-12, school roster, rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 16 names, and each player’s profile page; read twice) has nothing for them, so nothing is filled. (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],
       "players": [],
       "slug": "la-jolla",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "ljvikings.com — Home Campus, Field Hockey, Varsity roster, 2026-27 selected: 16 names; each player’s profile page (read twice 2026-12-12) gives a grade and a row per season with number and position",
+          "url": "https://www.ljvikings.com/varsity/field-hockey/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.ljvikings.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Roster page, level dropdown \"Varsity\" selected, year dropdown \"2026-27\" selected",
         "listsPlayers": true,
-        "note": "Home Campus athletics site; year selector offers older seasons. Old URL ljvikings.com/teams/2238808/... now 404s."
+        "note": "Home Campus athletics site; year selector offers older seasons. Old URL ljvikings.com/teams/2238808/... now 404s. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 16 names, and each player’s profile page."
       }
     },
     {
@@ -9333,7 +9982,7 @@
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: 4 linked for 2 of 19 players (2 NCSA, 2 SportsRecruits). Each page was re-read by two independent verifiers, one checking it against the rule and one trying to refute it, and kept only when both kept it.",
         "Amelia \"Mimi\" Scatena (SportsRecruits page titled Mimi Scatena, NCSA) and Rosalie Orozco (SportsRecruits, NCSA); both name Mission Bay High School. MaxPreps rows are ungraded; class 2028 accepted.",
         "Not linked: Vivienne Harper's SportsRecruits page (class 2032, no school). Hudl's Mission Bay field hockey rosters (2018-2022) hold earlier players only and no current roster member matched; Hudl profiles found for Lillian Polonsky (basketball) and Vivienne Harper (soccer) are not field hockey.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "2026-12-12, school roster, rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 19 names, and each player’s profile page; read twice) has nothing for them, so nothing is filled. (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],
       "players": [
         {
@@ -9354,6 +10003,13 @@
       "slug": "mission-bay",
       "sources": [
         {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "mbbuccaneers.com — Home Campus, Field Hockey, Varsity roster, 2026-27 selected: 19 names; each player’s profile page (read twice 2026-12-12) gives a grade and a row per season with number and position",
+          "url": "https://www.mbbuccaneers.com/varsity/field-hockey/roster"
+        },
+        {
           "capturedAt": "2026-10-12",
           "confidence": "medium",
           "kind": "news",
@@ -9363,12 +10019,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.mbbuccaneers.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Roster page, level dropdown \"Varsity\" selected, year dropdown \"2026-27\" selected",
         "listsPlayers": true,
-        "note": "Home Campus athletics site; year selector offers older seasons."
+        "note": "Home Campus athletics site; year selector offers older seasons. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 19 names, and each player’s profile page."
       }
     },
     {
@@ -9377,7 +10033,7 @@
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: 5 linked for 3 of 17 players (2 NCSA, 2 SportsRecruits, 1 FieldLevel). Each page was re-read by two independent verifiers, one checking it against the rule and one trying to refute it, and kept only when both kept it.",
         "Lily Cumba (SportsRecruits page titled Liliana Cumba; NCSA), Samantha Ippolito (SportsRecruits; page shows \"Committed to Michigan State University\") and Vivian Preclaro (NCSA and FieldLevel, which lists Scripps Ranch High School and HS 2027). MaxPreps rows are ungraded; class years 2027-2028 accepted.",
         "Not linked: Vivian Preclaro's SportsRecruits page (2027, hometown \"San Diego,\", 11v11 Roster Member, no state or school; the other platforms are linked), Nora Kelly's SportsRecruits page (Barrington, RI). Hudl's Scripps Ranch field hockey team (2023) has an empty roster; Hudl soccer or lacrosse profiles for Kayla Dinh and Simran Wimmer are not field hockey. FieldLevel's roster page for Scripps Ranch shows 0 athletes.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none), rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 17 names, and each player’s profile page; read twice) fills 4 grades: Simone Boattini (grade 11); Camille (CJ) Bulatao (grade 12); Peyton Hyatt (grade 10); Brooklynn Obremski (grade 10). (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],
       "players": [
         {
@@ -9652,10 +10308,101 @@
           "note": null,
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "9f469b18-9e2a-45da-b9e8-347c947a1a2b",
+          "playerId": "p3ed2b843e4",
+          "conflicts": [],
+          "fullName": "Simone Boattini",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.srfalcons.org/player/simone-boattini/",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "cc6818e9-6275-4150-93c8-fe2d022cbef6",
+          "playerId": "p942b385ea7",
+          "conflicts": [],
+          "fullName": "Camille (CJ) Bulatao",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.srfalcons.org/player/camille-cj-bulatao/",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "63f39d07-180f-40b1-a972-572b71ccd7bc",
+          "playerId": "p3b7386adbc",
+          "conflicts": [],
+          "fullName": "Peyton Hyatt",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.srfalcons.org/player/peyton-hyatt/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "1848dc14-5fce-4c1a-af82-dcebcdf74bdc",
+          "playerId": "p875c93125c",
+          "conflicts": [],
+          "fullName": "Brooklynn Obremski",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.srfalcons.org/player/brooklynn-obremski/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
         }
       ],
       "slug": "scripps-ranch",
       "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "srfalcons.org — Home Campus, Field Hockey, Varsity roster, 2026-27 selected: 17 names; each player’s profile page (read twice 2026-12-12) gives a grade and a row per season with number and position",
+          "url": "https://www.srfalcons.org/varsity/field-hockey/roster"
+        },
         {
           "capturedAt": "2026-10-12",
           "confidence": "medium",
@@ -9666,12 +10413,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.srfalcons.org/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Roster page, level dropdown \"Varsity\" selected, year dropdown \"2026-27\" selected",
         "listsPlayers": true,
-        "note": "Home Campus athletics site; year selector offers older seasons."
+        "note": "Home Campus athletics site; year selector offers older seasons. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 17 names, and each player’s profile page."
       }
     },
     {
@@ -9680,7 +10427,7 @@
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: 4 linked for 3 of 20 players (1 NCSA, 1 SportsRecruits, 2 Hudl). Each page was re-read by two independent verifiers, one checking it against the rule and one trying to refute it, and kept only when both kept it.",
         "Kylie Lail: SportsRecruits (class 2029, San Diego, CA; no school named) and NCSA (names Clairemont High School); Olivia Seaman (Hudl page spells it Olivia Seamane, class 2028) and Ellie Deleon (Hudl, class 2027) on Clairemont's varsity field hockey team (Hudl team 790652). MaxPreps rows are ungraded, so any class year 2027-2030 was accepted.",
         "Not linked: two bare SportsRecruits pages for Olivia Sanchez (no class year, hometown or school); NCSA's Olivia Sanchez1 is Yorktown High School, NY, class '17. Hudl's 2026 roster has 4 members (two, Cree Silva and Nevy Aguilar, are not MaxPreps rows). Ellie Deleon's other Hudl profile is soccer (Legends FC).",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none), rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 20 names, and each player’s profile page; read twice) fills 8 grades: Avery Buckner (grade 11); Sienna Dobek (grade 9); Aniston Domingo (grade 9); Sophia Keegan (grade 11); Ellery Klinefelter (grade 10); Ashtyn Malan (grade 10); Taylor Parry (grade 10); Olivia Seaman (grade 11). (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],
       "players": [
         {
@@ -9730,7 +10477,14 @@
           "playerId": "p4c5b6eb7a3",
           "conflicts": [],
           "fullName": "Olivia Seaman",
-          "grade": null,
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.chscaptains.com/player/olivia-seaman/",
+            "derived": false,
+            "value": 11
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -9948,10 +10702,164 @@
           "note": null,
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "f09e82bb-e195-4797-8a8c-d3296226608a",
+          "playerId": "p55192b6a8a",
+          "conflicts": [],
+          "fullName": "Avery Buckner",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.chscaptains.com/player/avery-buckner/",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "d800654d-5998-48dd-9355-7f33821569e5",
+          "playerId": "p68fe209d39",
+          "conflicts": [],
+          "fullName": "Sienna Dobek",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.chscaptains.com/player/sienna-dobek/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "55e46490-9fc7-45b3-bc0b-a42f32e73b5c",
+          "playerId": "pe659c27e1c",
+          "conflicts": [],
+          "fullName": "Aniston Domingo",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.chscaptains.com/player/aniston-domingo/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "d6085175-ca67-49c3-ae21-3b2a01e9ac7e",
+          "playerId": "p72f305706b",
+          "conflicts": [],
+          "fullName": "Sophia Keegan",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.chscaptains.com/player/sophia-keegan/",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "552fba4f-b340-4f57-ae17-7b7f4075e6e3",
+          "playerId": "p98468c7793",
+          "conflicts": [],
+          "fullName": "Ellery Klinefelter",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.chscaptains.com/player/ellery-klinefelter/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "1cb65559-5229-466a-91bc-6ffbc3c99e34",
+          "playerId": "p4405ed1cf6",
+          "conflicts": [],
+          "fullName": "Ashtyn Malan",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.chscaptains.com/player/ashtyn-malan/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "2249c0e5-2778-4fba-9924-03ced1afb2cc",
+          "playerId": "p6d4baa6e56",
+          "conflicts": [],
+          "fullName": "Taylor Parry",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.chscaptains.com/player/taylor-parry/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
         }
       ],
       "slug": "clairemont",
       "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "chscaptains.com — Home Campus, Field Hockey, Varsity roster, 2026-27 selected: 20 names; each player’s profile page (read twice 2026-12-12) gives a grade and a row per season with number and position",
+          "url": "https://www.chscaptains.com/varsity/field-hockey/roster"
+        },
         {
           "capturedAt": "2026-10-12",
           "confidence": "medium",
@@ -9962,12 +10870,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.chscaptains.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Roster page, level dropdown \"Varsity\" selected, year dropdown \"2026-27\" selected",
         "listsPlayers": true,
-        "note": "Home Campus athletics site; year selector offers older seasons. School renamed Chieftains -> Captains; old chschieftains.com domain no longer resolves to a site."
+        "note": "Home Campus athletics site; year selector offers older seasons. School renamed Chieftains -> Captains; old chschieftains.com domain no longer resolves to a site. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 20 names, and each player’s profile page."
       }
     },
     {
@@ -9976,7 +10884,7 @@
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: 12 linked for 9 of 14 players (3 NCSA, 1 SportsRecruits, 8 Hudl). Each page was re-read by two independent verifiers, one checking it against the rule and one trying to refute it, and kept only when both kept it.",
         "8 Hudl profiles on the varsity team (Hudl team 404335, 2021 import; Lilandra Witt is the page spelling of Liliandra Witt; Mia Sherman's page states no class year), NCSA for Lillia Howe, Alice Chen and Sonia Melvin, and SportsRecruits for Sonia Melvin (class 2029).",
         "Not linked, class year disagrees with the roster: Hudl pages for Sonia Melvin (2028 vs 2029), Nyah Pride (2028 vs 2029), Anna Geonnotti (2029 vs 2030), Olivia Murphy (2029 vs 2030), Reese Roosevelt (2029 vs 2030). Also not linked: Anna Geonnotti's SportsRecruits page (Princeton, NJ), NCSA's Olivia Murphy1 (Cohasset High School, MA, class '11), and Hudl soccer profiles for Nyah Pride and Maddie Owings.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none), rows still blank re-checked: the school’s page (2026-2027 varsity roster, 14 players with number and grade; read twice) fills 1 number: Laila Clark (#0). The page gives no positions. (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],
       "players": [
         {
@@ -9992,18 +10900,46 @@
           "note": null,
           "positions": null,
           "sourceName": "Lilandra Witt"
+        },
+        {
+          "athleteId": "c7a13220-4dc6-4c51-a778-407454189681",
+          "playerId": "peb966f0038",
+          "conflicts": [],
+          "fullName": "Laila Clark",
+          "grade": null,
+          "height": null,
+          "jersey": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.ljcdsathletics.com/sport/field%20hockey/girls?tab=roster",
+            "value": "0"
+          },
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
         }
       ],
       "slug": "la-jolla-country-day",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "ljcdsathletics.com — the school’s athletics site (VNN), Varsity Girls Field Hockey roster, 2026-2027: 14 players with number and grade (read twice 2026-12-12)",
+          "url": "https://www.ljcdsathletics.com/sport/field%20hockey/girls?tab=roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.ljcdsathletics.com/sport/field%20hockey/girls?tab=roster",
         "season": "2026-27",
         "seasonEvidence": "Varsity Girls Field Hockey ... 2026-2027 SCHOOL YEAR",
         "listsPlayers": true,
-        "note": "Official LJCDS athletics site (Mascot Media); year selector available."
+        "note": "Official LJCDS athletics site (Mascot Media); year selector available. Re-read 2026-12-12 (twice) for the rows still blank: 2026-2027 varsity roster, 14 players with number and grade."
       }
     },
     {
@@ -10011,7 +10947,7 @@
       "notes": [
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: 0 linked for 0 of 15 players. Each page was re-read by two independent verifiers, one checking it against the rule and one trying to refute it, and kept only when both kept it.",
         "None found. The SportsRecruits probe (about 3,400 slugs across the 12 teams) returned only a bare page for Lily Williams (2029; the roster row is Liliana Williams), no hometown or school, which was not linked, and Lily Thomas (2031, Hummelstown, PA). NCSA's school page lists Catalina Dorado and Melody Kha, neither on the roster; Hudl's 2023 field hockey roster is empty; FieldLevel's school roster shows 0 athletes.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none), rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 18 names, and each player’s profile page; read twice) fills 17 grades, 2 positions: Aubrey Danielle Ancheta (grade 9); Eliah Bailey (grade 12); Shea Bartlett (grade 10); Kaylie Brou (grade 10); Juslynn Bullock (grade 10); Nichole Castaneda (grade 10); Sadie De Paz (grade 10); Brianna Do (grade 9); Cameryn Duong (grade 10); Alexandra Fordyce (grade 9); Hailey Garcia (grade 10); Samantha Lagura (grade 10); Isabelle Lim (grade 9); Sahba Tabibi (grade 12); Lillian Thomas (grade 9); Clara Vickers (grade 11, position Fullback); Liliana Williams (grade 11, position Forward). (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],
       "players": [
         {
@@ -10034,18 +10970,399 @@
           "note": null,
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "a38bec9a-86aa-48d8-a923-ca95a16eda35",
+          "playerId": "p72e4ccb129",
+          "conflicts": [],
+          "fullName": "Aubrey Danielle Ancheta",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/aubrey-danielle-ancheta/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "ed55156b-af4a-4a04-a7de-4e48f7e05409",
+          "playerId": "ped7e35ce4b",
+          "conflicts": [],
+          "fullName": "Eliah Bailey",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/eliah-bailey/",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "429ba1e1-7274-4de4-8bec-5c3d746aec3f",
+          "playerId": "pe92656a5fa",
+          "conflicts": [],
+          "fullName": "Shea Bartlett",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/shea-bartlett/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "f575b0d2-71bb-419d-8ddb-52215a25080f",
+          "playerId": "p612c8fb5bb",
+          "conflicts": [],
+          "fullName": "Kaylie Brou",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/kaylie-brou/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "e85e2d74-78b7-4521-b442-d83d33334878",
+          "playerId": "p9da040c243",
+          "conflicts": [],
+          "fullName": "Juslynn Bullock",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/juslynn-bullock/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "53a05205-43fa-4150-86a2-976ad4e652ca",
+          "playerId": "pbdcbcbd6ea",
+          "conflicts": [],
+          "fullName": "Nichole Castaneda",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/nichole-castaneda/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "bacb64bd-af3b-4603-a1c9-e0ae22ce1638",
+          "playerId": "p16d687ca45",
+          "conflicts": [],
+          "fullName": "Sadie De Paz",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/sadie-de-paz/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "4aaf11ea-66fe-4595-8b0b-66f47e98104d",
+          "playerId": "p42d259442f",
+          "conflicts": [],
+          "fullName": "Brianna Do",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/brianna-do/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "e708c375-2d2e-4481-92bf-3403f4ed9816",
+          "playerId": "pd7d927db64",
+          "conflicts": [],
+          "fullName": "Cameryn Duong",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/cameryn-duong/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "dd67debf-2a15-43bc-acd7-6d5737561824",
+          "playerId": "p31e877e1f6",
+          "conflicts": [],
+          "fullName": "Alexandra Fordyce",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/alexandra-fordyce/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "5130700d-6c1f-4e1d-bddd-ab742298d640",
+          "playerId": "pf78a975c76",
+          "conflicts": [],
+          "fullName": "Hailey Garcia",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/hailey-garcia/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "7306cf3b-df88-48cc-8df4-08de5835f735",
+          "playerId": "pcbc89199bc",
+          "conflicts": [],
+          "fullName": "Samantha Lagura",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/samantha-lagura/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "4e3049ea-7647-436f-92c9-558a8642cc31",
+          "playerId": "pa933b1e10a",
+          "conflicts": [],
+          "fullName": "Isabelle Lim",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/isabelle-lim/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "426768d1-9f0b-4c8f-82cb-fe64e20d034f",
+          "playerId": "p9bdb9121d4",
+          "conflicts": [],
+          "fullName": "Sahba Tabibi",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/sahba-tabibi/",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "9fda2dfd-86c7-4403-92f5-296790886798",
+          "playerId": "pa57c90a75a",
+          "conflicts": [],
+          "fullName": "Lillian Thomas",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/lillian-thomas/",
+            "derived": false,
+            "value": 9
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "f4225ce7-a615-4297-b358-76e1a0c33bc4",
+          "playerId": "p8c8246bb09",
+          "conflicts": [],
+          "fullName": "Clara Vickers",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/clara-vickers/",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "low",
+            "kind": "school-site",
+            "note": "source text: Fullback; profile-level, not season-specific: the school site repeats one profile Position value on every season row, so it may predate 2026",
+            "source": "https://www.mmmarauders.com/player/clara-vickers/",
+            "value": [
+              "D"
+            ]
+          },
+          "sourceName": null
+        },
+        {
+          "athleteId": "d52308a9-238f-4221-98f1-e6b471864e89",
+          "playerId": "p77b5dd7f34",
+          "conflicts": [],
+          "fullName": "Liliana Williams",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.mmmarauders.com/player/liliana-williams/",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": "source text: Forward; from the player’s 2026 varsity row on the school’s Home Campus profile",
+            "source": "https://www.mmmarauders.com/player/liliana-williams/",
+            "value": [
+              "F"
+            ]
+          },
+          "sourceName": null
         }
       ],
       "slug": "mira-mesa",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "mmmarauders.com — Home Campus, Field Hockey, Varsity roster, 2026-27 selected: 18 names; each player’s profile page (read twice 2026-12-12) gives a grade and a row per season with number and position",
+          "url": "https://www.mmmarauders.com/varsity/field-hockey/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.mmmarauders.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Roster page, level dropdown \"Varsity\" selected, year dropdown \"2026-27\" selected",
         "listsPlayers": true,
-        "note": "Home Campus athletics site; year selector offers older seasons."
+        "note": "Home Campus athletics site; year selector offers older seasons. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 18 names, and each player’s profile page."
       }
     },
     {
@@ -10054,19 +11371,50 @@
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: 3 linked for 3 of 22 players (1 NCSA, 2 Hudl). Each page was re-read by two independent verifiers, one checking it against the rule and one trying to refute it, and kept only when both kept it.",
         "Tina Hague: NCSA (names Patrick Henry High School, class '27 agrees with grade 12) and Mazie Broatch and Riley Teixeira on Hudl (Patrick Henry's varsity field hockey team 564730, 2020 season; Teixeira's page says class of 2027, Broatch's states none; lower confidence because the only team season is 2020).",
         "Not linked: Riley Hill's Hudl page (class 2024 vs roster 2027). No SportsRecruits page found for any player. NCSA's Patrick Henry school path resolves to other states for the base slug; the California school pages are patrick-henry-high-school1 and henry-high-school (the latter lists no athletes).",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none), rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 22 names, and each player’s profile page; read twice) fills 1 position: Layla Espinoza (position Goal Keeper). (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],
-      "players": [],
+      "players": [
+        {
+          "athleteId": "9376e4c5-5e1f-44d0-8712-13504d40bc18",
+          "playerId": "p287664fd1b",
+          "conflicts": [],
+          "fullName": "Layla Espinoza",
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": "source text: Goal Keeper; from the player’s 2026 varsity row on the school’s Home Campus profile",
+            "source": "https://www.phpatriots.net/player/layla-espinoza/",
+            "value": [
+              "G"
+            ]
+          },
+          "sourceName": null
+        }
+      ],
       "slug": "patrick-henry",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "phpatriots.net — Home Campus, Field Hockey, Varsity roster, 2026-27 selected: 22 names; each player’s profile page (read twice 2026-12-12) gives a grade and a row per season with number and position",
+          "url": "https://www.phpatriots.net/varsity/field-hockey/roster"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.phpatriots.net/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Roster page, level dropdown \"Varsity\" selected, year dropdown \"2026-27\" selected",
         "listsPlayers": true,
-        "note": "Home Campus athletics site; year selector offers older seasons."
+        "note": "Home Campus athletics site; year selector offers older seasons. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 22 names, and each player’s profile page."
       }
     },
     {
@@ -10074,7 +11422,7 @@
       "notes": [
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: 0 linked for 0 of 15 players. Each page was re-read by two independent verifiers, one checking it against the rule and one trying to refute it, and kept only when both kept it.",
         "None found. NCSA's school page lists only Chloe Allen (not on the roster); Hudl's 2023 field hockey roster is empty; Hudl's Point Loma profiles for Keegan Gaudet (water polo), Molly Curran and Nicole Bettencourt (soccer) are not field hockey; FieldLevel's school roster shows 0 athletes; no SportsRecruits or NCSA slug matched a roster name.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none), rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 15 names, and each player’s profile page; read twice) fills 5 grades: Dempsey Baker (grade 12); Keegan Gaudet (grade 10); Michelle MacOubray (grade 11); Grace Meler (grade 10); Molly Radonich (grade 12). Ellie Kay’s grade stays blank, as other sources already disagree on it; the school’s 11 is recorded with them. (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],
       "players": [
         {
@@ -10159,6 +11507,14 @@
               "note": "MaxPreps career page (graduatingClass 2028): JV softball 25-26 as Freshman (/ca/san-diego/point-loma-fighting-pointers/softball/jv/25-26/schedule/) -> grade 10 in 2026-27. Added 2026-10-12.",
               "other": "10",
               "source": "https://www.maxpreps.com/ca/san-diego/point-loma-fighting-pointers/athletes/ellie-kay/?careerid=1kjfkc9ilf4n7"
+            },
+            {
+              "field": "grade",
+              "kept": null,
+              "kind": "school-site",
+              "note": "The school’s page gives this grade; other sources give another, so the grade stays blank and each is recorded.",
+              "other": "11",
+              "source": "https://www.plhsfightingpointers.com/player/ellie-kay/"
             }
           ],
           "fullName": "Ellie Kay",
@@ -10296,10 +11652,122 @@
           "note": null,
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "ceb2ba0e-9282-4cdf-b9c5-21bd88225256",
+          "playerId": "p3a45b375fc",
+          "conflicts": [],
+          "fullName": "Dempsey Baker",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.plhsfightingpointers.com/player/dempsey-baker/",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "e24cb3ff-cd78-4508-b4f9-34dd9d3c7620",
+          "playerId": "p72a0c41434",
+          "conflicts": [],
+          "fullName": "Keegan Gaudet",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.plhsfightingpointers.com/player/keegan-gaudet/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "ea1baa1a-0ba2-4b25-a27a-1c4aadb8db32",
+          "playerId": "p49028302a4",
+          "conflicts": [],
+          "fullName": "Michelle MacOubray",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.plhsfightingpointers.com/player/michelle-macoubray/",
+            "derived": false,
+            "value": 11
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "9cfe444d-d035-472b-b9b9-b28f96dfa7bb",
+          "playerId": "pc6e11dfb97",
+          "conflicts": [],
+          "fullName": "Grace Meler",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.plhsfightingpointers.com/player/grace-meler/",
+            "derived": false,
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
+        },
+        {
+          "athleteId": "ed33ba9f-6c7e-423b-ab67-5e5017adffd3",
+          "playerId": "p549e54087e",
+          "conflicts": [],
+          "fullName": "Molly Radonich",
+          "grade": {
+            "confidence": "medium",
+            "kind": "school-site",
+            "note": null,
+            "source": "https://www.plhsfightingpointers.com/player/molly-radonich/",
+            "derived": false,
+            "value": 12
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
         }
       ],
       "slug": "point-loma",
       "sources": [
+        {
+          "capturedAt": "2026-12-12",
+          "confidence": "high",
+          "kind": "school-site",
+          "title": "plhsfightingpointers.com — Home Campus, Field Hockey, Varsity roster, 2026-27 selected: 15 names; each player’s profile page (read twice 2026-12-12) gives a grade and a row per season with number and position",
+          "url": "https://www.plhsfightingpointers.com/varsity/field-hockey/roster"
+        },
         {
           "capturedAt": "2026-10-12",
           "confidence": "medium",
@@ -10310,12 +11778,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.plhsfightingpointers.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Roster page, level dropdown \"Varsity\" selected, year dropdown \"2026-27\" selected",
         "listsPlayers": true,
-        "note": "Home Campus athletics site; year selector offers older seasons."
+        "note": "Home Campus athletics site; year selector offers older seasons. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 15 names, and each player’s profile page."
       }
     },
     {
@@ -10388,12 +11856,12 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.uchscenturions.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Roster page, level dropdown \"Varsity\" selected, year dropdown \"2026-27\" selected",
         "listsPlayers": true,
-        "note": "Home Campus athletics site; year selector offers older seasons."
+        "note": "Home Campus athletics site; year selector offers older seasons. Re-read 2026-12-12 (twice) for the rows still blank: the page gives nothing they lack (no positions, and no grade, number or height that MaxPreps or this file does not already have)."
       }
     },
     {
@@ -10620,12 +12088,12 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.ravensfieldhockey.org/team-information.html",
         "season": "2025",
         "seasonEvidence": "2025 Season Varsity Roster",
         "listsPlayers": true,
-        "note": "Program-run Weebly site, linked as the Field Hockey site from the school athletics site ccaravensathletics.com/sports.html; not on school domain. ccaravensathletics.com has no rosters. Newest season shown is 2025."
+        "note": "Program-run Weebly site, linked as the Field Hockey site from the school athletics site ccaravensathletics.com/sports.html; not on school domain. ccaravensathletics.com has no rosters. Newest season shown is 2025. Re-read 2026-12-12 (twice) for the rows still blank: still the 2025 season’s page; nothing from it is used."
       }
     },
     {
@@ -11448,12 +12916,12 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://powayfieldhockey.com/teams/",
         "season": "2026",
         "seasonEvidence": "VARSITY 2026",
         "listsPlayers": true,
-        "note": "Program/booster-run site (PHS Field Hockey Booster Board), linked as Girls Field Hockey from the school page powayhigh.powayusd.com/apps/pages/teams-seasons; not on school domain. Page also lists JUNIOR VARSITY 2026."
+        "note": "Program/booster-run site (PHS Field Hockey Booster Board), linked as Girls Field Hockey from the school page powayhigh.powayusd.com/apps/pages/teams-seasons; not on school domain. Page also lists JUNIOR VARSITY 2026. Re-read 2026-12-12 (twice) for the rows still blank: the page gives nothing they lack (no positions, and no grade, number or height that MaxPreps or this file does not already have)."
       }
     },
     {
@@ -11886,12 +13354,12 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://sites.google.com/site/vhsfieldhockeygopanthers/team-roster",
         "season": "2025",
         "seasonEvidence": "2025 VARSITY ROSTER",
         "listsPlayers": true,
-        "note": "Program-run Google Site, linked as the field hockey Website from the school Fall Sports page vhs.vistausd.org/athletics/fall-sports; not on school domain. Newest season shown is 2025 (also 2024, 2023 below)."
+        "note": "Program-run Google Site, linked as the field hockey Website from the school Fall Sports page vhs.vistausd.org/athletics/fall-sports; not on school domain. Newest season shown is 2025 (also 2024, 2023 below). Re-read 2026-12-12 (twice) for the rows still blank: the newest list is still 2025’s; nothing from it is used."
       }
     },
     {
@@ -11952,7 +13420,7 @@
         "Madison Hinchman: 3 profiles (SportsRecruits, NCSA, FieldLevel); Ella Aguayo and Zuri Stclair: 1 SportsRecruits profile each. Helix has no grades on MaxPreps: the 2027 and 2028 class years are accepted as inside 2027-2030.",
         "Madison Hinchman's SportsRecruits TEAMS block lists Helix Charter High School, La Mesa, CA; her NCSA page names Helix Charter High School, La Mesa, CA, class of 2027; her FieldLevel page says HS 2027, La Mesa, CA, field hockey (no school named). Ella Aguayo's SportsRecruits TEAMS block lists Helix Charter High School, La Mesa, CA, class of 2028. Zuri Stclair's page (as Zuri St.Clair, class of 2027) lists Helix charter High School in its TEAMS block; it was found by the club sweep's SportsRecruits probe.",
         "Not linked: Gabriella Jones's SportsRecruits page (gabriella_jones7: 2029, Powerhouse U16, Myto Field Hockey, San Diego, California) names no school and no hometown; Ella Aguayo's and several other Helix players' lacrosse, softball or volleyball pages. Helix's Hudl team (404609) lists only 2018 members (class of 2021-2025); none is on the roster.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none), rows still blank re-checked: the school’s page (2026-2027 varsity roster, 16 players with grade, number and position for four; read twice) fills 3 positions: Sophia Carlile (position Forward); Talia Horvath (position Fullback); Madison Hinchman (position Fullback). (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],
       "players": [
         {
@@ -11973,7 +13441,15 @@
           "level": null,
           "levelSource": null,
           "note": null,
-          "positions": null,
+          "positions": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": "source text: Fullback",
+            "source": "https://www.helixathletics.net/sport/field%20hockey/girls/?tab=roster",
+            "value": [
+              "D"
+            ]
+          },
           "sourceName": null
         },
         {
@@ -12078,7 +13554,15 @@
           "level": null,
           "levelSource": null,
           "note": null,
-          "positions": null,
+          "positions": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": "source text: Forward",
+            "source": "https://www.helixathletics.net/sport/field%20hockey/girls/?tab=roster",
+            "value": [
+              "F"
+            ]
+          },
           "sourceName": null
         },
         {
@@ -12141,7 +13625,15 @@
           "level": null,
           "levelSource": null,
           "note": null,
-          "positions": null,
+          "positions": {
+            "confidence": "high",
+            "kind": "school-site",
+            "note": "source text: Fullback",
+            "source": "https://www.helixathletics.net/sport/field%20hockey/girls/?tab=roster",
+            "value": [
+              "D"
+            ]
+          },
           "sourceName": null
         },
         {
@@ -12304,12 +13796,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.helixathletics.net/sport/field%20hockey/girls/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": "Varsity Girls Field Hockey; year selector 2026-2027 selected",
         "listsPlayers": true,
-        "note": "Official Helix athletics site (Mascot Media)."
+        "note": "Official Helix athletics site (Mascot Media). Re-read 2026-12-12 (twice) for the rows still blank: 2026-2027 varsity roster, 16 players with grade, number and position for four."
       }
     },
     {
@@ -12340,12 +13832,12 @@
       "sources": [],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://sites.google.com/sweetwaterschools.net/orhathletics/fall-sports/field-hockey",
         "season": "2026",
         "seasonEvidence": "ORH Field Hockey 2026 ... Varsity Coach Kylee Rivera ... Varsity Schedule ... Roster",
         "listsPlayers": true,
-        "note": "Official ORH athletics Google Site on the district's sweetwaterschools.net domain, linked from orh.sweetwaterschools.org. Page shows 2026 varsity schedule then a 'Roster' list."
+        "note": "Official ORH athletics Google Site on the district's sweetwaterschools.net domain, linked from orh.sweetwaterschools.org. Page shows 2026 varsity schedule then a 'Roster' list. Re-read 2026-12-12 (twice) for the rows still blank: the page gives nothing they lack (no positions, and no grade, number or height that MaxPreps or this file does not already have)."
       }
     },
     {
@@ -12910,7 +14402,7 @@
       "notes": [
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: 0 linked for 0 of 14 players. Each page was re-read by two independent verifiers, one checking it against the rule and one trying to refute it, and kept only when both kept it.",
         "none found. Southwest (San Diego) Hudl field hockey team (781175) has an empty roster; no field hockey page found for any of the 14 players on any platform. Other pages found for these names were other people (other states) or other sports.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "2026-12-12, school roster, rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 14 names, and each player’s profile page; read twice) has nothing for them, so nothing is filled. (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],
       "players": [
         {
@@ -13220,12 +14712,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://southwestsd.homecampus.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Field Hockey Varsity Roster, season dropdown 2024-25 / 2025-26 / 2026-27 (2026-27 selected)",
         "listsPlayers": true,
-        "note": "Home Campus site 'Southwest SD - GO RAIDERS!'; soh.sweetwaterschools.org/athletics links to Home Campus."
+        "note": "Home Campus site 'Southwest SD - GO RAIDERS!'; soh.sweetwaterschools.org/athletics links to Home Campus. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 14 names, and each player’s profile page."
       }
     },
     {
@@ -13592,12 +15084,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.bonitaathletics.org/sport/field%20hockey/girls/?tab=roster",
         "season": "2026-27",
         "seasonEvidence": "Varsity Field Hockey SCHEDULE 2026-2027 (school-year selector)",
         "listsPlayers": true,
-        "note": "Mascot Media site linked from bonitahigh.net (Bonita HS, La Verne). Selector also has 2025-26 (17) and 2024-25 (20)."
+        "note": "Mascot Media site linked from bonitahigh.net (Bonita HS, La Verne). Selector also has 2025-26 (17) and 2024-25 (20). Re-read 2026-12-12 (twice) for the rows still blank: the page gives nothing they lack (no positions, and no grade, number or height that MaxPreps or this file does not already have)."
       }
     },
     {
@@ -13668,7 +15160,7 @@
       "notes": [
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: 0 linked for 0 of 19 players. Each page was re-read by two independent verifiers, one checking it against the rule and one trying to refute it, and kept only when both kept it.",
         "None linked. Selah Gonzales' SportsRecruits page (selah_gonzales, 2028, hometown 'CA' only, no school) is a near miss; no Hudl field hockey team exists for Glendora High School and no NCSA or FieldLevel page matched a Glendora player.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "2026-12-12, school roster (owner’s decision that day: grades and positions from school pages where MaxPreps has none), rows still blank re-checked: the school’s page (its Home Campus 2026-27 varsity roster of 19 names, and each player’s profile page; read twice) fills 2 positions: Sophia Juarez (position Forward); Hailey McDuffie (position Fullback). Paula Mata’s grade stays blank, as sources already disagree on it (the school’s 10 was already recorded and is unchanged). (This replaces the note that no school-athletics roster sweep had been done; the school’s coaches, and values MaxPreps or this file already give, were not swept.)"
       ],
       "players": [
         {
@@ -13689,7 +15181,15 @@
           "level": null,
           "levelSource": null,
           "note": null,
-          "positions": null,
+          "positions": {
+            "confidence": "low",
+            "kind": "school-site",
+            "note": "source text: Forward; profile-level, not season-specific: the school site repeats one profile Position value on every season row, so it may predate 2026",
+            "source": "https://www.glendoraathletics.com/player/sophia-juarez/",
+            "value": [
+              "F"
+            ]
+          },
           "sourceName": null
         },
         {
@@ -13951,7 +15451,15 @@
           "level": null,
           "levelSource": null,
           "note": null,
-          "positions": null,
+          "positions": {
+            "confidence": "low",
+            "kind": "school-site",
+            "note": "source text: Fullback; profile-level, not season-specific: the school site repeats one profile Position value on every season row, so it may predate 2026",
+            "source": "https://www.glendoraathletics.com/player/hailey-mcduffie/",
+            "value": [
+              "D"
+            ]
+          },
           "sourceName": null
         },
         {
@@ -14093,12 +15601,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.glendoraathletics.com/varsity/field-hockey/roster",
         "season": "2026-27",
         "seasonEvidence": "Field Hockey Varsity Roster, season dropdown 2024-25 / 2025-26 / 2026-27 (2026-27 selected)",
         "listsPlayers": true,
-        "note": "Home Campus site linked from glendorahigh.net."
+        "note": "Home Campus site linked from glendorahigh.net. Re-read 2026-12-12 (twice) for the rows still blank: its Home Campus 2026-27 varsity roster of 19 names, and each player’s profile page."
       }
     },
     {
@@ -14489,12 +15997,12 @@
       ],
       "schoolRoster": {
         "status": "found",
-        "checkedOn": "2026-11-28",
+        "checkedOn": "2026-12-12",
         "url": "https://www.toathletics.com/sport/field%20hockey/girls/?tab=roster",
         "season": "2025-26",
         "seasonEvidence": "Varsity Field Hockey SCHEDULE 2026-2027 / school-year selector; 2025-2026 roster lists players",
         "listsPlayers": true,
-        "note": "Mascot Media site linked from tohs.conejousd.org. Default 2026-27 roster is EMPTY; 18 players are under 2025-2026 (fall 2025) via the school-year selector; 2024-25 empty."
+        "note": "Mascot Media site linked from tohs.conejousd.org. Default 2026-27 roster is EMPTY; 18 players are under 2025-2026 (fall 2025) via the school-year selector; 2024-25 empty. Re-read 2026-12-12 (twice) for the rows still blank: the 2026-2027 roster still reads “No information is currently available”."
       }
     }
   ]
