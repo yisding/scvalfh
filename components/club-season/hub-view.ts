@@ -258,8 +258,12 @@ export interface HubTeamCard {
   href: string;
   /** '16s · Club · 2025-26' (both age groups of a 17s or 18s team). */
   facts: string;
-  /** 'Day of play when read', 'Next day of play when read' or 'Most recent day of play when read', with the day and its page; null for a team with no shown match. */
-  day: { label: string; link: HubDayLink } | null;
+  /**
+   * 'Day of play when read', 'Next day of play when read' or 'Most recent day of play when read', with the day and its
+   * page; null for a team with no shown match. `readDay` is the Pacific day of the read the words are anchored to (the
+   * latest of the team's files); the followed teams' page names it in the label when it is not its stamp's day.
+   */
+  day: { label: string; link: HubDayLink; readDay: string } | null;
 }
 
 export interface HubFollow {
@@ -322,7 +326,7 @@ export function hubFollow(entries: readonly NcvaEventEntry[] = leagueEntries()):
       name: teamTitle(found, season, entries),
       href,
       facts: [[...ageGroups].sort((a, b) => a[1] - b[1]).map((a) => a[0]).join(' and '), t.club, multiple ? season : null].filter((x): x is string => !!x).join(' · '),
-      day: pick ? { label: pick.label, link: dayLink(season, pick.day, true) } : null,
+      day: pick ? { label: pick.label, link: dayLink(season, pick.day, true), readDay } : null,
     });
   }
   // Age group, then name: the order a revealed card list reads in.
@@ -330,8 +334,20 @@ export function hubFollow(entries: readonly NcvaEventEntry[] = leagueEntries()):
   return { teams, cards: order.map((i) => cards[i]) };
 }
 
-/** What the "Your teams" page prints: the cards, and the stamp of the oldest file they were read from; null where the build has no league. */
+/**
+ * What the "Your teams" page prints: the cards, and the stamp of the oldest file they were read from; null where the build
+ * has no league. A card's day is chosen against its own team's read, so where that read is on another day than the
+ * stamp's (a second file read at another time) its label says which: 'Next day of play when read on Jan 3, 2027:'. The
+ * first version printed the oldest read alone, and such a card's "when read" meant a read the page did not name (the pull
+ * request's review of item 5b). A card read on the stamp's day is unchanged, so the one-file build's page is too.
+ */
 export function yourTeamsView(entries: readonly NcvaEventEntry[] = leagueEntries()): (HubFollow & { stamp: string }) | null {
   if (entries.length === 0) return null;
-  return { ...hubFollow(entries), stamp: stampLine(entries.map((e) => e.file.fetchedAt).sort()[0]) };
+  const oldest = [...entries].sort((a, b) => a.file.fetchedAt.localeCompare(b.file.fetchedAt))[0];
+  const stampDay = entryState(oldest).readDay;
+  const follow = hubFollow(entries);
+  const cards = follow.cards.map((c) =>
+    c.day === null || c.day.readDay === stampDay ? c : { ...c, day: { ...c.day, label: `${c.day.label} on ${dateWithYear(`${c.day.readDay}T12:00:00`)}:` } },
+  );
+  return { ...follow, cards, stamp: stampLine(oldest.file.fetchedAt) };
 }

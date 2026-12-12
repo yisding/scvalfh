@@ -1476,6 +1476,27 @@ tests and green on its own:
      32,136 B gzip. A built page carries both twice, so the followed teams' page should be about 49,300 B gzip (48.1 KB)
      of its 58.8 KB line and the largest day about 96,000 B (93.8 KB) of its 105.9 KB. The builds are still to be run.
 
+   **Corrected after the pull request's review (2026-12-12):**
+   - A day page linked the age groups of its local matches only. An age group with public matches that day and no local
+     team's match got no link, though its matches were in the count of the others, and an event with no local match
+     that day got no link at all. The links now come from the day's public matches (`record.shown`), so a withheld
+     round's matches give none; the listed matches are still the local ones. An event with no local match says where
+     every match is, as the others do.
+   - A day page took a team's follow aliases from the first event it played that day. A former slug can be one event's
+     alone, so a team followed under another event's former slug had its card hidden and its name unstarred there. The
+     aliases now come from every event of the season, as on the team's page and the followed teams' page.
+   - The followed teams' page pruned the list it had rendered with and wrote that back, so a team followed in another
+     tab between the render and the write was dropped. It now prunes the list as stored when it writes (the hook's
+     `update`, which reads, checks and writes, and which Follow and Unfollow use too).
+   - The followed teams' page printed one stamp, the oldest read of the event files, but chose each card's day against
+     that team's own latest read. With two files read on different days, a card's "when read" meant a read the page
+     did not name. Such a card's label now says its read ("Next day of play when read on Jan 5, 2027:"); a card read
+     on the stamp's day is unchanged, so the one-file build's page is too.
+   - Tests added: a day whose one public match is not local, and a day with a withheld round, for the links; the links
+     counted for every day of the committed file from the JSON alone; a team followed under another event's former
+     slug on a day page; a follow stored in another tab before the pruning writes, and storage unavailable at the
+     write; two seasons' files read on different days on the followed teams' page.
+
    Measured on 2026-12-12 at `SCVAL_BUILD_AT=2026-12-12T12:00:00Z`, against item 5a as reviewed (the tree
    this item was built on, before items 6 and 7, and before the second review's corrections):
    - Volleyball: `assert:prerender` 2,444 → 2,465 pages (20 days and the followed teams' page, all with data),
@@ -1794,9 +1815,11 @@ tests and green on its own:
      --season archive`: a plain `pnpm fetch-ncva` reads only `current` entries, so it no longer reads that event.
 
    **Corrected after it was merged (2026-12-12; in item 5b's pull request):**
-   - `pnpm fetch-ncva`'s refusal of a `--status` or `--capture` inside the `--withdrawals` folder follows a link whose
-     target does not exist yet. Before, such a link was compared by its own path, so a link outside the folder pointing
-     into it passed, and the file was then written inside the folder.
+   - `pnpm fetch-ncva`'s refusal of a `--status` or `--capture` inside the `--withdrawals` folder works out where the
+     write would land: the path is walked a name at a time and every link followed, whether or not its target exists
+     yet. Before, a link whose target was not there was compared by its own path, so these passed and the file was then
+     written inside the folder: a link outside the folder pointing into it, a link to the folder itself while the run
+     had not made it yet, and a chain of links ending in it. A path through more than 40 links (a loop) is refused.
    - The axe pass lays out every date group before it measures (`scripts/a11y-axe.mjs`). ci's volleyball job failed once
      on this item's pull request on `/schedule/scval`, a page it does not touch: axe measured the rows of date groups
      the browser had not laid out (`content-visibility: auto`) and read two links as overlapping. It showed about one

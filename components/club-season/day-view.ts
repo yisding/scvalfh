@@ -207,7 +207,11 @@ export function dayViewOf(seasonEvents: readonly NcvaEventEntry[], season: strin
   const events: DayEventView[] = perEvent.map(({ entry, ei, league, record }) => {
     const anchors = new Set(record.local.map((m) => m.match.id).filter((id) => firstIds.has(`${ei}:${id}`)));
     const groups = groupDay(league, record.local);
-    const links = groups.map((g) => ({ name: ageGroupTitle(g.ageGroup), href: ageGroupPath(season, entry.info.key, league.ageGroups.find((a) => a.ageGroup.id === g.ageGroup.id)!) }));
+    // The links lead to every match the page leaves out, so they are of the age groups of the day's shown matches, local
+    // or not (`record.shown`: a match of a withheld round is in none of them, so no link depends on where one falls). The
+    // first version took them from the local groups alone: an age group with no local team's match got no link though
+    // its matches were counted among the others, and a day with no local match got none at all.
+    const links = groupDay(league, record.shown).map((g) => ({ name: ageGroupTitle(g.ageGroup), href: ageGroupPath(season, entry.info.key, league.ageGroups.find((a) => a.ageGroup.id === g.ageGroup.id)!) }));
     const rest = record.shown.length - record.local.length;
     return {
       key: `${entry.info.key}-${entry.season}`,
@@ -215,7 +219,7 @@ export function dayViewOf(seasonEvents: readonly NcvaEventEntry[], season: strin
       counts: `${record.local.length} of ${countWords(record.shown.length, 'match', 'matches')}`,
       note:
         record.local.length === 0
-          ? 'No match of a team with a page on this site.'
+          ? 'No match of a team with a page on this site. Every match of an age group is on its page and its rounds’ pages.'
           : `This page lists the matches of the local clubs’ teams, the teams that have a page on this site${rest > 0 ? `; the other ${countWords(rest, 'match', 'matches')} of the day are not listed here` : ''}. Every match of an age group is on its page and its rounds’ pages.`,
       ageGroupLinks: links,
       ageGroups: groups.map((g) => ({
@@ -232,19 +236,26 @@ export function dayViewOf(seasonEvents: readonly NcvaEventEntry[], season: strin
     };
   });
 
-  const teams: DayTeamCard[] = [...cards.values()]
-    .sort((a, b) => a.rank - b.rank || a.team.name.localeCompare(b.team.name, 'en') || a.team.slug.localeCompare(b.team.slug))
-    .map((c) => ({
+  // Each team's records in every event of the season, those with no match that day included: its title and its aliases.
+  const inSeason = new Map([...cards].map(([k, c]) => [k, teamInSeason(c.team.clubSlug!, season, c.team.slug, seasonEvents)]));
+  const teams: DayTeamCard[] = [...cards]
+    .sort(([, a], [, b]) => a.rank - b.rank || a.team.name.localeCompare(b.team.name, 'en') || a.team.slug.localeCompare(b.team.slug))
+    .map(([k, c]) => ({
       slug: c.team.slug,
       entry: followEntry(season, c.team.slug),
       // The page's own title rule (a club-mate of one name is told apart by its code).
-      name: teamTitle(teamInSeason(c.team.clubSlug!, season, c.team.slug, seasonEvents), season, seasonEvents),
+      name: teamTitle(inSeason.get(k)!, season, seasonEvents),
       href: `#m${c.first.ei}-${c.first.id}`,
       ageGroups: [...c.ageGroups.values()].join(' and '),
       times: `${c.times.sort((x, y) => x.at - y.at).map((t) => t.text.replace(' PT', '')).join(', ')} PT`,
     }));
 
-  const follow = [...cards.values()].map((c) => ({ entry: followEntry(season, c.team.slug), aliases: aliasesOf(season, c.team) }));
+  // A team is followed under any slug it had in any event of the season (a former slug can be one event's alone), as on
+  // its own page and the followed teams' page; the first version took the aliases of the first event it played that day.
+  const follow = [...cards].map(([k, c]) => {
+    const entry = followEntry(season, c.team.slug);
+    return { entry, aliases: [...new Set([entry, ...inSeason.get(k)!.flatMap((f) => aliasesOf(season, f.team))])] };
+  });
   const matchCount = events.reduce((n, e) => n + e.ageGroups.reduce((k, a) => k + a.count, 0), 0);
   const days = playDaysOf(seasonEvents);
   const at = days.indexOf(day);

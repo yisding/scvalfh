@@ -6172,7 +6172,12 @@ age groups' pages hold the full lists" (Requirements, `assert:budgets`), and the
   in-memory events; the archived season has one, so no committed page shows it.
 - **Says what it lists.** Each event's section carries: "This page lists the matches of the local clubs’ teams, the
   teams that have a page on this site; the other N matches of the day are not listed here. Every match of an age group
-  is on its page and its rounds’ pages." with the age groups' links. N counts the matches of rounds with public
+  is on its page and its rounds’ pages." with the age groups' links: one for each age group with a public match that
+  day, local or not (`record.shown`), so they lead to every match the section leaves out; an event with no local match
+  that day says "No match of a team with a page on this site." and the same second sentence, with its links. The first
+  version linked only the age groups of the local matches, so an age group with no local match that day got no link
+  though its matches were counted among the others (the pull request's review of item 5b; on the committed file every
+  age group with a public match on a day has a local one too, so no page changed). N counts the matches of rounds with public
   results only, and nothing is said of the others: no sentence, number or mark says that a hidden round plays that day
   (the review of item 5b found the first version's "Not shown: N matches of rounds whose results the NCVA has not made
   public" gave away a hidden round's schedule; it is gone, and tests/ui/club-hub.test.ts holds a day with a hidden
@@ -6246,7 +6251,9 @@ count."
   markup is `FollowTeamView` (no hook), so tests/ui/club-follow.test.ts renders every state. A build with no club
   league has no chunk: the import sits in a branch the compiler folds on `process.env.SCVAL_SPORT`.
 - **A followed former slug still finds the team.** Every rule is over `aliasesOf(season, team)` (the entries of its
-  slug, then of its `formerSlugs`, all in its season): the generated CSS has a selector per alias, `isFollowing` finds
+  slug, then of its `formerSlugs`, all in its season), taken from the team's record in every event of the season, since
+  a former slug can be one event's alone (`<event key>-<row id>`; the day page took them from the first event the team
+  played that day until the pull request's review of item 5b). The generated CSS has a selector per alias, `isFollowing` finds
   the team under any, following it again writes the current entry in place of the former one, and unfollowing removes
   all of them. The 2026 file has no
   former slug; tests/ui/club-follow.test.ts and club-hub.test.ts use one.
@@ -6280,7 +6287,10 @@ count."
   stamping `data-club-follow` for nothing. A page with no card changes nothing. The cards carry `data-club-former` for the
   former entries and the component reads the page, so the list is not in the page twice. Its gating (nothing read or
   written before the list is read or with storage unavailable; a write only when the list changes) is `pruneOnPage`,
-  tested without a DOM. Following from a team page
+  tested without a DOM. It prunes the list as stored when it writes (`updateFollows`, the hook's read, check and write,
+  which Follow and Unfollow use too), not the list it rendered with: the first version wrote back the rendered list, so a
+  team followed in another tab between the render and the write was dropped (the pull request's review of item 5b).
+  Following from a team page
   already writes the current slug; before this the rewrite was unreachable (a stored former slug showed "Unfollow").
   The one page a prune cannot reach is a reader who never opens it: such a list keeps its stale entries until they do.
   A very old cached copy of the page, open beside a newer build's list, would drop a team the old copy has no card for.
@@ -6361,17 +6371,21 @@ The plan: "the league's standings, its next day of play and last season's final 
   A card says only what the team's page shows: the name (the title rule), the age groups, the club and the season when
   the build has several, and its next day of play when the scores were read (its most recent, once none is ahead),
   linking the day page ("Day of play when read" when the team plays on the day the file was read: the read may be in
-  the middle of it, and the first version called it "Next day of play"); no place (the standing line has its own gate),
+  the middle of it, and the first version called it "Next day of play"). A card's day is chosen against its own team's
+  latest read and the page's stamp is the oldest read, so a card whose read is on another day than the stamp's names it:
+  "Next day of play when read on Jan 5, 2027:" (until the pull request's review of item 5b such a card's "when read" meant
+  a read the page did not name; with one file every card is read on the stamp's day and none changes); no place (the standing line has its own gate),
   and a day only of a shown match, so a hidden round, an event with its flag off or a team with no match gives no day.
   A card is about 450 B. A card is made only for a team whose `teamPath` is not null (a `clubSlug` with no record in the
   clubs file has no team page; the first version made a card with no link for it).
 - **Tests.** tests/ncva-club-day.test.ts (every pure function, both DST changes, all states), tests/ncva-club-day-data.test.ts
-  (invariants of every committed file, and the day pages' counts recounted from the JSON), tests/ui/club-hub.test.ts
+  (invariants of every committed file, and the day pages' counts and age group links recounted from the JSON), tests/ui/club-hub.test.ts
   (blocks per state and their words, two events on one day, a followed former slug, the hub block without cards and its
-  stylesheet, a withheld round in four layouts, two seasons whose teams share a code, a club slug with no record, the
-  /about sentence, the sitemap), tests/ui/club-withheld.test.ts (a copy of the committed file with results withheld: no day, standing, place
+  stylesheet, a withheld round in four layouts, two seasons whose teams share a code, a club slug with no record, a day with no local match, a former slug of
+  another event on a day page, two files read on different days on the followed teams' page, the /about sentence, the
+  sitemap), tests/ui/club-withheld.test.ts (a copy of the committed file with results withheld: no day, standing, place
   or "finished"), tests/ui/club-follow.test.ts (the head script run in `node:vm`, the list rules, the pruning and its
-  gating, the CSS, the Follow control's every state rendered)
+  gating, a follow stored in another tab before the pruning writes, the CSS, the Follow control's every state rendered)
   and tests/ui/club-league.test.ts, which renders every page, the followed teams' page and each day page, like the others
   (one h1, no skipped level, the copy rule, the stamp, no "Live").
 

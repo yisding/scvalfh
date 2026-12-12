@@ -21,19 +21,20 @@ function cardsOnPage(): PageCard[] {
 
 /**
  * The effect's rule, with no hook and no DOM, so tests/ui/club-follow.test.ts holds its gating: nothing is read or
- * written before the stored list has been read (`ready`) or when storage is unavailable; otherwise the list is pruned
- * against the page's cards and written back only when that changes it. Returns whether it wrote.
+ * written before the stored list has been read (`ready`) or when storage is unavailable; otherwise the list AS STORED
+ * WHEN IT WRITES (`update`, the hook's read-change-write) is pruned against the page's cards and written back only when
+ * that changes it. The first version pruned the list it rendered with, so a follow another tab stored between that
+ * render and the effect was dropped (the pull request's review of item 5b). Returns whether it wrote.
  */
 export function pruneOnPage(state: {
   ready: boolean;
   available: boolean;
-  follows: readonly string[];
   cards: () => readonly PageCard[];
-  replace: (list: readonly string[]) => boolean;
+  update: (change: (stored: readonly string[]) => readonly string[] | null) => boolean;
 }): boolean {
   if (!state.ready || !state.available) return false;
-  const next = pruneFollows(state.follows, state.cards());
-  return next !== null && state.replace(next);
+  const cards = state.cards();
+  return state.update((stored) => pruneFollows(stored, cards));
 }
 
 /**
@@ -44,11 +45,12 @@ export function pruneOnPage(state: {
  * with no card changes nothing.
  */
 export function PruneFollows() {
-  const { follows, ready, available, replace } = useClubFollows();
+  const { follows, ready, available, update } = useClubFollows();
+  // The list is read again where it is written; `key` runs the effect again whenever the list changes (another tab's write too).
   const key = follows.join(' ');
   useEffect(() => {
-    pruneOnPage({ ready, available, follows: key === '' ? [] : key.split(' '), cards: cardsOnPage, replace });
-  }, [ready, available, key, replace]);
+    pruneOnPage({ ready, available, cards: cardsOnPage, update });
+  }, [ready, available, key, update]);
   return null;
 }
 

@@ -300,6 +300,53 @@ describe('the hub and the day page, from files built in memory', () => {
     expect(checked).toBe(1);
   });
 
+  // ---- the pull request's review (2026-12-12)
+
+  it('links the age groups of every shown match of the day, a day with no local match included, and never a withheld round’s', () => {
+    // Gamma 16 and Delta 16 have no page: the 9th's one shown match is not local, and its age group is still linked.
+    const entry = entryOf(buildDayFile({ hideRound2: true, matches: [{ start: '2027-01-09T17:00:00Z', one: 13, two: 14, scored: true }, { start: '2027-01-09T18:00:00Z', one: 11, two: 12, pool: 302 }, { start: '2027-01-10T17:00:00Z', one: 11, two: 12, scored: true }, { start: '2027-01-11T18:00:00Z', one: 13, two: 14, pool: 302 }] }));
+    const e = day.dayViewOf([entry], '2026-27', '2027-01-09')!.events[0];
+    // The same age group's link as on a day with a local match, where its heading links the same page.
+    const local = day.dayViewOf([entry], '2026-27', '2027-01-10')!.events[0];
+    expect(local.ageGroupLinks).toEqual([{ name: local.ageGroups[0].title, href: local.ageGroups[0].href }]);
+    expect(e.ageGroups).toEqual([]);
+    expect(e.counts).toBe('0 of 1 match');
+    expect(e.ageGroupLinks).toEqual(local.ageGroupLinks);
+    expect(e.note).toBe('No match of a team with a page on this site. Every match of an age group is on its page and its rounds’ pages.');
+    // A day whose only match is of a withheld round has no page, so nothing links from it.
+    expect(day.dayViewOf([entry], '2026-27', '2027-01-11')).toBeNull();
+  });
+
+  it('marks a team followed under a former slug of any event of the season on a day page, not only the event it plays that day', async () => {
+    const { buildClubFollowCss } = await import('../../components/club-season/follow/follow-css');
+    // Beta 16 plays the Power League on the 9th and the Premier League only on the 23rd; each event gave it a former slug.
+    const a = entryOf(buildDayFile({ matches: [{ start: '2027-01-09T17:00:00Z', one: 11, two: 12, scored: true }] }));
+    const b = entryOf(buildDayFile({ key: 'premier-league', idBase: 2000, matches: [{ start: '2027-01-23T18:00:00Z', one: 12, two: 13 }] }), { title: 'Boys Premier League' });
+    const view = day.dayViewOf([a, b], '2026-27', '2027-01-09')!;
+    const beta = view.follow.find((t) => t.entry === '2026-27/g16bbb1nc')!;
+    expect(beta.aliases).toEqual(['2026-27/g16bbb1nc', '2026-27/power-league-12', '2026-27/premier-league-12']);
+    // The team page's and the followed teams' page's aliases are the same.
+    expect(hub.hubFollow([a, b]).teams.find((t) => t.entry === '2026-27/g16bbb1nc')!.aliases.slice().sort()).toEqual([...beta.aliases].sort());
+    const css = buildClubFollowCss(view.follow, { marks: true, cards: true, yours: true });
+    expect(css).toContain('[data-club-follow~="2026-27/premier-league-12"] [data-club-card="2026-27/g16bbb1nc"]');
+    expect(css).toContain('[data-club-follow~="2026-27/premier-league-12"] [data-club-team="2026-27/g16bbb1nc"]');
+  });
+
+  it('says on a followed team’s card the read its words are anchored to when it is not the stamp’s', () => {
+    const last = entryOf(buildDayFile({ season: '2025-26', fetchedAt: '2026-03-14T20:00:00Z', matches: [{ start: '2026-03-07T17:00:00Z', one: 11, two: 12, scored: true }] }));
+    const next = entryOf(buildDayFile({ season: '2026-27', fetchedAt: '2027-01-05T20:00:00Z', matches: [{ start: '2027-01-09T17:00:00Z', one: 11, two: 12 }] }));
+    const view = hub.yourTeamsView([last, next])!;
+    // The stamp is the older read; last season's cards were read that day and say nothing more.
+    expect(view.stamp).toContain('Mar 14, 2026');
+    const card = (entry: string) => view.cards.find((c) => c.entry === entry)!.day!;
+    expect(card('2025-26/g16aaa1nc').label).toBe('Most recent day of play when read');
+    // This season's were read on Jan 5, 2027, which the stamp does not say: the label does.
+    expect(card('2026-27/g16aaa1nc').label).toBe('Next day of play when read on Jan 5, 2027:');
+    expect(card('2026-27/g16aaa1nc').link.day).toBe('2027-01-09');
+    // One read: every card's label as before.
+    expect(hub.yourTeamsView([next])!.cards.map((c) => c.day?.label)).toEqual(['Next day of play when read', 'Next day of play when read']);
+  });
+
   it('says on /about that following is stored here and that "Your teams" removes what has no page', async () => {
     const { renderToStaticMarkup } = await import('react-dom/server');
     const { createElement } = await import('react');

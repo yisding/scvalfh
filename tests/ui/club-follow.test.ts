@@ -224,17 +224,25 @@ describe('the list a page with every team’s card leaves behind', () => {
 });
 
 describe('the pruning piece’s gating (PruneFollows)', () => {
-  const cards = [{ entry: '2026-27/g16aaa1nc', former: [] as string[] }];
-  async function prune(over: { ready?: boolean; available?: boolean; follows?: string[]; replaced?: boolean }) {
+  const cards = [
+    { entry: '2026-27/g16aaa1nc', former: [] as string[] },
+    { entry: '2026-27/g16bbb1nc', former: [] as string[] },
+  ];
+  /** `stored` is the list in storage when the effect writes, whatever the page rendered with. */
+  async function prune(over: { ready?: boolean; available?: boolean; stored?: string[]; replaced?: boolean }) {
     const { pruneOnPage } = await import('../../components/club-season/follow/PruneFollows');
     const writes: (readonly string[])[] = [];
     let read = 0;
     const wrote = pruneOnPage({
       ready: over.ready ?? true,
       available: over.available ?? true,
-      follows: over.follows ?? ['2026-27/g16aaa1nc', '2026-27/gone'],
       cards: () => ((read += 1), cards),
-      replace: (list) => (writes.push(list), over.replaced ?? true),
+      update: (change) => {
+        const next = change(over.stored ?? ['2026-27/g16aaa1nc', '2026-27/gone']);
+        if (next === null) return false;
+        writes.push(next);
+        return over.replaced ?? true;
+      },
     });
     return { wrote, writes, read };
   }
@@ -246,9 +254,46 @@ describe('the pruning piece’s gating (PruneFollows)', () => {
 
   it('writes the pruned list once ready, and nothing when the list needs no change', async () => {
     expect(await prune({})).toEqual({ wrote: true, writes: [['2026-27/g16aaa1nc']], read: 1 });
-    expect(await prune({ follows: ['2026-27/g16aaa1nc'] })).toEqual({ wrote: false, writes: [], read: 1 });
+    expect(await prune({ stored: ['2026-27/g16aaa1nc'] })).toEqual({ wrote: false, writes: [], read: 1 });
     // A write the browser refuses is reported as not written.
     expect((await prune({ replaced: false })).wrote).toBe(false);
+  });
+
+  it('prunes the list as stored when it writes, so a follow another tab stored after the render is kept', async () => {
+    const { updateFollows } = await import('../../components/club-season/follow/use-club-follows');
+    const { pruneOnPage } = await import('../../components/club-season/follow/PruneFollows');
+    const store = new Map<string, string>();
+    vi.stubGlobal('window', {
+      localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) },
+      dispatchEvent: () => true,
+    });
+    vi.stubGlobal('document', { documentElement: { setAttribute: () => {}, removeAttribute: () => {} } });
+    try {
+      // The page rendered with ['…aaa', '…gone']; before its effect ran, another tab followed '…bbb' (and stored a bare slug).
+      store.set(CLUB_FOLLOW_KEY, '2026-27/g16aaa1nc 2026-27/gone 2026-27/g16bbb1nc g16ccc1nc');
+      expect(pruneOnPage({ ready: true, available: true, cards: () => cards, update: updateFollows })).toBe(true);
+      expect(store.get(CLUB_FOLLOW_KEY)).toBe('2026-27/g16aaa1nc 2026-27/g16bbb1nc');
+      // Nothing to prune in what is stored: no write.
+      expect(pruneOnPage({ ready: true, available: true, cards: () => cards, update: updateFollows })).toBe(false);
+      expect(store.get(CLUB_FOLLOW_KEY)).toBe('2026-27/g16aaa1nc 2026-27/g16bbb1nc');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('reads storage once where it writes and changes nothing when it is unavailable', async () => {
+    const { updateFollows } = await import('../../components/club-season/follow/use-club-follows');
+    vi.stubGlobal('window', {
+      localStorage: { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); }, removeItem: () => {} },
+      dispatchEvent: () => true,
+    });
+    try {
+      const change = vi.fn(() => ['2026-27/g16aaa1nc']);
+      expect(updateFollows(change)).toBe(false);
+      expect(change).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 

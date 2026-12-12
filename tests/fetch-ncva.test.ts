@@ -536,6 +536,28 @@ describe('scripts/fetch-ncva.ts', () => {
       expect(calls).toEqual([]);
       expect(existsSync(path.join(w, 'not-yet.json'))).toBe(false);
     }
+    // Nor through a link to the folder itself while the folder is not there yet (the run makes it with its first
+    // withdrawal), nor through a chain of links that ends in it: the path is walked a name at a time, links followed.
+    const later = path.join(dir, 'later');
+    symlinkSync(later, path.join(dir, 'alias'));
+    symlinkSync(path.join(later, 'ncva.json'), path.join(dir, 'chain0'));
+    for (let i = 1; i <= 9; i += 1) symlinkSync(path.join(dir, `chain${i - 1}`), path.join(dir, `chain${i}`));
+    for (const flag of ['--status', '--capture'] as const) {
+      for (const target of [path.join(dir, 'alias', 'ncva.json'), path.join(dir, 'chain9')]) {
+        const { fetchImpl, calls } = upstream();
+        await expect(run(fetchImpl, ['--withdrawals', later, flag, target]), `${flag} ${target}`).rejects.toThrow(/is inside the --withdrawals folder/);
+        expect(calls, `${flag} ${target}`).toEqual([]);
+        expect(existsSync(later)).toBe(false);
+      }
+    }
+    // A path whose links never end cannot be placed: refused, not taken as written.
+    symlinkSync(path.join(dir, 'loop-b'), path.join(dir, 'loop-a'));
+    symlinkSync(path.join(dir, 'loop-a'), path.join(dir, 'loop-b'));
+    for (const flag of ['--status', '--capture'] as const) {
+      const { fetchImpl, calls } = upstream();
+      await expect(run(fetchImpl, ['--withdrawals', w, flag, path.join(dir, 'loop-a')]), `${flag} through a loop`).rejects.toThrow(/passes through more than 40 links/);
+      expect(calls).toEqual([]);
+    }
     // Beside it is fine.
     expect(await run(upstream().fetchImpl, ['--withdrawals', w, '--status', path.join(dir, 'status.json'), '--capture', path.join(dir, 'wcapture.json')])).toBe(0);
   });

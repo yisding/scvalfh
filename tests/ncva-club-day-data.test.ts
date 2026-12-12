@@ -81,7 +81,9 @@ describe.skipIf(entries.length === 0)('every committed event file, by day', () =
           const clubOfRow = new Map(f.teams.flatMap((t) => t.rows.map((r) => [r.id, t.clubSlug !== null && RECORDS.has(t.clubSlug)] as const)));
           const shown = f.matches.filter((m) => pacific.format(new Date(m.start)) === date && shownRound.get(roundOfPool.get(m.poolId)!));
           const local = shown.filter((m) => [m.one.team, m.two.team].some((id) => id !== null && clubOfRow.get(id)));
-          return { shown: shown.length, local: local.length };
+          const ageGroupOfRound = new Map(f.rounds.map((r) => [r.id, r.ageGroupId]));
+          const ageGroups = new Set(shown.map((m) => ageGroupOfRound.get(roundOfPool.get(m.poolId)!)!)).size;
+          return { shown: shown.length, local: local.length, ageGroups };
         });
         if (perEvent.every((e) => e.shown === 0)) {
           expect(view, date).toBeNull();
@@ -94,7 +96,9 @@ describe.skipIf(entries.length === 0)('every committed event file, by day', () =
         sections.forEach((sec, i) => {
           const rest = wanted[i].shown - wanted[i].local;
           const said = /the other (\d+) (match|matches) of the day/.exec(sec.note);
-          if (wanted[i].local === 0) expect(sec.note, date).toBe('No match of a team with a page on this site.');
+          // The links to every match: one per age group with a shown match that day, local or not.
+          expect(sec.ageGroupLinks, `${date} ${sec.key}`).toHaveLength(wanted[i].ageGroups);
+          if (wanted[i].local === 0) expect(sec.note, date).toBe('No match of a team with a page on this site. Every match of an age group is on its page and its rounds’ pages.');
           else if (rest === 0) expect(said, date).toBeNull();
           else {
             expect(said?.[1], `${date} ${sec.key}`).toBe(String(rest));
