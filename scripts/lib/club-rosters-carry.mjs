@@ -31,6 +31,15 @@ const idKey = (t) => {
   return m ? `${m[1]}#${t.teamId}` : null;
 };
 
+/**
+ * The team's id within its league, on any source: the file holds one team per source, league and id (the schema's
+ * duplicate check), and a page can change while the team does not (an Athlete One team's address names its flight,
+ * so a team moved to another flight of its league has a new one). A source that numbers teams by their place on a
+ * list (field hockey's SportsRecruits lists) matches by that place.
+ * @param {Team} t
+ */
+const leagueKey = (t) => `${new URL(t.url).host}|${t.league}|${t.teamId}`;
+
 /** @param {Team} t */
 const listsNobody = (t) => t.players.length === 0 && t.hidden === 0 && t.tooYoung === 0;
 
@@ -49,6 +58,7 @@ export function carryForward({ previous, teams, leagues, readLeagues, today }) {
     since: old.carriedForward?.since ?? today,
   });
   const byUrl = new Map(teams.map((t, i) => [t.url, i]));
+  const byLeagueId = new Map(teams.map((t, i) => [leagueKey(t), i]));
   const byId = new Map();
   teams.forEach((t, i) => {
     const k = idKey(t);
@@ -59,23 +69,8 @@ export function carryForward({ previous, teams, leagues, readLeagues, today }) {
   const haveLeague = new Set(leagues.map((l) => l.id));
   let emptied = 0;
   let gone = 0;
-  for (const old of previous?.teams ?? []) {
-    if (!readLeagues.has(old.league) || old.players.length === 0) continue;
-    const k = idKey(old);
-    const i = byUrl.get(old.url) ?? (k === null ? undefined : byId.get(k));
-    if (i !== undefined) {
-      const now = out[i];
-      // Only the same page can stand in for itself: a team that moved to another event and lists nobody there is
-      // carried on its old page below, not filled into the new one.
-      if (now.url === old.url && listsNobody(now) && !now.carriedForward) {
-        out[i] = { ...now, players: old.players, carriedForward: mark(old, 'emptied') };
-        emptied += 1;
-      } else if (now.url !== old.url && listsNobody(now) && !byUrl.has(old.url)) {
-        out.push({ ...old, carriedForward: mark(old, 'gone') });
-        gone += 1;
-      }
-      continue;
-    }
+  /** Keep a team the read no longer has, with its league's entry where the read has none. @param {Team} old */
+  const carryGone = (old) => {
     out.push({ ...old, carriedForward: mark(old, 'gone') });
     gone += 1;
     if (!haveLeague.has(old.league)) {
@@ -85,6 +80,24 @@ export function carryForward({ previous, teams, leagues, readLeagues, today }) {
         haveLeague.add(old.league);
       }
     }
+  };
+  for (const old of previous?.teams ?? []) {
+    if (!readLeagues.has(old.league) || old.players.length === 0) continue;
+    const k = idKey(old);
+    // The same team in the same league (by page, or by id where the page changed), else on a stable-id source the
+    // same team at another event.
+    const same = byUrl.get(old.url) ?? byLeagueId.get(leagueKey(old));
+    if (same !== undefined) {
+      const now = out[same];
+      if (listsNobody(now) && !now.carriedForward) {
+        out[same] = { ...now, players: old.players, carriedForward: mark(old, 'emptied') };
+        emptied += 1;
+      }
+      continue;
+    }
+    const moved = k === null ? undefined : byId.get(k);
+    // A team that moved to another event and lists nobody there is carried on its old page, not filled into the new one.
+    if (moved === undefined || listsNobody(out[moved])) carryGone(old);
   }
   const n = emptied + gone;
   const note =

@@ -52,6 +52,33 @@ describe('carryForward', () => {
     expect(r.teams).toHaveLength(1);
   });
 
+  it('finds an Athlete One team moved to another flight of its league by its id, so it is not carried twice', () => {
+    const at = (flight: number, players: unknown[]) =>
+      team({ league: 'ecnl', teamId: 777, url: `https://app.athleteone.com/public/event/4267/team/777?flight=${flight}`, players });
+    const previous = { fetchedAt: '2026-11-24T05:00:00.000Z', teams: [at(1, [P('Ann')])], leagues: [league('ecnl')] };
+    const fresh = carryForward({ previous, teams: [at(2, [P('Bea')])], leagues: [league('ecnl')], readLeagues: new Set(['ecnl']), today: '2026-12-12' });
+    expect(fresh.teams).toEqual([at(2, [P('Bea')])]);
+    const empty = carryForward({ previous, teams: [at(2, [])], leagues: [league('ecnl')], readLeagues: new Set(['ecnl']), today: '2026-12-12' });
+    expect(empty.teams).toHaveLength(1);
+    expect(empty.teams[0]).toMatchObject({ url: at(2, []).url, players: [P('Ann')], carriedForward: { reason: 'emptied' } });
+  });
+
+  it('carries a Passport team whose new event lists nobody on its old event, with that event\'s league entry', () => {
+    const at = (event: number, players: unknown[]) =>
+      team({ league: `passport-${event}`, teamId: 44137, url: `https://api.the-passport.com/api/events/${event}/teams/44137/roster`, players });
+    const previous = { fetchedAt: '2026-11-29T05:00:00.000Z', teams: [at(11193, [P('Ann')])], leagues: [league('passport-11193')] };
+    const r = carryForward({
+      previous,
+      teams: [at(11340, [])],
+      leagues: [league('passport-11340')],
+      readLeagues: new Set(['passport-11193', 'passport-11340']),
+      today: '2026-12-12',
+    });
+    expect(r.gone).toBe(1);
+    expect(r.teams.map((t) => t.league)).toEqual(['passport-11340', 'passport-11193']);
+    expect(r.leagues).toEqual([league('passport-11340'), league('passport-11193')]);
+  });
+
   it('does not treat a team with hidden or too-young players as emptied', () => {
     const previous = { fetchedAt: '2026-11-27T05:00:00.000Z', teams: [team({ players: [P('Ann')] })], leagues: [league('l1')] };
     const r = carryForward({ previous, teams: [team({ tooYoung: 3 })], leagues: [league('l1')], readLeagues: new Set(['l1']), today: '2026-12-12' });
