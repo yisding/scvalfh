@@ -51,6 +51,10 @@ describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026
     expect(isAnotherFormOf('Aaron (Yaozeng) Huang', 'Yaozeng Huang')).toBe(true); // a second given name in parentheses
     expect(isAnotherFormOf('Mikkel Palateo', 'Mikkel Palattao')).toBe(true); // a surname respelled, the first name the same
     expect(isAnotherFormOf('Yaozeng Huang', 'Aaron (Yaozeng) Huang')).toBe(true);
+    expect(isAnotherFormOf('Rudy Lopez Jr.', 'Rudy Lopez')).toBe(true); // a generational suffix is not the surname
+    expect(isAnotherFormOf('Marquez Gray Jr', 'Marquez Gray')).toBe(true);
+    expect(isAnotherFormOf('John Smith III', 'John Smith')).toBe(true);
+    expect(isAnotherFormOf('Mikkel Palateo Jr.', 'Mikkel Palattao')).toBe(true); // a surname respelled, the suffix aside
   });
 
   it('refuses another last name, and first names that are only alike', () => {
@@ -68,6 +72,10 @@ describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026
     expect(isAnotherFormOf('Sam O-Martin', 'Sam Marton')).toBe(false); // a compound surname is compared whole
     expect(isAnotherFormOf('Sam Marton', 'Sam O-Martin')).toBe(false);
     expect(isAnotherFormOf('Aaron (Yaozeng) Huang', 'Kevin Huang')).toBe(false); // neither given name
+    expect(isAnotherFormOf('Rudy Lopez Jr.', 'Randy Lopez')).toBe(false); // the suffix aside, still another first name
+    expect(isAnotherFormOf('John Smith Jr.', 'John Smith Sr.')).toBe(false); // two generations are two people
+    expect(isAnotherFormOf('John Smith II', 'John Smith III')).toBe(false);
+    expect(isAnotherFormOf('Ann Jr', 'Ann Smith')).toBe(false); // a lone last word is the surname, whatever it reads
     expect(isAnotherFormOf('Aaron Huang (Yaozeng)', 'Yaozeng Huang')).toBe(false); // only straight after the first name
     expect(isAnotherFormOf('Aaron (GK) Huang', 'Gk Huang')).toBe(false); // a note is not a name
   });

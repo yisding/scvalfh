@@ -20,8 +20,9 @@
 
 import { z } from 'zod';
 
-import { JvResearchSchema, type AccountsFile } from './accounts-schema';
+import { JvResearchSchema, maxPrepsCareerId, type AccountsFile } from './accounts-schema';
 import type { PlayersFile } from './registry-schema';
+import type { TeamRostersFile } from './team-rosters-schema';
 import { httpsUrl, playerId } from '../schema-primitives';
 import { SPORT_IDS, type SportId } from '../sports/current';
 
@@ -76,9 +77,42 @@ export function currentSeason(file: PlayersFile, sport: SportId): string | null 
   return seasons.at(-1) ?? null;
 }
 
+/** person → the MaxPreps careers of her rows on one sport's rosters (varsity and JV). */
+function careersOnRosters(rosters: TeamRostersFile): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>();
+  for (const t of rosters.teams) {
+    for (const level of ['varsity', 'jv'] as const) {
+      for (const l of t[level].players) {
+        if (l.playerId === null || !l.maxpreps) continue;
+        const set = out.get(l.playerId) ?? new Set<string>();
+        for (const c of l.maxpreps.careerIds) set.add(c);
+        out.set(l.playerId, set);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Whether a MaxPreps career is the person's in another sport and not in `sport`: a career MaxPreps lists on one of
+ * her rows in another sport's rosters and on none of hers in this one. MaxPreps sometimes keeps one player under two
+ * careers, one a sport (Gilroy's Hailey Moncada, 2026-12-12: field hockey under one, soccer under the other); her
+ * field hockey career page is hers, but it is no page of her soccer row, and it is neither a roster that stopped
+ * listing her nor a link that was never hers, so it is no drift there either. A career no row lists any more is
+ * none of these, and stays (drift, lib/players/rosters.ts pagesForRow). `rosters` is every sport's team-rosters
+ * as pnpm build-players writes them.
+ */
+export function careerOfAnotherSport(rosters: ReadonlyMap<SportId, TeamRostersFile>, sport: SportId): (playerId: string, careerId: string) => boolean {
+  const bySport = new Map([...rosters].map(([s, f]) => [s, careersOnRosters(f)] as const));
+  const here = bySport.get(sport) ?? new Map<string, Set<string>>();
+  return (playerId, careerId) =>
+    !(here.get(playerId)?.has(careerId) ?? false) && [...bySport].some(([s, m]) => s !== sport && (m.get(playerId)?.has(careerId) ?? false));
+}
+
 /**
  * The index for one sport, from a registry: the recruiting pages of the people a source lists on the sport's
  * current rosters, and those something is filed under whom none lists any more (a stint the registry marks `gone`).
+ * A MaxPreps career page `elsewhere` calls another sport's (careerOfAnotherSport) is left out.
  */
 export function buildPlayerIndex(
   file: PlayersFile,
@@ -87,6 +121,8 @@ export function buildPlayerIndex(
   accounts: AccountsFile | null = null,
   /** The people something is filed under; everyone when null. */
   filed: ReadonlySet<string> | null = null,
+  /** Whether a person's MaxPreps career is hers in another sport and not this one; none is when null. */
+  elsewhere: ((playerId: string, careerId: string) => boolean) | null = null,
 ): PlayerIndexFile {
   const season = currentSeason(file, sport);
   /** The people a roster list of this season names. */
@@ -118,7 +154,16 @@ export function buildPlayerIndex(
     accounts: Object.fromEntries(
       (accounts?.players ?? [])
         .filter((p) => listed.has(p.playerId))
-        .map((p) => [p.playerId, p.accounts.map((a): IndexAccountTuple => [a.platform, a.url, a.sports ? [...a.sports] : null, a.classOf])]),
+        .map((p): [string, IndexAccountTuple[]] => [
+          p.playerId,
+          p.accounts
+            .filter((a) => {
+              const career = a.platform === 'maxpreps' ? maxPrepsCareerId(a.url) : null;
+              return career === null || elsewhere === null || !elsewhere(p.playerId, career);
+            })
+            .map((a): IndexAccountTuple => [a.platform, a.url, a.sports ? [...a.sports] : null, a.classOf]),
+        ])
+        .filter(([, list]) => list.length > 0),
     ),
     gone,
   };

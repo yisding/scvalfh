@@ -3,11 +3,16 @@
  * registry id, and what a build shows of them through its player index (lib/players/player-index.ts).
  */
 
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import { AccountSchema, AccountsFileSchema, maxPrepsCareerId, type AccountsFile } from '../lib/players/accounts-schema';
 import { accountsOfPerson, isCareerPage } from '../lib/players/player-index';
-import { readAccountsFile } from '../lib/players/registry-file';
+import { careerOfAnotherSport } from '../lib/players/player-index-schema';
+import { readAccountsFile, teamRostersFile } from '../lib/players/registry-file';
+import { TeamRostersFileSchema } from '../lib/players/team-rosters-schema';
 import { getAllEnrichedRosters, getAllJvSquads } from '../lib/players/rosters';
 import { SPORT_IDS, SPORT_LISTS_PLAYERS } from '../lib/sports/current';
 import { REPO } from './helpers';
@@ -111,14 +116,28 @@ describe('what this build shows of them', () => {
 
   it('names a page\'s sport only when the page does not show the player in this build\'s', () => {
     const named = (a: AccountsFile['players'][number]['accounts'][number]) => a.sports !== undefined && !a.sports.includes('field-hockey');
+    const elsewhere = careerOfAnotherSport(
+      new Map(
+        SPORT_IDS.flatMap((sport) => {
+          const at = path.join(REPO, teamRostersFile(sport));
+          return existsSync(at) ? [[sport, TeamRostersFileSchema.parse(JSON.parse(readFileSync(at, 'utf8')))] as const] : [];
+        }),
+      ),
+      'field-hockey',
+    );
     // The people a list of this build names this season: its squads' rows, and those a list that is not the list of record names.
     const here = new Set([...getAllEnrichedRosters(), ...getAllJvSquads()].flatMap((t) => t.players.map((x) => x.playerId)));
     expect(here.size).toBeGreaterThan(0);
     for (const p of file.players) {
       if (!here.has(p.playerId)) continue;
       const shown = accountsOfPerson(p.playerId);
-      expect(shown.map((x) => x.url)).toEqual(p.accounts.map((a) => a.url));
-      p.accounts.forEach((a, i) => expect(shown[i].sport !== undefined, a.url).toBe(named(a)));
+      // All her pages but a MaxPreps career page of hers in another sport (careerOfAnotherSport), in the file's order.
+      const kept = p.accounts.filter((a) => {
+        const career = a.platform === 'maxpreps' ? maxPrepsCareerId(a.url) : null;
+        return career === null || !elsewhere(p.playerId, career);
+      });
+      expect(shown.map((x) => x.url)).toEqual(kept.map((a) => a.url));
+      kept.forEach((a, i) => expect(shown[i].sport !== undefined, a.url).toBe(named(a)));
     }
   });
 });

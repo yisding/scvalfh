@@ -4084,6 +4084,26 @@ assembler per sport built the files from them with a second read, and they are k
   Dec 2 signees (paywalled here), TopDrawerSoccer's player search (no results to automated reads), the college hosts
   that refused.
 
+- **The round of 2026-12-12, all four sports** (README "Girls soccer and boys basketball: recruiting", "The
+  2026-12-12 round"). Rows new since 2026-12-05 first in every probe, then rows with no page; each host one request
+  at a time, about 1 a second or slower, backing off on 403, 429 and 5xx. *Hudl:* the GraphQL team sweep (soccer 113
+  schools, 663 requests, 8,798 members; basketball 26 schools, 185; field hockey 92 schools, 2,187, 19,359 members;
+  volleyball 318 requests, 2,558 members), every matched public profile read twice from `__hudlEmbed`. *MaxPreps:*
+  the career page of every row without a MaxPreps account for the claimed flag (soccer 1,705, basketball 374, field
+  hockey 1,505, volleyball 629), the claimed ones read again. *SportsRecruits and NCSA:* the address probes as
+  before (soccer stopped for time at 600 of 2,248 SportsRecruits stems and 400 of 2,036 NCSA slugs; basketball 1,944
+  and 1,258 addresses; volleyball 2,642 and 1,390; field hockey 3,796 and 1,765); *PrepSoccer* 1,767 addresses;
+  *FieldLevel* 1,653. *Clubs:* `pnpm compare-club-rosters` over the copy re-read that day, every cited roster read
+  again live; The Passport's player records for basketball (its team-history call answered 500 late in the day, so
+  the last three ties cite the record alone); MVVC's LeagueApps rosters and Academy of Volleyball's and Fusion
+  Volleyball's SportsRecruits player lists. *Commitments:* TopDrawerSoccer's California search (2027: 227, 2028:
+  129), its roundups and profiles, SoccerWire's October and November lists, PrepSoccer's California list (174), SHC's
+  signing story; Prep Hoops' NorCal list; Prep Dig's California list (167) and PrepVolleyball's database (1,105
+  players); every linked SportsRecruits page re-read; college and school signing pages. *Not read:* On3's class
+  pages (Cloudflare), VerbalCommits (404), several school athletics sites (403), SoccerWire's December list (404).
+  *School pages:* each team's `schoolRoster` page re-read (soccer 45, basketball 47, volleyball 29, field hockey 39)
+  for grades, positions, numbers and heights MaxPreps lacks.
+
 ### 1.16 NATIONAL HOCKEY FESTIVAL — TourneyMachine's public feed (`data/field-hockey/festival.json`, `data/field-hockey/festival-clubs.json`)
 
 USA Field Hockey's 2026 National Hockey Festival (Thu Nov 26 to Sat Nov 28, Paradise Coast Sports Complex, Naples,

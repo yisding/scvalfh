@@ -47,7 +47,7 @@ import path from 'node:path';
 import { AccountsFileSchema, type AccountsFile } from '../lib/players/accounts-schema';
 import { joinOverlay, overlayPeople } from '../lib/players/overlay-join';
 import { isPlaceholderName, isPlaceholderRow } from '../lib/players/placeholder-name';
-import { buildPlayerIndex, formatPlayerIndex } from '../lib/players/player-index-schema';
+import { buildPlayerIndex, careerOfAnotherSport, formatPlayerIndex } from '../lib/players/player-index-schema';
 import {
   COMMITMENTS_FILE,
   PLAYER_ACCOUNTS_FILE,
@@ -61,7 +61,7 @@ import {
   teamRostersFile,
 } from '../lib/players/registry-file';
 import { buildTeamRosters } from '../lib/players/team-rosters-build';
-import { formatTeamRosters } from '../lib/players/team-rosters-schema';
+import { formatTeamRosters, type TeamRostersFile } from '../lib/players/team-rosters-schema';
 import { buildReviewReport, formatReviewReport } from '../lib/players/review-report';
 import type { PlayersFile } from '../lib/players/registry-schema';
 import { SPORT_IDS, type SportId } from '../lib/sports/current';
@@ -348,23 +348,27 @@ export function main(argv: readonly string[]): number {
       seen.set(r.playerId, what);
     }
   });
+  // Each sport's rosters as the site shows them (lib/players/team-rosters-schema.ts): who is on each squad, by
+  // the registry's people, from the list of record and what the other sources add. Built before the indexes, which
+  // read every sport's rows for the MaxPreps careers a person has in each (careerOfAnotherSport).
+  const builtRosters = new Map<SportId, TeamRostersFile>();
+  for (const sport of SPORT_IDS) {
+    const from = readTeamRostersInput(root, sport, file, 'scripts/build-players.ts');
+    if (!from) continue;
+    const rel = teamRostersFile(sport);
+    const rosters = buildTeamRosters(from, { onWarning: (line) => console.warn(`WARN ${line}`) });
+    builtRosters.set(sport, rosters);
+    const body = formatTeamRosters(rosters);
+    const had = existsSync(path.join(root, rel)) ? readFileSync(path.join(root, rel), 'utf8') : null;
+    if (body !== had) writes.set(rel, body);
+  }
   // Each sport's row → person index (lib/players/player-index-schema.ts): what the pages find a person's
   // accounts, club ties and commitment through.
   for (const sport of SPORT_IDS) {
     const rel = playerIndexFile(sport);
     // Only the people something is filed under: what a page can show of anyone else is nothing.
     const filed = new Set([...(accounts?.players ?? []).map((p) => p.playerId), ...(clubPeople.get(sport) ?? []), ...committed]);
-    const body = formatPlayerIndex(buildPlayerIndex(file, sport, 'scripts/build-players.ts', accounts, filed));
-    const had = existsSync(path.join(root, rel)) ? readFileSync(path.join(root, rel), 'utf8') : null;
-    if (body !== had) writes.set(rel, body);
-  }
-  // Each sport's rosters as the site shows them (lib/players/team-rosters-schema.ts): who is on each squad, by
-  // the registry's people, from the list of record and what the other sources add.
-  for (const sport of SPORT_IDS) {
-    const from = readTeamRostersInput(root, sport, file, 'scripts/build-players.ts');
-    if (!from) continue;
-    const rel = teamRostersFile(sport);
-    const body = formatTeamRosters(buildTeamRosters(from, { onWarning: (line) => console.warn(`WARN ${line}`) }));
+    const body = formatPlayerIndex(buildPlayerIndex(file, sport, 'scripts/build-players.ts', accounts, filed, careerOfAnotherSport(builtRosters, sport)));
     const had = existsSync(path.join(root, rel)) ? readFileSync(path.join(root, rel), 'utf8') : null;
     if (body !== had) writes.set(rel, body);
   }

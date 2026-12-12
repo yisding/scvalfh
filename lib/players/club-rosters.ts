@@ -467,7 +467,10 @@ export function isAnotherFormOf(rowName: string, rosterName: string): boolean {
   const row = nameTokens(rowName);
   const roster = nameTokens(rosterName);
   if (row.length < 2 || roster.length < 2) return false;
-  if (surnameRespelled(rowName, rosterName)) return true;
+  // Two generations of a name are two people: "John Smith Jr." is never "John Smith Sr.", though either may be "John Smith".
+  const [rowSuffix, rosterSuffix] = [generationOf(rowName), generationOf(rosterName)];
+  if (rowSuffix !== null && rosterSuffix !== null && rowSuffix !== rosterSuffix) return false;
+  if (surnameRespelled(withoutGeneration(rowName), withoutGeneration(rosterName))) return true;
   if (!sameSurname(rowName, rosterName)) return false;
   return givenNames(rowName, row[0]).some((a) => givenNames(rosterName, roster[0]).some((b) => sameGivenName(a, b)));
 }
@@ -523,8 +526,29 @@ function sameSurname(rowName: string, rosterName: string): boolean {
   return short.length === 1 && long.length > 1 && nameKey(short[0]) === nameKey(long.at(-1)!);
 }
 
-/** Every word after the first that has a letter in it: the surname, and any middle name before it. */
-const surnameWords = (name: string): string[] => name.trim().split(/\s+/).slice(1).filter((w) => nameKey(w) !== '');
+/**
+ * Every word after the first that has a letter in it: the surname, and any middle name before it. A generational
+ * suffix after it ("Jr.", "Sr", "II" to "IV") is not part of the surname: Hollister's "Rudy Lopez Jr." is the
+ * "Rudy Lopez" of his club's roster (2026-12-12).
+ */
+const surnameWords = (name: string): string[] => {
+  const words = name.trim().split(/\s+/).slice(1).filter((w) => nameKey(w) !== '');
+  return words.length > 1 && GENERATIONAL.test(words.at(-1)!) ? words.slice(0, -1) : words;
+};
+
+const GENERATIONAL = /^(jr|sr|ii|iii|iv)\.?,?$/i;
+
+/** A name's generational suffix ("jr", "iii"), when its last word after the surname is one; else null. */
+function generationOf(name: string): string | null {
+  const words = name.trim().split(/\s+/);
+  const last = words.at(-1)!;
+  return words.length > 2 && GENERATIONAL.test(last) ? last.replace(/[.,]/g, '').toLowerCase() : null;
+}
+
+/** The name without its generational suffix: "Mikkel Palateo Jr." is "Mikkel Palateo" (surnameRespelled reads two words). */
+function withoutGeneration(name: string): string {
+  return generationOf(name) === null ? name : name.trim().split(/\s+/).slice(0, -1).join(' ');
+}
 
 /**
  * The keys two names must share one of for `isAnotherFormOf` to hold, so that a comparison need not try every
