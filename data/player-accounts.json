@@ -3062,6 +3062,27 @@
       ]
     },
     {
+      "playerId": "p0a472c22e4",
+      "name": "Melody Zeng",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/24416059",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Lynbrook High School's own volleyball team on Hudl (Lynbrook High School - Girls JV Volleyball); the page gives the class of 2028, and the JV list gives no grade, so the school is what ties it. Found by the 2026-12-12 Hudl team-roster sweep and read twice (two separate fetches, agreeing)."
+        }
+      ]
+    },
+    {
       "playerId": "p0a64250a1b",
       "name": "Hayden Beauchamp",
       "accounts": [
@@ -3346,6 +3367,24 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p0b74a1de6b",
+      "name": "Sohni Sandhar",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/del-mar-dons/athletes/sohni-sandhar/?careerid=3q52e40m6na66",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2028, which agrees with the roster; sports on the page: Volleyball, Basketball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
         }
       ]
     },
@@ -4404,6 +4443,24 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p0e5e196589",
+      "name": "Emmylou Filo",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/palo-alto/palo-alto-vikings/athletes/emmylou-filo/?careerid=depdn4l9en700",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Softball, Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
         }
       ]
     },
@@ -5994,6 +6051,27 @@
           ],
           "classOf": 2029,
           "note": "On Christopher High School's own volleyball team on Hudl (Christopher High School - Womens Junior Varsity Volleyball); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p137f3b09c8",
+      "name": "Maia Ratchev",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/maia_ratchev2",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "No school named: class of 2029 agrees with the roster and the hometown Menlo Park, CA borders Palo Alto, the school's city; its club block (Academy Volleyball Club, Academy West 16 HP-1) is the team the club's own list gives her. Read from the page's own profile JSON (served without login), in separate fetches that agree (2026-12-12 address probe and a second read the same day)."
         }
       ]
     },
@@ -11423,6 +11501,27 @@
       ]
     },
     {
+      "playerId": "p24ba351390",
+      "name": "Vivienne Pablo",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/cupertino/homestead-high-school2/vivienne-pablo",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA women's volleyball profile naming Homestead High School; class of 2029 agrees with the roster. Found on NCSA (2026-12-12 address probe) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p24c8abcf7f",
       "name": "Emily Sugimura",
       "accounts": [
@@ -13574,6 +13673,24 @@
       ]
     },
     {
+      "playerId": "p2bf6f565d3",
+      "name": "Emma Tam",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/milpitas/milpitas-trojans/athletes/emma-tam/?careerid=5emupc5e15055",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p2c194f77ba",
       "name": "Eleanora Tremblay",
       "accounts": [
@@ -13664,6 +13781,24 @@
           ],
           "classOf": 2027,
           "note": "The player's own MaxPreps career page, which MaxPreps marks claimed (isClaimed) by the player or a parent; read 2026-10-13."
+        }
+      ]
+    },
+    {
+      "playerId": "p2c6aa61978",
+      "name": "Maja Ysabel Handog",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/gilroy/christopher-cougars/athletes/maja-ysabel-handog/?careerid=lej4cfjvcg9k4",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
         }
       ]
     },
@@ -14861,6 +14996,24 @@
       ]
     },
     {
+      "playerId": "p312f8d688d",
+      "name": "Skye Hunter",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/morgan-hill/live-oak-acorns/athletes/skye-hunter/?careerid=ovvgfo0v0h6rb",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p31341508e6",
       "name": "Tristan Hernandez",
       "accounts": [
@@ -15900,6 +16053,24 @@
       ]
     },
     {
+      "playerId": "p34b315234f",
+      "name": "Hana Tabaco",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/independence-76ers/athletes/hana-tabaco/?careerid=oak8kp6414f33",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p34b5bb1777",
       "name": "Aashi Jain",
       "accounts": [
@@ -16754,6 +16925,24 @@
           ],
           "classOf": 2028,
           "note": "On Kathleen MacDonald High School's own boys basketball team on Hudl (Mens Varsity Basketball, 2026 - Present); class of 2028 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p384ccd373e",
+      "name": "Zhorya Washington",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/sunnyvale/fremont-firebirds/athletes/zhorya-washington/?careerid=j03mkeu64bcm6",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
         }
       ]
     },
@@ -25985,6 +26174,24 @@
       ]
     },
     {
+      "playerId": "p553a5965db",
+      "name": "Neema Ishengoma",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/east-palo-alto/eastside-college-prep-panthers/athletes/neema-ishengoma/?careerid=99ru4elku5qsc",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball, Basketball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p5546bc4d98",
       "name": "Ashley Gustafson",
       "accounts": [
@@ -26311,6 +26518,24 @@
           ],
           "classOf": null,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "p56631af7df",
+      "name": "Ariha Shah",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/milpitas/milpitas-trojans/athletes/ariha-shah/?careerid=iiboae45tm1bb",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
         }
       ]
     },
@@ -28882,6 +29107,24 @@
       ]
     },
     {
+      "playerId": "p5e9c9ea3ae",
+      "name": "Mila Kalember",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/palo-alto/palo-alto-vikings/athletes/mila-kalember/?careerid=r24h7rvqpi4cc",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball, Softball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p5ee005045a",
       "name": "Tyler Dang",
       "accounts": [
@@ -29515,6 +29758,24 @@
       ]
     },
     {
+      "playerId": "p61a77bcd52",
+      "name": "Katherine Vu",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/lynbrook-vikings/athletes/katherine-vu/?careerid=dads0esj1kjo8",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2028, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p61b6f684e5",
       "name": "Alex Fischer",
       "accounts": [
@@ -30043,6 +30304,24 @@
       ]
     },
     {
+      "playerId": "p62f1877c84",
+      "name": "Aarini Shah",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/milpitas/milpitas-trojans/athletes/aarini-shah/?careerid=m3p76n75dj2m6",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p62f9e40835",
       "name": "Madelyn Luceno",
       "accounts": [
@@ -30438,6 +30717,24 @@
           ],
           "classOf": 2028,
           "note": "Hudl soccer profile: class of 2028; on Corning's girls varsity soccer team (CUHS Soccer - Girls Varsity, 2025, #19) on Hudl and it names Corning High School, so it is linked on that. Found by the 2026-11-26 Hudl team-roster read and read twice. Found by the 2026-11-26 sweep of the rows no sweep had reached."
+        }
+      ]
+    },
+    {
+      "playerId": "p642c6f9630",
+      "name": "Melanie Orrego-Mayen",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/east-palo-alto/eastside-college-prep-panthers/athletes/melanie-orrego-mayen/?careerid=d972abcgj7so8",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2030, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
         }
       ]
     },
@@ -32943,6 +33240,24 @@
       ]
     },
     {
+      "playerId": "p6bd7f98c62",
+      "name": "Emily Rodriguez",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/santa-clara/wilcox-chargers/athletes/emily-rodriguez/?careerid=i8ia4gdhikrrb",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p6be620c5b1",
       "name": "Whitley Paine",
       "accounts": [
@@ -34220,6 +34535,27 @@
           ],
           "classOf": 2028,
           "note": "On Archbishop Riordan High School's own volleyball team on Hudl (Archbishop Riordan High School - Girls' Varsity Volleyball); class of 2028 agrees with the roster. Found by the 2026-11-14 Hudl team-roster sweep, read twice, and re-read at assembly."
+        }
+      ]
+    },
+    {
+      "playerId": "p7094f656fb",
+      "name": "Ava Cranmer-Brown",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/ava_cranmer_brown",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "varsity"
+            }
+          ],
+          "classOf": 2029,
+          "note": "The page names Live Oak (Morgan Hill) as her high school and class of 2029, which agrees with the roster; hometown Morgan Hill, CA. School/teams read from the page's own profile JSON (served without login), in separate fetches that agree (2026-12-12 address probe and a second read the same day)."
         }
       ]
     },
@@ -37279,6 +37615,24 @@
       ]
     },
     {
+      "playerId": "p7b21d6b1ae",
+      "name": "Yicheng Qian",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/piedmont-hills-pirates/athletes/yicheng-qian/?careerid=85c2pm2727rdd",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2030, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p7b2ceeb106",
       "name": "Paulos Atikilt",
       "accounts": [
@@ -38421,6 +38775,27 @@
           ],
           "classOf": 2030,
           "note": "On San Lorenzo Valley High School Womens Varsity Soccer (2026 - Present)'s own girls soccer team on Hudl (San Lorenzo Valley High School Womens Varsity Soccer (2026 - Present)); class of 2030 agrees with the roster. Name on the page: roster row 'Lilly Phillips', page 'Lily Phillips' (shared first 3 letters). Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p7f7b11dbda",
+      "name": "Hillary Argueta",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/santa-clara/santa-clara-high-school1/hillary-argueta",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "NCSA women's volleyball profile naming Santa Clara High School (Santa Clara); class of 2029 agrees with the roster. Found on NCSA (2026-12-12 address probe) and read twice."
         }
       ]
     },
@@ -40859,6 +41234,27 @@
       ]
     },
     {
+      "playerId": "p87e9265e86",
+      "name": "Emily Guillier",
+      "accounts": [
+        {
+          "platform": "ncsa",
+          "url": "https://www.ncsasports.org/womens-volleyball-recruiting/california/cupertino/monta-vista-high-school/emily-guillier",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "NCSA women's volleyball profile naming Monta Vista High School; it gives the class of 2028 (the roster gives no grade). Found on NCSA (2026-12-12 address probe) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "p87f419e5d1",
       "name": "Jenna Yiseer",
       "accounts": [
@@ -41723,6 +42119,24 @@
           ],
           "classOf": 2027,
           "note": "On Aragon High School Girls' Varsity Soccer (2025 - Present)'s own girls soccer team on Hudl (Aragon High School Girls' Varsity Soccer (2025 - Present)); class of 2027 agrees with the roster. Found by the 2026-12-03 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "p8b23cf1429",
+      "name": "Sydney Thomas",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/east-palo-alto/eastside-college-prep-panthers/athletes/sydney-thomas/?careerid=vgdsbo6p3i4m6",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
         }
       ]
     },
@@ -43839,6 +44253,24 @@
           ],
           "classOf": 2029,
           "note": "On Mountain View High School's own volleyball team on Hudl (Mountain View High School - Girls JV Volleyball); class of 2029 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "p92dc41678d",
+      "name": "Zoey Salud",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/sunnyvale/fremont-firebirds/athletes/zoey-salud/?careerid=nhj4sdid4p1cc",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
         }
       ]
     },
@@ -49926,6 +50358,27 @@
       ]
     },
     {
+      "playerId": "pa6a0c68abe",
+      "name": "Amaya Fujii",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/30893622",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Willow Glen High School's own volleyball team on Hudl (Willow Glen High School - Girls JV Volleyball, Girls Varsity Volleyball); the page gives the class of 2030, and the JV list gives no grade, so the school is what ties it. Found by the 2026-12-12 Hudl team-roster sweep and read twice (two separate fetches, agreeing)."
+        }
+      ]
+    },
+    {
       "playerId": "pa6af1cfb2c",
       "name": "Joann Taualo",
       "accounts": [
@@ -50552,6 +51005,27 @@
           ],
           "classOf": 2030,
           "note": "NCSA page that names Crystal Springs Uplands School (Hillsborough, CA); class of 2030 agrees with the roster. Found by the 2026-12-03 sweep of rows new since 2026-11-25 and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pa931f6932c",
+      "name": "Sarah Yang",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/21009935",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "On Lynbrook High School's own volleyball team on Hudl (Lynbrook High School - Girls JV Volleyball); the page gives the class of 2028, and the JV list gives no grade, so the school is what ties it. Found by the 2026-12-12 Hudl team-roster sweep and read twice (two separate fetches, agreeing)."
         }
       ]
     },
@@ -52157,6 +52631,27 @@
           ],
           "classOf": 2029,
           "note": "SportsRecruits lacrosse profile: class of 2029; it names the school's own team, St. Ignatius College Preparatory Girls' Lacrosse. Found by the 2026-11-06 address probe and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "pae71eb7709",
+      "name": "Vesper Bottu-Manzi",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/vesper_bottu_manzi",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "No school named: class of 2028 agrees with the roster and the hometown San Jose, CA is the school's own city. Read from the page's own profile JSON (served without login), in separate fetches that agree (2026-12-12 address probe and a second read the same day)."
         }
       ]
     },
@@ -55291,6 +55786,24 @@
       ]
     },
     {
+      "playerId": "pbab5e8303e",
+      "name": "Yumi Huynh",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/independence-76ers/athletes/yumi-huynh/?careerid=9ch63qjpt3cl5",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pbaf0525ba9",
       "name": "Henry Iwersen",
       "accounts": [
@@ -56480,6 +56993,24 @@
       ]
     },
     {
+      "playerId": "pbf20b9341e",
+      "name": "Chloe Galang",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/milpitas/milpitas-trojans/athletes/chloe-galang/?careerid=8j3ld7hs9hfdd",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pbf3b29100e",
       "name": "Aliza Thuemler",
       "accounts": [
@@ -57189,6 +57720,24 @@
       ]
     },
     {
+      "playerId": "pc0a0cb9b23",
+      "name": "Sonya Sok",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/sunnyvale/fremont-firebirds/athletes/sonya-sok/?careerid=u48oboblo7855",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pc0b62fd5cb",
       "name": "Mahi Nanda",
       "accounts": [
@@ -57218,6 +57767,27 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pc0b77fd04a",
+      "name": "Robin Maric",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/29215866",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Willow Glen High School's own volleyball team on Hudl (Willow Glen High School - Girls JV Volleyball, Girls Varsity Volleyball); the page gives the class of 2030, and the JV list gives no grade, so the school is what ties it. Found by the 2026-12-12 Hudl team-roster sweep and read twice (two separate fetches, agreeing)."
         }
       ]
     },
@@ -58038,6 +58608,24 @@
       ]
     },
     {
+      "playerId": "pc433690c92",
+      "name": "Ruhee Patel",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/campbell/westmont-warriors/athletes/ruhee-patel/?careerid=qe6jokbakfndd",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2030, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pc43595c59d",
       "name": "Benjamin Landa",
       "accounts": [
@@ -58307,6 +58895,45 @@
           ],
           "classOf": 2029,
           "note": "On Live Oak High School's own boys basketball team on Hudl (Live Oak JV Boys Basketball, 2025 - Present); class of 2029 agrees with the roster. Found by the 2026-11-21 Hudl team-roster sweep and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pc4a8cb8f54",
+      "name": "Dalena Chum",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/hill-falcons/athletes/dalena-chum/?careerid=rodln6dpcoe99",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2030, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
+      "playerId": "pc4d91b1fd6",
+      "name": "Megan Henry",
+      "accounts": [
+        {
+          "platform": "sportsrecruits",
+          "url": "https://my.sportsrecruits.com/athlete/megan_henry4",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "No school named: class of 2030 agrees with the roster and the hometown Mountain View, CA is the school's own city. Read from the page's own profile JSON (served without login), in separate fetches that agree (2026-12-12 address probe and a second read the same day)."
         }
       ]
     },
@@ -59553,6 +60180,24 @@
           ],
           "classOf": 2027,
           "note": null
+        }
+      ]
+    },
+    {
+      "playerId": "pc966f6b7b7",
+      "name": "Ayaka Sasaki",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/palo-alto/gunn-titans/athletes/ayaka-sasaki/?careerid=hupgmk888nj99",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": null,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives no class year; sports on the page: Volleyball, Soccer. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
         }
       ]
     },
@@ -61221,6 +61866,24 @@
       ]
     },
     {
+      "playerId": "pd022e23d32",
+      "name": "Isabella Hoang",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/independence-76ers/athletes/isabella-hoang/?careerid=dn8aj0mhaaup9",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2029,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2029, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
+        }
+      ]
+    },
+    {
       "playerId": "pd04c9b642f",
       "name": "Olivia Bernardo",
       "accounts": [
@@ -61502,6 +62165,24 @@
           ],
           "classOf": 2027,
           "note": "NCSA Women's Soccer profile, headed \"Sophie McCarthy '27 Recruiting Profile | Saint Francis High School (Mountain View)\", naming the school in Mountain View, CA; class of 2027 agrees with the grade Saint Francis’s own 2026-27 list (its team Instagram) gives. Found by the research of 2026-12-05; read twice that day (the pass's load and a second at assembly, as displayed in Chromium)."
+        }
+      ]
+    },
+    {
+      "playerId": "pd14bfc1029",
+      "name": "Melena Balanoj",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/leland-chargers/athletes/melena-balanoj/?careerid=e6rg79e4qrl77",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2030 (the JV list gives no grade); sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
         }
       ]
     },
@@ -62966,6 +63647,27 @@
           ],
           "classOf": 2028,
           "note": "MAX Field Hockey athlete page: class of 2028, forward, hometown San Diego, CA; high school Torrey Pines, club HTC-CA. It names the school (Torrey Pines), and the class year agrees with the roster. Found by the 2026-11-16 MAX Field Hockey sweep (its California high school, club and player-directory pages) and re-read the same day."
+        }
+      ]
+    },
+    {
+      "playerId": "pd62b1a6bf6",
+      "name": "Ellie Crew",
+      "accounts": [
+        {
+          "platform": "hudl",
+          "url": "https://www.hudl.com/profile/32134799",
+          "sports": [
+            "volleyball"
+          ],
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2030,
+          "note": "On Willow Glen High School's own volleyball team on Hudl (Willow Glen High School - Girls JV Volleyball, Girls Varsity Volleyball); the page gives the class of 2030, and the JV list gives no grade, so the school is what ties it. Found by the 2026-12-12 Hudl team-roster sweep and read twice (two separate fetches, agreeing)."
         }
       ]
     },
@@ -67159,6 +67861,24 @@
           ],
           "classOf": 2027,
           "note": "On San Francisco University High School's varsity field hockey team on Hudl (UHS Girls Varsity Field Hockey); class of 2027 agrees with the roster. Found by the 2026-11-13 Hudl team-roster sweep and re-read by an independent refuter."
+        }
+      ]
+    },
+    {
+      "playerId": "pe5e060a751",
+      "name": "Sydney Sneller",
+      "accounts": [
+        {
+          "platform": "maxpreps",
+          "url": "https://www.maxpreps.com/ca/san-jose/branham-bruins/athletes/sydney-sneller/?careerid=ose8vgr6l47rb",
+          "linkedBy": [
+            {
+              "build": "volleyball",
+              "list": "jv"
+            }
+          ],
+          "classOf": 2028,
+          "note": "Her own MaxPreps career page, the one her JV roster row links, is claimed (careerPlayerData.isClaimed true, with the Claimed badge); it gives the class of 2028, which agrees with the roster; sports on the page: Volleyball. Found by the 2026-12-12 read of every JV row's career page (the first for the JV rows) and read twice."
         }
       ]
     },
