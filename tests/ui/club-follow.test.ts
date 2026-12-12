@@ -11,6 +11,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 import { restoreBuild, stubBuild } from '../home-build';
+import { stripTags } from '../render-async';
 import { buildClubFollowCss } from '../../components/club-season/follow/follow-css';
 import {
   aliasesOf,
@@ -268,7 +269,7 @@ describe('the Follow control, every state rendered (FollowTeamView)', () => {
       }),
     );
   }
-  const text = (h: string) => h.replace(/<[^>]+>/g, '').replace(/&#x27;/g, '’').replace(/\s+/g, ' ').trim();
+  const text = (h: string) => stripTags(h).replace(/&#x27;/g, '’').replace(/\s+/g, ' ').trim();
   const buttons = (h: string) => h.match(/<button[^>]*>[\s\S]*?<\/button>/g) ?? [];
 
   it('is one button, "Follow — <team>, saved in this browser only", until the team is followed', async () => {

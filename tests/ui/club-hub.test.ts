@@ -7,6 +7,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { restoreBuild, stubBuild } from '../home-build';
+import { stripTags } from '../render-async';
 import { buildDayFile, entryOf } from '../ncva-day-file';
 
 type Hub = typeof import('../../components/club-season/hub-view');
@@ -303,7 +304,7 @@ describe('the hub and the day page, from files built in memory', () => {
     const { renderToStaticMarkup } = await import('react-dom/server');
     const { createElement } = await import('react');
     const { PrivacySection } = await import('../../components/about/sections/PrivacySection');
-    const text = renderToStaticMarkup(createElement(PrivacySection)).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+    const text = stripTags(renderToStaticMarkup(createElement(PrivacySection))).replace(/\s+/g, ' ');
     expect(text).toContain('This site stores exactly five things, all only in your browser');
     expect(text).toContain('and the club teams you follow (opening “Your teams” removes any that no longer have a page here). None of it is ever sent anywhere');
   });
