@@ -509,7 +509,8 @@ the first pull request ("The home page and the high school season" below).
   page change only. Officials and staff are dropped.
 - *The refresh cadence: often only on a tournament's days* (owner, 2026-12-06, after pull requests 1 and 2; this
   replaces "a day of play is re-read every 10 to 15 minutes"). A one-off tournament's days (the Golden State
-  Challenge, Presidents Day, March Madness, the Bid Tournament, the Sunset Cup, the Far Western weeks) are re-read
+  Challenge, Presidents Day, the Sierra qualifier, March Madness, the Bid Tournament, the Sunset Cup, the Far
+  Western weeks) are re-read
   every 10 to 15 minutes, the tournament case (DESIGN §39.2), and "Live" is shown on its pages only inside the
   refresh windows `shortRefreshWindows` derives from the crons. Everything else is read twice a day, as the high
   school seasons are (§39.1), with the "Scores as of" stamp and no "Live": the Power League and the Premier League,
@@ -581,9 +582,10 @@ high school team to her club team and back. The join already exists in the data 
   citations are of a kept roster, and every one's club agrees with the tie's; the other is a 2024 league roster
   behind a past tie, which links nothing). A team with more than one row in an event has one USAV code: the event
   file keeps its row ids on one team, so any of them finds the page (all 147 cited 2026 teams have a code, and no
-  two cited ids are one team). Two exceptions were found on 2026-12-06 (DATA-SOURCES §1.18, "What identifies a
-  team"): one code on two teams in one division (TuoCo Elite 13/14 and 14s) and one team under two codes
-  (Danville 13 Mikey); item 3 below says what the event file does with each. A weekly
+  two cited ids are one team). Exceptions were found on 2026-12-06 and 2026-12-12 (DATA-SOURCES §1.18, "What identifies a
+  team"): one code on two teams in one division (TuoCo Elite 13/14 and 14s), one team under two codes
+  (Danville 13 Mikey), one code and one `club_team_id` on two rows under two names (Vibe 12's), and five 18s teams
+  entered twice in one division, once with no `club_team_id`; item 3 below says what the event file does with each. A weekly
   report names a tie whose cited roster no longer lists the player (she changed teams), for a person to move.
 - *It widens which teams get a page.* A team with a tied player gets a page whatever its club. Ties are made only
   at clubs with a record in the local regions, so this adds none today.
@@ -711,7 +713,7 @@ December"). What the review changed:
   - *The repository is public*, so GitHub Actions' standard runners cost nothing. That is the lever: a build made
     there spends no Cloudflare build minute.
   - *The options, least work first.*
-    1. *Finish the watch paths* (pull request #300, then the dashboard). Every Worker builds on everything (`*`)
+    1. *Finish the watch paths* (pull request #300, merged on 2026-12-06, then the dashboard). Every Worker builds on everything (`*`)
        but `docs/*`, `tests/*`, `.github/*`, the root's Markdown (`README.md`, `AGENTS.md`, `CLAUDE.md`) and the
        other four sports' whole data folders: each build renders only its own sport's copy of a data file, chosen by
        the literal `process.env.SCVAL_SPORT` the build replaces (17 modules, `lib/players/player-index.ts` and its
@@ -791,8 +793,8 @@ decisions stand. What this review changed or pinned down:
 - *Where it stands.* Nothing was built between Dec 6 and Dec 12, and the review above was still an open pull
   request (#303), so 2b had not started while its window was opening. The 2027 league is still not public
   (event 2585 on Dec 12: the flag off, no age groups, no matches), so everything is still built on event 2136.
-  Items 2b to 8 are built now, in order, one pull request each, each reviewed by a second reader looking for
-  what is wrong with it before it merges (owner, 2026-12-12).
+  Items 2b to 8 are to be built next, in order, one pull request each, each reviewed by a second reader looking
+  for what is wrong with it before it merges (owner, 2026-12-12); none of them is built by this review.
 - *What "built" covers.* Items 2b, 3, 4, 5a, 5b, 6, 7 and 8. Not 8b, which needs the owner's token and the
   Worker's build settings; not the tournaments and the Premier League, which follow the launch ("Order of work",
   step 5); and not soccer's and basketball's grouping by team, which waits until volleyball's has been read on
@@ -829,11 +831,21 @@ decisions stand. What this review changed or pinned down:
   and shows, on a build, that a committed event file can be read by a prerender without entering the Worker;
   5a then only uses the loader. If that cannot be done, item 3 says so and stops for a decision, before any
   page is written against it.
-- *A count corrected.* "The tournaments' 22 frequent days" under "Refresh and deploy" was written before the
-  Sierra qualifier's three were added: 25, as everywhere else.
+- *What the second reader of #303 found* (2026-12-12; fixed with this review). "The tournaments' 22 frequent
+  days" under "Refresh and deploy" was written before the Sierra qualifier's three were added: 25, as everywhere
+  else; the cadence decision's list of tournaments left the Sierra qualifier out; "Open for the owner" still asked
+  for #300 to be merged; the README still counted 8 events. §1.18 named Danville as one of the two codes on two
+  rows of their own age group: the second is Vibe 12's, and Danville's is a third shape ("Checks" above, and item
+  3). The roster fetch's rule read the 2026 league's five twice-entered 18s teams twice (not read then; the 2027
+  18s are): a row with no `club_team_id` is now left out when its code has a row with one, and a code's division
+  is its registered row's (`readOnce`, with a test of each shape). The kept copy is unchanged by it, checked on
+  both leagues' live lists. The copy's own note said 588 teams were read on 2026-11-27; 591 were, and 588 are
+  kept.
+- *The night read after the last day.* The league's last day is May 23 Pacific, and its night read is 07:20 UTC
+  on May 24, so the workflow's lines run to May 24 UTC, not "to May 23".
 
-**Open for the owner (2026-12-06).** Merge pull request #300, then paste `pnpm -s watch-paths` into each Worker's build
-watch paths in the Cloudflare dashboard (option 1, now; the two change together); read the real build allowance and one Workers Build's time. For option 3, before the Golden State Challenge (Jan 16): a
+**Open for the owner (2026-12-06).** Pull request #300 is merged (2026-12-06): paste `pnpm -s watch-paths` into each Worker's build
+watch paths in the Cloudflare dashboard (option 1, now); read the real build allowance and one Workers Build's time. For option 3, before the Golden State Challenge (Jan 16): a
 Cloudflare API token that can edit Workers and the account id, as repository secrets, and the volleyball Worker's
 build settings. The Sierra qualifier is in (owner, 2026-12-06). Still open on 2026-12-12: all of the above but
 the Sierra qualifier (whether the watch paths were pasted is not visible from the repository); and one look by a
@@ -924,7 +936,7 @@ requests under "Ready to build".
     pages and only inside its refresh windows (DESIGN §39.2, as festival's pages), never from the last refresh
     alone; the leagues' pages, read twice a day, carry the stamp only.
 - *Refresh and deploy.*
-  - `update-data-ncva.yml`: for the leagues, two fixed lines every day from when the workflow lands to May 23
+  - `update-data-ncva.yml`: for the leagues, two fixed lines every day from when the workflow lands to the night read after May 23 (May 24 UTC)
     (13:20 and 07:20 UTC, "Reviewed after pull requests 1 and 2" above), each run a whole-event read, which also
     finds a newly posted round or a moved match. A tournament adds its frequent lines on its listed days (every 10
     to 15 minutes in a fixed window), printed by a script from the event's `event_dates` and held to it by
@@ -1048,10 +1060,11 @@ tests and green on its own:
    2136 (item 2's captures are in `tests/fixtures/tm2sign/`), and the 2026 league's 14s to 18s committed as `data/volleyball/ncva-power-league-2025-26.json`, with `seasonFileNames` and
    `tests/season-names.test.ts` taught the new kind ("Season names" above), and the volleyball job in ci measuring
    its Worker against a line of its own. Tests: the schema's invariants (every
-   match's teams and pool exist, a team's row ids share its code, set points agree with sets won), the two
+   match's teams and pool exist, a team's row ids share its code, set points agree with sets won), the
    exceptions to "a code is a team" (§1.18): a code on two rows of one division with two `club_team_id`s is two
-   teams, each by its row id as a code-less row is, and a club's team under two codes in one division (one
-   `club_team_id`) is two teams in the file until a person joins them; the fetch reports both kinds, the refusal to
+   teams, each by its row id as a code-less row is; a code on two rows of one division with one `club_team_id`, or
+   with one on one row and none on the other, is one team with both row ids; and a club's team under two codes in
+   one division (one `club_team_id`) is two teams in the file until a person joins them; the fetch reports each kind, the refusal to
    drop scored matches, that nothing is
    written before a public flag first turns on, that a flag turned off leaves its results out of the file, that a
    read which changes no shown fact writes nothing, and that every team's club slug is a record's ("Reviewed before

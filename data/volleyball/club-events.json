@@ -256,7 +256,7 @@
       "expectedWhen": null,
       "lastHeld": null,
       "venue": "SAFE Credit Union Convention Center",
-      "place": "Sacramento",
+      "place": "Sacramento, CA",
       "inNorCal": true,
       "summary": "A national qualifier for the 18s only: every division plays all three days, and each but No Dinx plays for bids to USA Volleyball’s championships.",
       "url": "https://ncva.com/sierra/",
@@ -267,6 +267,16 @@
           "url": "https://ncva.com/sierra/",
           "what": "NCVA Sierra National Qualifier page",
           "quote": "No Dinx/NCVA Sierra National Qualifier February 26 - 27 - 28, 2027 SAFE Credit Union Center, Sacramento California"
+        },
+        {
+          "url": "https://ncva.com/sierra/",
+          "what": "NCVA Sierra National Qualifier page, its divisions",
+          "quote": "Divisions offered, in order of strength, are: Open | USA | Liberty | American | No Dinx (Non-Bid)"
+        },
+        {
+          "url": "https://ncva.com/sierra/",
+          "what": "NCVA Sierra National Qualifier page, its days of play",
+          "quote": "All divisions play all three days."
         },
         {
           "url": "https://ncva.com/events/",

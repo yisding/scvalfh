@@ -1258,13 +1258,13 @@ pages its `sources` and `resources` cite (the SF Hawks list and the Stick Togeth
 new events), edit the file by hand, move `capturedAt` to the day you read them, and run `pnpm test`.
 
 **Volleyball's file** (2026-12-06) holds the NCVA's girls' events of the 2026-27 club season that the plan lists
-(docs/MULTI-SPORT.md, "Club volleyball on the volleyball build"): **8 events** (the Girls' Power League with its 28
-days, the Premier League, the Golden State Challenge, Presidents Day, March Madness, the Girls' Far Western National
-Qualifier with its nine days in Reno, the Bid Tournament and the Sunset Cup) and **4 places** (the NCVA's calendar of
+(docs/MULTI-SPORT.md, "Club volleyball on the volleyball build"): **9 events** (the Girls' Power League with its 28
+days, the Premier League, the Golden State Challenge, Presidents Day, the Girls 18s Sierra National Qualifier, March
+Madness, the Girls' Far Western National Qualifier with its nine days in Reno, the Bid Tournament and the Sunset Cup) and **4 places** (the NCVA's calendar of
 events, its Power League and Premier League pages and its venues page). It was read by hand on 2026-12-06 from
 TM2Sign's public list of the NCVA's events (`https://tm2sign.com/api/public/events?filter[company_id]=11&limit=100`,
-pages 1 and 2, and events 2580 to 2582, which the list leaves out) and from ncva.com's calendar and each event's own
-page (`docs/DATA-SOURCES.md` §1.18), and the Girls 18s Sierra National Qualifier (2584, also left out of the list). Its rules, in the file's `notes`: no club is named on an event (`hostClub` null,
+pages 1 and 2, and events 2580 to 2582 and 2584, the Far Western's three weekends and the Sierra qualifier, which
+the list leaves out) and from ncva.com's calendar and each event's own page (`docs/DATA-SOURCES.md` §1.18). Its rules, in the file's `notes`: no club is named on an event (`hostClub` null,
 `clubs` empty: the NCVA runs them all), so no club page gains a "Tournaments and leagues" section; the NCVA's dates
 are `confirmed`, and `tentative` where its page and its TM2Sign listing disagree (the Premier League, whose league
 days are then left out); no `tm2sign.com/app/` address is read or linked, and no registration or results page is

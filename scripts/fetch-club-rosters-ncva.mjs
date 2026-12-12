@@ -28,12 +28,17 @@
  *
  * Read: the girls teams of the NCVA region (region NC, or a team with no region of a club that has NC teams),
  * in the age groups that can hold a player in high school in 2026-27 (below). A team listed twice is read once,
- * from its first row by id, within one event (DATA-SOURCES §1.18, "What identifies a team"):
- *   - a row whose USAV code (`alternate_identifier`) was read in another division: a 17s or 18s team's second row,
- *     in "18/17 League" beside its championship division (owner's decision, 2026-12-06: three such rows have no
- *     `club_team_id`, and their rosters answer empty);
- *   - a row whose `club_team_id` was read already, the rule the kept copy was first read by (a team entered twice
- *     in its own age group under two codes, as Danville 13 Mikey is, one roster).
+ * within one event (`readOnce` below; DATA-SOURCES §1.18, "What identifies a team"):
+ *   - a USAV code (`alternate_identifier`) is read in one division: that of its first row by id that has a
+ *     `club_team_id`, else of its first row. A row of the code in another division is not read: a 17s or 18s
+ *     team's second row, in "18/17 League" beside its championship division (owner's decision, 2026-12-06: three
+ *     such rows have no `club_team_id`, and their rosters answer empty);
+ *   - a row with no `club_team_id` is not read when its code has a row with one, and only the first such row of a
+ *     code is read when none has: the 2026 league's five 18s teams entered in "18 Championship" twice, first with
+ *     no `club_team_id` and later with one (2026-12-12; the 2026 18s are not read, the 2027 ones are);
+ *   - a row whose `club_team_id` was read already is not read, the rule the kept copy was first read by (a team
+ *     entered twice in its own age group under two codes, as Danville 13 Mikey is, one roster; or under one code
+ *     with two names, as Vibe 12's is, which was not looked into: the 12s are not read).
  * Two rows of one code in one division with two `club_team_id`s are two teams, both read (TuoCo Elite 13/14 and
  * 14s: one code, two rosters with no name in common). A row with no code is not read. Kept
  * per team: league, age group, name, club name, the roster's API address and the classes the age group admits;
@@ -117,6 +122,45 @@ function parseArgs(argv) {
 }
 
 /**
+ * The rows to read of one event's team rows, each team once, in id order (the header's rule). Pure: it reads only
+ * each row's `id`, `alternate_identifier`, `event_division_id` and `club_team_id`, and every row must have a code.
+ * @template {{ id: number, alternate_identifier: string, event_division_id: number, club_team_id: number | null }} T
+ * @param {readonly T[]} rows
+ * @returns {T[]}
+ */
+export function readOnce(rows) {
+  const sorted = [...rows].sort((a, b) => a.id - b.id);
+  // A code's division: that of its first row by id with a club_team_id, else of its first row. The row with the
+  // id is the registered team; a row without one beside it is the same team entered by hand, and reads empty.
+  /** @type {Map<string, number>} */
+  const codeDivision = new Map();
+  /** @type {Set<string>} the codes with a row that has a club_team_id */
+  const registered = new Set();
+  for (const t of sorted) {
+    if (t.club_team_id == null || registered.has(t.alternate_identifier)) continue;
+    registered.add(t.alternate_identifier);
+    codeDivision.set(t.alternate_identifier, t.event_division_id);
+  }
+  for (const t of sorted) if (!codeDivision.has(t.alternate_identifier)) codeDivision.set(t.alternate_identifier, t.event_division_id);
+  const seenClubTeams = new Set();
+  /** @type {Set<string>} the unregistered codes whose one row is taken */
+  const seenBare = new Set();
+  const kept = [];
+  for (const t of sorted) {
+    if (codeDivision.get(t.alternate_identifier) !== t.event_division_id) continue;
+    if (t.club_team_id == null) {
+      if (registered.has(t.alternate_identifier) || seenBare.has(t.alternate_identifier)) continue;
+      seenBare.add(t.alternate_identifier);
+    } else {
+      if (seenClubTeams.has(t.club_team_id)) continue;
+      seenClubTeams.add(t.club_team_id);
+    }
+    kept.push(t);
+  }
+  return kept;
+}
+
+/**
  * Every team row of an event: one unpaged request, which the source answers whole; page by page if it does not
  * (an envelope, or exactly the rows an unpaged match list stops at).
  * @param {(url: string) => Promise<unknown>} get
@@ -156,24 +200,17 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
   for (const league of LEAGUES) {
     const all = await teamRows(get, league.eventId);
     const ncClubs = new Set(all.filter((t) => t.region === 'NC').map((t) => t.club_name));
-    /** @type {Map<string, number>} a code read → the division of its first row read */
-    const codeDivision = new Map();
-    const seenClubTeams = new Set();
-    const wanted = [];
-    for (const t of all.sort((a, b) => a.id - b.id)) {
+    const eligible = [];
+    for (const t of all) {
       const age = usavAge(t.alternate_identifier);
       if (age === null) continue;
       if (!(t.region === 'NC' || ((t.region === null || t.region === '') && ncClubs.has(t.club_name)))) continue;
       const [first, last] = ageGroupClassYears(age, league.seasonEnd);
       if (last < SEASON_CLASSES.first || first > SEASON_CLASSES.last) continue;
-      // Read once (see the header): a code read in another division, or a club_team_id read already.
-      const division = codeDivision.get(t.alternate_identifier);
-      if (division !== undefined && division !== t.event_division_id) continue;
-      if (t.club_team_id != null && seenClubTeams.has(t.club_team_id)) continue;
-      if (division === undefined) codeDivision.set(t.alternate_identifier, t.event_division_id);
-      if (t.club_team_id != null) seenClubTeams.add(t.club_team_id);
-      wanted.push({ t, age, classYears: [first, last].filter((y) => y >= SEASON_CLASSES.first && y <= SEASON_CLASSES.last) });
+      eligible.push({ t, age, classYears: [first, last].filter((y) => y >= SEASON_CLASSES.first && y <= SEASON_CLASSES.last) });
     }
+    const once = new Set(readOnce(eligible.map(({ t }) => t)).map((t) => t.id));
+    const wanted = eligible.filter(({ t }) => once.has(t.id)).sort((a, b) => a.t.id - b.t.id);
     let read = 0;
     let filled = 0;
     for (const { t, age, classYears } of wanted) {

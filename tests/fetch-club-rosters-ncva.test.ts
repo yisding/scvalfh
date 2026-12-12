@@ -22,7 +22,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ClubRostersFileSchema } from '../lib/players/club-rosters';
 import { POLITE_USER_AGENT } from '../lib/sources/http';
 import { rosterUrl, teamsUrl } from '../lib/sources/tm2sign';
-import { main } from '../scripts/fetch-club-rosters-ncva.mjs';
+import { main, readOnce } from '../scripts/fetch-club-rosters-ncva.mjs';
 import { REPO, runScript } from './helpers';
 
 const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'tm2sign');
@@ -300,5 +300,55 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
   it('is run with tsx as the volleyball build', () => {
     const pkg = JSON.parse(readFileSync(path.join(REPO, 'package.json'), 'utf8')) as { scripts: Record<string, string> };
     expect(pkg.scripts['fetch-club-rosters:volleyball']).toBe('SCVAL_SPORT=volleyball tsx scripts/fetch-club-rosters-ncva.mjs');
+  });
+});
+
+/** A team row as `readOnce` reads it. */
+function row(id: number, code: string, division: number, clubTeamId: number | null) {
+  return { id, alternate_identifier: code, event_division_id: division, club_team_id: clubTeamId };
+}
+
+describe('readOnce: each team of an event once', () => {
+  const ids = (rows: ReturnType<typeof row>[]) => readOnce(rows).map((t) => t.id);
+
+  it("skips a code's row in a second division whether or not that row has a club_team_id", () => {
+    // The 2026 league's 17s and 18s: a championship row and an "18/17 League" row, with the same club_team_id, with
+    // another, or with none.
+    expect(ids([row(1, 'G17AAAA1NC', 10, 500), row(2, 'G17AAAA1NC', 99, 500)])).toEqual([1]);
+    expect(ids([row(1, 'G17AAAA1NC', 10, 500), row(2, 'G17AAAA1NC', 99, 501)])).toEqual([1]);
+    expect(ids([row(1, 'G17AAAA1NC', 10, 500), row(2, 'G17AAAA1NC', 99, null)])).toEqual([1]);
+    expect(ids([row(1, 'G17AAAA1NC', 10, null), row(2, 'G17AAAA1NC', 99, null)])).toEqual([1]);
+  });
+
+  it('reads the row with a club_team_id, not the one without, whichever comes first', () => {
+    // The 2026 league's five 18s teams: "18 Championship" with no club_team_id, "18/17 League" with none, then "18
+    // Championship" again with one.
+    expect(ids([row(1, 'G18AAAA1NC', 10, null), row(2, 'G18AAAA1NC', 99, null), row(3, 'G18AAAA1NC', 10, 500)])).toEqual([3]);
+    expect(ids([row(1, 'G18AAAA1NC', 10, 500), row(2, 'G18AAAA1NC', 10, null)])).toEqual([1]);
+    // The row without one comes first and in the other division: the registered row's division is the code's.
+    expect(ids([row(1, 'G18AAAA1NC', 99, null), row(2, 'G18AAAA1NC', 10, 500)])).toEqual([2]);
+  });
+
+  it('reads one of two rows of a code that both lack a club_team_id', () => {
+    expect(ids([row(1, 'G18AAAA1NC', 10, null), row(2, 'G18AAAA1NC', 10, null)])).toEqual([1]);
+  });
+
+  it('reads two rows of one code in one division with two club_team_ids as two teams', () => {
+    expect(ids([row(1, 'G14AAAA1NC', 10, 500), row(2, 'G14AAAA1NC', 10, 501)])).toEqual([1, 2]);
+  });
+
+  it('reads a club_team_id once, under two codes or under one', () => {
+    expect(ids([row(1, 'G13AAAA1NC', 10, 500), row(2, 'G13AAAB1NC', 10, 500)])).toEqual([1]);
+    expect(ids([row(1, 'G12AAAA1NC', 10, 500), row(2, 'G12AAAA1NC', 10, 500)])).toEqual([1]);
+    // The second code's row in another division is still not read, though its first row was skipped for its
+    // club_team_id: the code's division is its first registered row's, read or not.
+    expect(ids([row(1, 'G17AAAA1NC', 10, 500), row(2, 'G17AAAB1NC', 10, 500), row(3, 'G17AAAB1NC', 99, 501)])).toEqual([1]);
+    expect(ids([row(1, 'G17AAAA1NC', 10, 500), row(2, 'G17AAAB1NC', 10, 500), row(3, 'G17AAAB1NC', 99, null)])).toEqual([1]);
+  });
+
+  it('answers in id order and leaves its argument as it was', () => {
+    const rows = [row(3, 'G16AAAC1NC', 10, 502), row(1, 'G16AAAA1NC', 10, 500), row(2, 'G16AAAB1NC', 10, 501)];
+    expect(ids(rows)).toEqual([1, 2, 3]);
+    expect(rows.map((t) => t.id)).toEqual([3, 1, 2]);
   });
 });
