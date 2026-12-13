@@ -60,6 +60,10 @@ describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026
     expect(isAnotherFormOf('Marlenne Monge', 'Marlenne Monge Caceres')).toBe(true); // a second surname left out (2026-12-13)
     expect(isAnotherFormOf('Brie Eisenberg', 'Gabrielle Eisenberg')).toBe(true); // nickname table
     expect(isAnotherFormOf('Julia Koksheneva', 'Iuliia Koksheneva')).toBe(true); // one name, two alphabets' spellings
+    // The owner's word, 2026-12-13: three forms the table learned.
+    expect(isAnotherFormOf('Eve Dixon', 'Genevieve Dixon')).toBe(true);
+    expect(isAnotherFormOf('Bella Herrera', 'Issabella Herrera')).toBe(true);
+    expect(isAnotherFormOf('Devin Caditan', 'Devynn Caditan')).toBe(true);
   });
 
   it('refuses another last name, and first names that are only alike', () => {

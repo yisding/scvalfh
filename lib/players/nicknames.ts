@@ -15,7 +15,7 @@ export const NICKNAMES: Record<string, readonly string[]> = {
   ally: ['allison', 'alison', 'alexandra', 'alyssa'], allie: ['allison', 'alison', 'alexandra', 'alyssa'], ali: ['allison', 'alison', 'alexandra', 'alyssa'],
   annie: ['anna', 'ann', 'anne', 'annabel', 'annabelle'],
   becca: ['rebecca'], becky: ['rebecca'],
-  bella: ['isabella', 'isabel', 'isabelle', 'annabella', 'arabella'], izzy: ['isabella', 'isabel', 'isabelle'], izzie: ['isabella', 'isabel', 'isabelle'],
+  bella: ['isabella', 'issabella', 'isabel', 'isabelle', 'annabella', 'arabella'], izzy: ['isabella', 'isabel', 'isabelle'], izzie: ['isabella', 'isabel', 'isabelle'],
   cat: ['catherine', 'katherine', 'kathryn', 'caitlin'], kat: ['katherine', 'kathryn', 'catherine'],
   kate: ['katherine', 'kathryn', 'catherine', 'kaitlyn'], katie: ['katherine', 'kathryn', 'catherine', 'kaitlyn'], kathy: ['katherine', 'kathryn', 'catherine'],
   cece: ['cecilia', 'cecelia'], charlie: ['charlotte'], callie: ['caroline', 'calista'], caro: ['caroline', 'carolina'],
@@ -36,6 +36,9 @@ export const NICKNAMES: Record<string, readonly string[]> = {
   brie: ['gabrielle', 'brianna', 'brielle'],
   // One name in two alphabets' spellings, not a short form: a club roster's "Iuliia" is a school roster's "Julia".
   iuliia: ['julia', 'yulia'],
+  // The owner's word, 2026-12-13, on three club roster names: "Genevieve" for a school's "Eve", and two spellings
+  // the respelling rule does not reach ("Issabella", listed with Bella's full forms, and "Devynn" for "Devin").
+  eve: ['genevieve'], devynn: ['devin'],
 };
 
 /** The full names a given name can stand for, itself included. */

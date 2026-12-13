@@ -6804,7 +6804,7 @@ to see recruiting pages and commits."
   link"). `TeamPlayerView` keeps `status` and `sources` for the join's tests; the page prints neither.
 - **A tracked player's recruiting.** Under her school line, what her school's roster shows under her name, by the
   same two calls (`profileLinks(p.profiles)` and `playerCommitLine`): "Committed: Stanford" linking her row on
-  /commits, then her own profiles ("NCSA profile", "SportsRecruits profile", "Hudl profile"). 350 of the 526 tracked
+  /commits, then her own profiles ("NCSA profile", "SportsRecruits profile", "Hudl profile"). 351 of the 529 tracked
   rows on the team pages show a profile, 10 a commitment.
 - **Any other player's recruiting** (the part that names more than before). A player of no tracked roster shows her
   own public SportsRecruits profile and the college that profile says she has committed to, where her club's public
@@ -6863,10 +6863,12 @@ out (three words and their first two); the nickname table gained "Brie" for Gabr
 surname with first names close, or one name's words within the other) gave 35 pairs; three are plainly one player
 and are linked: Brie Eisenberg (Sacred Heart Prep; "Gabrielle Eisenberg" on Academy West 16 National, a source added
 to her Academy tie), Marlenne Monge (Independence; "Marlenne Monge Caceres" on UVAC Urban Volleyball 16 Andrew) and
-Julia Koksheneva (Leigh; "Iuliia Koksheneva" on Stingray 15 Black). Three are likely and left for the owner's word:
-Eve Dixon (Palo Alto) and "Genevieve Dixon" of Red Rock 15 Devin HYBRID; Bella Herrera (Saint Francis JV) and
-"Issabella Herrera" of MVVC G 15 Red; Devin Caditan (Piedmont Hills, class of 2027) and "Devynn Caditan" of Tropical
-Touch's 2025-26 18s. The rest read as other people (sisters, common names, clubs far away) or were already ruled on.
+Julia Koksheneva (Leigh; "Iuliia Koksheneva" on Stingray 15 Black). Three more were likely and left for the owner's
+word, which was "Go ahead and link": Eve Dixon (Palo Alto) and "Genevieve Dixon" of Red Rock 15 Devin HYBRID; Bella
+Herrera (Saint Francis JV) and "Issabella Herrera" of MVVC G 15 Red; Devin Caditan (Piedmont Hills, class of 2027)
+and "Devynn Caditan" of Tropical Touch's 2025-26 18s. Each is a new tie on the roster alone (medium, current for
+2025-26), resting on the owner's word, and the nickname table gained the three forms. The rest read as other people
+(sisters, common names, clubs far away) or were already ruled on.
 
 **The 2026 league's 18s.** The same day the kept copy's 2026 18s were first compared with the high school rosters, on
 the classes of 2027 and 2028 who played up on them (§43.2), and the 19 matches the comparison then reported were tied
