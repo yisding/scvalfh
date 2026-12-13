@@ -1,0 +1,148 @@
+{
+  "season": "2025-26",
+  "sport": "Girls Volleyball",
+  "league": "aaa",
+  "publisher": "cifsf.org",
+  "retrievedOn": "2026-12-13",
+  "standings": {
+    "url": "https://www.cifsf.org/standings/",
+    "kind": "page",
+    "index": "https://www.cifsf.org/standings/"
+  },
+  "allLeague": null,
+  "transcription": "Read 2026-12-13 from the JSON behind cifsf.org's standings page: each row in the page's order, with its school as printed and its league and overall records.",
+  "notes": [
+    "The tables are cifsf.org's standings page (Year 2025-26, Level Varsity, Sport Volleyball, Girls), read from the JSON the page draws them from (https://www.cifsf.org/wp-json/sports/v1/league-standings, year=2025, level_id=1, sport_id=13): \"HS Girls Volleyball (Varsity) Division 1\" and \"… Division 2\".",
+    "Each table prints School, League and Overall (W-L-T; volleyball has no ties, so each record here is W-L) in the AAA's own order, and no rank: a place here is the row's position, and rows with the same league record share the place of the first of them (Division 1: 6, 6).",
+    "Division 1 also lists \"The Academy\" with no record; its row is left out.",
+    "The page's one 2025-26 \"HS Girls Volleyball (JV)\" table repeats varsity records (Lincoln 12-0 in league and 35-5 overall, its Division 1 line), so it is not transcribed and every JV table here is empty.",
+    "Division membership is 2025-26's: Mission won Division 2 then and plays Division 1 in 2026-27; KIPP San Francisco College Prep played Division 1 then and plays Division 2.",
+    "CAL Academy and Sterne School are Division 2 teams now as then, but MaxPreps carries none of their 2026 league matches, so neither is a team of this build (DATA_QUALITY.notCovered): their rows keep no slug (leftBuild).",
+    "The AAA publishes no all-league teams on this page; its 2025-26 all-league documents (linked from cifsf.org/aaa-history-awards-champions/) are not transcribed here."
+  ],
+  "formerMembers": [],
+  "joinedSince": [],
+  "leftBuild": [
+    "CAL Academy",
+    "Sterne School"
+  ],
+  "schoolSpellings": {
+    "Phillip & Sala Burton": "Burton"
+  },
+  "divisions": [
+    {
+      "division": "aaa-d1",
+      "standings": {
+        "varsity": [
+          {
+            "place": 1,
+            "name": "Lincoln/San Francisco",
+            "league": "12-0",
+            "overall": "35-5"
+          },
+          {
+            "place": 2,
+            "name": "Lowell",
+            "league": "10-2",
+            "overall": "11-3"
+          },
+          {
+            "place": 3,
+            "name": "Washington/SF",
+            "league": "8-4",
+            "overall": "9-5"
+          },
+          {
+            "place": 4,
+            "name": "ICA Cristo Rey Academy",
+            "league": "6-6",
+            "overall": "13-16"
+          },
+          {
+            "place": 5,
+            "name": "Balboa",
+            "league": "4-8",
+            "overall": "7-9"
+          },
+          {
+            "place": 6,
+            "name": "KIPP San Francisco College Prep",
+            "league": "1-11",
+            "overall": "1-11"
+          },
+          {
+            "place": 6,
+            "name": "Galileo",
+            "league": "1-11",
+            "overall": "1-11"
+          }
+        ],
+        "jv": []
+      },
+      "awards": {
+        "varsity": null,
+        "jv": null
+      }
+    },
+    {
+      "division": "aaa-d2",
+      "standings": {
+        "varsity": [
+          {
+            "place": 1,
+            "name": "Mission",
+            "league": "14-0",
+            "overall": "14-2"
+          },
+          {
+            "place": 2,
+            "name": "Phillip & Sala Burton",
+            "league": "12-2",
+            "overall": "12-3"
+          },
+          {
+            "place": 3,
+            "name": "John O'Connell",
+            "league": "10-4",
+            "overall": "10-4"
+          },
+          {
+            "place": 4,
+            "name": "CAL Academy",
+            "league": "7-7",
+            "overall": "7-7"
+          },
+          {
+            "place": 5,
+            "name": "San Francisco International",
+            "league": "6-8",
+            "overall": "6-8"
+          },
+          {
+            "place": 6,
+            "name": "Wallenberg",
+            "league": "5-9",
+            "overall": "5-9"
+          },
+          {
+            "place": 7,
+            "name": "Sterne School",
+            "league": "2-12",
+            "overall": "2-13"
+          },
+          {
+            "place": 8,
+            "name": "Thurgood Marshall Academic",
+            "league": "0-14",
+            "overall": "0-14"
+          }
+        ],
+        "jv": []
+      },
+      "awards": {
+        "varsity": null,
+        "jv": null
+      }
+    }
+  ]
+}

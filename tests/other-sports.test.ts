@@ -45,13 +45,14 @@ describe('a school’s other sports', () => {
       { sport: 'basketball', title: 'Boys Basketball', href: 'https://basketball.ncfh.net/teams/lynbrook' },
       { sport: 'volleyball', title: 'Girls Volleyball', href: 'https://volleyball.ncfh.net/teams/lynbrook' },
     ]);
-    // The PCAL is in both winter builds since 2026-11-25: Carmel plays both, Santa Catalina (a girls’ school) soccer only.
+    // The PCAL is in both winter builds since 2026-11-25 and in volleyball since 2026-12-13: Carmel plays all three,
+    // Santa Catalina (a girls’ school) soccer and volleyball.
     const carmel = TEAMS.find((t) => t.slug === 'carmel')!;
     expect(otherSportTeams(carmel.id).map((o) => o.href)).toEqual([
-      'https://soccer.ncfh.net/teams/carmel', 'https://basketball.ncfh.net/teams/carmel',
+      'https://soccer.ncfh.net/teams/carmel', 'https://basketball.ncfh.net/teams/carmel', 'https://volleyball.ncfh.net/teams/carmel',
     ]);
     const catalina = TEAMS.find((t) => t.slug === 'santa-catalina')!;
-    expect(otherSportTeams(catalina.id).map((o) => o.sport)).toEqual(['soccer']);
+    expect(otherSportTeams(catalina.id).map((o) => o.sport)).toEqual(['soccer', 'volleyball']);
     for (const t of TEAMS.filter((t) => !['scval', 'bval', 'pcal'].includes(t.league))) {
       expect(otherSportTeams(t.id), t.slug).toEqual([]);
     }

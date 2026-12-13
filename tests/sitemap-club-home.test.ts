@@ -33,6 +33,9 @@ describe('the volleyball build’s addresses from before the club season’s hom
   let fixed: readonly string[];
   let families: ReturnType<typeof import('../scripts/lib/prerender-expectations').expectedFamilies>;
   let fails: string[];
+  /** Where a renamed game's old segment leads now: its varsity alias (lib/game-urls.ts), its JV rename (lib/jv/jv-aliases.ts). */
+  let aliasTarget: (param: string) => string | undefined;
+  let renamedJv: Readonly<Record<string, string>>;
 
   beforeAll(async () => {
     stubBuild('volleyball');
@@ -44,6 +47,9 @@ describe('the volleyball build’s addresses from before the club season’s hom
     fixed = expectations.FIXED_PAGES;
     fails = [];
     families = expectations.expectedFamilies(data.getSnapshot(), (msg) => fails.push(msg));
+    const table = (await import('../lib/game-urls')).gameAliasTable(data.getSnapshot().games);
+    aliasTarget = (param) => table.get(param);
+    renamedJv = (await import('../lib/jv/jv-aliases')).RENAMED_JV_GAMES;
   });
 
   afterAll(restoreBuild);
@@ -66,7 +72,15 @@ describe('the volleyball build’s addresses from before the club season’s hom
 
   it('is still listed, every address of it, with the club season’s hub and the club calendar beside it', () => {
     const now = new Set(listed);
-    expect(FIXTURE.filter((p) => !now.has(p))).toEqual([]);
+    // A game renamed since (a side joined the registry on 2026-12-13) is listed at its new address, which its old one
+    // is a permanent redirect to (the next test).
+    const listedNow = (p: string) => {
+      const game = /^\/game\/(.+)$/.exec(p);
+      const jv = /^\/jv\/game\/(.+)$/.exec(p);
+      const moved = game ? aliasTarget(game[1]) : jv ? renamedJv[jv[1]] : undefined;
+      return now.has(p) || (moved !== undefined && now.has(game ? `/game/${moved}` : `/jv/game/${moved}`));
+    };
+    expect(FIXTURE.filter((p) => !listedNow(p))).toEqual([]);
     expect(listed).toContain('/club-season');
     expect(listed).toContain('/club-calendar');
   });
@@ -90,8 +104,14 @@ describe('the volleyball build’s addresses from before the club season’s hom
       else if (parts.length === 2 && family === 'teams') ok = within(families.slugs, param);
       else if (parts.length === 2 && family === 'clubs') ok = within(families.clubSlugs, param);
       else if (parts.length === 2 && family === 'scores') ok = within(families.dates, param);
-      else if (parts.length === 2 && family === 'game') ok = within(families.gameParams, param) && !redirected.has(param);
-      else if (parts.length === 3 && family === 'jv' && param === 'game') ok = within(families.jvGameParams, extra);
+      else if (parts.length === 2 && family === 'game') {
+        // A page, or a renamed game's old slug: a permanent redirect (next.config.ts) to the page of that game now.
+        const moved = redirected.has(param) ? aliasTarget(param) : undefined;
+        ok = (within(families.gameParams, param) && !redirected.has(param)) || (moved !== undefined && within(families.gameParams, moved));
+      } else if (parts.length === 3 && family === 'jv' && param === 'game') {
+        const moved = within(families.jvGameParams, extra) ? undefined : renamedJv[extra];
+        ok = within(families.jvGameParams, extra) || (moved !== undefined && within(families.jvGameParams, moved));
+      }
       else ok = false;
       if (!ok) wrong.push(address);
     }

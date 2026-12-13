@@ -3,6 +3,8 @@ import type { NextConfig } from 'next';
 import { awardsRedirects } from './lib/awards';
 import { getGames } from './lib/data';
 import { renamedGameRedirects } from './lib/game-aliases';
+import { renamedJvGameRedirects } from './lib/jv/jv-aliases';
+import { getJvGameBySlug } from './lib/jv/jv';
 import { renamedTeamRedirects } from './lib/team-aliases';
 import { formerSlugRedirects } from './lib/ncva/club-season';
 import { ncvaEvents } from './lib/ncva/ncva';
@@ -131,7 +133,8 @@ const nextConfig: NextConfig = {
    * scripts/smoke-server.sh checks both kinds on all three servers.
    *
    * A team whose slug changed (lib/team-aliases.ts) has the same: its old `/teams/<slug>` and OG image are 308s to
-   * the new ones.
+   * the new ones. So does a JV game page whose slug changed when a side was renamed (lib/jv/jv-aliases.ts): the JV file
+   * keeps no slug history, so those are listed by hand.
    *
    * In volleyball's build, a club team whose slug changed during an NCVA league (a row with no code given one: the
    * event file's `formerSlugs`) has its old season page address 308 to the new one (lib/ncva/club-season.ts
@@ -145,6 +148,7 @@ const nextConfig: NextConfig = {
     return [
       ...renamedGameRedirects(getGames()),
       ...renamedTeamRedirects((slug) => getTeamBySlug(slug) !== undefined),
+      ...renamedJvGameRedirects((slug) => getJvGameBySlug(slug) !== undefined),
       ...awardsRedirects(),
       ...formerSlugRedirects(ncvaEvents(), (slug) => getClub(slug) !== undefined),
     ];

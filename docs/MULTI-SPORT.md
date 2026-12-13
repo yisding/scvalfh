@@ -4,8 +4,8 @@ The owner wants the site to cover more California high school sports, with baske
 This note records how the code divides between sports (an audit of every layer, 2026-11-04) and the
 order of work. The first step, the sport seam in `lib/sports/`, has landed, and so have a soccer
 build, SCVAL girls soccer, 2026-27 ("Girls soccer: SCVAL" below), and a basketball build, SCVAL boys
-basketball, 2026-27 ("Boys basketball: SCVAL" below), and a volleyball build, SCVAL and BVAL girls
-volleyball, 2026 ("Girls volleyball: SCVAL and BVAL" below), and a middle school build read from a league's own site,
+basketball, 2026-27 ("Boys basketball: SCVAL" below), and a volleyball build, girls
+volleyball across the CCS and the AAA, 2026 ("Girls volleyball: SCVAL and BVAL" below), and a middle school build read from a league's own site,
 the VAL's girls soccer, 2026-27 ("Middle school girls soccer: the VAL" below). The rest is a plan.
 
 ## Decision: one sport per build
@@ -457,6 +457,13 @@ now". What made that possible:
 as soccer, in volleyball's own WBAL divisions (60 teams); league matches are read by membership, the corpus was
 recaptured with all four leagues, and a second recruiting round (2026-11-14) covered the new schools (README, "WCAL
 and WBAL in the volleyball build", "Girls volleyball: recruiting").
+
+**The rest of the CCS and the AAA (2026-12-13).** The owner asked for volleyball across all of the CCS and the AAA,
+"like basketball and soccer", independents included. `lib/league-config/volleyball/{pal,sccal,pcal,psal,aaa,independents}.ts`
+and their registries add 100 teams (160 in all), the `sfs` section joins `VOLLEYBALL_SECTIONS`, and four schools join
+`lib/schools/table/ccs.ts`. The season was over, so the data was fetched once with `--force`. Last season's standings
+for these leagues, their recruiting sweep and the PAL's own volleyball documents (its site refuses scripts) are not
+done (README, "The rest of the CCS and the AAA in the volleyball build").
 
 Not done yet: a refit of the rating constants on finished seasons; the CCS Volleyball Bylaws' allocation;
 BVAL's 2025-26 standings; "match" for "game" in the site's own copy; the

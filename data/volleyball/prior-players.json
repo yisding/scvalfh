@@ -1,14 +1,14 @@
 {
   "counts": {
-    "players": 522,
-    "teams": 60,
-    "teamsUnread": 0,
-    "teamsWithNone": 25,
-    "teamsWithPlayers": 35,
-    "withGrade": 517,
-    "withJersey": 513
+    "players": 998,
+    "teams": 160,
+    "teamsUnread": 1,
+    "teamsWithNone": 86,
+    "teamsWithPlayers": 73,
+    "withGrade": 987,
+    "withJersey": 989
   },
-  "fetchedAt": "2026-11-14T16:15:30.444Z",
+  "fetchedAt": "2026-12-13T05:44:25.456Z",
   "season": "25-26",
   "source": {
     "builtBy": "scripts/fetch-prior-players.ts",
@@ -5175,6 +5175,5028 @@
       "slug": "priory",
       "status": "ok",
       "teamId": "b22f99e1-f106-4b39-8d64-35983d4da891"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "frb7tigbqlubb",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/devyn-lee/?careerid=frb7tigbqlubb",
+          "grade": 11,
+          "jersey": "5",
+          "name": "Devyn Lee",
+          "nameFrom": "career-url",
+          "shortName": "D. Lee"
+        },
+        {
+          "careerId": "phv0a003i39bb",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/sophia-mejia/?careerid=phv0a003i39bb",
+          "grade": 10,
+          "jersey": "21",
+          "name": "Sophia Mejia",
+          "nameFrom": "career-url",
+          "shortName": "S. Mejia"
+        },
+        {
+          "careerId": "efus8u31pvem6",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/claire-richards/?careerid=efus8u31pvem6",
+          "grade": 11,
+          "jersey": "3",
+          "name": "Claire Richards",
+          "nameFrom": "career-url",
+          "shortName": "C. Richards"
+        },
+        {
+          "careerId": "r6tru4ujfjv33",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/ashley-alvarez/?careerid=r6tru4ujfjv33",
+          "grade": 12,
+          "jersey": "10",
+          "name": "Ashley Alvarez",
+          "nameFrom": "career-url",
+          "shortName": "A. Alvarez"
+        },
+        {
+          "careerId": "93andlubakiee",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/haley-chun/?careerid=93andlubakiee",
+          "grade": 12,
+          "jersey": "9",
+          "name": "Haley Chun",
+          "nameFrom": "career-url",
+          "shortName": "H. Chun"
+        },
+        {
+          "careerId": "kl1otkku9t4j3",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/olivia-richards/?careerid=kl1otkku9t4j3",
+          "grade": 11,
+          "jersey": "8",
+          "name": "Olivia Richards",
+          "nameFrom": "career-url",
+          "shortName": "O. Richards"
+        },
+        {
+          "careerId": "g5dv6ank68gh1",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/emilia-kunkel/?careerid=g5dv6ank68gh1",
+          "grade": 10,
+          "jersey": "1",
+          "name": "Emilia Kunkel",
+          "nameFrom": "career-url",
+          "shortName": "E. Kunkel"
+        },
+        {
+          "careerId": "ohlj6e3crs3ue",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/poppy-mckenzie/?careerid=ohlj6e3crs3ue",
+          "grade": 10,
+          "jersey": "0",
+          "name": "Poppy McKenzie",
+          "nameFrom": "career-url",
+          "shortName": "P. McKenzie"
+        },
+        {
+          "careerId": "0bip429h5dfee",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/sosefina-tatola/?careerid=0bip429h5dfee",
+          "grade": 12,
+          "jersey": "7",
+          "name": "Sosefina Tatola",
+          "nameFrom": "career-url",
+          "shortName": "S. Tatola"
+        },
+        {
+          "careerId": "jjb8o200mfe66",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/gabriella-xiao/?careerid=jjb8o200mfe66",
+          "grade": 12,
+          "jersey": "13",
+          "name": "Gabriella Xiao",
+          "nameFrom": "career-url",
+          "shortName": "G. Xiao"
+        },
+        {
+          "careerId": "djh8h2v8mn6l5",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/caitlyn-robertson/?careerid=djh8h2v8mn6l5",
+          "grade": 11,
+          "jersey": "11",
+          "name": "Caitlyn Robertson",
+          "nameFrom": "career-url",
+          "shortName": "C. Robertson"
+        },
+        {
+          "careerId": "kqu9t8vulv9ff",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/eseta-nisa/?careerid=kqu9t8vulv9ff",
+          "grade": 9,
+          "jersey": "12",
+          "name": "Eseta Nisa",
+          "nameFrom": "career-url",
+          "shortName": "E. Nisa"
+        },
+        {
+          "careerId": "6ifu2ksd3akvf",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/toli-fa/?careerid=6ifu2ksd3akvf",
+          "grade": 10,
+          "jersey": "4",
+          "name": "Toli Fa",
+          "nameFrom": "career-url",
+          "shortName": "T. Fa"
+        },
+        {
+          "careerId": "ngnonv0t828k4",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/gloria-bayley/?careerid=ngnonv0t828k4",
+          "grade": 10,
+          "jersey": "2",
+          "name": "Gloria Bayley",
+          "nameFrom": "career-url",
+          "shortName": "G. Bayley"
+        },
+        {
+          "careerId": "mublvmcoi4nn7",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/aragon-dons/athletes/kelea-nacua/?careerid=mublvmcoi4nn7",
+          "grade": 12,
+          "jersey": "6",
+          "name": "Kelea Nacua",
+          "nameFrom": "career-url",
+          "shortName": "K. Nacua"
+        }
+      ],
+      "slug": "aragon",
+      "status": "ok",
+      "teamId": "ea49685b-2ffd-4ba3-80c5-d4c1ce3a8fa9"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "rmibp0d15fetd",
+          "careerUrl": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/ava-scatena/?careerid=rmibp0d15fetd",
+          "grade": 12,
+          "jersey": "6",
+          "name": "Ava Scatena",
+          "nameFrom": "career-url",
+          "shortName": "A. Scatena"
+        },
+        {
+          "careerId": "ic337cgqe6s99",
+          "careerUrl": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/addie-uhrich/?careerid=ic337cgqe6s99",
+          "grade": 12,
+          "jersey": "11",
+          "name": "Addie Uhrich",
+          "nameFrom": "career-url",
+          "shortName": "A. Uhrich"
+        },
+        {
+          "careerId": "7scl8q3e2a244",
+          "careerUrl": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/julia-ott/?careerid=7scl8q3e2a244",
+          "grade": 11,
+          "jersey": "5",
+          "name": "Julia Ott",
+          "nameFrom": "career-url",
+          "shortName": "J. Ott"
+        },
+        {
+          "careerId": "glbfhehijplj3",
+          "careerUrl": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/jordan-toomey/?careerid=glbfhehijplj3",
+          "grade": 11,
+          "jersey": "1",
+          "name": "Jordan Toomey",
+          "nameFrom": "career-url",
+          "shortName": "J. Toomey"
+        },
+        {
+          "careerId": "ngprsakkqtssc",
+          "careerUrl": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/sam-hollrah/?careerid=ngprsakkqtssc",
+          "grade": 12,
+          "jersey": "7",
+          "name": "Sam Hollrah",
+          "nameFrom": "career-url",
+          "shortName": "S. Hollrah"
+        },
+        {
+          "careerId": "rhqlgk3oaqhsc",
+          "careerUrl": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/catarina-brione/?careerid=rhqlgk3oaqhsc",
+          "grade": 10,
+          "jersey": "33",
+          "name": "Catarina Brione",
+          "nameFrom": "career-url",
+          "shortName": "C. Brione"
+        },
+        {
+          "careerId": "2h2tnea9gvs99",
+          "careerUrl": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/elaina-newman/?careerid=2h2tnea9gvs99",
+          "grade": 10,
+          "jersey": "3",
+          "name": "Elaina Newman",
+          "nameFrom": "career-url",
+          "shortName": "E. Newman"
+        },
+        {
+          "careerId": "1lsosh6rnc377",
+          "careerUrl": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/karissa-karkazis/?careerid=1lsosh6rnc377",
+          "grade": 11,
+          "jersey": "25",
+          "name": "Karissa Karkazis",
+          "nameFrom": "career-url",
+          "shortName": "K. Karkazis"
+        },
+        {
+          "careerId": "67nnokrqe1dqa",
+          "careerUrl": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/ilsa-carlson/?careerid=67nnokrqe1dqa",
+          "grade": 10,
+          "jersey": "13",
+          "name": "Ilsa Carlson",
+          "nameFrom": "career-url",
+          "shortName": "I. Carlson"
+        },
+        {
+          "careerId": "2kit4nalli0td",
+          "careerUrl": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/katerina-karkazis/?careerid=2kit4nalli0td",
+          "grade": 11,
+          "jersey": "8",
+          "name": "Katerina Karkazis",
+          "nameFrom": "career-url",
+          "shortName": "K. Karkazis"
+        },
+        {
+          "careerId": "7n1rular4tng0",
+          "careerUrl": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/ruby-gemmer/?careerid=7n1rular4tng0",
+          "grade": 11,
+          "jersey": "9",
+          "name": "Ruby Gemmer",
+          "nameFrom": "career-url",
+          "shortName": "R. Gemmer"
+        },
+        {
+          "careerId": "hpdh8mormp2aa",
+          "careerUrl": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/sophia-guzman/?careerid=hpdh8mormp2aa",
+          "grade": 12,
+          "jersey": "15",
+          "name": "Sophia Guzman",
+          "nameFrom": "career-url",
+          "shortName": "S. Guzman"
+        },
+        {
+          "careerId": "9uuvpkvjbgem6",
+          "careerUrl": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/zoey-hakes/?careerid=9uuvpkvjbgem6",
+          "grade": 12,
+          "jersey": "10",
+          "name": "Zoey Hakes",
+          "nameFrom": "career-url",
+          "shortName": "Z. Hakes"
+        },
+        {
+          "careerId": "dlu8o2d8kqcm6",
+          "careerUrl": "https://www.maxpreps.com/ca/burlingame/burlingame-panthers/athletes/kailyn-nyhus/?careerid=dlu8o2d8kqcm6",
+          "grade": 10,
+          "jersey": "4",
+          "name": "Kailyn Nyhus",
+          "nameFrom": "career-url",
+          "shortName": "K. Nyhus"
+        }
+      ],
+      "slug": "burlingame",
+      "status": "ok",
+      "teamId": "e7e9de5f-0d5a-4d23-9e65-def42bf5ebbc"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "2avo7diqblq22",
+          "careerUrl": "https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/daniella-enriquez/?careerid=2avo7diqblq22",
+          "grade": 10,
+          "jersey": "22",
+          "name": "Daniella Enriquez",
+          "nameFrom": "career-url",
+          "shortName": "D. Enriquez"
+        },
+        {
+          "careerId": "j458jc0hb5rqa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/payton-dorsey/?careerid=j458jc0hb5rqa",
+          "grade": 11,
+          "jersey": "10",
+          "name": "Payton Dorsey",
+          "nameFrom": "career-url",
+          "shortName": "P. Dorsey"
+        },
+        {
+          "careerId": "1grm3aaeob099",
+          "careerUrl": "https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/maya-canas/?careerid=1grm3aaeob099",
+          "grade": 11,
+          "jersey": "3",
+          "name": "Maya Canas",
+          "nameFrom": "career-url",
+          "shortName": "M. Canas"
+        },
+        {
+          "careerId": "j9vn4bvvkuin7",
+          "careerUrl": "https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/talia-padilla/?careerid=j9vn4bvvkuin7",
+          "grade": 10,
+          "jersey": "18",
+          "name": "Talia Padilla",
+          "nameFrom": "career-url",
+          "shortName": "T. Padilla"
+        },
+        {
+          "careerId": "svjh3fp3i8kcc",
+          "careerUrl": "https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/alexa-taljedin/?careerid=svjh3fp3i8kcc",
+          "grade": 11,
+          "jersey": "16",
+          "name": "Alexa Taljedin",
+          "nameFrom": "career-url",
+          "shortName": "A. Taljedin"
+        },
+        {
+          "careerId": "qja58lvnmifg0",
+          "careerUrl": "https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/jana-hernandez/?careerid=qja58lvnmifg0",
+          "grade": 12,
+          "jersey": "1",
+          "name": "Jana Hernandez",
+          "nameFrom": "career-url",
+          "shortName": "J. Hernandez"
+        },
+        {
+          "careerId": "tdp8g4gkurk66",
+          "careerUrl": "https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/emelia-singer/?careerid=tdp8g4gkurk66",
+          "grade": 12,
+          "jersey": "9",
+          "name": "Emelia Singer",
+          "nameFrom": "career-url",
+          "shortName": "E. Singer"
+        },
+        {
+          "careerId": "c4rm2a9c7h3k4",
+          "careerUrl": "https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/mia-santos-stevenson/?careerid=c4rm2a9c7h3k4",
+          "grade": 10,
+          "jersey": "12",
+          "name": "Mia Santos-Stevenson",
+          "nameFrom": "career-url",
+          "shortName": "M. Santos-Stevenson"
+        },
+        {
+          "careerId": "ull6424u3cf88",
+          "careerUrl": "https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/logan-scribner/?careerid=ull6424u3cf88",
+          "grade": 12,
+          "jersey": "5",
+          "name": "Logan Scribner",
+          "nameFrom": "career-url",
+          "shortName": "L. Scribner"
+        },
+        {
+          "careerId": "1q0g4m93nlgj3",
+          "careerUrl": "https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/daniella-roberov/?careerid=1q0g4m93nlgj3",
+          "grade": 10,
+          "jersey": "4",
+          "name": "Daniella Roberov",
+          "nameFrom": "career-url",
+          "shortName": "D. Roberov"
+        },
+        {
+          "careerId": "mh91h53796qdd",
+          "careerUrl": "https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/miya-sekioka/?careerid=mh91h53796qdd",
+          "grade": 11,
+          "jersey": "8",
+          "name": "Miya Sekioka",
+          "nameFrom": "career-url",
+          "shortName": "M. Sekioka"
+        },
+        {
+          "careerId": "l2vfn40boe777",
+          "careerUrl": "https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/ella-shin/?careerid=l2vfn40boe777",
+          "grade": 10,
+          "jersey": "6",
+          "name": "Ella Shin",
+          "nameFrom": "career-url",
+          "shortName": "E. Shin"
+        },
+        {
+          "careerId": "v8uh1juesmrqa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-bruno/capuchino-mustangs/athletes/cameron-luz/?careerid=v8uh1juesmrqa",
+          "grade": 11,
+          "jersey": "2",
+          "name": "Cameron Luz",
+          "nameFrom": "career-url",
+          "shortName": "C. Luz"
+        }
+      ],
+      "slug": "capuchino",
+      "status": "ok",
+      "teamId": "410b7fd0-8dfd-4912-9563-468206e7e75a"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "carlmont",
+      "status": "none",
+      "teamId": "74939af2-b0e3-417e-8e46-2222fbb6d0eb"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "o5om4le4mbvl5",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/valentina-marzocca/?careerid=o5om4le4mbvl5",
+          "grade": 11,
+          "jersey": "1",
+          "name": "Valentina Marzocca",
+          "nameFrom": "career-url",
+          "shortName": "V. Marzocca"
+        },
+        {
+          "careerId": "0hk42b1f2lkl5",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/indie-glafkides/?careerid=0hk42b1f2lkl5",
+          "grade": 11,
+          "jersey": "10",
+          "name": "Indie Glafkides",
+          "nameFrom": "career-url",
+          "shortName": "I. Glafkides"
+        },
+        {
+          "careerId": "9g14i4ob1itj3",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/ginger-sullivan/?careerid=9g14i4ob1itj3",
+          "grade": 12,
+          "jersey": "27",
+          "name": "Ginger Sullivan",
+          "nameFrom": "career-url",
+          "shortName": "G. Sullivan"
+        },
+        {
+          "careerId": "mutmfq7rcu6h1",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/caoimhe-gallagher/?careerid=mutmfq7rcu6h1",
+          "grade": 10,
+          "jersey": "16",
+          "name": "Caoimhe Gallagher",
+          "nameFrom": "career-url",
+          "shortName": "C. Gallagher"
+        },
+        {
+          "careerId": "djtd89ksgdhi2",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/charlotte-cuvelier/?careerid=djtd89ksgdhi2",
+          "grade": 11,
+          "jersey": "23",
+          "name": "Charlotte Cuvelier",
+          "nameFrom": "career-url",
+          "shortName": "C. Cuvelier"
+        },
+        {
+          "careerId": "5acp0iuo97bdd",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/erris-gallagher/?careerid=5acp0iuo97bdd",
+          "grade": 12,
+          "jersey": "18",
+          "name": "Erris Gallagher",
+          "nameFrom": "career-url",
+          "shortName": "E. Gallagher"
+        },
+        {
+          "careerId": "ajc5vavtmikn7",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/ally-vargas/?careerid=ajc5vavtmikn7",
+          "grade": 11,
+          "jersey": "2",
+          "name": "Ally Vargas",
+          "nameFrom": "career-url",
+          "shortName": "A. Vargas"
+        },
+        {
+          "careerId": "sm110gh7lcu77",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/hallie-unruh/?careerid=sm110gh7lcu77",
+          "grade": 10,
+          "jersey": "17",
+          "name": "Hallie Unruh",
+          "nameFrom": "career-url",
+          "shortName": "H. Unruh"
+        },
+        {
+          "careerId": "s978027s3ork4",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/julia-qaquandah/?careerid=s978027s3ork4",
+          "grade": 12,
+          "jersey": "20",
+          "name": "Julia Qaquandah",
+          "nameFrom": "career-url",
+          "shortName": "J. Qaquandah"
+        },
+        {
+          "careerId": "e0ah36tbduk11",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/lily-harrison/?careerid=e0ah36tbduk11",
+          "grade": 12,
+          "jersey": "42",
+          "name": "Lily Harrison",
+          "nameFrom": "career-url",
+          "shortName": "L. Harrison"
+        },
+        {
+          "careerId": "i4d1elim09oee",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/grace-angelini/?careerid=i4d1elim09oee",
+          "grade": 11,
+          "jersey": "13",
+          "name": "Grace Angelini",
+          "nameFrom": "career-url",
+          "shortName": "G. Angelini"
+        },
+        {
+          "careerId": "molngav87r488",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/sofia-tsatsaronis/?careerid=molngav87r488",
+          "grade": 11,
+          "jersey": "11",
+          "name": "Sofia Tsatsaronis",
+          "nameFrom": "career-url",
+          "shortName": "S. Tsatsaronis"
+        },
+        {
+          "careerId": "8mrp6qprgfr44",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/hawthorn-sell/?careerid=8mrp6qprgfr44",
+          "grade": 11,
+          "jersey": "4",
+          "name": "Hawthorn Sell",
+          "nameFrom": "career-url",
+          "shortName": "H. Sell"
+        },
+        {
+          "careerId": "r514fv8mabhee",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/kaylie-muth/?careerid=r514fv8mabhee",
+          "grade": 11,
+          "jersey": "12",
+          "name": "Kaylie Muth",
+          "nameFrom": "career-url",
+          "shortName": "K. Muth"
+        },
+        {
+          "careerId": "4uo72tihc1g11",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/paisley-harris/?careerid=4uo72tihc1g11",
+          "grade": 11,
+          "jersey": "19",
+          "name": "Paisley Harris",
+          "nameFrom": "career-url",
+          "shortName": "P. Harris"
+        },
+        {
+          "careerId": "ki32hls8ab2g0",
+          "careerUrl": "https://www.maxpreps.com/ca/half-moon-bay/half-moon-bay-cougars/athletes/sola-polonchek/?careerid=ki32hls8ab2g0",
+          "grade": 11,
+          "jersey": "3",
+          "name": "Sola Polonchek",
+          "nameFrom": "career-url",
+          "shortName": "S. Polonchek"
+        }
+      ],
+      "slug": "half-moon-bay",
+      "status": "ok",
+      "teamId": "700a8b1d-c836-44f0-9b24-c255c186d926"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "t4tu5guddvdg0",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/sophia-ellingworth/?careerid=t4tu5guddvdg0",
+          "grade": 11,
+          "jersey": "17",
+          "name": "Sophia Ellingworth",
+          "nameFrom": "career-url",
+          "shortName": "S. Ellingworth"
+        },
+        {
+          "careerId": "ni93e53p2bvqa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/kaylani-kirby/?careerid=ni93e53p2bvqa",
+          "grade": 12,
+          "jersey": "16",
+          "name": "Kaylani Kirby",
+          "nameFrom": "career-url",
+          "shortName": "K. Kirby"
+        },
+        {
+          "careerId": "ud6kv1t7d0ubb",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/kayla-somoza/?careerid=ud6kv1t7d0ubb",
+          "grade": 12,
+          "jersey": "8",
+          "name": "Kayla Somoza",
+          "nameFrom": "career-url",
+          "shortName": "K. Somoza"
+        },
+        {
+          "careerId": "l4b20l2j22gaa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/keily-choy/?careerid=l4b20l2j22gaa",
+          "grade": 12,
+          "jersey": "15",
+          "name": "Keily Choy",
+          "nameFrom": "career-url",
+          "shortName": "K. Choy"
+        },
+        {
+          "careerId": "75bogj9p2lqqa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/heayam-abulebdeh/?careerid=75bogj9p2lqqa",
+          "grade": 12,
+          "jersey": "13",
+          "name": "Heayam Abulebdeh",
+          "nameFrom": "career-url",
+          "shortName": "H. Abulebdeh"
+        },
+        {
+          "careerId": "n79rff5lbea55",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/gianna-morrow/?careerid=n79rff5lbea55",
+          "grade": 12,
+          "jersey": "11",
+          "name": "Gianna Morrow",
+          "nameFrom": "career-url",
+          "shortName": "G. Morrow"
+        },
+        {
+          "careerId": "5bt3fknuk80aa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/chloe-armstrong/?careerid=5bt3fknuk80aa",
+          "grade": 12,
+          "jersey": "1",
+          "name": "Chloe Armstrong",
+          "nameFrom": "career-url",
+          "shortName": "C. Armstrong"
+        },
+        {
+          "careerId": "v2mf3ibhitp88",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/ella-schuhmacher/?careerid=v2mf3ibhitp88",
+          "grade": 12,
+          "jersey": "14",
+          "name": "Ella Schuhmacher",
+          "nameFrom": "career-url",
+          "shortName": "E. Schuhmacher"
+        },
+        {
+          "careerId": "ek5o3sl09ju66",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/amelie-jensen/?careerid=ek5o3sl09ju66",
+          "grade": 12,
+          "jersey": "4",
+          "name": "Amelie Jensen",
+          "nameFrom": "career-url",
+          "shortName": "A. Jensen"
+        },
+        {
+          "careerId": "cj7tuhs3tqp66",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/ally-lips/?careerid=cj7tuhs3tqp66",
+          "grade": 11,
+          "jersey": "12",
+          "name": "Ally Lips",
+          "nameFrom": "career-url",
+          "shortName": "A. Lips"
+        },
+        {
+          "careerId": "00dtpbcdvrdaa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/kamille-bautista-leung/?careerid=00dtpbcdvrdaa",
+          "grade": 10,
+          "jersey": "6",
+          "name": "Kamille Bautista-Leung",
+          "nameFrom": "career-url",
+          "shortName": "K. Bautista-Leung"
+        },
+        {
+          "careerId": "8np58rnfrs533",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/eliza-bell/?careerid=8np58rnfrs533",
+          "grade": 12,
+          "jersey": "9",
+          "name": "Eliza Bell",
+          "nameFrom": "career-url",
+          "shortName": "E. Bell"
+        },
+        {
+          "careerId": "jjj9n9p8mql11",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/kealani-alvarez/?careerid=jjj9n9p8mql11",
+          "grade": 12,
+          "jersey": "3",
+          "name": "Kealani Alvarez",
+          "nameFrom": "career-url",
+          "shortName": "K. Alvarez"
+        },
+        {
+          "careerId": "c3mjbllv9mc55",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/kayla-tam/?careerid=c3mjbllv9mc55",
+          "grade": 10,
+          "jersey": "2",
+          "name": "Kayla Tam",
+          "nameFrom": "career-url",
+          "shortName": "K. Tam"
+        },
+        {
+          "careerId": "bo6qbl3e634h1",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/nicole-lee/?careerid=bo6qbl3e634h1",
+          "grade": 11,
+          "jersey": "7",
+          "name": "Nicole Lee",
+          "nameFrom": "career-url",
+          "shortName": "N. Lee"
+        },
+        {
+          "careerId": "gker6h9187pl5",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/mia-demartini/?careerid=gker6h9187pl5",
+          "grade": 12,
+          "jersey": "5",
+          "name": "Mia DeMartini",
+          "nameFrom": "career-url",
+          "shortName": "M. DeMartini"
+        },
+        {
+          "careerId": "t3ls5dqgpi4ee",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/hillsdale-fighting-knights/athletes/brooke-weaver/?careerid=t3ls5dqgpi4ee",
+          "grade": 12,
+          "jersey": "10",
+          "name": "Brooke Weaver",
+          "nameFrom": "career-url",
+          "shortName": "B. Weaver"
+        }
+      ],
+      "slug": "hillsdale",
+      "status": "ok",
+      "teamId": "fb747c6f-7019-4f7c-bfde-e7412e2627b6"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "mbutjipu9av99",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/kayla-greenbaum/?careerid=mbutjipu9av99",
+          "grade": 12,
+          "jersey": "14",
+          "name": "Kayla Greenbaum",
+          "nameFrom": "career-url",
+          "shortName": "K. Greenbaum"
+        },
+        {
+          "careerId": "u8r5vomr9t8l5",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/jocelyn-chang/?careerid=u8r5vomr9t8l5",
+          "grade": 12,
+          "jersey": "9",
+          "name": "Jocelyn Chang",
+          "nameFrom": "career-url",
+          "shortName": "J. Chang"
+        },
+        {
+          "careerId": "lmgvac253a3o8",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/ruby-stone/?careerid=lmgvac253a3o8",
+          "grade": 12,
+          "jersey": "8",
+          "name": "Ruby Stone",
+          "nameFrom": "career-url",
+          "shortName": "R. Stone"
+        },
+        {
+          "careerId": "1jj584epv8qtd",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/kylie-winters/?careerid=1jj584epv8qtd",
+          "grade": 12,
+          "jersey": "4",
+          "name": "Kylie Winters",
+          "nameFrom": "career-url",
+          "shortName": "K. Winters"
+        },
+        {
+          "careerId": "0dshn0rfglhaa",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/lily-jacobi/?careerid=0dshn0rfglhaa",
+          "grade": 12,
+          "jersey": "11",
+          "name": "Lily Jacobi",
+          "nameFrom": "career-url",
+          "shortName": "L. Jacobi"
+        },
+        {
+          "careerId": "qa1arvbv5cek4",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/tamara-rubinsky/?careerid=qa1arvbv5cek4",
+          "grade": 12,
+          "jersey": "2",
+          "name": "Tamara Rubinsky",
+          "nameFrom": "career-url",
+          "shortName": "T. Rubinsky"
+        },
+        {
+          "careerId": "2pakjga1dkrp9",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/sophie-marks/?careerid=2pakjga1dkrp9",
+          "grade": 11,
+          "jersey": "7",
+          "name": "Sophie Marks",
+          "nameFrom": "career-url",
+          "shortName": "S. Marks"
+        },
+        {
+          "careerId": "jjqsbhqbdhfff",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/louisa-king/?careerid=jjqsbhqbdhfff",
+          "grade": 11,
+          "jersey": "5",
+          "name": "Louisa King",
+          "nameFrom": "career-url",
+          "shortName": "L. King"
+        },
+        {
+          "careerId": "nmk235us475ff",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/addison-moeller/?careerid=nmk235us475ff",
+          "grade": 11,
+          "jersey": "15",
+          "name": "Addison Moeller",
+          "nameFrom": "career-url",
+          "shortName": "A. Moeller"
+        },
+        {
+          "careerId": "vkeajcdabda88",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/johanna-key/?careerid=vkeajcdabda88",
+          "grade": 10,
+          "jersey": "16",
+          "name": "Johanna Key",
+          "nameFrom": "career-url",
+          "shortName": "J. Key"
+        },
+        {
+          "careerId": "kqmbpav944ptd",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/teagan-forcier-koranda/?careerid=kqmbpav944ptd",
+          "grade": 10,
+          "jersey": "12",
+          "name": "Teagan Forcier-Koranda",
+          "nameFrom": "career-url",
+          "shortName": "T. Forcier-Koranda"
+        },
+        {
+          "careerId": "2273c8u5cv7i2",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/calista-chou/?careerid=2273c8u5cv7i2",
+          "grade": 9,
+          "jersey": "3",
+          "name": "Calista Chou",
+          "nameFrom": "career-url",
+          "shortName": "C. Chou"
+        },
+        {
+          "careerId": "llpijcr0dpf44",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/julinka-pang/?careerid=llpijcr0dpf44",
+          "grade": 11,
+          "jersey": "17",
+          "name": "Julinka Pang",
+          "nameFrom": "career-url",
+          "shortName": "J. Pang"
+        },
+        {
+          "careerId": "ptq2ncvgbjpp9",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/emerson-edwards/?careerid=ptq2ncvgbjpp9",
+          "grade": 10,
+          "jersey": "18",
+          "name": "Emerson Edwards",
+          "nameFrom": "career-url",
+          "shortName": "E. Edwards"
+        },
+        {
+          "careerId": "m9i7ko2avei55",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/gabriella-lowe/?careerid=m9i7ko2avei55",
+          "grade": 10,
+          "jersey": "6",
+          "name": "Gabriella Lowe",
+          "nameFrom": "career-url",
+          "shortName": "G. Lowe"
+        },
+        {
+          "careerId": "kgnnd6fsj7733",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/kylie-lam/?careerid=kgnnd6fsj7733",
+          "grade": 11,
+          "jersey": "10",
+          "name": "Kylie Lam",
+          "nameFrom": "career-url",
+          "shortName": "K. Lam"
+        },
+        {
+          "careerId": "jl54s93sp5po8",
+          "careerUrl": "https://www.maxpreps.com/ca/atherton/menlo-atherton-m-a-bears/athletes/claire-gracia/?careerid=jl54s93sp5po8",
+          "grade": 11,
+          "jersey": "1",
+          "name": "Claire Gracia",
+          "nameFrom": "career-url",
+          "shortName": "C. Gracia"
+        }
+      ],
+      "slug": "menlo-atherton",
+      "status": "ok",
+      "teamId": "1a39c6b4-e457-463a-9cfc-8dc568876c5a"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "u81igipb3o5j3",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/annika-mock/?careerid=u81igipb3o5j3",
+          "grade": 10,
+          "jersey": "8",
+          "name": "Annika Mock",
+          "nameFrom": "career-url",
+          "shortName": "A. Mock"
+        },
+        {
+          "careerId": "ugt7t5uqt6fg0",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/karina-kumar/?careerid=ugt7t5uqt6fg0",
+          "grade": 11,
+          "jersey": "2",
+          "name": "Karina Kumar",
+          "nameFrom": "career-url",
+          "shortName": "K. Kumar"
+        },
+        {
+          "careerId": "dpjj5c8daidcc",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/joslin-fiel/?careerid=dpjj5c8daidcc",
+          "grade": 12,
+          "jersey": "5",
+          "name": "Joslin Fiel",
+          "nameFrom": "career-url",
+          "shortName": "J. Fiel"
+        },
+        {
+          "careerId": "q3825msa4aarb",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/grace-popler/?careerid=q3825msa4aarb",
+          "grade": 10,
+          "jersey": "1",
+          "name": "Grace Popler",
+          "nameFrom": "career-url",
+          "shortName": "G. Popler"
+        },
+        {
+          "careerId": "2e7tnb4fpmhaa",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/oceane-lacasse/?careerid=2e7tnb4fpmhaa",
+          "grade": 11,
+          "jersey": "6",
+          "name": "Oceane Lacasse",
+          "nameFrom": "career-url",
+          "shortName": "O. Lacasse"
+        },
+        {
+          "careerId": "aakrcdr0rs2k4",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/bayla-jennings/?careerid=aakrcdr0rs2k4",
+          "grade": 10,
+          "jersey": "10",
+          "name": "Bayla Jennings",
+          "nameFrom": "career-url",
+          "shortName": "B. Jennings"
+        },
+        {
+          "careerId": "d0fb800qegjvf",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/samantha-mcmurtry/?careerid=d0fb800qegjvf",
+          "grade": 10,
+          "jersey": "11",
+          "name": "Samantha McMurtry",
+          "nameFrom": "career-url",
+          "shortName": "S. McMurtry"
+        },
+        {
+          "careerId": "968in628qojsc",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/allie-reyes/?careerid=968in628qojsc",
+          "grade": 12,
+          "jersey": "12",
+          "name": "Allie Reyes",
+          "nameFrom": "career-url",
+          "shortName": "A. Reyes"
+        },
+        {
+          "careerId": "o6ovsqgcvhl88",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/yanely-rodriguez/?careerid=o6ovsqgcvhl88",
+          "grade": 9,
+          "jersey": "21",
+          "name": "Yanely Rodriguez",
+          "nameFrom": "career-url",
+          "shortName": "Y. Rodriguez"
+        },
+        {
+          "careerId": "obr6g7fpq96rb",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/alyssa-petit/?careerid=obr6g7fpq96rb",
+          "grade": 11,
+          "jersey": "3",
+          "name": "Alyssa Petit",
+          "nameFrom": "career-url",
+          "shortName": "A. Petit"
+        },
+        {
+          "careerId": "q8oj09iq5mi55",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/katalina-tuipulotu/?careerid=q8oj09iq5mi55",
+          "grade": 12,
+          "jersey": "24",
+          "name": "Katalina Tuipulotu",
+          "nameFrom": "career-url",
+          "shortName": "K. Tuipulotu"
+        },
+        {
+          "careerId": "7ufptfma3ea88",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/kiera-winters/?careerid=7ufptfma3ea88",
+          "grade": 10,
+          "jersey": "4",
+          "name": "Kiera Winters",
+          "nameFrom": "career-url",
+          "shortName": "K. Winters"
+        },
+        {
+          "careerId": "2klf71anadkk4",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/jayda-mcglennon/?careerid=2klf71anadkk4",
+          "grade": 11,
+          "jersey": "22",
+          "name": "Jayda McGlennon",
+          "nameFrom": "career-url",
+          "shortName": "J. McGlennon"
+        },
+        {
+          "careerId": "fah4tlo0138sc",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/sequoia-ravens/athletes/maya-matossian/?careerid=fah4tlo0138sc",
+          "grade": 11,
+          "jersey": "23",
+          "name": "Maya Matossian",
+          "nameFrom": "career-url",
+          "shortName": "M. Matossian"
+        }
+      ],
+      "slug": "sequoia",
+      "status": "ok",
+      "teamId": "2f946069-e32d-4680-8027-3a77cdb0f2a1"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "el-camino-ssf",
+      "status": "none",
+      "teamId": "f78ab2a3-b319-43a1-9bc4-29b19ec87189"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "jefferson",
+      "status": "none",
+      "teamId": "c88b0d9e-48e6-4dc5-86b0-274410c5823a"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "bv0nt2f4opr33",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/sarafina-cabatic/?careerid=bv0nt2f4opr33",
+          "grade": 10,
+          "jersey": "3",
+          "name": "Sarafina Cabatic",
+          "nameFrom": "career-url",
+          "shortName": "S. Cabatic"
+        },
+        {
+          "careerId": "t96l1mh4famk4",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/abigail-purvey/?careerid=t96l1mh4famk4",
+          "grade": 11,
+          "jersey": "24",
+          "name": "Abigail Purvey",
+          "nameFrom": "career-url",
+          "shortName": "A. Purvey"
+        },
+        {
+          "careerId": "kpsomqkaft0j3",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/miila-hassan/?careerid=kpsomqkaft0j3",
+          "grade": 11,
+          "jersey": "17",
+          "name": "Miila Hassan",
+          "nameFrom": "career-url",
+          "shortName": "M. Hassan"
+        },
+        {
+          "careerId": "m5svsmk5g2u22",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/noelle-young/?careerid=m5svsmk5g2u22",
+          "grade": 12,
+          "jersey": "2",
+          "name": "Noelle Young",
+          "nameFrom": "career-url",
+          "shortName": "N. Young"
+        },
+        {
+          "careerId": "h51qmod7iaeff",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/tiffany-siu/?careerid=h51qmod7iaeff",
+          "grade": 11,
+          "jersey": "7",
+          "name": "Tiffany Siu",
+          "nameFrom": "career-url",
+          "shortName": "T. Siu"
+        },
+        {
+          "careerId": "gvjt4fvke2cj3",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/burtei-battulga/?careerid=gvjt4fvke2cj3",
+          "grade": 12,
+          "jersey": "16",
+          "name": "Burtei Battulga",
+          "nameFrom": "career-url",
+          "shortName": "B. Battulga"
+        },
+        {
+          "careerId": "mqcin6d3ul688",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/emma-wengler/?careerid=mqcin6d3ul688",
+          "grade": 9,
+          "jersey": "13",
+          "name": "Emma Wengler",
+          "nameFrom": "career-url",
+          "shortName": "E. Wengler"
+        },
+        {
+          "careerId": "jkrfqlm9mk1h1",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/charlise-lee/?careerid=jkrfqlm9mk1h1",
+          "grade": 9,
+          "jersey": "10",
+          "name": "Charlise Lee",
+          "nameFrom": "career-url",
+          "shortName": "C. Lee"
+        },
+        {
+          "careerId": "fp9s9qrav0mcc",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/kara-da-luz/?careerid=fp9s9qrav0mcc",
+          "grade": 10,
+          "jersey": "9",
+          "name": "Kara da Luz",
+          "nameFrom": "career-url",
+          "shortName": "K. da Luz"
+        },
+        {
+          "careerId": "lf2rp5iv5hml5",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/chloe-wong/?careerid=lf2rp5iv5hml5",
+          "grade": 12,
+          "jersey": "6",
+          "name": "Chloe Wong",
+          "nameFrom": "career-url",
+          "shortName": "C. Wong"
+        },
+        {
+          "careerId": "dpblr8j9pdnp9",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/sherrilyn-won/?careerid=dpblr8j9pdnp9",
+          "grade": 12,
+          "jersey": "12",
+          "name": "Sherrilyn Won",
+          "nameFrom": "career-url",
+          "shortName": "S. Won"
+        },
+        {
+          "careerId": "1kienvisvqotd",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/reanna-ng/?careerid=1kienvisvqotd",
+          "grade": 11,
+          "jersey": "1",
+          "name": "Reanna Ng",
+          "nameFrom": "career-url",
+          "shortName": "R. Ng"
+        },
+        {
+          "careerId": "m2dg0qtc9r2ee",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/yvie-trinh/?careerid=m2dg0qtc9r2ee",
+          "grade": 11,
+          "jersey": "20",
+          "name": "Yvie Trinh",
+          "nameFrom": "career-url",
+          "shortName": "Y. Trinh"
+        },
+        {
+          "careerId": "boqnrej01vbue",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/pari-xiao/?careerid=boqnrej01vbue",
+          "grade": 10,
+          "jersey": "5",
+          "name": "Pari Xiao",
+          "nameFrom": "career-url",
+          "shortName": "P. Xiao"
+        },
+        {
+          "careerId": "l5ovtgpuu0jj3",
+          "careerUrl": "https://www.maxpreps.com/ca/millbrae/mills-vikings/athletes/lauren-nishimura/?careerid=l5ovtgpuu0jj3",
+          "grade": 9,
+          "jersey": "11",
+          "name": "Lauren Nishimura",
+          "nameFrom": "career-url",
+          "shortName": "L. Nishimura"
+        }
+      ],
+      "slug": "mills",
+      "status": "ok",
+      "teamId": "b15b7b84-7935-47d0-ba1d-21dcbb513666"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "san-mateo",
+      "status": "none",
+      "teamId": "55853f70-2545-4bfe-a107-4142093e929a"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "south-san-francisco",
+      "status": "none",
+      "teamId": "4bd3309b-73f2-4f94-bfc1-632440acefc3"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "terra-nova",
+      "status": "none",
+      "teamId": "1a9eb7d4-e018-4d80-9059-2c5b6e13ec34"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "westmoor",
+      "status": "none",
+      "teamId": "d4260a64-7216-4919-8a8f-678899199df8"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "woodside",
+      "status": "none",
+      "teamId": "a35649f4-23d3-4986-bf27-8b517521d021"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "dkd9q9g10m8o8",
+          "careerUrl": "https://www.maxpreps.com/ca/aptos/aptos-mariners/athletes/sienna-fozzati/?careerid=dkd9q9g10m8o8",
+          "grade": 9,
+          "jersey": "9",
+          "name": "Sienna Fozzati",
+          "nameFrom": "career-url",
+          "shortName": "S. Fozzati"
+        },
+        {
+          "careerId": "k0sf4ku33i888",
+          "careerUrl": "https://www.maxpreps.com/ca/aptos/aptos-mariners/athletes/isabella-magana/?careerid=k0sf4ku33i888",
+          "grade": 11,
+          "jersey": "11",
+          "name": "Isabella Magana",
+          "nameFrom": "career-url",
+          "shortName": "I. Magana"
+        },
+        {
+          "careerId": "2oq0lhtfib833",
+          "careerUrl": "https://www.maxpreps.com/ca/aptos/aptos-mariners/athletes/ellie-hardesty/?careerid=2oq0lhtfib833",
+          "grade": 9,
+          "jersey": "10",
+          "name": "Ellie Hardesty",
+          "nameFrom": "career-url",
+          "shortName": "E. Hardesty"
+        },
+        {
+          "careerId": "ekagclfo7v644",
+          "careerUrl": "https://www.maxpreps.com/ca/aptos/aptos-mariners/athletes/reva-frej/?careerid=ekagclfo7v644",
+          "grade": 11,
+          "jersey": "3",
+          "name": "Reva Frej",
+          "nameFrom": "career-url",
+          "shortName": "R. Frej"
+        },
+        {
+          "careerId": "qilgkp56tkbg0",
+          "careerUrl": "https://www.maxpreps.com/ca/aptos/aptos-mariners/athletes/sophie-liu/?careerid=qilgkp56tkbg0",
+          "grade": 9,
+          "jersey": "13",
+          "name": "Sophie Liu",
+          "nameFrom": "career-url",
+          "shortName": "S. Liu"
+        },
+        {
+          "careerId": "g56gh4cvvu4n7",
+          "careerUrl": "https://www.maxpreps.com/ca/aptos/aptos-mariners/athletes/kenzie-smith/?careerid=g56gh4cvvu4n7",
+          "grade": 11,
+          "jersey": "2",
+          "name": "Kenzie Smith",
+          "nameFrom": "career-url",
+          "shortName": "K. Smith"
+        },
+        {
+          "careerId": "hmvaekmij3ci2",
+          "careerUrl": "https://www.maxpreps.com/ca/aptos/aptos-mariners/athletes/ella-dueck/?careerid=hmvaekmij3ci2",
+          "grade": 10,
+          "jersey": "7",
+          "name": "Ella Dueck",
+          "nameFrom": "career-url",
+          "shortName": "E. Dueck"
+        },
+        {
+          "careerId": "jiui09jtfdo77",
+          "careerUrl": "https://www.maxpreps.com/ca/aptos/aptos-mariners/athletes/emily-mumford/?careerid=jiui09jtfdo77",
+          "grade": 9,
+          "jersey": "8",
+          "name": "Emily Mumford",
+          "nameFrom": "career-url",
+          "shortName": "E. Mumford"
+        },
+        {
+          "careerId": "dq7jhdqua0v99",
+          "careerUrl": "https://www.maxpreps.com/ca/aptos/aptos-mariners/athletes/elle-mumford/?careerid=dq7jhdqua0v99",
+          "grade": 10,
+          "jersey": "6",
+          "name": "Elle Mumford",
+          "nameFrom": "career-url",
+          "shortName": "E. Mumford"
+        }
+      ],
+      "slug": "aptos",
+      "status": "ok",
+      "teamId": "ebb8c443-1d2c-41d8-b859-67bce76d43b2"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "harbor",
+      "status": "none",
+      "teamId": "f0378a8c-c57d-4759-a27b-d53843f786a5"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "53cp47g1rvqff",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/mt-madonna-hawks/athletes/marlowe-yen/?careerid=53cp47g1rvqff",
+          "grade": 11,
+          "jersey": "11",
+          "name": "Marlowe Yen",
+          "nameFrom": "career-url",
+          "shortName": "M. Yen"
+        },
+        {
+          "careerId": "rfggdfhg1rom6",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/mt-madonna-hawks/athletes/victory-guilizia/?careerid=rfggdfhg1rom6",
+          "grade": 12,
+          "jersey": "4",
+          "name": "Victory Guilizia",
+          "nameFrom": "career-url",
+          "shortName": "V. Guilizia"
+        },
+        {
+          "careerId": "tces3nis5omj3",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/mt-madonna-hawks/athletes/jade-mcreynolds/?careerid=tces3nis5omj3",
+          "grade": 11,
+          "jersey": "23",
+          "name": "Jade McReynolds",
+          "nameFrom": "career-url",
+          "shortName": "J. McReynolds"
+        },
+        {
+          "careerId": "lb0s5n8t2vep9",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/mt-madonna-hawks/athletes/cadence-bar/?careerid=lb0s5n8t2vep9",
+          "grade": 9,
+          "jersey": "25",
+          "name": "Cadence Bar",
+          "nameFrom": "career-url",
+          "shortName": "C. Bar"
+        },
+        {
+          "careerId": "bqh7vt7i65kh1",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/mt-madonna-hawks/athletes/corwyn-harris/?careerid=bqh7vt7i65kh1",
+          "grade": 10,
+          "jersey": "3",
+          "name": "Corwyn Harris",
+          "nameFrom": "career-url",
+          "shortName": "C. Harris"
+        },
+        {
+          "careerId": "upgclce96l3qa",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/mt-madonna-hawks/athletes/gianna-clayton-holmsdahl/?careerid=upgclce96l3qa",
+          "grade": 9,
+          "jersey": "8",
+          "name": "Gianna Clayton-Holmsdahl",
+          "nameFrom": "career-url",
+          "shortName": "G. Clayton-Holmsdahl"
+        },
+        {
+          "careerId": "39hpumnhuk4sc",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/mt-madonna-hawks/athletes/eva-melton/?careerid=39hpumnhuk4sc",
+          "grade": 9,
+          "jersey": "16",
+          "name": "Eva Melton",
+          "nameFrom": "career-url",
+          "shortName": "E. Melton"
+        },
+        {
+          "careerId": "64qsktuf2di88",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/mt-madonna-hawks/athletes/rosemary-konviser/?careerid=64qsktuf2di88",
+          "grade": 12,
+          "jersey": "5",
+          "name": "Rosemary Konviser",
+          "nameFrom": "career-url",
+          "shortName": "R. Konviser"
+        },
+        {
+          "careerId": "f88bnf6e9ql33",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/mt-madonna-hawks/athletes/minami-wu/?careerid=f88bnf6e9ql33",
+          "grade": 10,
+          "jersey": "18",
+          "name": "Minami Wu",
+          "nameFrom": "career-url",
+          "shortName": "M. Wu"
+        },
+        {
+          "careerId": "412mihcliscdd",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/mt-madonna-hawks/athletes/leyla-klosinski/?careerid=412mihcliscdd",
+          "grade": 9,
+          "jersey": "19",
+          "name": "Leyla Klosinski",
+          "nameFrom": "career-url",
+          "shortName": "L. Klosinski"
+        }
+      ],
+      "slug": "mt-madonna",
+      "status": "ok",
+      "teamId": "2d8a130c-ec60-473d-941c-49fc2090cd23"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "ltoppv4j8gpqa",
+          "careerUrl": "https://www.maxpreps.com/ca/felton/san-lorenzo-valley-cougars/athletes/lydia-bird/?careerid=ltoppv4j8gpqa",
+          "grade": 11,
+          "jersey": "5",
+          "name": "Lydia Bird",
+          "nameFrom": "career-url",
+          "shortName": "L. Bird"
+        },
+        {
+          "careerId": "egfom2j8ttim6",
+          "careerUrl": "https://www.maxpreps.com/ca/felton/san-lorenzo-valley-cougars/athletes/mckenna-mikkelson/?careerid=egfom2j8ttim6",
+          "grade": 12,
+          "jersey": "3",
+          "name": "McKenna Mikkelson",
+          "nameFrom": "career-url",
+          "shortName": "M. Mikkelson"
+        },
+        {
+          "careerId": "ubsiqu1i2dbg0",
+          "careerUrl": "https://www.maxpreps.com/ca/felton/san-lorenzo-valley-cougars/athletes/taylor-kievlan/?careerid=ubsiqu1i2dbg0",
+          "grade": 10,
+          "jersey": "15",
+          "name": "Taylor Kievlan",
+          "nameFrom": "career-url",
+          "shortName": "T. Kievlan"
+        },
+        {
+          "careerId": "bk7uf9spi7ql5",
+          "careerUrl": "https://www.maxpreps.com/ca/felton/san-lorenzo-valley-cougars/athletes/brooke-reed/?careerid=bk7uf9spi7ql5",
+          "grade": 12,
+          "jersey": "2",
+          "name": "Brooke Reed",
+          "nameFrom": "career-url",
+          "shortName": "B. Reed"
+        },
+        {
+          "careerId": "ers4iotgltmvf",
+          "careerUrl": "https://www.maxpreps.com/ca/felton/san-lorenzo-valley-cougars/athletes/viola-steele/?careerid=ers4iotgltmvf",
+          "grade": 11,
+          "jersey": "6",
+          "name": "Viola Steele",
+          "nameFrom": "career-url",
+          "shortName": "V. Steele"
+        },
+        {
+          "careerId": "si9glf2at91n7",
+          "careerUrl": "https://www.maxpreps.com/ca/felton/san-lorenzo-valley-cougars/athletes/stella-pfefferkorn/?careerid=si9glf2at91n7",
+          "grade": 12,
+          "jersey": "1",
+          "name": "Stella Pfefferkorn",
+          "nameFrom": "career-url",
+          "shortName": "S. Pfefferkorn"
+        },
+        {
+          "careerId": "7skaj5pv35577",
+          "careerUrl": "https://www.maxpreps.com/ca/felton/san-lorenzo-valley-cougars/athletes/eliana-lewis/?careerid=7skaj5pv35577",
+          "grade": 11,
+          "jersey": "9",
+          "name": "Eliana Lewis",
+          "nameFrom": "career-url",
+          "shortName": "E. Lewis"
+        },
+        {
+          "careerId": "nefh9590c4lcc",
+          "careerUrl": "https://www.maxpreps.com/ca/felton/san-lorenzo-valley-cougars/athletes/avie-long/?careerid=nefh9590c4lcc",
+          "grade": 12,
+          "jersey": "7",
+          "name": "Avie Long",
+          "nameFrom": "career-url",
+          "shortName": "A. Long"
+        },
+        {
+          "careerId": "0bg4o7rf74fn7",
+          "careerUrl": "https://www.maxpreps.com/ca/felton/san-lorenzo-valley-cougars/athletes/cameron-lafever/?careerid=0bg4o7rf74fn7",
+          "grade": 12,
+          "jersey": "4",
+          "name": "Cameron LaFever",
+          "nameFrom": "career-url",
+          "shortName": "C. LaFever"
+        },
+        {
+          "careerId": "tcc2v4odp1g00",
+          "careerUrl": "https://www.maxpreps.com/ca/felton/san-lorenzo-valley-cougars/athletes/charlotte-omahony/?careerid=tcc2v4odp1g00",
+          "grade": 11,
+          "jersey": "10",
+          "name": "Charlotte OMahony",
+          "nameFrom": "career-url",
+          "shortName": "C. OMahony"
+        }
+      ],
+      "slug": "san-lorenzo-valley",
+      "status": "ok",
+      "teamId": "1b3a82da-476f-4a32-9652-c238da7764c7"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "santa-cruz",
+      "status": "none",
+      "teamId": "1773c871-ed53-4aae-8f45-9fa13cb9836a"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "scotts-valley",
+      "status": "none",
+      "teamId": "83a217c2-c6de-4103-8da0-7d4e4761e121"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "f7va3i703clue",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/morgan-nesbitt/?careerid=f7va3i703clue",
+          "grade": 10,
+          "jersey": "13",
+          "name": "Morgan Nesbitt",
+          "nameFrom": "career-url",
+          "shortName": "M. Nesbitt"
+        },
+        {
+          "careerId": "m9d26o1k5tr55",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/emma-benedetti/?careerid=m9d26o1k5tr55",
+          "grade": 10,
+          "jersey": "25",
+          "name": "Emma Benedetti",
+          "nameFrom": "career-url",
+          "shortName": "E. Benedetti"
+        },
+        {
+          "careerId": "edharnl693r22",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/lana-walding/?careerid=edharnl693r22",
+          "grade": 10,
+          "jersey": "3",
+          "name": "Lana Walding",
+          "nameFrom": "career-url",
+          "shortName": "L. Walding"
+        },
+        {
+          "careerId": "5rb3sjmfmca77",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/rebecca-aiello/?careerid=5rb3sjmfmca77",
+          "grade": 12,
+          "jersey": "10",
+          "name": "Rebecca Aiello",
+          "nameFrom": "career-url",
+          "shortName": "R. Aiello"
+        },
+        {
+          "careerId": "p5kf40ulvmsvf",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/zoe-schwab/?careerid=p5kf40ulvmsvf",
+          "grade": 11,
+          "jersey": "1",
+          "name": "Zoe Schwab",
+          "nameFrom": "career-url",
+          "shortName": "Z. Schwab"
+        },
+        {
+          "careerId": "4j52n7l4evsg0",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/natalie-barry/?careerid=4j52n7l4evsg0",
+          "grade": 11,
+          "jersey": "2",
+          "name": "Natalie Barry",
+          "nameFrom": "career-url",
+          "shortName": "N. Barry"
+        },
+        {
+          "careerId": "efd8vvlr2pl00",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/kirra-bernardi/?careerid=efd8vvlr2pl00",
+          "grade": 12,
+          "jersey": "8",
+          "name": "Kirra Bernardi",
+          "nameFrom": "career-url",
+          "shortName": "K. Bernardi"
+        },
+        {
+          "careerId": "4f0m9tq1v5aue",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/victoria-breshear/?careerid=4f0m9tq1v5aue",
+          "grade": 10,
+          "jersey": "9",
+          "name": "Victoria Breshear",
+          "nameFrom": "career-url",
+          "shortName": "V. Breshear"
+        },
+        {
+          "careerId": "4825tpe3mnbh1",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/alexis-monahan/?careerid=4825tpe3mnbh1",
+          "grade": 11,
+          "jersey": "4",
+          "name": "Alexis Monahan",
+          "nameFrom": "career-url",
+          "shortName": "A. Monahan"
+        },
+        {
+          "careerId": "mf928nn7i2n11",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/olivia-barton/?careerid=mf928nn7i2n11",
+          "grade": 11,
+          "jersey": "12",
+          "name": "Olivia Barton",
+          "nameFrom": "career-url",
+          "shortName": "O. Barton"
+        },
+        {
+          "careerId": "0031l5nv1lj77",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/summer-shields/?careerid=0031l5nv1lj77",
+          "grade": 12,
+          "jersey": "7",
+          "name": "Summer Shields",
+          "nameFrom": "career-url",
+          "shortName": "S. Shields"
+        },
+        {
+          "careerId": "fdk38qg6t7ah1",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/mia-riddle/?careerid=fdk38qg6t7ah1",
+          "grade": 11,
+          "jersey": "16",
+          "name": "Mia Riddle",
+          "nameFrom": "career-url",
+          "shortName": "M. Riddle"
+        },
+        {
+          "careerId": "m5ji3790vjj55",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/zoe-adams/?careerid=m5ji3790vjj55",
+          "grade": 12,
+          "jersey": "6",
+          "name": "Zoe Adams",
+          "nameFrom": "career-url",
+          "shortName": "Z. Adams"
+        },
+        {
+          "careerId": "ajcqf7fkfn1j3",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/ashby-weeks/?careerid=ajcqf7fkfn1j3",
+          "grade": 11,
+          "jersey": "11",
+          "name": "Ashby Weeks",
+          "nameFrom": "career-url",
+          "shortName": "A. Weeks"
+        },
+        {
+          "careerId": "smb0lg9rjsc88",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/katy-eze/?careerid=smb0lg9rjsc88",
+          "grade": 11,
+          "jersey": "14",
+          "name": "Katy Eze",
+          "nameFrom": "career-url",
+          "shortName": "K. Eze"
+        },
+        {
+          "careerId": "u2661mmas9399",
+          "careerUrl": "https://www.maxpreps.com/ca/soquel/soquel-knights/athletes/gemma-reyes/?careerid=u2661mmas9399",
+          "grade": 11,
+          "jersey": "5",
+          "name": "Gemma Reyes",
+          "nameFrom": "career-url",
+          "shortName": "G. Reyes"
+        }
+      ],
+      "slug": "soquel",
+      "status": "ok",
+      "teamId": "a8cc3305-2fa6-4e76-91ea-5bea8583505a"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "b8jldnnk3ioaa",
+          "careerUrl": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/riley-nothhelfer/?careerid=b8jldnnk3ioaa",
+          "grade": 11,
+          "jersey": "2",
+          "name": "Riley Nothhelfer",
+          "nameFrom": "career-url",
+          "shortName": "R. Nothhelfer"
+        },
+        {
+          "careerId": "57fbk0ikqg5sc",
+          "careerUrl": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/player-14/?careerid=57fbk0ikqg5sc",
+          "grade": null,
+          "jersey": "14",
+          "name": "Player #14",
+          "nameFrom": "short-name",
+          "shortName": "Player #14"
+        },
+        {
+          "careerId": "laf3qrbgb0ig0",
+          "careerUrl": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/hallie-crabbe/?careerid=laf3qrbgb0ig0",
+          "grade": 11,
+          "jersey": "4",
+          "name": "Hallie Crabbe",
+          "nameFrom": "career-url",
+          "shortName": "H. Crabbe"
+        },
+        {
+          "careerId": "91fr53fjgh288",
+          "careerUrl": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/player-9/?careerid=91fr53fjgh288",
+          "grade": null,
+          "jersey": "9",
+          "name": "Player #9",
+          "nameFrom": "short-name",
+          "shortName": "Player #9"
+        },
+        {
+          "careerId": "q5cucpiukkdue",
+          "careerUrl": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/lizzie-descalzi/?careerid=q5cucpiukkdue",
+          "grade": 12,
+          "jersey": "12",
+          "name": "Lizzie Descalzi",
+          "nameFrom": "career-url",
+          "shortName": "L. Descalzi"
+        },
+        {
+          "careerId": "34r8bn1gajp00",
+          "careerUrl": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/sherry-beretti/?careerid=34r8bn1gajp00",
+          "grade": 9,
+          "jersey": "13",
+          "name": "Sherry Beretti",
+          "nameFrom": "career-url",
+          "shortName": "S. Beretti"
+        },
+        {
+          "careerId": "9r9mbv6tk41sc",
+          "careerUrl": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/maddie-willoughby/?careerid=9r9mbv6tk41sc",
+          "grade": 11,
+          "jersey": "10",
+          "name": "Maddie Willoughby",
+          "nameFrom": "career-url",
+          "shortName": "M. Willoughby"
+        },
+        {
+          "careerId": "6nont1rt8atg0",
+          "careerUrl": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/milena-meyers/?careerid=6nont1rt8atg0",
+          "grade": 11,
+          "jersey": "11",
+          "name": "Milena Meyers",
+          "nameFrom": "career-url",
+          "shortName": "M. Meyers"
+        },
+        {
+          "careerId": "7if5qmn1fr9bb",
+          "careerUrl": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/julie-watkins/?careerid=7if5qmn1fr9bb",
+          "grade": 11,
+          "jersey": "1",
+          "name": "Julie Watkins",
+          "nameFrom": "career-url",
+          "shortName": "J. Watkins"
+        },
+        {
+          "careerId": "m8nf8crg6bivf",
+          "careerUrl": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/ava-maxon/?careerid=m8nf8crg6bivf",
+          "grade": 10,
+          "jersey": "6",
+          "name": "Ava Maxon",
+          "nameFrom": "career-url",
+          "shortName": "A. Maxon"
+        },
+        {
+          "careerId": "8nna7g4jemlo8",
+          "careerUrl": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/eliana-sogge/?careerid=8nna7g4jemlo8",
+          "grade": 11,
+          "jersey": "8",
+          "name": "Eliana Sogge",
+          "nameFrom": "career-url",
+          "shortName": "E. Sogge"
+        },
+        {
+          "careerId": "f35ih42n0rkm6",
+          "careerUrl": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/isabella-boaro/?careerid=f35ih42n0rkm6",
+          "grade": 12,
+          "jersey": "7",
+          "name": "Isabella Boaro",
+          "nameFrom": "career-url",
+          "shortName": "I. Boaro"
+        },
+        {
+          "careerId": "9uk0dcvtr6411",
+          "careerUrl": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/aspen-ashe/?careerid=9uk0dcvtr6411",
+          "grade": 11,
+          "jersey": "3",
+          "name": "Aspen Ashe",
+          "nameFrom": "career-url",
+          "shortName": "A. Ashe"
+        },
+        {
+          "careerId": "vdo8091ondptd",
+          "careerUrl": "https://www.maxpreps.com/ca/carmel/carmel-padres/athletes/hannah-drew/?careerid=vdo8091ondptd",
+          "grade": 10,
+          "jersey": "5",
+          "name": "Hannah Drew",
+          "nameFrom": "career-url",
+          "shortName": "H. Drew"
+        }
+      ],
+      "slug": "carmel",
+      "status": "ok",
+      "teamId": "91994f1e-57af-4fda-9fe0-45c923078af6"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "hollister",
+      "status": "none",
+      "teamId": "3f8f38fb-88f9-44ee-9af1-c1203fce437b"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "monte-vista-christian",
+      "status": "none",
+      "teamId": "617febb3-8e69-4ba1-b05b-fd886614be21"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "lmino5shfg7g0",
+          "careerUrl": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/della-daniels/?careerid=lmino5shfg7g0",
+          "grade": 11,
+          "jersey": "14",
+          "name": "Della Daniels",
+          "nameFrom": "career-url",
+          "shortName": "D. Daniels"
+        },
+        {
+          "careerId": "oot9rn9rqpoee",
+          "careerUrl": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/asia-fulp/?careerid=oot9rn9rqpoee",
+          "grade": 12,
+          "jersey": "12",
+          "name": "Asia Fulp",
+          "nameFrom": "career-url",
+          "shortName": "A. Fulp"
+        },
+        {
+          "careerId": "jo1an9dutpucc",
+          "careerUrl": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/eliana-de-la-rosa/?careerid=jo1an9dutpucc",
+          "grade": 12,
+          "jersey": "11",
+          "name": "Eliana De La Rosa",
+          "nameFrom": "career-url",
+          "shortName": "E. De La Rosa"
+        },
+        {
+          "careerId": "2jk538jpk0vh1",
+          "careerUrl": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/morgan-kristy/?careerid=2jk538jpk0vh1",
+          "grade": 12,
+          "jersey": "5",
+          "name": "Morgan Kristy",
+          "nameFrom": "career-url",
+          "shortName": "M. Kristy"
+        },
+        {
+          "careerId": "1e4fduiolrag0",
+          "careerUrl": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/haely-russell/?careerid=1e4fduiolrag0",
+          "grade": 12,
+          "jersey": "8",
+          "name": "Haely Russell",
+          "nameFrom": "career-url",
+          "shortName": "H. Russell"
+        },
+        {
+          "careerId": "bok7hoqmfamp9",
+          "careerUrl": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/calista-neves/?careerid=bok7hoqmfamp9",
+          "grade": 11,
+          "jersey": "6",
+          "name": "Calista Neves",
+          "nameFrom": "career-url",
+          "shortName": "C. Neves"
+        },
+        {
+          "careerId": "jh967q1pfulo8",
+          "careerUrl": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/nayeli-fronda/?careerid=jh967q1pfulo8",
+          "grade": 10,
+          "jersey": "2",
+          "name": "Nayeli Fronda",
+          "nameFrom": "career-url",
+          "shortName": "N. Fronda"
+        },
+        {
+          "careerId": "lfs95c3it3d88",
+          "careerUrl": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/natalie-gera/?careerid=lfs95c3it3d88",
+          "grade": 11,
+          "jersey": "7",
+          "name": "Natalie Gera",
+          "nameFrom": "career-url",
+          "shortName": "N. Gera"
+        },
+        {
+          "careerId": "mf00k832u48h1",
+          "careerUrl": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/drea-pham/?careerid=mf00k832u48h1",
+          "grade": 10,
+          "jersey": "10",
+          "name": "Drea Pham",
+          "nameFrom": "career-url",
+          "shortName": "D. Pham"
+        },
+        {
+          "careerId": "s2qnqrhaukoaa",
+          "careerUrl": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/tessa-dacquisto/?careerid=s2qnqrhaukoaa",
+          "grade": 12,
+          "jersey": "1",
+          "name": "Tessa Dacquisto",
+          "nameFrom": "career-url",
+          "shortName": "T. Dacquisto"
+        },
+        {
+          "careerId": "fdglcgpbel7bb",
+          "careerUrl": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/lizzy-simpson/?careerid=fdglcgpbel7bb",
+          "grade": 12,
+          "jersey": "3",
+          "name": "Lizzy Simpson",
+          "nameFrom": "career-url",
+          "shortName": "L. Simpson"
+        },
+        {
+          "careerId": "b4atm0lhvsh88",
+          "careerUrl": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/kaylee-greunke/?careerid=b4atm0lhvsh88",
+          "grade": 11,
+          "jersey": "4",
+          "name": "Kaylee Greunke",
+          "nameFrom": "career-url",
+          "shortName": "K. Greunke"
+        },
+        {
+          "careerId": "67kdic9ai17h1",
+          "careerUrl": "https://www.maxpreps.com/ca/monterey/monterey-toreadors/athletes/sofia-custodio/?careerid=67kdic9ai17h1",
+          "grade": 12,
+          "jersey": "9",
+          "name": "Sofia Custodio",
+          "nameFrom": "career-url",
+          "shortName": "S. Custodio"
+        }
+      ],
+      "slug": "monterey",
+      "status": "ok",
+      "teamId": "1ddbdf6d-84fd-4dfa-942f-f833193e2626"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "pacific-grove",
+      "status": "none",
+      "teamId": "5041038f-a821-4209-90af-196b6d756e48"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "palma",
+      "status": "none",
+      "teamId": "84efa0b6-81c1-4c6b-9546-f538cc132645"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "mo1ck8mva7oj3",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/salinas-cowboys/athletes/helen-williams/?careerid=mo1ck8mva7oj3",
+          "grade": 11,
+          "jersey": "7",
+          "name": "Helen Williams",
+          "nameFrom": "career-url",
+          "shortName": "H. Williams"
+        },
+        {
+          "careerId": "tvr9l0igsnj66",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/salinas-cowboys/athletes/corrinn-stahlhut/?careerid=tvr9l0igsnj66",
+          "grade": 12,
+          "jersey": "6",
+          "name": "Corrinn Stahlhut",
+          "nameFrom": "career-url",
+          "shortName": "C. Stahlhut"
+        },
+        {
+          "careerId": "3e1vu3ajh2tn7",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/salinas-cowboys/athletes/charlotte-johnson/?careerid=3e1vu3ajh2tn7",
+          "grade": 11,
+          "jersey": "5",
+          "name": "Charlotte Johnson",
+          "nameFrom": "career-url",
+          "shortName": "C. Johnson"
+        },
+        {
+          "careerId": "iil89up4lhrh1",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/salinas-cowboys/athletes/ariana-devers/?careerid=iil89up4lhrh1",
+          "grade": 12,
+          "jersey": "4",
+          "name": "Ariana Devers",
+          "nameFrom": "career-url",
+          "shortName": "A. Devers"
+        },
+        {
+          "careerId": "nshithi9u5f66",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/salinas-cowboys/athletes/teagan-bell/?careerid=nshithi9u5f66",
+          "grade": 12,
+          "jersey": "13",
+          "name": "Teagan Bell",
+          "nameFrom": "career-url",
+          "shortName": "T. Bell"
+        },
+        {
+          "careerId": "0b9m6osd6esee",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/salinas-cowboys/athletes/savannah-higuera/?careerid=0b9m6osd6esee",
+          "grade": 10,
+          "jersey": "11",
+          "name": "Savannah Higuera",
+          "nameFrom": "career-url",
+          "shortName": "S. Higuera"
+        },
+        {
+          "careerId": "k5prptlpk16h1",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/salinas-cowboys/athletes/bella-jones/?careerid=k5prptlpk16h1",
+          "grade": 11,
+          "jersey": "10",
+          "name": "Bella Jones",
+          "nameFrom": "career-url",
+          "shortName": "B. Jones"
+        },
+        {
+          "careerId": "s4n5l5dvbtfdd",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/salinas-cowboys/athletes/heidi-stahlhut/?careerid=s4n5l5dvbtfdd",
+          "grade": 10,
+          "jersey": "1",
+          "name": "Heidi Stahlhut",
+          "nameFrom": "career-url",
+          "shortName": "H. Stahlhut"
+        },
+        {
+          "careerId": "vhmqk1mu2u622",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/salinas-cowboys/athletes/toni-acab/?careerid=vhmqk1mu2u622",
+          "grade": 11,
+          "jersey": "3",
+          "name": "Toni Acab",
+          "nameFrom": "career-url",
+          "shortName": "T. Acab"
+        },
+        {
+          "careerId": "vh1tmjbkq65ue",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/salinas-cowboys/athletes/natalie-lopez/?careerid=vh1tmjbkq65ue",
+          "grade": 10,
+          "jersey": "9",
+          "name": "Natalie Lopez",
+          "nameFrom": "career-url",
+          "shortName": "N. Lopez"
+        },
+        {
+          "careerId": "cn1stbs6fg9ff",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/salinas-cowboys/athletes/makenzie-ohara/?careerid=cn1stbs6fg9ff",
+          "grade": 11,
+          "jersey": "8",
+          "name": "Makenzie O’Hara",
+          "nameFrom": "career-url",
+          "shortName": "M. O’Hara"
+        }
+      ],
+      "slug": "salinas",
+      "status": "ok",
+      "teamId": "1f152b3b-38dc-4d34-b260-9663dc3006a4"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "santa-catalina",
+      "status": "none",
+      "teamId": "c3f83b47-6bab-4e25-ba49-9c3ffda74be8"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "0jtemolr1r666",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/alisal-trojans/athletes/paola-gil/?careerid=0jtemolr1r666",
+          "grade": 11,
+          "jersey": "11",
+          "name": "Paola Gil",
+          "nameFrom": "career-url",
+          "shortName": "P. Gil"
+        },
+        {
+          "careerId": "rp9l2u3is09p9",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/alisal-trojans/athletes/fernanda-armenta/?careerid=rp9l2u3is09p9",
+          "grade": 12,
+          "jersey": "1",
+          "name": "Fernanda Armenta",
+          "nameFrom": "career-url",
+          "shortName": "F. Armenta"
+        },
+        {
+          "careerId": "no0rg5ndgoacc",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/alisal-trojans/athletes/sara-neumann/?careerid=no0rg5ndgoacc",
+          "grade": 12,
+          "jersey": "7",
+          "name": "Sara Neumann",
+          "nameFrom": "career-url",
+          "shortName": "S. Neumann"
+        },
+        {
+          "careerId": "eg10eq6jqqam6",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/alisal-trojans/athletes/areli-rodriguez/?careerid=eg10eq6jqqam6",
+          "grade": 11,
+          "jersey": "17",
+          "name": "Areli Rodriguez",
+          "nameFrom": "career-url",
+          "shortName": "A. Rodriguez"
+        },
+        {
+          "careerId": "2tmokg68ggph1",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/alisal-trojans/athletes/janelle-medina/?careerid=2tmokg68ggph1",
+          "grade": 12,
+          "jersey": "21",
+          "name": "Janelle Medina",
+          "nameFrom": "career-url",
+          "shortName": "J. Medina"
+        },
+        {
+          "careerId": "3voepa5usvbrb",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/alisal-trojans/athletes/elena-neumann/?careerid=3voepa5usvbrb",
+          "grade": 11,
+          "jersey": "12",
+          "name": "Elena Neumann",
+          "nameFrom": "career-url",
+          "shortName": "E. Neumann"
+        },
+        {
+          "careerId": "rubs1rrp7cqj3",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/alisal-trojans/athletes/lanasia-steen/?careerid=rubs1rrp7cqj3",
+          "grade": 10,
+          "jersey": "4",
+          "name": "Lanasia Steen",
+          "nameFrom": "career-url",
+          "shortName": "L. Steen"
+        },
+        {
+          "careerId": "81nvrn7ibrvm6",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/alisal-trojans/athletes/ameryse-thatcher/?careerid=81nvrn7ibrvm6",
+          "grade": 10,
+          "jersey": "3",
+          "name": "Ameryse Thatcher",
+          "nameFrom": "career-url",
+          "shortName": "A. Thatcher"
+        },
+        {
+          "careerId": "k1um36057tli2",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/alisal-trojans/athletes/noemi-tostado/?careerid=k1um36057tli2",
+          "grade": 11,
+          "jersey": "18",
+          "name": "Noemi Tostado",
+          "nameFrom": "career-url",
+          "shortName": "N. Tostado"
+        },
+        {
+          "careerId": "a22mvvop0llff",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/alisal-trojans/athletes/mianicole-frias/?careerid=a22mvvop0llff",
+          "grade": 12,
+          "jersey": "5",
+          "name": "Mianicole Frias",
+          "nameFrom": "career-url",
+          "shortName": "M. Frias"
+        },
+        {
+          "careerId": "kf97mbgfnpr66",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/alisal-trojans/athletes/alena-sophia-ruiz/?careerid=kf97mbgfnpr66",
+          "grade": 12,
+          "jersey": "10",
+          "name": "Alena Sophia Ruiz",
+          "nameFrom": "career-url",
+          "shortName": "A. Ruiz"
+        },
+        {
+          "careerId": "g9b5s7866cb77",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/alisal-trojans/athletes/aliyah-quintero/?careerid=g9b5s7866cb77",
+          "grade": 11,
+          "jersey": "6",
+          "name": "Aliyah Quintero",
+          "nameFrom": "career-url",
+          "shortName": "A. Quintero"
+        }
+      ],
+      "slug": "alisal",
+      "status": "ok",
+      "teamId": "67ecee2b-27a0-4bb1-af2c-0eefe9197f9a"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "gonzales",
+      "status": "none",
+      "teamId": "eea80135-d43b-4ba1-b650-4c4e1b38eea2"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "king-city",
+      "status": "none",
+      "teamId": "0539f031-d94b-48f4-bd7f-7f9374edacb8"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "north-monterey-county",
+      "status": "none",
+      "teamId": "03d12475-a2f6-44c3-9332-0f682de3a31f"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "mjonml7spa8k4",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/rancho-san-juan-trailblazers/athletes/alyson-misner/?careerid=mjonml7spa8k4",
+          "grade": 12,
+          "jersey": "17",
+          "name": "Alyson Misner",
+          "nameFrom": "career-url",
+          "shortName": "A. Misner"
+        },
+        {
+          "careerId": "ou5rp50op83sc",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/rancho-san-juan-trailblazers/athletes/naiomi-lopez/?careerid=ou5rp50op83sc",
+          "grade": 9,
+          "jersey": "13",
+          "name": "Naiomi Lopez",
+          "nameFrom": "career-url",
+          "shortName": "N. Lopez"
+        },
+        {
+          "careerId": "vo5drhhd4pa00",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/rancho-san-juan-trailblazers/athletes/carla-aguilar/?careerid=vo5drhhd4pa00",
+          "grade": 10,
+          "jersey": "1",
+          "name": "Carla Aguilar",
+          "nameFrom": "career-url",
+          "shortName": "C. Aguilar"
+        },
+        {
+          "careerId": "41n7t4mfvv733",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/rancho-san-juan-trailblazers/athletes/damaris-turner/?careerid=41n7t4mfvv733",
+          "grade": 10,
+          "jersey": "5",
+          "name": "Damaris Turner",
+          "nameFrom": "career-url",
+          "shortName": "D. Turner"
+        },
+        {
+          "careerId": "lemtc4t21dhn7",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/rancho-san-juan-trailblazers/athletes/julia-ramos-verdin/?careerid=lemtc4t21dhn7",
+          "grade": 12,
+          "jersey": "12",
+          "name": "Julia Ramos-Verdin",
+          "nameFrom": "career-url",
+          "shortName": "J. Ramos-Verdin"
+        },
+        {
+          "careerId": "tpuqln1neuv88",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/rancho-san-juan-trailblazers/athletes/kaylee-fisher/?careerid=tpuqln1neuv88",
+          "grade": 12,
+          "jersey": "8",
+          "name": "Kaylee Fisher",
+          "nameFrom": "career-url",
+          "shortName": "K. Fisher"
+        },
+        {
+          "careerId": "v0h7eg759qc77",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/rancho-san-juan-trailblazers/athletes/destany-reyes/?careerid=v0h7eg759qc77",
+          "grade": 11,
+          "jersey": "15",
+          "name": "Destany Reyes",
+          "nameFrom": "career-url",
+          "shortName": "D. Reyes"
+        },
+        {
+          "careerId": "mp1baj03t2cl5",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/rancho-san-juan-trailblazers/athletes/alina-urquides/?careerid=mp1baj03t2cl5",
+          "grade": 12,
+          "jersey": "2",
+          "name": "Alina Urquides",
+          "nameFrom": "career-url",
+          "shortName": "A. Urquides"
+        },
+        {
+          "careerId": "2i2e6jnua60j3",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/rancho-san-juan-trailblazers/athletes/mia-pedrano/?careerid=2i2e6jnua60j3",
+          "grade": 12,
+          "jersey": "9",
+          "name": "Mia Pedrano",
+          "nameFrom": "career-url",
+          "shortName": "M. Pedrano"
+        },
+        {
+          "careerId": "788q7f9m9dg77",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/rancho-san-juan-trailblazers/athletes/jaqueline-rico-rocha/?careerid=788q7f9m9dg77",
+          "grade": 12,
+          "jersey": "10",
+          "name": "Jaqueline Rico Rocha",
+          "nameFrom": "career-url",
+          "shortName": "J. Rico Rocha"
+        },
+        {
+          "careerId": "kq14quoud6ph1",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/rancho-san-juan-trailblazers/athletes/delilah-garcia/?careerid=kq14quoud6ph1",
+          "grade": 10,
+          "jersey": "14",
+          "name": "Delilah Garcia",
+          "nameFrom": "career-url",
+          "shortName": "D. Garcia"
+        },
+        {
+          "careerId": "82e80hignqj00",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/rancho-san-juan-trailblazers/athletes/gema-barajas/?careerid=82e80hignqj00",
+          "grade": 11,
+          "jersey": "20",
+          "name": "Gema Barajas",
+          "nameFrom": "career-url",
+          "shortName": "G. Barajas"
+        },
+        {
+          "careerId": "r9gtoir4vopo8",
+          "careerUrl": "https://www.maxpreps.com/ca/salinas/rancho-san-juan-trailblazers/athletes/delylah-magdaleno/?careerid=r9gtoir4vopo8",
+          "grade": 12,
+          "jersey": "3",
+          "name": "Delylah Magdaleno",
+          "nameFrom": "career-url",
+          "shortName": "D. Magdaleno"
+        }
+      ],
+      "slug": "rancho-san-juan",
+      "status": "ok",
+      "teamId": "df328832-de09-4e7a-b24a-aff523ff6aa5"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "soledad",
+      "status": "none",
+      "teamId": "41b63d87-2795-4ed9-9264-e6d7e19c5971"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "a233mhl10gkue",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/stella-elmore/?careerid=a233mhl10gkue",
+          "grade": 10,
+          "jersey": "13",
+          "name": "Stella Elmore",
+          "nameFrom": "career-url",
+          "shortName": "S. Elmore"
+        },
+        {
+          "careerId": "ci6ovrslitgff",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/olive-furmenak/?careerid=ci6ovrslitgff",
+          "grade": 11,
+          "jersey": "9",
+          "name": "Olive Furmenak",
+          "nameFrom": "career-url",
+          "shortName": "O. Furmenak"
+        },
+        {
+          "careerId": "0atptog1hcvtd",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/caroline-bufkin/?careerid=0atptog1hcvtd",
+          "grade": 10,
+          "jersey": "6",
+          "name": "Caroline Bufkin",
+          "nameFrom": "career-url",
+          "shortName": "C. Bufkin"
+        },
+        {
+          "careerId": "8p8e6klkhj6aa",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/marley-heller/?careerid=8p8e6klkhj6aa",
+          "grade": 10,
+          "jersey": "4",
+          "name": "Marley Heller",
+          "nameFrom": "career-url",
+          "shortName": "M. Heller"
+        },
+        {
+          "careerId": "99p725bfipdh1",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/gabi-tight/?careerid=99p725bfipdh1",
+          "grade": 10,
+          "jersey": "2",
+          "name": "Gabi Tight",
+          "nameFrom": "career-url",
+          "shortName": "G. Tight"
+        },
+        {
+          "careerId": "vhn29c50b0lg0",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/katy-kimball/?careerid=vhn29c50b0lg0",
+          "grade": 12,
+          "jersey": "17",
+          "name": "Katy Kimball",
+          "nameFrom": "career-url",
+          "shortName": "K. Kimball"
+        },
+        {
+          "careerId": "hib7g4d38o977",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/sloane-nguyen/?careerid=hib7g4d38o977",
+          "grade": 10,
+          "jersey": "0",
+          "name": "Sloane Nguyen",
+          "nameFrom": "career-url",
+          "shortName": "S. Nguyen"
+        },
+        {
+          "careerId": "nagsisb4klr99",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/brennecke-daley/?careerid=nagsisb4klr99",
+          "grade": 11,
+          "jersey": "5",
+          "name": "Brennecke Daley",
+          "nameFrom": "career-url",
+          "shortName": "B. Daley"
+        },
+        {
+          "careerId": "f86hqh3fsjiee",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/ashley-dalhamer/?careerid=f86hqh3fsjiee",
+          "grade": 11,
+          "jersey": "14",
+          "name": "Ashley Dalhamer",
+          "nameFrom": "career-url",
+          "shortName": "A. Dalhamer"
+        },
+        {
+          "careerId": "ua0cjqr58mn55",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/audrina-malate/?careerid=ua0cjqr58mn55",
+          "grade": 11,
+          "jersey": "3",
+          "name": "Audrina Malate",
+          "nameFrom": "career-url",
+          "shortName": "A. Malate"
+        },
+        {
+          "careerId": "bb2nfmf7o8i44",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/olivia-rheim/?careerid=bb2nfmf7o8i44",
+          "grade": 12,
+          "jersey": "10",
+          "name": "Olivia Rheim",
+          "nameFrom": "career-url",
+          "shortName": "O. Rheim"
+        },
+        {
+          "careerId": "nq2b0f98uer99",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/clare-brandler/?careerid=nq2b0f98uer99",
+          "grade": 11,
+          "jersey": "8",
+          "name": "Clare Brandler",
+          "nameFrom": "career-url",
+          "shortName": "C. Brandler"
+        },
+        {
+          "careerId": "b72ppbdiim1aa",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/crete-rosenau/?careerid=b72ppbdiim1aa",
+          "grade": 9,
+          "jersey": "7",
+          "name": "Crete Rosenau",
+          "nameFrom": "career-url",
+          "shortName": "C. Rosenau"
+        },
+        {
+          "careerId": "1vhbml8fkjlrb",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/simone-tumolo/?careerid=1vhbml8fkjlrb",
+          "grade": 12,
+          "jersey": "11",
+          "name": "Simone Tumolo",
+          "nameFrom": "career-url",
+          "shortName": "S. Tumolo"
+        },
+        {
+          "careerId": "segdbnvv6pqk4",
+          "careerUrl": "https://www.maxpreps.com/ca/pebble-beach/stevenson-pirates/athletes/emma-venkat/?careerid=segdbnvv6pqk4",
+          "grade": 11,
+          "jersey": "12",
+          "name": "Emma Venkat",
+          "nameFrom": "career-url",
+          "shortName": "E. Venkat"
+        }
+      ],
+      "slug": "stevenson",
+      "status": "ok",
+      "teamId": "e9a4a782-76c5-4b15-8dd6-f03b87464aa4"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "watsonville",
+      "status": "none",
+      "teamId": "78ab1d8a-38ee-4c32-a9a5-ea05afd088a4"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "everett-alvarez",
+      "status": "none",
+      "teamId": "783e6de8-bd47-447c-9a87-3923e84f99e0"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "greenfield",
+      "status": "none",
+      "teamId": "0bb5dbd8-6792-415b-8118-196ee0132b56"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "marina-mariners",
+      "status": "none",
+      "teamId": "a474e593-af4b-4140-92d5-ec9221920834"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "north-salinas",
+      "status": "none",
+      "teamId": "711dfc65-3eb0-4f0f-99c0-30dd2695be34"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "pacific-collegiate",
+      "status": "none",
+      "teamId": "eddcc26a-1a48-4c33-a8e9-7cd666f7d42a"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "pajaro-valley",
+      "status": "none",
+      "teamId": "42da7c92-54e6-4c5a-9bd7-c62a5ff40f8d"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "8qapel6i5ruaa",
+          "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/layla-alston/?careerid=8qapel6i5ruaa",
+          "grade": 12,
+          "jersey": "12",
+          "name": "Layla Alston",
+          "nameFrom": "career-url",
+          "shortName": "L. Alston"
+        },
+        {
+          "careerId": "49dg0kotbkhj3",
+          "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/player-1/?careerid=49dg0kotbkhj3",
+          "grade": null,
+          "jersey": "1",
+          "name": "Player #1",
+          "nameFrom": "short-name",
+          "shortName": "Player #1"
+        },
+        {
+          "careerId": "r75v7ilf4pftd",
+          "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/player-14/?careerid=r75v7ilf4pftd",
+          "grade": null,
+          "jersey": "14",
+          "name": "Player #14",
+          "nameFrom": "short-name",
+          "shortName": "Player #14"
+        },
+        {
+          "careerId": "7kbmrk3od8e66",
+          "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/valeria-santos/?careerid=7kbmrk3od8e66",
+          "grade": 12,
+          "jersey": "8",
+          "name": "Valeria Santos",
+          "nameFrom": "career-url",
+          "shortName": "V. Santos"
+        },
+        {
+          "careerId": "0podag2v70rl5",
+          "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/melanie-valenzuela/?careerid=0podag2v70rl5",
+          "grade": 12,
+          "jersey": "6",
+          "name": "Melanie Valenzuela",
+          "nameFrom": "career-url",
+          "shortName": "M. Valenzuela"
+        },
+        {
+          "careerId": "ul0nqo9b22oh1",
+          "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/sophia-villanueva/?careerid=ul0nqo9b22oh1",
+          "grade": 11,
+          "jersey": "5",
+          "name": "Sophia Villanueva",
+          "nameFrom": "career-url",
+          "shortName": "S. Villanueva"
+        },
+        {
+          "careerId": "9lttrjk6i4a99",
+          "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/lavania-molitika/?careerid=9lttrjk6i4a99",
+          "grade": 12,
+          "jersey": "11",
+          "name": "Lavania Molitika",
+          "nameFrom": "career-url",
+          "shortName": "L. Molitika"
+        },
+        {
+          "careerId": "pibo7q4t2o3cc",
+          "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/gabriela-silva/?careerid=pibo7q4t2o3cc",
+          "grade": 12,
+          "jersey": "7",
+          "name": "Gabriela Silva",
+          "nameFrom": "career-url",
+          "shortName": "G. Silva"
+        },
+        {
+          "careerId": "rmqkt66p95bp9",
+          "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/maryjane-le/?careerid=rmqkt66p95bp9",
+          "grade": 11,
+          "jersey": "2",
+          "name": "Maryjane Le",
+          "nameFrom": "career-url",
+          "shortName": "M. Le"
+        },
+        {
+          "careerId": "mroff8hvd2acc",
+          "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/kaihea-vi/?careerid=mroff8hvd2acc",
+          "grade": 12,
+          "jersey": "9",
+          "name": "Kaihea Vi",
+          "nameFrom": "career-url",
+          "shortName": "K. Vi"
+        },
+        {
+          "careerId": "e3f8hkk5m3c00",
+          "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/player-13/?careerid=e3f8hkk5m3c00",
+          "grade": null,
+          "jersey": "13",
+          "name": "Player #13",
+          "nameFrom": "short-name",
+          "shortName": "Player #13"
+        },
+        {
+          "careerId": "ducied0vai199",
+          "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/mikaela-villa/?careerid=ducied0vai199",
+          "grade": 10,
+          "jersey": "3",
+          "name": "Mikaela Villa",
+          "nameFrom": "career-url",
+          "shortName": "M. Villa"
+        },
+        {
+          "careerId": "27rio92tovfvf",
+          "careerUrl": "https://www.maxpreps.com/ca/seaside/seaside-spartans/athletes/player-4/?careerid=27rio92tovfvf",
+          "grade": null,
+          "jersey": "4",
+          "name": "Player #4",
+          "nameFrom": "short-name",
+          "shortName": "Player #4"
+        }
+      ],
+      "slug": "seaside",
+      "status": "ok",
+      "teamId": "c8520624-627b-4936-a892-fdc7ccdefea7"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "l3nch9suk1pdd",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/st-francis-sharks/athletes/madison-silva/?careerid=l3nch9suk1pdd",
+          "grade": 12,
+          "jersey": "8",
+          "name": "Madison Silva",
+          "nameFrom": "career-url",
+          "shortName": "M. Silva"
+        },
+        {
+          "careerId": "umhl6le5c0566",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/st-francis-sharks/athletes/peyton-orradre/?careerid=umhl6le5c0566",
+          "grade": 12,
+          "jersey": "4",
+          "name": "Peyton Orradre",
+          "nameFrom": "career-url",
+          "shortName": "P. Orradre"
+        },
+        {
+          "careerId": "mtosbnu315im6",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/st-francis-sharks/athletes/ella-dewig/?careerid=mtosbnu315im6",
+          "grade": 11,
+          "jersey": "5",
+          "name": "Ella Dewig",
+          "nameFrom": "career-url",
+          "shortName": "E. Dewig"
+        },
+        {
+          "careerId": "45fa1u8jq0r66",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/st-francis-sharks/athletes/julie-lopez/?careerid=45fa1u8jq0r66",
+          "grade": 12,
+          "jersey": "2",
+          "name": "Julie Lopez",
+          "nameFrom": "career-url",
+          "shortName": "J. Lopez"
+        },
+        {
+          "careerId": "ufls2j60l40vf",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/st-francis-sharks/athletes/michelle-tannaci/?careerid=ufls2j60l40vf",
+          "grade": 9,
+          "jersey": "1",
+          "name": "Michelle Tannaci",
+          "nameFrom": "career-url",
+          "shortName": "M. Tannaci"
+        },
+        {
+          "careerId": "hn5krkukbon00",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/st-francis-sharks/athletes/georgia-otzman/?careerid=hn5krkukbon00",
+          "grade": 12,
+          "jersey": "7",
+          "name": "Georgia Otzman",
+          "nameFrom": "career-url",
+          "shortName": "G. Otzman"
+        },
+        {
+          "careerId": "98urmr0dj3t66",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/st-francis-sharks/athletes/mia-mcclendon/?careerid=98urmr0dj3t66",
+          "grade": 12,
+          "jersey": "3",
+          "name": "Mia McClendon",
+          "nameFrom": "career-url",
+          "shortName": "M. McClendon"
+        },
+        {
+          "careerId": "2uomerj4636l5",
+          "careerUrl": "https://www.maxpreps.com/ca/watsonville/st-francis-sharks/athletes/alisa-lumicao/?careerid=2uomerj4636l5",
+          "grade": 12,
+          "jersey": "10",
+          "name": "Alisa Lumicao",
+          "nameFrom": "career-url",
+          "shortName": "A. Lumicao"
+        }
+      ],
+      "slug": "st-francis-watsonville",
+      "status": "ok",
+      "teamId": "6d65925e-66af-471f-b5d9-ccb35f534eff"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "anzar",
+      "status": "none",
+      "teamId": "340cc25b-8dce-4532-a929-4b8358283933"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "ceiba",
+      "status": "none",
+      "teamId": "2c2fa8ba-a22b-4979-bfa9-0321cae496cd"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "kirby",
+      "status": "none",
+      "teamId": "e0e64a76-72d8-451e-ac0f-5e8017b2c51c"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "monterey-bay-academy",
+      "status": "none",
+      "teamId": "7fc8780b-014e-4870-a43f-e2f444a853bc"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "o2stllp852vj3",
+          "careerUrl": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/athletes/jocelyn-velasco/?careerid=o2stllp852vj3",
+          "grade": 9,
+          "jersey": "21",
+          "name": "Jocelyn Velasco",
+          "nameFrom": "career-url",
+          "shortName": "J. Velasco"
+        },
+        {
+          "careerId": "v18l48lvm1oi2",
+          "careerUrl": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/athletes/isabelle-anderson/?careerid=v18l48lvm1oi2",
+          "grade": 12,
+          "jersey": "25",
+          "name": "Isabelle Anderson",
+          "nameFrom": "career-url",
+          "shortName": "I. Anderson"
+        },
+        {
+          "careerId": "0g7gce8rfi799",
+          "careerUrl": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/athletes/sophia-fieler/?careerid=0g7gce8rfi799",
+          "grade": 11,
+          "jersey": "6",
+          "name": "Sophia Fieler",
+          "nameFrom": "career-url",
+          "shortName": "S. Fieler"
+        },
+        {
+          "careerId": "lbf0f4bhr6nm6",
+          "careerUrl": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/athletes/olivia-wong/?careerid=lbf0f4bhr6nm6",
+          "grade": 11,
+          "jersey": "13",
+          "name": "Olivia Wong",
+          "nameFrom": "career-url",
+          "shortName": "O. Wong"
+        },
+        {
+          "careerId": "l8vn1lootk222",
+          "careerUrl": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/athletes/arya-vaid/?careerid=l8vn1lootk222",
+          "grade": 12,
+          "jersey": "23/40",
+          "name": "Arya Vaid",
+          "nameFrom": "career-url",
+          "shortName": "A. Vaid"
+        },
+        {
+          "careerId": "b0ggnu0cvk2j3",
+          "careerUrl": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/athletes/nalani-goulart/?careerid=b0ggnu0cvk2j3",
+          "grade": 11,
+          "jersey": "3/17",
+          "name": "Nalani Goulart",
+          "nameFrom": "career-url",
+          "shortName": "N. Goulart"
+        },
+        {
+          "careerId": "fktobqfd15rqa",
+          "careerUrl": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/athletes/georgia-alves/?careerid=fktobqfd15rqa",
+          "grade": 12,
+          "jersey": "29",
+          "name": "Georgia Alves",
+          "nameFrom": "career-url",
+          "shortName": "G. Alves"
+        },
+        {
+          "careerId": "18ti0dfvvbvn7",
+          "careerUrl": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/athletes/gabriella-zelenyak/?careerid=18ti0dfvvbvn7",
+          "grade": 11,
+          "jersey": "22",
+          "name": "Gabriella Zelenyak",
+          "nameFrom": "career-url",
+          "shortName": "G. Zelenyak"
+        },
+        {
+          "careerId": "bekjuls0t9588",
+          "careerUrl": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/athletes/gianna-garcia/?careerid=bekjuls0t9588",
+          "grade": 12,
+          "jersey": "9/30",
+          "name": "Gianna Garcia",
+          "nameFrom": "career-url",
+          "shortName": "G. Garcia"
+        },
+        {
+          "careerId": "3k1jal4c4a133",
+          "careerUrl": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/athletes/sophia-wong/?careerid=3k1jal4c4a133",
+          "grade": 10,
+          "jersey": "5",
+          "name": "Sophia Wong",
+          "nameFrom": "career-url",
+          "shortName": "S. Wong"
+        },
+        {
+          "careerId": "4qhvi5p1h0fk4",
+          "careerUrl": "https://www.maxpreps.com/ca/morgan-hill/oakwood-hawks/athletes/camilla-mendoza/?careerid=4qhvi5p1h0fk4",
+          "grade": 9,
+          "jersey": "2/16",
+          "name": "Camilla Mendoza",
+          "nameFrom": "career-url",
+          "shortName": "C. Mendoza"
+        }
+      ],
+      "slug": "oakwood",
+      "status": "ok",
+      "teamId": "907cf09d-6f40-4fab-a06e-fcfb1f185047"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "trinity-christian",
+      "status": "none",
+      "teamId": "bc77f6b7-1674-4bf9-b06e-812926f746ad"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "york",
+      "status": "none",
+      "teamId": "e9a91bc8-5999-4321-9e21-d6cdc8aafcb2"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "rtbgbd9635qn7",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/cindy-chen/?careerid=rtbgbd9635qn7",
+          "grade": 9,
+          "jersey": "10",
+          "name": "Cindy Chen",
+          "nameFrom": "career-url",
+          "shortName": "C. Chen"
+        },
+        {
+          "careerId": "bkj96f36llr33",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/zimeng-dou/?careerid=bkj96f36llr33",
+          "grade": 9,
+          "jersey": "13",
+          "name": "Zimeng Dou",
+          "nameFrom": "career-url",
+          "shortName": "Z. Dou"
+        },
+        {
+          "careerId": "f29mlgk6l96m6",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/anna-gao/?careerid=f29mlgk6l96m6",
+          "grade": 10,
+          "jersey": "1",
+          "name": "Anna Gao",
+          "nameFrom": "career-url",
+          "shortName": "A. Gao"
+        },
+        {
+          "careerId": "adugarl338ph1",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/ren-cheng/?careerid=adugarl338ph1",
+          "grade": 9,
+          "jersey": "14",
+          "name": "Ren Cheng",
+          "nameFrom": "career-url",
+          "shortName": "R. Cheng"
+        },
+        {
+          "careerId": "6jfrb76hdvgdd",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/kimberly-fu/?careerid=6jfrb76hdvgdd",
+          "grade": 9,
+          "jersey": "15",
+          "name": "Kimberly Fu",
+          "nameFrom": "career-url",
+          "shortName": "K. Fu"
+        },
+        {
+          "careerId": "mfrd8r6vjaedd",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/marrie-fung/?careerid=mfrd8r6vjaedd",
+          "grade": 11,
+          "jersey": "5",
+          "name": "Marrie Fung",
+          "nameFrom": "career-url",
+          "shortName": "M. Fung"
+        },
+        {
+          "careerId": "k17rdd40g0p77",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/lutecia-lam/?careerid=k17rdd40g0p77",
+          "grade": 10,
+          "jersey": "7",
+          "name": "Lutecia Lam",
+          "nameFrom": "career-url",
+          "shortName": "L. Lam"
+        },
+        {
+          "careerId": "bngu2aule9l88",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/hanna-yan/?careerid=bngu2aule9l88",
+          "grade": 10,
+          "jersey": "12",
+          "name": "Hanna Yan",
+          "nameFrom": "career-url",
+          "shortName": "H. Yan"
+        },
+        {
+          "careerId": "9ik9knq2689bb",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/melody-dai/?careerid=9ik9knq2689bb",
+          "grade": 11,
+          "jersey": "2",
+          "name": "Melody Dai",
+          "nameFrom": "career-url",
+          "shortName": "M. Dai"
+        },
+        {
+          "careerId": "hgbv885pqsmue",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/vienna-li/?careerid=hgbv885pqsmue",
+          "grade": 10,
+          "jersey": "6",
+          "name": "Vienna Li",
+          "nameFrom": "career-url",
+          "shortName": "V. Li"
+        },
+        {
+          "careerId": "gch31vlqpdbo8",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/iris-li/?careerid=gch31vlqpdbo8",
+          "grade": 11,
+          "jersey": "9",
+          "name": "Iris Li",
+          "nameFrom": "career-url",
+          "shortName": "I. Li"
+        },
+        {
+          "careerId": "5metki4r635ff",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/claire-xiao/?careerid=5metki4r635ff",
+          "grade": 12,
+          "jersey": "8",
+          "name": "Claire Xiao",
+          "nameFrom": "career-url",
+          "shortName": "C. Xiao"
+        },
+        {
+          "careerId": "sem7p844232i2",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/aiyana-bathija/?careerid=sem7p844232i2",
+          "grade": 10,
+          "jersey": "11",
+          "name": "Aiyana Bathija",
+          "nameFrom": "career-url",
+          "shortName": "A. Bathija"
+        },
+        {
+          "careerId": "5sa0kg2s1v333",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/dhiya-padmanabhan/?careerid=5sa0kg2s1v333",
+          "grade": 9,
+          "jersey": "3",
+          "name": "Dhiya Padmanabhan",
+          "nameFrom": "career-url",
+          "shortName": "D. Padmanabhan"
+        },
+        {
+          "careerId": "3jqop0egftno8",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/basis-independent-silicon-valley-bobcats/athletes/manasvini-singh/?careerid=3jqop0egftno8",
+          "grade": 10,
+          "jersey": "4",
+          "name": "Manasvini Singh",
+          "nameFrom": "career-url",
+          "shortName": "M. Singh"
+        }
+      ],
+      "slug": "basis-silicon-valley",
+      "status": "ok",
+      "teamId": "6934218c-981b-42db-97e7-887e6ea8457d"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "i32rrm34ll3ff",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/annabelle-han/?careerid=i32rrm34ll3ff",
+          "grade": 9,
+          "jersey": "30",
+          "name": "Annabelle Han",
+          "nameFrom": "career-url",
+          "shortName": "A. Han"
+        },
+        {
+          "careerId": "gf4jk56q5pji2",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/uliana-tymoshenko/?careerid=gf4jk56q5pji2",
+          "grade": 9,
+          "jersey": "35",
+          "name": "Uliana Tymoshenko",
+          "nameFrom": "career-url",
+          "shortName": "U. Tymoshenko"
+        },
+        {
+          "careerId": "kj4bo5lnri1j3",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/cait-mun/?careerid=kj4bo5lnri1j3",
+          "grade": 9,
+          "jersey": "33",
+          "name": "Cait Mun",
+          "nameFrom": "career-url",
+          "shortName": "C. Mun"
+        },
+        {
+          "careerId": "77mcj9m9r3tqa",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/chloe-lok/?careerid=77mcj9m9r3tqa",
+          "grade": 12,
+          "jersey": "6",
+          "name": "Chloe Lok",
+          "nameFrom": "career-url",
+          "shortName": "C. Lok"
+        },
+        {
+          "careerId": "77i94riihonl5",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/bea-brillantes/?careerid=77i94riihonl5",
+          "grade": 12,
+          "jersey": "2",
+          "name": "Bea Brillantes",
+          "nameFrom": "career-url",
+          "shortName": "B. Brillantes"
+        },
+        {
+          "careerId": "24ce2inhon7o8",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/arianna-kahn/?careerid=24ce2inhon7o8",
+          "grade": 11,
+          "jersey": "3",
+          "name": "Arianna Kahn",
+          "nameFrom": "career-url",
+          "shortName": "A. Kahn"
+        },
+        {
+          "careerId": "6na37pvm42v11",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/julia-horowitz/?careerid=6na37pvm42v11",
+          "grade": 12,
+          "jersey": "12",
+          "name": "Julia Horowitz",
+          "nameFrom": "career-url",
+          "shortName": "J. Horowitz"
+        },
+        {
+          "careerId": "c3vjl9d9pnd77",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/mina-lee-hwong-bartlett/?careerid=c3vjl9d9pnd77",
+          "grade": 11,
+          "jersey": "7",
+          "name": "Mina Lee Hwong Bartlett",
+          "nameFrom": "career-url",
+          "shortName": "M. Lee Hwong Bartlett"
+        },
+        {
+          "careerId": "prij8kfm4apo8",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/sophie-peachey/?careerid=prij8kfm4apo8",
+          "grade": 12,
+          "jersey": "5",
+          "name": "Sophie Peachey",
+          "nameFrom": "career-url",
+          "shortName": "S. Peachey"
+        },
+        {
+          "careerId": "tumigevnufpp9",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/katie-kockos/?careerid=tumigevnufpp9",
+          "grade": 11,
+          "jersey": "4",
+          "name": "Katie Kockos",
+          "nameFrom": "career-url",
+          "shortName": "K. Kockos"
+        },
+        {
+          "careerId": "sbr58da4ut6rb",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/sonya-koltun/?careerid=sbr58da4ut6rb",
+          "grade": 10,
+          "jersey": "8",
+          "name": "Sonya Koltun",
+          "nameFrom": "career-url",
+          "shortName": "S. Koltun"
+        },
+        {
+          "careerId": "sccpuf2efdlp9",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/katelyn-ng/?careerid=sccpuf2efdlp9",
+          "grade": 11,
+          "jersey": "11",
+          "name": "Katelyn Ng",
+          "nameFrom": "career-url",
+          "shortName": "K. Ng"
+        },
+        {
+          "careerId": "g8pns2rhd7u44",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/eliot-trainor/?careerid=g8pns2rhd7u44",
+          "grade": 11,
+          "jersey": "9",
+          "name": "Eliot Trainor",
+          "nameFrom": "career-url",
+          "shortName": "E. Trainor"
+        },
+        {
+          "careerId": "rqli3r94jnuk4",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/sonia-teismann/?careerid=rqli3r94jnuk4",
+          "grade": 10,
+          "jersey": "32",
+          "name": "Sonia Teismann",
+          "nameFrom": "career-url",
+          "shortName": "S. Teismann"
+        },
+        {
+          "careerId": "96ia2mni22833",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/kayla-chen/?careerid=96ia2mni22833",
+          "grade": 10,
+          "jersey": "31",
+          "name": "Kayla Chen",
+          "nameFrom": "career-url",
+          "shortName": "K. Chen"
+        },
+        {
+          "careerId": "h6ldrmkfeok99",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/lexi-lee/?careerid=h6ldrmkfeok99",
+          "grade": 9,
+          "jersey": "36",
+          "name": "Lexi Lee",
+          "nameFrom": "career-url",
+          "shortName": "L. Lee"
+        },
+        {
+          "careerId": "d6e56e2taklcc",
+          "careerUrl": "https://www.maxpreps.com/ca/redwood-city/design-tech-dragons/athletes/melody-mathewsell/?careerid=d6e56e2taklcc",
+          "grade": 10,
+          "jersey": "10",
+          "name": "Melody Mathewsell",
+          "nameFrom": "career-url",
+          "shortName": "M. Mathewsell"
+        }
+      ],
+      "slug": "design-tech",
+      "status": "ok",
+      "teamId": "ccd2acd7-1720-4166-bcf3-cdd292bbdb36"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "pso2ojj4mbaaa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/the-nueva-school-mavericks/athletes/zoe-chien/?careerid=pso2ojj4mbaaa",
+          "grade": 11,
+          "jersey": "1",
+          "name": "Zoe Chien",
+          "nameFrom": "career-url",
+          "shortName": "Z. Chien"
+        },
+        {
+          "careerId": "rju2pcj65p3l5",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/the-nueva-school-mavericks/athletes/camille-chu/?careerid=rju2pcj65p3l5",
+          "grade": 11,
+          "jersey": "7",
+          "name": "Camille Chu",
+          "nameFrom": "career-url",
+          "shortName": "C. Chu"
+        },
+        {
+          "careerId": "4d8nctk82qbvf",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/the-nueva-school-mavericks/athletes/julia-cai/?careerid=4d8nctk82qbvf",
+          "grade": 9,
+          "jersey": "6",
+          "name": "Julia Cai",
+          "nameFrom": "career-url",
+          "shortName": "J. Cai"
+        },
+        {
+          "careerId": "k2quh182pv9ee",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/the-nueva-school-mavericks/athletes/kelly-zhao/?careerid=k2quh182pv9ee",
+          "grade": 11,
+          "jersey": "11",
+          "name": "Kelly Zhao",
+          "nameFrom": "career-url",
+          "shortName": "K. Zhao"
+        },
+        {
+          "careerId": "us8vikkh811dd",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/the-nueva-school-mavericks/athletes/cate-griggs/?careerid=us8vikkh811dd",
+          "grade": 10,
+          "jersey": "13",
+          "name": "Cate Griggs",
+          "nameFrom": "career-url",
+          "shortName": "C. Griggs"
+        },
+        {
+          "careerId": "tn9kc4tgdb8k4",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/the-nueva-school-mavericks/athletes/sophia-acken/?careerid=tn9kc4tgdb8k4",
+          "grade": 12,
+          "jersey": "10",
+          "name": "Sophia Acken",
+          "nameFrom": "career-url",
+          "shortName": "S. Acken"
+        },
+        {
+          "careerId": "ccmbd62ovb2vf",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/the-nueva-school-mavericks/athletes/langely-vassallo/?careerid=ccmbd62ovb2vf",
+          "grade": 10,
+          "jersey": "14",
+          "name": "Langely Vassallo",
+          "nameFrom": "career-url",
+          "shortName": "L. Vassallo"
+        },
+        {
+          "careerId": "mrgr1sputuvl5",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/the-nueva-school-mavericks/athletes/caitlin-zollinger/?careerid=mrgr1sputuvl5",
+          "grade": 11,
+          "jersey": "4",
+          "name": "Caitlin Zollinger",
+          "nameFrom": "career-url",
+          "shortName": "C. Zollinger"
+        },
+        {
+          "careerId": "qvv4dv49fk5ee",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/the-nueva-school-mavericks/athletes/valentina-torelli/?careerid=qvv4dv49fk5ee",
+          "grade": 9,
+          "jersey": "3",
+          "name": "Valentina Torelli",
+          "nameFrom": "career-url",
+          "shortName": "V. Torelli"
+        },
+        {
+          "careerId": "f3p6ngvthbg88",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/the-nueva-school-mavericks/athletes/vivian-ma/?careerid=f3p6ngvthbg88",
+          "grade": 9,
+          "jersey": "9",
+          "name": "Vivian Ma",
+          "nameFrom": "career-url",
+          "shortName": "V. Ma"
+        },
+        {
+          "careerId": "t03tice4um7j3",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/the-nueva-school-mavericks/athletes/elie-woodstone/?careerid=t03tice4um7j3",
+          "grade": 12,
+          "jersey": "5",
+          "name": "Elie Woodstone",
+          "nameFrom": "career-url",
+          "shortName": "E. Woodstone"
+        },
+        {
+          "careerId": "a18hfuasbod77",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/the-nueva-school-mavericks/athletes/lucy-kim/?careerid=a18hfuasbod77",
+          "grade": 11,
+          "jersey": "12",
+          "name": "Lucy Kim",
+          "nameFrom": "career-url",
+          "shortName": "L. Kim"
+        },
+        {
+          "careerId": "kud1onv1imu33",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/the-nueva-school-mavericks/athletes/june-lee/?careerid=kud1onv1imu33",
+          "grade": 11,
+          "jersey": "16",
+          "name": "June Lee",
+          "nameFrom": "career-url",
+          "shortName": "J. Lee"
+        },
+        {
+          "careerId": "a9o1maj5qjg11",
+          "careerUrl": "https://www.maxpreps.com/ca/san-mateo/the-nueva-school-mavericks/athletes/sakura-tsutsui/?careerid=a9o1maj5qjg11",
+          "grade": 12,
+          "jersey": "8",
+          "name": "Sakura Tsutsui",
+          "nameFrom": "career-url",
+          "shortName": "S. Tsutsui"
+        }
+      ],
+      "slug": "nueva",
+      "status": "ok",
+      "teamId": "32102f3d-6d77-4ed8-abad-27f4e864d72e"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "6pmp3su200sff",
+          "careerUrl": "https://www.maxpreps.com/ca/daly-city/summit-shasta-black-bears/athletes/vanessa-xu/?careerid=6pmp3su200sff",
+          "grade": 12,
+          "jersey": "3",
+          "name": "Vanessa Xu",
+          "nameFrom": "career-url",
+          "shortName": "V. Xu"
+        },
+        {
+          "careerId": "kkgqos9ce3io8",
+          "careerUrl": "https://www.maxpreps.com/ca/daly-city/summit-shasta-black-bears/athletes/layla-wilson/?careerid=kkgqos9ce3io8",
+          "grade": 11,
+          "jersey": "14",
+          "name": "Layla Wilson",
+          "nameFrom": "career-url",
+          "shortName": "L. Wilson"
+        },
+        {
+          "careerId": "7kaeom3n70877",
+          "careerUrl": "https://www.maxpreps.com/ca/daly-city/summit-shasta-black-bears/athletes/ysabelle-galvez/?careerid=7kaeom3n70877",
+          "grade": 12,
+          "jersey": "30",
+          "name": "Ysabelle Galvez",
+          "nameFrom": "career-url",
+          "shortName": "Y. Galvez"
+        },
+        {
+          "careerId": "i7qveov2tj4qa",
+          "careerUrl": "https://www.maxpreps.com/ca/daly-city/summit-shasta-black-bears/athletes/bianca-flores/?careerid=i7qveov2tj4qa",
+          "grade": 12,
+          "jersey": "22",
+          "name": "Bianca Flores",
+          "nameFrom": "career-url",
+          "shortName": "B. Flores"
+        },
+        {
+          "careerId": "r5jcn66di0j00",
+          "careerUrl": "https://www.maxpreps.com/ca/daly-city/summit-shasta-black-bears/athletes/keira-wu/?careerid=r5jcn66di0j00",
+          "grade": 12,
+          "jersey": "6",
+          "name": "Keira Wu",
+          "nameFrom": "career-url",
+          "shortName": "K. Wu"
+        },
+        {
+          "careerId": "gumpa325p8t77",
+          "careerUrl": "https://www.maxpreps.com/ca/daly-city/summit-shasta-black-bears/athletes/jordan-hana-go/?careerid=gumpa325p8t77",
+          "grade": 11,
+          "jersey": "32",
+          "name": "Jordan Hana Go",
+          "nameFrom": "career-url",
+          "shortName": "J. Go"
+        },
+        {
+          "careerId": "25f96vkq0ob99",
+          "careerUrl": "https://www.maxpreps.com/ca/daly-city/summit-shasta-black-bears/athletes/francesca-manalastas/?careerid=25f96vkq0ob99",
+          "grade": 11,
+          "jersey": "7",
+          "name": "Francesca Manalastas",
+          "nameFrom": "career-url",
+          "shortName": "F. Manalastas"
+        },
+        {
+          "careerId": "gsarh9nh65tn7",
+          "careerUrl": "https://www.maxpreps.com/ca/daly-city/summit-shasta-black-bears/athletes/daniela-ruiz/?careerid=gsarh9nh65tn7",
+          "grade": 11,
+          "jersey": "5",
+          "name": "Daniela Ruiz",
+          "nameFrom": "career-url",
+          "shortName": "D. Ruiz"
+        },
+        {
+          "careerId": "4225kku0gsen7",
+          "careerUrl": "https://www.maxpreps.com/ca/daly-city/summit-shasta-black-bears/athletes/hannah-fung/?careerid=4225kku0gsen7",
+          "grade": 10,
+          "jersey": "8",
+          "name": "Hannah Fung",
+          "nameFrom": "career-url",
+          "shortName": "H. Fung"
+        },
+        {
+          "careerId": "s4f8nsf29lcdd",
+          "careerUrl": "https://www.maxpreps.com/ca/daly-city/summit-shasta-black-bears/athletes/eris-lee/?careerid=s4f8nsf29lcdd",
+          "grade": 12,
+          "jersey": "11",
+          "name": "Eris Lee",
+          "nameFrom": "career-url",
+          "shortName": "E. Lee"
+        },
+        {
+          "careerId": "dnr3l7fpo0uaa",
+          "careerUrl": "https://www.maxpreps.com/ca/daly-city/summit-shasta-black-bears/athletes/maile-moffat/?careerid=dnr3l7fpo0uaa",
+          "grade": 12,
+          "jersey": "20",
+          "name": "Maile Moffat",
+          "nameFrom": "career-url",
+          "shortName": "M. Moffat"
+        },
+        {
+          "careerId": "7382als2oevsc",
+          "careerUrl": "https://www.maxpreps.com/ca/daly-city/summit-shasta-black-bears/athletes/jaeden-tan/?careerid=7382als2oevsc",
+          "grade": 12,
+          "jersey": "4",
+          "name": "Jaeden Tan",
+          "nameFrom": "career-url",
+          "shortName": "J. Tan"
+        },
+        {
+          "careerId": "ggku2fji8opl5",
+          "careerUrl": "https://www.maxpreps.com/ca/daly-city/summit-shasta-black-bears/athletes/olivia-tan/?careerid=ggku2fji8opl5",
+          "grade": 10,
+          "jersey": "2",
+          "name": "Olivia Tan",
+          "nameFrom": "career-url",
+          "shortName": "O. Tan"
+        }
+      ],
+      "slug": "summit-shasta",
+      "status": "ok",
+      "teamId": "71f8a5a3-7d91-4b95-9d41-3b0fbdcf1d82"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "pdoisl91l5tvf",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/micaela-cortese/?careerid=pdoisl91l5tvf",
+          "grade": 12,
+          "jersey": "5",
+          "name": "Micaela Cortese",
+          "nameFrom": "career-url",
+          "shortName": "M. Cortese"
+        },
+        {
+          "careerId": "pd339rk7570aa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/brooke-selway/?careerid=pd339rk7570aa",
+          "grade": 11,
+          "jersey": "22",
+          "name": "Brooke Selway",
+          "nameFrom": "career-url",
+          "shortName": "B. Selway"
+        },
+        {
+          "careerId": "s3ejluc2c2qdd",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/bernadette-selway/?careerid=s3ejluc2c2qdd",
+          "grade": 11,
+          "jersey": "8",
+          "name": "Bernadette Selway",
+          "nameFrom": "career-url",
+          "shortName": "B. Selway"
+        },
+        {
+          "careerId": "ino96vq4nmf33",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/madeline-schaper/?careerid=ino96vq4nmf33",
+          "grade": 12,
+          "jersey": "3",
+          "name": "Madeline Schaper",
+          "nameFrom": "career-url",
+          "shortName": "M. Schaper"
+        },
+        {
+          "careerId": "194ru414pntue",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/colette-schaper/?careerid=194ru414pntue",
+          "grade": 11,
+          "jersey": "23",
+          "name": "Colette Schaper",
+          "nameFrom": "career-url",
+          "shortName": "C. Schaper"
+        },
+        {
+          "careerId": "a6ti9fg020sp9",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/sophia-detar/?careerid=a6ti9fg020sp9",
+          "grade": 12,
+          "jersey": "25",
+          "name": "Sophia DeTar",
+          "nameFrom": "career-url",
+          "shortName": "S. DeTar"
+        },
+        {
+          "careerId": "ho7tf0s6n9kue",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/apollonia-cortese/?careerid=ho7tf0s6n9kue",
+          "grade": 10,
+          "jersey": "2",
+          "name": "Apollonia Cortese",
+          "nameFrom": "career-url",
+          "shortName": "A. Cortese"
+        },
+        {
+          "careerId": "tn6lapnocn9dd",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/calista-detar/?careerid=tn6lapnocn9dd",
+          "grade": 9,
+          "jersey": "21",
+          "name": "Calista DeTar",
+          "nameFrom": "career-url",
+          "shortName": "C. DeTar"
+        },
+        {
+          "careerId": "5r417rssj55p9",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/rebecca-bowdish/?careerid=5r417rssj55p9",
+          "grade": 11,
+          "jersey": "11",
+          "name": "Rebecca Bowdish",
+          "nameFrom": "career-url",
+          "shortName": "R. Bowdish"
+        },
+        {
+          "careerId": "lbr5m2s94d844",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/more-knights/athletes/kathleen-schaper/?careerid=lbr5m2s94d844",
+          "grade": 12,
+          "jersey": "1",
+          "name": "Kathleen Schaper",
+          "nameFrom": "career-url",
+          "shortName": "K. Schaper"
+        }
+      ],
+      "slug": "thomas-more",
+      "status": "ok",
+      "teamId": "4c310f02-1ea4-4c58-95a6-cd632c9c055b"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "pcue5jorvtq88",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/university-prep-academy-golden-eagles/athletes/grace-joseph/?careerid=pcue5jorvtq88",
+          "grade": 10,
+          "jersey": "29",
+          "name": "Grace Joseph",
+          "nameFrom": "career-url",
+          "shortName": "G. Joseph"
+        },
+        {
+          "careerId": "7krcrdqngdvg0",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/university-prep-academy-golden-eagles/athletes/mika-chen/?careerid=7krcrdqngdvg0",
+          "grade": 12,
+          "jersey": "18",
+          "name": "Mika Chen",
+          "nameFrom": "career-url",
+          "shortName": "M. Chen"
+        },
+        {
+          "careerId": "586ulu1a4qeg0",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/university-prep-academy-golden-eagles/athletes/annica-seril/?careerid=586ulu1a4qeg0",
+          "grade": 11,
+          "jersey": "19",
+          "name": "Annica Seril",
+          "nameFrom": "career-url",
+          "shortName": "A. Seril"
+        },
+        {
+          "careerId": "ugni4rk8oe088",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/university-prep-academy-golden-eagles/athletes/kailyn-le/?careerid=ugni4rk8oe088",
+          "grade": 10,
+          "jersey": "17",
+          "name": "Kailyn Le",
+          "nameFrom": "career-url",
+          "shortName": "K. Le"
+        },
+        {
+          "careerId": "0mpuvovcjhq66",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/university-prep-academy-golden-eagles/athletes/alyssa-seril/?careerid=0mpuvovcjhq66",
+          "grade": 9,
+          "jersey": "24",
+          "name": "Alyssa Seril",
+          "nameFrom": "career-url",
+          "shortName": "A. Seril"
+        },
+        {
+          "careerId": "8a1ja1ufgfq11",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/university-prep-academy-golden-eagles/athletes/vicky-mihaylov/?careerid=8a1ja1ufgfq11",
+          "grade": 10,
+          "jersey": "3",
+          "name": "Vicky Mihaylov",
+          "nameFrom": "career-url",
+          "shortName": "V. Mihaylov"
+        },
+        {
+          "careerId": "hi8hscdv2uul5",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/university-prep-academy-golden-eagles/athletes/carmella-weber/?careerid=hi8hscdv2uul5",
+          "grade": 11,
+          "jersey": "12",
+          "name": "Carmella Weber",
+          "nameFrom": "career-url",
+          "shortName": "C. Weber"
+        },
+        {
+          "careerId": "s9claodio03i2",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/university-prep-academy-golden-eagles/athletes/amrit-rana/?careerid=s9claodio03i2",
+          "grade": 11,
+          "jersey": "7",
+          "name": "Amrit Rana",
+          "nameFrom": "career-url",
+          "shortName": "A. Rana"
+        },
+        {
+          "careerId": "b8ia618blftdd",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/university-prep-academy-golden-eagles/athletes/shraddha-vellanki/?careerid=b8ia618blftdd",
+          "grade": 11,
+          "jersey": "2",
+          "name": "Shraddha Vellanki",
+          "nameFrom": "career-url",
+          "shortName": "S. Vellanki"
+        },
+        {
+          "careerId": "sriu9qfj7oqk4",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/university-prep-academy-golden-eagles/athletes/abigail-vo/?careerid=sriu9qfj7oqk4",
+          "grade": 11,
+          "jersey": "16",
+          "name": "Abigail Vo",
+          "nameFrom": "career-url",
+          "shortName": "A. Vo"
+        },
+        {
+          "careerId": "bheipfsndcqcc",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/university-prep-academy-golden-eagles/athletes/tasneem-elsayed/?careerid=bheipfsndcqcc",
+          "grade": 11,
+          "jersey": "4",
+          "name": "Tasneem Elsayed",
+          "nameFrom": "career-url",
+          "shortName": "T. Elsayed"
+        },
+        {
+          "careerId": "ng9lm3esr3hcc",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/university-prep-academy-golden-eagles/athletes/charlie-dizon/?careerid=ng9lm3esr3hcc",
+          "grade": 10,
+          "jersey": "8",
+          "name": "Charlie Dizon",
+          "nameFrom": "career-url",
+          "shortName": "C. Dizon"
+        }
+      ],
+      "slug": "university-prep",
+      "status": "ok",
+      "teamId": "42f5c2a4-6e6d-4acf-af58-1e7516c28a34"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "9liu4p64fk2i2",
+          "careerUrl": "https://www.maxpreps.com/ca/palo-alto/the-kehillah-school-rams/athletes/shai-cohen/?careerid=9liu4p64fk2i2",
+          "grade": 12,
+          "jersey": "18",
+          "name": "Shai Cohen",
+          "nameFrom": "career-url",
+          "shortName": "S. Cohen"
+        },
+        {
+          "careerId": "srl6eb0k8a511",
+          "careerUrl": "https://www.maxpreps.com/ca/palo-alto/the-kehillah-school-rams/athletes/talia-alvidrez/?careerid=srl6eb0k8a511",
+          "grade": 11,
+          "jersey": "29",
+          "name": "Talia Alvidrez",
+          "nameFrom": "career-url",
+          "shortName": "T. Alvidrez"
+        },
+        {
+          "careerId": "cq8ginja1l6rb",
+          "careerUrl": "https://www.maxpreps.com/ca/palo-alto/the-kehillah-school-rams/athletes/chelsea-listwin/?careerid=cq8ginja1l6rb",
+          "grade": 11,
+          "jersey": "3",
+          "name": "Chelsea Listwin",
+          "nameFrom": "career-url",
+          "shortName": "C. Listwin"
+        },
+        {
+          "careerId": "4jdvj80o8jsk4",
+          "careerUrl": "https://www.maxpreps.com/ca/palo-alto/the-kehillah-school-rams/athletes/niksa-sheikh-bahaei/?careerid=4jdvj80o8jsk4",
+          "grade": 10,
+          "jersey": "17",
+          "name": "Niksa Sheikh-Bahaei",
+          "nameFrom": "career-url",
+          "shortName": "N. Sheikh-Bahaei"
+        },
+        {
+          "careerId": "vjp1jcgqedmj3",
+          "careerUrl": "https://www.maxpreps.com/ca/palo-alto/the-kehillah-school-rams/athletes/vivian-solomon/?careerid=vjp1jcgqedmj3",
+          "grade": 12,
+          "jersey": "30",
+          "name": "Vivian Solomon",
+          "nameFrom": "career-url",
+          "shortName": "V. Solomon"
+        },
+        {
+          "careerId": "np8bt8vtllbl5",
+          "careerUrl": "https://www.maxpreps.com/ca/palo-alto/the-kehillah-school-rams/athletes/kishi-towfiq/?careerid=np8bt8vtllbl5",
+          "grade": 9,
+          "jersey": "19",
+          "name": "Kishi Towfiq",
+          "nameFrom": "career-url",
+          "shortName": "K. Towfiq"
+        },
+        {
+          "careerId": "635503lb5oop9",
+          "careerUrl": "https://www.maxpreps.com/ca/palo-alto/the-kehillah-school-rams/athletes/noga-halevy/?careerid=635503lb5oop9",
+          "grade": 10,
+          "jersey": "7",
+          "name": "Noga Halevy",
+          "nameFrom": "career-url",
+          "shortName": "N. Halevy"
+        },
+        {
+          "careerId": "4jt4p0utaeph1",
+          "careerUrl": "https://www.maxpreps.com/ca/palo-alto/the-kehillah-school-rams/athletes/genesis-burgos-hernandez/?careerid=4jt4p0utaeph1",
+          "grade": 10,
+          "jersey": "4",
+          "name": "Genesis Burgos Hernandez",
+          "nameFrom": "career-url",
+          "shortName": "G. Burgos Hernandez"
+        },
+        {
+          "careerId": "ib1ffv90foqaa",
+          "careerUrl": "https://www.maxpreps.com/ca/palo-alto/the-kehillah-school-rams/athletes/adi-lerner/?careerid=ib1ffv90foqaa",
+          "grade": 10,
+          "jersey": "31",
+          "name": "Adi Lerner",
+          "nameFrom": "career-url",
+          "shortName": "A. Lerner"
+        },
+        {
+          "careerId": "mg4cgdm3mjcaa",
+          "careerUrl": "https://www.maxpreps.com/ca/palo-alto/the-kehillah-school-rams/athletes/orli-roy/?careerid=mg4cgdm3mjcaa",
+          "grade": 10,
+          "jersey": "14",
+          "name": "Orli Roy",
+          "nameFrom": "career-url",
+          "shortName": "O. Roy"
+        },
+        {
+          "careerId": "vbq1pc76h6gtd",
+          "careerUrl": "https://www.maxpreps.com/ca/palo-alto/the-kehillah-school-rams/athletes/noga-kohavi/?careerid=vbq1pc76h6gtd",
+          "grade": 10,
+          "jersey": "25",
+          "name": "Noga Kohavi",
+          "nameFrom": "career-url",
+          "shortName": "N. Kohavi"
+        },
+        {
+          "careerId": "vrffj3rlt66l5",
+          "careerUrl": "https://www.maxpreps.com/ca/palo-alto/the-kehillah-school-rams/athletes/daniela-calvillo/?careerid=vrffj3rlt66l5",
+          "grade": 9,
+          "jersey": "10",
+          "name": "Daniela Calvillo",
+          "nameFrom": "career-url",
+          "shortName": "D. Calvillo"
+        }
+      ],
+      "slug": "kehillah",
+      "status": "ok",
+      "teamId": "84555b97-0698-4957-af80-97c1c60762fe"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "q2bg7bn8556qa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/noelani-ray/?careerid=q2bg7bn8556qa",
+          "grade": 12,
+          "jersey": "#5",
+          "name": "Noelani Ray",
+          "nameFrom": "career-url",
+          "shortName": "N. Ray"
+        },
+        {
+          "careerId": "8b8ehj28d8ji2",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/krystal-andrade/?careerid=8b8ehj28d8ji2",
+          "grade": 12,
+          "jersey": "#8",
+          "name": "Krystal Andrade",
+          "nameFrom": "career-url",
+          "shortName": "K. Andrade"
+        },
+        {
+          "careerId": "11j7ci42egscc",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/natasha-isidro/?careerid=11j7ci42egscc",
+          "grade": 11,
+          "jersey": "#7",
+          "name": "Natasha Isidro",
+          "nameFrom": "career-url",
+          "shortName": "N. Isidro"
+        },
+        {
+          "careerId": "eb0tnam21alee",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/andrea-munquia/?careerid=eb0tnam21alee",
+          "grade": 12,
+          "jersey": "#9",
+          "name": "Andrea Munquia",
+          "nameFrom": "career-url",
+          "shortName": "A. Munquia"
+        },
+        {
+          "careerId": "4vpqqsk38vm55",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/priscila-garcia/?careerid=4vpqqsk38vm55",
+          "grade": 10,
+          "jersey": "#10",
+          "name": "Priscila Garcia",
+          "nameFrom": "career-url",
+          "shortName": "P. Garcia"
+        },
+        {
+          "careerId": "ab2o7ck8esmk4",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/janely-mares/?careerid=ab2o7ck8esmk4",
+          "grade": 10,
+          "jersey": "#12",
+          "name": "Janely Mares",
+          "nameFrom": "career-url",
+          "shortName": "J. Mares"
+        },
+        {
+          "careerId": "jsca2ivmg7ccc",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/hope-gutierrez/?careerid=jsca2ivmg7ccc",
+          "grade": 11,
+          "jersey": "#1",
+          "name": "Hope Gutierrez",
+          "nameFrom": "career-url",
+          "shortName": "H. Gutierrez"
+        },
+        {
+          "careerId": "u8l06tr7vn5cc",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/carolina-carbajal/?careerid=u8l06tr7vn5cc",
+          "grade": 12,
+          "jersey": "#14",
+          "name": "Carolina Carbajal",
+          "nameFrom": "career-url",
+          "shortName": "C. Carbajal"
+        },
+        {
+          "careerId": "44itgl1p1fqbb",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/scarlett-leggett/?careerid=44itgl1p1fqbb",
+          "grade": 10,
+          "jersey": "#20",
+          "name": "Scarlett Leggett",
+          "nameFrom": "career-url",
+          "shortName": "S. Leggett"
+        },
+        {
+          "careerId": "ih4mb8ki4k8dd",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/gabriela-heredia/?careerid=ih4mb8ki4k8dd",
+          "grade": 12,
+          "jersey": "#2",
+          "name": "Gabriela Heredia",
+          "nameFrom": "career-url",
+          "shortName": "G. Heredia"
+        },
+        {
+          "careerId": "3tm8j77nua3rb",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/zuri-delacruz/?careerid=3tm8j77nua3rb",
+          "grade": 12,
+          "jersey": "#6",
+          "name": "Zuri DeLaCruz",
+          "nameFrom": "career-url",
+          "shortName": "Z. DeLaCruz"
+        },
+        {
+          "careerId": "jfbgoc37vsddd",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/camille-barreras/?careerid=jfbgoc37vsddd",
+          "grade": 11,
+          "jersey": "#4",
+          "name": "Camille Barreras",
+          "nameFrom": "career-url",
+          "shortName": "C. Barreras"
+        },
+        {
+          "careerId": "r1dl7r3694cue",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/leilaney-olascon/?careerid=r1dl7r3694cue",
+          "grade": 9,
+          "jersey": "#3",
+          "name": "Leilaney Olascon",
+          "nameFrom": "career-url",
+          "shortName": "L. Olascon"
+        },
+        {
+          "careerId": "k42q69u8vfoj3",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/kipp-navigate-college-prep-tigers/athletes/yolanda-diaz/?careerid=k42q69u8vfoj3",
+          "grade": 10,
+          "jersey": "#11",
+          "name": "Yolanda Diaz",
+          "nameFrom": "career-url",
+          "shortName": "Y. Diaz"
+        }
+      ],
+      "slug": "kipp-navigate",
+      "status": "ok",
+      "teamId": "4953d6fd-9e58-4bbe-9210-7f34b8bcbac5"
+    },
+    {
+      "error": "stat sheet names: Attacking: career lvlijhtk7ovue is \"C. Phan\" in one table and \"P. Freitas\" in another",
+      "players": [],
+      "slug": "kipp-san-jose",
+      "status": "error",
+      "teamId": "1d8a7dd7-de9b-48f0-8ac9-69bdef86e0f3"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "72qm7tmllhsdd",
+          "careerUrl": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/charlotte-khim/?careerid=72qm7tmllhsdd",
+          "grade": 10,
+          "jersey": "8",
+          "name": "Charlotte Khim",
+          "nameFrom": "career-url",
+          "shortName": "C. Khim"
+        },
+        {
+          "careerId": "fgdpp9airj4aa",
+          "careerUrl": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/nicole-khim/?careerid=fgdpp9airj4aa",
+          "grade": 10,
+          "jersey": "7",
+          "name": "Nicole Khim",
+          "nameFrom": "career-url",
+          "shortName": "N. Khim"
+        },
+        {
+          "careerId": "p825vr55ol2n7",
+          "careerUrl": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/samantha-lin/?careerid=p825vr55ol2n7",
+          "grade": 12,
+          "jersey": "18",
+          "name": "Samantha Lin",
+          "nameFrom": "career-url",
+          "shortName": "S. Lin"
+        },
+        {
+          "careerId": "klc96k20100o8",
+          "careerUrl": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/madison-estipona/?careerid=klc96k20100o8",
+          "grade": 9,
+          "jersey": "4",
+          "name": "Madison Estipona",
+          "nameFrom": "career-url",
+          "shortName": "M. Estipona"
+        },
+        {
+          "careerId": "rsoehajhp4399",
+          "careerUrl": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/charlize-silva/?careerid=rsoehajhp4399",
+          "grade": 11,
+          "jersey": "27",
+          "name": "Charlize Silva",
+          "nameFrom": "career-url",
+          "shortName": "C. Silva"
+        },
+        {
+          "careerId": "3jkug6p71sbp9",
+          "careerUrl": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/ava-martinez/?careerid=3jkug6p71sbp9",
+          "grade": 12,
+          "jersey": "23",
+          "name": "Ava Martinez",
+          "nameFrom": "career-url",
+          "shortName": "A. Martinez"
+        },
+        {
+          "careerId": "ci5kdpbfjda55",
+          "careerUrl": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/savanna-munds/?careerid=ci5kdpbfjda55",
+          "grade": 11,
+          "jersey": "22",
+          "name": "Savanna Munds",
+          "nameFrom": "career-url",
+          "shortName": "S. Munds"
+        },
+        {
+          "careerId": "ibd7v0sgmo7n7",
+          "careerUrl": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/cameron-tin/?careerid=ibd7v0sgmo7n7",
+          "grade": 11,
+          "jersey": "19",
+          "name": "Cameron Tin",
+          "nameFrom": "career-url",
+          "shortName": "C. Tin"
+        },
+        {
+          "careerId": "tsvvpt9abb6n7",
+          "careerUrl": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/ashley-ayres/?careerid=tsvvpt9abb6n7",
+          "grade": 11,
+          "jersey": "17",
+          "name": "Ashley Ayres",
+          "nameFrom": "career-url",
+          "shortName": "A. Ayres"
+        },
+        {
+          "careerId": "v9i4812026rdd",
+          "careerUrl": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/isabella-barretto/?careerid=v9i4812026rdd",
+          "grade": 10,
+          "jersey": "12",
+          "name": "Isabella Barretto",
+          "nameFrom": "career-url",
+          "shortName": "I. Barretto"
+        },
+        {
+          "careerId": "8vnqqlk15an66",
+          "careerUrl": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/amelia-lin/?careerid=8vnqqlk15an66",
+          "grade": 12,
+          "jersey": "10,13",
+          "name": "Amelia Lin",
+          "nameFrom": "career-url",
+          "shortName": "A. Lin"
+        },
+        {
+          "careerId": "f6l97ht6uvdg0",
+          "careerUrl": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/katelyn-cheng/?careerid=f6l97ht6uvdg0",
+          "grade": 12,
+          "jersey": "0L/1",
+          "name": "Katelyn Cheng",
+          "nameFrom": "career-url",
+          "shortName": "K. Cheng"
+        },
+        {
+          "careerId": "0qme0g1j64qbb",
+          "careerUrl": "https://www.maxpreps.com/ca/pacifica/pacific-bay-christian-eagles/athletes/leila-la/?careerid=0qme0g1j64qbb",
+          "grade": 9,
+          "jersey": "6",
+          "name": "Leila La",
+          "nameFrom": "career-url",
+          "shortName": "L. La"
+        }
+      ],
+      "slug": "pacific-bay-christian",
+      "status": "ok",
+      "teamId": "66384f4b-72d0-4348-aefa-e9c9d0362ccf"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "mj4d0u9nvsbqa",
+          "careerUrl": "https://www.maxpreps.com/ca/pescadero/pescadero-vikings/athletes/emilia-rodriguez/?careerid=mj4d0u9nvsbqa",
+          "grade": 12,
+          "jersey": "5",
+          "name": "Emilia Rodriguez",
+          "nameFrom": "career-url",
+          "shortName": "E. Rodriguez"
+        },
+        {
+          "careerId": "231rda9eb1np9",
+          "careerUrl": "https://www.maxpreps.com/ca/pescadero/pescadero-vikings/athletes/camila-rodriguez/?careerid=231rda9eb1np9",
+          "grade": 12,
+          "jersey": "13",
+          "name": "Camila Rodriguez",
+          "nameFrom": "career-url",
+          "shortName": "C. Rodriguez"
+        },
+        {
+          "careerId": "5die37nui1km6",
+          "careerUrl": "https://www.maxpreps.com/ca/pescadero/pescadero-vikings/athletes/jessica-rodriguez/?careerid=5die37nui1km6",
+          "grade": 12,
+          "jersey": "25",
+          "name": "Jessica Rodriguez",
+          "nameFrom": "career-url",
+          "shortName": "J. Rodriguez"
+        },
+        {
+          "careerId": "qe885lmhprpee",
+          "careerUrl": "https://www.maxpreps.com/ca/pescadero/pescadero-vikings/athletes/quill-markegard/?careerid=qe885lmhprpee",
+          "grade": 12,
+          "jersey": "3",
+          "name": "Quill Markegard",
+          "nameFrom": "career-url",
+          "shortName": "Q. Markegard"
+        },
+        {
+          "careerId": "k31ok09vvuf99",
+          "careerUrl": "https://www.maxpreps.com/ca/pescadero/pescadero-vikings/athletes/estrella-rodriguez/?careerid=k31ok09vvuf99",
+          "grade": 12,
+          "jersey": "20",
+          "name": "Estrella Rodriguez",
+          "nameFrom": "career-url",
+          "shortName": "E. Rodriguez"
+        },
+        {
+          "careerId": "a10fnmfn00m88",
+          "careerUrl": "https://www.maxpreps.com/ca/pescadero/pescadero-vikings/athletes/quince-markegard/?careerid=a10fnmfn00m88",
+          "grade": 10,
+          "jersey": "15",
+          "name": "Quince Markegard",
+          "nameFrom": "career-url",
+          "shortName": "Q. Markegard"
+        },
+        {
+          "careerId": "jhkfkt4t1ee77",
+          "careerUrl": "https://www.maxpreps.com/ca/pescadero/pescadero-vikings/athletes/kimberly-medrano/?careerid=jhkfkt4t1ee77",
+          "grade": 11,
+          "jersey": "10",
+          "name": "Kimberly Medrano",
+          "nameFrom": "career-url",
+          "shortName": "K. Medrano"
+        },
+        {
+          "careerId": "4ssln15ujtdn7",
+          "careerUrl": "https://www.maxpreps.com/ca/pescadero/pescadero-vikings/athletes/perla-hernandez/?careerid=4ssln15ujtdn7",
+          "grade": 11,
+          "jersey": "9",
+          "name": "Perla Hernandez",
+          "nameFrom": "career-url",
+          "shortName": "P. Hernandez"
+        },
+        {
+          "careerId": "e8tkaam4qkiue",
+          "careerUrl": "https://www.maxpreps.com/ca/pescadero/pescadero-vikings/athletes/yocelyn-lopez/?careerid=e8tkaam4qkiue",
+          "grade": 10,
+          "jersey": "17",
+          "name": "Yocelyn Lopez",
+          "nameFrom": "career-url",
+          "shortName": "Y. Lopez"
+        },
+        {
+          "careerId": "hn9o6hiuh18n7",
+          "careerUrl": "https://www.maxpreps.com/ca/pescadero/pescadero-vikings/athletes/ana-garcia/?careerid=hn9o6hiuh18n7",
+          "grade": 9,
+          "jersey": "12",
+          "name": "Ana Garcia",
+          "nameFrom": "career-url",
+          "shortName": "A. Garcia"
+        }
+      ],
+      "slug": "pescadero",
+      "status": "ok",
+      "teamId": "7480e790-84cc-48ce-bf55-4126dac053f1"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "3n5mfe2lp7uh1",
+          "careerUrl": "https://www.maxpreps.com/ca/campbell/stratford-prep-lions/athletes/chandana-nanjaiah/?careerid=3n5mfe2lp7uh1",
+          "grade": 12,
+          "jersey": "12",
+          "name": "Chandana Nanjaiah",
+          "nameFrom": "career-url",
+          "shortName": "C. Nanjaiah"
+        },
+        {
+          "careerId": "qbofe4bj9cb33",
+          "careerUrl": "https://www.maxpreps.com/ca/campbell/stratford-prep-lions/athletes/natalie-look/?careerid=qbofe4bj9cb33",
+          "grade": 12,
+          "jersey": "2",
+          "name": "Natalie Look",
+          "nameFrom": "career-url",
+          "shortName": "N. Look"
+        },
+        {
+          "careerId": "p3og9t95pmevf",
+          "careerUrl": "https://www.maxpreps.com/ca/campbell/stratford-prep-lions/athletes/sonia-kenkare/?careerid=p3og9t95pmevf",
+          "grade": 9,
+          "jersey": "7",
+          "name": "Sonia Kenkare",
+          "nameFrom": "career-url",
+          "shortName": "S. Kenkare"
+        },
+        {
+          "careerId": "gp33be231ecrb",
+          "careerUrl": "https://www.maxpreps.com/ca/campbell/stratford-prep-lions/athletes/samantha-person/?careerid=gp33be231ecrb",
+          "grade": 10,
+          "jersey": "10",
+          "name": "Samantha Person",
+          "nameFrom": "career-url",
+          "shortName": "S. Person"
+        },
+        {
+          "careerId": "leudqk59ifndd",
+          "careerUrl": "https://www.maxpreps.com/ca/campbell/stratford-prep-lions/athletes/aurpita-ahmed/?careerid=leudqk59ifndd",
+          "grade": 9,
+          "jersey": "13",
+          "name": "Aurpita Ahmed",
+          "nameFrom": "career-url",
+          "shortName": "A. Ahmed"
+        },
+        {
+          "careerId": "bd6a7v7t53lue",
+          "careerUrl": "https://www.maxpreps.com/ca/campbell/stratford-prep-lions/athletes/sanskriti-kamaraju/?careerid=bd6a7v7t53lue",
+          "grade": 12,
+          "jersey": "6",
+          "name": "Sanskriti Kamaraju",
+          "nameFrom": "career-url",
+          "shortName": "S. Kamaraju"
+        },
+        {
+          "careerId": "v9ssn50ued3cc",
+          "careerUrl": "https://www.maxpreps.com/ca/campbell/stratford-prep-lions/athletes/riana-parikh/?careerid=v9ssn50ued3cc",
+          "grade": 10,
+          "jersey": "5",
+          "name": "Riana Parikh",
+          "nameFrom": "career-url",
+          "shortName": "R. Parikh"
+        },
+        {
+          "careerId": "2152sc4gsum55",
+          "careerUrl": "https://www.maxpreps.com/ca/campbell/stratford-prep-lions/athletes/vanessa-wang/?careerid=2152sc4gsum55",
+          "grade": 10,
+          "jersey": "9",
+          "name": "Vanessa Wang",
+          "nameFrom": "career-url",
+          "shortName": "V. Wang"
+        },
+        {
+          "careerId": "goqfidr6ij4m6",
+          "careerUrl": "https://www.maxpreps.com/ca/campbell/stratford-prep-lions/athletes/siddhi-sabnis/?careerid=goqfidr6ij4m6",
+          "grade": 10,
+          "jersey": "1",
+          "name": "Siddhi Sabnis",
+          "nameFrom": "career-url",
+          "shortName": "S. Sabnis"
+        },
+        {
+          "careerId": "hsl7hrg1bbvbb",
+          "careerUrl": "https://www.maxpreps.com/ca/campbell/stratford-prep-lions/athletes/minerva-able/?careerid=hsl7hrg1bbvbb",
+          "grade": 11,
+          "jersey": "8",
+          "name": "Minerva Able",
+          "nameFrom": "career-url",
+          "shortName": "M. Able"
+        },
+        {
+          "careerId": "4f0lcab798cn7",
+          "careerUrl": "https://www.maxpreps.com/ca/campbell/stratford-prep-lions/athletes/nia-jacob/?careerid=4f0lcab798cn7",
+          "grade": 10,
+          "jersey": "3",
+          "name": "Nia Jacob",
+          "nameFrom": "career-url",
+          "shortName": "N. Jacob"
+        },
+        {
+          "careerId": "9n7s8482vcdo8",
+          "careerUrl": "https://www.maxpreps.com/ca/campbell/stratford-prep-lions/athletes/zoe-zhang/?careerid=9n7s8482vcdo8",
+          "grade": 10,
+          "jersey": "4",
+          "name": "Zoe Zhang",
+          "nameFrom": "career-url",
+          "shortName": "Z. Zhang"
+        }
+      ],
+      "slug": "stratford",
+      "status": "ok",
+      "teamId": "6c1116b7-c57c-42cd-8510-57529b2fac23"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "east-palo-alto-academy",
+      "status": "none",
+      "teamId": "95ced4cf-1cce-4eea-aacf-dd046216df07"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "kipp-esperanza",
+      "status": "none",
+      "teamId": "1f690420-95b8-4d69-8130-ba161d4ef703"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "mid-peninsula",
+      "status": "none",
+      "teamId": "2c817f3b-7c83-4413-8b33-bb4b702dac18"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "v9oj51516pobb",
+          "careerUrl": "https://www.maxpreps.com/ca/mountain-view/mountain-view-academy-mustangs/athletes/emma-matuska/?careerid=v9oj51516pobb",
+          "grade": 9,
+          "jersey": "23",
+          "name": "Emma Matuska",
+          "nameFrom": "career-url",
+          "shortName": "E. Matuska"
+        },
+        {
+          "careerId": "pe6jqiv7f9ck4",
+          "careerUrl": "https://www.maxpreps.com/ca/mountain-view/mountain-view-academy-mustangs/athletes/myka-chan/?careerid=pe6jqiv7f9ck4",
+          "grade": 11,
+          "jersey": "14",
+          "name": "Myka Chan",
+          "nameFrom": "career-url",
+          "shortName": "M. Chan"
+        },
+        {
+          "careerId": "qj5hkdltegq00",
+          "careerUrl": "https://www.maxpreps.com/ca/mountain-view/mountain-view-academy-mustangs/athletes/taylor-mackey/?careerid=qj5hkdltegq00",
+          "grade": 11,
+          "jersey": "10",
+          "name": "Taylor Mackey",
+          "nameFrom": "career-url",
+          "shortName": "T. Mackey"
+        },
+        {
+          "careerId": "8fnlitlohbr77",
+          "careerUrl": "https://www.maxpreps.com/ca/mountain-view/mountain-view-academy-mustangs/athletes/isadora-desouza/?careerid=8fnlitlohbr77",
+          "grade": 10,
+          "jersey": "21",
+          "name": "Isadora DeSouza",
+          "nameFrom": "career-url",
+          "shortName": "I. DeSouza"
+        },
+        {
+          "careerId": "4vlq2sq3obik4",
+          "careerUrl": "https://www.maxpreps.com/ca/mountain-view/mountain-view-academy-mustangs/athletes/susen-garcia/?careerid=4vlq2sq3obik4",
+          "grade": 12,
+          "jersey": "6",
+          "name": "Susen Garcia",
+          "nameFrom": "career-url",
+          "shortName": "S. Garcia"
+        },
+        {
+          "careerId": "b1pf9ugehlc44",
+          "careerUrl": "https://www.maxpreps.com/ca/mountain-view/mountain-view-academy-mustangs/athletes/sephora-camacho/?careerid=b1pf9ugehlc44",
+          "grade": 12,
+          "jersey": "20",
+          "name": "Sephora Camacho",
+          "nameFrom": "career-url",
+          "shortName": "S. Camacho"
+        },
+        {
+          "careerId": "gcsp5tf2cn0sc",
+          "careerUrl": "https://www.maxpreps.com/ca/mountain-view/mountain-view-academy-mustangs/athletes/emily-bautista/?careerid=gcsp5tf2cn0sc",
+          "grade": 10,
+          "jersey": "18",
+          "name": "Emily Bautista",
+          "nameFrom": "career-url",
+          "shortName": "E. Bautista"
+        },
+        {
+          "careerId": "puvsv3jhm3911",
+          "careerUrl": "https://www.maxpreps.com/ca/mountain-view/mountain-view-academy-mustangs/athletes/alexandra-pearse/?careerid=puvsv3jhm3911",
+          "grade": 10,
+          "jersey": "12",
+          "name": "Alexandra Pearse",
+          "nameFrom": "career-url",
+          "shortName": "A. Pearse"
+        },
+        {
+          "careerId": "17l9d2c7mobj3",
+          "careerUrl": "https://www.maxpreps.com/ca/mountain-view/mountain-view-academy-mustangs/athletes/carolina-reyes/?careerid=17l9d2c7mobj3",
+          "grade": 10,
+          "jersey": "13",
+          "name": "Carolina Reyes",
+          "nameFrom": "career-url",
+          "shortName": "C. Reyes"
+        },
+        {
+          "careerId": "6etjujqogjdvf",
+          "careerUrl": "https://www.maxpreps.com/ca/mountain-view/mountain-view-academy-mustangs/athletes/madi-melgar/?careerid=6etjujqogjdvf",
+          "grade": 9,
+          "jersey": "17",
+          "name": "Madi Melgar",
+          "nameFrom": "career-url",
+          "shortName": "M. Melgar"
+        }
+      ],
+      "slug": "mountain-view-academy",
+      "status": "ok",
+      "teamId": "91b64650-3cb0-4ddc-ab18-5bf203734def"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "2edsdqqrsc899",
+          "careerUrl": "https://www.maxpreps.com/ca/san-francisco/san-francisco-christian-trojans/athletes/aleila-antoc/?careerid=2edsdqqrsc899",
+          "grade": 11,
+          "jersey": "6",
+          "name": "Aleila Antoc",
+          "nameFrom": "career-url",
+          "shortName": "A. Antoc"
+        },
+        {
+          "careerId": "utrtpiscvi388",
+          "careerUrl": "https://www.maxpreps.com/ca/san-francisco/san-francisco-christian-trojans/athletes/marissa-perry/?careerid=utrtpiscvi388",
+          "grade": 9,
+          "jersey": "7",
+          "name": "Marissa Perry",
+          "nameFrom": "career-url",
+          "shortName": "M. Perry"
+        },
+        {
+          "careerId": "41geipc9jar55",
+          "careerUrl": "https://www.maxpreps.com/ca/san-francisco/san-francisco-christian-trojans/athletes/gabby-rivera/?careerid=41geipc9jar55",
+          "grade": 10,
+          "jersey": "5",
+          "name": "Gabby Rivera",
+          "nameFrom": "career-url",
+          "shortName": "G. Rivera"
+        },
+        {
+          "careerId": "ee5mdt21ca2i2",
+          "careerUrl": "https://www.maxpreps.com/ca/san-francisco/san-francisco-christian-trojans/athletes/genevieve-valenzuela/?careerid=ee5mdt21ca2i2",
+          "grade": 10,
+          "jersey": "8",
+          "name": "Genevieve Valenzuela",
+          "nameFrom": "career-url",
+          "shortName": "G. Valenzuela"
+        },
+        {
+          "careerId": "2c2fkrs1e0bo8",
+          "careerUrl": "https://www.maxpreps.com/ca/san-francisco/san-francisco-christian-trojans/athletes/sabrina-strano/?careerid=2c2fkrs1e0bo8",
+          "grade": 11,
+          "jersey": "2",
+          "name": "Sabrina Strano",
+          "nameFrom": "career-url",
+          "shortName": "S. Strano"
+        },
+        {
+          "careerId": "3vqifrs9c4g00",
+          "careerUrl": "https://www.maxpreps.com/ca/san-francisco/san-francisco-christian-trojans/athletes/marina-fiamalua/?careerid=3vqifrs9c4g00",
+          "grade": 9,
+          "jersey": "12",
+          "name": "Marina Fiamalua",
+          "nameFrom": "career-url",
+          "shortName": "M. Fiamalua"
+        },
+        {
+          "careerId": "1bqbe8p12egrb",
+          "careerUrl": "https://www.maxpreps.com/ca/san-francisco/san-francisco-christian-trojans/athletes/gabi-leong/?careerid=1bqbe8p12egrb",
+          "grade": 10,
+          "jersey": "11",
+          "name": "Gabi Leong",
+          "nameFrom": "career-url",
+          "shortName": "G. Leong"
+        },
+        {
+          "careerId": "g94tnfct0b3ue",
+          "careerUrl": "https://www.maxpreps.com/ca/san-francisco/san-francisco-christian-trojans/athletes/deborah-alvarez/?careerid=g94tnfct0b3ue",
+          "grade": 10,
+          "jersey": "10",
+          "name": "Deborah Alvarez",
+          "nameFrom": "career-url",
+          "shortName": "D. Alvarez"
+        },
+        {
+          "careerId": "bpleuife6v6l5",
+          "careerUrl": "https://www.maxpreps.com/ca/san-francisco/san-francisco-christian-trojans/athletes/mackenzie-wilson/?careerid=bpleuife6v6l5",
+          "grade": 12,
+          "jersey": "14",
+          "name": "Mackenzie Wilson",
+          "nameFrom": "career-url",
+          "shortName": "M. Wilson"
+        },
+        {
+          "careerId": "rr6e3ee1tlr00",
+          "careerUrl": "https://www.maxpreps.com/ca/san-francisco/san-francisco-christian-trojans/athletes/ixtoa-shayla/?careerid=rr6e3ee1tlr00",
+          "grade": 11,
+          "jersey": "1",
+          "name": "Ixtoa Shayla",
+          "nameFrom": "career-url",
+          "shortName": "I. Shayla"
+        }
+      ],
+      "slug": "sf-christian",
+      "status": "ok",
+      "teamId": "923d1847-1ccb-4125-9e0c-2a1b3cb0ce51"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "summit-prep",
+      "status": "none",
+      "teamId": "fdc893f7-899d-4fef-87c7-225a20013de7"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "t1d2hpvqhcgdd",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/ace-charter-cheetahs/athletes/anahi-fuentes/?careerid=t1d2hpvqhcgdd",
+          "grade": 9,
+          "jersey": "4",
+          "name": "Anahi Fuentes",
+          "nameFrom": "career-url",
+          "shortName": "A. Fuentes"
+        },
+        {
+          "careerId": "di3afofm3prh1",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/ace-charter-cheetahs/athletes/eliana-gonzalez/?careerid=di3afofm3prh1",
+          "grade": 9,
+          "jersey": "1",
+          "name": "Eliana Gonzalez",
+          "nameFrom": "career-url",
+          "shortName": "E. Gonzalez"
+        },
+        {
+          "careerId": "lepfgb4sfs5j3",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/ace-charter-cheetahs/athletes/angelina-leituala/?careerid=lepfgb4sfs5j3",
+          "grade": 9,
+          "jersey": "12",
+          "name": "Angelina Leituala",
+          "nameFrom": "career-url",
+          "shortName": "A. Leituala"
+        },
+        {
+          "careerId": "coh7a1j00cr44",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/ace-charter-cheetahs/athletes/daniela-hernandez/?careerid=coh7a1j00cr44",
+          "grade": 10,
+          "jersey": "8",
+          "name": "Daniela Hernandez",
+          "nameFrom": "career-url",
+          "shortName": "D. Hernandez"
+        },
+        {
+          "careerId": "19lehn50i0b66",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/ace-charter-cheetahs/athletes/kiara-lovato/?careerid=19lehn50i0b66",
+          "grade": 10,
+          "jersey": "2",
+          "name": "Kiara Lovato",
+          "nameFrom": "career-url",
+          "shortName": "K. Lovato"
+        },
+        {
+          "careerId": "npe17knb7p8ue",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/ace-charter-cheetahs/athletes/emily-campos/?careerid=npe17knb7p8ue",
+          "grade": 10,
+          "jersey": "14",
+          "name": "Emily Campos",
+          "nameFrom": "career-url",
+          "shortName": "E. Campos"
+        },
+        {
+          "careerId": "icog30fkjj8i2",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/ace-charter-cheetahs/athletes/jakelyne-tinajero/?careerid=icog30fkjj8i2",
+          "grade": 12,
+          "jersey": "6",
+          "name": "Jakelyne Tinajero",
+          "nameFrom": "career-url",
+          "shortName": "J. Tinajero"
+        },
+        {
+          "careerId": "dulrv5dvngl33",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/ace-charter-cheetahs/athletes/yulianna-rivera/?careerid=dulrv5dvngl33",
+          "grade": 12,
+          "jersey": "5",
+          "name": "Yulianna Rivera",
+          "nameFrom": "career-url",
+          "shortName": "Y. Rivera"
+        },
+        {
+          "careerId": "cp60dbvg06raa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/ace-charter-cheetahs/athletes/ismerilyn-molina/?careerid=cp60dbvg06raa",
+          "grade": 12,
+          "jersey": "3",
+          "name": "Ismerilyn Molina",
+          "nameFrom": "career-url",
+          "shortName": "I. Molina"
+        }
+      ],
+      "slug": "ace-charter",
+      "status": "ok",
+      "teamId": "2b6a30cf-2b1d-4cee-92b8-da73dd638fe8"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "f3pcplbquamp9",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/anngela-fernandez/?careerid=f3pcplbquamp9",
+          "grade": 9,
+          "jersey": "18",
+          "name": "Anngela Fernandez",
+          "nameFrom": "career-url",
+          "shortName": "A. Fernandez"
+        },
+        {
+          "careerId": "35lqtdle4nu44",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/valeria-pina-ibanez/?careerid=35lqtdle4nu44",
+          "grade": 10,
+          "jersey": "1",
+          "name": "Valeria Pina Ibanez",
+          "nameFrom": "career-url",
+          "shortName": "V. Pina Ibanez"
+        },
+        {
+          "careerId": "2ec6jaqkbj0sc",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/lily-gonzales/?careerid=2ec6jaqkbj0sc",
+          "grade": 11,
+          "jersey": "2",
+          "name": "Lily Gonzales",
+          "nameFrom": "career-url",
+          "shortName": "L. Gonzales"
+        },
+        {
+          "careerId": "vo7oho5afatbb",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/alina-perez/?careerid=vo7oho5afatbb",
+          "grade": 9,
+          "jersey": "21",
+          "name": "Alina Perez",
+          "nameFrom": "career-url",
+          "shortName": "A. Perez"
+        },
+        {
+          "careerId": "71mba99n639aa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/emily-sousa/?careerid=71mba99n639aa",
+          "grade": 12,
+          "jersey": "3",
+          "name": "Emily Sousa",
+          "nameFrom": "career-url",
+          "shortName": "E. Sousa"
+        },
+        {
+          "careerId": "gdt8r1dlvilcc",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/alicia-moncada/?careerid=gdt8r1dlvilcc",
+          "grade": 11,
+          "jersey": "16",
+          "name": "Alicia Moncada",
+          "nameFrom": "career-url",
+          "shortName": "A. Moncada"
+        },
+        {
+          "careerId": "ngsrjbhfagnff",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/cristo-rey-san-jose-jesuit-na/athletes/camila-ulloa/?careerid=ngsrjbhfagnff",
+          "grade": 10,
+          "jersey": "4",
+          "name": "Camila Ulloa",
+          "nameFrom": "career-url",
+          "shortName": "C. Ulloa"
+        }
+      ],
+      "slug": "cristo-rey-san-jose",
+      "status": "ok",
+      "teamId": "49ac8af1-0277-4a5c-bb79-7da46365404e"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "f0i4inc4d6o88",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/latino-college-preparatory-academy-eagle-warriors/athletes/vanessa-salazar/?careerid=f0i4inc4d6o88",
+          "grade": 11,
+          "jersey": "11",
+          "name": "Vanessa Salazar",
+          "nameFrom": "career-url",
+          "shortName": "V. Salazar"
+        },
+        {
+          "careerId": "trk4osug2sr88",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/latino-college-preparatory-academy-eagle-warriors/athletes/leilani-ramirez/?careerid=trk4osug2sr88",
+          "grade": 10,
+          "jersey": "12",
+          "name": "Leilani Ramirez",
+          "nameFrom": "career-url",
+          "shortName": "L. Ramirez"
+        },
+        {
+          "careerId": "tpm1c4r8q92cc",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/latino-college-preparatory-academy-eagle-warriors/athletes/guadalupe-santa-maria/?careerid=tpm1c4r8q92cc",
+          "grade": 9,
+          "jersey": "13",
+          "name": "Guadalupe Santa Maria",
+          "nameFrom": "career-url",
+          "shortName": "G. Santa Maria"
+        },
+        {
+          "careerId": "n3m9ltt8tatvf",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/latino-college-preparatory-academy-eagle-warriors/athletes/america-cabrera/?careerid=n3m9ltt8tatvf",
+          "grade": 10,
+          "jersey": "2",
+          "name": "America Cabrera",
+          "nameFrom": "career-url",
+          "shortName": "A. Cabrera"
+        },
+        {
+          "careerId": "6t5nhh4kod2p9",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/latino-college-preparatory-academy-eagle-warriors/athletes/yuridia-arenas/?careerid=6t5nhh4kod2p9",
+          "grade": 10,
+          "jersey": "10",
+          "name": "Yuridia Arenas",
+          "nameFrom": "career-url",
+          "shortName": "Y. Arenas"
+        },
+        {
+          "careerId": "2o79jbdf2lcsc",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/latino-college-preparatory-academy-eagle-warriors/athletes/deandra-moreno/?careerid=2o79jbdf2lcsc",
+          "grade": 10,
+          "jersey": "4",
+          "name": "Deandra Moreno",
+          "nameFrom": "career-url",
+          "shortName": "D. Moreno"
+        },
+        {
+          "careerId": "k3rtbosk43m88",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/latino-college-preparatory-academy-eagle-warriors/athletes/yailyn-gomez/?careerid=k3rtbosk43m88",
+          "grade": 11,
+          "jersey": "3",
+          "name": "Yailyn Gomez",
+          "nameFrom": "career-url",
+          "shortName": "Y. Gomez"
+        }
+      ],
+      "slug": "latino-college-prep",
+      "status": "ok",
+      "teamId": "ba2378a8-680c-4329-9eb0-a2b2b68583f7"
+    },
+    {
+      "error": null,
+      "players": [
+        {
+          "careerId": "8tijrmf8vvr99",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/emily-montes/?careerid=8tijrmf8vvr99",
+          "grade": 11,
+          "jersey": "4",
+          "name": "Emily Montes",
+          "nameFrom": "career-url",
+          "shortName": "E. Montes"
+        },
+        {
+          "careerId": "rtonrc0n5u5qa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/anahya-pena/?careerid=rtonrc0n5u5qa",
+          "grade": 11,
+          "jersey": "15",
+          "name": "Anahya Pena",
+          "nameFrom": "career-url",
+          "shortName": "A. Pena"
+        },
+        {
+          "careerId": "vvhvpoh7pep44",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/delila-magana/?careerid=vvhvpoh7pep44",
+          "grade": 12,
+          "jersey": "5",
+          "name": "Delila Magana",
+          "nameFrom": "career-url",
+          "shortName": "D. Magana"
+        },
+        {
+          "careerId": "k46bo3sk4rcaa",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/olga-lara/?careerid=k46bo3sk4rcaa",
+          "grade": 12,
+          "jersey": "8",
+          "name": "Olga Lara",
+          "nameFrom": "career-url",
+          "shortName": "O. Lara"
+        },
+        {
+          "careerId": "u617j4jdimg55",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/alana-martinez/?careerid=u617j4jdimg55",
+          "grade": 11,
+          "jersey": "23",
+          "name": "Alana Martinez",
+          "nameFrom": "career-url",
+          "shortName": "A. Martinez"
+        },
+        {
+          "careerId": "oktmg6h60kdcc",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/aaliyah-viveros/?careerid=oktmg6h60kdcc",
+          "grade": 12,
+          "jersey": "11",
+          "name": "Aaliyah Viveros",
+          "nameFrom": "career-url",
+          "shortName": "A. Viveros"
+        },
+        {
+          "careerId": "0pqmcakuvdi22",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/erendida-vazquez/?careerid=0pqmcakuvdi22",
+          "grade": 12,
+          "jersey": "34",
+          "name": "Erendida Vazquez",
+          "nameFrom": "career-url",
+          "shortName": "E. Vazquez"
+        },
+        {
+          "careerId": "8r7mr6ej8uii2",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/jazmin-cruz/?careerid=8r7mr6ej8uii2",
+          "grade": 12,
+          "jersey": "10",
+          "name": "Jazmin Cruz",
+          "nameFrom": "career-url",
+          "shortName": "J. Cruz"
+        },
+        {
+          "careerId": "ncvgfrn5nqkee",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/america-martinez/?careerid=ncvgfrn5nqkee",
+          "grade": 12,
+          "jersey": "25",
+          "name": "America Martinez",
+          "nameFrom": "career-url",
+          "shortName": "A. Martinez"
+        },
+        {
+          "careerId": "62le4joc4m8i2",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/allison-gonzalez/?careerid=62le4joc4m8i2",
+          "grade": 10,
+          "jersey": "17",
+          "name": "Allison Gonzalez",
+          "nameFrom": "career-url",
+          "shortName": "A. Gonzalez"
+        },
+        {
+          "careerId": "k22psv6i6kng0",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/valerie-flores/?careerid=k22psv6i6kng0",
+          "grade": 12,
+          "jersey": "1",
+          "name": "Valerie Flores",
+          "nameFrom": "career-url",
+          "shortName": "V. Flores"
+        },
+        {
+          "careerId": "1f02db9ev5to8",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/andrea-mata-alejo/?careerid=1f02db9ev5to8",
+          "grade": 12,
+          "jersey": "3",
+          "name": "Andrea Mata Alejo",
+          "nameFrom": "career-url",
+          "shortName": "A. Mata Alejo"
+        },
+        {
+          "careerId": "jvokj1ovnfeue",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/annie-rubio/?careerid=jvokj1ovnfeue",
+          "grade": 10,
+          "jersey": "9",
+          "name": "Annie Rubio",
+          "nameFrom": "career-url",
+          "shortName": "A. Rubio"
+        },
+        {
+          "careerId": "nuj2h735n02vf",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/camila-reyes/?careerid=nuj2h735n02vf",
+          "grade": 12,
+          "jersey": "30",
+          "name": "Camila Reyes",
+          "nameFrom": "career-url",
+          "shortName": "C. Reyes"
+        },
+        {
+          "careerId": "pi28pb1n8su44",
+          "careerUrl": "https://www.maxpreps.com/ca/san-jose/luis-valdez-leadership-academy-lions/athletes/ashley-rodriguez/?careerid=pi28pb1n8su44",
+          "grade": 12,
+          "jersey": "27",
+          "name": "Ashley Rodriguez",
+          "nameFrom": "career-url",
+          "shortName": "A. Rodriguez"
+        }
+      ],
+      "slug": "luis-valdez",
+      "status": "ok",
+      "teamId": "a58bd096-166d-414b-8cc1-cbdce2a9573e"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "north-valley-baptist",
+      "status": "none",
+      "teamId": "5a1f56a0-bb6d-40b1-9965-fb377989ed00"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "summit-tahoma",
+      "status": "none",
+      "teamId": "03aa8fd2-9ca7-4853-bd33-9391806cd3c3"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "balboa-sf",
+      "status": "none",
+      "teamId": "002aed14-a824-4e03-9f22-c07fd4c125c1"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "galileo",
+      "status": "none",
+      "teamId": "d45dc91c-ad73-4027-8a6e-ecf0928377b5"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "ica-sf",
+      "status": "none",
+      "teamId": "414f8402-a041-484e-8605-33399d3579e4"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "lincoln-sf",
+      "status": "none",
+      "teamId": "79ab6d94-2736-4050-9aa8-bdef51d35557"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "lowell",
+      "status": "none",
+      "teamId": "e3575c9e-ba9a-45fc-87af-b1dfd2fe6172"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "mission-sf",
+      "status": "none",
+      "teamId": "33f2fb06-f7d6-45db-804d-06ef97fd258a"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "washington-sf",
+      "status": "none",
+      "teamId": "b0583c73-e6f5-4d2c-95d1-8d7406652719"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "burton",
+      "status": "none",
+      "teamId": "feb89b14-0af4-4872-92b0-428bb67d71ed"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "kipp-sf",
+      "status": "none",
+      "teamId": "6d0ef7d8-f13e-4931-a4d9-6e7c0db0b990"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "marshall-sf",
+      "status": "none",
+      "teamId": "5d645474-afc8-430b-8723-3dad06ef8854"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "oconnell",
+      "status": "none",
+      "teamId": "86208533-284d-4eff-a8c1-eefe598e3a10"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "sf-international",
+      "status": "none",
+      "teamId": "26181128-698f-4d19-aee1-083d0b762ec5"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "wallenberg",
+      "status": "none",
+      "teamId": "feef61ab-6a43-442c-8d86-75512d7fadf6"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "apostles-lutheran",
+      "status": "none",
+      "teamId": "7d0f697c-4ed9-4a9c-a4e7-6be2d7aee5d3"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "calvary-christian-sj",
+      "status": "none",
+      "teamId": "ea5f0f8b-7935-41f4-be70-a9e6f3c4df8f"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "granada-islamic",
+      "status": "none",
+      "teamId": "9068ff30-e14a-40f0-95be-13545927a78b"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "hillbrook",
+      "status": "none",
+      "teamId": "0bb457ed-1498-43b1-a989-e6306fe873b5"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "khan-lab",
+      "status": "none",
+      "teamId": "88e2a958-bac3-4eed-92d6-1c3f1e021d8b"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "rise-university-prep",
+      "status": "none",
+      "teamId": "b691aae4-797d-46d0-9822-7e50bc006373"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "silicon-valley-international",
+      "status": "none",
+      "teamId": "7b4ec628-9e8b-4f0d-a506-c0608c0ae07c"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "st-abrahams",
+      "status": "none",
+      "teamId": "cd9e21ed-15a9-46bf-9bcc-f820b626cf57"
+    },
+    {
+      "error": null,
+      "players": [],
+      "slug": "waldorf-peninsula",
+      "status": "none",
+      "teamId": "050921bf-9457-4bca-a56b-87d58c3ab150"
     }
   ]
 }

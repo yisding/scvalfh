@@ -99,7 +99,10 @@ const BASKETBALL_DATA_QUALITY: DataQualityConfig = {
   notCovered: [],
 };
 
-/** Volleyball's: MaxPreps rows that cannot be matches (read 2026-11-14). */
+/**
+ * Volleyball's: MaxPreps rows that cannot be matches (read 2026-11-14), and the league schools with no page here
+ * (2026-12-13, when the build took in the rest of the CCS and the AAA).
+ */
 const VOLLEYBALL_DATA_QUALITY: DataQualityConfig = {
   ghostTeamIds: {
     // A tournament's unset opponent has an id of its own (Los Altos' Menlo-Atherton and Spikefest rows), so the
@@ -108,7 +111,26 @@ const VOLLEYBALL_DATA_QUALITY: DataQualityConfig = {
   },
   sbliveIgnoredTeamIds: {},
   ignoredMaxprepsLeagueIds: {},
-  notCovered: [],
+  // AAA Division 2 teams with no league match on MaxPreps (lib/league-config/volleyball/aaa.ts), Ruth Asawa SOTA, with
+  // only a JV team, and the school the PCAL's revised schedule drops (lib/registry/volleyball/pcal.ts).
+  notCovered: [
+    {
+      name: 'City Arts and Leadership Academy', keys: ['CAL Academy', 'City Arts & Leadership Academy', 'CAL Academy Hawks'],
+      reason: 'CAL Academy plays in the AAA’s Division 2, but MaxPreps carries none of its 2026 volleyball matches, so it has no page here.',
+    },
+    {
+      name: 'Sterne', keys: ['Sterne School', 'Sterne Dolphins'],
+      reason: 'Sterne plays in the AAA’s Division 2, but MaxPreps carries none of its 2026 league matches, so it has no page here.',
+    },
+    {
+      name: 'Ruth Asawa SOTA', keys: ['Ruth Asawa San Francisco School of the Arts', 'RASOTA', 'The Academy - San Francisco'],
+      reason: 'Ruth Asawa SOTA fields only a JV girls volleyball team in 2026, so it has no varsity page here.',
+    },
+    {
+      name: 'Chartwell', keys: ['Chartwell School', 'Chartwell Bulldogs', 'Chartwell High School'],
+      reason: 'The PCAL’s revised 2026 Santa Lucia schedule drops Chartwell and gives it no match, so it has no page here.',
+    },
+  ],
 };
 
 export const DATA_QUALITY: DataQualityConfig = bySport<DataQualityConfig>({
