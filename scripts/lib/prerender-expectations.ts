@@ -16,6 +16,8 @@
  * contract read by plain bash against any of the three servers.
  */
 
+import path from 'node:path';
+
 import { getClub, getClubSlugs } from '../../lib/players/clubs';
 import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs } from '../../lib/festival/festival';
 import { gameSlug } from '../../lib/game-slug';
@@ -24,7 +26,7 @@ import { getJvGameSlugs } from '../../lib/jv/jv';
 import { getFreshmanGameSlugs, hasFreshmanLevel } from '../../lib/freshman/freshman';
 import { LEAGUE_IDS, TOURNAMENT_LEAGUE_IDS } from '../../lib/leagues';
 import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_RECRUITING } from '../../lib/sports/current';
-import { getPastEditions } from '../../lib/past-results/past-results';
+import { readPastEditions } from '../../lib/past-results/past-results';
 import { fromSide, leagueOf, pointsWords, resultsShown, teamPath } from '../../lib/ncva/club-season';
 import { ncvaEvents, pacificDay, type NcvaEventEntry } from '../../lib/ncva/ncva';
 import { TEAMS } from '../../lib/teams';
@@ -235,6 +237,9 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
     fail(`snapshot tournament leagues [${snapshotTournament.join(', ')}] ≠ TOURNAMENT_LEAGUE_IDS [${tournament.join(', ')}]`);
   }
 
+  // Read from the repository, not the working directory: the gate's own test runs it from a scratch folder.
+  const pastEditions = HAS_CLUB_RESULTS ? readPastEditions(path.resolve(import.meta.dirname, '..', '..')) : [];
+
   return {
     leagueIds: [...LEAGUE_IDS],
     tournament,
@@ -252,8 +257,8 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
     starDivisions: HAS_FESTIVAL ? festivalDivisionSlugs('shootingstar') : [],
     starClubs: HAS_FESTIVAL ? festivalClubSlugs('shootingstar') : [],
     starTeams: HAS_FESTIVAL ? festivalTeamSlugs('shootingstar') : [],
-    pastEditions: HAS_CLUB_RESULTS ? getPastEditions().map((e) => e.id) : [],
-    pastDivisions: HAS_CLUB_RESULTS ? getPastEditions().flatMap((e) => e.divisions.map((d) => `${e.id}/${d.slug}`)) : [],
+    pastEditions: pastEditions.map((e) => e.id),
+    pastDivisions: pastEditions.flatMap((e) => e.divisions.map((d) => `${e.id}/${d.slug}`)),
     ...leagueFamilies(HAS_CLUB_LEAGUE ? ncvaEvents() : []),
   };
 }

@@ -28,6 +28,7 @@
  * | `/shootingstar`, `/shootingstar/schedule`, `/shootingstar/clubs` HTML gzip (field hockey) | ≤ 0.9 ×, 1.2 ×, 0.5 × baseline `schedule` |
  * | largest `/shootingstar/<division>`, `/shootingstar/clubs/<club>`, `/shootingstar/teams/<team>` HTML gzip | ≤ 0.7 ×, 0.5 ×, 0.3 × baseline `schedule` |
  * | first-load JS of the same five `/shootingstar` routes | ≤ baseline `standings` + 24 KB |
+ * | `/club-results`, largest `/club-results/<edition>`, `/club-results/<edition>/<division>` HTML gzip (field hockey, DESIGN §43) | ≤ 0.4 ×, 0.3 ×, 0.7 × baseline `schedule` |
  * | largest `/club-season/<season>/<key>/<age group>`, `…/<age group>/<round>`, `/clubs/<club>/<season>/<team>` HTML gzip (volleyball, DESIGN §41) | ≤ 0.4 ×, 0.7 ×, 0.2 × baseline `schedule` |
  * | first-load JS of the same three routes (volleyball)            | ≤ baseline `standings` + 24 KB |
  * | `/clubs`, largest `/clubs/<club>` HTML gzip (volleyball, DESIGN §17.7) | ≤ 0.2 ×, 0.4 × baseline `schedule` |
@@ -135,7 +136,7 @@ import { gzipSync } from 'node:zlib';
 import { LEAGUE_IDS } from '../lib/leagues';
 import { SNAPSHOT_MAX_BYTES, SNAPSHOT_WARN_BYTES, budgetLabel } from '../lib/pipeline/steps/assemble';
 import { HOME_IS_SCORES } from '../lib/home';
-import { DATA_DIR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_TEAM_GROUPS, HAS_FESTIVAL, IS_VOLLEYBALL } from '../lib/sports/current';
+import { DATA_DIR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_CLUB_TEAM_GROUPS, HAS_FESTIVAL, IS_VOLLEYBALL } from '../lib/sports/current';
 
 const APP = '.next/server/app';
 const STATS = '.next/diagnostics/route-bundle-stats.json';
@@ -313,6 +314,29 @@ if (!workerOnly) {
       }
       const largest = pages.map((f) => ({ f, bytes: gz(file(`${family}/${f}`)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
       check(`/${family}/<${what}> HTML gzip, largest of ${pages.length}`, largest.bytes, times * sched, `${times.toFixed(1)} × schedule: ${largest.f}`);
+    }
+  }
+
+  // Last season's club results (DESIGN §43), field hockey's build only. No baseline on `main`, so each line is a multiple
+  // of `schedule`, as the festival's are. The events are over, so the pages do not grow until an edition is added. Set
+  // on 2026-12-13 by §24.6's rule (measured × 1.12 / baseline, rounded up to one decimal): the hub 34,297 B → 0.4 ×;
+  // the largest edition page (the Cal Cup, 14 divisions) 26,027 B → 0.3 ×; the largest division page (the NIT's U-14
+  // Wave 2: 142 teams, 355 games) 64,895 B → 0.7 ×.
+  if (HAS_CLUB_RESULTS) {
+    const sched = baseline.schedule.htmlGzip;
+    check('/club-results HTML gzip', gz(file('club-results.html')), 0.4 * sched, '0.4 × schedule');
+    const dir = path.join(APP, 'club-results');
+    const all = existsSync(dir) ? (readdirSync(dir, { recursive: true }) as string[]).map((f) => f.split(path.sep).join('/')).filter((f) => f.endsWith('.html')) : [];
+    for (const [what, pages, times] of [
+      ['edition', all.filter((f) => !f.includes('/')), 0.3],
+      ['edition>/<division', all.filter((f) => f.includes('/')), 0.7],
+    ] as const) {
+      if (pages.length === 0) {
+        failures.push(`${dir} has no prerendered ${what} pages — run \`pnpm build\` first`);
+        continue;
+      }
+      const largest = pages.map((f) => ({ f, bytes: gz(file(`club-results/${f}`)) })).reduce((m, x) => (x.bytes > m.bytes ? x : m));
+      check(`/club-results/<${what}> HTML gzip, largest of ${pages.length}`, largest.bytes, times * sched, `${times.toFixed(1)} × schedule: ${largest.f}`);
     }
   }
 
