@@ -87,7 +87,7 @@ export default function ClubsPage() {
       {HAS_CLUB_CALENDAR ? (
         <ul className="sx-linkrow">
           <li>
-            <Link href="/club-calendar" prefetch={false} className="sx-action">
+            <Link href="/club-calendar" prefetch={false} className="sx-action whitespace-normal">
               Club calendar: when and where NorCal club teams play
             </Link>
           </li>

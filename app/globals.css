@@ -847,6 +847,12 @@
     .sx-game-status .sx-short { display: inline; text-decoration: none; }
   }
   @container games (min-width: 44rem) { .sx-games { grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); } }
+  /* The club league's match rows (components/club-season/league): a name wraps instead of ending in an ellipsis.
+     A club's teams differ at the end of their names, which is the part a cut name loses. One line is still
+     1.75rem. Their status slot holds a start time, and "10:00 AM" is wider than the 3.25rem a 320px phone gives
+     the slot: it keeps 4rem there. */
+  .sx-club-games .sx-game-name { padding-block: 0.25rem; line-height: 1.25rem; white-space: normal; overflow-wrap: anywhere; }
+  @container games (max-width: 19.99rem) { .sx-club-games .sx-game-grid { grid-template-columns: 4rem minmax(0, 1fr) auto; } }
   .sx-games-solo { grid-template-columns: minmax(0, 1fr) !important; }   /* a single game that takes the column's full width (a team's next game) */
 
   /* Team-perspective log row (GameLogRow): date, W/L chip, score or start time, vs/at opponent, note.
@@ -925,6 +931,38 @@
   .sx-table tr.sx-cutline:hover > td { background: linear-gradient(var(--sx-win), var(--sx-win)) left center / 100% 2px no-repeat; }
   .sx-table tr.sx-self > .sx-col-team { font-weight: 700; }               /* this page's team */
   @media (pointer: coarse) { .sx-table td, .sx-table tbody th { height: 2.75rem; } }
+  /* The club league's tables (components/club-season/league/LeagueParts.tsx). A club team's name is long and
+     its end tells one club's teams apart ("Red Rock 14 Cristine/Robin - Redwood City"), so it wraps and is
+     never cut. */
+  .sx-clubtable tbody th.sx-col-team { padding-block: 0.375rem; white-space: normal; overflow-wrap: anywhere; }
+  .sx-clubtable :is(th, td).sx-col-split { min-width: 1.75rem; }   /* a pool's W, L, SW, SL: single digits */
+  .sx-roundpts { display: block; font-size: 0.8125rem; line-height: 1rem; font-weight: 400; color: var(--sx-text-2); }   /* a round's league points, under its finish */
+  /* The season standings have a column per round, up to eight: on a phone those left the name one or two
+     letters and pushed the points off the page. So a table marked `data-stack` is laid out another way while
+     it is under 40rem wide. Each row is a wrapping flex line: the place (set in the row's left padding), the
+     name and the points fill the first line, an empty full-width item ends it, and the round cells follow in
+     order on the lines under it, each with its round's abbreviation before it (`data-r`) and the round's
+     score in parentheses. The head's round cells are clipped to nothing, not removed, so a screen reader
+     still has a column head for every cell. The cells are the table's own, in the HTML once. */
+  @container tablewrap (max-width: 39.99rem) {
+    .sx-tablewrap[data-stack] :is(table, thead, tbody) { display: block; }
+    .sx-tablewrap[data-stack] tr { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; padding: 0.5rem 0.5rem 0.5rem 2.75rem; border-top: 1px solid var(--sx-border); }
+    .sx-tablewrap[data-stack] thead tr { padding-block: 0.375rem; border-top: 0; border-bottom: 1px solid var(--sx-text); }
+    .sx-tablewrap[data-stack] tbody tr:first-child { border-top: 0; }
+    .sx-tablewrap[data-stack] tr > * { width: auto; min-width: 0; max-width: none; height: auto; padding: 0; border: 0; }
+    .sx-tablewrap[data-stack] tr > .sx-col-rank { position: absolute; left: 0.5rem; }
+    .sx-tablewrap[data-stack] tr > .sx-col-team { flex: 1 1 0; width: auto; max-width: none; padding: 0; }
+    .sx-tablewrap[data-stack] tr > .sx-col-key { flex: none; }
+    .sx-tablewrap[data-stack] tr::after { content: ""; flex: 0 0 100%; }   /* ends the first line: the rounds start under the name */
+    .sx-tablewrap[data-stack] thead .sx-col-round { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* not drawn, still each round cell's column head for a screen reader */
+    .sx-tablewrap[data-stack] td[data-r] { order: 1; margin-top: 0.125rem; font-size: 0.8125rem; line-height: 1.125rem; font-weight: 600; }
+    .sx-tablewrap[data-stack] td[data-r]::before { content: attr(data-r) "\a0"; font-weight: 400; color: var(--sx-text-2); }
+    .sx-tablewrap[data-stack] .sx-roundpts { display: inline; line-height: inherit; }
+    .sx-tablewrap[data-stack] .sx-roundpts::before { content: "("; }
+    .sx-tablewrap[data-stack] .sx-roundpts::after { content: ")"; }
+    .sx-tablewrap[data-stack] tbody tr:hover { background: var(--sx-surface-2); }
+    .sx-tablewrap[data-stack] tbody tr:hover > * { background: none; }
+  }
   @media (min-width: 64rem) { .sx-table[data-sticky-head] thead th { position: sticky; top: var(--sx-sticky-top, 4rem); z-index: 1; background: var(--sx-bg); box-shadow: inset 0 -1px 0 var(--sx-text); } }   /* a collapsed border stays with the table, so the stuck head draws its ink rule itself */
 
   /* ── Leaders: a grid of top-5 boards (1 column, 2 from 768, 3 from 1024). Each board is a strip

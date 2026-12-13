@@ -180,7 +180,7 @@ export async function TeamSeasonPage({ slug, season, team }: { slug: string; sea
   const head = (
     <LeagueHead
       title={view.name}
-      meta={<FactLine facts={[view.club.name, view.event]} />}
+      meta={<span><FactLine facts={[view.club.name, view.event]} /></span>}
       crumbs={[
         { label: view.club.name, href: view.club.href },
         ...view.ageGroups.map((a) => ({ label: `${a.name} standings and rounds`, href: a.href })),

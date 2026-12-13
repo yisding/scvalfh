@@ -51,8 +51,8 @@ export function AgeGroupPage({ season, keyParam, ageGroup }: { season: string; k
         ) : (
           <>
             <p className="sx-note mt-0 mb-2 max-w-prose">
-              The NCVA’s order, with each place, finish and league score as the NCVA gives it. Under each round, the
-              team’s finish{view.hasScore ? ' and the league points it earned there' : ''}.
+              The NCVA’s order, with each place, finish and league score as the NCVA gives it. For each round, the
+              team’s finish{view.hasScore ? ', then the league points it earned there' : ''}.
             </p>
             <StandingsTable caption={`${view.title} standings, in the NCVA’s order`} columns={view.columns} rows={view.standings} hasScore={view.hasScore} />
           </>
