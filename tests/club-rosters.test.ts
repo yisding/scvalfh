@@ -67,6 +67,9 @@ describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026
   });
 
   it('refuses another last name, and first names that are only alike', () => {
+    // A hyphenated surname is one word: no second surname left out, no middle name gone by.
+    expect(isAnotherFormOf('Sam Smith-Jones', 'Sam Smith')).toBe(false);
+    expect(isAnotherFormOf('Rosa Ana-Lopez', 'Ana Lopez')).toBe(false);
     expect(isAnotherFormOf('Gigi Richert', 'Giuliana Rickert')).toBe(false);
     expect(isAnotherFormOf('Gigi Richert', 'Gina Richert')).toBe(false);
     expect(isAnotherFormOf('Olivia Chen', 'Alicia Chen')).toBe(false);

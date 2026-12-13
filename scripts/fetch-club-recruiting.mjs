@@ -41,7 +41,9 @@ const USAGE = 'usage: pnpm fetch-club-recruiting:volleyball [--dry-run]';
 
 /**
  * The teams of each club with a record on the kept league rosters, by the club's slug: what `selectListed` compares a
- * list with.
+ * list with. A team's classes are its kept division's ("18s"), which can be narrower than the page's, read from every
+ * age group the team entered (an 18s team also in an 18/17 league: components/club-season/league-view.ts
+ * `seasonRoster`); the fetch is the stricter of the two, so the page never shows a player the fetch would not keep.
  * @param {{ leagues: { id: string, clubSeason?: string }[], clubSlugs: Record<string, string>, teams: { league: string, division: string, clubId: string | number, url: string, players: { firstName: string, lastName: string }[] }[] }} copy
  * @returns {Map<string, import('../lib/sources/sportsrecruits-club').RosterTeam[]>}
  */
@@ -130,23 +132,25 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  */
 async function fetchText(url) {
   for (let attempt = 1; ; attempt += 1) {
-    /** @type {Response | null} */
-    let res = null;
+    /** The status of a response that was refused; null when the request or the reading of its body failed. @type {number | null} */
+    let status = null;
     try {
-      res = await fetch(url, { headers: { 'user-agent': UA } });
+      const res = await fetch(url, { headers: { 'user-agent': UA } });
       if (res.ok) {
         const body = await res.text();
         await sleep(PAUSE_MS);
         return body;
       }
+      status = res.status;
     } catch (e) {
+      // A network error, or a body that broke off part-way (the status was 200): tried again like any other.
       if (attempt >= 3) throw e;
     }
-    if (res !== null && (res.status === 404 || res.status === 410)) {
+    if (status === 404 || status === 410) {
       await sleep(PAUSE_MS);
       return null;
     }
-    if (res !== null && (attempt >= 3 || (res.status < 500 && res.status !== 429))) throw new Error(`${res.status} ${url}`);
+    if (status !== null && (attempt >= 3 || (status < 500 && status !== 429))) throw new Error(`${status} ${url}`);
     await sleep(PAUSE_MS * 5 * attempt);
   }
 }

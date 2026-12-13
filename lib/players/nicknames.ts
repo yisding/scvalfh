@@ -34,16 +34,27 @@ export const NICKNAMES: Record<string, readonly string[]> = {
   gigi: ['gabriella', 'giuliana', 'gisella', 'georgina', 'virginia'],
   nate: ['nathaniel', 'nathan'],
   brie: ['gabrielle', 'brianna', 'brielle'],
-  // One name in two alphabets' spellings, not a short form: a club roster's "Iuliia" is a school roster's "Julia".
-  iuliia: ['julia', 'yulia'],
-  // The owner's word, 2026-12-13, on three club roster names: "Genevieve" for a school's "Eve", and two spellings
-  // the respelling rule does not reach ("Issabella", listed with Bella's full forms, and "Devynn" for "Devin").
-  eve: ['genevieve'], devynn: ['devin'],
+  // The owner's word, 2026-12-13, on club roster names: "Genevieve" for a school's "Eve" (and "Issabella", a
+  // spelling of Isabella, is listed with Bella's full forms).
+  eve: ['genevieve'],
 };
 
-/** The full names a given name can stand for, itself included. */
+/**
+ * One given name in two spellings that are not a short form of each other, and that no respelling rule reaches: a
+ * club roster's "Iuliia" is a school roster's "Julia" (two alphabets' spellings), its "Devynn" a school's "Devin"
+ * (the owner's word, 2026-12-13). Read by `givenForms` only: lib/players/official-name.ts `isNicknameOf` reads
+ * NICKNAMES alone, so a spelling here is never called a nickname when a player's name is chosen.
+ */
+export const SPELLINGS: Record<string, readonly string[]> = {
+  iuliia: ['julia', 'yulia'],
+  devynn: ['devin'],
+};
+
+/** The full names a given name can stand for, itself included, and its other spellings (`SPELLINGS`). */
 export function givenForms(name: string): Set<string> {
-  const out = new Set([name, ...(NICKNAMES[name] ?? [])]);
-  for (const [short, full] of Object.entries(NICKNAMES)) if (full.includes(name)) out.add(short);
+  const out = new Set([name, ...(NICKNAMES[name] ?? []), ...(SPELLINGS[name] ?? [])]);
+  for (const table of [NICKNAMES, SPELLINGS]) {
+    for (const [short, full] of Object.entries(table)) if (full.includes(name)) out.add(short);
+  }
   return out;
 }

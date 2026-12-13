@@ -521,10 +521,23 @@ export function isAnotherFormOf(rowName: string, rosterName: string): boolean {
   const [rowSuffix, rosterSuffix] = [generationOf(rowName), generationOf(rosterName)];
   if (rowSuffix !== null && rosterSuffix !== null && rowSuffix !== rosterSuffix) return false;
   if (surnameRespelled(withoutGeneration(rowName), withoutGeneration(rosterName))) return true;
-  if (byMiddleName(nameTokens(withoutGeneration(rowName)), nameTokens(withoutGeneration(rosterName)))) return true;
-  if (bySecondSurname(nameTokens(withoutGeneration(rowName)), nameTokens(withoutGeneration(rosterName)))) return true;
+  if (byMiddleName(nameWords(rowName), nameWords(rosterName))) return true;
+  if (bySecondSurname(nameWords(rowName), nameWords(rosterName))) return true;
   if (!sameSurname(rowName, rosterName)) return false;
   return givenNames(rowName, row[0]).some((a) => givenNames(rosterName, roster[0]).some((b) => sameGivenName(a, b)));
+}
+
+/**
+ * A name's words as it spaces them, each folded, the generation and anything that is no name ("(GK)", a grade) left
+ * out: a hyphenated surname is one word here ("Smith-Jones"), where `nameTokens` reads two. What `byMiddleName` and
+ * `bySecondSurname` count, so "Sam Smith-Jones" is never "Sam Smith" with a second surname left out.
+ */
+function nameWords(name: string): string[] {
+  return withoutGeneration(name)
+    .trim()
+    .split(/\s+/)
+    .map((w) => nameTokens(w).join('-'))
+    .filter((w) => w !== '');
 }
 
 /**
