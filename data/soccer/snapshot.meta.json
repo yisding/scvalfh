@@ -6,8 +6,8 @@
     "conflicts": 0,
     "notOnMaxPreps": 0
   },
-  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +0 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0",
-  "contentHash": "ee4c173252884932307867c4c84392e98e7afb7da7f7d4f767694cd556067ca2",
+  "commitSummary": "SCVAL +0 finals · BVAL +0 · WCAL +0 · WBAL +0 · PAL +1 · SCCAL +0 · PCAL +0 · PSAL +0 · AAA +0",
+  "contentHash": "80adc9e48044f9d4aa16b30178801490d5281677f5b293a63d86fb06135eb899",
   "counts": {
     "byLeague": {
       "aaa": {
@@ -25,8 +25,8 @@
         "teams": 26
       },
       "pal": {
-        "backfilled": 1,
-        "finals": 55,
+        "backfilled": 2,
+        "finals": 56,
         "games": 169,
         "leagueGames": 111,
         "teams": 16
@@ -74,21 +74,21 @@
         "teams": 6
       }
     },
-    "finals": 273,
+    "finals": 274,
     "games": 1076,
     "leagueGames": 722,
-    "mismatches": 18,
-    "pending": 14,
+    "mismatches": 20,
+    "pending": 13,
     "teams": 136
   },
   "crossCheck": {
-    "agreements": 37,
-    "backfilled": 8,
-    "compared": 107,
-    "conflicts": 1,
-    "sbliveOnlyScored": 4
+    "agreements": 38,
+    "backfilled": 9,
+    "compared": 105,
+    "conflicts": 3,
+    "sbliveOnlyScored": 6
   },
-  "fetchedAt": "2026-12-13T05:43:19.780Z",
+  "fetchedAt": "2026-12-13T08:10:23.955Z",
   "leagues": [
     {
       "backfilled": 0,
@@ -127,9 +127,9 @@
       "state": "fresh"
     },
     {
-      "backfilled": 0,
-      "countedFinals": 17,
-      "finalsDelta": 0,
+      "backfilled": 1,
+      "countedFinals": 18,
+      "finalsDelta": 1,
       "id": "pal",
       "missingPast": 0,
       "reasons": [],
@@ -172,12 +172,12 @@
       "state": "fresh"
     }
   ],
-  "officialFixturesUnmatched": 18,
+  "officialFixturesUnmatched": 50,
   "officialStandingsPdfUrl": null,
   "requests": {
     "maxpreps": 173,
-    "official": 7,
-    "sblive": 51
+    "official": 11,
+    "sblive": 50
   },
   "sources": [
     {
@@ -931,6 +931,46 @@
       "status": "ok"
     },
     {
+      "label": "PCAL · Gabilan official schedule (bundled copy)",
+      "rowCount": 42,
+      "status": "ok"
+    },
+    {
+      "label": "PCAL · Gabilan official schedule revision check",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "PCAL · Mission official schedule (bundled copy)",
+      "rowCount": 42,
+      "status": "ok"
+    },
+    {
+      "label": "PCAL · Mission official schedule revision check",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "PCAL · Cypress official schedule (bundled copy)",
+      "rowCount": 30,
+      "status": "ok"
+    },
+    {
+      "label": "PCAL · Cypress official schedule revision check",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
+      "label": "PCAL · Santa Lucia official schedule (bundled copy)",
+      "rowCount": 42,
+      "status": "ok"
+    },
+    {
+      "label": "PCAL · Santa Lucia official schedule revision check",
+      "rowCount": null,
+      "status": "ok"
+    },
+    {
       "label": "psal-bay league metadata",
       "rowCount": null,
       "status": "ok"
@@ -1246,11 +1286,6 @@
       "status": "ok"
     },
     {
-      "label": "sblive scoreboard 2026-11-28",
-      "rowCount": 2,
-      "status": "ok"
-    },
-    {
       "label": "sblive scoreboard 2026-11-30",
       "rowCount": 24,
       "status": "ok"
@@ -1391,8 +1426,8 @@
       "status": "skipped"
     }
   ],
-  "today": "2026-12-12",
-  "warnings": 48,
+  "today": "2026-12-13",
+  "warnings": 66,
   "window": {
     "firstGame": "2026-11-17T15:15:00",
     "lastGame": "2027-02-17T18:30:00",

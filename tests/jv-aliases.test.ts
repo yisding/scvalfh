@@ -1,7 +1,7 @@
 /**
  * lib/jv/jv-aliases.ts: a renamed JV game's old address leads to the page of that contest now, in the volleyball
- * build, and nowhere in another. Like tests/volleyball.test.ts, this file sets the switch before importing anything
- * that reads it.
+ * build (soccer's are tests/jv-aliases-soccer.test.ts). Like tests/volleyball.test.ts, this file sets the switch before
+ * importing anything that reads it.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 

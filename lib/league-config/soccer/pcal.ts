@@ -13,13 +13,21 @@
  *    Schedule", each marked Final, one PDF a division): every division a double round robin. Gabilan (seven teams)
  *    and Mission (seven) play Tue Jan 5 to Fri Feb 12, 2027, twelve games a team; Cypress (six) Mon Jan 4 to Thu Feb
  *    11, ten games; Santa Lucia (seven) Mon Jan 4 to Thu Feb 11, twelve games. The Mission and Santa Lucia
- *    schedules add "Tues Feb 16 — Mission #2 at Santa Lucia #1 for CCS Play-in Game". The PDFs are not bundled: a
- *    league game is a game between two members of one division inside its league play (`classification:
- *    'membership'`).
+ *    schedules add "Tues Feb 16 — Mission #2 at Santa Lucia #1 for CCS Play-in Game". Games are "Back to Back:
+ *    4:00 JV/5:45 V for all", except Watsonville's home games (JV 5:00; V 6:45) and Pajaro Valley's (3:00 V; JV to
+ *    follow). Santa Catalina (CAT) and York (YOR) are both Santa Lucia members, each with its own
+ *    varsity and JV games: York plays Santa Catalina's JV games in field hockey only (lib/jv/jv-teams.ts).
+ *  - Since 2026-12-13 the four PDFs are bundled (data/soccer/official/pcal-2026.json, written by
+ *    scripts/build-pcal-soccer-fixtures.ts from their text, all four read that day): a league game is a fixture of
+ *    those schedules (`classification: 'official-fixtures'`), and a fixture MaxPreps has no game for is listed from
+ *    the schedule. Read against MaxPreps that day, 26 of the 156 fixtures had no game (most of them Santa Lucia's:
+ *    Anzar, Marina, Monterey Bay Academy, St. Francis and York were each missing six to eight), eight were on another
+ *    date, and York and Pacific Grove's two had home and away swapped.
  *  - MaxPreps' four "PCAL - <division>" girls soccer leagues (team-context and standings, read 2026-11-25): Cypress
  *    matches the league; the other three follow an older alignment (each division's knownCause says how).
  */
 
+import { officialSchedulePath } from '../../sports/seasons';
 import type { LeagueConfig } from '../shape';
 
 const PCAL_SITE = 'https://pcalathletics.org/';
@@ -33,8 +41,10 @@ const PCAL_SOCCER_RULES = `${PDF}PCAL-Sports-Rules-Soccer-September-2022.pdf`;
 const PCAL_BYLAWS = `${PDF}PCAL-By-Laws.Final_.Rev-May-2025-2.pdf`;
 const RULES = 'PCAL Sport Rules – Soccer (Sep 2022)';
 const BYLAWS = 'PCAL By-Laws (rev. May 2025)';
-const note = (division: string, dates: string) =>
-  `The PCAL publishes its ${division} girls soccer schedule as a PDF on pcalathletics.org, and this site does not copy it. A league game here is a game between two ${division} teams ${dates}, the dates of the schedule’s double round robin.`;
+const BUNDLE = officialSchedulePath('soccer', 'pcal');
+/** A division's PDF, bundled; its sha256 is the document's (scripts/build-pcal-soccer-fixtures.ts SOURCES). */
+const bundled = (url: string, sha256: string) =>
+  ({ source: 'pcal-pdf', mode: 'bundled', bundledFile: BUNDLE, scheduleUrl: url, revisionCheckUrl: url, bundledSha256: sha256, revisedOn: null }) as const;
 const OLDER = 'MaxPreps’ PCAL girls soccer tables follow an older alignment, so its league records here can differ from ours. This table is computed from the PCAL’s own 2026-27 schedule.';
 
 export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
@@ -56,7 +66,13 @@ export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
     leagueSlugs: ['3894-pcal-gabilan', '3895-pcal-mission', '3893-pcal-cypress', '3896-pcal-santa-lucia', '3892-pcal-arroyo'],
     backfill: true,
   },
-  officialCodes: {},
+  // The schedules' school codes ("Santa Catalina(CAT)"), resolved in this league only.
+  officialCodes: {
+    EA: 'everett-alvarez', HOL: 'hollister', MON: 'monterey', PCS: 'pacific-collegiate', RSJ: 'rancho-san-juan', SAL: 'salinas', WAT: 'watsonville',
+    ALI: 'alisal', CAR: 'carmel', GON: 'gonzales', MVC: 'monte-vista-christian', PV: 'pajaro-valley', SOL: 'soledad', STE: 'stevenson',
+    GRE: 'greenfield', KC: 'king-city', NMC: 'north-monterey-county', NS: 'north-salinas', PAL: 'palma', SEA: 'seaside',
+    ANZ: 'anzar', MAR: 'marina-mariners', MBA: 'monterey-bay-academy', PG: 'pacific-grove', STF: 'st-francis-watsonville', CAT: 'santa-catalina', YOR: 'york',
+  },
   officialNames: {},
   withdrawnNames: [],
   membershipNote: null,
@@ -67,7 +83,7 @@ export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
       maxprepsName: 'PCAL - Gabilan', maxprepsSlug: 'pcal--gabilan',
       expectedTeams: 7, gamesPerTeam: 12,
       leaguePlay: { first: '2027-01-05', last: '2027-02-12' },
-      official: { mode: 'none', scheduleUrl: GABILAN_SCHEDULE, note: note('Gabilan', 'from January 5 to February 12, 2027') },
+      official: bundled(GABILAN_SCHEDULE, '954a441a6345a70416e4003217675090da73f4b745d271ab1d1581f2392ac5f4'),
       // Read 2026-11-25: MaxPreps' Gabilan table lists Pajaro Valley and Soledad (Mission teams) and leaves out
       // Pacific Collegiate and Watsonville, which it lists in its Mission table.
       maxprepsTeamCount: 7, maxprepsMissing: ['pacific-collegiate', 'watsonville'],
@@ -86,7 +102,7 @@ export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
       maxprepsName: 'PCAL - Mission', maxprepsSlug: 'pcal--mission',
       expectedTeams: 7, gamesPerTeam: 12,
       leaguePlay: { first: '2027-01-05', last: '2027-02-12' },
-      official: { mode: 'none', scheduleUrl: MISSION_SCHEDULE, note: note('Mission', 'from January 5 to February 12, 2027') },
+      official: bundled(MISSION_SCHEDULE, '64f9b3ab5e210eeb612e67537b485b30e55612eda339f9fd435c83fe0b6122b7'),
       // Read 2026-11-25: MaxPreps' Mission table lists Pacific Collegiate and Watsonville (Gabilan teams) and leaves
       // out Gonzales, Pajaro Valley and Soledad.
       maxprepsTeamCount: 6, maxprepsMissing: ['gonzales', 'pajaro-valley', 'soledad'],
@@ -105,7 +121,7 @@ export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
       maxprepsName: 'PCAL - Cypress', maxprepsSlug: 'pcal--cypress',
       expectedTeams: 6, gamesPerTeam: 10,
       leaguePlay: { first: '2027-01-04', last: '2027-02-11' },
-      official: { mode: 'none', scheduleUrl: CYPRESS_SCHEDULE, note: note('Cypress', 'from January 4 to February 11, 2027') },
+      official: bundled(CYPRESS_SCHEDULE, '10db90fa6adec30f0c54a8f891bedf8d5fc8b071b3fda02b349fdd35edbd9672'),
       maxprepsTeamCount: 6, maxprepsMissing: [], maxprepsExtraRows: {}, reportedTrust: 'records-only', knownCause: null,
       home: { miniRows: 3, lineAfter: 1, lineLabel: 'Automatic-berth line' },
       ladderLine: { after: 1, label: 'Automatic-berth line' },
@@ -116,7 +132,7 @@ export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
       maxprepsName: 'PCAL - Santa Lucia', maxprepsSlug: 'pcal--santa-lucia',
       expectedTeams: 7, gamesPerTeam: 12,
       leaguePlay: { first: '2027-01-04', last: '2027-02-11' },
-      official: { mode: 'none', scheduleUrl: SANTA_LUCIA_SCHEDULE, note: note('Santa Lucia', 'from January 4 to February 11, 2027') },
+      official: bundled(SANTA_LUCIA_SCHEDULE, 'c92e72864cca9487f62f55dc54af9a2ac760d8eef1b23841713825b2f37d7a20'),
       // Read 2026-11-25: MaxPreps' Santa Lucia table holds Anzar and Marina, and Ceiba, Oakwood and Trinity Christian,
       // none of which is on the PCAL's 2026-27 girls soccer schedules; the other five teams are in no MaxPreps league.
       maxprepsTeamCount: 5,
@@ -127,17 +143,23 @@ export const PCAL_SOCCER_LEAGUE: LeagueConfig = {
         'bc77f6b7-1674-4bf9-b06e-812926f746ad': 'Trinity Christian, on none of the PCAL’s 2026-27 girls soccer schedules (MaxPreps’ “PCAL - Santa Lucia”, read 2026-11-25)',
       },
       reportedTrust: 'records-only',
-      knownCause: `MaxPreps’ Santa Lucia table lists Ceiba, Oakwood and Trinity Christian, which are on none of the PCAL’s girls soccer schedules, and keeps Monterey Bay Academy, Pacific Grove, St. Francis, Santa Catalina and York in no league. ${OLDER}`,
+      knownCause: `MaxPreps’ Santa Lucia table lists Ceiba, Oakwood and Trinity Christian, which are on none of the PCAL’s girls soccer schedules, and keeps Monterey Bay Academy, Pacific Grove, St. Francis, Santa Catalina and York in no league. MaxPreps also lacks many of the division’s league games; those are listed from the PCAL’s schedule. ${OLDER}`,
       home: { miniRows: 3, lineAfter: 1, lineLabel: 'Play-in host' },
       ladderLine: { after: 1, label: 'Play-in host' },
     },
   ],
   rules: {
     points: { win: 3, tie: 1, loss: 0 }, orderBy: 'points', orderScope: 'table', gamesWord: 'division',
-    // A game between two members of one division inside its league play counts. The postseason opens with the CCS
-    // play-in, Mission #2 at Santa Lucia #1 on Tue Feb 16 (the Mission and Santa Lucia schedules).
-    classification: 'membership', excludeContestTypes: [2, 4], postseasonFrom: '2027-02-16', leagueGameOverrides: [],
+    // A fixture of the PCAL's own schedules counts (the bundle above). The postseason opens with the CCS play-in,
+    // Mission #2 at Santa Lucia #1 on Tue Feb 16 (the Mission and Santa Lucia schedules).
+    classification: 'official-fixtures', excludeContestTypes: [2, 4], postseasonFrom: '2027-02-16', leagueGameOverrides: [],
     matcher: 'two-phase',
+    // MaxPreps' King City @ North Salinas of Sat Dec 12, 2026 (final, flagged non-league, a month before league play
+    // opens) is not the PCAL's Jan 22 fixture between them; left alone, pass 3 took it for that fixture, 41 days away.
+    notFixtures: {
+      '879e86fa-8463-4512-87f3-6f77342c4de9':
+        'A preseason game, played Dec 12, 2026, before PCAL league play; the PCAL schedule has King City at North Salinas on Fri Jan 22, 2027.',
+    },
     // BYLAWS §23.3 (RULES §1.9 sends every tie for a berth there): head-to-head, then the record against the teams
     // placed above (from the champion down), then against those placed below, in order of finish — which is
     // 'record-vs-placed'; a tie for first skips the teams above, as §23.3.1-23.3.2 do. CCS points and the coin flip

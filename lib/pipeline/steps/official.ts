@@ -85,13 +85,14 @@ async function fetchResource(ctx: RunContext, key: ResourceKey): Promise<{ ok: R
 
 /**
  * Contests that are never candidates for a league's fixtures (MatchOptions.isExcluded): postseason
- * games, games on/after the league's postseason cut-off (unless listed in leagueGameOverrides), and
- * any row whose contestType the league excludes.
+ * games, games on/after the league's postseason cut-off (unless listed in leagueGameOverrides), the
+ * contests the config names in rules.notFixtures, and any row whose contestType the league excludes.
  */
 export function isExcludedFor(league: LeagueConfig): (game: Game) => boolean {
-  const { postseasonFrom, leagueGameOverrides, excludeContestTypes } = league.rules;
+  const { postseasonFrom, leagueGameOverrides, excludeContestTypes, notFixtures = {} } = league.rules;
   return (game) => {
     if (postseasonTag(game) !== null) return true;
+    if (game.contestId in notFixtures) return true;
     if (postseasonFrom !== null && game.dateKey >= postseasonFrom && !leagueGameOverrides.includes(game.contestId)) {
       return true;
     }

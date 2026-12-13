@@ -535,14 +535,16 @@ const YORK_FOR_SANTA_CATALINA: Readonly<Record<string, JvSlotTeam>> = {
 };
 
 /**
- * The pairing is PCAL field hockey's schedule note, so it is field hockey's. Soccer keeps it as it stood before the
- * volleyball build took in the PCAL (2026-12-13): its Santa Catalina JV games are addressed as York's, and changing
- * that mid-season would move them. Volleyball's Santa Catalina fields its own JV team (MaxPreps lists its JV matches,
- * none of York's), so its JV games stay its own; basketball and the VAL have no Santa Catalina.
+ * The pairing is the PCAL's 2026 field hockey schedule note, so it is field hockey's alone: York fields no varsity field
+ * hockey team. In girls soccer and girls volleyball York has a varsity team of its own, a member of the PCAL's Santa
+ * Lucia division, and the PCAL's schedules list Santa Catalina (CAT) and York (YOR) apart (soccer's "Back to Back: 4:00
+ * JV/5:45 V for all"; read 2026-12-13). Santa Catalina's JV games in those sports are its own, on its own MaxPreps JV
+ * schedule. Until 2026-12-13 soccer applied the pairing too, filing Santa Catalina's eight JV games as York's; their old
+ * addresses redirect (lib/jv/jv-aliases.ts). Basketball (boys) and the VAL have no Santa Catalina.
  */
 export const JV_OUTSIDE_TEAMS: Readonly<Record<string, JvSlotTeam>> = bySport<Readonly<Record<string, JvSlotTeam>>>({
   'field-hockey': YORK_FOR_SANTA_CATALINA,
-  soccer: YORK_FOR_SANTA_CATALINA,
+  soccer: {},
   basketball: {},
   volleyball: {},
   'val-soccer': {},
