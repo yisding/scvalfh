@@ -1,9 +1,11 @@
 /**
- * A contest played at the other school than MaxPreps lists as host: its fixture in the ledger names the school
+ * A contest played at the other school than MaxPreps lists as host, or at neither (a tournament game at a third
+ * school's field, its fixture citing a neutral site): its fixture in the ledger names the school
  * that hosted and cites a source for it (lib/fixtures/ledger.ts LEDGER_VIEW.hosts). The game with its two sides
  * swapped, so the school that hosted is `home` everywhere the site reads a host (the game page's "at", the
  * address, the bracket, the home edge in the ratings). MaxPreps' host and the fixture's citation are kept in
- * `provenance.hostCorrection`, which the game page prints.
+ * `provenance.hostCorrection`, which the game page prints. A neutral site keeps MaxPreps' sides and sets `site`, so
+ * the game reads "vs", has no host's address, and counts in neither side's home or away record.
  *
  * Applied twice, to the same effect: by the pipeline's normalize step (lib/pipeline/normalize.ts), before anything
  * reads the game, and by the snapshot loader to a stored file (lib/snapshot/snapshot-migrate.ts), so an edit to
@@ -12,6 +14,7 @@
  */
 
 import { LEDGER_VIEW, type HostCorrections } from '../fixtures/ledger';
+import { sideSlug } from '../game-slug';
 import type { Game } from '../types';
 
 type Pair<T> = { home: T; away: T };
@@ -76,6 +79,14 @@ export function swapSides(game: Game): Game {
  */
 export function applyHostCorrection(game: Game, overrides: HostCorrections = LEDGER_VIEW.hosts): Game {
   const o = overrides[game.contestId];
+  if (o?.neutral) {
+    if (game.site === 'neutral' || sideSlug(game.home) !== o.home) return game;
+    return {
+      ...game,
+      site: 'neutral',
+      provenance: { ...game.provenance, hostCorrection: { maxprepsHome: o.home, neutral: true, source: o.source, url: o.url } },
+    };
+  }
   if (!o || game.home.slug === o.home || game.away.slug !== o.home || !game.home.slug) return game;
   const swapped = swapSides(game);
   return {
@@ -85,12 +96,13 @@ export function applyHostCorrection(game: Game, overrides: HostCorrections = LED
 }
 
 /**
- * A host-corrected game as MaxPreps lists it: the sides swapped back and `provenance.hostCorrection` gone; the same
+ * A host-corrected game as MaxPreps lists it: the sides swapped back (or a neutral site back at MaxPreps' host) and
+ * `provenance.hostCorrection` gone; the same
  * object when no host correction was applied. Used to seed the claims of a stored game (lib/claims/from-snapshot.ts).
  */
 export function unswapHost(game: Game): Game {
   if (!game.provenance.hostCorrection) return game;
-  const { hostCorrection: _applied, ...provenance } = game.provenance;
-  void _applied;
+  const { hostCorrection: applied, ...provenance } = game.provenance;
+  if (applied.neutral) return { ...game, site: 'home', provenance };
   return swapSides({ ...game, provenance });
 }

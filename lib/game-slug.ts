@@ -36,7 +36,8 @@ export function slugifyName(name: string): string {
   return slug || 'tbd';
 }
 
-const sideSlug = (side: GameSlugFacts['home']): string => side.slug ?? slugifyName(side.name);
+/** A side as a slug names it: its registry slug, else its name slugged. */
+export const sideSlug = (side: GameSlugFacts['home']): string => side.slug ?? slugifyName(side.name);
 
 /** `<date>-<away>-at-<home>`, `-vs-` at a neutral site: the slug before any `-2` for a same-day rematch. */
 export function baseGameSlug(game: GameSlugFacts): string {

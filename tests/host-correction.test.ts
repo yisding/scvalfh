@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { LEDGER_VIEW } from '../lib/fixtures/ledger';
-import { applyHostCorrection, swapSides } from '../lib/results/host-correction';
+import { applyHostCorrection, swapSides, unswapHost } from '../lib/results/host-correction';
 import { schoolAddress } from '../lib/schools/schools';
 import { gameAddress } from '../lib/schools/venue';
 import { loadSnapshot } from '../lib/snapshot/snapshot-load';
@@ -63,6 +63,40 @@ describe('applyHostCorrection', () => {
     expect(applyHostCorrection(once, overrides)).toBe(once);
     expect(applyHostCorrection(listed, {})).toBe(listed);
     expect(applyHostCorrection(listed, { [FINAL]: { home: 'marin-catholic', source: 'x', url: null } })).toBe(listed);
+  });
+});
+
+describe('applyHostCorrection: a neutral site', () => {
+  // A contest of no fixture, so nothing of this sport's ledger (a final's fixed site) reads it.
+  const ID = '00000000-0000-4000-8000-00000000a001';
+  const listed = { ...game({ home: 'tamalpais', away: 'redwood', hs: 1, as: 2, date: '2026-10-30', status: 'final', league: false }), contestId: ID };
+  const neutral = { [ID]: { home: 'tamalpais', neutral: true as const, source: 'Played at Marin Catholic', url: null } };
+
+  it('keeps MaxPreps’ sides, sets the site, records MaxPreps’ host and the citation, and drops the host’s address', () => {
+    const g = applyHostCorrection(listed, neutral);
+    expect([g.home.slug, g.away.slug, g.home.score, g.away.score, g.site]).toEqual(['tamalpais', 'redwood', 1, 2, 'neutral']);
+    expect(g.result).toEqual(listed.result);
+    expect(g.provenance.hostCorrection).toEqual({ maxprepsHome: 'tamalpais', neutral: true, source: 'Played at Marin Catholic', url: null });
+    expect(gameAddress(listed)?.address).toEqual(schoolAddress('tamalpais'));
+    expect(gameAddress(g)).toBeNull();
+  });
+
+  it('changes nothing a second time, at a site MaxPreps already has neutral, or when the cited host is not MaxPreps’', () => {
+    const once = applyHostCorrection(listed, neutral);
+    expect(applyHostCorrection(once, neutral)).toBe(once);
+    const already: Game = { ...listed, site: 'neutral' };
+    expect(applyHostCorrection(already, neutral)).toBe(already);
+    expect(applyHostCorrection(listed, { [ID]: { ...neutral[ID], home: 'redwood' } })).toBe(listed);
+  });
+
+  it('names a school outside the registry as the game’s slug does', () => {
+    const outside: Game = { ...listed, home: { ...listed.home, slug: null, name: 'Clovis South' } };
+    const g = applyHostCorrection(outside, { [ID]: { ...neutral[ID], home: 'clovis-south' } });
+    expect([g.site, g.provenance.hostCorrection?.maxprepsHome]).toEqual(['neutral', 'clovis-south']);
+  });
+
+  it('is undone by unswapHost, back to the game as MaxPreps lists it', () => {
+    expect(unswapHost(applyHostCorrection(listed, neutral))).toEqual(listed);
   });
 });
 

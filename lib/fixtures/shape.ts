@@ -62,6 +62,11 @@ export interface CanonicalFixture {
   /** Cited where `home` is the school MaxPreps lists as the visitor. */
   host?: FixtureCitation;
   /**
+   * Cited where the game was played at neither school though MaxPreps lists a host (a tournament game at a third
+   * school's field): the game is published at a neutral site, `home` the side MaxPreps lists as host. Never with `host`.
+   */
+  neutral?: FixtureCitation;
+  /**
    * The result as a better source than the feed records it: the goals in play, the overtime periods, the tiebreak
    * tally; or, with `goals` null, the winner alone. Where MaxPreps has another result, it is kept on the game.
    */
