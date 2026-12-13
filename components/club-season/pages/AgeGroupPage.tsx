@@ -9,7 +9,8 @@ import { LeagueHead, StandingsTable } from '../league/LeagueParts';
 import { buildAgeGroupView } from '../league-view';
 
 /**
- * /club-season/<season>/<key>/<age group> — one age group of an NCVA league (DESIGN §41): the NCVA's season standings,
+ * /club-season/<season>/<key>/<age group> — one age group of an NCVA league (DESIGN §41): the NCVA's season standings
+ * (best first: by points, or by last finish where the NCVA gives none, §41.12),
  * then the age group's rounds, each linking its own page (/club-season/<season>/<key>/<age group>/<round>), where its
  * groups, pools and brackets are. The rounds are pages of their own because one page holding all of an age group's
  * matches (the 14s: 1,695) is several times the size of the largest page the site builds (DESIGN §41.2).
@@ -50,11 +51,8 @@ export function AgeGroupPage({ season, keyParam, ageGroup }: { season: string; k
           <p className="sx-empty max-w-prose">{view.noStandings}</p>
         ) : (
           <>
-            <p className="sx-note mt-0 mb-2 max-w-prose">
-              The NCVA’s order, with each place, finish and league score as the NCVA gives it. For each round, the
-              team’s finish{view.hasScore ? ', then the league points it earned there' : ''}.
-            </p>
-            <StandingsTable caption={`${view.title} standings, in the NCVA’s order`} columns={view.columns} rows={view.standings} hasScore={view.hasScore} />
+            <p className="sx-note mt-0 mb-2 max-w-prose">{view.orderNote}</p>
+            <StandingsTable caption={view.caption} columns={view.columns} rows={view.standings} hasScore={view.hasScore} />
           </>
         )}
       </section>

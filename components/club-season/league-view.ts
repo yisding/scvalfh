@@ -40,6 +40,7 @@ import {
   scoreWords,
   seatSourceWords,
   setsWords,
+  standingsHavePoints,
   teamPath,
   teamSeason,
   teamTitleAmong,
@@ -305,6 +306,10 @@ export interface AgeGroupView {
   standings: StandingRowView[];
   /** Whether any line gives a total score: the Score column prints only then. */
   hasScore: boolean;
+  /** The note over the table: whose order it is and what the columns hold. */
+  orderNote: string;
+  /** The table's caption. */
+  caption: string;
   /** Why there are no standings, or null when there are. */
   noStandings: string | null;
   rounds: RoundLinkView[];
@@ -350,6 +355,32 @@ export function findAgeGroup(entry: NcvaEventEntry, slug: string): LeagueAgeGrou
   return leagueOf(entry.file).ageGroups.find((a) => a.slug === slug);
 }
 
+/**
+ * The words over an age group's standings and its caption, by the order of its lines (`LeagueAgeGroup.order`): the
+ * NCVA's, by league points; or, where the NCVA gives no points, the site's, by each team's last finish (DESIGN §41.12),
+ * naming the round that is for all but the teams that stopped earlier.
+ */
+export function orderWords(ag: Pick<LeagueAgeGroup, 'order' | 'standings'>, title: string, hasScore: boolean): { orderNote: string; caption: string } {
+  const columns = `For each round, the team’s finish${hasScore ? ', then the league points it earned there' : ''}.`;
+  if (ag.order.kind === 'points') {
+    return {
+      orderNote: `The NCVA’s order, with each place, finish and league score as the NCVA gives it. ${columns}`,
+      caption: `${title} standings, in the NCVA’s order`,
+    };
+  }
+  const round = ag.order.round;
+  const earlier = round === null ? 0 : ag.standings.filter((s) => !s.rounds.some((x) => x.roundId === round.id && x.finish !== null)).length;
+  const which =
+    round === null ? '' : earlier === 0 ? ` (${round.name} for every team)` : ` (${round.name} for all but ${earlier === 1 ? 'one team' : `${earlier} teams`})`;
+  return {
+    orderNote:
+      `The NCVA gives no league points in this age group, and its own list follows the first round’s pools, so this ` +
+      `order is the site’s: by each team’s finish in the last round it played${which}, the best first. Each finish is ` +
+      `as the NCVA gives it. ${columns}`,
+    caption: `${title} standings, by each team’s finish in the last round it played`,
+  };
+}
+
 /** An age group's page, or null for an address the build does not have. */
 export function buildAgeGroupView(season: string, key: string, slug: string): AgeGroupView | null {
   const entry = entryOf(season, key);
@@ -375,15 +406,20 @@ export function buildAgeGroupView(season: string, key: string, slug: string): Ag
     };
   });
   const hidden = ag.rounds.some((r) => !r.shown);
+  const hasScore = standingsHavePoints(ag.standings);
+  const title = ageGroupTitle(ag.ageGroup);
+  const { orderNote, caption } = orderWords(ag, title, hasScore);
   const rows = new Set(entry.file.teams.flatMap((t) => t.rows.filter((r) => r.ageGroupId === ag.ageGroup.id).map((r) => r.id)));
   return {
-    title: ageGroupTitle(ag.ageGroup),
+    title,
     event: eventWords(entry),
     stamp: stampLine(entry.file.fetchedAt),
     dates: datesWords(ag.ageGroup.dates),
     columns,
     standings,
-    hasScore: ag.standings.some((s) => s.score !== null && s.score !== 0) || ag.standings.some((s) => s.rounds.some((x) => x.score !== null)),
+    hasScore,
+    orderNote,
+    caption,
     noStandings: standings.length > 0 ? null : noStandingsWords(hidden),
     rounds: ag.rounds.map((r) => ({
       key: String(r.round.id),
@@ -921,7 +957,9 @@ function teamEventView(entry: NcvaEventEntry, team: NcvaTeam, season: string): T
             ? noStandingsWords(ag.rounds.some((r) => !r.shown))
             : 'Not in the NCVA’s standings.'
           : [
-              standing.place === null ? 'No place given' : `Place ${standing.place} of ${total}`,
+              standing.place === null
+                ? 'No place given'
+                : `Place ${standing.place} of ${total}${ag.order.kind === 'last-finish' ? ', by finish in the last round played' : ''}`,
               standing.score !== null && (standing.score !== 0 || standing.rounds.some((x) => x.score !== null)) ? `${scoreWords(standing.score)} points` : null,
             ]
               .filter((x): x is string => x !== null)

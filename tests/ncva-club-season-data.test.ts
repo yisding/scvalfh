@@ -154,6 +154,39 @@ describe.each(entries)('the league pages of %s', (_, make) => {
     entry = file = league = undefined as never;
   });
 
+  it('orders every age group best first: by the NCVA’s points where it gives any, else by each team’s last finish', () => {
+    for (const a of league.ageGroups) {
+      const places = a.standings.map((s) => s.place);
+      // Places only ever grow down the table, a line with no place last.
+      for (let i = 1; i < places.length; i++) {
+        if (places[i - 1] === null) expect(places[i], a.slug).toBeNull();
+        else if (places[i] !== null) expect(places[i]!, a.slug).toBeGreaterThanOrEqual(places[i - 1]!);
+      }
+      if (a.order.kind === 'points') {
+        // The NCVA's points order: no total under one below it.
+        for (let i = 1; i < a.standings.length; i++) expect(a.standings[i].score ?? 0, a.slug).toBeLessThanOrEqual(a.standings[i - 1].score ?? 0);
+      }
+    }
+    if (!isArchive) return;
+    // The 2026 17 and 18 Championship give no points and list the teams in Round 1's pools' order: by the last round
+    // (Round 3, the final brackets), the 18s' winner is UVA 18 Matt, listed 13th by the NCVA; Lakas 18 Power, listed
+    // 2nd, finished 24th.
+    const byName = (slug: string) => {
+      const a = league.ageGroups.find((x) => x.slug === slug)!;
+      return { a, names: a.standings.map((s) => [s.place, league.teamOfRow.get(s.team)!.row.name] as const) };
+    };
+    const eighteens = byName('18-championship');
+    expect(eighteens.a.order).toMatchObject({ kind: 'last-finish', round: { name: 'Round 3' } });
+    expect(eighteens.names.slice(0, 3)).toEqual([[1, 'UVA 18 Matt'], [2, 'Academy West 18 National'], [3, 'Vision 18 Blue']]);
+    expect(eighteens.names.find(([, n]) => n === 'Lakas 18 Power')?.[0]).toBe(24);
+    expect(eighteens.names.map(([p]) => p)).toEqual(eighteens.names.map((_, i) => i + 1));
+    const seventeens = byName('17-championship');
+    expect(seventeens.names.slice(0, 3)).toEqual([[1, 'Vision 17 Gold'], [2, 'Absolute 17 Black'], [3, 'VVA 17-Wiechmann']]);
+    // Apex 17 played Round 1 only: its finish there (50th) places it.
+    expect(seventeens.names.find(([, n]) => n === 'Apex 17')?.[0]).toBe(50);
+    expect(byName('16').a.order.kind).toBe('points');
+  });
+
   it('gives every age group, and every round within its age group, an address word of its own', () => {
     const ages = league.ageGroups.map((a) => a.slug);
     expect(new Set(ages).size).toBe(ages.length);
@@ -174,7 +207,14 @@ describe.each(entries)('the league pages of %s', (_, make) => {
     expect(pools.length).toBe(file.pools.length);
     expect(pools.reduce((n, p) => n + p.matches.length, 0)).toBe(file.matches.length);
     for (const a of league.ageGroups) {
-      expect(a.standings).toEqual(file.standings.filter((s) => s.ageGroupId === a.ageGroup.id));
+      const given = file.standings.filter((s) => s.ageGroupId === a.ageGroup.id);
+      // Points order keeps the file's lines as given; the last-finish order keeps every line, each but its place as given.
+      if (a.order.kind === 'points') expect(a.standings).toEqual(given);
+      else {
+        const unplaced = (s: (typeof given)[number]) => ({ ...s, place: null });
+        expect(a.standings.map(unplaced)).toEqual(expect.arrayContaining(given.map(unplaced)));
+      }
+      expect(a.standings.length).toBe(given.length);
       // The schema's rule, which the age group page's empty state rests on: no standings while a round is hidden.
       if (a.rounds.some((r) => !r.shown)) expect(a.standings).toEqual([]);
     }

@@ -6,8 +6,11 @@
  * (read at build time, never imported) and the words through components/club-season/league-view.ts.
  *
  * What is counted and what is only shown as given:
- *   - Standings: the NCVA's own lines (`standings`), in the file's order, each place, finish and league score as given
- *     (441.75 stays 441.75). Nothing is recomputed and no tiebreak is applied.
+ *   - Standings: the NCVA's own lines (`standings`), each finish and league score as given (441.75 stays 441.75). Where
+ *     any line carries a league point, the lines keep the file's order and each its place as given: that order is by
+ *     points. Where none does (the 17 and 18 Championship), the NCVA's list follows the first round's pools, best to
+ *     worst nowhere, so the lines are ordered by each team's finish in the last round it played and each place is that
+ *     order's (`orderStandings`, DESIGN §41.12). No points total and no other tiebreak is recomputed.
  *   - A pool's table: each team's matches won and lost and sets won and lost, counted from the pool's matches (a split
  *     match counts for neither side's matches). Teams in pool seed order, the source's. An order of finish is printed only
  *     where the source states it: a later seat's `from` ("16R1G1P1-2nd") with its team filled, and only once the pool is
@@ -150,8 +153,66 @@ export interface LeagueAgeGroup {
   ageGroup: NcvaAgeGroup;
   slug: string;
   rounds: LeagueRound[];
-  /** The NCVA's standings lines, in the file's order; [] while any round is hidden (the schema holds that). */
+  /**
+   * The NCVA's standings lines, best first (`orderStandings`): the file's order and places where the lines carry league
+   * points, else by each team's last finish with the places that order gives. [] while any round is hidden (the schema
+   * holds that).
+   */
   standings: NcvaStanding[];
+  /** How `standings` is ordered. */
+  order: StandingsOrder;
+}
+
+/**
+ * How an age group's standings are ordered. `points`: the NCVA's order and places, by league points, as given.
+ * `last-finish`: no line carries a league point, so by each team's finish in the last round it played, `round` being the
+ * latest round any team finished in (null when no line has a finish).
+ */
+export type StandingsOrder = { kind: 'points' } | { kind: 'last-finish'; round: NcvaRound | null };
+
+/** Whether any of an age group's standings lines carries a league point: a non-zero total, or a round's score. */
+export function standingsHavePoints(lines: readonly NcvaStanding[]): boolean {
+  return lines.some((s) => (s.score !== null && s.score !== 0) || s.rounds.some((x) => x.score !== null));
+}
+
+/**
+ * An age group's standings lines, best first (DESIGN §41.12).
+ *
+ * Where any line carries a league point, the NCVA orders and places the lines by points: they stay as given. Where none
+ * does, every total is 0 and the NCVA lists the teams in the first round's pools' order (the 2026 17 and 18
+ * Championship: Pool 1's seeds 1, 24 and 25, then Pool 2's 2, 23 and 26, ...), which ranks no one. Each finish, though,
+ * is on one scale for the whole age group (the 18 Championship's last round places its four Championship brackets 1 to
+ * 36 and its Challenger brackets 37 to 55), so the lines are ordered by each team's finish in the last round it has one
+ * in; on a tie, the team whose finish is in the later round first, then by the round before, and so on. A line with no
+ * finish goes last with no place. Lines still tied keep the file's order and share a place (1, 2, 2, 4).
+ */
+export function orderStandings(lines: readonly NcvaStanding[], rounds: readonly NcvaRound[]): { standings: NcvaStanding[]; order: StandingsOrder } {
+  if (standingsHavePoints(lines)) return { standings: [...lines], order: { kind: 'points' } };
+  const orderOf = new Map(rounds.map((r) => [r.id, r.order]));
+  const finishes = (s: NcvaStanding) =>
+    s.rounds
+      .filter((x) => x.finish !== null)
+      .map((x) => ({ order: orderOf.get(x.roundId) ?? 0, finish: x.finish! }))
+      .sort((a, b) => b.order - a.order);
+  const keyed = lines.map((line, i) => ({ line, i, k: finishes(line) }));
+  const compare = (a: (typeof keyed)[number], b: (typeof keyed)[number]): number => {
+    for (let j = 0; ; j++) {
+      const x = a.k[j];
+      const y = b.k[j];
+      if (!x || !y) return x ? -1 : y ? 1 : 0;
+      if (x.finish !== y.finish) return x.finish - y.finish;
+      if (x.order !== y.order) return y.order - x.order;
+    }
+  };
+  const sorted = [...keyed].sort((a, b) => compare(a, b) || a.i - b.i);
+  const standings: NcvaStanding[] = [];
+  sorted.forEach((x, n) => {
+    const prev = sorted[n - 1];
+    const place = x.k.length === 0 ? null : prev && compare(prev, x) === 0 ? standings[n - 1].place : n + 1;
+    standings.push({ ...x.line, place });
+  });
+  const latest = Math.max(-Infinity, ...keyed.flatMap((x) => x.k.map((f) => f.order)));
+  return { standings, order: { kind: 'last-finish', round: rounds.find((r) => r.order === latest) ?? null } };
 }
 
 export interface LeagueRound {
@@ -235,10 +296,15 @@ function buildLeague(file: NcvaEventFile): LeagueIndex {
   const ageGroups = [...file.ageGroups].sort(byOrder).map((ageGroup): LeagueAgeGroup => {
     const rounds = file.rounds.filter((r) => r.ageGroupId === ageGroup.id).sort(byOrder);
     const slugs = roundSlugs(rounds);
+    const { standings, order } = orderStandings(
+      file.standings.filter((s) => s.ageGroupId === ageGroup.id),
+      rounds,
+    );
     return {
       ageGroup,
       slug: ageSlugs.get(ageGroup.id)!,
-      standings: file.standings.filter((s) => s.ageGroupId === ageGroup.id),
+      standings,
+      order,
       rounds: rounds.map((round) => {
         const groups = (groupsOfRound.get(round.id) ?? []).sort(byOrder).map((group) => ({
           group,
@@ -603,7 +669,8 @@ export function teamSeason(league: LeagueIndex, team: NcvaTeam): TeamSeason {
     if (last && last.day === day) last.matches.push(m);
     else days.push({ day, matches: [m] });
   }
-  const standingOf = new Map(league.file.standings.map((s) => [s.team, s]));
+  // The index's lines, not the file's: a place is the one the age group's page prints (`orderStandings`).
+  const standingOf = new Map(league.ageGroups.flatMap((a) => a.standings.map((s) => [s.team, s] as const)));
   return {
     days,
     hiddenRounds: [...hidden.values()].sort((a, b) => a.id - b.id),
