@@ -93,7 +93,7 @@ export default function ClubResultsPage() {
             {region.editions.map((e) => (
               <li key={e.id} id={e.id} className="min-w-0 scroll-mt-24 border-b border-hairline py-3">
                 <h3 className="m-0 text-body font-semibold">
-                  <Link href={e.href} prefetch={false}>
+                  <Link href={e.href} prefetch={false} className="inline-flex min-h-6 items-center">
                     {e.name}
                   </Link>
                 </h3>
@@ -154,7 +154,7 @@ export default function ClubResultsPage() {
           <ul className="sx-auto m-0 list-none p-0">
             {view.clubs.map((c) => (
               <li key={c.slug} className="min-w-0 border-b border-hairline py-1.5">
-                <Link href={`${c.href}#last-season`} prefetch={false} className="text-body font-semibold">
+                <Link href={`${c.href}#last-season`} prefetch={false} className="inline-flex min-h-6 items-center text-body font-semibold">
                   {c.name}
                 </Link>{' '}
                 <span className="block text-cell text-ink-2">

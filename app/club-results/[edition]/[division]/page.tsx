@@ -130,7 +130,7 @@ export default async function Page({ params }: PageProps<'/club-results/[edition
                 <span className={t.club ? 'text-body font-semibold text-ink' : 'text-body text-ink'}>{t.name}</span>{' '}
                 <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
                   {t.club ? (
-                    <Link href={t.club.href} prefetch={false}>
+                    <Link href={t.club.href} prefetch={false} className="inline-flex min-h-6 items-center">
                       {t.club.name}
                     </Link>
                   ) : null}{' '}

@@ -217,11 +217,11 @@ export default async function ClubPage({ params }: PageProps<'/clubs/[slug]'>) {
           <ul className="m-0 list-none p-0">
             {results.map((r) => (
               <li key={r.key} className="min-w-0 border-b border-hairline py-2">
-                <Link href={r.teamHref} prefetch={false} className="text-body font-semibold">
+                <Link href={r.teamHref} prefetch={false} className="inline-flex min-h-6 items-center text-body font-semibold">
                   {r.team}
                 </Link>{' '}
                 <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
-                  <Link href={r.editionHref} prefetch={false}>
+                  <Link href={r.editionHref} prefetch={false} className="inline-flex min-h-6 items-center">
                     {r.edition}
                   </Link>{' '}
                   <span>{r.division}</span> {r.record ? <span>{r.record}</span> : null}{' '}

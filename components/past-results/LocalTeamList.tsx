@@ -12,11 +12,11 @@ export function LocalTeamList({ teams, showDivision = true }: { teams: readonly 
     <ul className="m-0 list-none p-0">
       {teams.map((t) => (
         <li key={t.key} className="min-w-0 border-b border-hairline py-2">
-          <Link href={t.href} prefetch={false} className="text-body font-semibold">
+          <Link href={t.href} prefetch={false} className="inline-flex min-h-6 items-center text-body font-semibold">
             {t.name}
           </Link>{' '}
           <span className="flex flex-wrap gap-x-3 text-cell text-ink-2">
-            <Link href={t.club.href} prefetch={false}>
+            <Link href={t.club.href} prefetch={false} className="inline-flex min-h-6 items-center">
               {t.club.name}
             </Link>{' '}
             {showDivision ? <span>{t.division}</span> : null} {t.record ? <span>{t.record}</span> : null}{' '}

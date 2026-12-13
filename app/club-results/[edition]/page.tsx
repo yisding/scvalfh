@@ -105,7 +105,7 @@ export default async function Page({ params }: PageProps<'/club-results/[edition
         <ul className="m-0 list-none p-0">
           {view.divisions.map((d) => (
             <li key={d.slug} className="min-w-0 border-b border-hairline py-2">
-              <Link href={d.href} prefetch={false} className="text-body font-semibold">
+              <Link href={d.href} prefetch={false} className="inline-flex min-h-6 items-center text-body font-semibold">
                 {d.name}
               </Link>{' '}
               {d.counts ? <span className="block text-cell text-ink-2">{d.counts}</span> : null}
