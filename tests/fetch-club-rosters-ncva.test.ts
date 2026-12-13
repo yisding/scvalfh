@@ -165,13 +165,27 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
     expect(readFileSync(out, 'utf8')).toBe(seeded);
   });
 
-  it('never writes a roster\'s staff or a jersey', async () => {
+  it('never writes a roster\'s staff, and keeps of a player her two names and her jersey number alone', async () => {
     const { fetchImpl } = upstream();
     await run(fetchImpl);
     const text = readFileSync(out, 'utf8');
-    // The file's own note says "Not kept: jerseys, staff", so the word alone is no test: the staff entry's name,
-    // its keys and the jersey key are.
+    // The file's own note says "Not kept: staff", so the word alone is no test: the staff entry's name and its keys
+    // are, and the source's own key for a jersey (the copy's is `number`).
     for (const word of ['Coach', '"staff"', 'staff_position', 'uniform']) expect(text).not.toContain(word);
+    const file = JSON.parse(text) as { teams: Array<{ teamId: number; players: Array<Record<string, unknown>> }> };
+    for (const t of file.teams) {
+      for (const p of t.players) {
+        expect(Object.keys(p).sort(), `${t.teamId}`).toEqual(['firstName', 'gradYear', 'lastName', 'number', 'playerType', 'position']);
+        expect([p.gradYear, p.position, p.playerType]).toEqual([null, null, null]);
+      }
+    }
+    // Each number is the roster's own `uniform_number`, by team and name.
+    const given = (fx.responses[rosterUrl(9001)] as { players: Array<{ first_name: string | null; last_name: string | null; uniform_number: number }> }).players;
+    const kept = file.teams.find((t) => t.teamId === 9001)!.players;
+    expect(kept.length).toBeGreaterThan(0);
+    for (const p of kept) expect(p.number, `${p.firstName} ${p.lastName}`).toBe(given.find((g) => (g.first_name ?? '').trim() === p.firstName && (g.last_name ?? '').trim() === p.lastName)!.uniform_number);
+    // A row with both names blank is left out, and its number with it.
+    expect(kept.map((p) => p.number)).not.toContain(99);
   });
 
   it('reads a team list that comes as a page page by page, from its own addresses, and writes the same file', async () => {

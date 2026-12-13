@@ -167,7 +167,7 @@ export function RecruitingSection({ commitCount }: { commitCount: number }) {
           {WORDS.clubKind ? `${WORDS.clubKind} ` : ''}Only players already on these rosters are
           named, social media is never used, and recall is partial.
           {HAS_CLUB_LEAGUE
-            ? ' One kind of page names more: a club team’s page in the NCVA league lists the team’s roster as the NCVA publishes it, by name alone, with a high school only for a player on these rosters.'
+            ? ' One kind of page names more: a club team’s page in the NCVA league lists the team’s roster as the NCVA publishes it, by name and jersey number alone, with a high school only for a player on these rosters.'
             : null}
           {HAS_CLUB_RESULTS
             ? ' One kind of page names more: a division page of the club results lists a team’s roster where an organizer, a club or a report published one, by name and shirt number alone, and only in divisions of high school age and older (U14 and up), never U12 or younger.'
@@ -198,7 +198,7 @@ export function RecruitingSection({ commitCount }: { commitCount: number }) {
             a school marks JV are left out. A club&rsquo;s own roster names many more players. They
             are not named here: a club&rsquo;s page links its own roster where one is public.
             {HAS_CLUB_LEAGUE
-              ? ' The exception is a club team’s page in the NCVA league, which lists the team’s whole roster from the NCVA’s public team rosters on TM2Sign: a name for each player and nothing else, and a high school only where a club listing matched by the rule below gives one. A player with no school shown may still play for one.'
+              ? ' The exception is a club team’s page in the NCVA league, which lists the team’s whole roster from the NCVA’s public team rosters on TM2Sign: a name for each player, with her jersey number where the roster gives one, and nothing else, and a high school, with her grade and position where its roster gives them, only where a club listing matched by the rule below gives one. A player with no school shown may still play for one.'
               : null}
             {HAS_CLUB_RESULTS
               ? ' The exception is the club results’ division pages, which list a team’s roster where an organizer, a club or a report published one, in divisions of high school age and older only: a name and a shirt number for each player, matched to no school.'

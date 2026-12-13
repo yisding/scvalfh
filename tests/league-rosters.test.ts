@@ -55,11 +55,36 @@ describe('indexLeagueRosters', () => {
       ]),
     );
     expect(r.ofRow('2025-26', 11)!.players).toEqual([
-      { firstName: 'YuEn (Aries)', lastName: 'Ng', name: 'YuEn (Aries) Ng' },
-      { firstName: 'MURIEL', lastName: 'HARRIS', name: 'MURIEL HARRIS' },
-      { firstName: 'hannah', lastName: 'wu', name: 'hannah wu' },
-      { firstName: 'Solo', lastName: '', name: 'Solo' },
+      { firstName: 'YuEn (Aries)', lastName: 'Ng', name: 'YuEn (Aries) Ng', number: null },
+      { firstName: 'MURIEL', lastName: 'HARRIS', name: 'MURIEL HARRIS', number: null },
+      { firstName: 'hannah', lastName: 'wu', name: 'hannah wu', number: null },
+      { firstName: 'Solo', lastName: '', name: 'Solo', number: null },
     ]);
+  });
+
+  it('gives a player her jersey number where the copy has one, 0 included, and null where it has none', () => {
+    const r = indexLeagueRosters(
+      copy([
+        {
+          ...team('l26', 11, []),
+          players: [
+            { firstName: 'Ann', lastName: 'Lee', number: 7 },
+            { firstName: 'Bo', lastName: 'Park', number: 0 },
+            { firstName: 'Cy', lastName: 'Ng' },
+          ],
+        },
+      ]),
+    );
+    expect(r.ofRow('2025-26', 11)!.players.map((p) => [p.name, p.number])).toEqual([
+      ['Ann Lee', 7],
+      ['Bo Park', 0],
+      ['Cy Ng', null],
+    ]);
+    // A spelling the roster gives twice is one player, with the first number given for her.
+    const twice = indexLeagueRosters(
+      copy([{ ...team('l26', 12, []), players: [{ firstName: 'Ann', lastName: 'Lee' }, { firstName: 'Ann', lastName: 'Lee', number: 7 }, { firstName: 'Ann', lastName: 'Lee', number: 9 }] }]),
+    );
+    expect(twice.ofRow('2025-26', 12)!.players.map((p) => [p.name, p.number])).toEqual([['Ann Lee', 7]]);
   });
 
   it('leaves out a team of a league with no club season, and a team whose page is not a TM2Sign roster', () => {
@@ -97,6 +122,20 @@ describe('rosterOfRows', () => {
   it('is the union of the rows’ rosters, in order, each player once (two rows of one roster are one roster)', () => {
     expect(rosterOfRows(r, '2025-26', [11, 12]).players.map((p) => p.name)).toEqual(['Ann Lee', 'Bo Park']);
     expect(rosterOfRows(r, '2025-26', [11, 14]).players.map((p) => p.name)).toEqual(['Ann Lee', 'Bo Park', 'Zoë O’Brien', 'Cy Diaz']);
+  });
+
+  it('keeps a player’s number, and takes the first one given for a player two rosters list', () => {
+    const two = indexLeagueRosters(
+      copy([
+        { ...team('l26', 31, []), players: [{ firstName: 'Ann', lastName: 'Lee' }, { firstName: 'Bo', lastName: 'Park', number: 4 }] },
+        { ...team('l26', 32, []), players: [{ firstName: 'ANN', lastName: 'LEE', number: 9 }, { firstName: 'Bo', lastName: 'Park', number: 12 }, { firstName: 'Cy', lastName: 'Diaz', number: 1 }] },
+      ]),
+    );
+    expect(rosterOfRows(two, '2025-26', [31, 32]).players.map((p) => [p.name, p.number])).toEqual([
+      ['Ann Lee', 9],
+      ['Bo Park', 4],
+      ['Cy Diaz', 1],
+    ]);
   });
 
   it('tells a team with no kept roster from one whose roster lists nobody', () => {
@@ -148,13 +187,25 @@ describe('leagueRosters (the build’s read)', () => {
     expect(found).toBeGreaterThan(1000);
   });
 
-  it('keeps for a player her two names and nothing a page could print beyond them', () => {
+  it('keeps for a player her two names and her jersey number, and nothing a page could print beyond them', () => {
     const file = JSON.parse(readFileSync(path.join(REPO, LEAGUE_ROSTERS_PATH), 'utf8')) as { teams: Array<{ players: Array<Record<string, unknown>> }> };
+    let numbered = 0;
+    let players = 0;
     for (const t of file.teams) {
       for (const p of t.players) {
-        expect(Object.keys(p).sort()).toEqual(['firstName', 'gradYear', 'lastName', 'playerType', 'position']);
+        players += 1;
+        const keys = Object.keys(p).sort();
+        if ('number' in p) {
+          numbered += 1;
+          expect(keys).toEqual(['firstName', 'gradYear', 'lastName', 'number', 'playerType', 'position']);
+          expect(Number.isInteger(p.number) && (p.number as number) >= 0 && (p.number as number) <= 999, JSON.stringify(p)).toBe(true);
+        } else {
+          expect(keys).toEqual(['firstName', 'gradYear', 'lastName', 'playerType', 'position']);
+        }
         expect([p.gradYear, p.playerType, p.position]).toEqual([null, null, null]);
       }
     }
+    // The committed copy: nearly every player has a number (a carried roster, or a player the source dropped since, has none).
+    expect(numbered / players).toBeGreaterThan(0.9);
   });
 });

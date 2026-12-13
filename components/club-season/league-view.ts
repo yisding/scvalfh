@@ -13,12 +13,12 @@
  * team address) has a season page, and every mention of it links there; any other team is plain text everywhere. A team page links its age groups' pages, its club's page and each opponent that has a page.
  *
  * Players. A team page lists the team's "Roster" (DESIGN §43; owner decision, 2026-12-13): every player the NCVA's
- * league roster of the team names, by the two names the kept copy holds (lib/players/league-rosters.ts, read at build
- * time), and with them the players on this site's varsity rosters and JV lists (the rule /clubs/<slug> names players
+ * league roster of the team names, by the two names the kept copy holds and with her jersey number there
+ * (lib/players/league-rosters.ts, read at build time), and with them the players on this site's varsity rosters and JV lists (the rule /clubs/<slug> names players
  * by, lib/players/clubs.ts) whose club link cites one of the team's rows on that roster (lib/players/club-teams.ts
- * `playersOf`): each of those by her high school roster's own spelling, with the school, the grade, a link to the row
- * on the school's team page and the sources, in place of the roster row that is hers. A player with no such link is a
- * name and nothing more. The page's title and description name no player. No coach, official or staff member and no
+ * `playersOf`): each of those by her high school roster's own spelling, with the school, the grade and position on
+ * its roster, a link to the row on the school's team page and the sources, in place of the roster row that is hers
+ * (whose number she keeps). A player with no such link is a number and a name and nothing more. The page's title and description name no player. No coach, official or staff member and no
  * work assignment is shown anywhere.
  */
 import { getClub, clubDisplayName, getAffiliatedPlayer, getJvClubAffiliations, getVarsityClubAffiliations, type ClubAffiliation } from '../../lib/players/clubs';
@@ -53,7 +53,7 @@ import { HAS_CLUB_LEAGUE } from '../../lib/sports/current';
 import { aliasesOf, followEntry } from './follow/follow-script';
 import { numbered, schoolName } from '../words/source-hosts';
 import { sourceLabel, statusWords } from '../clubs/club-view';
-import { playerAnchors } from '../teams/player-anchors';
+import { playerAnchors, rowPositionWords } from '../teams/player-anchors';
 
 // ---------------------------------------------------------------- entries and params
 
@@ -599,7 +599,12 @@ export interface TeamRosterRowView {
   key: string;
   /** A tracked player's name as her high school roster spells it; any other player's as the league roster does. */
   name: string;
-  /** Her row on this site (school, grade, status, sources) when a club link ties her to the team; null for a name alone. */
+  /**
+   * Her jersey number on the league roster ('7'); null where the copy has none for her, and for a tracked player the
+   * roster does not list. A tracked player's is the club roster's number, never her high school's.
+   */
+  number: string | null;
+  /** Her row on this site (school, grade, school position, status, sources) when a club link ties her to the team; null for a name and number alone. */
   player: TeamPlayerView | null;
 }
 
@@ -609,6 +614,8 @@ export interface TeamRosterView {
   rows: TeamRosterRowView[];
   /** How many rows carry a school. */
   withSchool: number;
+  /** The longest jersey number on the list, in characters; 0 when no row has one, and the column is dropped. */
+  numberChars: number;
   /** Whether this site's copy of the league's rosters has one for the team. */
   kept: boolean;
   /** 'Roster as of Dec 12, 2026, from the NCVA’s team roster on TM2Sign.', or what stands in for it; null with no copy. */
@@ -772,6 +779,8 @@ function trackedPlayers(
           facts: [
             t.jv ? 'JV' : null,
             p.grade !== null ? gradeWord(p.grade) : null,
+            // Her position on her high school roster, in the words the school's team page gives it (DESIGN §43.5).
+            rowPositionWords(p),
             t.a.club !== team.clubSlug ? `Listed with ${clubDisplayName(club)}` : null,
           ].filter((f): f is string => f !== null),
           status: statusWords(t.a, club),
@@ -805,16 +814,24 @@ export function seasonRoster(
   const tracked = trackedPlayers(events);
   const season = events[0].entry.season;
   const roster = rosterOfRows(rosters, season, [...new Set(events.flatMap(({ team }) => team.rows.map((r) => r.id)))]);
+  const numberOf = (n: number | null): string | null => (n === null ? null : String(n));
   const taken = new Set<number>();
-  for (const t of tracked) {
+  // Each tracked player's roster row, where she has one: its number is hers on this page.
+  const rowOf = tracked.map((t) => {
     const keys = new Set(t.listedAs.map(nameKey).filter((k) => k !== ''));
     const at = roster.players.findIndex((p, i) => !taken.has(i) && keys.has(nameKey(p.name)));
     if (at >= 0) taken.add(at);
-  }
+    return at;
+  });
   const rows = [
-    ...tracked.map((t) => ({ sort: t.sort, row: { key: t.row.key, name: t.row.name, player: t.row } })),
+    ...tracked.map((t, i) => ({
+      sort: t.sort,
+      row: { key: t.row.key, name: t.row.name, number: rowOf[i] >= 0 ? numberOf(roster.players[rowOf[i]].number) : null, player: t.row },
+    })),
     ...roster.players.flatMap((p, i) =>
-      taken.has(i) ? [] : [{ sort: [p.lastName || p.name, p.name, ''] as const, row: { key: `roster-${i}`, name: p.name, player: null } }],
+      taken.has(i)
+        ? []
+        : [{ sort: [p.lastName || p.name, p.name, ''] as const, row: { key: `roster-${i}`, name: p.name, number: numberOf(p.number), player: null } }],
     ),
   ]
     .sort(bySortKeys)
@@ -823,6 +840,7 @@ export function seasonRoster(
   return {
     rows,
     withSchool: tracked.length,
+    numberChars: Math.max(0, ...rows.map((r) => r.number?.length ?? 0)),
     kept: roster.kept,
     stamp:
       !roster.kept || rosters.fetchedAt === null

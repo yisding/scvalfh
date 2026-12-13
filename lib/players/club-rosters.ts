@@ -156,6 +156,11 @@ export const ClubRosterPlayerSchema = z
     position: text.nullable(),
     /** The roster's own label: "First Team Player", "Club Player Pool", "Discovery Player", "Guest Player". */
     playerType: text.nullable(),
+    /**
+     * Her jersey number on a TM2Sign league roster (`uniform_number`), kept since 2026-12-13 for the team's page
+     * (DESIGN §43.5); absent where the roster gives none or the read was made before then. Never compared.
+     */
+    number: z.number().int().min(0).max(999).optional(),
   })
   .strict();
 
@@ -306,6 +311,9 @@ export const ClubRostersFileSchema = z
       }
       if (t.sameRoster !== undefined && source !== 'tm2') {
         ctx.addIssue({ code: 'custom', path: ['teams', i, 'sameRoster'], message: 'only a TM2Sign roster names other rows of its team' });
+      }
+      if (source !== 'tm2' && t.players.some((p) => p.number !== undefined)) {
+        ctx.addIssue({ code: 'custom', path: ['teams', i, 'players'], message: 'only a TM2Sign roster keeps a jersey number' });
       }
       if (byAgeGroup && t.players.some((p) => p.gradYear !== null)) {
         ctx.addIssue({ code: 'custom', path: ['teams', i, 'players'], message: 'a TM2Sign or Circuit Stats roster gives no class year' });

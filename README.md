@@ -2382,9 +2382,11 @@ team and never from `club-rosters.json`. A season with no file (the 2027 league 
 `tests/club-teams.test.ts` holds every citation of a season with a file to a team of it at the tie's club.
 
 **The full roster on a team's page** (2026-12-13; DESIGN §43; the owner's decision). A team's season page ends with
-its "Roster": every player the NCVA's public league roster of the team names, by name alone, and each player on this
-site's tracked rosters whose club tie cites the team in the place of her roster row, with her high school, grade, status
-and sources as before. The names come from the kept copy, `data/volleyball/club-rosters.json`, which
+its "Roster": every player the NCVA's public league roster of the team names, by jersey number and name alone, and
+each player on this site's tracked rosters whose club tie cites the team in the place of her roster row (and with its
+number), with her high school, her grade and position on that school's roster, status and sources. The numbers and
+the school position were the owner's second decision of the day (DESIGN §43.5): the NCVA's roster gives no position,
+so none is shown for a player with no school. The names come from the kept copy, `data/volleyball/club-rosters.json`, which
 `lib/players/league-rosters.ts` reads at build time (as the event files are read: never imported, nothing of it in the
 Worker) and finds by the team's row ids; a high school comes only from a tie, never from a name matched on the page.
 For that the roster fetch now also keeps the age groups an event file keeps that hold no high school player (the 2026
@@ -3431,7 +3433,7 @@ other three recruiting builds since 2026-11-27, in the same file shape (`ClubRos
 script and the same league-roster rule. Each is a kept copy for comparison only: **never rendered, imported by nothing
 in the site**, since it names players on no tracked roster. The one exception, since 2026-12-13 (the owner's decision,
 DESIGN §43): the volleyball build's club team pages list each team's roster from volleyball's copy, read at build time
-by `lib/players/league-rosters.ts` alone (never imported, so it is in no bundle), a player's two names and nothing else. A source probe of the same day looked for a league- or
+by `lib/players/league-rosters.ts` alone (never imported, so it is in no bundle), a player's two names and jersey number and nothing else. A source probe of the same day looked for a league- or
 event-wide public source of club rosters in each sport (DATA-SOURCES §1.17).
 
 ```bash
@@ -3493,7 +3495,7 @@ Walczak's and Skye Hunter's Morgan Hill ties).
   them. Read: every NC-region girls team, 13s through 17s of the
   2026 league (event 2136, the 2025-26 club season, January to May 2026) and 14s through 18s of the 2027 league
   (event 2585, the 2026-27 season, from January 2027; 81 of its 600 teams had posted a roster
-  by 2026-12-12, up from 42 of 594 on 2026-11-27, and three more are carried forward, above). A roster gives a name and a jersey only, so a team carries the classes its age group admits
+  by 2026-12-12, up from 42 of 594 on 2026-11-27, and three more are carried forward, above). A roster gives a name and a jersey only (the jersey is kept since 2026-12-13, for the team's page; never compared), so a team carries the classes its age group admits
   (`classYears`: USA Volleyball's July 1 age definition and California's September 1 school cutoff make a 16s team of
   the 2026 league the classes of 2027 and 2028), and a row is compared on those; a player playing up on an older team
   is never matched. Where both leagues list a player at different clubs, the 2027 league's club is the one compared

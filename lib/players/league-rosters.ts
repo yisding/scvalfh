@@ -4,10 +4,11 @@
  * team rosters, data/volleyball/club-rosters.json (scripts/fetch-club-rosters-ncva.mjs writes it; lib/players/club-rosters.ts
  * is its whole contract and the comparison built on it), as the pages read it.
  *
- * WHAT THE PAGES TAKE. A player's two names, as the roster spells them, under her team; when the copy was read; and
- * whether a team's players are carried from an earlier read (`carriedForward`). Nothing else of the file reaches a
- * page: no club map, no stale citation, no class. The copy keeps no jersey, no staff member and no birth date, so
- * none can be shown.
+ * WHAT THE PAGES TAKE. A player's two names, as the roster spells them, and her jersey number (since 2026-12-13,
+ * the owner's second decision of that day: "add the high school position and the jersey number too"; DESIGN §43.5),
+ * under her team; when the copy was read; and whether a team's players are carried from an earlier read
+ * (`carriedForward`). Nothing else of the file reaches a page: no club map, no stale citation, no class. The copy
+ * keeps no staff member and no birth date, so none can be shown.
  *
  * THE KEY is the one lib/players/club-teams.ts joins a tie by: a kept team is a team row of the event's feed (its
  * `teamId` is the row id in its roster's address), and a team of an event file keeps every row id it is entered under.
@@ -16,7 +17,7 @@
  * code (`sameRoster`). Row ids are TM2Sign's own table ids, so one is on one event.
  *
  * READ AT BUILD TIME, NEVER IMPORTED, as the event files are and for the same reasons (lib/ncva/ncva.ts): the copy is
- * 1.5 MB and every page that shows it is prerendered, so it is read with node:fs from the project folder on the
+ * 1.8 MB and every page that shows it is prerendered, so it is read with node:fs from the project folder on the
  * first call and no byte of it is in the Worker. `leagueRosters()` is empty in every build but volleyball's and on the
  * Worker. Call it inside a render, `generateStaticParams` or `generateMetadata`, never at a module's top level.
  *
@@ -46,7 +47,7 @@ const CopySchema = z.object({
       league: z.string(),
       url: z.string(),
       sameRoster: z.array(z.number().int()).optional(),
-      players: z.array(z.object({ firstName: z.string(), lastName: z.string() })),
+      players: z.array(z.object({ firstName: z.string(), lastName: z.string(), number: z.number().int().optional() })),
       carriedForward: z.object({ lastListed: z.string() }).optional(),
     }),
   ),
@@ -55,12 +56,14 @@ const CopySchema = z.object({
 /** What the reader takes of the kept copy: a subset of `ClubRostersFile` (lib/players/club-rosters.ts). */
 export type LeagueRostersCopy = z.infer<typeof CopySchema>;
 
-/** One player of a league roster: her two names as the roster spells them, spaces collapsed. */
+/** One player of a league roster: her two names as the roster spells them, spaces collapsed, and her number. */
 export interface LeagueRosterPlayer {
   firstName: string;
   lastName: string;
   /** The two names as one: "Ava Sandoval". */
   name: string;
+  /** Her jersey number on the roster; null where the copy has none for her. */
+  number: number | null;
 }
 
 /** One kept team's roster. */
@@ -94,15 +97,21 @@ export function indexLeagueRosters(copy: LeagueRostersCopy): LeagueRosters {
     const season = seasonOf.get(t.league);
     const rowId = rosterTeamId(t.url);
     if (season === undefined || rowId === null) continue;
-    const seen = new Set<string>();
+    const seen = new Map<string, number>();
     const players: LeagueRosterPlayer[] = [];
     for (const p of t.players) {
       const firstName = tidy(p.firstName);
       const lastName = tidy(p.lastName);
       const name = tidy(`${firstName} ${lastName}`);
-      if (name === '' || seen.has(name)) continue;
-      seen.add(name);
-      players.push({ firstName, lastName, name });
+      if (name === '') continue;
+      const at = seen.get(name);
+      if (at === undefined) {
+        seen.set(name, players.length);
+        players.push({ firstName, lastName, name, number: p.number ?? null });
+      } else if (players[at].number === null && p.number !== undefined) {
+        // A spelling given twice is one player: the first number given for her, as `rosterOfRows` takes it.
+        players[at] = { ...players[at], number: p.number };
+      }
     }
     const team: LeagueRosterTeam = { url: t.url, players, lastListed: t.carriedForward?.lastListed ?? null };
     rows.set(key(season, rowId), team);
@@ -117,7 +126,7 @@ export function indexLeagueRosters(copy: LeagueRostersCopy): LeagueRosters {
 export interface RowsRoster {
   /** Whether the copy has a roster for any of the rows. */
   kept: boolean;
-  /** The players of those rosters, in order, each name once (two spellings of one `nameKey` are one player, the first's). */
+  /** The players of those rosters, in order, each name once (two spellings of one `nameKey` are one player, the first's, with the first number given for her). */
   players: LeagueRosterPlayer[];
   /** The latest day the source last listed carried players, when every kept roster with players is carried; else null. */
   lastListed: string | null;
@@ -129,14 +138,18 @@ export interface RowsRoster {
  */
 export function rosterOfRows(rosters: LeagueRosters, season: string, rowIds: readonly number[]): RowsRoster {
   const teams = [...new Set(rowIds.flatMap((id) => rosters.ofRow(season, id) ?? []))];
-  const seen = new Set<string>();
+  const seen = new Map<string, number>();
   const players: LeagueRosterPlayer[] = [];
   for (const t of teams) {
     for (const p of t.players) {
       const k = nameKey(p.name) || p.name;
-      if (seen.has(k)) continue;
-      seen.add(k);
-      players.push(p);
+      const at = seen.get(k);
+      if (at === undefined) {
+        seen.set(k, players.length);
+        players.push(p);
+      } else if (players[at].number === null && p.number !== null) {
+        players[at] = { ...players[at], number: p.number };
+      }
     }
   }
   const listing = teams.filter((t) => t.players.length > 0);

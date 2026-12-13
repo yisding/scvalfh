@@ -47,9 +47,10 @@
  * Two rows of one code in one division with two `club_team_id`s are two teams, both read (TuoCo Elite 13/14 and
  * 14s: one code, two rosters with no name in common). A row with no code is not read. Kept
  * per team: league, age group, name, club name, the roster's API address and the classes the age group admits;
- * per player: first and last name. Not kept: jerseys, staff, and any team id other than TM2Sign's. A roster is
- * read by lib/sources/tm2sign.ts's `normalizeRoster`, which copies the players' two names and nothing else. A
- * roster gives no class year, position or school.
+ * per player: first and last name and, since 2026-12-13, her jersey number (for the team's page, DESIGN §43.5; never
+ * compared). Not kept: staff, and any team id other than TM2Sign's. A roster is read by lib/sources/tm2sign.ts's
+ * `normalizeRoster`, which copies the players' two names and number and nothing else. A roster gives no class year,
+ * position or school.
  *
  * The age group (USA Volleyball's age definition): in the season ending in year Y, an "A's" team is for
  * players born on or after July 1 of Y-A-1, and a player not playing up was born before July 1 of Y-A.
@@ -296,7 +297,14 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
         // An answer that is not a roster stops the run, so it is never written as a team with no players.
         throw new Error(`tm2sign: ${url} did not answer a roster`, { cause: err });
       }
-      const players = named.map(({ firstName, lastName }) => ({ firstName, lastName, gradYear: null, position: null, playerType: null }));
+      const players = named.map(({ firstName, lastName, number }) => ({
+        firstName,
+        lastName,
+        gradYear: null,
+        position: null,
+        playerType: null,
+        ...(number !== null ? { number } : {}),
+      }));
       if (players.length > 0) filled += 1;
       teams.push({
         league: league.id,
@@ -345,9 +353,9 @@ export async function main(argv, fetchImpl = globalThis.fetch, sleep = undefined
     fetchedAt: stamp(),
     season: SEASON,
     notes: [
-      'A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball\'s Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league\'s pages again. Rendered since 2026-12-13 (owner decision): a team\'s season page lists its players by the two names kept here, and nothing else of the file is shown.',
+      'A kept copy of the public team rosters of the NCVA Girls Power League (USA Volleyball\'s Northern California region), so a high school roster can be compared with them (pnpm compare-club-rosters:volleyball) without reading the league\'s pages again. Rendered since 2026-12-13 (owner decision): a team\'s season page lists its players by the two names and the jersey number kept here, and nothing else of the file is shown.',
       'A TM2Sign roster gives each player\'s first and last name and jersey, and nothing else: no class year, position or school. A team is compared on the classes its age group admits (classYears; USA Volleyball\'s July 1 age definition and California\'s September 1 school cutoff), so a player playing up on an older team is never matched.',
-      'Kept per player: first and last name. Not kept: jerseys, staff, and the 2027 league\'s 13s and younger, which hold no player in high school in 2026-27 and have no page (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only). The 2026 league\'s 18s hold no such player either: they are kept for their teams\' pages with no class (classYears []), and are never compared.',
+      'Kept per player: first and last name and, since 2026-12-13, her jersey number (shown on her team\'s page; never compared). Not kept: staff, and the 2027 league\'s 13s and younger, which hold no player in high school in 2026-27 and have no page (a 13s team of the 2026 league holds the class of 2030 born in July or August 2012 only). The 2026 league\'s 18s hold no such player either: they are kept for their teams\' pages with no class (classYears []), and are never compared.',
       ...withCarryNote(notes, carried.note),
     ],
     leagues: carried.leagues,
