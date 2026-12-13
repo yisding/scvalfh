@@ -6030,8 +6030,18 @@ address. A round whose results are not public has no page; the age group page li
   points ("Jan 10 · 25-22, 25-20 · Court 3, …") and each bracket box before the time ("Jan 11, 9:00 AM PT"); a
   one-day round prints none (`MatchView.day`, `startDay`). The status slot is too narrow for a date, so a row's day
   is on its note line.
+- **A team's name is never cut.** A club's teams differ at the end of their names ("Red Rock 14 Cristine/Robin -
+  Redwood City"), so in the league's tables (`.sx-clubtable`), match rows (`.sx-club-games`) and bracket boxes a name
+  wraps; none ends in an ellipsis. The season standings have a column per round, eight for the 14s: on a 375px phone
+  those left the name one or two letters and put the points off the page. A standings table with more than three
+  round columns therefore stacks while it is under 40rem wide (`data-stack`, a container query): a team's place, name
+  and total are one line, and its rounds run on under them, "R3 1 (300)" being the round, the finish and the league
+  points earned there. It is the same table laid out by the stylesheet, so nothing is in the HTML twice and the
+  page weighs what it did (§41.2; a second copy of the rounds for the phone was tried and added 10 KB gzip to the
+  14s' page, a quarter of it). It stays a table to a screen reader, each round cell under its own column head
+  (tests/ui/club-league-names.test.ts).
 - **Every number is the file's.** Standings in the NCVA's order, with place, finish and league score as given
-  (fractions as given; no tiebreak is recomputed). Under each round with a column, each team's finish and, when any
+  (fractions as given; no tiebreak is recomputed). For each round with a column, each team's finish and, when any
   line has a non-zero score, the points it earned there (the 18 Championship's are all 0, so it has no points
   column). Pool tables count matches and sets won and lost from the matches (`poolTable`); a split match (one set
   each) counts in sets for both sides and in matches for neither, and prints "1-1" with no word. A finish prints

@@ -71,9 +71,35 @@ export function Abbr({ short, long }: { short: string; long: string }) {
 }
 
 /**
+ * A team's cell in a league table: its name, wrapped and never cut (a club's teams differ at the end of their names:
+ * "Red Rock 14 Cristine/Robin - Redwood City"), and its club under it from 768px. `.sx-clubtable` (app/globals.css)
+ * lets the cell wrap.
+ */
+function TeamCell({ team }: { team: TeamRef }) {
+  return (
+    <th scope="row" className="sx-col-team">
+      <span className="block min-w-0">
+        <TeamName team={team} />
+      </span>
+      {team.club ? ' ' : null}
+      {team.club ? (
+        <span className="hidden overflow-hidden text-micro font-normal text-ellipsis whitespace-nowrap text-ink-2 md:block">{team.club}</span>
+      ) : null}
+    </th>
+  );
+}
+
+/** A table with more round columns than this stacks them under the team's name while it is narrow (`data-stack`). */
+const STACK_ABOVE_ROUNDS = 3;
+
+/**
  * The age group's standings, in the NCVA's order: place, team (its club under it from 768px), one column per round the
  * lines give a finish or a league score for (the finish, the round's score under it), and the total score. All as
- * given; the table scrolls sideways on a phone when the rounds are many.
+ * given. Eight round columns leave a phone no room for the name, so a table with more than three stacks while it is
+ * under 40rem wide (`data-stack`, a container query in app/globals.css): a team is its place, its name and its total
+ * on one line, and its rounds run on under them, each cell with its round's abbreviation before it (`data-r`, which
+ * the stylesheet prints) and the round's score in parentheses. It is the same table laid out another way: nothing is
+ * in the HTML twice, so the page weighs what it did (DESIGN §41.2).
  */
 export function StandingsTable({
   caption,
@@ -86,9 +112,10 @@ export function StandingsTable({
   rows: readonly StandingRowView[];
   hasScore: boolean;
 }) {
+  const stack = columns.length > STACK_ABOVE_ROUNDS;
   return (
-    <div className="sx-tablewrap">
-      <table className="sx-table">
+    <div className="sx-tablewrap" data-stack={stack ? '' : undefined}>
+      <table className="sx-table sx-clubtable">
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr>
@@ -99,7 +126,7 @@ export function StandingsTable({
               Team
             </th>
             {columns.map((c) => (
-              <th key={c.roundId} scope="col" className="relative">
+              <th key={c.roundId} scope="col" className="sx-col-round relative">
                 <Abbr short={c.short} long={`${c.long}: finish${hasScore ? ' and league points' : ''}`} />
               </th>
             ))}
@@ -114,24 +141,16 @@ export function StandingsTable({
           {rows.map((row) => (
             <tr key={row.key}>
               <td className="sx-num sx-col-rank">{row.place ?? '—'}</td>
-              <th scope="row" className="sx-col-team">
-                <span className="block min-w-0 overflow-hidden text-ellipsis">
-                  <TeamName team={row.team} />
-                </span>
-                {row.team.club ? ' ' : null}
-                {row.team.club ? (
-                  <span className="hidden overflow-hidden text-micro font-normal text-ellipsis text-ink-2 md:block">{row.team.club}</span>
-                ) : null}
-              </th>
+              <TeamCell team={row.team} />
               {row.cells.map((cell, i) => (
-                <td key={columns[i].roundId} className="sx-num">
+                <td key={columns[i].roundId} className="sx-num" data-r={stack ? columns[i].short : undefined}>
                   {cell === null ? (
                     '—'
                   ) : (
                     <>
                       {cell.finish ?? '—'}
                       {cell.score !== null ? ' ' : null}
-                      {cell.score !== null ? <span className="block text-micro font-normal text-ink-2">{cell.score}</span> : null}
+                      {cell.score !== null ? <span className="sx-roundpts">{cell.score}</span> : null}
                     </>
                   )}
                 </td>
@@ -147,12 +166,13 @@ export function StandingsTable({
 
 /**
  * A pool's table: seed, team, matches won and lost, sets won and lost, counted from the pool's matches, and the finish
- * only where the source states it.
+ * only where the source states it. The four counts are columns of one width (`.sx-col-split`), so "2 0" never reads
+ * as "20".
  */
 export function PoolTable({ pool, caption }: { pool: PoolView; caption: string }) {
   return (
     <div className="sx-tablewrap">
-      <table className="sx-table">
+      <table className="sx-table sx-clubtable">
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr>
@@ -167,16 +187,16 @@ export function PoolTable({ pool, caption }: { pool: PoolView; caption: string }
             <th scope="col" className="sx-col-team">
               Team
             </th>
-            <th scope="col" className="relative">
+            <th scope="col" className="sx-col-split relative">
               <Abbr short="W" long="Matches won" />
             </th>
-            <th scope="col" className="relative">
+            <th scope="col" className="sx-col-split relative">
               <Abbr short="L" long="Matches lost" />
             </th>
-            <th scope="col" className="relative">
+            <th scope="col" className="sx-col-split relative">
               <Abbr short="SW" long="Sets won" />
             </th>
-            <th scope="col" className="relative">
+            <th scope="col" className="sx-col-split relative">
               <Abbr short="SL" long="Sets lost" />
             </th>
           </tr>
@@ -186,19 +206,11 @@ export function PoolTable({ pool, caption }: { pool: PoolView; caption: string }
             <tr key={row.key}>
               {pool.hasFinish ? <td className="sx-num sx-col-rank">{row.finish ?? '—'}</td> : null}
               <td className="sx-num sx-col-rank">{row.seed ?? '—'}</td>
-              <th scope="row" className="sx-col-team">
-                <span className="block min-w-0 overflow-hidden text-ellipsis">
-                  <TeamName team={row.team} />
-                </span>
-                {row.team.club ? ' ' : null}
-                {row.team.club ? (
-                  <span className="hidden overflow-hidden text-micro font-normal text-ellipsis text-ink-2 md:block">{row.team.club}</span>
-                ) : null}
-              </th>
-              <td className="sx-num">{row.won}</td>
-              <td className="sx-num">{row.lost}</td>
-              <td className="sx-num">{row.setsWon}</td>
-              <td className="sx-num">{row.setsLost}</td>
+              <TeamCell team={row.team} />
+              <td className="sx-num sx-col-split">{row.won}</td>
+              <td className="sx-num sx-col-split">{row.lost}</td>
+              <td className="sx-num sx-col-split">{row.setsWon}</td>
+              <td className="sx-num sx-col-split">{row.setsLost}</td>
             </tr>
           ))}
         </tbody>
@@ -236,11 +248,13 @@ function SideLine({ side, at }: { side: MatchSideView; at: 'away' | 'home' }) {
 
 /**
  * A pool's matches as game rows: the time and match number in the status slot, the two seats with sets won, and under
- * them the day (in a round played on more than one), the points and the court.
+ * them the day (in a round played on more than one), the points and the court. A long name wraps (`.sx-club-games`,
+ * app/globals.css): the site's game rows cut a name at one line, which is right for a school and wrong for a club's
+ * teams.
  */
 export function MatchList({ matches }: { matches: readonly MatchView[] }) {
   return (
-    <div className="sx-gamelist sx-fest-games mt-2">
+    <div className="sx-gamelist sx-fest-games sx-club-games mt-2">
       <ul className="sx-games">
         {matches.map((m) => (
           <li key={m.key} className="sx-game">
@@ -271,9 +285,9 @@ function BoxLine({ side }: { side: MatchSideView }) {
       <span className="flex min-w-0 flex-col py-1 leading-5">
         {side.slot ? <span className="text-cell font-normal text-ink-2">{side.slot}</span> : null}{' '}
         {side.team ? (
-          <span className="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">
-            {/* 24px tall at least: a seat with no source line holds the link alone (WCAG 2.2 SC 2.5.8). */}
-            <TeamName team={side.team} className="sx-link inline-block max-w-full min-h-6 overflow-hidden align-top text-ellipsis whitespace-nowrap" />
+          <span className="min-w-0 wrap-anywhere">
+            {/* 24px tall at least: a seat with no source line holds the link alone (WCAG 2.2 SC 2.5.8). The name wraps, as in the tables. */}
+            <TeamName team={side.team} className="sx-link inline-block max-w-full min-h-6 align-top" />
           </span>
         ) : (
           <span className="text-cell font-normal text-ink-3">To be decided</span>
