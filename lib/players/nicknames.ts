@@ -33,6 +33,9 @@ export const NICKNAMES: Record<string, readonly string[]> = {
   stella: ['styliani', 'estella', 'estelle'], maisy: ['margaret'], frankie: ['francine', 'frances', 'francesca'],
   gigi: ['gabriella', 'giuliana', 'gisella', 'georgina', 'virginia'],
   nate: ['nathaniel', 'nathan'],
+  brie: ['gabrielle', 'brianna', 'brielle'],
+  // One name in two alphabets' spellings, not a short form: a club roster's "Iuliia" is a school roster's "Julia".
+  iuliia: ['julia', 'yulia'],
 };
 
 /** The full names a given name can stand for, itself included. */

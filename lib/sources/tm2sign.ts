@@ -59,6 +59,7 @@
 import { z } from 'zod';
 
 import { type HttpClient, sleepReal } from './http';
+import { recaseNameParts } from './person-name';
 
 const API = 'https://tm2sign.com/api/public';
 
@@ -520,7 +521,11 @@ export interface Tm2DivisionStandings {
   rows: Tm2Standing[];
 }
 
-/** One player of a roster: her two names as the roster spells them, trimmed, and her number. Nothing else of a roster is read. */
+/**
+ * One player of a roster: her two names as the roster spells them, trimmed, and recased where they were typed with no
+ * case at all ("MURIEL HARRIS", "hannah wu": `recaseNameParts`, the rule a MaxPreps roster's names are read by), and
+ * her number. Nothing else of a roster is read.
+ */
 export interface Tm2RosterPlayer {
   firstName: string;
   lastName: string;
@@ -903,15 +908,22 @@ export function normalizeStandings(rows: unknown, divisionId: number): Tm2Divisi
 
 /**
  * A roster's players, in the roster's order: each name trimmed (none given reads as ''), a row with both names
- * blank left out, with her `uniform_number` where the roster gives one. Its `staff` are never copied. A ZodError on an answer that
- * is not a roster: one with no `players` list (an empty team's is `[]`), so an error answered with a 200 is never
- * written as a team with no players. Not part of `normalize`: only the roster fetch reads rosters.
+ * blank left out, with her `uniform_number` where the roster gives one. A name typed in capitals or with none is
+ * recased by the rule every roster's names are (lib/sources/person-name.ts `recaseNameParts`: one decision from the
+ * two names together, so "Jessy DE CASTRO" is "Jessy De Castro" and "Anna de la Cruz" keeps its "de la"); a compare
+ * reads names without case (`nameKey`), so no match changes with it. Its `staff` are never copied. A ZodError on an
+ * answer that is not a roster: one with no `players` list (an empty team's is `[]`), so an error answered with a 200
+ * is never written as a team with no players. Not part of `normalize`: only the roster fetch reads rosters.
  */
 export function normalizeRoster(raw: unknown): Tm2RosterPlayer[] {
   const parsed = RosterSchema.parse(raw);
   return parsed.players
     .map((p) => ({ firstName: (p.first_name ?? '').trim(), lastName: (p.last_name ?? '').trim(), number: p.uniform_number ?? null }))
-    .filter((p) => p.firstName !== '' || p.lastName !== '');
+    .filter((p) => p.firstName !== '' || p.lastName !== '')
+    .map(({ firstName, lastName, number }) => {
+      const cased = recaseNameParts({ firstName, lastName, fullName: `${firstName} ${lastName}`.trim() });
+      return { firstName: cased.firstName ?? '', lastName: cased.lastName ?? '', number };
+    });
 }
 
 /**

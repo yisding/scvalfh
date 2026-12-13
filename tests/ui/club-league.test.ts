@@ -70,9 +70,16 @@ describe('the NCVA league pages in the volleyball build', () => {
     const dayView = await import('../../components/club-season/day-view');
     const { ncvaEvents } = await import('../../lib/ncva/ncva');
     // The gate's own exemption (scripts/assert-copy.ts ncvaProperNouns): a team or club name the rule would hit.
-    properNouns = ncvaEvents()
-      .flatMap((e) => e.file.teams.flatMap((t) => [t.name, t.club ?? '']))
-      .filter((n) => n !== '' && rules.noTiesSportClaims(n, []).length > 0);
+    // And its other one, since a tracked player's row prints what her school's roster does (DESIGN §43.6): her own
+    // profile in another sport ("SportsRecruits basketball profile") is a fact about her, not this site's copy.
+    const { everyAccount } = await import('../../lib/players/player-index');
+    const { profileLabel } = await import('../../components/teams/roster-view');
+    properNouns = [
+      ...ncvaEvents().flatMap((e) => e.file.teams.flatMap((t) => [t.name, t.club ?? ''])),
+      ...everyAccount()
+        .filter((x) => x.sport !== undefined)
+        .map((x) => profileLabel(x)),
+    ].filter((n) => n !== '' && rules.noTiesSportClaims(n, []).length > 0);
 
     const names = [
       ...new Set(ncvaEvents().flatMap((e) => e.file.teams.flatMap((t) => [t.name, t.club ?? '', ...t.rows.flatMap((r) => [r.name, r.club ?? ''])]))),

@@ -23,6 +23,7 @@
  */
 import { getClub, clubDisplayName, getAffiliatedPlayer, getJvClubAffiliations, getVarsityClubAffiliations, type ClubAffiliation } from '../../lib/players/clubs';
 import { joinClubTeams } from '../../lib/players/club-teams';
+import { classesOfTeam, clubRecruiting, recruitingOf, type ClubRecruiting } from '../../lib/players/club-recruiting';
 import { leagueRosters, rosterOfRows, type LeagueRosters } from '../../lib/players/league-rosters';
 import { nameKey } from '../../lib/players/name-compare';
 import { getEnrichedTeamRoster } from '../../lib/players/rosters';
@@ -55,6 +56,8 @@ import { aliasesOf, followEntry } from './follow/follow-script';
 import { numbered, schoolName } from '../words/source-hosts';
 import { sourceLabel, statusWords } from '../clubs/club-view';
 import { playerAnchors, rowPositionWords } from '../teams/player-anchors';
+import { profileLabel, profileLinks, type RosterProfileLink } from '../teams/roster-view';
+import { playerCommitLine, type RosterCommitLine } from '../commits/commit-view';
 
 // ---------------------------------------------------------------- entries and params
 
@@ -630,6 +633,18 @@ export interface TeamPlayerView {
   sources: { label: string; url: string }[];
 }
 
+/** A college commitment on a roster line. */
+export interface TeamCommitView {
+  /** 'Committed' or 'Signed'. */
+  label: string;
+  /** What a screen reader hears before the college ("college commitment"). */
+  srLabel: string;
+  /** The college; `href` is a tracked player's row on /commits, null for a player of no tracked roster (plain text). */
+  college: { name: string; href: string | null };
+  /** Another sport than this build's, in words; null otherwise. */
+  sport: string | null;
+}
+
 /** One line of a team's roster: a player the league roster names, or a tracked player whose club link cites the team. */
 export interface TeamRosterRowView {
   key: string;
@@ -640,16 +655,22 @@ export interface TeamRosterRowView {
    * roster does not list. A tracked player's is the club roster's number, never her high school's.
    */
   number: string | null;
-  /** Her row on this site (school, grade, school position, status, sources) when a club link ties her to the team; null for a name and number alone. */
+  /** Her row on this site (school, grade, school position) when a club link ties her to the team; null for any other player. */
   player: TeamPlayerView | null;
+  /** Her college commitment, where a public page gives one (DESIGN §43.6); null for most rows. */
+  commitment: TeamCommitView | null;
+  /** Her own recruiting pages, in the school rosters' order and words ("NCSA profile", "SportsRecruits profile"); [] for most rows. */
+  profiles: RosterProfileLink[];
 }
 
 /** A team's roster for its season page (DESIGN §43). */
 export interface TeamRosterView {
-  /** Every player, by last name: the league roster's rows and the tracked players whose links cite the team. */
+  /** Every player, by jersey number: the league roster's rows and the tracked players whose links cite the team. */
   rows: TeamRosterRowView[];
   /** How many rows carry a school. */
   withSchool: number;
+  /** Whether any row shows a recruiting page or a commitment: the note says where they are from only then. */
+  recruiting: boolean;
   /** The longest jersey number on the list, in characters; 0 when no row has one, and the column is dropped. */
   numberChars: number;
   /** Whether this site's copy of the league's rosters has one for the team. */
@@ -759,10 +780,13 @@ export function seasonPlayers(events: readonly { entry: NcvaEventEntry; team: Nc
   return trackedPlayers(events).map((x) => x.row);
 }
 
-/** `seasonPlayers`' rows, each with the names the team's league roster may list her under and her place in the order. */
+/**
+ * `seasonPlayers`' rows, each with the names the team's league roster may list her under, her place among them by
+ * name, and what her school's roster shows of her recruiting: her own pages and her commitment.
+ */
 function trackedPlayers(
   events: readonly { entry: NcvaEventEntry; team: NcvaTeam }[],
-): { row: TeamPlayerView; sort: readonly [string, string, string]; listedAs: string[] }[] {
+): { row: TeamPlayerView; sort: readonly [string, string, string]; listedAs: string[]; profiles: RosterProfileLink[]; commitment: TeamCommitView | null }[] {
   const join = clubTeamJoin(ncvaEvents());
   const ids = new Set(events.flatMap(({ entry, team }) => join.playersOf(entry.info.key, entry.season, team.slug)));
   if (ids.size === 0) return [];
@@ -808,6 +832,9 @@ function trackedPlayers(
         sort: [p.lastName ?? p.fullName, p.fullName, schoolName(t.a.teamSlug)] as const,
         // The name the roster lists her under: the one a citing source gives (`rosterName`), else her row's own.
         listedAs: [...new Set([...ties.flatMap((x) => citing(x.a).map((s) => s.rosterName ?? x.a.fullName)), p.fullName])],
+        // What her school's roster shows under her name (components/teams/roster-view.ts), by the same two calls.
+        profiles: profileLinks(p.profiles),
+        commitment: commitView(playerCommitLine(t.a.teamSlug, t.a.playerId)),
         row: {
           key: `${t.jv ? 'jv-' : ''}${t.a.teamSlug}-${t.a.playerId}`,
           name: p.fullName,
@@ -827,6 +854,10 @@ function trackedPlayers(
     .sort(bySortKeys);
 }
 
+function commitView(line: RosterCommitLine | null): TeamCommitView | null {
+  return line === null ? null : { label: line.label, srLabel: line.srLabel, college: { name: line.college.name, href: line.college.href }, sport: line.sport };
+}
+
 const bySortKeys = (x: { sort: readonly [string, string, string] }, y: { sort: readonly [string, string, string] }): number =>
   x.sort[0].localeCompare(y.sort[0]) || x.sort[1].localeCompare(y.sort[1]) || x.sort[2].localeCompare(y.sort[2]);
 
@@ -841,16 +872,20 @@ function rosterDay(at: string): string {
  * (`seasonPlayers`). A tracked player takes the place of the roster row that is hers: the first row, not yet taken, of
  * a name her link says the roster lists her under (by `nameKey`); one the roster does not list under any such name
  * (the roster changed since the link was made; the weekly roster check reports it) is listed all the same, her link
- * standing until a person moves it. By last name, then name; a tracked player by her high school row's.
+ * standing until a person moves it.
+ *
+ * By jersey number, as a school's roster is (§43.6): the smaller number first, a row with none after every numbered
+ * one; then by last name and name, a tracked player by her high school row's.
  */
 export function seasonRoster(
   events: readonly { entry: NcvaEventEntry; team: NcvaTeam }[],
   rosters: LeagueRosters = leagueRosters(),
+  recruiting: ClubRecruiting = clubRecruiting(),
 ): TeamRosterView {
   const tracked = trackedPlayers(events);
   const season = events[0].entry.season;
-  const roster = rosterOfRows(rosters, season, [...new Set(events.flatMap(({ team }) => team.rows.map((r) => r.id)))]);
-  const numberOf = (n: number | null): string | null => (n === null ? null : String(n));
+  const team = events[0].team;
+  const roster = rosterOfRows(rosters, season, [...new Set(events.flatMap(({ team: t }) => t.rows.map((r) => r.id)))]);
   const taken = new Set<number>();
   // Each tracked player's roster row, where she has one: its number is hers on this page.
   const rowOf = tracked.map((t) => {
@@ -859,23 +894,42 @@ export function seasonRoster(
     if (at >= 0) taken.add(at);
     return at;
   });
+  // A player of no tracked roster: her own recruiting page and commitment, where her club's public player list gives
+  // them under the roster's name (lib/players/club-recruiting.ts); a name of a tracked player's is never looked up.
+  const ages = events.flatMap(({ entry, team: t }) => t.rows.flatMap((r) => entry.file.ageGroups.find((a) => a.id === r.ageGroupId)?.ages ?? []));
+  const found = recruitingOf(recruiting, team.clubSlug, classesOfTeam(season, ages), roster.players.map((p) => p.name));
   const rows = [
     ...tracked.map((t, i) => ({
       sort: t.sort,
-      row: { key: t.row.key, name: t.row.name, number: rowOf[i] >= 0 ? numberOf(roster.players[rowOf[i]].number) : null, player: t.row },
+      number: rowOf[i] >= 0 ? roster.players[rowOf[i]].number : null,
+      row: { key: t.row.key, name: t.row.name, player: t.row, commitment: t.commitment, profiles: t.profiles },
     })),
-    ...roster.players.flatMap((p, i) =>
-      taken.has(i)
-        ? []
-        : [{ sort: [p.lastName || p.name, p.name, ''] as const, row: { key: `roster-${i}`, name: p.name, number: numberOf(p.number), player: null } }],
-    ),
+    ...roster.players.flatMap((p, i) => {
+      if (taken.has(i)) return [];
+      const hers = found.get(nameKey(p.name));
+      return [
+        {
+          sort: [p.lastName || p.name, p.name, ''] as const,
+          number: p.number,
+          row: {
+            key: `roster-${i}`,
+            name: p.name,
+            player: null,
+            commitment:
+              hers?.commitment == null ? null : { label: 'Committed', srLabel: 'college commitment', college: { name: hers.commitment, href: null }, sport: null },
+            profiles: hers ? [{ label: profileLabel({ platform: 'sportsrecruits' }), url: hers.url }] : [],
+          },
+        },
+      ];
+    }),
   ]
-    .sort(bySortKeys)
-    .map((x): TeamRosterRowView => x.row);
+    .sort((x, y) => (x.number ?? Number.POSITIVE_INFINITY) - (y.number ?? Number.POSITIVE_INFINITY) || bySortKeys(x, y))
+    .map((x): TeamRosterRowView => ({ ...x.row, number: x.number === null ? null : String(x.number) }));
   const source = 'the NCVA’s team roster on TM2Sign';
   return {
     rows,
     withSchool: tracked.length,
+    recruiting: rows.some((r) => r.commitment !== null || r.profiles.length > 0),
     numberChars: Math.max(0, ...rows.map((r) => r.number?.length ?? 0)),
     kept: roster.kept,
     stamp:

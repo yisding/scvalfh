@@ -510,6 +510,8 @@ export function birthYearsFromTeamName(teamName: string): number[] | null {
  * parentheses after the first is one of the first names (`givenNames`: "Aaron (Yaozeng) Huang", "Yaozeng Huang").
  * Or the same first name and a one-word last name respelled (`slipApart`: "Mikkel Palateo", "Mikkel Palattao"): a
  * school roster that corrects a surname's spelling must not leave a tie its club roster backs unbacked (2026-12-01).
+ * Or a middle name gone by (`byMiddleName`: "Regina Stella Broshear", "Stella Broshear"; 2026-12-13).
+ * Or a second surname left out (`bySecondSurname`: "Marlenne Monge Caceres", "Marlenne Monge"; 2026-12-13).
  */
 export function isAnotherFormOf(rowName: string, rosterName: string): boolean {
   const row = nameTokens(rowName);
@@ -519,8 +521,29 @@ export function isAnotherFormOf(rowName: string, rosterName: string): boolean {
   const [rowSuffix, rosterSuffix] = [generationOf(rowName), generationOf(rosterName)];
   if (rowSuffix !== null && rosterSuffix !== null && rowSuffix !== rosterSuffix) return false;
   if (surnameRespelled(withoutGeneration(rowName), withoutGeneration(rosterName))) return true;
+  if (byMiddleName(nameTokens(withoutGeneration(rowName)), nameTokens(withoutGeneration(rosterName)))) return true;
+  if (bySecondSurname(nameTokens(withoutGeneration(rowName)), nameTokens(withoutGeneration(rosterName)))) return true;
   if (!sameSurname(rowName, rosterName)) return false;
   return givenNames(rowName, row[0]).some((a) => givenNames(rosterName, roster[0]).some((b) => sameGivenName(a, b)));
+}
+
+/**
+ * One who goes by her middle name: one side is three words, the other its last two ("Regina Stella Broshear" on a
+ * club roster, "Stella Broshear" on her school's; the owner's word, 2026-12-13). The words are compared as they are:
+ * no nickname and no respelling, since the first name is already set aside.
+ */
+function byMiddleName(a: readonly string[], b: readonly string[]): boolean {
+  const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+  return short.length === 2 && long.length === 3 && short[0] === long[1] && short[1] === long[2];
+}
+
+/**
+ * A second surname one side leaves out: one side is three words, the other its first two ("Marlenne Monge Caceres" on
+ * a club roster, "Marlenne Monge" on her school's; 2026-12-13). The words are compared as they are.
+ */
+function bySecondSurname(a: readonly string[], b: readonly string[]): boolean {
+  const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+  return short.length === 2 && long.length === 3 && short[0] === long[0] && short[1] === long[1];
 }
 
 /**

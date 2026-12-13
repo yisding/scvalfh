@@ -55,6 +55,11 @@ describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026
     expect(isAnotherFormOf('Marquez Gray Jr', 'Marquez Gray')).toBe(true);
     expect(isAnotherFormOf('John Smith III', 'John Smith')).toBe(true);
     expect(isAnotherFormOf('Mikkel Palateo Jr.', 'Mikkel Palattao')).toBe(true); // a surname respelled, the suffix aside
+    expect(isAnotherFormOf('Stella Broshear', 'Regina Stella Broshear')).toBe(true); // the middle name she goes by (2026-12-13)
+    expect(isAnotherFormOf('Regina Stella Broshear', 'Stella Broshear')).toBe(true);
+    expect(isAnotherFormOf('Marlenne Monge', 'Marlenne Monge Caceres')).toBe(true); // a second surname left out (2026-12-13)
+    expect(isAnotherFormOf('Brie Eisenberg', 'Gabrielle Eisenberg')).toBe(true); // nickname table
+    expect(isAnotherFormOf('Julia Koksheneva', 'Iuliia Koksheneva')).toBe(true); // one name, two alphabets' spellings
   });
 
   it('refuses another last name, and first names that are only alike', () => {
@@ -72,6 +77,9 @@ describe('isAnotherFormOf (a roster spelling a tie may name, owner decision 2026
     expect(isAnotherFormOf('Sam O-Martin', 'Sam Marton')).toBe(false); // a compound surname is compared whole
     expect(isAnotherFormOf('Sam Marton', 'Sam O-Martin')).toBe(false);
     expect(isAnotherFormOf('Aaron (Yaozeng) Huang', 'Kevin Huang')).toBe(false); // neither given name
+    expect(isAnotherFormOf('Stella Broshear', 'Regina Estella Broshear')).toBe(false); // a middle name gone by is the same word
+    expect(isAnotherFormOf('Stella Broshear', 'Regina Stella Marie Broshear')).toBe(false); // and the one word between
+    expect(isAnotherFormOf('Marlenne Monge', 'Marlene Monge Caceres')).toBe(false); // a second surname needs the same first name
     expect(isAnotherFormOf('Rudy Lopez Jr.', 'Randy Lopez')).toBe(false); // the suffix aside, still another first name
     expect(isAnotherFormOf('John Smith Jr.', 'John Smith Sr.')).toBe(false); // two generations are two people
     expect(isAnotherFormOf('John Smith II', 'John Smith III')).toBe(false);
