@@ -496,7 +496,7 @@ export function needsRecordedResults(raw: unknown, box?: BoxEvidence): boolean {
 /**
  * The same file with every game recorded by the current rules. In order: (0) rows the config now excludes are
  * dropped and listed in `dropped`; (1) the games; (2) the standings rows of
- * every division with a team in a game whose score, winner or tally moved, recomputed by the engine with MaxPreps'
+ * every division with a team in a game whose score, winner, tally or site moved, recomputed by the engine with MaxPreps'
  * reported rows carried over (the other divisions' rows stay byte-identical; a game that only gained its `result`
  * moves none); (3) the cross-check from the merged rows; (4) the si.com cross-check, where a fill was undone: its
  * `backfilled` row becomes a `conflicts` row; (5) `counts`; (6) `playoffs.games`, rebuilt so it holds the new
@@ -535,7 +535,9 @@ export function recordStoredResults(raw: unknown, box?: BoxEvidence): unknown {
     const moved =
       was.home.score !== g.home.score || was.away.score !== g.away.score || was.decider !== g.decider || was.otPeriods !== g.otPeriods ||
       was.home.result !== g.home.result || was.away.result !== g.away.result || stableStringify(was.shootout) !== stableStringify(g.shootout) ||
-      was.countsFor !== g.countsFor;
+      was.countsFor !== g.countsFor ||
+      // the ledger's host or neutral site: the home, away and neutral records move with it.
+      was.site !== g.site || was.home.teamId !== g.home.teamId;
     if (!moved) return;
     for (const side of [g.home, g.away]) {
       const team = side.teamId ? getTeamById(side.teamId) : undefined;

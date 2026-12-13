@@ -5,12 +5,12 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { LEDGER_VIEW } from '../lib/fixtures/ledger';
+import { LEDGER_VIEW, type HostCorrection } from '../lib/fixtures/ledger';
 import { applyHostCorrection, swapSides, unswapHost } from '../lib/results/host-correction';
 import { schoolAddress } from '../lib/schools/schools';
 import { gameAddress } from '../lib/schools/venue';
 import { loadSnapshot } from '../lib/snapshot/snapshot-load';
-import type { Game } from '../lib/types';
+import type { Game, Snapshot } from '../lib/types';
 import { game } from './game-builder';
 import { final2026SnapshotRaw } from './helpers';
 
@@ -97,6 +97,28 @@ describe('applyHostCorrection: a neutral site', () => {
 
   it('is undone by unswapHost, back to the game as MaxPreps lists it', () => {
     expect(unswapHost(applyHostCorrection(listed, neutral))).toEqual(listed);
+  });
+
+  it('moves the game from its teams’ home and away records to their neutral ones when a stored file loads', () => {
+    // A decided final between two registry teams of the season's last snapshot, cited neutral for this test only.
+    const raw = final2026SnapshotRaw() as Snapshot;
+    const g = raw.games.find((x) => x.status === 'final' && x.site === 'home' && x.home.slug && x.away.slug && x.home.score !== x.away.score && !LEDGER_VIEW.hosts[x.contestId])!;
+    const hosts = LEDGER_VIEW.hosts as Record<string, HostCorrection>;
+    hosts[g.contestId] = { home: g.home.slug!, neutral: true, source: 'Played at a third school', url: null };
+    try {
+      const row = (s: Snapshot, slug: string | null) => s.standings.find((r) => r.slug === slug)!.overall;
+      const loaded = loadSnapshot(raw);
+      expect(loaded.games.find((x) => x.contestId === g.contestId)?.site).toBe('neutral');
+      const home = [row(raw, g.home.slug), row(loaded, g.home.slug)];
+      const away = [row(raw, g.away.slug), row(loaded, g.away.slug)];
+      const n = (r: { w: number; l: number; t: number }) => r.w + r.l + r.t;
+      expect(n(home[1].homeRecord)).toBe(n(home[0].homeRecord) - 1);
+      expect(n(home[1].neutralRecord)).toBe(n(home[0].neutralRecord) + 1);
+      expect(n(away[1].awayRecord)).toBe(n(away[0].awayRecord) - 1);
+      expect(n(away[1].neutralRecord)).toBe(n(away[0].neutralRecord) + 1);
+    } finally {
+      delete hosts[g.contestId];
+    }
   });
 });
 
