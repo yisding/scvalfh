@@ -1,6 +1,6 @@
 {
   "builtBy": "Merged on 2026-11-26 from each build's data/<sport>/commits.json (each round as `rounds` records it), by person (data/players.json id). A college two files held is one record, with both files' programs and sources; a commitment two files held (Katarina Smith's, in field hockey and soccer) is one, the better-sourced record with the other's sources added.",
-  "capturedAt": "2026-12-12",
+  "capturedAt": "2026-12-13",
   "notes": [
     "Each person's college commitment, in any sport, under the person's registry id (data/players.json): a person has at most one. A build shows the commitments of the people on its varsity rosters this season, found through data/<sport>/player-index.json, so a two-sport player's commitment is on both builds' pages and stays with her from season to season.",
     "The research rules are each round's (`rounds`, README \"College commitments\"): official sources only, social media only as an official account's post, every commitment checked twice. `pnpm build-players` keeps the file keyed (an id the registry retires is rewritten to the one that stays, `name` to the official name); nothing else in it is ever written by a script."
@@ -189,6 +189,28 @@
         {
           "url": "https://gobatesbobcats.com/sports/womens-volleyball",
           "what": "Bates athletics women's volleyball page (HTTP 200, read 2026-12-13). Embedded Sidearm metadata reads school_division DIII and school_conference NESCAC."
+        }
+      ],
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "slug": "bentley",
+      "name": "Bentley University",
+      "shortName": "Bentley",
+      "city": "Waltham",
+      "state": "MA",
+      "programs": [
+        {
+          "sport": "lacrosse",
+          "division": "ncaa-d2",
+          "conference": "Northeast-10 Conference",
+          "url": "https://bentleyfalcons.com/sports/womens-lacrosse"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bentleyfalcons.com/sports/womens-lacrosse",
+          "what": "Bentley athletics' women's lacrosse page (HTTP 200, read 2026-12-13), titled 'Women's Lacrosse - Bentley University', with the Northeast-10 (NE10) in its links. Bentley is an NCAA Division II member in Waltham, MA."
         }
       ],
       "checkedOn": "2026-12-13"
@@ -568,6 +590,28 @@
       "checkedOn": "2026-11-21"
     },
     {
+      "slug": "cincinnati",
+      "name": "University of Cincinnati",
+      "shortName": "Cincinnati",
+      "city": "Cincinnati",
+      "state": "OH",
+      "programs": [
+        {
+          "sport": "soccer",
+          "division": "ncaa-d1",
+          "conference": "Big 12 Conference",
+          "url": "https://gobearcats.com/sports/womens-soccer"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://gobearcats.com/sports/womens-soccer",
+          "what": "University of Cincinnati Athletics' women's soccer page (HTTP 200, read 2026-12-13), titled 'Home Page - Women's Soccer - University of Cincinnati Athletics - Official Athletics Website', with the Big 12 in its links. Cincinnati is an NCAA Division I member in Cincinnati, OH."
+        }
+      ],
+      "checkedOn": "2026-12-13"
+    },
+    {
       "slug": "claremont-mudd-scripps",
       "name": "Claremont-Mudd-Scripps",
       "shortName": "CMS",
@@ -770,6 +814,28 @@
         }
       ],
       "checkedOn": "2026-11-03"
+    },
+    {
+      "slug": "denver",
+      "name": "University of Denver",
+      "shortName": "Denver",
+      "city": "Denver",
+      "state": "CO",
+      "programs": [
+        {
+          "sport": "lacrosse",
+          "division": "ncaa-d1",
+          "conference": "Big East Conference",
+          "url": "https://denverpioneers.com/sports/womens-lacrosse"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://denverpioneers.com/sports/womens-lacrosse",
+          "what": "University of Denver Athletics' women's lacrosse page (HTTP 200, read 2026-12-13), titled 'Women's Lacrosse - University of Denver Athletics', its galleries naming the team's Big East Championship and NCAA tournament games of May 2026. Denver is an NCAA Division I member in Denver, CO."
+        }
+      ],
+      "checkedOn": "2026-12-13"
     },
     {
       "slug": "duke",
@@ -1967,6 +2033,12 @@
           "division": "ncaa-d1",
           "conference": "Big West Conference",
           "url": "https://ucirvinesports.com/sports/womens-volleyball"
+        },
+        {
+          "sport": "water-polo",
+          "division": "ncaa-d1",
+          "conference": "Big West Conference",
+          "url": "https://ucirvinesports.com/sports/womens-water-polo"
         }
       ],
       "sources": [
@@ -1977,9 +2049,13 @@
         {
           "url": "https://bigwest.org/sports/wvball",
           "what": "The Big West's women's volleyball page lists UC Irvine."
+        },
+        {
+          "url": "https://ucirvinesports.com/sports/womens-water-polo",
+          "what": "UCI Athletics' women's water polo page (HTTP 200, read 2026-12-13), titled 'Women's Water Polo - UCI Athletics', its galleries naming the team's Big West Championship game of Apr 2026."
         }
       ],
-      "checkedOn": "2026-11-14"
+      "checkedOn": "2026-12-13"
     },
     {
       "slug": "uc-riverside",
@@ -2598,10 +2674,18 @@
       "name": "Delaney Kumer",
       "college": "uc-davis",
       "sport": "soccer",
-      "status": "committed",
+      "status": "signed",
       "asOf": "2026-11-23",
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
+        {
+          "url": "https://ucdavisaggies.com/news/2026/12/11/womens-soccer-seven-to-join-aggies-in-2027.aspx",
+          "kind": "college",
+          "quote": "seven freshmen will join the Aggies for the 2027 season. The newcomers include ... M Delaney Kumer ... Below are notes on each of the Aggies' signees. ... Delaney Kumer, 5-7, Fr., M, San Carlos, Calif. (Carlmont HS/Marin FC ECNL)",
+          "statedSchool": "Carlmont HS",
+          "statedClassYear": null,
+          "sourceDate": "Dec 11, 2026"
+        },
         {
           "url": "https://www.topdrawersoccer.com/college-soccer/college-soccer-details/women/uc-davis/clgid-513/tab-commitments",
           "kind": "other",
@@ -2635,7 +2719,7 @@
           "sourceDate": "2026-11-23"
         }
       ],
-      "basis": "Rule (b): TopDrawerSoccer's UC Davis list gives class 2027 (roster grade 12) and hometown San Carlos, which borders Belmont (Carlmont); her TopDrawerSoccer profile and PrepSoccer page (class 2027, CA) agree on UC Davis. No source names a school. Medium. No UC Davis signing release in its women's soccer feed or page on 2026-11-21. Every source re-read at assembly on 2026-11-21. Since 2026-11-25: TopDrawerSoccer's Recruiting Roundup of Nov 23, 2026 lists her under girls, Division I, class of 2027 (club named, not the school), which gives the date."
+      "basis": "Rule (b): TopDrawerSoccer's UC Davis list gives class 2027 (roster grade 12) and hometown San Carlos, which borders Belmont (Carlmont); her TopDrawerSoccer profile and PrepSoccer page (class 2027, CA) agree on UC Davis. No source names a school. Medium. No UC Davis signing release in its women's soccer feed or page on 2026-11-21. Every source re-read at assembly on 2026-11-21. Since 2026-11-25: TopDrawerSoccer's Recruiting Roundup of Nov 23, 2026 lists her under girls, Division I, class of 2027 (club named, not the school), which gives the date. Since 2026-12-13 signed and high: UC Davis' own release of Dec 11, 2026 ('Women's Soccer: Seven to Join Aggies in 2027') lists her among 'the Aggies' signees' as 'Delaney Kumer, 5-7, Fr., M, San Carlos, Calif. (Carlmont HS/Marin FC ECNL)', the first page to name her school; a college's list of its signees is read as signed, as Cal's 'class features' release was for Maura Hambly."
     },
     {
       "playerId": "p198655b5db",
@@ -3606,10 +3690,18 @@
       "name": "Claire Johnson",
       "college": "cal",
       "sport": "lacrosse",
-      "status": "committed",
+      "status": "signed",
       "asOf": "2026-04-23",
       "confidence": "high",
       "sources": [
+        {
+          "url": "https://calbears.com/news/2026/12/4/cal-womens-lacrosse-signs-8-to-2027-class",
+          "kind": "college",
+          "quote": "The California women's lacrosse team signed eight freshmen to its incoming class on National Signing Day, Nov. 11 ... Claire Johnson | Attack |San Rafael, CA | Redwood HS | STEPS California",
+          "statedSchool": "Redwood HS",
+          "statedClassYear": null,
+          "sourceDate": "12/4/2026"
+        },
         {
           "url": "https://www.marinij.com/2026/04/23/girls-lacrosse-redwood-rallies-past-san-marin-to-go-unbeaten-in-mcal/",
           "kind": "news",
@@ -3635,7 +3727,7 @@
           "sourceDate": null
         }
       ],
-      "basis": "The Marin IJ's girls lacrosse story of Apr 23, 2026 names Redwood's Claire Johnson, a junior committed to play at Cal (asOf is its date); her own SportsRecruits lacrosse profile (class of 2027, Corte Madera, CA) says committed to UC Berkeley and that she plays for Redwood High School; STEPS California's commitments page lists her with Cal, 2027 and Redwood High School. A common name, but every page names Redwood. She plays field hockey too: these pages are about lacrosse, and no field hockey list has her."
+      "basis": "The Marin IJ's girls lacrosse story of Apr 23, 2026 names Redwood's Claire Johnson, a junior committed to play at Cal (asOf is its date); her own SportsRecruits lacrosse profile (class of 2027, Corte Madera, CA) says committed to UC Berkeley and that she plays for Redwood High School; STEPS California's commitments page lists her with Cal, 2027 and Redwood High School. A common name, but every page names Redwood. She plays field hockey too: these pages are about lacrosse, and no field hockey list has her. Signed since 2026-12-13: Cal's own release of Dec 4, 2026 ('Golden Bears Welcome New Talent On National Signing Day') says the team signed eight freshmen on National Signing Day, Nov. 11, and lists 'Claire Johnson | Attack | San Rafael, CA | Redwood HS | STEPS California'."
     },
     {
       "playerId": "p68e788be03",
@@ -3824,8 +3916,16 @@
       "sport": "softball",
       "status": "committed",
       "asOf": null,
-      "confidence": "medium",
+      "confidence": "high",
       "sources": [
+        {
+          "url": "https://www.sticktogetherfh.com/ncfh-awards-2026/",
+          "kind": "news",
+          "quote": "Shyla Paredes recorded 242 saves this season, boosting Valley Christian to third place in the very tough De Anza division. ... Shyla also committed to playing softball at Cal Baptist! Luckily for us, we’ll still get to see her for another year in the net.",
+          "statedSchool": "Valley Christian",
+          "statedClassYear": null,
+          "sourceDate": "Dec 8, 2026"
+        },
         {
           "url": "https://calnuggets.com/project/18u-woods/",
           "kind": "club-site",
@@ -3851,7 +3951,7 @@
           "sourceDate": null
         }
       ],
-      "basis": "Cal Nuggets, a Bay Area travel softball organization (its site's title reads 'Cal Nuggets Softball | Northern California Fastpitch Organization'), lists 'Shyla Paredes' in its class of 2028 on its Commitment List with Cal Baptist University, and its 18U Woods 2026 fall roster has '#21 Shyla Paredes, 2028', Cal Baptist University under 'Signed/Verbal'. Neither club page names a high school, so the match rests on the class year (2028, the roster's grade 11; her MaxPreps career page also reads 'Junior • 2028') plus a Northern California club; her own MaxPreps bio page (careerid 8fqbtmj74a244, the roster row's; Valley Christian, softball #16, 3B/1B) lists her club team as Cal Nuggets - Woods 18U, Belmont, CA, which ties the club line to her. The owner reported the commitment on 2026-10-12, seen on her personal Instagram (a lead only, never cited). 'Signed/Verbal' does not say which, so 'committed'. The club pages' WordPress modified date (2026-09-30) is an edit date, not shown on the page, so not used. No other Shyla Paredes appears on either club page or in the search results."
+      "basis": "Cal Nuggets, a Bay Area travel softball organization (its site's title reads 'Cal Nuggets Softball | Northern California Fastpitch Organization'), lists 'Shyla Paredes' in its class of 2028 on its Commitment List with Cal Baptist University, and its 18U Woods 2026 fall roster has '#21 Shyla Paredes, 2028', Cal Baptist University under 'Signed/Verbal'. Neither club page names a high school, so the match rests on the class year (2028, the roster's grade 11; her MaxPreps career page also reads 'Junior • 2028') plus a Northern California club; her own MaxPreps bio page (careerid 8fqbtmj74a244, the roster row's; Valley Christian, softball #16, 3B/1B) lists her club team as Cal Nuggets - Woods 18U, Belmont, CA, which ties the club line to her. The owner reported the commitment on 2026-10-12, seen on her personal Instagram (a lead only, never cited). 'Signed/Verbal' does not say which, so 'committed'. The club pages' WordPress modified date (2026-09-30) is an edit date, not shown on the page, so not used. No other Shyla Paredes appears on either club page or in the search results. Since 2026-12-13 high: Stick Together's guest post of Dec 8, 2026 ('2026 California HS Field Hockey Awards', by NCFH.net) names her as Valley Christian's goalkeeper and says 'Shyla also committed to playing softball at Cal Baptist', the first page to name her school with the commitment; 'another year in the net' fits her junior year. It says committed, not signed."
     },
     {
       "playerId": "p7acd9a1316",
@@ -4502,10 +4602,18 @@
       "name": "Jace Cannon",
       "college": "usc",
       "sport": "football",
-      "status": "committed",
+      "status": "signed",
       "asOf": "2026-04-11",
       "confidence": "high",
       "sources": [
+        {
+          "url": "https://usctrojans.com/news/2026/12/2/usc-football-adds-16-players-in-early-signing-period",
+          "kind": "college",
+          "quote": "Sixteen high school football players have signed with USC during the December early signing period, Trojan head coach Lincoln Riley announced. The 2026 signees are, alphabetically: DE Mekai Brown, TE Jace Cannon ... Jace Cannon, TE – Junipero Serra HS (Calif.)",
+          "statedSchool": "Junipero Serra HS",
+          "statedClassYear": null,
+          "sourceDate": "December 02, 2026"
+        },
         {
           "url": "https://www.on3.com/rivals/jace-cannon-281350/",
           "kind": "other",
@@ -4523,7 +4631,7 @@
           "sourceDate": "2026-07-29"
         }
       ],
-      "basis": "On3/Rivals (served HTML) names him with \"San Mateo, CA · Junipero Serra\", tight end, class 2027, and \"USC Trojans Committed · 4/11/2026\" (rule (a), the school with its city). Cal-Hi Sports' 2025-26 grid-hoop all-state team of 2026-07-29 lists \"Jace Cannon (Serra, San Mateo) 6-5 Jr.\" and says he has committed to USC. Football, not basketball. Class 2027 is a grade above the one MaxPreps' 2026-27 basketball roster still shows: accepted on the row's stale-grade conflict; both pages re-fetched at assembly on 2026-11-21."
+      "basis": "On3/Rivals (served HTML) names him with \"San Mateo, CA · Junipero Serra\", tight end, class 2027, and \"USC Trojans Committed · 4/11/2026\" (rule (a), the school with its city). Cal-Hi Sports' 2025-26 grid-hoop all-state team of 2026-07-29 lists \"Jace Cannon (Serra, San Mateo) 6-5 Jr.\" and says he has committed to USC. Football, not basketball. Class 2027 is a grade above the one MaxPreps' 2026-27 basketball roster still shows: accepted on the row's stale-grade conflict; both pages re-fetched at assembly on 2026-11-21. Signed since 2026-12-13: USC's own release of Dec 2, 2026 ('USC Football Adds 16 Players in Early Signing Period') says sixteen players have signed with USC in the December early signing period and lists 'Jace Cannon, TE – Junipero Serra HS (Calif.)'. Serra's MaxPreps basketball roster of 2026-12-12 no longer lists him, so the record is shown nowhere for now."
     },
     {
       "playerId": "pb5182bcb6b",
@@ -5972,6 +6080,118 @@
         }
       ],
       "basis": "Her own NCSA women's volleyball profile, which names Carlmont High School in Belmont and the class of 2027 (the roster's, grade 12), says in her own words that she is committed to Saint Michael's College. Read twice."
+    },
+    {
+      "playerId": "p7da9edd9d2",
+      "name": "Sophia Norton",
+      "college": "cincinnati",
+      "sport": "soccer",
+      "status": "committed",
+      "asOf": "2026-12-10",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepsoccer.com/player/sophia-norton-8/",
+          "kind": "other",
+          "quote": "Norton attends Piedmont Hills in California and plays club soccer for De Anza Force . ... Recruiting School Offer? Visit Offer graphic Cincinnati Committed",
+          "statedSchool": "Piedmont Hills",
+          "statedClassYear": 2027,
+          "sourceDate": null
+        },
+        {
+          "url": "https://prepsoccer.com/commitments/?state=California",
+          "kind": "other",
+          "quote": "Sophia Norton M/D Class 2027 State: California High School: Piedmont Hills COMMITTED 12/10/26",
+          "statedSchool": "Piedmont Hills",
+          "statedClassYear": 2027,
+          "sourceDate": "2026-12-10"
+        }
+      ],
+      "basis": "Her own claimed PrepSoccer page, already linked on her row, names Piedmont Hills (its school link is PrepSoccer's San Jose Piedmont Hills team page), class of 2027 (the roster's grade 12) and De Anza Force (her club tie in clubs.json), and its recruiting table reads 'Cincinnati Committed'; PrepSoccer's California commitments list has her at the top, Piedmont Hills, 'COMMITTED 12/10/26', with Cincinnati's logo (the college is the logo's title). Prep Network dates are the list entry's. Found by the 2026-12-13 round's profile re-read and its soccer list pass, both pages read twice and again at assembly. Not yet on TopDrawerSoccer's or SoccerWire's lists. No signing."
+    },
+    {
+      "playerId": "pe70875a4df",
+      "name": "Molly Ogden",
+      "college": "bentley",
+      "sport": "lacrosse",
+      "status": "committed",
+      "asOf": "2026-12-07",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://iwlca.sportsrecruits.com/athlete/molly_ogden3",
+          "kind": "sportsrecruits",
+          "quote": "Molly Ogden Defense, Midfield 2028 GRAD YR San Diego, CA HOMETOWN ... Women's Lacrosse Committed ... Committed to Bentley University on 12/7/2026 ... 81 Torrey Pines San Diego , CA",
+          "statedSchool": "Torrey Pines",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-12-07"
+        }
+      ],
+      "basis": "Her own SportsRecruits women's lacrosse profile, already linked on her row: class of 2028 (the roster's grade 11), San Diego, CA, a Torrey Pines team (#81) among its teams, and a 'Committed' badge whose text reads 'Committed to Bentley University on 12/7/2026' (drawn by script; two rendered reads agree, and the profile's own data, api.sportsrecruits.com/api/v2/resources/athletes/1493740, gives commitmentCollegeName 'Bentley University'). Found by the 2026-12-13 round's re-read of every linked profile and again in SportsRecruits' commits feed (Bentley's program). Bentley women's lacrosse is NCAA Division II, Northeast-10. No signing: a class-of-2028 player cannot sign before November 2027."
+    },
+    {
+      "playerId": "pe176004534",
+      "name": "Sabina Sutaria",
+      "college": "uc-irvine",
+      "sport": "water-polo",
+      "status": "signed",
+      "asOf": "2026-11-11",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://ucirvinesports.com/news/2026/11/23/uc-irvine-womens-water-polo-announces-three-additions-for-2028-season",
+          "kind": "college",
+          "quote": "The UC Irvine women's water polo team has announced the signing of a trio of talented newcomers for the 2028 season. ... Sabina Sutaria is an attacker from Los Altos, Calif., and a member of the Class of 2027 at Menlo School, where she is a three-year varsity athlete.",
+          "statedSchool": "Menlo School",
+          "statedClassYear": 2027,
+          "sourceDate": "Nov 23, 2026"
+        },
+        {
+          "url": "https://www.menloschool.org/live/news/4463-class-of-2027-knights-make-ncaa-div-i-commitments-offic",
+          "kind": "school-site",
+          "quote": "Class of 2027 Knights make NCAA Div. I commitments official ... On Wednesday, Henry Hauser (Stanford cross country and track & field), Sabina Sutaria (UC Irvine water polo) and Chelsea Zung (UC San Diego rowing) signed to compete at NCAA Div. I universities, all in California.",
+          "statedSchool": "Menlo School",
+          "statedClassYear": 2027,
+          "sourceDate": "November 11, 2026"
+        }
+      ],
+      "basis": "UC Irvine's own release of Nov 23, 2026 ('UC Irvine Women's Water Polo Announces Three Additions for 2028 Season') says the team 'announced the signing' of three newcomers and names Sabina Sutaria, attacker, Los Altos, class of 2027 at Menlo School: the Menlo School soccer roster's grade-12 Sabina Sutaria, the only row of that name. The lead was a user forum's class-of-2027 commitment thread (not cited). Found by the 2026-12-13 list pass, read twice and again at assembly. 'For the 2028 season' is the women's water polo season of spring 2028, her first year. Menlo School's own news story of November 11, 2026 ('Class of 2027 Knights make NCAA Div. I commitments official') says she signed with UC Irvine in water polo on National Signing Day (found by the 2026-12-13 news pass; asOf is its date)."
+    },
+    {
+      "playerId": "p9e25a771b0",
+      "name": "Apollonia Cortese",
+      "college": "denver",
+      "sport": "lacrosse",
+      "status": "committed",
+      "asOf": "2026-09-17",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prepgirlslacrosse.com/player/apollonia-cortese/",
+          "kind": "other",
+          "quote": "Apollonia Cortese is a 5'9\" Midfield/Defense in the 2028 class. Cortese attends Thomas More in California and plays club lacrosse for Alliance Lacrosse. ... Denver Committed on09/17/2026",
+          "statedSchool": "Thomas More",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-09-17"
+        },
+        {
+          "url": "https://prepgirlslacrosse.com/commitments/?state=california",
+          "kind": "other",
+          "quote": "Apollonia Cortese Midfield/Defense Class 2028 State: California High School: Thomas More COMMITTED 9/17/26",
+          "statedSchool": "Thomas More",
+          "statedClassYear": 2028,
+          "sourceDate": "2026-09-17"
+        },
+        {
+          "url": "https://iwlca.sportsrecruits.com/athlete/appollonia_cortese",
+          "kind": "sportsrecruits",
+          "quote": "Watch Apollonia's recruiting video • 2028 • Midfield • Alliance Lacrosse • San Jose, CA • Committed to University of Denver • Hi my name is Apple; ... While I also play soccer and volleyball, lacrosse is my passion.",
+          "statedSchool": null,
+          "statedClassYear": 2028,
+          "sourceDate": null
+        }
+      ],
+      "basis": "Prep Girls Lacrosse's player page and its California commitments list name Thomas More (its team page there is 'Thomas More High School Lacrosse | San Jose, CA'), class of 2028 (the roster's grade 11) and Denver, 'Committed on 09/17/2026'. Her own SportsRecruits lacrosse profile (address spelled 'appollonia_cortese') gives class of 2028, San Jose, CA, 'Committed to University of Denver', and says she also plays volleyball: she is on Thomas More's varsity volleyball roster. The only roster row of that name. Found by the 2026-12-13 list pass, every page read twice and again at assembly. Denver women's lacrosse is NCAA Division I, Big East. Not signed: class of 2028."
     }
   ]
 }
