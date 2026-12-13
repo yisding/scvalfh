@@ -167,7 +167,7 @@ export function RecruitingSection({ commitCount }: { commitCount: number }) {
           {WORDS.clubKind ? `${WORDS.clubKind} ` : ''}Only players already on these rosters are
           named, social media is never used, and recall is partial.
           {HAS_CLUB_LEAGUE
-            ? ' One kind of page names more: a club team’s page in the NCVA league lists the team’s roster as the NCVA publishes it, by name alone, with a high school only for a player on these rosters.'
+            ? ' One kind of page names more: a club team’s page in the NCVA league lists the team’s roster as the NCVA publishes it, by name and jersey number alone, with a high school only for a player on these rosters.'
             : null}
         </p>
         <p id="commits-coverage">
@@ -195,7 +195,7 @@ export function RecruitingSection({ commitCount }: { commitCount: number }) {
             a school marks JV are left out. A club&rsquo;s own roster names many more players. They
             are not named here: a club&rsquo;s page links its own roster where one is public.
             {HAS_CLUB_LEAGUE
-              ? ' The exception is a club team’s page in the NCVA league, which lists the team’s whole roster from the NCVA’s public team rosters on TM2Sign: a name for each player and nothing else, and a high school only where a club listing matched by the rule below gives one. A player with no school shown may still play for one.'
+              ? ' The exception is a club team’s page in the NCVA league, which lists the team’s whole roster from the NCVA’s public team rosters on TM2Sign: a name and a jersey number for each player and nothing else, and a high school, with her grade and position on its roster, only where a club listing matched by the rule below gives one. A player with no school shown may still play for one.'
               : null}
           </p>
           <p>

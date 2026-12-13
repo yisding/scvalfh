@@ -89,8 +89,9 @@ export function copyFailures(sport: CopySport, text: string, clubs: ClubsForCopy
     if (t.birthYears && birthYearClassYears(t.birthYears).first > first + 3) fail('season', `${t.teamName}: born ${t.birthYears.join('/')}`);
   }
 
-  // Nothing but a name, a class year, a position and the roster label for a player.
-  const keys = [...new Set(file.teams.flatMap((t) => t.players.flatMap((p) => Object.keys(p))))].sort();
+  // Nothing but a name, a class year, a position and the roster label for a player; and in volleyball's copy, whose
+  // NCVA rosters a team page lists, her jersey number there (DESIGN §43.5).
+  const keys = [...new Set(file.teams.flatMap((t) => t.players.flatMap((p) => Object.keys(p))))].filter((k) => !(sport === 'volleyball' && k === 'number')).sort();
   if (keys.join() !== 'firstName,gradYear,lastName,playerType,position') fail('player fields', `a player keeps ${keys.join(', ')}`);
 
   // A club maps only to a record clubs.json has, and only a club the copy holds.

@@ -6,8 +6,11 @@
  *
  *   - the roster is the league roster's players and the tracked players whose club links cite the team, each once: a
  *     tracked player takes the place of the roster row that is hers and is never listed twice;
- *   - a tracked player keeps her row of this site (her school's link, her status, her sources); any other player is a
- *     name and nothing more: no link, no school, no grade;
+ *   - a tracked player keeps her row of this site (her school's link, her grade and position on its roster, her
+ *     status, her sources); any other player is her jersey number and name and nothing more: no link, no school, no
+ *     grade;
+ *   - a number is the league roster's, a tracked player's her roster row's (the owner's second decision of
+ *     2026-12-13: "add the high school position and the jersey number too"; DESIGN §43.5);
  *   - the section's count is the list's, and the count "with a high school listed" the tracked players';
  *   - a page with a roster says when and where it was read; one with none says so, and why;
  *   - the club page's lists under each team stay the tracked players' (`teamSeasonPlayers`);
@@ -57,6 +60,8 @@ describe('a club team’s roster in the volleyball build', () => {
   let view: View;
   let rosters: Rosters;
   let nameKey: (name: string) => string;
+  /** A tracked row's position on her high school roster, in the school team page's words; null where it has none. */
+  let positionOf: (key: string) => string | null;
   const pages: { path: string; html: string; team: NonNullable<ReturnType<View['buildTeamView']>>; rowIds: number[]; season: string }[] = [];
 
   beforeAll(async () => {
@@ -64,6 +69,14 @@ describe('a club team’s roster in the volleyball build', () => {
     view = await import('../../components/club-season/league-view');
     rosters = await import('../../lib/players/league-rosters');
     ({ nameKey } = await import('../../lib/players/name-compare'));
+    const { getAffiliatedPlayer } = await import('../../lib/players/clubs');
+    const { rowPositionWords } = await import('../../components/teams/player-anchors');
+    positionOf = (key) => {
+      // A row's key: '<school>-<player id>', with 'jv-' before it for a JV row.
+      const k = key.replace(/^jv-/, '');
+      const at = k.lastIndexOf('-');
+      return rowPositionWords(getAffiliatedPlayer({ teamSlug: k.slice(0, at) as Parameters<typeof getAffiliatedPlayer>[0]['teamSlug'], playerId: k.slice(at + 1) }));
+    };
     const { TeamSeasonPage } = await import('../../components/club-season/pages/TeamSeasonPage');
     for (const p of view.teamParams()) {
       const team = view.buildTeamView(p.slug, p.season, p.team, ROSTERS)!;
@@ -135,8 +148,9 @@ describe('a club team’s roster in the volleyball build', () => {
     expect(mixed).toBeGreaterThan(0);
   });
 
-  it('prints one list item a player: a tracked player with her school’s link, any other as a name alone', () => {
+  it('prints one list item a player: a tracked player with her school’s link, any other as her number and name alone', () => {
     let plainItems = 0;
+    let numbered = 0;
     for (const p of pages) {
       const { roster } = p.team;
       const section = rosterSection(p.html);
@@ -144,17 +158,65 @@ describe('a club team’s roster in the volleyball build', () => {
       expect(items.length, p.path).toBe(roster.rows.length);
       roster.rows.forEach((row, i) => {
         const item = items[i];
+        // The number column is there when any row of the list has a number; a row with none says so to a screen reader.
+        const number = roster.numberChars === 0 ? '' : row.number !== null ? `Number ${row.number} ` : '— No number listed ';
+        if (row.number !== null) numbered += 1;
         if (row.player) {
           expect(item, `${p.path} ${row.key}`).toContain(`href="${row.player.school.href}"`);
           expect(textOf(item), `${p.path} ${row.key}`).toContain(row.player.status);
+          expect(textOf(item).startsWith(`${number}${row.player.name} `), `${p.path} ${row.key}: ${textOf(item).slice(0, 60)}`).toBe(true);
+          for (const fact of row.player.facts) expect(textOf(item), `${p.path} ${row.key}`).toContain(fact);
         } else {
           plainItems += 1;
           expect(item, `${p.path} ${row.key}`).not.toContain('<a ');
-          expect(textOf(item), `${p.path} ${row.key}`).toBe(row.name);
+          expect(textOf(item), `${p.path} ${row.key}`).toBe(`${number}${row.name}`);
         }
       });
     }
     expect(plainItems).toBeGreaterThan(1000);
+    expect(numbered).toBeGreaterThan(1000);
+  });
+
+  it('gives each player the number the league roster gives her, a tracked player her roster row’s', () => {
+    const copy = rosters.leagueRosters();
+    let trackedNumbered = 0;
+    for (const p of pages) {
+      const { roster } = p.team;
+      const kept = rosters.rosterOfRows(copy, p.season, p.rowIds);
+      expect(roster.numberChars, p.path).toBe(Math.max(0, ...roster.rows.map((r) => r.number?.length ?? 0)));
+      // The page's numbers are the roster's, no more of any than the roster has.
+      const have = new Map<string, number>();
+      for (const k of kept.players) if (k.number !== null) have.set(String(k.number), (have.get(String(k.number)) ?? 0) + 1);
+      for (const row of roster.rows) {
+        if (row.number === null) continue;
+        expect(have.get(row.number) ?? 0, `${p.path} ${row.name} ${row.number}`).toBeGreaterThan(0);
+        have.set(row.number, have.get(row.number)! - 1);
+        if (row.player) {
+          trackedNumbered += 1;
+          // Hers is the number of a roster row of her name.
+          expect(kept.players.some((k) => String(k.number) === row.number), `${p.path} ${row.name}`).toBe(true);
+        } else {
+          expect(kept.players.some((k) => k.name === row.name && String(k.number) === row.number), `${p.path} ${row.name}`).toBe(true);
+        }
+      }
+      // Every number of the roster is on the page.
+      expect([...have.values()].every((n) => n === 0), p.path).toBe(true);
+    }
+    expect(trackedNumbered).toBeGreaterThan(100);
+  });
+
+  it('shows a tracked player’s position on her high school roster, where it has one, after her grade', () => {
+    let withPosition = 0;
+    for (const p of pages) {
+      for (const row of p.team.roster.rows) {
+        if (!row.player) continue;
+        const position = positionOf(row.player.key);
+        if (position === null) continue;
+        withPosition += 1;
+        expect(row.player.facts, `${p.path} ${row.name}`).toContain(position);
+      }
+    }
+    expect(withPosition).toBeGreaterThan(100);
   });
 
   it('heads the section “Roster” with the list’s count, and counts the players with a high school listed', () => {
@@ -218,8 +280,12 @@ describe('a club team’s roster in the volleyball build', () => {
       const [, , slug, season, team] = p.path.split('/');
       return { p, events: view.teamInSeason(slug, season, team) };
     }
-    const made = (players: string[], lastListed: string | null = null) => {
-      const team = { url: 'https://tm2sign.com/api/public/scheduler-teams/1/roster', players: players.map((name) => ({ firstName: name.split(' ')[0], lastName: name.split(' ').slice(1).join(' '), name })), lastListed };
+    const made = (players: string[], lastListed: string | null = null, numbers: (number | null)[] = []) => {
+      const team = {
+        url: 'https://tm2sign.com/api/public/scheduler-teams/1/roster',
+        players: players.map((name, i) => ({ firstName: name.split(' ')[0], lastName: name.split(' ').slice(1).join(' '), name, number: numbers[i] ?? null })),
+        lastListed,
+      };
       return { fetchedAt: '2026-12-12T06:05:40.108Z', ofRow: () => team };
     };
 
@@ -234,6 +300,20 @@ describe('a club team’s roster in the volleyball build', () => {
       expect(roster.rows.at(-1)!.name).toBe('Zed Zzyzx');
       expect(roster.kept).toBe(true);
       expect(roster.stamp).toBe('Roster as of Dec 11, 2026, from the NCVA’s team roster on TM2Sign.');
+    });
+
+    it('a tracked player has her roster row’s number, any other her own; with no number on the roster there is no column', () => {
+      const { p, events } = sample();
+      const [first, second] = p.team.players;
+      const roster = view.seasonRoster(events, made(['Aaa Aardvark', first.name.toUpperCase(), 'Zed Zzyzx'], null, [0, 12, null]));
+      const numberOf = (name: string) => roster.rows.find((r) => r.name === name)!.number;
+      expect(numberOf('Aaa Aardvark')).toBe('0');
+      expect(numberOf(first.name)).toBe('12');
+      expect(numberOf('Zed Zzyzx')).toBeNull();
+      // The roster does not list the second tracked player: she has no number here, never her high school's.
+      expect(numberOf(second.name)).toBeNull();
+      expect(roster.numberChars).toBe(2);
+      expect(view.seasonRoster(events, made(['Aaa Aardvark', first.name])).numberChars).toBe(0);
     });
 
     it('a tracked player the roster no longer lists is still listed, once; a name the roster gives twice is one player', () => {

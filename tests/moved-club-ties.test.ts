@@ -640,7 +640,7 @@ describe('copies the weekly run could commit pass every expectation the suite ha
  * kept copies of the club rosters name players who are on no tracked roster. Until 2026-12-13 none could be imported, read
  * or rendered. Since then (owner decision, DESIGN §43) the volleyball build's team season pages list a team's roster from
  * its copy, through ONE module, lib/players/league-rosters.ts, which reads the file at build time (never imports it, so no
- * byte of it is in a Worker) and takes a player's two names and nothing else. No other module of a build may name a
+ * byte of it is in a Worker) and takes a player's two names and jersey number and nothing else. No other module of a build may name a
  * club-rosters file, none may import one, and the comparison's modules stay out of every build. The weekly commit of the
  * volleyball copy therefore changes the team pages' rosters and nothing else the volleyball Worker serves.
  */
@@ -675,17 +675,17 @@ describe('the kept roster copy reaches a build through one reader only', () => {
     expect(naming.map((f) => repoPath(f, REPO))).toEqual(['lib/players/league-rosters.ts']);
   });
 
-  it('the reader names the volleyball copy alone, reads it with node:fs inside the volleyball branch, and takes names only', () => {
+  it('the reader names the volleyball copy alone, reads it with node:fs inside the volleyball branch, and takes names and numbers only', () => {
     const code = stripComments(readFileSync(path.join(REPO, 'lib', 'players', 'league-rosters.ts'), 'utf8'));
     // One path, volleyball's: no other sport's copy can be read by a build.
     expect(code.match(/data\/[a-z-]+\/club-rosters\.json/g)).toEqual(['data/volleyball/club-rosters.json']);
     // Read at build time, never imported: the file is in no bundle and no Worker.
     expect(code).not.toMatch(/from\s+['"][^'"]*\.json['"]|import\(\s*['"][^'"]*\.json['"]/);
     expect(code).toContain("process.env.SCVAL_SPORT === 'volleyball'");
-    // What it parses of a player and a team: two names, the address, the rows of the same roster, the carried day.
+    // What it parses of a player and a team: two names and a number, the address, the rows of the same roster, the carried day.
     const copySchema = code.slice(code.indexOf('const CopySchema'), code.indexOf('export type LeagueRostersCopy'));
     expect([...copySchema.matchAll(/\b([A-Za-z]+): z\./g)].map((m) => m[1]).sort()).toEqual(
-      ['carriedForward', 'clubSeason', 'fetchedAt', 'firstName', 'id', 'lastListed', 'lastName', 'league', 'leagues', 'players', 'sameRoster', 'teams', 'url'].sort(),
+      ['carriedForward', 'clubSeason', 'fetchedAt', 'firstName', 'id', 'lastListed', 'lastName', 'league', 'leagues', 'number', 'players', 'sameRoster', 'teams', 'url'].sort(),
     );
   });
 });

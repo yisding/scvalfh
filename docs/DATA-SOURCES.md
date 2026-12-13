@@ -4422,14 +4422,17 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   the owner's decision), so the fetch keeps every age group an event file keeps: the 2026 league's 18s were read that
   day under a generic client name (one team list and 53 rosters, 1.2 s apart, no 403 or 429; 52 list players, 618
   players) and added with no class (`classYears: []`, never compared): 1,241 teams, 8,490 players. The twelve rows of
-  the 2026 league with no USAV code are still not read: three probed that day answered an empty roster.
+  the 2026 league with no USAV code are still not read: three probed that day answered an empty roster. The same
+  day the copy began to keep each player's jersey number (`uniform_number`, kept as `number`; DESIGN §43.5): the
+  712 rosters that list players were read again under a generic client name (1.2 s apart, no 403 or 429) and
+  8,456 of the 8,490 kept players took a number by name; the numbers seen run from 1 to 99.
   Since 2026-12-06 the fetch (`scripts/fetch-club-rosters-ncva.mjs`) goes through `lib/sources/http.ts`: the
   site's descriptive User-Agent (the command runs it as the volleyball build, which the User-Agent names), a 15 s
   timeout, three tries of a 429, a 5xx, a timeout or a dropped connection (any other 4xx, or an answer that is not
   JSON, fails at once), one request at a time with starts a second apart, a retry's too (the module's
   `pacedFetch` spaces every attempt; the client's own gate spaces only each address's first try); until then it sent Node's
   default User-Agent. Its addresses and its reading of a list and of a roster are `lib/sources/tm2sign.ts`'s
-  (§1.18): `normalizeRoster` copies the players' two names and neither the staff nor a jersey. The requests are the
+  (§1.18): `normalizeRoster` copies the players' two names and, since 2026-12-13, the jersey number, never the staff. The requests are the
   same (a team list with no `page`, which answers every row: 889 for the 2026 league on 2026-12-06, then each
   roster), and the same answers write the same file: `tests/fetch-club-rosters-ncva.test.ts` holds it to the bytes
   the earlier script wrote from a made-up set of answers. The event-registration list the app loads gives each club's city, used to tell clubs of one name apart (RAGE VBC is
@@ -4768,7 +4771,7 @@ which settled the bullets marked "2026-12-12".
   club and USAV code; a match's start and end as instants, court, round, group, pool or bracket, both seats (team,
   seeds, tracking label, the placeholder `Unavailable` as none, sets won), every set's points as the match holds them, winner and loser, `is_split`,
   `is_tiebreaker`, `friendly_label` and its work team's id; a team's place, league score and finish in each round.
-  `normalizeRoster` gives a roster's players, two names each (§1.17). **Dropped on purpose** (the plan's list): a
+  `normalizeRoster` gives a roster's players, two names and a jersey number each (§1.17). **Dropped on purpose** (the plan's list): a
   match's four officials' slots, a roster's staff, `is_published` (not the visibility flag, above) and a team's
   `club_team_id` (above; since 2026-12-12 read apart from `normalize`, by `teamClubSlots`, for the event file's one
   rule on a code with two rows in one age group: "The whole read"); no call the module makes returns a phone number, and the registration list, which holds

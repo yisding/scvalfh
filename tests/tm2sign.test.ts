@@ -743,16 +743,17 @@ describe('normalize', () => {
     };
     const players = normalizeRoster(roster);
     expect(players).toEqual([
-      { firstName: 'Ada', lastName: 'Example' },
-      { firstName: '', lastName: 'Solo' },
-      { firstName: '', lastName: 'Only' },
+      { firstName: 'Ada', lastName: 'Example', number: 1 },
+      { firstName: '', lastName: 'Solo', number: 3 },
+      { firstName: '', lastName: 'Only', number: null },
     ]);
-    for (const p of players) expect(Object.keys(p).sort()).toEqual(['firstName', 'lastName']);
+    for (const p of players) expect(Object.keys(p).sort()).toEqual(['firstName', 'lastName', 'number']);
     const text = JSON.stringify(players);
     for (const s of ['Coach', 'staff', 'uniform', '99']) expect(text).not.toContain(s);
+    expect(normalizeRoster({ players: [{ first_name: 'No', last_name: 'Number', uniform_number: null }] })).toEqual([{ firstName: 'No', lastName: 'Number', number: null }]);
     // An empty team answers `players: []`; an answer with no list of players is not a roster.
     expect(normalizeRoster({ players: [], staff: [] })).toEqual([]);
-    for (const bad of [null, [], 'x', {}, { staff: [] }, { players: null }, { message: 'Server Error' }, { players: {} }, { players: [{ first_name: 7 }] }]) {
+    for (const bad of [null, [], 'x', {}, { staff: [] }, { players: null }, { message: 'Server Error' }, { players: {} }, { players: [{ first_name: 7 }] }, { players: [{ first_name: 'A', last_name: 'B', uniform_number: '7' }] }, { players: [{ first_name: 'A', last_name: 'B', uniform_number: 1.5 }] }]) {
       expect(() => normalizeRoster(bad), JSON.stringify(bad)).toThrow();
     }
   });

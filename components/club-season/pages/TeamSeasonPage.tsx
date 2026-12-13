@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { SCHOOL_LINK, SchoolFace, SourcesLine } from '../../clubs/ClubPlayers';
 import { rostersWords } from '../../clubs/club-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
+import { JerseyNumber } from '../../ui/JerseyNumber';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
 import { FactLine, LeagueHead, TeamName } from '../league/LeagueParts';
@@ -20,8 +21,9 @@ import { buildTeamView, type TeamEventView, type TeamPlayerView, type TeamView }
  *
  * Privacy (DESIGN §43, which replaces §17.2's "only tracked rows are named" and §41.4's "never called the team's
  * roster" on this page; owner decision, 2026-12-13): a player of the league roster is her two names as the NCVA
- * publishes them and nothing else (no jersey, no birth date, no class; the kept copy holds none); a tracked player is
- * her row of this site, by its own spelling, with what the school's team page already shows (school, grade). The
+ * publishes them and her jersey number there, and nothing else (no birth date, no class; the kept copy holds none); a
+ * tracked player is her row of this site, by its own spelling, with what the school's team page already shows (school,
+ * grade, position: her school roster's, §43.5). The
  * title and description name no player. No coach, official or staff member and no work assignment is shown.
  *
  * The page carries a Follow control (DESIGN §41.8: the team's slug in this browser's list, which the hub and the day pages
@@ -55,11 +57,10 @@ export function teamSeasonMetadata(slug: string, season: string, team: string): 
   };
 }
 
-/** A roster row of a player this site tracks: her name, school, grade, status and sources, as the page always gave them. */
+/** A tracked player's lines under her name: her school, her grade and position on its roster, the tie's status and sources. */
 function TrackedPlayer({ row }: { row: TeamPlayerView }) {
   return (
-    <li className="min-w-0 border-b border-hairline py-1.5">
-      <span className="block text-body font-semibold text-ink">{row.name}</span>{' '}
+    <>
       <span className="flex flex-wrap items-center gap-x-3 text-cell text-ink-2">
         <Link href={row.school.href} prefetch={false} className={SCHOOL_LINK}>
           <SchoolFace school={row.school} />
@@ -72,13 +73,14 @@ function TrackedPlayer({ row }: { row: TeamPlayerView }) {
         ))}
       </span>{' '}
       <span className="block text-cell text-ink-2">{row.status}</span> <SourcesLine name={row.name} sources={row.sources} />
-    </li>
+    </>
   );
 }
 
 /**
- * The team's roster (DESIGN §43): every player the NCVA's league roster names, and each tracked player whose club link
- * cites the team in place of the roster row that is hers. A player with no school is a name and nothing more.
+ * The team's roster (DESIGN §43): every player the NCVA's league roster names, with her jersey number there, and each
+ * tracked player whose club link cites the team in place of the roster row that is hers. A player with no school is a
+ * number and a name and nothing more.
  */
 function Roster({ view }: { view: TeamView }) {
   const { roster } = view;
@@ -91,25 +93,38 @@ function Roster({ view }: { view: TeamView }) {
       </p>
     );
   }
+  const showNumbers = roster.numberChars > 0;
+  // Two digits fit 2rem (components/teams/TeamRoster.tsx); a longer number takes the wider column.
+  const numberWidth = roster.numberChars > 2 ? 'w-11' : 'w-8';
   return (
     <>
       <p className="sx-note mt-0 mb-2 max-w-prose">
         {roster.stamp ? `${roster.stamp} ` : 'This site has no copy of the NCVA’s roster of this team: only players linked to it are listed. '}
+        {showNumbers ? 'Numbers are that roster’s. ' : ''}
         {roster.withSchool > 0
-          ? `A high school is shown for a player on the ${view.rosters} this site tracks whose club listing cites this roster, with the public pages behind it.`
+          ? `A high school is shown for a player on the ${view.rosters} this site tracks whose club listing cites this roster, with her grade and position on that school’s roster and the public pages behind the listing.`
           : `No player on the ${view.rosters} this site tracks is linked to this team.`}{' '}
         A player with no school listed may still play for one, here or elsewhere.
       </p>
       <ul className="sx-auto m-0 list-none p-0">
-        {roster.rows.map((row) =>
-          row.player ? (
-            <TrackedPlayer key={row.key} row={row.player} />
-          ) : (
-            <li key={row.key} className="min-w-0 border-b border-hairline py-1.5">
+        {roster.rows.map((row) => (
+          <li key={row.key} className="flex min-w-0 items-baseline gap-3 border-b border-hairline py-1.5">
+            {showNumbers ? (
+              <span className={['sx-num shrink-0 text-right text-body text-ink-2', numberWidth].join(' ')}>
+                <JerseyNumber number={row.number} />
+              </span>
+            ) : null}{' '}
+            <span className="min-w-0 flex-1">
               <span className="block text-body font-semibold text-ink">{row.name}</span>
-            </li>
-          ),
-        )}
+              {row.player ? (
+                <>
+                  {' '}
+                  <TrackedPlayer row={row.player} />
+                </>
+              ) : null}
+            </span>
+          </li>
+        ))}
       </ul>
     </>
   );

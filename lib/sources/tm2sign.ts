@@ -32,7 +32,7 @@
  *   - `is_published` is not the visibility flag (§1.18): the event's and the round's
  *     `is_result_lookup_public_view_enabled` are.
  *   - A roster (`scheduler-teams/<id>/roster`) is an object of `players` (`first_name`, `last_name`,
- *     `uniform_number`) and `staff` (names and positions); only the players' two names are read (§1.17).
+ *     `uniform_number`) and `staff` (names and positions); only the players' two names and number are read (§1.17).
  *
  * Dropped on purpose (the plan's list; none is copied, whatever asks): a match's four officials' slots
  * (`officials_position_*`: an id and a user id each); a roster's `staff`; `is_published`; a team's `club_team_id`
@@ -46,7 +46,7 @@
  * `starting_seed_number` and `final_finish_position_number` (both filled on a finished event, and the only finish a
  * tournament with no league standings may give), its `region`, `state`, `event_registration_id` and two free-text
  * notes; a match's `is_locked`, `scheduler_scoring_method_id`, `_match_set_losses`, its scoresheet and match-order
- * fields and every work-team field but the team's id; a player's `uniform_number`.
+ * fields and every work-team field but the team's id.
  *
  * Typed as read: a declared field that is missing or of another type fails the read (a ZodError), so the source's
  * drift stops a refresh instead of writing a guess. Typed from finished events, on the rows the captures were cut
@@ -520,10 +520,12 @@ export interface Tm2DivisionStandings {
   rows: Tm2Standing[];
 }
 
-/** One player of a roster: her two names as the roster spells them, trimmed. Nothing else of a roster is read. */
+/** One player of a roster: her two names as the roster spells them, trimmed, and her number. Nothing else of a roster is read. */
 export interface Tm2RosterPlayer {
   firstName: string;
   lastName: string;
+  /** `uniform_number` (1 to 99 on the rosters read 2026-12-13); null when the roster gives none. */
+  number: number | null;
 }
 
 /** What a whole read of one event holds: each call's body or rows, as parsed JSON. No roster: the event file holds none. */
@@ -691,7 +693,13 @@ const StandingSchema = z.looseObject({
 
 // `players` is required: a team with no players answers `players: []`, so an answer without the list is not a roster.
 const RosterSchema = z.looseObject({
-  players: z.array(z.looseObject({ first_name: z.string().nullable().optional(), last_name: z.string().nullable().optional() })),
+  players: z.array(
+    z.looseObject({
+      first_name: z.string().nullable().optional(),
+      last_name: z.string().nullable().optional(),
+      uniform_number: z.number().int().min(0).nullable().optional(),
+    }),
+  ),
 });
 
 // ---------------------------------------------------------------- normalize
@@ -894,14 +902,14 @@ export function normalizeStandings(rows: unknown, divisionId: number): Tm2Divisi
 
 /**
  * A roster's players, in the roster's order: each name trimmed (none given reads as ''), a row with both names
- * blank left out. Its `staff` and the players' `uniform_number` are never copied. A ZodError on an answer that
+ * blank left out, with her `uniform_number` where the roster gives one. Its `staff` are never copied. A ZodError on an answer that
  * is not a roster: one with no `players` list (an empty team's is `[]`), so an error answered with a 200 is never
  * written as a team with no players. Not part of `normalize`: only the roster fetch reads rosters.
  */
 export function normalizeRoster(raw: unknown): Tm2RosterPlayer[] {
   const parsed = RosterSchema.parse(raw);
   return parsed.players
-    .map((p) => ({ firstName: (p.first_name ?? '').trim(), lastName: (p.last_name ?? '').trim() }))
+    .map((p) => ({ firstName: (p.first_name ?? '').trim(), lastName: (p.last_name ?? '').trim(), number: p.uniform_number ?? null }))
     .filter((p) => p.firstName !== '' || p.lastName !== '');
 }
 

@@ -6629,12 +6629,14 @@ league's rosters, which was "never rendered", is now read by the build.
   id is still `players`), with the count of the list and, when any row has one, how many have a high school listed
   ("12 players · 3 with a high school listed").
 - **Every player the NCVA's league roster of the team names**, by the two names the roster gives, as it spells them
-  (spaces collapsed; no recasing: the names are the source's, as a team's name is, §17.7), and nothing else: no link,
-  no school, no grade, no class, no jersey, no position. The kept copy holds none of those for a player
-  (`tests/league-rosters.test.ts` holds it to the two names).
+  (spaces collapsed; no recasing: the names are the source's, as a team's name is, §17.7), with her jersey number on
+  that roster (since the same day's second decision, §43.5), and nothing else: no link, no school, no grade, no class,
+  no position. The kept copy holds none of those for a player (`tests/league-rosters.test.ts` holds it to the two
+  names and the number).
 - **A player whose high school is known** is shown as the page always showed her: by her high school roster's
-  spelling, with the school (its face and name, linking her row on the school's team page), JV and the grade where the
-  row has them, "Listed with <club>" when the tie's club differs, the tie's status and its sources (§41.4). Her high
+  spelling, with the school (its face and name, linking her row on the school's team page), JV, the grade and her
+  position on the school's roster where the row has them (the position since §43.5), "Listed with <club>" when the
+  tie's club differs, the tie's status and its sources (§41.4). Her high
   school is known when a club tie of a player on this site's varsity rosters or JV lists cites one of the team's
   league-roster rows: the same join as before (`joinClubTeams`), never a match on a name made by the page. She takes
   the place of the roster row that is hers: the first row, not yet taken, of a name her tie says the roster lists her
@@ -6662,16 +6664,17 @@ league's rosters, which was "never rendered", is now read by the build.
 - **Metadata.** The title and description name no player, as before, and are unchanged.
 - **/about** (volleyball build only, `HAS_CLUB_LEAGUE`): "Only players already on these rosters are named" gains
   "One kind of page names more: a club team’s page in the NCVA league lists the team’s roster as the NCVA publishes it,
-  by name alone, with a high school only for a player on these rosters."; "How players are matched to clubs" says the
-  same of "They are not named here". Every other build's text is as it was.
+  by name and jersey number alone, with a high school only for a player on these rosters."; "How players are matched to
+  clubs" says the same of "They are not named here", and that a high school comes "with her grade and position on its
+  roster". Every other build's text is as it was.
 
 ### 43.2 Where the roster comes from
 
 - **The kept copy**, `data/volleyball/club-rosters.json` (`pnpm fetch-club-rosters:volleyball`, DATA-SOURCES §1.17),
   read by one module, `lib/players/league-rosters.ts`, at build time with `node:fs`, never imported, exactly as the
-  event files are (§41.5, `lib/ncva/ncva.ts`): the 1.5 MB file is in no bundle and no Worker, and the reader gives
+  event files are (§41.5, `lib/ncva/ncva.ts`): the 1.8 MB file is in no bundle and no Worker, and the reader gives
   nothing outside the volleyball build or on the Worker. It parses only what the page prints or needs to find a
-  roster: a team's league and address, its players' two names, the rows of the same roster, and the day a carried
+  roster: a team's league and address, its players' two names and number, the rows of the same roster, and the day a carried
   roster was last listed. No other module of a build names the file (`tests/moved-club-ties.test.ts`, "the kept
   roster copy reaches a build through one reader only").
 - **The key** is the tie join's: a kept team is a team row of the event's feed (the row id in its roster's address),
@@ -6697,7 +6700,8 @@ league's rosters, which was "never rendered", is now read by the build.
   a tie's `basis` and `confidence` are never rendered; metadata names no player; no link label is read from a path;
   no source is social media; a tracked player is named by her high school roster's spelling.
 - No longer holds, on a volleyball club team's season page only: "only rows on the tracked rosters are named". A
-  player on no tracked roster is named there, by the name the NCVA publishes on its public team roster.
+  player on no tracked roster is named there, by the name the NCVA publishes on its public team roster, with her
+  jersey number there (§43.5).
 - The other sports' kept copies (soccer, basketball, field hockey) are still never rendered and read by no build: the
   reader names the volleyball copy alone, and the test above fails on any other.
 
@@ -6711,10 +6715,45 @@ league's rosters, which was "never rendered", is now read by the build.
   checks (budgets, `assert:copy`, `assert:text-runs`) run on the next pull request or push that starts ci. Not
   added: the build as a gate of the weekly commit (the NCVA refresh has one, §42.3).
 - `tests/league-rosters.test.ts` holds the reader; `tests/ui/club-team-roster.test.ts` every team page's roster
-  (each roster player once, a tracked player in her row's place, a name alone for any other, the count, the stamp
+  (each roster player once, a tracked player in her row's place, a number and a name alone for any other, the count, the stamp
   and the empty states, the club page's lists unchanged) and the merge on rosters built in memory;
   `tests/fetch-club-rosters-ncva.test.ts` the fetch's new rows.
 - The team page grows by its roster: a dozen short list items. Its weight line and the gates' samples are unchanged.
+
+### 43.5 Jersey numbers, and a tracked player's high school position (2026-12-13, the second decision)
+
+The owner asked the same day, "Is there a way to get the positions in the roster?" The NCVA's roster gives none: a
+player there is `first_name`, `last_name` and `uniform_number` (one live roster read to confirm; the roster's only
+`position` is a staff member's role). What was offered: the position on her high school roster for a player already
+linked to a school, and the jersey number for every player. The owner: "Yes, add the high school position and the
+jersey number too."
+
+- **The jersey number** is the league roster's own, kept in the copy as a player's `number` (an integer; the
+  fetch's `normalizeRoster` reads `uniform_number`, and the copy's contract allows `number` on a TM2Sign roster
+  alone). It is printed before the name as a school's roster prints one (`JerseyNumber`: read aloud as "Number 7",
+  copied with a space), in a column that is dropped when no row of the list has a number; a row with none in a list
+  that has them is a dash read as "No number listed". A tracked player has the number of the roster row she takes:
+  the club's, never her high school number, and none when the roster does not list her. The note above the list
+  says "Numbers are that roster’s."
+- **Where the numbers came from.** Each roster of the copy that lists players was read again on 2026-12-13 under a
+  generic client name (712 rosters, 1.2 s apart, no 403 or 429), and each number was added to the kept player
+  of the same two names: 8,456 of the copy's 8,490 players (every one of the 712 rosters listed the same
+  players in the same order as the kept read; the numbers run from 1 to 99, none twice on a roster). Nothing else of
+  the copy changed, and `fetchedAt` is still the read of 2026-12-12; the three carried rosters list nobody at the
+  source, so their 34 players keep no number. The weekly read writes every number again.
+- **Her high school position** is the position on her row of this site (MaxPreps' codes or the school list's
+  words, as the school's team page prints it: `rowPositionWords`), after her grade on the line that starts with her
+  school: "Archbishop Mitty · Junior · Outside hitter". The note says the grade and position are "on that school’s
+  roster": it is where she plays for her school, which the club team may not share. 420 of the 502 tracked players
+  on the 2025-26 file's team pages have one. No position is shown for any other player: no source read here gives
+  one.
+- **Not done.** A club position for every player. The sources that have one are each club's own roster page and
+  SportsRecruits team pages: one source a club, uneven, and joined to a league roster by name alone for some 4,500
+  players on no tracked roster. Not looked into further.
+- **Tests.** `tests/tm2sign.test.ts` (the roster read), `tests/fetch-club-rosters-ncva.test.ts` (a kept player is
+  two names and a number, by the roster's own), `tests/league-rosters.test.ts` (the reader, and the committed copy's
+  player keys), `tests/ui/club-team-roster.test.ts` (each page's numbers are its roster's, a tracked player's her
+  row's; her school position among her facts; the merge in memory).
 
 ## 44. Last season's club results (2026-12-13)
 
