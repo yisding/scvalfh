@@ -46,9 +46,10 @@ const textOf = (markup: string): string =>
   markup
     .replace(/^[^>]*>/, '')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&')
     .replace(/&#x27;/g, "'")
     .replace(/&quot;/g, '"')
+    // Last, so that an escaped ampersand is never read as the start of another entity.
+    .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();
 
