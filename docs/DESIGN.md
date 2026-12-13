@@ -6665,8 +6665,8 @@ league's rosters, which was "never rendered", is now read by the build.
 - **/about** (volleyball build only, `HAS_CLUB_LEAGUE`): "Only players already on these rosters are named" gains
   "One kind of page names more: a club team’s page in the NCVA league lists the team’s roster as the NCVA publishes it,
   by name and jersey number alone, with a high school only for a player on these rosters."; "How players are matched to
-  clubs" says the same of "They are not named here", and that a high school comes "with her grade and position on its
-  roster". Every other build's text is as it was.
+  clubs" says the same of "They are not named here", and that a high school comes "with her grade and position where its
+  roster gives them". Every other build's text is as it was.
 
 ### 43.2 Where the roster comes from
 

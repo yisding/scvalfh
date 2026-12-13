@@ -697,7 +697,8 @@ const RosterSchema = z.looseObject({
     z.looseObject({
       first_name: z.string().nullable().optional(),
       last_name: z.string().nullable().optional(),
-      uniform_number: z.number().int().min(0).nullable().optional(),
+      // The kept copy's own limit (lib/players/club-rosters.ts `number`): a larger one fails the read, not the file.
+      uniform_number: z.number().int().min(0).max(999).nullable().optional(),
     }),
   ),
 });

@@ -97,15 +97,21 @@ export function indexLeagueRosters(copy: LeagueRostersCopy): LeagueRosters {
     const season = seasonOf.get(t.league);
     const rowId = rosterTeamId(t.url);
     if (season === undefined || rowId === null) continue;
-    const seen = new Set<string>();
+    const seen = new Map<string, number>();
     const players: LeagueRosterPlayer[] = [];
     for (const p of t.players) {
       const firstName = tidy(p.firstName);
       const lastName = tidy(p.lastName);
       const name = tidy(`${firstName} ${lastName}`);
-      if (name === '' || seen.has(name)) continue;
-      seen.add(name);
-      players.push({ firstName, lastName, name, number: p.number ?? null });
+      if (name === '') continue;
+      const at = seen.get(name);
+      if (at === undefined) {
+        seen.set(name, players.length);
+        players.push({ firstName, lastName, name, number: p.number ?? null });
+      } else if (players[at].number === null && p.number !== undefined) {
+        // A spelling given twice is one player: the first number given for her, as `rosterOfRows` takes it.
+        players[at] = { ...players[at], number: p.number };
+      }
     }
     const team: LeagueRosterTeam = { url: t.url, players, lastListed: t.carriedForward?.lastListed ?? null };
     rows.set(key(season, rowId), team);

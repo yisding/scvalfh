@@ -80,6 +80,11 @@ describe('indexLeagueRosters', () => {
       ['Bo Park', 0],
       ['Cy Ng', null],
     ]);
+    // A spelling the roster gives twice is one player, with the first number given for her.
+    const twice = indexLeagueRosters(
+      copy([{ ...team('l26', 12, []), players: [{ firstName: 'Ann', lastName: 'Lee' }, { firstName: 'Ann', lastName: 'Lee', number: 7 }, { firstName: 'Ann', lastName: 'Lee', number: 9 }] }]),
+    );
+    expect(twice.ofRow('2025-26', 12)!.players.map((p) => [p.name, p.number])).toEqual([['Ann Lee', 7]]);
   });
 
   it('leaves out a team of a league with no club season, and a team whose page is not a TM2Sign roster', () => {

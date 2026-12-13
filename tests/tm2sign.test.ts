@@ -753,7 +753,7 @@ describe('normalize', () => {
     expect(normalizeRoster({ players: [{ first_name: 'No', last_name: 'Number', uniform_number: null }] })).toEqual([{ firstName: 'No', lastName: 'Number', number: null }]);
     // An empty team answers `players: []`; an answer with no list of players is not a roster.
     expect(normalizeRoster({ players: [], staff: [] })).toEqual([]);
-    for (const bad of [null, [], 'x', {}, { staff: [] }, { players: null }, { message: 'Server Error' }, { players: {} }, { players: [{ first_name: 7 }] }, { players: [{ first_name: 'A', last_name: 'B', uniform_number: '7' }] }, { players: [{ first_name: 'A', last_name: 'B', uniform_number: 1.5 }] }]) {
+    for (const bad of [null, [], 'x', {}, { staff: [] }, { players: null }, { message: 'Server Error' }, { players: {} }, { players: [{ first_name: 7 }] }, { players: [{ first_name: 'A', last_name: 'B', uniform_number: '7' }] }, { players: [{ first_name: 'A', last_name: 'B', uniform_number: 1.5 }] }, { players: [{ first_name: 'A', last_name: 'B', uniform_number: 1000 }] }]) {
       expect(() => normalizeRoster(bad), JSON.stringify(bad)).toThrow();
     }
   });
