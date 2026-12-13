@@ -20,7 +20,7 @@ beforeAll(async () => {
 describe('lib/jv/jv-aliases.ts, the volleyball build', () => {
   it('leads each old address to a JV page, never from one', () => {
     const entries = Object.entries(m.aliases.RENAMED_JV_GAMES);
-    expect(entries).toHaveLength(46);
+    expect(entries).toHaveLength(45);
     for (const [old, slug] of entries) {
       expect(m.jv.getJvGameBySlug(slug), `${slug} is no JV page`).toBeDefined();
       expect(m.jv.getJvGameBySlug(old), `${old} is a JV page again`).toBeUndefined();
@@ -32,7 +32,7 @@ describe('lib/jv/jv-aliases.ts, the volleyball build', () => {
   it('redirects a renamed JV game and its card, only where the new page exists', () => {
     const isJvGame = (slug: string) => m.jv.getJvGameBySlug(slug) !== undefined;
     const redirects = m.aliases.renamedJvGameRedirects(isJvGame);
-    expect(redirects).toHaveLength(92);
+    expect(redirects).toHaveLength(90);
     expect(redirects).toContainEqual({
       source: '/jv/game/2026-08-27-mt-pleasant-at-kipp-san-jose-collegiate',
       destination: '/jv/game/2026-08-27-mt-pleasant-at-kipp-san-jose',

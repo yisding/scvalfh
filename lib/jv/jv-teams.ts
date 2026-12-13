@@ -518,7 +518,7 @@ export interface JvSlotTeam {
  * Santa Catalina's fixture dates (Greenfield Sep 4 and Oct 6, Carmel Sep 10, Stevenson Sep 16; MaxPreps'
  * Monterey Oct 26).
  */
-export const JV_OUTSIDE_TEAMS: Readonly<Record<string, JvSlotTeam>> = {
+const YORK_FOR_SANTA_CATALINA: Readonly<Record<string, JvSlotTeam>> = {
   '456850': {
     name: 'York',
     maxprepsTeamId: 'e9a91bc8-5999-4321-9e21-d6cdc8aafcb2',
@@ -533,6 +533,20 @@ export const JV_OUTSIDE_TEAMS: Readonly<Record<string, JvSlotTeam>> = {
     sbliveJvGamesUrl: `${SBLIVE_WEB}/teams/456850-york-falcons-jv/games`,
   },
 };
+
+/**
+ * The pairing is PCAL field hockey's schedule note, so it is field hockey's. Soccer keeps it as it stood before the
+ * volleyball build took in the PCAL (2026-12-13): its Santa Catalina JV games are addressed as York's, and changing
+ * that mid-season would move them. Volleyball's Santa Catalina fields its own JV team (MaxPreps lists its JV matches,
+ * none of York's), so its JV games stay its own; basketball and the VAL have no Santa Catalina.
+ */
+export const JV_OUTSIDE_TEAMS: Readonly<Record<string, JvSlotTeam>> = bySport<Readonly<Record<string, JvSlotTeam>>>({
+  'field-hockey': YORK_FOR_SANTA_CATALINA,
+  soccer: YORK_FOR_SANTA_CATALINA,
+  basketball: {},
+  volleyball: {},
+  'val-soccer': {},
+});
 
 /** The JV_OUTSIDE_TEAMS team a MaxPreps team id names, or undefined. */
 export function jvOutsideTeamByMaxprepsId(teamId: string | null): JvSlotTeam | undefined {

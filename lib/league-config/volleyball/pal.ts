@@ -102,7 +102,7 @@ export const PAL_VOLLEYBALL_LEAGUE: LeagueConfig = {
   },
   postseason: {
     kind: 'ccs-ladder', autoBerths: 4,
-    citation: 'The PAL Basketball Bylaws §10.3 and Soccer Bylaws §8.1 (“Bay #1, Bay #2, Bay #3 and Ocean #1” are the CCS automatic qualifiers; the PAL’s Volleyball Bylaws could not be read) and PAL Constitution Article XIII (automatic qualifiers enter before any league mate seeking an at-large berth)',
+    citation: 'The PAL’s bylaws for two of its other sports, §10.3 and §8.1 (“Bay #1, Bay #2, Bay #3 and Ocean #1” are the CCS automatic qualifiers; the PAL’s Volleyball Bylaws could not be read) and PAL Constitution Article XIII (automatic qualifiers enter before any league mate seeking an at-large berth)',
     ladder: [
       { divisions: ['bay'], places: [1, 3], status: 'aq', label: 'Automatic qualifier',
         phrase: 'automatic qualifier', badge: 'AQ', legend: 'Places 1-3 — automatic CCS qualifier' },

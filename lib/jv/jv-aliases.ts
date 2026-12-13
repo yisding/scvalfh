@@ -10,7 +10,7 @@
  * registry, so a side that was an outside school (MaxPreps' "KIPP San Jose Collegiate", "Washington" of San Francisco,
  * "The Kehillah School") is now a registry team named as the registry names it ("KIPP San Jose", "Washington (San
  * Francisco)", "Kehillah"), and Santa Catalina's JV games are York's, which plays its PCAL JV slot (lib/jv/jv-teams.ts).
- * These are the 46 JV pages of the volleyball sitemap of 2026-12-06 (tests/fixtures/volleyball/sitemap-before-club-home.json)
+ * These are the 45 JV pages of the volleyball sitemap of 2026-12-06 (tests/fixtures/volleyball/sitemap-before-club-home.json)
  * that moved, each to the page of the same contest now.
  */
 
@@ -54,7 +54,6 @@ export const RENAMED_JV_GAMES: Readonly<Record<string, string>> = bySport<Readon
     '2026-09-23-sobrato-at-more': '2026-09-23-sobrato-at-thomas-more',
     '2026-09-25-gunn-at-basis-independent-silicon-valley': '2026-09-25-gunn-at-basis-silicon-valley',
     '2026-09-25-kipp-san-jose-collegiate-at-san-jose': '2026-09-25-kipp-san-jose-at-san-jose',
-    '2026-09-26-santa-catalina-vs-del-mar': '2026-09-26-york-vs-del-mar',
     '2026-09-28-evergreen-valley-at-university-prep-academy': '2026-09-28-evergreen-valley-at-university-prep',
     '2026-10-03-kipp-san-jose-collegiate-vs-macdonald': '2026-10-03-kipp-san-jose-vs-macdonald',
     '2026-10-03-lincoln-vs-kipp-san-jose-collegiate': '2026-10-03-lincoln-vs-kipp-san-jose',

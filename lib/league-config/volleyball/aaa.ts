@@ -154,7 +154,7 @@ export const AAA_VOLLEYBALL_LEAGUE: LeagueConfig = {
     ],
     dates: { first: '2026-10-28', last: '2026-11-03' },
     citations: {
-      qualification: `${BYLAWS} Part XII §19(C)(2) (Division 1’s top four seeded 1 to 4, Division 2’s top two seeded 5 and 6)`,
+      qualification: `${BYLAWS} Part XII §19(C)(2) (Division 1’s top four and Division 2’s top two)`,
       format: `${BYLAWS} Part XII §19(C)(1) and (5) and the AAA/CIF San Francisco City Section playoff dates (a first round Oct 28, semifinals Oct 30, the City Championship Nov 3 at City College of San Francisco)`,
       seeding: `${BYLAWS} Part XII §19(C)(3-4) (Division 1 #3 hosts Division 2 #2 and #4 hosts Division 2 #1; in the semifinals Division 1 #1 hosts the winner of #4 v Division 2 #1, and #2 the other winner)`,
       eligibility: `${BYLAWS} Part I §27(I) (a playoff match is played at the higher seed’s site or a neutral one)`,

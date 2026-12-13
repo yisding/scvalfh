@@ -4399,7 +4399,7 @@ otherwise the CCS's League Placement and Classification by Sport 2026-27 ("Updat
   Section's own table (`data/volleyball/official/aaa-2025-26.json`). The PAL's are on pal.smcoe.org, which answers
   scripts with 403, and the SCCAL, PCAL and PSAL publish none, so those leagues and the independents carry a card saying
   why. KIPP San Jose's prior-season player stats are not read: its MaxPreps stat sheet contradicts itself.
-- **Renamed JV games**: a JV game's address names both schools, so 46 JV games against schools that are now in the
+- **Renamed JV games**: a JV game's address names both schools, so 45 JV games against schools that are now in the
   registry changed address. `lib/jv/jv-aliases.ts` lists each old address and `next.config.ts` answers it with a 308
   to the new one, as `lib/game-urls.ts` already does for varsity games.
 - **Hudl** (`data/volleyball/hudl-teams.json`): 35 of the 100 new teams have a varsity girls volleyball page on Hudl's
