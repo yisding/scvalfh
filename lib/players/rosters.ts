@@ -41,6 +41,7 @@ import bundledTeamRostersValSoccer from '../../data/val-soccer/team-rosters.json
 import { readOverride, validateData } from '../data-file';
 import {
   CONFLICT_KINDS,
+  EnrichedGradeSchema,
   RosterEnrichmentSchema,
   type EnrichedTeam,
   type EnrichmentSource,
@@ -188,14 +189,47 @@ export const ListOfRecordSchema = z
   .refine((l) => l.varsity !== undefined || l.jv !== undefined, 'names no level');
 export type ListOfRecord = z.infer<typeof ListOfRecordSchema>;
 
+/**
+ * A grade another public page gives for a player of the school's own list (`otherRosters` listed), which names her
+ * and no MaxPreps row backs, so the overlay's per-row records (joined on a MaxPreps athlete id) cannot carry it
+ * (2026-12-13: Newport Harbor's team site lists 20 names and no grades; Hudl's roster of the team gives class years).
+ * Named as the list writes her. `pnpm build-players` reads it as the overlay's grade for her row
+ * (lib/players/registry-sources.ts): it fills only a blank, and a list that states a grade keeps it, as the overlay's
+ * per-row records do.
+ */
+const ListedFillSchema = z
+  .object({
+    firstName: z.string().min(1),
+    lastName: z.string().min(1),
+    grade: EnrichedGradeSchema,
+  })
+  .strict();
+export type ListedFill = z.infer<typeof ListedFillSchema>;
+
 const TeamFactsFileSchema = z.object({
   teams: z.array(
-    z.object({
-      slug: z.string(),
-      otherRosters: OtherRostersSchema.optional(),
-      schoolRoster: SchoolRosterSchema.optional(),
-      listOfRecord: ListOfRecordSchema.optional(),
-    }),
+    z
+      .object({
+        slug: z.string(),
+        otherRosters: OtherRostersSchema.optional(),
+        schoolRoster: SchoolRosterSchema.optional(),
+        listOfRecord: ListOfRecordSchema.optional(),
+        listedFills: z.array(ListedFillSchema).min(1).optional(),
+      })
+      .superRefine((t, ctx) => {
+        if (t.listedFills === undefined) return;
+        const listed = t.otherRosters?.status === 'listed' ? t.otherRosters.players : [];
+        const names = new Set(listed.map((p) => `${p.firstName} ${p.lastName}`));
+        const seen = new Set<string>();
+        for (const [i, f] of t.listedFills.entries()) {
+          const name = `${f.firstName} ${f.lastName}`;
+          if (!names.has(name)) {
+            ctx.addIssue({ code: 'custom', path: ['listedFills', i], message: `${t.slug}: "${name}" is not on the team's listed otherRosters` });
+          }
+          if (seen.has(name)) ctx.addIssue({ code: 'custom', path: ['listedFills', i], message: `${t.slug}: "${name}" is filled twice` });
+          seen.add(name);
+        }
+      }),
   ),
 });
 

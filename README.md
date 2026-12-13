@@ -841,6 +841,17 @@ name which list its roster is read from (`listOfRecord`, below). A conflict may 
 player's recruiting profile (`recruiting-profile`) or a scouting site's page for the player (`scouting-site`), two
 kinds that never fill a value. Every value carries its source URL, kind and a confidence.
 
+**Grades for a school list's players (`listedFills`, since 2026-12-13).** The overlay's records are joined on a
+MaxPreps row, so a player only a school's own list names (`otherRosters` `listed`) had nowhere to take a grade
+from another page. A team's `listedFills` records one, by the list's own first and last name, with the same
+`grade` shape (value, derived, kind, source, confidence, note); the loader refuses a name the list does not have
+or names twice (`lib/players/rosters.ts`), and `pnpm build-players` reads it as the overlay's grade for that
+player (`lib/players/registry-sources.ts`), so it fills only a blank and a grade the list states is kept, the
+recorded one becoming the disagreement (`tests/team-rosters-build.test.ts`). First used for nine of Newport
+Harbor's listed players, from the class years on the team's 2025-26 Hudl roster, the same day 17 MaxPreps rows
+took a grade from their schools' Hudl rosters (San Dieguito Academy 16, Berkeley 1): 141 ungraded varsity rows
+became 115 (docs/DATA-SOURCES.md §1.1j, 2026-12-13).
+
 **The rosters the pages read (since 2026-12-05).** No page reads MaxPreps' capture, a school's list or the overlay's
 values directly. `pnpm build-players` builds `data/<sport>/team-rosters.json` from the player registry and those
 files (`lib/players/team-rosters-build.ts`; the contract is `lib/players/team-rosters-schema.ts`), and
