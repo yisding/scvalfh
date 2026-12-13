@@ -6,8 +6,10 @@
  * prints (README, "Club rosters").
  *
  * The copy exists so that a school's roster can be compared the day it is posted, without reading the
- * leagues' pages again. It is never rendered and nothing in the site imports this module: the file
- * names players who are on no tracked roster. Pure: the contract and the comparison take their inputs
+ * leagues' pages again. Nothing in the site imports this module, and the copies are never rendered: the
+ * files name players who are on no tracked roster. The one exception, since 2026-12-13 (DESIGN §43): the
+ * volleyball build's club team pages list a team's roster from volleyball's copy, which
+ * lib/players/league-rosters.ts reads by a narrow contract of its own (the players' two names). Pure: the contract and the comparison take their inputs
  * as arguments, and the script reads the files.
  *
  * The league-roster rule (a narrower case of the clubs' linking rule, README "Clubs"): a roster row
@@ -180,9 +182,17 @@ export const ClubRosterTeamSchema = z
      * The classes the team's age group admits, on a roster that gives no class year and whose age group is
      * not a birth year (a TM2Sign volleyball team: USA Volleyball's July 1 age definition, README "Club
      * rosters in the other sports"; a Circuit Stats basketball team: its circuit's grade-based age group and the
-     * class below it, README "Club rosters in the other sports"); its rows are compared on these.
+     * class below it, README "Club rosters in the other sports"); its rows are compared on these. Empty on a
+     * TM2Sign team whose age group holds no class in high school this season (the 2026 league's 18s): kept for its
+     * season page's roster (lib/players/league-rosters.ts), and no row of it ever agrees with a high school row.
      */
-    classYears: z.array(z.number().int().min(2020).max(2040)).min(1).optional(),
+    classYears: z.array(z.number().int().min(2020).max(2040)).optional(),
+    /**
+     * On a TM2Sign team only: the league's other team rows (their row ids) that are this registered team under
+     * another code, which the fetch leaves unread (scripts/fetch-club-rosters-ncva.mjs `sameRosterRows`): this
+     * roster is theirs too. The pages find a team's roster by any of them.
+     */
+    sameRoster: z.array(z.number().int()).min(1).optional(),
     /**
      * On a GotSport roster only: the Hudl roster of the same team, kept in this file, which replaces it in
      * the comparison (the season's roster, where Rankings lists everyone the team has carried).
@@ -290,6 +300,12 @@ export const ClubRostersFileSchema = z
       const byAgeGroup = source === 'tm2' || source === 'circuitstats';
       if (byAgeGroup !== (t.classYears !== undefined)) {
         ctx.addIssue({ code: 'custom', path: ['teams', i, 'classYears'], message: 'a TM2Sign or Circuit Stats roster, and only one, gives the classes its age group admits' });
+      }
+      if (t.classYears !== undefined && t.classYears.length === 0 && source !== 'tm2') {
+        ctx.addIssue({ code: 'custom', path: ['teams', i, 'classYears'], message: 'only a TM2Sign roster may be kept with no class' });
+      }
+      if (t.sameRoster !== undefined && source !== 'tm2') {
+        ctx.addIssue({ code: 'custom', path: ['teams', i, 'sameRoster'], message: 'only a TM2Sign roster names other rows of its team' });
       }
       if (byAgeGroup && t.players.some((p) => p.gradYear !== null)) {
         ctx.addIssue({ code: 'custom', path: ['teams', i, 'players'], message: 'a TM2Sign or Circuit Stats roster gives no class year' });

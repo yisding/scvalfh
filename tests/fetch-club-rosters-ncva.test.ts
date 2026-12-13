@@ -2,11 +2,12 @@
  * scripts/fetch-club-rosters-ncva.mjs, the volleyball club-roster fetch, on lib/sources/http.ts's HttpClient and
  * lib/sources/tm2sign.ts (DATA-SOURCES §1.17, §1.18).
  *
- * `tests/fixtures/tm2sign/roster-fetch-upstream.json` is a MADE-UP upstream: the answers of the eight addresses
- * one run reads (two unpaged team lists and six rosters), in the source's shapes, with no real team, club or
+ * `tests/fixtures/tm2sign/roster-fetch-upstream.json` is a MADE-UP upstream: the answers of the nine addresses
+ * one run reads (two unpaged team lists and seven rosters), in the source's shapes, with no real team, club or
  * person, plus the clock and the previous file's `clubSlugs`. `roster-fetch-expected.json` is the file the script
  * as it stood before the move to HttpClient (plain node, its own fetch loop) wrote from those answers with the
- * clock held; tests/fixtures/tm2sign/README.md says how. The same answers must still give the same bytes.
+ * clock held, plus the 2026 league's 18s team the fetch keeps since 2026-12-13 (DESIGN §43);
+ * tests/fixtures/tm2sign/README.md says how. The same answers must still give the same bytes.
  *
  * No test here touches the network or reads the clock: the script is driven through its `fetchImpl` and `sleep`
  * seams, as the field hockey build (so the User-Agent is compared with the imported POLITE_USER_AGENT); one test
@@ -22,7 +23,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ClubRostersFileSchema } from '../lib/players/club-rosters';
 import { POLITE_USER_AGENT } from '../lib/sources/http';
 import { rosterUrl, teamsUrl } from '../lib/sources/tm2sign';
-import { keptClubSlugs, main, readOnce } from '../scripts/fetch-club-rosters-ncva.mjs';
+import { eventKeepsAge, keptClubSlugs, main, readOnce, sameRosterRows } from '../scripts/fetch-club-rosters-ncva.mjs';
 import { REPO, runScript } from './helpers';
 
 const FIXTURES = path.join(REPO, 'tests', 'fixtures', 'tm2sign');
@@ -36,12 +37,13 @@ interface Upstream {
 const fx = JSON.parse(readFileSync(path.join(FIXTURES, 'roster-fetch-upstream.json'), 'utf8')) as Upstream;
 const EXPECTED = readFileSync(path.join(FIXTURES, 'roster-fetch-expected.json'), 'utf8');
 
-/** The eight requests of one run, in order: each league's unpaged team list, then its rosters by row id. */
+/** The nine requests of one run, in order: each league's unpaged team list, then its rosters by row id. */
 const REQUESTS = [
   teamsUrl(2136),
   rosterUrl(9001),
   rosterUrl(9002),
   rosterUrl(9003),
+  rosterUrl(9005),
   rosterUrl(9009),
   teamsUrl(2585),
   rosterUrl(9101),
@@ -138,7 +140,7 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
     expect(ClubRostersFileSchema.safeParse(JSON.parse(text)).success).toBe(true);
   });
 
-  it('makes the same eight requests in the same order: each league\'s unpaged list, then its rosters', async () => {
+  it('makes the same nine requests in the same order: each league\'s unpaged list, then its rosters', async () => {
     const { fetchImpl, calls } = upstream();
     await run(fetchImpl);
     expect(calls.map((c) => c.url)).toEqual(REQUESTS);
@@ -272,9 +274,39 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
       [rosterUrl(9012)]: { json: fx.responses[rosterUrl(9003)] },
     });
     expect(await run(fetchImpl)).toBe(0);
-    expect(calls.map((c) => c.url)).toEqual([...REQUESTS.slice(0, 4), rosterUrl(9009), rosterUrl(9012), ...REQUESTS.slice(5)]);
-    const file = JSON.parse(readFileSync(out, 'utf8')) as { teams: Array<{ teamId: number }> };
-    expect(file.teams.map((t) => t.teamId)).toEqual([9001, 9002, 9003, 9009, 9012, 9101, 9102]);
+    expect(calls.map((c) => c.url)).toEqual([...REQUESTS.slice(0, 5), rosterUrl(9009), rosterUrl(9012), ...REQUESTS.slice(6)]);
+    const file = JSON.parse(readFileSync(out, 'utf8')) as { teams: Array<{ teamId: number; sameRoster?: number[] }> };
+    expect(file.teams.map((t) => t.teamId)).toEqual([9001, 9002, 9003, 9005, 9009, 9012, 9101, 9102]);
+    // The team entered under a second code is named on the row that was read, so its page finds the one roster; a
+    // second row of a team's own code (9007, 9011) is the same team by its code and is not named.
+    expect(file.teams.filter((t) => t.sameRoster !== undefined).map((t) => [t.teamId, t.sameRoster])).toEqual([[9009, [9013]]]);
+    expect(ClubRostersFileSchema.safeParse(file).success).toBe(true);
+  });
+
+  it('keeps an age group with no class in high school where the league\'s event file keeps it, with no class to compare on', async () => {
+    expect(await run(upstream().fetchImpl)).toBe(0);
+    const file = JSON.parse(readFileSync(out, 'utf8')) as { teams: Array<{ league: string; division: string; teamId: number; classYears: number[]; players: unknown[] }> };
+    // The 2026 league's 18s (classes 2025 and 2026): the archive event file keeps the 13s to the 18s, so the team
+    // has a page and its roster is kept, with no class.
+    const eighteens = file.teams.find((t) => t.teamId === 9005)!;
+    expect(eighteens).toMatchObject({ league: 'ncva-power-2026', division: '18s', classYears: [] });
+    expect(eighteens.players).toHaveLength(2);
+    // The 2027 league's 13s (9103): no class in high school and no page (its event file keeps the 14s up), not read.
+    expect(file.teams.some((t) => t.teamId === 9103)).toBe(false);
+    expect(file.teams.filter((t) => t.classYears.length === 0).map((t) => t.teamId)).toEqual([9005]);
+    expect(eventKeepsAge(2136, 18)).toBe(true);
+    expect(eventKeepsAge(2136, 13)).toBe(true);
+    expect(eventKeepsAge(2136, 12)).toBe(false);
+    expect(eventKeepsAge(2585, 13)).toBe(false);
+    expect(eventKeepsAge(2585, 18)).toBe(true);
+    expect(eventKeepsAge(1, 16)).toBe(false);
+  });
+
+  it('sameRosterRows names an unread row only on the read row of its registered team under another code', () => {
+    const row = (id: number, code: string, clubTeam: number | null) => ({ id, alternate_identifier: code, club_team_id: clubTeam });
+    const rows = [row(1, 'G13AAAAA1NC', 10), row(2, 'G13AAAAA2NC', 10), row(3, 'G13AAAAA1NC', 10), row(4, 'G13BBBBB1NC', null), row(5, 'G13AAAAA3NC', 10), row(6, 'G13CCCCC1NC', 11)];
+    expect([...sameRosterRows(rows, new Set([1, 4, 6]))]).toEqual([[1, [2, 5]]]);
+    expect([...sameRosterRows(rows, new Set([1, 2, 3, 4, 5, 6]))]).toEqual([]);
   });
 
   it('does not carry forward a row the read-once rule leaves unread, though an earlier copy listed players for it', async () => {
@@ -290,7 +322,7 @@ describe('scripts/fetch-club-rosters-ncva.mjs', () => {
     const { fetchImpl } = upstream({ [teamsUrl(2136)]: { json: [...rows, again] } });
     expect(await run(fetchImpl)).toBe(0);
     const file = JSON.parse(readFileSync(out, 'utf8')) as { teams: Array<{ teamId: number; carriedForward?: unknown }> };
-    expect(file.teams.map((t) => t.teamId)).toEqual([9001, 9002, 9003, 9009, 9101, 9102]);
+    expect(file.teams.map((t) => t.teamId)).toEqual([9001, 9002, 9003, 9005, 9009, 9101, 9102]);
     expect(file.teams.some((t) => t.carriedForward)).toBe(false);
     // The same copy with the row gone from the league's list: a dropped team, carried.
     writeFileSync(out, JSON.stringify(before));

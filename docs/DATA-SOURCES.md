@@ -4373,7 +4373,11 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   Read again on 2026-12-12: 591 and 600 teams, 579 and 81 listing players, and three 2027 rosters that came back
   empty carried forward with the players they listed on 2026-11-27 (README, "An emptied roster is carried forward");
   the kept copy again leaves out the three "18/17 League" rows, which the fetch's rule no longer reads: 1,188 teams,
-  7,872 players.
+  7,872 players. Since 2026-12-13 the copy is also what a club team's season page lists its roster from (DESIGN §43,
+  the owner's decision), so the fetch keeps every age group an event file keeps: the 2026 league's 18s were read that
+  day under a generic client name (one team list and 53 rosters, 1.2 s apart, no 403 or 429; 52 list players, 618
+  players) and added with no class (`classYears: []`, never compared): 1,241 teams, 8,490 players. The twelve rows of
+  the 2026 league with no USAV code are still not read: three probed that day answered an empty roster.
   Since 2026-12-06 the fetch (`scripts/fetch-club-rosters-ncva.mjs`) goes through `lib/sources/http.ts`: the
   site's descriptive User-Agent (the command runs it as the volleyball build, which the User-Agent names), a 15 s
   timeout, three tries of a 429, a 5xx, a timeout or a dropped connection (any other 4xx, or an answer that is not

@@ -12,15 +12,19 @@
  * Links. A team whose `clubSlug` names a record of the clubs file (`clubHasRecord`, the one check of every producer of a
  * team address) has a season page, and every mention of it links there; any other team is plain text everywhere. A team page links its age groups' pages, its club's page and each opponent that has a page.
  *
- * Players. A team page lists "Players from tracked high school rosters": the players on this site's varsity rosters and
- * JV lists (the rule /clubs/<slug> names players by, lib/players/clubs.ts) whose club link cites one of the team's rows
- * on the NCVA's league roster (lib/players/club-teams.ts `playersOf`), each by the roster's own spelling, with the
- * school, the grade, a link to the row on the school's team page and the sources. It is never called the team's
- * roster, and the page's title and description name no player. Read from clubs.json through the loaders, never from
- * club-rosters.json. No coach, official or staff member and no work assignment is shown anywhere.
+ * Players. A team page lists the team's "Roster" (DESIGN §43; owner decision, 2026-12-13): every player the NCVA's
+ * league roster of the team names, by the two names the kept copy holds (lib/players/league-rosters.ts, read at build
+ * time), and with them the players on this site's varsity rosters and JV lists (the rule /clubs/<slug> names players
+ * by, lib/players/clubs.ts) whose club link cites one of the team's rows on that roster (lib/players/club-teams.ts
+ * `playersOf`): each of those by her high school roster's own spelling, with the school, the grade, a link to the row
+ * on the school's team page and the sources, in place of the roster row that is hers. A player with no such link is a
+ * name and nothing more. The page's title and description name no player. No coach, official or staff member and no
+ * work assignment is shown anywhere.
  */
 import { getClub, clubDisplayName, getAffiliatedPlayer, getJvClubAffiliations, getVarsityClubAffiliations, type ClubAffiliation } from '../../lib/players/clubs';
 import { joinClubTeams } from '../../lib/players/club-teams';
+import { leagueRosters, rosterOfRows, type LeagueRosters } from '../../lib/players/league-rosters';
+import { nameKey } from '../../lib/players/name-compare';
 import { getEnrichedTeamRoster } from '../../lib/players/rosters';
 import { dateWithYear, gradeWord, longDate, monthDay, timeOfDayPT, toLocalTimestamp } from '../../lib/format';
 import {
@@ -590,6 +594,27 @@ export interface TeamPlayerView {
   sources: { label: string; url: string }[];
 }
 
+/** One line of a team's roster: a player the league roster names, or a tracked player whose club link cites the team. */
+export interface TeamRosterRowView {
+  key: string;
+  /** A tracked player's name as her high school roster spells it; any other player's as the league roster does. */
+  name: string;
+  /** Her row on this site (school, grade, status, sources) when a club link ties her to the team; null for a name alone. */
+  player: TeamPlayerView | null;
+}
+
+/** A team's roster for its season page (DESIGN §43). */
+export interface TeamRosterView {
+  /** Every player, by last name: the league roster's rows and the tracked players whose links cite the team. */
+  rows: TeamRosterRowView[];
+  /** How many rows carry a school. */
+  withSchool: number;
+  /** Whether this site's copy of the league's rosters has one for the team. */
+  kept: boolean;
+  /** 'Roster as of Dec 12, 2026, from the NCVA’s team roster on TM2Sign.', or what stands in for it; null with no copy. */
+  stamp: string | null;
+}
+
 /** One event of the team's season: its standing and its matches. */
 export interface TeamEventView {
   key: string;
@@ -625,7 +650,10 @@ export interface TeamView {
   /** Whether any match of the team is held back (a round whose results are not public). */
   anyHidden: boolean;
   hasStanding: boolean;
+  /** The tracked players whose club links cite the team: the rows of `roster` with a school, and the club page's list. */
   players: TeamPlayerView[];
+  /** The team's roster: every player the league roster names, and `players`. */
+  roster: TeamRosterView;
   /** 'varsity rosters and JV lists' */
   rosters: string;
   canonical: string;
@@ -685,6 +713,13 @@ export function teamPlayers(entry: NcvaEventEntry, team: NcvaTeam): TeamPlayerVi
  * player once a school, by every listed tie citing a row of the team in any of the events.
  */
 export function seasonPlayers(events: readonly { entry: NcvaEventEntry; team: NcvaTeam }[]): TeamPlayerView[] {
+  return trackedPlayers(events).map((x) => x.row);
+}
+
+/** `seasonPlayers`' rows, each with the names the team's league roster may list her under and her place in the order. */
+function trackedPlayers(
+  events: readonly { entry: NcvaEventEntry; team: NcvaTeam }[],
+): { row: TeamPlayerView; sort: readonly [string, string, string]; listedAs: string[] }[] {
   const join = clubTeamJoin(ncvaEvents());
   const ids = new Set(events.flatMap(({ entry, team }) => join.playersOf(entry.info.key, entry.season, team.slug)));
   if (ids.size === 0) return [];
@@ -698,8 +733,9 @@ export function seasonPlayers(events: readonly { entry: NcvaEventEntry; team: Nc
       .filter((c) => c.result.kind === 'team' && here.has(`${c.result.eventKey}\n${c.result.season}\n${c.result.teamSlug}`))
       .map((c) => citeKey(c.playerId, c.tieClub, c.url, c.sourceDate)),
   );
-  const cites = (a: ClubAffiliation) =>
-    a.sources.some((s) => s.kind === 'league-roster' && resolved.has(citeKey(a.playerId, a.club, s.url, s.sourceDate ?? null)));
+  const citing = (a: ClubAffiliation) =>
+    a.sources.filter((s) => s.kind === 'league-roster' && resolved.has(citeKey(a.playerId, a.club, s.url, s.sourceDate ?? null)));
+  const cites = (a: ClubAffiliation) => citing(a).length > 0;
   const anchors = new Map<string, ReadonlyMap<string, string>>();
   const anchorOf = (school: ClubAffiliation['teamSlug'], key: string) => {
     if (!anchors.has(school)) anchors.set(school, playerAnchors(getEnrichedTeamRoster(school)?.players ?? []));
@@ -727,6 +763,8 @@ export function seasonPlayers(events: readonly { entry: NcvaEventEntry; team: Nc
       );
       return {
         sort: [p.lastName ?? p.fullName, p.fullName, schoolName(t.a.teamSlug)] as const,
+        // The name the roster lists her under: the one a citing source gives (`rosterName`), else her row's own.
+        listedAs: [...new Set([...ties.flatMap((x) => citing(x.a).map((s) => s.rosterName ?? x.a.fullName)), p.fullName])],
         row: {
           key: `${t.jv ? 'jv-' : ''}${t.a.teamSlug}-${t.a.playerId}`,
           name: p.fullName,
@@ -741,8 +779,58 @@ export function seasonPlayers(events: readonly { entry: NcvaEventEntry; team: Nc
         },
       };
     })
-    .sort((x, y) => x.sort[0].localeCompare(y.sort[0]) || x.sort[1].localeCompare(y.sort[1]) || x.sort[2].localeCompare(y.sort[2]))
-    .map((x) => x.row);
+    .sort(bySortKeys);
+}
+
+const bySortKeys = (x: { sort: readonly [string, string, string] }, y: { sort: readonly [string, string, string] }): number =>
+  x.sort[0].localeCompare(y.sort[0]) || x.sort[1].localeCompare(y.sort[1]) || x.sort[2].localeCompare(y.sort[2]);
+
+/** 'Dec 12, 2026': a calendar day (YYYY-MM-DD) or an instant's Pacific day. */
+function rosterDay(at: string): string {
+  return dateWithYear(/^\d{4}-\d{2}-\d{2}$/.test(at) ? at : toLocalTimestamp(at));
+}
+
+/**
+ * A team's roster for its season page (DESIGN §43): the players the league roster of any of its rows names
+ * (`rosterOfRows`, over the events of its season), and the tracked players whose club links cite the team
+ * (`seasonPlayers`). A tracked player takes the place of the roster row that is hers: the first row, not yet taken, of
+ * a name her link says the roster lists her under (by `nameKey`); one the roster does not list under any such name
+ * (the roster changed since the link was made; the weekly roster check reports it) is listed all the same, her link
+ * standing until a person moves it. By last name, then name; a tracked player by her high school row's.
+ */
+export function seasonRoster(
+  events: readonly { entry: NcvaEventEntry; team: NcvaTeam }[],
+  rosters: LeagueRosters = leagueRosters(),
+): TeamRosterView {
+  const tracked = trackedPlayers(events);
+  const season = events[0].entry.season;
+  const roster = rosterOfRows(rosters, season, [...new Set(events.flatMap(({ team }) => team.rows.map((r) => r.id)))]);
+  const taken = new Set<number>();
+  for (const t of tracked) {
+    const keys = new Set(t.listedAs.map(nameKey).filter((k) => k !== ''));
+    const at = roster.players.findIndex((p, i) => !taken.has(i) && keys.has(nameKey(p.name)));
+    if (at >= 0) taken.add(at);
+  }
+  const rows = [
+    ...tracked.map((t) => ({ sort: t.sort, row: { key: t.row.key, name: t.row.name, player: t.row } })),
+    ...roster.players.flatMap((p, i) =>
+      taken.has(i) ? [] : [{ sort: [p.lastName || p.name, p.name, ''] as const, row: { key: `roster-${i}`, name: p.name, player: null } }],
+    ),
+  ]
+    .sort(bySortKeys)
+    .map((x): TeamRosterRowView => x.row);
+  const source = 'the NCVA’s team roster on TM2Sign';
+  return {
+    rows,
+    withSchool: tracked.length,
+    kept: roster.kept,
+    stamp:
+      !roster.kept || rosters.fetchedAt === null
+        ? null
+        : roster.lastListed !== null
+          ? `Roster as ${source} last listed it, on ${rosterDay(roster.lastListed)}; on ${rosterDay(rosters.fetchedAt)} it listed no player.`
+          : `Roster as of ${rosterDay(rosters.fetchedAt)}, from ${source}.`,
+  };
 }
 
 /** The players a team season page lists, by its address. */
@@ -784,6 +872,7 @@ export function buildTeamView(clubSlug: string, season: string, teamSlug: string
     anyHidden: events.some((e) => e.hiddenNote !== null),
     hasStanding: events.some((e) => e.hasStanding),
     players: seasonPlayers(found),
+    roster: seasonRoster(found),
     rosters,
     canonical: teamPath(season, found[0].team, clubHasRecord)!,
     aliases: [...new Set(found.flatMap((f) => aliasesOf(season, f.team)))],
