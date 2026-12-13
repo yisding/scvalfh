@@ -18,6 +18,7 @@ import {
   compareLabels,
   formerSlugRedirects,
   fromSide,
+  orderStandings,
   leagueOf,
   matchNumber,
   ordinal,
@@ -540,5 +541,50 @@ describe('scores and points as given', () => {
   it('prints a league score as given, fractions too', () => {
     expect(scoreWords(441.75)).toBe('441.75');
     expect(scoreWords(300)).toBe('300');
+  });
+});
+
+describe('the order of an age group’s standings', () => {
+  const round = (id: number, order: number) => ({ id, ageGroupId: 1, name: `Round ${order}`, abbreviation: `R${order}`, order, resultsPublic: true, standingsRound: false });
+  const rounds = [round(10, 1), round(11, 2), round(12, 3)];
+  const line = (team: number, place: number | null, finishes: (number | null)[], score: number | null = 0) => ({
+    ageGroupId: 1,
+    team,
+    place,
+    score,
+    rounds: finishes.flatMap((finish, i) => (finish === undefined ? [] : [{ roundId: 10 + i, groupId: 20 + i, finish, score: null }])),
+  });
+
+  it('keeps the NCVA’s order and places where any line carries a league point', () => {
+    const lines = [line(1, 1, [3, 2], 600), line(2, 2, [1, 1], 300)];
+    expect(orderStandings(lines, rounds)).toEqual({ standings: lines, order: { kind: 'points' } });
+  });
+
+  it('orders by the last finish where no line has a point, the later round first on a tie, a line with no finish last', () => {
+    const lines = [
+      // The NCVA's pool order: places that rank no one.
+      line(1, 1, [1, 1, 4]),
+      line(2, 2, [24, 24, 24]),
+      line(3, 3, [2, 7, 1]),
+      line(4, 4, [5]), // Round 1 only: its 5th there
+      line(5, 5, [6, 9, 5]), // 5th in Round 3: ahead of the team whose 5th is in Round 1
+      line(6, 6, []),
+      line(7, 7, [9, 8, 2]),
+    ];
+    const { standings, order } = orderStandings(lines, rounds);
+    expect(standings.map((s) => [s.team, s.place])).toEqual([[3, 1], [7, 2], [1, 3], [5, 4], [4, 5], [2, 6], [6, null]]);
+    expect(order).toEqual({ kind: 'last-finish', round: rounds[2] });
+    // The lines are kept, each but its place as given.
+    expect(standings.find((s) => s.team === 2)).toEqual({ ...lines[1], place: 6 });
+  });
+
+  it('gives a tie, to the last of its finishes, one place, in the file’s order', () => {
+    const lines = [line(1, 1, [3, 2]), line(2, 2, [1, 2]), line(3, 3, [1, 1]), line(4, 4, [1, 2])];
+    expect(orderStandings(lines, rounds).standings.map((s) => [s.team, s.place])).toEqual([[3, 1], [2, 2], [4, 2], [1, 4]]);
+  });
+
+  it('names no round when no line has a finish', () => {
+    expect(orderStandings([line(1, 1, [null])], rounds)).toEqual({ standings: [line(1, null, [null])], order: { kind: 'last-finish', round: null } });
+    expect(orderStandings([], rounds)).toEqual({ standings: [], order: { kind: 'last-finish', round: null } });
   });
 });

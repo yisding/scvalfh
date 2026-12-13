@@ -6044,7 +6044,8 @@ address. A round whose results are not public has no page; the age group page li
   14s' page, a quarter of it). It stays a table to a screen reader, each round cell under its own column head
   (tests/ui/club-league-names.test.ts).
 - **Every number is the file's.** Standings in the NCVA's order, with place, finish and league score as given
-  (fractions as given; no tiebreak is recomputed). For each round with a column, each team's finish and, when any
+  (fractions as given; no tiebreak is recomputed), where the NCVA gives league points; in an age group where it gives
+  none, by each team's last finish, with that order's places (§41.12). For each round with a column, each team's finish and, when any
   line has a non-zero score, the points it earned there (the 18 Championship's are all 0, so it has no points
   column). Pool tables count matches and sets won and lost from the matches (`poolTable`); a split match (one set
   each) counts in sets for both sides and in matches for neither, and prints "1-1" with no word. A finish prints
@@ -6448,6 +6449,35 @@ The event has no club pages: a team page's club link leads to `/clubs/<slug>`, w
 their own pages list (none from a hidden round) and the stamp, and its players under their teams (§17.7). A team's
 players on the club page and on the team's page are one list (`teamSeasonPlayers`), and its name one title (`teamTitle`). `checkLeaguePages`
 counts the club pages among the league pages that must hold their data (521 on the 2025-26 file: 473 and 48 club pages).
+
+### 41.12 Standings best first where the NCVA gives no points (2026-12-13)
+
+The NCVA's place is a ranking only where its lines carry league points. In the 2026 file, the 13s to 16s and the 18/17
+League have league rounds, and their lines are in points order, place 1 to the last, with no total under one below it.
+The 17 and 18 Championship have no league round: every total is 0, and the NCVA lists the teams in the order of the
+first round's pools, which were filled in a zig-zag of seeds (Pool 1 holds seeds 1, 24 and 25, Pool 2 holds 2, 23 and 26,
+and so on). Its "place 2" in the 18s was Lakas 18 Power, 24th in all three rounds, and the winner of the final brackets,
+UVA 18 Matt, was its 13th. Printed as given, that order read as a ranking and was none.
+
+- **The rule** (`orderStandings`, lib/ncva/club-season.ts). Where any line carries a league point (a non-zero total
+  or a round's score, the test the Score column already used), the lines keep the NCVA's order and places. Where none
+  does, the lines are ordered by each team's finish in the last round it has one in. An age group's finishes are on one
+  scale: the 18 Championship's Round 3 places its four Championship brackets 1 to 36 and its Challenger brackets 37 to
+  55, so a last finish ranks a team against every other. On a tie, the finish in the later round ranks first, then
+  the finish in the round before, and so on. Lines still tied keep the file's order and share a place (1, 2, 2, 4). A
+  line with no finish goes last with no place. Each place is then the order's own, not the file's. Every finish and
+  score is still as given, and no points total is computed.
+- **Everywhere at once.** The index (`leagueOf`) holds the ordered lines, so the age group page, a team's standing
+  line, the club page's lines and the hub's top three (`standingsTop`) all read one order and one set of places.
+  `teamSeason` reads a team's line from the index, not the file.
+- **The page says whose order it is.** A points age group keeps its note and caption ("in the NCVA’s order"). A
+  last-finish age group's note says that the NCVA gives no points and its own list follows the first round's pools,
+  that the order is the site's, by each team's finish in the last round it played, and which round that is ("Round 3
+  for all but one team" in the 17s, where Apex 17 played Round 1 only and its 50th there places it). The caption
+  says the same, and the team page's line reads "Place 1 of 55, by finish in the last round played".
+- **The 2026 result.** 18 Championship: UVA 18 Matt, Academy West 18 National, Vision 18 Blue. 17 Championship:
+  Vision 17 Gold, Absolute 17 Black, VVA 17-Wiechmann. In both, the places run 1 to the last with no gap or tie
+  (tests/ncva-club-season-data.test.ts).
 
 ## 42. Launch: the NCVA league's refresh and the club season's scope text (2026-12-12)
 

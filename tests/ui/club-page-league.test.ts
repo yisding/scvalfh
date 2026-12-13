@@ -52,6 +52,7 @@ describe('the club pages with their league teams in the volleyball build', () =>
   let entries: readonly import('../../lib/ncva/ncva').NcvaEventEntry[];
   let buildTeamView: typeof import('../../components/club-season/league-view').buildTeamView;
   let clubLeagueView: typeof import('../../components/clubs/club-league-view').clubLeagueView;
+  let leagueOf: typeof import('../../lib/ncva/club-season').leagueOf;
   let madeTeamPages: Set<string>;
   let indexHtml = '';
   let indexLines: Map<string, string[]>;
@@ -68,6 +69,7 @@ describe('the club pages with their league teams in the volleyball build', () =>
     const seasonView = await import('../../components/club-season/league-view');
     const { getClubSlugs } = await import('../../lib/players/clubs');
     const { ncvaEvents } = await import('../../lib/ncva/ncva');
+    ({ leagueOf } = await import('../../lib/ncva/club-season'));
 
     // The gate's own exemptions (scripts/assert-copy.ts PROPER_NOUNS): a league team's or club's name, and what a club's
     // own site says of itself (its description, programs and pages: a club that also runs a boys' program).
@@ -268,7 +270,7 @@ describe('the club pages with their league teams in the volleyball build', () =>
     return [...out.values()];
   };
 
-  it('prints each team’s places as the file’s standings give them, out of its own age group’s count', () => {
+  it('prints each team’s places as its age group’s standings give them, out of its own age group’s count', () => {
     let checked = 0;
     let otherAgeGroup = 0;
     let twoRows = 0;
@@ -280,7 +282,8 @@ describe('the club pages with their league teams in the volleyball build', () =>
         const expected: string[] = [];
         for (const { entry, team } of r.teams) {
           for (const row of team.rows) {
-            const inAg = entry.file.standings.filter((x) => x.ageGroupId === row.ageGroupId);
+            // The index's lines: the places the age group page prints (the site's where the NCVA gives no points, DESIGN §41.12).
+            const inAg = leagueOf(entry.file).ageGroups.find((a) => a.ageGroup.id === row.ageGroupId)?.standings ?? [];
             if (inAg.length === 0) continue;
             const line = inAg.find((x) => x.team === row.id);
             expected.push(!line ? 'not in the ncva’s standings' : line.place === null ? 'no place given' : `place ${line.place} of ${inAg.length}`);
