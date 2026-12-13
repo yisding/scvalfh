@@ -1,0 +1,468 @@
+{
+  "calendarId": "infinity-spring-fling-2026",
+  "capturedOn": "2026-12-13",
+  "clubNote": "Fly19 Black is Fly Field Hockey Club’s U19 team, the Impact teams NorCal Impact’s and the Infinity teams the host club’s: each club’s own page lists the Spring Fling.",
+  "divisions": [
+    {
+      "format": "7v7",
+      "games": [
+        {
+          "date": "2026-05-03",
+          "field": "Field 1",
+          "label": null,
+          "number": null,
+          "pool": "Round robin",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Infinity Silver",
+              "seed": null,
+              "team": "infinity-silver"
+            },
+            {
+              "label": "Fly19 Black",
+              "seed": null,
+              "team": "fly19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Field 2",
+          "label": null,
+          "number": null,
+          "pool": "Round robin",
+          "score": [
+            1,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Impact Cheetahs",
+              "seed": null,
+              "team": "impact-cheetahs"
+            },
+            {
+              "label": "Impact Badgers",
+              "seed": null,
+              "team": "impact-badgers"
+            }
+          ],
+          "stage": "pool",
+          "time": "08:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Field 1",
+          "label": null,
+          "number": null,
+          "pool": "Round robin",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Fly19 Black",
+              "seed": null,
+              "team": "fly19-black"
+            },
+            {
+              "label": "Infinity Bronze",
+              "seed": null,
+              "team": "infinity-bronze"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:00",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Field 1",
+          "label": null,
+          "number": null,
+          "pool": "Round robin",
+          "score": [
+            2,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Impact Cheetahs",
+              "seed": null,
+              "team": "impact-cheetahs"
+            },
+            {
+              "label": "Infinity Silver",
+              "seed": null,
+              "team": "infinity-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": null
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Field 2",
+          "label": null,
+          "number": null,
+          "pool": "Round robin",
+          "score": [
+            0,
+            2
+          ],
+          "sides": [
+            {
+              "label": "Infinity Bronze",
+              "seed": null,
+              "team": "infinity-bronze"
+            },
+            {
+              "label": "Impact Badgers",
+              "seed": null,
+              "team": "impact-badgers"
+            }
+          ],
+          "stage": "pool",
+          "time": "09:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Field 1",
+          "label": null,
+          "number": null,
+          "pool": "Round robin",
+          "score": [
+            2,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Impact Cheetahs",
+              "seed": null,
+              "team": "impact-cheetahs"
+            },
+            {
+              "label": "Infinity Bronze",
+              "seed": null,
+              "team": "infinity-bronze"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Field 2",
+          "label": null,
+          "number": null,
+          "pool": "Round robin",
+          "score": [
+            0,
+            3
+          ],
+          "sides": [
+            {
+              "label": "Infinity Silver",
+              "seed": null,
+              "team": "infinity-silver"
+            },
+            {
+              "label": "Impact Badgers",
+              "seed": null,
+              "team": "impact-badgers"
+            }
+          ],
+          "stage": "pool",
+          "time": "10:20",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Field 1",
+          "label": null,
+          "number": null,
+          "pool": "Round robin",
+          "score": [
+            1,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Fly19 Black",
+              "seed": null,
+              "team": "fly19-black"
+            },
+            {
+              "label": "Impact Cheetahs",
+              "seed": null,
+              "team": "impact-cheetahs"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:00",
+          "winner": null
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Field 3",
+          "label": null,
+          "number": null,
+          "pool": "Round robin",
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Infinity Bronze",
+              "seed": null,
+              "team": "infinity-bronze"
+            },
+            {
+              "label": "Infinity Silver",
+              "seed": null,
+              "team": "infinity-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": 1
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Field 2",
+          "label": null,
+          "number": null,
+          "pool": "Round robin",
+          "score": [
+            0,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Impact Badgers",
+              "seed": null,
+              "team": "impact-badgers"
+            },
+            {
+              "label": "Fly19 Black",
+              "seed": null,
+              "team": "fly19-black"
+            }
+          ],
+          "stage": "pool",
+          "time": "11:40",
+          "winner": null
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Field 1",
+          "label": null,
+          "number": null,
+          "pool": "Round robin",
+          "score": [
+            3,
+            0
+          ],
+          "sides": [
+            {
+              "label": "Impact Cheetahs",
+              "seed": null,
+              "team": "impact-cheetahs"
+            },
+            {
+              "label": "Infinity Silver",
+              "seed": null,
+              "team": "infinity-silver"
+            }
+          ],
+          "stage": "pool",
+          "time": "12:20",
+          "winner": 0
+        },
+        {
+          "date": "2026-05-03",
+          "field": "Field 1",
+          "label": "Final",
+          "number": null,
+          "pool": null,
+          "score": [
+            0,
+            1
+          ],
+          "sides": [
+            {
+              "label": "Impact Badgers",
+              "seed": null,
+              "team": "impact-badgers"
+            },
+            {
+              "label": "Fly19 Black",
+              "seed": null,
+              "team": "fly19-black"
+            }
+          ],
+          "stage": "final",
+          "time": "12:40",
+          "winner": 1
+        }
+      ],
+      "name": "U19 Girls",
+      "note": "A round robin, then the final between the top two: Fly19 Black beat Impact Badgers 1–0.",
+      "placements": [
+        {
+          "place": 1,
+          "team": "fly19-black"
+        },
+        {
+          "place": 2,
+          "team": "impact-badgers"
+        }
+      ],
+      "pools": [
+        {
+          "name": "Round robin",
+          "rows": [
+            {
+              "ga": 1,
+              "gd": null,
+              "gf": 7,
+              "l": 0,
+              "pts": 10,
+              "t": 1,
+              "team": "impact-badgers",
+              "w": 3
+            },
+            {
+              "ga": 1,
+              "gd": null,
+              "gf": 5,
+              "l": 0,
+              "pts": 8,
+              "t": 2,
+              "team": "fly19-black",
+              "w": 2
+            },
+            {
+              "ga": 6,
+              "gd": null,
+              "gf": 9,
+              "l": 1,
+              "pts": 8,
+              "t": 2,
+              "team": "impact-cheetahs",
+              "w": 2
+            },
+            {
+              "ga": 9,
+              "gd": null,
+              "gf": 3,
+              "l": 3,
+              "pts": 4,
+              "t": 1,
+              "team": "infinity-silver",
+              "w": 1
+            },
+            {
+              "ga": 8,
+              "gd": null,
+              "gf": 1,
+              "l": 4,
+              "pts": 0,
+              "t": 0,
+              "team": "infinity-bronze",
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "slug": "u19-girls",
+      "teams": [
+        {
+          "club": "fly-fhc",
+          "key": "fly19-black",
+          "name": "Fly19 Black"
+        },
+        {
+          "club": "norcal-impact",
+          "key": "impact-badgers",
+          "name": "Impact Badgers"
+        },
+        {
+          "club": "norcal-impact",
+          "key": "impact-cheetahs",
+          "name": "Impact Cheetahs"
+        },
+        {
+          "club": "infinity",
+          "key": "infinity-bronze",
+          "name": "Infinity Bronze"
+        },
+        {
+          "club": "infinity",
+          "key": "infinity-silver",
+          "name": "Infinity Silver"
+        }
+      ]
+    }
+  ],
+  "end": null,
+  "id": "infinity-spring-fling-2026",
+  "kind": "tournament",
+  "name": "2026 Infinity Spring Fling",
+  "next": {
+    "calendarId": "infinity-spring-fling-2027",
+    "href": null
+  },
+  "notes": [
+    "Only the U19 division’s results were posted, on PlayPass. The U16, U14, U12 and U10 divisions (24 teams in all, Stick Together reported) published none.",
+    "The U19 teams played a round robin, then the top two met in the final. A 3rd-place game was announced but none is posted.",
+    "The table is PlayPass’s, “Ordered by: points, head-to-head, goals difference, goals for, goals against”; it prints no goal difference column."
+  ],
+  "organizer": "Infinity Sports Club",
+  "place": "Gilroy, Calif.",
+  "region": "norcal",
+  "resultsUrl": "https://playpass.com/infinitysportsclub/u19-RiseXTN",
+  "series": "infinity-spring-fling",
+  "sources": [
+    {
+      "quote": "Fly19 Black Beat Impact Badgers 1–0 in the final",
+      "url": "https://playpass.com/infinitysportsclub/u19-RiseXTN",
+      "what": "PlayPass, the Spring Fling’s U19 division"
+    },
+    {
+      "quote": "4 Games Each-Round Robin Play- Seed 1 v Seed 2- Championship Game, Seed 3 v Seed 4- 3rd Place Game, 1 Champion",
+      "url": "https://playpass.com/infinitysportsclub/u19-RiseXTN",
+      "what": "PlayPass, the U19 division’s format"
+    },
+    {
+      "quote": "Ordered by: points, head-to-head, goals difference, goals for, goals against",
+      "url": "https://playpass.com/api/schedules/RiseXTN/standings",
+      "what": "PlayPass, the U19 round-robin table"
+    },
+    {
+      "quote": "Spring Fling Field Hockey Tournament May 3, 2026",
+      "url": "https://playpass.com/infinitysportsclub/spring-fling-field-hockey-tournament-AJjhcip",
+      "what": "PlayPass, the Spring Fling’s event page"
+    },
+    {
+      "quote": "Infinity hosted their annual Spring Fling with 24 teams across multiple divisions",
+      "url": "https://www.sticktogetherfh.com/tournaments-wrap-up-summer-season-begins/",
+      "what": "Stick Together’s newsletter of May 7, 2026"
+    }
+  ],
+  "start": "2026-05-03",
+  "venue": "Gilroy High School"
+}

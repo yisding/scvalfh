@@ -16,6 +16,8 @@
  * contract read by plain bash against any of the three servers.
  */
 
+import path from 'node:path';
+
 import { getClub, getClubSlugs } from '../../lib/players/clubs';
 import { festivalClubSlugs, festivalDivisionSlugs, festivalTeamSlugs } from '../../lib/festival/festival';
 import { gameSlug } from '../../lib/game-slug';
@@ -23,7 +25,8 @@ import { gameAliasTable } from '../../lib/game-urls';
 import { getJvGameSlugs } from '../../lib/jv/jv';
 import { getFreshmanGameSlugs, hasFreshmanLevel } from '../../lib/freshman/freshman';
 import { LEAGUE_IDS, TOURNAMENT_LEAGUE_IDS } from '../../lib/leagues';
-import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_FESTIVAL, HAS_RECRUITING } from '../../lib/sports/current';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_CLUB_LEAGUE, HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_RECRUITING } from '../../lib/sports/current';
+import { readPastEditions } from '../../lib/past-results/past-results';
 import { fromSide, leagueOf, pointsWords, resultsShown, teamPath } from '../../lib/ncva/club-season';
 import { ncvaEvents, pacificDay, type NcvaEventEntry } from '../../lib/ncva/ncva';
 import { TEAMS } from '../../lib/teams';
@@ -56,6 +59,7 @@ const ALL_FIXED_PAGES = [
   'shootingstar/clubs',
   'winterescape',
   'sunshine',
+  'club-results',
 ] as const;
 
 /**
@@ -87,6 +91,7 @@ export const FIXED_PAGES = ALL_FIXED_PAGES.filter(
     (HAS_CLUB_HUB || p !== 'club-season') &&
     (HAS_CLUB_LEAGUE || p !== 'club-season/your-teams') &&
     (HAS_FESTIVAL || !FESTIVAL_PAGES.includes(p)) &&
+    (HAS_CLUB_RESULTS || p !== 'club-results') &&
     (hasFreshmanLevel() || p !== 'freshman'),
 );
 
@@ -122,6 +127,8 @@ export const SKIPPED_ROUTES: readonly string[] = [
       ]),
   // The January 2027 events' pre-event pages (DESIGN §38).
   ...(HAS_FESTIVAL ? [] : ['/winterescape', '/sunshine']),
+  // Last season's club results (DESIGN §44): field hockey's; any other build renders the hub as a 404 and has no params.
+  ...(HAS_CLUB_RESULTS ? [] : ['/club-results', '/club-results/:edition', '/club-results/:edition/:division']),
   // The NCVA league's pages (DESIGN §41): volleyball's; any other build has no params.
   ...(HAS_CLUB_LEAGUE
     ? []
@@ -163,6 +170,9 @@ export interface ExpectedFamilies {
   starDivisions: readonly string[];
   starClubs: readonly string[];
   starTeams: readonly string[];
+  /** /club-results (DESIGN §44): every archived edition (`club-results/<edition>`) and division (`<edition>/<division>`). */
+  pastEditions: readonly string[];
+  pastDivisions: readonly string[];
   /**
    * The NCVA league's pages (DESIGN §41), as paths without `.html`: each age group's
    * (`club-season/<season>/<key>/<age group>`), each round's with public results (`…/<age group>/<round>`) and each
@@ -227,6 +237,9 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
     fail(`snapshot tournament leagues [${snapshotTournament.join(', ')}] ≠ TOURNAMENT_LEAGUE_IDS [${tournament.join(', ')}]`);
   }
 
+  // Read from the repository, not the working directory: the gate's own test runs it from a scratch folder.
+  const pastEditions = HAS_CLUB_RESULTS ? readPastEditions(path.resolve(import.meta.dirname, '..', '..')) : [];
+
   return {
     leagueIds: [...LEAGUE_IDS],
     tournament,
@@ -244,6 +257,8 @@ export function expectedFamilies(snapshot: Snapshot, fail: (msg: string) => void
     starDivisions: HAS_FESTIVAL ? festivalDivisionSlugs('shootingstar') : [],
     starClubs: HAS_FESTIVAL ? festivalClubSlugs('shootingstar') : [],
     starTeams: HAS_FESTIVAL ? festivalTeamSlugs('shootingstar') : [],
+    pastEditions: pastEditions.map((e) => e.id),
+    pastDivisions: pastEditions.flatMap((e) => e.divisions.map((d) => `${e.id}/${d.slug}`)),
     ...leagueFamilies(HAS_CLUB_LEAGUE ? ncvaEvents() : []),
   };
 }
@@ -480,6 +495,9 @@ export function makeFamilyChecker(
     family('shootingstar', expected.starDivisions, { og: false });
     family('shootingstar/clubs', expected.starClubs, { og: false });
     family('shootingstar/teams', expected.starTeams, { og: false });
+    // Last season's club results (DESIGN §44), on the root OG card: one page per edition, then each edition's divisions.
+    family('club-results', expected.pastEditions, { og: false });
+    nested('club-results divisions', /^club-results\/[^/]+\/[^/]+$/, expected.pastDivisions.map((p) => `club-results/${p}`));
     // The NCVA league's pages (DESIGN §41), all on the root OG card: nested families, checked by full path.
     // `day` is no event's key (lib/ncva/events.ts), so `club-season/<season>/day/<date>` is the day pages' alone.
     nested('club-season age groups', /^club-season\/[^/]+\/(?!day\/)[^/]+\/[^/]+$/, expected.leagueAgeGroups);

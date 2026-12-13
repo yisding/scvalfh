@@ -1,0 +1,83 @@
+{
+  "calendarId": null,
+  "capturedOn": "2026-12-13",
+  "clubNote": "San Jose Khalsa (SJK on the league’s fixture list) is the San Jose Khalsa club’s team.",
+  "divisions": [
+    {
+      "format": null,
+      "games": [],
+      "name": "Men",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "san-jose-khalsa"
+        }
+      ],
+      "pools": [],
+      "slug": "men",
+      "teams": [
+        {
+          "club": null,
+          "key": "eagles",
+          "name": "Eagles"
+        },
+        {
+          "club": null,
+          "key": "palo-alto",
+          "name": "Palo Alto"
+        },
+        {
+          "club": null,
+          "key": "san-francisco",
+          "name": "San Francisco"
+        },
+        {
+          "club": "sj-khalsa",
+          "key": "san-jose-khalsa",
+          "name": "San Jose Khalsa"
+        },
+        {
+          "club": null,
+          "key": "sharks",
+          "name": "Sharks"
+        }
+      ]
+    }
+  ],
+  "end": "2026-05-09",
+  "id": "bafha-mens-league-2026",
+  "kind": "league",
+  "name": "BAFHA men’s league, 2026",
+  "next": {
+    "calendarId": "bafha-mens-league",
+    "href": null
+  },
+  "notes": [
+    "BAFHA posted only its fixture list, with no scores or table, and points to its Facebook page for updates. Stick Together named the champion in passing."
+  ],
+  "organizer": "Bay Area Field Hockey Association",
+  "place": "Stanford, Calif.",
+  "region": "norcal",
+  "resultsUrl": null,
+  "series": "bafha-mens-league",
+  "sources": [
+    {
+      "quote": "The 2026 BAFHA season is underway! Initial schedule is below. For now, check the BAFHA Facebook page for updates.",
+      "url": "https://bafha.org/schedule/matches/",
+      "what": "BAFHA’s schedule page"
+    },
+    {
+      "quote": "2026 BAFHA Schedule ... Week 6 Stanford Saturday May 9 9:00 AM Playoffs vs.",
+      "url": "https://bafha.org/new/wp-content/uploads/BAFHA_schedule_20260310.jpg",
+      "what": "BAFHA’s 2026 fixture list (an image)"
+    },
+    {
+      "quote": "In Super Men, San Jose Khalsa (this season's BAFHA champions) took silver, falling to Moorpark's own Bulldogs in the final.",
+      "url": "https://www.sticktogetherfh.com/celebrating-our-seniors-and-one-year-of-stick-together/",
+      "what": "Stick Together’s report of the Cal Cup"
+    }
+  ],
+  "start": "2026-03-22",
+  "venue": "Stanford University"
+}

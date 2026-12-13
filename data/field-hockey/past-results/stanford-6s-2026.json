@@ -1,0 +1,101 @@
+{
+  "calendarId": "stanford-6s-2026",
+  "capturedOn": "2026-12-13",
+  "clubNote": "NorCal Impact’s team is the club’s U14 team, as Stick Together names it.",
+  "divisions": [
+    {
+      "format": "6v6",
+      "games": [],
+      "name": "U14 Co-Ed",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "norcal-impact"
+        }
+      ],
+      "pools": [],
+      "slug": "u14-co-ed",
+      "teams": [
+        {
+          "club": "norcal-impact",
+          "key": "norcal-impact",
+          "name": "NorCal Impact"
+        }
+      ]
+    },
+    {
+      "format": "6v6",
+      "games": [],
+      "name": "Adults Women",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "the-olympic-club"
+        }
+      ],
+      "pools": [],
+      "slug": "women",
+      "teams": [
+        {
+          "club": null,
+          "key": "the-olympic-club",
+          "name": "The Olympic Club"
+        }
+      ]
+    },
+    {
+      "format": "6v6",
+      "games": [],
+      "name": "Adults Men",
+      "note": null,
+      "placements": [
+        {
+          "place": 1,
+          "team": "eagles-fhc"
+        }
+      ],
+      "pools": [],
+      "slug": "men",
+      "teams": [
+        {
+          "club": null,
+          "key": "eagles-fhc",
+          "name": "Eagles FHC"
+        }
+      ]
+    }
+  ],
+  "end": "2026-04-05",
+  "id": "stanford-6s-2026",
+  "kind": "tournament",
+  "name": "2026 Stanford 6s",
+  "next": {
+    "calendarId": "stanford-6s-2027",
+    "href": null
+  },
+  "notes": [
+    "No scores, schedules or tables were published. Stick Together named three of the champions, the ones here; the U12, U16 and U19 girls’ and the boys’ divisions’ champions were not named.",
+    "Games were 6v6: “5 outfield players and a goalkeeper OR 6 outfield players if no goalkeeper”."
+  ],
+  "organizer": "Stanford Field Hockey Camps",
+  "place": "Stanford, Calif.",
+  "region": "norcal",
+  "resultsUrl": null,
+  "series": "stanford-6s",
+  "sources": [
+    {
+      "quote": "Stanford's 6s saw champions crowned across all age groups—from NorCal Impact's U14 squad to The Olympic Club women to Eagles FHC men.",
+      "url": "https://www.sticktogetherfh.com/tournaments-wrap-up-summer-season-begins/",
+      "what": "Stick Together’s newsletter of May 7, 2026"
+    },
+    {
+      "quote": "5 outfield players and a goalkeeper OR 6 outfield players if no goalkeeper",
+      "url": "https://calendar.google.com/calendar/ical/c_c46463938ab9ffe44a59f4b5c122a7e605712c79c74238f507140eae61a053e1%40group.calendar.google.com/public/basic.ics",
+      "what": "Stick Together’s community calendar, the 2026 entry"
+    }
+  ],
+  "start": "2026-04-04",
+  "venue": "Varsity Field Hockey Stadium, Stanford University"
+}

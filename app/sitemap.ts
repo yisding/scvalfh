@@ -37,7 +37,8 @@ import {
 } from '../lib/festival/festival';
 import { UPCOMING_EVENT_IDS, UPCOMING_EVENTS } from '../lib/festival/upcoming-events';
 import { HOME_IS_CLUB_SEASON } from '../lib/home';
-import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_FESTIVAL, HAS_RECRUITING } from '../lib/sports/current';
+import { HAS_CLUB_CALENDAR, HAS_CLUB_HUB, HAS_CLUB_RESULTS, HAS_FESTIVAL, HAS_RECRUITING } from '../lib/sports/current';
+import { getPastEditions } from '../lib/past-results/past-results';
 import { dayParams } from '../components/club-season/day-view';
 import { ageGroupParams, leagueEntries, roundParams, teamParams } from '../components/club-season/league-view';
 import { ARCHIVE_PATH } from '../lib/season';
@@ -314,6 +315,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }))
     : [];
 
+  // Last season's club results (DESIGN §44): the hub, each edition and each division, stamped with the day its results
+  // were read (the hub the latest). Finished events do not change: monthly.
+  const pastEditions = HAS_CLUB_RESULTS ? getPastEditions() : [];
+  const pastRoutes: MetadataRoute.Sitemap =
+    pastEditions.length > 0
+      ? [
+          {
+            url: url('/club-results'),
+            lastModified: new Date(pastEditions.map((e) => e.capturedOn).sort().at(-1)!),
+            changeFrequency: 'monthly' as const,
+            priority: 0.5,
+          },
+          ...pastEditions.flatMap((e) => [
+            { url: url(`/club-results/${e.id}`), lastModified: new Date(e.capturedOn), changeFrequency: 'monthly' as const, priority: 0.4 },
+            ...e.divisions.map((d) => ({
+              url: url(`/club-results/${e.id}/${d.slug}`),
+              lastModified: new Date(e.capturedOn),
+              changeFrequency: 'monthly' as const,
+              priority: 0.3,
+            })),
+          ]),
+        ]
+      : [];
+
   // The NCVA league's pages (DESIGN §41): none outside the volleyball build (leagueEntries() is []).
   const leagueStamp = (season: string, key: string) =>
     new Date(leagues.find((e) => e.season === season && e.info.key === key)!.file.fetchedAt);
@@ -356,6 +381,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...festivalRoutes,
     ...shootingStarRoutes,
     ...upcomingRoutes,
+    ...pastRoutes,
     ...leagueRoutes,
     ...tournamentRoutes,
     ...teamRoutes,

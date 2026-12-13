@@ -380,6 +380,22 @@ commits `data: refresh shootingstar <day> · <finals> of <games> games final` on
 concurrency group. Its crons are `pnpm festival-crons --event shootingstar` over the slots as first published
 (`tests/fixtures/shootingstar/slots-2026.json`). Like every scheduled workflow it runs only from `main` (DESIGN §37).
 
+### Last season's club results
+
+`/club-results` (DESIGN §44) is built from `data/field-hockey/past-results/<id>.json`, one file per finished edition,
+read at build time and never imported (the Worker carries none of it), and `data/field-hockey/past-results-missing.json`,
+the events that published nothing. Nothing refreshes them: an edition is over. To add a TourneyMachine edition, list it
+in `scripts/lib/past-results-editions.ts` (its sources and quotes, and each club tie checked by hand), then:
+
+```
+pnpm fetch-past-results --edition <id> --capture /tmp/tm-pages   # one request a second; keeps the pages
+pnpm fetch-past-results --edition <id> --from /tmp/tm-pages      # the same, from the kept pages
+```
+
+A hand-read edition (a Northern California tournament's organizer page, a league's sheet) is written to the schema in
+`lib/past-results/schema.ts` directly; DATA-SOURCES §1.16c lists the sources. `pnpm test` validates every file and its
+joins to the clubs and the club calendar.
+
 ### The weekly volleyball roster check
 
 `.github/workflows/update-club-rosters-volleyball.yml` (2026-12-12; docs/MULTI-SPORT.md, club volleyball, item 2b) re-reads

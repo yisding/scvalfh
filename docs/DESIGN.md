@@ -6716,3 +6716,62 @@ league's rosters, which was "never rendered", is now read by the build.
   `tests/fetch-club-rosters-ncva.test.ts` the fetch's new rows.
 - The team page grows by its roster: a dozen short list items. Its weight line and the gates' samples are unchanged.
 
+## 44. Last season's club results (2026-12-13)
+
+"For the club tournaments, get last year's results, rosters, etc., and make them easy to navigate", including the
+small Northern California events (UC Davis 11v11 and the like), not only the ones with pages of their own. Field
+hockey only (`lib/sports/current.ts` `clubResults`, `HAS_CLUB_RESULTS`). DATA-SOURCES §1.16c has every source.
+
+### 44.1 What "last year's results" holds
+
+- **One file per finished edition**, `data/field-hockey/past-results/<id>.json` (`lib/past-results/schema.ts`):
+  divisions, each with its teams, the source's pool tables in its order, every game (number, day, time, field, stage,
+  sides, score, winner) and the final places a source states. Nothing is computed that the source does not print: a
+  table is the organizer's, a place is the organizer's (or one a report states), and a division with only a champion
+  has only that.
+- **Fourteen editions**: the last edition of every event on the club calendar that published results, and of the
+  national events with pages here. National: the 2025 Festival and Shooting Star Thanksgiving, the 2026 Winter Escape,
+  Sunshine Showcase, three NIT weekends (U-14, U-16, Richmond) and NCC. Northern California: the 2026 Region 11 RCC
+  (Stanford), Infinity Spring Fling, Stanford 6s, NCFHA women's league and BAFHA men's league. Southern California:
+  the 2026 Cal Cup, where many Northern California clubs play.
+- **The events that published nothing** are listed, not dropped: `data/field-hockey/past-results-missing.json` names
+  each (UC Davis 11v11 and 7s, Cal 6s, Bay Area Hawks Cup, Queens of the Turf, Thunderstruck, the SSA Games, USA Gold
+  Cup, Khalsa Cup, 4Goals) with what was looked at, so a reader knows it was looked for and where.
+- **No players.** "Rosters" are the teams each club entered. Youth club players are children, and the field hockey
+  build names only players on the high school rosters it tracks (§17.2; §43's full rosters are volleyball's league
+  teams), so no file holds a player, even where an organizer
+  published rosters (the Cal Cup's Super divisions, the NCFHA sheet, Roseville's pages). The hub says so.
+- **A team is a club's only when a source ties it**: the club's own name on the team, the club's own page, or the
+  site's earlier ties (festival-clubs.json). Each edition's `clubNote` says how. Ambiguous names stay untied: "Rush
+  Devils" (a RUSH and VCRD squad), HTC teams that do not say which coast, "Lightning" outside California.
+- **Left out**: the NIT U-10/U-12 weekend and the fifteen NIT qualifiers (no calendar entry, no California team), and
+  Roseville's fall 2026 league (this season, and its printed tables contradict its games).
+
+### 44.2 Pages
+
+- **`/club-results`**, the hub, in the Clubs tab's group (RecruitingTabs `clubs`) and the More sheet ("Club
+  results"): a jump row, then one section per region (Northern California, Southern California, National events), each
+  edition a card with its dates, place, counts, champions, the teams of the clubs on this site with their finish, and
+  links to every division and to this year's edition; then "By club" (each club with teams, to its own page's
+  section); "No results found"; and how the results were gathered.
+- **`/club-results/<edition>`**: the local teams, the divisions with their places, and an About section with the
+  notes, the club note and every source with its quote.
+- **`/club-results/<edition>/<division>`**: places, the note, the local teams, the pool tables (club teams marked
+  `.sx-self`, each row an anchor `#t-<team>`), any team in no table, and every game by day.
+- Every route is static (`dynamicParams = false`), in the sitemap, the prerender gate's families and the a11y sample.
+
+### 44.3 Where a reader meets it
+
+- A club's page: "Last season's results" (`#last-season`), each team with its event, division, record and finish.
+- The club calendar: an entry's own results ("Results") or its last edition's ("Last year's results"), first in its
+  link row.
+- `/sunshine`, `/winterescape`, `/festival`, `/shootingstar`: a line to last year's edition.
+
+### 44.4 Built at build time
+
+The edition files are read with node:fs while the pages prerender and never imported (as the NCVA files, §41), so
+the Worker carries none of their 3 MB; on the Worker the loader gives nothing and every page is served prerendered.
+`tests/past-results-file.test.ts` fails on an import of one. TourneyMachine editions are captured by
+`pnpm fetch-past-results` (`scripts/lib/past-results-editions.ts` lists them, with sources, club ties, placements a
+report gives and the non-competition divisions it skips); the hand-read editions were written from the organizers'
+pages, as DATA-SOURCES §1.16c says.

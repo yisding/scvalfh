@@ -4351,6 +4351,51 @@ is quoted in the registry's `sources`.
 
 When an event's schedule is posted it is read as §1.16a was, and gets its own section.
 
+### 1.16c LAST SEASON'S CLUB RESULTS — finished editions (`data/field-hockey/past-results/`, `data/field-hockey/past-results-missing.json`)
+
+Read 2026-12-13 for DESIGN §44. One file per edition; each file's `sources` quote every fact beyond the results
+themselves, and its `notes` say what the source left out.
+
+- **TourneyMachine, after an event.** The JSON feed answers a 302 to an error page once a tournament is over (§1.16b),
+  but the public HTML pages still answer: `Public/Results/Tournament.aspx?IDTournament=…` (name, dates, place, each
+  division with its "Champion:" line) and `Division.aspx?IDTournament=…&IDDivision=…` (the champion, each pool table
+  with W L T P GD GS GA, and every game row: number, day, time, field, sides with any bracket seed, scores, and the
+  winner's mark). `lib/sources/tourneymachine-html.ts` reads them; `pnpm fetch-past-results` (one request a second;
+  `--capture`/`--from` keep and replay the pages) writes the ten TourneyMachine editions listed in
+  `scripts/lib/past-results-editions.ts`. TourneyMachine has no rosters and names no bracket round.
+- **Finding past ids.** USA Field Hockey's event and news pages link most ("Schedule & Results", "Results"); the
+  Winter Escape's and Shooting Star's 2025-26 pages are gone, and their ids came from TourneyMachine's short links
+  (`tourneymachine.com/R<n>` redirects to the nth tournament: R175176 is the 2026 Winter Escape) and a search engine's
+  index of Shooting Star's division pages. TourneyMachine's own search lists only current events.
+- **Final places beyond TourneyMachine.** The NCC's 1st to 24th in each division are USA Field Hockey's news posts
+  (its U-16 list names Aim twice and leaves Wizards out, so 18th and 20th are left open); Region 11's are its results
+  page's "Final Standings". The Festival, the NIT and the Winter Escape name no division champion (pool or tier
+  winners only, or none: "The NFHCA WES does not recognize pool winners").
+- **Cal Cup 2026** (Moorpark, May 22–25). Twelve divisions on Playbook (`calcup.playbookapi.com`, every game with
+  score; its tables count every game a team played, placement games included), the Super men and women on Altius
+  (`calcup.altiusrt.com/competitions/20`, `/21`: games with shoot-outs, pool tables, final standings). Playbook names no
+  stage: crossovers, semi-finals and placement games were labeled from the organizer's schedule PDF, and final places
+  are the results of the named placement games (none where the game was tied or unscored). The U19 women's final has
+  no score; VCRD is first because Stick Together wrote that SF Hawks "claimed silver". Two links on
+  calcup.com/standings are wrong (its "U14 Girls Pool A" opens the U14 boys; its "Mixed Social Pool A" an empty page).
+  Its home page carries an undated "California Cup is on HOLD!" notice.
+- **Infinity Spring Fling 2026** (Gilroy, May 3). Only the U19 division posted results, on PlayPass: the round robin,
+  its table and the final.
+- **Stanford 6s 2026.** No results published; Stick Together's May 7, 2026 newsletter names three champions.
+- **NCFHA women's league, spring 2026.** The league's public Google Sheet: nine round-robin scores and a "Team
+  Records + Goals For" table; the May 10 finale was never filled in. Its team tabs list players and its sign-up tab
+  holds contact details: neither is read into the site.
+- **BAFHA men's league, 2026.** Only a fixture-list image (bafha.org points to Facebook for results); Stick Together
+  names San Jose Khalsa "this season's BAFHA champions" in its Cal Cup report.
+- **Nothing published** (the missing file, each with the pages read): UC Davis 11v11 (Feb 14–15, 2026; the organizer's
+  shop now lists only 2027), UC Davis 7s, Cal 6s, Bay Area Hawks Cup, Queens of the Turf, Thunderstruck, the SSA Games
+  (one Stick Together line of medals), USA Gold Cup, Khalsa Cup (its site: "No results posted yet") and the February
+  2026 4Goals Challenge. U8–U10 play days (Tiny Tourney, Rippers) are not tournaments with results and are not listed.
+- **Roseville FHC's fall 2026 league** is not kept: its page prints game numbers twice, times of "5:30 AM" and tables
+  that do not add up to its games.
+- **Rosters.** Roseville's, the Cal Cup Super divisions' and the NCFHA sheet's player lists exist and are not read
+  (DESIGN §44.1).
+
 ### 1.17 CLUB ROSTERS IN THE OTHER SPORTS — kept copies (`data/{volleyball,basketball,field-hockey}/club-rosters.json`)
 
 Probed 2026-11-27 (Circuit Stats 2026-11-29), one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round (README,

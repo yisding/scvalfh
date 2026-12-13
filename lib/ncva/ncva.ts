@@ -39,6 +39,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { validateData } from '../data-file';
+import { onWorker } from '../on-worker';
 import { archiveSeason, seasonSpan } from '../sports/seasons';
 import { NCVA_EVENTS, ncvaFileMayBeAbsent, ncvaFileName, type NcvaEventInfo } from './events';
 import {
@@ -132,14 +133,6 @@ export function ncvaEvents(): readonly NcvaEventEntry[] {
   return [];
 }
 
-/**
- * Whether this is the Cloudflare Worker, which has no project folder and renders no event page (the header): workerd
- * gives `navigator.userAgent` 'Cloudflare-Workers'; Node, where the build prerenders, gives 'Node.js/…'.
- */
-export function onWorker(): boolean {
-  return typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers';
-}
-
 /** One event's file for a key and a season's years, or undefined. */
 export function ncvaEventFile(key: string, season: string): NcvaEventEntry | undefined {
   return ncvaEvents().find((e) => e.info.key === key && e.season === season);
@@ -186,3 +179,5 @@ export function indexNcvaEvent(file: NcvaEventFile): NcvaEventIndex {
     },
   };
 }
+
+export { onWorker };

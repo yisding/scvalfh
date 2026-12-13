@@ -12,7 +12,9 @@ import ExternalLink from '../../ui/ExternalLink';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
 import { FESTIVAL_EVENTS, festivalTeamSlugs, type FestivalEventId } from '../../../lib/festival/festival';
-import { HAS_FESTIVAL } from '../../../lib/sports/current';
+import { pastEditionForPage } from '../../../lib/past-results/past-results';
+import { HAS_CLUB_RESULTS, HAS_FESTIVAL } from '../../../lib/sports/current';
+import { editionHref } from '../../past-results/past-results-view';
 import { festivalModel } from '../festival-model';
 
 /**
@@ -55,6 +57,7 @@ export function HubPage({ event }: { event: FestivalEventId }) {
   if (!HAS_FESTIVAL) notFound();
   const m = festivalModel(event);
   const base = m.base;
+  const lastYear = HAS_CLUB_RESULTS ? pastEditionForPage(base) : null;
   const view = buildHubView(m);
   const cardsCss = buildFestivalFollowCss(festivalTeamSlugs(event), { marks: false, cards: true, event });
   const hasFinals = view.divisions.some((d) => d.hasBracket);
@@ -180,6 +183,15 @@ export function HubPage({ event }: { event: FestivalEventId }) {
       <section aria-labelledby="about" className="sx-section">
         <SectionHeader id="about" kicker="About these results" />
         <div className="flex max-w-prose flex-col gap-3 text-body text-ink-2">
+          {lastYear ? (
+            <p className="m-0">
+              Last year’s results, every division’s pool tables and scores:{' '}
+              <Link href={editionHref(lastYear)} prefetch={false}>
+                {lastYear.name}
+              </Link>
+              .
+            </p>
+          ) : null}
           {event === 'festival' ? (
             <>
             <p className="m-0">

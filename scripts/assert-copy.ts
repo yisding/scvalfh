@@ -95,6 +95,7 @@ import { SPORT_WORDS } from '../components/commits/commit-view';
 import { getCommitsFile } from '../lib/players/commits';
 import { getSnapshot } from '../lib/data';
 import { FESTIVAL_EVENT_IDS, festivalClubs, getFestival } from '../lib/festival/festival';
+import { readPastEditions } from '../lib/past-results/past-results';
 import { ncvaEvents } from '../lib/ncva/ncva';
 import { gameSentence } from '../components/history/bracket-view';
 import { getHistoryBrackets, getHistoryLeagues, getHistoryTournaments, type HistoryBracketDivision } from '../lib/history/history';
@@ -136,7 +137,7 @@ import {
   withoutLink,
 } from './copy-rules';
 import { ARCHIVE_LINES, PUBLIC_TERMS } from './public-terms';
-import { HAS_RECRUITING, SPORT, LISTS_PLAYERS } from '../lib/sports/current';
+import { HAS_CLUB_RESULTS, HAS_RECRUITING, SPORT, LISTS_PLAYERS } from '../lib/sports/current';
 import { ARCHIVE_SEASON } from '../lib/season';
 
 const APP = '.next/server/app';
@@ -288,6 +289,11 @@ const EVENT_NAMES: string[] = [
   ]),
   // The NCVA league's team, club and team slug names (DESIGN §41), on the same footing: none holds "eliminat" today.
   ...ncvaEvents().flatMap(({ file }) => file.teams.flatMap((t) => [t.slug, t.name, t.club ?? '', ...t.rows.flatMap((r) => [r.name, r.club ?? ''])])).filter((n) => n !== ''),
+  // Last season's club results (DESIGN §44): the same tournaments' earlier editions print "SOMD Eliminators" and the
+  // NIT's "SoMd Eliminators" teams; each team's name, its source label on a game and its key (an anchor's and a row's).
+  ...(HAS_CLUB_RESULTS ? readPastEditions(path.resolve(import.meta.dirname, '..')) : []).flatMap((e) =>
+    e.divisions.flatMap((d) => [...d.teams.flatMap((t) => [t.name, t.key]), ...d.games.flatMap((g) => g.sides.map((x) => x.label))]),
+  ),
 ]
   .filter((n) => /eliminat/i.test(n))
   .sort((a, b) => b.length - a.length);

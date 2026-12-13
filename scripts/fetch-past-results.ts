@@ -1,0 +1,128 @@
+#!/usr/bin/env tsx
+/**
+ * Capture finished TourneyMachine tournaments (scripts/lib/past-results-editions.ts) into
+ * data/field-hockey/past-results/<id>.json, the archive /club-results prints (DESIGN §44, DATA-SOURCES §1.16c).
+ *
+ *   pnpm fetch-past-results                          every edition in the list
+ *   pnpm fetch-past-results --edition <id>           one
+ *   pnpm fetch-past-results --capture <dir>          also save the pages read (tests/fixtures/past-results)
+ *   pnpm fetch-past-results --from <dir>             read saved pages instead of the network
+ *   pnpm fetch-past-results --captured-on YYYY-MM-DD stamp the files with this day (default: today, UTC)
+ *   pnpm fetch-past-results --dry-run                read and report, write nothing
+ *
+ * A finished event's JSON feed is gone (DATA-SOURCES §1.16b), so this reads the two public pages that still answer:
+ * the tournament page once, then each division's page, through lib/sources/http.ts (one request at a time, a second
+ * apart). A page the parser cannot read, a champion who is not one of the division's teams, or a club map naming a
+ * team the pages do not print fails the run and writes nothing for that edition.
+ *
+ * Results of a finished event do not change, so there is no workflow: run it by hand when an edition is added.
+ * Field hockey's alone. Node's built-in fetch ignores HTTPS_PROXY; behind a proxy run it with NODE_USE_ENV_PROXY=1.
+ */
+
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { PastEditionSchema } from '../lib/past-results/schema';
+import { HttpClient } from '../lib/sources/http';
+import {
+  parseTmDivisionPage,
+  parseTmTournamentPage,
+  tmDivisionPageUrl,
+  tmTournamentPageUrl,
+  type TmPageDivision,
+} from '../lib/sources/tourneymachine-html';
+import { stableStringify } from '../lib/stable-json';
+import { runCliIfMain } from './cli';
+import { TM_EDITIONS } from './lib/past-results-editions';
+import { assembleTmEdition, keptTmDivisions, type TmEditionConfig } from './lib/past-results-tm';
+
+const USAGE =
+  'Usage: pnpm fetch-past-results [--edition <id>] [--capture <dir>] [--from <dir>] [--captured-on YYYY-MM-DD] [--dry-run]';
+
+interface Args {
+  editions: TmEditionConfig[];
+  capture: string | null;
+  from: string | null;
+  capturedOn: string;
+  dryRun: boolean;
+}
+
+function parseArgs(argv: readonly string[]): Args | null {
+  const args: Args = {
+    editions: [...TM_EDITIONS],
+    capture: null,
+    from: null,
+    capturedOn: new Date().toISOString().slice(0, 10),
+    dryRun: false,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const flag = argv[i];
+    const value = () => {
+      const v = argv[++i];
+      if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value\n${USAGE}`);
+      return v;
+    };
+    if (flag === '--edition') {
+      const id = value();
+      const one = TM_EDITIONS.find((e) => e.id === id);
+      if (!one) throw new Error(`unknown edition ${id}: expected one of ${TM_EDITIONS.map((e) => e.id).join(', ')}`);
+      args.editions = [one];
+    } else if (flag === '--capture') args.capture = path.resolve(value());
+    else if (flag === '--from') args.from = path.resolve(value());
+    else if (flag === '--captured-on') {
+      const v = value();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error(`--captured-on takes YYYY-MM-DD\n${USAGE}`);
+      args.capturedOn = v;
+    } else if (flag === '--dry-run') args.dryRun = true;
+    else if (flag === '--help') {
+      console.log(USAGE);
+      return null;
+    } else throw new Error(`unknown flag ${flag}\n${USAGE}`);
+  }
+  return args;
+}
+
+/** The saved page's file name in a --capture or --from directory. */
+export function pageFileName(editionId: string, divisionId: string | null): string {
+  return divisionId ? `${editionId}.division-${divisionId}.html` : `${editionId}.tournament.html`;
+}
+
+export async function main(argv: readonly string[], fetchImpl: typeof fetch = globalThis.fetch): Promise<number> {
+  const args = parseArgs(argv);
+  if (!args) return 0;
+  const http = new HttpClient({ fetchImpl, concurrency: 1, spacingMs: 1000, onLog: (l) => console.log(l) });
+  const read = async (editionId: string, divisionId: string | null, url: string): Promise<string> => {
+    const name = pageFileName(editionId, divisionId);
+    if (args.from) return readFileSync(path.join(args.from, name), 'utf8');
+    const body = (await http.text(url)).body;
+    if (args.capture) {
+      mkdirSync(args.capture, { recursive: true });
+      writeFileSync(path.join(args.capture, name), body);
+    }
+    return body;
+  };
+
+  const outDir = path.resolve(import.meta.dirname, '..', 'data', 'field-hockey', 'past-results');
+  for (const config of args.editions) {
+    const tournamentUrl = tmTournamentPageUrl(config.tournamentId);
+    const tournament = parseTmTournamentPage(await read(config.id, null, tournamentUrl));
+    const pages = new Map<string, TmPageDivision>();
+    for (const d of keptTmDivisions(config, tournament.divisions)) {
+      pages.set(d.id, parseTmDivisionPage(await read(config.id, d.id, tmDivisionPageUrl(config.tournamentId, d.id))));
+    }
+    const edition = PastEditionSchema.parse(assembleTmEdition(config, tournament, pages, args.capturedOn, tournamentUrl));
+    const teams = edition.divisions.reduce((n, d) => n + d.teams.length, 0);
+    const games = edition.divisions.reduce((n, d) => n + d.games.length, 0);
+    const scored = edition.divisions.reduce((n, d) => n + d.games.filter((g) => g.score).length, 0);
+    console.log(`${config.id}: ${edition.divisions.length} divisions, ${teams} teams, ${games} games (${scored} with a score)`);
+    if (args.dryRun) continue;
+    const out = path.join(outDir, `${config.id}.json`);
+    mkdirSync(outDir, { recursive: true });
+    const body = stableStringify(edition);
+    if (existsSync(out) && readFileSync(out, 'utf8') === body) console.log(`${config.id}: unchanged`);
+    else writeFileSync(out, body);
+  }
+  return 0;
+}
+
+runCliIfMain(import.meta.url, main);

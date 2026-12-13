@@ -18,6 +18,8 @@ import { EN_DASH, dateWithYear, listWords, shortDate } from '../../lib/format';
 import { clubDisplayName, getClub } from '../../lib/players/clubs';
 import { getClubEvents, getClubEventsFile, getClubEventsFor, type ClubEvent, type ClubEventKind } from '../../lib/players/club-events';
 import { lastDay } from '../../lib/players/club-events-schema';
+import { pastEditionForCalendarEvent } from '../../lib/past-results/past-results';
+import { editionHref } from '../past-results/past-results-view';
 
 const MONTHS_LONG = [
   'January',
@@ -82,6 +84,11 @@ export interface CalendarEventRow {
   clubs: CalendarClubLink[];
   summary: string | null;
   links: CalendarLink[];
+  /**
+   * Results on this site (DESIGN §44): the archived edition this entry is ("Results"), or the last edition of the
+   * event this entry is the next one of ("Last year’s results"); null when /club-results has neither.
+   */
+  results: CalendarLink | null;
   /** The other pages the row was read from, each URL once, labelled by what it is. */
   sources: CalendarLink[];
   inNorCal: boolean;
@@ -149,6 +156,12 @@ function sessionWords(e: ClubEvent): string | null {
   return `${e.kind === 'league' || e.kind === 'indoor-league' ? 'League days' : 'Days'}: ${listWords(days)}${tail}`;
 }
 
+function resultsLink(id: string): CalendarLink | null {
+  const found = pastEditionForCalendarEvent(id);
+  if (!found) return null;
+  return { label: found.relation === 'this' ? 'Results' : 'Last year’s results', href: editionHref(found.edition) };
+}
+
 export function eventRow(e: ClubEvent): CalendarEventRow {
   const links: CalendarLink[] = [{ label: 'Event page', href: e.url }];
   if (e.fixturesUrl && e.fixturesUrl !== e.url) links.push({ label: 'Fixtures and results', href: e.fixturesUrl });
@@ -189,6 +202,7 @@ export function eventRow(e: ClubEvent): CalendarEventRow {
     clubs: e.clubs.map(clubLink),
     summary: e.summary,
     links,
+    results: resultsLink(e.id),
     sources,
     inNorCal: e.inNorCal,
   };
