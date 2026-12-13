@@ -2394,6 +2394,18 @@ league's 18s, compared since the same day on the classes of 2027 and 2028, the p
 under two codes (`sameRoster`). The weekly roster check's commit therefore changes those pages; its gate is the suite,
 which renders every team page's roster (`tests/ui/club-team-roster.test.ts`). A team whose club has no record still has
 no page, so its roster is shown nowhere.
+
+**Jersey order, recruiting pages and commitments on that roster** (2026-12-13; DESIGN §43.6 to §43.8; the owner's
+decisions). The roster is laid out as a school's: by jersey number, each player her number and name, a tracked player
+then her school, grade and position with no status or sources (the club's page keeps those), and under any player
+her college commitment and her own recruiting profiles. A tracked player's are her school row's. A player of no
+tracked roster shows her own public SportsRecruits profile, and the college it says she has committed to, where her
+club's public player list names her once under the roster's name with a class her team's age group admits:
+`data/volleyball/club-recruiting.json`, written by `pnpm fetch-club-recruiting:volleyball`
+(`scripts/fetch-club-recruiting.mjs`; which list is which club is kept by hand in the file's `lists`) and read at build
+time by `lib/players/club-recruiting.ts`. Five clubs publish such a list (Academy, City Beach, Lakas, Marin, SF Elite);
+NCSA and Hudl publish none, so a page there is known only for a tracked player. Roster names typed in capitals or
+with none are recased by the rule a MaxPreps roster's are (`lib/sources/person-name.ts`), at the read.
 **The club page** (2026-12-12; DESIGN §17.7; "Ready to build", item 6), behind `SPORT_FEATURES.clubTeamGroups`
 (volleyball only): `/clubs/<slug>` is the club's one page in the league. After its links it lists its teams, one
 section a season, newest first ("2025-26 teams", with the read's stamp), each team once however many of the season's

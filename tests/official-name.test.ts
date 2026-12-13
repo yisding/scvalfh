@@ -25,6 +25,9 @@ describe('isNicknameOf', () => {
 
   it('is not fooled by a slip, the other direction, or an unrelated name', () => {
     expect(isNicknameOf('Chevy', 'Chevey')).toBe(false);
+    // Two spellings of one name (lib/players/nicknames.ts SPELLINGS) are not a nickname either way.
+    expect(isNicknameOf('Iuliia', 'Julia')).toBe(false);
+    expect(isNicknameOf('Devynn', 'Devin')).toBe(false);
     expect(isNicknameOf('Kalia', 'Kaila')).toBe(false);
     expect(isNicknameOf('Madeleine', 'Maddie')).toBe(false);
     expect(isNicknameOf('Maya', 'Nayla')).toBe(false);

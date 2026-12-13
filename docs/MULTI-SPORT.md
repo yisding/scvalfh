@@ -586,7 +586,7 @@ high school team to her club team and back. The join already exists in the data 
   rows; the list is never called the team's roster, and a page's title and description name no player. The pages
   read the ties in `clubs.json`, never `club-rosters.json`, which stays unrendered and outside the bundle.
   (Reversed for a club team's season page by the owner on 2026-12-13: the page lists the team's whole league roster by
-  name and jersey number, read from `club-rosters.json` at build time, still outside the bundle; DESIGN §43. Everything else here stands.)
+  name and jersey number, read from `club-rosters.json` at build time, still outside the bundle; DESIGN §43. Since §43.6 a player there may also show her own public SportsRecruits profile and commitment, from `club-recruiting.json`, read the same way. Everything else here stands.)
 - *Checks.* A test holds every cited team id to a team of the right club in the event file (today: 510 of 511
   citations are of a kept roster, and every one's club agrees with the tie's; the other is a 2024 league roster
   behind a past tie, which links nothing; on 2026-12-12 the same count, by the kept copy, is 511 citations, and what the event

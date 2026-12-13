@@ -6787,6 +6787,95 @@ jersey number too."
   player keys), `tests/ui/club-team-roster.test.ts` (each page's numbers are its roster's, a tracked player's her
   row's; her school position among her facts; the merge in memory).
 
+### 43.6 Jersey order, no evidence on the roster, recruiting pages and commitments (2026-12-13, the third decision)
+
+The owner, the same day: "for the club rosters let's make them more similar to the school rosters. Order them by
+jersey number, not name. Also, I don't really want to see a bunch of evidence for the school link on the roster.
+What I do want to see is any recruiting pages, even for the players who aren't linked to our schools", then "I want
+to see recruiting pages and commits."
+
+- **Order.** By jersey number, the smaller first, as a school's roster is; a row with no number (a tracked player the
+  roster does not list, or a roster with no numbers) comes after every numbered one; rows of one number, or of none,
+  by last name and name. The row is a school roster's: number, name in medium weight, then the lines under it.
+- **No evidence on the roster.** A tracked player's line is her school (the link to her row there), her grade and her
+  position on that school's roster, and nothing about how she was tied to it: the tie's status ("Current, 2025-26
+  season") and its "Sources:" line are gone from this page. They are still on the club's page, which lists every
+  tie with its sources, and the note above the list links it ("the club’s page lists the public pages behind each
+  link"). `TeamPlayerView` keeps `status` and `sources` for the join's tests; the page prints neither.
+- **A tracked player's recruiting.** Under her school line, what her school's roster shows under her name, by the
+  same two calls (`profileLinks(p.profiles)` and `playerCommitLine`): "Committed: Stanford" linking her row on
+  /commits, then her own profiles ("NCSA profile", "SportsRecruits profile", "Hudl profile"). 351 of the 529 tracked
+  rows on the team pages show a profile, 10 a commitment.
+- **Any other player's recruiting** (the part that names more than before). A player of no tracked roster shows her
+  own public SportsRecruits profile and the college that profile says she has committed to, where her club's public
+  player list leads to them. This is the owner's decision, against §43.1's "a name and nothing more": the profile is
+  one the player or her family published for college coaches to find.
+  - *The source.* A club on SportsRecruits can publish a player list (the page it embeds on its own site): its teams,
+    each player's name and graduating class, and a link to her profile. SportsRecruits' public club index (2,512
+    clubs) was searched for the 63 clubs with a record on the league rosters; 687 club pages whose address looked
+    like a volleyball club's were read once each to find them by website. Five lists are an NCVA club's and name its
+    league players: Academy, City Beach, Lakas, Marin and SF Elite (464 players listed). The other clubs publish no
+    list there. Fusion has one but no team on the kept league rosters; SF Elite's second list names none of its
+    league players; three lists are same-named clubs in other states.
+  - *The rule* (`lib/players/club-recruiting.ts`): the list is the team's club's; it names the player exactly as the
+    league roster does (case, accents and punctuation aside); it has no other player of that name; and her class is
+    one the team's age group admits (no older than its oldest age allows, at most two classes younger than its
+    youngest: playing up, never down). A tracked player's row is never looked up there.
+  - *The file*, `data/volleyball/club-recruiting.json` (`pnpm fetch-club-recruiting:volleyball`): per kept player her
+    name and class as the list gives them, her profile's address, and the college of her profile's "Committed to"
+    line. A list player is kept only when her name is on one team of the club a season (a name on two may be two
+    girls), and when her own profile gives the same class (a row with no class takes her profile's). No photo,
+    position, height, school, town or contact is copied. Read on 2026-12-13 under a plain browser's client name, a
+    second apart: 235 players kept, 6 of them with a commitment; 204 lines on the team pages show a profile.
+    Read at build time by the one reader, never imported, so nothing of it is in the Worker.
+  - *What it does not reach.* NCSA and Hudl publish no club lists, so a page there is known only for a tracked
+    player, found by a person. Clubs' own "college commitments" pages were not gathered. A commitment here is the
+    college's name as the profile writes it, plain text: a player of no tracked roster has no row on /commits.
+- **The note** above the list says what a recruiting page and a commitment are when any row shows one ("A recruiting
+  page is the player’s own public profile, and a commitment is one a public page reports.").
+- **Tests.** `tests/ui/club-team-roster.test.ts` (every page: jersey order; no status and no "Sources:"; a tracked
+  row's pages and commitment are her school roster's; any other row's are the rule's and nothing else; the merge in
+  memory), `tests/club-recruiting.test.ts` (the rule, the contract, the committed file held to what a read would
+  keep today, the one reader), `tests/sportsrecruits-club.test.ts` (the list, the profile line, the selection).
+
+### 43.7 Names typed in capitals or with none (2026-12-13)
+
+The owner: "I also see a number of players' names with all caps or all lower case. Use the same rules we use for
+normalizing names on club players' names." The rule is `lib/sources/person-name.ts` (`recaseNameParts`, by which a
+MaxPreps roster's names are read): the roster read (`normalizeRoster`) now applies it, so the kept copy holds the
+recased names, and the copy was rewritten by the same function without a new read (235 of 8,490 players: "MURIEL
+HARRIS" is "Muriel Harris", "hannah wu" is "Hannah Wu", "Adalynn Mckinney" is "Adalynn McKinney"). A compare reads
+names without case (`nameKey`), so no tie changed. Two gaps the club rosters showed were closed in the shared rule,
+for every roster it reads: a two-letter word typed in capitals beside a shouted one ("KATHERINE VU", "Jessy DE
+CASTRO"; the first name's first word is kept, so "AJ SMITH" is "AJ Smith"), and a first or last name of one word
+with no capital beside a cased one ("abigail Johnson", "Addie sanford"). Left as typed: a lowercase word within a
+longer name ("Giada De ranieri", "Kylie marie Martinez Morales": the rule takes it for a particle), capitals inside
+a word ("MaKenzie", "YiFei") and nicknames in quotes or parentheses.
+
+### 43.8 Links the roster's other forms of a name were hiding (2026-12-13)
+
+The owner: "Regina Stella Broshear should be linked with Mitty where she's listed as just Stella Broshear", then
+"Check if any other players are missing a link." Her Vision tie now cites Vision 16 Gold's 2025-26 league roster
+(`rosterName` "Regina Stella Broshear"), so she is on that team's page with her school. `isAnotherFormOf` learned
+the two forms the check turned up: a middle name gone by (three words and their last two) and a second surname left
+out (three words and their first two); the nickname table gained "Brie" for Gabrielle and "Iuliia" for Julia.
+`pnpm compare-club-rosters:volleyball` then lists no match left uncited. A looser sweep of the kept copy (a shared
+surname with first names close, or one name's words within the other) gave 35 pairs; three are plainly one player
+and are linked: Brie Eisenberg (Sacred Heart Prep; "Gabrielle Eisenberg" on Academy West 16 National, a source added
+to her Academy tie), Marlenne Monge (Independence; "Marlenne Monge Caceres" on UVAC Urban Volleyball 16 Andrew) and
+Julia Koksheneva (Leigh; "Iuliia Koksheneva" on Stingray 15 Black). Three more were likely and left for the owner's
+word, which was "Go ahead and link": Eve Dixon (Palo Alto) and "Genevieve Dixon" of Red Rock 15 Devin HYBRID; Bella
+Herrera (Saint Francis JV) and "Issabella Herrera" of MVVC G 15 Red; Devin Caditan (Piedmont Hills, class of 2027)
+and "Devynn Caditan" of Tropical Touch's 2025-26 18s. Each is a new tie on the roster alone (medium, current for
+2025-26), resting on the owner's word, and the nickname table gained the three forms. The rest read as other people
+(sisters, common names, clubs far away) or were already ruled on.
+
+**The 2026 league's 18s.** The same day the kept copy's 2026 18s were first compared with the high school rosters, on
+the classes of 2027 and 2028 who played up on them (§43.2), and the 19 matches the comparison then reported were tied
+in a change of their own (the file's note "Ties on the 2026 18s rosters, 2026-12-13"), with Maia Wadhwani on the
+owner's word. Those 18s team pages show a school for each of them. With those ties and the ones above,
+`pnpm compare-club-rosters:volleyball` lists no match left uncited.
+
 ## 44. Last season's club results (2026-12-13)
 
 "For the club tournaments, get last year's results, rosters, etc., and make them easy to navigate", including the

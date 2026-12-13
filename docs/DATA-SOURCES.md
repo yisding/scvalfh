@@ -4553,6 +4553,22 @@ as ECNL's Athlete One and GotSport Rankings are for girls soccer (§1.15).
   profiles) and Lightning's two SportsEngine rosters (its 2025 Fall Season; names only). About 30 requests. MAX Field
   Hockey's California club pages, which give a high school, were mined on 2026-11-16 (§1.1j2) and not re-copied.
 
+- **SportsRecruits club player lists and athlete pages, for a team page's recruiting lines** (volleyball;
+  `pnpm fetch-club-recruiting:volleyball`, `data/volleyball/club-recruiting.json`; DESIGN §43.6; read 2026-12-13).
+  robots.txt disallows only `/cms` and `/krumo`. `sportsrecruits.com/sitemaps/index.xml` lists a club map
+  (`club_map_1.xml`: 2,512 `sportsrecruits.com/organization/<slug>` pages, every sport). A club page is server-drawn:
+  its sport, name, sometimes its town, its "Club Website" link, and a few players a team. The whole list is the page
+  a club embeds, `my.sportsrecruits.com/organization/<slug>/embed/?type=players&teamid=all`: each team a heading, each
+  player a link to `my.sportsrecruits.com/athlete/<id>` whose text is "Name, 2028" (some rows give no class) and a
+  line of positions. An athlete page's body is drawn in the browser; its `<meta name="description">` is served:
+  "Watch Ada's recruiting video • 2028 • Setter • Example Volleyball • San Jose, CA", opening "Review Ada's academic
+  and athletic recruiting information" for a profile with no video, with a "Committed to <college>" part once she
+  has committed. A club's `/committed/<slug>` page loads its list by script and was not read. What was read: the 687
+  club pages whose address looked like a volleyball club's (once each, about a second apart, a plain browser's client
+  name; no 403 or 429), then the five lists that are an NCVA club's and, twice, the profiles of their players on the
+  league rosters (262 a run). Kept: a name, a class, a profile address and a college. Of the 63 clubs with a record,
+  five have a list that names their league players (Academy, City Beach, Lakas, Marin, SF Elite's girls list).
+
 ### 1.18 NCVA CLUB LEAGUE PLAY — TM2Sign's public schedule, results and standings (probed; its calls, paging and row shapes are `lib/sources/tm2sign.ts`; its events list is transcribed by hand into the volleyball club calendar; the 2026 league read whole by `pnpm fetch-ncva` since 2026-12-12; the 2027 league read twice a day by `update-data-ncva.yml` once it is on `main`, item 8)
 
 Probed 2026-12-05, one request at a time about a second apart, no login, no CAPTCHA or checkpoint got round. The

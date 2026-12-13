@@ -167,7 +167,7 @@ export function RecruitingSection({ commitCount }: { commitCount: number }) {
           {WORDS.clubKind ? `${WORDS.clubKind} ` : ''}Only players already on these rosters are
           named, social media is never used, and recall is partial.
           {HAS_CLUB_LEAGUE
-            ? ' One kind of page names more: a club team’s page in the NCVA league lists the team’s roster as the NCVA publishes it, by name and jersey number alone, with a high school only for a player on these rosters.'
+            ? ' One kind of page names more: a club team’s page in the NCVA league lists the team’s roster as the NCVA publishes it, by name and jersey number, with a high school only for a player on these rosters, and with a player’s own public recruiting profile and the college she has committed to where her club’s public player list leads to them.'
             : null}
           {HAS_CLUB_RESULTS
             ? ' One kind of page names more: a division page of the club results lists a team’s roster where an organizer, a club or a report published one, by name and shirt number alone, and only in divisions of high school age and older (U14 and up), never U12 or younger.'
@@ -198,7 +198,7 @@ export function RecruitingSection({ commitCount }: { commitCount: number }) {
             a school marks JV are left out. A club&rsquo;s own roster names many more players. They
             are not named here: a club&rsquo;s page links its own roster where one is public.
             {HAS_CLUB_LEAGUE
-              ? ' The exception is a club team’s page in the NCVA league, which lists the team’s whole roster from the NCVA’s public team rosters on TM2Sign: a name for each player, with her jersey number where the roster gives one, and nothing else, and a high school, with her grade and position where its roster gives them, only where a club listing matched by the rule below gives one. A player with no school shown may still play for one.'
+              ? ' The exception is a club team’s page in the NCVA league, which lists the team’s whole roster from the NCVA’s public team rosters on TM2Sign: a name for each player, with her jersey number where the roster gives one, in jersey order, and a high school, with her grade and position where its roster gives them, only where a club listing matched by the rule below gives one; the club’s own page lists the public pages behind each such listing. A player with no school shown may still play for one. A player on one of these rosters also shows the recruiting profiles and the commitment her school’s roster shows. For any other player, a few clubs publish a player list on SportsRecruits: where that list names a player once under the name the NCVA roster gives, with a graduating class her team’s age group admits, her page links her own public profile there and names the college that profile says she has committed to. Nothing else of a list or a profile is copied, and most clubs publish no such list.'
               : null}
             {HAS_CLUB_RESULTS
               ? ' The exception is the club results’ division pages, which list a team’s roster where an organizer, a club or a report published one, in divisions of high school age and older only: a name and a shirt number for each player, matched to no school.'

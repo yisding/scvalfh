@@ -6,6 +6,10 @@
  * is recased when it has at least three letters and every one is a capital, not counting a leading
  * "Mc", which a school that typed "McKAELA" has already cased. Shorter capitals are left alone:
  * "AJ" and "TJ" are names people write that way, as is a suffix like "III".
+ * A two-letter word is recased all the same when it is not the name's first word and another word of the
+ * name was recased this way (an NCVA club roster, 2026-12: "KATHERINE VU", "Jessy DE CASTRO"): whoever
+ * typed a word of the name in capitals typed the short one so too. Alone ("Lillian LE") it is left: nothing
+ * in the name says it was shouted.
  *
  * Others type it all in lowercase (Poway, 2026-10: "addie dawson"). That is judged on the whole
  * name, not word by word: a lowercase word inside a cased name is the school's choice ("Anna van
@@ -42,6 +46,18 @@ function recaseShouted(word: string): string {
   if (!m || ROMAN.test(word) || (m[2].match(/\p{Lu}/gu) ?? []).length < 3) return word;
   const cased = capitalize(m[2].toLowerCase());
   return m[1] ? `Mc${cased}` : cased;
+}
+
+const SHORT_SHOUTED = /^\p{Lu}{2}$/u;
+
+/** Whether a word of the name is recased as shouted: "KATHERINE VU", "Jessy DE CASTRO". */
+function hasShout(name: string): boolean {
+  return name.split(/\s+/).some((w) => recaseShouted(w) !== w);
+}
+
+/** "VU" → "Vu", "DE" → "De", in a name that shouts another word; a Roman numeral ("II") is kept. */
+function recaseShort(word: string): string {
+  return SHORT_SHOUTED.test(word) && !ROMAN.test(word) ? capitalize(word.toLowerCase()) : word;
 }
 
 /** No capital anywhere outside a lone initial: "addie dawson", "A. dawson". */
@@ -434,13 +450,19 @@ function respellPart(part: string, fullName: string): string {
   }, part);
 }
 
-function recaseAs(name: string, uncased: boolean): string {
-  return name.replace(/\S+/g, uncased ? capitalize : (w) => fixCased(recaseShouted(w)));
+/**
+ * `shout`: whether the whole name shouts a word (`hasShout`), so its two-letter capitals are recased too; `keepFirst`:
+ * whether this text's first word is the name's first, which keeps its two capitals ("AJ SMITH" is "AJ Smith").
+ */
+function recaseAs(name: string, uncased: boolean, shout = hasShout(name), keepFirst = true): string {
+  if (uncased) return name.replace(/\S+/g, capitalize);
+  return name.replace(/\S+/g, (w, at: number) => fixCased(shout && !(keepFirst && at === 0) ? recaseShort(recaseShouted(w)) : recaseShouted(w)));
 }
 
 /**
  * "PAIGE PIERSON" → "Paige Pierson", "McKAELA" → "McKaela", "O'BRIEN-SMITH" → "O'Brien-Smith",
- * "addie dawson" → "Addie Dawson", "A. dawson" → "A. Dawson", "Wright-lopez" → "Wright-Lopez"; then
+ * "addie dawson" → "Addie Dawson", "A. dawson" → "A. Dawson", "Wright-lopez" → "Wright-Lopez",
+ * "KATHERINE VU" → "Katherine Vu"; then
  * NAME_SPELLINGS ("Olivia Van De Braak" → "Olivia Van de Braak").
  */
 export function recaseName(name: string): string {
@@ -450,12 +472,26 @@ export function recaseName(name: string): string {
 /**
  * A roster row's three name fields, recased on one decision taken from the full name: judged
  * alone, the "de la cruz" of "Anna de la cruz" would look uncased and come back "De La Cruz".
+ * One part alone is judged only where it is a single word: "abigail Johnson" is "Abigail Johnson" and
+ * "Addie sanford" is "Addie Sanford" (the full name's first or last word with it).
  */
 export function recaseNameParts<P extends { firstName: string | null; lastName: string | null; fullName: string }>(
   p: P,
 ): P {
   const uncased = isUncased(p.fullName);
-  const fullName = recaseAs(p.fullName, uncased);
-  const part = (name: string | null) => (name === null ? null : respellPart(recaseAs(name, uncased), fullName));
-  return { ...p, firstName: part(p.firstName), lastName: part(p.lastName), fullName: respell(fullName) };
+  const shout = hasShout(p.fullName);
+  // A first or last name of one word with no capital, on a row whose other name has one ("abigail Johnson", "Addie
+  // sanford": NCVA club rosters, 2026-12), was never cased: one word alone is no particle before a name, which is what a
+  // lowercase word in a cased name is otherwise taken for ("de la cruz" is kept).
+  const lone = (name: string | null) => !uncased && name !== null && /^\p{Ll}[\p{L}'’-]*$/u.test(name) && !/\p{Lu}/u.test(name);
+  const [first, last] = [lone(p.firstName) ? capitalize(p.firstName!) : p.firstName, lone(p.lastName) ? capitalize(p.lastName!) : p.lastName];
+  // The full name's own copy of the word: its first word for a first name, its last for a last name.
+  let full = p.fullName;
+  if (first !== p.firstName && full.startsWith(`${p.firstName} `)) full = `${first}${full.slice(p.firstName!.length)}`;
+  if (last !== p.lastName && full.endsWith(` ${p.lastName}`)) full = `${full.slice(0, -p.lastName!.length)}${last}`;
+  const fullName = recaseAs(full, uncased, shout);
+  const part = (name: string | null, keepFirst: boolean) =>
+    name === null ? null : respellPart(recaseAs(name, uncased, shout, keepFirst), fullName);
+  // A last name's first word is the name's first only on a row with no first name.
+  return { ...p, firstName: part(first, true), lastName: part(last, !p.firstName), fullName: respell(fullName) };
 }

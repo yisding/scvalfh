@@ -3,14 +3,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { SCHOOL_LINK, SchoolFace, SourcesLine } from '../../clubs/ClubPlayers';
+import { SCHOOL_LINK, SchoolFace } from '../../clubs/ClubPlayers';
 import { rostersWords } from '../../clubs/club-view';
 import { OG_BASE, ROOT_OG_IMAGE } from '../../layout/site';
 import { JerseyNumber } from '../../ui/JerseyNumber';
 import SectionHeader from '../../ui/SectionHeader';
 import { plural } from '../../words/plural';
 import { FactLine, LeagueHead, TeamName } from '../league/LeagueParts';
-import { buildTeamView, type TeamEventView, type TeamPlayerView, type TeamView } from '../league-view';
+import { Profiles } from '../../teams/TeamRoster';
+import { buildTeamView, type TeamCommitView, type TeamEventView, type TeamPlayerView, type TeamView } from '../league-view';
 
 /**
  * /clubs/<club>/<season>/<team> — one club team's season in an NCVA league (DESIGN §41): its standing in each age group
@@ -21,9 +22,12 @@ import { buildTeamView, type TeamEventView, type TeamPlayerView, type TeamView }
  *
  * Privacy (DESIGN §43, which replaces §17.2's "only tracked rows are named" and §41.4's "never called the team's
  * roster" on this page; owner decision, 2026-12-13): a player of the league roster is her two names as the NCVA
- * publishes them and her jersey number there, and nothing else (no birth date, no class; the kept copy holds none); a
- * tracked player is her row of this site, by its own spelling, with what the school's team page already shows (school,
- * grade, position: her school roster's, §43.5). The
+ * publishes them and her jersey number there (no birth date, no class; the kept copy holds none); a tracked player is
+ * her row of this site, by its own spelling, with what the school's team page already shows (school, grade, position:
+ * her school roster's, §43.5; her recruiting pages and commitment, §43.6). Since §43.6 (the owner's third decision
+ * of the day) a player of no tracked roster also shows her own public SportsRecruits profile and the college it says
+ * she has committed to, where her club's public player list names her (lib/players/club-recruiting.ts), and the
+ * evidence of a school link (its status and sources) is left to the club's page. The
  * title and description name no player. No coach, official or staff member and no work assignment is shown.
  *
  * The page carries a Follow control (DESIGN §41.8: the team's slug in this browser's list, which the hub and the day pages
@@ -57,30 +61,59 @@ export function teamSeasonMetadata(slug: string, season: string, team: string): 
   };
 }
 
-/** A tracked player's lines under her name: her school, her grade and position on its roster, the tie's status and sources. */
-function TrackedPlayer({ row }: { row: TeamPlayerView }) {
+/** A tracked player's line under her name, as her school's roster words it: her school, then her grade and position on its roster. */
+function SchoolLine({ row }: { row: TeamPlayerView }) {
   return (
-    <>
-      <span className="flex flex-wrap items-center gap-x-3 text-cell text-ink-2">
-        <Link href={row.school.href} prefetch={false} className={SCHOOL_LINK}>
-          <SchoolFace school={row.school} />
-        </Link>
-        {row.facts.map((fact, i) => (
-          <Fragment key={i}>
-            {' '}
-            <span>{fact}</span>
-          </Fragment>
-        ))}
-      </span>{' '}
-      <span className="block text-cell text-ink-2">{row.status}</span> <SourcesLine name={row.name} sources={row.sources} />
-    </>
+    <span className="flex flex-wrap items-center gap-x-3 text-cell text-ink-2">
+      <Link href={row.school.href} prefetch={false} className={SCHOOL_LINK}>
+        <SchoolFace school={row.school} />
+      </Link>
+      {row.facts.map((fact, i) => (
+        <Fragment key={i}>
+          {' '}
+          <span>{fact}</span>
+        </Fragment>
+      ))}
+    </span>
+  );
+}
+
+/** A commitment line, worded and drawn as a school roster's (components/teams/TeamRoster.tsx `Commitment`). */
+function CommitLine({ name, line }: { name: string; line: TeamCommitView }) {
+  return (
+    <span className="block text-cell text-ink-2">
+      {line.college.href === null ? (
+        // A player of no tracked roster has no row on /commits: the college is plain text, the label read with it.
+        <>
+          <span className="text-ink-3">{line.label}:</span>&nbsp;{line.college.name}
+        </>
+      ) : (
+        <>
+          {/* Hidden from assistive technology: the link says it in its own name. */}
+          <span aria-hidden="true" className="text-ink-3">
+            {line.label}:
+          </span>
+          &nbsp;
+          <Link href={line.college.href} prefetch={false} className="sx-action">
+            <span>
+              <span className="sr-only">
+                {name}&rsquo;s {line.srLabel}:{' '}
+              </span>
+              {line.college.name}
+              {line.sport ? <span aria-hidden="true"> ({line.sport})</span> : null}
+            </span>
+          </Link>
+        </>
+      )}
+    </span>
   );
 }
 
 /**
- * The team's roster (DESIGN §43): every player the NCVA's league roster names, with her jersey number there, and each
- * tracked player whose club link cites the team in place of the roster row that is hers. A player with no school is a
- * number and a name and nothing more.
+ * The team's roster (DESIGN §43, §43.6), laid out as a school's (components/teams/TeamRoster.tsx): by jersey number,
+ * each player her number and name, then, where this site has them, her high school with her grade and position there,
+ * her college commitment and her own recruiting pages. What ties a player to her school is not shown here: the
+ * club's page lists the pages behind each link.
  */
 function Roster({ view }: { view: TeamView }) {
   const { roster } = view;
@@ -101,10 +134,19 @@ function Roster({ view }: { view: TeamView }) {
       <p className="sx-note mt-0 mb-2 max-w-prose">
         {roster.stamp ? `${roster.stamp} ` : 'This site has no copy of the NCVA’s roster of this team: only players linked to it are listed. '}
         {showNumbers ? 'Numbers are that roster’s. ' : ''}
-        {roster.withSchool > 0
-          ? `A high school is shown for a player on the ${view.rosters} this site tracks whose club listing cites this roster, with her grade and position on that school’s roster and the public pages behind the listing.`
-          : `No player on the ${view.rosters} this site tracks is linked to this team.`}{' '}
+        {roster.withSchool > 0 ? (
+          <>
+            A high school is shown for a player on the {view.rosters} this site tracks, with her grade and position on that school&rsquo;s roster;{' '}
+            <Link href={view.club.href} prefetch={false} className="sx-action">
+              the club&rsquo;s page
+            </Link>{' '}
+            lists the public pages behind each link.
+          </>
+        ) : (
+          `No player on the ${view.rosters} this site tracks is linked to this team.`
+        )}{' '}
         A player with no school listed may still play for one, here or elsewhere.
+        {roster.recruiting ? ' A recruiting page is the player’s own public profile, and a commitment is one a public page reports.' : ''}
       </p>
       <ul className="sx-auto m-0 list-none p-0">
         {roster.rows.map((row) => (
@@ -115,11 +157,23 @@ function Roster({ view }: { view: TeamView }) {
               </span>
             ) : null}{' '}
             <span className="min-w-0 flex-1">
-              <span className="block text-body font-semibold text-ink">{row.name}</span>
+              <span className="block text-body font-medium text-ink">{row.name}</span>
               {row.player ? (
                 <>
                   {' '}
-                  <TrackedPlayer row={row.player} />
+                  <SchoolLine row={row.player} />
+                </>
+              ) : null}
+              {row.commitment ? (
+                <>
+                  {' '}
+                  <CommitLine name={row.name} line={row.commitment} />
+                </>
+              ) : null}
+              {row.profiles.length > 0 ? (
+                <>
+                  {' '}
+                  <Profiles row={row} />
                 </>
               ) : null}
             </span>

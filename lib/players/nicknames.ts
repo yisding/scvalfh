@@ -15,7 +15,7 @@ export const NICKNAMES: Record<string, readonly string[]> = {
   ally: ['allison', 'alison', 'alexandra', 'alyssa'], allie: ['allison', 'alison', 'alexandra', 'alyssa'], ali: ['allison', 'alison', 'alexandra', 'alyssa'],
   annie: ['anna', 'ann', 'anne', 'annabel', 'annabelle'],
   becca: ['rebecca'], becky: ['rebecca'],
-  bella: ['isabella', 'isabel', 'isabelle', 'annabella', 'arabella'], izzy: ['isabella', 'isabel', 'isabelle'], izzie: ['isabella', 'isabel', 'isabelle'],
+  bella: ['isabella', 'issabella', 'isabel', 'isabelle', 'annabella', 'arabella'], izzy: ['isabella', 'isabel', 'isabelle'], izzie: ['isabella', 'isabel', 'isabelle'],
   cat: ['catherine', 'katherine', 'kathryn', 'caitlin'], kat: ['katherine', 'kathryn', 'catherine'],
   kate: ['katherine', 'kathryn', 'catherine', 'kaitlyn'], katie: ['katherine', 'kathryn', 'catherine', 'kaitlyn'], kathy: ['katherine', 'kathryn', 'catherine'],
   cece: ['cecilia', 'cecelia'], charlie: ['charlotte'], callie: ['caroline', 'calista'], caro: ['caroline', 'carolina'],
@@ -33,11 +33,28 @@ export const NICKNAMES: Record<string, readonly string[]> = {
   stella: ['styliani', 'estella', 'estelle'], maisy: ['margaret'], frankie: ['francine', 'frances', 'francesca'],
   gigi: ['gabriella', 'giuliana', 'gisella', 'georgina', 'virginia'],
   nate: ['nathaniel', 'nathan'],
+  brie: ['gabrielle', 'brianna', 'brielle'],
+  // The owner's word, 2026-12-13, on club roster names: "Genevieve" for a school's "Eve" (and "Issabella", a
+  // spelling of Isabella, is listed with Bella's full forms).
+  eve: ['genevieve'],
 };
 
-/** The full names a given name can stand for, itself included. */
+/**
+ * One given name in two spellings that are not a short form of each other, and that no respelling rule reaches: a
+ * club roster's "Iuliia" is a school roster's "Julia" (two alphabets' spellings), its "Devynn" a school's "Devin"
+ * (the owner's word, 2026-12-13). Read by `givenForms` only: lib/players/official-name.ts `isNicknameOf` reads
+ * NICKNAMES alone, so a spelling here is never called a nickname when a player's name is chosen.
+ */
+export const SPELLINGS: Record<string, readonly string[]> = {
+  iuliia: ['julia', 'yulia'],
+  devynn: ['devin'],
+};
+
+/** The full names a given name can stand for, itself included, and its other spellings (`SPELLINGS`). */
 export function givenForms(name: string): Set<string> {
-  const out = new Set([name, ...(NICKNAMES[name] ?? [])]);
-  for (const [short, full] of Object.entries(NICKNAMES)) if (full.includes(name)) out.add(short);
+  const out = new Set([name, ...(NICKNAMES[name] ?? []), ...(SPELLINGS[name] ?? [])]);
+  for (const table of [NICKNAMES, SPELLINGS]) {
+    for (const [short, full] of Object.entries(table)) if (full.includes(name)) out.add(short);
+  }
   return out;
 }
