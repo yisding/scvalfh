@@ -35,6 +35,10 @@
         {
           "quote": "Aim Blue Aim Field Hockey MO",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        },
+        {
+          "quote": "Aim was the first program in St. Louis to offer year-round select Club teams.",
+          "url": "https://aimfieldhockey.com/club-info-teams/"
         }
       ],
       "match": [
@@ -45,7 +49,7 @@
       "region": "St. Louis, Mo.",
       "siteClub": null,
       "slug": "aim",
-      "website": null
+      "website": "https://aimfieldhockey.com/"
     },
     {
       "california": false,
@@ -62,6 +66,10 @@
         {
           "quote": "Albion Field Hockey Club",
           "url": "https://www.usafieldhockey.com/news/2026/july/31/the-growth-of-field-hockey-in-the-hinterlands-of-texas-oklahoma"
+        },
+        {
+          "quote": "Albion Field Hockey Club in Houston for Camps & Training",
+          "url": "https://albionfieldhockey.org/"
         }
       ],
       "match": [
@@ -72,7 +80,7 @@
       "region": "Texas",
       "siteClub": null,
       "slug": "albion-fhc",
-      "website": null
+      "website": "https://albionfieldhockey.org/"
     },
     {
       "california": false,
@@ -521,6 +529,10 @@
         {
           "quote": "Electric Surge Black Electric Surge PA",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        },
+        {
+          "quote": "Electric Surge Field Hockey Club | Kingston, PA",
+          "url": "https://www.surgefhc.com/"
         }
       ],
       "match": [
@@ -531,7 +543,7 @@
       "region": "Pennsylvania",
       "siteClub": null,
       "slug": "electric-surge",
-      "website": null
+      "website": "https://www.surgefhc.com/"
     },
     {
       "california": false,
@@ -572,6 +584,10 @@
         {
           "quote": "U16 Elite HC CT Elite Hockey Club CT",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        },
+        {
+          "quote": "All of our locations are conveniently located in the heart of Fairfield County and offer premier training environments.",
+          "url": "https://ctelitefieldhockey.com/locations/"
         }
       ],
       "match": [
@@ -582,7 +598,7 @@
       "region": "Connecticut",
       "siteClub": null,
       "slug": "elite-h",
-      "website": null
+      "website": "https://ctelitefieldhockey.com/"
     },
     {
       "california": false,
@@ -685,6 +701,10 @@
         {
           "quote": "FHCC U14 Premier",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2022/february/18/nit/wave-assignments.html"
+        },
+        {
+          "quote": "FHCC is a Field Hockey club located in Connecticut, for boys and girls,",
+          "url": "https://www.fieldhockeyclubct.com/"
         }
       ],
       "match": [
@@ -695,7 +715,7 @@
       "region": "Connecticut",
       "siteClub": null,
       "slug": "fhcc",
-      "website": null
+      "website": "https://www.fieldhockeyclubct.com/"
     },
     {
       "california": false,
@@ -1169,6 +1189,10 @@
         {
           "quote": "Mid-Jersey Knights Mid-Jersey Knights NJ",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        },
+        {
+          "quote": "WELCOME TO MID-JERSEY KNIGHTS FIELD HOCKEY CLUB",
+          "url": "https://www.knightsfhc.com/"
         }
       ],
       "match": [
@@ -1180,7 +1204,7 @@
       "region": "New Jersey",
       "siteClub": null,
       "slug": "mid-jersey-knights",
-      "website": null
+      "website": "https://www.knightsfhc.com/"
     },
     {
       "california": false,
@@ -1517,6 +1541,10 @@
         {
           "quote": "Peninsula Lightning Peninsula Youth Field Hockey Association VA",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        },
+        {
+          "quote": "Peninsula Youth Field Hockey Association",
+          "url": "https://peninsulafh.com/"
         }
       ],
       "match": [
@@ -1527,7 +1555,7 @@
       "region": "Hampton Roads, Va.",
       "siteClub": null,
       "slug": "peninsula",
-      "website": null
+      "website": "https://peninsulafh.com/"
     },
     {
       "california": false,
@@ -1567,6 +1595,10 @@
         {
           "quote": "helped propel Phoenix Elite U19’s to an unblemished 5-0 record at the recent Shooting Stars Jamboree",
           "url": "https://nfhca.org/?p=12491"
+        },
+        {
+          "quote": "Phoenix Elite Field Hockey was born out of the need to bring elite skills instruction and club team development to Ocean County, NJ.",
+          "url": "https://phoenixelitenj.net/field-hockey/"
         }
       ],
       "match": [
@@ -1577,7 +1609,7 @@
       "region": "Ocean County, N.J.",
       "siteClub": null,
       "slug": "phoenix-elite",
-      "website": null
+      "website": "https://phoenixelitenj.net/"
     },
     {
       "california": false,
@@ -1640,6 +1672,10 @@
         {
           "quote": "PPA Orange Phoenix Performance Academy PA",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        },
+        {
+          "quote": "Phoenix Performance Academy's mission is to develop young athletes into skilled and confident field hockey players.",
+          "url": "https://www.ppa-field-hockey.com/"
         }
       ],
       "match": [
@@ -1650,7 +1686,7 @@
       "region": "Pennsylvania",
       "siteClub": null,
       "slug": "ppa",
-      "website": null
+      "website": "https://www.ppa-field-hockey.com/"
     },
     {
       "california": false,
@@ -1848,6 +1884,10 @@
         {
           "quote": "Pool E: Rye",
           "url": "https://maxfh.longstreth.com/?p=23370"
+        },
+        {
+          "quote": "Add \"Rye Field Hockey Academy\" as your club",
+          "url": "https://www.ryefhacademy.com/page/show/8240209-registration"
         }
       ],
       "match": [
@@ -1858,7 +1898,7 @@
       "region": "Rye, N.Y.",
       "siteClub": null,
       "slug": "rye-fha",
-      "website": null
+      "website": "https://www.ryefhacademy.com/"
     },
     {
       "california": false,
@@ -1943,6 +1983,10 @@
         {
           "quote": "U10 Boys Win State Championship",
           "url": "https://www.delawaresharks.com/"
+        },
+        {
+          "quote": "Delaware Sharks FHC was founded in 2000 with the goal of providing an indoor field hockey experience, and training locally to Wilmington, Delaware for multi-sport athletes.",
+          "url": "https://www.delawaresharks.com/staff"
         }
       ],
       "match": [
@@ -1953,7 +1997,7 @@
       "region": "Delaware",
       "siteClub": null,
       "slug": "sharks-select",
-      "website": null
+      "website": "https://www.delawaresharks.com/"
     },
     {
       "california": false,
@@ -2033,6 +2077,10 @@
         {
           "quote": "Club Name: Sistas With Stix",
           "url": "https://usafieldhockey.com/news/features/2021/august/11/club-of-the-week-wednesday-sistas-with-stix"
+        },
+        {
+          "quote": "Now, what started as just a single U16, has grown into a complete U10-U19 program with 70+ athletes from all over South Jersey.",
+          "url": "https://www.sistaswithstixfieldhockeyllc.com/about"
         }
       ],
       "match": [
@@ -2044,7 +2092,7 @@
       "region": "South Jersey",
       "siteClub": null,
       "slug": "sistas-with-stix",
-      "website": null
+      "website": "https://www.sistaswithstixfieldhockeyllc.com/"
     },
     {
       "california": false,
@@ -2146,16 +2194,21 @@
     {
       "california": false,
       "description": null,
-      "evidence": [],
+      "evidence": [
+        {
+          "quote": "Speedy Beast Dragons Field Hockey Club trains players in the Richmond metro area and in Central Virginia.",
+          "url": "https://www.speedybeastfieldhockey.com/"
+        }
+      ],
       "match": [
         "speedy beast dragons"
       ],
       "name": "Speedy Beast Dragons",
       "norCal": false,
-      "region": null,
+      "region": "Richmond, Va.",
       "siteClub": null,
       "slug": "speedy-beast-dragons",
-      "website": null
+      "website": "https://www.speedybeastfieldhockey.com/"
     },
     {
       "california": false,
@@ -2199,6 +2252,10 @@
         {
           "quote": "Pool K: Strikers",
           "url": "https://maxfh.longstreth.com/?p=23370"
+        },
+        {
+          "quote": "Strikers Field Hockey is committed to being a premier club for both the development and high-performance training of field hockey players across New England.",
+          "url": "https://strikersfieldhockey.com/"
         }
       ],
       "match": [
@@ -2209,7 +2266,7 @@
       "region": "Stow, Mass.",
       "siteClub": null,
       "slug": "strikers",
-      "website": null
+      "website": "https://strikersfieldhockey.com/"
     },
     {
       "california": false,
@@ -2222,6 +2279,10 @@
         {
           "quote": "14 Competition Team",
           "url": "https://nfhca.sportsrecruits.com/organization/MaineStyxFieldHockey"
+        },
+        {
+          "quote": "MAINE STYX Field Hockey's home base is out of Portland Maine but offers programs in pockets all across Maine.",
+          "url": "https://www.mainestyx.com/abouttheclub"
         }
       ],
       "match": [
@@ -2232,7 +2293,7 @@
       "region": "Maine",
       "siteClub": null,
       "slug": "styx",
-      "website": null
+      "website": "https://www.mainestyx.com/"
     },
     {
       "california": false,
@@ -2245,6 +2306,10 @@
         {
           "quote": "Summit U16 Summit Field Hockey NH",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        },
+        {
+          "quote": "Turf & Hard Court NH Sportsplex | 68 Technology Dr, Bedford, NH 03110",
+          "url": "https://summitfieldhockey.com/facilities/"
         }
       ],
       "match": [
@@ -2255,7 +2320,7 @@
       "region": "Bedford, N.H.",
       "siteClub": null,
       "slug": "summit",
-      "website": null
+      "website": "https://summitfieldhockey.com/"
     },
     {
       "california": false,
@@ -2303,6 +2368,10 @@
         {
           "quote": "TCOYO Hockey TCOYO Shanti",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2016/february/19/national-indoor-tournament/u14-national-indoor-tournament/copy-of-teams.html"
+        },
+        {
+          "quote": "TCOYO Hockey was founded to provide athletes in Virginia Beach and Hampton Roads with a comprehensive field hockey experience.",
+          "url": "https://www.tcoyohockey.org/tcoyo-club-info"
         }
       ],
       "match": [
@@ -2313,7 +2382,7 @@
       "region": "Virginia Beach, Va.",
       "siteClub": null,
       "slug": "tcoyo",
-      "website": null
+      "website": "https://www.tcoyohockey.org/"
     },
     {
       "california": false,
@@ -2349,6 +2418,10 @@
         {
           "quote": "Total Dutch Field Hockey Somerset, N.J.",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2019/july/08/ncc/qualified-teams.html"
+        },
+        {
+          "quote": "NJ Field Hockey Camps | Total Dutch Field Hockey | Somerset, New Jersey",
+          "url": "https://www.totaldutchfh.com/"
         }
       ],
       "match": [
@@ -2359,7 +2432,7 @@
       "region": "Somerset, N.J.",
       "siteClub": null,
       "slug": "total-dutch",
-      "website": null
+      "website": "https://www.totaldutchfh.com/"
     },
     {
       "california": false,
@@ -2407,6 +2480,10 @@
         {
           "quote": "Typhoon Elite Navy Typhoon Elite VA",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        },
+        {
+          "quote": "Typhoon Elite Field Hockey, founded in 2006, offers the serious field hockey athlete with year-round opportunities to compete against elite competition",
+          "url": "https://www.typhoonelitefieldhockey.com/"
         }
       ],
       "match": [
@@ -2417,7 +2494,7 @@
       "region": "Virginia",
       "siteClub": null,
       "slug": "typhoon-elite",
-      "website": null
+      "website": "https://www.typhoonelitefieldhockey.com/"
     },
     {
       "california": false,
@@ -2438,6 +2515,10 @@
         {
           "quote": "UPRISE Gold UPRISE Field Hockey NJ",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        },
+        {
+          "quote": "At UPRISE Field Hockey Club, we provide teams of four different age groups (U12, U14, U16, and U19) that will participate in year-round practices.",
+          "url": "http://www.uprisefhc.com/teams.html"
         }
       ],
       "match": [
@@ -2448,7 +2529,7 @@
       "region": "Moorestown, N.J.",
       "siteClub": null,
       "slug": "uprise-fhc",
-      "website": null
+      "website": "http://www.uprisefhc.com/"
     },
     {
       "california": false,
@@ -2465,6 +2546,10 @@
         {
           "quote": "Viper IV Viper Field Hockey PA",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        },
+        {
+          "quote": "Viper Field Hockey Clubs Facility: Viper Sports Club, 832 N Lewis Rd, Royersford, Pennsylvania 19468, United States",
+          "url": "https://viperfieldhockey.com/"
         }
       ],
       "match": [
@@ -2475,7 +2560,7 @@
       "region": "Pennsylvania",
       "siteClub": null,
       "slug": "viper",
-      "website": null
+      "website": "https://viperfieldhockey.com/"
     },
     {
       "california": false,
@@ -2531,6 +2616,10 @@
         {
           "quote": "Pool D: Washington Wolves",
           "url": "https://maxfh.longstreth.com/?p=23370"
+        },
+        {
+          "quote": "The Washington Wolves Hockey Club is the oldest high school field hockey club team in the Washington DC, Maryland, and Northern Virginia area",
+          "url": "https://www.wolvesfieldhockey.com/wordpress/"
         }
       ],
       "match": [
@@ -2541,7 +2630,7 @@
       "region": "Rockville, Md.",
       "siteClub": null,
       "slug": "washington-wolves",
-      "website": null
+      "website": "https://www.wolvesfieldhockey.com/"
     },
     {
       "california": false,
@@ -2648,6 +2737,10 @@
         {
           "quote": "Xtreme NoVa Field Hockey Xtreme VA",
           "url": "https://archive.teamusa.com/usa-field-hockey/events/2021/december/04/nitq/assignments.html"
+        },
+        {
+          "quote": "NoVa Xtreme offers programs for all levels of play.",
+          "url": "https://novafieldhockeyxtreme.com/"
         }
       ],
       "match": [
@@ -2658,7 +2751,7 @@
       "region": "Virginia",
       "siteClub": null,
       "slug": "xtreme",
-      "website": null
+      "website": "https://novafieldhockeyxtreme.com/"
     }
   ],
   "sources": [
