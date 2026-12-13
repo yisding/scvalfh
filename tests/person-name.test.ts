@@ -33,6 +33,11 @@ describe('recaseName', () => {
     ['Lydia Mcdonald', 'Lydia McDonald'],
     ['Mckenna Matson', 'McKenna Matson'],
     ['Harmony Cooks-mcdonald', 'Harmony Cooks-McDonald'],
+    ['KATHERINE VU', 'Katherine Vu'],
+    ['Jessy DE CASTRO', 'Jessy De Castro'],
+    ['MARY JO SMITH', 'Mary Jo Smith'],
+    ['AJ SMITH', 'AJ Smith'],
+    ['JOHN SMITH II', 'John Smith II'],
   ])('%s → %s', (name, cased) => {
     expect(recaseName(name)).toBe(cased);
   });
@@ -40,6 +45,7 @@ describe('recaseName', () => {
   it.each([
     'AJ Smith',
     'TJ',
+    'Lillian LE',
     'Olivia Van de Braak',
     'McKenna Lee',
     'Anna van der Berg',
@@ -203,6 +209,16 @@ describe('recaseNameParts', () => {
     expect(recaseNameParts(parts('addie', 'dawson'))).toEqual(parts('Addie', 'Dawson'));
     expect(recaseNameParts(parts('McKAELA', 'DANZE'))).toEqual(parts('McKaela', 'Danze'));
     expect(recaseNameParts(parts('Brooke', 'Pearce-percy'))).toEqual(parts('Brooke', 'Pearce-Percy'));
+    // A two-letter word typed in capitals beside a shouted one: the last name's, never the first name's first.
+    expect(recaseNameParts(parts('KATHERINE', 'VU'))).toEqual(parts('Katherine', 'Vu'));
+    expect(recaseNameParts(parts('Jessy', 'DE CASTRO'))).toEqual(parts('Jessy', 'De Castro'));
+    expect(recaseNameParts(parts('AJ', 'SMITH'))).toEqual(parts('AJ', 'Smith'));
+    expect(recaseNameParts(parts('Lillian', 'LE'))).toEqual(parts('Lillian', 'LE'));
+    // One word with no capital beside a cased name was never cased; several are taken for particles and kept.
+    expect(recaseNameParts(parts('abigail', 'Johnson'))).toEqual(parts('Abigail', 'Johnson'));
+    expect(recaseNameParts(parts('Addie', 'sanford'))).toEqual(parts('Addie', 'Sanford'));
+    expect(recaseNameParts(parts('Olivia', "o'brien"))).toEqual(parts('Olivia', "O'Brien"));
+    expect(recaseNameParts(parts('Giada', 'De ranieri'))).toEqual(parts('Giada', 'De ranieri'));
     expect(recaseNameParts({ firstName: null, lastName: null, fullName: 'MIA VEGA' })).toEqual({
       firstName: null,
       lastName: null,
@@ -228,5 +244,21 @@ describe('committed names', () => {
       }),
     );
     expect(shouted).toEqual([]);
+  });
+
+  it('the kept NCVA league rosters have no name left to recase (DESIGN §43.7)', () => {
+    const raw = JSON.parse(readFileSync(path.join(REPO, 'data', 'volleyball', 'club-rosters.json'), 'utf8')) as {
+      teams: { teamName: string; players: { firstName: string; lastName: string }[] }[];
+    };
+    const left = raw.teams.flatMap((t) =>
+      t.players.flatMap((p) => {
+        const cased = recaseNameParts({ firstName: p.firstName, lastName: p.lastName, fullName: `${p.firstName} ${p.lastName}`.trim() });
+        return cased.firstName === p.firstName && cased.lastName === p.lastName ? [] : [`${t.teamName}: ${p.firstName} ${p.lastName}`];
+      }),
+    );
+    expect(left).toEqual([]);
+    // The copy did hold such names: the rule reached it.
+    const names = new Set(raw.teams.flatMap((t) => t.players.map((p) => `${p.firstName} ${p.lastName}`)));
+    for (const name of ['Muriel Harris', 'Hannah Wu', 'Katherine Vu']) expect(names.has(name), name).toBe(true);
   });
 });

@@ -21,7 +21,8 @@
     "2026-11-13, a search of four schools (Sobrato, Cupertino, Lynbrook and Homestead; 116 players: 72 varsity rows, 44 JV), the 20 Sobrato rows new to the roster that day: a SportsRecruits address probe in every sport (4,550 addresses, name variants and suffixes 1 to 12, every live page read, the bare ones also rendered twice under the 2026-11-13 rule), every Hudl team of the four schools in every sport for 2022 to 2026 and a Hudl name search for every player, NCSA's field hockey, lacrosse, soccer, softball, volleyball and basketball school pages and a guessed address for every player, and FieldLevel in eight sports. Six pages for five players were kept, each naming the school with a class year that agrees, and an independent refuter kept all six: Sobrato's Cameron Isle (Hudl and NCSA basketball), Lynbrook's Grace Cho (Hudl soccer), Cupertino's Allenah Watkins (NCSA field hockey, not on NCSA's school list), and Homestead's Olivia Leyton Bravo (NCSA field hockey) and Aalya Jain (NCSA softball). Not linked: an NCSA address under Sobrato goalkeeper Kinzie Rasley's name that serves a page headed 'Regan Stuart '28' (Sobrato field hockey goalkeeper, class of 2028) with her name nowhere on it; bare SportsRecruits pages (a class year, no school or place, even rendered); a private Hudl profile (Rebecca Frelich); namesakes. Grades the same day: Homestead's Sarah Anton (12), Sahana Gopinath (11), Renee Lam (10) and Elle Correia (10) from Stick Together's 2025 all-league lists (derived), and Olivia Leyton Bravo (10) and Rhea Ananthateerta (10) from The Epitaph's Nov 2, 2026 game review; Lynbrook's Trishna Sinha and Sahana Rajamani keep the school site's grade 11 (owner decision), with Stick Together's 2025 list, which would make Sinha 12 and Rajamani 10, recorded as conflicts.",
     "2026-11-26, the players no sweep had reached: the 75 varsity rows MaxPreps added on 2026-11-13 at 22 schools (not Sobrato’s 20, searched that day, nor the six JV-list players who joined their varsity rosters), and the 40 players of Marina’s and Newport Harbor’s own 2026 varsity lists (otherRosters `listed`). Sources: a SportsRecruits address probe in every sport (about 2,650 addresses, suffixes to 12 or 15, nicknames), every Hudl team of the 24 schools in every sport and season 2021 to 2026 through its public GraphQL endpoint plus a Hudl name search for every player, NCSA’s school pages and a name address for every player, FieldLevel, MAX Field Hockey, and each MaxPreps row’s career page for its claimed flag (MaxPreps answered 403 to about half the requests; every page loaded on spaced retries). Each kept page was read twice by the pass that found it and re-opened by an independent refuter, which kept all 34. Linked: 19 pages for 14 MaxPreps rows (8 claimed MaxPreps pages: Hollister’s Gabriella Sanchez, Corning’s Harley Slye, Shelby Peterson, Makayla Lodin, Aliza Thuemler and Anaya Sherrod, Lassen’s Austan Mueller and Mt. Carmel’s Aashi Gauba; 5 Hudl pages, among them Stevenson’s Mia Jose filed under softball, the sport of the page’s own headline team; 3 SportsRecruits, among them Gilroy’s Claudia Lei on class of 2029 and a Gilroy hometown, the page naming no school; 2 NCSA; 1 FieldLevel), and 15 pages for 13 listed players (Marina 1, Newport Harbor 12), each naming the player and the school, as the rule asks of a player with no grade. Harper Morris’s NCSA page (2029) and Teagan Joob’s (2028) each disagree by a year with a private Hudl roster entry; both stay linked with the conflict in their note. 20 of the 75 rows also sit on MaxPreps’ JV rosters, as 147 varsity rows do; pages go on the varsity row as before. Not linked: Lassen’s Austan Mueller’s softball page (class 2030, no school or California place), Westview’s Navaeh Sotto’s (spelled Nevaeh, no school or place); 329 other pages, namesakes or bare. Private Hudl profiles: Corning’s Jade Prado and Vanessa Espinoza; Newport Harbor’s Clark, Davidson, Joob, Morris.",
     "2026-12-05, reconciled with a fresh read of every MaxPreps roster: MaxPreps now lists Marina (20 varsity rows, names only: the 20 names of the school’s own list, which otherRosters keeps) and respells Saint Francis’ Nora Lagenfeld as Langenfeld, the spelling the NFHCA watchlist already gave; Westview gained a row and a Hollister row a number. No record was added.",
-    "2026-12-12, school roster pages, rows still blank (owner decision that day: “Use grades and positions from school sources when MaxPreps doesn’t have them and the school does”): the 39 schoolRoster pages of teams with a blank grade or position were read again, twice, Home Campus ones with every player’s profile, and only rows still blank after MaxPreps and this file were filled: 63 grades, 8 positions and one number for 70 players at 12 schools (most at Southern California schools never swept before: Marina 20, Mira Mesa 17, Clairemont 8, Leland 6, Point Loma 5, Scripps Ranch 4). A grade sources already disagree on stays blank and the school’s value is recorded with them (Point Loma’s Ellie Kay is the one new such record). Home Campus profile grades are medium confidence; a profile position repeated on every season row is low, as in October."
+    "2026-12-12, school roster pages, rows still blank (owner decision that day: “Use grades and positions from school sources when MaxPreps doesn’t have them and the school does”): the 39 schoolRoster pages of teams with a blank grade or position were read again, twice, Home Campus ones with every player’s profile, and only rows still blank after MaxPreps and this file were filled: 63 grades, 8 positions and one number for 70 players at 12 schools (most at Southern California schools never swept before: Marina 20, Mira Mesa 17, Clairemont 8, Leland 6, Point Loma 5, Scripps Ranch 4). A grade sources already disagree on stays blank and the school’s value is recorded with them (Point Loma’s Ellie Kay is the one new such record). Home Campus profile grades are medium confidence; a profile position repeated on every season row is low, as in October.",
+    "2026-12-13: grades from Hudl team rosters (kind hudl), for the varsity rows still ungraded at the 23 schools with any. Every field hockey team of each school on Hudl, every season, was read through its public GraphQL endpoint (the roster query its fan pages use), and a row was matched by name on its own school's teams; each cited roster page was then opened in a browser. Most of those Hudl rosters are empty (Los Altos, Canyon Crest, Mt. Carmel, Archie Williams, Thousand Oaks, Point Loma, Leland, Greenfield, Mission Vista) or name none of the ungraded players (Escondido, Live Oak, Helix, Rancho Bernardo; Homestead, Los Gatos, Redwood, Salinas, Westview, Granite Hills and Glendora have no field hockey team there). 26 grades: San Dieguito Academy 16 (the coach's 2026-27 roster gives each grade; high), Berkeley 1 (a 2026-27 class year on the school's JV team; medium) and Newport Harbor 9 (class years on the team's 2025-26 roster, derived, medium; two more left blank where the player's linked NCSA page gives another class). Newport Harbor's players are on the team site's list (otherRosters listed), which no MaxPreps row backs, so theirs are recorded under the team's listedFills, read by pnpm build-players as this file's grade for the listed player."
   ],
   "season": "26-27",
   "teams": [
@@ -7399,7 +7400,8 @@
       "notes": [
         "No 2026 roster exists on the school's athletics site (its newest roster link is 'VARSITY 2025'); grades are derived from MaxPreps career data and one school-paper sentence.",
         "Not filled: Eliana Gilbert (no dated class year on her career page). MaxPreps' 2025-26 JV roster lists 'Eliana Gilbert (GK)' (So.) under another career id; not applied because the identity rests on the name alone. MaxPreps' 2025-26 JV page also has 'Soraya Berent (GK)' (So.), consistent with the career-page grade used for Soraya June Berent.",
-        "The coaches list comes from an undated block on the school Google Site; Ailsa Collier is also a 2025-26 senior player on MaxPreps."
+        "The coaches list comes from an undated block on the school Google Site; Ailsa Collier is also a 2025-26 senior player on MaxPreps.",
+        "2026-12-13: Sage Murphy's grade from Hudl (kind hudl, medium): she is on the school's JV team there, class of 2029; MaxPreps lists her on varsity with no grade."
       ],
       "players": [
         {
@@ -7468,6 +7470,27 @@
           "note": null,
           "positions": null,
           "sourceName": null
+        },
+        {
+          "athleteId": "fcfea9c7-3684-44a3-a2c9-1661b61d3d44",
+          "playerId": "p26534d6f70",
+          "conflicts": [],
+          "fullName": "Sage Murphy",
+          "grade": {
+            "confidence": "medium",
+            "derived": false,
+            "kind": "hudl",
+            "note": "Berkeley High School's Girls JV Field Hockey team on Hudl (team 893034), season 2026-2027, lists Sage Murphy, #1, class of 2029 -> grade 10 in 2026-27. Hudl's class years for the seven other Berkeley players it lists agree with MaxPreps' grades. Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/berkeley/organization/22185/berkeley-high-school/team/893034/girls-junior-varsity-field-hockey/roster?ss=2026",
+            "value": 10
+          },
+          "height": null,
+          "jersey": null,
+          "level": null,
+          "levelSource": null,
+          "note": null,
+          "positions": null,
+          "sourceName": null
         }
       ],
       "slug": "berkeley",
@@ -7513,6 +7536,13 @@
           "kind": "maxpreps-team",
           "title": "MaxPreps team home page (staff list)",
           "url": "https://www.maxpreps.com/ca/berkeley/berkeley-yellowjackets/field-hockey/"
+        },
+        {
+          "capturedAt": "2026-12-13",
+          "confidence": "medium",
+          "kind": "hudl",
+          "title": "Hudl, Berkeley High School Girls JV Field Hockey (team 893034), 2026-2027 roster: 17 players with class years (Sage Murphy 2029). The school's varsity team on Hudl (581993) lists one player and no class year.",
+          "url": "https://fan.hudl.com/usa/ca/berkeley/organization/22185/berkeley-high-school/team/893034/girls-junior-varsity-field-hockey/roster?ss=2026"
         }
       ],
       "schoolRoster": {
@@ -9200,7 +9230,8 @@
         "MaxPreps lists no varsity players, so there is nobody to link. Hudl has Newport Harbor Womens Varsity FieldHockey (team 756723) rosters of 19 (2025) and 22 (2024); not matched to anyone because the packet has no players.",
         "2026-11-26, a search for a current roster outside MaxPreps (MaxPreps still lists nobody): the team’s site (newportharborfieldhockey.com, linked from the school’s athletics page; http only) heads its roster page \"2026 Varsity Team\", names coaches Amanda Boyer and Judy Schaefer, and lists 20 players as \"Last, First\", two marked GK, read twice the same. The page was last modified 2026-08-01 and gives the Aug 10-14 practice schedule, so it is the preseason list. 12 of the 20 are on Hudl’s 2025 roster (team 756723, no 2026 season). Recorded as otherRosters `listed`, shown on the team page while MaxPreps lists nobody.",
         "2026-11-26, recruiting pages and club ties for the 20 listed players: 14 pages for 12 players, each naming the school, linked on the listed rows (Hudl 10, eight of them on the school’s varsity field hockey team 756723 with class years that match its 2024 and 2025 rosters, two girls’ soccer; SportsRecruits 2; NCSA 2). No page for Bablot, Clark, Davidson, Ficht, Kappler, Oranghi, Rodriguez or Salinas; Clark’s, Davidson’s, Joob’s and Morris’s Hudl entries are private. Club: Kate Shepherd’s own SportsRecruits page says “I play for Newport Harbor High School and VCRD High Performance”, CLUB block “VCRD/Rush Devils” (club vcrd, clubTeam VCRD/Rush Devils, current, high, by the Sarah Moniak precedent); in data/field-hockey/clubs.json listedAffiliations, shown on her listed row and on VCRD’s club page. Hudl’s 2025 season of team 756723 lists 18 today.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled.",
+        "2026-12-13: grades for 9 of the 20 listed players from the class years on Hudl's 2025-2026 roster of the team (listedFills; kind hudl, derived, medium), each the same name on the list and on Hudl. Not filled: Jillian Becker (Hudl lists her twice, class of 2026 and 2027); Harper Morris and Teagan Joob, whose linked NCSA pages give another class (Morris 2029, Hudl 2028; Joob 2028, Hudl 2027), so the sources disagree and the grade stays blank; and the eight the Hudl roster does not name (Bablot, Beauchamp, Ficht, Kappler, Kearns, Oranghi, Rodriguez, Salinas)."
       ],
       "otherRosters": {
         "checkedOn": "2026-11-26",
@@ -9312,7 +9343,15 @@
       },
       "players": [],
       "slug": "newport-harbor",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-13",
+          "confidence": "medium",
+          "kind": "hudl",
+          "title": "Hudl, Newport Harbor Womens Varsity FieldHockey (team 756723), 2025-2026 roster (its latest season): 18 entries with class years, 12 of them players on the team site's 2026 list; Jillian Becker is listed twice, as 2026 and as 2027.",
+          "url": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025"
+        }
+      ],
       "schoolRoster": {
         "status": "found",
         "checkedOn": "2026-11-26",
@@ -9321,7 +9360,117 @@
         "seasonEvidence": null,
         "listsPlayers": true,
         "note": "The page otherRosters reads (listed): The team’s own site, which the school’s athletics page links, lists these 20 players as its 2026 varsity team, by name, two marked as goalkeepers. It is the preseason list (posted August 2026), so a player who joined or left later may differ."
-      }
+      },
+      "listedFills": [
+        {
+          "firstName": "Katelyn",
+          "lastName": "Clark",
+          "grade": {
+            "confidence": "medium",
+            "derived": true,
+            "kind": "hudl",
+            "note": "Newport Harbor's Womens Varsity FieldHockey team on Hudl (team 756723), season 2025-2026 (it has none since), lists Katelyn Clark, class of 2029 -> grade 10 in 2026-27. Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025",
+            "value": 10
+          }
+        },
+        {
+          "firstName": "Sofia",
+          "lastName": "Davidson",
+          "grade": {
+            "confidence": "medium",
+            "derived": true,
+            "kind": "hudl",
+            "note": "Newport Harbor's Womens Varsity FieldHockey team on Hudl (team 756723), season 2025-2026 (it has none since), lists Sofia Davidson, class of 2028 -> grade 11 in 2026-27. Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025",
+            "value": 11
+          }
+        },
+        {
+          "firstName": "Katie",
+          "lastName": "Green",
+          "grade": {
+            "confidence": "medium",
+            "derived": true,
+            "kind": "hudl",
+            "note": "Newport Harbor's Womens Varsity FieldHockey team on Hudl (team 756723), season 2025-2026 (it has none since), lists Katie Green, class of 2027 -> grade 12 in 2026-27. Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025",
+            "value": 12
+          }
+        },
+        {
+          "firstName": "Emery",
+          "lastName": "MacBeth",
+          "grade": {
+            "confidence": "medium",
+            "derived": true,
+            "kind": "hudl",
+            "note": "Newport Harbor's Womens Varsity FieldHockey team on Hudl (team 756723), season 2025-2026 (it has none since), lists Emery MacBeth, class of 2027 -> grade 12 in 2026-27. Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025",
+            "value": 12
+          }
+        },
+        {
+          "firstName": "Sophia",
+          "lastName": "Peca",
+          "grade": {
+            "confidence": "medium",
+            "derived": true,
+            "kind": "hudl",
+            "note": "Newport Harbor's Womens Varsity FieldHockey team on Hudl (team 756723), season 2025-2026 (it has none since), lists Sophia Peca, class of 2027 -> grade 12 in 2026-27. Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025",
+            "value": 12
+          }
+        },
+        {
+          "firstName": "Kate",
+          "lastName": "Shepherd",
+          "grade": {
+            "confidence": "medium",
+            "derived": true,
+            "kind": "hudl",
+            "note": "Newport Harbor's Womens Varsity FieldHockey team on Hudl (team 756723), season 2025-2026 (it has none since), lists Kate Shepherd, class of 2028 -> grade 11 in 2026-27. Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025",
+            "value": 11
+          }
+        },
+        {
+          "firstName": "Skylar",
+          "lastName": "Solesbee",
+          "grade": {
+            "confidence": "medium",
+            "derived": true,
+            "kind": "hudl",
+            "note": "Newport Harbor's Womens Varsity FieldHockey team on Hudl (team 756723), season 2025-2026 (it has none since), lists Skylar Solesbee, class of 2028 -> grade 11 in 2026-27. Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025",
+            "value": 11
+          }
+        },
+        {
+          "firstName": "Sadie",
+          "lastName": "Taketa",
+          "grade": {
+            "confidence": "medium",
+            "derived": true,
+            "kind": "hudl",
+            "note": "Newport Harbor's Womens Varsity FieldHockey team on Hudl (team 756723), season 2025-2026 (it has none since), lists Sadie Taketa, class of 2027 -> grade 12 in 2026-27. Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025",
+            "value": 12
+          }
+        },
+        {
+          "firstName": "Devyn",
+          "lastName": "Teter",
+          "grade": {
+            "confidence": "medium",
+            "derived": true,
+            "kind": "hudl",
+            "note": "Newport Harbor's Womens Varsity FieldHockey team on Hudl (team 756723), season 2025-2026 (it has none since), lists Devyn Teter, class of 2027 -> grade 12 in 2026-27. Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025",
+            "value": 12
+          }
+        }
+      ]
     },
     {
       "coaches": [],
@@ -12946,7 +13095,8 @@
         "Recruiting pages swept 2026-10-06 by the rule in docs/DATA-SOURCES.md: 18 linked for 16 of 17 players (1 NCSA, 1 SportsRecruits, 16 Hudl). Each page was re-read by two independent verifiers, one checking it against the rule and one trying to refute it, and kept only when both kept it.",
         "Hudl: 16 of the 17 rostered players are on the school's Varsity Field Hockey team (Hudl team 911424, 2026, 16 members, all public); the pages carry the grade in the name (10, 11 or 12) and no class year, so they are accepted on school plus sport because the MaxPreps rows have no grade. Six pages spell the name differently (Aviagale Hill, Savannah Weideck, Ava Cavallero, Kate Kennan, Maddie Boles, and Sienna Steele (GK)); Katrina Bornholdt has no Hudl page.",
         "SportsRecruits: Ella Rennie (2027, Encinitas, CA; TEAMS lists San Dieguito Academy HS; shows a commitment); NCSA: Ella Rennie ('27). Not linked: SportsRecruits maya_rennie2 (2029, bare, no school or hometown); Hudl lacrosse and water polo pages for Kate Keenan and Autumn Gage.",
-        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled."
+        "The school-athletics roster sweep (grade, height, number, position, coaches) has not been done, so nothing else is filled.",
+        "2026-12-13: grades for the 16 rows the coach's Hudl roster lists (kind hudl, high: the team's own 2026-27 roster as its coaches keep it on Hudl), matched by name, five spelled differently there (sourceName). Katrina Bornholdt, not on Hudl, keeps her MaxPreps-career grade."
       ],
       "players": [
         {
@@ -12954,7 +13104,14 @@
           "playerId": "p1a178701b9",
           "conflicts": [],
           "fullName": "Autumn Gage",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Autumn Gage\" with 12 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 12
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -12968,7 +13125,14 @@
           "playerId": "pbe0d1a88cc",
           "conflicts": [],
           "fullName": "Rowan Lucey",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Rowan Lucey\" with 12 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 12
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -12982,7 +13146,14 @@
           "playerId": "p4eb6edc9ff",
           "conflicts": [],
           "fullName": "Avigale Hill",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Aviagale Hill (GK)\" with 10 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 10
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -12996,7 +13167,14 @@
           "playerId": "p3b5557995d",
           "conflicts": [],
           "fullName": "Dylan Crescenzo",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Dylan Crescenzo\" with 10 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 10
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -13010,7 +13188,14 @@
           "playerId": "p3269d1a7e7",
           "conflicts": [],
           "fullName": "Ava Cavallaro",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Ava Cavallero\" with 11 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 11
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -13024,7 +13209,14 @@
           "playerId": "p2700f62918",
           "conflicts": [],
           "fullName": "Jillian Lavery",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Jillian Lavery\" with 12 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 12
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -13038,7 +13230,14 @@
           "playerId": "pecdef3cf1f",
           "conflicts": [],
           "fullName": "Ella Rennie",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Ella Rennie\" with 12 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 12
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -13052,7 +13251,14 @@
           "playerId": "p6fceb651eb",
           "conflicts": [],
           "fullName": "Ava Schakel",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Ava Schakel\" with 12 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 12
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -13066,7 +13272,14 @@
           "playerId": "p1ab18f93f7",
           "conflicts": [],
           "fullName": "Sienna Steele",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Sienna Steele (GK)\" with 10 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 10
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -13080,7 +13293,14 @@
           "playerId": "p47f0ea5ec8",
           "conflicts": [],
           "fullName": "Maya Rennie",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Maya Rennie\" with 10 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 10
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -13094,7 +13314,14 @@
           "playerId": "p76b533e66f",
           "conflicts": [],
           "fullName": "Sofia Green",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Sofia Green\" with 12 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 12
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -13108,7 +13335,14 @@
           "playerId": "p551958d95e",
           "conflicts": [],
           "fullName": "Zetta Coward",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Zetta Coward\" with 12 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 12
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -13122,7 +13356,14 @@
           "playerId": "p339af3eaaf",
           "conflicts": [],
           "fullName": "Savannah Wiedeck",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Savannah Weideck\" with 10 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 10
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -13136,7 +13377,14 @@
           "playerId": "pfcba4f9908",
           "conflicts": [],
           "fullName": "Madeline Boles",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Maddie Boles\" with 11 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 11
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -13150,7 +13398,14 @@
           "playerId": "p260b2c507f",
           "conflicts": [],
           "fullName": "Summer Malwitz",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Summer Malwitz\" with 11 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 11
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -13164,7 +13419,14 @@
           "playerId": "p3c42f0947a",
           "conflicts": [],
           "fullName": "Kate Keenan",
-          "grade": null,
+          "grade": {
+            "confidence": "high",
+            "derived": false,
+            "kind": "hudl",
+            "note": "The school's own Varsity Field Hockey team on Hudl (team 911424), season 2026-2027, lists \"Kate Kennan\" with 12 in the last-name column, the grade the coach entered (no class year). Read 2026-12-13.",
+            "source": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026",
+            "value": 12
+          },
           "height": null,
           "jersey": null,
           "level": null,
@@ -13196,7 +13458,15 @@
         }
       ],
       "slug": "san-dieguito-academy",
-      "sources": [],
+      "sources": [
+        {
+          "capturedAt": "2026-12-13",
+          "confidence": "high",
+          "kind": "hudl",
+          "title": "Hudl, San Dieguito Academy Varsity Field Hockey (team 911424), 2026-2027 roster: 16 players, each with a grade (10, 11 or 12) where a last name goes and no class year. The same 16 are listed under 2025-2026 (one roster carried over); the grades are 2026-27's: eight marked 12 are on MaxPreps' 2026-27 roster (rows entered 2026-08-13), and Ella Rennie's (2027) and Maya Rennie's (2029) SportsRecruits class years agree.",
+          "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
+        }
+      ],
       "schoolRoster": {
         "status": "none",
         "checkedOn": "2026-11-28",

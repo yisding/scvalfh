@@ -843,6 +843,17 @@ name which list its roster is read from (`listOfRecord`, below). A conflict may 
 player's recruiting profile (`recruiting-profile`) or a scouting site's page for the player (`scouting-site`), two
 kinds that never fill a value. Every value carries its source URL, kind and a confidence.
 
+**Grades for a school list's players (`listedFills`, since 2026-12-13).** The overlay's records are joined on a
+MaxPreps row, so a player only a school's own list names (`otherRosters` `listed`) had nowhere to take a grade
+from another page. A team's `listedFills` records one, by the list's own first and last name, with the same
+`grade` shape (value, derived, kind, source, confidence, note); the loader refuses a name the list does not have
+or names twice (`lib/players/rosters.ts`), and `pnpm build-players` reads it as the overlay's grade for that
+player (`lib/players/registry-sources.ts`), so it fills only a blank and a grade the list states is kept, the
+recorded one becoming the disagreement (`tests/team-rosters-build.test.ts`). First used for nine of Newport
+Harbor's listed players, from the class years on the team's 2025-26 Hudl roster, the same day 17 MaxPreps rows
+took a grade from their schools' Hudl rosters (San Dieguito Academy 16, Berkeley 1): 141 ungraded varsity rows
+became 115 (docs/DATA-SOURCES.md §1.1j, 2026-12-13).
+
 **The rosters the pages read (since 2026-12-05).** No page reads MaxPreps' capture, a school's list or the overlay's
 values directly. `pnpm build-players` builds `data/<sport>/team-rosters.json` from the player registry and those
 files (`lib/players/team-rosters-build.ts`; the contract is `lib/players/team-rosters-schema.ts`), and
@@ -2396,6 +2407,18 @@ league's 18s, compared since the same day on the classes of 2027 and 2028, the p
 under two codes (`sameRoster`). The weekly roster check's commit therefore changes those pages; its gate is the suite,
 which renders every team page's roster (`tests/ui/club-team-roster.test.ts`). A team whose club has no record still has
 no page, so its roster is shown nowhere.
+
+**Jersey order, recruiting pages and commitments on that roster** (2026-12-13; DESIGN §43.6 to §43.8; the owner's
+decisions). The roster is laid out as a school's: by jersey number, each player her number and name, a tracked player
+then her school, grade and position with no status or sources (the club's page keeps those), and under any player
+her college commitment and her own recruiting profiles. A tracked player's are her school row's. A player of no
+tracked roster shows her own public SportsRecruits profile, and the college it says she has committed to, where her
+club's public player list names her once under the roster's name with a class her team's age group admits:
+`data/volleyball/club-recruiting.json`, written by `pnpm fetch-club-recruiting:volleyball`
+(`scripts/fetch-club-recruiting.mjs`; which list is which club is kept by hand in the file's `lists`) and read at build
+time by `lib/players/club-recruiting.ts`. Five clubs publish such a list (Academy, City Beach, Lakas, Marin, SF Elite);
+NCSA and Hudl publish none, so a page there is known only for a tracked player. Roster names typed in capitals or
+with none are recased by the rule a MaxPreps roster's are (`lib/sources/person-name.ts`), at the read.
 **The club page** (2026-12-12; DESIGN §17.7; "Ready to build", item 6), behind `SPORT_FEATURES.clubTeamGroups`
 (volleyball only): `/clubs/<slug>` is the club's one page in the league. After its links it lists its teams, one
 section a season, newest first ("2025-26 teams", with the read's stamp), each team once however many of the season's

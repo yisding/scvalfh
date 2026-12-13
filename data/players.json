@@ -39,12 +39,12 @@
     "multiSeason": 1554,
     "multiSport": 175,
     "nameOnly": 713,
-    "observations": 23643,
-    "players": 11414,
+    "observations": 23688,
+    "players": 11424,
     "review": 150,
     "stintConflicts": 216,
-    "stints": 14182,
-    "withCareer": 10701
+    "stints": 14192,
+    "withCareer": 10711
   },
   "notes": [
     "One record per person across every sport and season this repository holds. Internal: no page reads this file.",
@@ -28901,6 +28901,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "23",
+              "name": "E. Holtz",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2029,
               "kind": "ncsa",
               "src": "profile",
@@ -54988,6 +54993,46 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p1677c5d654",
+      "identifiers": [
+        {
+          "careerId": "78ee1juvcngk4",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "I. Navarro",
+      "names": [
+        "I. Navarro"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "17",
+          "level": "varsity",
+          "name": "I. Navarro",
+          "observations": [
+            {
+              "jersey": "17",
+              "name": "I. Navarro",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "north-salinas"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
@@ -65035,7 +65080,7 @@
           "name": "Autumn Gage 12"
         }
       ],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p1a178701b9",
@@ -65055,7 +65100,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -65069,6 +65114,12 @@
             {
               "name": "Autumn Gage 12",
               "src": "enrichment"
+            },
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -66638,7 +66689,7 @@
           "name": "Sienna Steele (GK) 10"
         }
       ],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p1ab18f93f7",
@@ -66658,7 +66709,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -66672,6 +66723,12 @@
             {
               "name": "Sienna Steele (GK) 10",
               "src": "enrichment"
+            },
+            {
+              "grade": 10,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -95158,7 +95215,7 @@
           "name": "Summer Malwitz 11"
         }
       ],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p260b2c507f",
@@ -95178,7 +95235,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -95192,6 +95249,12 @@
             {
               "name": "Summer Malwitz 11",
               "src": "enrichment"
+            },
+            {
+              "grade": 11,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -95951,7 +96014,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -95961,6 +96024,12 @@
               "athleteId": "fcfea9c7-3684-44a3-a2c9-1661b61d3d44",
               "name": "Sage Murphy",
               "src": "maxpreps-roster"
+            },
+            {
+              "grade": 10,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/berkeley/organization/22185/berkeley-high-school/team/893034/girls-junior-varsity-field-hockey/roster?ss=2026"
             },
             {
               "classOf": 2029,
@@ -97791,7 +97860,7 @@
           "name": "Jillian Lavery 12"
         }
       ],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p2700f62918",
@@ -97811,7 +97880,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -97825,6 +97894,12 @@
             {
               "name": "Jillian Lavery 12",
               "src": "enrichment"
+            },
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -125912,7 +125987,7 @@
           "name": "Ava Cavallero 11"
         }
       ],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p3269d1a7e7",
@@ -125932,7 +126007,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -125946,6 +126021,12 @@
             {
               "name": "Ava Cavallero 11",
               "src": "enrichment"
+            },
+            {
+              "grade": 11,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -127189,7 +127270,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p3306687fcc",
@@ -127209,12 +127290,19 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Katelyn Clark",
           "observations": [
+            {
+              "derived": true,
+              "grade": 10,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025"
+            },
             {
               "name": "Katelyn Clark",
               "positions": [
@@ -128907,7 +128995,7 @@
           "name": "Savannah Weideck 10"
         }
       ],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p339af3eaaf",
@@ -128927,7 +129015,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -128941,6 +129029,12 @@
             {
               "name": "Savannah Weideck 10",
               "src": "enrichment"
+            },
+            {
+              "grade": 10,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -143198,6 +143292,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "8",
+              "name": "G. Wagner",
+              "src": "maxpreps-stats"
+            },
+            {
               "kind": "hudl",
               "src": "profile",
               "url": "https://www.hudl.com/profile/28376388"
@@ -148486,7 +148585,7 @@
           "name": "Dylan Crescenzo 10"
         }
       ],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p3b5557995d",
@@ -148506,7 +148605,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -148520,6 +148619,12 @@
             {
               "name": "Dylan Crescenzo 10",
               "src": "enrichment"
+            },
+            {
+              "grade": 10,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -151416,7 +151521,7 @@
           "name": "Kate Kennan 12"
         }
       ],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p3c42f0947a",
@@ -151436,7 +151541,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -151450,6 +151555,12 @@
             {
               "name": "Kate Kennan 12",
               "src": "enrichment"
+            },
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -164253,6 +164364,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "11",
+              "name": "A. Subala",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2028,
               "kind": "ncsa",
               "src": "profile",
@@ -169385,7 +169501,7 @@
     },
     {
       "aliases": [],
-      "classOf": null,
+      "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p4344d4cebd",
@@ -169405,12 +169521,19 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Sofia Davidson",
           "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025"
+            },
             {
               "name": "Sofia Davidson",
               "src": "school-roster",
@@ -181973,7 +182096,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -181987,6 +182110,12 @@
             {
               "name": "Maya Rennie 10",
               "src": "enrichment"
+            },
+            {
+              "grade": 10,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -198890,7 +199019,7 @@
           "name": "Aviagale Hill (GK) 10"
         }
       ],
-      "classOf": null,
+      "classOf": 2029,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p4eb6edc9ff",
@@ -198910,7 +199039,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 10,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -198924,6 +199053,12 @@
             {
               "name": "Aviagale Hill (GK) 10",
               "src": "enrichment"
+            },
+            {
+              "grade": 10,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -215226,7 +215361,7 @@
           "name": "Zetta Coward 12"
         }
       ],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p551958d95e",
@@ -215246,7 +215381,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -215260,6 +215395,12 @@
             {
               "name": "Zetta Coward 12",
               "src": "enrichment"
+            },
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -255271,12 +255412,19 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Kate Shepherd",
           "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025"
+            },
             {
               "name": "Kate Shepherd",
               "src": "school-roster",
@@ -280627,7 +280775,7 @@
           "name": "Ava Schakel 12"
         }
       ],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p6fceb651eb",
@@ -280647,7 +280795,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -280661,6 +280809,12 @@
             {
               "name": "Ava Schakel 12",
               "src": "enrichment"
+            },
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -294858,6 +295012,46 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p75899727eb",
+      "identifiers": [
+        {
+          "careerId": "as5qj83l71jcc",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "S. Zárate",
+      "names": [
+        "S. Zárate"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "9",
+          "level": "varsity",
+          "name": "S. Zárate",
+          "observations": [
+            {
+              "jersey": "9",
+              "name": "S. Zárate",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "north-salinas"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
@@ -297747,7 +297941,7 @@
           "name": "Sofia Green 12"
         }
       ],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "p76b533e66f",
@@ -297767,7 +297961,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -297781,6 +297975,12 @@
             {
               "name": "Sofia Green 12",
               "src": "enrichment"
+            },
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -300523,12 +300723,19 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Sadie Taketa",
           "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025"
+            },
             {
               "name": "Sadie Taketa",
               "src": "school-roster",
@@ -306670,6 +306877,46 @@
           "season": "26-27",
           "sport": "field-hockey",
           "team": "pleasant-valley"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p7aa5daa28c",
+      "identifiers": [
+        {
+          "careerId": "nk03u9h1cu866",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "L. Raya",
+      "names": [
+        "L. Raya"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "7",
+          "level": "varsity",
+          "name": "L. Raya",
+          "observations": [
+            {
+              "jersey": "7",
+              "name": "L. Raya",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "north-salinas"
         }
       ]
     },
@@ -326814,6 +327061,11 @@
               "jersey": "18",
               "name": "Ella Badawi",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "18",
+              "name": "E. Badawi",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -328845,6 +329097,11 @@
               "jersey": "15",
               "name": "Kiara Normington",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "15",
+              "name": "K. Normington",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2030,
@@ -340221,6 +340478,46 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "watsonville"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p878ab9b05f",
+      "identifiers": [
+        {
+          "careerId": "5taeo6mru30o8",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "M. Lizama",
+      "names": [
+        "M. Lizama"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "12",
+          "level": "varsity",
+          "name": "M. Lizama",
+          "observations": [
+            {
+              "jersey": "12",
+              "name": "M. Lizama",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "north-salinas"
         }
       ]
     },
@@ -372514,12 +372811,19 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Sophia Peca",
           "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025"
+            },
             {
               "name": "Sophia Peca",
               "src": "school-roster",
@@ -386312,6 +386616,46 @@
           "season": "26-27",
           "sport": "soccer",
           "team": "monte-vista-christian"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "p9a6402b46e",
+      "identifiers": [
+        {
+          "careerId": "om84u2tcq71n7",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "N. Ramos",
+      "names": [
+        "N. Ramos"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "10",
+          "level": "varsity",
+          "name": "N. Ramos",
+          "observations": [
+            {
+              "jersey": "10",
+              "name": "N. Ramos",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "north-salinas"
         }
       ]
     },
@@ -423392,12 +423736,19 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Emery MacBeth",
           "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025"
+            },
             {
               "name": "Emery MacBeth",
               "src": "school-roster",
@@ -466360,6 +466711,11 @@
               "jersey": "0",
               "name": "Elena Potes",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "0",
+              "name": "E. Potes",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -471433,7 +471789,7 @@
           "name": "Rowan Lucey 12"
         }
       ],
-      "classOf": null,
+      "classOf": 2027,
       "classOfConflicts": [],
       "formerIds": [],
       "id": "pbe0d1a88cc",
@@ -471453,7 +471809,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -471467,6 +471823,12 @@
             {
               "name": "Rowan Lucey 12",
               "src": "enrichment"
+            },
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -500140,6 +500502,10 @@
               "jersey": "14",
               "name": "Kate Maggio",
               "src": "maxpreps-jv-roster"
+            },
+            {
+              "name": "K. Maggio",
+              "src": "maxpreps-stats"
             }
           ],
           "positions": [],
@@ -504443,6 +504809,11 @@
               "jersey": "21",
               "name": "Sydney Cox",
               "src": "maxpreps-roster"
+            },
+            {
+              "jersey": "21",
+              "name": "S. Cox",
+              "src": "maxpreps-stats"
             },
             {
               "classOf": 2028,
@@ -525942,6 +526313,46 @@
           "season": "26-27",
           "sport": "basketball",
           "team": "everett-alvarez"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pd51b3726d9",
+      "identifiers": [
+        {
+          "careerId": "p74ka0089oso8",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "J. Perez",
+      "names": [
+        "J. Perez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "6",
+          "level": "varsity",
+          "name": "J. Perez",
+          "observations": [
+            {
+              "jersey": "6",
+              "name": "J. Perez",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "north-salinas"
         }
       ]
     },
@@ -556557,6 +556968,46 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pe2503325c5",
+      "identifiers": [
+        {
+          "careerId": "se24i9lhmmosc",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "M. Hernandez",
+      "names": [
+        "M. Hernandez"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "8",
+          "level": "varsity",
+          "name": "M. Hernandez",
+          "observations": [
+            {
+              "jersey": "8",
+              "name": "M. Hernandez",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "north-salinas"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -557343,12 +557794,19 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Devyn Teter",
           "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025"
+            },
             {
               "name": "Devyn Teter",
               "src": "school-roster",
@@ -582513,7 +582971,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -582527,6 +582985,12 @@
             {
               "name": "Ella Rennie 12",
               "src": "enrichment"
+            },
+            {
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "classOf": 2027,
@@ -598127,6 +598591,11 @@
               "src": "maxpreps-roster"
             },
             {
+              "jersey": "19",
+              "name": "L. Vallett",
+              "src": "maxpreps-stats"
+            },
+            {
               "classOf": 2027,
               "kind": "maxpreps",
               "src": "profile",
@@ -607908,6 +608377,46 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf74f883ba8",
+      "identifiers": [
+        {
+          "careerId": "8r028vs92ultd",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "B. Garcia",
+      "names": [
+        "B. Garcia"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "11",
+          "level": "varsity",
+          "name": "B. Garcia",
+          "observations": [
+            {
+              "jersey": "11",
+              "name": "B. Garcia",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "north-salinas"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2030,
       "classOfConflicts": [],
       "formerIds": [],
@@ -610701,6 +611210,46 @@
     },
     {
       "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf882a5a273",
+      "identifiers": [
+        {
+          "careerId": "h0f605iluqfcc",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "S. Vargas",
+      "names": [
+        "S. Vargas"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": "2",
+          "level": "varsity",
+          "name": "S. Vargas",
+          "observations": [
+            {
+              "jersey": "2",
+              "name": "S. Vargas",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "north-salinas"
+        }
+      ]
+    },
+    {
+      "aliases": [],
       "classOf": 2028,
       "classOfConflicts": [],
       "formerIds": [],
@@ -612480,6 +613029,45 @@
           "season": "26-27",
           "sport": "volleyball",
           "team": "burton"
+        }
+      ]
+    },
+    {
+      "aliases": [],
+      "classOf": null,
+      "classOfConflicts": [],
+      "formerIds": [],
+      "id": "pf96c5c6390",
+      "identifiers": [
+        {
+          "careerId": "31lqc1cfopd00",
+          "careerProfileId": null,
+          "kind": "maxpreps-career"
+        }
+      ],
+      "name": "D. Carriere",
+      "names": [
+        "D. Carriere"
+      ],
+      "stints": [
+        {
+          "captain": false,
+          "conflicts": [],
+          "grade": null,
+          "height": null,
+          "jersey": null,
+          "level": "varsity",
+          "name": "D. Carriere",
+          "observations": [
+            {
+              "name": "D. Carriere",
+              "src": "maxpreps-stats"
+            }
+          ],
+          "positions": [],
+          "season": "26-27",
+          "sport": "soccer",
+          "team": "harbor"
         }
       ]
     },
@@ -621602,7 +622190,7 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
@@ -621616,6 +622204,12 @@
             {
               "name": "Maddie Boles 11",
               "src": "enrichment"
+            },
+            {
+              "grade": 11,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/encinitas/organization/129576/san-dieguito-academy/team/911424/girls-varsity-field-hockey/roster?ss=2026"
             },
             {
               "kind": "hudl",
@@ -623264,12 +623858,19 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 11,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Skylar Solesbee",
           "observations": [
+            {
+              "derived": true,
+              "grade": 11,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025"
+            },
             {
               "name": "Skylar Solesbee",
               "src": "school-roster",
@@ -629166,12 +629767,19 @@
         {
           "captain": false,
           "conflicts": [],
-          "grade": null,
+          "grade": 12,
           "height": null,
           "jersey": null,
           "level": "varsity",
           "name": "Katie Green",
           "observations": [
+            {
+              "derived": true,
+              "grade": 12,
+              "kind": "hudl",
+              "src": "enrichment",
+              "url": "https://fan.hudl.com/usa/ca/newport-beach/organization/1358/newport-harbor-high-school/team/756723/girls-varsity-field-hockey/roster?ss=2025"
+            },
             {
               "name": "Katie Green",
               "src": "school-roster",

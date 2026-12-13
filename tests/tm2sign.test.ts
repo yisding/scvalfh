@@ -758,6 +758,20 @@ describe('normalize', () => {
     }
   });
 
+  it('recases a name typed in capitals or with none, by the rule a MaxPreps roster\'s names are read by', () => {
+    const read = (first_name: string, last_name: string) => normalizeRoster({ players: [{ first_name, last_name, uniform_number: 1 }] })[0];
+    expect(read('MURIEL', 'HARRIS')).toEqual({ firstName: 'Muriel', lastName: 'Harris', number: 1 });
+    expect(read('hannah', 'wu')).toEqual({ firstName: 'Hannah', lastName: 'Wu', number: 1 });
+    expect(read('KATHERINE', 'VU')).toEqual({ firstName: 'Katherine', lastName: 'Vu', number: 1 });
+    expect(read('Jessy', 'DE CASTRO')).toEqual({ firstName: 'Jessy', lastName: 'De Castro', number: 1 });
+    expect(read('abigail', 'Johnson')).toEqual({ firstName: 'Abigail', lastName: 'Johnson', number: 1 });
+    expect(read('Adalynn', 'Mckinney')).toEqual({ firstName: 'Adalynn', lastName: 'McKinney', number: 1 });
+    // A cased name is kept as typed, its particles too.
+    expect(read('Anna', 'de la Cruz')).toEqual({ firstName: 'Anna', lastName: 'de la Cruz', number: 1 });
+    expect(read('MaKenzie', 'Piazza')).toEqual({ firstName: 'MaKenzie', lastName: 'Piazza', number: 1 });
+    expect(read('AJ', 'SMITH')).toEqual({ firstName: 'AJ', lastName: 'Smith', number: 1 });
+  });
+
   it('gives each row\'s club_team_id apart from normalize, for the event file\'s fetch alone', () => {
     const slots = teamClubSlots(capture('scheduler-teams-2136'), 2136);
     expect(slots.get(246343)).toBe(24703);
